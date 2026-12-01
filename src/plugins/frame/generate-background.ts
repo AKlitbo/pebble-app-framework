@@ -12,11 +12,16 @@
  * frame/<name>~<platform>.html to a PNG tagged ~<platform>, which the SDK picks for that build. A
  * platform with no frame of its own is skipped with a warning, and the rest still bake.
  *
+ * A page can sit in a folder under frame/, at any depth. Its frame is named by its path, as
+ * seasons/winter for frame/seasons/winter~emery.html. The PNGs stay together in resources/images, so
+ * the name's / become - in the file, and that one bakes to background-seasons-winter~emery.png.
+ *
  * The build does not bake frames. The PNGs under resources/images/ are committed. Run this
  * by hand to re-bake one during design:
- *   paf gen <face> background                    the default frame of a face without themes
- *   paf gen <face> background --frame night    one frame
- *   paf gen <face> background --theme mono       one theme of a face with themes
+ *   paf gen <face> background                          the default frame of a face without themes
+ *   paf gen <face> background --frame night            one frame
+ *   paf gen <face> background --frame seasons/winter   one frame in a folder
+ *   paf gen <face> background --theme mono             one theme of a face with themes
  *   paf gen <face> background --frame night --scale 4 --out resources/images/preview.png
  *
  * --frame and --theme each take a name or all. all bakes every one the face has, and where the face
@@ -63,7 +68,8 @@ const ROOT = WORKSPACE;
  * per look). clearTextSelectors have their text emptied and hideSelectors are hidden, so the
  * bake is pure chrome. Every file ends in its ~<platform> tag. A face without themes bakes its
  * bareBackgroundBase frame to background~<platform>.png and every other frame to
- * background-<frame>~<platform>.png.
+ * background-<frame>~<platform>.png. A frame in a folder is named by its path, as seasons/winter,
+ * and every name here takes that path, with the file name turning each / into a -.
  *
  * A themed face bakes its defaultFrame under each theme to background-<theme>~<platform>.png. A
  * themed face with more than one frame bakes each other frame under each theme frameThemes lists to
@@ -297,10 +303,14 @@ export function discoverThemes(cssDir: string): string[] {
 /**
  * Every frame a face can bake, by the name its <frame>~<platform>.html pages share.
  *
+ * Pages in folders under frame/ count at any depth, and a frame there is named by its path with /, as
+ * seasons/winter. Only a <frame>~<platform>.html file is a page, so a folder of stylesheets or
+ * scripts adds no frame.
+ *
  * A page for a platform the face does not target is never baked, so a frame with only such pages is
  * left out. A draft page for a round screen would otherwise count as a second frame of a face that
  * only builds for a rectangular one. A frame's name holds no ~, since that is what sets the platform
- * tag apart, so a page with two of them is no frame.
+ * tag apart, so a page with two of them, or one in a folder with a ~ in its name, is no frame.
  *
  * @param frameDir The face's frame folder.
  * @param platforms The platforms the face targets.
@@ -308,12 +318,38 @@ export function discoverThemes(cssDir: string): string[] {
  */
 export function discoverFrames(frameDir: string, platforms: string[]): string[] {
   const names = fs
-    .readdirSync(frameDir)
-    .map((file) => file.match(/^([^~]+)~([a-z]+)\.html$/))
+    .readdirSync(frameDir, { recursive: true, withFileTypes: true })
+    // a linked page counts too, as long as the link reaches a file
+    .filter((entry) => entry.isFile() || (entry.isSymbolicLink() && isFile(path.join(entry.parentPath, entry.name))))
+    .map((entry) => path.relative(frameDir, path.join(entry.parentPath, entry.name)).split(path.sep).join('/'))
+    .map((file) => file.match(/^((?:[^~/]+\/)*[^~/]+)~([a-z]+)\.html$/))
     .filter((match): match is RegExpMatchArray => match !== null && platforms.includes(match[2]))
     .map((match) => match[1]);
 
   return [...new Set(names)].sort();
+}
+
+/** Whether a path reaches a file, following a link, rather than a folder or nothing. */
+function isFile(target: string): boolean {
+  return fs.statSync(target, { throwIfNoEntry: false })?.isFile() ?? false;
+}
+
+/**
+ * The page one frame bakes from on one platform. A frame in a folder carries the folder in its name,
+ * so its page is found inside that folder.
+ *
+ * @param frameDir The face's frame folder.
+ * @param frame The frame's name, with / between its folders.
+ * @param platform The platform the page is drawn for.
+ * @return The page's path.
+ */
+export function framePage(frameDir: string, frame: string, platform: string): string {
+  return path.join(frameDir, ...`${frame}~${platform}.html`.split('/'));
+}
+
+/** A frame's name as it goes into a file name. The PNGs sit together in one folder, so each / becomes a -. */
+function flatName(frame: string): string {
+  return frame.split('/').join('-');
 }
 
 /** The usage line, as paf runs the generator. */
@@ -337,8 +373,8 @@ interface Options {
  *
  * --frame takes the page's file name as well as the frame's, so .html and a ~<platform> tag are taken
  * off it. The tag picks no platform. Every platform the face targets is baked whichever page is named.
- * A name with nothing left is refused, and so is a file name that comes out as all, since only the
- * bare word means every frame.
+ * A frame in a folder is named by its path under frame/, as seasons/winter. A name with nothing left
+ * is refused, and so is a file name that comes out as all, since only the bare word means every frame.
  *
  * @param argv The arguments after the face, in order.
  * @param face The face's config, used for its default scale.
@@ -370,8 +406,9 @@ export function parseArgs(argv: string[], face: FaceConfig): Options {
     } else if (flag === '--theme') {
       theme = value;
     } else {
-      // the page's file name works too, with or without its .html and its platform tag
-      frame = value.replace(/\.html$/i, '').replace(/~[a-z]+$/, '');
+      // the page's file name works too, with or without its .html and its platform tag, and a path typed
+      // with \ or from frame/ the way a shell completes it
+      frame = value.replace(/\\/g, '/').replace(/^frame\//, '').replace(/\.html$/i, '').replace(/~[a-z]+$/, '');
 
       if (frame === '') {
         throw new ToolError(`--frame ${value} names no frame. ${USAGE}`);
@@ -459,11 +496,12 @@ function otherFrameThemes(face: FaceConfig, name: string, themes: string[]): str
  *
  * A face without themes names its bareBackgroundBase frame background and every other frame after
  * itself. A themed face names the themed frame after its theme alone, and every other frame after
- * itself and its theme, or after itself alone under bareFrameTheme.
+ * itself and its theme, or after itself alone under bareFrameTheme. A frame in a folder goes in with
+ * each / as a -.
  */
 function backgroundName(frame: string, theme: string | null, face: FaceConfig, themed: string | null): string {
   if (theme === null) {
-    return face.bareBackgroundBase && frame === face.bareBackgroundBase ? 'background' : `background-${frame}`;
+    return face.bareBackgroundBase && frame === face.bareBackgroundBase ? 'background' : `background-${flatName(frame)}`;
   }
 
   if (frame === themed) {
@@ -471,10 +509,38 @@ function backgroundName(frame: string, theme: string | null, face: FaceConfig, t
   }
 
   if (theme === face.bareFrameTheme) {
-    return `background-${frame}`;
+    return `background-${flatName(frame)}`;
   }
 
-  return `background-${frame}-${theme}`;
+  return `background-${flatName(frame)}-${theme}`;
+}
+
+/** A bake as a refusal names it, its frame and the theme it bakes under when it has one. */
+function bakeLabel(bake: Bake): string {
+  return bake.theme === null ? bake.frame : `${bake.frame} under ${bake.theme}`;
+}
+
+/**
+ * Refuses two bakes that land on one file, and names both, since the second would write over the
+ * first. A frame in a folder lands on its path with each / as a -, so frame/seasons/a and a frame
+ * called seasons-a share a file, and the refusal says why.
+ */
+function refuseSharedFiles(every: Bake[], name: string): void {
+  const seen = new Map<string, Bake>();
+
+  for (const bake of every) {
+    const earlier = seen.get(bake.name);
+
+    if (earlier) {
+      const inFolder = earlier.frame.includes('/') || bake.frame.includes('/');
+      const why = inFolder ? ' A frame in a folder bakes to its path with each / as a -.' : '';
+      const rename = bake.theme === null ? 'Rename a frame' : 'Rename a frame or a theme';
+
+      throw new ToolError(`${name} bakes ${bakeLabel(earlier)} and ${bakeLabel(bake)} to the one file, ${bake.name}.${why} ${rename} so each lands on its own`);
+    }
+
+    seen.set(bake.name, bake);
+  }
 }
 
 /**
@@ -498,7 +564,8 @@ function backgroundName(frame: string, theme: string | null, face: FaceConfig, t
  *
  * Every file name is worked out over every frame and theme the face has, not only the ones this run
  * bakes, so two bakes that would land on one file are refused before either is written. A frame
- * called dark beside a theme called dark, for one, gives both background-dark.
+ * called dark beside a theme called dark, for one, gives both background-dark, and so do
+ * frame/seasons/a and a frame called seasons-a on a face without themes.
  *
  * The frame is the one --frame names, or the config's defaultFrame when the run names none. A frame
  * or a theme the face does not have is refused with the ones it has, and so is a face with no frame
@@ -513,7 +580,7 @@ function backgroundName(frame: string, theme: string | null, face: FaceConfig, t
  */
 export function planBakes(opts: Options, face: FaceConfig, name: string, found: { frames: string[]; themes: string[] }): Plan {
   if (found.frames.length === 0) {
-    throw new ToolError(`${name} has no frame/<name>~<platform>.html page for a platform it targets, so there is nothing to bake`);
+    throw new ToolError(`${name} has no frame/<name>~<platform>.html page, in frame/ or a folder under it, for a platform it targets, so there is nothing to bake`);
   }
 
   // all means every one on both flags, so a page or a sheet by that name could never be baked on its own
@@ -538,7 +605,11 @@ export function planBakes(opts: Options, face: FaceConfig, name: string, found: 
       throw new ToolError(`${name} has no themes, since its frame.config.json sets supportsTheme to false, so --theme ${opts.theme} has nothing to pick. Name one of its frames with --frame`);
     }
 
-    return { bakes: frames.map((frame) => ({ frame, theme: null, name: backgroundName(frame, null, face, null) })) };
+    const every = found.frames.map((frame) => ({ frame, theme: null, name: backgroundName(frame, null, face, null) }));
+
+    refuseSharedFiles(every, name);
+
+    return { bakes: every.filter((bake) => frames.includes(bake.frame)) };
   }
 
   if (opts.theme === null) {
@@ -564,17 +635,8 @@ export function planBakes(opts: Options, face: FaceConfig, name: string, found: 
   const every = found.frames.flatMap((frame) =>
     (frame === themed ? found.themes : others).map((theme) => ({ frame, theme, name: backgroundName(frame, theme, face, themed) }))
   );
-  const seen = new Map<string, Bake>();
 
-  for (const bake of every) {
-    const earlier = seen.get(bake.name);
-
-    if (earlier) {
-      throw new ToolError(`${name} bakes ${earlier.frame} under ${earlier.theme} and ${bake.frame} under ${bake.theme} to the one file, ${bake.name}. Rename a frame or a theme so each lands on its own`);
-    }
-
-    seen.set(bake.name, bake);
-  }
+  refuseSharedFiles(every, name);
 
   const bakes = every.filter((bake) => frames.includes(bake.frame) && (opts.theme === 'all' || bake.theme === opts.theme));
 
@@ -601,7 +663,7 @@ export function outFor(bake: Bake, counts: { frames: number; themes: number }, o
   if (outOverride) {
     // several frames or several themes each get their own file beside the one --out names, rather
     // than landing over each other or the committed backgrounds
-    const frameSuffix = counts.frames > 1 ? `-${bake.frame}` : '';
+    const frameSuffix = counts.frames > 1 ? `-${flatName(bake.frame)}` : '';
     const themeSuffix = bake.theme && counts.themes > 1 ? `-${bake.theme}` : '';
     const suffix = frameSuffix + themeSuffix;
 
@@ -673,7 +735,7 @@ async function main(): Promise<void> {
   // each platform bakes from its own HTML, and one without it is skipped so the rest still bake
   // every frame here has a page for at least one platform, so there is always something to bake
   const pages = frames
-    .flatMap((frame) => platforms.map((platform) => ({ frame, platform, html: path.join(dirs.frameDir, `${frame}~${platform}.html`) })))
+    .flatMap((frame) => platforms.map((platform) => ({ frame, platform, html: framePage(dirs.frameDir, frame, platform) })))
     .filter((page) => {
       if (fs.existsSync(page.html)) {
         return true;
@@ -692,12 +754,15 @@ async function main(): Promise<void> {
   // every page is checked before any bakes, so a missing sheet on one platform stops the run before
   // another platform's frames are rewritten. a themed bake takes out the page's own theme_ links and
   // adds the theme's sheet itself, so a missing one there is never loaded
+  // the hrefs come back resolved from the page, so a page in a folder that links ../css/frame.css is
+  // checked against frame/css, and one that kept a css/frame.css link from frame/ is named here
   const themed = faceCfg.supportsTheme;
 
   for (const one of pages) {
     await page.goto(pathToFileURL(one.html).href, { waitUntil: 'networkidle' });
     const links = await page.$$eval('link[rel~="stylesheet" i]', (found) => found.map((link) => (link as HTMLLinkElement).href));
-    const missing = missingStylesheets(links).filter((url) => !(themed && url.includes('theme_')));
+    // only a sheet whose own name starts theme_ is the page's theme, not a folder that holds the word
+    const missing = missingStylesheets(links).filter((url) => !(themed && /\/theme_[^/]*$/.test(url)));
 
     if (missing.length) {
       await browser.close();

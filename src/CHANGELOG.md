@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Plugin Changes
+
+#### Added
+
+- **Frame Plugin:** Added frame pages in folders under `frame/`. A frame there is named by its path, such as `seasons/winter`, and bakes to `background-seasons-winter~emery.png`. A page's links resolve from its own folder, so it reaches shared sheets at `../css/`.
+
 ## [7.0.0] - 2026-11-20
 
 ### Framework Changes

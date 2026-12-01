@@ -42,18 +42,23 @@ frame/
   frame.config.json
   day~emery.html
   night~emery.html
+  seasons/
+    winter~emery.html
   css/
     frame.css
 resources/images/
   background~emery.png
   background-night~emery.png
+  background-seasons-winter~emery.png
 ```
 
 **One Page per Frame and Platform.** A frame page is named `<frame>~<platform>.html`, so the same frame drawn for a round screen sits beside it as `<frame>~gabbro.html`. Emery bakes at 200 by 228 and gabbro at 260 by 260. A frame counts only when it has a page for a platform the face's appinfo targets, so a draft page for a round screen does not become a second frame of a face that only builds for emery. A face with no appinfo, or none of its platforms known, bakes for emery. A platform the face targets with no page for the frame being baked is skipped with a warning, and the other platforms still bake.
 
+**Frames in Folders.** A face with many frames can sort its pages into folders under `frame/`, at any depth. A frame in a folder is named by its path from `frame/`, with a `/`, so `frame/seasons/winter~emery.html` is the frame `seasons/winter`. That name is the one `--frame`, `defaultFrame`, and `bareBackgroundBase` take. The PNGs all land in `resources/images/`, so each `/` becomes a `-` in the file name, and `seasons/winter` bakes to `background-seasons-winter~emery.png`. A page whose folders spell out its old name keeps the file it bakes to, so `seasons-winter~emery.html` moved to `seasons/winter~emery.html` keeps its appinfo entry and resource id. Only a `<frame>~<platform>.html` file is a page, so `css/` and a folder of scripts add no frame. A folder with a `~` in its name holds no frame, since the SDK reads what follows a `~` in a file name as a tag.
+
 **The Viewport.** The page needs an element with the class `viewport`, sized to the screen in CSS pixels. That element is what gets photographed, and nothing outside it reaches the PNG. A page can lay out the rest however it likes, such as drawing larger and scaling it down with a transform.
 
-**What a Page Links.** A page links the plugin's palette at `../paf/plugins/frame/css/pebble-colors.css`, then its own stylesheets. It can also link anything the browser can load, such as a stylesheet kept elsewhere in the repo or a web font.
+**What a Page Links.** A page links the plugin's palette at `../paf/plugins/frame/css/pebble-colors.css`, then its own stylesheets. It can also link anything the browser can load, such as a stylesheet kept elsewhere in the repo or a web font. A link is read from the page's own folder, so a page in `frame/seasons/` links `../css/frame.css` and `../../paf/plugins/frame/css/pebble-colors.css`, and loads a shared script the same way.
 
 **The Config.** `frame/frame.config.json` sets how the face bakes:
 
@@ -101,7 +106,7 @@ paf gen my-themed-face background --theme dusk # one theme
 paf gen my-themed-face background --theme all  # every theme
 ```
 
-`--frame` also takes the page's file name, so `night~emery.html` picks `night`. The platform tag is dropped and picks nothing, since every platform the face targets is baked whichever page is named. The generator refuses a frame or theme the face does not have and lists the names it has. It refuses a word given without its flag too, so a stray name never bakes the default frame over its background.
+`--frame` also takes the page's file name, so `night~emery.html` picks `night`. A frame in a folder is named by its path, as `--frame seasons/winter` or `--frame seasons/winter~emery.html`, and `all` takes in every folder. The platform tag is dropped and picks nothing, since every platform the face targets is baked whichever page is named. The generator refuses a frame or theme the face does not have and lists the names it has. It refuses a word given without its flag too, so a stray name never bakes the default frame over its background.
 
 **What Each Kind of Face Takes.** A face without themes takes `--theme all` and bakes each frame as it stands, and refuses a named theme. A face with themes has to be told which, since a bake with no theme writes a file no theme loads. A frame page or theme sheet called `all` is refused wherever it comes from, since the word already means every one.
 
@@ -124,13 +129,13 @@ paf gen my-themed-face background --theme all  # every theme
 
 `--frame all --theme all`, and so `paf gen <face> all`, bakes every frame under each of its themes. `--frame all --theme dark` bakes each frame that takes `dark`, and a named frame asked for under a theme it does not take is refused. A face that sets no `frameThemes` refuses `--frame all` and says to set it, and `bareFrameTheme` if one theme leaves the name bare, since baking each other frame under every theme would leave PNGs beside the real ones that nothing loads. A frame named with `--frame` still bakes on its own, under every theme when `frameThemes` is left out. Both settings are only read on a face with a frame other than `defaultFrame`, so a face with one frame never trips over them. With more than one frame, `defaultFrame` has to be one of them, since it is the frame the theme backgrounds are named after. A face with themes and one frame names that frame after the theme alone whatever `defaultFrame` says.
 
-Before baking, the generator works out the file name for every frame under every theme it takes, and refuses two that land on one file, such as a frame called `dark` under `bareFrameTheme` beside the main frame under a theme called `dark`. It names both and writes neither.
+Before baking, the generator works out the file name for every frame under every theme it takes, and refuses two that land on one file, such as a frame called `dark` under `bareFrameTheme` beside the main frame under a theme called `dark`. It names both and writes neither. A face with or without themes is refused the same way for a frame in a folder that lands on another frame's file, such as `frame/seasons-winter~emery.html` beside `frame/seasons/winter~emery.html`.
 
 ## Baking a Page
 
 The generator drives Firefox through Playwright. It uses Firefox rather than Chromium, since Chromium clips pseudo-elements drawn at a z-index of -1, which is a common way to draw carve-outs in a frame's chrome.
 
-**Stylesheets First.** Firefox draws a page whose stylesheet is missing without a word, and a frame whose palette sheet went missing would bake with every colour it set left out. So before baking anything, the generator opens every page it is about to bake and checks each local stylesheet link is a file that is there. One missing stops the run before any PNG is rewritten. A sheet from the web is not checked, since one that fails shows as the wrong font rather than a bare frame. A themed run skips the page's own theme links, since it swaps them out anyway.
+**Stylesheets First.** Firefox draws a page whose stylesheet is missing without a word, and a frame whose palette sheet went missing would bake with every colour it set left out. So before baking anything, the generator opens every page it is about to bake and checks each local stylesheet link is a file that is there. It checks each link from the page's own folder, as the browser loads it, so a page moved into a folder that still links `css/frame.css` is caught here. One missing stops the run before any PNG is rewritten. A sheet from the web is not checked, since one that fails shows as the wrong font rather than a bare frame. A themed run skips the page's own theme links, since it swaps them out anyway.
 
 **Taking Out the Readouts.** For each bake the generator loads the page, swaps in the theme when there is one, and then clears, hides, and unpaints the elements the config names, which takes out everything the watch draws for itself. Hiding closes the layout up around the element, so it suits something nothing else is placed against. Unpainting leaves a hole exactly where the element was, its `::before` and `::after` included, so it suits chrome the watch draws itself.
 
@@ -185,7 +190,7 @@ Only the pixels in a folded colour are repainted, each to the exact palette colo
 
 ## The Output Files
 
-Every PNG carries its platform as a `~<platform>` tag, and its name comes from what was baked:
+Every PNG carries its platform as a `~<platform>` tag, and its name comes from what was baked. A `<frame>` in a folder goes in with each `/` as a `-`:
 
 | Bake | File |
 | :-- | :-- |
