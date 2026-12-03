@@ -49,11 +49,16 @@
 #else
 #define SYSTEM_STORE_LISTENS_CALENDAR 0 ///< the face does not declare CALENDAR_REQUEST
 #endif
+#if defined(HAS_MESSAGE_KEY_FRAME_REQUEST)
+#define SYSTEM_STORE_LISTENS_FRAMES 1 ///< the face declares FRAME_REQUEST, so the served frame link listens
+#else
+#define SYSTEM_STORE_LISTENS_FRAMES 0 ///< the face does not declare FRAME_REQUEST
+#endif
 
 /// How many stores this face has that listen for the link
 #define SYSTEM_STORE_LINK_LISTENER_COUNT                                                                \
     (SYSTEM_STORE_LISTENS_PHONE + SYSTEM_STORE_LISTENS_MUSIC + SYSTEM_STORE_LISTENS_WEATHER +            \
-     SYSTEM_STORE_LISTENS_STOCK + SYSTEM_STORE_LISTENS_CALENDAR)
+     SYSTEM_STORE_LISTENS_STOCK + SYSTEM_STORE_LISTENS_CALENDAR + SYSTEM_STORE_LISTENS_FRAMES)
 
 /// How many slots the list holds, one for each store that listens and one spare for the face's own
 #define SYSTEM_STORE_LINK_LISTENER_SLOTS (SYSTEM_STORE_LINK_LISTENER_COUNT + 1)

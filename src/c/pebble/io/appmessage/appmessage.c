@@ -13,6 +13,7 @@
 #include "io/outbox_queue.h"
 #include "io/tuple_read.h"
 #include "math/scale.h"
+#include "wire/frame_wire.h"
 #include "wire/phone_level.h"
 #include "system/settings/settings.h"
 #include "wire/wire_caps.g.h"
@@ -45,10 +46,15 @@ static struct
 #if defined(APPMESSAGE_HAS_MUSIC_ART)
     MusicArtHandler             on_music_art;           ///< The album art arrived
 #endif
+#if defined(APPMESSAGE_HAS_FRAMES)
+    FrameDataHandler            on_frame_data;          ///< A served frame chunk arrived
+    FrameRequestWriter          frame_request;          ///< Writes the served frame request when it goes
+#endif
 } s_handlers;
 
 static LongText s_long_text; ///< The face's text setting too long for the settings blob, zeroed for none
 static bool     s_opened;    ///< Whether appmessage_open has run, after which the outbox size is fixed
+static uint32_t s_inbox_size; ///< The inbox size appmessage_open settled on
 
 /// Room for the work that waits for a whole inbound message, one entry per store that wants it
 #define INBOX_COMPLETE_MAX 4
@@ -97,6 +103,29 @@ void appmessage_on_music_art(MusicArtHandler cb)
 #else
     (void)cb;
 #endif
+}
+
+void appmessage_on_frame_data(FrameDataHandler cb)
+{
+#if defined(APPMESSAGE_HAS_FRAMES)
+    s_handlers.on_frame_data = cb;
+#else
+    (void)cb;
+#endif
+}
+
+void appmessage_on_frame_request(FrameRequestWriter cb)
+{
+#if defined(APPMESSAGE_HAS_FRAMES)
+    s_handlers.frame_request = cb;
+#else
+    (void)cb;
+#endif
+}
+
+uint32_t appmessage_inbox_size(void)
+{
+    return s_inbox_size;
 }
 
 void appmessage_set_long_text(uint32_t key, uint16_t cap, LongTextProvider provider, LongTextReceiver receiver)
@@ -174,6 +203,9 @@ static bool kind_has_key(OutboxKind kind)
 #if defined(APPMESSAGE_HAS_MUSIC)
         case OUTBOX_MUSIC:
 #endif
+#if defined(APPMESSAGE_HAS_FRAMES)
+        case OUTBOX_FRAMES:
+#endif
 #if defined(APPMESSAGE_HAS_SETTINGS)
         case OUTBOX_FRESH:
         case OUTBOX_SETTINGS:
@@ -227,6 +259,24 @@ static bool send_job(OutboxKind kind)
             dict_write_uint8(iter, MESSAGE_KEY_MUSIC_REQUEST, s_music_shown ? 1 : 0);
             break;
 #endif
+#if defined(APPMESSAGE_HAS_FRAMES)
+        case OUTBOX_FRAMES:
+        {
+            uint8_t request[FRAME_WIRE_REQUEST_MAX];
+            uint16_t length = s_handlers.frame_request ? s_handlers.frame_request(request) : 0;
+
+            // an opened outbox is always sent, so a request with no writer goes out as a bare version
+            // byte, which the phone turns away
+            if (length == 0)
+            {
+                request[0] = 0;
+                length = 1;
+            }
+
+            dict_write_data(iter, MESSAGE_KEY_FRAME_REQUEST, request, length);
+            break;
+        }
+#endif
 #if defined(APPMESSAGE_HAS_SETTINGS)
         case OUTBOX_FRESH:
             // the request key rides back as the marker the phone knows a settings reply by
@@ -265,6 +315,13 @@ __attribute__((unused)) static void enqueue(OutboxKind kind, int retries)
     // already queued. the pump still runs, which only sends when the outbox is free
     outbox_push(&s_outbox, kind, retries);
     pump();
+}
+
+void appmessage_send_frame_request(void)
+{
+#if defined(APPMESSAGE_HAS_FRAMES)
+    enqueue(OUTBOX_FRAMES, REQUEST_RETRY_MAX);
+#endif
 }
 
 /**
@@ -496,6 +553,20 @@ static void dispatch_bytes(DictionaryIterator *iter, uint32_t key,
  */
 static void inbox_received_callback(DictionaryIterator *iterator, void *context)
 {
+#if defined(APPMESSAGE_HAS_FRAMES)
+    // a served frame chunk rides on its own, so it goes straight to its handler and none of the
+    // settings work below runs for it
+    Tuple *frame = dict_find(iterator, MESSAGE_KEY_FRAME_DATA);
+    if (frame)
+    {
+        if (frame->type == TUPLE_BYTE_ARRAY && s_handlers.on_frame_data)
+        {
+            s_handlers.on_frame_data(frame->value->data, frame->length);
+        }
+        return;
+    }
+#endif
+
     // the phone asks for the watch's settings on launch, so reply and stop. a phone that already
     // holds settings only asks whether the watch booted empty, which is one field rather than the
     // whole table
@@ -837,12 +908,17 @@ void appmessage_open(uint32_t inbox_size)
 
     // an inbox under the SDK minimum would drop every message the phone sends
     inbox_size = (uint32_t)clamp_int((int)inbox_size, APP_MESSAGE_INBOX_SIZE_MINIMUM, (int)inbox_max);
+    s_inbox_size = inbox_size;
 
     // the biggest thing the watch sends is the settings reply, and every string in it is counted at
     // its full buffer, so no settings change can outgrow the outbox later. a face with no settings
     // at all still needs room for a one byte request
     uint32_t outbox_size = settings_reply_size();
     uint32_t request_size = dict_calc_buffer_size(1, (uint32_t)sizeof(uint8_t));
+#if defined(APPMESSAGE_HAS_FRAMES)
+    // a served frame request lists the frames it wants and holds, which runs past a one byte request
+    request_size = dict_calc_buffer_size(1, (uint32_t)FRAME_WIRE_REQUEST_MAX);
+#endif
     if (outbox_size < request_size)
     {
         outbox_size = request_size;

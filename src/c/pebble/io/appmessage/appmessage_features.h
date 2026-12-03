@@ -12,6 +12,7 @@
  * APPMESSAGE_HAS_WEATHER_AIR are defined for each weather group the face declares whole.
  * APPMESSAGE_HAS_PHONE is defined when it shows the phone's battery, and APPMESSAGE_HAS_MUSIC when it
  * shows what the phone is playing. APPMESSAGE_HAS_MUSIC_ART is defined when it shows album art too.
+ * APPMESSAGE_HAS_FRAMES is defined when the phone serves the face's frames.
  *
  * A face that declares part of a set stops the build here, with each missing key named. The manifest
  * build refuses the same sets before it writes any sandbox, naming the face, so these are what still
@@ -186,6 +187,16 @@
 #define APPMESSAGE_HAS_MUSIC_ART 1 ///< the face declares the album art key beside the now playing keys
 #elif defined(HAS_MESSAGE_KEY_MUSIC_ARTWORK)
 #error "album art needs MUSIC_TITLE, MUSIC_ARTIST, MUSIC_PLAYING, and MUSIC_REQUEST in messageKeys beside MUSIC_ARTWORK"
+#endif
+
+// a face has served frames when it declares both frame keys. the watch asks with the first and the
+// phone answers with the second, so one without the other stops the build with the missing one named
+#if defined(HAS_MESSAGE_KEY_FRAME_REQUEST) && defined(HAS_MESSAGE_KEY_FRAME_DATA)
+#define APPMESSAGE_HAS_FRAMES 1 ///< the face declares both served frame keys
+#elif defined(HAS_MESSAGE_KEY_FRAME_REQUEST)
+#error "served frames need FRAME_DATA in messageKeys beside FRAME_REQUEST"
+#elif defined(HAS_MESSAGE_KEY_FRAME_DATA)
+#error "served frames need FRAME_REQUEST in messageKeys beside FRAME_DATA"
 #endif
 
 // a face that keeps a plugin source choice needs the settings reply, since only that hands the
