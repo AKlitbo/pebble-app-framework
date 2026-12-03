@@ -188,6 +188,16 @@ Only the pixels in a folded colour are repainted, each to the exact palette colo
 { "type": "bitmap", "name": "IMAGE_BG_DAY", "file": "images/background.png", "memoryFormat": "SmallestPalette" }
 ```
 
+## Serving Frames from the Phone
+
+A face with more frames than its resource pack holds can keep most of them on the phone. `serve` in the frame config names the frames to keep on the watch, and the phone sends every other one the first time the watch wants it:
+
+```json
+"serve": { "bundle": ["seasons/winter"] }
+```
+
+`paf gen <face> served` packs the served frames and writes the tables the watch and the phone read, and `paf check` reports one that has fallen behind its baked PNGs. A face without `serve` bakes every frame onto the watch as before. [Served Frames](served-frames.md) covers all of it.
+
 ## The Output Files
 
 Every PNG carries its platform as a `~<platform>` tag, and its name comes from what was baked. A `<frame>` in a folder goes in with each `/` as a `-`:

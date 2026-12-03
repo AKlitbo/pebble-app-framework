@@ -1,6 +1,6 @@
 # The Message Formats
 
-Most values reach the watch as a single number or a piece of text in an AppMessage. The weather forecast, the stock watchlist, and the calendar agenda are lists, and AppMessage has no list type, so the phone packs each one into a run of bytes and the watch unpacks it. The framework owns both ends of each format, and the watch checks every message against its own length before it uses any of it, so a short or garbled message is turned away whole and the last good list stays on screen.
+Most values reach the watch as a single number or a piece of text in an AppMessage. The weather forecast, the stock watchlist, the calendar agenda, and served frames are lists, and AppMessage has no list type, so the phone packs each one into a run of bytes and the watch unpacks it. The framework owns both ends of each format, and the watch checks every message against its own length before it uses any of it, so a short or garbled message is turned away whole and the last good list stays on screen.
 
 The watch's readers live under `src/c/core/wire/`, in [`weather_wire.c`](../../src/c/core/wire/weather_wire.c), [`stock_wire.c`](../../src/c/core/wire/stock_wire.c), and [`calendar_wire.c`](../../src/c/core/wire/calendar_wire.c), with the byte readers in [`bytes_le.h`](../../src/c/core/io/bytes_le.h). The phone's packers are in [`wire.ts`](../../src/ts/pkjs/wire.ts). The readers are in `c/core` (see [Where the Code Lives](index.md#where-the-code-lives)), so they take a pointer and a length rather than anything from the SDK. A store gets the raw bytes from [the AppMessage layer](talking-to-the-phone.md), hands them to its reader, and only keeps the result when the reader says the whole message was good.
 
@@ -128,3 +128,33 @@ The watch's fonts only carry the printable ASCII characters, so the phone flatte
 Everything that is not a list goes over as an ordinary AppMessage value: the temperature, the humidity, the sunrise time, the phone's battery, what the phone is playing, each setting. The watch reads those through the checked readers on [Talking to the Phone](talking-to-the-phone.md#reading-values-safely), which read a number at the width the phone sent it and refuse text with no terminator. The reading itself is in [`wire_read.h`](../../src/c/core/wire/wire_read.h), next to the list readers here.
 
 Coordinates arrive as two pieces of text, in whatever form the face's formatter on the phone writes them, such as `33-44` and `-112-07`. When the phone has no fix, it sends something that is not a coordinate: an empty string or a word. [`coords.h`](../../src/c/core/wire/coords.h) tells the two apart with one test: a real coordinate always holds a digit, and the phone's ways of saying "no fix" never do. Both halves have to pass. The location store shows whatever arrived, but it only saves a pair that passes, so losing the fix for a while never overwrites the last good one in flash. [The Location Store](location-store.md) covers the rest.
+
+## Served Frames
+
+[Served Frames](served-frames.md) moves a face's frames from the phone to the watch in two messages, read and written by [`frame_wire.c`](../../src/c/core/wire/frame_wire.c) on the watch and [`ts/frames/wire.ts`](../../src/ts/frames/wire.ts) on the phone. Their version, chunk unit, limits, and platform codes are in `WIRE_CAPS`.
+
+The watch sends `FRAME_REQUEST`:
+
+| Bytes | What It Holds |
+| :-- | :-- |
+| 0 | the version, 1 |
+| 1 | the chunk size the watch takes, in 256 byte units |
+| 2 | the watch's platform, its place in `FRAME_PLATFORMS` |
+| 3 | how many frames it wants, up to 3 |
+| then 6 each | a frame's id as a u16 and its hash as a u32 |
+
+The phone answers with `FRAME_DATA`, one chunk of one frame at a time:
+
+| Bytes | What It Holds |
+| :-- | :-- |
+| 0 | the version, 1 |
+| 1 | flags, 1 for a frame the phone does not have |
+| 2 | the frame's id, u16 |
+| 4 | its hash, u32 |
+| 8 | its whole size, u16, 0 for one the phone does not have |
+| 10 | where this chunk starts, u16 |
+| 12 | the chunk's bytes |
+
+**A Chunk Lands on Whole Persist Values.** A chunk starts on a multiple of 256, and one that stops short of the end is a whole number of 256 byte units, so each one goes straight into persist values of its own. The watch turns away a chunk that breaks either rule, reaches past its frame, or belongs to a frame bigger than a cache slot.
+
+**The Hash Is FNV-1a.** Both sides hash a frame's packed PNG the same way. The watch only takes a frame whose hash matches its own table, checks the hash again over the whole frame before it keeps it, and finds a kept frame by its hash.

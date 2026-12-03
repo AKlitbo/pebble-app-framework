@@ -128,6 +128,7 @@ export const HOW_GROUPS: readonly PageGroup[] = [
     pages: [
       { file: 'docs/how/icons-plugin.md', folder: 'how/icons-plugin/', title: 'The Icons Plugin' },
       { file: 'docs/how/frame-plugin.md', folder: 'how/frame-plugin/', title: 'The Frame Plugin' },
+      { file: 'docs/how/served-frames.md', folder: 'how/served-frames/', title: 'Served Frames' },
       { file: 'docs/how/thumbnails-plugin.md', folder: 'how/thumbnails-plugin/', title: 'The Thumbnails Plugin' },
       { file: 'docs/how/dev-plugin.md', folder: 'how/dev-plugin/', title: 'The Dev Plugin' },
     ],

@@ -6,6 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Framework Changes
+
+#### Added
+
+- Added served frames, which keep most of a face's frames on the phone and send each one the first time the watch wants it. Pass `servedFrames({ table })` from `ts/frames/feature` to `startPebbleApp`, open the watch's side with `frame_link_open` from `io/frame_link.h`, and draw through `frame_link_pick` and `frame_link_load`. `docs/how/served-frames.md` covers the rest.
+
+### Plugin Changes
+
+#### Added
+
+- **Frame Plugin:** Added `serve` to `frame.config.json`. The frames `serve.bundle` lists stay on the watch and every other one is served. `paf gen <face> served` packs them with the SDK's converter and writes `src/c/served_frames.g.h`, `src/pkjs/served-frames.g.js`, and the appinfo media, for each platform the face targets. `paf check` reports tables that have fallen behind their baked PNGs.
+
 ## [7.2.0] - 2026-12-04
 
 ### Framework Changes

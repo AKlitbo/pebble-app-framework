@@ -34,7 +34,9 @@ sequenceDiagram
   participant Settings
   participant Face
   Phone->>AM: one message
-  alt the phone asks for the watch's settings
+  alt a served frame chunk
+    AM->>Face: the frame link, and read nothing else
+  else the phone asks for the watch's settings
     AM->>Phone: queue the settings reply, and read nothing else
   else anything else
     AM->>Settings: settings_apply_inbox
@@ -47,6 +49,8 @@ sequenceDiagram
     AM->>Stores: inbox complete, once
   end
 ```
+
+**A Frame Chunk Stands Alone.** A served frame chunk goes straight to the frame link, and none of the settings work runs for it, since it only ever carries its own key. [Served Frames](served-frames.md) covers the rest.
 
 **A Settings Request Stands Alone.** The phone asks for the watch's settings when its code starts, and again if the watch turned the first ask away, each time in a message of its own. The watch queues its reply and stops there. It queues the reply before it acks the ask, so an ack tells the phone the reply is on its way. A phone that already holds settings only needs to know whether the watch booted empty, so it can ask for just that, and the answer is one flag rather than the whole table.
 
@@ -79,7 +83,7 @@ The face names the key, the most bytes the text takes with its end, a provider t
 
 ## Sending, One at a Time
 
-AppMessage lets the watch have one message on its way at a time, and a second send started before the first is answered fails. The watch sends a weather, stock, or calendar request, its settings reply, and the short reply that only says whether it booted empty, and all of them go through one queue:
+AppMessage lets the watch have one message on its way at a time, and a second send started before the first is answered fails. The watch sends a weather, stock, calendar, or served frame request, its settings reply, and the short reply that only says whether it booted empty, and all of them go through one queue:
 
 ```mermaid
 flowchart TD
@@ -102,7 +106,7 @@ flowchart TD
 
 **A Refused Send Is a Failed Send.** If the SDK will not even start a send while the phone is there, the queue holds the job for a retry the same way and moves on, so one stuck job can never block the rest.
 
-**The Settings Reply Is Built as It Goes Out.** The reply is written when it is sent, not when it is queued, so a retry carries the settings as they are at that moment rather than as they were at the first try.
+**The Settings Reply Is Built as It Goes Out.** The reply is written when it is sent, not when it is queued, so a retry carries the settings as they are at that moment rather than as they were at the first try. A served frame request is written the same way, by the writer `appmessage_on_frame_request` set, so it lists what the watch wants when it goes. The outbox is opened big enough for the longest request a face with served frames sends.
 
 **A Reply That Does Not Fit Goes Out Empty.** When the settings run out of room partway, the layer empties the message and still sends it. An outbox that was started and never sent leaves every later send failing, so it has to go. The phone only reads a reply that carries the settings marker, so it ignores the empty one rather than filling its page from half the settings.
 
@@ -163,7 +167,7 @@ A face lists its message keys in its appinfo, the build adds the ones its featur
 
 **A Face Only Pays for What It Declares.** The build leaves out the code that reads, requests, and hands on each feature when its keys are missing. A face with no calendar carries no calendar code in its message handling, and a face with no weather sends no weather requests. A face that starts the weather store live without declaring the weather keys logs a warning the first time it asks, rather than polling a phone that never answers.
 
-**Groups of Keys Come Together or Not at All.** Some keys only make sense as a set. Weather needs `WEATHER_REQUEST`, `WEATHER_TEMPERATURE`, `WEATHER_CONDITIONS`, and `WEATHER_OK`, and the last one is what tells a failed fetch from a reading. Without it a failed fetch's status text would show as a live 0 degrees. The weather extras, today's forecast, and the air readings are each a set of their own, as [Weather Readings](weather-readings.md#the-message-group-by-group) lists. The phone's battery needs `PHONE_BATTERY` and `PHONE_REQUEST`, now playing needs `MUSIC_TITLE`, `MUSIC_ARTIST`, `MUSIC_PLAYING`, and `MUSIC_REQUEST`, and coordinates need `LOCATION_LATITUDE` and `LOCATION_LONGITUDE`. A face that declares part of a set fails to build, with each missing key named in the error. A typo in a key name would otherwise build cleanly and leave those panels on dashes with nothing to say why.
+**Groups of Keys Come Together or Not at All.** Some keys only make sense as a set. Weather needs `WEATHER_REQUEST`, `WEATHER_TEMPERATURE`, `WEATHER_CONDITIONS`, and `WEATHER_OK`, and the last one is what tells a failed fetch from a reading. Without it a failed fetch's status text would show as a live 0 degrees. The weather extras, today's forecast, and the air readings are each a set of their own, as [Weather Readings](weather-readings.md#the-message-group-by-group) lists. The phone's battery needs `PHONE_BATTERY` and `PHONE_REQUEST`, now playing needs `MUSIC_TITLE`, `MUSIC_ARTIST`, `MUSIC_PLAYING`, and `MUSIC_REQUEST`, coordinates need `LOCATION_LATITUDE` and `LOCATION_LONGITUDE`, and served frames need `FRAME_REQUEST` and `FRAME_DATA`. A face that declares part of a set fails to build, with each missing key named in the error. A typo in a key name would otherwise build cleanly and leave those panels on dashes with nothing to say why.
 
 **Weather Groups Need Weather.** The watch reads the extras, today's forecast, the air readings, `WEATHER_CONDITION_LABEL`, and both forecast strips inside the weather message. So the build stops on any of them declared without the four weather keys, which the weather feature brings, since they would build and never arrive.
 
