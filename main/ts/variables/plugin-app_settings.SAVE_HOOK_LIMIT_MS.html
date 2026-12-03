@@ -49,12 +49,17 @@
 <ul class="tsd-breadcrumb" aria-label="Breadcrumb">
 <li><a href="../modules/plugin-app_settings.html">plugin-app/settings</a></li>
 <li><a href="" aria-current="page">SAVE_HOOK_LIMIT_MS</a></li></ul>
-<h1>Variable SAVE_HOOK_LIMIT_MS<code class="tsd-tag">Const</code></h1></div>
+<h1 class="deprecated">Variable SAVE_HOOK_LIMIT_MS<code class="tsd-tag">Const</code></h1></div>
 <div class="tsd-signature"><span class="tsd-kind-variable">SAVE_HOOK_LIMIT_MS</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">4000</span></div>
-<div class="tsd-comment tsd-typography"><p>How long a save's <code>onSaved</code> hook, and the refresh after it, get before the page hears the save as kept anyway.</p>
-</div><aside class="tsd-sources">
+<div class="tsd-comment tsd-typography"><p>How long a save's <code>onSaved</code> hook should take at most, well inside the page's five second wait.</p>
+</div>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-deprecated">
+<h4 class="tsd-anchor-link" id="deprecated">Deprecated<a href="#deprecated" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>Nothing reads it. The plugin runtime has no timers, so <code>handleSettings</code> waits for the hook
+with no cap. It goes in the next major.</p>
+</div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/82c9cab55c22f745965aa91a5c46b019a361dcbc/src/ts/plugin-app/settings.ts#L30">plugin-app/settings.ts:30</a></li></ul></aside></div>
+<li>Defined in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/5134e36bb3de4ec28c437cc2ab2788275db1413c/src/ts/plugin-app/settings.ts#L35">plugin-app/settings.ts:35</a></li></ul></aside></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">
