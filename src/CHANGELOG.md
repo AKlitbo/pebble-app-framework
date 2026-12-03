@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Wearer-Visible Changes
+
+#### Fixed
+
+- Fixed a plugin app's settings page failing every save with "setTimeout is not available to plugins" when the plugin acts on a save. The settings were kept, but the page stayed open with the error. `handleSettings` set a timer to cap the `onSaved` hook, and the plugin runtime has no timers.
+
 ## [7.1.0] - 2026-11-30
 
 ### Plugin Changes

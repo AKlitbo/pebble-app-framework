@@ -7,8 +7,8 @@
  * hears back, since a save that fails without saying so loses the wearer's change.
  */
 
-import { afterEach, beforeEach, describe, test, expect, vi } from 'vitest';
-import { handleSettings, LOAD_MESSAGE, readSettings, SAVE_HOOK_LIMIT_MS, SAVE_MESSAGE, SETTINGS_KEY } from './settings';
+import { afterEach, describe, test, expect, vi } from 'vitest';
+import { handleSettings, LOAD_MESSAGE, readSettings, SAVE_MESSAGE, SETTINGS_KEY } from './settings';
 import type { PluginPebble } from './runtime';
 
 /** A plugin runtime with its secure storage and config handler kept where a spec can reach them. */
@@ -337,7 +337,8 @@ describe('the hooks', () => {
   /**
    * A second tap while the first save's hook was still running ran a second hook at once, alongside the
    * first. Each hook runs only after the one before it, and hears the settings its own save changed.
-   * Neither save is answered while the first hook runs, since each answer waits for its own hook.
+   * Neither save is answered while the first hook runs, since each answer waits for its own hook and
+   * the plugin runtime has no timers to cap that wait.
    */
   test('runs the hooks of two quick saves one at a time, each with its own before and after', async () => {
     const runtime = fakeRuntime();
@@ -408,68 +409,27 @@ describe('the hooks', () => {
   });
 });
 
-describe('the save hook limit', () => {
-  beforeEach(() => {
-    vi.useFakeTimers();
-  });
-
+describe('a runtime with no timers', () => {
   afterEach(() => {
-    vi.useRealTimers();
-    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
   });
 
   /**
-   * A hook that never settles held the answer past the page's five second wait, so a save that was kept
-   * showed as failed. The page hears it kept once the limit passes, and the wait is logged.
+   * The Pebble app's plugin runtime throws on setTimeout. A save with an onSaved hook set a timer to cap
+   * the hook, so every save failed with "setTimeout is not available to plugins" and the page stayed open.
    */
-  test('answers the save as kept once a stuck onSaved passes the limit', async () => {
+  test('answers a save with onSaved as kept, and runs the hook and the refresh', async () => {
     const runtime = fakeRuntime();
-    const replies: unknown[] = [];
-    const log = vi.spyOn(console, 'log').mockImplementation(() => undefined);
-    let handler: ((message: unknown, respond: (reply: unknown) => void) => Promise<void>) | null = null;
-    const pebble = { ...runtime.pebble, registerConfigHandler: (registered: typeof handler) => void (handler = registered) } as unknown as PluginPebble;
+    const heard: unknown[] = [];
 
-    handleSettings({}, pebble, fakeStorage(), { onSaved: () => new Promise<void>(() => undefined) });
-    void handler!({ type: SAVE_MESSAGE, settings: { REFRESH: '15' } }, (reply) => void replies.push(reply));
-    await vi.advanceTimersByTimeAsync(SAVE_HOOK_LIMIT_MS - 1);
-    const beforeLimit = replies.length;
-
-    await vi.advanceTimersByTimeAsync(1);
-
-    const result = [beforeLimit, replies, log.mock.calls.length];
-
-    expect(result).toEqual([0, [{ ok: true }], 1]);
-  });
-
-  /**
-   * A save tapped behind a stuck hook waited on it with no end, so it never heard back either. It is
-   * answered within the limit of being kept, and its own hook still runs once the stuck one's wait ends.
-   */
-  test('answers a save queued behind a stuck onSaved within the limit, and still runs its hook', async () => {
-    const runtime = fakeRuntime();
-    const replies: unknown[] = [];
-    const heard: string[] = [];
-    let handler: ((message: unknown, respond: (reply: unknown) => void) => Promise<void>) | null = null;
-    const pebble = { ...runtime.pebble, registerConfigHandler: (registered: typeof handler) => void (handler = registered) } as unknown as PluginPebble;
-
-    vi.spyOn(console, 'log').mockImplementation(() => undefined);
-    handleSettings({ defaults: { REFRESH: '30' } }, pebble, fakeStorage(), {
-      onSaved: (before, after) => {
-        heard.push(String(after.REFRESH));
-
-        return heard.length === 1 ? new Promise<void>(() => undefined) : undefined;
-      },
+    vi.stubGlobal('setTimeout', () => {
+      throw new Error('setTimeout is not available to plugins');
     });
-    void handler!({ type: SAVE_MESSAGE, settings: { REFRESH: '15' } }, (reply) => void replies.push(`first ${JSON.stringify(reply)}`));
-    await vi.advanceTimersByTimeAsync(1000);
-    void handler!({ type: SAVE_MESSAGE, settings: { REFRESH: '60' } }, (reply) => void replies.push(`second ${JSON.stringify(reply)}`));
-    await vi.advanceTimersByTimeAsync(SAVE_HOOK_LIMIT_MS);
+    handleSettings({ refresh: ['calendar/event'] }, runtime.pebble, fakeStorage(), { onSaved: (_before, after) => void heard.push(after.REFRESH) });
+    const reply = await runtime.send({ type: SAVE_MESSAGE, settings: { REFRESH: '15' } });
 
-    const result = [replies, heard];
+    const result = [reply, heard, runtime.refreshed];
 
-    expect(result).toEqual([
-      ['first {"ok":true}', 'second {"ok":true}'],
-      ['15', '60'],
-    ]);
+    expect(result).toEqual([{ ok: true }, ['15'], [['calendar/event']]]);
   });
 });
