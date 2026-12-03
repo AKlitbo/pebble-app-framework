@@ -98,10 +98,12 @@ export interface FaceConfig {
   maxColors?: number;
   frameThemes?: string[];
   bareFrameTheme?: string | null;
+  /** Serves every frame from the phone but the ones bundle names. See generate-served.ts. */
+  serve?: { bundle?: string[] };
 }
 
 /** The paths the generator reads and writes for one face, all inside the face's folder. */
-interface FaceDirs {
+export interface FaceDirs {
   appinfo: string;
   frameDir: string;
   cssDir: string;
@@ -110,7 +112,7 @@ interface FaceDirs {
 }
 
 /** Builds a face's FaceDirs by joining its face directory onto the fixed subpaths. */
-function faceDirs(face: string): FaceDirs {
+export function faceDirs(face: string): FaceDirs {
   const base = faceDir(face);
 
   return {
@@ -123,7 +125,7 @@ function faceDirs(face: string): FaceDirs {
 }
 
 /** Reads and parses a face's frame.config.json, which a face with a frame to bake holds. */
-function loadFaceConfig(face: string, dirs: FaceDirs): FaceConfig {
+export function loadFaceConfig(face: string, dirs: FaceDirs): FaceConfig {
   if (!fs.existsSync(dirs.config)) {
     throw new ToolError(`${face} has no frame/frame.config.json to bake from`);
   }
@@ -356,7 +358,7 @@ function flatName(frame: string): string {
 const USAGE = 'usage: paf gen <face> background [--frame name|all] [--theme name|all] [--scale N] [--out path]';
 
 /** Parsed command-line options. */
-interface Options {
+export interface Options {
   /** The frame named, all, or null when the run names none. */
   frame: string | null;
   scale: number;

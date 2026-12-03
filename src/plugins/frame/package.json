@@ -1,6 +1,6 @@
 {
   "name": "@paf/frame",
-  "description": "Bakes a face's HTML frame into background PNGs, and carries the Pebble palette stylesheet the frames link to.",
+  "description": "Bakes a face's HTML frame into background PNGs, serves them from the phone when the face asks, and carries the Pebble palette stylesheet the frames link to.",
   "author": "Null Syntax",
   "license": "AGPL-3.0-or-later OR PolyForm-Noncommercial-1.0.0",
   "private": true,
@@ -19,8 +19,14 @@
           "--theme",
           "all"
         ]
+      },
+      "served": {
+        "script": "generate-served.ts",
+        "when": "frame/frame.config.json"
       }
     },
-    "check": []
+    "check": [
+      "check-served.ts"
+    ]
   }
 }
