@@ -2,7 +2,7 @@
  * Specs for the icon rasterizer's pure steps.
  *
  * whiten decides whether a glyph comes through visible white or invisible black.
- * resourceName/buildMedia/replaceMediaArray own the appinfo media sync: which
+ * resourceName/buildMedia own the appinfo media sync: which
  * Pebble id a file maps to, how a manifest's icons fold into an existing media
  * array, and how that array is spliced back without disturbing the rest of the
  * file. iconSourcesDir decides where the SVGs are read from, and renderFace what
@@ -19,7 +19,7 @@ import path from 'node:path';
 import sharp from 'sharp';
 import { describe, test, expect } from 'vitest';
 import { whiten, rootTag, iconSourcesDir, renderFace, holdsAnyIcon, svgSource } from './generate-icons';
-import { resourceName, buildMedia, replaceMediaArray } from './media';
+import { resourceName, buildMedia } from './media';
 import type { IconManifest } from './media';
 import { tempDir } from '../../ts/testing/temp-dir';
 
@@ -224,84 +224,6 @@ describe('buildMedia', () => {
     expect(result.map((entry) => entry.name)).toEqual([
       'IMAGE_BG', 'ICON_WI_CLEAR', 'ICON_BLUETOOTH', 'FONT_STM',
     ]);
-  });
-});
-
-describe('replaceMediaArray', () => {
-  /** A "media" string earlier in the file was taken for the key, and the icons went over another array. */
-  test('finds the media key past a string that reads media', () => {
-    const raw = [
-      '{',
-      '  "displayName": "media",',
-      '  "targetPlatforms": ["emery"],',
-      '  "resources": {',
-      '    "media": []',
-      '  }',
-      '}',
-    ].join('\n');
-    const media = [{ type: 'bitmap', name: 'ICON_WI_CLEAR', file: 'icons/wi-clear.png' }];
-
-    const result = JSON.parse(replaceMediaArray(raw, media));
-
-    expect(result.targetPlatforms).toEqual(['emery']);
-    expect(result.resources.media).toEqual(media);
-  });
-
-  /** Bitmaps ride on one line for a scannable list. Fonts keep their multi-line block so extra fields survive. */
-  test('renders bitmaps inline and fonts as blocks', () => {
-    const raw = [
-      '{',
-      '  "resources": {',
-      '    "media": [',
-      '      { "type": "bitmap", "name": "ICON_OLD", "file": "resources/icons/old.png" }',
-      '    ]',
-      '  }',
-      '}',
-    ].join('\n');
-    const media = [
-      { type: 'bitmap', name: 'ICON_WI_CLEAR', file: 'icons/wi-clear.png' },
-      { type: 'font', name: 'FONT_STM', file: 'fonts/stm.ttf', characterRegex: '[0-9]' },
-    ];
-
-    const result = replaceMediaArray(raw, media);
-
-    expect(result).toContain('      { "type": "bitmap", "name": "ICON_WI_CLEAR", "file": "icons/wi-clear.png" },');
-    expect(result).toContain('        "characterRegex": "[0-9]"');
-    expect(JSON.parse(result)).toHaveProperty('resources.media');
-  });
-
-  /**
-   * A bitmap that is not an icon keeps every field it had. Writing only type, name, and file would
-   * drop a background's memoryFormat and targetPlatforms on every icons run, so it would come back
-   * at the wrong colour depth or on platforms it was never meant for.
-   */
-  test('keeps the extra fields on a bitmap that is not an icon', () => {
-    const raw = '{ "media": [] }';
-    const background = { type: 'bitmap', name: 'IMAGE_BG', file: 'bg.png', memoryFormat: 'Smallest', targetPlatforms: ['emery'] };
-
-    const result = replaceMediaArray(raw, [background]);
-
-    expect(JSON.parse(result).media).toEqual([background]);
-  });
-
-  /** The splice must survive an array-valued field inside an entry rather than closing the media array early. */
-  test('does not stop at a nested array inside an entry', () => {
-    const raw = '{ "media": [ { "type": "font", "name": "F", "file": "f.ttf", "targetPlatforms": ["emery"] } ] }';
-    const media = [{ type: 'bitmap', name: 'ICON_A', file: 'icons/a.png' }];
-
-    const result = replaceMediaArray(raw, media);
-
-    expect(JSON.parse(result).media).toEqual(media);
-  });
-
-  /** Only the media array is the generator's to rewrite. Text on either side must come through byte-for-byte. */
-  test('leaves surrounding text untouched', () => {
-    const raw = '{\n  "uuid": "keep-me",\n  "media": [\n    { "type": "bitmap", "name": "ICON_OLD", "file": "resources/icons/old.png" }\n  ],\n  "trailing": true\n}';
-
-    const result = replaceMediaArray(raw, [{ type: 'bitmap', name: 'ICON_A', file: 'icons/a.png' }]);
-
-    expect(result).toContain('"uuid": "keep-me"');
-    expect(result).toContain('"trailing": true');
   });
 });
 
