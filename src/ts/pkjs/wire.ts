@@ -54,6 +54,24 @@ export const WIRE_CAPS = {
   SETTINGS_REQUEST_FULL: 1,
   /** A settings request for only whether the watch booted with nothing saved. */
   SETTINGS_REQUEST_FRESH: 2,
+  /** The version both served frame messages open with. */
+  FRAME_WIRE_VERSION: 1,
+  /**
+   * A served frame chunk starts on a multiple of this, which is also the most one persist value
+   * holds, so each chunk lands on whole persist values.
+   */
+  FRAME_CHUNK_UNIT: 256,
+  /** How many frames one request from the watch asks for. */
+  FRAME_WANT_MAX: 3,
+  /** How many chunk units one kept frame can take, so 8 KB at most. */
+  FRAME_SLOT_UNITS: 32,
+  /** The flag the phone sets on a chunk with no bytes, for a frame it does not have. */
+  FRAME_NOT_AVAILABLE: 1,
+  /**
+   * The platforms a request can name, by their place in this list. A served face keeps one table of
+   * frames for each platform it builds for, and the watch says which one it is.
+   */
+  FRAME_PLATFORMS: ['aplite', 'basalt', 'chalk', 'diorite', 'emery', 'flint', 'gabbro'],
 } as const;
 
 const FORECAST_COLS_MAX = WIRE_CAPS.FORECAST_COLS_MAX;

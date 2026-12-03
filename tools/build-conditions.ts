@@ -275,6 +275,15 @@ export function buildWireCaps(caps: typeof WIRE_CAPS, nightBit: number): string 
   lines.push('');
   entry('SETTINGS_REQUEST_FULL', caps.SETTINGS_REQUEST_FULL, 'A settings request for the watch\'s whole snapshot');
   entry('SETTINGS_REQUEST_FRESH', caps.SETTINGS_REQUEST_FRESH, 'A settings request for only whether the watch booted empty');
+  lines.push('');
+  entry('FRAME_WIRE_VERSION', caps.FRAME_WIRE_VERSION, 'The version both served frame messages open with');
+  entry('FRAME_WIRE_UNIT', caps.FRAME_CHUNK_UNIT, 'A served frame chunk starts on a multiple of this, the most one persist value holds');
+  entry('FRAME_WIRE_MAX_WANT', caps.FRAME_WANT_MAX, 'How many frames one request asks for');
+  entry('FRAME_WIRE_SLOT_UNITS', caps.FRAME_SLOT_UNITS, 'How many chunk units one kept frame can take');
+  entry('FRAME_WIRE_NOT_AVAILABLE', caps.FRAME_NOT_AVAILABLE, 'The flag on a chunk for a frame the phone does not have');
+  caps.FRAME_PLATFORMS.forEach((platform, code) => {
+    entry(`FRAME_PLATFORM_${platform.toUpperCase()}`, code, `The code a request carries from ${platform}`);
+  });
 
   lines.push('');
   return lines.join('\n');

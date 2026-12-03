@@ -38,3 +38,16 @@
 
 #define SETTINGS_REQUEST_FULL 1 ///< A settings request for the watch's whole snapshot
 #define SETTINGS_REQUEST_FRESH 2 ///< A settings request for only whether the watch booted empty
+
+#define FRAME_WIRE_VERSION 1 ///< The version both served frame messages open with
+#define FRAME_WIRE_UNIT 256 ///< A served frame chunk starts on a multiple of this, the most one persist value holds
+#define FRAME_WIRE_MAX_WANT 3 ///< How many frames one request asks for
+#define FRAME_WIRE_SLOT_UNITS 32 ///< How many chunk units one kept frame can take
+#define FRAME_WIRE_NOT_AVAILABLE 1 ///< The flag on a chunk for a frame the phone does not have
+#define FRAME_PLATFORM_APLITE 0 ///< The code a request carries from aplite
+#define FRAME_PLATFORM_BASALT 1 ///< The code a request carries from basalt
+#define FRAME_PLATFORM_CHALK 2 ///< The code a request carries from chalk
+#define FRAME_PLATFORM_DIORITE 3 ///< The code a request carries from diorite
+#define FRAME_PLATFORM_EMERY 4 ///< The code a request carries from emery
+#define FRAME_PLATFORM_FLINT 5 ///< The code a request carries from flint
+#define FRAME_PLATFORM_GABBRO 6 ///< The code a request carries from gabbro
