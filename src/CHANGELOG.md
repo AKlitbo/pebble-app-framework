@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [7.1.1] - 2026-12-03
+
 ### Wearer-Visible Changes
 
 #### Fixed
@@ -912,7 +914,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - First release of the engine as its own repo, split out of the shared `lib/` in pebble-watchfaces.
 
-[Unreleased]: https://github.com/AKlitbo/pebble-app-framework/compare/v7.1.0...HEAD
+[Unreleased]: https://github.com/AKlitbo/pebble-app-framework/compare/v7.1.1...HEAD
+[7.1.1]: https://github.com/AKlitbo/pebble-app-framework/compare/v7.1.0...v7.1.1
 [7.1.0]: https://github.com/AKlitbo/pebble-app-framework/compare/v7.0.0...v7.1.0
 [7.0.0]: https://github.com/AKlitbo/pebble-app-framework/compare/v6.5.0...v7.0.0
 [6.5.0]: https://github.com/AKlitbo/pebble-app-framework/compare/v6.4.0...v6.5.0
