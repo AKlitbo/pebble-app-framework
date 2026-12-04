@@ -3,11 +3,13 @@
  *
  * A reader hides or marks events by these keywords, so a keyword matching too much hides a meeting
  * the wearer wanted, and one matching too little leaves on show what they asked to hide. What is
- * worth pinning is how the typed list is read and where in a title a keyword counts.
+ * worth pinning is how the typed list is read and where in a title a keyword counts. Cutting keywords
+ * out of a text follows the same rules, and a cut in the wrong place leaves the watch showing half a
+ * word or the very prefix the wearer asked to lose.
  */
 
 import { describe, test, expect } from 'vitest';
-import { keywordMatcher, matchesKeyword, parseKeywords } from './keywords';
+import { keywordMatcher, matchesKeyword, parseKeywords, removeKeywords } from './keywords';
 
 describe('parseKeywords', () => {
   /** An empty entry would match every title, so a stray comma would hide the whole agenda. */
@@ -91,5 +93,63 @@ describe('keywordMatcher', () => {
     const result = keywordMatcher(['  ', ''])('Team Lunch');
 
     expect(result).toBe(false);
+  });
+});
+
+describe('removeKeywords', () => {
+  /** The case it exists for. A location that opens with the office name shows only the office on a narrow watchface. */
+  test('cuts an office prefix off a meeting room', () => {
+    const result = removeKeywords('Stockholm HQ - Apollo', 'Stockholm HQ -');
+
+    expect(result).toBe('Apollo');
+  });
+
+  /** A meeting booked in two rooms names the office twice, and leaving the second one would fill the line again. */
+  test('cuts every match, not only the first', () => {
+    const result = removeKeywords('Stockholm HQ - Apollo; Stockholm HQ - Zeus', 'stockholm hq -');
+
+    expect(result).toBe('Apollo; Zeus');
+  });
+
+  /** A keyword inside a word is not a match, so cutting Lunch must leave "Brunch" whole rather than "Br". */
+  test('leaves a keyword inside a word alone', () => {
+    const result = removeKeywords('Brunch with Sam', 'Lunch');
+
+    expect(result).toBe('Brunch with Sam');
+  });
+
+  /** A shorter keyword tried first would cut "Stockholm" and leave "HQ - Apollo" behind. */
+  test('cuts the longest keyword that matches at a place', () => {
+    const result = removeKeywords('Stockholm HQ - Apollo', 'Stockholm, Stockholm HQ -');
+
+    expect(result).toBe('Apollo');
+  });
+
+  /** A text the keywords cover whole comes back empty, so the caller can choose what to show instead. */
+  test('gives an empty text when the keywords cover all of it', () => {
+    const result = removeKeywords('Microsoft Teams Meeting', ['Microsoft Teams Meeting']);
+
+    expect(result).toBe('');
+  });
+
+  /** A text nothing is cut from must come back as it was, or every location would lose its spacing for nothing. */
+  test('leaves a text alone when nothing is cut', () => {
+    const result = [removeKeywords('Room  A,  Floor 2', ' , '), removeKeywords('Room  A,  Floor 2', 'Lunch')];
+
+    expect(result).toEqual(['Room  A,  Floor 2', 'Room  A,  Floor 2']);
+  });
+
+  /** Cutting the start of a longer word would leave half of it, such as "time walk" from "Lunchtime walk". */
+  test('leaves a word that only starts with the keyword', () => {
+    const result = removeKeywords('Lunchtime walk', 'Lunch');
+
+    expect(result).toBe('Lunchtime walk');
+  });
+
+  /** A letter whose lower case is longer, such as the Turkish dotted I, has to be cut like any other. */
+  test('cuts a keyword with a letter whose lower case is longer', () => {
+    const result = removeKeywords('İstanbul Office - Room 4', 'İstanbul Office -');
+
+    expect(result).toBe('Room 4');
   });
 });

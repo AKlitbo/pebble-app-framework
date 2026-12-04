@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Framework Changes
+
+#### Added
+
+- Added `removeKeywords(text, keywords)` in `ts/calendar/keywords.ts`, which cuts every place a keyword matches out of a text and closes up the spaces left. It matches as `matchesKeyword` does, and a cut also has to end where a word does.
+
 ## [7.1.1] - 2026-12-03
 
 ### Wearer-Visible Changes

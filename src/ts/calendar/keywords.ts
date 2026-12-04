@@ -84,4 +84,57 @@ export function matchesKeyword(title: string, keywords: string | readonly string
   return keywordMatcher(keywords)(title);
 }
 
-export default { parseKeywords, keywordMatcher, matchesKeyword };
+/**
+ * Cuts every place a keyword matches out of a text, such as an office name a calendar puts in front of
+ * every meeting room.
+ *
+ * A keyword matches as `keywordMatcher` matches it, from the start of a word and ignoring case, and a
+ * cut also has to end where a word does. So `Lunch` cuts "Lunch" from "Team Lunch" but leaves
+ * "Lunchtime walk" whole rather than "time walk". A keyword that ends in punctuation, such as
+ * `Stockholm HQ -` or `Canceled:`, ends a word itself.
+ *
+ * The text is read from the start, and where more than one keyword matches at the same place the
+ * longest is cut, so `Stockholm HQ -` goes whole before `Stockholm` is tried. After a cut the text
+ * loses the spaces at its ends and each run of spaces inside closes to one, so "Stockholm HQ - Apollo"
+ * with `Stockholm HQ -` reads "Apollo". Punctuation beside a cut stays, so a cut from a list can leave
+ * a comma behind. A text nothing is cut from comes back exactly as it was.
+ *
+ * @param text The text to cut, such as an event's title or location.
+ * @param keywords The list as the wearer typed it, or a list of keywords.
+ * @return The text with every match cut. It can be empty when keywords covered all of it.
+ */
+export function removeKeywords(text: string, keywords: string | readonly string[]): string {
+  // kept as typed rather than lowered, so the text and the keyword are lowered at the same length
+  const list = (typeof keywords === 'string' ? keywords.split(',') : keywords)
+    .map((keyword) => String(keyword || '').trim())
+    .filter((keyword) => keyword.length > 0)
+    .sort((first, second) => second.length - first.length);
+  const source = String(text || '');
+  let kept = '';
+  let cut = false;
+  let at = 0;
+
+  const matchesAt = (keyword: string): boolean => {
+    const end = at + keyword.length;
+    const endsWord = !isWordCharacter(keyword.charAt(keyword.length - 1)) || end >= source.length || !isWordCharacter(source.charAt(end));
+
+    return endsWord && source.slice(at, end).toLowerCase() === keyword.toLowerCase();
+  };
+
+  while (at < source.length) {
+    const startsWord = at === 0 || !isWordCharacter(source.charAt(at - 1));
+    const found = startsWord ? list.find(matchesAt) : undefined;
+
+    if (found) {
+      at += found.length;
+      cut = true;
+    } else {
+      kept += source.charAt(at);
+      at += 1;
+    }
+  }
+
+  return cut ? kept.replace(/\s+/g, ' ').trim() : source;
+}
+
+export default { parseKeywords, keywordMatcher, matchesKeyword, removeKeywords };
