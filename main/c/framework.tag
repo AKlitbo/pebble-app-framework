@@ -11024,24 +11024,17 @@
     <name>[struct].s_state</name>
     <filename>struct_0fstruct_0e_8s__state.html</filename>
     <member kind="variable">
-      <type>uint8_t</type>
-      <name>tag</name>
-      <anchorfile>struct_0fstruct_0e_8s__state.html</anchorfile>
-      <anchor>aa3436b4f53e574810565c9b29d0042d5</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>StockStrip</type>
+      <type>CalendarStrip</type>
       <name>strip</name>
       <anchorfile>struct_0fstruct_0e_8s__state.html</anchorfile>
-      <anchor>a67444768cf8bf88bd0e079bfc6f9378a</anchor>
+      <anchor>a159cde20b06213ce3c284be791802f9d</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>time_t</type>
       <name>last_sync</name>
       <anchorfile>struct_0fstruct_0e_8s__state.html</anchorfile>
-      <anchor>a71acacf736c0662ae8a364a757778e46</anchor>
+      <anchor>a76fab064443fccad957cca54b5bf2c27</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
@@ -11064,6 +11057,27 @@
       <anchorfile>struct_0fstruct_0e_8s__state.html</anchorfile>
       <anchor>ab9a6be89c66daedb8c2c8cf463e543e9</anchor>
       <arglist>[20]</arglist>
+    </member>
+    <member kind="variable">
+      <type>uint8_t</type>
+      <name>tag</name>
+      <anchorfile>struct_0fstruct_0e_8s__state.html</anchorfile>
+      <anchor>aa3436b4f53e574810565c9b29d0042d5</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>StockStrip</type>
+      <name>strip</name>
+      <anchorfile>struct_0fstruct_0e_8s__state.html</anchorfile>
+      <anchor>a67444768cf8bf88bd0e079bfc6f9378a</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>time_t</type>
+      <name>last_sync</name>
+      <anchorfile>struct_0fstruct_0e_8s__state.html</anchorfile>
+      <anchor>a71acacf736c0662ae8a364a757778e46</anchor>
+      <arglist></arglist>
     </member>
     <member kind="variable">
       <type>int</type>
@@ -11126,20 +11140,6 @@
       <name>distance_m</name>
       <anchorfile>struct_0fstruct_0e_8s__state.html</anchorfile>
       <anchor>a6bae943d352d4ea4b1a3f3085e626110</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>CalendarStrip</type>
-      <name>strip</name>
-      <anchorfile>struct_0fstruct_0e_8s__state.html</anchorfile>
-      <anchor>a159cde20b06213ce3c284be791802f9d</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>time_t</type>
-      <name>last_sync</name>
-      <anchorfile>struct_0fstruct_0e_8s__state.html</anchorfile>
-      <anchor>a76fab064443fccad957cca54b5bf2c27</anchor>
       <arglist></arglist>
     </member>
   </compound>
@@ -16437,9 +16437,9 @@
     <class kind="struct">SystemSeed</class>
     <class kind="struct">WeatherConfig</class>
     <class kind="struct">WeatherSeed</class>
-    <class kind="struct">[struct].s_window</class>
-    <class kind="struct">[struct].s_state</class>
     <class kind="struct">[struct].s_hours</class>
+    <class kind="struct">[struct].s_state</class>
+    <class kind="struct">[struct].s_window</class>
     <member kind="define">
       <type>#define</type>
       <name>HEALTH_HR_SENSOR</name>

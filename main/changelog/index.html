@@ -61,7 +61,13 @@
           
           <div class="readme"><p>All notable changes to the Pebble App Framework are documented in this file. Each version lists the framework changes a face developer has to know about first, then the wearer-visible changes, the ones someone wearing any face built on it would see without the face changing its code.</p>
 <p>The format is based on <a href="https://keepachangelog.com/en/1.1.0/">Keep a Changelog</a>, and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semantic Versioning</a>.</p>
-<h2 id="unreleased"><a href="https://github.com/AKlitbo/pebble-app-framework/compare/v7.1.1...HEAD">Unreleased</a></h2>
+<h2 id="unreleased"><a href="https://github.com/AKlitbo/pebble-app-framework/compare/v7.2.0...HEAD">Unreleased</a></h2>
+<h2 id="720---2026-12-04"><a href="https://github.com/AKlitbo/pebble-app-framework/compare/v7.1.1...v7.2.0">7.2.0</a> - 2026-12-04</h2>
+<h3 id="framework-changes">Framework Changes</h3>
+<h4 id="added">Added</h4>
+<ul>
+<li>Added <code>removeKeywords(text, keywords)</code> in <code>ts/calendar/keywords.ts</code>, which cuts every place a keyword matches out of a text and closes up the spaces left. It matches as <code>matchesKeyword</code> does, and a cut also has to end where a word does.</li>
+</ul>
 <h2 id="711---2026-12-03"><a href="https://github.com/AKlitbo/pebble-app-framework/compare/v7.1.0...v7.1.1">7.1.1</a> - 2026-12-03</h2>
 <h3 id="wearer-visible-changes">Wearer-Visible Changes</h3>
 <h4 id="fixed">Fixed</h4>
@@ -70,13 +76,13 @@
 </ul>
 <h2 id="710---2026-11-30"><a href="https://github.com/AKlitbo/pebble-app-framework/compare/v7.0.0...v7.1.0">7.1.0</a> - 2026-11-30</h2>
 <h3 id="plugin-changes">Plugin Changes</h3>
-<h4 id="added">Added</h4>
+<h4 id="added-1">Added</h4>
 <ul>
 <li><strong>Frame Plugin:</strong> Added frame pages in folders under <code>frame/</code>. A frame there is named by its path, such as <code>seasons/winter</code>, and bakes to <code>background-seasons-winter~emery.png</code>. A page&#39;s links resolve from its own folder, so it reaches shared sheets at <code>../css/</code>.</li>
 </ul>
 <h2 id="700---2026-11-20"><a href="https://github.com/AKlitbo/pebble-app-framework/compare/v6.5.0...v7.0.0">7.0.0</a> - 2026-11-20</h2>
-<h3 id="framework-changes">Framework Changes</h3>
-<h4 id="added-1">Added</h4>
+<h3 id="framework-changes-1">Framework Changes</h3>
+<h4 id="added-2">Added</h4>
 <ul>
 <li>Added daily movement goals. <code>health/goals.h</code> holds the step, distance, calorie, active minutes, sleep, and heart rate tables, and <code>KNOWN_GOAL_STEPS</code> to <code>KNOWN_GOAL_HR</code>, <code>KNOWN_GOAL_VIBE</code>, and <code>KNOWN_GOAL_VIBE_CUSTOM</code> keep the wearer&#39;s picks. Call <code>vibe_goal()</code> from the health store callback to buzz the first time each day a goal is met. <code>ts/pkjs/goal-rows.ts</code> builds the settings rows, and <code>buildConfig</code> adds them with <code>goals: {}</code>. The Goal Met Vibration offers None, Short, Long, and Double, a face adds its own picks with <code>vibePicks</code> and Custom with <code>custom: true</code>, and the build stops on a pick the watch cannot play as written, or on Custom with no Custom Vibration Pattern row. The eight new setting ids add 8 bytes of static RAM each to every face, 64 in all.</li>
 <li>Added <code>appmessage_set_long_text(key, cap, provider, receiver)</code> in <code>io/appmessage/appmessage.h</code>, for one text setting too long for the settings blob. The face names its message key and the most bytes the text takes, the receiver gets a text only when it differs from what the provider writes, and the settings reply carries the provider&#39;s text. Call it before <code>appmessage_open</code>, with both functions and a cap up to <code>LONG_TEXT_CAP_MAX</code>, 1024 bytes. The layer logs and refuses a later call, one missing either function, and at open one whose cap the outbox or the inbox cannot hold. Every face carries about 410 bytes more code and 9 bytes more static RAM for it, and a face that calls it about 310 bytes more.</li>
@@ -116,7 +122,7 @@
 <li><strong>Breaking:</strong> Removed <code>KNOWN_HEADER_FONT</code>, <code>SETTING_HEADER_FONT</code>, and the framework&#39;s default for <code>APPEARANCE_HEADER_FONT</code>. A face with a header font keeps it as a field of its own at the same offset, as <code>{ .id = SETTING_COUNT, .message_key = &amp;MESSAGE_KEY_APPEARANCE_HEADER_FONT, .type = SETTING_ENUM_U8, .offset = ..., .enum_count = SETTINGS_COUNT_CHECKED(APPEARANCE_HEADER_FONT, table_count), .default_num = SETTINGS_DEFAULT(APPEARANCE_HEADER_FONT) }</code>, and reads it from its own struct rather than <code>settings_u8(SETTING_HEADER_FONT)</code>. A saved font reads back as before, and every face saves 8 bytes of static RAM.</li>
 </ul>
 <h3 id="wearer-visible-changes-1">Wearer-Visible Changes</h3>
-<h4 id="added-2">Added</h4>
+<h4 id="added-3">Added</h4>
 <ul>
 <li>A face that reads Pebble Health now lists health among its permissions, with the reason &quot;To show your Pebble Health readings&quot;, so the Pebble app says what the face does with it wherever it asks. A wearer who has the Pebble app ask before older apps use permissions is asked to allow health once, on the face&#39;s first update built with it. The build writes <code>Health</code> into <code>usesPermissions</code> for a face whose <code>capabilities</code> list <code>health</code>, which SDK 5.113 needs to build a face that reads health.</li>
 </ul>
@@ -129,8 +135,8 @@
 <li>Fixed the agenda from a calendar plugin running short when several events ended before the plugin&#39;s next update. The Pebble app 2.0.0 gives the next 10 events unless asked for more, so the subscription now asks for 18 with the new <code>limit</code> request field.</li>
 </ul>
 <h2 id="650---2026-11-18"><a href="https://github.com/AKlitbo/pebble-app-framework/compare/v6.4.0...v6.5.0">6.5.0</a> - 2026-11-18</h2>
-<h3 id="framework-changes-1">Framework Changes</h3>
-<h4 id="added-3">Added</h4>
+<h3 id="framework-changes-2">Framework Changes</h3>
+<h4 id="added-4">Added</h4>
 <ul>
 <li>Added <code>listWeatherPlaces(pebble)</code> in <code>ts/plugin-app/weather.ts</code>, which lists every place in the Pebble app&#39;s weather list with whether it is <code>located</code>, without subscribing. <code>listedPlacesFrom</code> and <code>fetchablePlaces</code> read and filter the same list.</li>
 <li>Added <code>failureReason(error)</code> and <code>NO_REASON</code>, the reason text the framework&#39;s own source reads give, for a plugin app&#39;s own reads.</li>
@@ -148,8 +154,8 @@
 <li>Fixed <code>readSettings</code> spreading a saved list or string into one setting per item. A saved value that is not an object now reads as nothing saved.</li>
 </ul>
 <h2 id="640---2026-11-18"><a href="https://github.com/AKlitbo/pebble-app-framework/compare/v6.3.2...v6.4.0">6.4.0</a> - 2026-11-18</h2>
-<h3 id="framework-changes-2">Framework Changes</h3>
-<h4 id="added-4">Added</h4>
+<h3 id="framework-changes-3">Framework Changes</h3>
+<h4 id="added-5">Added</h4>
 <ul>
 <li>Added <code>components</code> to a plugin app&#39;s settings page. <code>src/config/index.ts</code> can export a list of Clay components for the build to register, such as the framework&#39;s location search from <code>ts/clay/location-component.ts</code>. The search reaches Open-Meteo, so list <code>open-meteo.com</code> under Internet in the plugin app&#39;s <code>usesPermissions</code>. Listing <code>geocoding-api.open-meteo.com</code> and <code>api.open-meteo.com</code> by name works too. The build stops on a search whose plugin app does not reach both hosts, and names the one left off, since on Android the search would find no place.</li>
 <li>Added a <code>change</code> event to the location search. The row fires it when a place or a zone is picked, again when the time zone lookup for a place writes its zone, and when typing clears a pick, so page code can read the pick with the row&#39;s <code>get</code>.</li>
@@ -167,7 +173,7 @@
 <li><code>tide_level</code> now works in 32-bit arithmetic, so a face that uses it no longer links libgcc&#39;s <code>__udivmoddi4</code>, about 750 bytes. The levels are unchanged.</li>
 </ul>
 <h3 id="plugin-changes-1">Plugin Changes</h3>
-<h4 id="added-5">Added</h4>
+<h4 id="added-6">Added</h4>
 <ul>
 <li><strong>Dev Plugin:</strong> Added <code>clock</code>, <code>date</code>, and <code>stores</code> to a step of a step walk in <code>paf.dev.config.json</code>. A step that leaves one out takes the walk&#39;s, then the face&#39;s, then the file&#39;s, then the fixture&#39;s, and a store it names replaces the walk&#39;s whole. Each tap applies the step&#39;s settings, pins its clock, and seeds every store again, so a step draws the same screen whichever step came before it. <code>dev_force_time</code> follows the step&#39;s clock.</li>
 <li><strong>Dev Plugin:</strong> Added <code>each</code> to a step walk, which shows every step once at each value of one setting, such as <code>&quot;each&quot;: { &quot;APPEARANCE_SCENE&quot;: [0, 1, 2] }</code>. The value changes on every tap, and 16 steps through 11 values cost the memory of 16 steps rather than 176. A walk of <code>each</code> alone needs no <code>steps</code>, and a step that also sets that key stops the dev build.</li>
@@ -203,7 +209,7 @@
 <li>Fixed the settings page showing Location Settings above Weather, so picking a weather plugin hid a section further up the page rather than the one right under it. <code>buildConfig</code> now puts Location Settings straight under Weather, and Health after the weather, calendar, and stock sections.</li>
 </ul>
 <h2 id="631---2026-11-14"><a href="https://github.com/AKlitbo/pebble-app-framework/compare/v6.3.0...v6.3.1">6.3.1</a> - 2026-11-14</h2>
-<h3 id="framework-changes-3">Framework Changes</h3>
+<h3 id="framework-changes-4">Framework Changes</h3>
 <h4 id="fixed-5">Fixed</h4>
 <ul>
 <li>Fixed the Pebble appstore leaving a face that reads plugins out of its &quot;Faces and Apps That Use Plugins&quot; collection. The store looks for a call to <code>Pebble.subscribeToSource</code> by that name, which the phone now makes. A face picks this up with its next release on the new framework.</li>
@@ -214,8 +220,8 @@
 <li>Fixed the store listing giving no reason for a face&#39;s permissions, and installing or updating a face asking for every permission up front, which held the weather until the wearer answered. <code>permissionsFor</code> now gives each permission it writes a reason and <code>required: false</code>, with each feature&#39;s sites in an <code>Internet</code> entry of their own, so the phone asks about one the first time the face uses it. A face&#39;s own entry with a <code>reason</code> or <code>required</code> goes in as written.</li>
 </ul>
 <h2 id="630---2026-11-13"><a href="https://github.com/AKlitbo/pebble-app-framework/compare/v6.2.1...v6.3.0">6.3.0</a> - 2026-11-13</h2>
-<h3 id="framework-changes-4">Framework Changes</h3>
-<h4 id="added-6">Added</h4>
+<h3 id="framework-changes-5">Framework Changes</h3>
+<h4 id="added-7">Added</h4>
 <ul>
 <li>Added <code>appmessage_release_phone</code> and <code>appmessage_release_music</code>, which a phone or music store started not live calls to tell the phone the face no longer shows that reading.</li>
 <li>Added a plugin kinds store to the settings page of a face built with a plugin define. It is a hidden <code>pluginKinds</code> row with the class <code>pf-plugin-kinds</code>, first on the page and never saved, whose value maps each plugin kind the face reads to <code>off</code>, <code>missing</code>, or <code>served</code>, so a face&#39;s own components can warn about a panel whose plugin the phone lacks.</li>
@@ -229,7 +235,7 @@
 <li>The watch now applies a message&#39;s settings before its readings, so a reading that carries its own unit is not converted twice.</li>
 </ul>
 <h3 id="plugin-changes-2">Plugin Changes</h3>
-<h4 id="added-7">Added</h4>
+<h4 id="added-8">Added</h4>
 <ul>
 <li><strong>Dev Plugin:</strong> Added <code>date</code>, <code>settings</code>, <code>stores</code>, <code>walks</code>, and <code>panels</code> to <code>paf.dev.config.json</code>. A dev build pins the date, applies the settings through the settings catalogue in memory, and seeds each store the file gives readings for in place of the fixture. The build writes them into <code>page/dev_harness.h</code> for a dev build alone.</li>
 <li><strong>Dev Plugin:</strong> Added walks laid out as lists in <code>walks</code>, which <code>walk</code> picks by name, and which set <code>DEV_WALK_FROM_CONFIG</code> in place of <code>DEV_TAP_WALK_&lt;NAME&gt;</code>. A panel walk shows one panel a step through the face&#39;s <code>dev_show_panel(panel, size)</code>, and a step walk applies each step&#39;s settings and hands its layout to <code>dev_show_layout(layout)</code>. A face defines the hook its walk needs inside <code>#if DEV_MODE</code>. A walk can carry its own <code>clock</code>, <code>date</code>, <code>settings</code>, and <code>stores</code>, which stand in for the face&#39;s while it is picked.</li>
@@ -241,7 +247,7 @@
 <li><strong>Dev Plugin:</strong> A dev build now never saves settings, so a save on top of the dev settings leaves the emulator&#39;s own on flash.</li>
 </ul>
 <h3 id="wearer-visible-changes-5">Wearer-Visible Changes</h3>
-<h4 id="added-8">Added</h4>
+<h4 id="added-9">Added</h4>
 <ul>
 <li>The supported plugins panel now lists Pebble&#39;s own Stocks plugin beside Stocks + Crypto.</li>
 <li>The supported plugins panel now shows the version of each store plugin tested with the watchface, as in MET Norway Weather - v1.0.5 - Installed.</li>
@@ -260,13 +266,13 @@
 </ul>
 <h2 id="621---2026-11-12"><a href="https://github.com/AKlitbo/pebble-app-framework/compare/v6.2.0...v6.2.1">6.2.1</a> - 2026-11-12</h2>
 <h3 id="wearer-visible-changes-6">Wearer-Visible Changes</h3>
-<h4 id="added-9">Added</h4>
+<h4 id="added-10">Added</h4>
 <ul>
 <li>The supported plugins panel now lists Weather+ and Weather Enhanced.</li>
 </ul>
 <h2 id="620---2026-11-12"><a href="https://github.com/AKlitbo/pebble-app-framework/compare/v6.1.0...v6.2.0">6.2.0</a> - 2026-11-12</h2>
-<h3 id="framework-changes-5">Framework Changes</h3>
-<h4 id="added-10">Added</h4>
+<h3 id="framework-changes-6">Framework Changes</h3>
+<h4 id="added-11">Added</h4>
 <ul>
 <li>Added a shared call ledger in <code>ts/quota/ledger.ts</code> for any metered provider, with minute, hour, day, and month limits, a weight per call, and <code>windowOpensAt</code> for when a full limit opens again. The stock ledger counts with it, and stamps saved by 6.1.0 read in as they are.</li>
 <li>Added <code>fetchReading</code> to the Open-Meteo, OpenWeatherMap, and WeatherAPI.com providers, which reads several places into a <code>WeatherReading</code> on each place&#39;s own clock. Its <code>onSend</code> hook hears each request as it goes out, so a plugin stamps its ledger then and takes the stamp back on <code>NETWORK_ERROR</code>.</li>
@@ -281,7 +287,7 @@
 <li>A face started with <code>weather.withCoords</code> is now offered the weather plugin choice. Its coordinates come from a plugin&#39;s <code>latitude</code> and <code>longitude</code>, and show no fix from a plugin that serves none.</li>
 </ul>
 <h3 id="wearer-visible-changes-7">Wearer-Visible Changes</h3>
-<h4 id="added-11">Added</h4>
+<h4 id="added-12">Added</h4>
 <ul>
 <li>Pressure, dew point, and a finer sky now show from a weather plugin that serves them.</li>
 <li>The supported plugins panel now lists Calendar + iCal and Stocks + Crypto.</li>
@@ -298,8 +304,8 @@
 <li>Fixed every launch fetching the weather and the calendar twice. An ask within a minute of a good fetch now resends that reading.</li>
 </ul>
 <h2 id="610---2026-11-11"><a href="https://github.com/AKlitbo/pebble-app-framework/compare/v6.0.0...v6.1.0">6.1.0</a> - 2026-11-11</h2>
-<h3 id="framework-changes-6">Framework Changes</h3>
-<h4 id="added-12">Added</h4>
+<h3 id="framework-changes-7">Framework Changes</h3>
+<h4 id="added-13">Added</h4>
 <ul>
 <li>Added <code>stockInstance</code> and <code>STOCK_SOURCE</code> in <code>ts/plugin-app/stocks.ts</code>, which serve <code>StockQuote</code>s from a plugin app as <code>finance/stock</code> in the text Pebble&#39;s own Stocks plugin uses.</li>
 <li>Added <code>pluginRequest</code> and <code>fetchText</code> in <code>ts/plugin-app/request.ts</code>, the framework&#39;s request on the plugin runtime&#39;s <code>fetch</code>, for a plugin app to fetch with the framework&#39;s providers. <code>PluginPebble</code> gains <code>permissions.query</code>.</li>
@@ -331,8 +337,8 @@
 <li>Fixed Finnhub and Yahoo fetching twice on some launches. The phone now leaves 45 seconds between their fetches.</li>
 </ul>
 <h2 id="600---2026-11-10"><a href="https://github.com/AKlitbo/pebble-app-framework/compare/v5.0.0...v6.0.0">6.0.0</a> - 2026-11-10</h2>
-<h3 id="framework-changes-7">Framework Changes</h3>
-<h4 id="added-13">Added</h4>
+<h3 id="framework-changes-8">Framework Changes</h3>
+<h4 id="added-14">Added</h4>
 <ul>
 <li>Added plugin apps, Pebble app plugins with no watch code. Set <code>&quot;projectType&quot;: &quot;plugin&quot;</code> and the SDK&#39;s <code>plugin</code> block in the appinfo, and <code>paf build</code> bundles <code>src/plugin/index.ts</code> into <code>plugin.js</code> with esbuild and runs <code>pebble build</code> with the SDK&#39;s plugin wscript. Building one needs Pebble SDK 4.44 and pebble-tool 5.1.2. <code>prepare-release</code> and <code>publish-release</code> accept a plugin app and name its asset <code>&lt;target&gt;-&lt;version&gt;.pbw</code>. <code>docs/how/plugin-apps.md</code> covers the rest.</li>
 <li>Added a Clay settings page for a plugin app, built from the <code>clayConfig</code> that <code>src/config/index.ts</code> exports when the appinfo sets <code>&quot;configPage&quot;: &quot;config.html&quot;</code>. <code>handleSettings</code> and <code>readSettings</code> in <code>ts/plugin-app/settings.ts</code> answer the page and read the settings on the plugin side. <code>paf tool &lt;plugin app&gt; clay-preview</code> previews the page.</li>
@@ -398,7 +404,7 @@
 <li><code>time_store_reconfigure</code> now does nothing when the new <code>TimeConfig</code> runs the same tickers, so a settings save no longer runs an extra tick and repaint. <code>TimeConfig</code> now lives in <code>clock/time_config.h</code>, which <code>time_store.h</code> still brings in.</li>
 </ul>
 <h3 id="plugin-changes-3">Plugin Changes</h3>
-<h4 id="added-14">Added</h4>
+<h4 id="added-15">Added</h4>
 <ul>
 <li><strong>Dev Plugin:</strong> Added <code>--plugins=&lt;file&gt;</code> and <code>--out=&lt;file&gt;</code> to <code>clay-preview</code>, to open the page on a phone with the plugins the file lists and to write the page to another file.</li>
 </ul>
@@ -423,8 +429,8 @@
 <li>Fixed the location search showing as a plain white box, and the theme picker as a bare dropdown, on a settings page with no other text box or dropdown.</li>
 </ul>
 <h2 id="500---2026-11-05"><a href="https://github.com/AKlitbo/pebble-app-framework/compare/v4.6.0...v5.0.0">5.0.0</a> - 2026-11-05</h2>
-<h3 id="framework-changes-8">Framework Changes</h3>
-<h4 id="added-15">Added</h4>
+<h3 id="framework-changes-9">Framework Changes</h3>
+<h4 id="added-16">Added</h4>
 <ul>
 <li>Each target&#39;s <code>package.json</code> now carries <code>usesPermissions</code>, worked out from the face&#39;s message keys. <code>WEATHER_REQUEST</code> adds <code>Location</code> and the weather providers&#39; sites. <code>STOCK_STRIP</code> adds the stock providers&#39; sites, and <code>CALENDAR_STRIP</code> asks for any site, since a feed can live anywhere. SDK 4.42.0 and later build every pbw as <code>manifestVersion</code> 2, and the Pebble app then holds the phone code to this list whenever the wearer has plugins on. A face that fetches from a site of its own lists it in its appinfo&#39;s <code>usesPermissions</code>, and its sites join the generated <code>Internet</code> entry.</li>
 <li>Added heart rate variability to the health store. Set <code>&quot;HEALTH_HRV&quot;: 1</code> in the appinfo&#39;s <code>defines</code> and give <code>HealthConfig</code> an <code>hrv_period_sec</code>, and <code>health_store_hrv_ms</code> and <code>readout_hrv</code> give the reading as RMSSD in ms. Each burst holds the sensor on until its run of beats fills. Only the Pebble Time 2 reports beat gaps, so elsewhere <code>health_store_hrv_sampling</code> is false and the reading stays at none. Without the define the getters answer none and the face carries none of the code.</li>
@@ -460,13 +466,13 @@
 <li><strong>Icons Plugin:</strong> <strong>Breaking:</strong> Removed the <code>wi</code>, <code>ux</code>, and <code>sr</code> keys at the start of an icon&#39;s <code>svg</code> in <code>resources/icons.json</code>. Every name is now read as a path from the sources folder. Write the folder in place of the key, so <code>wi/wi-day-sunny</code> becomes <code>weather-icons/svg/wi-day-sunny</code>, <code>ux/</code> becomes <code>uxwing/</code>, and <code>sr/</code> becomes <code>svgrepo/</code>. A name left on a key reads as a missing SVG, so the icon keeps its PNG with a warning, and a run where every SVG is missing stops.</li>
 </ul>
 <h2 id="460---2026-10-16"><a href="https://github.com/AKlitbo/pebble-app-framework/compare/v4.5.0...v4.6.0">4.6.0</a> - 2026-10-16</h2>
-<h3 id="framework-changes-9">Framework Changes</h3>
-<h4 id="added-16">Added</h4>
+<h3 id="framework-changes-10">Framework Changes</h3>
+<h4 id="added-17">Added</h4>
 <ul>
 <li>A <code>themePreview</code> config item takes an optional <code>previewsByKey</code>, the <code>messageKey</code> of another control on the page. Its <code>previews</code> then nest, keyed first by that control&#39;s value and then by the option&#39;s value, so the shots drawn under the picker follow a second choice on the page such as a scene or a mode. One picker still owns <code>APPEARANCE_THEME</code>, so the value saves the usual way. The named control is read once the page is built, and the preview redraws whenever it changes.</li>
 </ul>
 <h2 id="450---2026-10-15"><a href="https://github.com/AKlitbo/pebble-app-framework/compare/v4.4.1...v4.5.0">4.5.0</a> - 2026-10-15</h2>
-<h3 id="framework-changes-10">Framework Changes</h3>
+<h3 id="framework-changes-11">Framework Changes</h3>
 <h4 id="changed-17">Changed</h4>
 <ul>
 <li>The theme picker can show a different preview per platform, so a face built for more than one watch shows each watch its own shots. A <code>theme-previews.json</code> value can now be a map keyed by platform, <code>{ &quot;emery&quot;: &lt;path|list&gt;, &quot;gabbro&quot;: &lt;path|list&gt; }</code>, as well as the path or list it already took. <code>paf gen &lt;face&gt; theme-previews</code> writes the map through to <code>theme-previews.g.js</code>, and the <code>themePreview</code> component reads the watch the settings page was opened from and draws that platform&#39;s shots. A platform name has to be one Pebble builds for, so a typo stops the generator. A flat value is unchanged, and a theme whose map leaves out the watch in hand falls back to any shots the map carries. A shot a map names for a round watch is masked to the circle the screen shows, since a round watch&#39;s screenshot is a square framebuffer with the corners outside the circle. A flat value names no platform, so it is left square.</li>
@@ -477,14 +483,14 @@
 <li>A theme preview picture is now kept crisp only when it is drawn larger than its own pixels, and smoothed when a higher-resolution shot is shrunk to fit the picker, so a watch&#39;s small text no longer looks rough in the settings page.</li>
 </ul>
 <h2 id="441---2026-10-14"><a href="https://github.com/AKlitbo/pebble-app-framework/compare/v4.4.0...v4.4.1">4.4.1</a> - 2026-10-14</h2>
-<h3 id="framework-changes-11">Framework Changes</h3>
+<h3 id="framework-changes-12">Framework Changes</h3>
 <h4 id="fixed-13">Fixed</h4>
 <ul>
 <li>Fixed the phone-side script dying in the emulator on every weather fetch, every settings send with a timezone field, and every stock poll. The emulator&#39;s JavaScript runtime has no locale data, and building an <code>Intl.DateTimeFormat</code> there runs the process out of memory rather than throwing, which no try/catch can stop. <code>timezone.ts</code> now asks <code>Intl.DateTimeFormat.supportedLocalesOf</code> first and answers null for every zone when nothing comes back, so weather is asked in the location&#39;s own zone and moved onto the phone&#39;s clock, a timezone field sends its saved offset, and the stock schedule reads the market as shut. Real phones have the locale data and are unaffected.</li>
 </ul>
 <h2 id="440---2026-10-14"><a href="https://github.com/AKlitbo/pebble-app-framework/compare/v4.3.0...v4.4.0">4.4.0</a> - 2026-10-14</h2>
-<h3 id="framework-changes-12">Framework Changes</h3>
-<h4 id="added-17">Added</h4>
+<h3 id="framework-changes-13">Framework Changes</h3>
+<h4 id="added-18">Added</h4>
 <ul>
 <li>Added a theme picker that shows a picture of each theme. Pass <code>previews</code> to the <code>theme</code> section of <code>buildConfig</code>, a map from a theme&#39;s option value to a list of data URLs. The picker then keeps the dropdown and draws the chosen theme&#39;s pictures under it, a theme with a day and a night shot getting both side by side. It still saves under <code>APPEARANCE_THEME</code> exactly as the plain select. The <code>themePreview</code> component is registered only when a page holds one, so a face without previews is unchanged.</li>
 <li>Added <code>role_pick</code> and the <code>Role</code> enum in <code>role/role.h</code>, for a face that shows a different look by day, after dark, and during Quiet Time. It takes each trigger as a pair, whether it is firing and whether a look is assigned to it, and returns <code>ROLE_DAY</code>, <code>ROLE_NIGHT</code>, or <code>ROLE_QUIET</code>, with Quiet Time winning over night and a trigger with nothing assigned falling through to the next. It is host-tested and touches no SDK.</li>
@@ -496,7 +502,7 @@
 <li>Deprecated <code>layout_role_pick</code>, <code>LayoutRole</code>, and the <code>LAYOUT_ROLE_*</code> constants in <code>layout/layout_role.h</code>. They are now thin aliases for <code>role_pick</code>, <code>Role</code>, and the <code>ROLE_*</code> constants in <code>role/role.h</code>, which do the same job for any face rather than only a layout one. The old names still work and go at the next major release. Move to <code>role_pick</code> and <code>Role</code> when convenient.</li>
 </ul>
 <h3 id="plugin-changes-5">Plugin Changes</h3>
-<h4 id="added-18">Added</h4>
+<h4 id="added-19">Added</h4>
 <ul>
 <li><strong>Thumbnails Plugin:</strong> Added a <code>theme-previews</code> generator and check to the <code>thumbnails</code> plugin. A face lists the plugin and keeps a <code>resources/theme-previews.json</code>, which maps each theme&#39;s value to a picture path or a list of paths relative to the face folder. <code>paf gen &lt;face&gt; theme-previews</code> base64-encodes them into <code>src/pkjs/clay/theme-previews.g.js</code>, which the face&#39;s <code>config.ts</code> imports and passes as <code>theme.previews</code>. <code>paf check</code> fails when the committed file is stale or a path is missing or is not a PNG.</li>
 </ul>
@@ -505,20 +511,20 @@
 <li><strong>Thumbnails Plugin:</strong> The <code>thumbnails</code> plugin now offers two generators, <code>thumbnails</code> for the layout builder&#39;s panel pictures and <code>theme-previews</code> for the theme picker. A face lists the plugin for either.</li>
 </ul>
 <h2 id="430---2026-10-11"><a href="https://github.com/AKlitbo/pebble-app-framework/compare/v4.2.0...v4.3.0">4.3.0</a> - 2026-10-11</h2>
-<h3 id="framework-changes-13">Framework Changes</h3>
-<h4 id="added-19">Added</h4>
+<h3 id="framework-changes-14">Framework Changes</h3>
+<h4 id="added-20">Added</h4>
 <ul>
 <li>Added <code>vibe_hourly</code> in <code>vibe.h</code> for an hourly buzz. Call <code>vibe_hourly(time_store_tm(), choice)</code> from the face&#39;s time callback on every tick. It buzzes each real hour once however many tickers land in minute 0, including the hour the clocks repeat when they fall back. Its first call after launch only remembers the hour, so a face opened in minute 0 does not buzz an hour that already buzzed. The decision is <code>hour_latch.h</code> in the core.</li>
 </ul>
 <h2 id="420---2026-10-11"><a href="https://github.com/AKlitbo/pebble-app-framework/compare/v4.1.0...v4.2.0">4.2.0</a> - 2026-10-11</h2>
-<h3 id="framework-changes-14">Framework Changes</h3>
-<h4 id="added-20">Added</h4>
+<h3 id="framework-changes-15">Framework Changes</h3>
+<h4 id="added-21">Added</h4>
 <ul>
 <li>Added <code>hourly</code> to <code>TimeConfig</code>. With <code>minute_tick</code> off, the time store subscribes to the SDK&#39;s hour tick, so a face wakes at the top of each hour without the minute tick. Set it on a .beats clock that buzzes on the hour. The .beats timer alone lands in minute 0 of only two hours in three in a time zone a half hour or 45 minutes off UTC, and the minute tick would wake the watch sixty times an hour for one buzz.</li>
 </ul>
 <h2 id="410---2026-10-11"><a href="https://github.com/AKlitbo/pebble-app-framework/compare/v4.0.0...v4.1.0">4.1.0</a> - 2026-10-11</h2>
-<h3 id="framework-changes-15">Framework Changes</h3>
-<h4 id="added-21">Added</h4>
+<h3 id="framework-changes-16">Framework Changes</h3>
+<h4 id="added-22">Added</h4>
 <ul>
 <li>Added <code>KNOWN_HEADER_FONT(off, count)</code> to <code>settings_catalog.h</code> for <code>SETTING_HEADER_FONT</code>, with <code>count</code> the size of the face&#39;s own header font table.</li>
 <li>Added <code>defines</code> to the appinfo, for C defines a face sets for its own build, such as <code>&quot;defines&quot;: { &quot;ENGINE_SLOTS_MAX&quot;: 12 }</code>. The build passes each one as a <code>-D</code> flag. <code>ENGINE_SLOTS_MAX</code>, <code>FONT_SLOTS_MAX</code>, and <code>ICON_CACHE_MAX</code> can each be raised this way, up to 254 for the slots and 255 for the fonts and the icon cache, and a value outside that stops the build. A name that is not a macro name, a value that is not a whole number, and a name the build sets itself, a <code>HAS_</code> switch or <code>BUILD_WATCHAPP</code>, stop the build with a message naming the face.</li>
@@ -568,8 +574,8 @@
 <li>Fixed the settings page saying Fallback to Manual Location also covers GPS being turned off. With Enable Phone GPS off the manual city is always used, and the toggle only decides what happens when GPS is on but cannot find the phone. Its description in <code>config-builder.ts</code> now says so.</li>
 </ul>
 <h2 id="400---2026-10-02"><a href="https://github.com/AKlitbo/pebble-app-framework/compare/v3.0.0...v4.0.0">4.0.0</a> - 2026-10-02</h2>
-<h3 id="framework-changes-16">Framework Changes</h3>
-<h4 id="added-22">Added</h4>
+<h3 id="framework-changes-17">Framework Changes</h3>
+<h4 id="added-23">Added</h4>
 <ul>
 <li>Added a <code>paf</code> key to the framework&#39;s <code>package.json</code> and to each plugin&#39;s, naming the build, its generators, what a face has to hold for each to apply, the checks it adds to <code>paf check</code>, the tools <code>paf tool &lt;face&gt; &lt;name&gt;</code> runs, and the scripts <code>paf lint</code> and <code>paf format</code> run. For a path under <code>src/pkjs/</code>, a family face&#39;s core counts too, at the matching folder under <code>core/pkjs/</code>. <code>paf build</code>, <code>paf gen</code>, <code>paf check</code>, <code>paf tool</code>, <code>paf lint</code>, and <code>paf format</code> read them, so a face&#39;s <code>package.json</code> no longer needs scripts that point into the framework. A face&#39;s own generators go under <code>gen</code> in its <code>paf.config.json</code>, each naming its script and the generator it runs after.</li>
 <li>Added <code>tools/build.ts</code>, which builds a face&#39;s <code>.pbw</code> with the same arguments and steps as <code>build.sh</code>, under Node like the framework&#39;s other tools.</li>
@@ -610,7 +616,7 @@
 <li>Fixed every framework tool exiting 0 having done nothing under a Node with no <code>import.meta.main</code>, which is 22 before 22.18, any 23, and 24 before 24.2. A generator reported success with nothing written, and <code>build.sh</code> stopped saying the unit had no faces. Each tool now stops with exit code 1 and names the Nodes that have it.</li>
 </ul>
 <h3 id="plugin-changes-7">Plugin Changes</h3>
-<h4 id="added-23">Added</h4>
+<h4 id="added-24">Added</h4>
 <ul>
 <li><strong>Code Style Plugin:</strong> Added the <code>code-style</code> plugin, which holds the house ESLint style and the ESLint packages, with <code>jiti</code> so an editor&#39;s ESLint can load a <code>.ts</code> config. List it under <code>plugins</code> and <code>paf lint</code> lints the unit with it, so a unit needs no <code>eslint.config.ts</code>, no <code>lint</code> script, and no ESLint packages of its own. A unit that adds rules keeps a <code>config/eslint.config.ts</code> that spreads the default export of <code>paf/plugins/code-style/eslint.config.ts</code> and adds to it. One at the unit&#39;s root is read too, which is where an editor&#39;s ESLint looks, and the one in <code>config/</code> wins when a unit has both. <code>paf lint</code> prints which config it used. <code>paf format</code> runs Prettier over a unit&#39;s CSS, JSON, and YAML once the unit sets <code>&quot;plugins&quot;: { &quot;code-style&quot;: { &quot;prettier&quot;: true } }</code>, and prints one line and passes until then. It never touches a generated file, <code>pebble.appinfo.json</code>, <code>package.json</code>, <code>package-lock.json</code>, <code>paf.config.json</code>, <code>resources/icons.json</code>, or a folder whose name starts with a dot other than <code>.github/</code>. A unit with no TypeScript passes <code>paf lint</code> with one line saying so.</li>
 </ul>
@@ -634,8 +640,8 @@
 <li><strong>Dev Plugin:</strong> <strong>Breaking:</strong> Removed <code>tools/dev/tap-walk.sh</code>. Replace anything that runs it with <code>paf tool &lt;face&gt; tap-walk</code>.</li>
 </ul>
 <h2 id="300---2026-09-27"><a href="https://github.com/AKlitbo/pebble-app-framework/compare/v2.2.0...v3.0.0">3.0.0</a> - 2026-09-27</h2>
-<h3 id="framework-changes-17">Framework Changes</h3>
-<h4 id="added-24">Added</h4>
+<h3 id="framework-changes-18">Framework Changes</h3>
+<h4 id="added-25">Added</h4>
 <ul>
 <li>Added <code>weather_reading_apply</code> and the <code>WeatherMessage</code> and <code>WeatherState</code> types in <code>core/weather/weather_reading.h</code>. They turn one weather message off the phone into the kept reading, and every missing value is converted there once.</li>
 <li>Added <code>StorePoll</code> with <code>store_poll_set</code> and <code>store_poll_turn</code> to <code>io/stores/store_poll.h</code>, the polling decisions the weather, stock, and calendar stores share. Each store keeps its own interval and its own first fetch.</li>
@@ -794,13 +800,13 @@
 <li>Fixed a setting only seeding from the watch when the face listed it by hand, so a select such as the temperature unit opened the settings page on its default rather than what the watch was set to. A phone with nothing saved now refetches weather, stocks, and the calendar once the watch&#39;s settings are seeded, where the first fetch ran on the defaults and a watch on Fahrenheit showed a Celsius reading as 22F. A face without <code>SETTINGS_FRESH</code> gets the same refetch on its first seed, and a setting with nothing saved now compares as its default, with a single value compared as text so a number default matches the string Clay saves, so a seed or first save that writes the default back no longer spends a second call.</li>
 </ul>
 <h2 id="220---2026-09-23"><a href="https://github.com/AKlitbo/pebble-app-framework/compare/v2.1.1...v2.2.0">2.2.0</a> - 2026-09-23</h2>
-<h3 id="framework-changes-18">Framework Changes</h3>
+<h3 id="framework-changes-19">Framework Changes</h3>
 <h4 id="changed-26">Changed</h4>
 <ul>
 <li>Renamed the repo to <code>pebble-app-framework</code>, and its package to match. GitHub redirects the old URL, so a face&#39;s <code>.gitmodules</code> keeps working. Point it at <code>https://github.com/AKlitbo/pebble-app-framework.git</code> and run <code>git submodule sync</code>. A face moving <code>lib</code> to this release has to run <code>npm install</code> and commit <code>package-lock.json</code>, because the lock names the <code>lib</code> workspace and its <code>node_modules</code> link after the package. <code>npm ci</code>, and so CI, fails until it does.</li>
 </ul>
 <h2 id="211---2026-09-22"><a href="https://github.com/AKlitbo/pebble-watchface-engine/compare/v2.1.0...v2.1.1">2.1.1</a> - 2026-09-22</h2>
-<h3 id="framework-changes-19">Framework Changes</h3>
+<h3 id="framework-changes-20">Framework Changes</h3>
 <h4 id="fixed-20">Fixed</h4>
 <ul>
 <li>Fixed <code>-DBUILD_WATCHAPP</code> never being passed, so an app target built as though it were a watchface. A face&#39;s <code>#ifdef BUILD_WATCHAPP</code> code now reaches the app, which for Gridlock is the weather request it makes as it opens. Run <code>npm run build:manifests</code> to rewrite the sandboxes, which <code>build.sh</code> and CI already do.</li>
@@ -819,16 +825,16 @@
 <li>Fixed an older calendar fetch that answered last overwriting a newer one, such as the old feed showing after the iCal URL changed. Only the newest fetch&#39;s answer is sent to the watch.</li>
 </ul>
 <h2 id="210---2026-09-20"><a href="https://github.com/AKlitbo/pebble-watchface-engine/compare/v2.0.0...v2.1.0">2.1.0</a> - 2026-09-20</h2>
-<h3 id="framework-changes-20">Framework Changes</h3>
-<h4 id="added-25">Added</h4>
+<h3 id="framework-changes-21">Framework Changes</h3>
+<h4 id="added-26">Added</h4>
 <ul>
 <li>Added <code>layout_has_any_block</code> in <code>c/core/layout/layout_string.h</code>, which says whether a layout wire string holds a placeable block. The catalog bound comes in as an argument.</li>
 <li>Added <code>layout_role_pick</code> in <code>c/core/layout/layout_role.h</code>, which picks between a face&#39;s day, night and Quiet Time layouts. A trigger with no layout assigned falls through to the next one rather than drawing an empty grid.</li>
 <li>Added time zones to a <code>locationsearch</code> field on a timezone key. It matches UTC, a zone name, or a typed offset such as <code>utc+05:30</code> as well as a city, and a zone pick persists <code>{label, offset, tz, fixed}</code> with no coordinates.</li>
 </ul>
 <h2 id="200---2026-09-17"><a href="https://github.com/AKlitbo/pebble-watchface-engine/compare/v1.1.0...v2.0.0">2.0.0</a> - 2026-09-17</h2>
-<h3 id="framework-changes-21">Framework Changes</h3>
-<h4 id="added-26">Added</h4>
+<h3 id="framework-changes-22">Framework Changes</h3>
+<h4 id="added-27">Added</h4>
 <ul>
 <li>Added <code>node-version</code> and <code>sdk-version</code> inputs to the <code>setup-pebble</code> action. Both are optional and default to Node 24 and the latest SDK.</li>
 <li>Added <code>report-memory</code> and <code>render-memory</code> actions, which rank each face&#39;s memory use in the CI run summary.</li>
@@ -884,14 +890,14 @@
 <li>Fixed the weather condition readout cutting a condition at the first underscore rather than at a trailing <code>_NIGHT</code>. <code>readout_weather_cond</code> now reads the generated label table, which applies the same rule as the phone.</li>
 </ul>
 <h2 id="110---2026-09-12"><a href="https://github.com/AKlitbo/pebble-watchface-engine/compare/v1.0.0...v1.1.0">1.1.0</a> - 2026-09-12</h2>
-<h3 id="framework-changes-22">Framework Changes</h3>
-<h4 id="added-27">Added</h4>
+<h3 id="framework-changes-23">Framework Changes</h3>
+<h4 id="added-28">Added</h4>
 <ul>
 <li>Added support for a repo that holds a single face at its root, laid out like a plain Pebble project with <code>config/</code>, <code>src/</code> and <code>resources/</code>. The build and the face release find that face by the name in its <code>config/pebble.appinfo.json</code>, and its changelog sits at the repo root.</li>
 </ul>
 <h2 id="100---2026-09-12"><a href="https://github.com/AKlitbo/pebble-watchface-engine/releases/tag/v1.0.0">1.0.0</a> - 2026-09-12</h2>
-<h3 id="framework-changes-23">Framework Changes</h3>
-<h4 id="added-28">Added</h4>
+<h3 id="framework-changes-24">Framework Changes</h3>
+<h4 id="added-29">Added</h4>
 <ul>
 <li>First release of the engine as its own repo, split out of the shared <code>lib/</code> in pebble-watchfaces.</li>
 </ul>
