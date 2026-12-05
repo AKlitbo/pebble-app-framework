@@ -13,10 +13,14 @@
 #include <pebble.h>
 
 #if (defined(DEV_MODE) && DEV_MODE) || (defined(FRAMES_LOG) && FRAMES_LOG)
+/** @brief 1 when the log lines print, so work that only feeds them can be skipped. */
 #define FRAME_LOG_ON 1
+/** @brief Prints one served frame log line, as APP_LOG does at info level. */
 #define FRAME_LOG(...) APP_LOG(APP_LOG_LEVEL_INFO, __VA_ARGS__)
 #else
+/** @brief 0 in a release build, where the log lines are left out. */
 #define FRAME_LOG_ON 0
+/** @brief Leaves the line and its arguments out of a release build. */
 #define FRAME_LOG(...) \
     do                 \
     {                  \
