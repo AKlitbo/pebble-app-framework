@@ -247,6 +247,42 @@ Macros</h2></td></tr>
 <tr class="memitem:af3f7cd976bebfe18d94f7bd7ba7f0c6c" id="r_af3f7cd976bebfe18d94f7bd7ba7f0c6c"><td class="memItemLeft"><a id="af3f7cd976bebfe18d94f7bd7ba7f0c6c" name="af3f7cd976bebfe18d94f7bd7ba7f0c6c"></a>
 #define&#160;</td><td class="memItemRight"><b>SETTINGS_REQUEST_FRESH</b>&#160;&#160;&#160;2</td></tr>
 <tr class="memdesc:af3f7cd976bebfe18d94f7bd7ba7f0c6c"><td class="mdescLeft">&#160;</td><td class="mdescRight">A settings request for only whether the watch booted empty. <br /></td></tr>
+<tr class="memitem:af65aa38269c2d1a8507adcbd839d586a" id="r_af65aa38269c2d1a8507adcbd839d586a"><td class="memItemLeft"><a id="af65aa38269c2d1a8507adcbd839d586a" name="af65aa38269c2d1a8507adcbd839d586a"></a>
+#define&#160;</td><td class="memItemRight"><b>FRAME_WIRE_VERSION</b>&#160;&#160;&#160;1</td></tr>
+<tr class="memdesc:af65aa38269c2d1a8507adcbd839d586a"><td class="mdescLeft">&#160;</td><td class="mdescRight">The version both served frame messages open with. <br /></td></tr>
+<tr class="memitem:afc6f65c71ca0d1e019070c4b1ee3ba9c" id="r_afc6f65c71ca0d1e019070c4b1ee3ba9c"><td class="memItemLeft"><a id="afc6f65c71ca0d1e019070c4b1ee3ba9c" name="afc6f65c71ca0d1e019070c4b1ee3ba9c"></a>
+#define&#160;</td><td class="memItemRight"><b>FRAME_WIRE_UNIT</b>&#160;&#160;&#160;256</td></tr>
+<tr class="memdesc:afc6f65c71ca0d1e019070c4b1ee3ba9c"><td class="mdescLeft">&#160;</td><td class="mdescRight">A served frame chunk starts on a multiple of this, the most one persist value holds. <br /></td></tr>
+<tr class="memitem:ab99bb470d572f730b69d879f8f84183a" id="r_ab99bb470d572f730b69d879f8f84183a"><td class="memItemLeft"><a id="ab99bb470d572f730b69d879f8f84183a" name="ab99bb470d572f730b69d879f8f84183a"></a>
+#define&#160;</td><td class="memItemRight"><b>FRAME_WIRE_MAX_WANT</b>&#160;&#160;&#160;3</td></tr>
+<tr class="memdesc:ab99bb470d572f730b69d879f8f84183a"><td class="mdescLeft">&#160;</td><td class="mdescRight">How many frames one request asks for. <br /></td></tr>
+<tr class="memitem:a54b39627d9d75954609331790949fec7" id="r_a54b39627d9d75954609331790949fec7"><td class="memItemLeft"><a id="a54b39627d9d75954609331790949fec7" name="a54b39627d9d75954609331790949fec7"></a>
+#define&#160;</td><td class="memItemRight"><b>FRAME_WIRE_SLOT_UNITS</b>&#160;&#160;&#160;32</td></tr>
+<tr class="memdesc:a54b39627d9d75954609331790949fec7"><td class="mdescLeft">&#160;</td><td class="mdescRight">How many chunk units one kept frame can take. <br /></td></tr>
+<tr class="memitem:ad17a404660cf3b7f1c503601658b57d1" id="r_ad17a404660cf3b7f1c503601658b57d1"><td class="memItemLeft"><a id="ad17a404660cf3b7f1c503601658b57d1" name="ad17a404660cf3b7f1c503601658b57d1"></a>
+#define&#160;</td><td class="memItemRight"><b>FRAME_WIRE_NOT_AVAILABLE</b>&#160;&#160;&#160;1</td></tr>
+<tr class="memdesc:ad17a404660cf3b7f1c503601658b57d1"><td class="mdescLeft">&#160;</td><td class="mdescRight">The flag on a chunk for a frame the phone does not have. <br /></td></tr>
+<tr class="memitem:a8e2a690acd19ad6deedd0ca672dfd97b" id="r_a8e2a690acd19ad6deedd0ca672dfd97b"><td class="memItemLeft"><a id="a8e2a690acd19ad6deedd0ca672dfd97b" name="a8e2a690acd19ad6deedd0ca672dfd97b"></a>
+#define&#160;</td><td class="memItemRight"><b>FRAME_PLATFORM_APLITE</b>&#160;&#160;&#160;0</td></tr>
+<tr class="memdesc:a8e2a690acd19ad6deedd0ca672dfd97b"><td class="mdescLeft">&#160;</td><td class="mdescRight">The code a request carries from aplite. <br /></td></tr>
+<tr class="memitem:a59b3d4bcdcb8d7f6b496683be653c59b" id="r_a59b3d4bcdcb8d7f6b496683be653c59b"><td class="memItemLeft"><a id="a59b3d4bcdcb8d7f6b496683be653c59b" name="a59b3d4bcdcb8d7f6b496683be653c59b"></a>
+#define&#160;</td><td class="memItemRight"><b>FRAME_PLATFORM_BASALT</b>&#160;&#160;&#160;1</td></tr>
+<tr class="memdesc:a59b3d4bcdcb8d7f6b496683be653c59b"><td class="mdescLeft">&#160;</td><td class="mdescRight">The code a request carries from basalt. <br /></td></tr>
+<tr class="memitem:a8fce69bb4d33d65664ea08a76fcaad8c" id="r_a8fce69bb4d33d65664ea08a76fcaad8c"><td class="memItemLeft"><a id="a8fce69bb4d33d65664ea08a76fcaad8c" name="a8fce69bb4d33d65664ea08a76fcaad8c"></a>
+#define&#160;</td><td class="memItemRight"><b>FRAME_PLATFORM_CHALK</b>&#160;&#160;&#160;2</td></tr>
+<tr class="memdesc:a8fce69bb4d33d65664ea08a76fcaad8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">The code a request carries from chalk. <br /></td></tr>
+<tr class="memitem:a50e024300e0c0acb16bc50a0d01fe051" id="r_a50e024300e0c0acb16bc50a0d01fe051"><td class="memItemLeft"><a id="a50e024300e0c0acb16bc50a0d01fe051" name="a50e024300e0c0acb16bc50a0d01fe051"></a>
+#define&#160;</td><td class="memItemRight"><b>FRAME_PLATFORM_DIORITE</b>&#160;&#160;&#160;3</td></tr>
+<tr class="memdesc:a50e024300e0c0acb16bc50a0d01fe051"><td class="mdescLeft">&#160;</td><td class="mdescRight">The code a request carries from diorite. <br /></td></tr>
+<tr class="memitem:ad789f0807d7e2a3dae3b970b1f267091" id="r_ad789f0807d7e2a3dae3b970b1f267091"><td class="memItemLeft"><a id="ad789f0807d7e2a3dae3b970b1f267091" name="ad789f0807d7e2a3dae3b970b1f267091"></a>
+#define&#160;</td><td class="memItemRight"><b>FRAME_PLATFORM_EMERY</b>&#160;&#160;&#160;4</td></tr>
+<tr class="memdesc:ad789f0807d7e2a3dae3b970b1f267091"><td class="mdescLeft">&#160;</td><td class="mdescRight">The code a request carries from emery. <br /></td></tr>
+<tr class="memitem:a005790cbe085daee6b9b8ef11e4df433" id="r_a005790cbe085daee6b9b8ef11e4df433"><td class="memItemLeft"><a id="a005790cbe085daee6b9b8ef11e4df433" name="a005790cbe085daee6b9b8ef11e4df433"></a>
+#define&#160;</td><td class="memItemRight"><b>FRAME_PLATFORM_FLINT</b>&#160;&#160;&#160;5</td></tr>
+<tr class="memdesc:a005790cbe085daee6b9b8ef11e4df433"><td class="mdescLeft">&#160;</td><td class="mdescRight">The code a request carries from flint. <br /></td></tr>
+<tr class="memitem:a3cbc4b44520afa37e41f6aef338a062f" id="r_a3cbc4b44520afa37e41f6aef338a062f"><td class="memItemLeft"><a id="a3cbc4b44520afa37e41f6aef338a062f" name="a3cbc4b44520afa37e41f6aef338a062f"></a>
+#define&#160;</td><td class="memItemRight"><b>FRAME_PLATFORM_GABBRO</b>&#160;&#160;&#160;6</td></tr>
+<tr class="memdesc:a3cbc4b44520afa37e41f6aef338a062f"><td class="mdescLeft">&#160;</td><td class="mdescRight">The code a request carries from gabbro. <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Strip caps and marker values shared by the phone and the watch. </p>

@@ -4,6 +4,8 @@ var dir_79e18834c76ec8be8edbbd8c85c2326f =
     [ "calendar_wire.h", "calendar__wire_8h.html", "calendar__wire_8h" ],
     [ "coords.c", "coords_8c.html", "coords_8c" ],
     [ "coords.h", "coords_8h.html", "coords_8h" ],
+    [ "frame_wire.c", "frame__wire_8c.html", "frame__wire_8c" ],
+    [ "frame_wire.h", "frame__wire_8h.html", "frame__wire_8h" ],
     [ "music_art.c", "music__art_8c.html", "music__art_8c" ],
     [ "music_art.h", "music__art_8h.html", "music__art_8h" ],
     [ "music_track.c", "music__track_8c.html", "music__track_8c" ],

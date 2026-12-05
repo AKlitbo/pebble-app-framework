@@ -12,5 +12,6 @@ var searchData=
   ['title_9',['title',['../structCalendarEvent.html#a6fc555791791a4a6738122267e7891fa',1,'CalendarEvent::title'],['../structMusicTrack.html#a583668c50deecc86873ee1e656d27055',1,'MusicTrack::title'],['../structMusicSeed.html#a3af3b5747a6be4137b9539836a1ee61a',1,'MusicSeed::title'],['../structDevEvent.html#af5e1419132bd816da719aa078b5d9b5f',1,'DevEvent::title']]],
   ['to_10',['to',['../structTimeBandSpan.html#a0520d74d4aa34d60477daf1e2845e6e7',1,'TimeBandSpan']]],
   ['today_11',['today',['../structHrvLog.html#a55a17799c1b88a50a3c0ae498d46bbe7',1,'HrvLog']]],
-  ['type_12',['type',['../structSettingField.html#ae67eb62444a3ef84ce77260694c533c1',1,'SettingField::type'],['../structDevSetting.html#a2dd05a5ca53bdb72928c78a4b4427089',1,'DevSetting::type']]]
+  ['total_12',['total',['../structFrameTransfer.html#a724b29b8c92c527d3b064db616c5a2ec',1,'FrameTransfer::total'],['../structFrameChunk.html#ab28d7cf9814d9c4119c5c96720edb7d0',1,'FrameChunk::total']]],
+  ['type_13',['type',['../structSettingField.html#ae67eb62444a3ef84ce77260694c533c1',1,'SettingField::type'],['../structDevSetting.html#a2dd05a5ca53bdb72928c78a4b4427089',1,'DevSetting::type']]]
 ];

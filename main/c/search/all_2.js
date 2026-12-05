@@ -32,6 +32,9 @@ var searchData=
   ['btvibepolicy_29',['BtVibePolicy',['../group__lib__stores.html#ga96c4cb6d425115a65f787896786b232f',1,'system_store.h']]],
   ['build_30',['build',['../engine_8c.html#a79a6b7fc5a64b226b38077e891474536',1,'engine.c']]],
   ['build_5findex_31',['build_index',['../settings_8c.html#a06306d4021a430cb7838afe79711bc82',1,'settings.c']]],
-  ['burst_5fstate_32',['burst_state',['../health__hrv_8c.html#ad1e68f4522e89cf530f16fc0b97b5794',1,'health_hrv.c']]],
-  ['bytes_5fle_2eh_33',['bytes_le.h',['../bytes__le_8h.html',1,'']]]
+  ['bundled_32',['bundled',['../structFrameLinkConfig.html#abdb2d081c683dc925a51b88d7e02e7fc',1,'FrameLinkConfig']]],
+  ['bundled_5fcount_33',['bundled_count',['../structFrameLinkConfig.html#a3c3bcdd390aabc6ef5782bdd3f30fa44',1,'FrameLinkConfig']]],
+  ['bundledframe_34',['BundledFrame',['../structBundledFrame.html',1,'']]],
+  ['burst_5fstate_35',['burst_state',['../health__hrv_8c.html#ad1e68f4522e89cf530f16fc0b97b5794',1,'health_hrv.c']]],
+  ['bytes_5fle_2eh_36',['bytes_le.h',['../bytes__le_8h.html',1,'']]]
 ];

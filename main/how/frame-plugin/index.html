@@ -113,6 +113,7 @@
 <ul>
 <li><a href="../../how/icons-plugin/">The Icons Plugin</a></li>
 <li class="current"><a href="../../how/frame-plugin/" aria-current="page">The Frame Plugin</a></li>
+<li><a href="../../how/served-frames/">Served Frames</a></li>
 <li><a href="../../how/thumbnails-plugin/">The Thumbnails Plugin</a></li>
 <li><a href="../../how/dev-plugin/">The Dev Plugin</a></li>
 </ul>
@@ -128,7 +129,7 @@
           <h1>The Frame Plugin</h1>
           
           <div class="readme"><p>The <code>frame</code> plugin turns a face&#39;s frame, drawn as an HTML page with CSS, into the background picture the watch shows behind its readouts. <code>paf gen &lt;face&gt; background</code> opens the page in Firefox, empties out the live text the watch draws for itself, takes a picture of the screen area at several times its size, shrinks it to the watch&#39;s screen, and writes one PNG for each frame and theme on each platform the face targets. It can fold a bake down to sixteen colours, which halves the memory the watch needs to hold it, and it carries the Pebble palette as CSS variables so a frame&#39;s fills land on colours the watch can show.</p>
-<p>The generator is <a href="https://github.com/AKlitbo/pebble-app-framework/blob/404a126fdf82597f2877ff9c58ec72a40bd2e873/src/plugins/frame/generate-background.ts"><code>generate-background.ts</code></a>, and the plugin&#39;s <a href="https://github.com/AKlitbo/pebble-app-framework/blob/404a126fdf82597f2877ff9c58ec72a40bd2e873/src/plugins/frame/package.json"><code>package.json</code></a> tells <code>paf</code> how to run it. The palette is <a href="https://github.com/AKlitbo/pebble-app-framework/blob/404a126fdf82597f2877ff9c58ec72a40bd2e873/src/plugins/frame/css/pebble-colors.css"><code>pebble-colors.css</code></a>, beside it under <code>src/plugins/frame/</code>.</p>
+<p>The generator is <a href="https://github.com/AKlitbo/pebble-app-framework/blob/4d7b170a8cdceae81e37393c209833545a0522c1/src/plugins/frame/generate-background.ts"><code>generate-background.ts</code></a>, and the plugin&#39;s <a href="https://github.com/AKlitbo/pebble-app-framework/blob/4d7b170a8cdceae81e37393c209833545a0522c1/src/plugins/frame/package.json"><code>package.json</code></a> tells <code>paf</code> how to run it. The palette is <a href="https://github.com/AKlitbo/pebble-app-framework/blob/4d7b170a8cdceae81e37393c209833545a0522c1/src/plugins/frame/css/pebble-colors.css"><code>pebble-colors.css</code></a>, beside it under <code>src/plugins/frame/</code>.</p>
 <pre class="mermaid">flowchart LR
   config[&quot;frame.config.json&quot;] --&gt; gen[&quot;paf gen bakes it in Firefox&quot;]
   page[&quot;the frame page and its stylesheets&quot;] --&gt; gen
@@ -298,6 +299,10 @@ resources/images/
 <p><strong>Lower Caps.</strong> Sixteen is the cap that matters most, but the same rule holds lower down. A cap of four keeps a frame drawn in two or three colours at two bits a pixel, half the memory of four bits.</p>
 <p><strong>Making the Build Refuse Instead.</strong> The cap only covers bakes made with it. The SDK can also stop a build whose background has gone over, through the bitmap&#39;s <code>memoryFormat</code> in the appinfo. <code>SmallestPalette</code> packs at the smallest bit depth up to four bits, and fails the build with too many colours rather than storing the bitmap at eight:</p>
 <pre class="shiki site" style="background-color:var(--code-background);color:var(--code-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--code-foreground)">{ </span><span style="color:var(--code-token-keyword)">"type"</span><span style="color:var(--code-token-punctuation)">:</span><span style="color:var(--code-token-string-expression)"> "bitmap"</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-token-keyword)"> "name"</span><span style="color:var(--code-token-punctuation)">:</span><span style="color:var(--code-token-string-expression)"> "IMAGE_BG_DAY"</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-token-keyword)"> "file"</span><span style="color:var(--code-token-punctuation)">:</span><span style="color:var(--code-token-string-expression)"> "images/background.png"</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-token-keyword)"> "memoryFormat"</span><span style="color:var(--code-token-punctuation)">:</span><span style="color:var(--code-token-string-expression)"> "SmallestPalette"</span><span style="color:var(--code-foreground)"> }</span></span></code></pre>
+<h2 id="serving-frames-from-the-phone">Serving Frames from the Phone</h2>
+<p>A face with more frames than its resource pack holds can keep most of them on the phone. <code>serve</code> in the frame config names the frames to keep on the watch, and the phone sends every other one the first time the watch wants it:</p>
+<pre class="shiki site" style="background-color:var(--code-background);color:var(--code-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--code-token-string-expression)">"serve"</span><span style="color:var(--code-foreground)">: { </span><span style="color:var(--code-token-keyword)">"bundle"</span><span style="color:var(--code-token-punctuation)">:</span><span style="color:var(--code-foreground)"> [</span><span style="color:var(--code-token-string-expression)">"seasons/winter"</span><span style="color:var(--code-foreground)">] }</span></span></code></pre>
+<p><code>paf gen &lt;face&gt; served</code> packs the served frames and writes the tables the watch and the phone read, and <code>paf check</code> reports one that has fallen behind its baked PNGs. A face without <code>serve</code> bakes every frame onto the watch as before. <a href="../../how/served-frames/">Served Frames</a> covers all of it.</p>
 <h2 id="the-output-files">The Output Files</h2>
 <p>Every PNG carries its platform as a <code>~&lt;platform&gt;</code> tag, and its name comes from what was baked. A <code>&lt;frame&gt;</code> in a folder goes in with each <code>/</code> as a <code>-</code>:</p>
 <table>
@@ -339,7 +344,7 @@ resources/images/
 </div>
           <nav class="page-steps" aria-label="Previous and next pages">
 <a class="page-step page-step-prev" rel="prev" href="../../how/icons-plugin/"><span>Previous</span>The Icons Plugin</a>
-<a class="page-step page-step-next" rel="next" href="../../how/thumbnails-plugin/"><span>Next</span>The Thumbnails Plugin</a>
+<a class="page-step page-step-next" rel="next" href="../../how/served-frames/"><span>Next</span>Served Frames</a>
 </nav>
         </main>
       </div>

@@ -66,10 +66,11 @@ var searchData=
   ['today_63',['today',['../structHrvLog.html#a55a17799c1b88a50a3c0ae498d46bbe7',1,'HrvLog']]],
   ['token_5fat_64',['token_at',['../beats_8c.html#af9f96a0956b8fe8f3c08e08739e8a28d',1,'beats.c']]],
   ['token_5frow_65',['TOKEN_ROW',['../wx__cond_8c.html#a38e8519bb5d4dd403429252c1993223b',1,'wx_cond.c']]],
-  ['tuple_5fint_5for_66',['tuple_int_or',['../group__lib__io.html#ga2efbc3a4f1c2f061db644fae33148a15',1,'tuple_int_or(const Tuple *tuple, int32_t fallback):&#160;tuple_read.c'],['../group__lib__io.html#ga2efbc3a4f1c2f061db644fae33148a15',1,'tuple_int_or(const Tuple *tuple, int32_t fallback):&#160;tuple_read.c']]],
-  ['tuple_5fnumber_5for_67',['tuple_number_or',['../group__lib__io.html#ga3d6f1eecd7cf908b32fe3f73a2b428a7',1,'tuple_number_or(const Tuple *tuple, int32_t fallback):&#160;tuple_read.c'],['../group__lib__io.html#ga3d6f1eecd7cf908b32fe3f73a2b428a7',1,'tuple_number_or(const Tuple *tuple, int32_t fallback):&#160;tuple_read.c']]],
-  ['tuple_5fread_2ec_68',['tuple_read.c',['../tuple__read_8c.html',1,'']]],
-  ['tuple_5fread_2eh_69',['tuple_read.h',['../tuple__read_8h.html',1,'']]],
-  ['tuple_5fstr_5for_70',['tuple_str_or',['../group__lib__io.html#ga86dd1adef099205e5eb8c1d52b03ce96',1,'tuple_str_or(const Tuple *tuple, const char *fallback):&#160;tuple_read.c'],['../group__lib__io.html#ga86dd1adef099205e5eb8c1d52b03ce96',1,'tuple_str_or(const Tuple *tuple, const char *fallback):&#160;tuple_read.c']]],
-  ['type_71',['type',['../structSettingField.html#ae67eb62444a3ef84ce77260694c533c1',1,'SettingField::type'],['../structDevSetting.html#a2dd05a5ca53bdb72928c78a4b4427089',1,'DevSetting::type']]]
+  ['total_66',['total',['../structFrameTransfer.html#a724b29b8c92c527d3b064db616c5a2ec',1,'FrameTransfer::total'],['../structFrameChunk.html#ab28d7cf9814d9c4119c5c96720edb7d0',1,'FrameChunk::total']]],
+  ['tuple_5fint_5for_67',['tuple_int_or',['../group__lib__io.html#ga2efbc3a4f1c2f061db644fae33148a15',1,'tuple_int_or(const Tuple *tuple, int32_t fallback):&#160;tuple_read.c'],['../group__lib__io.html#ga2efbc3a4f1c2f061db644fae33148a15',1,'tuple_int_or(const Tuple *tuple, int32_t fallback):&#160;tuple_read.c']]],
+  ['tuple_5fnumber_5for_68',['tuple_number_or',['../group__lib__io.html#ga3d6f1eecd7cf908b32fe3f73a2b428a7',1,'tuple_number_or(const Tuple *tuple, int32_t fallback):&#160;tuple_read.c'],['../group__lib__io.html#ga3d6f1eecd7cf908b32fe3f73a2b428a7',1,'tuple_number_or(const Tuple *tuple, int32_t fallback):&#160;tuple_read.c']]],
+  ['tuple_5fread_2ec_69',['tuple_read.c',['../tuple__read_8c.html',1,'']]],
+  ['tuple_5fread_2eh_70',['tuple_read.h',['../tuple__read_8h.html',1,'']]],
+  ['tuple_5fstr_5for_71',['tuple_str_or',['../group__lib__io.html#ga86dd1adef099205e5eb8c1d52b03ce96',1,'tuple_str_or(const Tuple *tuple, const char *fallback):&#160;tuple_read.c'],['../group__lib__io.html#ga86dd1adef099205e5eb8c1d52b03ce96',1,'tuple_str_or(const Tuple *tuple, const char *fallback):&#160;tuple_read.c']]],
+  ['type_72',['type',['../structSettingField.html#ae67eb62444a3ef84ce77260694c533c1',1,'SettingField::type'],['../structDevSetting.html#a2dd05a5ca53bdb72928c78a4b4427089',1,'DevSetting::type']]]
 ];

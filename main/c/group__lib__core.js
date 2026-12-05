@@ -50,6 +50,7 @@ var group__lib__core =
     [ "bytes_le.h", "bytes__le_8h.html", null ],
     [ "callback_list.c", "callback__list_8c.html", null ],
     [ "callback_list.h", "callback__list_8h.html", null ],
+    [ "frame_index.h", "frame__index_8h.html", null ],
     [ "link_change.h", "link__change_8h.html", null ],
     [ "store_live.h", "store__live_8h.html", null ],
     [ "layout_string.c", "layout__string_8c.html", null ],
@@ -70,6 +71,7 @@ var group__lib__core =
     [ "text_case.h", "text__case_8h.html", null ],
     [ "font_slots.c", "font__slots_8c.html", null ],
     [ "font_slots.h", "font__slots_8h.html", null ],
+    [ "frame_show.h", "frame__show_8h.html", null ],
     [ "distance.c", "distance_8c.html", null ],
     [ "distance.h", "distance_8h.html", null ],
     [ "wind.c", "wind_8c.html", null ],
@@ -91,6 +93,7 @@ var group__lib__core =
     [ "calendar_wire.h", "calendar__wire_8h.html", null ],
     [ "coords.c", "coords_8c.html", null ],
     [ "coords.h", "coords_8h.html", null ],
+    [ "frame_wire.h", "frame__wire_8h.html", null ],
     [ "music_art.c", "music__art_8c.html", null ],
     [ "music_art.h", "music__art_8h.html", null ],
     [ "music_track.c", "music__track_8c.html", null ],
@@ -179,6 +182,25 @@ var group__lib__core =
       [ "entries", "structCallbackList.html#a7cb0e28a0c100340f47600574a57e79a", null ],
       [ "max", "structCallbackList.html#ad33600bd393ae2c2c781e19ac92d9daa", null ]
     ] ],
+    [ "FrameSlot", "structFrameSlot.html", [
+      [ "hash", "structFrameSlot.html#a30bab23e1057154713dec721b0821cf0", null ],
+      [ "id", "structFrameSlot.html#a0d73740d51bd8ebd95c290c2ef8bc6ce", null ],
+      [ "len", "structFrameSlot.html#a3c68953fd8b51de8c02120a764f5a1a5", null ],
+      [ "seq", "structFrameSlot.html#aa99cbfd562ec674c970d76931b9466a7", null ],
+      [ "state", "structFrameSlot.html#a9cf38693f6b4189cb27889cb5fd4a690", null ]
+    ] ],
+    [ "FrameIndex", "structFrameIndex.html", [
+      [ "seq", "structFrameIndex.html#aff87ec0e092fac10a9a103266517e03e", null ],
+      [ "slots", "structFrameIndex.html#a871c63480da10ea8a24035fa74078cc6", null ]
+    ] ],
+    [ "FrameTransfer", "structFrameTransfer.html", [
+      [ "active", "structFrameTransfer.html#aa5da298bd5a27398e382e122acce9b1a", null ],
+      [ "hash", "structFrameTransfer.html#afbfcb7219be92ee4f9da81f07b22ad6c", null ],
+      [ "id", "structFrameTransfer.html#a48cc41bc3e22cae4eb1ae8a3661a848c", null ],
+      [ "next", "structFrameTransfer.html#a59bcee05dbcc27cf1d11c7dd9fdf5d74", null ],
+      [ "slot", "structFrameTransfer.html#a45c717960929357b4810cfe58f796b76", null ],
+      [ "total", "structFrameTransfer.html#a724b29b8c92c527d3b064db616c5a2ec", null ]
+    ] ],
     [ "LinkState", "structLinkState.html", [
       [ "connected", "structLinkState.html#a1e23f35e88c771bf6c15b7af729f4997", null ],
       [ "seeded", "structLinkState.html#a1897bf6317866c03d247834e9826dbee", null ]
@@ -187,6 +209,16 @@ var group__lib__core =
       [ "count", "structFontSlots.html#ac8b4c11c8402208fa0c24b6f25e9c29a", null ],
       [ "handles", "structFontSlots.html#afac089c41cbf3630803b0196b642c052", null ],
       [ "states", "structFontSlots.html#a108607742ea5763b94a195e067184c5e", null ]
+    ] ],
+    [ "FrameHold", "structFrameHold.html", [
+      [ "active", "structFrameHold.html#a0775f227ddc6f8a8d449a522d21e24e1", null ],
+      [ "id", "structFrameHold.html#ab4956df1d291480eebfffa4b1bbb818d", null ],
+      [ "over", "structFrameHold.html#a43e21085c4dfaa8d4102d7b5ba37ec28", null ]
+    ] ],
+    [ "FrameShowStep", "structFrameShowStep.html", [
+      [ "show", "structFrameShowStep.html#a71c7a27e27308200f1664b866ea7cf6d", null ],
+      [ "start", "structFrameShowStep.html#a4218764f706dcfdf53b43bc90a8715c0", null ],
+      [ "stop", "structFrameShowStep.html#a6bbff3bc97c0e68f6459a279f58e7320", null ]
     ] ],
     [ "WeatherMessage", "structWeatherMessage.html", [
       [ "cond", "structWeatherMessage.html#af788f75769fe248ae57b11f9eb626fdd", null ],
@@ -254,6 +286,19 @@ var group__lib__core =
       [ "count", "structCalendarStrip.html#a72c606e3a79d61f51137e7ab7630ffd2", null ],
       [ "event", "structCalendarStrip.html#ab1ebd00551b1b306009bf85fca08746e", null ]
     ] ],
+    [ "FrameKey", "structFrameKey.html", [
+      [ "hash", "structFrameKey.html#abebd0a9eee5be159e350bb1aba6a3d31", null ],
+      [ "id", "structFrameKey.html#a671ac2899d58ae4e8c4130fb44bbb152", null ]
+    ] ],
+    [ "FrameChunk", "structFrameChunk.html", [
+      [ "flags", "structFrameChunk.html#ac4cbc4d056a232aa3534879f10a812f6", null ],
+      [ "hash", "structFrameChunk.html#a6a6b690985bddb67d5917fb7192a24fb", null ],
+      [ "id", "structFrameChunk.html#a4145039efcacd29976b3f57e7bd08a94", null ],
+      [ "length", "structFrameChunk.html#a7db60d22768a4b691e6a174bb9e13b2d", null ],
+      [ "offset", "structFrameChunk.html#aaedc37571c03bbfc8dc8f899b06096a9", null ],
+      [ "payload", "structFrameChunk.html#ad937a0f79bc13b8d93740c4e929829c5", null ],
+      [ "total", "structFrameChunk.html#ab28d7cf9814d9c4119c5c96720edb7d0", null ]
+    ] ],
     [ "MusicArt", "structMusicArt.html", [
       [ "colours", "structMusicArt.html#aac21bd644af45e30cb42b8b98441e6d7", null ],
       [ "height", "structMusicArt.html#ab8b474ef20a9e57f30e36a63e58fae9c", null ],
@@ -297,6 +342,19 @@ var group__lib__core =
       [ "col", "structWeatherDaily.html#a989f24bc5dd7bd2740be75a9b1be6904", null ],
       [ "count", "structWeatherDaily.html#abbd4a49f7df11b0756e1418e49fb391b", null ]
     ] ],
+    [ "FRAME_CACHE_CHUNKS", "group__lib__core.html#ga9b5ad2fadd9bb566516b54f4e7d1d940", null ],
+    [ "FRAME_CACHE_SLOTS", "group__lib__core.html#gaa944e1c9b9af25aabda4b5048bc3c10f", null ],
+    [ "FRAME_INDEX_BYTES", "group__lib__core.html#ga6da28efa8cb35fca74e71097f663b46c", null ],
+    [ "FRAME_INDEX_VERSION", "group__lib__core.html#ga10c376b69bbae1a1e48bd092ac41dce9", null ],
+    [ "FRAME_MAX_BYTES", "group__lib__core.html#gafd2ea83cf5a641afe6c9945230172fd6", null ],
+    [ "FRAME_PLATFORM_UNKNOWN", "group__lib__core.html#ga45d710b01cf1360153f2865260766560", null ],
+    [ "FRAME_WIRE_BUDGET_CAP", "group__lib__core.html#gab7fd72ce9ee77760da8a5f42d85f6c0d", null ],
+    [ "FRAME_WIRE_FNV_START", "group__lib__core.html#gae9a18ac08387b9994a1cc1b8762a9ff2", null ],
+    [ "FRAME_WIRE_FRAME_MAX", "group__lib__core.html#gaadf15b149c70f560686999daa51461aa", null ],
+    [ "FRAME_WIRE_HEADER", "group__lib__core.html#gaf44641c2f1dcf5afb7009253c847b91b", null ],
+    [ "FRAME_WIRE_INBOX_OVERHEAD", "group__lib__core.html#ga056a36fe82f3613a1b22c4d3af2eccb4", null ],
+    [ "FRAME_WIRE_REQUEST_HEADER", "group__lib__core.html#gae074dfaa1dd8dd08b0c54607ea8a2dfa", null ],
+    [ "FRAME_WIRE_REQUEST_MAX", "group__lib__core.html#ga96388c39a1046b180595d3b506ddc2ad", null ],
     [ "GOAL_LATCH_BIT", "group__lib__core.html#ga28950c5df4ab807d7d67670be557c6a6", null ],
     [ "GOAL_LATCH_EMPTY", "group__lib__core.html#gabcf2faf3c7b9b8317e27def352a2baa6", null ],
     [ "GOAL_VIBE_PATTERN_MAX", "group__lib__core.html#gac243a4f6f24739af981d774ec0239a18", null ],
@@ -356,6 +414,21 @@ var group__lib__core =
       [ "FONT_SLOT_UNOWNED", "group__lib__core.html#ggabd8aa4927cda7d0e7c6d41f16b59773ca6ed032047afedb5d59c723e1eebe67d1", null ],
       [ "FONT_SLOT_OWNED", "group__lib__core.html#ggabd8aa4927cda7d0e7c6d41f16b59773ca5864de48c2c19f5bd37e2f160930b2ef", null ],
       [ "FONT_SLOT_LOADED", "group__lib__core.html#ggabd8aa4927cda7d0e7c6d41f16b59773cae0f587a65b22db60cbab2e14657bb54e", null ]
+    ] ],
+    [ "FrameChunkStep", "group__lib__core.html#ga6f6ede7f59233fe54afc1afaf673d27f", [
+      [ "FRAME_CHUNK_START", "group__lib__core.html#gga6f6ede7f59233fe54afc1afaf673d27fa2aafc46baad9e5db429a9ad3162b3236", null ],
+      [ "FRAME_CHUNK_WRITE", "group__lib__core.html#gga6f6ede7f59233fe54afc1afaf673d27fadb878c4815fe18ec535c1e240c3ab942", null ],
+      [ "FRAME_CHUNK_SKIP", "group__lib__core.html#gga6f6ede7f59233fe54afc1afaf673d27fad444d1946f01eeb751373c4d85df2184", null ],
+      [ "FRAME_CHUNK_REFUSE", "group__lib__core.html#gga6f6ede7f59233fe54afc1afaf673d27fa879c79f98d8fdbc5d48384acb77a2511", null ]
+    ] ],
+    [ "FrameShow", "group__lib__core.html#ga5cb80b352ae8b37f792940079974a7d5", [
+      [ "FRAME_SHOW_WANTED", "group__lib__core.html#gga5cb80b352ae8b37f792940079974a7d5a9a95993b430b77e157fc3831841aea98", null ],
+      [ "FRAME_SHOW_KEEP", "group__lib__core.html#gga5cb80b352ae8b37f792940079974a7d5a05223db770778120291c08c3caaf6cb0", null ],
+      [ "FRAME_SHOW_FALLBACK", "group__lib__core.html#gga5cb80b352ae8b37f792940079974a7d5a25dfeba8306a5af765c9fd5a77623bb3", null ]
+    ] ],
+    [ "FrameSlotState", "group__lib__core.html#ga464c799a59c47d6033e36ac5aa0e2e4c", [
+      [ "FRAME_SLOT_EMPTY", "group__lib__core.html#gga464c799a59c47d6033e36ac5aa0e2e4caea8748575608aa19256443a1a3976e51", null ],
+      [ "FRAME_SLOT_VALID", "group__lib__core.html#gga464c799a59c47d6033e36ac5aa0e2e4ca929aca1919525b4a8fb175324c2697f5", null ]
     ] ],
     [ "GoalLatchGoal", "group__lib__core.html#ga7b98b8d053da1e5e427ee85865aa164b", [
       [ "GOAL_LATCH_STEPS", "group__lib__core.html#gga7b98b8d053da1e5e427ee85865aa164ba2b5fb3c246dd8bb2ce7500002f2275ae", null ],
@@ -468,6 +541,22 @@ var group__lib__core =
     [ "forecast_days_past", "group__lib__core.html#ga2f750b53c34d89db9ce79a2a252ebf02", null ],
     [ "forecast_hours_past", "group__lib__core.html#ga39e6efbba632aacf61875379354b1c38", null ],
     [ "fraction_px", "group__lib__core.html#ga9ed357804da26e96f0ae19aa3d02873f", null ],
+    [ "frame_index_begin", "group__lib__core.html#gafcc155da1db9d0842cc22a1e2cae0fa6", null ],
+    [ "frame_index_chunks", "group__lib__core.html#gaf526f494d31b82e3ec19203922e3283b", null ],
+    [ "frame_index_clear", "group__lib__core.html#ga67868e871cf49a2f1b1e7f928af27a6c", null ],
+    [ "frame_index_commit", "group__lib__core.html#ga0b6b83f7a05c2f2713bce6c83b435cfa", null ],
+    [ "frame_index_find", "group__lib__core.html#ga66cdad0a0a2885a4b0cf08d6154018c2", null ],
+    [ "frame_index_pick", "group__lib__core.html#gab36e676ab7d8ebe398156c0ded2d0f5d", null ],
+    [ "frame_index_read", "group__lib__core.html#ga8031f0504903488217c4636f8fa8b247", null ],
+    [ "frame_index_reset", "group__lib__core.html#ga8cc03cd423b7c62c1e495c81278db30d", null ],
+    [ "frame_index_write", "group__lib__core.html#ga51d1976ac4d22bfb32ba696320168255", null ],
+    [ "frame_show_decide", "group__lib__core.html#gabaaa183ec69891d036f0ac1f8eaf3dd9", null ],
+    [ "frame_show_hold_over", "group__lib__core.html#ga75ce50fd71b81cccce9a5a5a4ca1b560", null ],
+    [ "frame_transfer_step", "group__lib__core.html#gadd5da40da8edb87bb17a89c4023b8614", null ],
+    [ "frame_wire_budget", "group__lib__core.html#ga1f9ecedba15241118f2d3501d7588d97", null ],
+    [ "frame_wire_fnv1a", "group__lib__core.html#ga8f89872a7124b4a50bebfbc0c98bc9d0", null ],
+    [ "frame_wire_read_chunk", "group__lib__core.html#ga8cc682f0c7d65a2607383177cb183826", null ],
+    [ "frame_wire_write_request", "group__lib__core.html#gab4eb980b49c04c4481e28449a8f8c9c5", null ],
     [ "goal_latch_update", "group__lib__core.html#ga69f228c432109fc798b2eb1a81e4c391", null ],
     [ "goal_vibe_pattern_kind", "group__lib__core.html#ga194d670c0cb59a0cd7826e2bb3b15ead", null ],
     [ "goal_vibe_pattern_parse", "group__lib__core.html#ga53d668bbd2ebdbe269acceb161a9f223", null ],

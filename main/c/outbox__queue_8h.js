@@ -1,5 +1,6 @@
 var outbox__queue_8h =
 [
+    [ "OUTBOX_FRAMES_SLOTS", "group__lib__io.html#gac8c184cfe3893001ce0b357073c20ac4", null ],
     [ "OUTBOX_MUSIC_SLOTS", "group__lib__io.html#ga96bed56e5b3532f2e5e466e3270c88c3", null ],
     [ "OUTBOX_PHONE_SLOTS", "group__lib__io.html#gadaf079e1656e97a39ec7774e22eb9703", null ],
     [ "OUTBOX_QUEUE_MAX", "group__lib__io.html#gacb075235dabec7bf871cfc5698a42526", null ],
@@ -11,7 +12,8 @@ var outbox__queue_8h =
       [ "OUTBOX_STOCK", "group__lib__io.html#gga247b62ae1a0fa87cef6e3e8b7f738f17a1f1d2bff0cb91b1bde99a9eef0459e14", null ],
       [ "OUTBOX_CALENDAR", "group__lib__io.html#gga247b62ae1a0fa87cef6e3e8b7f738f17a2061a1a93d2450838ff186868e6b3345", null ],
       [ "OUTBOX_PHONE", "group__lib__io.html#gga247b62ae1a0fa87cef6e3e8b7f738f17ad6a78861619811337738c08f22a0b1e2", null ],
-      [ "OUTBOX_MUSIC", "group__lib__io.html#gga247b62ae1a0fa87cef6e3e8b7f738f17a5d61cb24ce9b5121048d838f523ae81f", null ]
+      [ "OUTBOX_MUSIC", "group__lib__io.html#gga247b62ae1a0fa87cef6e3e8b7f738f17a5d61cb24ce9b5121048d838f523ae81f", null ],
+      [ "OUTBOX_FRAMES", "group__lib__io.html#gga247b62ae1a0fa87cef6e3e8b7f738f17a9891bb012ea027ddba018ec43085f41e", null ]
     ] ],
     [ "outbox_busy", "group__lib__io.html#ga2c94fc09107a6527a82ec145fd784a9d", null ],
     [ "outbox_clear", "group__lib__io.html#ga7a65d4b95956b231936a0de61759fca9", null ],

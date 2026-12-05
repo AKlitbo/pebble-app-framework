@@ -113,6 +113,7 @@
 <ul>
 <li><a href="../../how/icons-plugin/">The Icons Plugin</a></li>
 <li><a href="../../how/frame-plugin/">The Frame Plugin</a></li>
+<li><a href="../../how/served-frames/">Served Frames</a></li>
 <li><a href="../../how/thumbnails-plugin/">The Thumbnails Plugin</a></li>
 <li><a href="../../how/dev-plugin/">The Dev Plugin</a></li>
 </ul>
@@ -143,7 +144,7 @@
   Watch-&gt;&gt;Face: on_settings_changed
   Face-&gt;&gt;Face: loads the new frame and rebuilds the screen</pre>
 <h2 id="on-the-settings-page">On the Settings Page</h2>
-<p>The face builds its page with <code>buildConfig</code> from <a href="https://github.com/AKlitbo/pebble-app-framework/blob/404a126fdf82597f2877ff9c58ec72a40bd2e873/src/ts/pkjs/config-builder.ts"><code>config-builder.ts</code></a>. It hands over what it needs, such as the list of themes, and <code>buildConfig</code> lays out the standard sections in a fixed order, ending with a <strong>Save &amp; Apply to Watch</strong> button. The theme becomes a select:</p>
+<p>The face builds its page with <code>buildConfig</code> from <a href="https://github.com/AKlitbo/pebble-app-framework/blob/4d7b170a8cdceae81e37393c209833545a0522c1/src/ts/pkjs/config-builder.ts"><code>config-builder.ts</code></a>. It hands over what it needs, such as the list of themes, and <code>buildConfig</code> lays out the standard sections in a fixed order, ending with a <strong>Save &amp; Apply to Watch</strong> button. The theme becomes a select:</p>
 <pre class="shiki site" style="background-color:var(--code-background);color:var(--code-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--code-foreground)">{</span></span>
 <span class="line"><span style="color:var(--code-token-string-expression)">  'type'</span><span style="color:var(--code-foreground)">: </span><span style="color:var(--code-token-string-expression)">'select'</span><span style="color:var(--code-token-punctuation)">,</span></span>
 <span class="line"><span style="color:var(--code-token-string-expression)">  'messageKey'</span><span style="color:var(--code-foreground)">: </span><span style="color:var(--code-token-string-expression)">'APPEARANCE_THEME'</span><span style="color:var(--code-token-punctuation)">,</span></span>

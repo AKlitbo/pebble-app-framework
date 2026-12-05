@@ -113,6 +113,7 @@
 <ul>
 <li><a href="../../how/icons-plugin/">The Icons Plugin</a></li>
 <li><a href="../../how/frame-plugin/">The Frame Plugin</a></li>
+<li><a href="../../how/served-frames/">Served Frames</a></li>
 <li><a href="../../how/thumbnails-plugin/">The Thumbnails Plugin</a></li>
 <li><a href="../../how/dev-plugin/">The Dev Plugin</a></li>
 </ul>
@@ -128,7 +129,7 @@
           <h1>The Phone and Music Stores</h1>
           
           <div class="readme"><p>The phone store holds the phone&#39;s own battery, and the music store holds what the phone is playing. Both come from Pebble app plugins on the phone, which the phone code reads and passes on. Neither has any other source, so a face only gets them with plugins turned on in the Pebble app.</p>
-<p>They live in <a href="../../c/phone__store_8h.html"><code>phone_store.h</code></a> and <a href="../../c/music__store_8h.html"><code>music_store.h</code></a>, with their <code>.c</code> files beside them. The phone side is <a href="https://github.com/AKlitbo/pebble-app-framework/blob/404a126fdf82597f2877ff9c58ec72a40bd2e873/src/ts/phone/feature.ts"><code>ts/phone/feature.ts</code></a> and <a href="https://github.com/AKlitbo/pebble-app-framework/blob/404a126fdf82597f2877ff9c58ec72a40bd2e873/src/ts/music/feature.ts"><code>ts/music/feature.ts</code></a>, and the plugin code behind them is in <code>src/ts/plugin-sources/</code>.</p>
+<p>They live in <a href="../../c/phone__store_8h.html"><code>phone_store.h</code></a> and <a href="../../c/music__store_8h.html"><code>music_store.h</code></a>, with their <code>.c</code> files beside them. The phone side is <a href="https://github.com/AKlitbo/pebble-app-framework/blob/4d7b170a8cdceae81e37393c209833545a0522c1/src/ts/phone/feature.ts"><code>ts/phone/feature.ts</code></a> and <a href="https://github.com/AKlitbo/pebble-app-framework/blob/4d7b170a8cdceae81e37393c209833545a0522c1/src/ts/music/feature.ts"><code>ts/music/feature.ts</code></a>, and the plugin code behind them is in <code>src/ts/plugin-sources/</code>.</p>
 <h2 id="setting-them-up">Setting Them Up</h2>
 <p>On the phone, the face sets <code>PLUGIN_PHONE</code> or <code>PLUGIN_MUSIC</code> in its appinfo&#39;s <code>defines</code> and lists the feature in <code>startPebbleApp</code>:</p>
 <pre class="shiki site" style="background-color:var(--code-background);color:var(--code-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--code-token-string-expression)">"defines"</span><span style="color:var(--code-foreground)">: {</span></span>

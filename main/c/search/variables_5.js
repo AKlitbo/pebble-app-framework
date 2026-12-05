@@ -9,7 +9,7 @@ var searchData=
   ['first_6',['first',['../structDevStep.html#a862b0f4735d2b015bbb8b28d8e6333f0',1,'DevStep::first'],['../structDevRun.html#ad479035547b1f2b11a810838e404efdd',1,'DevRun::first']]],
   ['first_5fms_7',['first_ms',['../structStoreFetch.html#a57bae37532649062e21d44b21b93a0ff',1,'StoreFetch']]],
   ['first_5fsize_8',['first_size',['../structSettingsSchema.html#a631fe9764dad73ab2e4042366932ff3e',1,'SettingsSchema']]],
-  ['flags_9',['flags',['../structHrvLog.html#a9f7a5f58d53427cce901584c8e4ae8af',1,'HrvLog']]],
+  ['flags_9',['flags',['../structHrvLog.html#a9f7a5f58d53427cce901584c8e4ae8af',1,'HrvLog::flags'],['../structFrameChunk.html#ac4cbc4d056a232aa3534879f10a812f6',1,'FrameChunk::flags']]],
   ['font_5fid_10',['font_id',['../structZone.html#a34c68d9d67fb5a1616bd31447e3f9b19',1,'Zone']]],
   ['font_5fid_5ffallback_11',['font_id_fallback',['../structZone.html#a1ce7118149bace3fb6260d85a0c8b159',1,'Zone']]],
   ['font_5fid_5ffallback2_12',['font_id_fallback2',['../structZone.html#ae0fc160a4fcbf56dbef709fa11ed4192',1,'Zone']]],

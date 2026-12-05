@@ -1,0 +1,242 @@
+<!-- HTML header for doxygen 1.18.0 -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Pebble App Framework: Globals</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="pebble.css" rel="stylesheet" type="text/css"/>
+<!-- the site's light and dark rules, which the shared bar's toggle switches -->
+<script type="text/javascript" src="../theme.js"></script>
+<script type="text/javascript" src="../versions.js"></script>
+<script type="text/javascript">
+  // doxygen 1.18.0 builds the outline panel on the right by running each name through its own
+  // escapeHtml and then setting the result as plain text, so a path reads c&#x2F;core&#x2F;clock on
+  // the page. this waits for the panel, then watches only the panel and puts the real characters back
+  // in each link, once each. the rest of the page changing never runs it
+  // TODO: remove once Doxygen stops double escaping names in navtree.js
+  (function () {
+    var entities = {
+      '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"',
+      '&#39;': "'", '&#x2F;': '/', '&#x60;': '`', '&#x3D;': '='
+    };
+    function unescapeOutline(panel) {
+      panel.querySelectorAll('a:not([data-unescaped])').forEach(function (link) {
+        // mark before changing the text, so the change cannot trigger this again
+        link.setAttribute('data-unescaped', '');
+        link.textContent = link.textContent.replace(
+          /&(?:amp|lt|gt|quot|#39|#x2F|#x60|#x3D);/g,
+          function (entity) {
+            return entities[entity];
+          }
+        );
+      });
+    }
+    function watchPanel(panel) {
+      unescapeOutline(panel);
+      new MutationObserver(function () {
+        unescapeOutline(panel);
+      }).observe(panel, { childList: true, subtree: true });
+    }
+    var panel = document.getElementById('page-nav-contents');
+    if (panel) {
+      watchPanel(panel);
+      return;
+    }
+    // the panel is not built yet, so wait for it and stop looking once it is there. a page with no outline
+    // never builds one, so the looking stops once the page has loaded either way
+    var finder = new MutationObserver(function () {
+      var found = document.getElementById('page-nav-contents');
+      if (found) {
+        finder.disconnect();
+        watchPanel(found);
+      }
+    });
+    finder.observe(document.documentElement, { childList: true, subtree: true });
+    window.addEventListener('load', function () {
+      finder.disconnect();
+    });
+  })();
+</script>
+<!-- site-bar head -->
+<link rel="stylesheet" href="../site-bar.css">
+<!-- /site-bar head -->
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<nav class="site-bar" aria-label="Docs site">
+  <a class="site-bar-home" href="../index.html">
+    <img src="../logo.svg" alt="" width="22" height="22" />
+    <span>Pebble App Framework</span>
+  </a>
+  <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
+    <option value="main" selected>main</option>
+  </select>
+  <div class="site-bar-links">
+    <a data-section="how" href="../how/index.html">How It Works</a>
+    <a data-section="paf" href="../paf/index.html">CLI</a>
+    <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
+    <a data-section="ts" href="../ts/index.html">Phone API</a>
+    <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
+    <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
+  </div>
+  <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework">
+    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+      <path
+        d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
+      />
+    </svg>
+    <span>GitHub</span>
+  </a>
+  <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
+  <svg viewBox="0 0 14 14" aria-hidden="true">
+    <rect class="edge" x="0.75" y="0.75" width="12.5" height="12.5" />
+    <rect class="theme-toggle-lit" x="3" y="3" width="4" height="8" />
+  </svg>
+  <span class="theme-toggle-label">Theme</span>
+</button>
+
+</nav>
+<div id="titlearea">
+<div id="projectname"><a href="index.html">Pebble App Framework: Device API</a></div>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('globals_defs_f.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="contents">
+<div class="textblock">Here is a list of all documented macros with links to the documentation:</div><br/>
+<div class="qindex"><a class="qindex" href="globals_defs.html#index_a">A</a><div class="alphasepar"></div><a class="qindex" href="globals_defs_b.html#index_b">B</a><div class="alphasepar"></div><a class="qindex" href="globals_defs_c.html#index_c">C</a><div class="alphasepar"></div><a class="qindex" href="globals_defs_d.html#index_d">D</a><div class="alphasepar"></div><a class="qindex" href="globals_defs_e.html#index_e">E</a><div class="alphasepar"></div><a class="qindex" href="globals_defs_f.html#index_f">F</a><div class="alphasepar"></div><a class="qindex" href="globals_defs_g.html#index_g">G</a><div class="alphasepar"></div><a class="qindex" href="globals_defs_h.html#index_h">H</a><div class="alphasepar"></div><a class="qindex" href="globals_defs_i.html#index_i">I</a><div class="alphasepar"></div><a class="qindex" href="globals_defs_k.html#index_k">K</a><div class="alphasepar"></div><a class="qindex" href="globals_defs_l.html#index_l">L</a><div class="alphasepar"></div><a class="qindex" href="globals_defs_m.html#index_m">M</a><div class="alphasepar"></div><a class="qindex" href="globals_defs_o.html#index_o">O</a><div class="alphasepar"></div><a class="qindex" href="globals_defs_p.html#index_p">P</a><div class="alphasepar"></div><a class="qindex" href="globals_defs_r.html#index_r">R</a><div class="alphasepar"></div><a class="qindex" href="globals_defs_s.html#index_s">S</a><div class="alphasepar"></div><a class="qindex" href="globals_defs_t.html#index_t">T</a><div class="alphasepar"></div><a class="qindex" href="globals_defs_u.html#index_u">U</a><div class="alphasepar"></div><a class="qindex" href="globals_defs_w.html#index_w">W</a></div>
+
+
+<h3 class="doxsection"><a id="index_f" name="index_f"></a>- f -</h3><ul>
+<li>FONT_SLOTS_MAX&#160;:&#160;<a class="el" href="group__lib__ui.html#ga4ca1872518ba74eea31ab554588e7398">fonts.h</a></li>
+<li>FRAME_CACHE_CHUNKS&#160;:&#160;<a class="el" href="group__lib__core.html#ga9b5ad2fadd9bb566516b54f4e7d1d940">frame_index.h</a></li>
+<li>FRAME_CACHE_KEY_SPAN&#160;:&#160;<a class="el" href="group__lib__io.html#gaf584fafa83423c68b4052a905013e883">frame_cache.h</a></li>
+<li>FRAME_CACHE_MIN_PERSIST&#160;:&#160;<a class="el" href="group__lib__io.html#gaf358b775d5f1acaf628c9456d4fdacbc">frame_cache.h</a></li>
+<li>FRAME_CACHE_SLOTS&#160;:&#160;<a class="el" href="group__lib__core.html#gaa944e1c9b9af25aabda4b5048bc3c10f">frame_index.h</a></li>
+<li>FRAME_INDEX_BYTES&#160;:&#160;<a class="el" href="group__lib__core.html#ga6da28efa8cb35fca74e71097f663b46c">frame_index.h</a></li>
+<li>FRAME_INDEX_VERSION&#160;:&#160;<a class="el" href="group__lib__core.html#ga10c376b69bbae1a1e48bd092ac41dce9">frame_index.h</a></li>
+<li>FRAME_LINK_HOLD_MS&#160;:&#160;<a class="el" href="group__lib__io.html#gadc7609101ebf1423642bea1090f14c89">frame_link.h</a></li>
+<li>FRAME_LINK_NEEDS_MAX&#160;:&#160;<a class="el" href="group__lib__io.html#ga3371db15ddb8f3b7598893ea124f1d5c">frame_link.h</a></li>
+<li>FRAME_LOG&#160;:&#160;<a class="el" href="frame__log_8h.html#aabf7d4ef5f5e11135c0744ed883ea90d">frame_log.h</a></li>
+<li>FRAME_LOG_ON&#160;:&#160;<a class="el" href="frame__log_8h.html#a93a88851c719b146a189f216a40a73f8">frame_log.h</a></li>
+<li>FRAME_MAX_BYTES&#160;:&#160;<a class="el" href="group__lib__core.html#gafd2ea83cf5a641afe6c9945230172fd6">frame_index.h</a></li>
+<li>FRAME_PLATFORM_APLITE&#160;:&#160;<a class="el" href="wire__caps_8g_8h.html#a8e2a690acd19ad6deedd0ca672dfd97b">wire_caps.g.h</a></li>
+<li>FRAME_PLATFORM_BASALT&#160;:&#160;<a class="el" href="wire__caps_8g_8h.html#a59b3d4bcdcb8d7f6b496683be653c59b">wire_caps.g.h</a></li>
+<li>FRAME_PLATFORM_CHALK&#160;:&#160;<a class="el" href="wire__caps_8g_8h.html#a8fce69bb4d33d65664ea08a76fcaad8c">wire_caps.g.h</a></li>
+<li>FRAME_PLATFORM_DIORITE&#160;:&#160;<a class="el" href="wire__caps_8g_8h.html#a50e024300e0c0acb16bc50a0d01fe051">wire_caps.g.h</a></li>
+<li>FRAME_PLATFORM_EMERY&#160;:&#160;<a class="el" href="wire__caps_8g_8h.html#ad789f0807d7e2a3dae3b970b1f267091">wire_caps.g.h</a></li>
+<li>FRAME_PLATFORM_FLINT&#160;:&#160;<a class="el" href="wire__caps_8g_8h.html#a005790cbe085daee6b9b8ef11e4df433">wire_caps.g.h</a></li>
+<li>FRAME_PLATFORM_GABBRO&#160;:&#160;<a class="el" href="wire__caps_8g_8h.html#a3cbc4b44520afa37e41f6aef338a062f">wire_caps.g.h</a></li>
+<li>FRAME_PLATFORM_UNKNOWN&#160;:&#160;<a class="el" href="group__lib__core.html#ga45d710b01cf1360153f2865260766560">frame_wire.h</a></li>
+<li>FRAME_WIRE_BUDGET_CAP&#160;:&#160;<a class="el" href="group__lib__core.html#gab7fd72ce9ee77760da8a5f42d85f6c0d">frame_wire.h</a></li>
+<li>FRAME_WIRE_FNV_START&#160;:&#160;<a class="el" href="group__lib__core.html#gae9a18ac08387b9994a1cc1b8762a9ff2">frame_wire.h</a></li>
+<li>FRAME_WIRE_FRAME_MAX&#160;:&#160;<a class="el" href="group__lib__core.html#gaadf15b149c70f560686999daa51461aa">frame_wire.h</a></li>
+<li>FRAME_WIRE_HEADER&#160;:&#160;<a class="el" href="group__lib__core.html#gaf44641c2f1dcf5afb7009253c847b91b">frame_wire.h</a></li>
+<li>FRAME_WIRE_INBOX_OVERHEAD&#160;:&#160;<a class="el" href="group__lib__core.html#ga056a36fe82f3613a1b22c4d3af2eccb4">frame_wire.h</a></li>
+<li>FRAME_WIRE_MAX_WANT&#160;:&#160;<a class="el" href="wire__caps_8g_8h.html#ab99bb470d572f730b69d879f8f84183a">wire_caps.g.h</a></li>
+<li>FRAME_WIRE_NOT_AVAILABLE&#160;:&#160;<a class="el" href="wire__caps_8g_8h.html#ad17a404660cf3b7f1c503601658b57d1">wire_caps.g.h</a></li>
+<li>FRAME_WIRE_REQUEST_HEADER&#160;:&#160;<a class="el" href="group__lib__core.html#gae074dfaa1dd8dd08b0c54607ea8a2dfa">frame_wire.h</a></li>
+<li>FRAME_WIRE_REQUEST_MAX&#160;:&#160;<a class="el" href="group__lib__core.html#ga96388c39a1046b180595d3b506ddc2ad">frame_wire.h</a></li>
+<li>FRAME_WIRE_SLOT_UNITS&#160;:&#160;<a class="el" href="wire__caps_8g_8h.html#a54b39627d9d75954609331790949fec7">wire_caps.g.h</a></li>
+<li>FRAME_WIRE_UNIT&#160;:&#160;<a class="el" href="wire__caps_8g_8h.html#afc6f65c71ca0d1e019070c4b1ee3ba9c">wire_caps.g.h</a></li>
+<li>FRAME_WIRE_VERSION&#160;:&#160;<a class="el" href="wire__caps_8g_8h.html#af65aa38269c2d1a8507adcbd839d586a">wire_caps.g.h</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

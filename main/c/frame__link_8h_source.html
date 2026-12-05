@@ -1,0 +1,292 @@
+<!-- HTML header for doxygen 1.18.0 -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Pebble App Framework: src/c/pebble/io/frame_link.h Source File</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="pebble.css" rel="stylesheet" type="text/css"/>
+<!-- the site's light and dark rules, which the shared bar's toggle switches -->
+<script type="text/javascript" src="../theme.js"></script>
+<script type="text/javascript" src="../versions.js"></script>
+<script type="text/javascript">
+  // doxygen 1.18.0 builds the outline panel on the right by running each name through its own
+  // escapeHtml and then setting the result as plain text, so a path reads c&#x2F;core&#x2F;clock on
+  // the page. this waits for the panel, then watches only the panel and puts the real characters back
+  // in each link, once each. the rest of the page changing never runs it
+  // TODO: remove once Doxygen stops double escaping names in navtree.js
+  (function () {
+    var entities = {
+      '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"',
+      '&#39;': "'", '&#x2F;': '/', '&#x60;': '`', '&#x3D;': '='
+    };
+    function unescapeOutline(panel) {
+      panel.querySelectorAll('a:not([data-unescaped])').forEach(function (link) {
+        // mark before changing the text, so the change cannot trigger this again
+        link.setAttribute('data-unescaped', '');
+        link.textContent = link.textContent.replace(
+          /&(?:amp|lt|gt|quot|#39|#x2F|#x60|#x3D);/g,
+          function (entity) {
+            return entities[entity];
+          }
+        );
+      });
+    }
+    function watchPanel(panel) {
+      unescapeOutline(panel);
+      new MutationObserver(function () {
+        unescapeOutline(panel);
+      }).observe(panel, { childList: true, subtree: true });
+    }
+    var panel = document.getElementById('page-nav-contents');
+    if (panel) {
+      watchPanel(panel);
+      return;
+    }
+    // the panel is not built yet, so wait for it and stop looking once it is there. a page with no outline
+    // never builds one, so the looking stops once the page has loaded either way
+    var finder = new MutationObserver(function () {
+      var found = document.getElementById('page-nav-contents');
+      if (found) {
+        finder.disconnect();
+        watchPanel(found);
+      }
+    });
+    finder.observe(document.documentElement, { childList: true, subtree: true });
+    window.addEventListener('load', function () {
+      finder.disconnect();
+    });
+  })();
+</script>
+<!-- site-bar head -->
+<link rel="stylesheet" href="../site-bar.css">
+<!-- /site-bar head -->
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<nav class="site-bar" aria-label="Docs site">
+  <a class="site-bar-home" href="../index.html">
+    <img src="../logo.svg" alt="" width="22" height="22" />
+    <span>Pebble App Framework</span>
+  </a>
+  <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
+    <option value="main" selected>main</option>
+  </select>
+  <div class="site-bar-links">
+    <a data-section="how" href="../how/index.html">How It Works</a>
+    <a data-section="paf" href="../paf/index.html">CLI</a>
+    <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
+    <a data-section="ts" href="../ts/index.html">Phone API</a>
+    <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
+    <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
+  </div>
+  <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework">
+    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+      <path
+        d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
+      />
+    </svg>
+    <span>GitHub</span>
+  </a>
+  <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
+  <svg viewBox="0 0 14 14" aria-hidden="true">
+    <rect class="edge" x="0.75" y="0.75" width="12.5" height="12.5" />
+    <rect class="theme-toggle-lit" x="3" y="3" width="4" height="8" />
+  </svg>
+  <span class="theme-toggle-label">Theme</span>
+</button>
+
+</nav>
+<div id="titlearea">
+<div id="projectname"><a href="index.html">Pebble App Framework: Device API</a></div>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('frame__link_8h_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">frame_link.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="frame__link_8h.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span> </div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="preprocessor">#include &lt;pebble.h&gt;</span></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span> </div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="preprocessor">#include &quot;<a class="code" href="frame__show_8h.html">ui/frame_show.h</a>&quot;</span></div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="preprocessor">#include &quot;<a class="code" href="frame__wire_8h.html">wire/frame_wire.h</a>&quot;</span></div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span></div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span></div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="group__lib__io.html#ga3371db15ddb8f3b7598893ea124f1d5c">   37</a></span><span class="preprocessor">#define FRAME_LINK_NEEDS_MAX 4</span></div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span></div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="group__lib__io.html#gadc7609101ebf1423642bea1090f14c89">   40</a></span><span class="preprocessor">#define FRAME_LINK_HOLD_MS 8000</span></div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span></div>
+<div class="foldopen" id="foldopen00043" data-start="{" data-end="};">
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="structBundledFrame.html">   43</a></span><span class="keyword">typedef</span> <span class="keyword">struct</span></div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>{</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="structBundledFrame.html#a23ce74c14a816d8593298f01f10406f4">   45</a></span>    uint16_t <a class="code hl_variable" href="structBundledFrame.html#a23ce74c14a816d8593298f01f10406f4">id</a>;       </div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="structBundledFrame.html#a5bee2f5582b04636f7c3fd97b01d542d">   46</a></span>    uint16_t <a class="code hl_variable" href="structBundledFrame.html#a5bee2f5582b04636f7c3fd97b01d542d">resource</a>; </div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>} <a class="code hl_struct" href="structBundledFrame.html">BundledFrame</a>;</div>
+</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span></div>
+<div class="foldopen" id="foldopen00050" data-start="{" data-end="};">
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno"><a class="line" href="group__lib__io.html#ga00690f27b0555ee9b4165ea4e128c32b">   50</a></span><span class="keyword">typedef</span> <span class="keyword">enum</span></div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>{</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno"><a class="line" href="group__lib__io.html#gga00690f27b0555ee9b4165ea4e128c32ba2d8d3f01de86185ab93bba13b0ebb4f3">   52</a></span>    <a class="code hl_enumvalue" href="group__lib__io.html#gga00690f27b0555ee9b4165ea4e128c32ba2d8d3f01de86185ab93bba13b0ebb4f3">FRAME_SOURCE_NONE</a>,     </div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno"><a class="line" href="group__lib__io.html#gga00690f27b0555ee9b4165ea4e128c32ba89cf9fb7132a60dc5a71522499bceae9">   53</a></span>    <a class="code hl_enumvalue" href="group__lib__io.html#gga00690f27b0555ee9b4165ea4e128c32ba89cf9fb7132a60dc5a71522499bceae9">FRAME_SOURCE_RESOURCE</a>, </div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno"><a class="line" href="group__lib__io.html#gga00690f27b0555ee9b4165ea4e128c32bac48fa72e7b3af6e1c473406732387bba">   54</a></span>    <a class="code hl_enumvalue" href="group__lib__io.html#gga00690f27b0555ee9b4165ea4e128c32bac48fa72e7b3af6e1c473406732387bba">FRAME_SOURCE_CACHE</a>,    </div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>} <a class="code hl_enumeration" href="group__lib__io.html#ga00690f27b0555ee9b4165ea4e128c32b">FrameSource</a>;</div>
+</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span></div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno"><a class="line" href="group__lib__io.html#gab56c233d511f479538acae01572fa962">   64</a></span><span class="keyword">typedef</span> int (*<a class="code hl_typedef" href="group__lib__io.html#gab56c233d511f479538acae01572fa962">FrameNeedsFn</a>)(uint16_t *out);</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span></div>
+<div class="foldopen" id="foldopen00067" data-start="{" data-end="};">
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno"><a class="line" href="structFrameLinkConfig.html">   67</a></span><span class="keyword">typedef</span> <span class="keyword">struct</span></div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>{</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno"><a class="line" href="structFrameLinkConfig.html#ac88a3aba5101345486e4b0d2370a1afe">   69</a></span>    <span class="keyword">const</span> uint32_t *<a class="code hl_variable" href="structFrameLinkConfig.html#ac88a3aba5101345486e4b0d2370a1afe">hashes</a>;      </div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno"><a class="line" href="structFrameLinkConfig.html#a90f20b8b2d46e11128072900e042a302">   70</a></span>    uint16_t <a class="code hl_variable" href="structFrameLinkConfig.html#a90f20b8b2d46e11128072900e042a302">count</a>;              </div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno"><a class="line" href="structFrameLinkConfig.html#abdb2d081c683dc925a51b88d7e02e7fc">   71</a></span>    <span class="keyword">const</span> <a class="code hl_struct" href="structBundledFrame.html">BundledFrame</a> *<a class="code hl_variable" href="structFrameLinkConfig.html#abdb2d081c683dc925a51b88d7e02e7fc">bundled</a>; </div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno"><a class="line" href="structFrameLinkConfig.html#a3c3bcdd390aabc6ef5782bdd3f30fa44">   72</a></span>    uint8_t <a class="code hl_variable" href="structFrameLinkConfig.html#a3c3bcdd390aabc6ef5782bdd3f30fa44">bundled_count</a>;       </div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno"><a class="line" href="structFrameLinkConfig.html#a966304901fa5d06ab435e863136bf26d">   73</a></span>    uint32_t <a class="code hl_variable" href="structFrameLinkConfig.html#a966304901fa5d06ab435e863136bf26d">index_key</a>;        </div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno"><a class="line" href="structFrameLinkConfig.html#a2bd73ab3c557f8c7b5f26962bb5bb0f0">   74</a></span>    uint32_t <a class="code hl_variable" href="structFrameLinkConfig.html#a2bd73ab3c557f8c7b5f26962bb5bb0f0">chunk_base</a>;       </div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno"><a class="line" href="structFrameLinkConfig.html#a83999707d33bbd9823a701bf19149680">   75</a></span>    <a class="code hl_typedef" href="group__lib__io.html#gab56c233d511f479538acae01572fa962">FrameNeedsFn</a> <a class="code hl_variable" href="structFrameLinkConfig.html#a83999707d33bbd9823a701bf19149680">needs</a>;        </div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno"><a class="line" href="structFrameLinkConfig.html#a48e609a2fe3d0601287c27788c9b9bd5">   76</a></span>    void (*<a class="code hl_variable" href="structFrameLinkConfig.html#a48e609a2fe3d0601287c27788c9b9bd5">changed</a>)(void);     </div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>} <a class="code hl_struct" href="structFrameLinkConfig.html">FrameLinkConfig</a>;</div>
+</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span></div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno"><a class="line" href="group__lib__io.html#ga46d6d25fa256ce114bc2dfe9e8275e71">   86</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="group__lib__io.html#ga46d6d25fa256ce114bc2dfe9e8275e71">frame_link_open</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structFrameLinkConfig.html">FrameLinkConfig</a> *config);</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span></div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno"><a class="line" href="group__lib__io.html#gad945756ce29b119a880ecb42483d55f8">   89</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="group__lib__io.html#gad945756ce29b119a880ecb42483d55f8">frame_link_sync</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span></div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno"><a class="line" href="group__lib__io.html#ga8db5bab39a5214e968ea124b2b1bcced">   97</a></span><a class="code hl_enumeration" href="group__lib__io.html#ga00690f27b0555ee9b4165ea4e128c32b">FrameSource</a> <a class="code hl_function" href="group__lib__io.html#ga8db5bab39a5214e968ea124b2b1bcced">frame_link_source</a>(uint16_t <span class="keywordtype">id</span>);</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span></div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno"><a class="line" href="group__lib__io.html#ga4c7808ef0b7ee32151bed8e96d7f00b6">  109</a></span>GBitmap *<a class="code hl_function" href="group__lib__io.html#ga4c7808ef0b7ee32151bed8e96d7f00b6">frame_link_load</a>(uint16_t <span class="keywordtype">id</span>);</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span></div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno"><a class="line" href="group__lib__io.html#ga4236b167c4b6b9844f23961273136b41">  119</a></span><a class="code hl_enumeration" href="group__lib__core.html#ga5cb80b352ae8b37f792940079974a7d5">FrameShow</a> <a class="code hl_function" href="group__lib__io.html#ga4236b167c4b6b9844f23961273136b41">frame_link_pick</a>(uint16_t <span class="keywordtype">id</span>, <span class="keywordtype">bool</span> showing);</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span></div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno"><a class="line" href="group__lib__io.html#gad0a0d5c677a501fea98a5401a214c899">  122</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="group__lib__io.html#gad0a0d5c677a501fea98a5401a214c899">frame_link_end_hold</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span></div>
+<div class="ttc" id="aframe__show_8h_html"><div class="ttname"><a href="frame__show_8h.html">frame_show.h</a></div><div class="ttdoc">Decides what a face with served frames shows when the frame it wants is not on the watch.</div></div>
+<div class="ttc" id="aframe__wire_8h_html"><div class="ttname"><a href="frame__wire_8h.html">frame_wire.h</a></div><div class="ttdoc">The two messages the watch and the phone pass served frames in, and the hash both sides check a frame...</div></div>
+<div class="ttc" id="agroup__lib__core_html_ga5cb80b352ae8b37f792940079974a7d5"><div class="ttname"><a href="group__lib__core.html#ga5cb80b352ae8b37f792940079974a7d5">FrameShow</a></div><div class="ttdeci">FrameShow</div><div class="ttdef"><b>Definition</b> frame_show.h:26</div></div>
+<div class="ttc" id="agroup__lib__io_html_ga00690f27b0555ee9b4165ea4e128c32b"><div class="ttname"><a href="group__lib__io.html#ga00690f27b0555ee9b4165ea4e128c32b">FrameSource</a></div><div class="ttdeci">FrameSource</div><div class="ttdef"><b>Definition</b> frame_link.h:51</div></div>
+<div class="ttc" id="agroup__lib__io_html_ga4236b167c4b6b9844f23961273136b41"><div class="ttname"><a href="group__lib__io.html#ga4236b167c4b6b9844f23961273136b41">frame_link_pick</a></div><div class="ttdeci">FrameShow frame_link_pick(uint16_t id, bool showing)</div><div class="ttdoc">Works out what the face shows for a frame it wants, and asks for the frame when the watch does not ha...</div></div>
+<div class="ttc" id="agroup__lib__io_html_ga46d6d25fa256ce114bc2dfe9e8275e71"><div class="ttname"><a href="group__lib__io.html#ga46d6d25fa256ce114bc2dfe9e8275e71">frame_link_open</a></div><div class="ttdeci">void frame_link_open(const FrameLinkConfig *config)</div><div class="ttdoc">Reads the cache back and starts the launch ask. Call it before the face loads its first frame,...</div></div>
+<div class="ttc" id="agroup__lib__io_html_ga4c7808ef0b7ee32151bed8e96d7f00b6"><div class="ttname"><a href="group__lib__io.html#ga4c7808ef0b7ee32151bed8e96d7f00b6">frame_link_load</a></div><div class="ttdeci">GBitmap * frame_link_load(uint16_t id)</div><div class="ttdoc">Loads a frame&#39;s bitmap, from its resource or from the cache.</div></div>
+<div class="ttc" id="agroup__lib__io_html_ga8db5bab39a5214e968ea124b2b1bcced"><div class="ttname"><a href="group__lib__io.html#ga8db5bab39a5214e968ea124b2b1bcced">frame_link_source</a></div><div class="ttdeci">FrameSource frame_link_source(uint16_t id)</div><div class="ttdoc">Where the watch can get a frame right now.</div></div>
+<div class="ttc" id="agroup__lib__io_html_gab56c233d511f479538acae01572fa962"><div class="ttname"><a href="group__lib__io.html#gab56c233d511f479538acae01572fa962">FrameNeedsFn</a></div><div class="ttdeci">int(*) FrameNeedsFn(uint16_t *out)</div><div class="ttdoc">Lists the frames the face needs now, the one it wants on screen first. Bundled frames can be listed t...</div><div class="ttdef"><b>Definition</b> frame_link.h:64</div></div>
+<div class="ttc" id="agroup__lib__io_html_gad0a0d5c677a501fea98a5401a214c899"><div class="ttname"><a href="group__lib__io.html#gad0a0d5c677a501fea98a5401a214c899">frame_link_end_hold</a></div><div class="ttdeci">void frame_link_end_hold(void)</div><div class="ttdoc">Ends any hold, such as when the face&#39;s window goes.</div></div>
+<div class="ttc" id="agroup__lib__io_html_gad945756ce29b119a880ecb42483d55f8"><div class="ttname"><a href="group__lib__io.html#gad945756ce29b119a880ecb42483d55f8">frame_link_sync</a></div><div class="ttdeci">void frame_link_sync(void)</div><div class="ttdoc">The frames the face needs may have changed, such as after a settings save, so ask soon.</div></div>
+<div class="ttc" id="agroup__lib__io_html_gga00690f27b0555ee9b4165ea4e128c32ba2d8d3f01de86185ab93bba13b0ebb4f3"><div class="ttname"><a href="group__lib__io.html#gga00690f27b0555ee9b4165ea4e128c32ba2d8d3f01de86185ab93bba13b0ebb4f3">FRAME_SOURCE_NONE</a></div><div class="ttdeci">@ FRAME_SOURCE_NONE</div><div class="ttdoc">not on the watch, or not a frame the table has</div><div class="ttdef"><b>Definition</b> frame_link.h:52</div></div>
+<div class="ttc" id="agroup__lib__io_html_gga00690f27b0555ee9b4165ea4e128c32ba89cf9fb7132a60dc5a71522499bceae9"><div class="ttname"><a href="group__lib__io.html#gga00690f27b0555ee9b4165ea4e128c32ba89cf9fb7132a60dc5a71522499bceae9">FRAME_SOURCE_RESOURCE</a></div><div class="ttdeci">@ FRAME_SOURCE_RESOURCE</div><div class="ttdoc">bundled with the face</div><div class="ttdef"><b>Definition</b> frame_link.h:53</div></div>
+<div class="ttc" id="agroup__lib__io_html_gga00690f27b0555ee9b4165ea4e128c32bac48fa72e7b3af6e1c473406732387bba"><div class="ttname"><a href="group__lib__io.html#gga00690f27b0555ee9b4165ea4e128c32bac48fa72e7b3af6e1c473406732387bba">FRAME_SOURCE_CACHE</a></div><div class="ttdeci">@ FRAME_SOURCE_CACHE</div><div class="ttdoc">sent by the phone earlier and kept</div><div class="ttdef"><b>Definition</b> frame_link.h:54</div></div>
+<div class="ttc" id="astructBundledFrame_html"><div class="ttname"><a href="structBundledFrame.html">BundledFrame</a></div><div class="ttdef"><b>Definition</b> frame_link.h:44</div></div>
+<div class="ttc" id="astructBundledFrame_html_a23ce74c14a816d8593298f01f10406f4"><div class="ttname"><a href="structBundledFrame.html#a23ce74c14a816d8593298f01f10406f4">BundledFrame::id</a></div><div class="ttdeci">uint16_t id</div><div class="ttdoc">the frame</div><div class="ttdef"><b>Definition</b> frame_link.h:45</div></div>
+<div class="ttc" id="astructBundledFrame_html_a5bee2f5582b04636f7c3fd97b01d542d"><div class="ttname"><a href="structBundledFrame.html#a5bee2f5582b04636f7c3fd97b01d542d">BundledFrame::resource</a></div><div class="ttdeci">uint16_t resource</div><div class="ttdoc">its resource id, which the SDK numbers from 1 and caps at 256 a face</div><div class="ttdef"><b>Definition</b> frame_link.h:46</div></div>
+<div class="ttc" id="astructFrameLinkConfig_html"><div class="ttname"><a href="structFrameLinkConfig.html">FrameLinkConfig</a></div><div class="ttdef"><b>Definition</b> frame_link.h:68</div></div>
+<div class="ttc" id="astructFrameLinkConfig_html_a2bd73ab3c557f8c7b5f26962bb5bb0f0"><div class="ttname"><a href="structFrameLinkConfig.html#a2bd73ab3c557f8c7b5f26962bb5bb0f0">FrameLinkConfig::chunk_base</a></div><div class="ttdeci">uint32_t chunk_base</div><div class="ttdoc">the first of FRAME_CACHE_KEY_SPAN persist keys the cache&#39;s chunks live under</div><div class="ttdef"><b>Definition</b> frame_link.h:74</div></div>
+<div class="ttc" id="astructFrameLinkConfig_html_a3c3bcdd390aabc6ef5782bdd3f30fa44"><div class="ttname"><a href="structFrameLinkConfig.html#a3c3bcdd390aabc6ef5782bdd3f30fa44">FrameLinkConfig::bundled_count</a></div><div class="ttdeci">uint8_t bundled_count</div><div class="ttdoc">how many there are</div><div class="ttdef"><b>Definition</b> frame_link.h:72</div></div>
+<div class="ttc" id="astructFrameLinkConfig_html_a48e609a2fe3d0601287c27788c9b9bd5"><div class="ttname"><a href="structFrameLinkConfig.html#a48e609a2fe3d0601287c27788c9b9bd5">FrameLinkConfig::changed</a></div><div class="ttdeci">void(*) changed(void)</div><div class="ttdoc">hears a frame arrive or a hold run out, so the face decides what to show again</div><div class="ttdef"><b>Definition</b> frame_link.h:76</div></div>
+<div class="ttc" id="astructFrameLinkConfig_html_a83999707d33bbd9823a701bf19149680"><div class="ttname"><a href="structFrameLinkConfig.html#a83999707d33bbd9823a701bf19149680">FrameLinkConfig::needs</a></div><div class="ttdeci">FrameNeedsFn needs</div><div class="ttdoc">lists the frames the face needs</div><div class="ttdef"><b>Definition</b> frame_link.h:75</div></div>
+<div class="ttc" id="astructFrameLinkConfig_html_a90f20b8b2d46e11128072900e042a302"><div class="ttname"><a href="structFrameLinkConfig.html#a90f20b8b2d46e11128072900e042a302">FrameLinkConfig::count</a></div><div class="ttdeci">uint16_t count</div><div class="ttdoc">how many ids there are</div><div class="ttdef"><b>Definition</b> frame_link.h:70</div></div>
+<div class="ttc" id="astructFrameLinkConfig_html_a966304901fa5d06ab435e863136bf26d"><div class="ttname"><a href="structFrameLinkConfig.html#a966304901fa5d06ab435e863136bf26d">FrameLinkConfig::index_key</a></div><div class="ttdeci">uint32_t index_key</div><div class="ttdoc">the persist key the cache&#39;s slot table lives under</div><div class="ttdef"><b>Definition</b> frame_link.h:73</div></div>
+<div class="ttc" id="astructFrameLinkConfig_html_abdb2d081c683dc925a51b88d7e02e7fc"><div class="ttname"><a href="structFrameLinkConfig.html#abdb2d081c683dc925a51b88d7e02e7fc">FrameLinkConfig::bundled</a></div><div class="ttdeci">const BundledFrame * bundled</div><div class="ttdoc">the frames the watch keeps</div><div class="ttdef"><b>Definition</b> frame_link.h:71</div></div>
+<div class="ttc" id="astructFrameLinkConfig_html_ac88a3aba5101345486e4b0d2370a1afe"><div class="ttname"><a href="structFrameLinkConfig.html#ac88a3aba5101345486e4b0d2370a1afe">FrameLinkConfig::hashes</a></div><div class="ttdeci">const uint32_t * hashes</div><div class="ttdoc">each served frame&#39;s hash by id, 0 for a bundled frame or one this platform lacks</div><div class="ttdef"><b>Definition</b> frame_link.h:69</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>src</b></li><li class="navelem"><b>c</b></li><li class="navelem"><b>pebble</b></li><li class="navelem"><b>io</b></li><li class="navelem"><a href="frame__link_8h.html">frame_link.h</a></li>
+    <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

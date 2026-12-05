@@ -2,6 +2,8 @@ var appmessage_8h =
 [
     [ "CalendarStripHandler", "group__lib__io.html#gaea56a19672a4978e838e9d0a8753405b", null ],
     [ "CoordsHandler", "group__lib__io.html#ga59b6055d84a446d8b469ba7ef8883030", null ],
+    [ "FrameDataHandler", "group__lib__io.html#gad263729dfe7affefef39afe5e8553631", null ],
+    [ "FrameRequestWriter", "group__lib__io.html#ga10217cef612f0248cc40cc044b1c0785", null ],
     [ "InboxCompleteHandler", "group__lib__io.html#gaae586b1981cefa58e0284ec05e167205", null ],
     [ "MusicArtHandler", "group__lib__io.html#ga3abd6ef7d9cd8ce0d218fd9e848ea8f7", null ],
     [ "MusicHandler", "group__lib__io.html#ga91efba350e00e340bfd106ee9aff0238", null ],
@@ -12,8 +14,11 @@ var appmessage_8h =
     [ "UnitChangedHandler", "group__lib__io.html#ga6fb408316f6f72341bf67751cdbd36d9", null ],
     [ "WeatherHandler", "group__lib__io.html#ga5e383acfcc7c48eb2dd8caac176bf5cb", null ],
     [ "appmessage_add_inbox_complete", "group__lib__io.html#ga502ebf1b6d9c87b77f5f708cd7424f86", null ],
+    [ "appmessage_inbox_size", "group__lib__io.html#gad92225f06288c684038925d182d459f1", null ],
     [ "appmessage_on_calendar_strip", "group__lib__io.html#ga1ab2899a032be1fe4ab307e70f8bf3cd", null ],
     [ "appmessage_on_coords", "group__lib__io.html#ga7c64814ef2b8dcd4ee38743e31fb58d2", null ],
+    [ "appmessage_on_frame_data", "group__lib__io.html#gaadd7c2b11d5f88ee89f4892f2e656c72", null ],
+    [ "appmessage_on_frame_request", "group__lib__io.html#gad90f7e20959d8f47aaa1c148ce8bc692", null ],
     [ "appmessage_on_music", "group__lib__io.html#ga757a519d948bf39e5414b62761c20593", null ],
     [ "appmessage_on_music_art", "group__lib__io.html#ga4ae46c9fecd1398f3fcf16d666ba2c4f", null ],
     [ "appmessage_on_music_no_plugin", "group__lib__io.html#ga19d4f00dc65f9c0b71a0335f87d10068", null ],
@@ -30,5 +35,6 @@ var appmessage_8h =
     [ "appmessage_request_phone", "group__lib__io.html#ga65ada3fd289956eb8297c91927fad985", null ],
     [ "appmessage_request_stock", "group__lib__io.html#gac7dbcd76bf92e5bbf684d2c9849b5ebf", null ],
     [ "appmessage_request_weather", "group__lib__io.html#gaf552756e4da1e1818775bb984bdd36c0", null ],
+    [ "appmessage_send_frame_request", "group__lib__io.html#ga1754d3362268471534598b62f0670aa9", null ],
     [ "appmessage_set_long_text", "group__lib__io.html#ga678097ce4bd264a3488b7aa2e029d35b", null ]
 ];

@@ -44,7 +44,7 @@ var NAVTREE =
         [ "Typedefs", "globals_type.html", null ],
         [ "Enumerations", "globals_enum.html", null ],
         [ "Enumerator", "globals_eval.html", null ],
-        [ "Macros", "globals_defs.html", null ]
+        [ "Macros", "globals_defs.html", "globals_defs" ]
       ] ]
     ] ]
   ] ]
@@ -53,11 +53,12 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "annotated.html",
-"group__lib__core.html#ga5cce8c8e009bc553503dee841fa01bc3",
-"group__lib__io.html#ga6f6fa750435ac4704bb55298be9b7e27",
-"group__lib__stores.html#ga847895390fe76e993bc34ea4f2202a59",
-"structDevHealth.html#a6d0745e9d933a41b7cb07a5286b4bfe4",
-"structStockSlot.html#a297cf0bffbcaf225d6be1979660efbb0"
+"group__lib__core.html#ga2b36f0d71ccc983475ea5fa5e919e585",
+"group__lib__core.html#gga9421de4c15783a83fa65e156b89c355fa37a4645d62ffb97e6e5f5911281319d5",
+"group__lib__settings.html#gga5b6861430c47031f602e2af972953f53aede10bd18247edce24e871748cd46bec",
+"hrv__motion_8h.html",
+"structHealthPart.html#a915f5979b635dc500a0c39e012dd206e",
+"structWeatherSeed.html#a3283c2db1cab5449deea79f7ec44ff4d"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';

@@ -113,6 +113,7 @@
 <ul>
 <li><a href="../../how/icons-plugin/">The Icons Plugin</a></li>
 <li><a href="../../how/frame-plugin/">The Frame Plugin</a></li>
+<li><a href="../../how/served-frames/">Served Frames</a></li>
 <li><a href="../../how/thumbnails-plugin/">The Thumbnails Plugin</a></li>
 <li><a href="../../how/dev-plugin/">The Dev Plugin</a></li>
 </ul>
@@ -183,7 +184,7 @@
 <h2 id="playing-your-own-rhythm">Playing Your Own Rhythm</h2>
 <p><code>vibe_custom</code> plays a face&#39;s own pattern, a list of milliseconds that starts with a buzz and then switches between pause and buzz. It stays silent in Quiet Time like the rest. A face can use it for something the choices do not cover. The firmware caps each step at 10 seconds.</p>
 <h2 id="when-a-goal-is-met">When a Goal Is Met</h2>
-<p><code>vibe_goal</code> buzzes the first time each day the wearer meets their step, calorie, distance, or active minutes goal. The wearer picks the goals and the buzz on the settings page, from the rows in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/404a126fdf82597f2877ff9c58ec72a40bd2e873/src/ts/pkjs/goal-rows.ts"><code>goal-rows.ts</code></a>, and the watch reads them through the <code>KNOWN_GOAL_*</code> entries, as <a href="../../how/settings-on-the-watch/#daily-goals">Daily Goals</a> covers. The face calls it once at startup, after both <code>health_store_init</code> and <code>time_store_init</code>, and from its health store callback beside its redraw, since the store has one subscriber:</p>
+<p><code>vibe_goal</code> buzzes the first time each day the wearer meets their step, calorie, distance, or active minutes goal. The wearer picks the goals and the buzz on the settings page, from the rows in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/4d7b170a8cdceae81e37393c209833545a0522c1/src/ts/pkjs/goal-rows.ts"><code>goal-rows.ts</code></a>, and the watch reads them through the <code>KNOWN_GOAL_*</code> entries, as <a href="../../how/settings-on-the-watch/#daily-goals">Daily Goals</a> covers. The face calls it once at startup, after both <code>health_store_init</code> and <code>time_store_init</code>, and from its health store callback beside its redraw, since the store has one subscriber:</p>
 <pre class="shiki site" style="background-color:var(--code-background);color:var(--code-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--code-token-keyword)">static</span><span style="color:var(--code-token-keyword)"> void</span><span style="color:var(--code-token-function)"> on_health_changed</span><span style="color:var(--code-foreground)">(</span><span style="color:var(--code-token-keyword)">void</span><span style="color:var(--code-foreground)">)</span></span>
 <span class="line"><span style="color:var(--code-foreground)">{</span></span>
 <span class="line"><span style="color:var(--code-token-function)">    vibe_goal()</span><span style="color:var(--code-foreground)">;</span></span>

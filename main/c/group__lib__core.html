@@ -300,6 +300,8 @@ Files</h2></td></tr>
 <tr class="memdesc:callback__list_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adding to and running a callback list. <br /></td></tr>
 <tr class="memitem:src_2Fc_2Fcore_2Fio_2Fcallback_5Flist_2Eh" id="r_src_2Fc_2Fcore_2Fio_2Fcallback_5Flist_2Eh"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="callback__list_8h.html">src/c/core/io/callback_list.h</a></td></tr>
 <tr class="memdesc:callback__list_8h"><td class="mdescLeft">&#160;</td><td class="mdescRight">A short fixed list of callbacks, run in the order they were added. <br /></td></tr>
+<tr class="memitem:src_2Fc_2Fcore_2Fio_2Fframe_5Findex_2Eh" id="r_src_2Fc_2Fcore_2Fio_2Fframe_5Findex_2Eh"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="frame__index_8h.html">src/c/core/io/frame_index.h</a></td></tr>
+<tr class="memdesc:frame__index_8h"><td class="mdescLeft">&#160;</td><td class="mdescRight">The frame cache's table of slots, which slot a new frame takes, and the rules for taking a frame in a chunk at a time. Plain C with no SDK calls, so the host specs cover it. frame_cache keeps the table in persist and the chunks beside it. <br /></td></tr>
 <tr class="memitem:src_2Fc_2Fcore_2Fio_2Flink_5Fchange_2Eh" id="r_src_2Fc_2Fcore_2Fio_2Flink_5Fchange_2Eh"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="link__change_8h.html">src/c/core/io/link_change.h</a></td></tr>
 <tr class="memdesc:link__change_8h"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tells a real change of the phone link from a reading that changes nothing. <br /></td></tr>
 <tr class="memitem:src_2Fc_2Fcore_2Fio_2Fstore_5Flive_2Eh" id="r_src_2Fc_2Fcore_2Fio_2Fstore_5Flive_2Eh"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="store__live_8h.html">src/c/core/io/store_live.h</a></td></tr>
@@ -340,6 +342,8 @@ Files</h2></td></tr>
 <tr class="memdesc:font__slots_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">The decisions behind the font registry: who owns each slot's font, when a swap has nothing to do, and when a font can be freed. <br /></td></tr>
 <tr class="memitem:src_2Fc_2Fcore_2Fui_2Ffont_5Fslots_2Eh" id="r_src_2Fc_2Fcore_2Fui_2Ffont_5Fslots_2Eh"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="font__slots_8h.html">src/c/core/ui/font_slots.h</a></td></tr>
 <tr class="memdesc:font__slots_8h"><td class="mdescLeft">&#160;</td><td class="mdescRight">The decisions behind the font registry: who owns each slot's font, when a swap has nothing to do, and when a font can be freed. <br /></td></tr>
+<tr class="memitem:src_2Fc_2Fcore_2Fui_2Fframe_5Fshow_2Eh" id="r_src_2Fc_2Fcore_2Fui_2Fframe_5Fshow_2Eh"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="frame__show_8h.html">src/c/core/ui/frame_show.h</a></td></tr>
+<tr class="memdesc:frame__show_8h"><td class="mdescLeft">&#160;</td><td class="mdescRight">Decides what a face with served frames shows when the frame it wants is not on the watch. <br /></td></tr>
 <tr class="memitem:src_2Fc_2Fcore_2Funits_2Fdistance_2Ec" id="r_src_2Fc_2Fcore_2Funits_2Fdistance_2Ec"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="distance_8c.html">src/c/core/units/distance.c</a></td></tr>
 <tr class="memdesc:distance_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pure distance conversions and formatting, no SDK behind them. <br /></td></tr>
 <tr class="memitem:src_2Fc_2Fcore_2Funits_2Fdistance_2Eh" id="r_src_2Fc_2Fcore_2Funits_2Fdistance_2Eh"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="distance_8h.html">src/c/core/units/distance.h</a></td></tr>
@@ -382,6 +386,8 @@ Files</h2></td></tr>
 <tr class="memdesc:coords_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Telling a real fix from the phone's way of saying it has none. <br /></td></tr>
 <tr class="memitem:src_2Fc_2Fcore_2Fwire_2Fcoords_2Eh" id="r_src_2Fc_2Fcore_2Fwire_2Fcoords_2Eh"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="coords_8h.html">src/c/core/wire/coords.h</a></td></tr>
 <tr class="memdesc:coords_8h"><td class="mdescLeft">&#160;</td><td class="mdescRight">Telling a real fix from the phone's way of saying it has none. <br /></td></tr>
+<tr class="memitem:src_2Fc_2Fcore_2Fwire_2Fframe_5Fwire_2Eh" id="r_src_2Fc_2Fcore_2Fwire_2Fframe_5Fwire_2Eh"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="frame__wire_8h.html">src/c/core/wire/frame_wire.h</a></td></tr>
+<tr class="memdesc:frame__wire_8h"><td class="mdescLeft">&#160;</td><td class="mdescRight">The two messages the watch and the phone pass served frames in, and the hash both sides check a frame with. <br /></td></tr>
 <tr class="memitem:src_2Fc_2Fcore_2Fwire_2Fmusic_5Fart_2Ec" id="r_src_2Fc_2Fcore_2Fwire_2Fmusic_5Fart_2Ec"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="music__art_8c.html">src/c/core/wire/music_art.c</a></td></tr>
 <tr class="memdesc:music__art_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checking the now playing art the phone sent, and laying its rows into a bitmap. <br /></td></tr>
 <tr class="memitem:src_2Fc_2Fcore_2Fwire_2Fmusic_5Fart_2Eh" id="r_src_2Fc_2Fcore_2Fwire_2Fmusic_5Fart_2Eh"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="music__art_8h.html">src/c/core/wire/music_art.h</a></td></tr>
@@ -431,10 +437,15 @@ Data Structures</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One run of beats being added up. Start it with hrv_run_reset.  <a href="structHrvRun.html#details">More...</a><br /></td></tr>
 <tr class="memitem:CallbackList" id="r_CallbackList"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structCallbackList.html">CallbackList</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A list over storage its owner provides. Start it as <span class="tt">{<a class="el" href="structCallbackList.html#a7cb0e28a0c100340f47600574a57e79a" title="The owner&#39;s array, max long.">entries</a>, <a class="el" href="structCallbackList.html#ad33600bd393ae2c2c781e19ac92d9daa" title="How many the array holds.">max</a>, 0}</span>.  <a href="structCallbackList.html#details">More...</a><br /></td></tr>
+<tr class="memitem:FrameSlot" id="r_FrameSlot"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structFrameSlot.html">FrameSlot</a></td></tr>
+<tr class="memitem:FrameIndex" id="r_FrameIndex"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structFrameIndex.html">FrameIndex</a></td></tr>
+<tr class="memitem:FrameTransfer" id="r_FrameTransfer"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structFrameTransfer.html">FrameTransfer</a></td></tr>
 <tr class="memitem:LinkState" id="r_LinkState"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structLinkState.html">LinkState</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The link as last read. Zeroed is a store that has read nothing yet.  <a href="structLinkState.html#details">More...</a><br /></td></tr>
 <tr class="memitem:FontSlots" id="r_FontSlots"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structFontSlots.html">FontSlots</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The registry's tables, one entry a slot in each.  <a href="structFontSlots.html#details">More...</a><br /></td></tr>
+<tr class="memitem:FrameHold" id="r_FrameHold"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structFrameHold.html">FrameHold</a></td></tr>
+<tr class="memitem:FrameShowStep" id="r_FrameShowStep"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structFrameShowStep.html">FrameShowStep</a></td></tr>
 <tr class="memitem:WeatherMessage" id="r_WeatherMessage"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structWeatherMessage.html">WeatherMessage</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One weather message as the transport read it, before anything is kept.  <a href="structWeatherMessage.html#details">More...</a><br /></td></tr>
 <tr class="memitem:WeatherState" id="r_WeatherState"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structWeatherState.html">WeatherState</a></td></tr>
@@ -445,6 +456,8 @@ Data Structures</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One event. start and end are absolute epochs so the readouts stay fresh against the watch's own clock. The phone fills end with a sensible default when the feed omits DTEND.  <a href="structCalendarEvent.html#details">More...</a><br /></td></tr>
 <tr class="memitem:CalendarStrip" id="r_CalendarStrip"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structCalendarStrip.html">CalendarStrip</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The agenda strip. count is 0 until a reading lands.  <a href="structCalendarStrip.html#details">More...</a><br /></td></tr>
+<tr class="memitem:FrameKey" id="r_FrameKey"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structFrameKey.html">FrameKey</a></td></tr>
+<tr class="memitem:FrameChunk" id="r_FrameChunk"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structFrameChunk.html">FrameChunk</a></td></tr>
 <tr class="memitem:MusicArt" id="r_MusicArt"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structMusicArt.html">MusicArt</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Art read off the wire. It points into the bytes it was read from, so it lives only as long as they do.  <a href="structMusicArt.html#details">More...</a><br /></td></tr>
 <tr class="memitem:MusicTrack" id="r_MusicTrack"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structMusicTrack.html">MusicTrack</a></td></tr>
@@ -587,6 +600,21 @@ Macros</h2></td></tr>
 #define&#160;</td><td class="memItemRight"><b>HRV_SETTLE_GAPS_MAX</b>&#160;&#160;&#160;20</td></tr>
 <tr class="memdesc:gacd7ae320dd9f133f840d906727165648"><td class="mdescLeft">&#160;</td><td class="mdescRight">The most gaps a face can have left out, which still leaves a slow heart time for a run. <br /></td></tr>
 <tr class="memitem:gab582a8ca15586973977cd7f48de42fa2" id="r_gab582a8ca15586973977cd7f48de42fa2"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#gab582a8ca15586973977cd7f48de42fa2">STEP_HOURS_PER_DAY</a>&#160;&#160;&#160;24</td></tr>
+<tr class="memitem:gaa944e1c9b9af25aabda4b5048bc3c10f" id="r_gaa944e1c9b9af25aabda4b5048bc3c10f"><td class="memItemLeft"><a id="gaa944e1c9b9af25aabda4b5048bc3c10f" name="gaa944e1c9b9af25aabda4b5048bc3c10f"></a>
+#define&#160;</td><td class="memItemRight"><b>FRAME_CACHE_SLOTS</b>&#160;&#160;&#160;6</td></tr>
+<tr class="memdesc:gaa944e1c9b9af25aabda4b5048bc3c10f"><td class="mdescLeft">&#160;</td><td class="mdescRight">how many frames the cache keeps <br /></td></tr>
+<tr class="memitem:ga9b5ad2fadd9bb566516b54f4e7d1d940" id="r_ga9b5ad2fadd9bb566516b54f4e7d1d940"><td class="memItemLeft"><a id="ga9b5ad2fadd9bb566516b54f4e7d1d940" name="ga9b5ad2fadd9bb566516b54f4e7d1d940"></a>
+#define&#160;</td><td class="memItemRight"><b>FRAME_CACHE_CHUNKS</b>&#160;&#160;&#160;<a class="el" href="wire__caps_8g_8h.html#a54b39627d9d75954609331790949fec7">FRAME_WIRE_SLOT_UNITS</a></td></tr>
+<tr class="memdesc:ga9b5ad2fadd9bb566516b54f4e7d1d940"><td class="mdescLeft">&#160;</td><td class="mdescRight">the persist values a slot holds its frame in <br /></td></tr>
+<tr class="memitem:gafd2ea83cf5a641afe6c9945230172fd6" id="r_gafd2ea83cf5a641afe6c9945230172fd6"><td class="memItemLeft"><a id="gafd2ea83cf5a641afe6c9945230172fd6" name="gafd2ea83cf5a641afe6c9945230172fd6"></a>
+#define&#160;</td><td class="memItemRight"><b>FRAME_MAX_BYTES</b>&#160;&#160;&#160;<a class="el" href="#gaadf15b149c70f560686999daa51461aa">FRAME_WIRE_FRAME_MAX</a></td></tr>
+<tr class="memdesc:gafd2ea83cf5a641afe6c9945230172fd6"><td class="mdescLeft">&#160;</td><td class="mdescRight">the biggest frame a slot holds <br /></td></tr>
+<tr class="memitem:ga10c376b69bbae1a1e48bd092ac41dce9" id="r_ga10c376b69bbae1a1e48bd092ac41dce9"><td class="memItemLeft"><a id="ga10c376b69bbae1a1e48bd092ac41dce9" name="ga10c376b69bbae1a1e48bd092ac41dce9"></a>
+#define&#160;</td><td class="memItemRight"><b>FRAME_INDEX_VERSION</b>&#160;&#160;&#160;1</td></tr>
+<tr class="memdesc:ga10c376b69bbae1a1e48bd092ac41dce9"><td class="mdescLeft">&#160;</td><td class="mdescRight">the version the saved table opens with. a table saved under another is read as empty <br /></td></tr>
+<tr class="memitem:ga6da28efa8cb35fca74e71097f663b46c" id="r_ga6da28efa8cb35fca74e71097f663b46c"><td class="memItemLeft"><a id="ga6da28efa8cb35fca74e71097f663b46c" name="ga6da28efa8cb35fca74e71097f663b46c"></a>
+#define&#160;</td><td class="memItemRight"><b>FRAME_INDEX_BYTES</b>&#160;&#160;&#160;(4 + <a class="el" href="#gaa944e1c9b9af25aabda4b5048bc3c10f">FRAME_CACHE_SLOTS</a> * 12)</td></tr>
+<tr class="memdesc:ga6da28efa8cb35fca74e71097f663b46c"><td class="mdescLeft">&#160;</td><td class="mdescRight">the saved table's size in bytes <br /></td></tr>
 <tr class="memitem:ga19726e59e3c59c41210823d2d3dac836" id="r_ga19726e59e3c59c41210823d2d3dac836"><td class="memItemLeft"><a id="ga19726e59e3c59c41210823d2d3dac836" name="ga19726e59e3c59c41210823d2d3dac836"></a>
 #define&#160;</td><td class="memItemRight"><b>LAYOUT_INT_MAX</b>&#160;&#160;&#160;9999</td></tr>
 <tr class="memdesc:ga19726e59e3c59c41210823d2d3dac836"><td class="mdescLeft">&#160;</td><td class="mdescRight">The biggest number a layout field holds. Nothing the builder writes comes close. <br /></td></tr>
@@ -613,6 +641,28 @@ Macros</h2></td></tr>
 <tr class="memitem:gae204af4aba228d010c1299270dc0a7d7" id="r_gae204af4aba228d010c1299270dc0a7d7"><td class="memItemLeft"><a id="gae204af4aba228d010c1299270dc0a7d7" name="gae204af4aba228d010c1299270dc0a7d7"></a>
 #define&#160;</td><td class="memItemRight"><b>WX_COND_NIGHT_LEN</b>&#160;&#160;&#160;6</td></tr>
 <tr class="memdesc:gae204af4aba228d010c1299270dc0a7d7"><td class="mdescLeft">&#160;</td><td class="mdescRight">The night ending's length, without its terminator. <br /></td></tr>
+<tr class="memitem:gaf44641c2f1dcf5afb7009253c847b91b" id="r_gaf44641c2f1dcf5afb7009253c847b91b"><td class="memItemLeft"><a id="gaf44641c2f1dcf5afb7009253c847b91b" name="gaf44641c2f1dcf5afb7009253c847b91b"></a>
+#define&#160;</td><td class="memItemRight"><b>FRAME_WIRE_HEADER</b>&#160;&#160;&#160;12</td></tr>
+<tr class="memdesc:gaf44641c2f1dcf5afb7009253c847b91b"><td class="mdescLeft">&#160;</td><td class="mdescRight">the bytes before a chunk's payload <br /></td></tr>
+<tr class="memitem:gae074dfaa1dd8dd08b0c54607ea8a2dfa" id="r_gae074dfaa1dd8dd08b0c54607ea8a2dfa"><td class="memItemLeft"><a id="gae074dfaa1dd8dd08b0c54607ea8a2dfa" name="gae074dfaa1dd8dd08b0c54607ea8a2dfa"></a>
+#define&#160;</td><td class="memItemRight"><b>FRAME_WIRE_REQUEST_HEADER</b>&#160;&#160;&#160;4</td></tr>
+<tr class="memdesc:gae074dfaa1dd8dd08b0c54607ea8a2dfa"><td class="mdescLeft">&#160;</td><td class="mdescRight">the bytes before a request's first key <br /></td></tr>
+<tr class="memitem:ga96388c39a1046b180595d3b506ddc2ad" id="r_ga96388c39a1046b180595d3b506ddc2ad"><td class="memItemLeft"><a id="ga96388c39a1046b180595d3b506ddc2ad" name="ga96388c39a1046b180595d3b506ddc2ad"></a>
+#define&#160;</td><td class="memItemRight"><b>FRAME_WIRE_REQUEST_MAX</b>&#160;&#160;&#160;(<a class="el" href="#gae074dfaa1dd8dd08b0c54607ea8a2dfa">FRAME_WIRE_REQUEST_HEADER</a> + <a class="el" href="wire__caps_8g_8h.html#ab99bb470d572f730b69d879f8f84183a">FRAME_WIRE_MAX_WANT</a> * 6)</td></tr>
+<tr class="memdesc:ga96388c39a1046b180595d3b506ddc2ad"><td class="mdescLeft">&#160;</td><td class="mdescRight">the bytes a request with every want takes <br /></td></tr>
+<tr class="memitem:gaadf15b149c70f560686999daa51461aa" id="r_gaadf15b149c70f560686999daa51461aa"><td class="memItemLeft"><a id="gaadf15b149c70f560686999daa51461aa" name="gaadf15b149c70f560686999daa51461aa"></a>
+#define&#160;</td><td class="memItemRight"><b>FRAME_WIRE_FRAME_MAX</b>&#160;&#160;&#160;(<a class="el" href="wire__caps_8g_8h.html#a54b39627d9d75954609331790949fec7">FRAME_WIRE_SLOT_UNITS</a> * <a class="el" href="wire__caps_8g_8h.html#afc6f65c71ca0d1e019070c4b1ee3ba9c">FRAME_WIRE_UNIT</a>)</td></tr>
+<tr class="memdesc:gaadf15b149c70f560686999daa51461aa"><td class="mdescLeft">&#160;</td><td class="mdescRight">the biggest frame the watch keeps <br /></td></tr>
+<tr class="memitem:gab7fd72ce9ee77760da8a5f42d85f6c0d" id="r_gab7fd72ce9ee77760da8a5f42d85f6c0d"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#gab7fd72ce9ee77760da8a5f42d85f6c0d">FRAME_WIRE_BUDGET_CAP</a>&#160;&#160;&#160;12</td></tr>
+<tr class="memitem:ga056a36fe82f3613a1b22c4d3af2eccb4" id="r_ga056a36fe82f3613a1b22c4d3af2eccb4"><td class="memItemLeft"><a id="ga056a36fe82f3613a1b22c4d3af2eccb4" name="ga056a36fe82f3613a1b22c4d3af2eccb4"></a>
+#define&#160;</td><td class="memItemRight"><b>FRAME_WIRE_INBOX_OVERHEAD</b>&#160;&#160;&#160;36</td></tr>
+<tr class="memdesc:ga056a36fe82f3613a1b22c4d3af2eccb4"><td class="mdescLeft">&#160;</td><td class="mdescRight">what a message takes in the inbox besides its chunk: the dictionary, its tuple, and the header <br /></td></tr>
+<tr class="memitem:gae9a18ac08387b9994a1cc1b8762a9ff2" id="r_gae9a18ac08387b9994a1cc1b8762a9ff2"><td class="memItemLeft"><a id="gae9a18ac08387b9994a1cc1b8762a9ff2" name="gae9a18ac08387b9994a1cc1b8762a9ff2"></a>
+#define&#160;</td><td class="memItemRight"><b>FRAME_WIRE_FNV_START</b>&#160;&#160;&#160;0x811c9dc5u</td></tr>
+<tr class="memdesc:gae9a18ac08387b9994a1cc1b8762a9ff2"><td class="mdescLeft">&#160;</td><td class="mdescRight">the FNV-1a starting value, for a hash worked out a piece at a time <br /></td></tr>
+<tr class="memitem:ga45d710b01cf1360153f2865260766560" id="r_ga45d710b01cf1360153f2865260766560"><td class="memItemLeft"><a id="ga45d710b01cf1360153f2865260766560" name="ga45d710b01cf1360153f2865260766560"></a>
+#define&#160;</td><td class="memItemRight"><b>FRAME_PLATFORM_UNKNOWN</b>&#160;&#160;&#160;0xFF</td></tr>
+<tr class="memdesc:ga45d710b01cf1360153f2865260766560"><td class="mdescLeft">&#160;</td><td class="mdescRight">the platform code for a platform the cap table does not list <br /></td></tr>
 <tr class="memitem:ga4fb48501601d13737b2a9af40864f780" id="r_ga4fb48501601d13737b2a9af40864f780"><td class="memItemLeft"><a id="ga4fb48501601d13737b2a9af40864f780" name="ga4fb48501601d13737b2a9af40864f780"></a>
 #define&#160;</td><td class="memItemRight"><b>MUSIC_ART_HEADER</b>&#160;&#160;&#160;3</td></tr>
 <tr class="memdesc:ga4fb48501601d13737b2a9af40864f780"><td class="mdescLeft">&#160;</td><td class="mdescRight">The bytes in front of the palette: the width, the height, and how many colours follow. <br /></td></tr>
@@ -667,6 +717,14 @@ Enumerations</h2></td></tr>
 , <a class="el" href="#gga7e84a97be9f69040bef94b003e32be1aa70bb5f3e759fd417f790fa29180c301f">HRV_COUNT_ANY</a>
  }</td></tr>
 <tr class="memdesc:ga7e84a97be9f69040bef94b003e32be1a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Which bursts count for the main reading. The first is the one a face gets when it sets none.  <a href="#ga7e84a97be9f69040bef94b003e32be1a">More...</a><br /></td></tr>
+<tr class="memitem:ga464c799a59c47d6033e36ac5aa0e2e4c" id="r_ga464c799a59c47d6033e36ac5aa0e2e4c"><td class="memItemLeft">enum &#160;</td><td class="memItemRight"><a class="el" href="#ga464c799a59c47d6033e36ac5aa0e2e4c">FrameSlotState</a> { <a class="el" href="#gga464c799a59c47d6033e36ac5aa0e2e4caea8748575608aa19256443a1a3976e51">FRAME_SLOT_EMPTY</a> = 0
+, <a class="el" href="#gga464c799a59c47d6033e36ac5aa0e2e4ca929aca1919525b4a8fb175324c2697f5">FRAME_SLOT_VALID</a> = 1
+ }</td></tr>
+<tr class="memitem:ga6f6ede7f59233fe54afc1afaf673d27f" id="r_ga6f6ede7f59233fe54afc1afaf673d27f"><td class="memItemLeft">enum &#160;</td><td class="memItemRight"><a class="el" href="#ga6f6ede7f59233fe54afc1afaf673d27f">FrameChunkStep</a> { <a class="el" href="#gga6f6ede7f59233fe54afc1afaf673d27fa2aafc46baad9e5db429a9ad3162b3236">FRAME_CHUNK_START</a>
+, <a class="el" href="#gga6f6ede7f59233fe54afc1afaf673d27fadb878c4815fe18ec535c1e240c3ab942">FRAME_CHUNK_WRITE</a>
+, <a class="el" href="#gga6f6ede7f59233fe54afc1afaf673d27fad444d1946f01eeb751373c4d85df2184">FRAME_CHUNK_SKIP</a>
+, <a class="el" href="#gga6f6ede7f59233fe54afc1afaf673d27fa879c79f98d8fdbc5d48384acb77a2511">FRAME_CHUNK_REFUSE</a>
+ }</td></tr>
 <tr class="memitem:gae74178abed5fae945e1364010e009448" id="r_gae74178abed5fae945e1364010e009448"><td class="memItemLeft">enum &#160;</td><td class="memItemRight"><a class="el" href="#gae74178abed5fae945e1364010e009448">LinkChange</a> { <a class="el" href="#ggae74178abed5fae945e1364010e009448a432b1d29bb1f587e2c7bbc80f36164aa">LINK_SAME</a>
 , <a class="el" href="#ggae74178abed5fae945e1364010e009448a8d4fd3f7d66697a5ec2983845f66e644">LINK_DROPPED</a>
 , <a class="el" href="#ggae74178abed5fae945e1364010e009448a26d88e62a7d3a8a7278e8825d95f56b6">LINK_RECONNECTED</a>
@@ -683,6 +741,10 @@ Enumerations</h2></td></tr>
 , <a class="el" href="#ggabd8aa4927cda7d0e7c6d41f16b59773cae0f587a65b22db60cbab2e14657bb54e">FONT_SLOT_LOADED</a>
  }</td></tr>
 <tr class="memdesc:gabd8aa4927cda7d0e7c6d41f16b59773c"><td class="mdescLeft">&#160;</td><td class="mdescRight">What a slot holds and who frees it. Kept in a <span class="tt">uint8_t</span> a slot.  <a href="#gabd8aa4927cda7d0e7c6d41f16b59773c">More...</a><br /></td></tr>
+<tr class="memitem:ga5cb80b352ae8b37f792940079974a7d5" id="r_ga5cb80b352ae8b37f792940079974a7d5"><td class="memItemLeft">enum &#160;</td><td class="memItemRight"><a class="el" href="#ga5cb80b352ae8b37f792940079974a7d5">FrameShow</a> { <a class="el" href="#gga5cb80b352ae8b37f792940079974a7d5a9a95993b430b77e157fc3831841aea98">FRAME_SHOW_WANTED</a>
+, <a class="el" href="#gga5cb80b352ae8b37f792940079974a7d5a05223db770778120291c08c3caaf6cb0">FRAME_SHOW_KEEP</a>
+, <a class="el" href="#gga5cb80b352ae8b37f792940079974a7d5a25dfeba8306a5af765c9fd5a77623bb3">FRAME_SHOW_FALLBACK</a>
+ }</td></tr>
 <tr class="memitem:ga81835140b8dd390d395cd5fcf7dee1b1" id="r_ga81835140b8dd390d395cd5fcf7dee1b1"><td class="memItemLeft">enum &#160;</td><td class="memItemRight"><a class="el" href="#ga81835140b8dd390d395cd5fcf7dee1b1">WindUnit</a> { <br />
 &#160;&#160;<a class="el" href="#gga81835140b8dd390d395cd5fcf7dee1b1aa05ca61b7909a966d95caac6d27dc51c">WIND_UNIT_KMH</a> = 0
 , <a class="el" href="#gga81835140b8dd390d395cd5fcf7dee1b1a3d492848e908a0c4425a669ee67ee63b">WIND_UNIT_MPH</a> = 1
@@ -923,6 +985,26 @@ Functions</h2></td></tr>
 <tr class="memdesc:gaa1d38a3ffb6ab6b59cb850fbef1bbc60"><td class="mdescLeft">&#160;</td><td class="mdescRight">Takes a callback off the list. The ones after it move up, so the rest keep their order. Removing one that is not there does nothing.  <br /></td></tr>
 <tr class="memitem:ga6b4dbe785f6d28d845b326a152444ddd" id="r_ga6b4dbe785f6d28d845b326a152444ddd"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga6b4dbe785f6d28d845b326a152444ddd">callback_list_fire</a> (const <a class="el" href="structCallbackList.html">CallbackList</a> *list)</td></tr>
 <tr class="memdesc:ga6b4dbe785f6d28d845b326a152444ddd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Runs every callback in the order it was added.  <br /></td></tr>
+<tr class="memitem:ga8cc03cd423b7c62c1e495c81278db30d" id="r_ga8cc03cd423b7c62c1e495c81278db30d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga8cc03cd423b7c62c1e495c81278db30d">frame_index_reset</a> (<a class="el" href="structFrameIndex.html">FrameIndex</a> *index)</td></tr>
+<tr class="memdesc:ga8cc03cd423b7c62c1e495c81278db30d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Empties the table.  <br /></td></tr>
+<tr class="memitem:ga8031f0504903488217c4636f8fa8b247" id="r_ga8031f0504903488217c4636f8fa8b247"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ga8031f0504903488217c4636f8fa8b247">frame_index_read</a> (<a class="el" href="structFrameIndex.html">FrameIndex</a> *index, const uint8_t *data, int length)</td></tr>
+<tr class="memdesc:ga8031f0504903488217c4636f8fa8b247"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads the table back from what persist held. Anything that does not read as a whole table of this version leaves it empty, so the cache starts over rather than trusting it.  <br /></td></tr>
+<tr class="memitem:ga51d1976ac4d22bfb32ba696320168255" id="r_ga51d1976ac4d22bfb32ba696320168255"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#ga51d1976ac4d22bfb32ba696320168255">frame_index_write</a> (const <a class="el" href="structFrameIndex.html">FrameIndex</a> *index, uint8_t *out)</td></tr>
+<tr class="memdesc:ga51d1976ac4d22bfb32ba696320168255"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes the table out for persist, little-endian.  <br /></td></tr>
+<tr class="memitem:ga66cdad0a0a2885a4b0cf08d6154018c2" id="r_ga66cdad0a0a2885a4b0cf08d6154018c2"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#ga66cdad0a0a2885a4b0cf08d6154018c2">frame_index_find</a> (const <a class="el" href="structFrameIndex.html">FrameIndex</a> *index, <a class="el" href="structFrameKey.html">FrameKey</a> key)</td></tr>
+<tr class="memdesc:ga66cdad0a0a2885a4b0cf08d6154018c2"><td class="mdescLeft">&#160;</td><td class="mdescRight">The slot holding a frame, counting only a valid one, found by its hash.  <br /></td></tr>
+<tr class="memitem:gab36e676ab7d8ebe398156c0ded2d0f5d" id="r_gab36e676ab7d8ebe398156c0ded2d0f5d"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#gab36e676ab7d8ebe398156c0ded2d0f5d">frame_index_pick</a> (const <a class="el" href="structFrameIndex.html">FrameIndex</a> *index, const <a class="el" href="structFrameKey.html">FrameKey</a> *needed, int needed_count)</td></tr>
+<tr class="memdesc:gab36e676ab7d8ebe398156c0ded2d0f5d"><td class="mdescLeft">&#160;</td><td class="mdescRight">The slot a frame on its way in goes into.  <br /></td></tr>
+<tr class="memitem:gafcc155da1db9d0842cc22a1e2cae0fa6" id="r_gafcc155da1db9d0842cc22a1e2cae0fa6"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#gafcc155da1db9d0842cc22a1e2cae0fa6">frame_index_begin</a> (<a class="el" href="structFrameIndex.html">FrameIndex</a> *index, int slot, <a class="el" href="structFrameKey.html">FrameKey</a> key, uint16_t len)</td></tr>
+<tr class="memdesc:gafcc155da1db9d0842cc22a1e2cae0fa6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Marks a slot empty and names the frame about to go in it. The table has to be saved before the slot's first chunk is written.  <br /></td></tr>
+<tr class="memitem:ga0b6b83f7a05c2f2713bce6c83b435cfa" id="r_ga0b6b83f7a05c2f2713bce6c83b435cfa"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga0b6b83f7a05c2f2713bce6c83b435cfa">frame_index_commit</a> (<a class="el" href="structFrameIndex.html">FrameIndex</a> *index, int slot)</td></tr>
+<tr class="memdesc:ga0b6b83f7a05c2f2713bce6c83b435cfa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Marks a slot valid as the newest write. Saving the table after this is what keeps the frame.  <br /></td></tr>
+<tr class="memitem:ga67868e871cf49a2f1b1e7f928af27a6c" id="r_ga67868e871cf49a2f1b1e7f928af27a6c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga67868e871cf49a2f1b1e7f928af27a6c">frame_index_clear</a> (<a class="el" href="structFrameIndex.html">FrameIndex</a> *index, int slot)</td></tr>
+<tr class="memdesc:ga67868e871cf49a2f1b1e7f928af27a6c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Marks a slot empty.  <br /></td></tr>
+<tr class="memitem:gaf526f494d31b82e3ec19203922e3283b" id="r_gaf526f494d31b82e3ec19203922e3283b"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#gaf526f494d31b82e3ec19203922e3283b">frame_index_chunks</a> (uint16_t len)</td></tr>
+<tr class="memdesc:gaf526f494d31b82e3ec19203922e3283b"><td class="mdescLeft">&#160;</td><td class="mdescRight">How many chunks a frame of a size takes.  <br /></td></tr>
+<tr class="memitem:gadd5da40da8edb87bb17a89c4023b8614" id="r_gadd5da40da8edb87bb17a89c4023b8614"><td class="memItemLeft"><a class="el" href="#ga6f6ede7f59233fe54afc1afaf673d27f">FrameChunkStep</a>&#160;</td><td class="memItemRight"><a class="el" href="#gadd5da40da8edb87bb17a89c4023b8614">frame_transfer_step</a> (const <a class="el" href="structFrameTransfer.html">FrameTransfer</a> *transfer, const <a class="el" href="structFrameChunk.html">FrameChunk</a> *chunk)</td></tr>
+<tr class="memdesc:gadd5da40da8edb87bb17a89c4023b8614"><td class="mdescLeft">&#160;</td><td class="mdescRight">Decides what one chunk does to the frame being written.  <br /></td></tr>
 <tr class="memitem:gac9b21726fd911bc2a4498ef0472e0b02" id="r_gac9b21726fd911bc2a4498ef0472e0b02"><td class="memItemLeft">static <a class="el" href="#gae74178abed5fae945e1364010e009448">LinkChange</a>&#160;</td><td class="memItemRight"><a class="el" href="#gac9b21726fd911bc2a4498ef0472e0b02">link_change_read</a> (<a class="el" href="structLinkState.html">LinkState</a> *state, bool connected)</td></tr>
 <tr class="memdesc:gac9b21726fd911bc2a4498ef0472e0b02"><td class="mdescLeft">&#160;</td><td class="mdescRight">Takes one reading of the link and says what it means.  <br /></td></tr>
 <tr class="memitem:ga827da9e4ea26a5bb3d4d3847921d2271" id="r_ga827da9e4ea26a5bb3d4d3847921d2271"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#ga827da9e4ea26a5bb3d4d3847921d2271">store_live_after_reconfigure</a> (bool live, bool pinned)</td></tr>
@@ -977,6 +1059,10 @@ Functions</h2></td></tr>
 <tr class="memdesc:ga8675d6c21e94528034c37ff0d7a3f667"><td class="mdescLeft">&#160;</td><td class="mdescRight">Swaps a slot's font for another resource, freeing the old one when nothing else holds it.  <br /></td></tr>
 <tr class="memitem:ga46e2dae0d43b28c2a98befa1aa8cb299" id="r_ga46e2dae0d43b28c2a98befa1aa8cb299"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga46e2dae0d43b28c2a98befa1aa8cb299">font_slots_unload_all</a> (const <a class="el" href="structFontSlots.html">FontSlots</a> *slots, <a class="el" href="#ga82fc7dd46c44db9ab4043cc891631c8f">FontSlotUnload</a> unload)</td></tr>
 <tr class="memdesc:ga46e2dae0d43b28c2a98befa1aa8cb299"><td class="mdescLeft">&#160;</td><td class="mdescRight">Frees every font the app owns, each one once, and empties every slot.  <br /></td></tr>
+<tr class="memitem:gabaaa183ec69891d036f0ac1f8eaf3dd9" id="r_gabaaa183ec69891d036f0ac1f8eaf3dd9"><td class="memItemLeft"><a class="el" href="structFrameShowStep.html">FrameShowStep</a>&#160;</td><td class="memItemRight"><a class="el" href="#gabaaa183ec69891d036f0ac1f8eaf3dd9">frame_show_decide</a> (<a class="el" href="structFrameHold.html">FrameHold</a> *hold, uint16_t wanted, bool available, bool showing, bool phone_there)</td></tr>
+<tr class="memdesc:gabaaa183ec69891d036f0ac1f8eaf3dd9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Works out what to show.  <br /></td></tr>
+<tr class="memitem:ga75ce50fd71b81cccce9a5a5a4ca1b560" id="r_ga75ce50fd71b81cccce9a5a5a4ca1b560"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga75ce50fd71b81cccce9a5a5a4ca1b560">frame_show_hold_over</a> (<a class="el" href="structFrameHold.html">FrameHold</a> *hold)</td></tr>
+<tr class="memdesc:ga75ce50fd71b81cccce9a5a5a4ca1b560"><td class="mdescLeft">&#160;</td><td class="mdescRight">Marks the hold run out, so the next decide for its frame shows the fallback.  <br /></td></tr>
 <tr class="memitem:gadad9778fe90b71058c77ee83f2f26e2e" id="r_gadad9778fe90b71058c77ee83f2f26e2e"><td class="memItemLeft">const char *&#160;</td><td class="memItemRight"><a class="el" href="#gadad9778fe90b71058c77ee83f2f26e2e">distance_unit</a> (bool miles)</td></tr>
 <tr class="memdesc:gadad9778fe90b71058c77ee83f2f26e2e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Unit label for the current distance mode ("MI" or "KM").  <br /></td></tr>
 <tr class="memitem:ga93901c7cecf40133c250e13cf5cdb4bd" id="r_ga93901c7cecf40133c250e13cf5cdb4bd"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga93901c7cecf40133c250e13cf5cdb4bd">distance_format_value</a> (char *buffer, size_t size, int meters, bool miles)</td></tr>
@@ -1015,6 +1101,14 @@ Functions</h2></td></tr>
 <tr class="memdesc:gafd03d47d8eb87604abcd082423036833"><td class="mdescLeft">&#160;</td><td class="mdescRight">Unpacks an agenda off the wire.  <br /></td></tr>
 <tr class="memitem:ga11b6bfbd1863803faf31b81bdea9ef1f" id="r_ga11b6bfbd1863803faf31b81bdea9ef1f"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ga11b6bfbd1863803faf31b81bdea9ef1f">coords_look_real</a> (const char *lat, const char *lon)</td></tr>
 <tr class="memdesc:ga11b6bfbd1863803faf31b81bdea9ef1f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether a pair of coordinates is a place rather than the phone shrugging.  <br /></td></tr>
+<tr class="memitem:ga8f89872a7124b4a50bebfbc0c98bc9d0" id="r_ga8f89872a7124b4a50bebfbc0c98bc9d0"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#ga8f89872a7124b4a50bebfbc0c98bc9d0">frame_wire_fnv1a</a> (uint32_t hash, const uint8_t *data, size_t length)</td></tr>
+<tr class="memdesc:ga8f89872a7124b4a50bebfbc0c98bc9d0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Carries an FNV-1a hash on over some more bytes.  <br /></td></tr>
+<tr class="memitem:ga1f9ecedba15241118f2d3501d7588d97" id="r_ga1f9ecedba15241118f2d3501d7588d97"><td class="memItemLeft">uint8_t&#160;</td><td class="memItemRight"><a class="el" href="#ga1f9ecedba15241118f2d3501d7588d97">frame_wire_budget</a> (uint32_t inbox_size)</td></tr>
+<tr class="memdesc:ga1f9ecedba15241118f2d3501d7588d97"><td class="mdescLeft">&#160;</td><td class="mdescRight">How big a chunk the watch asks for, in 256 byte units, from the inbox it opened.  <br /></td></tr>
+<tr class="memitem:ga8cc682f0c7d65a2607383177cb183826" id="r_ga8cc682f0c7d65a2607383177cb183826"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ga8cc682f0c7d65a2607383177cb183826">frame_wire_read_chunk</a> (const uint8_t *data, uint16_t length, uint16_t max_total, <a class="el" href="structFrameChunk.html">FrameChunk</a> *out)</td></tr>
+<tr class="memdesc:ga8cc682f0c7d65a2607383177cb183826"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads one FRAME_DATA message, turning away one that does not hold together.  <br /></td></tr>
+<tr class="memitem:gab4eb980b49c04c4481e28449a8f8c9c5" id="r_gab4eb980b49c04c4481e28449a8f8c9c5"><td class="memItemLeft">uint16_t&#160;</td><td class="memItemRight"><a class="el" href="#gab4eb980b49c04c4481e28449a8f8c9c5">frame_wire_write_request</a> (uint8_t *out, uint8_t budget, uint8_t platform, const <a class="el" href="structFrameKey.html">FrameKey</a> *want, int want_count)</td></tr>
+<tr class="memdesc:gab4eb980b49c04c4481e28449a8f8c9c5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes one FRAME_REQUEST message.  <br /></td></tr>
 <tr class="memitem:gae8a9666ccb603e39635bae61e6cd080c" id="r_gae8a9666ccb603e39635bae61e6cd080c"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#gae8a9666ccb603e39635bae61e6cd080c">music_art_read</a> (const uint8_t *buf, uint16_t len, <a class="el" href="structMusicArt.html">MusicArt</a> *out)</td></tr>
 <tr class="memdesc:gae8a9666ccb603e39635bae61e6cd080c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads art off the wire.  <br /></td></tr>
 <tr class="memitem:ga8c793bbaf1382342911f99e2397d68c1" id="r_ga8c793bbaf1382342911f99e2397d68c1"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga8c793bbaf1382342911f99e2397d68c1">music_art_copy_rows</a> (const <a class="el" href="structMusicArt.html">MusicArt</a> *art, uint8_t *dst, uint16_t dst_row_bytes)</td></tr>
@@ -1042,6 +1136,21 @@ Functions</h2></td></tr>
 <div class="textblock"><p>Pure maths, clock, text, and unit helpers that need no watch SDK. </p>
 <p>Needing no SDK is what lets them be tested off the watch. Think .beats time, moon phase, weekday names, number formatting, and unit conversions.</p>
 </div><a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
+<a id="gab7fd72ce9ee77760da8a5f42d85f6c0d" name="gab7fd72ce9ee77760da8a5f42d85f6c0d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gab7fd72ce9ee77760da8a5f42d85f6c0d">&#9670;&#160;</a></span>FRAME_WIRE_BUDGET_CAP</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define FRAME_WIRE_BUDGET_CAP&#160;&#160;&#160;12</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>The most 256 byte units a chunk may carry. 3 KB takes most full screen frames in one message. A message that fails on a weak link goes again whole, so the cap stays well under the 3.75 KB a 4 KB inbox would hold, and a bigger frame crosses in more than one. </p>
+
+</div>
+</div>
 <a id="ga28950c5df4ab807d7d67670be557c6a6" name="ga28950c5df4ab807d7d67670be557c6a6"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga28950c5df4ab807d7d67670be557c6a6">&#9670;&#160;</a></span>GOAL_LATCH_BIT</h2>
 
@@ -1179,6 +1288,75 @@ Functions</h2></td></tr>
 <tr><td class="fieldname"><a id="ggabd8aa4927cda7d0e7c6d41f16b59773ca5864de48c2c19f5bd37e2f160930b2ef" name="ggabd8aa4927cda7d0e7c6d41f16b59773ca5864de48c2c19f5bd37e2f160930b2ef"></a>FONT_SLOT_OWNED&#160;</td><td class="fielddoc"><p>A font the app loaded and registered itself, freed by the registry. </p>
 </td></tr>
 <tr><td class="fieldname"><a id="ggabd8aa4927cda7d0e7c6d41f16b59773cae0f587a65b22db60cbab2e14657bb54e" name="ggabd8aa4927cda7d0e7c6d41f16b59773cae0f587a65b22db60cbab2e14657bb54e"></a>FONT_SLOT_LOADED&#160;</td><td class="fielddoc"><p>A font loaded from the resource the slot records, freed by the registry. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga6f6ede7f59233fe54afc1afaf673d27f" name="ga6f6ede7f59233fe54afc1afaf673d27f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga6f6ede7f59233fe54afc1afaf673d27f">&#9670;&#160;</a></span>FrameChunkStep</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="#ga6f6ede7f59233fe54afc1afaf673d27f">FrameChunkStep</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>What to do with one chunk of a frame on its way in. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga6f6ede7f59233fe54afc1afaf673d27fa2aafc46baad9e5db429a9ad3162b3236" name="gga6f6ede7f59233fe54afc1afaf673d27fa2aafc46baad9e5db429a9ad3162b3236"></a>FRAME_CHUNK_START&#160;</td><td class="fielddoc"><p>the first chunk of a frame, which starts a new write </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga6f6ede7f59233fe54afc1afaf673d27fadb878c4815fe18ec535c1e240c3ab942" name="gga6f6ede7f59233fe54afc1afaf673d27fadb878c4815fe18ec535c1e240c3ab942"></a>FRAME_CHUNK_WRITE&#160;</td><td class="fielddoc"><p>the next chunk of the frame being written </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga6f6ede7f59233fe54afc1afaf673d27fad444d1946f01eeb751373c4d85df2184" name="gga6f6ede7f59233fe54afc1afaf673d27fad444d1946f01eeb751373c4d85df2184"></a>FRAME_CHUNK_SKIP&#160;</td><td class="fielddoc"><p>a chunk already written, sent again, which changes nothing </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga6f6ede7f59233fe54afc1afaf673d27fa879c79f98d8fdbc5d48384acb77a2511" name="gga6f6ede7f59233fe54afc1afaf673d27fa879c79f98d8fdbc5d48384acb77a2511"></a>FRAME_CHUNK_REFUSE&#160;</td><td class="fielddoc"><p>a chunk that does not follow on, which drops the write </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga5cb80b352ae8b37f792940079974a7d5" name="ga5cb80b352ae8b37f792940079974a7d5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga5cb80b352ae8b37f792940079974a7d5">&#9670;&#160;</a></span>FrameShow</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="#ga5cb80b352ae8b37f792940079974a7d5">FrameShow</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>What the face shows. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga5cb80b352ae8b37f792940079974a7d5a9a95993b430b77e157fc3831841aea98" name="gga5cb80b352ae8b37f792940079974a7d5a9a95993b430b77e157fc3831841aea98"></a>FRAME_SHOW_WANTED&#160;</td><td class="fielddoc"><p>the frame it wants, which the watch has </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga5cb80b352ae8b37f792940079974a7d5a05223db770778120291c08c3caaf6cb0" name="gga5cb80b352ae8b37f792940079974a7d5a05223db770778120291c08c3caaf6cb0"></a>FRAME_SHOW_KEEP&#160;</td><td class="fielddoc"><p>what is already on show, while the wanted frame is on its way </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga5cb80b352ae8b37f792940079974a7d5a25dfeba8306a5af765c9fd5a77623bb3" name="gga5cb80b352ae8b37f792940079974a7d5a25dfeba8306a5af765c9fd5a77623bb3"></a>FRAME_SHOW_FALLBACK&#160;</td><td class="fielddoc"><p>the face's fallback, until the wanted frame comes </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga464c799a59c47d6033e36ac5aa0e2e4c" name="ga464c799a59c47d6033e36ac5aa0e2e4c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga464c799a59c47d6033e36ac5aa0e2e4c">&#9670;&#160;</a></span>FrameSlotState</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="#ga464c799a59c47d6033e36ac5aa0e2e4c">FrameSlotState</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Whether a slot holds a frame that can be drawn. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga464c799a59c47d6033e36ac5aa0e2e4caea8748575608aa19256443a1a3976e51" name="gga464c799a59c47d6033e36ac5aa0e2e4caea8748575608aa19256443a1a3976e51"></a>FRAME_SLOT_EMPTY&#160;</td><td class="fielddoc"><p>nothing usable, though chunks from an unfinished write can be left </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga464c799a59c47d6033e36ac5aa0e2e4ca929aca1919525b4a8fb175324c2697f5" name="gga464c799a59c47d6033e36ac5aa0e2e4ca929aca1919525b4a8fb175324c2697f5"></a>FRAME_SLOT_VALID&#160;</td><td class="fielddoc"><p>every chunk is there and its hash matched </p>
 </td></tr>
 </table>
 
@@ -2896,6 +3074,561 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>total * num / den, or 0 for a denominator of zero so there is no divide by it. </dd></dl>
+
+</div>
+</div>
+<a id="gafcc155da1db9d0842cc22a1e2cae0fa6" name="gafcc155da1db9d0842cc22a1e2cae0fa6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gafcc155da1db9d0842cc22a1e2cae0fa6">&#9670;&#160;</a></span>frame_index_begin()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void frame_index_begin </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structFrameIndex.html">FrameIndex</a> *</td>          <td class="paramname"><span class="paramname"><em>index</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>slot</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structFrameKey.html">FrameKey</a></td>          <td class="paramname"><span class="paramname"><em>key</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint16_t</td>          <td class="paramname"><span class="paramname"><em>len</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Marks a slot empty and names the frame about to go in it. The table has to be saved before the slot's first chunk is written. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">index</td><td>The table. </td></tr>
+    <tr><td class="paramname">slot</td><td>The slot. </td></tr>
+    <tr><td class="paramname">key</td><td>The frame. </td></tr>
+    <tr><td class="paramname">len</td><td>Its size. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gaf526f494d31b82e3ec19203922e3283b" name="gaf526f494d31b82e3ec19203922e3283b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf526f494d31b82e3ec19203922e3283b">&#9670;&#160;</a></span>frame_index_chunks()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int frame_index_chunks </td>
+          <td>(</td>
+          <td class="paramtype">uint16_t</td>          <td class="paramname"><span class="paramname"><em>len</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>How many chunks a frame of a size takes. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">len</td><td>The size in bytes. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The chunks. </dd></dl>
+
+</div>
+</div>
+<a id="ga67868e871cf49a2f1b1e7f928af27a6c" name="ga67868e871cf49a2f1b1e7f928af27a6c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga67868e871cf49a2f1b1e7f928af27a6c">&#9670;&#160;</a></span>frame_index_clear()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void frame_index_clear </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structFrameIndex.html">FrameIndex</a> *</td>          <td class="paramname"><span class="paramname"><em>index</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>slot</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Marks a slot empty. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">index</td><td>The table. </td></tr>
+    <tr><td class="paramname">slot</td><td>The slot. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga0b6b83f7a05c2f2713bce6c83b435cfa" name="ga0b6b83f7a05c2f2713bce6c83b435cfa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga0b6b83f7a05c2f2713bce6c83b435cfa">&#9670;&#160;</a></span>frame_index_commit()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void frame_index_commit </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structFrameIndex.html">FrameIndex</a> *</td>          <td class="paramname"><span class="paramname"><em>index</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>slot</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Marks a slot valid as the newest write. Saving the table after this is what keeps the frame. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">index</td><td>The table. </td></tr>
+    <tr><td class="paramname">slot</td><td>The slot. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga66cdad0a0a2885a4b0cf08d6154018c2" name="ga66cdad0a0a2885a4b0cf08d6154018c2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga66cdad0a0a2885a4b0cf08d6154018c2">&#9670;&#160;</a></span>frame_index_find()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int frame_index_find </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structFrameIndex.html">FrameIndex</a> *</td>          <td class="paramname"><span class="paramname"><em>index</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structFrameKey.html">FrameKey</a></td>          <td class="paramname"><span class="paramname"><em>key</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The slot holding a frame, counting only a valid one, found by its hash. </p>
+<p>The hash names the bytes, so a frame kept under one id is still found after an update that gives it another, and one an update changed reads as missing. The generator refuses two frames on a platform that share a hash, so the hash alone is enough.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">index</td><td>The table. </td></tr>
+    <tr><td class="paramname">key</td><td>The frame and the hash the running build expects. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The slot, or -1. </dd></dl>
+
+</div>
+</div>
+<a id="gab36e676ab7d8ebe398156c0ded2d0f5d" name="gab36e676ab7d8ebe398156c0ded2d0f5d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gab36e676ab7d8ebe398156c0ded2d0f5d">&#9670;&#160;</a></span>frame_index_pick()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int frame_index_pick </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structFrameIndex.html">FrameIndex</a> *</td>          <td class="paramname"><span class="paramname"><em>index</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structFrameKey.html">FrameKey</a> *</td>          <td class="paramname"><span class="paramname"><em>needed</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>needed_count</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The slot a frame on its way in goes into. </p>
+<p>An empty slot comes first, then the oldest one holding a frame nothing needs right now. A frame an update changed is never needed under its old hash, so its slot is the first to go once the cache is full.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">index</td><td>The table. </td></tr>
+    <tr><td class="paramname">needed</td><td>The frames the face needs now, which are never pushed out. </td></tr>
+    <tr><td class="paramname">needed_count</td><td>How many there are. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The slot, or -1 when every slot holds a needed frame. </dd></dl>
+
+</div>
+</div>
+<a id="ga8031f0504903488217c4636f8fa8b247" name="ga8031f0504903488217c4636f8fa8b247"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga8031f0504903488217c4636f8fa8b247">&#9670;&#160;</a></span>frame_index_read()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool frame_index_read </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structFrameIndex.html">FrameIndex</a> *</td>          <td class="paramname"><span class="paramname"><em>index</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const uint8_t *</td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>length</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Reads the table back from what persist held. Anything that does not read as a whole table of this version leaves it empty, so the cache starts over rather than trusting it. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">index</td><td>Where it goes. </td></tr>
+    <tr><td class="paramname">data</td><td>What persist held. </td></tr>
+    <tr><td class="paramname">length</td><td>How many bytes that was, negative when nothing was saved. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>True when a saved table was read. </dd></dl>
+
+</div>
+</div>
+<a id="ga8cc03cd423b7c62c1e495c81278db30d" name="ga8cc03cd423b7c62c1e495c81278db30d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga8cc03cd423b7c62c1e495c81278db30d">&#9670;&#160;</a></span>frame_index_reset()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void frame_index_reset </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structFrameIndex.html">FrameIndex</a> *</td>          <td class="paramname"><span class="paramname"><em>index</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Empties the table. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">index</td><td>The table. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga51d1976ac4d22bfb32ba696320168255" name="ga51d1976ac4d22bfb32ba696320168255"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga51d1976ac4d22bfb32ba696320168255">&#9670;&#160;</a></span>frame_index_write()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int frame_index_write </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structFrameIndex.html">FrameIndex</a> *</td>          <td class="paramname"><span class="paramname"><em>index</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t *</td>          <td class="paramname"><span class="paramname"><em>out</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Writes the table out for persist, little-endian. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">index</td><td>The table. </td></tr>
+    <tr><td class="paramname">out</td><td>Where it goes, FRAME_INDEX_BYTES long. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>FRAME_INDEX_BYTES. </dd></dl>
+
+</div>
+</div>
+<a id="gabaaa183ec69891d036f0ac1f8eaf3dd9" name="gabaaa183ec69891d036f0ac1f8eaf3dd9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gabaaa183ec69891d036f0ac1f8eaf3dd9">&#9670;&#160;</a></span>frame_show_decide()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structFrameShowStep.html">FrameShowStep</a> frame_show_decide </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structFrameHold.html">FrameHold</a> *</td>          <td class="paramname"><span class="paramname"><em>hold</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint16_t</td>          <td class="paramname"><span class="paramname"><em>wanted</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>available</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>showing</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>phone_there</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Works out what to show. </p>
+<p>A wanted frame the watch has ends any hold. A missing one starts a hold for that frame the first time it is asked for, and the hold keeps the current face until frame_show_hold_over marks it run out. Asking for a different frame starts a new hold.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">hold</td><td>The hold, which this updates. </td></tr>
+    <tr><td class="paramname">wanted</td><td>The frame the face wants. </td></tr>
+    <tr><td class="paramname">available</td><td>Whether the watch has it, bundled or saved. </td></tr>
+    <tr><td class="paramname">showing</td><td>Whether a face is already on show to keep. </td></tr>
+    <tr><td class="paramname">phone_there</td><td>Whether the phone is connected to send the frame. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>What to show, and what to do with the timer. </dd></dl>
+
+</div>
+</div>
+<a id="ga75ce50fd71b81cccce9a5a5a4ca1b560" name="ga75ce50fd71b81cccce9a5a5a4ca1b560"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga75ce50fd71b81cccce9a5a5a4ca1b560">&#9670;&#160;</a></span>frame_show_hold_over()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void frame_show_hold_over </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structFrameHold.html">FrameHold</a> *</td>          <td class="paramname"><span class="paramname"><em>hold</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Marks the hold run out, so the next decide for its frame shows the fallback. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">hold</td><td>The hold. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gadd5da40da8edb87bb17a89c4023b8614" name="gadd5da40da8edb87bb17a89c4023b8614"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gadd5da40da8edb87bb17a89c4023b8614">&#9670;&#160;</a></span>frame_transfer_step()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#ga6f6ede7f59233fe54afc1afaf673d27f">FrameChunkStep</a> frame_transfer_step </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structFrameTransfer.html">FrameTransfer</a> *</td>          <td class="paramname"><span class="paramname"><em>transfer</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structFrameChunk.html">FrameChunk</a> *</td>          <td class="paramname"><span class="paramname"><em>chunk</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Decides what one chunk does to the frame being written. </p>
+<p>The phone sends a frame's chunks in order, one at a time. A chunk at offset 0 starts the frame over, whatever was on its way in before. The chunk that follows on is written. One already written, sent again after a lost ack, is skipped. Any other chunk means one went missing, and the write is dropped so the watch asks again.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">transfer</td><td>The frame being written. </td></tr>
+    <tr><td class="paramname">chunk</td><td>The chunk that came in. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>What to do with it. </dd></dl>
+
+</div>
+</div>
+<a id="ga1f9ecedba15241118f2d3501d7588d97" name="ga1f9ecedba15241118f2d3501d7588d97"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga1f9ecedba15241118f2d3501d7588d97">&#9670;&#160;</a></span>frame_wire_budget()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t frame_wire_budget </td>
+          <td>(</td>
+          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>inbox_size</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>How big a chunk the watch asks for, in 256 byte units, from the inbox it opened. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">inbox_size</td><td>The inbox's size in bytes. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The units, at most FRAME_WIRE_BUDGET_CAP, and 0 when even one does not fit. </dd></dl>
+
+</div>
+</div>
+<a id="ga8f89872a7124b4a50bebfbc0c98bc9d0" name="ga8f89872a7124b4a50bebfbc0c98bc9d0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga8f89872a7124b4a50bebfbc0c98bc9d0">&#9670;&#160;</a></span>frame_wire_fnv1a()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t frame_wire_fnv1a </td>
+          <td>(</td>
+          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>hash</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const uint8_t *</td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>length</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Carries an FNV-1a hash on over some more bytes. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">hash</td><td>The hash so far, FRAME_WIRE_FNV_START for the first piece. </td></tr>
+    <tr><td class="paramname">data</td><td>The bytes. </td></tr>
+    <tr><td class="paramname">length</td><td>How many there are. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The hash with them taken in. </dd></dl>
+
+</div>
+</div>
+<a id="ga8cc682f0c7d65a2607383177cb183826" name="ga8cc682f0c7d65a2607383177cb183826"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga8cc682f0c7d65a2607383177cb183826">&#9670;&#160;</a></span>frame_wire_read_chunk()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool frame_wire_read_chunk </td>
+          <td>(</td>
+          <td class="paramtype">const uint8_t *</td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint16_t</td>          <td class="paramname"><span class="paramname"><em>length</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint16_t</td>          <td class="paramname"><span class="paramname"><em>max_total</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structFrameChunk.html">FrameChunk</a> *</td>          <td class="paramname"><span class="paramname"><em>out</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Reads one FRAME_DATA message, turning away one that does not hold together. </p>
+<p>A chunk has to start on a multiple of 256 and stay inside its frame. One that stops short of the end has to be a whole number of 256 byte units, so the next one starts on a unit too. A frame bigger than max_total is turned away, since the watch has nowhere to keep it.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">data</td><td>The message's bytes. </td></tr>
+    <tr><td class="paramname">length</td><td>How many there are. </td></tr>
+    <tr><td class="paramname">max_total</td><td>The biggest frame the watch takes. </td></tr>
+    <tr><td class="paramname">out</td><td>Where the chunk goes. Left alone when it is turned away. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>True when the chunk reads. </dd></dl>
+
+</div>
+</div>
+<a id="gab4eb980b49c04c4481e28449a8f8c9c5" name="gab4eb980b49c04c4481e28449a8f8c9c5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gab4eb980b49c04c4481e28449a8f8c9c5">&#9670;&#160;</a></span>frame_wire_write_request()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint16_t frame_wire_write_request </td>
+          <td>(</td>
+          <td class="paramtype">uint8_t *</td>          <td class="paramname"><span class="paramname"><em>out</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>budget</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>platform</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structFrameKey.html">FrameKey</a> *</td>          <td class="paramname"><span class="paramname"><em>want</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>want_count</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Writes one FRAME_REQUEST message. </p>
+<p>Wants past FRAME_WIRE_MAX_WANT are left off.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">out</td><td>Where it goes, at least FRAME_WIRE_REQUEST_MAX bytes. </td></tr>
+    <tr><td class="paramname">budget</td><td>How big a chunk the watch takes, in 256 byte units. </td></tr>
+    <tr><td class="paramname">platform</td><td>The watch's FRAME_PLATFORM_ code. </td></tr>
+    <tr><td class="paramname">want</td><td>The frames it wants, the one on screen first. </td></tr>
+    <tr><td class="paramname">want_count</td><td>How many it wants. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>How many bytes it wrote. </dd></dl>
 
 </div>
 </div>

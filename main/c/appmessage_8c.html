@@ -203,6 +203,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('appmessage_8c.
 <code>#include &quot;<a class="el" href="outbox__queue_8h_source.html">io/outbox_queue.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="tuple__read_8h_source.html">io/tuple_read.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="scale_8h_source.html">math/scale.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="frame__wire_8h_source.html">wire/frame_wire.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="phone__level_8h_source.html">wire/phone_level.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="settings_8h_source.html">system/settings/settings.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="wire__caps_8g_8h_source.html">wire/wire_caps.g.h</a>&quot;</code><br />
@@ -260,6 +261,14 @@ void&#160;</td><td class="memItemRight"><b>appmessage_on_music_no_plugin</b> (<a
 <tr class="memitem:ga4ae46c9fecd1398f3fcf16d666ba2c4f" id="r_ga4ae46c9fecd1398f3fcf16d666ba2c4f"><td class="memItemLeft">
 void&#160;</td><td class="memItemRight"><b>appmessage_on_music_art</b> (<a class="el" href="group__lib__io.html#ga3abd6ef7d9cd8ce0d218fd9e848ea8f7">MusicArtHandler</a> cb)</td></tr>
 <tr class="memdesc:ga4ae46c9fecd1398f3fcf16d666ba2c4f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Album art. Does nothing on a face without the album art key. <br /></td></tr>
+<tr class="memitem:gaadd7c2b11d5f88ee89f4892f2e656c72" id="r_gaadd7c2b11d5f88ee89f4892f2e656c72"><td class="memItemLeft">
+void&#160;</td><td class="memItemRight"><b>appmessage_on_frame_data</b> (<a class="el" href="group__lib__io.html#gad263729dfe7affefef39afe5e8553631">FrameDataHandler</a> cb)</td></tr>
+<tr class="memdesc:gaadd7c2b11d5f88ee89f4892f2e656c72"><td class="mdescLeft">&#160;</td><td class="mdescRight">A served frame chunk. Does nothing on a face without the frame keys. <br /></td></tr>
+<tr class="memitem:gad90f7e20959d8f47aaa1c148ce8bc692" id="r_gad90f7e20959d8f47aaa1c148ce8bc692"><td class="memItemLeft">
+void&#160;</td><td class="memItemRight"><b>appmessage_on_frame_request</b> (<a class="el" href="group__lib__io.html#ga10217cef612f0248cc40cc044b1c0785">FrameRequestWriter</a> cb)</td></tr>
+<tr class="memdesc:gad90f7e20959d8f47aaa1c148ce8bc692"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes the served frame request when it goes. Does nothing on a face without the frame keys. <br /></td></tr>
+<tr class="memitem:gad92225f06288c684038925d182d459f1" id="r_gad92225f06288c684038925d182d459f1"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="group__lib__io.html#gad92225f06288c684038925d182d459f1">appmessage_inbox_size</a> (void)</td></tr>
+<tr class="memdesc:gad92225f06288c684038925d182d459f1"><td class="mdescLeft">&#160;</td><td class="mdescRight">The inbox size appmessage_open settled on, after holding it to what the platform allows.  <br /></td></tr>
 <tr class="memitem:ga678097ce4bd264a3488b7aa2e029d35b" id="r_ga678097ce4bd264a3488b7aa2e029d35b"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group__lib__io.html#ga678097ce4bd264a3488b7aa2e029d35b">appmessage_set_long_text</a> (uint32_t key, uint16_t cap, <a class="el" href="group__lib__io.html#ga9b2a1b8b90fa7cf1728ca359af72042c">LongTextProvider</a> provider, <a class="el" href="group__lib__io.html#ga0f8e59f3f412d280af3f7e20dff33fd1">LongTextReceiver</a> receiver)</td></tr>
 <tr class="memdesc:ga678097ce4bd264a3488b7aa2e029d35b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets up one text setting too long for the settings blob, on a message key of the face's own.  <br /></td></tr>
 <tr class="memitem:ga502ebf1b6d9c87b77f5f708cd7424f86" id="r_ga502ebf1b6d9c87b77f5f708cd7424f86"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group__lib__io.html#ga502ebf1b6d9c87b77f5f708cd7424f86">appmessage_add_inbox_complete</a> (<a class="el" href="group__lib__io.html#gaae586b1981cefa58e0284ec05e167205">InboxCompleteHandler</a> cb)</td></tr>
@@ -275,6 +284,8 @@ static void&#160;</td><td class="memItemRight"><b>pump</b> (void)</td></tr>
 <tr class="memdesc:a8227736a721829bfecf2b2649e296d98"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build the message for <code class="param">kind</code> and hand it to the outbox.  <br /></td></tr>
 <tr class="memitem:a4d5c99898dbd4b6c81ee21ab84e99965" id="r_a4d5c99898dbd4b6c81ee21ab84e99965"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a4d5c99898dbd4b6c81ee21ab84e99965">enqueue</a> (<a class="el" href="group__lib__io.html#ga247b62ae1a0fa87cef6e3e8b7f738f17">OutboxKind</a> kind, int retries)</td></tr>
 <tr class="memdesc:a4d5c99898dbd4b6c81ee21ab84e99965"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add a job to the work queue unless its kind is already pending, then pump either way.  <br /></td></tr>
+<tr class="memitem:ga1754d3362268471534598b62f0670aa9" id="r_ga1754d3362268471534598b62f0670aa9"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group__lib__io.html#ga1754d3362268471534598b62f0670aa9">appmessage_send_frame_request</a> (void)</td></tr>
+<tr class="memdesc:ga1754d3362268471534598b62f0670aa9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Queues a served frame request. The writer appmessage_on_frame_request set runs when the request actually goes, so it says what the watch wants then rather than when it was queued. A request already waiting is kept.  <br /></td></tr>
 <tr class="memitem:aa69231abc10b6f39ee8277edc53f1e11" id="r_aa69231abc10b6f39ee8277edc53f1e11"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#aa69231abc10b6f39ee8277edc53f1e11">retry_pass</a> (void *data)</td></tr>
 <tr class="memdesc:aa69231abc10b6f39ee8277edc53f1e11"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move the whole failed set back into the work queue for another pass, then pump.  <br /></td></tr>
 <tr class="memitem:gaf552756e4da1e1818775bb984bdd36c0" id="r_gaf552756e4da1e1818775bb984bdd36c0"><td class="memItemLeft">
@@ -320,6 +331,9 @@ static <a class="el" href="structLongText.html">LongText</a>&#160;</td><td class
 <tr class="memitem:ac6de0113496e2a28d7913610d43b979d" id="r_ac6de0113496e2a28d7913610d43b979d"><td class="memItemLeft"><a id="ac6de0113496e2a28d7913610d43b979d" name="ac6de0113496e2a28d7913610d43b979d"></a>
 static bool&#160;</td><td class="memItemRight"><b>s_opened</b></td></tr>
 <tr class="memdesc:ac6de0113496e2a28d7913610d43b979d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether appmessage_open has run, after which the outbox size is fixed. <br /></td></tr>
+<tr class="memitem:a4d30d3a0469bc1868ff835d7ec6b140e" id="r_a4d30d3a0469bc1868ff835d7ec6b140e"><td class="memItemLeft"><a id="a4d30d3a0469bc1868ff835d7ec6b140e" name="a4d30d3a0469bc1868ff835d7ec6b140e"></a>
+static uint32_t&#160;</td><td class="memItemRight"><b>s_inbox_size</b></td></tr>
+<tr class="memdesc:a4d30d3a0469bc1868ff835d7ec6b140e"><td class="mdescLeft">&#160;</td><td class="mdescRight">The inbox size appmessage_open settled on. <br /></td></tr>
 <tr class="memitem:a69c5d4c123fa7eb457ceaddd0a25358c" id="r_a69c5d4c123fa7eb457ceaddd0a25358c"><td class="memItemLeft"><a id="a69c5d4c123fa7eb457ceaddd0a25358c" name="a69c5d4c123fa7eb457ceaddd0a25358c"></a>
 static <a class="el" href="group__lib__core.html#gace9c32cbf32397ccc0a34a750ce3ea68">CallbackListFn</a>&#160;</td><td class="memItemRight"><b>s_inbox_complete_entries</b> [<a class="el" href="#ac83cbad686c149f4be2c8eeac589ca97">INBOX_COMPLETE_MAX</a>]</td></tr>
 <tr class="memdesc:a69c5d4c123fa7eb457ceaddd0a25358c"><td class="mdescLeft">&#160;</td><td class="mdescRight">That work, in the order it was added. <br /></td></tr>
