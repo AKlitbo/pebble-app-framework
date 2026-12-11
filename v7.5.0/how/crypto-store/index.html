@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The Crypto Store · Pebble App Framework</title>
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <script src="../../theme.js"></script>
+    <script src="../../versions.js"></script>
+    <script src="../../diagrams.js" defer></script>
+    <script src="../../side-nav.js" defer></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap"
+    />
+    <link rel="stylesheet" href="../../site.css" />
+    <link rel="stylesheet" href="../../site-bar.css" />
+  </head>
+  <body>
+    <nav class="site-bar" aria-label="Docs site">
+  <a class="site-bar-home" href="../../index.html">
+    <img src="../../logo.svg" alt="" width="22" height="22" />
+    <span>Pebble App Framework</span>
+  </a>
+  <select class="site-bar-version" aria-label="Docs version" data-root="../../" disabled>
+    <option value="v7.5.0" selected>v7.5.0</option>
+  </select>
+  <div class="site-bar-links">
+    <a data-section="how" aria-current="location" href="../../how/index.html">How It Works</a>
+    <a data-section="paf" href="../../paf/index.html">CLI</a>
+    <a data-section="c" href="../../c/index.html">Device API</a>
+    <a data-section="ts" href="../../ts/index.html">Phone API</a>
+    <a data-section="coverage-c" href="../../coverage/c/index.html">C Coverage</a>
+    <a data-section="coverage-ts" href="../../coverage/ts/index.html">TS Coverage</a>
+  </div>
+  <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework">
+    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+      <path
+        d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
+      />
+    </svg>
+    <span>GitHub</span>
+  </a>
+  <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
+  <svg viewBox="0 0 14 14" aria-hidden="true">
+    <rect class="edge" x="0.75" y="0.75" width="12.5" height="12.5" />
+    <rect class="theme-toggle-lit" x="3" y="3" width="4" height="8" />
+  </svg>
+  <span class="theme-toggle-label">Theme</span>
+</button>
+
+</nav>
+
+    <div class="wrap">
+      <div class="page-layout">
+        <details class="side-nav" open>
+<summary>Pages</summary>
+<nav aria-label="How It Works pages">
+<a class="side-nav-index" href="../../how/">How It Works</a>
+<h3>Settings and Messages</h3>
+<ul>
+<li><a href="../../how/life-of-a-setting/">The Life of a Setting</a></li>
+<li><a href="../../how/phone-side/">The Phone Side</a></li>
+<li><a href="../../how/settings-page/">The Settings Page</a></li>
+<li><a href="../../how/plugin-sources/">Pebble App Plugins</a></li>
+<li><a href="../../how/plugin-apps/">Plugin Apps</a></li>
+<li><a href="../../how/settings-on-the-watch/">Settings on the Watch</a></li>
+<li><a href="../../how/talking-to-the-phone/">Talking to the Phone</a></li>
+<li><a href="../../how/message-formats/">The Message Formats</a></li>
+</ul>
+<h3>Stores</h3>
+<ul>
+<li><a href="../../how/stores/">How the Stores Work</a></li>
+<li><a href="../../how/time-store/">The Time Store</a></li>
+<li><a href="../../how/system-store/">The System Store</a></li>
+<li><a href="../../how/location-store/">The Location Store</a></li>
+<li><a href="../../how/weather-store/">The Weather Store</a></li>
+<li><a href="../../how/weather-readings/">Weather Readings</a></li>
+<li><a href="../../how/fetching-the-weather/">Fetching the Weather</a></li>
+<li><a href="../../how/stock-store/">The Stock Store</a></li>
+<li class="current"><a href="../../how/crypto-store/" aria-current="page">The Crypto Store</a></li>
+<li><a href="../../how/calendar-store/">The Calendar Store</a></li>
+<li><a href="../../how/health-store/">The Health Store</a></li>
+<li><a href="../../how/phone-and-music-stores/">The Phone and Music Stores</a></li>
+</ul>
+<h3>Clock and Sky</h3>
+<ul>
+<li><a href="../../how/moon/">The Moon</a></li>
+<li><a href="../../how/beats/">.beats</a></li>
+<li><a href="../../how/julian-date/">The Julian Date</a></li>
+<li><a href="../../how/sunrise-and-sunset/">Sunrise and Sunset</a></li>
+<li><a href="../../how/tides/">Tides</a></li>
+<li><a href="../../how/time-zones/">Time Zones</a></li>
+<li><a href="../../how/time-bands/">Time Bands and Night Hours</a></li>
+<li><a href="../../how/dates-and-durations/">Dates and Durations</a></li>
+</ul>
+<h3>Drawing</h3>
+<ul>
+<li><a href="../../how/engine/">The Engine</a></li>
+<li><a href="../../how/readouts/">Readouts</a></li>
+<li><a href="../../how/fonts/">Fonts</a></li>
+<li><a href="../../how/icons/">Icons</a></li>
+<li><a href="../../how/layout-strings/">Layout Strings</a></li>
+</ul>
+<h3>Text, Numbers, and Feedback</h3>
+<ul>
+<li><a href="../../how/fitting-text/">Fitting Text</a></li>
+<li><a href="../../how/numbers-and-units/">Numbers and Units</a></li>
+<li><a href="../../how/vibrations/">Vibrations</a></li>
+</ul>
+<h3>Plugins</h3>
+<ul>
+<li><a href="../../how/icons-plugin/">The Icons Plugin</a></li>
+<li><a href="../../how/frame-plugin/">The Frame Plugin</a></li>
+<li><a href="../../how/served-frames/">Served Frames</a></li>
+<li><a href="../../how/thumbnails-plugin/">The Thumbnails Plugin</a></li>
+<li><a href="../../how/dev-plugin/">The Dev Plugin</a></li>
+</ul>
+<h3>CI</h3>
+<ul>
+<li><a href="../../how/ci-builds/">Building in CI</a></li>
+<li><a href="../../how/ci-memory/">Memory Reports</a></li>
+<li><a href="../../how/ci-releases/">Releases</a></li>
+</ul>
+</nav>
+</details>
+        <main class="page">
+          <h1>The Crypto Store</h1>
+          
+          <div class="readme"><p>The crypto store puts up to four crypto pairs on the watch: each pair, its last price, and the day&#39;s change in percent. Only a Pebble app plugin serves crypto, such as Stocks + Crypto, which keeps the wearer&#39;s pairs in its own settings in the Pebble app. The phone reads the plugin&#39;s <code>finance/crypto</code> item and sends one small packed strip. The watch keeps that strip, saves it to flash, and tells the phone when the face stops showing it.</p>
+<p>The watch side lives in <a href="../../c/crypto__store_8h.html"><code>crypto_store.h</code></a> and <a href="../../c/crypto__store_8c.html"><code>crypto_store.c</code></a>. Both it and <a href="../../how/stock-store/">the stock store</a> are thin wrappers round the strip of quotes in <a href="../../c/quote__store_8c.html"><code>quote_store.c</code></a>, so the keeping, the saving, and the polling are written once. The phone side is <a href="https://github.com/AKlitbo/pebble-app-framework/blob/49237de3a775211cc2ca4dd64e7fbccf8a81061e/src/ts/crypto/feature.ts"><code>ts/crypto/feature.ts</code></a>, with the plugin code in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/49237de3a775211cc2ca4dd64e7fbccf8a81061e/src/ts/plugin-sources/crypto.ts"><code>crypto.ts</code></a> under <code>src/ts/plugin-sources/</code>.</p>
+<h2 id="setting-it-up">Setting It Up</h2>
+<p>On the phone, the face sets <code>PLUGIN_CRYPTO</code> in its appinfo&#39;s <code>defines</code> and lists the feature in <code>startPebbleApp</code>:</p>
+<pre class="shiki site" style="background-color:var(--code-background);color:var(--code-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--code-token-string-expression)">"defines"</span><span style="color:var(--code-foreground)">: {</span></span>
+<span class="line"><span style="color:var(--code-token-keyword)">  "PLUGIN_CRYPTO"</span><span style="color:var(--code-token-punctuation)">:</span><span style="color:var(--code-token-constant)"> 1</span></span>
+<span class="line"><span style="color:var(--code-foreground)">}</span></span></code></pre>
+<pre class="shiki site" style="background-color:var(--code-background);color:var(--code-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--code-token-constant)">app</span><span style="color:var(--code-token-function)">.startPebbleApp</span><span style="color:var(--code-foreground)">({ clayConfig</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-foreground)"> features</span><span style="color:var(--code-token-keyword)">:</span><span style="color:var(--code-foreground)"> [crypto] });</span></span></code></pre>
+<p>The define brings <code>CRYPTO_STRIP</code> and <code>CRYPTO_REQUEST</code>, and the build adds them to the face&#39;s message keys. A new key needs a <code>--clean</code> build. The build refuses either key without the define, since only the plugin fills them, and the watch build stops on one without the other. Crypto has no provider of its own, so the feature carries no provider code, and its <code>providers</code> list, if the face gives one, can only be <code>[&quot;plugin&quot;]</code>.</p>
+<p>On the watch, the face starts the store and subscribes its redraw:</p>
+<pre class="shiki site" style="background-color:var(--code-background);color:var(--code-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--code-token-function)">crypto_store_init</span><span style="color:var(--code-foreground)">((CryptoConfig){.live </span><span style="color:var(--code-token-keyword)">=</span><span style="color:var(--code-token-constant)"> true</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-foreground)"> .poll_min </span><span style="color:var(--code-token-keyword)">=</span><span style="color:var(--code-token-constant)"> 60</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-foreground)"> .persist_key </span><span style="color:var(--code-token-keyword)">=</span><span style="color:var(--code-foreground)"> CRYPTO_KEY}</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-token-constant)"> NULL</span><span style="color:var(--code-foreground)">);</span></span>
+<span class="line"><span style="color:var(--code-token-function)">crypto_store_subscribe</span><span style="color:var(--code-foreground)">(redraw);</span></span></code></pre>
+<p><code>live</code>, <code>poll_min</code>, and <code>persist_key</code> mean the same as for every store, as <a href="../../how/stores/#the-shape-every-store-takes">How the Stores Work</a> covers, and a <code>CryptoSeed</code> pins a fixed strip for screenshots. The plugin sends on every change by itself, so <code>poll_min</code> is only a long fallback, and an hour is plenty.</p>
+<h2 id="what-the-watch-holds">What the Watch Holds</h2>
+<p>The strip is the stock store&#39;s: a count and up to four <code>StockSlot</code>s, each with a label of up to 11 characters, the price, the change in hundredths of a percent, an <code>ok</code> flag, and <code>places</code>. A crypto price goes over with as many decimal places as it needs, so <code>price_cents</code> holds the price times ten to <code>places</code>. A coin under a dollar comes with 8 places, so one worth a fraction of a cent reads as more than 0.00, and one of a dollar or more comes in cents. <code>fmt_scaled</code> prints it, trimmed to the width the panel has:</p>
+<pre class="shiki site" style="background-color:var(--code-background);color:var(--code-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--code-token-keyword)">const</span><span style="color:var(--code-foreground)"> StockSlot </span><span style="color:var(--code-token-keyword)">*</span><span style="color:var(--code-foreground)">slot </span><span style="color:var(--code-token-keyword)">=</span><span style="color:var(--code-token-function)"> crypto_store_slot</span><span style="color:var(--code-foreground)">(</span><span style="color:var(--code-token-constant)">0</span><span style="color:var(--code-foreground)">);</span></span>
+<span class="line"><span style="color:var(--code-token-keyword)">char</span><span style="color:var(--code-foreground)"> price[</span><span style="color:var(--code-token-constant)">16</span><span style="color:var(--code-foreground)">];</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--code-token-keyword)">if</span><span style="color:var(--code-foreground)"> (slot </span><span style="color:var(--code-token-keyword)">&#x26;&#x26;</span><span style="color:var(--code-foreground)"> slot</span><span style="color:var(--code-token-keyword)">-></span><span style="color:var(--code-foreground)">ok)</span></span>
+<span class="line"><span style="color:var(--code-foreground)">{</span></span>
+<span class="line"><span style="color:var(--code-token-function)">    fmt_scaled(price</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-token-keyword)"> sizeof</span><span style="color:var(--code-token-function)">(price)</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-token-constant)"> slot</span><span style="color:var(--code-token-punctuation)">-></span><span style="color:var(--code-token-function)">price_cents</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-token-constant)"> slot</span><span style="color:var(--code-token-punctuation)">-></span><span style="color:var(--code-token-function)">places</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-token-constant)"> 7</span><span style="color:var(--code-token-function)">)</span><span style="color:var(--code-foreground)">;</span><span style="color:var(--code-token-comment)"> // 1234 at 8 places reads "0.00001"</span></span>
+<span class="line"><span style="color:var(--code-foreground)">}</span></span></code></pre>
+<p><code>crypto_store_slot</code> returns <code>NULL</code> past the filled count, and <code>crypto_store_age_s</code> gives the seconds since the last strip arrived, or -1 for none. A panel that draws stocks can draw crypto with the same code, since both stores hand back the same slot.</p>
+<p><strong>Status Words in Place of a Pair.</strong> A failed quote carries a status word in its label with <code>ok</code> false, as a stock quote does. The phone sends <code>NO PLUGIN</code> in the first slot while nothing on the phone serves crypto, and <code>NO ACCESS</code> while the Pebble app refuses the subscription. A pair the plugin has no price for keeps its slot with the plugin&#39;s own status word, such as <code>RATE LIMIT</code>, or <code>NO DATA</code> when it sends none.</p>
+<h2 id="from-the-plugin-to-the-strip">From the Plugin to the Strip</h2>
+<p>Stocks + Crypto serves one instance per pair under <code>finance/crypto</code>, with the same properties its stock instances carry, so the phone reads them with the stocks&#39; own mapping in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/49237de3a775211cc2ca4dd64e7fbccf8a81061e/src/ts/plugin-sources/quotes.ts"><code>quotes.ts</code></a>. The strip takes the first four pairs in the plugin&#39;s order. The plugin sends the whole price as a <code>numericValue</code> beside text cut to cents, and the number wins, so a coin under a cent keeps its digits.</p>
+<p>The phone packs the strip as the stock strip with each quote&#39;s places in it, as <a href="../../how/message-formats/#the-watchlist">The Message Formats</a> covers. The packer works the places out from the price: 2 for a dollar or more, and 8 below that, dropping places until the price fits the four bytes it rides in.</p>
+<p><strong>Only While the Watch Asks.</strong> A plugin sends on every change, so a subscription nobody reads would wake the watch for each one. The store asks with <code>CRYPTO_REQUEST</code> set to 1 shortly after a live start, even with polling off, and the phone subscribes. A reconfigure that lands before that ask goes keeps it waiting rather than cancelling it. A store started with <code>live</code> false sends it set to 0 shortly after launch, through <code>appmessage_release_crypto</code>, and a reconfigure that switches a live store off sends it at once. The phone then ends its subscription. Start the store live only while a crypto panel is on the wearer&#39;s layout. The phone keeps the watch&#39;s last answer, so after its own restart it subscribes again unless the watch last said it shows no crypto, as <a href="../../how/phone-and-music-stores/#setting-them-up">The Phone and Music Stores</a> covers for the same ask and release.</p>
+<p><strong>What Reaches the Watch.</strong> The phone sends each update through a sender that skips one the watch already holds, so an unchanged update wakes nothing. A watch ask gets the last update, or with nothing kept, the status the last error calls for. An ask before the first update while a plugin may still answer gets nothing, so the watch keeps the pairs it restored rather than blanking them for an offline phone or a slow plugin.</p>
+<h2 id="on-the-settings-page">On the Settings Page</h2>
+<p>Crypto has no choice to make, so the page shows notes only, at the foot of the page or under a row the face marks with <code>pluginSourceRows: &#39;crypto&#39;</code>. They say where the pairs come from, or how to get a crypto plugin while the phone has none, and a face can give its own wording for them under <code>crypto</code> in <code>pluginTexts</code>. The supported plugins panel lists the crypto plugins under a Crypto heading, as <a href="../../how/plugin-sources/#the-supported-plugins-panel">Pebble App Plugins</a> covers.</p>
+<h2 id="on-the-watch">On the Watch</h2>
+<p><strong>Saved to Flash.</strong> The store saves the whole strip and the time it arrived to the face&#39;s persist key, under its own tag, and a relaunch shows the last strip straight away. The restore pins a count above four to an empty list, empties a strip with a slot whose places are past <code>STOCK_PLACES_MAX</code>, and gives every label a closing zero, so a damaged copy cannot send a panel past the end of the slots or print a price off by a power of ten.</p>
+<p><strong>After a Lost Connection.</strong> When the phone comes back, a live store asks again whatever the age of its strip, as the phone store does. The ask is what the phone subscribes on, so an ask lost on the way, which a store with polling off would never send again, is made good on the next return. The phone only resends what it holds, so the ask costs no provider call.</p>
+<p><strong>Seeded for Screenshots.</strong> The dev plugin seeds the store from <code>stores.crypto</code> in <code>paf.dev.config.json</code>, each quote as <code>{ &quot;symbol&quot;: &quot;SHIB&quot;, &quot;price&quot;: 0.00001234, &quot;change&quot;: -1.5 }</code>, with the places the phone would give it, as <a href="../../how/dev-plugin/">The Dev Plugin</a> covers.</p>
+</div>
+          <nav class="page-steps" aria-label="Previous and next pages">
+<a class="page-step page-step-prev" rel="prev" href="../../how/stock-store/"><span>Previous</span>The Stock Store</a>
+<a class="page-step page-step-next" rel="next" href="../../how/calendar-store/"><span>Next</span>The Calendar Store</a>
+</nav>
+        </main>
+      </div>
+
+      <footer class="site-foot">
+  <div class="foot-cols">
+    <div class="foot-col">
+      <div class="section-label">Project</div>
+      <a href="../../changelog/"><span>Changelog</span><span>CHANGELOG.md</span></a>
+      <a href="../../notices/"><span>Third-Party Notices</span><span>NOTICES.md</span></a>
+    </div>
+    <div class="foot-col">
+      <div class="section-label">Licence Options (Choose One)</div>
+      <a href="../../licences/agpl-3.0-or-later/"><span>GNU Affero GPL</span><span>3.0-or-later</span></a>
+      <a href="../../licences/polyform-noncommercial-1.0.0/"><span>PolyForm Noncommercial</span><span>1.0.0</span></a>
+    </div>
+  </div>
+  <div class="foot-base">
+    <a href="https://github.com/AKlitbo/pebble-app-framework">AKlitbo/pebble-app-framework</a>
+    <span>Built from v7.5.0</span>
+  </div>
+</footer>
+
+    </div>
+  </body>
+</html>

@@ -1,0 +1,333 @@
+<!-- HTML header for doxygen 1.18.0 -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Pebble App Framework: src/c/core/io/frame_index.h Source File</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="pebble.css" rel="stylesheet" type="text/css"/>
+<!-- the site's light and dark rules, which the shared bar's toggle switches -->
+<script type="text/javascript" src="../theme.js"></script>
+<script type="text/javascript" src="../versions.js"></script>
+<script type="text/javascript">
+  // doxygen 1.18.0 builds the outline panel on the right by running each name through its own
+  // escapeHtml and then setting the result as plain text, so a path reads c&#x2F;core&#x2F;clock on
+  // the page. this waits for the panel, then watches only the panel and puts the real characters back
+  // in each link, once each. the rest of the page changing never runs it
+  // TODO: remove once Doxygen stops double escaping names in navtree.js
+  (function () {
+    var entities = {
+      '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"',
+      '&#39;': "'", '&#x2F;': '/', '&#x60;': '`', '&#x3D;': '='
+    };
+    function unescapeOutline(panel) {
+      panel.querySelectorAll('a:not([data-unescaped])').forEach(function (link) {
+        // mark before changing the text, so the change cannot trigger this again
+        link.setAttribute('data-unescaped', '');
+        link.textContent = link.textContent.replace(
+          /&(?:amp|lt|gt|quot|#39|#x2F|#x60|#x3D);/g,
+          function (entity) {
+            return entities[entity];
+          }
+        );
+      });
+    }
+    function watchPanel(panel) {
+      unescapeOutline(panel);
+      new MutationObserver(function () {
+        unescapeOutline(panel);
+      }).observe(panel, { childList: true, subtree: true });
+    }
+    var panel = document.getElementById('page-nav-contents');
+    if (panel) {
+      watchPanel(panel);
+      return;
+    }
+    // the panel is not built yet, so wait for it and stop looking once it is there. a page with no outline
+    // never builds one, so the looking stops once the page has loaded either way
+    var finder = new MutationObserver(function () {
+      var found = document.getElementById('page-nav-contents');
+      if (found) {
+        finder.disconnect();
+        watchPanel(found);
+      }
+    });
+    finder.observe(document.documentElement, { childList: true, subtree: true });
+    window.addEventListener('load', function () {
+      finder.disconnect();
+    });
+  })();
+</script>
+<!-- site-bar head -->
+<link rel="stylesheet" href="../site-bar.css">
+<!-- /site-bar head -->
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<nav class="site-bar" aria-label="Docs site">
+  <a class="site-bar-home" href="../index.html">
+    <img src="../logo.svg" alt="" width="22" height="22" />
+    <span>Pebble App Framework</span>
+  </a>
+  <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
+    <option value="v7.5.0" selected>v7.5.0</option>
+  </select>
+  <div class="site-bar-links">
+    <a data-section="how" href="../how/index.html">How It Works</a>
+    <a data-section="paf" href="../paf/index.html">CLI</a>
+    <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
+    <a data-section="ts" href="../ts/index.html">Phone API</a>
+    <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
+    <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
+  </div>
+  <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework">
+    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+      <path
+        d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
+      />
+    </svg>
+    <span>GitHub</span>
+  </a>
+  <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
+  <svg viewBox="0 0 14 14" aria-hidden="true">
+    <rect class="edge" x="0.75" y="0.75" width="12.5" height="12.5" />
+    <rect class="theme-toggle-lit" x="3" y="3" width="4" height="8" />
+  </svg>
+  <span class="theme-toggle-label">Theme</span>
+</button>
+
+</nav>
+<div id="titlearea">
+<div id="projectname"><a href="index.html">Pebble App Framework: Device API</a></div>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('frame__index_8h_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">frame_index.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="frame__index_8h.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &lt;stdbool.h&gt;</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &lt;stdint.h&gt;</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span> </div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="preprocessor">#include &quot;<a class="code" href="frame__wire_8h.html">wire/frame_wire.h</a>&quot;</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span></div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="group__lib__core.html#gaa944e1c9b9af25aabda4b5048bc3c10f">   25</a></span><span class="preprocessor">#define FRAME_CACHE_SLOTS 6</span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno"><a class="line" href="group__lib__core.html#ga9b5ad2fadd9bb566516b54f4e7d1d940">   28</a></span><span class="preprocessor">#define FRAME_CACHE_CHUNKS FRAME_WIRE_SLOT_UNITS</span></div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span></div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="group__lib__core.html#gafd2ea83cf5a641afe6c9945230172fd6">   31</a></span><span class="preprocessor">#define FRAME_MAX_BYTES FRAME_WIRE_FRAME_MAX</span></div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span></div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="group__lib__core.html#ga10c376b69bbae1a1e48bd092ac41dce9">   34</a></span><span class="preprocessor">#define FRAME_INDEX_VERSION 1</span></div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span></div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="group__lib__core.html#ga6da28efa8cb35fca74e71097f663b46c">   37</a></span><span class="preprocessor">#define FRAME_INDEX_BYTES (4 + FRAME_CACHE_SLOTS * 12)</span></div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span></div>
+<div class="foldopen" id="foldopen00040" data-start="{" data-end="};">
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="group__lib__core.html#ga464c799a59c47d6033e36ac5aa0e2e4c">   40</a></span><span class="keyword">typedef</span> <span class="keyword">enum</span></div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>{</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno"><a class="line" href="group__lib__core.html#gga464c799a59c47d6033e36ac5aa0e2e4caea8748575608aa19256443a1a3976e51">   42</a></span>    <a class="code hl_enumvalue" href="group__lib__core.html#gga464c799a59c47d6033e36ac5aa0e2e4caea8748575608aa19256443a1a3976e51">FRAME_SLOT_EMPTY</a> = 0, </div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="group__lib__core.html#gga464c799a59c47d6033e36ac5aa0e2e4ca929aca1919525b4a8fb175324c2697f5">   43</a></span>    <a class="code hl_enumvalue" href="group__lib__core.html#gga464c799a59c47d6033e36ac5aa0e2e4ca929aca1919525b4a8fb175324c2697f5">FRAME_SLOT_VALID</a> = 1, </div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>} <a class="code hl_enumeration" href="group__lib__core.html#ga464c799a59c47d6033e36ac5aa0e2e4c">FrameSlotState</a>;</div>
+</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span></div>
+<div class="foldopen" id="foldopen00047" data-start="{" data-end="};">
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno"><a class="line" href="structFrameSlot.html">   47</a></span><span class="keyword">typedef</span> <span class="keyword">struct</span></div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>{</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno"><a class="line" href="structFrameSlot.html#a0d73740d51bd8ebd95c290c2ef8bc6ce">   49</a></span>    uint16_t <a class="code hl_variable" href="structFrameSlot.html#a0d73740d51bd8ebd95c290c2ef8bc6ce">id</a>;    </div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno"><a class="line" href="structFrameSlot.html#a3c68953fd8b51de8c02120a764f5a1a5">   50</a></span>    uint16_t <a class="code hl_variable" href="structFrameSlot.html#a3c68953fd8b51de8c02120a764f5a1a5">len</a>;   </div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno"><a class="line" href="structFrameSlot.html#a30bab23e1057154713dec721b0821cf0">   51</a></span>    uint32_t <a class="code hl_variable" href="structFrameSlot.html#a30bab23e1057154713dec721b0821cf0">hash</a>;  </div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno"><a class="line" href="structFrameSlot.html#aa99cbfd562ec674c970d76931b9466a7">   52</a></span>    uint16_t <a class="code hl_variable" href="structFrameSlot.html#aa99cbfd562ec674c970d76931b9466a7">seq</a>;   </div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno"><a class="line" href="structFrameSlot.html#a9cf38693f6b4189cb27889cb5fd4a690">   53</a></span>    uint8_t <a class="code hl_variable" href="structFrameSlot.html#a9cf38693f6b4189cb27889cb5fd4a690">state</a>;  </div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>} <a class="code hl_struct" href="structFrameSlot.html">FrameSlot</a>;</div>
+</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span></div>
+<div class="foldopen" id="foldopen00057" data-start="{" data-end="};">
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno"><a class="line" href="structFrameIndex.html">   57</a></span><span class="keyword">typedef</span> <span class="keyword">struct</span></div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>{</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno"><a class="line" href="structFrameIndex.html#aff87ec0e092fac10a9a103266517e03e">   59</a></span>    uint16_t <a class="code hl_variable" href="structFrameIndex.html#aff87ec0e092fac10a9a103266517e03e">seq</a>;                        </div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno"><a class="line" href="structFrameIndex.html#a871c63480da10ea8a24035fa74078cc6">   60</a></span>    <a class="code hl_struct" href="structFrameSlot.html">FrameSlot</a> <a class="code hl_variable" href="structFrameIndex.html#a871c63480da10ea8a24035fa74078cc6">slots</a>[<a class="code hl_define" href="group__lib__core.html#gaa944e1c9b9af25aabda4b5048bc3c10f">FRAME_CACHE_SLOTS</a>];  </div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>} <a class="code hl_struct" href="structFrameIndex.html">FrameIndex</a>;</div>
+</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span></div>
+<div class="foldopen" id="foldopen00064" data-start="{" data-end="};">
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno"><a class="line" href="group__lib__core.html#ga6f6ede7f59233fe54afc1afaf673d27f">   64</a></span><span class="keyword">typedef</span> <span class="keyword">enum</span></div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>{</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno"><a class="line" href="group__lib__core.html#gga6f6ede7f59233fe54afc1afaf673d27fa2aafc46baad9e5db429a9ad3162b3236">   66</a></span>    <a class="code hl_enumvalue" href="group__lib__core.html#gga6f6ede7f59233fe54afc1afaf673d27fa2aafc46baad9e5db429a9ad3162b3236">FRAME_CHUNK_START</a>,  </div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno"><a class="line" href="group__lib__core.html#gga6f6ede7f59233fe54afc1afaf673d27fadb878c4815fe18ec535c1e240c3ab942">   67</a></span>    <a class="code hl_enumvalue" href="group__lib__core.html#gga6f6ede7f59233fe54afc1afaf673d27fadb878c4815fe18ec535c1e240c3ab942">FRAME_CHUNK_WRITE</a>,  </div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno"><a class="line" href="group__lib__core.html#gga6f6ede7f59233fe54afc1afaf673d27fad444d1946f01eeb751373c4d85df2184">   68</a></span>    <a class="code hl_enumvalue" href="group__lib__core.html#gga6f6ede7f59233fe54afc1afaf673d27fad444d1946f01eeb751373c4d85df2184">FRAME_CHUNK_SKIP</a>,   </div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno"><a class="line" href="group__lib__core.html#gga6f6ede7f59233fe54afc1afaf673d27fa879c79f98d8fdbc5d48384acb77a2511">   69</a></span>    <a class="code hl_enumvalue" href="group__lib__core.html#gga6f6ede7f59233fe54afc1afaf673d27fa879c79f98d8fdbc5d48384acb77a2511">FRAME_CHUNK_REFUSE</a>, </div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>} <a class="code hl_enumeration" href="group__lib__core.html#ga6f6ede7f59233fe54afc1afaf673d27f">FrameChunkStep</a>;</div>
+</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span></div>
+<div class="foldopen" id="foldopen00073" data-start="{" data-end="};">
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno"><a class="line" href="structFrameTransfer.html">   73</a></span><span class="keyword">typedef</span> <span class="keyword">struct</span></div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>{</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno"><a class="line" href="structFrameTransfer.html#aa5da298bd5a27398e382e122acce9b1a">   75</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structFrameTransfer.html#aa5da298bd5a27398e382e122acce9b1a">active</a>;    </div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno"><a class="line" href="structFrameTransfer.html#a45c717960929357b4810cfe58f796b76">   76</a></span>    int8_t <a class="code hl_variable" href="structFrameTransfer.html#a45c717960929357b4810cfe58f796b76">slot</a>;    </div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno"><a class="line" href="structFrameTransfer.html#a48cc41bc3e22cae4eb1ae8a3661a848c">   77</a></span>    uint16_t <a class="code hl_variable" href="structFrameTransfer.html#a48cc41bc3e22cae4eb1ae8a3661a848c">id</a>;    </div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno"><a class="line" href="structFrameTransfer.html#afbfcb7219be92ee4f9da81f07b22ad6c">   78</a></span>    uint32_t <a class="code hl_variable" href="structFrameTransfer.html#afbfcb7219be92ee4f9da81f07b22ad6c">hash</a>;  </div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno"><a class="line" href="structFrameTransfer.html#a724b29b8c92c527d3b064db616c5a2ec">   79</a></span>    uint16_t <a class="code hl_variable" href="structFrameTransfer.html#a724b29b8c92c527d3b064db616c5a2ec">total</a>; </div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno"><a class="line" href="structFrameTransfer.html#a59bcee05dbcc27cf1d11c7dd9fdf5d74">   80</a></span>    uint16_t <a class="code hl_variable" href="structFrameTransfer.html#a59bcee05dbcc27cf1d11c7dd9fdf5d74">next</a>;  </div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>} <a class="code hl_struct" href="structFrameTransfer.html">FrameTransfer</a>;</div>
+</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span></div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span><span class="keywordtype">void</span> <a class="code hl_function" href="group__lib__core.html#ga8cc03cd423b7c62c1e495c81278db30d">frame_index_reset</a>(<a class="code hl_struct" href="structFrameIndex.html">FrameIndex</a> *index);</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span></div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span><span class="keywordtype">bool</span> <a class="code hl_function" href="group__lib__core.html#ga8031f0504903488217c4636f8fa8b247">frame_index_read</a>(<a class="code hl_struct" href="structFrameIndex.html">FrameIndex</a> *index, <span class="keyword">const</span> uint8_t *data, <span class="keywordtype">int</span> length);</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span></div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span><span class="keywordtype">int</span> <a class="code hl_function" href="group__lib__core.html#ga51d1976ac4d22bfb32ba696320168255">frame_index_write</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structFrameIndex.html">FrameIndex</a> *index, uint8_t *out);</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span></div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span><span class="keywordtype">int</span> <a class="code hl_function" href="group__lib__core.html#ga66cdad0a0a2885a4b0cf08d6154018c2">frame_index_find</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structFrameIndex.html">FrameIndex</a> *index, <a class="code hl_struct" href="structFrameKey.html">FrameKey</a> key);</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span></div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span><span class="keywordtype">int</span> <a class="code hl_function" href="group__lib__core.html#gab36e676ab7d8ebe398156c0ded2d0f5d">frame_index_pick</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structFrameIndex.html">FrameIndex</a> *index, <span class="keyword">const</span> <a class="code hl_struct" href="structFrameKey.html">FrameKey</a> *needed, <span class="keywordtype">int</span> needed_count);</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span></div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span><span class="keywordtype">void</span> <a class="code hl_function" href="group__lib__core.html#gafcc155da1db9d0842cc22a1e2cae0fa6">frame_index_begin</a>(<a class="code hl_struct" href="structFrameIndex.html">FrameIndex</a> *index, <span class="keywordtype">int</span> slot, <a class="code hl_struct" href="structFrameKey.html">FrameKey</a> key, uint16_t len);</div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span></div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span><span class="keywordtype">void</span> <a class="code hl_function" href="group__lib__core.html#ga0b6b83f7a05c2f2713bce6c83b435cfa">frame_index_commit</a>(<a class="code hl_struct" href="structFrameIndex.html">FrameIndex</a> *index, <span class="keywordtype">int</span> slot);</div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span></div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span><span class="keywordtype">void</span> <a class="code hl_function" href="group__lib__core.html#ga67868e871cf49a2f1b1e7f928af27a6c">frame_index_clear</a>(<a class="code hl_struct" href="structFrameIndex.html">FrameIndex</a> *index, <span class="keywordtype">int</span> slot);</div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span></div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span><span class="keywordtype">int</span> <a class="code hl_function" href="group__lib__core.html#gaf526f494d31b82e3ec19203922e3283b">frame_index_chunks</a>(uint16_t len);</div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span></div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span><a class="code hl_enumeration" href="group__lib__core.html#ga6f6ede7f59233fe54afc1afaf673d27f">FrameChunkStep</a> <a class="code hl_function" href="group__lib__core.html#gadd5da40da8edb87bb17a89c4023b8614">frame_transfer_step</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structFrameTransfer.html">FrameTransfer</a> *transfer, <span class="keyword">const</span> <a class="code hl_struct" href="structFrameChunk.html">FrameChunk</a> *chunk);</div>
+<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span></div>
+<div class="ttc" id="aframe__wire_8h_html"><div class="ttname"><a href="frame__wire_8h.html">frame_wire.h</a></div><div class="ttdoc">The two messages the watch and the phone pass served frames in, and the hash both sides check a frame...</div></div>
+<div class="ttc" id="agroup__lib__core_html_ga0b6b83f7a05c2f2713bce6c83b435cfa"><div class="ttname"><a href="group__lib__core.html#ga0b6b83f7a05c2f2713bce6c83b435cfa">frame_index_commit</a></div><div class="ttdeci">void frame_index_commit(FrameIndex *index, int slot)</div><div class="ttdoc">Marks a slot valid as the newest write. Saving the table after this is what keeps the frame.</div><div class="ttdef"><b>Definition</b> frame_index.c:163</div></div>
+<div class="ttc" id="agroup__lib__core_html_ga464c799a59c47d6033e36ac5aa0e2e4c"><div class="ttname"><a href="group__lib__core.html#ga464c799a59c47d6033e36ac5aa0e2e4c">FrameSlotState</a></div><div class="ttdeci">FrameSlotState</div><div class="ttdef"><b>Definition</b> frame_index.h:41</div></div>
+<div class="ttc" id="agroup__lib__core_html_ga51d1976ac4d22bfb32ba696320168255"><div class="ttname"><a href="group__lib__core.html#ga51d1976ac4d22bfb32ba696320168255">frame_index_write</a></div><div class="ttdeci">int frame_index_write(const FrameIndex *index, uint8_t *out)</div><div class="ttdoc">Writes the table out for persist, little-endian.</div><div class="ttdef"><b>Definition</b> frame_index.c:72</div></div>
+<div class="ttc" id="agroup__lib__core_html_ga66cdad0a0a2885a4b0cf08d6154018c2"><div class="ttname"><a href="group__lib__core.html#ga66cdad0a0a2885a4b0cf08d6154018c2">frame_index_find</a></div><div class="ttdeci">int frame_index_find(const FrameIndex *index, FrameKey key)</div><div class="ttdoc">The slot holding a frame, counting only a valid one, found by its hash.</div><div class="ttdef"><b>Definition</b> frame_index.c:94</div></div>
+<div class="ttc" id="agroup__lib__core_html_ga67868e871cf49a2f1b1e7f928af27a6c"><div class="ttname"><a href="group__lib__core.html#ga67868e871cf49a2f1b1e7f928af27a6c">frame_index_clear</a></div><div class="ttdeci">void frame_index_clear(FrameIndex *index, int slot)</div><div class="ttdoc">Marks a slot empty.</div><div class="ttdef"><b>Definition</b> frame_index.c:170</div></div>
+<div class="ttc" id="agroup__lib__core_html_ga6f6ede7f59233fe54afc1afaf673d27f"><div class="ttname"><a href="group__lib__core.html#ga6f6ede7f59233fe54afc1afaf673d27f">FrameChunkStep</a></div><div class="ttdeci">FrameChunkStep</div><div class="ttdef"><b>Definition</b> frame_index.h:65</div></div>
+<div class="ttc" id="agroup__lib__core_html_ga8031f0504903488217c4636f8fa8b247"><div class="ttname"><a href="group__lib__core.html#ga8031f0504903488217c4636f8fa8b247">frame_index_read</a></div><div class="ttdeci">bool frame_index_read(FrameIndex *index, const uint8_t *data, int length)</div><div class="ttdoc">Reads the table back from what persist held. Anything that does not read as a whole table of this ver...</div><div class="ttdef"><b>Definition</b> frame_index.c:40</div></div>
+<div class="ttc" id="agroup__lib__core_html_ga8cc03cd423b7c62c1e495c81278db30d"><div class="ttname"><a href="group__lib__core.html#ga8cc03cd423b7c62c1e495c81278db30d">frame_index_reset</a></div><div class="ttdeci">void frame_index_reset(FrameIndex *index)</div><div class="ttdoc">Empties the table.</div><div class="ttdef"><b>Definition</b> frame_index.c:35</div></div>
+<div class="ttc" id="agroup__lib__core_html_gaa944e1c9b9af25aabda4b5048bc3c10f"><div class="ttname"><a href="group__lib__core.html#gaa944e1c9b9af25aabda4b5048bc3c10f">FRAME_CACHE_SLOTS</a></div><div class="ttdeci">#define FRAME_CACHE_SLOTS</div><div class="ttdoc">how many frames the cache keeps</div><div class="ttdef"><b>Definition</b> frame_index.h:25</div></div>
+<div class="ttc" id="agroup__lib__core_html_gab36e676ab7d8ebe398156c0ded2d0f5d"><div class="ttname"><a href="group__lib__core.html#gab36e676ab7d8ebe398156c0ded2d0f5d">frame_index_pick</a></div><div class="ttdeci">int frame_index_pick(const FrameIndex *index, const FrameKey *needed, int needed_count)</div><div class="ttdoc">The slot a frame on its way in goes into.</div><div class="ttdef"><b>Definition</b> frame_index.c:123</div></div>
+<div class="ttc" id="agroup__lib__core_html_gadd5da40da8edb87bb17a89c4023b8614"><div class="ttname"><a href="group__lib__core.html#gadd5da40da8edb87bb17a89c4023b8614">frame_transfer_step</a></div><div class="ttdeci">FrameChunkStep frame_transfer_step(const FrameTransfer *transfer, const FrameChunk *chunk)</div><div class="ttdoc">Decides what one chunk does to the frame being written.</div><div class="ttdef"><b>Definition</b> frame_index.c:180</div></div>
+<div class="ttc" id="agroup__lib__core_html_gaf526f494d31b82e3ec19203922e3283b"><div class="ttname"><a href="group__lib__core.html#gaf526f494d31b82e3ec19203922e3283b">frame_index_chunks</a></div><div class="ttdeci">int frame_index_chunks(uint16_t len)</div><div class="ttdoc">How many chunks a frame of a size takes.</div><div class="ttdef"><b>Definition</b> frame_index.c:175</div></div>
+<div class="ttc" id="agroup__lib__core_html_gafcc155da1db9d0842cc22a1e2cae0fa6"><div class="ttname"><a href="group__lib__core.html#gafcc155da1db9d0842cc22a1e2cae0fa6">frame_index_begin</a></div><div class="ttdeci">void frame_index_begin(FrameIndex *index, int slot, FrameKey key, uint16_t len)</div><div class="ttdoc">Marks a slot empty and names the frame about to go in it. The table has to be saved before the slot&#39;s...</div><div class="ttdef"><b>Definition</b> frame_index.c:153</div></div>
+<div class="ttc" id="agroup__lib__core_html_gga464c799a59c47d6033e36ac5aa0e2e4ca929aca1919525b4a8fb175324c2697f5"><div class="ttname"><a href="group__lib__core.html#gga464c799a59c47d6033e36ac5aa0e2e4ca929aca1919525b4a8fb175324c2697f5">FRAME_SLOT_VALID</a></div><div class="ttdeci">@ FRAME_SLOT_VALID</div><div class="ttdoc">every chunk is there and its hash matched</div><div class="ttdef"><b>Definition</b> frame_index.h:43</div></div>
+<div class="ttc" id="agroup__lib__core_html_gga464c799a59c47d6033e36ac5aa0e2e4caea8748575608aa19256443a1a3976e51"><div class="ttname"><a href="group__lib__core.html#gga464c799a59c47d6033e36ac5aa0e2e4caea8748575608aa19256443a1a3976e51">FRAME_SLOT_EMPTY</a></div><div class="ttdeci">@ FRAME_SLOT_EMPTY</div><div class="ttdoc">nothing usable, though chunks from an unfinished write can be left</div><div class="ttdef"><b>Definition</b> frame_index.h:42</div></div>
+<div class="ttc" id="agroup__lib__core_html_gga6f6ede7f59233fe54afc1afaf673d27fa2aafc46baad9e5db429a9ad3162b3236"><div class="ttname"><a href="group__lib__core.html#gga6f6ede7f59233fe54afc1afaf673d27fa2aafc46baad9e5db429a9ad3162b3236">FRAME_CHUNK_START</a></div><div class="ttdeci">@ FRAME_CHUNK_START</div><div class="ttdoc">the first chunk of a frame, which starts a new write</div><div class="ttdef"><b>Definition</b> frame_index.h:66</div></div>
+<div class="ttc" id="agroup__lib__core_html_gga6f6ede7f59233fe54afc1afaf673d27fa879c79f98d8fdbc5d48384acb77a2511"><div class="ttname"><a href="group__lib__core.html#gga6f6ede7f59233fe54afc1afaf673d27fa879c79f98d8fdbc5d48384acb77a2511">FRAME_CHUNK_REFUSE</a></div><div class="ttdeci">@ FRAME_CHUNK_REFUSE</div><div class="ttdoc">a chunk that does not follow on, which drops the write</div><div class="ttdef"><b>Definition</b> frame_index.h:69</div></div>
+<div class="ttc" id="agroup__lib__core_html_gga6f6ede7f59233fe54afc1afaf673d27fad444d1946f01eeb751373c4d85df2184"><div class="ttname"><a href="group__lib__core.html#gga6f6ede7f59233fe54afc1afaf673d27fad444d1946f01eeb751373c4d85df2184">FRAME_CHUNK_SKIP</a></div><div class="ttdeci">@ FRAME_CHUNK_SKIP</div><div class="ttdoc">a chunk already written, sent again, which changes nothing</div><div class="ttdef"><b>Definition</b> frame_index.h:68</div></div>
+<div class="ttc" id="agroup__lib__core_html_gga6f6ede7f59233fe54afc1afaf673d27fadb878c4815fe18ec535c1e240c3ab942"><div class="ttname"><a href="group__lib__core.html#gga6f6ede7f59233fe54afc1afaf673d27fadb878c4815fe18ec535c1e240c3ab942">FRAME_CHUNK_WRITE</a></div><div class="ttdeci">@ FRAME_CHUNK_WRITE</div><div class="ttdoc">the next chunk of the frame being written</div><div class="ttdef"><b>Definition</b> frame_index.h:67</div></div>
+<div class="ttc" id="astructFrameChunk_html"><div class="ttname"><a href="structFrameChunk.html">FrameChunk</a></div><div class="ttdef"><b>Definition</b> frame_wire.h:74</div></div>
+<div class="ttc" id="astructFrameIndex_html"><div class="ttname"><a href="structFrameIndex.html">FrameIndex</a></div><div class="ttdef"><b>Definition</b> frame_index.h:58</div></div>
+<div class="ttc" id="astructFrameIndex_html_a871c63480da10ea8a24035fa74078cc6"><div class="ttname"><a href="structFrameIndex.html#a871c63480da10ea8a24035fa74078cc6">FrameIndex::slots</a></div><div class="ttdeci">FrameSlot slots[FRAME_CACHE_SLOTS]</div><div class="ttdoc">the slots</div><div class="ttdef"><b>Definition</b> frame_index.h:60</div></div>
+<div class="ttc" id="astructFrameIndex_html_aff87ec0e092fac10a9a103266517e03e"><div class="ttname"><a href="structFrameIndex.html#aff87ec0e092fac10a9a103266517e03e">FrameIndex::seq</a></div><div class="ttdeci">uint16_t seq</div><div class="ttdoc">the last write&#39;s number</div><div class="ttdef"><b>Definition</b> frame_index.h:59</div></div>
+<div class="ttc" id="astructFrameKey_html"><div class="ttname"><a href="structFrameKey.html">FrameKey</a></div><div class="ttdef"><b>Definition</b> frame_wire.h:67</div></div>
+<div class="ttc" id="astructFrameSlot_html"><div class="ttname"><a href="structFrameSlot.html">FrameSlot</a></div><div class="ttdef"><b>Definition</b> frame_index.h:48</div></div>
+<div class="ttc" id="astructFrameSlot_html_a0d73740d51bd8ebd95c290c2ef8bc6ce"><div class="ttname"><a href="structFrameSlot.html#a0d73740d51bd8ebd95c290c2ef8bc6ce">FrameSlot::id</a></div><div class="ttdeci">uint16_t id</div><div class="ttdoc">the frame it holds</div><div class="ttdef"><b>Definition</b> frame_index.h:49</div></div>
+<div class="ttc" id="astructFrameSlot_html_a30bab23e1057154713dec721b0821cf0"><div class="ttname"><a href="structFrameSlot.html#a30bab23e1057154713dec721b0821cf0">FrameSlot::hash</a></div><div class="ttdeci">uint32_t hash</div><div class="ttdoc">its hash</div><div class="ttdef"><b>Definition</b> frame_index.h:51</div></div>
+<div class="ttc" id="astructFrameSlot_html_a3c68953fd8b51de8c02120a764f5a1a5"><div class="ttname"><a href="structFrameSlot.html#a3c68953fd8b51de8c02120a764f5a1a5">FrameSlot::len</a></div><div class="ttdeci">uint16_t len</div><div class="ttdoc">its size in bytes</div><div class="ttdef"><b>Definition</b> frame_index.h:50</div></div>
+<div class="ttc" id="astructFrameSlot_html_a9cf38693f6b4189cb27889cb5fd4a690"><div class="ttname"><a href="structFrameSlot.html#a9cf38693f6b4189cb27889cb5fd4a690">FrameSlot::state</a></div><div class="ttdeci">uint8_t state</div><div class="ttdoc">a FrameSlotState</div><div class="ttdef"><b>Definition</b> frame_index.h:53</div></div>
+<div class="ttc" id="astructFrameSlot_html_aa99cbfd562ec674c970d76931b9466a7"><div class="ttname"><a href="structFrameSlot.html#aa99cbfd562ec674c970d76931b9466a7">FrameSlot::seq</a></div><div class="ttdeci">uint16_t seq</div><div class="ttdoc">when it was written, counting up, so the oldest can be found</div><div class="ttdef"><b>Definition</b> frame_index.h:52</div></div>
+<div class="ttc" id="astructFrameTransfer_html"><div class="ttname"><a href="structFrameTransfer.html">FrameTransfer</a></div><div class="ttdef"><b>Definition</b> frame_index.h:74</div></div>
+<div class="ttc" id="astructFrameTransfer_html_a45c717960929357b4810cfe58f796b76"><div class="ttname"><a href="structFrameTransfer.html#a45c717960929357b4810cfe58f796b76">FrameTransfer::slot</a></div><div class="ttdeci">int8_t slot</div><div class="ttdoc">the slot it goes into</div><div class="ttdef"><b>Definition</b> frame_index.h:76</div></div>
+<div class="ttc" id="astructFrameTransfer_html_a48cc41bc3e22cae4eb1ae8a3661a848c"><div class="ttname"><a href="structFrameTransfer.html#a48cc41bc3e22cae4eb1ae8a3661a848c">FrameTransfer::id</a></div><div class="ttdeci">uint16_t id</div><div class="ttdoc">the frame</div><div class="ttdef"><b>Definition</b> frame_index.h:77</div></div>
+<div class="ttc" id="astructFrameTransfer_html_a59bcee05dbcc27cf1d11c7dd9fdf5d74"><div class="ttname"><a href="structFrameTransfer.html#a59bcee05dbcc27cf1d11c7dd9fdf5d74">FrameTransfer::next</a></div><div class="ttdeci">uint16_t next</div><div class="ttdoc">where the next chunk starts</div><div class="ttdef"><b>Definition</b> frame_index.h:80</div></div>
+<div class="ttc" id="astructFrameTransfer_html_a724b29b8c92c527d3b064db616c5a2ec"><div class="ttname"><a href="structFrameTransfer.html#a724b29b8c92c527d3b064db616c5a2ec">FrameTransfer::total</a></div><div class="ttdeci">uint16_t total</div><div class="ttdoc">its size</div><div class="ttdef"><b>Definition</b> frame_index.h:79</div></div>
+<div class="ttc" id="astructFrameTransfer_html_aa5da298bd5a27398e382e122acce9b1a"><div class="ttname"><a href="structFrameTransfer.html#aa5da298bd5a27398e382e122acce9b1a">FrameTransfer::active</a></div><div class="ttdeci">bool active</div><div class="ttdoc">whether a frame is on its way in</div><div class="ttdef"><b>Definition</b> frame_index.h:75</div></div>
+<div class="ttc" id="astructFrameTransfer_html_afbfcb7219be92ee4f9da81f07b22ad6c"><div class="ttname"><a href="structFrameTransfer.html#afbfcb7219be92ee4f9da81f07b22ad6c">FrameTransfer::hash</a></div><div class="ttdeci">uint32_t hash</div><div class="ttdoc">its hash</div><div class="ttdef"><b>Definition</b> frame_index.h:78</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>src</b></li><li class="navelem"><b>c</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>io</b></li><li class="navelem"><a href="frame__index_8h.html">frame_index.h</a></li>
+    <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>
