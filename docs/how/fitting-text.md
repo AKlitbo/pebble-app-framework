@@ -80,6 +80,8 @@ snprintf(buffer, size, "%s%u.%02u", sign, magnitude / 100, magnitude % 100);
 
 The obvious `"%d.%02d"` with `value / 100` and `value % 100` breaks on anything between -1 and 0. For -50 the whole part is 0, which carries no sign, and the remainder is -50, so it prints `0.-50`. Taking the sign out first gives `-0.50`. The size is worked out in unsigned maths, so even the most negative number an `int` holds prints correctly, which matters for a value that comes straight off the phone.
 
+**Prices at Any Places.** `fmt_hundredths` is `fmt_scaled` at 2 places. `fmt_scaled` takes the places a price is scaled by and a width, so a crypto quote at 8 places reads `0.00001234`, its fraction padded with zeros. With a width, places come off the end one at a time, the last one kept rounded, until the text fits, so BTC at 98123.45 in 5 characters reads `98123`. The whole part is never cut, since a price missing a digit is a different price, and a width of 0 keeps every place.
+
 `fmt_pct_signed` does the same for a percent change and adds a plus for a gain, so 125 reads `+1.25%`, -7 reads `-0.07%`, and 0 reads `0.00%` with no sign at all. The plus lets the direction read even where the face does not colour it.
 
 ## Capital Letters

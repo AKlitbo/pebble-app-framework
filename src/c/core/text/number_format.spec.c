@@ -1,11 +1,12 @@
 /**
  * @file number_format.spec.c
  * @brief Host tests for the number formatters: thousands separators, dashes for no reading,
- * hundredths, and signed percents.
+ * hundredths, prices at any places, and signed percents.
  *
  * The separator placement, the leading sign, and the buffer guard are the parts that
  * bite. A slip shows a step count with a stray apostrophe, a price or change that lost its
- * minus, or smashes the buffer.
+ * minus, or smashes the buffer. A price at any places also has to pad its fraction, and trimming
+ * it to a width has to round the last place kept and never cut the whole part.
  */
 #include "unity.h"
 
@@ -181,6 +182,86 @@ void test_fmt_hundredths_handles_int_min(void)
     TEST_ASSERT_EQUAL_STRING("-21474836.48", buffer);
 }
 
+/** @brief A stock price is in cents, so 2 places has to read exactly as the hundredths do. */
+void test_fmt_scaled_writes_two_places(void)
+{
+    char buffer[24];
+
+    fmt_scaled(buffer, sizeof(buffer), 26174, 2, 0);
+
+    TEST_ASSERT_EQUAL_STRING("261.74", buffer);
+}
+
+/** @brief A price at 5 places puts the point five digits in, or a coin reads ten times off. */
+void test_fmt_scaled_writes_five_places(void)
+{
+    char buffer[24];
+
+    fmt_scaled(buffer, sizeof(buffer), 123456, 5, 0);
+
+    TEST_ASSERT_EQUAL_STRING("1.23456", buffer);
+}
+
+/** @brief A coin under a cent pads its fraction, or 0.00001234 reads as 0.1234. */
+void test_fmt_scaled_writes_eight_places(void)
+{
+    char buffer[24];
+
+    fmt_scaled(buffer, sizeof(buffer), 1234, 8, 0);
+
+    TEST_ASSERT_EQUAL_STRING("0.00001234", buffer);
+}
+
+/** @brief A coin under a cent that is falling keeps its minus out front. */
+void test_fmt_scaled_keeps_the_sign_at_eight_places(void)
+{
+    char buffer[24];
+
+    fmt_scaled(buffer, sizeof(buffer), -1234, 8, 0);
+
+    TEST_ASSERT_EQUAL_STRING("-0.00001234", buffer);
+}
+
+/** @brief A long price drops its places to fit, so BTC in five characters reads as its whole dollars. */
+void test_fmt_scaled_trims_a_long_price_to_fit(void)
+{
+    char buffer[24];
+
+    fmt_scaled(buffer, sizeof(buffer), 9812345, 2, 5);
+
+    TEST_ASSERT_EQUAL_STRING("98123", buffer);
+}
+
+/** @brief Trimming rounds the last place kept, so a price never reads low by most of a place. */
+void test_fmt_scaled_rounds_as_it_trims(void)
+{
+    char buffer[24];
+
+    fmt_scaled(buffer, sizeof(buffer), 1999, 8, 7);
+
+    TEST_ASSERT_EQUAL_STRING("0.00002", buffer);
+}
+
+/** @brief A whole part wider than the width comes out whole, since a price missing a digit is a wrong price. */
+void test_fmt_scaled_never_cuts_the_whole_part(void)
+{
+    char buffer[24];
+
+    fmt_scaled(buffer, sizeof(buffer), 9812345, 2, 3);
+
+    TEST_ASSERT_EQUAL_STRING("98123", buffer);
+}
+
+/** @brief A tiny fall trimmed down to nothing reads as 0.00 rather than a minus on a zero. */
+void test_fmt_scaled_drops_the_sign_of_a_value_trimmed_to_nothing(void)
+{
+    char buffer[24];
+
+    fmt_scaled(buffer, sizeof(buffer), -4, 8, 4);
+
+    TEST_ASSERT_EQUAL_STRING("0.00", buffer);
+}
+
 /** @brief A gain wears a plus so the direction reads without needing the colour. */
 void test_fmt_pct_signed_marks_a_gain(void)
 {
@@ -240,6 +321,14 @@ int main(void)
     RUN_TEST(test_fmt_hundredths_keeps_the_sign_under_one_unit);
     RUN_TEST(test_fmt_hundredths_pads_the_fraction);
     RUN_TEST(test_fmt_hundredths_handles_int_min);
+    RUN_TEST(test_fmt_scaled_writes_two_places);
+    RUN_TEST(test_fmt_scaled_writes_five_places);
+    RUN_TEST(test_fmt_scaled_writes_eight_places);
+    RUN_TEST(test_fmt_scaled_keeps_the_sign_at_eight_places);
+    RUN_TEST(test_fmt_scaled_trims_a_long_price_to_fit);
+    RUN_TEST(test_fmt_scaled_rounds_as_it_trims);
+    RUN_TEST(test_fmt_scaled_never_cuts_the_whole_part);
+    RUN_TEST(test_fmt_scaled_drops_the_sign_of_a_value_trimmed_to_nothing);
     RUN_TEST(test_fmt_pct_signed_marks_a_gain);
     RUN_TEST(test_fmt_pct_signed_marks_a_small_loss);
     RUN_TEST(test_fmt_pct_signed_handles_int_min);

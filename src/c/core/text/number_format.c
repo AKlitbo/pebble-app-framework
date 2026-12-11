@@ -7,6 +7,7 @@
 #include "text/number_format.h"
 #include "text/cstring_fit.h"
 
+#include <stdbool.h>
 #include <stdio.h>
 #include <string.h>
 
@@ -76,14 +77,83 @@ void fmt_int_or_dash(char *buffer, size_t size, int value, const char *fmt)
     }
 }
 
-void fmt_hundredths(char *buffer, size_t size, int value)
+/** Ten to each power from 0 up to FMT_SCALED_PLACES_MAX. */
+static const unsigned int POWERS_OF_TEN[FMT_SCALED_PLACES_MAX + 1] = {
+    1u, 10u, 100u, 1000u, 10000u, 100000u, 1000000u, 10000000u, 100000000u, 1000000000u,
+};
+
+/**
+ * @brief Write a number's size at some places, the fraction padded with zeros.
+ *
+ * @param[out] out Where the text goes, 24 bytes, which holds any int at any places with room over.
+ * @param negative True to write a minus out front.
+ * @param scaled The size, times ten to @p shown.
+ * @param shown How many places to write, up to FMT_SCALED_PLACES_MAX.
+ */
+static void write_scaled(char *out, bool negative, unsigned int scaled, uint8_t shown)
 {
+    const char *sign = negative ? "-" : "";
+    unsigned int unit = POWERS_OF_TEN[shown];
+
+    if (shown == 0)
+    {
+        snprintf(out, 24, "%s%u", sign, scaled);
+        return;
+    }
+
+    // the fraction is written a digit at a time, so its leading zeros stay without leaning on a
+    // printf width the watch's printf may not have
+    char fraction[FMT_SCALED_PLACES_MAX + 1];
+    unsigned int rest = scaled % unit;
+    for (int digit = shown - 1; digit >= 0; digit--)
+    {
+        fraction[digit] = (char)('0' + rest % 10);
+        rest /= 10;
+    }
+    fraction[shown] = '\0';
+
+    snprintf(out, 24, "%s%u.%s", sign, scaled / unit, fraction);
+}
+
+void fmt_scaled(char *buffer, size_t size, int value, uint8_t places, size_t width)
+{
+    if (size == 0)
+    {
+        return;
+    }
+
+    if (places > FMT_SCALED_PLACES_MAX)
+    {
+        places = FMT_SCALED_PLACES_MAX;
+    }
+
     // pull the sign out front so a value between -1 and 0 still shows the minus, since the whole
     // part would be 0 and would otherwise drop it
-    const char *sign = value < 0 ? "-" : "";
     unsigned int magnitude = magnitude_of(value);
+    char text[24];
 
-    snprintf(buffer, size, "%s%u.%02u", sign, magnitude / 100, magnitude % 100);
+    for (uint8_t shown = places;; shown--)
+    {
+        // the places dropped round the last one kept, half away from zero, so 0.00001999 trimmed to
+        // five places reads 0.00002 rather than a cut that always reads low
+        unsigned int drop = POWERS_OF_TEN[places - shown];
+        unsigned int scaled = magnitude / drop + ((magnitude % drop) * 2 >= drop ? 1u : 0u);
+
+        // a value that rounds to nothing has no sign to keep
+        write_scaled(text, value < 0 && scaled != 0, scaled, shown);
+
+        if (width == 0 || strlen(text) <= width || shown == 0)
+        {
+            break;
+        }
+    }
+
+    cstring_fit(buffer, text, size);
+}
+
+void fmt_hundredths(char *buffer, size_t size, int value)
+{
+    fmt_scaled(buffer, size, value, 2, 0);
 }
 
 void fmt_pct_signed(char *buffer, size_t size, int value)

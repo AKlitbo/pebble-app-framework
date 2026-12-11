@@ -11,6 +11,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 #### Added
 
 - Added `places` to each `StockSlot`, the decimal places `price_cents` is scaled by. Stock quotes always carry 2.
+- Added `fmt_scaled`, which formats a number at any decimal places to a given width.
 
 ## [7.3.0] - 2026-12-04
 
