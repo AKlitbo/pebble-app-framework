@@ -41,7 +41,10 @@ export interface ConfigBuilderOptions {
   /** Extra controls to sit inside the Clock section, under the time format. For a setting that
    * qualifies how the time itself is written. */
   clockItems?: ClayConfigItem[];
-  bluetooth?: { description?: string };
+  /** description replaces the connection icon's help line. disconnectVibe is on unless set to false,
+   * which leaves Vibrate on Disconnect off the page, for a face that keeps no CONNECTION_VIBE_DISCONNECT
+   * and leaves the disconnect buzz to the watch's own setting. */
+  bluetooth?: { description?: string; disconnectVibe?: boolean };
   quietTime?: { description?: string };
   hourlyVibe?: { label?: string; description?: string };
   /** beats adds the .beat date formats to the end of the list. Only a face whose date line runs
@@ -215,7 +218,8 @@ export function hasAppearance(options: ConfigBuilderOptions): boolean {
 }
 
 /**
- * The Bluetooth section: the connection icon and the buzz on connect and disconnect.
+ * The Bluetooth section: the connection icon, the buzz on connect, and the buzz on disconnect unless
+ * bluetooth.disconnectVibe is false.
  *
  * @param options The per-section description, read for bluetooth.
  * @return The section.
@@ -245,14 +249,14 @@ export function bluetoothSection(options: ConfigBuilderOptions): ClayConfigItem 
         'defaultValue': 0,
         'options': VIBE_OPTIONS,
       },
-      {
+      ...(bluetooth.disconnectVibe === false ? [] : [{
         'type': 'select',
         'messageKey': 'CONNECTION_VIBE_DISCONNECT',
         'label': 'Vibrate on Disconnect',
         'description': 'Buzz the watch when the phone disconnects.',
         'defaultValue': 0,
         'options': VIBE_OPTIONS,
-      },
+      }]),
     ],
   };
 }

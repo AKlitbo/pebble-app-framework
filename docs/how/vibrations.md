@@ -35,7 +35,7 @@ The system store watches the link to the Pebble app on the phone and calls the f
 system_store_init((SystemConfig){.live = true, .vibe = vibe_bt_transition}, NULL);
 ```
 
-It reads Vibrate on Connect or Vibrate on Disconnect, whichever fits, and plays it through `vibe_choice`. Both rows sit in the Bluetooth section that every settings page built with `buildConfig` carries. It reads the setting at the moment it buzzes, so a change on the settings page takes effect without telling the store. Like every buzz here, it stays silent in Quiet Time, so a phone drifting in and out of range at night never buzzes the wearer awake.
+It reads Vibrate on Connect or Vibrate on Disconnect, whichever fits, and plays it through `vibe_choice`. Both rows sit in the Bluetooth section that every settings page built with `buildConfig` carries. A face that leaves the disconnect buzz to the watch's own On Disconnect setting passes `bluetooth: { disconnectVibe: false }`, which takes the row off the page. It then declares no `CONNECTION_VIBE_DISCONNECT` and places no `KNOWN_BLUETOOTH_VIBE_DISCONNECT`. A setting the face does not place reads as no buzz, so `vibe_bt_transition` stays silent on that edge. It reads the setting at the moment it buzzes, so a change on the settings page takes effect without telling the store. Like every buzz here, it stays silent in Quiet Time, so a phone drifting in and out of range at night never buzzes the wearer awake.
 
 ## On the Hour
 

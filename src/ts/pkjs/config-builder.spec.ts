@@ -166,6 +166,27 @@ describe('buildConfig optional sections', () => {
     ]));
   });
 
+  /**
+   * A face that leaves the disconnect buzz to the watch's own setting declares no
+   * CONNECTION_VIBE_DISCONNECT, and the build stops on a row whose key the face never declared.
+   */
+  test('leaves Vibrate on Disconnect out when bluetooth.disconnectVibe is false', () => {
+    const config = buildConfig({ bluetooth: { disconnectVibe: false } });
+
+    const result = config.find((section) => (section.items || []).some((item) => item.defaultValue === 'Bluetooth'));
+
+    expect(result?.items?.map((item) => item.messageKey ?? item.defaultValue)).toEqual(['Bluetooth', 'CONNECTION_BLUETOOTH_ICON', 'CONNECTION_VIBE_CONNECT']);
+  });
+
+  /** A face that tunes the Bluetooth section for its help line alone would lose the disconnect buzz if the row needed opting into. */
+  test('keeps Vibrate on Disconnect for a bluetooth description with no disconnectVibe', () => {
+    const config = buildConfig({ bluetooth: { description: 'Show a link glyph.' } });
+
+    const result = findItemByKey(config, 'CONNECTION_VIBE_DISCONNECT');
+
+    expect(result).toMatchObject({ type: 'select', label: 'Vibrate on Disconnect', defaultValue: 0 });
+  });
+
   /** A face with only the wind unit would lose the row with nothing said if the section needed weather too. */
   test('gives a face with only the wind unit the Weather section with the row in it', () => {
     const config = buildConfig({ wind: {} });

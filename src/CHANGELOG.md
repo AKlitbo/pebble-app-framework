@@ -17,6 +17,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Added `iconSvg` and `iconColor` to a builder palette's `PaletteGroup`. A group tab with `iconSvg` draws it as an inline SVG, in `iconColor` while unpicked and in the tab's text colour while picked, with `--pf-icon-cut` set to the colour the tab shows for cutting shapes out of the icon. A group without it keeps its emoji `icon`.
 - Added `withSet` to the `thumbs` builder piece. It lays one set from a face's `moduleThumbnailSets` over its main pictures and falls back to the main picture for anything the set leaves out.
 - Added `redraw` to the builder palette, which draws its tiles again on the same size and group after `thumbFor` starts answering differently.
+- Added `disconnectVibe` to the `bluetooth` option of `buildConfig` and `bluetoothSection`. Pass `bluetooth: { disconnectVibe: false }` to leave Vibrate on Disconnect off the page, and the face then needs no `CONNECTION_VIBE_DISCONNECT` key or `KNOWN_BLUETOOTH_VIBE_DISCONNECT` entry. `vibe_bt_transition` stays silent on a disconnect without one.
 
 #### Changed
 

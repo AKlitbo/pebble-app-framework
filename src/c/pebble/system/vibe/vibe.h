@@ -53,7 +53,8 @@ void vibe_choice(uint8_t choice);
 /**
  * @brief The default bluetooth-transition buzz: fire the pattern the user picked in settings
  * for a connect or disconnect. A face installs this as system_store's vibe policy so the
- * store itself never has to know about settings or buzzing.
+ * store itself never has to know about settings or buzzing. A face whose settings table leaves
+ * out either entry gets no buzz on that edge, since a setting it does not place reads as VIBE_NONE.
  *
  * @param connected True when the link just came up, false when it just dropped.
  */

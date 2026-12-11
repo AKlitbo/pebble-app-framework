@@ -35,7 +35,7 @@ export default buildConfig({
 | :-- | :-- | :-- |
 | Appearance | `theme` or `quietTime` is passed, or `appearanceItems` holds at least one item | the theme picker when `theme` is passed, with a picture of each theme when `theme.previews` is given, the face's `appearanceItems`, and a Quiet Time icon toggle with `quietTime` |
 | the face's own | `layoutSections` is passed | whatever the face builds, such as a layout editor |
-| Bluetooth | always | the connection icon, and a buzz on connect and on disconnect |
+| Bluetooth | always | the connection icon, a buzz on connect, and a buzz on disconnect unless `bluetooth.disconnectVibe` is `false` |
 | Clock | always | the date and time formats, the face's `clockItems`, a second clock's time zone with `clock.timeZone`, and the hourly buzz with `hourlyVibe` |
 | Weather | `weather`, `temperature`, or `wind` | the temperature unit, the wind speed unit with `wind`, and the provider with its key |
 | Location Settings | `location` | phone GPS, a fallback, and a manual place |
@@ -45,9 +45,9 @@ export default buildConfig({
 
 The sources that need setting up come ahead of Health, whose defaults work untouched. Location Settings sits straight under Weather, so picking a weather plugin folds it away just below the select that hides it.
 
-**Each Section Brings Its Keys.** Every message key a section uses has to be declared in the face's `pebble.appinfo.json`, and each one adds to the inbox the face sizes, as [Opening the Connection](talking-to-the-phone.md#opening-the-connection) covers. Bluetooth and Clock are always on the page, so their keys are always needed. An optional section that is left out brings no keys, which is why Health returns nothing at all, not even a heading, for a face that shows neither steps nor battery.
+**Each Section Brings Its Keys.** Every message key a section uses has to be declared in the face's `pebble.appinfo.json`, and each one adds to the inbox the face sizes, as [Opening the Connection](talking-to-the-phone.md#opening-the-connection) covers. Bluetooth and Clock are always on the page, so their keys are always needed, apart from `CONNECTION_VIBE_DISCONNECT` on a face that passes `bluetooth: { disconnectVibe: false }`. An optional section that is left out brings no keys, which is why Health returns nothing at all, not even a heading, for a face that shows neither steps nor battery.
 
-**Wording a Face Can Change.** The theme picker reads **Theme**, "The face's colours.", and `theme.label` and `theme.description` change it. The steps control reads **Steps Readout**, "Whether the steps readout shows steps or the distance walked.", and takes `steps.label` and `steps.description`. The Quiet Time toggle's help line is `quietTime.description`. The Date Format opens on `%a %d %b`, which a fresh watch shows too, unless `date.default` names another. `location.placeholder` and `clock.timeZonePlaceholder` change the hint in the empty Manual Location and Alternate Time Zone boxes.
+**Wording a Face Can Change.** The theme picker reads **Theme**, "The face's colours.", and `theme.label` and `theme.description` change it. The steps control reads **Steps Readout**, "Whether the steps readout shows steps or the distance walked.", and takes `steps.label` and `steps.description`. The Quiet Time toggle's help line is `quietTime.description`, and the connection icon's is `bluetooth.description`. The Date Format opens on `%a %d %b`, which a fresh watch shows too, unless `date.default` names another. `location.placeholder` and `clock.timeZonePlaceholder` change the hint in the empty Manual Location and Alternate Time Zone boxes.
 
 **The .beat Formats.** `date.beats` adds the .beat formats to the end of the date list. Their `{B}` marker is not a `strftime` token, and only `readout_date` swaps it for the time in .beats, so a face asks for them only when its date line runs through `readout_date`. [.beats](beats.md) covers the reading.
 
