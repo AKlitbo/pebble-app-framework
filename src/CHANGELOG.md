@@ -14,6 +14,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Added `places` to each `StockSlot`, the decimal places `price_cents` is scaled by. Stock quotes always carry 2.
 - Added `fmt_scaled`, which formats a number at any decimal places to a given width.
 - Added `suggested` to a kind's `pluginTexts`, the `storeSlug` of a store plugin in `known-plugins.json`. A layout builder's plugin warning for that kind then ends by naming the plugin, linked to its listing through `Pebble.openUrl`, or with the listing's address under it where the page has no `openUrl`.
+- Added `iconSvg` and `iconColor` to a builder palette's `PaletteGroup`. A group tab with `iconSvg` draws it as an inline SVG, in `iconColor` while unpicked and in the tab's text colour while picked, with `--pf-icon-cut` set to the colour the tab shows for cutting shapes out of the icon. A group without it keeps its emoji `icon`.
 
 #### Changed
 

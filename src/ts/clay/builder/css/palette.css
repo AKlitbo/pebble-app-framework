@@ -64,6 +64,13 @@
   line-height: 1;
 }
 
+/* a face's SVG icon takes about the room the emoji would */
+.pf-palette-group-svg {
+  display: block;
+  width: 1.2em;
+  height: 1.2em;
+}
+
 .pf-palette-group-name {
   white-space: nowrap;
 }

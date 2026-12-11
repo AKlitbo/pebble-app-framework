@@ -33,7 +33,16 @@ export interface PaletteModule {
  */
 export interface PaletteGroup {
   name: string;
+  /** The emoji the tab shows, and what it falls back on when `iconSvg` is missing or does not parse. */
   icon: string;
+  /**
+   * The markup that goes inside an `<svg viewBox="0 0 24 24">`, drawn in `currentColor`. A stroke or
+   * fill of `var(--pf-icon-cut)` takes the tab's own background, so an icon can cut a shape out of
+   * itself. It comes from the face's source, never from saved settings.
+   */
+  iconSvg?: string;
+  /** The SVG icon's colour while its tab is not picked. A picked tab draws it in its own text colour. */
+  iconColor?: string;
 }
 
 /** The group a panel lands in when the face lists no group for it. */
@@ -41,6 +50,118 @@ export const OTHER_GROUP: PaletteGroup = { name: 'Other', icon: '·' };
 
 // the group tab that shows every panel in the size
 const ALL = 'All';
+
+const SVG_NS = 'http://www.w3.org/2000/svg';
+
+/**
+ * Turns a group's icon markup into an SVG element, or null when it does not parse.
+ *
+ * DOMParser reads the markup as XML, which turns away anything not well formed rather than guessing.
+ * Chrome marks that with a parsererror element inside the result and Firefox returns a parsererror
+ * root, so both are checked. The markup is the face's own, so parsing it is safe.
+ */
+function parseIcon(markup: string): SVGSVGElement | null {
+  const parsed = new DOMParser().parseFromString('<svg xmlns="' + SVG_NS + '" viewBox="0 0 24 24">' + markup + '</svg>', 'image/svg+xml');
+  const root = parsed.documentElement;
+
+  if (root.namespaceURI !== SVG_NS || root.getElementsByTagName('parsererror').length > 0) {
+    return null;
+  }
+
+  const svg = document.importNode(root, true) as unknown as SVGSVGElement;
+
+  svg.setAttribute('class', 'pf-palette-group-svg');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('focusable', 'false');
+
+  return svg;
+}
+
+/** A fill as red, green, and blue from 0 to 255 and how much of it shows, from 0 to 1. */
+interface Fill {
+  red: number;
+  green: number;
+  blue: number;
+  alpha: number;
+}
+
+// how many frames the palette waits for Clay to put it on the page before it leaves the cuts to the
+// next redraw. that is about a second, which leaves a slow page room
+const CUT_FRAMES_MAX = 60;
+
+/**
+ * Reads a computed background colour, such as `rgb(22, 22, 28)` or `rgba(255, 170, 85, 0.2)`, or
+ * null for one it cannot read, `transparent` included, which then counts as showing nothing.
+ */
+function parseFill(colour: string): Fill | null {
+  const match = /^rgba?\(([^)]*)\)$/.exec(colour.trim());
+
+  if (!match) {
+    return null;
+  }
+
+  const parts = match[1].split(/[\s,/]+/).filter(Boolean).map(Number);
+
+  if (parts.length < 3 || parts.some(isNaN)) {
+    return null;
+  }
+
+  return { red: parts[0], green: parts[1], blue: parts[2], alpha: parts.length > 3 ? parts[3] : 1 };
+}
+
+/**
+ * The colour the eye sees at an element, as `rgb(red, green, blue)`: its fill laid over every fill
+ * under it, up to the first that shows in full, with black below the page. A tab with a see-through
+ * fill then cuts in the colour it looks, rather than in its own fill at full strength.
+ */
+function shownFill(element: Element): string {
+  const layers: Fill[] = [];
+  let node: Element | null = element;
+
+  while (node) {
+    const fill = parseFill(window.getComputedStyle(node).backgroundColor);
+
+    if (fill && fill.alpha > 0) {
+      layers.push(fill);
+
+      if (fill.alpha >= 1) {
+        break;
+      }
+    }
+
+    node = node.parentElement;
+  }
+
+  let red = 0;
+  let green = 0;
+  let blue = 0;
+
+  // the bottom layer goes down first, and each one above covers what is under it by its alpha
+  for (let index = layers.length - 1; index >= 0; index--) {
+    const layer = layers[index];
+
+    red = layer.red * layer.alpha + red * (1 - layer.alpha);
+    green = layer.green * layer.alpha + green * (1 - layer.alpha);
+    blue = layer.blue * layer.alpha + blue * (1 - layer.alpha);
+  }
+
+  return 'rgb(' + Math.round(red) + ', ' + Math.round(green) + ', ' + Math.round(blue) + ')';
+}
+
+/**
+ * Sets `--pf-icon-cut` on each tab in the row that draws an SVG icon, to the colour behind it, so a
+ * cut in the icon shows the tab rather than a hole. It reads the face's CSS, so the row has to be on
+ * the page.
+ */
+function setIconCuts(row: HTMLElement): void {
+  const tabs = row.querySelectorAll<HTMLElement>('.pf-palette-group');
+
+  for (let index = 0; index < tabs.length; index++) {
+    if (tabs[index].querySelector('.pf-palette-group-svg')) {
+      tabs[index].style.setProperty('--pf-icon-cut', shownFill(tabs[index]));
+    }
+  }
+}
 
 /** One size tab. A wide size spans the grid, so its shots are twice as wide. */
 export interface PaletteSize {
@@ -146,6 +267,7 @@ export function createPalette<Module extends PaletteModule>(env: PaletteEnv<Modu
   let placed: number[] = [];
   let activeSize = '';
   let activeWide = false;
+  let cutWaiting = false;
 
   const wrap = document.createElement('div');
 
@@ -213,7 +335,20 @@ export function createPalette<Module extends PaletteModule>(env: PaletteEnv<Modu
     tab.title = group ? group.name : 'Every panel';
     tab.setAttribute('aria-pressed', String(pressed));
     icon.className = 'pf-palette-group-icon';
-    icon.textContent = group ? group.icon : '▦';
+
+    const svg = group && group.iconSvg ? parseIcon(group.iconSvg) : null;
+
+    if (svg) {
+      // a picked tab leaves the colour off, so the icon takes the tab's text colour
+      if (!pressed && group && group.iconColor) {
+        svg.style.color = group.iconColor;
+      }
+
+      icon.appendChild(svg);
+    } else {
+      icon.textContent = group ? group.icon : '▦';
+    }
+
     name.className = 'pf-palette-group-name';
     name.textContent = group ? group.name : ALL;
     tab.appendChild(icon);
@@ -224,6 +359,32 @@ export function createPalette<Module extends PaletteModule>(env: PaletteEnv<Modu
     });
 
     return tab;
+  }
+
+  // the cuts read the face's CSS, which only reaches the row once it is on the page. Clay builds the
+  // palette in its component's initialize, before the component is on the page, so the first draw
+  // waits a frame at a time for it. a wait already running reads the tabs as they stand when it
+  // lands, so a redraw before then starts no second one
+  function cutIcons(): void {
+    if (document.documentElement.contains(groupBar)) {
+      setIconCuts(groupBar);
+    } else if (!cutWaiting) {
+      cutWaiting = true;
+      waitForPage(CUT_FRAMES_MAX);
+    }
+  }
+
+  function waitForPage(framesLeft: number): void {
+    window.requestAnimationFrame(function () {
+      if (document.documentElement.contains(groupBar)) {
+        cutWaiting = false;
+        setIconCuts(groupBar);
+      } else if (framesLeft > 1) {
+        waitForPage(framesLeft - 1);
+      } else {
+        cutWaiting = false;
+      }
+    });
   }
 
   function applyPlaced(): void {
@@ -266,6 +427,8 @@ export function createPalette<Module extends PaletteModule>(env: PaletteEnv<Modu
     if (!single) {
       groupBar.appendChild(buildGroupTab(null, pick === ALL));
     }
+
+    cutIcons();
 
     while (pane.firstChild) {
       pane.removeChild(pane.firstChild);

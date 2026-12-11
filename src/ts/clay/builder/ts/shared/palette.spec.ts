@@ -9,7 +9,7 @@
  * tiles. The groups and sizes are the face's, so the order they come in is the order the tabs show.
  */
 
-import { describe, test, expect, beforeEach, vi } from 'vitest';
+import { describe, test, expect, beforeEach, afterEach, vi } from 'vitest';
 import { createPalette, groupsForSize } from './palette';
 import type { PaletteGroup, PaletteModule } from './palette';
 
@@ -254,5 +254,125 @@ describe('createPalette', () => {
     const result = onPick.mock.calls[0].slice(0, 2);
 
     expect(result).toEqual([modules[3], '2x2']);
+  });
+});
+
+describe('group icons', () => {
+  const HEART = '<path fill="currentColor" d="M12 21 3 9h18z"/><path fill="none" stroke="var(--pf-icon-cut)" d="M3 12h18"/>';
+
+  const ICON_GROUPS: PaletteGroup[] = [
+    { name: 'Date', icon: 'D' },
+    { name: 'Weather', icon: 'W', iconSvg: '<path d="M2 2', iconColor: '#99ccff' },
+    { name: 'Health', icon: 'H', iconSvg: HEART, iconColor: '#ff7766' },
+    { name: 'Status', icon: 'S' },
+  ];
+
+  const TAB_FILLS = '.pf-palette-group { background-color: rgb(22, 22, 28); } .pf-palette-group[aria-pressed="true"] { background-color: rgb(255, 170, 85); }';
+
+  /**
+   * Builds a palette over the groups above, with the face's fills in a stylesheet. Left detached, the
+   * container stays off the page, as a Clay component's is while its initialize runs.
+   */
+  function mountIcons(css = TAB_FILLS, detached = false) {
+    const style = document.createElement('style');
+    const container = document.createElement('div');
+
+    style.textContent = css;
+    document.head.appendChild(style);
+
+    if (!detached) {
+      document.body.appendChild(container);
+    }
+
+    createPalette({ container: container, modules: modules, groups: ICON_GROUPS, sizes: SIZES, thumbFor: () => null, onPick: () => {} });
+
+    return container;
+  }
+
+  /** The tab with this name. */
+  function groupTab(container: HTMLElement, label: string): HTMLElement {
+    return Array.from(container.querySelectorAll<HTMLElement>('.pf-palette-group')).find((tab) => tab.querySelector('.pf-palette-group-name').textContent === label);
+  }
+
+  beforeEach(() => {
+    document.head.innerHTML = '';
+    vi.useFakeTimers();
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  /** A tab given SVG markup has to draw it as a real SVG in its colour, or the face's icon set shows as nothing. */
+  test('draws a group with iconSvg as an inline SVG in its iconColor', () => {
+    const container = mountIcons();
+
+    const result = groupTab(container, 'Health').querySelector<SVGSVGElement>('.pf-palette-group-icon svg');
+
+    expect(result.namespaceURI).toBe('http://www.w3.org/2000/svg');
+    expect(result.getAttribute('viewBox')).toBe('0 0 24 24');
+    expect(result.querySelectorAll('path')).toHaveLength(2);
+    expect(result.style.color).toBe('rgb(255, 119, 102)');
+  });
+
+  /**
+   * A picked tab swaps to its own fill, so an icon kept in its unpicked colour can vanish into it,
+   * and a cut still filled with the unpicked tab's colour shows as a dark scar.
+   */
+  test('a picked tab draws its icon in the tab text colour and cuts with its picked fill', () => {
+    const container = mountIcons();
+
+    const before = groupTab(container, 'Health').style.getPropertyValue('--pf-icon-cut');
+
+    pickGroup(container, 'Health');
+    const result = groupTab(container, 'Health');
+
+    expect(before).toBe('rgb(22, 22, 28)');
+    expect(result.querySelector<SVGSVGElement>('svg').style.color).toBe('');
+    expect(result.style.getPropertyValue('--pf-icon-cut')).toBe('rgb(255, 170, 85)');
+  });
+
+  /** A face that only gives emoji, or whose markup does not parse, must still show its emoji rather than an empty tab. */
+  test('falls back on the emoji for a group with no iconSvg or markup that does not parse', () => {
+    const container = mountIcons();
+
+    const result = ['Date', 'Weather'].map((label) => [groupTab(container, label).querySelector('svg'), groupTab(container, label).querySelector('.pf-palette-group-icon').textContent]);
+
+    expect(result).toEqual([
+      [null, 'D'],
+      [null, 'W'],
+    ]);
+  });
+
+  /**
+   * Clay builds the palette before its component is on the page, where the face's CSS does not reach,
+   * so a cut set then is empty and the pulse vanishes from the heart until the wearer picks a group.
+   */
+  test('sets the cut once a palette built off the page lands on it', () => {
+    const container = mountIcons(TAB_FILLS, true);
+
+    const before = groupTab(container, 'Health').style.getPropertyValue('--pf-icon-cut');
+
+    document.body.appendChild(container);
+    vi.advanceTimersByTime(16);
+    const result = groupTab(container, 'Health').style.getPropertyValue('--pf-icon-cut');
+
+    expect(before).toBe('');
+    expect(result).toBe('rgb(22, 22, 28)');
+  });
+
+  /**
+   * A see-through tab looks like its fill mixed with what is under it, so a cut in its fill at full
+   * strength stands out as a bright line rather than a hole in the icon.
+   */
+  test.each([
+    ['over a solid fill', 'body { background-color: rgb(0, 0, 100); }', 'rgb(51, 51, 131)'],
+    ['over a see-through fill with black below the page', 'body { background-color: rgba(0, 0, 100, 0.5); }', 'rgb(51, 51, 91)'],
+  ])('blends a see-through tab fill %s', (_name, under, expected) => {
+    const container = mountIcons('.pf-palette-group { background-color: rgba(255, 255, 255, 0.2); } ' + under);
+
+    const result = groupTab(container, 'Health').style.getPropertyValue('--pf-icon-cut');
+
+    expect(result).toBe(expected);
   });
 });

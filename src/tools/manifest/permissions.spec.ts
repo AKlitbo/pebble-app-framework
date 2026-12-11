@@ -15,13 +15,16 @@ import type { Permission } from './permissions';
 
 const TS = path.join(import.meta.dirname, '..', '..', 'ts');
 
+// the host in an XML namespace such as the SVG one, which names the format and is never fetched
+const NAMESPACE_HOST = 'www.w3.org';
+
 /** Every host a folder's sources call, providers and all, read off the URLs written in them. */
 function hostsCalledIn(folder: string): string[] {
   const dir = path.join(TS, folder);
   const sources = fs.readdirSync(dir, { recursive: true, encoding: 'utf8' }).filter((file) => file.endsWith('.ts') && !file.endsWith('.spec.ts'));
   const hosts = sources.flatMap((file) => [...fs.readFileSync(path.join(dir, file), 'utf8').matchAll(/https?:\/\/([a-z0-9.-]+)/gi)].map((match) => match[1].toLowerCase()));
 
-  return [...new Set(hosts)];
+  return [...new Set(hosts)].filter((host) => host !== NAMESPACE_HOST);
 }
 
 /** True when a domain on the list lets the phone reach the host, the way the Pebble app matches them. */
