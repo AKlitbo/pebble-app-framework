@@ -9,12 +9,19 @@
  * plugins panel, and the seeded hook checks a choice the watch brings back after a reset. Whenever the
  * plugin is not picked, the feature's own rounds run through the controls it hands over.
  *
+ * On a face whose providers list is the plugin alone, the plugin is the only source, so the watch says
+ * when it shows stocks, as it does for the kinds on the reading driver. The phone keeps the watch's
+ * last word, subscribes only while it is a 1, and drops the subscription on a 0, so a layout with no
+ * stock panel stops the plugin waking the watch on every quote. A face with its own providers ignores
+ * a 0 and subscribes whenever the plugin is picked.
+ *
  * It lives here rather than in the feature so a face built without the define carries none of it.
  */
 
 import { followPluginChoice, freshPlugin, pluginOnly, readSourceChoice } from './driver';
 import type { FollowOptions } from './driver';
 import { pluginSourcePage, PLUGIN_VALUE } from './page';
+import { askWants, readWanted, saveWanted, wantedKey } from './wanted';
 import type { PluginSourceTexts } from './page';
 import { STOCK_STANDARD } from './standard';
 import noteComponent from './note-component';
@@ -52,6 +59,11 @@ export function createStockDriver(mapping: StockMapping): StockPlugins['driver']
   return ({ messageKeys, defaults, providers }, controls): FeatureHooks => {
     const only = pluginOnly(providers ? providers.stocks : undefined, PLUGIN_VALUE);
 
+    // whether the watch shows stocks, which only a plugin only face follows. a face with its own
+    // providers has a source to fall back on whenever the plugin is off, so it reads as always shown
+    const wantedAt = wantedKey('finance', 'stock');
+    let wanted = !only || readWanted(wantedAt);
+
     // a save is told apart by which of these moved. the provider switches between the plugin and a
     // provider, and the rest only mean something to a provider round
     const providerSettings = watchSettings(PROVIDER_KEYS, defaults);
@@ -66,8 +78,15 @@ export function createStockDriver(mapping: StockMapping): StockPlugins['driver']
       }
     }
 
-    /** Whether some settings pick the plugin, a choice never saved included while a plugin serves the quotes. */
+    /**
+     * Whether some settings pick the plugin, a choice never saved included while a plugin serves the
+     * quotes. On a plugin only face it is whether the watch shows stocks.
+     */
     function pickedIn(config: Record<string, unknown>): boolean {
+      if (only) {
+        return wanted;
+      }
+
       return readSourceChoice(config, 'STOCK_PROVIDER', String(defaults.STOCK_PROVIDER || STOCK_FALLBACK), () => choice.serves()) === PLUGIN_VALUE;
     }
 
@@ -103,7 +122,9 @@ export function createStockDriver(mapping: StockMapping): StockPlugins['driver']
       category: 'finance',
       item: 'stock',
       properties: mapping.properties,
-      only,
+      // a plugin only face is picked whenever the watch shows stocks, which pickedIn reads, so the
+      // subscription can stop on the watch's 0
+      only: false,
       pickedIn,
       shutOut: controls.shutOut,
       // a choice never saved that loses its plugin goes to the face's default provider straight away,
@@ -111,7 +132,11 @@ export function createStockDriver(mapping: StockMapping): StockPlugins['driver']
       onLeft: () => {
         shown = null;
         hadQuotes = false;
-        controls.fetch(false);
+
+        // a plugin only face has no provider to hand the quotes to
+        if (!only) {
+          controls.fetch(false);
+        }
       },
       onUpdate: sendUpdate,
       onError(error) {
@@ -153,13 +178,27 @@ export function createStockDriver(mapping: StockMapping): StockPlugins['driver']
 
         // a subscription costs no quota and lasts the JS session, so it starts afresh on every ready
         // without the ask gate. starting ends the one before, so one stays running
-        if (!follow({ restart: true })) {
+        if (!follow({ restart: true }) && !only) {
           controls.askFetch();
         }
       },
 
       message(payload) {
-        if (!payload[messageKeys.STOCK_REQUEST]) {
+        const wants = askWants(payload[messageKeys.STOCK_REQUEST]);
+
+        // a plugin only face keeps what the watch said, so a restart of the phone code follows it
+        if (only && wants !== null && wants !== wanted) {
+          wanted = wants;
+          saveWanted(wantedAt, wanted);
+        }
+
+        if (!wants) {
+          // a face with its own providers sends no 0, and one that did would change nothing. a plugin
+          // only face's 0 ends the subscription
+          if (only && wants === false) {
+            follow();
+          }
+
           return;
         }
 
@@ -187,7 +226,7 @@ export function createStockDriver(mapping: StockMapping): StockPlugins['driver']
 
         // the plugin sends on every change, so the slow tick only brings back a subscription the phone
         // ended, such as one waiting on plugins to be turned back on, or starts one that never was
-        if (!follow({ retry: true })) {
+        if (!follow({ retry: true }) && !only) {
           controls.slowFetch();
         }
       },
@@ -213,9 +252,14 @@ export function createStockDriver(mapping: StockMapping): StockPlugins['driver']
         const providerMoved = (providerSettings.changed() || choice.pickMoved(picked)) && !only;
         const fetchMoved = fetchSettings.changed();
 
-        // the key, the tickers, and the plan only feed a provider round, so they change nothing here
-        if (picked) {
-          subscription.retrySoon();
+        // the key, the tickers, and the plan only feed a provider round, so they change nothing here.
+        // a plugin only face has no provider round, so a save while the watch shows no stocks does
+        // nothing either
+        if (picked || only) {
+          if (picked) {
+            subscription.retrySoon();
+          }
+
           return;
         }
 

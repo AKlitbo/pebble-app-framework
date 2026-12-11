@@ -100,7 +100,7 @@ flowchart TD
   held -- "5 s after the queue empties" --> queued
 ```
 
-**One of Each Kind.** The queue only adds a request when the same kind is not already in flight, queued, or held after a failure. A store whose poll comes round again while its last request is still waiting keeps the one already there, so a fast cadence or a flapping connection can never stack up copies. The queue has room for one more job than there are kinds, so it never fills.
+**One of Each Kind.** The queue only adds a request when the same kind is not already in flight, queued, or held after a failure. A store whose poll comes round again while its last request is still waiting keeps the one already there, so a fast cadence or a flapping connection can never stack up copies. The asks and releases for the phone's battery, now playing, crypto, and plugin only stocks carry 1 or 0, read when the message is written. One that changes while the same kind is in flight queues one more behind it, through `outbox_push_changed`, so the phone always hears the latest answer. The queue has room for one more job than there are kinds, so it never fills.
 
 **Retries Wait for the Phone to Wake.** A nack usually means the phone's PebbleKit JS was asleep or busy, and the send it turned away is often what woke it. A retry a moment later would hit the same sleeping code. So a failed job waits with the others that failed until the queue has drained, and then the whole set goes back in after 5 seconds. Each job gets its first send and three retries, so a request turned away by a phone that is starting up keeps trying for at least fifteen seconds before the queue gives up on it. The phone's own queue retries after 250 ms instead, for the reason on [The Phone Side](phone-side.md#the-send-queue).
 

@@ -168,6 +168,65 @@ static inline bool outbox_push(OutboxQueue *outbox, OutboxKind kind, int retries
 }
 
 /**
+ * @brief Whether this kind is waiting in the work queue, leaving the flight slot and the failed set out.
+ *
+ * @param outbox The outbox to read.
+ * @param kind The job kind to look for.
+ * @return True when that kind is queued.
+ */
+static inline bool outbox_queued(const OutboxQueue *outbox, OutboxKind kind)
+{
+    for (int i = 0; i < outbox->queue_len; i++)
+    {
+        if (outbox->queue[i].kind == kind)
+        {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+/**
+ * @brief Add a job for a request whose message has changed since it was last written, such as an
+ * ask that turned into a release.
+ *
+ * outbox_push turns a kind away while one is in flight, and the one in flight was written before the
+ * change, so the phone would never hear it. This queues one more send behind the flight, which writes
+ * the latest when it goes. A kind already queued or held after a nack is left alone, since it is
+ * written when it goes and already carries the change.
+ *
+ * @param outbox The outbox to add to.
+ * @param kind The job kind to send.
+ * @param retries Retry passes left if the first send nacks.
+ * @return True when the job was added, false when one still to be written was already there or the
+ *   queue is full.
+ */
+static inline bool outbox_push_changed(OutboxQueue *outbox, OutboxKind kind, int retries)
+{
+    if (outbox->inflight.kind != kind)
+    {
+        return outbox_push(outbox, kind, retries);
+    }
+
+    bool held = false;
+    for (int i = 0; i < outbox->failed_len; i++)
+    {
+        held = held || outbox->failed[i].kind == kind;
+    }
+
+    if (held || outbox_queued(outbox, kind) || outbox->queue_len >= OUTBOX_QUEUE_MAX)
+    {
+        return false;
+    }
+
+    outbox->queue[outbox->queue_len].kind = kind;
+    outbox->queue[outbox->queue_len].retries_left = retries;
+    outbox->queue_len++;
+    return true;
+}
+
+/**
  * @brief Drop the front job off the work queue, shifting the rest forward.
  *
  * @param outbox The outbox to drop from.
@@ -228,6 +287,13 @@ static inline void outbox_hold_failed(OutboxQueue *outbox, OutboxJob job)
     // a failure reported once the slot is already free comes with no job, and holding it would
     // queue a send for nothing ahead of the real requests
     if (job.kind == OUTBOX_NONE || job.retries_left <= 0)
+    {
+        return;
+    }
+
+    // a send queued behind this one by outbox_push_changed writes the latest when it goes, so holding
+    // this older one as well would only send it twice
+    if (outbox_queued(outbox, job.kind))
     {
         return;
     }

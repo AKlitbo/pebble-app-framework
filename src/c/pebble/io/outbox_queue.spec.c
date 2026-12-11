@@ -6,7 +6,9 @@
  * deciding is testable off the watch. What matters is not the array shuffling but the ways a
  * poll goes missing: a nacked request dropped instead of held, which leaves the face on a stale
  * reading until the next interval, and a repeat poll queued twice, which spends a metered
- * provider's quota on an answer already on its way.
+ * provider's quota on an answer already on its way. An ask that turns into a release while the ask is
+ * in flight has to go out after it, or the phone keeps a plugin subscription waking the watch until
+ * the next launch.
  */
 #include "unity.h"
 
@@ -303,6 +305,53 @@ void test_clearing_empties_both_sets_and_leaves_the_flight_slot(void)
 }
 
 /** Unity needs each test naming, so a new one above is added here too. */
+/**
+ * @brief A release that lands while the ask is in flight queues one more send behind it.
+ *
+ * The send in flight was written as an ask, and outbox_push turns its kind away, so without this the
+ * phone keeps its subscription and wakes the watch on every change until the next launch.
+ */
+void test_a_changed_answer_queues_behind_the_same_kind_in_flight(void)
+{
+    outbox_push(&outbox, OUTBOX_PHONE, RETRIES);
+    outbox_take_head(&outbox);
+
+    bool result = outbox_push_changed(&outbox, OUTBOX_PHONE, RETRIES);
+
+    TEST_ASSERT_TRUE(result);
+    TEST_ASSERT_EQUAL_INT(1, outbox.queue_len);
+    TEST_ASSERT_EQUAL_INT(OUTBOX_PHONE, outbox.queue[0].kind);
+}
+
+/** @brief A queued send is written when it goes, so a change while it waits needs no second copy. */
+void test_a_changed_answer_adds_nothing_beside_a_queued_send(void)
+{
+    outbox_push(&outbox, OUTBOX_PHONE, RETRIES);
+    outbox_take_head(&outbox);
+    outbox_push_changed(&outbox, OUTBOX_PHONE, RETRIES);
+
+    bool result = outbox_push_changed(&outbox, OUTBOX_PHONE, RETRIES);
+
+    TEST_ASSERT_FALSE(result);
+    TEST_ASSERT_EQUAL_INT(1, outbox.queue_len);
+}
+
+/**
+ * @brief A nacked send with a newer one queued behind it is not held, so the phone hears the latest
+ * once rather than the older one again on the retry pass.
+ */
+void test_a_nack_with_a_newer_send_queued_is_not_held(void)
+{
+    outbox_push(&outbox, OUTBOX_PHONE, RETRIES);
+    outbox_take_head(&outbox);
+    outbox_push_changed(&outbox, OUTBOX_PHONE, RETRIES);
+
+    outbox_hold_failed(&outbox, outbox_release(&outbox));
+
+    TEST_ASSERT_EQUAL_INT(0, outbox.failed_len);
+    TEST_ASSERT_EQUAL_INT(1, outbox.queue_len);
+}
+
 int main(void)
 {
     UNITY_BEGIN();
@@ -328,6 +377,9 @@ int main(void)
     RUN_TEST(test_popping_an_empty_queue_leaves_it_empty);
     RUN_TEST(test_a_full_queue_refuses_another_job);
     RUN_TEST(test_clearing_empties_both_sets_and_leaves_the_flight_slot);
+    RUN_TEST(test_a_changed_answer_queues_behind_the_same_kind_in_flight);
+    RUN_TEST(test_a_changed_answer_adds_nothing_beside_a_queued_send);
+    RUN_TEST(test_a_nack_with_a_newer_send_queued_is_not_held);
 
     return UNITY_END();
 }

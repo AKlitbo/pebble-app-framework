@@ -9,6 +9,7 @@
 #include <time.h>
 
 #include "io/stores/store_persist.h"
+#include "io/stores/system_store.h"
 
 /** A strip without places is in cents, so a quote restored from one reads at 2. */
 #define QUOTE_CENTS_PLACES 2
@@ -59,8 +60,8 @@ static void restore_quotes(QuoteStore *store)
 
         if (!store->kind->has_places)
         {
-            // a strip in cents is always at 2, and a strip saved before quotes had places holds 0
-            // in that byte
+            // a strip in cents is always at 2, and one a face saved with framework 7.3.0 or older
+            // holds 0 in that byte
             slot->places = QUOTE_CENTS_PLACES;
         }
         else if (slot->places > STOCK_PLACES_MAX)
@@ -160,21 +161,27 @@ void quote_store_init(QuoteStore *store, const QuoteKind *kind, int poll_min, bo
 void quote_store_reconfigure(QuoteStore *store, int poll_min, bool live)
 {
     bool was_live = store->fetch.poll.live;
+    bool asking = store->fetch.timer != NULL;
 
     // a store that never heard from the phone catches up right away, and one holding an answer
     // waits for its deadline. an empty answer, such as a cleared list, is still an answer
     store_fetch_reconfigure(&store->fetch, poll_min, live, time(NULL), store->blob.last_sync == 0);
 
-    if (!store->kind || !store->kind->release || was_live == store->fetch.poll.live)
+    if (!store->kind || !store->kind->release)
     {
         return;
     }
 
-    if (store->fetch.poll.live)
+    // a reconfigure with polling off cancels the armed fetch, which for a store with a release is the
+    // ask the phone subscribes on. a settings push in the first second of a launch would then leave the
+    // phone unsubscribed until the link next drops and returns, so a live store keeps that ask armed.
+    // it costs nothing more than the ask the launch was already sending, and a store with no ask
+    // waiting arms none, so a settings save does not send one each time
+    if (store->fetch.poll.live && (!was_live || asking))
     {
         store_fetch_arm(&store->fetch);
     }
-    else
+    else if (was_live && !store->fetch.poll.live)
     {
         store->kind->release();
     }
@@ -201,6 +208,18 @@ void quote_store_turn(QuoteStore *store)
 
 void quote_store_on_link(QuoteStore *store)
 {
+    // a store with a release asks on every return while live, as the phone store does. its ask is what
+    // the phone subscribes on, and with polling off a lost first ask would otherwise never go again.
+    // the phone only resends the quotes it holds, so the ask costs no provider call
+    if (store->kind && store->kind->release && store->fetch.poll.live)
+    {
+        if (system_store_bluetooth())
+        {
+            store->kind->request();
+        }
+        return;
+    }
+
     store_fetch_on_link(&store->fetch, quote_store_age_s(store));
 }
 

@@ -11,7 +11,8 @@
  * A store with a release asks with a 1 when it starts live and sends a 0 when it starts not live or
  * a reconfigure switches it off, so the phone subscribes to the plugin only while the face shows
  * the quotes. Its first poll is the ask, which goes out shortly after a live start even with polling
- * off.
+ * off, and it asks again every time the phone comes back while it is live, so an ask lost on the way
+ * is made good on the next return.
  *
  * @ingroup lib_stores
  */
@@ -76,7 +77,8 @@ void quote_store_init(QuoteStore *store, const QuoteKind *kind, int poll_min, bo
 
 /**
  * @brief Re-apply the rules, as stock_store_reconfigure describes. A store with a release sends it when
- * this switches the store off, and asks again when it switches it back on.
+ * this switches the store off, and asks again when it switches it back on. One that stays live keeps an
+ * ask still waiting from its launch, even with polling off, since the phone subscribes on that ask.
  *
  * @param store The store's state.
  * @param poll_min Minutes between polls. 0 or less means no polling.
@@ -102,7 +104,8 @@ void quote_store_take(QuoteStore *store, const uint8_t *buf, uint16_t len);
 void quote_store_turn(QuoteStore *store);
 
 /**
- * @brief The phone link dropped or came back. A return catches the quotes up if they went stale.
+ * @brief The phone link dropped or came back. A return catches the quotes up if they went stale, or
+ * for a live store with a release, asks again whatever their age.
  *
  * @param store The store's state.
  */

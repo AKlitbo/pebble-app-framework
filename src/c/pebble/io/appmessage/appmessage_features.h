@@ -12,7 +12,8 @@
  * APPMESSAGE_HAS_WEATHER_AIR are defined for each weather group the face declares whole.
  * APPMESSAGE_HAS_PHONE is defined when it shows the phone's battery, and APPMESSAGE_HAS_MUSIC when it
  * shows what the phone is playing. APPMESSAGE_HAS_MUSIC_ART is defined when it shows album art too.
- * APPMESSAGE_HAS_CRYPTO is defined when it shows crypto pairs. APPMESSAGE_HAS_FRAMES is defined when
+ * APPMESSAGE_HAS_CRYPTO is defined when it shows crypto pairs. APPMESSAGE_STOCK_PLUGIN_ONLY is defined
+ * when its stocks come from a Pebble app plugin alone. APPMESSAGE_HAS_FRAMES is defined when
  * the phone serves the face's frames.
  *
  * A face that declares part of a set stops the build here, with each missing key named. The manifest
@@ -188,6 +189,14 @@
 #define APPMESSAGE_HAS_MUSIC_ART 1 ///< the face declares the album art key beside the now playing keys
 #elif defined(HAS_MESSAGE_KEY_MUSIC_ARTWORK)
 #error "album art needs MUSIC_TITLE, MUSIC_ARTIST, MUSIC_PLAYING, and MUSIC_REQUEST in messageKeys beside MUSIC_ARTWORK"
+#endif
+
+// a face whose stocks come from a plugin alone has the plugin define and no STOCK_PROVIDER, since it
+// keeps no source choice and the build refuses that key beside a plugin only list. the phone then
+// subscribes to the plugin only while the watch shows stocks, so the stock store tells it when it
+// stops. a face with its own providers sends a 1 on every ask and never sends the release
+#if defined(PLUGIN_STOCKS) && PLUGIN_STOCKS && defined(HAS_MESSAGE_KEY_STOCK_REQUEST) && !defined(HAS_MESSAGE_KEY_STOCK_PROVIDER)
+#define APPMESSAGE_STOCK_PLUGIN_ONLY 1 ///< the face's stocks come from a plugin alone
 #endif
 
 // a face shows crypto pairs when it declares both crypto keys. the watch asks with one and reads the

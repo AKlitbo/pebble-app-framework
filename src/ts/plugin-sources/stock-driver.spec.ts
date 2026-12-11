@@ -9,7 +9,9 @@
  * leaves the watch its quotes, what the page gains and only with the define, what it says on a phone
  * with no stock plugin, where a plugin only face's notes land, and what the seed brings back after a
  * reset. A face built without the define that still has the plugin saved has to fetch through its
- * default provider's own gate.
+ * default provider's own gate. A plugin only face follows the watch's ask, subscribing only while the
+ * watch shows stocks, and a face with its own providers subscribes at launch whenever the plugin is
+ * picked, whatever the watch says.
  *
  * localStorage comes from jsdom, and the plugin code is swapped for null where a spec needs a face
  * without the define.
@@ -27,6 +29,7 @@ import { stockInstance } from '../plugin-app/stocks';
 import { PLUGIN_LABEL, PLUGINS_OFF_LABEL } from './page';
 import { STOCK_TEXTS } from './stocks';
 import { faceStart, foldFeatures } from '../pkjs/app';
+import { wantedKey } from './wanted';
 import { faceProvidersFor } from '../face-providers/narrow';
 import { escapeHtml } from './escape';
 import stockUtil from '../stock/util';
@@ -333,6 +336,76 @@ describe('stock plugin mode', () => {
 
     expect(pebble.live()).toHaveLength(1);
     expect(fetches).toHaveLength(0);
+  });
+});
+
+describe("stock plugin mode following the watch's ask", () => {
+  let pebble: FakePebble;
+  let fetches: FakeXhr[];
+
+  // where the phone keeps whether the watch shows stocks
+  const WANTED = wantedKey('finance', 'stock');
+
+  beforeEach(() => {
+    vi.useFakeTimers();
+    vi.setSystemTime(Date.UTC(2026, 10, 11, 17));
+    localStorage.clear();
+    pluginCode.off = false;
+    pebble = withFakePebble();
+    pebble.plugins = [STOCK_PLUGIN];
+    fetches = installFakeXhr();
+    vi.spyOn(console, 'log').mockImplementation(() => {});
+  });
+
+  afterEach(() => {
+    pebble.restore();
+    vi.restoreAllMocks();
+    vi.useRealTimers();
+  });
+
+  /** A plugin sends on every quote, so a plugin only face whose watch shows no stock panel must not subscribe. */
+  test("waits for the watch's ask on a plugin only face whose watch last said it shows no stocks", () => {
+    localStorage.setItem(WANTED, '0');
+    const { hooks } = startFace({ providers: { stocks: ['plugin'] } });
+
+    hooks.ready?.();
+
+    expect(pebble.live()).toHaveLength(0);
+    expect(fetches).toHaveLength(0);
+  });
+
+  /** A wearer who places a stock panel has the watch ask, and the quotes have to start flowing then. */
+  test('subscribes on a plugin only face once the watch asks', () => {
+    localStorage.setItem(WANTED, '0');
+    const { hooks } = startFace({ providers: { stocks: ['plugin'] }, ready: true });
+
+    hooks.message?.({ STOCK_REQUEST: 1 });
+
+    expect(pebble.live()).toHaveLength(1);
+    expect(localStorage.getItem(WANTED)).toBe('1');
+  });
+
+  /** A layout that dropped its stock panels says so with a 0, and the phone has to stop waking the watch for quotes. */
+  test('drops the subscription on a plugin only face when the watch sends a 0', () => {
+    const { hooks, sends } = startFace({ providers: { stocks: ['plugin'] }, ready: true });
+
+    hooks.message?.({ STOCK_REQUEST: 0 });
+    pebble.live()[0]?.push(update('AAPL'));
+
+    expect(pebble.live()).toHaveLength(0);
+    expect(sends).toEqual([]);
+    expect(fetches).toHaveLength(0);
+  });
+
+  /** A face with its own providers never sends a 0, and one that somehow did must not lose its plugin quotes. */
+  test('subscribes at launch on a face with its own providers whatever the watch said', () => {
+    localStorage.setItem(WANTED, '0');
+    saveSettings({ STOCK_PROVIDER: 'plugin' });
+    const { hooks } = startFace({ ready: true });
+
+    hooks.message?.({ STOCK_REQUEST: 0 });
+
+    expect(pebble.live()).toHaveLength(1);
   });
 });
 

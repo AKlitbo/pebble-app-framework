@@ -9,6 +9,7 @@
 #include "io/stores/stock_store.h"
 
 #include "io/appmessage/appmessage.h"
+#include "io/appmessage/appmessage_features.h"
 #include "io/stores/quote_store.h"
 #include "io/stores/store_cadence.h"
 #include "io/stores/store_persist.h"
@@ -22,13 +23,22 @@
  */
 #define STOCK_FIRST_POLL_MS 700
 
+// a face whose stocks come from a plugin alone tells the phone when it stops showing them, so the
+// phone drops its subscription. a face with its own providers sends a 1 on every ask and never
+// sends the release
+#if defined(APPMESSAGE_STOCK_PLUGIN_ONLY)
+#define STOCK_RELEASE appmessage_release_stock ///< the release, for plugin only stocks
+#else
+#define STOCK_RELEASE NULL ///< no release, for a face that fetches with its own providers
+#endif
+
 /** @brief How the stock store talks to the phone. The strip is in cents, so it carries no places. */
 static const QuoteKind STOCK_KIND = {
     .tag = STORE_TAG_STOCK,
     .has_places = false,
     .first_ms = STOCK_FIRST_POLL_MS,
     .request = appmessage_request_stock,
-    .release = NULL,
+    .release = STOCK_RELEASE,
 };
 
 static QuoteStore s_store; ///< The quotes and the polling, in the shape the crypto store shares

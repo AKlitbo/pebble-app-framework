@@ -172,9 +172,11 @@ void appmessage_add_inbox_complete(InboxCompleteHandler cb)
 
 static OutboxQueue s_outbox;    ///< What is queued, what nacked, and what is in flight
 
-// whether the face shows the phone's battery, what is playing, and crypto. the request carries it as
-// 1 or 0, read when the request is written rather than when it is queued, so an ask and a release
-// that land close together always leave the phone with the latest. one queued request carries either
+// whether the face shows the phone's battery, what is playing, crypto, and plugin only stocks. the
+// request carries it as 1 or 0, read when the request is written rather than when it is queued, so a
+// change while the request waits in the queue goes out in it. a change while the request is in flight
+// queues one more behind it through outbox_push_changed, so the last message the phone gets always
+// carries the latest answer
 #if defined(APPMESSAGE_HAS_PHONE)
 static bool s_phone_shown = true; ///< PHONE_REQUEST says 1 while true and 0 once the face released it
 #endif
@@ -183,6 +185,9 @@ static bool s_music_shown = true; ///< MUSIC_REQUEST says 1 while true and 0 onc
 #endif
 #if defined(APPMESSAGE_HAS_CRYPTO)
 static bool s_crypto_shown = true; ///< CRYPTO_REQUEST says 1 while true and 0 once the face released it
+#endif
+#if defined(APPMESSAGE_STOCK_PLUGIN_ONLY)
+static bool s_stock_shown = true; ///< STOCK_REQUEST says 1 while true and 0 once the face released it
 #endif
 static AppTimer *s_retry_timer; ///< Delay before the next retry pass
 static uint32_t  s_outbox_size; ///< The outbox buffer size appmessage_open asked for
@@ -259,7 +264,11 @@ static bool send_job(OutboxKind kind)
 #endif
 #if defined(HAS_MESSAGE_KEY_STOCK_REQUEST)
         case OUTBOX_STOCK:
+#if defined(APPMESSAGE_STOCK_PLUGIN_ONLY)
+            dict_write_uint8(iter, MESSAGE_KEY_STOCK_REQUEST, s_stock_shown ? 1 : 0);
+#else
             dict_write_uint8(iter, MESSAGE_KEY_STOCK_REQUEST, 1);
+#endif
             break;
 #endif
 #if defined(HAS_MESSAGE_KEY_CALENDAR_REQUEST)
@@ -337,6 +346,34 @@ __attribute__((unused)) static void enqueue(OutboxKind kind, int retries)
     // outbox_push turns away a kind that is already waiting, so a poll that repeats keeps the one
     // already queued. the pump still runs, which only sends when the outbox is free
     outbox_push(&s_outbox, kind, retries);
+    pump();
+}
+
+/**
+ * @brief Note whether the face shows a kind, then queue its ask or release, with one more send behind
+ * an ask or release already in flight when the answer changed.
+ *
+ * @param kind The job kind the answer goes out on.
+ * @param shown The kind's answer, which the send reads when it is written.
+ * @param wanted The new answer, true for an ask and false for a release.
+ */
+// a face with none of the kinds that ask and release has nothing to call this
+__attribute__((unused)) static void enqueue_shown(OutboxKind kind, bool *shown, bool wanted)
+{
+    bool changed = *shown != wanted;
+
+    *shown = wanted;
+
+    // an unchanged answer only queues when nothing of its kind is waiting, as any request does
+    if (changed)
+    {
+        outbox_push_changed(&s_outbox, kind, REQUEST_RETRY_MAX);
+    }
+    else
+    {
+        outbox_push(&s_outbox, kind, REQUEST_RETRY_MAX);
+    }
+
     pump();
 }
 
@@ -425,8 +462,17 @@ void appmessage_request_weather(void)
 
 void appmessage_request_stock(void)
 {
-#if defined(HAS_MESSAGE_KEY_STOCK_REQUEST)
+#if defined(APPMESSAGE_STOCK_PLUGIN_ONLY)
+    enqueue_shown(OUTBOX_STOCK, &s_stock_shown, true);
+#elif defined(HAS_MESSAGE_KEY_STOCK_REQUEST)
     enqueue(OUTBOX_STOCK, REQUEST_RETRY_MAX);
+#endif
+}
+
+void appmessage_release_stock(void)
+{
+#if defined(APPMESSAGE_STOCK_PLUGIN_ONLY)
+    enqueue_shown(OUTBOX_STOCK, &s_stock_shown, false);
 #endif
 }
 
@@ -440,48 +486,42 @@ void appmessage_request_calendar(void)
 void appmessage_request_phone(void)
 {
 #if defined(APPMESSAGE_HAS_PHONE)
-    s_phone_shown = true;
-    enqueue(OUTBOX_PHONE, REQUEST_RETRY_MAX);
+    enqueue_shown(OUTBOX_PHONE, &s_phone_shown, true);
 #endif
 }
 
 void appmessage_release_phone(void)
 {
 #if defined(APPMESSAGE_HAS_PHONE)
-    s_phone_shown = false;
-    enqueue(OUTBOX_PHONE, REQUEST_RETRY_MAX);
+    enqueue_shown(OUTBOX_PHONE, &s_phone_shown, false);
 #endif
 }
 
 void appmessage_request_crypto(void)
 {
 #if defined(APPMESSAGE_HAS_CRYPTO)
-    s_crypto_shown = true;
-    enqueue(OUTBOX_CRYPTO, REQUEST_RETRY_MAX);
+    enqueue_shown(OUTBOX_CRYPTO, &s_crypto_shown, true);
 #endif
 }
 
 void appmessage_release_crypto(void)
 {
 #if defined(APPMESSAGE_HAS_CRYPTO)
-    s_crypto_shown = false;
-    enqueue(OUTBOX_CRYPTO, REQUEST_RETRY_MAX);
+    enqueue_shown(OUTBOX_CRYPTO, &s_crypto_shown, false);
 #endif
 }
 
 void appmessage_request_music(void)
 {
 #if defined(APPMESSAGE_HAS_MUSIC)
-    s_music_shown = true;
-    enqueue(OUTBOX_MUSIC, REQUEST_RETRY_MAX);
+    enqueue_shown(OUTBOX_MUSIC, &s_music_shown, true);
 #endif
 }
 
 void appmessage_release_music(void)
 {
 #if defined(APPMESSAGE_HAS_MUSIC)
-    s_music_shown = false;
-    enqueue(OUTBOX_MUSIC, REQUEST_RETRY_MAX);
+    enqueue_shown(OUTBOX_MUSIC, &s_music_shown, false);
 #endif
 }
 
