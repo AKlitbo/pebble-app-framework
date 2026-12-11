@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Served Frames · Pebble App Framework</title>
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <script src="../../theme.js"></script>
+    <script src="../../versions.js"></script>
+    <script src="../../diagrams.js" defer></script>
+    <script src="../../side-nav.js" defer></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap"
+    />
+    <link rel="stylesheet" href="../../site.css" />
+    <link rel="stylesheet" href="../../site-bar.css" />
+  </head>
+  <body>
+    <nav class="site-bar" aria-label="Docs site">
+  <a class="site-bar-home" href="../../index.html">
+    <img src="../../logo.svg" alt="" width="22" height="22" />
+    <span>Pebble App Framework</span>
+  </a>
+  <select class="site-bar-version" aria-label="Docs version" data-root="../../" disabled>
+    <option value="v7.4.0" selected>v7.4.0</option>
+  </select>
+  <div class="site-bar-links">
+    <a data-section="how" aria-current="location" href="../../how/index.html">How It Works</a>
+    <a data-section="paf" href="../../paf/index.html">CLI</a>
+    <a data-section="c" href="../../c/index.html">Device API</a>
+    <a data-section="ts" href="../../ts/index.html">Phone API</a>
+    <a data-section="coverage-c" href="../../coverage/c/index.html">C Coverage</a>
+    <a data-section="coverage-ts" href="../../coverage/ts/index.html">TS Coverage</a>
+  </div>
+  <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework">
+    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+      <path
+        d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
+      />
+    </svg>
+    <span>GitHub</span>
+  </a>
+  <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
+  <svg viewBox="0 0 14 14" aria-hidden="true">
+    <rect class="edge" x="0.75" y="0.75" width="12.5" height="12.5" />
+    <rect class="theme-toggle-lit" x="3" y="3" width="4" height="8" />
+  </svg>
+  <span class="theme-toggle-label">Theme</span>
+</button>
+
+</nav>
+
+    <div class="wrap">
+      <div class="page-layout">
+        <details class="side-nav" open>
+<summary>Pages</summary>
+<nav aria-label="How It Works pages">
+<a class="side-nav-index" href="../../how/">How It Works</a>
+<h3>Settings and Messages</h3>
+<ul>
+<li><a href="../../how/life-of-a-setting/">The Life of a Setting</a></li>
+<li><a href="../../how/phone-side/">The Phone Side</a></li>
+<li><a href="../../how/settings-page/">The Settings Page</a></li>
+<li><a href="../../how/plugin-sources/">Pebble App Plugins</a></li>
+<li><a href="../../how/plugin-apps/">Plugin Apps</a></li>
+<li><a href="../../how/settings-on-the-watch/">Settings on the Watch</a></li>
+<li><a href="../../how/talking-to-the-phone/">Talking to the Phone</a></li>
+<li><a href="../../how/message-formats/">The Message Formats</a></li>
+</ul>
+<h3>Stores</h3>
+<ul>
+<li><a href="../../how/stores/">How the Stores Work</a></li>
+<li><a href="../../how/time-store/">The Time Store</a></li>
+<li><a href="../../how/system-store/">The System Store</a></li>
+<li><a href="../../how/location-store/">The Location Store</a></li>
+<li><a href="../../how/weather-store/">The Weather Store</a></li>
+<li><a href="../../how/weather-readings/">Weather Readings</a></li>
+<li><a href="../../how/fetching-the-weather/">Fetching the Weather</a></li>
+<li><a href="../../how/stock-store/">The Stock Store</a></li>
+<li><a href="../../how/crypto-store/">The Crypto Store</a></li>
+<li><a href="../../how/calendar-store/">The Calendar Store</a></li>
+<li><a href="../../how/health-store/">The Health Store</a></li>
+<li><a href="../../how/phone-and-music-stores/">The Phone and Music Stores</a></li>
+</ul>
+<h3>Clock and Sky</h3>
+<ul>
+<li><a href="../../how/moon/">The Moon</a></li>
+<li><a href="../../how/beats/">.beats</a></li>
+<li><a href="../../how/julian-date/">The Julian Date</a></li>
+<li><a href="../../how/sunrise-and-sunset/">Sunrise and Sunset</a></li>
+<li><a href="../../how/tides/">Tides</a></li>
+<li><a href="../../how/time-zones/">Time Zones</a></li>
+<li><a href="../../how/time-bands/">Time Bands and Night Hours</a></li>
+<li><a href="../../how/dates-and-durations/">Dates and Durations</a></li>
+</ul>
+<h3>Drawing</h3>
+<ul>
+<li><a href="../../how/engine/">The Engine</a></li>
+<li><a href="../../how/readouts/">Readouts</a></li>
+<li><a href="../../how/fonts/">Fonts</a></li>
+<li><a href="../../how/icons/">Icons</a></li>
+<li><a href="../../how/layout-strings/">Layout Strings</a></li>
+</ul>
+<h3>Text, Numbers, and Feedback</h3>
+<ul>
+<li><a href="../../how/fitting-text/">Fitting Text</a></li>
+<li><a href="../../how/numbers-and-units/">Numbers and Units</a></li>
+<li><a href="../../how/vibrations/">Vibrations</a></li>
+</ul>
+<h3>Plugins</h3>
+<ul>
+<li><a href="../../how/icons-plugin/">The Icons Plugin</a></li>
+<li><a href="../../how/frame-plugin/">The Frame Plugin</a></li>
+<li class="current"><a href="../../how/served-frames/" aria-current="page">Served Frames</a></li>
+<li><a href="../../how/thumbnails-plugin/">The Thumbnails Plugin</a></li>
+<li><a href="../../how/dev-plugin/">The Dev Plugin</a></li>
+</ul>
+<h3>CI</h3>
+<ul>
+<li><a href="../../how/ci-builds/">Building in CI</a></li>
+<li><a href="../../how/ci-memory/">Memory Reports</a></li>
+<li><a href="../../how/ci-releases/">Releases</a></li>
+</ul>
+</nav>
+</details>
+        <main class="page">
+          <h1>Served Frames</h1>
+          
+          <div class="readme"><p>A face with many frames can keep most of them on the phone and send each one the first time the watch wants it. The watch keeps what arrives, so a frame crosses once and draws from the watch after that, with the phone connected or not. The face bundles one or more frames as ordinary resources, and shows one of those while a frame it wants is on its way. A face turns this on in its frame config, and a face that leaves it off bakes every frame onto the watch as before.</p>
+<p>It trades the room the frames take in the resource pack for a short wait the first time each one is picked. A full screen frame packs to a few kilobytes, and the SDK caps a face&#39;s resources at 256 KB, so a face with a hundred frames or more runs out of room.</p>
+<p>The pieces are spread across the framework:</p>
+<ul>
+<li><strong><a href="https://github.com/AKlitbo/pebble-app-framework/blob/c10ec6cb1486b28d6cf08ecf71e421ebaadee9f7/src/plugins/frame/generate-served.ts"><code>generate-served.ts</code></a>:</strong> the frame plugin&#39;s generator, which packs the served frames and writes the tables both sides read. <a href="https://github.com/AKlitbo/pebble-app-framework/blob/c10ec6cb1486b28d6cf08ecf71e421ebaadee9f7/src/plugins/frame/check-served.ts"><code>check-served.ts</code></a> catches a table that has fallen behind.</li>
+<li><strong><a href="https://github.com/AKlitbo/pebble-app-framework/blob/c10ec6cb1486b28d6cf08ecf71e421ebaadee9f7/src/ts/frames/feature.ts"><code>ts/frames/feature.ts</code></a>:</strong> the phone&#39;s feature, which answers the watch&#39;s requests.</li>
+<li><strong><a href="../../c/frame__link_8h.html"><code>io/frame_link.h</code></a>:</strong> the watch&#39;s side, which asks for frames, takes them in, loads them, and holds the face on show while one comes. <a href="../../c/frame__cache_8h.html"><code>io/frame_cache.h</code></a> keeps them in persist.</li>
+<li><strong><a href="../../c/frame__wire_8h.html"><code>wire/frame_wire.h</code></a>, <a href="../../c/frame__index_8h.html"><code>io/frame_index.h</code></a>, and <a href="../../c/frame__show_8h.html"><code>ui/frame_show.h</code></a>:</strong> the plain C under it, with host specs, for the message layout, the cache&#39;s table of slots, and what the face shows while a frame is on its way.</li>
+</ul>
+<pre class="mermaid">flowchart LR
+  bake[&quot;baked PNGs in resources/images&quot;] --&gt; gen[&quot;paf gen served packs them&quot;]
+  gen --&gt; phone[&quot;the phone&#39;s table&quot;]
+  gen --&gt; watch[&quot;the watch&#39;s table and the bundled resources&quot;]
+  phone --&gt; feature[&quot;the frames feature&quot;]
+  feature -- &quot;FRAME_DATA, one chunk at a time&quot; --&gt; link[&quot;frame_link on the watch&quot;]
+  link -- &quot;FRAME_REQUEST&quot; --&gt; feature
+  link --&gt; cache[&quot;kept in persist&quot;]
+  cache --&gt; face[&quot;drawn by the face&quot;]</pre>
+<h2 id="turning-it-on">Turning It On</h2>
+<p>The face lists the frames to keep on the watch under <code>serve</code> in its <code>frame/frame.config.json</code>. Every other frame is served:</p>
+<pre class="shiki site" style="background-color:var(--code-background);color:var(--code-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--code-token-string-expression)">"serve"</span><span style="color:var(--code-foreground)">: { </span><span style="color:var(--code-token-keyword)">"bundle"</span><span style="color:var(--code-token-punctuation)">:</span><span style="color:var(--code-foreground)"> [</span><span style="color:var(--code-token-string-expression)">"seasons/winter"</span><span style="color:var(--code-foreground)">] }</span></span></code></pre>
+<p>A frame is named the way the bake names it, by its page&#39;s path under <code>frame/</code>. On a face with themes, a frame and its theme name it together, as <code>seasons/winter:mono</code>. A bundle with nothing in it is refused, since the face would show nothing until its first frame arrived, and so is a name the face has no frame for.</p>
+<p>The face then runs the generator, opens the link on the watch, and passes the feature on the phone:</p>
+<pre class="shiki site" style="background-color:var(--code-background);color:var(--code-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--code-token-function)">paf</span><span style="color:var(--code-token-string)"> gen</span><span style="color:var(--code-token-string)"> my-face</span><span style="color:var(--code-token-string)"> served</span></span></code></pre>
+<pre class="shiki site" style="background-color:var(--code-background);color:var(--code-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--code-token-keyword)">#include</span><span style="color:var(--code-token-string-expression)"> "served_frames.g.h"</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--code-token-function)">frame_link_open</span><span style="color:var(--code-foreground)">(</span><span style="color:var(--code-token-keyword)">&#x26;</span><span style="color:var(--code-foreground)">(FrameLinkConfig){</span></span>
+<span class="line"><span style="color:var(--code-foreground)">    .hashes </span><span style="color:var(--code-token-keyword)">=</span><span style="color:var(--code-foreground)"> s_served_frame_hashes</span><span style="color:var(--code-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--code-foreground)">    .count </span><span style="color:var(--code-token-keyword)">=</span><span style="color:var(--code-foreground)"> SERVED_FRAME_COUNT</span><span style="color:var(--code-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--code-foreground)">    .bundled </span><span style="color:var(--code-token-keyword)">=</span><span style="color:var(--code-foreground)"> s_bundled_frames</span><span style="color:var(--code-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--code-foreground)">    .bundled_count </span><span style="color:var(--code-token-keyword)">=</span><span style="color:var(--code-foreground)"> SERVED_FRAME_BUNDLED_COUNT</span><span style="color:var(--code-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--code-foreground)">    .index_key </span><span style="color:var(--code-token-keyword)">=</span><span style="color:var(--code-foreground)"> FRAME_CACHE_INDEX_KEY</span><span style="color:var(--code-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--code-foreground)">    .chunk_base </span><span style="color:var(--code-token-keyword)">=</span><span style="color:var(--code-foreground)"> FRAME_CACHE_CHUNK_BASE</span><span style="color:var(--code-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--code-foreground)">    .needs </span><span style="color:var(--code-token-keyword)">=</span><span style="color:var(--code-foreground)"> frames_needed</span><span style="color:var(--code-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--code-foreground)">    .changed </span><span style="color:var(--code-token-keyword)">=</span><span style="color:var(--code-foreground)"> reload_frame</span><span style="color:var(--code-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--code-foreground)">});</span></span></code></pre>
+<pre class="shiki site" style="background-color:var(--code-background);color:var(--code-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--code-token-keyword)">import</span><span style="color:var(--code-foreground)"> { servedFrames</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-token-keyword)"> type</span><span style="color:var(--code-foreground)"> ServedFrameTable } </span><span style="color:var(--code-token-keyword)">from</span><span style="color:var(--code-token-string-expression)"> '../../paf/ts/frames/feature'</span><span style="color:var(--code-foreground)">;</span></span>
+<span class="line"><span style="color:var(--code-token-keyword)">import</span><span style="color:var(--code-foreground)"> served </span><span style="color:var(--code-token-keyword)">from</span><span style="color:var(--code-token-string-expression)"> './served-frames.g'</span><span style="color:var(--code-foreground)">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--code-token-function)">startPebbleApp</span><span style="color:var(--code-foreground)">({</span></span>
+<span class="line"><span style="color:var(--code-foreground)">  clayConfig</span><span style="color:var(--code-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--code-foreground)">  features</span><span style="color:var(--code-token-keyword)">:</span><span style="color:var(--code-foreground)"> [</span><span style="color:var(--code-token-function)">servedFrames</span><span style="color:var(--code-foreground)">({ table</span><span style="color:var(--code-token-keyword)">:</span><span style="color:var(--code-foreground)"> served </span><span style="color:var(--code-token-keyword)">as</span><span style="color:var(--code-token-constant)"> unknown</span><span style="color:var(--code-token-keyword)"> as</span><span style="color:var(--code-token-function)"> ServedFrameTable</span><span style="color:var(--code-foreground)"> })]</span><span style="color:var(--code-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--code-foreground)">});</span></span></code></pre>
+<p>The feature brings <code>FRAME_REQUEST</code> and <code>FRAME_DATA</code>, and <code>paf build</code> adds them to the face&#39;s message keys. A new message key needs a <code>--clean</code> build, which <code>paf build</code> starts on its own when the keys change.</p>
+<h2 id="what-the-generator-writes">What the Generator Writes</h2>
+<p><code>paf gen &lt;face&gt; served</code> reads the frame config, works out every frame the bake makes, and gives each one an id in the order of the names. Every platform uses the same id for the same frame. It writes:</p>
+<table>
+<thead>
+<tr>
+<th align="left">File</th>
+<th align="left">What It Holds</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>src/c/served_frames.g.h</code></td>
+<td align="left">an id constant for each frame, such as <code>SERVED_FRAME_SEASONS_WINTER</code>, each served frame&#39;s hash by id for each platform, and the bundled frames with their resources</td>
+</tr>
+<tr>
+<td align="left"><code>src/pkjs/served-frames.g.js</code></td>
+<td align="left">each frame&#39;s id by name, and each platform&#39;s served frames by id, as the hash and the packed PNG</td>
+</tr>
+<tr>
+<td align="left"><code>frame/served-frames.lock.g.json</code></td>
+<td align="left">what each served frame was packed from, its size, and its hash</td>
+</tr>
+<tr>
+<td align="left"><code>pebble.appinfo.json</code></td>
+<td align="left">the bundled frames in its media, and none of the served ones</td>
+</tr>
+</tbody></table>
+<p><strong>Packed the Way the SDK Packs.</strong> The generator packs each served frame with the Pebble SDK&#39;s own converter, so the phone sends the same bytes the resource pack would hold, and a frame looks the same served or bundled. That needs the SDK&#39;s python, so a run that has to pack goes in WSL, like a build. A frame whose baked PNG has not changed since the lock was written takes its bytes back from the phone&#39;s table, so a run with nothing changed needs no python.</p>
+<p><strong>What It Refuses.</strong> A served frame over 16 colours is refused, since it would pack at 8 bits and take twice the memory once decoded. So is one bigger than the 8 KB a cache slot holds, or one the wrong size for its platform&#39;s screen.</p>
+<p><strong>A Small Table on the Watch.</strong> The watch&#39;s table holds 4 bytes a frame for the hash, and a short list of the bundled frames with their resources. A Pebble app loads its tables into the same 128 KB as its heap, and a face keeps few frames bundled, so a resource beside every hash would cost a face with a hundred frames 400 bytes of heap for nothing.</p>
+<p><strong>A Bundled Frame Keeps Its Name.</strong> A bundled frame the appinfo already lists keeps its entry and its resource name, so face code that names it keeps working. One it lacks is added as <code>FRAME_&lt;NAME&gt;</code>.</p>
+<p><strong>Each Platform Has Its Own Frames.</strong> The bake makes a PNG for each platform the face targets, and the generator packs each platform&#39;s served frames apart. The watch&#39;s table holds a block for each platform, and the watch says which one it is in every request, so a round watch is sent the round frame. A platform with no page for a frame has no entry for it, and the watch on it never asks.</p>
+<p><strong>Checked by <code>paf check</code>.</strong> The frame plugin&#39;s check reads the lock and the tables and reports a face whose baked PNGs, phone table, watch table, or appinfo have moved on since the last run. It works from what was written, so it needs no python.</p>
+<h2 id="on-the-watch">On the Watch</h2>
+<p><code>frame_link_open</code> reads the cache back and starts the launch ask. It runs before the face loads its first frame, so a kept frame shows at once, and it can come before <code>appmessage_open</code>, since the chunk size is read when a request goes.</p>
+<p>The face asks the link what to show with <code>frame_link_pick</code>, and loads it with <code>frame_link_load</code>, which reads a bundled frame from its resource and a kept one from the cache:</p>
+<table>
+<thead>
+<tr>
+<th align="left"><code>frame_link_pick</code></th>
+<th align="left">When</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>FRAME_SHOW_WANTED</code></td>
+<td align="left">the watch has the frame, bundled or kept</td>
+</tr>
+<tr>
+<td align="left"><code>FRAME_SHOW_KEEP</code></td>
+<td align="left">the frame can come and the phone is connected, so the face on show stays up while it does</td>
+</tr>
+<tr>
+<td align="left"><code>FRAME_SHOW_FALLBACK</code></td>
+<td align="left">the phone is away, nothing is on show yet, the hold ran out, or the frame can never come</td>
+</tr>
+</tbody></table>
+<p><strong>The Hold.</strong> The watch keeps the face already on show for up to 8 seconds while a new pick&#39;s frame comes, so the switch happens in one step rather than flashing the fallback first. A frame usually lands within a second. When the hold runs out, the link calls the face&#39;s <code>changed</code>, as it does when a frame arrives, and the face shows its fallback until the frame comes. A new pick starts a hold of its own. A frame that can never come gets no hold: one the phone turned down, one this platform has no page for, or one that would not decode. A turn-down that arrives during a hold ends it then.</p>
+<p><strong>When It Asks.</strong> The watch asks 3 seconds after launch, half a second after a settings change through <code>frame_link_sync</code>, when the phone link comes back, and when the face picks a frame it lacks. A request carries 3 frames, so once one lands the watch asks straight away for any it still needs. An ask that goes unanswered goes again 15, 60, and 300 seconds later. The outbox queue already sends a nacked request again, so these cover an ask the phone took and never answered. The watch stops asking for a frame the phone says it does not have, until the next launch.</p>
+<p><strong>Only What the Face Needs Is Kept.</strong> The face&#39;s <code>needs</code> lists the frames it wants on screen and the ones a schedule will swap to, such as a night theme, so those come ahead of time and are never pushed out of the cache. A frame that arrives after the face stopped needing it is not written.</p>
+<p><strong>A Frame That Will Not Decode.</strong> PebbleOS hands back a bitmap with no pixels, rather than NULL, when a PNG fails to decode, so <code>frame_link_load</code> checks the pixels and returns NULL. That happens when the heap is short, since a kept frame&#39;s hash was checked as it was read. The frame stays kept, and <code>frame_link_pick</code> answers with the fallback for it until the settings change, rather than failing on it again at every repaint.</p>
+<h2 id="the-cache">The Cache</h2>
+<p>The cache holds 6 frames. Each takes up to 32 persist values of 256 bytes, and one more value holds the table of slots, so the cache can use 48 KB of persist. The face hands over the persist keys, the table&#39;s key and the first of <code>FRAME_CACHE_KEY_SPAN</code> keys for the chunks, the same way it hands a store its key.</p>
+<p><strong>A Frame Is Kept Whole or Not at All.</strong> The slot is marked empty before its chunks change, each chunk goes into a persist value of its own as it arrives, and the slot is marked kept only once every chunk reads back and its hash matches. A reset partway through leaves the old table, which never names half a frame.</p>
+<p><strong>Room to Run.</strong> On a watch whose persist holds less than 64 KB the cache stays off, and the face draws its bundled frames only. Firmware that predates <code>persist_get_max_size</code> gives a face 6 KB, too little for a frame beside its settings.</p>
+<p><strong>Found by Its Hash.</strong> The watch finds a kept frame by its hash alone, so a face update that adds a frame, which renumbers the ones after it, keeps every copy the watch has. An update that changes a frame gives it a new hash and fetches it again. The generator refuses two frames on one platform that share a hash.</p>
+<h2 id="on-the-phone">On the Phone</h2>
+<p>The feature answers each request with the frames it asks for, one chunk at a time through the shared send queue, and sends the next chunk only once the watch acks the last. The watch decides what it needs, so the phone keeps nothing about the face&#39;s settings.</p>
+<p><strong>The Chunk Size.</strong> A chunk is a whole number of 256 byte units, so it lands on whole persist values. The watch asks for as many units as its inbox holds, up to 12, which is 3 KB. A bigger frame crosses in more than one chunk.</p>
+<p><strong>The Caps.</strong> The phone sends at most 3 frames for one request, and 12 different frames in any 10 minutes, so a watch that keeps asking, or a wearer flicking through themes, cannot hold the phone link. A frame sent again, its first copy lost, counts once.</p>
+<p><strong>The Platform.</strong> The phone serves from the table for the platform the request names. A platform the table has no frames for gets each one turned down, so the watch stops asking.</p>
+<h2 id="reading-the-log">Reading the Log</h2>
+<p>A dev build logs each ask, each chunk with how long its flash write took, each frame shown and where it came from, and the free heap. A release build leaves the lines out. Add <code>&quot;FRAMES_LOG&quot;: 1</code> to the defines in <code>pebble.appinfo.json</code> to read them on a real watch.</p>
+<h2 id="what-the-wearer-sees">What the Wearer Sees</h2>
+<p>The first pick of a frame the watch has not kept shows the face as it was for a moment, then the new frame. A pick made with the phone away shows the fallback until the phone is back and the frame crosses. A frame the watch has kept shows straight away, with the phone or without it.</p>
+<h2 id="message-formats">Message Formats</h2>
+<p><a href="../../how/message-formats/#served-frames">The Message Formats</a> sets out both messages.</p>
+</div>
+          <nav class="page-steps" aria-label="Previous and next pages">
+<a class="page-step page-step-prev" rel="prev" href="../../how/frame-plugin/"><span>Previous</span>The Frame Plugin</a>
+<a class="page-step page-step-next" rel="next" href="../../how/thumbnails-plugin/"><span>Next</span>The Thumbnails Plugin</a>
+</nav>
+        </main>
+      </div>
+
+      <footer class="site-foot">
+  <div class="foot-cols">
+    <div class="foot-col">
+      <div class="section-label">Project</div>
+      <a href="../../changelog/"><span>Changelog</span><span>CHANGELOG.md</span></a>
+      <a href="../../notices/"><span>Third-Party Notices</span><span>NOTICES.md</span></a>
+    </div>
+    <div class="foot-col">
+      <div class="section-label">Licence Options (Choose One)</div>
+      <a href="../../licences/agpl-3.0-or-later/"><span>GNU Affero GPL</span><span>3.0-or-later</span></a>
+      <a href="../../licences/polyform-noncommercial-1.0.0/"><span>PolyForm Noncommercial</span><span>1.0.0</span></a>
+    </div>
+  </div>
+  <div class="foot-base">
+    <a href="https://github.com/AKlitbo/pebble-app-framework">AKlitbo/pebble-app-framework</a>
+    <span>Built from v7.4.0</span>
+  </div>
+</footer>
+
+    </div>
+  </body>
+</html>
