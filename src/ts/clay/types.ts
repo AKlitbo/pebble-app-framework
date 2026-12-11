@@ -66,6 +66,7 @@ export interface ClayConfigItem {
   // custom components (layoutBuilder / themeBuilder / slotBuilder) carry these
   moduleOptions?: unknown;
   moduleThumbnails?: unknown;
+  moduleThumbnailSets?: unknown;
   /** themePreview only: the pictures for each option, keyed by the option's value as a string, from
    * the face's theme-previews.g.js or a named map's theme-previews-<name>.g.js. A value is a list of data URLs, drawn side by side, so a theme
    * can carry one picture or a few (such as a day and a night shot). A value can instead be a map

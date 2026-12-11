@@ -11,13 +11,16 @@
 /** Label to { size key to data url } screenshot map, as module-thumbnails.g.js exports it. */
 export type Thumbs = Record<string, Record<string, string>>;
 
+/** Set name to that set's screenshots, as module-thumbnail-sets.g.js exports them. A set carries only the pictures that differ from the main ones. */
+export type ThumbSets = Record<string, Thumbs>;
+
 /**
  * The component instance initialize runs as, with enough of Clay's shape for what a builder
  * touches. Not the component itself: that is the object the generated .g.js exports.
  */
 export interface ClayComponentInstance {
   $element: HTMLElement[];
-  config?: { moduleOptions?: RawOption[]; moduleThumbnails?: Thumbs };
+  config?: { moduleOptions?: RawOption[]; moduleThumbnails?: Thumbs; moduleThumbnailSets?: ThumbSets };
   trigger(event: string): void;
 }
 
