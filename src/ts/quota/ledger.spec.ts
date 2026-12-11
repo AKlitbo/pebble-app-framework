@@ -8,7 +8,7 @@
  */
 
 import { describe, test, expect } from 'vitest';
-import { addStamp, allowance, keepStamps, ledgerPrint, loadStamps, saveStamps, takeBack, windowOpensAt } from './ledger';
+import { addStamp, allowance, cleanKey, keepStamps, ledgerPrint, loadStamps, saveStamps, takeBack, windowOpensAt } from './ledger';
 import type { LedgerStorage, QuotaLimit, QuotaPlan, Stamp } from './ledger';
 
 const MINUTE = 60 * 1000;
@@ -273,5 +273,14 @@ describe('the saved ledger', () => {
     const result = loadStamps(storage, LEDGER_KEY, 'openmeteo', ledgerPrint(plan, ''), plan, NOW);
 
     expect(result).toEqual([NOW]);
+  });
+});
+
+describe('cleanKey', () => {
+  /** A face and a plugin each count a key's calls by its fingerprint, so a key cut differently by one of them would be counted as two keys. */
+  test('trims the key and cuts it at 64 characters', () => {
+    const result = cleanKey(`  ${'k'.repeat(70)}  `);
+
+    expect(result).toBe('k'.repeat(64));
   });
 });

@@ -76,8 +76,14 @@ function textProperty(value: string): SourceProperty {
   return { shortText: { text: value }, longText: { text: value } };
 }
 
-/** A moment's time on the phone's clock, as HH:MM. */
-function clockLabel(epochSeconds: number, offsetAt: PhoneOffset): string {
+/**
+ * A moment's time on the phone's clock, as HH:MM, the way a quote's `updated` writes it.
+ *
+ * @param epochSeconds The moment, in epoch seconds.
+ * @param offsetAt Reads the phone's offset. A spec stands the phone in another zone with it.
+ * @return The time, as HH:MM.
+ */
+export function clockLabel(epochSeconds: number, offsetAt: PhoneOffset = phoneOffsetMinutes): string {
   return new Date((epochSeconds + offsetAt(epochSeconds * 1000) * 60) * 1000).toISOString().slice(11, 16);
 }
 

@@ -21,7 +21,7 @@ import stockUtil from './util';
 import { parseSymbols as parseSymbolList } from './symbols';
 import { PROBE_STOPS, roundStamps, UNANSWERED } from './quotes';
 import { ONE_A_SECOND_GAP_MS, onPaidPlan } from './limits';
-import { allowance, COUNTED, keepSent, keyPrint, loadLedger, saveLedger } from './ledger';
+import { allowance, cleanKey, COUNTED, keepSent, keyPrint, loadLedger, saveLedger } from './ledger';
 import type { StockQuote } from './util';
 import wire from '../pkjs/wire';
 import { createDedupedSender } from '../pkjs/send-queue';
@@ -352,7 +352,7 @@ const stocks: Feature = (context) => {
   // quotes stand in. it starts as the saved key. a key changes through a save or a restore, and both
   // run while this code does, apart from a restart in the moment between a save and its refetch, which
   // leaves a new key untried until a ticker next needs a call
-  let lastKey: string | null = readText(getConfig().STOCK_API_KEY, String(defaults.STOCK_API_KEY || '')).trim().slice(0, 64);
+  let lastKey: string | null = cleanKey(readText(getConfig().STOCK_API_KEY, String(defaults.STOCK_API_KEY || '')));
 
   // when Alpha Vantage last had a call out or answered, so the next round's first call keeps the gap too
   let lastSpacedMs = 0;
@@ -555,7 +555,7 @@ const stocks: Feature = (context) => {
 
     // a provider's waits and its ledger both belong to the key, so a new key, or a new provider,
     // starts without the old one's
-    const key = readText(getConfig().STOCK_API_KEY, String(defaults.STOCK_API_KEY || '')).trim().slice(0, 64);
+    const key = cleanKey(readText(getConfig().STOCK_API_KEY, String(defaults.STOCK_API_KEY || '')));
 
     if (provider !== cacheProvider || key !== lastKey) {
       stockState.retryAtMs = 0;
@@ -609,7 +609,7 @@ const stocks: Feature = (context) => {
       forgetStrip(provider);
     }
 
-    const key = readText(config.STOCK_API_KEY, String(defaults.STOCK_API_KEY || '')).trim().slice(0, 64);
+    const key = cleanKey(readText(config.STOCK_API_KEY, String(defaults.STOCK_API_KEY || '')));
     const symbols = parseSymbols(readText(config.STOCK_SYMBOLS, String(defaults.STOCK_SYMBOLS || '')));
 
     if (!symbols.length) {

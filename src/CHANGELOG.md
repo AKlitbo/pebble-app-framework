@@ -11,6 +11,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 #### Added
 
 - Added `hours` to `StockQuote`, the regular session of the ticker's own market, which Yahoo fills from the session it sends beside each quote. `schedule.marketPhase(now, hours)` reads the phase of that market, and crypto, marked `always`, reads `open` at any hour. Left without hours, it reads New York's.
+- Added `cleanKey` in `ts/quota/ledger.ts`, the trim and 64 character cut a face's stock and weather features read an API key through. A plugin reading a key itself calls it, so its fingerprint matches the face's.
+- Added `clockLabel` to `ts/plugin-app/stocks.ts`, which writes a moment on the phone's clock as a quote's `updated` does.
+- Added `dayUse` in `ts/stock/ledger.ts` and `usedInWindow` in `ts/quota/ledger.ts`, which say how much of a free plan's day is used, for a settings page to show.
 
 ### Wearer-Visible Changes
 

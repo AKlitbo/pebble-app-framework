@@ -8,7 +8,7 @@
  */
 
 import { describe, test, expect } from 'vitest';
-import { allowance, keepSent, keyPrint, loadLedger, saveLedger, LEDGER_KEY } from './ledger';
+import { allowance, dayUse, keepSent, keyPrint, loadLedger, saveLedger, LEDGER_KEY } from './ledger';
 import type { LedgerStorage } from './ledger';
 
 const MINUTE = 60 * 1000;
@@ -204,5 +204,32 @@ describe('the saved ledger', () => {
     const result = loadLedger(storage, 'alphavantage', keyPrint('k'), NOW);
 
     expect(result).toEqual([]);
+  });
+});
+
+describe('dayUse', () => {
+  /** Alpha Vantage counts the last 24 hours, so a call from 23 hours ago still counts and one from 25 does not. */
+  test('counts Alpha Vantage over the last 24 hours', () => {
+    const sent = [NOW - 25 * HOUR, NOW - 23 * HOUR, NOW - MINUTE];
+
+    const result = dayUse('alphavantage', sent, NOW);
+
+    expect(result).toEqual({ used: 2, allowed: 25, follows: 'rolling' });
+  });
+
+  /** Twelve Data starts its day again at midnight UTC, so a call late yesterday is not counted against today. */
+  test('counts Twelve Data from midnight UTC', () => {
+    const sent = [Date.UTC(2026, 5, 30, 23, 59), Date.UTC(2026, 6, 1, 0, 1), NOW];
+
+    const result = dayUse('twelvedata', sent, NOW);
+
+    expect(result).toEqual({ used: 2, allowed: 800, follows: 'clock' });
+  });
+
+  /** Yahoo has no daily cap, so a settings page has no count to show for it. */
+  test('gives nothing for a provider with no daily cap', () => {
+    const result = dayUse('yahoo', [NOW], NOW);
+
+    expect(result).toBeNull();
   });
 });

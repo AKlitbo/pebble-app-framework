@@ -36,6 +36,7 @@ export { validCoord } from '../pkjs/place';
 import { ASK_GAP_MS, askShouldFetch, createAsks, fetchFinished, refetchAfterSave, slowTickShouldFetch } from '../pkjs/asks';
 import { createRound, finishRound, roundIsCurrent, shutOutRound, startRound } from '../pkjs/round';
 import type { RoundState } from '../pkjs/round';
+import { cleanKey } from '../quota/ledger';
 
 /** The weather round state runWeatherRound carries between calls. */
 export type WeatherState = RoundState;
@@ -358,7 +359,7 @@ function startWeather(context: FeatureContext, formatCoords: CoordsFormatter | n
 
     const opts: any = {
       provider: String(readValue(config.WEATHER_PROVIDER, defaults.WEATHER_PROVIDER || WEATHER_FALLBACK)),
-      key: readText(config.WEATHER_API_KEY, String(defaults.WEATHER_API_KEY || '')).trim().slice(0, 64),
+      key: cleanKey(readText(config.WEATHER_API_KEY, String(defaults.WEATHER_API_KEY || ''))),
       fahrenheit: unitFrom ? unitFrom() : readFahrenheit(config, defaults),
       coords: null,
       label: undefined,

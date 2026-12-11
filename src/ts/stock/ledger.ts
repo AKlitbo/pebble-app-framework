@@ -8,11 +8,11 @@
  * hours, since when its day starts again is not published.
  */
 
-import { allowance as planAllowance, keepStamps, keyPrint, planFor, readStamps, saveStamps } from '../quota/ledger';
+import { allowance as planAllowance, cleanKey, keepStamps, keyPrint, planFor, readStamps, saveStamps, usedInWindow } from '../quota/ledger';
 import type { Allowance, LedgerStorage, QuotaPlan, Stamp } from '../quota/ledger';
 import { FREE_PLANS } from './limits';
 
-export { keyPrint };
+export { cleanKey, keyPrint };
 export type { Allowance, LedgerStorage };
 
 /**
@@ -96,6 +96,33 @@ export function allowance(provider: string, sentMs: number[], calls: number, for
   }
 
   return planAllowance(plan, sentMs, { calls, force, paid }, nowMs);
+}
+
+/** A provider's day as a settings page shows it: the calls sent and the most its free plan allows. */
+export interface DayUse {
+  used: number;
+  allowed: number;
+  /** `clock` for a day that starts again at midnight UTC, `rolling` for the last 24 hours. */
+  follows: 'clock' | 'rolling';
+}
+
+/**
+ * How much of a free plan's day is used, for a provider the ledger counts.
+ *
+ * @param provider The provider's id.
+ * @param sentMs The stamps of the calls sent to it, as `loadLedger` returns them.
+ * @param nowMs Now, in epoch milliseconds.
+ * @return The day's use, or null for a provider with no daily cap counted here.
+ */
+export function dayUse(provider: string, sentMs: number[], nowMs: number): DayUse | null {
+  const plan = planFor(STOCK_QUOTA_PLANS, provider);
+  const day = plan && plan.limits.find((limit) => limit.window === 'day');
+
+  if (!day) {
+    return null;
+  }
+
+  return { used: Math.ceil(usedInWindow(day, sentMs, nowMs)), allowed: day.calls, follows: day.follows };
 }
 
 /**

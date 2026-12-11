@@ -92,6 +92,20 @@ const WINDOW_MS: Record<QuotaWindow, number> = { minute: MINUTE_MS, hour: HOUR_M
 // a sum of fractional weights can land a hair under a whole number, which would read as no room
 const ROUNDING = 1e-9;
 
+// the longest key any provider hands out, with room to spare
+const KEY_MAX = 64;
+
+/**
+ * An API key as the wearer typed it, trimmed and cut to a length no provider's key reaches. A face and a
+ * plugin read a key through this, so the same key always gets the same fingerprint and the same count.
+ *
+ * @param raw The key as saved.
+ * @return The key, or an empty string for none.
+ */
+export function cleanKey(raw: string): string {
+  return raw.trim().slice(0, KEY_MAX);
+}
+
 /**
  * A short fingerprint of an API key, so the ledger knows a key changed without keeping the key. It is
  * `fingerprint` from ts/pkjs/fingerprint.ts, which a plugin app uses for its own keys and links.
@@ -227,6 +241,19 @@ function clockNext(window: QuotaWindow, nowMs: number): number {
 /** Whether a stamp counts against a limit now. */
 function inWindow(limit: QuotaLimit, atMs: number, nowMs: number): boolean {
   return limit.follows === 'clock' ? atMs >= clockStart(limit.window, nowMs) : nowMs - atMs < WINDOW_MS[limit.window];
+}
+
+/**
+ * How much of a limit is used now, counted by weight, so a settings page can say how many calls are
+ * left in the window.
+ *
+ * @param limit The limit.
+ * @param stamps The calls sent, as `keepStamps` returns them.
+ * @param nowMs Now, in epoch milliseconds.
+ * @return The calls counted against it, by weight.
+ */
+export function usedInWindow(limit: QuotaLimit, stamps: readonly Stamp[], nowMs: number): number {
+  return stamps.filter((stamp) => inWindow(limit, stampMs(stamp), nowMs)).reduce<number>((sum, stamp) => sum + stampWeight(stamp), 0);
 }
 
 /**
