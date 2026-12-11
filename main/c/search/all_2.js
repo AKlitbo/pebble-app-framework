@@ -22,7 +22,7 @@ var searchData=
   ['beats_5ftoken_5flen_19',['BEATS_TOKEN_LEN',['../beats_8h.html#a57ea4ea833a212d20c37d466acf54a09',1,'beats.h']]],
   ['below_20',['below',['../structGoalLatch.html#afd53127cf3c70a6fcd39987e5fc05ccc',1,'GoalLatch']]],
   ['bits_21',['System Bits',['../group__lib__system.html',1,'']]],
-  ['blob_22',['blob',['../structSettingsSchema.html#a438d6811d84f07c545ee4446c8fa9c5b',1,'SettingsSchema']]],
+  ['blob_22',['blob',['../structQuoteStore.html#af873d5ea1990b3f62c058b0cc024a40a',1,'QuoteStore::blob'],['../structSettingsSchema.html#a438d6811d84f07c545ee4446c8fa9c5b',1,'SettingsSchema::blob']]],
   ['blob_5fsize_23',['blob_size',['../structSettingsSchema.html#a596fbeb3c05f172304792c0479cea8cb',1,'SettingsSchema']]],
   ['bluetooth_24',['bluetooth',['../structSystemSeed.html#aace126b5167d9b3e1b8b6caa82717dee',1,'SystemSeed::bluetooth'],['../structDevShot.html#a36e1570c506bfeec9d9e8f527a4d1123',1,'DevShot::bluetooth']]],
   ['bmp_25',['bmp',['../structIconEntry.html#afe492534dca5b03d015294388fe33d3e',1,'IconEntry']]],

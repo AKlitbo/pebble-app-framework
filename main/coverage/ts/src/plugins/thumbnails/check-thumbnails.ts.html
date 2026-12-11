@@ -66,14 +66,14 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">0% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>0/20</span>
+                <span class='fraction'>0/30</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">0% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>0/10</span>
+                <span class='fraction'>0/20</span>
             </div>
         
             
@@ -87,7 +87,7 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">0% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>0/20</span>
+                <span class='fraction'>0/30</span>
             </div>
         
             
@@ -164,7 +164,30 @@
 <a name='L58'></a><a href='#L58'>58</a>
 <a name='L59'></a><a href='#L59'>59</a>
 <a name='L60'></a><a href='#L60'>60</a>
-<a name='L61'></a><a href='#L61'>61</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L61'></a><a href='#L61'>61</a>
+<a name='L62'></a><a href='#L62'>62</a>
+<a name='L63'></a><a href='#L63'>63</a>
+<a name='L64'></a><a href='#L64'>64</a>
+<a name='L65'></a><a href='#L65'>65</a>
+<a name='L66'></a><a href='#L66'>66</a>
+<a name='L67'></a><a href='#L67'>67</a>
+<a name='L68'></a><a href='#L68'>68</a>
+<a name='L69'></a><a href='#L69'>69</a>
+<a name='L70'></a><a href='#L70'>70</a>
+<a name='L71'></a><a href='#L71'>71</a>
+<a name='L72'></a><a href='#L72'>72</a>
+<a name='L73'></a><a href='#L73'>73</a>
+<a name='L74'></a><a href='#L74'>74</a>
+<a name='L75'></a><a href='#L75'>75</a>
+<a name='L76'></a><a href='#L76'>76</a>
+<a name='L77'></a><a href='#L77'>77</a>
+<a name='L78'></a><a href='#L78'>78</a>
+<a name='L79'></a><a href='#L79'>79</a>
+<a name='L80'></a><a href='#L80'>80</a>
+<a name='L81'></a><a href='#L81'>81</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -192,17 +215,34 @@
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
@@ -225,23 +265,26 @@
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">/**
- * Checks that every face's committed module-thumbnails.g.js matches its panel PNGs.
+ * Checks that every face's committed module-thumbnails.g.js, and its module-thumbnail-sets.g.js when
+ * the unit names extra sets, match its panel PNGs.
  *
  * A new module or a re-shot PNG without a `paf gen &lt;face&gt; thumbnails` run ships a settings page showing old
  * previews. A PNG naming no module or a size the face does not list, or a module with no PNG,
  * means the previews and the catalogue disagree. A face that commits the asset but has no thumbnails folder is reported too.
+ * In an extra set, a PNG the face cannot use and a set folder that is not there are problems, and a
+ * module the set has no picture for is fine, since the builder shows the main picture in its place.
  *
  * paf check runs this from the unit when it lists the thumbnails plugin.
  */
 import fs from 'node:fs';
 import { checkFace, runCheck } from '../../tools/shared/checks.ts';
-import { describeMissing, describeStray, encodeThumbnails, outFile, thumbsDir } from './embed-thumbnails.ts';
+import { describeMissing, describeStray, encodeThumbnails, outFile, setProblems, setsOutFile, thumbsDir } from './embed-thumbnails.ts';
 import { readText } from '../../tools/shared/files.ts';
 import { listFaceNames } from '../../tools/shared/faces.ts';
 import { isMainScript } from '../../tools/shared/entry.ts';
 &nbsp;
 /**
- * Every face whose thumbnail asset is stale or disagrees with its module list.
+ * Every face whose thumbnail assets are stale or disagree with its module list.
  *
  * @return One line per problem, empty when every face is current.
  */
@@ -252,10 +295,15 @@ export async function <span class="fstat-no" title="function not covered" >check
 <span class="cstat-no" title="statement not covered" >    await checkFace(face, <span class="fstat-no" title="function not covered" >problems, () =&gt; {</span></span>
       const hasFolder = <span class="cstat-no" title="statement not covered" >fs.existsSync(thumbsDir(face));</span>
       const committed = <span class="cstat-no" title="statement not covered" >fs.existsSync(outFile(face));</span>
+      const setsCommitted = <span class="cstat-no" title="statement not covered" >fs.existsSync(setsOutFile(face));</span>
 &nbsp;
 <span class="cstat-no" title="statement not covered" >      if (!hasFolder) {</span>
 <span class="cstat-no" title="statement not covered" >        if (committed) {</span>
 <span class="cstat-no" title="statement not covered" >          problems.push(`${face}: commits module-thumbnails.g.js, but has no resources/thumbnails folder to build it from`);</span>
+        }
+&nbsp;
+<span class="cstat-no" title="statement not covered" >        if (setsCommitted) {</span>
+<span class="cstat-no" title="statement not covered" >          problems.push(`${face}: commits module-thumbnail-sets.g.js, but has no resources/thumbnails folder to build it from`);</span>
         }
 &nbsp;
 <span class="cstat-no" title="statement not covered" >        return;</span>
@@ -268,12 +316,24 @@ export async function <span class="fstat-no" title="function not covered" >check
 <span class="cstat-no" title="statement not covered" >        problems.push(`${face}: module-thumbnails.g.js is stale, run paf gen ${face} thumbnails`);</span>
       }
 &nbsp;
+<span class="cstat-no" title="statement not covered" >      if (built.setsSource === null) {</span>
+<span class="cstat-no" title="statement not covered" >        if (setsCommitted) {</span>
+<span class="cstat-no" title="statement not covered" >          problems.push(`${face}: commits module-thumbnail-sets.g.js, but paf.config.json names no thumbnail sets to build it from`);</span>
+        }
+      } else <span class="cstat-no" title="statement not covered" >if ((setsCommitted ? readText(setsOutFile(face)) : null) !== built.setsSource) {</span>
+<span class="cstat-no" title="statement not covered" >        problems.push(`${face}: module-thumbnail-sets.g.js is stale, run paf gen ${face} thumbnails`);</span>
+      }
+&nbsp;
 <span class="cstat-no" title="statement not covered" >      for (const stray of built.stray) {</span>
 <span class="cstat-no" title="statement not covered" >        problems.push(`${face}: ${describeStray(stray, built.sizes)}`);</span>
       }
 &nbsp;
 <span class="cstat-no" title="statement not covered" >      for (const slug of built.missing) {</span>
 <span class="cstat-no" title="statement not covered" >        problems.push(`${face}: ${describeMissing(slug)}`);</span>
+      }
+&nbsp;
+<span class="cstat-no" title="statement not covered" >      for (const line of setProblems(built.sets, built.sizes)) {</span>
+<span class="cstat-no" title="statement not covered" >        problems.push(`${face}: ${line}`);</span>
       }
     });
   }
@@ -291,7 +351,7 @@ export async function <span class="fstat-no" title="function not covered" >check
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-05T01:25:07.651Z
+                at 2026-12-11T15:14:00.666Z
             </div>
         <script src="../../../prettify.js"></script>
         <script>

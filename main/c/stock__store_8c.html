@@ -195,37 +195,28 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('stock__store_8
 </div><!--header-->
 <div class="contents">
 
-<p>The active stock store: holds the quotes, owns the appmessage stock channel, and asks the phone for more whenever its turn on the face's cadence finds a poll due.  
+<p>The active stock store: owns the appmessage stock channel and hands everything else to the strip of quotes in <a class="el" href="quote__store_8h.html" title="The strip of quotes the stock and crypto stores share. It holds the quotes, saves and restores them,...">quote_store.h</a>, which asks the phone for more whenever its turn on the face's cadence finds a poll due.  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &quot;<a class="el" href="stock__store_8h_source.html">io/stores/stock_store.h</a>&quot;</code><br />
-<code>#include &lt;time.h&gt;</code><br />
 <code>#include &quot;<a class="el" href="appmessage_8h_source.html">io/appmessage/appmessage.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="appmessage__features_8h_source.html">io/appmessage/appmessage_features.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="quote__store_8h_source.html">io/stores/quote_store.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="store__cadence_8h_source.html">io/stores/store_cadence.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="store__persist_8h_source.html">io/stores/store_persist.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="store__fetch_8h_source.html">io/stores/store_fetch.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="system__store_8h_source.html">io/stores/system_store.h</a>&quot;</code><br />
 </div><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
-Data Structures</h2></td></tr>
-<tr class="memitem:_5Bstruct_5D_2Es_5Fstate" id="r__5Bstruct_5D_2Es_5Fstate"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_0fstruct_0e_8s__state.html">[struct].s_state</a></td></tr>
-</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
 Macros</h2></td></tr>
 <tr class="memitem:add7b6eb41b69d99664bcf9d324a8019d" id="r_add7b6eb41b69d99664bcf9d324a8019d"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#add7b6eb41b69d99664bcf9d324a8019d">STOCK_FIRST_POLL_MS</a>&#160;&#160;&#160;700</td></tr>
 <tr class="memdesc:add7b6eb41b69d99664bcf9d324a8019d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Delay before the first fetch after launch, in ms.  <br /></td></tr>
+<tr class="memitem:ad7d1f75c307a1dd97127950a4c7755e5" id="r_ad7d1f75c307a1dd97127950a4c7755e5"><td class="memItemLeft"><a id="ad7d1f75c307a1dd97127950a4c7755e5" name="ad7d1f75c307a1dd97127950a4c7755e5"></a>
+#define&#160;</td><td class="memItemRight"><b>STOCK_RELEASE</b>&#160;&#160;&#160;NULL</td></tr>
+<tr class="memdesc:ad7d1f75c307a1dd97127950a4c7755e5"><td class="mdescLeft">&#160;</td><td class="mdescRight">no release, for a face that fetches with its own providers <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a9fbef29f6a0a976770a3055c37a35d95" id="r_a9fbef29f6a0a976770a3055c37a35d95"><td class="memItemLeft"><a id="a9fbef29f6a0a976770a3055c37a35d95" name="a9fbef29f6a0a976770a3055c37a35d95"></a>
-static void&#160;</td><td class="memItemRight"><b>reset_state</b> (void)</td></tr>
-<tr class="memdesc:a9fbef29f6a0a976770a3055c37a35d95"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clear the watchlist back to empty. <br /></td></tr>
-<tr class="memitem:a7929b94f95a6b9dba4c3af1f4ee2acd2" id="r_a7929b94f95a6b9dba4c3af1f4ee2acd2"><td class="memItemLeft"><a id="a7929b94f95a6b9dba4c3af1f4ee2acd2" name="a7929b94f95a6b9dba4c3af1f4ee2acd2"></a>
-static void&#160;</td><td class="memItemRight"><b>persist_save</b> (void)</td></tr>
-<tr class="memdesc:a7929b94f95a6b9dba4c3af1f4ee2acd2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stash the whole state so a relaunch can restore it. Only a live face writes. <br /></td></tr>
-<tr class="memitem:a0dc7c52be58d63c4224ad00a7f2b5e5d" id="r_a0dc7c52be58d63c4224ad00a7f2b5e5d"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a0dc7c52be58d63c4224ad00a7f2b5e5d">apply_seed</a> (const <a class="el" href="structStockSeed.html">StockSeed</a> *seed)</td></tr>
-<tr class="memdesc:a0dc7c52be58d63c4224ad00a7f2b5e5d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Prefill the store from a seed, for dev builds and screenshots.  <br /></td></tr>
 <tr class="memitem:a611ee6200dc6d16566d4f9039f03ded9" id="r_a611ee6200dc6d16566d4f9039f03ded9"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a611ee6200dc6d16566d4f9039f03ded9">on_stock_strip</a> (const uint8_t *buf, uint16_t len)</td></tr>
-<tr class="memdesc:a611ee6200dc6d16566d4f9039f03ded9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stock channel. Takes the watchlist the reader unpacked and puts it away.  <br /></td></tr>
+<tr class="memdesc:a611ee6200dc6d16566d4f9039f03ded9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stock channel. Takes the watchlist and puts it away.  <br /></td></tr>
 <tr class="memitem:ac219f20bf18466869ec6ecc7820e97a6" id="r_ac219f20bf18466869ec6ecc7820e97a6"><td class="memItemLeft"><a id="ac219f20bf18466869ec6ecc7820e97a6" name="ac219f20bf18466869ec6ecc7820e97a6"></a>
 static void&#160;</td><td class="memItemRight"><b>cadence_poll</b> (void)</td></tr>
 <tr class="memdesc:ac219f20bf18466869ec6ecc7820e97a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">The store's turn on the face's cadence: poll when the deadline has come round. <br /></td></tr>
@@ -247,24 +238,14 @@ int&#160;</td><td class="memItemRight"><b>stock_store_age_s</b> (void)</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
-<tr class="memitem:"><td class="memItemLeft"><a id="ae885cb7823f20f0776a27f98b68935b2" name="ae885cb7823f20f0776a27f98b68935b2"></a>
-<a class="el" href="struct_0fstruct_0e_8s__state.html">static struct </a>&#160;</td><td class="memItemRight"><b>s_state</b></td></tr>
-<tr class="memdesc:ae885cb7823f20f0776a27f98b68935b2"><td class="mdescLeft">&#160;</td><td class="mdescRight">The quotes the store holds, laid out as the blob that gets persisted. <br /></td></tr>
-<tr class="memitem:a0d75601f9ac1a6725c17065d338a664a" id="r_a0d75601f9ac1a6725c17065d338a664a"><td class="memItemLeft"><a id="a0d75601f9ac1a6725c17065d338a664a" name="a0d75601f9ac1a6725c17065d338a664a"></a>
-static void(*)&#160;</td><td class="memItemRight"><b>s_cb</b> (void)</td></tr>
-<tr class="memdesc:a0d75601f9ac1a6725c17065d338a664a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Called whenever the quotes change, so the face can redraw. <br /></td></tr>
-<tr class="memitem:af962c600172c1bf7e33a007776cba2ab" id="r_af962c600172c1bf7e33a007776cba2ab"><td class="memItemLeft"><a id="af962c600172c1bf7e33a007776cba2ab" name="af962c600172c1bf7e33a007776cba2ab"></a>
-static <a class="el" href="structStoreFetch.html">StoreFetch</a>&#160;</td><td class="memItemRight"><b>s_fetch</b></td></tr>
-<tr class="memdesc:af962c600172c1bf7e33a007776cba2ab"><td class="mdescLeft">&#160;</td><td class="mdescRight">The interval, the catch-up fetch, and when the next poll is due. <br /></td></tr>
-<tr class="memitem:afc1e32c72630b62007536cb95f77bb07" id="r_afc1e32c72630b62007536cb95f77bb07"><td class="memItemLeft"><a id="afc1e32c72630b62007536cb95f77bb07" name="afc1e32c72630b62007536cb95f77bb07"></a>
-static uint32_t&#160;</td><td class="memItemRight"><b>s_persist_key</b></td></tr>
-<tr class="memdesc:afc1e32c72630b62007536cb95f77bb07"><td class="mdescLeft">&#160;</td><td class="mdescRight">The persist slot the face handed us for the saved strip. <br /></td></tr>
-<tr class="memitem:afd6bfed4583dc043e4cb212594733f97" id="r_afd6bfed4583dc043e4cb212594733f97"><td class="memItemLeft"><a id="afd6bfed4583dc043e4cb212594733f97" name="afd6bfed4583dc043e4cb212594733f97"></a>
-static uint32_t&#160;</td><td class="memItemRight"><b>s_saved_sum</b></td></tr>
-<tr class="memdesc:afd6bfed4583dc043e4cb212594733f97"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sum of the reading last written, so a reply that changes nothing is not written again. <br /></td></tr>
+<tr class="memitem:a81ce6deb897c680b87c55c44c0f697d5" id="r_a81ce6deb897c680b87c55c44c0f697d5"><td class="memItemLeft">static const <a class="el" href="structQuoteKind.html">QuoteKind</a>&#160;</td><td class="memItemRight"><a class="el" href="#a81ce6deb897c680b87c55c44c0f697d5">STOCK_KIND</a></td></tr>
+<tr class="memdesc:a81ce6deb897c680b87c55c44c0f697d5"><td class="mdescLeft">&#160;</td><td class="mdescRight">How the stock store talks to the phone. The strip is in cents, so it carries no places.  <br /></td></tr>
+<tr class="memitem:ac978019f05f68452a934ff09ee9a728b" id="r_ac978019f05f68452a934ff09ee9a728b"><td class="memItemLeft"><a id="ac978019f05f68452a934ff09ee9a728b" name="ac978019f05f68452a934ff09ee9a728b"></a>
+static <a class="el" href="structQuoteStore.html">QuoteStore</a>&#160;</td><td class="memItemRight"><b>s_store</b></td></tr>
+<tr class="memdesc:ac978019f05f68452a934ff09ee9a728b"><td class="mdescLeft">&#160;</td><td class="mdescRight">The quotes and the polling, in the shape the crypto store shares. <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>The active stock store: holds the quotes, owns the appmessage stock channel, and asks the phone for more whenever its turn on the face's cadence finds a poll due. </p>
+<div class="textblock"><p>The active stock store: owns the appmessage stock channel and hands everything else to the strip of quotes in <a class="el" href="quote__store_8h.html" title="The strip of quotes the stock and crypto stores share. It holds the quotes, saves and restores them,...">quote_store.h</a>, which asks the phone for more whenever its turn on the face's cadence finds a poll due. </p>
 </div><a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
 <a id="add7b6eb41b69d99664bcf9d324a8019d" name="add7b6eb41b69d99664bcf9d324a8019d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#add7b6eb41b69d99664bcf9d324a8019d">&#9670;&#160;</a></span>STOCK_FIRST_POLL_MS</h2>
@@ -284,40 +265,6 @@ static uint32_t&#160;</td><td class="memItemRight"><b>s_saved_sum</b></td></tr>
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
-<a id="a0dc7c52be58d63c4224ad00a7f2b5e5d" name="a0dc7c52be58d63c4224ad00a7f2b5e5d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0dc7c52be58d63c4224ad00a7f2b5e5d">&#9670;&#160;</a></span>apply_seed()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">void apply_seed </td>
-          <td>(</td>
-          <td class="paramtype">const <a class="el" href="structStockSeed.html">StockSeed</a> *</td>          <td class="paramname"><span class="paramname"><em>seed</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Prefill the store from a seed, for dev builds and screenshots. </p>
-<p><span class="tt"><a class="el" href="#a0d75601f9ac1a6725c17065d338a664a" title="Called whenever the quotes change, so the face can redraw.">s_cb</a></span> is still NULL at the point init calls this, so no redraw fires here.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">seed</td><td>The prefill to apply. </td></tr>
-  </table>
-  </dd>
-</dl>
-
-</div>
-</div>
 <a id="a611ee6200dc6d16566d4f9039f03ded9" name="a611ee6200dc6d16566d4f9039f03ded9"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a611ee6200dc6d16566d4f9039f03ded9">&#9670;&#160;</a></span>on_stock_strip()</h2>
 
@@ -345,8 +292,7 @@ static uint32_t&#160;</td><td class="memItemRight"><b>s_saved_sum</b></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Stock channel. Takes the watchlist the reader unpacked and puts it away. </p>
-<p>A message that does not read clean leaves the last good quotes where they are, so a bad one can never blank the watchlist.</p>
+<p>Stock channel. Takes the watchlist and puts it away. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">buf</td><td>The raw wire bytes. </td></tr>
@@ -354,6 +300,42 @@ static uint32_t&#160;</td><td class="memItemRight"><b>s_saved_sum</b></td></tr>
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
+<a id="a81ce6deb897c680b87c55c44c0f697d5" name="a81ce6deb897c680b87c55c44c0f697d5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a81ce6deb897c680b87c55c44c0f697d5">&#9670;&#160;</a></span>STOCK_KIND</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structQuoteKind.html">QuoteKind</a> STOCK_KIND</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<b>Initial value:</b><div class="fragment"><div class="line">                                  = {</div>
+<div class="line">    .tag = <a class="code hl_define" href="group__lib__stores.html#ga5b35a6941ad6bb200a944b38ae9fa676">STORE_TAG_STOCK</a>,</div>
+<div class="line">    .has_places = <span class="keyword">false</span>,</div>
+<div class="line">    .first_ms = <a class="code hl_define" href="#add7b6eb41b69d99664bcf9d324a8019d">STOCK_FIRST_POLL_MS</a>,</div>
+<div class="line">    .request = <a class="code hl_function" href="group__lib__io.html#gac7dbcd76bf92e5bbf684d2c9849b5ebf">appmessage_request_stock</a>,</div>
+<div class="line">    .release = <a class="code hl_define" href="#ad7d1f75c307a1dd97127950a4c7755e5">STOCK_RELEASE</a>,</div>
+<div class="line">}</div>
+<div class="ttc" id="agroup__lib__io_html_gac7dbcd76bf92e5bbf684d2c9849b5ebf"><div class="ttname"><a href="group__lib__io.html#gac7dbcd76bf92e5bbf684d2c9849b5ebf">appmessage_request_stock</a></div><div class="ttdeci">void appmessage_request_stock(void)</div><div class="ttdoc">Asks the phone for fresh quotes. The stock store calls this on its turn on the shared cadence....</div><div class="ttdef"><b>Definition</b> appmessage.c:463</div></div>
+<div class="ttc" id="agroup__lib__stores_html_ga5b35a6941ad6bb200a944b38ae9fa676"><div class="ttname"><a href="group__lib__stores.html#ga5b35a6941ad6bb200a944b38ae9fa676">STORE_TAG_STOCK</a></div><div class="ttdeci">#define STORE_TAG_STOCK</div><div class="ttdoc">The stock store&#39;s blob.</div><div class="ttdef"><b>Definition</b> store_persist.h:30</div></div>
+<div class="ttc" id="astock__store_8c_html_ad7d1f75c307a1dd97127950a4c7755e5"><div class="ttname"><a href="#ad7d1f75c307a1dd97127950a4c7755e5">STOCK_RELEASE</a></div><div class="ttdeci">#define STOCK_RELEASE</div><div class="ttdoc">no release, for a face that fetches with its own providers</div><div class="ttdef"><b>Definition</b> stock_store.c:32</div></div>
+<div class="ttc" id="astock__store_8c_html_add7b6eb41b69d99664bcf9d324a8019d"><div class="ttname"><a href="#add7b6eb41b69d99664bcf9d324a8019d">STOCK_FIRST_POLL_MS</a></div><div class="ttdeci">#define STOCK_FIRST_POLL_MS</div><div class="ttdoc">Delay before the first fetch after launch, in ms.</div><div class="ttdef"><b>Definition</b> stock_store.c:24</div></div>
+</div><!-- fragment -->
+<p>How the stock store talks to the phone. The strip is in cents, so it carries no places. </p>
 
 </div>
 </div>

@@ -236,7 +236,7 @@ Functions</h2></td></tr>
 <tr class="memitem:ga68e3aacc6c4efcb6b2827627e09da299" id="r_ga68e3aacc6c4efcb6b2827627e09da299"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga68e3aacc6c4efcb6b2827627e09da299">vibe_choice</a> (uint8_t choice)</td></tr>
 <tr class="memdesc:ga68e3aacc6c4efcb6b2827627e09da299"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fire the pattern named by a <a class="el" href="group__lib__settings.html#ga7b8aec224cacf74446d899e5eaab0819" title="Bluetooth connect/disconnect vibe pattern choices.">VibeChoice</a> (VIBE_NONE stays silent). The caller resolves the choice from wherever it likes, so the lib never has to know which setting it came from.  <br /></td></tr>
 <tr class="memitem:ga9b510de5a24f5136dfb470f5aa6aafd5" id="r_ga9b510de5a24f5136dfb470f5aa6aafd5"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga9b510de5a24f5136dfb470f5aa6aafd5">vibe_bt_transition</a> (bool connected)</td></tr>
-<tr class="memdesc:ga9b510de5a24f5136dfb470f5aa6aafd5"><td class="mdescLeft">&#160;</td><td class="mdescRight">The default bluetooth-transition buzz: fire the pattern the user picked in settings for a connect or disconnect. A face installs this as system_store's vibe policy so the store itself never has to know about settings or buzzing.  <br /></td></tr>
+<tr class="memdesc:ga9b510de5a24f5136dfb470f5aa6aafd5"><td class="mdescLeft">&#160;</td><td class="mdescRight">The default bluetooth-transition buzz: fire the pattern the user picked in settings for a connect or disconnect. A face installs this as system_store's vibe policy so the store itself never has to know about settings or buzzing. A face whose settings table leaves out either entry gets no buzz on that edge, since a setting it does not place reads as VIBE_NONE.  <br /></td></tr>
 <tr class="memitem:ga984f91ed1f50b63098f92155a219cc56" id="r_ga984f91ed1f50b63098f92155a219cc56"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga984f91ed1f50b63098f92155a219cc56">vibe_hourly</a> (const struct tm *tick, uint8_t choice)</td></tr>
 <tr class="memdesc:ga984f91ed1f50b63098f92155a219cc56"><td class="mdescLeft">&#160;</td><td class="mdescRight">Buzz once at the top of each hour. A face calls this from its time callback on every tick, and it buzzes on the first tick of each hour's minute 0.  <br /></td></tr>
 <tr class="memitem:ga7d39417dac99e4859ff926a73df9e8bd" id="r_ga7d39417dac99e4859ff926a73df9e8bd"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga7d39417dac99e4859ff926a73df9e8bd">vibe_goal</a> (void)</td></tr>
@@ -437,7 +437,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>The default bluetooth-transition buzz: fire the pattern the user picked in settings for a connect or disconnect. A face installs this as system_store's vibe policy so the store itself never has to know about settings or buzzing. </p>
+<p>The default bluetooth-transition buzz: fire the pattern the user picked in settings for a connect or disconnect. A face installs this as system_store's vibe policy so the store itself never has to know about settings or buzzing. A face whose settings table leaves out either entry gets no buzz on that edge, since a setting it does not place reads as VIBE_NONE. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">connected</td><td>True when the link just came up, false when it just dropped. </td></tr>

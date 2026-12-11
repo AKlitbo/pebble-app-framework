@@ -217,11 +217,14 @@ Macros</h2></td></tr>
 <tr class="memitem:ga96bed56e5b3532f2e5e466e3270c88c3" id="r_ga96bed56e5b3532f2e5e466e3270c88c3"><td class="memItemLeft">
 #define&#160;</td><td class="memItemRight"><b>OUTBOX_MUSIC_SLOTS</b>&#160;&#160;&#160;0</td></tr>
 <tr class="memdesc:ga96bed56e5b3532f2e5e466e3270c88c3"><td class="mdescLeft">&#160;</td><td class="mdescRight">no now playing request on this face <br /></td></tr>
+<tr class="memitem:ga2ae89e5840ceb52b80e66a2f58beb43b" id="r_ga2ae89e5840ceb52b80e66a2f58beb43b"><td class="memItemLeft">
+#define&#160;</td><td class="memItemRight"><b>OUTBOX_CRYPTO_SLOTS</b>&#160;&#160;&#160;0</td></tr>
+<tr class="memdesc:ga2ae89e5840ceb52b80e66a2f58beb43b"><td class="mdescLeft">&#160;</td><td class="mdescRight">no crypto request on this face <br /></td></tr>
 <tr class="memitem:gac8c184cfe3893001ce0b357073c20ac4" id="r_gac8c184cfe3893001ce0b357073c20ac4"><td class="memItemLeft">
 #define&#160;</td><td class="memItemRight"><b>OUTBOX_FRAMES_SLOTS</b>&#160;&#160;&#160;0</td></tr>
 <tr class="memdesc:gac8c184cfe3893001ce0b357073c20ac4"><td class="mdescLeft">&#160;</td><td class="mdescRight">no served frames on this face <br /></td></tr>
 <tr class="memitem:gacb075235dabec7bf871cfc5698a42526" id="r_gacb075235dabec7bf871cfc5698a42526"><td class="memItemLeft">
-#define&#160;</td><td class="memItemRight"><b>OUTBOX_QUEUE_MAX</b>&#160;&#160;&#160;(6 + <a class="el" href="group__lib__io.html#gadaf079e1656e97a39ec7774e22eb9703">OUTBOX_PHONE_SLOTS</a> + <a class="el" href="group__lib__io.html#ga96bed56e5b3532f2e5e466e3270c88c3">OUTBOX_MUSIC_SLOTS</a> + <a class="el" href="group__lib__io.html#gac8c184cfe3893001ce0b357073c20ac4">OUTBOX_FRAMES_SLOTS</a>)</td></tr>
+#define&#160;</td><td class="memItemRight"><b>OUTBOX_QUEUE_MAX</b>&#160;&#160;&#160;(6 + <a class="el" href="group__lib__io.html#gadaf079e1656e97a39ec7774e22eb9703">OUTBOX_PHONE_SLOTS</a> + <a class="el" href="group__lib__io.html#ga96bed56e5b3532f2e5e466e3270c88c3">OUTBOX_MUSIC_SLOTS</a> + <a class="el" href="group__lib__io.html#ga2ae89e5840ceb52b80e66a2f58beb43b">OUTBOX_CRYPTO_SLOTS</a> + <a class="el" href="group__lib__io.html#gac8c184cfe3893001ce0b357073c20ac4">OUTBOX_FRAMES_SLOTS</a>)</td></tr>
 <tr class="memdesc:gacb075235dabec7bf871cfc5698a42526"><td class="mdescLeft">&#160;</td><td class="mdescRight">Most jobs the work queue or the failed set holds at once. <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
@@ -238,6 +241,7 @@ Enumerations</h2></td></tr>
 , <a class="el" href="group__lib__io.html#gga247b62ae1a0fa87cef6e3e8b7f738f17a5d61cb24ce9b5121048d838f523ae81f">OUTBOX_MUSIC</a>
 , <br />
 &#160;&#160;<a class="el" href="group__lib__io.html#gga247b62ae1a0fa87cef6e3e8b7f738f17a9891bb012ea027ddba018ec43085f41e">OUTBOX_FRAMES</a>
+, <a class="el" href="group__lib__io.html#gga247b62ae1a0fa87cef6e3e8b7f738f17a451f37dfc9dc5e2d1e57ba5ddbf59c08">OUTBOX_CRYPTO</a>
 <br />
  }</td></tr>
 <tr class="memdesc:ga247b62ae1a0fa87cef6e3e8b7f738f17"><td class="mdescLeft">&#160;</td><td class="mdescRight">What an outbox job sends.  <a href="group__lib__io.html#ga247b62ae1a0fa87cef6e3e8b7f738f17">More...</a><br /></td></tr>
@@ -250,6 +254,10 @@ Functions</h2></td></tr>
 <tr class="memdesc:ga6f6fa750435ac4704bb55298be9b7e27"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether this kind is already somewhere in the outbox.  <br /></td></tr>
 <tr class="memitem:ga219aad77cbe9215d9c3cd1aacd33a457" id="r_ga219aad77cbe9215d9c3cd1aacd33a457"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="group__lib__io.html#ga219aad77cbe9215d9c3cd1aacd33a457">outbox_push</a> (<a class="el" href="structOutboxQueue.html">OutboxQueue</a> *outbox, <a class="el" href="group__lib__io.html#ga247b62ae1a0fa87cef6e3e8b7f738f17">OutboxKind</a> kind, int retries)</td></tr>
 <tr class="memdesc:ga219aad77cbe9215d9c3cd1aacd33a457"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add a job to the work queue unless its kind is already pending.  <br /></td></tr>
+<tr class="memitem:ga61f141d0e03b5998406b6e8ba6001f37" id="r_ga61f141d0e03b5998406b6e8ba6001f37"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="group__lib__io.html#ga61f141d0e03b5998406b6e8ba6001f37">outbox_queued</a> (const <a class="el" href="structOutboxQueue.html">OutboxQueue</a> *outbox, <a class="el" href="group__lib__io.html#ga247b62ae1a0fa87cef6e3e8b7f738f17">OutboxKind</a> kind)</td></tr>
+<tr class="memdesc:ga61f141d0e03b5998406b6e8ba6001f37"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether this kind is waiting in the work queue, leaving the flight slot and the failed set out.  <br /></td></tr>
+<tr class="memitem:ga0a47c1a67c21a2a9d395230901f44f42" id="r_ga0a47c1a67c21a2a9d395230901f44f42"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="group__lib__io.html#ga0a47c1a67c21a2a9d395230901f44f42">outbox_push_changed</a> (<a class="el" href="structOutboxQueue.html">OutboxQueue</a> *outbox, <a class="el" href="group__lib__io.html#ga247b62ae1a0fa87cef6e3e8b7f738f17">OutboxKind</a> kind, int retries)</td></tr>
+<tr class="memdesc:ga0a47c1a67c21a2a9d395230901f44f42"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add a job for a request whose message has changed since it was last written, such as an ask that turned into a release.  <br /></td></tr>
 <tr class="memitem:gaa5025f0a1f281cb9b6b3f74c2a7f7481" id="r_gaa5025f0a1f281cb9b6b3f74c2a7f7481"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="group__lib__io.html#gaa5025f0a1f281cb9b6b3f74c2a7f7481">outbox_pop_front</a> (<a class="el" href="structOutboxQueue.html">OutboxQueue</a> *outbox)</td></tr>
 <tr class="memdesc:gaa5025f0a1f281cb9b6b3f74c2a7f7481"><td class="mdescLeft">&#160;</td><td class="mdescRight">Drop the front job off the work queue, shifting the rest forward.  <br /></td></tr>
 <tr class="memitem:ga821df0e180a04bb345ca338f3d6829e4" id="r_ga821df0e180a04bb345ca338f3d6829e4"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="group__lib__io.html#ga821df0e180a04bb345ca338f3d6829e4">outbox_take_head</a> (<a class="el" href="structOutboxQueue.html">OutboxQueue</a> *outbox)</td></tr>

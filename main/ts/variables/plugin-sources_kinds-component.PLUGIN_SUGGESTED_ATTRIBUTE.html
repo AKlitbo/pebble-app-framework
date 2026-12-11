@@ -1,4 +1,4 @@
-<!DOCTYPE html><html class="default" lang="en" data-base="../"><head><meta charset="utf-8"/><meta http-equiv="x-ua-compatible" content="IE=edge"/><title>STOCK_PROPERTIES | Pebble App Framework: Phone API</title><meta name="description" content="Documentation for Pebble App Framework: Phone API"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="../assets/style.css"/><link rel="stylesheet" href="../assets/highlight.css"/><link rel="stylesheet" href="../assets/custom.css"/><script defer src="../assets/main.js"></script><script async src="../assets/icons.js" id="tsd-icons-script"></script><script async src="../assets/search.js" id="tsd-search-script"></script><script async src="../assets/navigation.js" id="tsd-nav-script"></script><script async src="../assets/hierarchy.js" id="tsd-hierarchy-script"></script><!-- site-bar head -->
+<!DOCTYPE html><html class="default" lang="en" data-base="../"><head><meta charset="utf-8"/><meta http-equiv="x-ua-compatible" content="IE=edge"/><title>PLUGIN_SUGGESTED_ATTRIBUTE | Pebble App Framework: Phone API</title><meta name="description" content="Documentation for Pebble App Framework: Phone API"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="../assets/style.css"/><link rel="stylesheet" href="../assets/highlight.css"/><link rel="stylesheet" href="../assets/custom.css"/><script defer src="../assets/main.js"></script><script async src="../assets/icons.js" id="tsd-icons-script"></script><script async src="../assets/search.js" id="tsd-search-script"></script><script async src="../assets/navigation.js" id="tsd-nav-script"></script><script async src="../assets/hierarchy.js" id="tsd-hierarchy-script"></script><!-- site-bar head -->
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <script src="../../theme.js"></script>
 <script src="../../versions.js"></script>
@@ -47,15 +47,18 @@
 <div class="col-content">
 <div class="tsd-page-title">
 <ul class="tsd-breadcrumb" aria-label="Breadcrumb">
-<li><a href="../modules/plugin-sources_stocks.html">plugin-sources/stocks</a></li>
-<li><a href="" aria-current="page">STOCK_PROPERTIES</a></li></ul>
-<h1>Variable STOCK_PROPERTIES<code class="tsd-tag">Const</code></h1></div>
-<div class="tsd-signature"><span class="tsd-kind-variable">STOCK_PROPERTIES</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol"> = ...</span></div>
-<div class="tsd-comment tsd-typography"><p>The properties the stock subscription asks for. The first five are Pebble's, and the rest are the
-ones a framework plugin app adds that the mapping reads.</p>
+<li><a href="../modules/plugin-sources_kinds-component.html">plugin-sources/kinds-component</a></li>
+<li><a href="" aria-current="page">PLUGIN_SUGGESTED_ATTRIBUTE</a></li></ul>
+<h1>Variable PLUGIN_SUGGESTED_ATTRIBUTE<code class="tsd-tag">Const</code></h1></div>
+<div class="tsd-signature"><span class="tsd-kind-variable">PLUGIN_SUGGESTED_ATTRIBUTE</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">&quot;data-pf-suggested&quot;</span><span class="tsd-signature-symbol"> = &#39;data-pf-suggested&#39;</span></div>
+<div class="tsd-comment tsd-typography"><p>The attribute on the same input holding the store plugin each kind's warnings suggest, the ones a
+face names as <code>suggested</code> in its <code>pluginTexts</code>. Its value is JSON mapping a kind, by its name in the
+providers list, to the plugin's name and its listing's address, such as
+<code>{&quot;stocks&quot;:{&quot;name&quot;:&quot;Stocks + Crypto&quot;,&quot;listing&quot;:&quot;https://apps.repebble.com/stocks-crypto_aabbca2fe4f441deb2b5ace7&quot;}}</code>.
+A kind with no suggestion is left out, and the attribute is empty on a page with none.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/4d7b170a8cdceae81e37393c209833545a0522c1/src/ts/plugin-sources/stocks.ts#L28">plugin-sources/stocks.ts:28</a></li></ul></aside></div>
+<li>Defined in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/c10ec6cb1486b28d6cf08ecf71e421ebaadee9f7/src/ts/plugin-sources/kinds-component.ts#L33">plugin-sources/kinds-component.ts:33</a></li></ul></aside></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">

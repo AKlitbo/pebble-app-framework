@@ -1,0 +1,354 @@
+<!-- HTML header for doxygen 1.18.0 -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Pebble App Framework: src/c/pebble/io/stores/crypto_store.c File Reference</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="pebble.css" rel="stylesheet" type="text/css"/>
+<!-- the site's light and dark rules, which the shared bar's toggle switches -->
+<script type="text/javascript" src="../theme.js"></script>
+<script type="text/javascript" src="../versions.js"></script>
+<script type="text/javascript">
+  // doxygen 1.18.0 builds the outline panel on the right by running each name through its own
+  // escapeHtml and then setting the result as plain text, so a path reads c&#x2F;core&#x2F;clock on
+  // the page. this waits for the panel, then watches only the panel and puts the real characters back
+  // in each link, once each. the rest of the page changing never runs it
+  // TODO: remove once Doxygen stops double escaping names in navtree.js
+  (function () {
+    var entities = {
+      '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"',
+      '&#39;': "'", '&#x2F;': '/', '&#x60;': '`', '&#x3D;': '='
+    };
+    function unescapeOutline(panel) {
+      panel.querySelectorAll('a:not([data-unescaped])').forEach(function (link) {
+        // mark before changing the text, so the change cannot trigger this again
+        link.setAttribute('data-unescaped', '');
+        link.textContent = link.textContent.replace(
+          /&(?:amp|lt|gt|quot|#39|#x2F|#x60|#x3D);/g,
+          function (entity) {
+            return entities[entity];
+          }
+        );
+      });
+    }
+    function watchPanel(panel) {
+      unescapeOutline(panel);
+      new MutationObserver(function () {
+        unescapeOutline(panel);
+      }).observe(panel, { childList: true, subtree: true });
+    }
+    var panel = document.getElementById('page-nav-contents');
+    if (panel) {
+      watchPanel(panel);
+      return;
+    }
+    // the panel is not built yet, so wait for it and stop looking once it is there. a page with no outline
+    // never builds one, so the looking stops once the page has loaded either way
+    var finder = new MutationObserver(function () {
+      var found = document.getElementById('page-nav-contents');
+      if (found) {
+        finder.disconnect();
+        watchPanel(found);
+      }
+    });
+    finder.observe(document.documentElement, { childList: true, subtree: true });
+    window.addEventListener('load', function () {
+      finder.disconnect();
+    });
+  })();
+</script>
+<!-- site-bar head -->
+<link rel="stylesheet" href="../site-bar.css">
+<!-- /site-bar head -->
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<nav class="site-bar" aria-label="Docs site">
+  <a class="site-bar-home" href="../index.html">
+    <img src="../logo.svg" alt="" width="22" height="22" />
+    <span>Pebble App Framework</span>
+  </a>
+  <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
+    <option value="main" selected>main</option>
+  </select>
+  <div class="site-bar-links">
+    <a data-section="how" href="../how/index.html">How It Works</a>
+    <a data-section="paf" href="../paf/index.html">CLI</a>
+    <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
+    <a data-section="ts" href="../ts/index.html">Phone API</a>
+    <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
+    <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
+  </div>
+  <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework">
+    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+      <path
+        d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
+      />
+    </svg>
+    <span>GitHub</span>
+  </a>
+  <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
+  <svg viewBox="0 0 14 14" aria-hidden="true">
+    <rect class="edge" x="0.75" y="0.75" width="12.5" height="12.5" />
+    <rect class="theme-toggle-lit" x="3" y="3" width="4" height="8" />
+  </svg>
+  <span class="theme-toggle-label">Theme</span>
+</button>
+
+</nav>
+<div id="titlearea">
+<div id="projectname"><a href="index.html">Pebble App Framework: Device API</a></div>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('crypto__store_8c.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">crypto_store.c File Reference<div class="ingroups"><a class="el" href="group__lib__stores.html">Stores</a></div></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>The active crypto store: owns the appmessage crypto channel and hands everything else to the strip of quotes in <a class="el" href="quote__store_8h.html" title="The strip of quotes the stock and crypto stores share. It holds the quotes, saves and restores them,...">quote_store.h</a>, which it shares with the stock store.  
+<a href="#details">More...</a></p>
+<div class="textblock"><code>#include &quot;<a class="el" href="crypto__store_8h_source.html">io/stores/crypto_store.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="appmessage_8h_source.html">io/appmessage/appmessage.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="appmessage__features_8h_source.html">io/appmessage/appmessage_features.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="quote__store_8h_source.html">io/stores/quote_store.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="store__cadence_8h_source.html">io/stores/store_cadence.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="store__persist_8h_source.html">io/stores/store_persist.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="system__store_8h_source.html">io/stores/system_store.h</a>&quot;</code><br />
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
+Macros</h2></td></tr>
+<tr class="memitem:afad462cfc8bb3ea158e4e10662d0563b" id="r_afad462cfc8bb3ea158e4e10662d0563b"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#afad462cfc8bb3ea158e4e10662d0563b">CRYPTO_FIRST_ASK_MS</a>&#160;&#160;&#160;900</td></tr>
+<tr class="memdesc:afad462cfc8bb3ea158e4e10662d0563b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Delay before the first ask after launch, or the release, in ms.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:a1b528ac0e25050c0612ba883d0b05fbe" id="r_a1b528ac0e25050c0612ba883d0b05fbe"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a1b528ac0e25050c0612ba883d0b05fbe">on_crypto_strip</a> (const uint8_t *buf, uint16_t len)</td></tr>
+<tr class="memdesc:a1b528ac0e25050c0612ba883d0b05fbe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Crypto channel. Takes the strip and puts it away.  <br /></td></tr>
+<tr class="memitem:ac219f20bf18466869ec6ecc7820e97a6" id="r_ac219f20bf18466869ec6ecc7820e97a6"><td class="memItemLeft"><a id="ac219f20bf18466869ec6ecc7820e97a6" name="ac219f20bf18466869ec6ecc7820e97a6"></a>
+static void&#160;</td><td class="memItemRight"><b>cadence_poll</b> (void)</td></tr>
+<tr class="memdesc:ac219f20bf18466869ec6ecc7820e97a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">The store's turn on the face's cadence: ask when the deadline has come round. <br /></td></tr>
+<tr class="memitem:ga347929caeda59a05cbfeee3a0c3710f8" id="r_ga347929caeda59a05cbfeee3a0c3710f8"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group__lib__stores.html#ga347929caeda59a05cbfeee3a0c3710f8">crypto_store_subscribe</a> (void(*cb)(void))</td></tr>
+<tr class="memdesc:ga347929caeda59a05cbfeee3a0c3710f8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Hand it the function to call when a quote changes (the screen redraw).  <br /></td></tr>
+<tr class="memitem:gaf85e9c16b24f3a8c7e4417b9df7f2ede" id="r_gaf85e9c16b24f3a8c7e4417b9df7f2ede"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group__lib__stores.html#gaf85e9c16b24f3a8c7e4417b9df7f2ede">crypto_store_init</a> (<a class="el" href="structCryptoConfig.html">CryptoConfig</a> cfg, const <a class="el" href="structCryptoSeed.html">CryptoSeed</a> *seed)</td></tr>
+<tr class="memdesc:gaf85e9c16b24f3a8c7e4417b9df7f2ede"><td class="mdescLeft">&#160;</td><td class="mdescRight">Start the store with its rules. Pass seed = NULL for normal use.  <br /></td></tr>
+<tr class="memitem:ga11517219ce17d3c692c534bded09052f" id="r_ga11517219ce17d3c692c534bded09052f"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group__lib__stores.html#ga11517219ce17d3c692c534bded09052f">crypto_store_reconfigure</a> (<a class="el" href="structCryptoConfig.html">CryptoConfig</a> cfg)</td></tr>
+<tr class="memdesc:ga11517219ce17d3c692c534bded09052f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Re-apply the rules, as stock_store_reconfigure does. Switching the store off here tells the phone to stop, and switching it back on asks again.  <br /></td></tr>
+<tr class="memitem:ga0613a3c3e4ebe4dbc73449247478fc17" id="r_ga0613a3c3e4ebe4dbc73449247478fc17"><td class="memItemLeft">const <a class="el" href="structStockStrip.html">StockStrip</a> *&#160;</td><td class="memItemRight"><a class="el" href="group__lib__stores.html#ga0613a3c3e4ebe4dbc73449247478fc17">crypto_store_strip</a> (void)</td></tr>
+<tr class="memdesc:ga0613a3c3e4ebe4dbc73449247478fc17"><td class="mdescLeft">&#160;</td><td class="mdescRight">The whole crypto strip.  <br /></td></tr>
+<tr class="memitem:ga0e2dd63c14df31851de4d12c7219ed90" id="r_ga0e2dd63c14df31851de4d12c7219ed90"><td class="memItemLeft">const <a class="el" href="structStockSlot.html">StockSlot</a> *&#160;</td><td class="memItemRight"><a class="el" href="group__lib__stores.html#ga0e2dd63c14df31851de4d12c7219ed90">crypto_store_slot</a> (uint8_t index)</td></tr>
+<tr class="memdesc:ga0e2dd63c14df31851de4d12c7219ed90"><td class="mdescLeft">&#160;</td><td class="mdescRight">One slot by index, or NULL when the index is past what is filled.  <br /></td></tr>
+<tr class="memitem:ga6379084ef539b99b7229bcc1627b96cb" id="r_ga6379084ef539b99b7229bcc1627b96cb"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="group__lib__stores.html#ga6379084ef539b99b7229bcc1627b96cb">crypto_store_age_s</a> (void)</td></tr>
+<tr class="memdesc:ga6379084ef539b99b7229bcc1627b96cb"><td class="mdescLeft">&#160;</td><td class="mdescRight">How long ago the last reading turned up.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:a12db6f95a9de0719e5b773cca6c3fefb" id="r_a12db6f95a9de0719e5b773cca6c3fefb"><td class="memItemLeft">static const <a class="el" href="structQuoteKind.html">QuoteKind</a>&#160;</td><td class="memItemRight"><a class="el" href="#a12db6f95a9de0719e5b773cca6c3fefb">CRYPTO_KIND</a></td></tr>
+<tr class="memdesc:a12db6f95a9de0719e5b773cca6c3fefb"><td class="mdescLeft">&#160;</td><td class="mdescRight">How the crypto store talks to the phone. Each quote carries its places, and only a plugin serves crypto, so the store tells the phone when the face stops showing it.  <br /></td></tr>
+<tr class="memitem:ac978019f05f68452a934ff09ee9a728b" id="r_ac978019f05f68452a934ff09ee9a728b"><td class="memItemLeft"><a id="ac978019f05f68452a934ff09ee9a728b" name="ac978019f05f68452a934ff09ee9a728b"></a>
+static <a class="el" href="structQuoteStore.html">QuoteStore</a>&#160;</td><td class="memItemRight"><b>s_store</b></td></tr>
+<tr class="memdesc:ac978019f05f68452a934ff09ee9a728b"><td class="mdescLeft">&#160;</td><td class="mdescRight">The quotes and the polling, in the shape the stock store shares. <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>The active crypto store: owns the appmessage crypto channel and hands everything else to the strip of quotes in <a class="el" href="quote__store_8h.html" title="The strip of quotes the stock and crypto stores share. It holds the quotes, saves and restores them,...">quote_store.h</a>, which it shares with the stock store. </p>
+</div><a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
+<a id="afad462cfc8bb3ea158e4e10662d0563b" name="afad462cfc8bb3ea158e4e10662d0563b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afad462cfc8bb3ea158e4e10662d0563b">&#9670;&#160;</a></span>CRYPTO_FIRST_ASK_MS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define CRYPTO_FIRST_ASK_MS&#160;&#160;&#160;900</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Delay before the first ask after launch, or the release, in ms. </p>
+<p>It fires from the event loop so appmessage is open by then, and lands after the stock store's first fetch so the two are not fighting over the outbox at boot. </p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="a1b528ac0e25050c0612ba883d0b05fbe" name="a1b528ac0e25050c0612ba883d0b05fbe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1b528ac0e25050c0612ba883d0b05fbe">&#9670;&#160;</a></span>on_crypto_strip()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void on_crypto_strip </td>
+          <td>(</td>
+          <td class="paramtype">const uint8_t *</td>          <td class="paramname"><span class="paramname"><em>buf</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint16_t</td>          <td class="paramname"><span class="paramname"><em>len</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Crypto channel. Takes the strip and puts it away. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">buf</td><td>The raw wire bytes. </td></tr>
+    <tr><td class="paramname">len</td><td>How many bytes there are. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
+<a id="a12db6f95a9de0719e5b773cca6c3fefb" name="a12db6f95a9de0719e5b773cca6c3fefb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a12db6f95a9de0719e5b773cca6c3fefb">&#9670;&#160;</a></span>CRYPTO_KIND</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structQuoteKind.html">QuoteKind</a> CRYPTO_KIND</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<b>Initial value:</b><div class="fragment"><div class="line">                                   = {</div>
+<div class="line">    .tag = <a class="code hl_define" href="group__lib__stores.html#ga8b7fa2a916cd41d64d59a8d8ed8f6a90">STORE_TAG_CRYPTO</a>,</div>
+<div class="line">    .has_places = <span class="keyword">true</span>,</div>
+<div class="line">    .first_ms = <a class="code hl_define" href="#afad462cfc8bb3ea158e4e10662d0563b">CRYPTO_FIRST_ASK_MS</a>,</div>
+<div class="line">    .request = <a class="code hl_function" href="group__lib__io.html#gaab577472f4f9a4e74bee153be6c4784e">appmessage_request_crypto</a>,</div>
+<div class="line">    .release = <a class="code hl_function" href="group__lib__io.html#ga37d2b8d14e84c4566e3f98d5086d4a11">appmessage_release_crypto</a>,</div>
+<div class="line">}</div>
+<div class="ttc" id="acrypto__store_8c_html_afad462cfc8bb3ea158e4e10662d0563b"><div class="ttname"><a href="#afad462cfc8bb3ea158e4e10662d0563b">CRYPTO_FIRST_ASK_MS</a></div><div class="ttdeci">#define CRYPTO_FIRST_ASK_MS</div><div class="ttdoc">Delay before the first ask after launch, or the release, in ms.</div><div class="ttdef"><b>Definition</b> crypto_store.c:23</div></div>
+<div class="ttc" id="agroup__lib__io_html_ga37d2b8d14e84c4566e3f98d5086d4a11"><div class="ttname"><a href="group__lib__io.html#ga37d2b8d14e84c4566e3f98d5086d4a11">appmessage_release_crypto</a></div><div class="ttdeci">void appmessage_release_crypto(void)</div><div class="ttdoc">Tells the phone the face no longer shows crypto, so it ends its subscription and stops waking the wat...</div><div class="ttdef"><b>Definition</b> appmessage.c:507</div></div>
+<div class="ttc" id="agroup__lib__io_html_gaab577472f4f9a4e74bee153be6c4784e"><div class="ttname"><a href="group__lib__io.html#gaab577472f4f9a4e74bee153be6c4784e">appmessage_request_crypto</a></div><div class="ttdeci">void appmessage_request_crypto(void)</div><div class="ttdoc">Asks the phone for its crypto pairs, which also tells it the face shows them, so it subscribes to the...</div><div class="ttdef"><b>Definition</b> appmessage.c:500</div></div>
+<div class="ttc" id="agroup__lib__stores_html_ga8b7fa2a916cd41d64d59a8d8ed8f6a90"><div class="ttname"><a href="group__lib__stores.html#ga8b7fa2a916cd41d64d59a8d8ed8f6a90">STORE_TAG_CRYPTO</a></div><div class="ttdeci">#define STORE_TAG_CRYPTO</div><div class="ttdoc">The crypto store&#39;s blob.</div><div class="ttdef"><b>Definition</b> store_persist.h:35</div></div>
+</div><!-- fragment -->
+<p>How the crypto store talks to the phone. Each quote carries its places, and only a plugin serves crypto, so the store tells the phone when the face stops showing it. </p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>src</b></li><li class="navelem"><b>c</b></li><li class="navelem"><b>pebble</b></li><li class="navelem"><b>io</b></li><li class="navelem"><b>stores</b></li><li class="navelem"><a href="crypto__store_8c.html">crypto_store.c</a></li>
+    <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

@@ -618,6 +618,7 @@ Macros</h2></td></tr>
 <tr class="memitem:ga19726e59e3c59c41210823d2d3dac836" id="r_ga19726e59e3c59c41210823d2d3dac836"><td class="memItemLeft"><a id="ga19726e59e3c59c41210823d2d3dac836" name="ga19726e59e3c59c41210823d2d3dac836"></a>
 #define&#160;</td><td class="memItemRight"><b>LAYOUT_INT_MAX</b>&#160;&#160;&#160;9999</td></tr>
 <tr class="memdesc:ga19726e59e3c59c41210823d2d3dac836"><td class="mdescLeft">&#160;</td><td class="mdescRight">The biggest number a layout field holds. Nothing the builder writes comes close. <br /></td></tr>
+<tr class="memitem:ga3c67c109edbbdab44304618301470a60" id="r_ga3c67c109edbbdab44304618301470a60"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ga3c67c109edbbdab44304618301470a60">FMT_SCALED_PLACES_MAX</a>&#160;&#160;&#160;9</td></tr>
 <tr class="memitem:gace94f04d01ec6679143f9937fc0d7d35" id="r_gace94f04d01ec6679143f9937fc0d7d35"><td class="memItemLeft"><a id="gace94f04d01ec6679143f9937fc0d7d35" name="gace94f04d01ec6679143f9937fc0d7d35"></a>
 #define&#160;</td><td class="memItemRight"><b>WEATHER_GROUP_CURRENT</b>&#160;&#160;&#160;(1u &lt;&lt; 0)</td></tr>
 <tr class="memdesc:gace94f04d01ec6679143f9937fc0d7d35"><td class="mdescLeft">&#160;</td><td class="mdescRight">The current temperature and sky arrived. <br /></td></tr>
@@ -1045,8 +1046,10 @@ Functions</h2></td></tr>
 <tr class="memdesc:ga3633a279bf5254234b2a8549d98e80de"><td class="mdescLeft">&#160;</td><td class="mdescRight">Format an integer with apostrophe thousands separators (e.g. 20358 -&gt; "20'358").  <br /></td></tr>
 <tr class="memitem:ga145e042f4414e0854e809ac7c7b086ca" id="r_ga145e042f4414e0854e809ac7c7b086ca"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga145e042f4414e0854e809ac7c7b086ca">fmt_int_or_dash</a> (char *buffer, size_t size, int value, const char *fmt)</td></tr>
 <tr class="memdesc:ga145e042f4414e0854e809ac7c7b086ca"><td class="mdescLeft">&#160;</td><td class="mdescRight">Format an integer, or "--" when there is no reading yet.  <br /></td></tr>
+<tr class="memitem:ga013d317efc15cf0d64a159e295a11b77" id="r_ga013d317efc15cf0d64a159e295a11b77"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga013d317efc15cf0d64a159e295a11b77">fmt_scaled</a> (char *buffer, size_t size, int value, uint8_t places, size_t width)</td></tr>
+<tr class="memdesc:ga013d317efc15cf0d64a159e295a11b77"><td class="mdescLeft">&#160;</td><td class="mdescRight">Format a number scaled by ten to some places, trimmed to a width, e.g. 1234 at 8 places -&gt; "0.00001234".  <br /></td></tr>
 <tr class="memitem:gafa9f63d99d2011c46da1397b798fc529" id="r_gafa9f63d99d2011c46da1397b798fc529"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#gafa9f63d99d2011c46da1397b798fc529">fmt_hundredths</a> (char *buffer, size_t size, int value)</td></tr>
-<tr class="memdesc:gafa9f63d99d2011c46da1397b798fc529"><td class="mdescLeft">&#160;</td><td class="mdescRight">Format hundredths as a two-decimal number, e.g. 26174 -&gt; "261.74".  <br /></td></tr>
+<tr class="memdesc:gafa9f63d99d2011c46da1397b798fc529"><td class="mdescLeft">&#160;</td><td class="mdescRight">Format hundredths as a two-decimal number, e.g. 26174 -&gt; "261.74". It is fmt_scaled at 2 places with no width.  <br /></td></tr>
 <tr class="memitem:gad8460f42bd55675f97ac3b2feae4fde0" id="r_gad8460f42bd55675f97ac3b2feae4fde0"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#gad8460f42bd55675f97ac3b2feae4fde0">fmt_pct_signed</a> (char *buffer, size_t size, int value)</td></tr>
 <tr class="memdesc:gad8460f42bd55675f97ac3b2feae4fde0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Format hundredths as a signed two-decimal percent, e.g. 125 -&gt; "+1.25%".  <br /></td></tr>
 <tr class="memitem:ga0f128dcb6dbe22caba62e2b47c1da00a" id="r_ga0f128dcb6dbe22caba62e2b47c1da00a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga0f128dcb6dbe22caba62e2b47c1da00a">text_to_upper</a> (char *s)</td></tr>
@@ -1119,8 +1122,8 @@ Functions</h2></td></tr>
 <tr class="memdesc:ga742467746b72e45dfda1d5862875bf76"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether there is a track to show, which is a title or an artist.  <br /></td></tr>
 <tr class="memitem:ga77ee9672eb59f523d0871ebda12fd0a3" id="r_ga77ee9672eb59f523d0871ebda12fd0a3"><td class="memItemLeft">static int&#160;</td><td class="memItemRight"><a class="el" href="#ga77ee9672eb59f523d0871ebda12fd0a3">phone_level_read</a> (int32_t sent)</td></tr>
 <tr class="memdesc:ga77ee9672eb59f523d0871ebda12fd0a3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads one level off the wire.  <br /></td></tr>
-<tr class="memitem:gacaf9695fcec823203cf5c23309448d8f" id="r_gacaf9695fcec823203cf5c23309448d8f"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#gacaf9695fcec823203cf5c23309448d8f">stock_wire_decode</a> (const uint8_t *buf, uint16_t len, <a class="el" href="structStockStrip.html">StockStrip</a> *out)</td></tr>
-<tr class="memdesc:gacaf9695fcec823203cf5c23309448d8f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Unpacks a watchlist off the wire.  <br /></td></tr>
+<tr class="memitem:gae1861f0f7c4dd773b2bf996c4755902f" id="r_gae1861f0f7c4dd773b2bf996c4755902f"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#gae1861f0f7c4dd773b2bf996c4755902f">stock_wire_decode</a> (const uint8_t *buf, uint16_t len, bool has_places, <a class="el" href="structStockStrip.html">StockStrip</a> *out)</td></tr>
+<tr class="memdesc:gae1861f0f7c4dd773b2bf996c4755902f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Unpacks a watchlist off the wire.  <br /></td></tr>
 <tr class="memitem:gaa8a79a3914a591d37a2080d4a9c2dd86" id="r_gaa8a79a3914a591d37a2080d4a9c2dd86"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#gaa8a79a3914a591d37a2080d4a9c2dd86">weather_hourly_decode</a> (const uint8_t *buf, uint16_t len, <a class="el" href="structWeatherHourly.html">WeatherHourly</a> *out)</td></tr>
 <tr class="memdesc:gaa8a79a3914a591d37a2080d4a9c2dd86"><td class="mdescLeft">&#160;</td><td class="mdescRight">Unpacks an hourly forecast off the wire.  <br /></td></tr>
 <tr class="memitem:gac4fcf3a860dea22cf18924b3c4783405" id="r_gac4fcf3a860dea22cf18924b3c4783405"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#gac4fcf3a860dea22cf18924b3c4783405">weather_daily_decode</a> (const uint8_t *buf, uint16_t len, <a class="el" href="structWeatherDaily.html">WeatherDaily</a> *out)</td></tr>
@@ -1136,6 +1139,21 @@ Functions</h2></td></tr>
 <div class="textblock"><p>Pure maths, clock, text, and unit helpers that need no watch SDK. </p>
 <p>Needing no SDK is what lets them be tested off the watch. Think .beats time, moon phase, weekday names, number formatting, and unit conversions.</p>
 </div><a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
+<a id="ga3c67c109edbbdab44304618301470a60" name="ga3c67c109edbbdab44304618301470a60"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga3c67c109edbbdab44304618301470a60">&#9670;&#160;</a></span>FMT_SCALED_PLACES_MAX</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define FMT_SCALED_PLACES_MAX&#160;&#160;&#160;9</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>The most decimal places fmt_scaled writes. Ten to the ninth is as far as an unsigned int goes. </p>
+
+</div>
+</div>
 <a id="gab7fd72ce9ee77760da8a5f42d85f6c0d" name="gab7fd72ce9ee77760da8a5f42d85f6c0d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#gab7fd72ce9ee77760da8a5f42d85f6c0d">&#9670;&#160;</a></span>FRAME_WIRE_BUDGET_CAP</h2>
 
@@ -2700,8 +2718,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Format hundredths as a two-decimal number, e.g. 26174 -&gt; "261.74". </p>
-<p>Prices and the like ride the wire as whole hundredths so they never touch a float. The sign is written out front rather than left to the whole part, which is what makes -50 read as "-0.50" instead of losing its minus to a whole part of zero.</p>
+<p>Format hundredths as a two-decimal number, e.g. 26174 -&gt; "261.74". It is fmt_scaled at 2 places with no width. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[out]</td><td class="paramname">buffer</td><td>Output buffer. </td></tr>
@@ -2787,6 +2804,56 @@ Functions</h2></td></tr>
     <tr><td class="paramdir">[out]</td><td class="paramname">buffer</td><td>Output buffer. </td></tr>
     <tr><td class="paramdir"></td><td class="paramname">size</td><td>Buffer size. </td></tr>
     <tr><td class="paramdir"></td><td class="paramname">value</td><td>The percent times 100, signed. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga013d317efc15cf0d64a159e295a11b77" name="ga013d317efc15cf0d64a159e295a11b77"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga013d317efc15cf0d64a159e295a11b77">&#9670;&#160;</a></span>fmt_scaled()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void fmt_scaled </td>
+          <td>(</td>
+          <td class="paramtype">char *</td>          <td class="paramname"><span class="paramname"><em>buffer</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>size</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>value</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>places</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>width</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Format a number scaled by ten to some places, trimmed to a width, e.g. 1234 at 8 places -&gt; "0.00001234". </p>
+<p>Prices ride the wire as whole numbers so they never touch a float, with the places saying where the point goes. The sign is written out front rather than left to the whole part, which is what makes -50 at 2 places read as "-0.50" instead of losing its minus to a whole part of zero.</p>
+<p>With a width, places come off the end one at a time, rounded, until the text fits in that many characters, sign and point included. The whole part is never cut, since a price missing a digit reads as a different price. So 9812345 at 2 places in a width of 5 reads "98123", and a whole part wider than the width comes out whole. A width of 0 keeps every place.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[out]</td><td class="paramname">buffer</td><td>Output buffer. </td></tr>
+    <tr><td class="paramdir"></td><td class="paramname">size</td><td>Buffer size. </td></tr>
+    <tr><td class="paramdir"></td><td class="paramname">value</td><td>The number times ten to <code class="param">places</code>. </td></tr>
+    <tr><td class="paramdir"></td><td class="paramname">places</td><td>How many decimal places <code class="param">value</code> is scaled by, up to FMT_SCALED_PLACES_MAX. More are read as the most. </td></tr>
+    <tr><td class="paramdir"></td><td class="paramname">width</td><td>The most characters the text can take, or 0 for no limit. </td></tr>
   </table>
   </dd>
 </dl>
@@ -6325,8 +6392,8 @@ Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="gacaf9695fcec823203cf5c23309448d8f" name="gacaf9695fcec823203cf5c23309448d8f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#gacaf9695fcec823203cf5c23309448d8f">&#9670;&#160;</a></span>stock_wire_decode()</h2>
+<a id="gae1861f0f7c4dd773b2bf996c4755902f" name="gae1861f0f7c4dd773b2bf996c4755902f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae1861f0f7c4dd773b2bf996c4755902f">&#9670;&#160;</a></span>stock_wire_decode()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -6344,18 +6411,24 @@ Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>has_places</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
           <td class="paramtype"><a class="el" href="structStockStrip.html">StockStrip</a> *</td>          <td class="paramname"><span class="paramname"><em>out</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 <p>Unpacks a watchlist off the wire. </p>
-<p>Layout is [count] then per slot [ok][price int32 LE cents][pct int16 LE hundredths][symLen] [sym bytes]. A count past what the strip holds is pinned to it rather than walking off the end.</p>
+<p>Layout is [count] then per slot [ok][price int32 LE cents][pct int16 LE hundredths][symLen] [sym bytes]. A strip with places carries one more byte in each slot, right after ok, saying how many decimal places its price is scaled by, so [ok][places][price int32 LE][pct][symLen][sym]. A strip without them reads every slot at 2 places. A count past what the strip holds is pinned to it rather than walking off the end, and a slot with more places than STOCK_PLACES_MAX is refused.</p>
 <p>Nothing is written to <code class="param">out</code> until the whole run reads clean, so a message that stops halfway leaves the caller's last good watchlist alone rather than half replacing it.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir"></td><td class="paramname">buf</td><td>The raw wire bytes. </td></tr>
     <tr><td class="paramdir"></td><td class="paramname">len</td><td>How many bytes there are. </td></tr>
+    <tr><td class="paramdir"></td><td class="paramname">has_places</td><td>True for a strip whose slots carry their places, such as the crypto strip. </td></tr>
     <tr><td class="paramdir">[out]</td><td class="paramname">out</td><td>Receives the watchlist. Untouched unless this returns true. </td></tr>
   </table>
   </dd>

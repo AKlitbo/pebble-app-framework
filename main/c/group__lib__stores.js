@@ -2,6 +2,8 @@ var group__lib__stores =
 [
     [ "calendar_store.c", "calendar__store_8c.html", null ],
     [ "calendar_store.h", "calendar__store_8h.html", null ],
+    [ "crypto_store.c", "crypto__store_8c.html", null ],
+    [ "crypto_store.h", "crypto__store_8h.html", null ],
     [ "health_hr_day.c", "health__hr__day_8c.html", null ],
     [ "health_hr_history.c", "health__hr__history_8c.html", null ],
     [ "health_hrv.c", "health__hrv_8c.html", null ],
@@ -16,6 +18,8 @@ var group__lib__stores =
     [ "music_store.h", "music__store_8h.html", null ],
     [ "phone_store.c", "phone__store_8c.html", null ],
     [ "phone_store.h", "phone__store_8h.html", null ],
+    [ "quote_store.c", "quote__store_8c.html", null ],
+    [ "quote_store.h", "quote__store_8h.html", null ],
     [ "stock_store.c", "stock__store_8c.html", null ],
     [ "stock_store.h", "stock__store_8h.html", null ],
     [ "store_cadence.c", "store__cadence_8c.html", null ],
@@ -41,6 +45,14 @@ var group__lib__stores =
     ] ],
     [ "CalendarSeed", "structCalendarSeed.html", [
       [ "strip", "structCalendarSeed.html#ae30b59c3ff9a7e08801f875e88e94e50", null ]
+    ] ],
+    [ "CryptoConfig", "structCryptoConfig.html", [
+      [ "live", "structCryptoConfig.html#ad8bfe14672ab2eb183166d070ddf7018", null ],
+      [ "persist_key", "structCryptoConfig.html#ad140680a513998f7ffef537a61c9bcae", null ],
+      [ "poll_min", "structCryptoConfig.html#a75d66831593dab83e87277ec2c1cf447", null ]
+    ] ],
+    [ "CryptoSeed", "structCryptoSeed.html", [
+      [ "strip", "structCryptoSeed.html#a003592fb9fbcff3c597dc9630d13a4ab", null ]
     ] ],
     [ "HealthHrvConfig", "structHealthHrvConfig.html", [
       [ "count", "structHealthHrvConfig.html#aa23c616a682cecedddf36b6569275652", null ],
@@ -115,6 +127,27 @@ var group__lib__stores =
     [ "PhoneSeed", "structPhoneSeed.html", [
       [ "battery", "structPhoneSeed.html#a89def13debe62b82f2e4843a1b3cf63e", null ]
     ] ],
+    [ "QuoteKind", "structQuoteKind.html", [
+      [ "first_ms", "structQuoteKind.html#a5b44efc0a3b66f0bd77708aeff55d7b8", null ],
+      [ "has_places", "structQuoteKind.html#ad8d24e3f743e58a0ab8602496d1adf7c", null ],
+      [ "release", "structQuoteKind.html#a9fe1528d5972a83d35e4675249596fe7", null ],
+      [ "request", "structQuoteKind.html#acebe5387ee493ef87afc1f4ee23e2574", null ],
+      [ "tag", "structQuoteKind.html#af732d5393657b0a1d638631a88dfe8c1", null ]
+    ] ],
+    [ "QuoteBlob", "structQuoteBlob.html", [
+      [ "last_sync", "structQuoteBlob.html#a744c4f98e99f4488f8e150a30ba0a6b6", null ],
+      [ "strip", "structQuoteBlob.html#a22df3990e1a69fc0bbba951a1d59c3fe", null ],
+      [ "tag", "structQuoteBlob.html#ac6de9d2b82a95638bbe342f1ab2b1301", null ]
+    ] ],
+    [ "QuoteStore", "structQuoteStore.html", [
+      [ "blob", "structQuoteStore.html#af873d5ea1990b3f62c058b0cc024a40a", null ],
+      [ "cb", "structQuoteStore.html#ad8d740fd754ae755c5475a7f8e5ab079", null ],
+      [ "fetch", "structQuoteStore.html#ac6970c2c6aaee6a671d4865264a62e5c", null ],
+      [ "kind", "structQuoteStore.html#ad287f2ba03dc6fb5eb737d47f83ec2f0", null ],
+      [ "persist_key", "structQuoteStore.html#a9372791399c027b62fc4fb4bc522d71e", null ],
+      [ "release_timer", "structQuoteStore.html#ac3d81fee32e1b2fcccc34def30fb6568", null ],
+      [ "saved_sum", "structQuoteStore.html#a2b852b7752050433275ae12ad2c2edaf", null ]
+    ] ],
     [ "StockConfig", "structStockConfig.html", [
       [ "live", "structStockConfig.html#ae0699f32855948ce685614e570317f38", null ],
       [ "persist_key", "structStockConfig.html#a35aea9539901a173b4dc1343054dff80", null ],
@@ -169,9 +202,9 @@ var group__lib__stores =
       [ "wind_dir", "structWeatherSeed.html#abe78d980ed72ae675e9e9c4aac94baf5", null ],
       [ "wind_kmh", "structWeatherSeed.html#a709b8a2cb2aa19136736b221aa2b600d", null ]
     ] ],
-    [ "[struct].s_hours", "struct_0fstruct_0e_8s__hours.html", [
-      [ "step_hourly", "struct_0fstruct_0e_8s__hours.html#abd059fa328e9264564b60957fb56696f", null ],
-      [ "step_hours", "struct_0fstruct_0e_8s__hours.html#a848ed5523b067bf05dd5907529261202", null ]
+    [ "[struct].s_window", "struct_0fstruct_0e_8s__window.html", [
+      [ "hr_history", "struct_0fstruct_0e_8s__window.html#a4d76d9a5f88589d6d9c83fab6cb4be15", null ],
+      [ "hr_last_min", "struct_0fstruct_0e_8s__window.html#a9b95b17d3bad6b5c13592bb635aab58f", null ]
     ] ],
     [ "[struct].s_state", "struct_0fstruct_0e_8s__state.html", [
       [ "active_min", "struct_0fstruct_0e_8s__state.html#a11d0ef78d29da6a774cd888998da275f", null ],
@@ -181,20 +214,17 @@ var group__lib__stores =
       [ "distance_m", "struct_0fstruct_0e_8s__state.html#a6bae943d352d4ea4b1a3f3085e626110", null ],
       [ "hr", "struct_0fstruct_0e_8s__state.html#a69dfa550f32ab21f5c6c5d378d8acd7f", null ],
       [ "last_sync", "struct_0fstruct_0e_8s__state.html#a76fab064443fccad957cca54b5bf2c27", null ],
-      [ "last_sync", "struct_0fstruct_0e_8s__state.html#a71acacf736c0662ae8a364a757778e46", null ],
       [ "lat", "struct_0fstruct_0e_8s__state.html#a49d22b97f22f8f3b5f52e9c3f5320abd", null ],
       [ "link", "struct_0fstruct_0e_8s__state.html#a21ac9c99ae8ee34bcc3bc028d7e10495", null ],
       [ "lon", "struct_0fstruct_0e_8s__state.html#ab9a6be89c66daedb8c2c8cf463e543e9", null ],
       [ "sleep_min", "struct_0fstruct_0e_8s__state.html#a4ff82846014207e0597ba097ec0aa0c8", null ],
       [ "steps", "struct_0fstruct_0e_8s__state.html#ae463a880e2607355d222974f60b31907", null ],
       [ "strip", "struct_0fstruct_0e_8s__state.html#a159cde20b06213ce3c284be791802f9d", null ],
-      [ "strip", "struct_0fstruct_0e_8s__state.html#a67444768cf8bf88bd0e079bfc6f9378a", null ],
-      [ "tag", "struct_0fstruct_0e_8s__state.html#a6b42b043dd8aa439301e3ef7f088d97e", null ],
-      [ "tag", "struct_0fstruct_0e_8s__state.html#aa3436b4f53e574810565c9b29d0042d5", null ]
+      [ "tag", "struct_0fstruct_0e_8s__state.html#a6b42b043dd8aa439301e3ef7f088d97e", null ]
     ] ],
-    [ "[struct].s_window", "struct_0fstruct_0e_8s__window.html", [
-      [ "hr_history", "struct_0fstruct_0e_8s__window.html#a4d76d9a5f88589d6d9c83fab6cb4be15", null ],
-      [ "hr_last_min", "struct_0fstruct_0e_8s__window.html#a9b95b17d3bad6b5c13592bb635aab58f", null ]
+    [ "[struct].s_hours", "struct_0fstruct_0e_8s__hours.html", [
+      [ "step_hourly", "struct_0fstruct_0e_8s__hours.html#abd059fa328e9264564b60957fb56696f", null ],
+      [ "step_hours", "struct_0fstruct_0e_8s__hours.html#a848ed5523b067bf05dd5907529261202", null ]
     ] ],
     [ "HEALTH_HR_DAY", "group__lib__stores.html#ga5f959c79f659728bb1df249db66cefaf", null ],
     [ "HEALTH_HR_HISTORY", "group__lib__stores.html#gaf58a7b0cae4bb710b1c4834cd90df0ba", null ],
@@ -203,6 +233,7 @@ var group__lib__stores =
     [ "STORE_CADENCE_MAX", "group__lib__stores.html#ga60f6d598b8ff59f299aa4ded2e48b695", null ],
     [ "STORE_READING_SIZE", "group__lib__stores.html#ga50fd63663c9be7ae50341d6862e04150", null ],
     [ "STORE_TAG_CALENDAR", "group__lib__stores.html#ga71057ac435b7b29a882b011053659d86", null ],
+    [ "STORE_TAG_CRYPTO", "group__lib__stores.html#ga8b7fa2a916cd41d64d59a8d8ed8f6a90", null ],
     [ "STORE_TAG_HEALTH", "group__lib__stores.html#ga31737569cb65fc760932f244727a568d", null ],
     [ "STORE_TAG_HRV", "group__lib__stores.html#ga5dd549de392b92225c04280a50970e14", null ],
     [ "STORE_TAG_LOCATION", "group__lib__stores.html#gaa19bf75ee3cb87a3a31a97238f4dcf73", null ],
@@ -211,6 +242,7 @@ var group__lib__stores =
     [ "SYSTEM_STORE_LINK_LISTENER_COUNT", "group__lib__stores.html#ga3b630fdde16d8d25ef3e24c50021837d", null ],
     [ "SYSTEM_STORE_LINK_LISTENER_SLOTS", "group__lib__stores.html#ga6289cea1d412d1482a2e5f5dff987a58", null ],
     [ "SYSTEM_STORE_LISTENS_CALENDAR", "group__lib__stores.html#ga5bc539bc0d11cc025e1a2af0b1c950b1", null ],
+    [ "SYSTEM_STORE_LISTENS_CRYPTO", "group__lib__stores.html#gaebc438db30ac5119e40e68f6c9c1379f", null ],
     [ "SYSTEM_STORE_LISTENS_FRAMES", "group__lib__stores.html#ga145898829a0bbaa0b3b4bcfee29bfe7b", null ],
     [ "SYSTEM_STORE_LISTENS_MUSIC", "group__lib__stores.html#gafb83e889fc10f054eb75c665b53d6de1", null ],
     [ "SYSTEM_STORE_LISTENS_PHONE", "group__lib__stores.html#ga81426744fd8e4b25e4b1e746e01a86cd", null ],
@@ -228,6 +260,12 @@ var group__lib__stores =
     [ "calendar_store_reconfigure", "group__lib__stores.html#gade1a2a8d19355c64e027ed3b89479f0e", null ],
     [ "calendar_store_strip", "group__lib__stores.html#gabbe75636f8fd3bbc25e5907b8b703478", null ],
     [ "calendar_store_subscribe", "group__lib__stores.html#ga83e9c3f206ad5ced9e3d6c50cb0fa96b", null ],
+    [ "crypto_store_age_s", "group__lib__stores.html#ga6379084ef539b99b7229bcc1627b96cb", null ],
+    [ "crypto_store_init", "group__lib__stores.html#gaf85e9c16b24f3a8c7e4417b9df7f2ede", null ],
+    [ "crypto_store_reconfigure", "group__lib__stores.html#ga11517219ce17d3c692c534bded09052f", null ],
+    [ "crypto_store_slot", "group__lib__stores.html#ga0e2dd63c14df31851de4d12c7219ed90", null ],
+    [ "crypto_store_strip", "group__lib__stores.html#ga0613a3c3e4ebe4dbc73449247478fc17", null ],
+    [ "crypto_store_subscribe", "group__lib__stores.html#ga347929caeda59a05cbfeee3a0c3710f8", null ],
     [ "health_hour_start", "group__lib__stores.html#ga0ea9c8677cce316fa3d469d08faafc52", null ],
     [ "health_hrv_live", "group__lib__stores.html#gab389960f3a525c0eaf80a93a62171c5f", null ],
     [ "health_hrv_log", "group__lib__stores.html#ga72d9d6bfe8bca402429ac3e0c09845ae", null ],
@@ -290,6 +328,13 @@ var group__lib__stores =
     [ "phone_store_init", "group__lib__stores.html#gadd2ca01419697d7f37ae4fe64ac8efb7", null ],
     [ "phone_store_no_plugin", "group__lib__stores.html#ga21a92fab0b359a3cde171f06177da305", null ],
     [ "phone_store_subscribe", "group__lib__stores.html#ga9782ad57861fed3323134ef011ea1826", null ],
+    [ "quote_store_age_s", "group__lib__stores.html#gacaa1442832bf7b7fa8e0cb18074dd677", null ],
+    [ "quote_store_init", "group__lib__stores.html#gada43b1823f5880bdeef3e6dc0f5232e2", null ],
+    [ "quote_store_on_link", "group__lib__stores.html#ga0dfaafdc7dae1c718244b83f8ad28dd3", null ],
+    [ "quote_store_reconfigure", "group__lib__stores.html#ga8c01c1499b88d3295e1d4e3ba64e7157", null ],
+    [ "quote_store_slot", "group__lib__stores.html#gaa537c6081398195e79baa524de8d5c75", null ],
+    [ "quote_store_take", "group__lib__stores.html#gafad8b8616124093c6825c181935789b0", null ],
+    [ "quote_store_turn", "group__lib__stores.html#ga649354d71f520e9ac47908f73e8ff598", null ],
     [ "stock_store_age_s", "group__lib__stores.html#ga5074e747148193546c869652ea01584d", null ],
     [ "stock_store_init", "group__lib__stores.html#gaec0631f8c075d9a6c76e2f6f386f3970", null ],
     [ "stock_store_reconfigure", "group__lib__stores.html#gaf5880da69fee6e18843b989032e67836", null ],

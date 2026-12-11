@@ -198,17 +198,24 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('number__format
 <p>Pure number formatting, no SDK behind it.  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &lt;stddef.h&gt;</code><br />
+<code>#include &lt;stdint.h&gt;</code><br />
 </div>
 <p><a href="number__format_8h_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
+Macros</h2></td></tr>
+<tr class="memitem:ga3c67c109edbbdab44304618301470a60" id="r_ga3c67c109edbbdab44304618301470a60"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="group__lib__core.html#ga3c67c109edbbdab44304618301470a60">FMT_SCALED_PLACES_MAX</a>&#160;&#160;&#160;9</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:ga3633a279bf5254234b2a8549d98e80de" id="r_ga3633a279bf5254234b2a8549d98e80de"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group__lib__core.html#ga3633a279bf5254234b2a8549d98e80de">number_group</a> (char *buffer, size_t size, int value)</td></tr>
 <tr class="memdesc:ga3633a279bf5254234b2a8549d98e80de"><td class="mdescLeft">&#160;</td><td class="mdescRight">Format an integer with apostrophe thousands separators (e.g. 20358 -&gt; "20'358").  <br /></td></tr>
 <tr class="memitem:ga145e042f4414e0854e809ac7c7b086ca" id="r_ga145e042f4414e0854e809ac7c7b086ca"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group__lib__core.html#ga145e042f4414e0854e809ac7c7b086ca">fmt_int_or_dash</a> (char *buffer, size_t size, int value, const char *fmt)</td></tr>
 <tr class="memdesc:ga145e042f4414e0854e809ac7c7b086ca"><td class="mdescLeft">&#160;</td><td class="mdescRight">Format an integer, or "--" when there is no reading yet.  <br /></td></tr>
+<tr class="memitem:ga013d317efc15cf0d64a159e295a11b77" id="r_ga013d317efc15cf0d64a159e295a11b77"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group__lib__core.html#ga013d317efc15cf0d64a159e295a11b77">fmt_scaled</a> (char *buffer, size_t size, int value, uint8_t places, size_t width)</td></tr>
+<tr class="memdesc:ga013d317efc15cf0d64a159e295a11b77"><td class="mdescLeft">&#160;</td><td class="mdescRight">Format a number scaled by ten to some places, trimmed to a width, e.g. 1234 at 8 places -&gt; "0.00001234".  <br /></td></tr>
 <tr class="memitem:gafa9f63d99d2011c46da1397b798fc529" id="r_gafa9f63d99d2011c46da1397b798fc529"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group__lib__core.html#gafa9f63d99d2011c46da1397b798fc529">fmt_hundredths</a> (char *buffer, size_t size, int value)</td></tr>
-<tr class="memdesc:gafa9f63d99d2011c46da1397b798fc529"><td class="mdescLeft">&#160;</td><td class="mdescRight">Format hundredths as a two-decimal number, e.g. 26174 -&gt; "261.74".  <br /></td></tr>
+<tr class="memdesc:gafa9f63d99d2011c46da1397b798fc529"><td class="mdescLeft">&#160;</td><td class="mdescRight">Format hundredths as a two-decimal number, e.g. 26174 -&gt; "261.74". It is fmt_scaled at 2 places with no width.  <br /></td></tr>
 <tr class="memitem:gad8460f42bd55675f97ac3b2feae4fde0" id="r_gad8460f42bd55675f97ac3b2feae4fde0"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group__lib__core.html#gad8460f42bd55675f97ac3b2feae4fde0">fmt_pct_signed</a> (char *buffer, size_t size, int value)</td></tr>
 <tr class="memdesc:gad8460f42bd55675f97ac3b2feae4fde0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Format hundredths as a signed two-decimal percent, e.g. 125 -&gt; "+1.25%".  <br /></td></tr>
 </table>

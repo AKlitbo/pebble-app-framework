@@ -2,6 +2,8 @@ var dir_24e1901d938447468b1b02606c23c789 =
 [
     [ "calendar_store.c", "calendar__store_8c.html", "calendar__store_8c" ],
     [ "calendar_store.h", "calendar__store_8h.html", "calendar__store_8h" ],
+    [ "crypto_store.c", "crypto__store_8c.html", "crypto__store_8c" ],
+    [ "crypto_store.h", "crypto__store_8h.html", "crypto__store_8h" ],
     [ "health_hr_day.c", "health__hr__day_8c.html", "health__hr__day_8c" ],
     [ "health_hr_history.c", "health__hr__history_8c.html", "health__hr__history_8c" ],
     [ "health_hrv.c", "health__hrv_8c.html", "health__hrv_8c" ],
@@ -16,6 +18,8 @@ var dir_24e1901d938447468b1b02606c23c789 =
     [ "music_store.h", "music__store_8h.html", "music__store_8h" ],
     [ "phone_store.c", "phone__store_8c.html", "phone__store_8c" ],
     [ "phone_store.h", "phone__store_8h.html", "phone__store_8h" ],
+    [ "quote_store.c", "quote__store_8c.html", "quote__store_8c" ],
+    [ "quote_store.h", "quote__store_8h.html", "quote__store_8h" ],
     [ "stock_store.c", "stock__store_8c.html", "stock__store_8c" ],
     [ "stock_store.h", "stock__store_8h.html", "stock__store_8h" ],
     [ "store_cadence.c", "store__cadence_8c.html", "store__cadence_8c" ],

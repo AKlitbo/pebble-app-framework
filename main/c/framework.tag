@@ -3057,6 +3057,20 @@
       <anchor>ga145e042f4414e0854e809ac7c7b086ca</anchor>
       <arglist>(char *buffer, size_t size, int value, const char *fmt)</arglist>
     </member>
+    <member kind="function" static="yes">
+      <type>static void</type>
+      <name>write_scaled</name>
+      <anchorfile>number__format_8c.html</anchorfile>
+      <anchor>ac829949d46b00c89f2f75afc2b5a3a0b</anchor>
+      <arglist>(char *out, bool negative, unsigned int scaled, uint8_t shown)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>fmt_scaled</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga013d317efc15cf0d64a159e295a11b77</anchor>
+      <arglist>(char *buffer, size_t size, int value, uint8_t places, size_t width)</arglist>
+    </member>
     <member kind="function">
       <type>void</type>
       <name>fmt_hundredths</name>
@@ -3071,11 +3085,25 @@
       <anchor>gad8460f42bd55675f97ac3b2feae4fde0</anchor>
       <arglist>(char *buffer, size_t size, int value)</arglist>
     </member>
+    <member kind="variable" static="yes">
+      <type>static const unsigned int</type>
+      <name>POWERS_OF_TEN</name>
+      <anchorfile>number__format_8c.html</anchorfile>
+      <anchor>ab06547396031b0800e64465df1f7bf29</anchor>
+      <arglist>[FMT_SCALED_PLACES_MAX+1]</arglist>
+    </member>
   </compound>
   <compound kind="file">
     <name>number_format.h</name>
     <path>src/c/core/text/</path>
     <filename>number__format_8h.html</filename>
+    <member kind="define">
+      <type>#define</type>
+      <name>FMT_SCALED_PLACES_MAX</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga3c67c109edbbdab44304618301470a60</anchor>
+      <arglist></arglist>
+    </member>
     <member kind="function">
       <type>void</type>
       <name>number_group</name>
@@ -3089,6 +3117,13 @@
       <anchorfile>group__lib__core.html</anchorfile>
       <anchor>ga145e042f4414e0854e809ac7c7b086ca</anchor>
       <arglist>(char *buffer, size_t size, int value, const char *fmt)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>fmt_scaled</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga013d317efc15cf0d64a159e295a11b77</anchor>
+      <arglist>(char *buffer, size_t size, int value, uint8_t places, size_t width)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -4328,12 +4363,19 @@
     <includes id="stock__wire_8h" name="stock_wire.h" local="yes" import="no" module="no" objc="no">wire/stock_wire.h</includes>
     <includes id="bytes__le_8h" name="bytes_le.h" local="yes" import="no" module="no" objc="no">io/bytes_le.h</includes>
     <includes id="cstring__fit_8h" name="cstring_fit.h" local="yes" import="no" module="no" objc="no">text/cstring_fit.h</includes>
+    <member kind="define">
+      <type>#define</type>
+      <name>STOCK_WIRE_CENTS</name>
+      <anchorfile>stock__wire_8c.html</anchorfile>
+      <anchor>a1f78972febe35b5ea15448ff76627ca9</anchor>
+      <arglist></arglist>
+    </member>
     <member kind="function">
       <type>bool</type>
       <name>stock_wire_decode</name>
       <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>gacaf9695fcec823203cf5c23309448d8f</anchor>
-      <arglist>(const uint8_t *buf, uint16_t len, StockStrip *out)</arglist>
+      <anchor>gae1861f0f7c4dd773b2bf996c4755902f</anchor>
+      <arglist>(const uint8_t *buf, uint16_t len, bool has_places, StockStrip *out)</arglist>
     </member>
   </compound>
   <compound kind="file">
@@ -4347,8 +4389,8 @@
       <type>bool</type>
       <name>stock_wire_decode</name>
       <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>gacaf9695fcec823203cf5c23309448d8f</anchor>
-      <arglist>(const uint8_t *buf, uint16_t len, StockStrip *out)</arglist>
+      <anchor>gae1861f0f7c4dd773b2bf996c4755902f</anchor>
+      <arglist>(const uint8_t *buf, uint16_t len, bool has_places, StockStrip *out)</arglist>
     </member>
   </compound>
   <compound kind="file">
@@ -4412,6 +4454,13 @@
       <name>STOCK_SYMBOL_LEN</name>
       <anchorfile>wire__caps_8g_8h.html</anchorfile>
       <anchor>a12ebf366686d792fba83b752e39cb3f9</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>STOCK_PLACES_MAX</name>
+      <anchorfile>wire__caps_8g_8h.html</anchorfile>
+      <anchor>ab96fe3449d5cf8dbe6c2711fcb2f2375</anchor>
       <arglist></arglist>
     </member>
     <member kind="define">
@@ -4697,6 +4746,13 @@
     </member>
     <member kind="function">
       <type>void</type>
+      <name>appmessage_on_crypto_strip</name>
+      <anchorfile>group__lib__io.html</anchorfile>
+      <anchor>ga7d22a751e2606b77361fc71c605b3aa7</anchor>
+      <arglist>(StockStripHandler cb)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
       <name>appmessage_on_phone_battery</name>
       <anchorfile>group__lib__io.html</anchorfile>
       <anchor>ga067bf9e32b6a13413d5157b17e86147c</anchor>
@@ -4793,6 +4849,13 @@
       <anchor>a4d5c99898dbd4b6c81ee21ab84e99965</anchor>
       <arglist>(OutboxKind kind, int retries)</arglist>
     </member>
+    <member kind="function" static="yes">
+      <type>static void</type>
+      <name>enqueue_shown</name>
+      <anchorfile>appmessage_8c.html</anchorfile>
+      <anchor>a0634e145e1fa9873a56bbc18a35e01f8</anchor>
+      <arglist>(OutboxKind kind, bool *shown, bool wanted)</arglist>
+    </member>
     <member kind="function">
       <type>void</type>
       <name>appmessage_send_frame_request</name>
@@ -4823,6 +4886,13 @@
     </member>
     <member kind="function">
       <type>void</type>
+      <name>appmessage_release_stock</name>
+      <anchorfile>group__lib__io.html</anchorfile>
+      <anchor>ga71a8198da675ba8f53d017e5b94bd2c4</anchor>
+      <arglist>(void)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
       <name>appmessage_request_calendar</name>
       <anchorfile>group__lib__io.html</anchorfile>
       <anchor>gac18380f0c5fdc613452b569ef4d88c35</anchor>
@@ -4840,6 +4910,20 @@
       <name>appmessage_release_phone</name>
       <anchorfile>group__lib__io.html</anchorfile>
       <anchor>ga10253f63237c35a8ab75a86fea4f8554</anchor>
+      <arglist>(void)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>appmessage_request_crypto</name>
+      <anchorfile>group__lib__io.html</anchorfile>
+      <anchor>gaab577472f4f9a4e74bee153be6c4784e</anchor>
+      <arglist>(void)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>appmessage_release_crypto</name>
+      <anchorfile>group__lib__io.html</anchorfile>
+      <anchor>ga37d2b8d14e84c4566e3f98d5086d4a11</anchor>
       <arglist>(void)</arglist>
     </member>
     <member kind="function">
@@ -5103,6 +5187,13 @@
     </member>
     <member kind="function">
       <type>void</type>
+      <name>appmessage_on_crypto_strip</name>
+      <anchorfile>group__lib__io.html</anchorfile>
+      <anchor>ga7d22a751e2606b77361fc71c605b3aa7</anchor>
+      <arglist>(StockStripHandler cb)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
       <name>appmessage_on_calendar_strip</name>
       <anchorfile>group__lib__io.html</anchorfile>
       <anchor>ga1ab2899a032be1fe4ab307e70f8bf3cd</anchor>
@@ -5201,6 +5292,13 @@
     </member>
     <member kind="function">
       <type>void</type>
+      <name>appmessage_release_stock</name>
+      <anchorfile>group__lib__io.html</anchorfile>
+      <anchor>ga71a8198da675ba8f53d017e5b94bd2c4</anchor>
+      <arglist>(void)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
       <name>appmessage_request_calendar</name>
       <anchorfile>group__lib__io.html</anchorfile>
       <anchor>gac18380f0c5fdc613452b569ef4d88c35</anchor>
@@ -5218,6 +5316,20 @@
       <name>appmessage_release_phone</name>
       <anchorfile>group__lib__io.html</anchorfile>
       <anchor>ga10253f63237c35a8ab75a86fea4f8554</anchor>
+      <arglist>(void)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>appmessage_request_crypto</name>
+      <anchorfile>group__lib__io.html</anchorfile>
+      <anchor>gaab577472f4f9a4e74bee153be6c4784e</anchor>
+      <arglist>(void)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>appmessage_release_crypto</name>
+      <anchorfile>group__lib__io.html</anchorfile>
+      <anchor>ga37d2b8d14e84c4566e3f98d5086d4a11</anchor>
       <arglist>(void)</arglist>
     </member>
     <member kind="function">
@@ -5595,6 +5707,13 @@
     </member>
     <member kind="define">
       <type>#define</type>
+      <name>OUTBOX_CRYPTO_SLOTS</name>
+      <anchorfile>group__lib__io.html</anchorfile>
+      <anchor>ga2ae89e5840ceb52b80e66a2f58beb43b</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
       <name>OUTBOX_FRAMES_SLOTS</name>
       <anchorfile>group__lib__io.html</anchorfile>
       <anchor>gac8c184cfe3893001ce0b357073c20ac4</anchor>
@@ -5668,6 +5787,12 @@
       <anchor>gga247b62ae1a0fa87cef6e3e8b7f738f17a9891bb012ea027ddba018ec43085f41e</anchor>
       <arglist></arglist>
     </member>
+    <member kind="enumvalue">
+      <name>OUTBOX_CRYPTO</name>
+      <anchorfile>group__lib__io.html</anchorfile>
+      <anchor>gga247b62ae1a0fa87cef6e3e8b7f738f17a451f37dfc9dc5e2d1e57ba5ddbf59c08</anchor>
+      <arglist></arglist>
+    </member>
     <member kind="function" static="yes">
       <type>static bool</type>
       <name>outbox_busy</name>
@@ -5687,6 +5812,20 @@
       <name>outbox_push</name>
       <anchorfile>group__lib__io.html</anchorfile>
       <anchor>ga219aad77cbe9215d9c3cd1aacd33a457</anchor>
+      <arglist>(OutboxQueue *outbox, OutboxKind kind, int retries)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static bool</type>
+      <name>outbox_queued</name>
+      <anchorfile>group__lib__io.html</anchorfile>
+      <anchor>ga61f141d0e03b5998406b6e8ba6001f37</anchor>
+      <arglist>(const OutboxQueue *outbox, OutboxKind kind)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static bool</type>
+      <name>outbox_push_changed</name>
+      <anchorfile>group__lib__io.html</anchorfile>
+      <anchor>ga0a47c1a67c21a2a9d395230901f44f42</anchor>
       <arglist>(OutboxQueue *outbox, OutboxKind kind, int retries)</arglist>
     </member>
     <member kind="function" static="yes">
@@ -5918,6 +6057,145 @@
       <name>calendar_store_age_s</name>
       <anchorfile>group__lib__stores.html</anchorfile>
       <anchor>ga53bd3d81fba50d07ccee2739d53c22ae</anchor>
+      <arglist>(void)</arglist>
+    </member>
+  </compound>
+  <compound kind="file">
+    <name>crypto_store.c</name>
+    <path>src/c/pebble/io/stores/</path>
+    <filename>crypto__store_8c.html</filename>
+    <includes id="crypto__store_8h" name="crypto_store.h" local="yes" import="no" module="no" objc="no">io/stores/crypto_store.h</includes>
+    <includes id="appmessage_8h" name="appmessage.h" local="yes" import="no" module="no" objc="no">io/appmessage/appmessage.h</includes>
+    <includes id="appmessage__features_8h" name="appmessage_features.h" local="yes" import="no" module="no" objc="no">io/appmessage/appmessage_features.h</includes>
+    <includes id="quote__store_8h" name="quote_store.h" local="yes" import="no" module="no" objc="no">io/stores/quote_store.h</includes>
+    <includes id="store__cadence_8h" name="store_cadence.h" local="yes" import="no" module="no" objc="no">io/stores/store_cadence.h</includes>
+    <includes id="store__persist_8h" name="store_persist.h" local="yes" import="no" module="no" objc="no">io/stores/store_persist.h</includes>
+    <includes id="system__store_8h" name="system_store.h" local="yes" import="no" module="no" objc="no">io/stores/system_store.h</includes>
+    <member kind="define">
+      <type>#define</type>
+      <name>CRYPTO_FIRST_ASK_MS</name>
+      <anchorfile>crypto__store_8c.html</anchorfile>
+      <anchor>afad462cfc8bb3ea158e4e10662d0563b</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static void</type>
+      <name>on_crypto_strip</name>
+      <anchorfile>crypto__store_8c.html</anchorfile>
+      <anchor>a1b528ac0e25050c0612ba883d0b05fbe</anchor>
+      <arglist>(const uint8_t *buf, uint16_t len)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static void</type>
+      <name>cadence_poll</name>
+      <anchorfile>crypto__store_8c.html</anchorfile>
+      <anchor>ac219f20bf18466869ec6ecc7820e97a6</anchor>
+      <arglist>(void)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>crypto_store_subscribe</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>ga347929caeda59a05cbfeee3a0c3710f8</anchor>
+      <arglist>(void(*cb)(void))</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>crypto_store_init</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>gaf85e9c16b24f3a8c7e4417b9df7f2ede</anchor>
+      <arglist>(CryptoConfig cfg, const CryptoSeed *seed)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>crypto_store_reconfigure</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>ga11517219ce17d3c692c534bded09052f</anchor>
+      <arglist>(CryptoConfig cfg)</arglist>
+    </member>
+    <member kind="function">
+      <type>const StockStrip *</type>
+      <name>crypto_store_strip</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>ga0613a3c3e4ebe4dbc73449247478fc17</anchor>
+      <arglist>(void)</arglist>
+    </member>
+    <member kind="function">
+      <type>const StockSlot *</type>
+      <name>crypto_store_slot</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>ga0e2dd63c14df31851de4d12c7219ed90</anchor>
+      <arglist>(uint8_t index)</arglist>
+    </member>
+    <member kind="function">
+      <type>int</type>
+      <name>crypto_store_age_s</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>ga6379084ef539b99b7229bcc1627b96cb</anchor>
+      <arglist>(void)</arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static const QuoteKind</type>
+      <name>CRYPTO_KIND</name>
+      <anchorfile>crypto__store_8c.html</anchorfile>
+      <anchor>a12db6f95a9de0719e5b773cca6c3fefb</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static QuoteStore</type>
+      <name>s_store</name>
+      <anchorfile>crypto__store_8c.html</anchorfile>
+      <anchor>ac978019f05f68452a934ff09ee9a728b</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="file">
+    <name>crypto_store.h</name>
+    <path>src/c/pebble/io/stores/</path>
+    <filename>crypto__store_8h.html</filename>
+    <includes id="stock__wire_8h" name="stock_wire.h" local="yes" import="no" module="no" objc="no">wire/stock_wire.h</includes>
+    <class kind="struct">CryptoConfig</class>
+    <class kind="struct">CryptoSeed</class>
+    <member kind="function">
+      <type>void</type>
+      <name>crypto_store_init</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>gaf85e9c16b24f3a8c7e4417b9df7f2ede</anchor>
+      <arglist>(CryptoConfig cfg, const CryptoSeed *seed)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>crypto_store_reconfigure</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>ga11517219ce17d3c692c534bded09052f</anchor>
+      <arglist>(CryptoConfig cfg)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>crypto_store_subscribe</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>ga347929caeda59a05cbfeee3a0c3710f8</anchor>
+      <arglist>(void(*cb)(void))</arglist>
+    </member>
+    <member kind="function">
+      <type>const StockStrip *</type>
+      <name>crypto_store_strip</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>ga0613a3c3e4ebe4dbc73449247478fc17</anchor>
+      <arglist>(void)</arglist>
+    </member>
+    <member kind="function">
+      <type>const StockSlot *</type>
+      <name>crypto_store_slot</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>ga0e2dd63c14df31851de4d12c7219ed90</anchor>
+      <arglist>(uint8_t index)</arglist>
+    </member>
+    <member kind="function">
+      <type>int</type>
+      <name>crypto_store_age_s</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>ga6379084ef539b99b7229bcc1627b96cb</anchor>
       <arglist>(void)</arglist>
     </member>
   </compound>
@@ -7828,16 +8106,167 @@
     </member>
   </compound>
   <compound kind="file">
+    <name>quote_store.c</name>
+    <path>src/c/pebble/io/stores/</path>
+    <filename>quote__store_8c.html</filename>
+    <includes id="quote__store_8h" name="quote_store.h" local="yes" import="no" module="no" objc="no">io/stores/quote_store.h</includes>
+    <includes id="store__persist_8h" name="store_persist.h" local="yes" import="no" module="no" objc="no">io/stores/store_persist.h</includes>
+    <includes id="system__store_8h" name="system_store.h" local="yes" import="no" module="no" objc="no">io/stores/system_store.h</includes>
+    <member kind="define">
+      <type>#define</type>
+      <name>QUOTE_CENTS_PLACES</name>
+      <anchorfile>quote__store_8c.html</anchorfile>
+      <anchor>a2c9d5d1d016992a6611099ef8f8310c2</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static void</type>
+      <name>save_quotes</name>
+      <anchorfile>quote__store_8c.html</anchorfile>
+      <anchor>ad3fbd1ca3a2423499bbe3f457bc146b5</anchor>
+      <arglist>(QuoteStore *store)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static void</type>
+      <name>restore_quotes</name>
+      <anchorfile>quote__store_8c.html</anchorfile>
+      <anchor>a2ea1af86e761b6c2359adc6e1099533a</anchor>
+      <arglist>(QuoteStore *store)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static void</type>
+      <name>release_fire</name>
+      <anchorfile>quote__store_8c.html</anchorfile>
+      <anchor>a549bc3aa7a924571bed00e7bfa3fde82</anchor>
+      <arglist>(void *data)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static void</type>
+      <name>release_stop</name>
+      <anchorfile>quote__store_8c.html</anchorfile>
+      <anchor>a0fa6aa33d75be75979a5cf5034351699</anchor>
+      <arglist>(QuoteStore *store)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>quote_store_init</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>gada43b1823f5880bdeef3e6dc0f5232e2</anchor>
+      <arglist>(QuoteStore *store, const QuoteKind *kind, int poll_min, bool live, uint32_t persist_key, bool seeded, const StockStrip *seed)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>quote_store_reconfigure</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>ga8c01c1499b88d3295e1d4e3ba64e7157</anchor>
+      <arglist>(QuoteStore *store, int poll_min, bool live)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>quote_store_take</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>gafad8b8616124093c6825c181935789b0</anchor>
+      <arglist>(QuoteStore *store, const uint8_t *buf, uint16_t len)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>quote_store_turn</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>ga649354d71f520e9ac47908f73e8ff598</anchor>
+      <arglist>(QuoteStore *store)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>quote_store_on_link</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>ga0dfaafdc7dae1c718244b83f8ad28dd3</anchor>
+      <arglist>(QuoteStore *store)</arglist>
+    </member>
+    <member kind="function">
+      <type>const StockSlot *</type>
+      <name>quote_store_slot</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>gaa537c6081398195e79baa524de8d5c75</anchor>
+      <arglist>(const QuoteStore *store, uint8_t index)</arglist>
+    </member>
+    <member kind="function">
+      <type>int</type>
+      <name>quote_store_age_s</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>gacaa1442832bf7b7fa8e0cb18074dd677</anchor>
+      <arglist>(const QuoteStore *store)</arglist>
+    </member>
+  </compound>
+  <compound kind="file">
+    <name>quote_store.h</name>
+    <path>src/c/pebble/io/stores/</path>
+    <filename>quote__store_8h.html</filename>
+    <includes id="store__fetch_8h" name="store_fetch.h" local="yes" import="no" module="no" objc="no">io/stores/store_fetch.h</includes>
+    <includes id="stock__wire_8h" name="stock_wire.h" local="yes" import="no" module="no" objc="no">wire/stock_wire.h</includes>
+    <class kind="struct">QuoteKind</class>
+    <class kind="struct">QuoteBlob</class>
+    <class kind="struct">QuoteStore</class>
+    <member kind="function">
+      <type>void</type>
+      <name>quote_store_init</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>gada43b1823f5880bdeef3e6dc0f5232e2</anchor>
+      <arglist>(QuoteStore *store, const QuoteKind *kind, int poll_min, bool live, uint32_t persist_key, bool seeded, const StockStrip *seed)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>quote_store_reconfigure</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>ga8c01c1499b88d3295e1d4e3ba64e7157</anchor>
+      <arglist>(QuoteStore *store, int poll_min, bool live)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>quote_store_take</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>gafad8b8616124093c6825c181935789b0</anchor>
+      <arglist>(QuoteStore *store, const uint8_t *buf, uint16_t len)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>quote_store_turn</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>ga649354d71f520e9ac47908f73e8ff598</anchor>
+      <arglist>(QuoteStore *store)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>quote_store_on_link</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>ga0dfaafdc7dae1c718244b83f8ad28dd3</anchor>
+      <arglist>(QuoteStore *store)</arglist>
+    </member>
+    <member kind="function">
+      <type>const StockSlot *</type>
+      <name>quote_store_slot</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>gaa537c6081398195e79baa524de8d5c75</anchor>
+      <arglist>(const QuoteStore *store, uint8_t index)</arglist>
+    </member>
+    <member kind="function">
+      <type>int</type>
+      <name>quote_store_age_s</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>gacaa1442832bf7b7fa8e0cb18074dd677</anchor>
+      <arglist>(const QuoteStore *store)</arglist>
+    </member>
+  </compound>
+  <compound kind="file">
     <name>stock_store.c</name>
     <path>src/c/pebble/io/stores/</path>
     <filename>stock__store_8c.html</filename>
     <includes id="stock__store_8h" name="stock_store.h" local="yes" import="no" module="no" objc="no">io/stores/stock_store.h</includes>
     <includes id="appmessage_8h" name="appmessage.h" local="yes" import="no" module="no" objc="no">io/appmessage/appmessage.h</includes>
+    <includes id="appmessage__features_8h" name="appmessage_features.h" local="yes" import="no" module="no" objc="no">io/appmessage/appmessage_features.h</includes>
+    <includes id="quote__store_8h" name="quote_store.h" local="yes" import="no" module="no" objc="no">io/stores/quote_store.h</includes>
     <includes id="store__cadence_8h" name="store_cadence.h" local="yes" import="no" module="no" objc="no">io/stores/store_cadence.h</includes>
     <includes id="store__persist_8h" name="store_persist.h" local="yes" import="no" module="no" objc="no">io/stores/store_persist.h</includes>
-    <includes id="store__fetch_8h" name="store_fetch.h" local="yes" import="no" module="no" objc="no">io/stores/store_fetch.h</includes>
     <includes id="system__store_8h" name="system_store.h" local="yes" import="no" module="no" objc="no">io/stores/system_store.h</includes>
-    <class kind="struct">[struct].s_state</class>
     <member kind="define">
       <type>#define</type>
       <name>STOCK_FIRST_POLL_MS</name>
@@ -7845,26 +8274,12 @@
       <anchor>add7b6eb41b69d99664bcf9d324a8019d</anchor>
       <arglist></arglist>
     </member>
-    <member kind="function" static="yes">
-      <type>static void</type>
-      <name>reset_state</name>
+    <member kind="define">
+      <type>#define</type>
+      <name>STOCK_RELEASE</name>
       <anchorfile>stock__store_8c.html</anchorfile>
-      <anchor>a9fbef29f6a0a976770a3055c37a35d95</anchor>
-      <arglist>(void)</arglist>
-    </member>
-    <member kind="function" static="yes">
-      <type>static void</type>
-      <name>persist_save</name>
-      <anchorfile>stock__store_8c.html</anchorfile>
-      <anchor>a7929b94f95a6b9dba4c3af1f4ee2acd2</anchor>
-      <arglist>(void)</arglist>
-    </member>
-    <member kind="function" static="yes">
-      <type>static void</type>
-      <name>apply_seed</name>
-      <anchorfile>stock__store_8c.html</anchorfile>
-      <anchor>a0dc7c52be58d63c4224ad00a7f2b5e5d</anchor>
-      <arglist>(const StockSeed *seed)</arglist>
+      <anchor>ad7d1f75c307a1dd97127950a4c7755e5</anchor>
+      <arglist></arglist>
     </member>
     <member kind="function" static="yes">
       <type>static void</type>
@@ -7923,38 +8338,17 @@
       <arglist>(void)</arglist>
     </member>
     <member kind="variable" static="yes">
-      <type>static struct @312127331127251366210315313134246166131107211324</type>
-      <name>s_state</name>
+      <type>static const QuoteKind</type>
+      <name>STOCK_KIND</name>
       <anchorfile>stock__store_8c.html</anchorfile>
-      <anchor>ae885cb7823f20f0776a27f98b68935b2</anchor>
+      <anchor>a81ce6deb897c680b87c55c44c0f697d5</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable" static="yes">
-      <type>static void(*)</type>
-      <name>s_cb</name>
+      <type>static QuoteStore</type>
+      <name>s_store</name>
       <anchorfile>stock__store_8c.html</anchorfile>
-      <anchor>a0d75601f9ac1a6725c17065d338a664a</anchor>
-      <arglist>(void)</arglist>
-    </member>
-    <member kind="variable" static="yes">
-      <type>static StoreFetch</type>
-      <name>s_fetch</name>
-      <anchorfile>stock__store_8c.html</anchorfile>
-      <anchor>af962c600172c1bf7e33a007776cba2ab</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable" static="yes">
-      <type>static uint32_t</type>
-      <name>s_persist_key</name>
-      <anchorfile>stock__store_8c.html</anchorfile>
-      <anchor>afc1e32c72630b62007536cb95f77bb07</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable" static="yes">
-      <type>static uint32_t</type>
-      <name>s_saved_sum</name>
-      <anchorfile>stock__store_8c.html</anchorfile>
-      <anchor>afd6bfed4583dc043e4cb212594733f97</anchor>
+      <anchor>ac978019f05f68452a934ff09ee9a728b</anchor>
       <arglist></arglist>
     </member>
   </compound>
@@ -8248,6 +8642,13 @@
       <anchor>ga5dd549de392b92225c04280a50970e14</anchor>
       <arglist></arglist>
     </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>STORE_TAG_CRYPTO</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>ga8b7fa2a916cd41d64d59a8d8ed8f6a90</anchor>
+      <arglist></arglist>
+    </member>
     <member kind="function" static="yes">
       <type>static bool</type>
       <name>store_restore</name>
@@ -8316,6 +8717,13 @@
       <name>STORE_TAG_HRV</name>
       <anchorfile>group__lib__stores.html</anchorfile>
       <anchor>ga5dd549de392b92225c04280a50970e14</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>STORE_TAG_CRYPTO</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>ga8b7fa2a916cd41d64d59a8d8ed8f6a90</anchor>
       <arglist></arglist>
     </member>
   </compound>
@@ -8614,6 +9022,13 @@
       <name>SYSTEM_STORE_LISTENS_CALENDAR</name>
       <anchorfile>group__lib__stores.html</anchorfile>
       <anchor>ga5bc539bc0d11cc025e1a2af0b1c950b1</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>SYSTEM_STORE_LISTENS_CRYPTO</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>gaebc438db30ac5119e40e68f6c9c1379f</anchor>
       <arglist></arglist>
     </member>
     <member kind="define">
@@ -11601,6 +12016,7 @@
     <includes id="system__store_8h" name="system_store.h" local="yes" import="no" module="no" objc="no">io/stores/system_store.h</includes>
     <includes id="location__store_8h" name="location_store.h" local="yes" import="no" module="no" objc="no">io/stores/location_store.h</includes>
     <includes id="stock__store_8h" name="stock_store.h" local="yes" import="no" module="no" objc="no">io/stores/stock_store.h</includes>
+    <includes id="crypto__store_8h" name="crypto_store.h" local="yes" import="no" module="no" objc="no">io/stores/crypto_store.h</includes>
     <includes id="calendar__store_8h" name="calendar_store.h" local="yes" import="no" module="no" objc="no">io/stores/calendar_store.h</includes>
     <includes id="phone__store_8h" name="phone_store.h" local="yes" import="no" module="no" objc="no">io/stores/phone_store.h</includes>
     <includes id="music__store_8h" name="music_store.h" local="yes" import="no" module="no" objc="no">io/stores/music_store.h</includes>
@@ -11922,20 +12338,6 @@
     <name>[struct].s_state</name>
     <filename>struct_0fstruct_0e_8s__state.html</filename>
     <member kind="variable">
-      <type>CalendarStrip</type>
-      <name>strip</name>
-      <anchorfile>struct_0fstruct_0e_8s__state.html</anchorfile>
-      <anchor>a159cde20b06213ce3c284be791802f9d</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>time_t</type>
-      <name>last_sync</name>
-      <anchorfile>struct_0fstruct_0e_8s__state.html</anchorfile>
-      <anchor>a76fab064443fccad957cca54b5bf2c27</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
       <type>uint8_t</type>
       <name>tag</name>
       <anchorfile>struct_0fstruct_0e_8s__state.html</anchorfile>
@@ -11955,27 +12357,6 @@
       <anchorfile>struct_0fstruct_0e_8s__state.html</anchorfile>
       <anchor>ab9a6be89c66daedb8c2c8cf463e543e9</anchor>
       <arglist>[20]</arglist>
-    </member>
-    <member kind="variable">
-      <type>uint8_t</type>
-      <name>tag</name>
-      <anchorfile>struct_0fstruct_0e_8s__state.html</anchorfile>
-      <anchor>aa3436b4f53e574810565c9b29d0042d5</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>StockStrip</type>
-      <name>strip</name>
-      <anchorfile>struct_0fstruct_0e_8s__state.html</anchorfile>
-      <anchor>a67444768cf8bf88bd0e079bfc6f9378a</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>time_t</type>
-      <name>last_sync</name>
-      <anchorfile>struct_0fstruct_0e_8s__state.html</anchorfile>
-      <anchor>a71acacf736c0662ae8a364a757778e46</anchor>
-      <arglist></arglist>
     </member>
     <member kind="variable">
       <type>int</type>
@@ -12038,6 +12419,20 @@
       <name>distance_m</name>
       <anchorfile>struct_0fstruct_0e_8s__state.html</anchorfile>
       <anchor>a6bae943d352d4ea4b1a3f3085e626110</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>CalendarStrip</type>
+      <name>strip</name>
+      <anchorfile>struct_0fstruct_0e_8s__state.html</anchorfile>
+      <anchor>a159cde20b06213ce3c284be791802f9d</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>time_t</type>
+      <name>last_sync</name>
+      <anchorfile>struct_0fstruct_0e_8s__state.html</anchorfile>
+      <anchor>a76fab064443fccad957cca54b5bf2c27</anchor>
       <arglist></arglist>
     </member>
   </compound>
@@ -12224,6 +12619,42 @@
       <name>count</name>
       <anchorfile>structCallbackList.html</anchorfile>
       <anchor>abfedc29c17bb9afb36b5b966f70a9f2d</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="struct">
+    <name>CryptoConfig</name>
+    <filename>structCryptoConfig.html</filename>
+    <member kind="variable">
+      <type>bool</type>
+      <name>live</name>
+      <anchorfile>structCryptoConfig.html</anchorfile>
+      <anchor>ad8bfe14672ab2eb183166d070ddf7018</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>int</type>
+      <name>poll_min</name>
+      <anchorfile>structCryptoConfig.html</anchorfile>
+      <anchor>a75d66831593dab83e87277ec2c1cf447</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>uint32_t</type>
+      <name>persist_key</name>
+      <anchorfile>structCryptoConfig.html</anchorfile>
+      <anchor>ad140680a513998f7ffef537a61c9bcae</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="struct">
+    <name>CryptoSeed</name>
+    <filename>structCryptoSeed.html</filename>
+    <member kind="variable">
+      <type>const StockStrip *</type>
+      <name>strip</name>
+      <anchorfile>structCryptoSeed.html</anchorfile>
+      <anchor>a003592fb9fbcff3c597dc9630d13a4ab</anchor>
       <arglist></arglist>
     </member>
   </compound>
@@ -14014,6 +14445,123 @@
     </member>
   </compound>
   <compound kind="struct">
+    <name>QuoteBlob</name>
+    <filename>structQuoteBlob.html</filename>
+    <member kind="variable">
+      <type>uint8_t</type>
+      <name>tag</name>
+      <anchorfile>structQuoteBlob.html</anchorfile>
+      <anchor>ac6de9d2b82a95638bbe342f1ab2b1301</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>StockStrip</type>
+      <name>strip</name>
+      <anchorfile>structQuoteBlob.html</anchorfile>
+      <anchor>a22df3990e1a69fc0bbba951a1d59c3fe</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>time_t</type>
+      <name>last_sync</name>
+      <anchorfile>structQuoteBlob.html</anchorfile>
+      <anchor>a744c4f98e99f4488f8e150a30ba0a6b6</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="struct">
+    <name>QuoteKind</name>
+    <filename>structQuoteKind.html</filename>
+    <member kind="variable">
+      <type>uint8_t</type>
+      <name>tag</name>
+      <anchorfile>structQuoteKind.html</anchorfile>
+      <anchor>af732d5393657b0a1d638631a88dfe8c1</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>bool</type>
+      <name>has_places</name>
+      <anchorfile>structQuoteKind.html</anchorfile>
+      <anchor>ad8d24e3f743e58a0ab8602496d1adf7c</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>uint32_t</type>
+      <name>first_ms</name>
+      <anchorfile>structQuoteKind.html</anchorfile>
+      <anchor>a5b44efc0a3b66f0bd77708aeff55d7b8</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>void(*)</type>
+      <name>request</name>
+      <anchorfile>structQuoteKind.html</anchorfile>
+      <anchor>acebe5387ee493ef87afc1f4ee23e2574</anchor>
+      <arglist>(void)</arglist>
+    </member>
+    <member kind="variable">
+      <type>void(*)</type>
+      <name>release</name>
+      <anchorfile>structQuoteKind.html</anchorfile>
+      <anchor>a9fe1528d5972a83d35e4675249596fe7</anchor>
+      <arglist>(void)</arglist>
+    </member>
+  </compound>
+  <compound kind="struct">
+    <name>QuoteStore</name>
+    <filename>structQuoteStore.html</filename>
+    <member kind="variable">
+      <type>const QuoteKind *</type>
+      <name>kind</name>
+      <anchorfile>structQuoteStore.html</anchorfile>
+      <anchor>ad287f2ba03dc6fb5eb737d47f83ec2f0</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>QuoteBlob</type>
+      <name>blob</name>
+      <anchorfile>structQuoteStore.html</anchorfile>
+      <anchor>af873d5ea1990b3f62c058b0cc024a40a</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>void(*)</type>
+      <name>cb</name>
+      <anchorfile>structQuoteStore.html</anchorfile>
+      <anchor>ad8d740fd754ae755c5475a7f8e5ab079</anchor>
+      <arglist>(void)</arglist>
+    </member>
+    <member kind="variable">
+      <type>StoreFetch</type>
+      <name>fetch</name>
+      <anchorfile>structQuoteStore.html</anchorfile>
+      <anchor>ac6970c2c6aaee6a671d4865264a62e5c</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>uint32_t</type>
+      <name>persist_key</name>
+      <anchorfile>structQuoteStore.html</anchorfile>
+      <anchor>a9372791399c027b62fc4fb4bc522d71e</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>uint32_t</type>
+      <name>saved_sum</name>
+      <anchorfile>structQuoteStore.html</anchorfile>
+      <anchor>a2b852b7752050433275ae12ad2c2edaf</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>AppTimer *</type>
+      <name>release_timer</name>
+      <anchorfile>structQuoteStore.html</anchorfile>
+      <anchor>ac3d81fee32e1b2fcccc34def30fb6568</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="struct">
     <name>SettingField</name>
     <filename>structSettingField.html</filename>
     <member kind="variable">
@@ -14244,6 +14792,13 @@
       <name>ok</name>
       <anchorfile>structStockSlot.html</anchorfile>
       <anchor>afcd50802e50f27fd66ede857cd333679</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>uint8_t</type>
+      <name>places</name>
+      <anchorfile>structStockSlot.html</anchorfile>
+      <anchor>a5efe60dbcf74e464ad264db7460a0c74</anchor>
       <arglist></arglist>
     </member>
   </compound>
@@ -15615,6 +16170,13 @@
       <name>LAYOUT_INT_MAX</name>
       <anchorfile>group__lib__core.html</anchorfile>
       <anchor>ga19726e59e3c59c41210823d2d3dac836</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>FMT_SCALED_PLACES_MAX</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga3c67c109edbbdab44304618301470a60</anchor>
       <arglist></arglist>
     </member>
     <member kind="define">
@@ -17124,6 +17686,13 @@
     </member>
     <member kind="function">
       <type>void</type>
+      <name>fmt_scaled</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga013d317efc15cf0d64a159e295a11b77</anchor>
+      <arglist>(char *buffer, size_t size, int value, uint8_t places, size_t width)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
       <name>fmt_hundredths</name>
       <anchorfile>group__lib__core.html</anchorfile>
       <anchor>gafa9f63d99d2011c46da1397b798fc529</anchor>
@@ -17385,8 +17954,8 @@
       <type>bool</type>
       <name>stock_wire_decode</name>
       <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>gacaf9695fcec823203cf5c23309448d8f</anchor>
-      <arglist>(const uint8_t *buf, uint16_t len, StockStrip *out)</arglist>
+      <anchor>gae1861f0f7c4dd773b2bf996c4755902f</anchor>
+      <arglist>(const uint8_t *buf, uint16_t len, bool has_places, StockStrip *out)</arglist>
     </member>
     <member kind="function">
       <type>bool</type>
@@ -17492,6 +18061,13 @@
       <name>OUTBOX_MUSIC_SLOTS</name>
       <anchorfile>group__lib__io.html</anchorfile>
       <anchor>ga96bed56e5b3532f2e5e466e3270c88c3</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>OUTBOX_CRYPTO_SLOTS</name>
+      <anchorfile>group__lib__io.html</anchorfile>
+      <anchor>ga2ae89e5840ceb52b80e66a2f58beb43b</anchor>
       <arglist></arglist>
     </member>
     <member kind="define">
@@ -17737,6 +18313,12 @@
       <anchor>gga247b62ae1a0fa87cef6e3e8b7f738f17a9891bb012ea027ddba018ec43085f41e</anchor>
       <arglist></arglist>
     </member>
+    <member kind="enumvalue">
+      <name>OUTBOX_CRYPTO</name>
+      <anchorfile>group__lib__io.html</anchorfile>
+      <anchor>gga247b62ae1a0fa87cef6e3e8b7f738f17a451f37dfc9dc5e2d1e57ba5ddbf59c08</anchor>
+      <arglist></arglist>
+    </member>
     <member kind="function">
       <type>void</type>
       <name>appmessage_on_weather</name>
@@ -17770,6 +18352,13 @@
       <name>appmessage_on_stock_strip</name>
       <anchorfile>group__lib__io.html</anchorfile>
       <anchor>ga45a5f177aabba862b779b38b5b4ed288</anchor>
+      <arglist>(StockStripHandler cb)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>appmessage_on_crypto_strip</name>
+      <anchorfile>group__lib__io.html</anchorfile>
+      <anchor>ga7d22a751e2606b77361fc71c605b3aa7</anchor>
       <arglist>(StockStripHandler cb)</arglist>
     </member>
     <member kind="function">
@@ -17872,6 +18461,13 @@
     </member>
     <member kind="function">
       <type>void</type>
+      <name>appmessage_release_stock</name>
+      <anchorfile>group__lib__io.html</anchorfile>
+      <anchor>ga71a8198da675ba8f53d017e5b94bd2c4</anchor>
+      <arglist>(void)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
       <name>appmessage_request_calendar</name>
       <anchorfile>group__lib__io.html</anchorfile>
       <anchor>gac18380f0c5fdc613452b569ef4d88c35</anchor>
@@ -17889,6 +18485,20 @@
       <name>appmessage_release_phone</name>
       <anchorfile>group__lib__io.html</anchorfile>
       <anchor>ga10253f63237c35a8ab75a86fea4f8554</anchor>
+      <arglist>(void)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>appmessage_request_crypto</name>
+      <anchorfile>group__lib__io.html</anchorfile>
+      <anchor>gaab577472f4f9a4e74bee153be6c4784e</anchor>
+      <arglist>(void)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>appmessage_release_crypto</name>
+      <anchorfile>group__lib__io.html</anchorfile>
+      <anchor>ga37d2b8d14e84c4566e3f98d5086d4a11</anchor>
       <arglist>(void)</arglist>
     </member>
     <member kind="function">
@@ -18039,6 +18649,20 @@
       <arglist>(OutboxQueue *outbox, OutboxKind kind, int retries)</arglist>
     </member>
     <member kind="function" static="yes">
+      <type>static bool</type>
+      <name>outbox_queued</name>
+      <anchorfile>group__lib__io.html</anchorfile>
+      <anchor>ga61f141d0e03b5998406b6e8ba6001f37</anchor>
+      <arglist>(const OutboxQueue *outbox, OutboxKind kind)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static bool</type>
+      <name>outbox_push_changed</name>
+      <anchorfile>group__lib__io.html</anchorfile>
+      <anchor>ga0a47c1a67c21a2a9d395230901f44f42</anchor>
+      <arglist>(OutboxQueue *outbox, OutboxKind kind, int retries)</arglist>
+    </member>
+    <member kind="function" static="yes">
       <type>static void</type>
       <name>outbox_pop_front</name>
       <anchorfile>group__lib__io.html</anchorfile>
@@ -18108,6 +18732,8 @@
     <filename>group__lib__stores.html</filename>
     <file path="src/c/pebble/io/stores/">calendar_store.c</file>
     <file path="src/c/pebble/io/stores/">calendar_store.h</file>
+    <file path="src/c/pebble/io/stores/">crypto_store.c</file>
+    <file path="src/c/pebble/io/stores/">crypto_store.h</file>
     <file path="src/c/pebble/io/stores/">health_hr_day.c</file>
     <file path="src/c/pebble/io/stores/">health_hr_history.c</file>
     <file path="src/c/pebble/io/stores/">health_hrv.c</file>
@@ -18122,6 +18748,8 @@
     <file path="src/c/pebble/io/stores/">music_store.h</file>
     <file path="src/c/pebble/io/stores/">phone_store.c</file>
     <file path="src/c/pebble/io/stores/">phone_store.h</file>
+    <file path="src/c/pebble/io/stores/">quote_store.c</file>
+    <file path="src/c/pebble/io/stores/">quote_store.h</file>
     <file path="src/c/pebble/io/stores/">stock_store.c</file>
     <file path="src/c/pebble/io/stores/">stock_store.h</file>
     <file path="src/c/pebble/io/stores/">store_cadence.c</file>
@@ -18142,6 +18770,8 @@
     <file path="src/c/pebble/io/stores/">weather_store.h</file>
     <class kind="struct">CalendarConfig</class>
     <class kind="struct">CalendarSeed</class>
+    <class kind="struct">CryptoConfig</class>
+    <class kind="struct">CryptoSeed</class>
     <class kind="struct">HealthHrvConfig</class>
     <class kind="struct">HealthPart</class>
     <class kind="struct">HealthConfig</class>
@@ -18152,6 +18782,9 @@
     <class kind="struct">MusicSeed</class>
     <class kind="struct">PhoneConfig</class>
     <class kind="struct">PhoneSeed</class>
+    <class kind="struct">QuoteKind</class>
+    <class kind="struct">QuoteBlob</class>
+    <class kind="struct">QuoteStore</class>
     <class kind="struct">StockConfig</class>
     <class kind="struct">StockSeed</class>
     <class kind="struct">StoreFetch</class>
@@ -18160,9 +18793,9 @@
     <class kind="struct">SystemSeed</class>
     <class kind="struct">WeatherConfig</class>
     <class kind="struct">WeatherSeed</class>
-    <class kind="struct">[struct].s_hours</class>
-    <class kind="struct">[struct].s_state</class>
     <class kind="struct">[struct].s_window</class>
+    <class kind="struct">[struct].s_state</class>
+    <class kind="struct">[struct].s_hours</class>
     <member kind="define">
       <type>#define</type>
       <name>HEALTH_HR_SENSOR</name>
@@ -18238,6 +18871,13 @@
       <name>SYSTEM_STORE_LISTENS_CALENDAR</name>
       <anchorfile>group__lib__stores.html</anchorfile>
       <anchor>ga5bc539bc0d11cc025e1a2af0b1c950b1</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>SYSTEM_STORE_LISTENS_CRYPTO</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>gaebc438db30ac5119e40e68f6c9c1379f</anchor>
       <arglist></arglist>
     </member>
     <member kind="define">
@@ -18343,6 +18983,48 @@
       <name>calendar_store_age_s</name>
       <anchorfile>group__lib__stores.html</anchorfile>
       <anchor>ga53bd3d81fba50d07ccee2739d53c22ae</anchor>
+      <arglist>(void)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>crypto_store_init</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>gaf85e9c16b24f3a8c7e4417b9df7f2ede</anchor>
+      <arglist>(CryptoConfig cfg, const CryptoSeed *seed)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>crypto_store_reconfigure</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>ga11517219ce17d3c692c534bded09052f</anchor>
+      <arglist>(CryptoConfig cfg)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>crypto_store_subscribe</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>ga347929caeda59a05cbfeee3a0c3710f8</anchor>
+      <arglist>(void(*cb)(void))</arglist>
+    </member>
+    <member kind="function">
+      <type>const StockStrip *</type>
+      <name>crypto_store_strip</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>ga0613a3c3e4ebe4dbc73449247478fc17</anchor>
+      <arglist>(void)</arglist>
+    </member>
+    <member kind="function">
+      <type>const StockSlot *</type>
+      <name>crypto_store_slot</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>ga0e2dd63c14df31851de4d12c7219ed90</anchor>
+      <arglist>(uint8_t index)</arglist>
+    </member>
+    <member kind="function">
+      <type>int</type>
+      <name>crypto_store_age_s</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>ga6379084ef539b99b7229bcc1627b96cb</anchor>
       <arglist>(void)</arglist>
     </member>
     <member kind="function">
@@ -18778,6 +19460,55 @@
       <anchorfile>group__lib__stores.html</anchorfile>
       <anchor>ga21a92fab0b359a3cde171f06177da305</anchor>
       <arglist>(void)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>quote_store_init</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>gada43b1823f5880bdeef3e6dc0f5232e2</anchor>
+      <arglist>(QuoteStore *store, const QuoteKind *kind, int poll_min, bool live, uint32_t persist_key, bool seeded, const StockStrip *seed)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>quote_store_reconfigure</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>ga8c01c1499b88d3295e1d4e3ba64e7157</anchor>
+      <arglist>(QuoteStore *store, int poll_min, bool live)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>quote_store_take</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>gafad8b8616124093c6825c181935789b0</anchor>
+      <arglist>(QuoteStore *store, const uint8_t *buf, uint16_t len)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>quote_store_turn</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>ga649354d71f520e9ac47908f73e8ff598</anchor>
+      <arglist>(QuoteStore *store)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>quote_store_on_link</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>ga0dfaafdc7dae1c718244b83f8ad28dd3</anchor>
+      <arglist>(QuoteStore *store)</arglist>
+    </member>
+    <member kind="function">
+      <type>const StockSlot *</type>
+      <name>quote_store_slot</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>gaa537c6081398195e79baa524de8d5c75</anchor>
+      <arglist>(const QuoteStore *store, uint8_t index)</arglist>
+    </member>
+    <member kind="function">
+      <type>int</type>
+      <name>quote_store_age_s</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>gacaa1442832bf7b7fa8e0cb18074dd677</anchor>
+      <arglist>(const QuoteStore *store)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -19260,6 +19991,13 @@
       <name>STORE_TAG_HRV</name>
       <anchorfile>group__lib__stores.html</anchorfile>
       <anchor>ga5dd549de392b92225c04280a50970e14</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>STORE_TAG_CRYPTO</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>ga8b7fa2a916cd41d64d59a8d8ed8f6a90</anchor>
       <arglist></arglist>
     </member>
   </compound>

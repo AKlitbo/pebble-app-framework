@@ -7,5 +7,6 @@ var searchData=
   ['engine_5fmark_5fdirty_5ftags_4',['engine_mark_dirty_tags',['../group__lib__ui.html#ga8cfbff710717e1257d8545775d7171b0',1,'engine_mark_dirty_tags(uint32_t changed):&#160;engine.c'],['../group__lib__ui.html#ga8cfbff710717e1257d8545775d7171b0',1,'engine_mark_dirty_tags(uint32_t changed):&#160;engine.c']]],
   ['engine_5frebuild_5',['engine_rebuild',['../group__lib__ui.html#ga878b25483298cd1601b2191e7eb9da87',1,'engine_rebuild(void):&#160;engine.c'],['../group__lib__ui.html#ga878b25483298cd1601b2191e7eb9da87',1,'engine_rebuild(void):&#160;engine.c']]],
   ['enqueue_6',['enqueue',['../appmessage_8c.html#a4d5c99898dbd4b6c81ee21ab84e99965',1,'appmessage.c']]],
-  ['enum_5ftext_7',['enum_text',['../settings_8c.html#a895927e65d1e699baf9e552d266c02cc',1,'settings.c']]]
+  ['enqueue_5fshown_7',['enqueue_shown',['../appmessage_8c.html#a0634e145e1fa9873a56bbc18a35e01f8',1,'appmessage.c']]],
+  ['enum_5ftext_8',['enum_text',['../settings_8c.html#a895927e65d1e699baf9e552d266c02cc',1,'settings.c']]]
 ];

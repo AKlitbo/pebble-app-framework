@@ -249,6 +249,9 @@ void&#160;</td><td class="memItemRight"><b>appmessage_on_stock_strip</b> (<a cla
 <tr class="memitem:ga1ab2899a032be1fe4ab307e70f8bf3cd" id="r_ga1ab2899a032be1fe4ab307e70f8bf3cd"><td class="memItemLeft">
 void&#160;</td><td class="memItemRight"><b>appmessage_on_calendar_strip</b> (<a class="el" href="group__lib__io.html#gaea56a19672a4978e838e9d0a8753405b">CalendarStripHandler</a> cb)</td></tr>
 <tr class="memdesc:ga1ab2899a032be1fe4ab307e70f8bf3cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Packed agenda strip. <br /></td></tr>
+<tr class="memitem:ga7d22a751e2606b77361fc71c605b3aa7" id="r_ga7d22a751e2606b77361fc71c605b3aa7"><td class="memItemLeft">
+void&#160;</td><td class="memItemRight"><b>appmessage_on_crypto_strip</b> (<a class="el" href="group__lib__io.html#gaad5cc31baad613ac137e95653cdab162">StockStripHandler</a> cb)</td></tr>
+<tr class="memdesc:ga7d22a751e2606b77361fc71c605b3aa7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Packed crypto strip. Does nothing on a face without the crypto keys. <br /></td></tr>
 <tr class="memitem:ga067bf9e32b6a13413d5157b17e86147c" id="r_ga067bf9e32b6a13413d5157b17e86147c"><td class="memItemLeft">
 void&#160;</td><td class="memItemRight"><b>appmessage_on_phone_battery</b> (<a class="el" href="group__lib__io.html#gab43d16e4f4337a52a7e9d4befa90b848">PhoneBatteryHandler</a> cb)</td></tr>
 <tr class="memdesc:ga067bf9e32b6a13413d5157b17e86147c"><td class="mdescLeft">&#160;</td><td class="mdescRight">The phone's battery. Does nothing on a face without the phone keys. <br /></td></tr>
@@ -284,6 +287,8 @@ static void&#160;</td><td class="memItemRight"><b>pump</b> (void)</td></tr>
 <tr class="memdesc:a8227736a721829bfecf2b2649e296d98"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build the message for <code class="param">kind</code> and hand it to the outbox.  <br /></td></tr>
 <tr class="memitem:a4d5c99898dbd4b6c81ee21ab84e99965" id="r_a4d5c99898dbd4b6c81ee21ab84e99965"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a4d5c99898dbd4b6c81ee21ab84e99965">enqueue</a> (<a class="el" href="group__lib__io.html#ga247b62ae1a0fa87cef6e3e8b7f738f17">OutboxKind</a> kind, int retries)</td></tr>
 <tr class="memdesc:a4d5c99898dbd4b6c81ee21ab84e99965"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add a job to the work queue unless its kind is already pending, then pump either way.  <br /></td></tr>
+<tr class="memitem:a0634e145e1fa9873a56bbc18a35e01f8" id="r_a0634e145e1fa9873a56bbc18a35e01f8"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a0634e145e1fa9873a56bbc18a35e01f8">enqueue_shown</a> (<a class="el" href="group__lib__io.html#ga247b62ae1a0fa87cef6e3e8b7f738f17">OutboxKind</a> kind, bool *shown, bool wanted)</td></tr>
+<tr class="memdesc:a0634e145e1fa9873a56bbc18a35e01f8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Note whether the face shows a kind, then queue its ask or release, with one more send behind an ask or release already in flight when the answer changed.  <br /></td></tr>
 <tr class="memitem:ga1754d3362268471534598b62f0670aa9" id="r_ga1754d3362268471534598b62f0670aa9"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group__lib__io.html#ga1754d3362268471534598b62f0670aa9">appmessage_send_frame_request</a> (void)</td></tr>
 <tr class="memdesc:ga1754d3362268471534598b62f0670aa9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Queues a served frame request. The writer appmessage_on_frame_request set runs when the request actually goes, so it says what the watch wants then rather than when it was queued. A request already waiting is kept.  <br /></td></tr>
 <tr class="memitem:aa69231abc10b6f39ee8277edc53f1e11" id="r_aa69231abc10b6f39ee8277edc53f1e11"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#aa69231abc10b6f39ee8277edc53f1e11">retry_pass</a> (void *data)</td></tr>
@@ -293,7 +298,10 @@ void&#160;</td><td class="memItemRight"><b>appmessage_request_weather</b> (void)
 <tr class="memdesc:gaf552756e4da1e1818775bb984bdd36c0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Asks the phone for a fresh weather reading. The weather store calls this on its turn on the shared cadence. On a face that does not declare the weather keys it sends nothing and logs one warning the first time it is called. The weather keys are WEATHER_REQUEST, WEATHER_TEMPERATURE, WEATHER_CONDITIONS, and WEATHER_OK, and a face that declares only some of them fails to build, with each missing one named. <br /></td></tr>
 <tr class="memitem:gac7dbcd76bf92e5bbf684d2c9849b5ebf" id="r_gac7dbcd76bf92e5bbf684d2c9849b5ebf"><td class="memItemLeft">
 void&#160;</td><td class="memItemRight"><b>appmessage_request_stock</b> (void)</td></tr>
-<tr class="memdesc:gac7dbcd76bf92e5bbf684d2c9849b5ebf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Asks the phone for fresh quotes. The stock store calls this on its turn on the shared cadence. Does nothing on faces that do not declare the stock keys. <br /></td></tr>
+<tr class="memdesc:gac7dbcd76bf92e5bbf684d2c9849b5ebf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Asks the phone for fresh quotes. The stock store calls this on its turn on the shared cadence. On a face whose stocks come from a plugin alone it also tells the phone the face shows them, so it subscribes to the plugin. Does nothing on faces that do not declare the stock keys. <br /></td></tr>
+<tr class="memitem:ga71a8198da675ba8f53d017e5b94bd2c4" id="r_ga71a8198da675ba8f53d017e5b94bd2c4"><td class="memItemLeft">
+void&#160;</td><td class="memItemRight"><b>appmessage_release_stock</b> (void)</td></tr>
+<tr class="memdesc:ga71a8198da675ba8f53d017e5b94bd2c4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tells the phone the face no longer shows stocks, so it ends its plugin subscription and stops waking the watch on every quote. The stock store calls this when a face whose stocks come from a plugin alone starts it not live or switches it off. Goes out as STOCK_REQUEST 0, and does nothing on any other face, where the phone has its own providers to fetch from. <br /></td></tr>
 <tr class="memitem:gac18380f0c5fdc613452b569ef4d88c35" id="r_gac18380f0c5fdc613452b569ef4d88c35"><td class="memItemLeft">
 void&#160;</td><td class="memItemRight"><b>appmessage_request_calendar</b> (void)</td></tr>
 <tr class="memdesc:gac18380f0c5fdc613452b569ef4d88c35"><td class="mdescLeft">&#160;</td><td class="mdescRight">Asks the phone for a fresh agenda. The calendar store calls this on its turn on the shared cadence. Does nothing on faces that do not declare the calendar keys. <br /></td></tr>
@@ -303,6 +311,12 @@ void&#160;</td><td class="memItemRight"><b>appmessage_request_phone</b> (void)</
 <tr class="memitem:ga10253f63237c35a8ab75a86fea4f8554" id="r_ga10253f63237c35a8ab75a86fea4f8554"><td class="memItemLeft">
 void&#160;</td><td class="memItemRight"><b>appmessage_release_phone</b> (void)</td></tr>
 <tr class="memdesc:ga10253f63237c35a8ab75a86fea4f8554"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tells the phone the face no longer shows the phone's battery, so it ends its subscription and stops waking the watch on every change in the level. The phone battery store calls this when a face starts it not live. Goes out as PHONE_REQUEST 0, and does nothing on a face without the keys. <br /></td></tr>
+<tr class="memitem:gaab577472f4f9a4e74bee153be6c4784e" id="r_gaab577472f4f9a4e74bee153be6c4784e"><td class="memItemLeft">
+void&#160;</td><td class="memItemRight"><b>appmessage_request_crypto</b> (void)</td></tr>
+<tr class="memdesc:gaab577472f4f9a4e74bee153be6c4784e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Asks the phone for its crypto pairs, which also tells it the face shows them, so it subscribes to the plugin. The crypto store calls this at launch and on its turn on the shared cadence. Goes out as CRYPTO_REQUEST 1, and does nothing on a face that does not declare CRYPTO_STRIP and CRYPTO_REQUEST. <br /></td></tr>
+<tr class="memitem:ga37d2b8d14e84c4566e3f98d5086d4a11" id="r_ga37d2b8d14e84c4566e3f98d5086d4a11"><td class="memItemLeft">
+void&#160;</td><td class="memItemRight"><b>appmessage_release_crypto</b> (void)</td></tr>
+<tr class="memdesc:ga37d2b8d14e84c4566e3f98d5086d4a11"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tells the phone the face no longer shows crypto, so it ends its subscription and stops waking the watch on every quote. The crypto store calls this when a face starts it not live or switches it off. Goes out as CRYPTO_REQUEST 0, and does nothing on a face without the keys. <br /></td></tr>
 <tr class="memitem:ga9c7f2e2781d3b6f639b9ce19a5628a1f" id="r_ga9c7f2e2781d3b6f639b9ce19a5628a1f"><td class="memItemLeft">
 void&#160;</td><td class="memItemRight"><b>appmessage_request_music</b> (void)</td></tr>
 <tr class="memdesc:ga9c7f2e2781d3b6f639b9ce19a5628a1f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Asks the phone what it is playing. The now playing store calls this at launch and when the phone comes back. Does nothing on a face that does not declare the four music keys. <br /></td></tr>
@@ -385,6 +399,50 @@ static uint32_t&#160;</td><td class="memItemRight"><b>s_outbox_size</b></td></tr
   <table class="params">
     <tr><td class="paramname">kind</td><td>The job kind to send. </td></tr>
     <tr><td class="paramname">retries</td><td>Retry passes left if the first send nacks. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a0634e145e1fa9873a56bbc18a35e01f8" name="a0634e145e1fa9873a56bbc18a35e01f8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0634e145e1fa9873a56bbc18a35e01f8">&#9670;&#160;</a></span>enqueue_shown()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void enqueue_shown </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group__lib__io.html#ga247b62ae1a0fa87cef6e3e8b7f738f17">OutboxKind</a></td>          <td class="paramname"><span class="paramname"><em>kind</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool *</td>          <td class="paramname"><span class="paramname"><em>shown</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>wanted</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Note whether the face shows a kind, then queue its ask or release, with one more send behind an ask or release already in flight when the answer changed. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">kind</td><td>The job kind the answer goes out on. </td></tr>
+    <tr><td class="paramname">shown</td><td>The kind's answer, which the send reads when it is written. </td></tr>
+    <tr><td class="paramname">wanted</td><td>The new answer, true for an ask and false for a release. </td></tr>
   </table>
   </dd>
 </dl>

@@ -21,6 +21,7 @@ var wire__caps_8g_8h =
     [ "PHONE_NO_LEVEL", "wire__caps_8g_8h.html#a605dd03e235d86fb34bc9fae7d950149", null ],
     [ "SETTINGS_REQUEST_FRESH", "wire__caps_8g_8h.html#af3f7cd976bebfe18d94f7bd7ba7f0c6c", null ],
     [ "SETTINGS_REQUEST_FULL", "wire__caps_8g_8h.html#a64a4a567320a2aa7601c97c663e9a399", null ],
+    [ "STOCK_PLACES_MAX", "wire__caps_8g_8h.html#ab96fe3449d5cf8dbe6c2711fcb2f2375", null ],
     [ "STOCK_SLOTS_MAX", "wire__caps_8g_8h.html#acbdbc38584ba08e982342b3f916cdb6b", null ],
     [ "STOCK_SYMBOL_LEN", "wire__caps_8g_8h.html#a12ebf366686d792fba83b752e39cb3f9", null ],
     [ "WEATHER_FORECAST_COLS", "wire__caps_8g_8h.html#a102929a83f0e748a60db5079d778b530", null ],

@@ -315,6 +315,7 @@ var group__lib__core =
     [ "StockSlot", "structStockSlot.html", [
       [ "change_pct", "structStockSlot.html#a8dd9ac04b08e83a1400323dcd32e76f8", null ],
       [ "ok", "structStockSlot.html#afcd50802e50f27fd66ede857cd333679", null ],
+      [ "places", "structStockSlot.html#a5efe60dbcf74e464ad264db7460a0c74", null ],
       [ "price_cents", "structStockSlot.html#a5256275b025aa00f48cc430f0fb775be", null ],
       [ "symbol", "structStockSlot.html#a297cf0bffbcaf225d6be1979660efbb0", null ]
     ] ],
@@ -342,6 +343,7 @@ var group__lib__core =
       [ "col", "structWeatherDaily.html#a989f24bc5dd7bd2740be75a9b1be6904", null ],
       [ "count", "structWeatherDaily.html#abbd4a49f7df11b0756e1418e49fb391b", null ]
     ] ],
+    [ "FMT_SCALED_PLACES_MAX", "group__lib__core.html#ga3c67c109edbbdab44304618301470a60", null ],
     [ "FRAME_CACHE_CHUNKS", "group__lib__core.html#ga9b5ad2fadd9bb566516b54f4e7d1d940", null ],
     [ "FRAME_CACHE_SLOTS", "group__lib__core.html#gaa944e1c9b9af25aabda4b5048bc3c10f", null ],
     [ "FRAME_INDEX_BYTES", "group__lib__core.html#ga6da28efa8cb35fca74e71097f663b46c", null ],
@@ -534,6 +536,7 @@ var group__lib__core =
     [ "fmt_hundredths", "group__lib__core.html#gafa9f63d99d2011c46da1397b798fc529", null ],
     [ "fmt_int_or_dash", "group__lib__core.html#ga145e042f4414e0854e809ac7c7b086ca", null ],
     [ "fmt_pct_signed", "group__lib__core.html#gad8460f42bd55675f97ac3b2feae4fde0", null ],
+    [ "fmt_scaled", "group__lib__core.html#ga013d317efc15cf0d64a159e295a11b77", null ],
     [ "font_slots_load", "group__lib__core.html#gada066b8fbc1e5c66d9251183dddc6d33", null ],
     [ "font_slots_put", "group__lib__core.html#gae543e3b227da62b3b310c4c08d6190da", null ],
     [ "font_slots_swap", "group__lib__core.html#ga8675d6c21e94528034c37ff0d7a3f667", null ],
@@ -633,7 +636,7 @@ var group__lib__core =
     [ "solar_next_event", "group__lib__core.html#ga974fb27e5854c3558a46a423c0e9e621", null ],
     [ "solar_night_progress", "group__lib__core.html#gaee0b6058425e523d5393b77aceb34a54", null ],
     [ "step_hours_settled", "group__lib__core.html#ga998d8f2fe2b302cdff2610abd009f245", null ],
-    [ "stock_wire_decode", "group__lib__core.html#gacaf9695fcec823203cf5c23309448d8f", null ],
+    [ "stock_wire_decode", "group__lib__core.html#gae1861f0f7c4dd773b2bf996c4755902f", null ],
     [ "store_live_after_reconfigure", "group__lib__core.html#ga827da9e4ea26a5bb3d4d3847921d2271", null ],
     [ "text_to_upper", "group__lib__core.html#ga0f128dcb6dbe22caba62e2b47c1da00a", null ],
     [ "tide_level", "group__lib__core.html#ga9ca1c1d9a5df71a89fc61da050ca3b8d", null ],

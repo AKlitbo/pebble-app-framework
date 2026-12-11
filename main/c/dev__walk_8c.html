@@ -206,6 +206,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('dev__walk_8c.h
 <code>#include &quot;<a class="el" href="system__store_8h_source.html">io/stores/system_store.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="location__store_8h_source.html">io/stores/location_store.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="stock__store_8h_source.html">io/stores/stock_store.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="crypto__store_8h_source.html">io/stores/crypto_store.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="calendar__store_8h_source.html">io/stores/calendar_store.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="phone__store_8h_source.html">io/stores/phone_store.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="music__store_8h_source.html">io/stores/music_store.h</a>&quot;</code><br />
@@ -226,9 +227,9 @@ Functions</h2></td></tr>
 <tr class="memitem:a45325cb7346999702ac804338e18b8a9" id="r_a45325cb7346999702ac804338e18b8a9"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a45325cb7346999702ac804338e18b8a9">seed_shot_weather</a> (const <a class="el" href="structDevShot.html">DevShot</a> *shot)</td></tr>
 <tr class="memdesc:a45325cb7346999702ac804338e18b8a9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Seed the weather store from one shot.  <br /></td></tr>
 <tr class="memitem:ac3ef341c5f6409e64a09d12cfd2cd308" id="r_ac3ef341c5f6409e64a09d12cfd2cd308"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#ac3ef341c5f6409e64a09d12cfd2cd308">seed_rest_store</a> (<a class="el" href="group__lib__dev.html#ga72f9ed7498486290682f9f71e83a35c2">DevStore</a> store)</td></tr>
-<tr class="memdesc:ac3ef341c5f6409e64a09d12cfd2cd308"><td class="mdescLeft">&#160;</td><td class="mdescRight">Seed one of the location, stock, calendar, phone battery, and now playing stores, from the config where it gives the screen on show readings, and from the fixture or empty otherwise.  <br /></td></tr>
+<tr class="memdesc:ac3ef341c5f6409e64a09d12cfd2cd308"><td class="mdescLeft">&#160;</td><td class="mdescRight">Seed one of the location, stock, calendar, phone battery, now playing, and crypto stores, from the config where it gives the screen on show readings, and from the fixture or empty otherwise.  <br /></td></tr>
 <tr class="memitem:af6eea15621d14fff2f2d48ea651b26a6" id="r_af6eea15621d14fff2f2d48ea651b26a6"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#af6eea15621d14fff2f2d48ea651b26a6">seed_rest</a> (bool all)</td></tr>
-<tr class="memdesc:af6eea15621d14fff2f2d48ea651b26a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Seed the location, stock, calendar, phone battery, and now playing stores.  <br /></td></tr>
+<tr class="memdesc:af6eea15621d14fff2f2d48ea651b26a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Seed the location, stock, calendar, phone battery, now playing, and crypto stores.  <br /></td></tr>
 <tr class="memitem:a5a83e9755898afb2b344fcf4dbbbef8c" id="r_a5a83e9755898afb2b344fcf4dbbbef8c"><td class="memItemLeft"><a id="a5a83e9755898afb2b344fcf4dbbbef8c" name="a5a83e9755898afb2b344fcf4dbbbef8c"></a>
 static void&#160;</td><td class="memItemRight"><b>repaint</b> (void)</td></tr>
 <tr class="memdesc:a5a83e9755898afb2b344fcf4dbbbef8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Run the face's hook and repaint everything, once the settings and the stores are in place. <br /></td></tr>
@@ -239,7 +240,7 @@ static void&#160;</td><td class="memItemRight"><b>repaint</b> (void)</td></tr>
 <tr class="memitem:a562c18803644a3ae69effdc57b5ccf91" id="r_a562c18803644a3ae69effdc57b5ccf91"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a562c18803644a3ae69effdc57b5ccf91">tap_handler</a> (AccelAxisType axis, int32_t direction)</td></tr>
 <tr class="memdesc:a562c18803644a3ae69effdc57b5ccf91"><td class="mdescLeft">&#160;</td><td class="mdescRight">Accelerometer tap: advance the active walk by one.  <br /></td></tr>
 <tr class="memitem:gad7d36031f9102cac1d91f9d66079d9ed" id="r_gad7d36031f9102cac1d91f9d66079d9ed"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group__lib__dev.html#gad7d36031f9102cac1d91f9d66079d9ed">dev_walk_seed_stores</a> (int hour, int min)</td></tr>
-<tr class="memdesc:gad7d36031f9102cac1d91f9d66079d9ed"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inits the clock, weather, health, system, and location stores from the default fixture, with <span class="tt">live</span> set to false and a pinned clock, so the face shows fixed data that no live reading can stomp. Weather and location are only filled for a face that declares their keys, and left empty otherwise. The stock and calendar stores start empty with <span class="tt">live</span> false for a face that declares <span class="tt">STOCK_STRIP</span> or <span class="tt">CALENDAR_STRIP</span>, so a settings save cannot start them fetching. The phone battery and now playing stores start empty with <span class="tt">live</span> false for a face that declares their keys, since the seeded system store tells them nothing about the link. Call it after <span class="tt"><a class="el" href="group__lib__settings.html#gabf78fb93dcb30f9c8f17cc2eaa9a934e" title="Load a face&#39;s settings from their saved blobs, applying defaults first.">settings_init</a></span>, so the weather seed takes the wearer's temperature unit, in place of those stores' live inits, and before any store init of the face's own, then seed the face's own data after it.  <br /></td></tr>
+<tr class="memdesc:gad7d36031f9102cac1d91f9d66079d9ed"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inits the clock, weather, health, system, and location stores from the default fixture, with <span class="tt">live</span> set to false and a pinned clock, so the face shows fixed data that no live reading can stomp. Weather and location are only filled for a face that declares their keys, and left empty otherwise. The stock and calendar stores start empty with <span class="tt">live</span> false for a face that declares <span class="tt">STOCK_STRIP</span> or <span class="tt">CALENDAR_STRIP</span>, so a settings save cannot start them fetching. The phone battery, now playing, and crypto stores start empty with <span class="tt">live</span> false for a face that declares their keys, since the seeded system store tells them nothing about the link. Call it after <span class="tt"><a class="el" href="group__lib__settings.html#gabf78fb93dcb30f9c8f17cc2eaa9a934e" title="Load a face&#39;s settings from their saved blobs, applying defaults first.">settings_init</a></span>, so the weather seed takes the wearer's temperature unit, in place of those stores' live inits, and before any store init of the face's own, then seed the face's own data after it.  <br /></td></tr>
 <tr class="memitem:ga881065800617954a0fd094063774f0d9" id="r_ga881065800617954a0fd094063774f0d9"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group__lib__dev.html#ga881065800617954a0fd094063774f0d9">dev_walk_init</a> (<a class="el" href="group__lib__dev.html#gabd7169bdf3c69ae6ffe751b975f1fadd">DevWalkMode</a> mode, void(*apply_theme)(void))</td></tr>
 <tr class="memdesc:ga881065800617954a0fd094063774f0d9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Starts the walk. A theme walk forces the first theme and subscribes the accelerometer tap, and a walk the config lays out shows its first screen and subscribes it. Every mode then paints. Call after <span class="tt"><a class="el" href="group__lib__ui.html#ga80e9c91268f57dc6bd9233afc9d7a19f" title="Build the slot layers for a face and paint them once.">engine_init</a></span>.  <br /></td></tr>
 <tr class="memitem:ga1ff4ca8046b48b20d4d60258901384c1" id="r_ga1ff4ca8046b48b20d4d60258901384c1"><td class="memItemLeft">
@@ -270,9 +271,8 @@ static int&#160;</td><td class="memItemRight"><b>s_hour</b></td></tr>
 <tr class="memitem:ab5090bdb6421b46ebdbb010b88a0dae2" id="r_ab5090bdb6421b46ebdbb010b88a0dae2"><td class="memItemLeft"><a id="ab5090bdb6421b46ebdbb010b88a0dae2" name="ab5090bdb6421b46ebdbb010b88a0dae2"></a>
 static int&#160;</td><td class="memItemRight"><b>s_minute</b></td></tr>
 <tr class="memdesc:ab5090bdb6421b46ebdbb010b88a0dae2"><td class="mdescLeft">&#160;</td><td class="mdescRight">The minute the face pinned the clock to. <br /></td></tr>
-<tr class="memitem:a98921b1adb1a49cb0b5a46fd09532248" id="r_a98921b1adb1a49cb0b5a46fd09532248"><td class="memItemLeft"><a id="a98921b1adb1a49cb0b5a46fd09532248" name="a98921b1adb1a49cb0b5a46fd09532248"></a>
-static const <a class="el" href="group__lib__dev.html#ga72f9ed7498486290682f9f71e83a35c2">DevStore</a>&#160;</td><td class="memItemRight"><b>s_rest</b> [] = {DEV_STORE_LOCATION, DEV_STORE_STOCKS, DEV_STORE_CALENDAR, DEV_STORE_PHONE, DEV_STORE_MUSIC}</td></tr>
-<tr class="memdesc:a98921b1adb1a49cb0b5a46fd09532248"><td class="mdescLeft">&#160;</td><td class="mdescRight">The stores seeded once at launch, and again only when a screen picks another seed for one. <br /></td></tr>
+<tr class="memitem:a98921b1adb1a49cb0b5a46fd09532248" id="r_a98921b1adb1a49cb0b5a46fd09532248"><td class="memItemLeft">static const <a class="el" href="group__lib__dev.html#ga72f9ed7498486290682f9f71e83a35c2">DevStore</a>&#160;</td><td class="memItemRight"><a class="el" href="#a98921b1adb1a49cb0b5a46fd09532248">s_rest</a> []</td></tr>
+<tr class="memdesc:a98921b1adb1a49cb0b5a46fd09532248"><td class="mdescLeft">&#160;</td><td class="mdescRight">The stores seeded once at launch, and again only when a screen picks another seed for one.  <br /></td></tr>
 <tr class="memitem:a16cc87be5d34ca09cdcd572bac330b36" id="r_a16cc87be5d34ca09cdcd572bac330b36"><td class="memItemLeft"><a id="a16cc87be5d34ca09cdcd572bac330b36" name="a16cc87be5d34ca09cdcd572bac330b36"></a>
 static uint8_t&#160;</td><td class="memItemRight"><b>s_rest_picks</b> [ARRAY_LENGTH(<a class="el" href="#a98921b1adb1a49cb0b5a46fd09532248">s_rest</a>)]</td></tr>
 <tr class="memdesc:a16cc87be5d34ca09cdcd572bac330b36"><td class="mdescLeft">&#160;</td><td class="mdescRight">The seed each store in s_rest last took, by the same place, or DEV_NONE for the fixture. <br /></td></tr>
@@ -303,8 +303,8 @@ static uint8_t&#160;</td><td class="memItemRight"><b>s_rest_picks</b> [ARRAY_LEN
 </table>
 </div><div class="memdoc">
 
-<p>Seed the location, stock, calendar, phone battery, and now playing stores. </p>
-<p>Starting the phone battery or now playing store not live tells the phone the face no longer wants the reading, and each start arms its timers again, so after launch a store is only seeded again when the screen on show picks another seed for it.</p>
+<p>Seed the location, stock, calendar, phone battery, now playing, and crypto stores. </p>
+<p>Starting the phone battery, now playing, or crypto store not live tells the phone the face no longer wants the reading, and each start arms its timers again, so after launch a store is only seeded again when the screen on show picks another seed for it.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">all</td><td>True at launch, to seed every one of them. </td></tr>
@@ -337,8 +337,8 @@ static uint8_t&#160;</td><td class="memItemRight"><b>s_rest_picks</b> [ARRAY_LEN
 </table>
 </div><div class="memdoc">
 
-<p>Seed one of the location, stock, calendar, phone battery, and now playing stores, from the config where it gives the screen on show readings, and from the fixture or empty otherwise. </p>
-<p>The stock and calendar stores start empty and pinned, so a settings save that reconfigures them live leaves them alone rather than fetching real quotes and agendas. A face without their keys skips them here, so the harness never drags their buffers into its dev build. The phone battery and now playing stores start empty and pinned too, since the seeded system store hears no link change and a live one would hold its reading through a drop.</p>
+<p>Seed one of the location, stock, calendar, phone battery, now playing, and crypto stores, from the config where it gives the screen on show readings, and from the fixture or empty otherwise. </p>
+<p>The stock and calendar stores start empty and pinned, so a settings save that reconfigures them live leaves them alone rather than fetching real quotes and agendas. A face without their keys skips them here, so the harness never drags their buffers into its dev build. The phone battery, now playing, and crypto stores start empty and pinned too, since the seeded system store hears no link change and a live one would hold its reading through a drop.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">store</td><td>The store. </td></tr>
@@ -528,6 +528,32 @@ static uint8_t&#160;</td><td class="memItemRight"><b>s_rest_picks</b> [ARRAY_LEN
 <div class="line">}</div>
 </div><!-- fragment -->
 <p>The readings no shot varies, and where the watch is. </p>
+
+</div>
+</div>
+<a id="a98921b1adb1a49cb0b5a46fd09532248" name="a98921b1adb1a49cb0b5a46fd09532248"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a98921b1adb1a49cb0b5a46fd09532248">&#9670;&#160;</a></span>s_rest</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="group__lib__dev.html#ga72f9ed7498486290682f9f71e83a35c2">DevStore</a> s_rest[]</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<b>Initial value:</b><div class="fragment"><div class="line">= {DEV_STORE_LOCATION, DEV_STORE_STOCKS, DEV_STORE_CALENDAR, DEV_STORE_PHONE, DEV_STORE_MUSIC,</div>
+<div class="line">     DEV_STORE_CRYPTO}</div>
+</div><!-- fragment -->
+<p>The stores seeded once at launch, and again only when a screen picks another seed for one. </p>
 
 </div>
 </div>

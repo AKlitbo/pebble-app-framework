@@ -207,16 +207,20 @@ char&#160;</td><td class="memItemRight"><b>symbol</b> [<a class="el" href="wire_
 <tr class="memdesc:a297cf0bffbcaf225d6be1979660efbb0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ticker, or status text when ok is false, or empty when there is none. <br /></td></tr>
 <tr class="memitem:a5256275b025aa00f48cc430f0fb775be" id="r_a5256275b025aa00f48cc430f0fb775be"><td class="memItemLeft"><a id="a5256275b025aa00f48cc430f0fb775be" name="a5256275b025aa00f48cc430f0fb775be"></a>
 int&#160;</td><td class="memItemRight"><b>price_cents</b></td></tr>
-<tr class="memdesc:a5256275b025aa00f48cc430f0fb775be"><td class="mdescLeft">&#160;</td><td class="mdescRight">Last price times 100. <br /></td></tr>
+<tr class="memdesc:a5256275b025aa00f48cc430f0fb775be"><td class="mdescLeft">&#160;</td><td class="mdescRight">The price times ten to <span class="tt"><a class="el" href="#a5efe60dbcf74e464ad264db7460a0c74" title="How many decimal places price_cents is scaled by, 2 for a stock.">places</a></span>, so times 100 for a stock. <br /></td></tr>
 <tr class="memitem:a8dd9ac04b08e83a1400323dcd32e76f8" id="r_a8dd9ac04b08e83a1400323dcd32e76f8"><td class="memItemLeft"><a id="a8dd9ac04b08e83a1400323dcd32e76f8" name="a8dd9ac04b08e83a1400323dcd32e76f8"></a>
 int&#160;</td><td class="memItemRight"><b>change_pct</b></td></tr>
 <tr class="memdesc:a8dd9ac04b08e83a1400323dcd32e76f8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Percent change times 100, can be negative. <br /></td></tr>
 <tr class="memitem:afcd50802e50f27fd66ede857cd333679" id="r_afcd50802e50f27fd66ede857cd333679"><td class="memItemLeft"><a id="afcd50802e50f27fd66ede857cd333679" name="afcd50802e50f27fd66ede857cd333679"></a>
 bool&#160;</td><td class="memItemRight"><b>ok</b></td></tr>
 <tr class="memdesc:afcd50802e50f27fd66ede857cd333679"><td class="mdescLeft">&#160;</td><td class="mdescRight">True for a live reading, false for a status message. <br /></td></tr>
+<tr class="memitem:a5efe60dbcf74e464ad264db7460a0c74" id="r_a5efe60dbcf74e464ad264db7460a0c74"><td class="memItemLeft"><a id="a5efe60dbcf74e464ad264db7460a0c74" name="a5efe60dbcf74e464ad264db7460a0c74"></a>
+uint8_t&#160;</td><td class="memItemRight"><b>places</b></td></tr>
+<tr class="memdesc:a5efe60dbcf74e464ad264db7460a0c74"><td class="mdescLeft">&#160;</td><td class="mdescRight">How many decimal places price_cents is scaled by, 2 for a stock. <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>One quote slot. When ok is false the symbol field carries a short status word ("RATE LIMIT" and friends) instead of a ticker so the watch has something to show. </p>
+<p>The stock strip and the crypto strip both hold these. A stock quote always has 2 places, and a crypto quote has as many as its price needs, up to STOCK_PLACES_MAX, so a coin worth a fraction of a cent still reads as more than 0.00. </p>
 </div><hr/>The documentation for this struct was generated from the following file:<ul>
 <li>src/c/core/wire/<a class="el" href="stock__wire_8h_source.html">stock_wire.h</a></li>
 </ul>

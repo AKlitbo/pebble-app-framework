@@ -199,6 +199,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('number__format
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &quot;<a class="el" href="number__format_8h_source.html">text/number_format.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="cstring__fit_8h_source.html">text/cstring_fit.h</a>&quot;</code><br />
+<code>#include &lt;stdbool.h&gt;</code><br />
 <code>#include &lt;stdio.h&gt;</code><br />
 <code>#include &lt;string.h&gt;</code><br />
 </div><table class="memberdecls">
@@ -210,10 +211,18 @@ Functions</h2></td></tr>
 <tr class="memdesc:ga3633a279bf5254234b2a8549d98e80de"><td class="mdescLeft">&#160;</td><td class="mdescRight">Format an integer with apostrophe thousands separators (e.g. 20358 -&gt; "20'358").  <br /></td></tr>
 <tr class="memitem:ga145e042f4414e0854e809ac7c7b086ca" id="r_ga145e042f4414e0854e809ac7c7b086ca"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group__lib__core.html#ga145e042f4414e0854e809ac7c7b086ca">fmt_int_or_dash</a> (char *buffer, size_t size, int value, const char *fmt)</td></tr>
 <tr class="memdesc:ga145e042f4414e0854e809ac7c7b086ca"><td class="mdescLeft">&#160;</td><td class="mdescRight">Format an integer, or "--" when there is no reading yet.  <br /></td></tr>
+<tr class="memitem:ac829949d46b00c89f2f75afc2b5a3a0b" id="r_ac829949d46b00c89f2f75afc2b5a3a0b"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#ac829949d46b00c89f2f75afc2b5a3a0b">write_scaled</a> (char *out, bool negative, unsigned int scaled, uint8_t shown)</td></tr>
+<tr class="memdesc:ac829949d46b00c89f2f75afc2b5a3a0b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write a number's size at some places, the fraction padded with zeros.  <br /></td></tr>
+<tr class="memitem:ga013d317efc15cf0d64a159e295a11b77" id="r_ga013d317efc15cf0d64a159e295a11b77"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group__lib__core.html#ga013d317efc15cf0d64a159e295a11b77">fmt_scaled</a> (char *buffer, size_t size, int value, uint8_t places, size_t width)</td></tr>
+<tr class="memdesc:ga013d317efc15cf0d64a159e295a11b77"><td class="mdescLeft">&#160;</td><td class="mdescRight">Format a number scaled by ten to some places, trimmed to a width, e.g. 1234 at 8 places -&gt; "0.00001234".  <br /></td></tr>
 <tr class="memitem:gafa9f63d99d2011c46da1397b798fc529" id="r_gafa9f63d99d2011c46da1397b798fc529"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group__lib__core.html#gafa9f63d99d2011c46da1397b798fc529">fmt_hundredths</a> (char *buffer, size_t size, int value)</td></tr>
-<tr class="memdesc:gafa9f63d99d2011c46da1397b798fc529"><td class="mdescLeft">&#160;</td><td class="mdescRight">Format hundredths as a two-decimal number, e.g. 26174 -&gt; "261.74".  <br /></td></tr>
+<tr class="memdesc:gafa9f63d99d2011c46da1397b798fc529"><td class="mdescLeft">&#160;</td><td class="mdescRight">Format hundredths as a two-decimal number, e.g. 26174 -&gt; "261.74". It is fmt_scaled at 2 places with no width.  <br /></td></tr>
 <tr class="memitem:gad8460f42bd55675f97ac3b2feae4fde0" id="r_gad8460f42bd55675f97ac3b2feae4fde0"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group__lib__core.html#gad8460f42bd55675f97ac3b2feae4fde0">fmt_pct_signed</a> (char *buffer, size_t size, int value)</td></tr>
 <tr class="memdesc:gad8460f42bd55675f97ac3b2feae4fde0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Format hundredths as a signed two-decimal percent, e.g. 125 -&gt; "+1.25%".  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:ab06547396031b0800e64465df1f7bf29" id="r_ab06547396031b0800e64465df1f7bf29"><td class="memItemLeft">static const unsigned int&#160;</td><td class="memItemRight"><a class="el" href="#ab06547396031b0800e64465df1f7bf29">POWERS_OF_TEN</a> [<a class="el" href="group__lib__core.html#ga3c67c109edbbdab44304618301470a60">FMT_SCALED_PLACES_MAX</a>+1]</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Pure number formatting, no SDK behind it. </p>
@@ -250,6 +259,83 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The value with its sign dropped. </dd></dl>
+
+</div>
+</div>
+<a id="ac829949d46b00c89f2f75afc2b5a3a0b" name="ac829949d46b00c89f2f75afc2b5a3a0b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac829949d46b00c89f2f75afc2b5a3a0b">&#9670;&#160;</a></span>write_scaled()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void write_scaled </td>
+          <td>(</td>
+          <td class="paramtype">char *</td>          <td class="paramname"><span class="paramname"><em>out</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>negative</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int</td>          <td class="paramname"><span class="paramname"><em>scaled</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>shown</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Write a number's size at some places, the fraction padded with zeros. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[out]</td><td class="paramname">out</td><td>Where the text goes, 24 bytes, which holds any int at any places with room over. </td></tr>
+    <tr><td class="paramdir"></td><td class="paramname">negative</td><td>True to write a minus out front. </td></tr>
+    <tr><td class="paramdir"></td><td class="paramname">scaled</td><td>The size, times ten to <code class="param">shown</code>. </td></tr>
+    <tr><td class="paramdir"></td><td class="paramname">shown</td><td>How many places to write, up to FMT_SCALED_PLACES_MAX. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
+<a id="ab06547396031b0800e64465df1f7bf29" name="ab06547396031b0800e64465df1f7bf29"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab06547396031b0800e64465df1f7bf29">&#9670;&#160;</a></span>POWERS_OF_TEN</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const unsigned int POWERS_OF_TEN[<a class="el" href="group__lib__core.html#ga3c67c109edbbdab44304618301470a60">FMT_SCALED_PLACES_MAX</a>+1]</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<b>Initial value:</b><div class="fragment"><div class="line">                                        = {</div>
+<div class="line">    1u, 10u, 100u, 1000u, 10000u, 100000u, 1000000u, 10000000u, 100000000u, 1000000000u,</div>
+<div class="line">}</div>
+</div><!-- fragment --><p>Ten to each power from 0 up to FMT_SCALED_PLACES_MAX. </p>
 
 </div>
 </div>
