@@ -23,11 +23,24 @@ export const PLUGIN_KINDS_TYPE = 'pluginKinds';
  */
 export const PLUGIN_KINDS_CLASS = 'pf-plugin-kinds';
 
+/**
+ * The attribute on the same input holding the store plugin each kind's warnings suggest, the ones a
+ * face names as `suggested` in its `pluginTexts`. Its value is JSON mapping a kind, by its name in the
+ * providers list, to the plugin's name and its listing's address, such as
+ * `{"stocks":{"name":"Stocks + Crypto","listing":"https://apps.repebble.com/stocks-crypto_aabbca2fe4f441deb2b5ace7"}}`.
+ * A kind with no suggestion is left out, and the attribute is empty on a page with none.
+ */
+export const PLUGIN_SUGGESTED_ATTRIBUTE = 'data-pf-suggested';
+
 export default {
   name: PLUGIN_KINDS_TYPE,
 
-  // the input is the manipulator target itself, so Clay's val sets the row's value on it
-  template: `<input type="hidden" class="${PLUGIN_KINDS_CLASS}" data-manipulator-target>`,
+  // the input is the manipulator target itself, so Clay's val sets the row's value on it. Clay's
+  // template escapes the row's suggestions into the attribute
+  template: `<input type="hidden" class="${PLUGIN_KINDS_CLASS}" ${PLUGIN_SUGGESTED_ATTRIBUTE}="{{suggested}}" data-manipulator-target>`,
+
+  // a row with no suggestions still fills the template, which fails on a name the row does not carry
+  defaults: { suggested: '' },
 
   manipulator: 'val',
 };

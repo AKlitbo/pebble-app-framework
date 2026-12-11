@@ -25,9 +25,10 @@
 import { declaresStandard, servesItem } from './standard';
 import { escapeHtml, shownName, uuidKey } from './escape';
 import { addPluginsPanel, PANEL_TITLE, PANEL_TYPE } from './panel';
+import { KNOWN_PLUGINS, storeListing } from './directory';
 import type { PluginPanelTexts } from './panel';
 import { pluginTexts } from '../pkjs/plugin-texts';
-import { PLUGIN_KINDS_CLASS, PLUGIN_KINDS_TYPE } from './kinds-component';
+import { PLUGIN_KINDS_CLASS, PLUGIN_KINDS_TYPE, PLUGIN_SUGGESTED_ATTRIBUTE } from './kinds-component';
 import { allItems, conditionsOf, dropRow, dropRows, findRow, footIndex, listHolding, ruleNames, settleConditions } from '../clay/rows';
 import type { StandardReadings } from './standard';
 import type { PluginSummary, SourceState } from './types';
@@ -57,9 +58,9 @@ export const PLUGINS_OFF_TEXT = 'The Pebble app is not offering this source righ
  */
 export type PluginKindState = 'off' | 'missing' | 'served';
 
-// the plugin kinds row and the class a face's component reads it by, from kinds-component.ts, so a
-// page hook's code and the component agree on both
-export { PLUGIN_KINDS_CLASS, PLUGIN_KINDS_TYPE };
+// the plugin kinds row, the class a face's component reads it by, and the attribute holding the
+// suggested plugins, from kinds-component.ts, so a page hook's code and the component agree on all three
+export { PLUGIN_KINDS_CLASS, PLUGIN_KINDS_TYPE, PLUGIN_SUGGESTED_ATTRIBUTE };
 
 /**
  * Where a kind's plugins stand, from the plugin list.
@@ -92,12 +93,62 @@ function readKindStates(value: unknown): Record<string, PluginKindState> {
   }
 }
 
+/** A store plugin a kind's builder warnings point the wearer at. */
+export interface SuggestedPlugin {
+  /** The name the store shows it under, such as `Stocks + Crypto`. */
+  name: string;
+  /** The address of its store listing. */
+  listing: string;
+}
+
+/**
+ * The store plugin a face suggests for a kind, looked up in known-plugins.json by its `storeSlug`.
+ *
+ * @param storeSlug The words before the id in the plugin's listing address, such as `stocks-crypto`, or undefined for none.
+ * @return The plugin's name and listing, or null for no suggestion or a slug no store plugin in the table has.
+ */
+export function suggestedPlugin(storeSlug: string | undefined): SuggestedPlugin | null {
+  if (!storeSlug) {
+    return null;
+  }
+
+  const plugin = KNOWN_PLUGINS.find((known) => known.storeSlug === storeSlug);
+  const listing = plugin ? storeListing(plugin) : null;
+
+  if (!plugin || !listing) {
+    console.warn(`plugin sources: no store plugin in known-plugins.json has the storeSlug ${storeSlug}, so its warnings suggest none`);
+    return null;
+  }
+
+  return { name: plugin.name, listing };
+}
+
+/** Reads a store's suggestions back, starting afresh from anything that is not an object of them. */
+function readSuggestions(value: unknown): Record<string, SuggestedPlugin> {
+  try {
+    const parsed: unknown = JSON.parse(String(value));
+
+    return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed as Record<string, SuggestedPlugin> : {};
+  } catch {
+    return {};
+  }
+}
+
+/**
+ * The suggestions as JSON with `<`, `>`, `&`, and the dollar sign written as JSON escapes. Clay pastes
+ * the page into a script block with a plain string replace, so a `</script>` would end the block and a
+ * dollar sign could read as a replace pattern. JSON.parse turns the escapes back.
+ */
+function writeSuggestions(suggestions: Record<string, SuggestedPlugin>): string {
+  return JSON.stringify(suggestions).replace(/[<>&$]/g, (char) => '\\u' + char.charCodeAt(0).toString(16).padStart(4, '0'));
+}
+
 /**
  * Writes a kind's state into the page's plugin kinds store, adding the store as the page's first row
  * when no kind has put it there yet. Each kind's page hook runs on the page the hooks before it made,
- * so the one store gathers every kind.
+ * so the one store gathers every kind. A kind the face suggests a plugin for has it written beside.
  */
-function recordKindState(page: ClayConfigItem[], kind: string, state: PluginKindState): void {
+function recordKindState(page: ClayConfigItem[], kind: string, state: PluginKindState, suggested: SuggestedPlugin | null): void {
   let store = page.find((item) => item.type === PLUGIN_KINDS_TYPE);
 
   if (!store) {
@@ -106,6 +157,10 @@ function recordKindState(page: ClayConfigItem[], kind: string, state: PluginKind
   }
 
   store.defaultValue = JSON.stringify({ ...readKindStates(store.defaultValue), [kind]: state });
+
+  if (suggested) {
+    store.suggested = writeSuggestions({ ...readSuggestions(store.suggested), [kind]: suggested });
+  }
 }
 
 /**
@@ -198,6 +253,12 @@ export interface PluginSourceTexts {
    * reads as Plugins Off.
    */
   notInstalledLabel?: string;
+  /**
+   * The store plugin a layout builder's warning for the kind suggests, by its `storeSlug` in
+   * known-plugins.json, such as `stocks-crypto`. The warning ends by naming it, linked to its listing.
+   * Left out, the warning names no plugin.
+   */
+  suggested?: string;
 }
 
 /**
@@ -722,7 +783,7 @@ export function pluginSourcePage(page: ClayConfigItem[], given: PluginSourceInpu
   const inputs = withOverrides(given);
   const { selectKey } = inputs;
 
-  recordKindState(page, kindOf(inputs), pluginKindState(inputs.plugins, inputs.category, inputs.item));
+  recordKindState(page, kindOf(inputs), pluginKindState(inputs.plugins, inputs.category, inputs.item), suggestedPlugin(inputs.texts.suggested));
 
   if (selectKey === undefined) {
     placeNotes(page, inputs);
@@ -764,4 +825,4 @@ export function pluginSourcePage(page: ClayConfigItem[], given: PluginSourceInpu
   return page;
 }
 
-export default { pluginKindState, pluginSourcePage, PLUGIN_KINDS_CLASS, PLUGIN_KINDS_TYPE, PLUGIN_LABEL, PLUGINS_OFF_LABEL, PLUGINS_OFF_TEXT, PLUGIN_VALUE };
+export default { pluginKindState, pluginSourcePage, suggestedPlugin, PLUGIN_KINDS_CLASS, PLUGIN_KINDS_TYPE, PLUGIN_LABEL, PLUGINS_OFF_LABEL, PLUGINS_OFF_TEXT, PLUGIN_VALUE };

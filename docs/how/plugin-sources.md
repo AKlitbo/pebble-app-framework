@@ -159,7 +159,7 @@ startPebbleApp({
 });
 ```
 
-A kind's texts are `notStandard` and `notStandardNoSelect`, which take the plugin's name, and `permissionDenied`, `empty`, `source`, `noPlugin`, and `notInstalledLabel`, as `PluginSourceTexts` in [`page.ts`](../../src/ts/plugin-sources/page.ts) describes. A face that gives `notStandard` and no `notStandardNoSelect` gets its line on a page with no source select too. The weather's line on coordinates joins whichever source line wins, the face's own included. `{panel}` in a text stands for the panel's title as it reads, the face's own included, which is how the stock line for no plugin points the wearer at the panel. `faceStart` keeps the wording where every plugin source page reads it, so the phone, the build's own page load, and `clay-preview` all open the page in the face's words.
+A kind's texts are `notStandard` and `notStandardNoSelect`, which take the plugin's name, and `permissionDenied`, `empty`, `source`, `noPlugin`, and `notInstalledLabel`, as `PluginSourceTexts` in [`page.ts`](../../src/ts/plugin-sources/page.ts) describes. A kind can also name `suggested`, the `storeSlug` of a store plugin in the table below, such as `stocks: { suggested: 'stocks-crypto' }`. A layout builder's warning about that kind's panels then ends by naming the plugin, linked to its listing, as [Warning about Panels That Need a Plugin](settings-page.md#warning-about-panels-that-need-a-plugin) covers. A slug the table does not have suggests nothing, and the phone's log says which. A face that gives `notStandard` and no `notStandardNoSelect` gets its line on a page with no source select too. The weather's line on coordinates joins whichever source line wins, the face's own included. `{panel}` in a text stands for the panel's title as it reads, the face's own included, which is how the stock line for no plugin points the wearer at the panel. `faceStart` keeps the wording where every plugin source page reads it, so the phone, the build's own page load, and `clay-preview` all open the page in the face's words.
 
 ### Supported Plugins
 
@@ -241,7 +241,9 @@ if (kinds.music === 'off' || kinds.music === 'missing') {
 }
 ```
 
-`PLUGIN_KINDS_CLASS`, `PLUGIN_KINDS_TYPE`, and `pluginKindState` are exported from `page.ts` for code on the phone side.
+A kind the face names a `suggested` plugin for in `pluginTexts` also gets that plugin in the input's `data-pf-suggested` attribute, which is JSON mapping the kind to the plugin's `name` and its `listing` address, such as `{"stocks":{"name":"Stocks + Crypto","listing":"https://apps.repebble.com/stocks-crypto_aabbca2fe4f441deb2b5ace7"}}`. A kind with no suggestion is left out, and the attribute is empty on a page with none.
+
+`PLUGIN_KINDS_CLASS`, `PLUGIN_KINDS_TYPE`, `PLUGIN_SUGGESTED_ATTRIBUTE`, `pluginKindState`, and `suggestedPlugin` are exported from `page.ts` for code on the phone side.
 
 A drag and drop builder can take the warnings ready made. The builder piece `ts/shared/plugin-warnings` reads the row, takes the kind each panel reads from the face, and names each placed panel that cannot fill, as [Warning about Panels That Need a Plugin](settings-page.md#warning-about-panels-that-need-a-plugin) covers.
 

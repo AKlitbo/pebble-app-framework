@@ -1390,3 +1390,47 @@ describe('pluginSourcePage the plugin kinds store', () => {
     expect(JSON.parse(String(result[0].defaultValue))).toEqual({ stocks: 'off' });
   });
 });
+
+describe('pluginSourcePage the suggested plugins', () => {
+  afterEach(() => {
+    keepPluginTexts(undefined);
+    vi.restoreAllMocks();
+  });
+
+  /** A stock page hook with nothing on the phone serving stocks, named as the providers list names it. */
+  function stockInputs(): PluginSourceInputs {
+    return weatherInputs({ selectKey: undefined, category: 'finance', item: 'stock', rowKind: 'stocks', plugins: [] });
+  }
+
+  /** A builder's warning can only link a plugin the page code resolved, so a face naming one by its slug must reach the row with its name and listing. */
+  test('writes the plugin a face suggests beside the kind\'s state', () => {
+    keepPluginTexts({ stocks: { suggested: 'stocks-crypto' } });
+
+    const page = pluginSourcePage([{ type: 'submit', defaultValue: 'Save' }], stockInputs());
+
+    const result = JSON.parse(String(page[0].suggested));
+
+    expect(result).toEqual({ stocks: { name: 'Stocks + Crypto', listing: 'https://apps.repebble.com/stocks-crypto_aabbca2fe4f441deb2b5ace7' } });
+  });
+
+  /** A kind the face names no plugin for keeps the warning's own words, so the row carries nothing for the builder to read. */
+  test('writes no suggestion for a kind the face names none for', () => {
+    const page = pluginSourcePage([{ type: 'submit', defaultValue: 'Save' }], stockInputs());
+
+    const result = page[0].suggested;
+
+    expect(result).toBeUndefined();
+  });
+
+  /** A slug missing from the table would point the wearer at nothing, so it is dropped with a line in the log saying which. */
+  test('drops a slug no store plugin in the table has', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+
+    keepPluginTexts({ stocks: { suggested: 'no-such-plugin' } });
+
+    const page = pluginSourcePage([{ type: 'submit', defaultValue: 'Save' }], stockInputs());
+
+    expect(page[0].suggested).toBeUndefined();
+    expect(warn).toHaveBeenCalledTimes(1);
+  });
+});

@@ -119,6 +119,10 @@ export interface ClayConfigItem {
   providerKeys?: { select: string; keys: string };
   /** pluginNote only: `warning`, the default, with its "!" badge, `info` for the calmer look, or `plain` for a select's own description. */
   tone?: 'warning' | 'info' | 'plain';
+  /** pluginKinds only: the store plugin each kind's builder warnings suggest, as JSON with its `<`, `>`, `&`, and dollar signs
+   * written as JSON escapes, so it passes through Clay's script block whole. `PLUGIN_SUGGESTED_ATTRIBUTE` in
+   * kinds-component.ts covers what it holds. */
+  suggested?: string;
   /** pluginPanel only: what the supported plugins panel lists, every word in it HTML-escaped. */
   panel?: PluginPanelContent;
   /** section only: hides the whole card while every row in it is hidden, and shows it again once

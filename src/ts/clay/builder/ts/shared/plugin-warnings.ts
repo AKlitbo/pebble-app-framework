@@ -10,13 +10,16 @@
  * one of these, through the `_pfPluginSources` hook on the builder's own element.
  *
  * The face says which kind each of its panels reads. Everything else, the wording included, is the
- * same on every face.
+ * same on every face, except the store plugin a warning suggests. A face names one for a kind as
+ * `suggested` in its `pluginTexts`, the page code writes its name and listing beside the states, and
+ * the warning ends by naming it, linked to its listing.
  *
  * This is a Clay builder piece. esbuild bundles it into the component's initialize, which runs in the
  * config webview, so it sticks to browser APIs.
  */
 
 import { CALLOUT_BADGE, CALLOUT_BOX } from '../../../callout-style';
+import { LINK } from '../../../control-style';
 
 /** A kind of data a panel can read from a plugin, by its name in the face's providers list. */
 export type PluginKind = 'weather' | 'stocks' | 'calendar' | 'music' | 'phone' | 'crypto';
@@ -35,8 +38,25 @@ export type KindState = 'off' | 'missing' | 'served';
  */
 export const KINDS_ROW_CLASS = 'pf-plugin-kinds';
 
+/**
+ * The attribute on the plugin kinds row holding each kind's suggested plugin,
+ * `PLUGIN_SUGGESTED_ATTRIBUTE` in kinds-component.ts, written out for the same reason as the class.
+ */
+export const SUGGESTED_ATTRIBUTE = 'data-pf-suggested';
+
 /** Which kinds read from the plugin, picked as the Data Source or the face's only source. */
 export type PickedKinds = Partial<Record<PluginKind, boolean>>;
+
+/** A store plugin a warning suggests, the `SuggestedPlugin` the plugin page writes, and a spec checks the two agree. */
+export interface SuggestedPlugin {
+  /** The name the store shows it under. */
+  name: string;
+  /** The address of its store listing. */
+  listing: string;
+}
+
+/** Each kind's suggested plugin, by the kind's name in the providers list. */
+export type SuggestedPlugins = Partial<Record<string, SuggestedPlugin>>;
 
 /**
  * One warning: the panels it names and why they cannot fill. An `off` warning covers every kind at
@@ -46,7 +66,12 @@ export interface PluginWarning {
   state: 'off' | 'missing';
   kind: PluginKind | null;
   panels: string[];
+  /** The plugins it suggests, each once, in the order their panels were placed. Left out, it suggests none. */
+  suggested?: SuggestedPlugin[];
 }
+
+/** A piece of a warning's words, either plain words or a suggested plugin, shown by its name. */
+export type WarningPiece = string | SuggestedPlugin;
 
 /**
  * The kinds a wearer picks a source for, so their panels only read a plugin while it is picked. They
@@ -74,11 +99,14 @@ export const KIND_NEEDS: ReadonlyArray<readonly [PluginKind, string]> = [
  * @param panelKinds The kind each panel reads, by its name. A panel left out reads no plugin.
  * @param states Where each kind's plugins stand. A kind left out reads no plugin on this face.
  * @param picked Which kinds read from the plugin, picked as the Data Source or the face's only source.
+ * @param suggestions Each kind's suggested plugin. A kind left out suggests none.
  * @return The warnings, plugins off first and then one for each kind with no plugin, each naming its
- *   panels once in the order they were first placed. Empty when every placed panel can fill.
+ *   panels once in the order they were first placed. A warning whose kinds suggest a plugin carries
+ *   each such plugin once. Empty when every placed panel can fill.
  */
-export function pluginWarnings(panels: string[], panelKinds: Partial<Record<string, PluginKind>>, states: Partial<Record<string, KindState>>, picked: PickedKinds): PluginWarning[] {
+export function pluginWarnings(panels: string[], panelKinds: Partial<Record<string, PluginKind>>, states: Partial<Record<string, KindState>>, picked: PickedKinds, suggestions: SuggestedPlugins = {}): PluginWarning[] {
   const off: string[] = [];
+  const offKinds: PluginKind[] = [];
   const missing: Partial<Record<PluginKind, string[]>> = {};
 
   panels.forEach(function (panel) {
@@ -93,6 +121,10 @@ export function pluginWarnings(panels: string[], panelKinds: Partial<Record<stri
 
     if (state === 'off') {
       named = off;
+
+      if (offKinds.indexOf(kind) < 0) {
+        offKinds.push(kind);
+      }
     } else if (state === 'missing') {
       named = missing[kind] = missing[kind] || [];
     }
@@ -104,69 +136,207 @@ export function pluginWarnings(panels: string[], panelKinds: Partial<Record<stri
 
   const warnings: PluginWarning[] = [];
 
+  // two kinds that suggest the same plugin name it once
+  const suggest = function (warning: PluginWarning, kinds: PluginKind[]): PluginWarning {
+    const plugins: SuggestedPlugin[] = [];
+
+    kinds.forEach(function (kind) {
+      const plugin = suggestions[kind];
+
+      if (plugin && !plugins.some((known) => known.listing === plugin.listing)) {
+        plugins.push(plugin);
+      }
+    });
+
+    if (plugins.length) {
+      warning.suggested = plugins;
+    }
+
+    return warning;
+  };
+
   if (off.length) {
-    warnings.push({ state: 'off', kind: null, panels: off });
+    warnings.push(suggest({ state: 'off', kind: null, panels: off }, offKinds));
   }
 
   KIND_NEEDS.forEach(function (entry) {
     const named = missing[entry[0]];
 
     if (named) {
-      warnings.push({ state: 'missing', kind: entry[0], panels: named });
+      warnings.push(suggest({ state: 'missing', kind: entry[0], panels: named }, [entry[0]]));
     }
   });
 
   return warnings;
 }
 
-/** The panels' names as a sentence's subject, such as "Stock and Weather". */
-function nameList(panels: string[]): string {
-  if (panels.length < 3) {
-    return panels.join(' and ');
-  }
+/** The items with the words that run them together as a list between, such as "Stock", " and ", "Weather". */
+function listed<T>(items: T[]): Array<T | string> {
+  const pieces: Array<T | string> = [];
 
-  return panels.slice(0, -1).join(', ') + ', and ' + panels[panels.length - 1];
+  items.forEach(function (item, index) {
+    if (index > 0) {
+      pieces.push(index < items.length - 1 ? ', ' : items.length > 2 ? ', and ' : ' and ');
+    }
+
+    pieces.push(item);
+  });
+
+  return pieces;
 }
 
 /**
- * The words a warning shows.
+ * The words a warning shows, in pieces, so a suggested plugin's name can be drawn as a link.
  *
  * @param warning The warning.
- * @return One sentence saying what to do in the Pebble app.
+ * @return The pieces: one sentence saying what to do in the Pebble app, then one naming the plugins
+ *   it suggests, when it suggests any.
  */
-export function warningText(warning: PluginWarning): string {
-  const subject = nameList(warning.panels) + (warning.panels.length > 1 ? ' need ' : ' needs ');
+export function warningPieces(warning: PluginWarning): WarningPiece[] {
+  const subject = listed(warning.panels).join('') + (warning.panels.length > 1 ? ' need ' : ' needs ');
+  let sentence: string;
 
   if (warning.state === 'off') {
-    return subject + 'plugins turned on in the Pebble app, under Settings, Plugins.';
+    sentence = subject + 'plugins turned on in the Pebble app, under Settings, Plugins.';
+  } else {
+    let needs = 'a plugin';
+
+    KIND_NEEDS.forEach(function (entry) {
+      if (entry[0] === warning.kind) {
+        needs = entry[1];
+      }
+    });
+
+    sentence = subject + needs + ' in the Pebble app, and your phone has none yet.';
   }
 
-  let needs = 'a plugin';
+  const suggested = warning.suggested || [];
 
-  KIND_NEEDS.forEach(function (entry) {
-    if (entry[0] === warning.kind) {
-      needs = entry[1];
-    }
-  });
+  if (!suggested.length) {
+    return [sentence];
+  }
 
-  return subject + needs + ' in the Pebble app, and your phone has none yet.';
+  return [sentence + ' Get ', ...listed<WarningPiece>(suggested), '.'];
 }
 
-/** Reads the framework's plugin kinds row back, as nothing for a page without one or a value that is not an object. */
-function readStates(): Partial<Record<string, KindState>> {
-  const store = document.querySelector('.' + KINDS_ROW_CLASS) as HTMLInputElement | null;
+/**
+ * The words a warning shows, as plain text.
+ *
+ * @param warning The warning.
+ * @return One sentence saying what to do in the Pebble app, and one naming the plugins it suggests,
+ *   when it suggests any.
+ */
+export function warningText(warning: PluginWarning): string {
+  return warningPieces(warning).map((piece) => typeof piece === 'string' ? piece : piece.name).join('');
+}
 
-  if (!store || !store.value) {
+/** JSON holding an object, read back as that object, or as nothing for anything else. */
+function readObject(text: string | null): Record<string, unknown> {
+  if (!text) {
     return {};
   }
 
   try {
-    const parsed: unknown = JSON.parse(store.value);
+    const parsed: unknown = JSON.parse(text);
 
-    return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed as Partial<Record<string, KindState>> : {};
+    return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed as Record<string, unknown> : {};
   } catch {
     return {};
   }
+}
+
+/** The framework's plugin kinds row, or null on a page without one. */
+function kindsRow(): HTMLInputElement | null {
+  return document.querySelector('.' + KINDS_ROW_CLASS) as HTMLInputElement | null;
+}
+
+/** Reads the framework's plugin kinds row back, as nothing for a page without one or a value that is not an object. */
+function readStates(): Partial<Record<string, KindState>> {
+  const store = kindsRow();
+
+  return readObject(store ? store.value : null) as Partial<Record<string, KindState>>;
+}
+
+/**
+ * Reads each kind's suggested plugin back from the plugin kinds row. An entry without a name, or with
+ * an address that is not https, is dropped, so a link never runs script or leaves the web.
+ */
+function readSuggestions(): SuggestedPlugins {
+  const store = kindsRow();
+  const read = readObject(store ? store.getAttribute(SUGGESTED_ATTRIBUTE) : null);
+  const suggestions: SuggestedPlugins = {};
+
+  Object.keys(read).forEach(function (kind) {
+    const entry = read[kind] as Partial<SuggestedPlugin> | null;
+
+    if (entry && typeof entry.name === 'string' && entry.name && typeof entry.listing === 'string' && entry.listing.indexOf('https://') === 0) {
+      suggestions[kind] = { name: entry.name, listing: entry.listing };
+    }
+  });
+
+  return suggestions;
+}
+
+/** The Pebble app's call for opening an address outside the settings page, there only while plugins are on. */
+type Opener = { openUrl: (url: string) => unknown };
+
+/** The page's `Pebble.openUrl`, or null where the Pebble app gives the page none. */
+function readOpener(): Opener | null {
+  const host = (window as unknown as { Pebble?: { openUrl?: unknown } }).Pebble;
+
+  return host && typeof host.openUrl === 'function' ? host as Opener : null;
+}
+
+/**
+ * Draws a suggested plugin's name into the warning's words.
+ *
+ * It links to the listing only through `Pebble.openUrl`, which asks the wearer before opening the
+ * address in the phone's browser. A plain link would load the listing inside the settings page and
+ * lose every unsaved change, so without the call the name stays plain text, and `addressLine` writes
+ * the address under the words. The supported plugins panel draws its names the same way, and keeps
+ * its own copy since Clay runs it as a serialized function that can reach no shared code.
+ */
+function pluginName(plugin: SuggestedPlugin, opener: Opener | null): HTMLElement {
+  if (!opener) {
+    const name = document.createElement('span');
+
+    name.className = 'pf-plugin-name';
+    name.textContent = plugin.name;
+    return name;
+  }
+
+  const link = document.createElement('a');
+
+  link.className = 'pf-plugin-link';
+  link.setAttribute('style', LINK);
+  link.href = plugin.listing;
+  link.textContent = plugin.name;
+  link.addEventListener('click', function (event) {
+    event.preventDefault();
+
+    // a refusal or a closed bridge leaves the wearer on the page, which is all a link can do
+    try {
+      const asked = opener.openUrl(plugin.listing) as { then?: (done: unknown, failed: () => void) => unknown } | undefined;
+
+      if (asked && typeof asked.then === 'function') {
+        asked.then(null, function () {});
+      }
+    } catch {
+      // nothing to do
+    }
+  });
+
+  return link;
+}
+
+/** The line under a warning's words giving a suggested plugin's listing address, for a page that cannot open it. */
+function addressLine(plugin: SuggestedPlugin): HTMLElement {
+  const line = document.createElement('span');
+
+  line.className = 'pf-plugin-address';
+  line.setAttribute('style', 'display: block; opacity: 0.7; font-size: 0.9em; word-break: break-all;');
+  line.textContent = plugin.listing.slice('https://'.length);
+  return line;
 }
 
 /** A builder's own element, carrying the hook `builderPluginSources` calls with the sources the wearer picked. */
@@ -205,6 +375,8 @@ export interface PluginWarningsView {
  */
 export function createPluginWarnings(env: PluginWarningsEnv): PluginWarningsView {
   const states = readStates();
+  const suggestions = readSuggestions();
+  const opener = readOpener();
   const box = document.createElement('div');
   let panels: string[] = [];
   let picked: PickedKinds = {};
@@ -220,7 +392,7 @@ export function createPluginWarnings(env: PluginWarningsEnv): PluginWarningsView
   function draw(): void {
     box.innerHTML = '';
 
-    pluginWarnings(panels, env.panelKinds, states, picked).forEach(function (warning) {
+    pluginWarnings(panels, env.panelKinds, states, picked, suggestions).forEach(function (warning) {
       // the look of the framework's own plugin notes on the same page. the badge is a span here, since
       // an inline style cannot reach a :before, and its content line is ignored on a span
       const note = document.createElement('div');
@@ -231,7 +403,17 @@ export function createPluginWarnings(env: PluginWarningsEnv): PluginWarningsView
       note.setAttribute('style', CALLOUT_BOX);
       badge.setAttribute('style', CALLOUT_BADGE);
       badge.textContent = '!';
-      words.textContent = warningText(warning);
+
+      warningPieces(warning).forEach(function (piece) {
+        words.appendChild(typeof piece === 'string' ? document.createTextNode(piece) : pluginName(piece, opener));
+      });
+
+      if (!opener) {
+        (warning.suggested || []).forEach(function (plugin) {
+          words.appendChild(addressLine(plugin));
+        });
+      }
+
       note.appendChild(badge);
       note.appendChild(words);
       box.appendChild(note);

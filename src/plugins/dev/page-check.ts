@@ -189,6 +189,12 @@ export interface Scenario {
    */
   pluginKinds?: Record<string, string>;
   /**
+   * Each kind's suggested plugin on the plugin kinds store, read off its attribute the way a builder
+   * reads it, such as `{ crypto: { name: 'Stocks + Crypto', listing: STOCKS_CRYPTO_LISTING } }`. It is
+   * checked along with `pluginKinds`, and left out, the store has to suggest none.
+   */
+  pluginSuggestions?: Record<string, { name: string; listing: string }>;
+  /**
    * Whether the page opens laid out the way the Pebble Android app leaves it while plugins are on,
    * with a head of its own ahead of the page's, so every component's style lands ahead of Clay's base
    * sheet. The phone's plugins list has nothing to do with it, since the app does this on any face.
@@ -296,6 +302,10 @@ const PANEL_SELECTOR = '.pf-plugins';
 // the class of the plugin kinds row holding each kind's state, from PLUGIN_KINDS_CLASS in
 // ts/plugin-sources/kinds-component.ts, copied for the same reason as the words below and checked by the same spec
 export const PLUGIN_KINDS_CLASS = 'pf-plugin-kinds';
+
+// the attribute on that row holding each kind's suggested plugin, from PLUGIN_SUGGESTED_ATTRIBUTE in the
+// same file, copied and checked the same way
+export const PLUGIN_SUGGESTED_ATTRIBUTE = 'data-pf-suggested';
 
 // the mark the custom-clay fixture face's own customClay leaves on the page once Clay has built it,
 // saying the framework's show and hide had already hidden the weather key row when it ran
@@ -1363,6 +1373,7 @@ export const SCENARIOS: Scenario[] = [
     load: { notesHidden: [CRYPTO_NO_PLUGIN_TEXT] },
     panel: { kinds: [PANEL_CRYPTO], off: false },
     pluginKinds: { crypto: 'served' },
+    pluginSuggestions: { crypto: { name: 'Stocks + Crypto', listing: STOCKS_CRYPTO_LISTING } },
   },
   {
     // the same face on a phone with plugins on and no crypto plugin, which is the usual state, since the
@@ -1374,6 +1385,7 @@ export const SCENARIOS: Scenario[] = [
     load: { notesVisible: [CRYPTO_NO_PLUGIN_TEXT], badged: [CRYPTO_NO_PLUGIN_TEXT], notesHidden: [CRYPTO_SOURCE_TEXT, PLUGINS_OFF_TEXT] },
     panel: { kinds: [PANEL_CRYPTO_NONE], off: false },
     pluginKinds: { crypto: 'missing' },
+    pluginSuggestions: { crypto: { name: 'Stocks + Crypto', listing: STOCKS_CRYPTO_LISTING } },
   },
 ];
 
@@ -1404,6 +1416,8 @@ export interface ObservedKinds {
   first: boolean;
   /** The states the store holds, as a component parses them, or null when the page has no store or it does not parse. */
   states: Record<string, unknown> | null;
+  /** The suggested plugins the store holds, as a builder parses them, or null when it holds none or they do not parse. */
+  suggested?: Record<string, unknown> | null;
 }
 
 /**
@@ -1411,9 +1425,10 @@ export interface ObservedKinds {
  *
  * @param observed What the browser read off the store.
  * @param expected Each kind's state.
+ * @param suggested Each kind's suggested plugin. Left out, the store has to suggest none.
  * @return One line per problem, empty when the store is right.
  */
-export function pluginKindsProblems(observed: ObservedKinds, expected: Record<string, string>): string[] {
+export function pluginKindsProblems(observed: ObservedKinds, expected: Record<string, string>, suggested: Record<string, unknown> = {}): string[] {
   if (!observed.states) {
     return ['the page holds no plugin kinds store a component can read'];
   }
@@ -1422,6 +1437,10 @@ export function pluginKindsProblems(observed: ObservedKinds, expected: Record<st
 
   if (JSON.stringify(observed.states) !== JSON.stringify(expected)) {
     problems.push(`the plugin kinds store holds ${JSON.stringify(observed.states)}, not ${JSON.stringify(expected)}`);
+  }
+
+  if (JSON.stringify(observed.suggested || {}) !== JSON.stringify(suggested)) {
+    problems.push(`the plugin kinds store suggests ${JSON.stringify(observed.suggested || {})}, not ${JSON.stringify(suggested)}`);
   }
 
   return problems;
@@ -2042,12 +2061,13 @@ async function observe(page: Page, expected: Expectation): Promise<Observed> {
 
 /** Reads the plugin kinds store the way a face's component does, and whether Clay built it first. */
 async function observeKinds(page: Page): Promise<ObservedKinds> {
-  return page.evaluate((storeClass) => {
+  return page.evaluate(([storeClass, suggestedAttribute]) => {
     const clay = (window as unknown as { __pageCheckClay: { getAllItems(): Array<{ $element?: HTMLElement[] }> } }).__pageCheckClay;
     const store = document.querySelector(`.${storeClass}`) as HTMLInputElement | null;
     const firstItem = clay.getAllItems()[0];
     const first = Boolean(store) && Boolean(firstItem && firstItem.$element && firstItem.$element[0] === store);
     let states: Record<string, unknown> | null;
+    let suggested: Record<string, unknown> | null;
 
     try {
       states = store ? JSON.parse(store.value) : null;
@@ -2055,8 +2075,16 @@ async function observeKinds(page: Page): Promise<ObservedKinds> {
       states = null;
     }
 
-    return { first, states };
-  }, PLUGIN_KINDS_CLASS);
+    try {
+      const written = store ? store.getAttribute(suggestedAttribute) : null;
+
+      suggested = written ? JSON.parse(written) : null;
+    } catch {
+      suggested = null;
+    }
+
+    return { first, states, suggested };
+  }, [PLUGIN_KINDS_CLASS, PLUGIN_SUGGESTED_ATTRIBUTE]);
 }
 
 /**
@@ -2387,7 +2415,7 @@ async function checkPage(browser: Browser, scenario: Scenario, html: string): Pr
     }
 
     if (scenario.pluginKinds) {
-      problems.push(...pluginKindsProblems(await observeKinds(page), scenario.pluginKinds));
+      problems.push(...pluginKindsProblems(await observeKinds(page), scenario.pluginKinds, scenario.pluginSuggestions));
     }
 
     for (const change of scenario.changes || []) {

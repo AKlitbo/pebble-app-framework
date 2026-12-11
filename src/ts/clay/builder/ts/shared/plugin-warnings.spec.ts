@@ -9,13 +9,18 @@
  * The kinds with a choice and the kinds with words are written out here, so they are checked against
  * the build's own tables, and the box reads the framework's plugin kinds row and redraws on the hook
  * the page code calls.
+ *
+ * A face can name a store plugin for a kind, and the warning then ends by naming it. Worth pinning are
+ * that a plugin two kinds suggest is named once, that a kind with no suggestion keeps its words as
+ * they were, and that the name only links where the page has `Pebble.openUrl`, since a plain link
+ * would load the listing over the settings page and lose the wearer's changes.
  */
 
-import { describe, test, expect, expectTypeOf, beforeEach } from 'vitest';
-import { CHOSEN_KINDS, KINDS_ROW_CLASS, KIND_NEEDS, createPluginWarnings, pluginWarnings, warningText } from './plugin-warnings';
-import type { KindState, PluginKind, PluginSourcesHost } from './plugin-warnings';
-import type { PluginKindState } from '../../../../plugin-sources/page';
-import { PLUGIN_KINDS_CLASS } from '../../../../plugin-sources/kinds-component';
+import { describe, test, expect, expectTypeOf, beforeEach, afterEach, vi } from 'vitest';
+import { CHOSEN_KINDS, KINDS_ROW_CLASS, KIND_NEEDS, SUGGESTED_ATTRIBUTE, createPluginWarnings, pluginWarnings, warningText } from './plugin-warnings';
+import type { KindState, PluginKind, PluginSourcesHost, SuggestedPlugin } from './plugin-warnings';
+import type { PluginKindState, SuggestedPlugin as PageSuggestedPlugin } from '../../../../plugin-sources/page';
+import { PLUGIN_KINDS_CLASS, PLUGIN_SUGGESTED_ATTRIBUTE } from '../../../../plugin-sources/kinds-component';
 import { PROVIDERS, PROVIDER_KINDS } from '../../../../../tools/manifest/providers.ts';
 
 /** A face's panels and the kind each reads. Battery reads none, so it is left out. */
@@ -28,7 +33,14 @@ const PANEL_KINDS: Record<string, PluginKind> = {
   'Stock': 'stocks',
   'Watchlist': 'stocks',
   'Agenda': 'calendar',
+  'Crypto': 'crypto',
 };
+
+/** One store plugin suggested for both stocks and crypto, as a face would name it. */
+const STOCKS_CRYPTO: SuggestedPlugin = { name: 'Stocks + Crypto', listing: 'https://apps.repebble.com/stocks-crypto_aabbca2fe4f441deb2b5ace7' };
+
+/** A second plugin, suggested for weather. */
+const WEATHER_ENHANCED: SuggestedPlugin = { name: 'Weather Enhanced', listing: 'https://apps.repebble.com/weather-enhanced_f62c8e74dd3c4157abf09a49' };
 
 beforeEach(() => {
   document.body.innerHTML = '';
@@ -87,6 +99,25 @@ describe('pluginWarnings', () => {
     expect(result).toEqual([]);
   });
 
+  /** Stocks and crypto both pointing at one plugin under plugins off would otherwise tell the wearer to get it twice. */
+  test('suggests a plugin two kinds share once under plugins off', () => {
+    const states = { stocks: 'off', crypto: 'off', weather: 'off' } as const;
+    const suggestions = { stocks: STOCKS_CRYPTO, crypto: STOCKS_CRYPTO, weather: WEATHER_ENHANCED };
+
+    const result = pluginWarnings(['Crypto', 'Stock', 'Weather'], PANEL_KINDS, states, { stocks: true, weather: true }, suggestions);
+
+    expect(result).toEqual([{ state: 'off', kind: null, panels: ['Crypto', 'Stock', 'Weather'], suggested: [STOCKS_CRYPTO, WEATHER_ENHANCED] }]);
+  });
+
+  /** A plugin suggested for a kind whose panels are not warned about would point the wearer at something the face is not short of. */
+  test('suggests only the plugins of the kinds it warns about', () => {
+    const states = { stocks: 'missing', phone: 'missing' } as const;
+
+    const result = pluginWarnings(['Phone Battery', 'Stock'], PANEL_KINDS, states, { stocks: false }, { stocks: STOCKS_CRYPTO });
+
+    expect(result).toEqual([{ state: 'missing', kind: 'phone', panels: ['Phone Battery'] }]);
+  });
+
   /** The watch's own battery reads no plugin, so naming it under plugins off would send the wearer looking for nothing. */
   test('says nothing about a panel the face gives no kind', () => {
     const states = { phone: 'off' } as const;
@@ -106,6 +137,18 @@ describe('the kinds tables', () => {
     const result = PROVIDERS.filter((provider) => provider.plugin && provider.plugin.selectKey).map((provider) => provider.kind);
 
     expect([...CHOSEN_KINDS]).toEqual(result);
+  });
+
+  /** An attribute that drifted from the row's would find no suggestions, and every warning would lose its plugin. */
+  test('reads the suggestions by the attribute the row carries', () => {
+    const result = SUGGESTED_ATTRIBUTE;
+
+    expect(result).toBe(PLUGIN_SUGGESTED_ATTRIBUTE);
+  });
+
+  /** A suggestion the page code writes in another shape would be dropped as unreadable, and npm run typecheck fails on the drift. */
+  test('reads a suggestion in the shape the plugin page writes', () => {
+    expectTypeOf<SuggestedPlugin>().toEqualTypeOf<PageSuggestedPlugin>();
   });
 
   /** A class that drifted from the row's would find no row, and every warning would go quiet. */
@@ -142,17 +185,40 @@ describe('warningText', () => {
 
     expect(result).toBe('Weather, Humidity, and UV need a weather plugin in the Pebble app, and your phone has none yet.');
   });
+
+  /** A wearer told only that a stock plugin is missing has to go and find one, so a face's suggestion is named after the instruction. */
+  test('ends a missing warning by naming the suggested plugin', () => {
+    const result = warningText({ state: 'missing', kind: 'stocks', panels: ['Stock'], suggested: [STOCKS_CRYPTO] });
+
+    expect(result).toBe('Stock needs a stock plugin in the Pebble app, and your phone has none yet. Get Stocks + Crypto.');
+  });
+
+  /** Plugins off covering two suggesting kinds names both plugins as one list. */
+  test('names two suggested plugins as a list under plugins off', () => {
+    const result = warningText({ state: 'off', kind: null, panels: ['Stock', 'Weather'], suggested: [STOCKS_CRYPTO, WEATHER_ENHANCED] });
+
+    expect(result).toBe('Stock and Weather need plugins turned on in the Pebble app, under Settings, Plugins. Get Stocks + Crypto and Weather Enhanced.');
+  });
 });
 
 describe('createPluginWarnings', () => {
-  /** Builds a page holding the framework's kinds row with the given value, and a builder with its watch in it. */
-  function mountBuilder(kindsValue: string | null) {
+  afterEach(() => {
+    delete (window as unknown as { Pebble?: unknown }).Pebble;
+  });
+
+  /** Builds a page holding the framework's kinds row with the given value and suggestions, and a builder with its watch in it. */
+  function mountBuilder(kindsValue: string | null, suggested?: string) {
     if (kindsValue !== null) {
       const store = document.createElement('input');
 
       store.type = 'hidden';
       store.className = PLUGIN_KINDS_CLASS;
       store.value = kindsValue;
+
+      if (suggested !== undefined) {
+        store.setAttribute(PLUGIN_SUGGESTED_ATTRIBUTE, suggested);
+      }
+
       document.body.appendChild(store);
     }
 
@@ -211,6 +277,47 @@ describe('createPluginWarnings', () => {
     const result = document.querySelector<HTMLElement>('.pf-plugin-warnings').hidden;
 
     expect(result).toBe(true);
+  });
+
+  /** With plugins on the Pebble app gives the page openUrl, which asks before leaving, so the name links and a tap opens the listing there. */
+  test('links the suggested plugin through openUrl where the page has it', () => {
+    const openUrl = vi.fn(() => Promise.resolve());
+
+    (window as unknown as { Pebble: unknown }).Pebble = { openUrl };
+
+    const { root, view } = mountBuilder('{"stocks":"missing"}', JSON.stringify({ stocks: STOCKS_CRYPTO }));
+
+    view.update(['Stock']);
+    root._pfPluginSources({ stocks: true });
+
+    const link = document.querySelector<HTMLAnchorElement>('.pf-plugin-warning a.pf-plugin-link');
+
+    link.click();
+
+    expect(link.textContent).toBe('Stocks + Crypto');
+    expect(openUrl).toHaveBeenCalledWith(STOCKS_CRYPTO.listing);
+    expect(document.querySelector('.pf-plugin-address')).toBeNull();
+  });
+
+  /** A plain link would load the listing over the settings page and lose every change, so without openUrl the name is text and the address sits under it. */
+  test('writes the listing address under a plain name where the page has no openUrl', () => {
+    const { view } = mountBuilder('{"crypto":"off"}', JSON.stringify({ crypto: STOCKS_CRYPTO }));
+
+    view.update(['Crypto']);
+
+    expect(document.querySelector('.pf-plugin-link')).toBeNull();
+    expect(document.querySelector('.pf-plugin-name').textContent).toBe('Stocks + Crypto');
+    expect(document.querySelector('.pf-plugin-address').textContent).toBe('apps.repebble.com/stocks-crypto_aabbca2fe4f441deb2b5ace7');
+  });
+
+  /** A javascript: address would run script when tapped, so a suggestion that is not https is dropped and the words read as they would with none. */
+  test('drops a suggestion whose address is not https', () => {
+    const { view } = mountBuilder('{"crypto":"off"}', JSON.stringify({ crypto: { name: 'Elsewhere', listing: 'javascript:alert(1)' } }));
+
+    view.update(['Crypto']);
+    const result = shown();
+
+    expect(result).toEqual(['Crypto needs plugins turned on in the Pebble app, under Settings, Plugins.']);
   });
 
   /** A kinds row that does not hold an object of states must leave the builder working, with nothing to warn about. */
