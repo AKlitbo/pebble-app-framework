@@ -28,6 +28,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - **Dev Plugin:** Added `stores.crypto` seeds.
 - **Thumbnails Plugin:** Added `sets`, which names extra sets of panel pictures, each a folder of `<slug>-<size>.png` holding only the pictures that differ from the main ones. `paf gen <face> thumbnails` writes them to `module-thumbnail-sets.g.js`, keyed by set name. `paf check` reports a stale file, a set folder that is not there, and a set picture the face cannot use.
+- **Thumbnails Plugin:** Added the `pack-thumbnails` tool. `paf tool <face> pack-thumbnails` rewrites the face's panel PNGs, and those in every set folder, as palette PNGs wherever that keeps every pixel and saves bytes. The face commits the packed files and reruns `paf gen <face> thumbnails`.
 
 ### Wearer-Visible Changes
 

@@ -23,7 +23,7 @@
  * same way, and a builder falls back to the main picture for anything a set leaves out.
  *
  * Each picture goes in as the bytes committed, so the same pictures write the same file on every
- * machine.
+ * machine. pack-thumbnails.ts shrinks them on disk first, for a face that wants a smaller page.
  *
  * Run: paf gen <face> thumbnails, or by hand with no face for every face with a resources/thumbnails
  * folder. It reports what it encoded and throws if anything is stray or missing.

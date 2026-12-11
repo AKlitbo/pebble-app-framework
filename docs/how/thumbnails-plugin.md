@@ -54,11 +54,27 @@ module.exports = {
 
 **Keyed by Label.** Each entry is filed under the panel's label, then its size. The editors match a panel's icon and tint by label too, so a picture stays with its panel even when the numbers behind the panels are renumbered. The slug only exists to name the files.
 
+**The Bytes on Disk.** Each picture goes into the file as the committed PNG's own bytes, so the same pictures write the same file on every machine and `paf check` on another one agrees. [Packing the Pictures](#packing-the-pictures) covers shrinking them first.
+
 **The Same File Every Run.** Rows follow the order of the module list, and each row's sizes are sorted, so an unchanged folder writes the same file byte for byte. A diff of the committed file shows only the pictures that really changed.
 
 **Nothing Is Written on a Problem.** Every PNG is matched before anything is written. A PNG whose slug no panel claims, or whose size the face does not list, stops the run. So does a panel with no picture at all, and so do two panels sharing one slug, which would hand both the same pictures and leave one of them blank. The run names each file or slug at fault, and for a PNG says whether its name matches no panel, has no size after the panel's name, or carries a size the face does not list. It leaves the committed file as it was, rather than replacing a good file with a broken one.
 
 **One Picture Is Enough.** A panel counts as covered once it has a picture at any size. Most panels fit only one or two of the sizes a face offers, so asking for every size would fail every face. The cost is that a panel offered at a size it has no picture for is not caught here. The editor shows its emoji tile at that size instead.
+
+## Packing the Pictures
+
+The plugin offers a `pack-thumbnails` tool that shrinks a face's panel PNGs on disk. It rewrites each picture of 256 colours or fewer as a palette PNG with sharp, with no dither, then reads it back and compares it with the original pixel for pixel, alpha included. A pixel with no alpha only has to stay see-through, since its colour never shows. It writes the packed picture over the original only when every pixel matches and the bytes come out fewer, and leaves the file alone otherwise:
+
+```
+$ paf tool my-face pack-thumbnails
+resources/thumbnails: packed 73, kept 0, 52224 to 34816 bytes (17 KB saved)
+commit the packed pictures and run paf gen my-face thumbnails
+```
+
+It packs `resources/thumbnails` and then every set folder `sets` names, each one's own PNGs only. A set folder that is not there stops it before anything is written. Panel pictures are usually a handful of flat colours, so it tends to save about a third. A second run finds nothing left to save.
+
+It runs by hand rather than as part of `paf gen`. The encoder's output can differ by a few bytes from one machine to the next, and `paf check` compares the generated file byte for byte, so packing inside the generator could leave a file one machine wrote stale on another. The face commits the packed PNGs, and the generator embeds those.
 
 ## How the Settings Page Reads Them
 
@@ -304,7 +320,7 @@ The require has to sit inside the function. An `import` at the top of `config.ts
 
 ## What It Costs
 
-Base64 writes every three bytes as four characters, so the generated file is about a third larger than the PNGs it holds. 73 pictures at about 51 KB come to a file of about 72 KB.
+Base64 writes every three bytes as four characters, so the generated file is about a third larger than the pictures it holds. 73 pictures at about 51 KB come to a file of about 72 KB, and [packing them](#packing-the-pictures) usually takes a third of that back. Each extra set adds its own pictures on top, so a set that redraws every panel costs about as much again as the main file, and the page that carries them all opens more slowly.
 
 Theme previews run larger, since each is a whole-watch shot and a theme can carry a day and a night one. A set of eight themes with both comes to roughly 80 to 100 KB. A face that carries a set per platform ships every platform's shots in the one file, so two platforms roughly double it. The whole settings page goes to the phone as one data URL, so a face that finds the page slow or refusing to open can drop to a single shot per theme, which about halves it.
 
