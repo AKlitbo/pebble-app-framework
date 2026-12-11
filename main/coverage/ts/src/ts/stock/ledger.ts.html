@@ -66,28 +66,28 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>15/15</span>
+                <span class='fraction'>21/21</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">62.5% </span>
+                <span class="strong">75% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>5/8</span>
+                <span class='fraction'>9/12</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>7/7</span>
+                <span class='fraction'>9/9</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>13/13</span>
+                <span class='fraction'>18/18</span>
             </div>
         
             
@@ -231,7 +231,34 @@
 <a name='L125'></a><a href='#L125'>125</a>
 <a name='L126'></a><a href='#L126'>126</a>
 <a name='L127'></a><a href='#L127'>127</a>
-<a name='L128'></a><a href='#L128'>128</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L128'></a><a href='#L128'>128</a>
+<a name='L129'></a><a href='#L129'>129</a>
+<a name='L130'></a><a href='#L130'>130</a>
+<a name='L131'></a><a href='#L131'>131</a>
+<a name='L132'></a><a href='#L132'>132</a>
+<a name='L133'></a><a href='#L133'>133</a>
+<a name='L134'></a><a href='#L134'>134</a>
+<a name='L135'></a><a href='#L135'>135</a>
+<a name='L136'></a><a href='#L136'>136</a>
+<a name='L137'></a><a href='#L137'>137</a>
+<a name='L138'></a><a href='#L138'>138</a>
+<a name='L139'></a><a href='#L139'>139</a>
+<a name='L140'></a><a href='#L140'>140</a>
+<a name='L141'></a><a href='#L141'>141</a>
+<a name='L142'></a><a href='#L142'>142</a>
+<a name='L143'></a><a href='#L143'>143</a>
+<a name='L144'></a><a href='#L144'>144</a>
+<a name='L145'></a><a href='#L145'>145</a>
+<a name='L146'></a><a href='#L146'>146</a>
+<a name='L147'></a><a href='#L147'>147</a>
+<a name='L148'></a><a href='#L148'>148</a>
+<a name='L149'></a><a href='#L149'>149</a>
+<a name='L150'></a><a href='#L150'>150</a>
+<a name='L151'></a><a href='#L151'>151</a>
+<a name='L152'></a><a href='#L152'>152</a>
+<a name='L153'></a><a href='#L153'>153</a>
+<a name='L154'></a><a href='#L154'>154</a>
+<a name='L155'></a><a href='#L155'>155</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -343,6 +370,33 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">31x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -368,11 +422,11 @@
  * hours, since when its day starts again is not published.
  */
 &nbsp;
-import { allowance as planAllowance, keepStamps, keyPrint, planFor, readStamps, saveStamps } from '../quota/ledger';
+import { allowance as planAllowance, cleanKey, keepStamps, keyPrint, planFor, readStamps, saveStamps, usedInWindow } from '../quota/ledger';
 import type { Allowance, LedgerStorage, QuotaPlan, Stamp } from '../quota/ledger';
 import { FREE_PLANS } from './limits';
 &nbsp;
-export { keyPrint };
+export { cleanKey, keyPrint };
 export type { Allowance, LedgerStorage };
 &nbsp;
 /**
@@ -458,6 +512,33 @@ export function allowance(provider: string, sentMs: number[], calls: number, for
   return planAllowance(plan, sentMs, { calls, force, paid }, nowMs);
 }
 &nbsp;
+/** A provider's day as a settings page shows it: the calls sent and the most its free plan allows. */
+export interface DayUse {
+  used: number;
+  allowed: number;
+  /** `clock` for a day that starts again at midnight UTC, `rolling` for the last 24 hours. */
+  follows: 'clock' | 'rolling';
+}
+&nbsp;
+/**
+ * How much of a free plan's day is used, for a provider the ledger counts.
+ *
+ * @param provider The provider's id.
+ * @param sentMs The stamps of the calls sent to it, as `loadLedger` returns them.
+ * @param nowMs Now, in epoch milliseconds.
+ * @return The day's use, or null for a provider with no daily cap counted here.
+ */
+export function dayUse(provider: string, sentMs: number[], nowMs: number): DayUse | null {
+  const plan = planFor(STOCK_QUOTA_PLANS, provider);
+  const day = plan &amp;&amp; plan.limits.find((limit) =&gt; limit.window === 'day');
+&nbsp;
+  if (!day) {
+    return null;
+  }
+&nbsp;
+  return { used: Math.ceil(usedInWindow(day, sentMs, nowMs)), allowed: day.calls, follows: day.follows };
+}
+&nbsp;
 /**
  * Reads the stamps spent on one key with one provider. Each key keeps its own, so swapping to another
  * key and back finds the first key's count where it was left.
@@ -492,7 +573,7 @@ export function saveLedger(storage: LedgerStorage, provider: string, ledger: Pro
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-11T15:14:00.666Z
+                at 2026-12-11T17:18:07.525Z
             </div>
         <script src="../../../prettify.js"></script>
         <script>
