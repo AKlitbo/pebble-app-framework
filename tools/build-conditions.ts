@@ -256,6 +256,7 @@ export function buildWireCaps(caps: typeof WIRE_CAPS, nightBit: number): string 
 
   entry('STOCK_SLOTS_MAX', caps.STOCK_SLOTS_MAX, 'How many tickers the watchlist strip carries');
   entry('STOCK_SYMBOL_LEN', caps.STOCK_LABEL_MAX + 1, `A watchlist label, ${caps.STOCK_LABEL_MAX} characters plus its terminator`);
+  entry('STOCK_PLACES_MAX', caps.STOCK_PLACES_MAX, 'The most decimal places a quote on a strip with places can carry');
   lines.push('');
   entry('CALENDAR_SLOTS_MAX', caps.CALENDAR_SLOTS_MAX, 'How many events the agenda strip carries');
   entry('CAL_TITLE_LEN', caps.CALENDAR_TITLE_MAX + 1, `An event title, ${caps.CALENDAR_TITLE_MAX} characters plus its terminator`);

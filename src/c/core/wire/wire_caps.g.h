@@ -19,6 +19,7 @@
 
 #define STOCK_SLOTS_MAX 4 ///< How many tickers the watchlist strip carries
 #define STOCK_SYMBOL_LEN 12 ///< A watchlist label, 11 characters plus its terminator
+#define STOCK_PLACES_MAX 8 ///< The most decimal places a quote on a strip with places can carry
 
 #define CALENDAR_SLOTS_MAX 6 ///< How many events the agenda strip carries
 #define CAL_TITLE_LEN 25 ///< An event title, 24 characters plus its terminator

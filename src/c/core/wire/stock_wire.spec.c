@@ -5,7 +5,9 @@
  * Untrusted bytes going into fixed buffers, with every length being the phone's word rather than
  * ours. The things worth pinning: a count past the array is pinned, a symbol reaching past the
  * message is refused, an over-long symbol is cut but still stepped over whole, and a message that
- * stops halfway leaves the caller's quotes alone instead of half replacing them.
+ * stops halfway leaves the caller's quotes alone instead of half replacing them. The crypto strip
+ * carries each quote's places too, so a strip with them has to read its extra byte, refuse places
+ * past the cap, and a strip without them has to read at 2.
  */
 #include "unity.h"
 
@@ -27,6 +29,17 @@ static uint16_t put_slot(uint8_t *buffer, uint16_t offset, bool ok, int32_t pric
     return put_text(buffer, offset, symbol);
 }
 
+// build one wire slot with its places: [ok][places][price int32 LE][pct int16 LE][symLen][sym bytes]
+static uint16_t put_placed_slot(uint8_t *buffer, uint16_t offset, bool ok, uint8_t places, int32_t price,
+                                int16_t pct, const char *symbol)
+{
+    offset = put_u8(buffer, offset, ok ? 1 : 0);
+    offset = put_u8(buffer, offset, places);
+    offset = put_i32_le(buffer, offset, price);
+    offset = put_i16_le(buffer, offset, pct);
+    return put_text(buffer, offset, symbol);
+}
+
 /** @brief A clean pair of quotes must unpack fully or the watchlist shows blanks. */
 void test_reads_clean_quotes(void)
 {
@@ -37,7 +50,7 @@ void test_reads_clean_quotes(void)
     len = put_slot(buffer, len, true, 9800, 340, "MSFT");
 
     StockStrip out;
-    bool result = stock_wire_decode(buffer, len, &out);
+    bool result = stock_wire_decode(buffer, len, false, &out);
 
     TEST_ASSERT_TRUE(result);
     TEST_ASSERT_EQUAL_UINT8(2, out.count);
@@ -58,7 +71,7 @@ void test_reads_a_failed_quote(void)
     len = put_slot(buffer, len, false, 0, 0, "RATE LIMIT");
 
     StockStrip out;
-    bool result = stock_wire_decode(buffer, len, &out);
+    bool result = stock_wire_decode(buffer, len, false, &out);
 
     TEST_ASSERT_TRUE(result);
     TEST_ASSERT_FALSE(out.slot[0].ok);
@@ -85,7 +98,7 @@ void test_pins_a_count_past_the_array(void)
     }
 
     StockStrip out;
-    bool result = stock_wire_decode(buffer, len, &out);
+    bool result = stock_wire_decode(buffer, len, false, &out);
 
     TEST_ASSERT_TRUE(result);
     TEST_ASSERT_EQUAL_UINT8(STOCK_SLOTS_MAX, out.count);
@@ -108,7 +121,7 @@ void test_refuses_a_message_that_stops_mid_run(void)
     len = put_slot(buffer, len, true, 9800, 340, "MSFT");  // sends two
 
     StockStrip out;
-    bool result = stock_wire_decode(buffer, len, &out);
+    bool result = stock_wire_decode(buffer, len, false, &out);
 
     TEST_ASSERT_FALSE(result);
 }
@@ -126,7 +139,7 @@ void test_refuses_a_symbol_past_the_message(void)
     buffer[len++] = 'B';
 
     StockStrip out;
-    bool result = stock_wire_decode(buffer, len, &out);
+    bool result = stock_wire_decode(buffer, len, false, &out);
 
     TEST_ASSERT_FALSE(result);
 }
@@ -147,7 +160,7 @@ void test_cuts_an_overlong_symbol_but_steps_past_all_of_it(void)
     len = put_slot(buffer, len, true, 200, 0, "OK");
 
     StockStrip out;
-    bool result = stock_wire_decode(buffer, len, &out);
+    bool result = stock_wire_decode(buffer, len, false, &out);
 
     TEST_ASSERT_TRUE(result);
     TEST_ASSERT_EQUAL_UINT(STOCK_SYMBOL_LEN - 1, strlen(out.slot[0].symbol));
@@ -164,7 +177,7 @@ void test_leaves_the_quotes_alone_when_it_refuses(void)
     strcpy(out.slot[0].symbol, "KEEP");
 
     uint8_t buffer[4] = { 3, 0x01, 0x02, 0x03 };
-    bool result = stock_wire_decode(buffer, sizeof(buffer), &out);
+    bool result = stock_wire_decode(buffer, sizeof(buffer), false, &out);
 
     TEST_ASSERT_FALSE(result);
     TEST_ASSERT_EQUAL_UINT8(2, out.count);
@@ -180,7 +193,7 @@ void test_reads_a_negative_change(void)
     len = put_slot(buffer, len, true, 50, -4700, "X");
 
     StockStrip out;
-    bool result = stock_wire_decode(buffer, len, &out);
+    bool result = stock_wire_decode(buffer, len, false, &out);
 
     TEST_ASSERT_TRUE(result);
     TEST_ASSERT_EQUAL_INT(-4700, out.slot[0].change_pct);
@@ -192,10 +205,80 @@ void test_reads_an_empty_watchlist(void)
     uint8_t buffer[1] = { 0 };
 
     StockStrip out;
-    bool result = stock_wire_decode(buffer, sizeof(buffer), &out);
+    bool result = stock_wire_decode(buffer, sizeof(buffer), false, &out);
 
     TEST_ASSERT_TRUE(result);
     TEST_ASSERT_EQUAL_UINT8(0, out.count);
+}
+
+/** @brief A stock strip carries no places, so every quote has to read at 2 or the price prints a hundred times off. */
+void test_reads_a_strip_without_places_at_two(void)
+{
+    uint8_t buffer[32];
+    uint16_t len = 0;
+    buffer[len++] = 1;
+    len = put_slot(buffer, len, true, 26174, 47, "AAPL");
+
+    StockStrip out;
+    bool result = stock_wire_decode(buffer, len, false, &out);
+
+    TEST_ASSERT_TRUE(result);
+    TEST_ASSERT_EQUAL_UINT8(2, out.slot[0].places);
+    TEST_ASSERT_EQUAL_INT(26174, out.slot[0].price_cents);
+}
+
+/**
+ * @brief A strip with places reads each quote's own, and every field after it lands where it should.
+ *
+ * A coin worth a fraction of a cent rides at 8 places beside one in cents. Reading the places byte as
+ * part of the price would shift the price, the change, and the symbol, and the walk would fall apart.
+ */
+void test_reads_a_strip_with_places(void)
+{
+    uint8_t buffer[64];
+    uint16_t len = 0;
+    buffer[len++] = 2;
+    len = put_placed_slot(buffer, len, true, 8, 1234, -150, "SHIB");
+    len = put_placed_slot(buffer, len, true, 2, 9812345, 210, "BTC");
+
+    StockStrip out;
+    bool result = stock_wire_decode(buffer, len, true, &out);
+
+    TEST_ASSERT_TRUE(result);
+    TEST_ASSERT_EQUAL_UINT8(2, out.count);
+    TEST_ASSERT_EQUAL_UINT8(8, out.slot[0].places);
+    TEST_ASSERT_EQUAL_INT(1234, out.slot[0].price_cents);
+    TEST_ASSERT_EQUAL_INT(-150, out.slot[0].change_pct);
+    TEST_ASSERT_EQUAL_STRING("SHIB", out.slot[0].symbol);
+    TEST_ASSERT_EQUAL_UINT8(2, out.slot[1].places);
+    TEST_ASSERT_EQUAL_INT(9812345, out.slot[1].price_cents);
+    TEST_ASSERT_EQUAL_STRING("BTC", out.slot[1].symbol);
+}
+
+/** @brief Places past the cap would print a price no int can hold the scale of, so the whole strip is refused. */
+void test_refuses_places_past_the_cap(void)
+{
+    uint8_t buffer[32];
+    uint16_t len = 0;
+    buffer[len++] = 1;
+    len = put_placed_slot(buffer, len, true, STOCK_PLACES_MAX + 1, 1234, 0, "SHIB");
+
+    StockStrip out = {0};
+    bool result = stock_wire_decode(buffer, len, true, &out);
+
+    TEST_ASSERT_FALSE(result);
+    TEST_ASSERT_EQUAL_UINT8(0, out.count);
+}
+
+/** @brief A strip with places that stops after the places byte is refused rather than read past the end. */
+void test_refuses_a_placed_slot_cut_short(void)
+{
+    uint8_t buffer[8] = { 1, 1, 8, 0xd2, 0x04, 0x00, 0x00, 0x00 };
+
+    StockStrip out = {0};
+    bool result = stock_wire_decode(buffer, sizeof(buffer), true, &out);
+
+    TEST_ASSERT_FALSE(result);
 }
 
 int main(void)
@@ -211,6 +294,10 @@ int main(void)
     RUN_TEST(test_leaves_the_quotes_alone_when_it_refuses);
     RUN_TEST(test_reads_a_negative_change);
     RUN_TEST(test_reads_an_empty_watchlist);
+    RUN_TEST(test_reads_a_strip_without_places_at_two);
+    RUN_TEST(test_reads_a_strip_with_places);
+    RUN_TEST(test_refuses_places_past_the_cap);
+    RUN_TEST(test_refuses_a_placed_slot_cut_short);
 
     return UNITY_END();
 }

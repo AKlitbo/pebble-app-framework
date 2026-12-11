@@ -9,7 +9,10 @@
 #include "io/bytes_le.h"
 #include "text/cstring_fit.h"
 
-bool stock_wire_decode(const uint8_t *buf, uint16_t len, StockStrip *out)
+/** A stock strip carries no places, so every price in it is in cents. */
+#define STOCK_WIRE_CENTS 2
+
+bool stock_wire_decode(const uint8_t *buf, uint16_t len, bool has_places, StockStrip *out)
 {
     if (!buf || !out || len < 1)
     {
@@ -28,21 +31,38 @@ bool stock_wire_decode(const uint8_t *buf, uint16_t len, StockStrip *out)
     // stack, once the whole strip gets persisted to flash
     StockStrip built = {0};
 
+    // the fixed part of a slot is ok(1) + price(4) + pct(2) + symLen(1) = 8 bytes, and places(1)
+    // after ok makes it 9
+    uint16_t fixed = has_places ? 9 : 8;
     uint16_t offset = 1;
     for (uint8_t i = 0; i < count; i++)
     {
-        // the fixed part of a slot is ok(1) + price(4) + pct(2) + symLen(1) = 8 bytes
-        if (offset + 8 > len)
+        if (offset + fixed > len)
         {
             return false; // malformed, the caller keeps the old strip
         }
 
         StockSlot *slot = &built.slot[i];
         slot->ok = buf[offset] != 0;
-        slot->price_cents = read_i32_le(buf + offset + 1);
-        slot->change_pct = read_i16_le(buf + offset + 5);
-        uint8_t sym_len = buf[offset + 7];
-        offset += 8;
+        offset += 1;
+
+        slot->places = STOCK_WIRE_CENTS;
+        if (has_places)
+        {
+            slot->places = buf[offset];
+            offset += 1;
+
+            // ten to more places than this does not fit the int the price is read into
+            if (slot->places > STOCK_PLACES_MAX)
+            {
+                return false;
+            }
+        }
+
+        slot->price_cents = read_i32_le(buf + offset);
+        slot->change_pct = read_i16_le(buf + offset + 4);
+        uint8_t sym_len = buf[offset + 6];
+        offset += 7;
 
         if (offset + sym_len > len)
         {

@@ -235,6 +235,67 @@ describe('packStockStrip', () => {
   });
 });
 
+describe('packStockStrip with places', () => {
+  /**
+   * The stock strip goes out without places, and the watch reads it without them. A stray places byte
+   * would shift every field after ok and turn each price into noise.
+   */
+  test('packs a strip without places byte for byte as the stock strip', () => {
+    const result = wire.packStockStrip([{ ok: true, symbol: 'AAPL', price: 261.74, changePercent: 0.47 }]);
+
+    expect(result).toEqual([1, 1, 0x3e, 0x66, 0x00, 0x00, 47, 0, 4, 65, 65, 80, 76]);
+  });
+
+  /** A coin worth a fraction of a cent rides at 8 places, so the watch can show more than 0.00. */
+  test('packs a sub-cent price with its places after ok', () => {
+    const result = wire.packStockStrip([{ ok: true, symbol: 'SHIB', price: 0.00001234, changePercent: -1.5 }], true);
+
+    // 1234 at 8 places = 0x04D2, then -150 hundredths = 0xFF6A
+    expect(result).toEqual([1, 1, 8, 0xd2, 0x04, 0x00, 0x00, 0x6a, 0xff, 4, 83, 72, 73, 66]);
+  });
+
+  /** A price of a dollar or more keeps cents on a strip with places, so BTC fits the int32 with room to spare. */
+  test('packs a big price at 2 places', () => {
+    const result = wire.packStockStrip([{ ok: true, symbol: 'BTC', price: 98123.45, changePercent: 0 }], true);
+
+    // 9812345 = 0x95B979
+    expect(result).toEqual([1, 1, 2, 0x79, 0xb9, 0x95, 0x00, 0, 0, 3, 66, 84, 67]);
+  });
+});
+
+describe('placesFor', () => {
+  /** Anything of a dollar or more reads in cents, the same as a stock. */
+  test.each([1, 261.74, 98123.45])('gives %s 2 places', (price) => {
+    const result = wire.placesFor(price);
+
+    expect(result).toBe(2);
+  });
+
+  /** A coin under a cent needs every place the wire allows, or it reads as 0.00 on the watch. */
+  test('gives 0.00001234 8 places', () => {
+    const result = wire.placesFor(0.00001234);
+
+    expect(result).toBe(8);
+  });
+
+  /** A failed quote carries a price of 0, which has nothing past cents to keep. */
+  test('gives 0 2 places', () => {
+    const result = wire.placesFor(0);
+
+    expect(result).toBe(2);
+  });
+
+  /**
+   * A price too big for its places to fit the int32 drops places rather than being clamped, which
+   * would show a wrong price on the watch.
+   */
+  test('gives a price too big for cents fewer places', () => {
+    const result = wire.placesFor(30000000);
+
+    expect(result).toBe(1);
+  });
+});
+
 describe('packCalendarStrip epoch range', () => {
   /**
    * A feed can carry an open-ended DTEND centuries out. Keeping only the low four bytes of it

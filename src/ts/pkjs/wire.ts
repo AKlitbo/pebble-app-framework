@@ -28,6 +28,11 @@ export const WIRE_CAPS = {
   STOCK_SLOTS_MAX: 4,
   /** How wide a watchlist label is, in characters. */
   STOCK_LABEL_MAX: 11,
+  /**
+   * The most decimal places a quote's price can carry on a strip with places. Ten to the eighth is as
+   * far as a price under a dollar goes and still fits the int32 the watch reads it into.
+   */
+  STOCK_PLACES_MAX: 8,
   /** How many events the agenda strip can carry. */
   CALENDAR_SLOTS_MAX: 6,
   /** How long an event title can be, in characters. */
@@ -80,6 +85,7 @@ const CALENDAR_SLOTS_MAX = WIRE_CAPS.CALENDAR_SLOTS_MAX;
 const CALENDAR_TITLE_MAX = WIRE_CAPS.CALENDAR_TITLE_MAX;
 const CALENDAR_LOC_MAX = WIRE_CAPS.CALENDAR_LOC_MAX;
 const STOCK_LABEL_MAX = WIRE_CAPS.STOCK_LABEL_MAX;
+const STOCK_PLACES_MAX = WIRE_CAPS.STOCK_PLACES_MAX;
 const FORECAST_NO_TEMP = WIRE_CAPS.FORECAST_NO_TEMP;
 
 /**
@@ -252,17 +258,50 @@ function packForecastDaily(daily: DailyStrip | null | undefined): number[] | nul
   return bytes;
 }
 
+/** The places every stock quote carries, and a quote of a dollar or more on a strip with places. */
+const CENTS_PLACES = 2;
+
+/** The biggest value the watch's int32 price can hold. */
+const INT32_MAX = 2147483647;
+
+/**
+ * How many decimal places a price goes over the wire with, on a strip with places.
+ *
+ * A price of a dollar or more, and a price of 0, goes at 2. A price under a dollar goes at
+ * `STOCK_PLACES_MAX`, so a coin worth a fraction of a cent keeps its digits. Either way the places
+ * drop until the scaled price fits the int32 the watch reads it into, so a price past 21474836.47
+ * goes at fewer than 2 rather than being clamped to a wrong number.
+ *
+ * @param price The price as the quote holds it.
+ * @return The places, from 0 to `STOCK_PLACES_MAX`.
+ */
+export function placesFor(price: number): number {
+  const size = Math.abs(Number(price) || 0);
+  let places = size >= 1 || size === 0 ? CENTS_PLACES : STOCK_PLACES_MAX;
+
+  while (places > 0 && Math.round(size * Math.pow(10, places)) > INT32_MAX) {
+    places--;
+  }
+
+  return places;
+}
+
 /**
  * Packs the watchlist quotes into the wire bytes the watch decodes.
  * Layout: [count] then per slot [ok][price int32 LE cents][pct int16 LE
  * hundredths][symLen][sym bytes]. A failed slot carries its short status text.
  *
+ * A strip with places, such as the crypto strip, carries one more byte in each slot right after ok,
+ * the decimal places its price is scaled by, from `placesFor`. Without them every price goes in cents,
+ * which is how the stock strip goes.
+ *
  * An empty list packs to a zero count, which is how the watch learns its watchlist was cleared.
  *
  * @param results The quotes to pack, in slot order, or null when there is no list at all.
+ * @param withPlaces True for a strip whose slots carry their places. Left out, prices go in cents.
  * @return The packed wire bytes, or null when there is no list at all.
  */
-function packStockStrip(results: Array<Pick<StockQuote, 'ok' | 'price' | 'changePercent' | 'symbol' | 'status'>> | null): number[] | null {
+function packStockStrip(results: Array<Pick<StockQuote, 'ok' | 'price' | 'changePercent' | 'symbol' | 'status'>> | null, withPlaces = false): number[] | null {
   if (!results) {
     return null;
   }
@@ -276,15 +315,22 @@ function packStockStrip(results: Array<Pick<StockQuote, 'ok' | 'price' | 'change
   for (let slot = 0; slot < slots.length; slot++) {
     const result = slots[slot];
     const ok = result && result.ok ? 1 : 0;
+    const price = (result && result.price) || 0;
+    const places = withPlaces ? placesFor(price) : CENTS_PLACES;
     // clampInt already rounds so pass the raw scaled value straight through
-    const priceCents = clampInt((result && result.price || 0) * 100, 32);
+    const scaledPrice = clampInt(price * Math.pow(10, places), 32);
     const pctHundredths = clampInt((result && result.changePercent || 0) * 100, 16);
     // a good slot carries its ticker while a failed one carries its status text so the
     // watch has something to show. cap to what the store's symbol buffer holds
     const label = String((result && (result.ok ? result.symbol : result.status)) || '').toUpperCase();
 
     bytes.push(ok);
-    bytes.push(...leBytes(priceCents, 4));
+
+    if (withPlaces) {
+      bytes.push(places);
+    }
+
+    bytes.push(...leBytes(scaledPrice, 4));
     bytes.push(...leBytes(pctHundredths, 2));
     pushAscii(bytes, label, STOCK_LABEL_MAX);
   }
@@ -366,6 +412,7 @@ export default {
   packForecastHourly,
   packForecastDaily,
   packStockStrip,
+  placesFor,
   packCalendarStrip,
   packMusicArt,
   toAscii,
