@@ -19,6 +19,7 @@
 #include "io/stores/system_store.h"
 #include "io/stores/location_store.h"
 #include "io/stores/stock_store.h"
+#include "io/stores/crypto_store.h"
 #include "io/stores/calendar_store.h"
 #include "io/stores/phone_store.h"
 #include "io/stores/music_store.h"
@@ -389,6 +390,11 @@ bool dev_config_seed(DevStore store)
 #if defined(DEV_CONFIG_SEEDS_STOCKS)
         case DEV_STORE_STOCKS:
             stock_store_init((StockConfig){.live = false, .poll_min = 0}, &(StockSeed){.strip = &s_dev_stocks[which]});
+            return true;
+#endif
+#if defined(DEV_CONFIG_SEEDS_CRYPTO)
+        case DEV_STORE_CRYPTO:
+            crypto_store_init((CryptoConfig){.live = false, .poll_min = 0}, &(CryptoSeed){.strip = &s_dev_crypto[which]});
             return true;
 #endif
 #if defined(DEV_CONFIG_SEEDS_CALENDAR)

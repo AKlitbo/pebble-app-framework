@@ -18,6 +18,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - A face with plugin-only stocks now fetches quotes only while its watch asks for them, through `stock_store`'s ask and release.
 
+### Plugin Changes
+
+#### Added
+
+- **Dev Plugin:** Added `stores.crypto` seeds.
+
 ## [7.3.0] - 2026-12-04
 
 ### Framework Changes

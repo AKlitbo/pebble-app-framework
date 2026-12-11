@@ -56,7 +56,7 @@ describe('renderDevHeader', () => {
     const result = renderDevHeader(switches({ date: '2026-07-13', clock: '10:42' }), FACTS);
 
     expect(result).toContain('static const DevDate s_dev_dates[] = {\n    { 126, 6, 13, 1, 193 }, // 2026-07-13\n};');
-    expect(result).toContain('    { 642, 0, { DEV_NONE, DEV_NONE, DEV_NONE, DEV_NONE, DEV_NONE, DEV_NONE, DEV_NONE, DEV_NONE } }, // 10:42\n');
+    expect(result).toContain('    { 642, 0, { DEV_NONE, DEV_NONE, DEV_NONE, DEV_NONE, DEV_NONE, DEV_NONE, DEV_NONE, DEV_NONE, DEV_NONE } }, // 10:42\n');
   });
 
   /** Each step reads its own slice of one settings table, so an offset one out applies the next step's settings. */
@@ -84,6 +84,19 @@ describe('renderDevHeader', () => {
     const result = renderDevHeader(switches({ stores: { health: { hrHistory: [90, 91] } } }), FACTS);
 
     expect(result).toContain(`static const uint8_t s_dev_hr_history_0[60] = { ${'0, '.repeat(58)}90, 91 };`);
+  });
+
+  /**
+   * A crypto quote carries its places, and a slot written without them reads its price a hundred
+   * million times too big, or 0.00 for a coin under a cent.
+   */
+  test('writes each crypto quote with its places', () => {
+    const facts: HeaderFacts = { ...FACTS, keys: [...FACTS.keys, 'CRYPTO_STRIP', 'CRYPTO_REQUEST'] };
+
+    const result = renderDevHeader(switches({ stores: { crypto: [{ symbol: 'SHIB', price: 0.00001234, change: -1.5 }] } }), facts);
+
+    expect(result).toContain('#define DEV_CONFIG_SEEDS_CRYPTO 1\n');
+    expect(result).toContain('            { .symbol = "SHIB", .price_cents = 1234, .change_pct = -150, .ok = true, .places = 8 },\n');
   });
 
   /** A panel walk's ids are the face's C names, so the header has to include where they come from. */
@@ -151,8 +164,8 @@ describe('step readings', () => {
     const result = readingRows(renderDevHeader(picked, SCENES));
 
     expect(result).toEqual([
-      '{ 642, DEV_NONE, { 0, DEV_NONE, DEV_NONE, DEV_NONE, DEV_NONE, DEV_NONE, DEV_NONE, DEV_NONE } }, // 10:42',
-      '{ 1390, DEV_NONE, { 1, DEV_NONE, 0, DEV_NONE, DEV_NONE, DEV_NONE, DEV_NONE, DEV_NONE } }, // 23:10',
+      '{ 642, DEV_NONE, { 0, DEV_NONE, DEV_NONE, DEV_NONE, DEV_NONE, DEV_NONE, DEV_NONE, DEV_NONE, DEV_NONE } }, // 10:42',
+      '{ 1390, DEV_NONE, { 1, DEV_NONE, 0, DEV_NONE, DEV_NONE, DEV_NONE, DEV_NONE, DEV_NONE, DEV_NONE } }, // 23:10',
     ]);
   });
 

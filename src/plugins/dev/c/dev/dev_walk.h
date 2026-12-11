@@ -40,9 +40,9 @@ typedef enum
  * with `live` set to false and a pinned clock, so the face shows fixed data that no live reading can
  * stomp. Weather and location are only filled for a face that declares their keys, and left empty
  * otherwise. The stock and calendar stores start empty with `live` false for a face that declares
- * `STOCK_STRIP` or `CALENDAR_STRIP`, so a settings save cannot start them fetching. The phone battery
- * and now playing stores start empty with `live` false for a face that declares their keys, since the
- * seeded system store tells them nothing about the link. Call it after `settings_init`, so the
+ * `STOCK_STRIP` or `CALENDAR_STRIP`, so a settings save cannot start them fetching. The phone battery,
+ * now playing, and crypto stores start empty with `live` false for a face that declares their keys,
+ * since the seeded system store tells them nothing about the link. Call it after `settings_init`, so the
  * weather seed takes the wearer's temperature unit, in place of those stores' live inits, and before
  * any store init of the face's own, then seed the face's own data after it.
  *

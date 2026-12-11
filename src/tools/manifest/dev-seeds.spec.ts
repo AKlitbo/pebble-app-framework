@@ -61,7 +61,7 @@ describe('readStores', () => {
   test('packs a quote in cents and hundredths of a percent', () => {
     const result = readStores({ stocks: [{ symbol: 'NFLX', price: 890.55, change: -0.8 }] }, CLOCK, FILE, '');
 
-    expect(result.stocks).toEqual([{ symbol: 'NFLX', priceCents: 89055, changeHundredths: -80, ok: true }]);
+    expect(result.stocks).toEqual([{ symbol: 'NFLX', priceCents: 89055, changeHundredths: -80, ok: true, places: 2 }]);
   });
 
   /** A price past the strip's int32 of cents would overflow its C field and stop the build with a gcc error far from the config. */
@@ -76,6 +76,20 @@ describe('readStores', () => {
     const call = () => readStores({ stocks: [{ symbol: 'GME', price: 20, change: 400 }] }, CLOCK, FILE, '');
 
     expect(call).toThrow('stores.stocks[0].change to 400. It takes a number from -327.68 to 327.67');
+  });
+
+  /** A seeded coin under a cent has to carry its places, or the crypto panel shows 0.00 in every screenshot. */
+  test('gives a crypto quote under a cent the places the phone would', () => {
+    const result = readStores({ crypto: [{ symbol: 'SHIB', price: 0.00001234, change: -1.5 }] }, CLOCK, FILE, '');
+
+    expect(result.crypto).toEqual([{ symbol: 'SHIB', priceCents: 1234, changeHundredths: -150, ok: true, places: 8 }]);
+  });
+
+  /** A crypto quote of a dollar or more goes in cents, the same as the phone sends it. */
+  test('gives a crypto quote of a dollar or more 2 places', () => {
+    const result = readStores({ crypto: [{ symbol: 'BTC', price: 98123.45, change: 2.1 }] }, CLOCK, FILE, '');
+
+    expect(result.crypto).toEqual([{ symbol: 'BTC', priceCents: 9812345, changeHundredths: 210, ok: true, places: 2 }]);
   });
 
   /** The strip holds four quotes, and a fifth would never reach the screen. */

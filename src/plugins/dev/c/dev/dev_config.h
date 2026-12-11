@@ -54,6 +54,7 @@ typedef enum
     DEV_STORE_STOCKS,
     DEV_STORE_CALENDAR,
     DEV_STORE_LOCATION,
+    DEV_STORE_CRYPTO,
     DEV_STORE_COUNT ///< How many stores there are, not a store of its own
 } DevStore;
 

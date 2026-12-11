@@ -18,6 +18,7 @@
 #include "io/stores/system_store.h"
 #include "io/stores/location_store.h"
 #include "io/stores/stock_store.h"
+#include "io/stores/crypto_store.h"
 #include "io/stores/calendar_store.h"
 #include "io/stores/phone_store.h"
 #include "io/stores/music_store.h"
@@ -187,20 +188,21 @@ static void seed_shot_weather(const DevShot *shot)
 }
 
 /** @brief The stores seeded once at launch, and again only when a screen picks another seed for one. */
-static const DevStore s_rest[] = {DEV_STORE_LOCATION, DEV_STORE_STOCKS, DEV_STORE_CALENDAR, DEV_STORE_PHONE, DEV_STORE_MUSIC};
+static const DevStore s_rest[] = {DEV_STORE_LOCATION, DEV_STORE_STOCKS, DEV_STORE_CALENDAR, DEV_STORE_PHONE, DEV_STORE_MUSIC,
+                                  DEV_STORE_CRYPTO};
 
 /// The seed each store in s_rest last took, by the same place, or DEV_NONE for the fixture
 static uint8_t s_rest_picks[ARRAY_LENGTH(s_rest)];
 
 /**
- * @brief Seed one of the location, stock, calendar, phone battery, and now playing stores, from the
- * config where it gives the screen on show readings, and from the fixture or empty otherwise.
+ * @brief Seed one of the location, stock, calendar, phone battery, now playing, and crypto stores, from
+ * the config where it gives the screen on show readings, and from the fixture or empty otherwise.
  *
  * The stock and calendar stores start empty and pinned, so a settings save that reconfigures them live
  * leaves them alone rather than fetching real quotes and agendas. A face without their keys skips them
- * here, so the harness never drags their buffers into its dev build. The phone battery and now playing
- * stores start empty and pinned too, since the seeded system store hears no link change and a live one
- * would hold its reading through a drop.
+ * here, so the harness never drags their buffers into its dev build. The phone battery, now playing,
+ * and crypto stores start empty and pinned too, since the seeded system store hears no link change and
+ * a live one would hold its reading through a drop.
  *
  * @param store The store.
  */
@@ -244,16 +246,21 @@ static void seed_rest_store(DevStore store)
             music_store_init((MusicConfig){.live = false}, NULL);
             break;
 #endif
+#if defined(APPMESSAGE_HAS_CRYPTO)
+        case DEV_STORE_CRYPTO:
+            crypto_store_init((CryptoConfig){.live = false, .poll_min = 0}, NULL);
+            break;
+#endif
         default:
             break;
     }
 }
 
 /**
- * @brief Seed the location, stock, calendar, phone battery, and now playing stores.
+ * @brief Seed the location, stock, calendar, phone battery, now playing, and crypto stores.
  *
- * Starting the phone battery or now playing store not live tells the phone the face no longer wants
- * the reading, and each start arms its timers again, so after launch a store is only seeded again when
+ * Starting the phone battery, now playing, or crypto store not live tells the phone the face no longer
+ * wants the reading, and each start arms its timers again, so after launch a store is only seeded again when
  * the screen on show picks another seed for it.
  *
  * @param all True at launch, to seed every one of them.

@@ -348,15 +348,21 @@ function systemLines(seeds: SystemSeed[]): string[] {
   return ['#define DEV_CONFIG_SEEDS_SYSTEM 1', ...table('DevSystem', 's_dev_system', rows, '{ { 0 }, 0 }')];
 }
 
-/** The lines for the watchlist seeds, one strip each. */
-function stockLines(seeds: StockSeed[][]): string[] {
+/**
+ * The lines for the watchlist or crypto seeds, one strip each, every quote with its places.
+ *
+ * @param seeds The strips.
+ * @param define The define that says the config seeds the store.
+ * @param name The table's name.
+ */
+function quoteLines(seeds: StockSeed[][], define: string, name: string): string[] {
   const strips = seeds.flatMap((quotes) => {
-    const slots = quotes.map((quote) => `            { ${cString(quote.symbol)}, ${quote.priceCents}, ${quote.changeHundredths}, ${quote.ok} },`);
+    const slots = quotes.map((quote) => `            { .symbol = ${cString(quote.symbol)}, .price_cents = ${quote.priceCents}, .change_pct = ${quote.changeHundredths}, .ok = ${quote.ok}, .places = ${quote.places} },`);
 
     return ['    {', `        .count = ${slots.length},`, '        .slot = {', ...slots, '        },', '    },'];
   });
 
-  return ['#define DEV_CONFIG_SEEDS_STOCKS 1', ...table('StockStrip', 's_dev_stocks', strips, '{ 0 }')];
+  return [`#define ${define} 1`, ...table('StockStrip', name, strips, '{ 0 }')];
 }
 
 /** The lines for the agenda seeds, every event in one table and each agenda a run of it. */
@@ -389,7 +395,9 @@ function storeLines(name: (typeof STORE_NAMES)[number], seeds: unknown[]): strin
         ...table('MusicSeed', 's_dev_music', (seeds as Array<{ title: string; artist: string; playing: boolean }>).map((seed) => `    { .title = ${cString(seed.title)}, .artist = ${cString(seed.artist)}, .playing = ${seed.playing} },`), '{ 0 }'),
       ];
     case 'stocks':
-      return stockLines(seeds as StockSeed[][]);
+      return quoteLines(seeds as StockSeed[][], 'DEV_CONFIG_SEEDS_STOCKS', 's_dev_stocks');
+    case 'crypto':
+      return quoteLines(seeds as StockSeed[][], 'DEV_CONFIG_SEEDS_CRYPTO', 's_dev_crypto');
     case 'calendar':
       return calendarLines(seeds as EventSeed[][]);
     case 'location':

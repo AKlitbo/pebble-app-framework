@@ -13,7 +13,7 @@
  * why. dev-header.ts writes what this reads into the C header a dev build compiles.
  */
 import vocabulary from '../../ts/weather/conditions.ts';
-import { WIRE_CAPS } from '../../ts/pkjs/wire.ts';
+import { WIRE_CAPS, placesFor } from '../../ts/pkjs/wire.ts';
 import { ToolError } from '../shared/tool-error.ts';
 import { isObject } from '../shared/values.ts';
 import { clockMinutes, onlyKnown, sets, type Where } from './dev-fields.ts';
@@ -72,8 +72,11 @@ export type HealthSeed = {
 /** The system seed. */
 export type SystemSeed = { battery: number; charging: boolean; bluetooth: boolean; alarmIn: number | null };
 
-/** One quote on the watchlist strip. */
-export type StockSeed = { symbol: string; priceCents: number; changeHundredths: number; ok: boolean };
+/**
+ * One quote on the watchlist strip or the crypto strip. The price is scaled by ten to its places, the
+ * way the C's `price_cents` holds it, so a stock quote's is in cents.
+ */
+export type StockSeed = { symbol: string; priceCents: number; changeHundredths: number; ok: boolean; places: number };
 
 /** One agenda event, placed against the watch's clock when the stores are seeded. */
 export type EventSeed = { title: string; location: string; allDay: boolean; inMinutes: number; minutes: number; inDays: number };
@@ -88,16 +91,17 @@ export type DevStores = {
   stocks: StockSeed[] | null;
   calendar: EventSeed[] | null;
   location: { lat: string; lon: string } | null;
+  crypto: StockSeed[] | null;
 };
 
 /** The names of the stores, in the order the block lists them. */
-export const STORE_NAMES = ['weather', 'health', 'system', 'phone', 'music', 'stocks', 'calendar', 'location'] as const;
+export const STORE_NAMES = ['weather', 'health', 'system', 'phone', 'music', 'stocks', 'calendar', 'location', 'crypto'] as const;
 
 /** One store's name. */
 export type StoreName = (typeof STORE_NAMES)[number];
 
 /** No store seeded from the config, which is a dev build on the fixture alone. */
-export const NO_STORES: DevStores = { weather: null, health: null, system: null, phone: null, music: null, stocks: null, calendar: null, location: null };
+export const NO_STORES: DevStores = { weather: null, health: null, system: null, phone: null, music: null, stocks: null, calendar: null, location: null, crypto: null };
 
 /** The weather fields that hold a whole number, with the C field each fills. */
 const WEATHER_NUMBERS = ['temp', 'humidity', 'windKmh', 'uv', 'tempMax', 'tempMin', 'precipChance', 'feelsLike', 'pressure', 'dewPoint'] as const;
@@ -425,10 +429,13 @@ function hundredths(value: unknown, min: number, max: number, where: Where, fiel
   return Math.round(value * 100);
 }
 
-/** The watchlist strip, each quote as `{ "symbol": "NVDA", "price": 1180, "change": 3.4 }`. */
-function readStocks(value: unknown, where: Where): StockSeed[] {
-  const field = 'stores.stocks';
-
+/**
+ * The watchlist strip or the crypto strip, each quote as `{ "symbol": "NVDA", "price": 1180, "change": 3.4 }`.
+ *
+ * A stock quote goes in cents, as the stock strip carries it. A crypto quote takes the places the
+ * phone's packer would give its price, so a coin worth a fraction of a cent keeps its digits.
+ */
+function readQuotes(value: unknown, where: Where, field: string, withPlaces: boolean): StockSeed[] {
   return list(value, WIRE_CAPS.STOCK_SLOTS_MAX, where, field).map((quote, index) => {
     const at = `${field}[${index}]`;
 
@@ -440,13 +447,15 @@ function readStocks(value: unknown, where: Where): StockSeed[] {
 
     const ok = 'ok' in quote ? flag(quote.ok, where, `${at}.ok`) : true;
 
-    // the strip carries the price in cents and the change in hundredths of a percent, as the phone packs
-    // them. the wire holds the cents in an int32 and the hundredths in an int16, so a quote past either
-    // could never arrive from the phone, and in the C it would overflow its field
-    const priceCents = hundredths(quote.price, 0, PRICE_MAX, where, `${at}.price`);
+    // the strip carries the price scaled by its places and the change in hundredths of a percent, as
+    // the phone packs them. the wire holds the price in an int32 and the hundredths in an int16, so a
+    // quote past either could never arrive from the phone, and in the C it would overflow its field
+    const cents = hundredths(quote.price, 0, PRICE_MAX, where, `${at}.price`);
+    const places = withPlaces ? placesFor(Number(quote.price)) : 2;
+    const priceCents = withPlaces ? Math.round(Number(quote.price) * Math.pow(10, places)) : cents;
     const changeHundredths = hundredths(quote.change, CHANGE_MIN, CHANGE_MAX, where, `${at}.change`);
 
-    return { symbol: text(quote.symbol, WIRE_CAPS.STOCK_LABEL_MAX, where, `${at}.symbol`), priceCents, changeHundredths, ok };
+    return { symbol: text(quote.symbol, WIRE_CAPS.STOCK_LABEL_MAX, where, `${at}.symbol`), priceCents, changeHundredths, ok, places };
   });
 }
 
@@ -555,7 +564,11 @@ export function readStores(value: unknown, clockMinute: number, file: string, ow
   }
 
   if ('stocks' in value) {
-    stores.stocks = readStocks(value.stocks, where);
+    stores.stocks = readQuotes(value.stocks, where, 'stores.stocks', false);
+  }
+
+  if ('crypto' in value) {
+    stores.crypto = readQuotes(value.crypto, where, 'stores.crypto', true);
   }
 
   if ('calendar' in value) {
@@ -582,6 +595,7 @@ const STORE_NEEDS: Record<StoreName, { key: string; what: string } | null> = {
   stocks: { key: 'STOCK_STRIP', what: 'STOCK_STRIP' },
   calendar: { key: 'CALENDAR_STRIP', what: 'CALENDAR_STRIP' },
   location: { key: 'LOCATION_LATITUDE', what: 'the coordinate keys' },
+  crypto: { key: 'CRYPTO_STRIP', what: 'the crypto keys' },
 };
 
 /**
