@@ -18,7 +18,7 @@ import type { SourceDeclaration, SourceInstance, SourceProperty } from '../plugi
  *
  * The first five properties are Pebble's, in its shapes, with a number added beside the price and the
  * two changes. The rest are the framework's: the currency code, when the quote is from, the provider it
- * came from, New York's market state, and a status word on a ticker with no price.
+ * came from, the market state, and a status word on a ticker with no price.
  */
 export const STOCK_SOURCE = {
   category: 'finance',
@@ -49,7 +49,7 @@ const CURRENCY_SIGNS: Record<string, string> = { USD: '$', GBP: '£', EUR: '€'
 export interface StockExtras {
   /** The provider's name, to credit beside the price, such as Yahoo. It goes out whole in `longText` and cut to fit in `shortText`. */
   source?: string;
-  /** New York's market state, `open`, `postclose`, or `closed`. */
+  /** The ticker's market state, `open`, `postclose`, or `closed`, as `schedule.marketPhase` gives it from the quote's hours. */
   market?: string;
 }
 

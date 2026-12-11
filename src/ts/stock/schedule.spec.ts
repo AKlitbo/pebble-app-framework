@@ -382,12 +382,170 @@ describe('currentTradingDay', () => {
   test.each([
     ['a weekday morning', Date.UTC(2026, 6, 1, 14, 0), '2026-06-30'],
     ['a weekday evening', Date.UTC(2026, 6, 1, 21, 0), '2026-07-01'],
-    ['a Monday morning', Date.UTC(2026, 6, 6, 14, 0), '2026-07-03'],
-    ['a Sunday', Date.UTC(2026, 6, 5, 18, 0), '2026-07-03'],
+    ['a Monday morning', Date.UTC(2026, 6, 13, 14, 0), '2026-07-10'],
+    ['a Sunday', Date.UTC(2026, 6, 12, 18, 0), '2026-07-10'],
+    ['the Monday after the Friday NYSE keeps for July 4', Date.UTC(2026, 6, 6, 14, 0), '2026-07-02'],
+    ['the Monday after Good Friday', Date.UTC(2026, 3, 6, 14, 0), '2026-04-02'],
+    ['the afternoon of an early close, after 13:00', Date.UTC(2026, 10, 27, 18, 30), '2026-11-27'],
+    ['the morning of an early close', Date.UTC(2026, 10, 27, 15, 0), '2026-11-25'],
   ])('reads %s as the close a quote has to be from', (_name, now, day) => {
     const result = schedule.currentTradingDay(now);
 
     expect(result).toBe(day);
+  });
+});
+
+/** An instant at a New York wall-clock time, on a day whose offset from UTC is given in hours. */
+function nyMs(date: string, hour: number, minute: number, offsetHours: number): number {
+  const [year, month, day] = date.split('-').map(Number);
+
+  return Date.UTC(year, month - 1, day, hour + offsetHours, minute);
+}
+
+describe('NYSE holidays', () => {
+  /**
+   * Every holiday NYSE lists for 2026 to 2028, as worked out from its rules. A holiday read as a
+   * trading day has Twelve Data poll at the open rate and leaves a face's market reading open.
+   * 16:00 UTC is midday in New York in summer and winter alike.
+   */
+  test.each([
+    '2026-01-01', '2026-01-19', '2026-02-16', '2026-04-03', '2026-05-25', '2026-06-19', '2026-07-03', '2026-09-07', '2026-11-26', '2026-12-25',
+    '2027-01-01', '2027-01-18', '2027-02-15', '2027-03-26', '2027-05-31', '2027-06-18', '2027-07-05', '2027-09-06', '2027-11-25', '2027-12-24',
+    '2028-01-17', '2028-02-21', '2028-04-14', '2028-05-29', '2028-06-19', '2028-07-04', '2028-09-04', '2028-11-23', '2028-12-25',
+  ])('reads %s as closed', (date) => {
+    const [year, month, day] = date.split('-').map(Number);
+
+    const result = schedule.marketPhase(Date.UTC(year, month - 1, day, 16, 0));
+
+    expect(result).toBe('closed');
+  });
+
+  /** New Year's Day 2028 is a Saturday, and NYSE does not move it back into 2027, so the last day of 2027 trades. */
+  test('keeps the Friday before a Saturday New Year open', () => {
+    const result = schedule.marketPhase(nyMs('2027-12-31', 11, 0, 5));
+
+    expect(result).toBe('open');
+  });
+
+  /** July 2, 2026 sits before the Friday NYSE keeps for July 4, and only July 3 itself closes early, so it runs to 16:00. */
+  test('runs the Thursday before an observed July 4 to the full close', () => {
+    const result = schedule.marketPhase(nyMs('2026-07-02', 15, 0, 4));
+
+    expect(result).toBe('open');
+  });
+
+  /** A day NYSE shut outside its rules is closed like any holiday. */
+  test('reads a day shut outside the rules as closed', () => {
+    const result = schedule.marketPhase(nyMs('2025-01-09', 11, 0, 5));
+
+    expect(result).toBe('closed');
+  });
+
+  /** Twelve Data on a holiday drops to the 3 hour floor, so a holiday costs a free key a handful of calls rather than a day at the open rate. */
+  test('holds Twelve Data to the closed floor on a holiday', () => {
+    const now = nyMs('2026-07-03', 11, 0, 4);
+
+    const result = schedule.shouldThrottleStockFetch('twelvedata', false, now - 60 * 60 * 1000, '', now);
+
+    expect(result).toBe(true);
+  });
+
+  /** No close is published on a holiday, so Alpha Vantage would spend its evening tries finding nothing new. */
+  test('keeps Alpha Vantage idle on a holiday evening', () => {
+    const now = nyMs('2026-07-03', 18, 0, 4);
+
+    const result = schedule.shouldThrottleStockFetch('alphavantage', false, now - 3 * 60 * 60 * 1000, '2026-07-02', now);
+
+    expect(result).toBe(true);
+  });
+});
+
+describe('NYSE early closes', () => {
+  /** Each early close NYSE lists for 2026 to 2028 shuts at 13:00, so the afternoon reads as the evening after the close. */
+  test.each([
+    ['2026-11-27', 5],
+    ['2026-12-24', 5],
+    ['2027-11-26', 5],
+    ['2028-07-03', 4],
+    ['2028-11-24', 5],
+  ])('closes %s at 13:00', (date, offset) => {
+    const result = [schedule.marketPhase(nyMs(date, 12, 59, offset)), schedule.marketPhase(nyMs(date, 13, 0, offset))];
+
+    expect(result).toEqual(['open', 'postclose']);
+  });
+});
+
+describe('the evening after an early close', () => {
+  /** Alpha Vantage chases the close until 22:00, and an evening that ended at 19:00 after a 13:00 close left the close out all weekend. */
+  test('keeps New York postclose until 22:00 after a 13:00 close', () => {
+    const result = [schedule.marketPhase(nyMs('2026-11-27', 21, 59, 5)), schedule.marketPhase(nyMs('2026-11-27', 22, 0, 5))];
+
+    expect(result).toEqual(['postclose', 'closed']);
+  });
+});
+
+describe('marketPhase for a ticker\'s own market', () => {
+  // London's regular session, 08:00 to 16:30. July is BST, an hour ahead of UTC
+  const LONDON = { zone: 'Europe/London', open: 8 * 60, close: 16 * 60 + 30 };
+
+  /** A London ticker read on New York's clock reads shut through its whole morning session. */
+  test('reads London open at 10:00 London time', () => {
+    const result = schedule.marketPhase(Date.UTC(2026, 6, 1, 9, 0), LONDON);
+
+    expect(result).toBe('open');
+  });
+
+  /** The evening after a market's own close reads postclose, as New York's does. */
+  test('reads London postclose after its own close', () => {
+    const result = schedule.marketPhase(Date.UTC(2026, 6, 1, 16, 0), LONDON);
+
+    expect(result).toBe('postclose');
+  });
+
+  /** A market other than New York's still has no weekend session. */
+  test('reads London shut on a Saturday', () => {
+    const result = schedule.marketPhase(Date.UTC(2026, 6, 4, 9, 0), LONDON);
+
+    expect(result).toBe('closed');
+  });
+
+  /** Crypto trades every hour, so a Saturday night must not read shut. */
+  test('reads a market marked always as open on a Saturday night', () => {
+    const result = schedule.marketPhase(Date.UTC(2026, 6, 4, 23, 0), { zone: 'UTC', always: true });
+
+    expect(result).toBe('open');
+  });
+
+  /** A New York ticker's own hours still keep NYSE's holidays. */
+  test('keeps NYSE holidays for a market in New York\'s zone', () => {
+    const result = schedule.marketPhase(nyMs('2026-07-03', 11, 0, 4), { zone: 'America/New_York', open: 570, close: 960 });
+
+    expect(result).toBe('closed');
+  });
+
+  /** Yahoo sends a 13:00 close with a quote taken on an early close day, and a kept quote read on a normal day must still trade to 16:00. */
+  test('takes the close from NYSE\'s calendar, not from hours kept on an early close', () => {
+    const result = schedule.marketPhase(nyMs('2026-11-30', 14, 0, 5), { zone: 'America/New_York', open: 570, close: 780 });
+
+    expect(result).toBe('open');
+  });
+
+  /** Gold futures report New York's zone and trade through the day and through NYSE's holidays, so NYSE's calendar must not shut them. */
+  test('leaves a future on New York\'s clock open through an NYSE holiday', () => {
+    const result = schedule.marketPhase(nyMs('2026-11-26', 11, 0, 5), { zone: 'America/New_York', open: 0, close: 1439 });
+
+    expect(result).toBe('open');
+  });
+
+  /** Hours kept on the phone can come back damaged, and a session that cannot be judged falls back to New York's. */
+  test.each([
+    ['a session that closes before it opens', { zone: 'Europe/London', open: 990, close: 480 }],
+    ['a zone that is not a zone name', { zone: '../x', open: 480, close: 990 }],
+    ['a time past the end of the day', { zone: 'Europe/London', open: 480, close: 2000 }],
+  ])('reads %s as New York', (_name, hours) => {
+    const result = schedule.marketPhase(Date.UTC(2026, 6, 1, 9, 0), hours);
+
+    expect(result).toBe('closed');
   });
 });
 

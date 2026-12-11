@@ -31,6 +31,23 @@ export interface StockQuote {
   fetchedAtMs?: number;
   /** True on a failed quote whose call reached the provider and was counted against its free plan. */
   spent?: boolean;
+  /** The regular session of the market the ticker trades on, when the provider says. */
+  hours?: TradingHours;
+}
+
+/**
+ * A market's regular session on its own clock, Monday to Friday. A market that trades every hour of
+ * every day, as crypto does, is marked `always` and its times are not read.
+ */
+export interface TradingHours {
+  /** The market's IANA zone, such as Europe/London. */
+  zone: string;
+  /** When the session opens, in minutes past midnight on the market's clock. */
+  open: number;
+  /** When it closes, in minutes past midnight on the market's clock, after `open`. */
+  close: number;
+  /** True for a market that never shuts. */
+  always?: boolean;
 }
 
 /** Which of a provider's limits a refused call hit: its calls a second, a minute, or a day. */
@@ -41,6 +58,7 @@ export interface QuoteDetails {
   name?: unknown;
   currency?: unknown;
   asOfEpoch?: unknown;
+  hours?: unknown;
 }
 
 /** The lookup options a face hands the dispatcher and each provider. */
@@ -143,7 +161,41 @@ function ok(symbol: string, price: unknown, change: unknown, changePercent: unkn
     quote.asOfEpoch = Math.floor(asOfEpoch);
   }
 
+  const hours = readHours(details.hours);
+
+  if (hours) {
+    quote.hours = hours;
+  }
+
   return quote;
+}
+
+/**
+ * Reads a market's session hours back, from a provider or from a quote kept on the phone, so a
+ * session that could not be judged is never kept.
+ *
+ * @param value The hours as given.
+ * @return The hours, or undefined for anything that is not a session on a named clock.
+ */
+function readHours(value: unknown): TradingHours | undefined {
+  const hours = value as Partial<TradingHours> | null;
+
+  if (!hours || typeof hours !== 'object' || typeof hours.zone !== 'string' || !/^[A-Za-z0-9_+-]+(\/[A-Za-z0-9_+-]+)*$/.test(hours.zone) || hours.zone.length > 64) {
+    return undefined;
+  }
+
+  if (hours.always === true) {
+    return { zone: hours.zone, open: 0, close: 1440, always: true };
+  }
+
+  const { open, close } = hours;
+  const minutes = (time: unknown): boolean => Number.isInteger(time) && (time as number) >= 0 && (time as number) <= 1440;
+
+  if (!minutes(open) || !minutes(close) || (open as number) >= (close as number)) {
+    return undefined;
+  }
+
+  return { zone: hours.zone, open: open as number, close: close as number };
 }
 
 /**
@@ -288,4 +340,5 @@ export default {
   status,
   rateLimit,
   bodyless,
+  readHours,
 };

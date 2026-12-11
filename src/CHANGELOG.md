@@ -6,6 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Framework Changes
+
+#### Added
+
+- Added `hours` to `StockQuote`, the regular session of the ticker's own market, which Yahoo fills from the session it sends beside each quote. `schedule.marketPhase(now, hours)` reads the phase of that market, and crypto, marked `always`, reads `open` at any hour. Left without hours, it reads New York's.
+
+### Wearer-Visible Changes
+
+#### Fixed
+
+- Fixed a free Twelve Data or Alpha Vantage key spending calls on US market holidays. Twelve Data now polls at its closed rate on a holiday, and Alpha Vantage waits for the next trading day's close. `marketPhase` and `currentTradingDay` keep NYSE's holidays and its 13:00 early closes, worked out from NYSE's own rules.
+
 ## [7.4.0] - 2026-12-11
 
 ### Framework Changes

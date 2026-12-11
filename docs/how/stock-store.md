@@ -103,7 +103,7 @@ A face built with `PLUGIN_STOCKS` can also take its quotes from a Pebble app plu
 
 ## Keeping Under the Quota
 
-The watch asks on the interval the face set. On a free plan that interval can spend a day's quota by lunchtime, so the phone decides per provider whether an ask is worth a call. It reads the market's state on New York's clock: open from 09:30 to 16:00 on weekdays, the evening from 16:00 to 22:00, and shut the rest of the time.
+The watch asks on the interval the face set. On a free plan that interval can spend a day's quota by lunchtime, so the phone decides per provider whether an ask is worth a call. It reads the market's state on New York's clock: open from 09:30 to 16:00 on weekdays, the evening from 16:00 to 22:00, and shut the rest of the time. NYSE's holidays are shut all day. On its early closes, July 3, the day after Thanksgiving, and December 24, the session ends at 13:00 and the evening runs from 13:00 to 22:00.
 
 ```mermaid
 flowchart TD
@@ -153,7 +153,9 @@ A routine fetch with no room is held. A save, or a routine fetch with room for s
 
 **One Call a Second.** Alpha Vantage's free key refuses a call within about a second of the last, so the phone asks for one ticker at a time and waits 1.1 seconds after each answer before the next, across rounds too.
 
-**No Holiday Table.** The schedule knows weekdays, not market holidays. On a US holiday Alpha Vantage spends its evening tries finding no new close, and Twelve Data polls at the open rate. Both stay inside their quotas.
+**Holidays from NYSE's Rules.** `schedule.ts` works out NYSE's holidays from the rules NYSE sets them by, such as the fourth Thursday in November and Good Friday from the date of Easter, so they never need updating. A holiday on a Saturday moves back to the Friday and one on a Sunday on to the Monday, except New Year's Day on a Saturday, which NYSE does not move into the year before. `NYSE_EXTRA_CLOSED` lists the days NYSE shut outside its rules, such as a national day of mourning, and a day still to come goes in with a framework release. Until then the schedule reads such a day as a trading day, so Twelve Data polls at the open rate and Alpha Vantage spends its evening tries finding no new close, both inside their quotas.
+
+**A Ticker's Own Market.** `marketPhase(now, hours)` reads the phase of the market a quote's `hours` name rather than New York's. Yahoo fills `hours` from the session it sends beside the price: the exchange's zone and its regular open and close on that clock, or `always` for crypto, which trades every hour. The evening after any other market's close reads `postclose` for six hours, as long as New York's. A market in New York's zone that opens at 09:30 keeps NYSE's holidays and early closes, and its evening still runs to 22:00 after a 13:00 close. A future on New York's clock, which trades through the day, keeps weekends only. So does any other market, since its own holidays are not known, and a market that breaks for lunch or trades Sunday to Thursday reads as if it ran Monday to Friday without a break. A quote with no `hours`, or with hours that do not read back, is judged on New York's clock. The quota gates above always read New York's.
 
 **Clock Trouble.** A last fetch stamped in the future means the phone's clock went back, and the gate lets the next fetch through rather than shutting until the clock catches up. A ledger stamp in the future counts as sent now, so a clock that steps back cannot shrink the count. A clock set a day ahead and back again can still let a day's calls go out twice, since the stamps read as a day old while it is ahead. A phone that cannot read New York's time zone at all treats every moment as a Sunday, so a metered provider is never polled through a weekend by mistake.
 

@@ -1,14 +1,15 @@
 /**
  * US-market-hours throttling for the stock providers.
  *
- * Works out the trading phase of the US market and, from it, whether a given
- * provider is worth polling right now. Real-time feeds always fetch, while the
- * quota-limited ones ease off when the market is shut or their data can't have
- * moved yet. Kept next to the stock layer it governs rather than in the pkjs
- * bootstrap.
+ * Works out the trading phase of the US market, or of a ticker's own market, and from it whether a
+ * given provider is worth polling right now. Real-time feeds always fetch, while the quota-limited
+ * ones ease off when the market is shut or their data can't have moved yet. New York's sessions follow
+ * NYSE's holidays and its 13:00 early closes, worked out from the rules NYSE sets them by.
  */
 
 import { zoneParts } from '../pkjs/timezone';
+import stockUtil from './util';
+import type { TradingHours } from './util';
 
 /** US markets quote in New York, so every reading here is that zone's clock. */
 const ET_ZONE = 'America/New_York';
@@ -42,12 +43,17 @@ export const BACKOFF_CAP_MS = 120 * MINUTE_MS;
 /** How long to wait after Alpha Vantage's one call a second burst limit, which clears within seconds. */
 const AV_BURST_WAIT_MS = 5 * 1000;
 
-/**
- * Breaks an instant into its US Eastern wall-clock parts, the zone US markets keep.
- * weekday is 0=Sunday..6=Saturday, and date is the ET calendar day as "YYYY-MM-DD".
- */
-function etParts(now: number): { weekday: number; hour: number; minute: number; date: string } {
-  const parts = zoneParts(ET_ZONE, now);
+/** A market's wall clock at one moment. weekday is 0=Sunday..6=Saturday, and date is its day as "YYYY-MM-DD". */
+interface ClockParts {
+  weekday: number;
+  hour: number;
+  minute: number;
+  date: string;
+}
+
+/** Breaks an instant into a zone's wall-clock parts, with the weekday worked out from its calendar day. */
+function partsIn(zone: string, now: number): ClockParts {
+  const parts = zoneParts(zone, now);
 
   if (!parts) {
     // a runtime that cannot read the zone must not read as a weekday inside market hours, or a
@@ -55,7 +61,7 @@ function etParts(now: number): { weekday: number; hour: number; minute: number; 
     return { weekday: 0, hour: 0, minute: 0, date: '' };
   }
 
-  // work out the weekday from the ET calendar day itself not a locale short-name string
+  // work out the weekday from the calendar day itself not a locale short-name string
   // (some engines spell it differently and a bad match would read undefined and let a
   // weekend fall through as an open trading day and over-poll paid providers)
   const weekday = new Date(Date.UTC(parts.year, parts.month - 1, parts.day)).getUTCDay();
@@ -68,39 +74,186 @@ function etParts(now: number): { weekday: number; hour: number; minute: number; 
   };
 }
 
-/** The three states the US market can be in, so a misspelled comparison stops compiling. */
+/** Breaks an instant into New York's wall-clock parts, the zone US markets keep. */
+function etParts(now: number): ClockParts {
+  return partsIn(ET_ZONE, now);
+}
+
+/** The three states a market can be in, so a misspelled comparison stops compiling. */
 export type MarketPhase = 'open' | 'postclose' | 'closed';
 
+/** New York's regular session, 09:30 to 16:00. */
+const NEW_YORK_HOURS: TradingHours = { zone: ET_ZONE, open: 9 * 60 + 30, close: 16 * 60 };
+
+/** Where NYSE closes on an early close day, at 13:00. */
+const EARLY_CLOSE = 13 * 60;
+
+/** How long after the close a market other than NYSE reads `postclose`, as long as New York's evening. */
+const POSTCLOSE_SPAN = 6 * 60;
+
+/** Where New York's evening ends, at 22:00, whether NYSE closed at 16:00 or early at 13:00. */
+const NEW_YORK_EVENING_END = 22 * 60;
+
+// days NYSE shut outside its holiday rules, such as a national day of mourning. NYSE names one only
+// days ahead, so a day still to come goes in here with a framework release
+const NYSE_EXTRA_CLOSED = ['2025-01-09'];
+
+/** A day as "YYYY-MM-DD". */
+function isoDay(year: number, month: number, day: number): string {
+  return new Date(Date.UTC(year, month - 1, day)).toISOString().slice(0, 10);
+}
+
+/** The day of the month of a month's nth weekday, or of its last one when n is 0. */
+function nthWeekday(year: number, month: number, weekday: number, n: number): number {
+  if (n === 0) {
+    const last = new Date(Date.UTC(year, month, 0));
+
+    return last.getUTCDate() - ((last.getUTCDay() - weekday + 7) % 7);
+  }
+
+  const first = new Date(Date.UTC(year, month - 1, 1)).getUTCDay();
+
+  return 1 + ((weekday - first + 7) % 7) + (n - 1) * 7;
+}
+
+/** Easter Sunday in the Gregorian calendar, as [month, day], by the anonymous Gregorian method. */
+function easter(year: number): [number, number] {
+  const a = year % 19;
+  const b = Math.floor(year / 100);
+  const c = year % 100;
+  const d = Math.floor(b / 4);
+  const e = b % 4;
+  const f = Math.floor((b + 8) / 25);
+  const g = Math.floor((b - f + 1) / 3);
+  const h = (19 * a + b - d - g + 15) % 30;
+  const i = Math.floor(c / 4);
+  const k = c % 4;
+  const l = (32 + 2 * e + 2 * i - h - k) % 7;
+  const m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const month = Math.floor((h + l - 7 * m + 114) / 31);
+  const day = ((h + l - 7 * m + 114) % 31) + 1;
+
+  return [month, day];
+}
+
+/** A fixed date holiday moved off the weekend as NYSE moves it, Saturday back to Friday and Sunday on to Monday. */
+function observed(year: number, month: number, day: number): string {
+  const weekday = new Date(Date.UTC(year, month - 1, day)).getUTCDay();
+
+  return isoDay(year, month, day + (weekday === 6 ? -1 : weekday === 0 ? 1 : 0));
+}
+
+const holidayYears: Record<number, string[]> = {};
+
 /**
- * The trading phase of the US market at the given instant: 'open' (Mon-Fri
- * 09:30-16:00 ET), 'postclose' (Mon-Fri 16:00-22:00 ET), or 'closed'.
+ * The days NYSE is shut for a holiday in one year. New Year's Day on a Saturday is not moved back into
+ * the year before, which is the one fixed date holiday NYSE does not move off a Saturday.
+ */
+function nyseHolidays(year: number): string[] {
+  if (!holidayYears[year]) {
+    const newYear = new Date(Date.UTC(year, 0, 1)).getUTCDay();
+    const [easterMonth, easterDay] = easter(year);
+    const days = [
+      isoDay(year, 1, nthWeekday(year, 1, 1, 3)),
+      isoDay(year, 2, nthWeekday(year, 2, 1, 3)),
+      isoDay(year, easterMonth, easterDay - 2),
+      isoDay(year, 5, nthWeekday(year, 5, 1, 0)),
+      observed(year, 7, 4),
+      isoDay(year, 9, nthWeekday(year, 9, 1, 1)),
+      isoDay(year, 11, nthWeekday(year, 11, 4, 4)),
+      observed(year, 12, 25),
+    ];
+
+    if (newYear !== 6) {
+      days.push(observed(year, 1, 1));
+    }
+
+    if (year >= 2022) {
+      days.push(observed(year, 6, 19));
+    }
+
+    holidayYears[year] = days;
+  }
+
+  return holidayYears[year];
+}
+
+/**
+ * Where NYSE's session closes on a day, in minutes past midnight in New York: 16:00 on a normal day,
+ * 13:00 on an early close, or 0 for a day with no session. The early closes are July 3, the day after
+ * Thanksgiving, and December 24, each when it falls on a weekday that is not itself a holiday.
+ */
+function nyseClose(et: ClockParts): number {
+  if (et.weekday === 0 || et.weekday === 6 || !et.date) {
+    return 0;
+  }
+
+  const year = Number(et.date.slice(0, 4));
+
+  if (nyseHolidays(year).includes(et.date) || NYSE_EXTRA_CLOSED.includes(et.date)) {
+    return 0;
+  }
+
+  const thanksgiving = nthWeekday(year, 11, 4, 4);
+  const early = [isoDay(year, 7, 3), isoDay(year, 11, thanksgiving + 1), isoDay(year, 12, 24)];
+
+  return early.includes(et.date) ? EARLY_CLOSE : NEW_YORK_HOURS.close;
+}
+
+/**
+ * The trading phase of a market at the given instant: 'open' during its regular session, 'postclose'
+ * for six hours after the close, or 'closed'. Left without hours, the market is New York's, open from
+ * 09:30 to 16:00 and 'postclose' until 22:00. A market in New York's zone that opens at 09:30 keeps
+ * NYSE's holidays, its early closes, and its evening to 22:00. Any other market keeps weekends only,
+ * since its own holidays are not known, and reads a lunch break as open.
  *
  * @param now The instant to check, as epoch milliseconds.
+ * @param hours The ticker's market, as its quote carries it. Hours that do not read back mean New York.
  * @return The trading phase, 'open', 'postclose', or 'closed'.
  */
-function marketPhase(now: number): MarketPhase {
-  return phaseOf(etParts(now));
+function marketPhase(now: number, hours?: unknown): MarketPhase {
+  const market = stockUtil.readHours(hours) || NEW_YORK_HOURS;
+
+  if (market.always) {
+    return 'open';
+  }
+
+  return phaseOf(partsIn(market.zone, now), market);
 }
 
 /**
  * The trading phase for a clock reading already taken, so a caller that needs both the phase and
  * the calendar day reads the zone once rather than twice.
  *
- * @param et The ET wall clock to judge.
+ * @param clock The market's wall clock to judge.
+ * @param market The market's session, New York's when left out.
  * @return The trading phase.
  */
-function phaseOf(et: { weekday: number; hour: number; minute: number }): MarketPhase {
-  if (et.weekday === 0 || et.weekday === 6) {
+function phaseOf(clock: ClockParts, market: TradingHours = NEW_YORK_HOURS): MarketPhase {
+  if (clock.weekday === 0 || clock.weekday === 6 || !clock.date) {
     return 'closed';
   }
 
-  const minutes = et.hour * 60 + et.minute;
+  // NYSE's calendar holds only for a session that opens at its bell. a future on New York's clock
+  // trades through the day and through NYSE's holidays
+  const nyse = market.zone === ET_ZONE && market.open === NEW_YORK_HOURS.open;
+  // NYSE's own calendar sets the close, so hours kept from an early close day do not shut a full day at 13:00
+  const close = nyse ? nyseClose(clock) : market.close;
 
-  if (minutes >= 9 * 60 + 30 && minutes < 16 * 60) {
+  if (close <= market.open) {
+    return 'closed';
+  }
+
+  const minutes = clock.hour * 60 + clock.minute;
+  // New York's evening runs to 22:00 even after a 13:00 early close, since Alpha Vantage's close can
+  // still land late in it
+  const evening = nyse ? NEW_YORK_EVENING_END : close + POSTCLOSE_SPAN;
+
+  if (minutes >= market.open && minutes < close) {
     return 'open';
   }
 
-  if (minutes >= 16 * 60 && minutes < 22 * 60) {
+  if (minutes >= close && minutes < evening) {
     return 'postclose';
   }
 
@@ -185,9 +338,8 @@ function shouldThrottleStockFetch(provider: string, force: boolean, lastFetchMs:
 
 /**
  * The trading day whose close is the newest Alpha Vantage can have, as "YYYY-MM-DD" on New York's
- * clock. That is today after the 16:00 bell on a weekday, and the weekday before otherwise. A quote
- * from this day or later is current. Holidays are not known, so on the day after one a quote reads as
- * a day behind and is fetched again, which the evening tries already allow for.
+ * clock. That is today once NYSE has closed on a trading day, and the trading day before otherwise,
+ * stepping back over weekends and NYSE's holidays.
  *
  * @param now The instant to check, as epoch milliseconds.
  * @return The trading day, or an empty string when New York's clock cannot be read.
@@ -199,14 +351,25 @@ function currentTradingDay(now: number): string {
     return '';
   }
 
-  if (et.weekday >= 1 && et.weekday <= 5 && et.hour >= 16) {
+  const close = nyseClose(et);
+
+  if (close > 0 && et.hour * 60 + et.minute >= close) {
     return et.date;
   }
 
   const [year, month, day] = et.date.split('-').map(Number);
-  const back = et.weekday === 0 ? 2 : et.weekday === 1 ? 3 : 1;
 
-  return new Date(Date.UTC(year, month - 1, day - back)).toISOString().slice(0, 10);
+  // the longest run of shut days NYSE has is a long weekend beside a holiday, so two weeks is plenty
+  for (let back = 1; back <= 14; back++) {
+    const date = new Date(Date.UTC(year, month - 1, day - back));
+    const earlier = { weekday: date.getUTCDay(), hour: 0, minute: 0, date: date.toISOString().slice(0, 10) };
+
+    if (nyseClose(earlier) > 0) {
+      return earlier.date;
+    }
+  }
+
+  return '';
 }
 
 /** When to try again after a round answered RATE LIMIT, and the backoff to carry to the next one. */

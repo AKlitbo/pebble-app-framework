@@ -157,3 +157,46 @@ describe('yahoo provider', () => {
     });
   });
 });
+
+describe('yahoo trading hours', () => {
+  /** The session Yahoo sends beside a quote, for a ticker on an exchange. */
+  function quoteWith(meta: Record<string, unknown>): string {
+    return JSON.stringify({ chart: { result: [{ meta: { symbol: 'AAPL', regularMarketPrice: 261.74, chartPreviousClose: 260.5, ...meta } }], error: null } });
+  }
+
+  /** A New York ticker's session, as Yahoo sent it for AAPL, reads 09:30 to 16:00 on New York's clock. */
+  test('reads the regular session onto the market\'s own clock', () => {
+    const body = quoteWith({ exchangeTimezoneName: 'America/New_York', instrumentType: 'EQUITY', currentTradingPeriod: { regular: { start: 1796999400, end: 1797022800, gmtoffset: -18000 } } });
+
+    const result = run(BASE, replying({ body }, []));
+
+    expect(result.hours).toEqual({ zone: 'America/New_York', open: 570, close: 960 });
+  });
+
+  /** Crypto trades all week, so its quote has to say so rather than carry a session that shuts at the weekend. */
+  test('marks crypto as always open', () => {
+    const body = quoteWith({ exchangeTimezoneName: 'UTC', instrumentType: 'CRYPTOCURRENCY', currentTradingPeriod: { regular: { start: 1796947200, end: 1797033540, gmtoffset: 0 } } });
+
+    const result = run(BASE, replying({ body }, []));
+
+    expect(result.hours).toEqual({ zone: 'UTC', open: 0, close: 1440, always: true });
+  });
+
+  /** A quote with no session leaves the market to New York's hours rather than a made up one. */
+  test('leaves the hours off when Yahoo sends no session', () => {
+    const body = quoteWith({ exchangeTimezoneName: 'America/New_York' });
+
+    const result = run(BASE, replying({ body }, []));
+
+    expect(result.hours).toBeUndefined();
+  });
+
+  /** A session that runs past midnight on its own clock cannot be read as one day's open and close. */
+  test('leaves the hours off for a session that wraps past midnight', () => {
+    const body = quoteWith({ exchangeTimezoneName: 'Asia/Tokyo', instrumentType: 'EQUITY', currentTradingPeriod: { regular: { start: 1796947200 + 20 * 3600, end: 1796947200 + 28 * 3600, gmtoffset: 0 } } });
+
+    const result = run(BASE, replying({ body }, []));
+
+    expect(result.hours).toBeUndefined();
+  });
+});
