@@ -191,6 +191,25 @@ describe('createPalette', () => {
     expect(result).toBe(true);
   });
 
+  /**
+   * A builder that switches to another set of pictures calls redraw. Tiles that kept their old
+   * pictures would show the wrong panels' artwork until the wearer happened to switch tab.
+   */
+  test('redraw shows what thumbFor answers now, on the same group and with placed panels still dimmed', () => {
+    let picture = 'data:first';
+    const { container, palette } = mountPalette({ thumbFor: () => picture });
+
+    pickGroup(container, 'Weather');
+    palette.markPlaced([3]);
+    picture = 'data:second';
+    palette.redraw();
+    const result = container.querySelector<HTMLImageElement>('.pf-palette-tile[data-value="3"] img').getAttribute('src');
+
+    expect(result).toBe('data:second');
+    expect(tileValues(container)).toEqual([3, 4]);
+    expect(container.querySelector<HTMLElement>('.pf-palette-tile[data-value="3"]').classList.contains('placed')).toBe(true);
+  });
+
   /** A size with one group has nothing to choose between, so a lone group tab is just clutter. */
   test('a size with a single group shows its panels with no group row', () => {
     const { container } = mountPalette();

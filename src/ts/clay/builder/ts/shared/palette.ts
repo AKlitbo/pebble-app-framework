@@ -250,6 +250,11 @@ export interface PaletteEnv<Module extends PaletteModule = PaletteModule> {
 export interface Palette {
   /** Dims the tiles of the panels already on the face, by panel value. */
   markPlaced(values: number[]): void;
+  /**
+   * Draws the tiles again, on the same size tab and group, so a change in what thumbFor answers,
+   * such as the builder switching to another set of pictures, shows at once.
+   */
+  redraw(): void;
 }
 
 /**
@@ -260,7 +265,7 @@ export interface Palette {
  * there is nothing to pick between.
  *
  * @param env The container, the panels, the groups, the size tabs, the thumbnail lookup, and what a drag start calls.
- * @return markPlaced, which dims the tiles already on the face.
+ * @return markPlaced, which dims the tiles already on the face, and redraw, which draws the tiles again.
  */
 export function createPalette<Module extends PaletteModule>(env: PaletteEnv<Module>): Palette {
   const chosen: Record<string, string> = {};
@@ -527,6 +532,12 @@ export function createPalette<Module extends PaletteModule>(env: PaletteEnv<Modu
     markPlaced: function (values) {
       placed = values.slice();
       applyPlaced();
+    },
+    redraw: function () {
+      // a face with no size tab showing has no tiles to draw
+      if (activeSize) {
+        draw();
+      }
     },
   };
 }

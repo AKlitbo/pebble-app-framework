@@ -121,7 +121,37 @@ module.exports = {
 
 A unit with no `sets` writes no such file. One left behind after the unit drops its sets gets a warning naming it, and the face deletes it, since its `config.ts` may still import it.
 
-**Picking a Set in the Editor.** The face hands the file to the editor beside the main one, as `moduleThumbnailSets`, and the editor picks a set by its name and falls back to the main picture for anything the set leaves out.
+**Picking a Set in the Editor.** The face hands the file to the editor beside the main one, as `moduleThumbnailSets`:
+
+```ts
+import moduleThumbnails from './clay/module-thumbnails.g';
+import moduleThumbnailSets from './clay/module-thumbnail-sets.g';
+
+{
+  type: 'gridEditor',
+  messageKey: 'GRID',
+  moduleOptions: PANEL_OPTIONS,
+  moduleThumbnails: moduleThumbnails,
+  moduleThumbnailSets: moduleThumbnailSets,
+},
+```
+
+The framework's `withSet` builder piece, in the same `thumbs.ts` as `thumbByLabel`, lays a set over the main pictures and hands back one map to look pictures up in. Given `null`, or a name the face has no set for, it hands back the main pictures as they are. The editor keeps what it returns, draws from it, and calls the palette's `redraw` when the set changes, so the tiles change straight away:
+
+```ts
+import { thumbByLabel, withSet } from '../../../../../../paf/ts/clay/builder/ts/shared/thumbs';
+
+const MAIN = cfg.moduleThumbnails || {};
+let thumbs = MAIN;
+
+function showSet(name: string | null): void {
+  thumbs = withSet(MAIN, cfg.moduleThumbnailSets, name);
+  palette.redraw();
+  drawFace();
+}
+```
+
+Which set goes with which choice on the page is the face's own call, since only the face knows what its modes are.
 
 ## Theme Previews
 
