@@ -24,6 +24,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - **Dev Plugin:** Added `stores.crypto` seeds.
 
+### Wearer-Visible Changes
+
+#### Changed
+
+- Changed the supported plugins panel on the settings page to show the range of versions tested with the face, as v1.1.0 to v1.4.0, for a plugin tested across several releases.
+
 ## [7.3.0] - 2026-12-04
 
 ### Framework Changes

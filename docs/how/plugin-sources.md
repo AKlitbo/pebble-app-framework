@@ -140,7 +140,7 @@ A plugin that fails gets a note on the page naming it, saying it sends data this
 A face built with any plugin define gets one more row at the foot of its settings page once one of its kinds offers a plugin: a closed panel titled **Plugins This Face Supports**. Opened, it lists under a heading for each kind the face has on the plugins known to serve it, and where to get them.
 
 * **The Pebble App's Own.** Each built-in plugin reads **Weather - Built Into the Pebble App**, and **Weather - Built Into the Pebble App, Off** when the phone's plugin list leaves that one out, as it leaves every one out with plugins off. The music plugin is built in on Android only, and says so.
-* **Store Plugins.** A store plugin links to its listing on the Pebble appstore, and carries the version tested with the face, the `verifiedVersion` in the table, as in **MET Norway Weather - v1.0.5**. It reads **MET Norway Weather - v1.0.5 - Installed** when the phone lists it. The panel's intro says the version is one tested with the face, which may not be the plugin's newest.
+* **Store Plugins.** A store plugin links to its listing on the Pebble appstore, and carries the version tested with the face, the `verifiedVersion` in the table, as in **MET Norway Weather - v1.0.5**. It reads **MET Norway Weather - v1.0.5 - Installed** when the phone lists it. A plugin tested across several releases carries the range instead, from the `verifiedFrom` in the table to its `verifiedVersion`, as in **Weather Enhanced - v1.0.0 to v1.1.1**. The panel's intro says the versions were tested with the face, and may not include the plugin's newest.
 * **Plugins the Table Does Not Know.** A plugin on the phone serving the kind that the table does not know is listed by its own name, cut to 40 characters, or as **Unnamed Plugin** when it has none, and reads **Pirate Weather - Installed**, with no version.
 * **Plugins Off.** When the phone lists no plugins at all, the panel opens on a line saying to turn plugins on in the Pebble app under Settings, Plugins, or to update the Pebble app.
 
@@ -172,9 +172,9 @@ These are the plugins the panel knows, by the kinds they serve. **What It Serves
 | `weather/location` | Weather | Pebble | The standard fields | Built In, 10 Nov 2026 |
 | `weather/location` | [MET Norway Weather](https://apps.repebble.com/met-norway-weather_6972cb1f33e343d69e5b788e) | Pebble | The standard fields | 1.0.5, 12 Nov 2026 |
 | `weather/location` | [Weather+](https://apps.repebble.com/weather_48e0d519c06b49e284612dc5) | Eric McCormick | The standard fields, and hourly series of the dew point, the WMO weather code, and the UV | 1.0.0, 12 Nov 2026 |
-| `weather/location` | [Weather Enhanced](https://apps.repebble.com/weather-enhanced_f62c8e74dd3c4157abf09a49) | Null Syntax | The standard fields, with pressure, the dew point, the WMO weather code, hourly and daily series, and the coordinates for a request that names them | 1.0.0, 12 Nov 2026 |
+| `weather/location` | [Weather Enhanced](https://apps.repebble.com/weather-enhanced_f62c8e74dd3c4157abf09a49) | Null Syntax | The standard fields, with pressure, the dew point, the WMO weather code, hourly and daily series, and the coordinates for a request that names them | 1.0.0 to 1.1.1, 10 Dec 2026 |
 | `calendar/event` | Calendar | Pebble | The standard fields | Built In, 10 Nov 2026 |
-| `calendar/event` | [Calendar Enhanced + iCal](https://apps.repebble.com/calendar-ical_22c2e12ca01244bfac7e2660) | Null Syntax | The standard fields, with the events of up to two iCal links merged into the agenda | 1.1.0, 12 Nov 2026 |
+| `calendar/event` | [Calendar Enhanced + iCal](https://apps.repebble.com/calendar-ical_22c2e12ca01244bfac7e2660) | Null Syntax | The standard fields, with the events of up to two iCal links merged into the agenda | 1.1.0 to 1.4.0, 10 Dec 2026 |
 | `music/track` | Music (Android Only) | Pebble | The standard fields | Built In, 10 Nov 2026 |
 | `phone/phone_state` | Phone | Pebble | The standard fields | Built In, 10 Nov 2026 |
 | `finance/stock` | [Stocks](https://apps.repebble.com/stocks_730a1d95229d42e9b66098cb) | Pebble | Pebble's five stock fields, from Yahoo with no key | 1.0.4, 13 Nov 2026 |
@@ -183,7 +183,7 @@ These are the plugins the panel knows, by the kinds they serve. **What It Serves
 
 <!-- known-plugins:end -->
 
-The list is copied by hand from the Pebble appstore, so it ages as plugins are published. Each entry in `known-plugins.json` records the version it was last checked against in `verifiedVersion`, `Built In` for one built into the Pebble app, and the date in `verifiedOn`. Update both whenever an entry is checked again against a new version of the plugin. After a change to the file, `npm --prefix docs run plugin-table` writes the table again, and a docs spec fails while the table and the file differ.
+The list is copied by hand from the Pebble appstore, so it ages as plugins are published. Each entry in `known-plugins.json` records the version it was last checked against in `verifiedVersion`, `Built In` for one built into the Pebble app, and the date in `verifiedOn`. Update both whenever an entry is checked again against a new version of the plugin. A store plugin tested across several releases also records the oldest of them in `verifiedFrom`, which the panel and the table show as a range up to `verifiedVersion`. After a change to the file, `npm --prefix docs run plugin-table` writes the table again, and a docs spec fails while the table and the file differ.
 
 **Links.** A plain link on a Clay page would load inside the settings web view and lose the wearer's unsaved settings. The Pebble app gives a settings page `Pebble.openUrl` while plugins are on, which asks before opening the link in the phone's browser. So a store plugin's name is a link only when the page has `Pebble.openUrl`, and is plain text with the listing's address under it otherwise.
 

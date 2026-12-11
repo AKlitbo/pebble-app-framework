@@ -4,7 +4,8 @@
  * The file is copied by hand from the Pebble appstore and the Pebble app, so a typo in it ships to every
  * face's settings page. What is worth pinning is each field the panel and the docs read from it: a
  * uuid the panel marks a plugin installed by, a kind the panel lists it under, a store id and slug its
- * listing link is made from, no plugin twice, and when each entry was last checked.
+ * listing link is made from, no plugin twice, and when each entry was last checked and from which
+ * version.
  */
 
 import { describe, test, expect } from 'vitest';
@@ -80,6 +81,16 @@ describe('known-plugins.json', () => {
 
       return entry.verifiedVersion.trim() === '' || (entry.verifiedVersion === 'Built In') !== (entry.storeId === null);
     }).map((entry) => entry.name);
+
+    expect(result).toEqual([]);
+  });
+
+  /**
+   * The oldest version tested only means something beside a newest one on a store plugin. One on its own,
+   * or on a built-in, would have the panel show a range with nothing at its end.
+   */
+  test('gives an oldest version tested only to a store plugin with a version checked', () => {
+    const result = ENTRIES.filter((entry) => entry.verifiedFrom !== undefined && (entry.storeId === null || entry.verifiedVersion === null || entry.verifiedFrom.trim() === '')).map((entry) => entry.name);
 
     expect(result).toEqual([]);
   });

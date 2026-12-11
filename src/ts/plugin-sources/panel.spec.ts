@@ -18,6 +18,7 @@ import type { ClayConfigItem, PluginPanelContent } from '../clay/types';
 const BUILT_IN_WEATHER: PluginSummary = { uuid: '00000000-0000-0000-0001-000000000002', name: 'Weather', sources: [{ category: 'weather', items: ['location'] }] };
 const BUILT_IN_CALENDAR: PluginSummary = { uuid: '00000000-0000-0000-0001-000000000004', name: 'Calendar', sources: [{ category: 'calendar', items: ['event'] }] };
 const MET_NORWAY: PluginSummary = { uuid: '323dc117-55bd-455f-9ee4-4d0faba56ea1', name: 'MET Norway Weather', sources: [{ category: 'weather', items: ['location'] }] };
+const WEATHER_ENHANCED: PluginSummary = { uuid: '55e15682-999f-4ffa-bc43-6798e11a4b26', name: 'Weather Enhanced', sources: [{ category: 'weather', items: ['location'] }] };
 
 // where MET Norway Weather's, Weather+'s, Weather Enhanced's, and Stocks + Crypto's listings are on the store
 const MET_NORWAY_LISTING = 'https://apps.repebble.com/met-norway-weather_6972cb1f33e343d69e5b788e';
@@ -133,7 +134,18 @@ describe('what the panel lists', () => {
   test('links Weather Enhanced to its store listing', () => {
     const result = panelFor([BUILT_IN_WEATHER]).kinds[0].entries.find((entry) => entry.name === 'Weather Enhanced');
 
-    expect(result).toEqual({ name: 'Weather Enhanced', tag: 'v1.0.0', listing: WEATHER_ENHANCED_LISTING });
+    expect(result).toEqual({ name: 'Weather Enhanced', tag: 'v1.0.0 to v1.1.1', listing: WEATHER_ENHANCED_LISTING });
+  });
+
+  /**
+   * A plugin tested across several releases shows the oldest and the newest tested, so a wearer on any
+   * release between them can see theirs was checked, where the newest alone would read as if the older
+   * ones were not.
+   */
+  test('shows the range of versions tested for a plugin tested across several releases', () => {
+    const result = panelFor([BUILT_IN_WEATHER, WEATHER_ENHANCED]).kinds[0].entries.find((entry) => entry.name === 'Weather Enhanced');
+
+    expect(result?.tag).toBe(`v1.0.0 to v1.1.1 - ${INSTALLED_TAG}`);
   });
 
   /** A wrong id or slug sends the wearer to a store page that does not exist. */
@@ -173,7 +185,7 @@ describe('what the panel lists', () => {
   test('marks nothing installed or off when the plugin list cannot be read', () => {
     const result = panelFor(null).kinds[0].entries.map((entry) => entry.tag);
 
-    expect(result).toEqual([BUILT_IN_TAG, 'v1.0.5', 'v1.0.0', 'v1.0.0']);
+    expect(result).toEqual([BUILT_IN_TAG, 'v1.0.5', 'v1.0.0', 'v1.0.0 to v1.1.1']);
   });
 
   /** A plugin published after the directory was last refreshed still serves the face, and the wearer has it. */

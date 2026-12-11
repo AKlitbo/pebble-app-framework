@@ -6,7 +6,8 @@
  * drawn by the pluginPanel component as a closed panel the wearer can open. Under a heading for each
  * kind of data it lists the plugins the directory knows to serve that kind, and any plugin on the
  * phone serving it that the directory does not know. A store plugin carries the version tested with
- * the face, and is marked installed when the phone lists it. A built-in one a readable list leaves out
+ * the face, or the range of them for one tested across several releases, and is marked installed when
+ * the phone lists it. A built-in one a readable list leaves out
  * is marked off. When the phone lists no
  * plugins at all, the panel opens on a line saying to turn plugins on.
  *
@@ -26,7 +27,7 @@ import type { ClayConfigItem, PluginPanelContent, PluginPanelEntry, PluginPanelK
 export const PANEL_TITLE = 'Plugins This Face Supports';
 
 /** The line under the title once the panel opens. */
-export const PANEL_INTRO = 'This face can read from these Pebble app plugins. Choose which one it uses under Preferred Sources in the Pebble app. The version beside each plugin is one that has been tested with this face, which may not be its newest.';
+export const PANEL_INTRO = 'This face can read from these Pebble app plugins. Choose which one it uses under Preferred Sources in the Pebble app. The versions beside each plugin have been tested with this face, and may not include its newest.';
 
 /** The panel's title and intro, each in the face's own words or the ones above when left out. */
 export interface PluginPanelTexts {
@@ -62,15 +63,30 @@ function listedUuids(plugins: PluginSummary[] | null): string[] {
   return (plugins || []).map((plugin) => (plugin ? uuidKey(plugin.uuid) : null)).filter((uuid): uuid is string => uuid !== null);
 }
 
-/** The version a store plugin was tested at, as `v1.0.5`, or empty when the directory records none. */
-function testedVersion(plugin: KnownPlugin): string {
-  const version = typeof plugin.verifiedVersion === 'string' ? plugin.verifiedVersion.trim() : '';
+/** A version as the panel writes it, `v1.0.5`, or empty for none. */
+function versionLabel(written: string | null | undefined): string {
+  const version = typeof written === 'string' ? written.trim() : '';
 
   if (!version) {
     return '';
   }
 
   return /^v/i.test(version) ? version : `v${version}`;
+}
+
+/**
+ * The version a store plugin was tested at, as `v1.0.5`, or the range for one tested across several
+ * releases, as `v1.1.0 to v1.4.0`. Empty when the directory records none.
+ */
+function testedVersion(plugin: KnownPlugin): string {
+  const latest = versionLabel(plugin.verifiedVersion);
+  const oldest = versionLabel(plugin.verifiedFrom);
+
+  if (!latest || !oldest || oldest.toLowerCase() === latest.toLowerCase()) {
+    return latest;
+  }
+
+  return `${oldest} to ${latest}`;
 }
 
 /**

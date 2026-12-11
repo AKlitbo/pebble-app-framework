@@ -42,6 +42,17 @@ describe('the Supported Plugins table', () => {
     ]);
   });
 
+  /** A plugin tested across several releases has to say so, or a reader on an older one thinks theirs was never checked. */
+  test('gives the range of versions for a plugin tested across several releases', () => {
+    const entries: TableEntry[] = [
+      { name: 'Rain', uuid: 'b', storeId: '0123456789abcdef01234567', storeSlug: 'rain', serves: ['weather/location'], maker: 'Someone', verifiedFrom: '1.0.0', verifiedVersion: '1.2.0', verifiedOn: '2026-12-10' },
+    ];
+
+    const result = pluginTable(entries).split('\n').slice(2);
+
+    expect(result).toEqual(['| `weather/location` | [Rain](https://apps.repebble.com/rain_0123456789abcdef01234567) | Someone | The standard fields | 1.0.0 to 1.2.0, 10 Dec 2026 |']);
+  });
+
   /** A marker missing, doubled, or only quoted in a sentence would have the table written over the text around it. */
   test.each([
     ['no markers', '# A Guide\n'],

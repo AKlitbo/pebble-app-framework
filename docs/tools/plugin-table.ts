@@ -22,6 +22,8 @@ export interface TableEntry {
   maker: string;
   where?: string;
   verifiedVersion: string | null;
+  /** The oldest version tested with faces, for a plugin tested across several releases. */
+  verifiedFrom?: string;
   verifiedOn: string | null;
   /** What it serves for a kind, beyond the standard fields. Left out, it serves the standard fields. */
   gives?: Record<string, string>;
@@ -53,9 +55,15 @@ function pluginCell(entry: TableEntry): string {
   return entry.where ? `${name} (${entry.where})` : name;
 }
 
-/** When the entry was last checked, and against which version. */
+/** When the entry was last checked, and against which version, or the range of versions tested. */
 function verifiedCell(entry: TableEntry): string {
-  return entry.verifiedVersion && entry.verifiedOn ? `${entry.verifiedVersion}, ${dayLabel(entry.verifiedOn)}` : 'Not yet';
+  if (!entry.verifiedVersion || !entry.verifiedOn) {
+    return 'Not yet';
+  }
+
+  const versions = entry.verifiedFrom && entry.verifiedFrom !== entry.verifiedVersion ? `${entry.verifiedFrom} to ${entry.verifiedVersion}` : entry.verifiedVersion;
+
+  return `${versions}, ${dayLabel(entry.verifiedOn)}`;
 }
 
 /**

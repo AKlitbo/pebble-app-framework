@@ -84,8 +84,9 @@
     "storeSlug": "calendar-ical",
     "serves": ["calendar/event"],
     "maker": "Null Syntax",
-    "verifiedVersion": "1.1.0",
-    "verifiedOn": "2026-11-12",
+    "verifiedFrom": "1.1.0",
+    "verifiedVersion": "1.4.0",
+    "verifiedOn": "2026-12-10",
     "gives": {
       "calendar/event": "The standard fields, with the events of up to two iCal links merged into the agenda"
     }
@@ -111,8 +112,9 @@
     "storeSlug": "weather-enhanced",
     "serves": ["weather/location"],
     "maker": "Null Syntax",
-    "verifiedVersion": "1.0.0",
-    "verifiedOn": "2026-11-12",
+    "verifiedFrom": "1.0.0",
+    "verifiedVersion": "1.1.1",
+    "verifiedOn": "2026-12-10",
     "gives": {
       "weather/location": "The standard fields, with pressure, the dew point, the WMO weather code, hourly and daily series, and the coordinates for a request that names them"
     }

@@ -3,7 +3,8 @@
  *
  * The list lives in src/known-plugins.json, which the Supported Plugins table in the docs is built
  * from too. It is copied by hand from the Pebble appstore, so it goes out of date as plugins are
- * published, and each entry records the version it was last checked against and when. A face cannot
+ * published, and each entry records the version it was last checked against and when, and for one
+ * tested across several releases, the oldest of them. A face cannot
  * install a plugin itself, so the panel points the wearer at a store plugin's listing. A plugin built
  * into the Pebble app has no listing and needs no install. A kind with no store plugin lists only the
  * built-in one, which is now playing and the phone's battery. The panel lists only the kinds in
@@ -36,6 +37,8 @@ export interface KnownPlugin {
   maker: string;
   /** The version it was last checked against, `Built In` for one built into the Pebble app, or null when it has not been re-checked. */
   verifiedVersion: string | null;
+  /** The oldest version tested with faces, for a plugin tested across several releases. Left out, only `verifiedVersion` was. */
+  verifiedFrom?: string;
   /** When it was last checked, as YYYY-MM-DD, or null with `verifiedVersion`. */
   verifiedOn: string | null;
   /**
@@ -56,6 +59,8 @@ export interface KnownPluginEntry {
   maker: string;
   where?: string;
   verifiedVersion: string | null;
+  /** The oldest version tested with faces, for a plugin tested across several releases. */
+  verifiedFrom?: string;
   verifiedOn: string | null;
   fixedUnits?: boolean;
   /** What it serves for a kind, beyond the standard fields, for the docs' Supported Plugins table. */
@@ -122,10 +127,13 @@ export function knownPlugin(entry: KnownPluginEntry): KnownPlugin {
     plugin.fixedUnits = true;
   }
 
+  if (entry.verifiedFrom) {
+    plugin.verifiedFrom = entry.verifiedFrom;
+  }
+
   return plugin;
 }
 
-// TODO: add Pebble's Stocks, 2c4b7f10-9a3d-4e6b-8f21-5d0c7e9a1b34, once its store listing is confirmed
 /** Every plugin the panel knows, built-in ones first, then store ones, from src/known-plugins.json. */
 export const KNOWN_PLUGINS: readonly KnownPlugin[] = (knownPlugins as KnownPluginEntry[]).map(knownPlugin);
 
