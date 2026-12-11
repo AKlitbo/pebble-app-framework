@@ -7,8 +7,7 @@
  * install a plugin itself, so the panel points the wearer at a store plugin's listing. A plugin built
  * into the Pebble app has no listing and needs no install. A kind with no store plugin lists only the
  * built-in one, which is now playing and the phone's battery. The panel lists only the kinds in
- * `PANEL_KINDS`, so a kind an entry serves that the panel has no heading for, such as `finance/crypto`,
- * is left off the panel.
+ * `PANEL_KINDS`, so a kind an entry serves that the panel has no heading for is left off the panel.
  */
 
 import knownPlugins from '../../known-plugins.json';
@@ -82,6 +81,7 @@ export const PANEL_KINDS: readonly PanelKind[] = [
   { category: 'weather', item: 'location', label: 'Weather' },
   { category: 'calendar', item: 'event', label: 'Calendar' },
   { category: 'finance', item: 'stock', label: 'Stocks', none: 'The Pebble app lists no stock plugin on this phone. Get one from the Pebble app store.' },
+  { category: 'finance', item: 'crypto', label: 'Crypto', none: 'The Pebble app lists no crypto plugin on this phone. Get one from the Pebble app store.' },
   { category: 'music', item: 'track', label: 'Now Playing' },
   { category: 'phone', item: 'phone_state', label: 'Phone Battery' },
 ];
@@ -90,7 +90,7 @@ export const PANEL_KINDS: readonly PanelKind[] = [
  * The kinds a known plugin serves that the panel has no heading for yet, which it leaves off. A kind
  * neither here nor in `PANEL_KINDS` is a typo in the data file.
  */
-export const UNPANELLED_KINDS: readonly string[] = ['finance/crypto'];
+export const UNPANELLED_KINDS: readonly string[] = [];
 
 /**
  * One entry from the data file as the panel reads it, with each item it serves split into its

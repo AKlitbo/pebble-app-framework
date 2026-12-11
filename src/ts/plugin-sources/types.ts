@@ -342,6 +342,21 @@ export interface StockPlugins {
 }
 
 /**
+ * What the crypto feature gets from a face built with `PLUGIN_CRYPTO`. It is null in
+ * plugin-sources/index for a face built without the define.
+ */
+export interface CryptoPlugins {
+  /**
+   * Reads crypto pairs from a crypto plugin.
+   *
+   * @param context What the app shared with the feature.
+   * @param controls The feature's send, which takes the quotes in the plugin's order.
+   * @return The hooks the feature hands the app.
+   */
+  driver(context: FeatureContext, controls: ReadingControls<StockQuote[]>): FeatureHooks;
+}
+
+/**
  * What the phone battery feature gets from a face built with `PLUGIN_PHONE`. It is null in
  * plugin-sources/index for a face built without the define.
  */

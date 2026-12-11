@@ -87,6 +87,7 @@ export const HOW_GROUPS: readonly PageGroup[] = [
       { file: 'docs/how/weather-readings.md', folder: 'how/weather-readings/', title: 'Weather Readings' },
       { file: 'docs/how/fetching-the-weather.md', folder: 'how/fetching-the-weather/', title: 'Fetching the Weather' },
       { file: 'docs/how/stock-store.md', folder: 'how/stock-store/', title: 'The Stock Store' },
+      { file: 'docs/how/crypto-store.md', folder: 'how/crypto-store/', title: 'The Crypto Store' },
       { file: 'docs/how/calendar-store.md', folder: 'how/calendar-store/', title: 'The Calendar Store' },
       { file: 'docs/how/health-store.md', folder: 'how/health-store/', title: 'The Health Store' },
       { file: 'docs/how/phone-and-music-stores.md', folder: 'how/phone-and-music-stores/', title: 'The Phone and Music Stores' },

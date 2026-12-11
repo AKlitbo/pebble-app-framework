@@ -35,6 +35,9 @@ static struct
     SettingsChangedHandler      on_settings_changed;    ///< A settings push was applied
     UnitChangedHandler          on_unit_changed;        ///< The wearer switched the temperature unit
     StockStripHandler           on_stock_strip;         ///< The stock strip arrived
+#if defined(APPMESSAGE_HAS_CRYPTO)
+    StockStripHandler           on_crypto_strip;        ///< The crypto strip arrived
+#endif
     CalendarStripHandler        on_calendar_strip;      ///< The calendar strip arrived
 #if defined(APPMESSAGE_HAS_PHONE)
     PhoneBatteryHandler         on_phone_battery;       ///< The phone's battery arrived
@@ -68,6 +71,15 @@ void appmessage_on_settings_changed(SettingsChangedHandler cb) { s_handlers.on_s
 void appmessage_on_unit_changed(UnitChangedHandler cb)         { s_handlers.on_unit_changed = cb; }
 void appmessage_on_stock_strip(StockStripHandler cb)          { s_handlers.on_stock_strip = cb; }
 void appmessage_on_calendar_strip(CalendarStripHandler cb)   { s_handlers.on_calendar_strip = cb; }
+
+void appmessage_on_crypto_strip(StockStripHandler cb)
+{
+#if defined(APPMESSAGE_HAS_CRYPTO)
+    s_handlers.on_crypto_strip = cb;
+#else
+    (void)cb;
+#endif
+}
 
 void appmessage_on_phone_battery(PhoneBatteryHandler cb)
 {
@@ -160,14 +172,17 @@ void appmessage_add_inbox_complete(InboxCompleteHandler cb)
 
 static OutboxQueue s_outbox;    ///< What is queued, what nacked, and what is in flight
 
-// whether the face shows the phone's battery and what is playing. the request carries it as 1 or 0,
-// read when the request is written rather than when it is queued, so an ask and a release that land
-// close together always leave the phone with the latest. one queued request carries either
+// whether the face shows the phone's battery, what is playing, and crypto. the request carries it as
+// 1 or 0, read when the request is written rather than when it is queued, so an ask and a release
+// that land close together always leave the phone with the latest. one queued request carries either
 #if defined(APPMESSAGE_HAS_PHONE)
 static bool s_phone_shown = true; ///< PHONE_REQUEST says 1 while true and 0 once the face released it
 #endif
 #if defined(APPMESSAGE_HAS_MUSIC)
 static bool s_music_shown = true; ///< MUSIC_REQUEST says 1 while true and 0 once the face released it
+#endif
+#if defined(APPMESSAGE_HAS_CRYPTO)
+static bool s_crypto_shown = true; ///< CRYPTO_REQUEST says 1 while true and 0 once the face released it
 #endif
 static AppTimer *s_retry_timer; ///< Delay before the next retry pass
 static uint32_t  s_outbox_size; ///< The outbox buffer size appmessage_open asked for
@@ -202,6 +217,9 @@ static bool kind_has_key(OutboxKind kind)
 #endif
 #if defined(APPMESSAGE_HAS_MUSIC)
         case OUTBOX_MUSIC:
+#endif
+#if defined(APPMESSAGE_HAS_CRYPTO)
+        case OUTBOX_CRYPTO:
 #endif
 #if defined(APPMESSAGE_HAS_FRAMES)
         case OUTBOX_FRAMES:
@@ -257,6 +275,11 @@ static bool send_job(OutboxKind kind)
 #if defined(APPMESSAGE_HAS_MUSIC)
         case OUTBOX_MUSIC:
             dict_write_uint8(iter, MESSAGE_KEY_MUSIC_REQUEST, s_music_shown ? 1 : 0);
+            break;
+#endif
+#if defined(APPMESSAGE_HAS_CRYPTO)
+        case OUTBOX_CRYPTO:
+            dict_write_uint8(iter, MESSAGE_KEY_CRYPTO_REQUEST, s_crypto_shown ? 1 : 0);
             break;
 #endif
 #if defined(APPMESSAGE_HAS_FRAMES)
@@ -430,6 +453,22 @@ void appmessage_release_phone(void)
 #endif
 }
 
+void appmessage_request_crypto(void)
+{
+#if defined(APPMESSAGE_HAS_CRYPTO)
+    s_crypto_shown = true;
+    enqueue(OUTBOX_CRYPTO, REQUEST_RETRY_MAX);
+#endif
+}
+
+void appmessage_release_crypto(void)
+{
+#if defined(APPMESSAGE_HAS_CRYPTO)
+    s_crypto_shown = false;
+    enqueue(OUTBOX_CRYPTO, REQUEST_RETRY_MAX);
+#endif
+}
+
 void appmessage_request_music(void)
 {
 #if defined(APPMESSAGE_HAS_MUSIC)
@@ -516,13 +555,15 @@ static void send_settings(void)
 }
 #endif
 
-// only a face with the stock strip, the calendar strip, or album art calls this, and a face with none
-// of them would warn it goes unused. the weather strips ride inside the weather message instead
-#if defined(HAS_MESSAGE_KEY_STOCK_STRIP) || defined(HAS_MESSAGE_KEY_CALENDAR_STRIP) || defined(APPMESSAGE_HAS_MUSIC_ART)
+// only a face with the stock strip, the crypto strip, the calendar strip, or album art calls this, and
+// a face with none of them would warn it goes unused. the weather strips ride inside the weather
+// message instead
+#if defined(HAS_MESSAGE_KEY_STOCK_STRIP) || defined(APPMESSAGE_HAS_CRYPTO) || \
+    defined(HAS_MESSAGE_KEY_CALENDAR_STRIP) || defined(APPMESSAGE_HAS_MUSIC_ART)
 /**
  * @brief Find a byte array tuple by key and hand its bytes to a handler.
  *
- * The stock and calendar strips and the album art all ride as packed byte arrays through a
+ * The stock, crypto, and calendar strips and the album art all ride as packed byte arrays through a
  * same-signature handler, so one dispatcher covers them. The handler comes in as an argument
  * rather than a table, so it stays out of the binary's .data section.
  *
@@ -782,10 +823,13 @@ static void inbox_received_callback(DictionaryIterator *iterator, void *context)
     }
 #endif
 
-    // the stock and calendar strips ride as packed byte arrays. each is opt-in via its own key, and
-    // the store owns the wire format, so we just hand the raw bytes on
+    // the stock, crypto, and calendar strips ride as packed byte arrays. each is opt-in via its own key,
+    // and the store owns the wire format, so we just hand the raw bytes on
 #if defined(HAS_MESSAGE_KEY_STOCK_STRIP)
     dispatch_bytes(iterator, MESSAGE_KEY_STOCK_STRIP, s_handlers.on_stock_strip);
+#endif
+#if defined(APPMESSAGE_HAS_CRYPTO)
+    dispatch_bytes(iterator, MESSAGE_KEY_CRYPTO_STRIP, s_handlers.on_crypto_strip);
 #endif
 #if defined(HAS_MESSAGE_KEY_CALENDAR_STRIP)
     dispatch_bytes(iterator, MESSAGE_KEY_CALENDAR_STRIP, s_handlers.on_calendar_strip);

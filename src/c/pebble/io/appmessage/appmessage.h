@@ -1,7 +1,7 @@
 /**
  * @file appmessage.h
  * @brief AppMessage transport. Decodes the inbox and notifies the app through per-channel
- * handlers, and queues the outbound weather, stock, calendar, phone battery, and now playing
+ * handlers, and queues the outbound weather, stock, calendar, phone battery, now playing, and crypto
  * requests through one outbox.
  *
  * @ingroup lib_io
@@ -56,7 +56,8 @@ typedef void (*SettingsChangedHandler)(bool time_or_date_changed);
 typedef void (*UnitChangedHandler)(bool fahrenheit);
 
 /**
- * @brief Called with a packed watchlist strip. The handler owns the wire format.
+ * @brief Called with a packed watchlist strip, the stock one or the crypto one. The handler owns the
+ * wire format.
  *
  * @param buf The raw wire bytes.
  * @param len How many bytes there are.
@@ -143,6 +144,7 @@ void appmessage_on_coords(CoordsHandler cb);                     /**< @brief Lat
 void appmessage_on_settings_changed(SettingsChangedHandler cb);  /**< @brief A setting changed on the phone */
 void appmessage_on_unit_changed(UnitChangedHandler cb);          /**< @brief The wearer switched the temperature unit */
 void appmessage_on_stock_strip(StockStripHandler cb);            /**< @brief Packed watchlist strip */
+void appmessage_on_crypto_strip(StockStripHandler cb);           /**< @brief Packed crypto strip. Does nothing on a face without the crypto keys */
 void appmessage_on_calendar_strip(CalendarStripHandler cb);      /**< @brief Packed agenda strip */
 void appmessage_on_phone_battery(PhoneBatteryHandler cb);        /**< @brief The phone's battery. Does nothing on a face without the phone keys */
 void appmessage_on_music(MusicHandler cb);                       /**< @brief What the phone is playing. Does nothing on a face without the music keys */
@@ -258,6 +260,21 @@ void appmessage_request_phone(void);
  * starts it not live. Goes out as PHONE_REQUEST 0, and does nothing on a face without the keys.
  */
 void appmessage_release_phone(void);
+
+/**
+ * @brief Asks the phone for its crypto pairs, which also tells it the face shows them, so it
+ * subscribes to the plugin. The crypto store calls this at launch and on its turn on the shared
+ * cadence. Goes out as CRYPTO_REQUEST 1, and does nothing on a face that does not declare CRYPTO_STRIP
+ * and CRYPTO_REQUEST.
+ */
+void appmessage_request_crypto(void);
+
+/**
+ * @brief Tells the phone the face no longer shows crypto, so it ends its subscription and stops
+ * waking the watch on every quote. The crypto store calls this when a face starts it not live or
+ * switches it off. Goes out as CRYPTO_REQUEST 0, and does nothing on a face without the keys.
+ */
+void appmessage_release_crypto(void);
 
 /**
  * @brief Asks the phone what it is playing. The now playing store calls this at launch and when the

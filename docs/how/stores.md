@@ -11,6 +11,7 @@ The stores live under `src/c/pebble/io/stores/`:
 | [Location](location-store.md) | the phone's last location fix | the phone, alongside the weather |
 | [Weather](weather-store.md) | the latest weather and the forecast strips | the phone |
 | [Stocks](stock-store.md) | a watchlist | the phone |
+| [Crypto](crypto-store.md) | a list of crypto pairs | the phone, from a Pebble app plugin |
 | [Calendar](calendar-store.md) | the next few events | the phone |
 | [Health](health-store.md) | heart rate, steps, sleep, and activity | the watch's health service |
 | [Phone](phone-and-music-stores.md) | the phone's own battery | the phone, from a Pebble app plugin |
@@ -38,7 +39,7 @@ weather_store_subscribe(engine_mark_dirty);
 
 **Getters with No-Data Values.** Each reading has its own getter, and a reading that can be missing has a value that says so: -1 for a count or a percent, `WEATHER_NO_TEMP` for a temperature, and an empty string for text. A temperature needs its own value, since it can be negative and 0 is a real one. A panel checks for it and draws dashes, so a watch that has not heard from the phone yet never shows a 0 that looks real.
 
-**Reconfigure.** The time, weather, stock, and calendar stores take new rules after launch through their `_reconfigure` call, which a face runs from its settings handler. It swaps the time store's ticker, or changes how often a store polls, without losing the reading it holds. Only init decides whether a store is live. A reconfigure can switch a live store off and on again. A store its init started with `live` false stays seeded whatever `live` the reconfigure passes, so a face hands a reconfigure the same rules in a screenshot build as in a release. A store whose init never ran ignores a reconfigure. The other stores take nothing from settings once they start. The system store's buzz on a connection change reads its settings at the moment it buzzes, so it needs no reconfigure either.
+**Reconfigure.** The time, weather, stock, crypto, and calendar stores take new rules after launch through their `_reconfigure` call, which a face runs from its settings handler. It swaps the time store's ticker, or changes how often a store polls, without losing the reading it holds. Only init decides whether a store is live. A reconfigure can switch a live store off and on again. A store its init started with `live` false stays seeded whatever `live` the reconfigure passes, so a face hands a reconfigure the same rules in a screenshot build as in a release. A store whose init never ran ignores a reconfigure. The other stores take nothing from settings once they start. The system store's buzz on a connection change reads its settings at the moment it buzzes, so it needs no reconfigure either.
 
 ## Seeded for Screenshots
 
@@ -77,7 +78,7 @@ The polling stores use their turn to check whether a poll is due. The health sto
 
 ## Polling on Wall-Clock Deadlines
 
-The weather, stock, and calendar stores ask the phone for data on an interval. The deciding code is in [`store_poll.h`](../../src/c/pebble/io/stores/store_poll.h), and [`store_fetch.h`](../../src/c/pebble/io/stores/store_fetch.h) wraps it in the timer and the request each store points it at.
+The weather, stock, crypto, and calendar stores ask the phone for data on an interval. The deciding code is in [`store_poll.h`](../../src/c/pebble/io/stores/store_poll.h), and [`store_fetch.h`](../../src/c/pebble/io/stores/store_fetch.h) wraps it in the timer and the request each store points it at.
 
 **Deadlines on the Clock.** The next deadline is the next multiple of the interval counted from the epoch, not from launch:
 
@@ -99,7 +100,7 @@ The epoch is counted in UTC, so the deadlines fall on UTC's hours. In a time zon
 
 **Clock Changes.** A clock that jumps forward finds its deadline already passed, polls once, and sets the next deadline from the new time. One that jumps back would leave the deadline hours away, so a deadline more than one interval ahead is pulled back in. A watch at 10:40 waiting for 11:00 that is set back to 08:15 waits for 08:30, not for 11:00.
 
-**The First Fetch.** A store that polls also asks once shortly after launch, so it is not blank until the first deadline comes round. The weather store asks after 500 ms, the stocks after 700 ms, and the calendar after 1.1 seconds. The first wait lets the face open its AppMessage connection, and the stagger keeps the three requests from leaving at the same moment. The weather store also asks again while the phone's side is starting up, which [The Weather Store](weather-store.md#from-launch-to-the-first-reading) covers.
+**The First Fetch.** A store that polls also asks once shortly after launch, so it is not blank until the first deadline comes round. The weather store asks after 500 ms, the stocks after 700 ms, crypto after 900 ms, and the calendar after 1.1 seconds. The first wait lets the face open its AppMessage connection, and the stagger keeps the requests from leaving at the same moment. The weather store also asks again while the phone's side is starting up, which [The Weather Store](weather-store.md#from-launch-to-the-first-reading) covers.
 
 **Changing the Interval.** A reconfigure takes the new interval and moves the deadline to its next boundary. A store with nothing to show asks right away. One that already holds a reading waits for the deadline, so a save that only changed a colour never spends a request, which matters on a provider with a daily limit. A save can bring a poll nearer, but polls never come faster than the interval. A fetch still waiting from launch is kept, so a settings push in the first second does not cancel it. Turning `live` off, or setting the interval to 0, stops the store asking and cancels any fetch still waiting. Turning `live` on again starts polling only on a store its init started live.
 
@@ -143,7 +144,7 @@ The cost is that the saved sync time stays at the last real change. A relaunch r
 
 **Seeded from the Restore.** A restore records the sum of what it read, so the first reply after a relaunch that brings the same reading writes nothing.
 
-**A Failed Write.** The sum only moves when a write lands. A failed write leaves flash and the sum out of step, so the next reply that reaches a save writes again. The weather store also keeps itself marked as changed, so it tries again on its very next message, whatever that brings. The stock and calendar stores leave that out. A failed write there almost always means the watch's storage is full, which an early retry would not change, and the mark would cost bytes on every face.
+**A Failed Write.** The sum only moves when a write lands. A failed write leaves flash and the sum out of step, so the next reply that reaches a save writes again. The weather store also keeps itself marked as changed, so it tries again on its very next message, whatever that brings. The stock, crypto, and calendar stores leave that out. A failed write there almost always means the watch's storage is full, which an early retry would not change, and the mark would cost bytes on every face.
 
 **Two Readings Can Share a Sum.** The chance is about one in four billion, and the cost would be one skipped save that the next different reading puts right.
 

@@ -61,8 +61,8 @@ export interface PluginKind {
  * watch's ask, and the calendar needs its strip. Each also has its select, `WEATHER_PROVIDER` for the
  * weather, `STOCK_PROVIDER` for stocks, and `CALENDAR_SOURCE` for the calendar, which the plugin choice
  * joins. Its page default is the one `buildConfig` gives the weather's and the stocks' Data Source and
- * the one the calendar's page hook gives its Calendar Source. Now playing and the phone's
- * battery need every key their store on the watch reads and asks with, and since only their plugins
+ * the one the calendar's page hook gives its Calendar Source. Now playing, the phone's battery, and
+ * crypto need every key their store on the watch reads and asks with, and since only their plugins
  * fill those keys, the build refuses the keys without the define as well.
  */
 export const PLUGIN_KINDS: readonly PluginKind[] = [
@@ -106,6 +106,13 @@ export const PLUGIN_KINDS: readonly PluginKind[] = [
     file: 'phone',
     exportName: 'phonePlugins',
     keys: ['PHONE_BATTERY', 'PHONE_REQUEST'],
+    pluginOnly: true,
+  },
+  {
+    define: 'PLUGIN_CRYPTO',
+    file: 'crypto',
+    exportName: 'cryptoPlugins',
+    keys: ['CRYPTO_STRIP', 'CRYPTO_REQUEST'],
     pluginOnly: true,
   },
 ];

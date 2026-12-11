@@ -9,13 +9,14 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, test } from 'vitest';
-import { ANDROID_ONLY, BUILT_IN_TAG, OFF_TAG, CALENDAR_EMPTY_TEXT, CALENDAR_NOT_STANDARD_TEXT, CALENDAR_PERMISSION_TEXT, CALENDAR_SOURCE_TEXT, DOLLAR_NAME, DOLLAR_NOT_STANDARD_TEXT, INSTALLED_TAG, COORDS_TEXT, MET_NORWAY_LISTING, STOCKS_CRYPTO_LISTING, PEBBLE_STOCKS_LISTING, WEATHER_PLUS_LISTING, WEATHER_ENHANCED_LISTING, MUSIC_NO_PLUGIN_TEXT, MUSIC_NOT_STANDARD_TEXT, MUSIC_PERMISSION_TEXT, NOT_STANDARD_TEXT, STOCK_NO_PLUGIN_TEXT, STOCK_SOURCE_TEXT, PANEL_OFF_TEXT, PANEL_TITLE, PERMISSION_TEXT, PHONE_NO_PLUGIN_TEXT, PLUGINS_OFF_TEXT, PLUGIN_FILES, PLUGIN_KINDS_CLASS, pluginKindsProblems, SCENARIOS, SETTINGS_FILES, SOURCE_TEXT, customFnProblems, expectationProblems, locationFieldProblems, paddingProblems, themePickerProblems, panelProblems, pickScenarios, saveProblems, savedPayload, scenarioFace, withAndroidHead, type LocationField, type Observed, type ThemePicker, type ObservedPadding, type ObservedPanel, type PaddingRow, type PanelExpectation, type Scenario } from './page-check.ts';
+import { ANDROID_ONLY, BUILT_IN_TAG, OFF_TAG, CALENDAR_EMPTY_TEXT, CALENDAR_NOT_STANDARD_TEXT, CALENDAR_PERMISSION_TEXT, CALENDAR_SOURCE_TEXT, DOLLAR_NAME, DOLLAR_NOT_STANDARD_TEXT, INSTALLED_TAG, COORDS_TEXT, MET_NORWAY_LISTING, STOCKS_CRYPTO_LISTING, PEBBLE_STOCKS_LISTING, WEATHER_PLUS_LISTING, WEATHER_ENHANCED_LISTING, MUSIC_NO_PLUGIN_TEXT, MUSIC_NOT_STANDARD_TEXT, MUSIC_PERMISSION_TEXT, NOT_STANDARD_TEXT, STOCK_NO_PLUGIN_TEXT, STOCK_SOURCE_TEXT, CRYPTO_NO_PLUGIN_TEXT, CRYPTO_SOURCE_TEXT, PANEL_OFF_TEXT, PANEL_TITLE, PERMISSION_TEXT, PHONE_NO_PLUGIN_TEXT, PLUGINS_OFF_TEXT, PLUGIN_FILES, PLUGIN_KINDS_CLASS, pluginKindsProblems, SCENARIOS, SETTINGS_FILES, SOURCE_TEXT, customFnProblems, expectationProblems, locationFieldProblems, paddingProblems, themePickerProblems, panelProblems, pickScenarios, saveProblems, savedPayload, scenarioFace, withAndroidHead, type LocationField, type Observed, type ThemePicker, type ObservedPadding, type ObservedPanel, type PaddingRow, type PanelExpectation, type Scenario } from './page-check.ts';
 import { COORDS_TEXT as WEATHER_COORDS_TEXT, WEATHER_TEXTS } from '../../ts/plugin-sources/weather.ts';
 import { CALENDAR_TEXTS } from '../../ts/plugin-sources/calendar.ts';
 import { CALENDAR_ICAL_LISTING } from './page-check.ts';
 import { MUSIC_TEXTS } from '../../ts/plugin-sources/music.ts';
 import { PHONE_TEXTS } from '../../ts/plugin-sources/phone.ts';
 import { STOCK_TEXTS } from '../../ts/plugin-sources/stocks.ts';
+import { CRYPTO_TEXTS } from '../../ts/plugin-sources/crypto.ts';
 import { PAGE_KEYS_FIELD } from '../../ts/pkjs/provider-keys.ts';
 import { PANEL_TITLE_MARK, PLUGIN_KINDS_CLASS as PAGE_PLUGIN_KINDS_CLASS, PLUGINS_OFF_TEXT as PAGE_PLUGINS_OFF_TEXT } from '../../ts/plugin-sources/page.ts';
 import panel from '../../ts/plugin-sources/panel.ts';
@@ -324,6 +325,15 @@ describe('the stock words the scenarios look for', () => {
     const result = [STOCK_SOURCE_TEXT, STOCK_NO_PLUGIN_TEXT];
 
     expect(result).toEqual([STOCK_TEXTS.source, String(STOCK_TEXTS.noPlugin).split(PANEL_TITLE_MARK).join(panel.PANEL_TITLE)]);
+  });
+});
+
+describe('the crypto words the scenarios look for', () => {
+  /** The same drift on the crypto notes would have the check look for crypto notes that never show. */
+  test('match the crypto feature\'s own rows', () => {
+    const result = [CRYPTO_SOURCE_TEXT, CRYPTO_NO_PLUGIN_TEXT];
+
+    expect(result).toEqual([CRYPTO_TEXTS.source, String(CRYPTO_TEXTS.noPlugin).split(PANEL_TITLE_MARK).join(panel.PANEL_TITLE)]);
   });
 });
 

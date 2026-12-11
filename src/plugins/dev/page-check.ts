@@ -334,6 +334,15 @@ export const STOCK_NO_PLUGIN_TEXT = 'This face needs a stock plugin, and the Peb
 // the panel's stock plugins on a phone that lists the stock fixture plugin
 const PANEL_STOCKS = { label: 'Stocks', plugins: [{ name: 'Stocks', tag: 'v1.0.4', listing: PEBBLE_STOCKS_LISTING }, { name: 'Stocks + Crypto', tag: 'v1.0.1', listing: STOCKS_CRYPTO_LISTING }, { name: 'My Stocks', tag: 'Installed' }] };
 
+// the crypto notes, from CRYPTO_TEXTS in ts/plugin-sources/crypto.ts, copied for the same reason and
+// checked by the same spec
+export const CRYPTO_SOURCE_TEXT = 'Your watch shows the first 4 crypto pairs your plugin sends, the ones set up in that plugin\'s own settings in the Pebble app.';
+export const CRYPTO_NO_PLUGIN_TEXT = 'This face needs a crypto plugin, and the Pebble app has none built in. Get one from the Pebble app store, such as those listed under Plugins This Face Supports, then pick it under Preferred Sources in the Pebble app.';
+
+// the panel's crypto plugins on a phone that lists none, and on one that lists the crypto fixture plugin
+const PANEL_CRYPTO_NONE = { label: 'Crypto', plugins: [{ name: 'Stocks + Crypto', tag: 'v1.0.1', listing: STOCKS_CRYPTO_LISTING }] };
+const PANEL_CRYPTO = { label: 'Crypto', plugins: [...PANEL_CRYPTO_NONE.plugins, { name: 'My Crypto', tag: 'Installed' }] };
+
 // where the Pebble app's music plugin runs, from the plugin directory in ts/plugin-sources/directory.ts
 export const ANDROID_ONLY = 'Android Only';
 
@@ -1343,6 +1352,28 @@ export const SCENARIOS: Scenario[] = [
     plugins: 'music-not-standard.json',
     load: musicPhoneNotes([MUSIC_NOT_STANDARD_TEXT]),
     panel: { kinds: [{ label: 'Now Playing', plugins: [...PANEL_MUSIC_OFF.plugins, { name: 'Odd Music', tag: INSTALLED_TAG }] }, PANEL_PHONE], off: false },
+  },
+  {
+    // a face showing crypto on a phone with a crypto plugin. the note for no plugin stays hidden, and
+    // the panel lists the crypto plugins under their own heading
+    name: 'crypto-plugin',
+    face: 'crypto-face',
+    defines: { PLUGIN_CRYPTO: 1 },
+    plugins: 'crypto.json',
+    load: { notesHidden: [CRYPTO_NO_PLUGIN_TEXT] },
+    panel: { kinds: [PANEL_CRYPTO], off: false },
+    pluginKinds: { crypto: 'served' },
+  },
+  {
+    // the same face on a phone with plugins on and no crypto plugin, which is the usual state, since the
+    // Pebble app has none of its own. the note says where to get one
+    name: 'crypto-none-installed',
+    face: 'crypto-face',
+    defines: { PLUGIN_CRYPTO: 1 },
+    plugins: 'phone-only.json',
+    load: { notesVisible: [CRYPTO_NO_PLUGIN_TEXT], badged: [CRYPTO_NO_PLUGIN_TEXT], notesHidden: [CRYPTO_SOURCE_TEXT, PLUGINS_OFF_TEXT] },
+    panel: { kinds: [PANEL_CRYPTO_NONE], off: false },
+    pluginKinds: { crypto: 'missing' },
   },
 ];
 

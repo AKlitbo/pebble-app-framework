@@ -156,7 +156,7 @@ The build reads which features the face's compiled phone code passes `startPebbl
 * `STOCK_REQUEST` and `STOCK_STRIP` when it passes `stocks`, and `CALENDAR_REQUEST` and `CALENDAR_STRIP` when it passes `calendar`. A face that passes either with one of the two keys gets both.
 * `STOCK_STRIP` and `STOCK_REQUEST` for `PLUGIN_STOCKS`, and `CALENDAR_STRIP` for `PLUGIN_CALENDAR`.
 * `WEATHER_PROVIDER`, `STOCK_PROVIDER`, or `CALENDAR_SOURCE` for the weather, stock, and calendar defines unless the kind's list is plugin only, with `SETTINGS_REQUEST` and `SETTINGS_FRESH` beside any of them.
-* The music keys for `PLUGIN_MUSIC`, and the phone keys for `PLUGIN_PHONE`.
+* The music keys for `PLUGIN_MUSIC`, the phone keys for `PLUGIN_PHONE`, and `CRYPTO_STRIP` and `CRYPTO_REQUEST` for `PLUGIN_CRYPTO`.
 * `"sdkVersion": "3"`, `"enableMultiJS": true`, and `location` and `configurable` from `capabilities`.
 
 **When the Keys Are Checked.** The checks that need no features run before the phone build, so a refusal there leaves the sandboxes as they were: the defines, the providers list, the face's own `usesPermissions`, a part of a key group no feature completes, such as the settings pair or the coordinates, a plugin only list beside its select key, and a plugin's keys without its define. The checks that need the whole list, such as the weather extras without the four weather keys, run once the features are read. A phone build run on its own reads no features, so it checks none of the keys. `build-manifests.ts` takes only `--targets <face>`, since nothing but `paf build` can write a manifest with the features' keys.

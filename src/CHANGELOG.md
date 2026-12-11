@@ -10,6 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 #### Added
 
+- Added a `crypto` plugin kind that reads `finance/crypto` from a Pebble app plugin into `crypto_store`, `io/stores/crypto_store.h`. A face turns it on with `PLUGIN_CRYPTO` and adds `crypto` from `ts/crypto/feature` to its features.
 - Added `places` to each `StockSlot`, the decimal places `price_cents` is scaled by. Stock quotes always carry 2.
 - Added `fmt_scaled`, which formats a number at any decimal places to a given width.
 

@@ -146,7 +146,7 @@ describe('readProviders', () => {
   test('refuses a kind it does not know, such as stock', () => {
     const call = () => readProviders(appinfo({ stock: ['yahoo'] }), 'my-face', {});
 
-    expect(call).toThrow("my-face's appinfo providers names stock, which is not a kind it knows. The kinds are weather, stocks, calendar, music, phone, and calendarHosts");
+    expect(call).toThrow("my-face's appinfo providers names stock, which is not a kind it knows. The kinds are weather, stocks, calendar, music, phone, crypto, and calendarHosts");
   });
 
   /** A list that does not read as names leaves the build guessing what the face meant to offer. */

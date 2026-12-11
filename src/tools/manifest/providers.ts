@@ -18,7 +18,7 @@ import { PLUGIN_KINDS, pluginKindsOn } from './plugin-kinds.ts';
 import type { PluginKind } from './plugin-kinds.ts';
 
 /** A kind of data a face can list providers for, which is also its key in the providers list. */
-export type ProviderKind = 'weather' | 'stocks' | 'calendar' | 'music' | 'phone';
+export type ProviderKind = 'weather' | 'stocks' | 'calendar' | 'music' | 'phone' | 'crypto';
 
 /** One provider a face can list. */
 export interface Provider {
@@ -68,10 +68,11 @@ export const PROVIDERS: readonly Provider[] = [
   pluginRow('calendar', 'PLUGIN_CALENDAR'),
   pluginRow('music', 'PLUGIN_MUSIC'),
   pluginRow('phone', 'PLUGIN_PHONE'),
+  pluginRow('crypto', 'PLUGIN_CRYPTO'),
 ];
 
 /** Every kind a face can list providers for, in the order the checks run. */
-export const PROVIDER_KINDS: readonly ProviderKind[] = ['weather', 'stocks', 'calendar', 'music', 'phone'];
+export const PROVIDER_KINDS: readonly ProviderKind[] = ['weather', 'stocks', 'calendar', 'music', 'phone', 'crypto'];
 
 /** A kind in the words a refusal uses for it. */
 const KIND_WORDS: Record<ProviderKind, string> = {
@@ -80,14 +81,15 @@ const KIND_WORDS: Record<ProviderKind, string> = {
   calendar: 'the calendar',
   music: 'now playing',
   phone: 'phone battery',
+  crypto: 'crypto',
 };
 
 /** The key in the providers list that holds the calendar's hosts rather than a kind's providers. */
 const HOSTS_KEY = 'calendarHosts';
 
 /**
- * The message key that says a face has a kind at all. Now playing and phone battery have none here,
- * since their define already needs every key they use.
+ * The message key that says a face has a kind at all. Now playing, phone battery, and crypto have
+ * none here, since their define already needs every key they use.
  */
 export const FEATURE_KEYS: Readonly<Record<'weather' | 'stocks' | 'calendar', string>> = {
   weather: 'WEATHER_REQUEST',

@@ -136,6 +136,39 @@ describe('stocksFromUpdate edges', () => {
   });
 });
 
+describe('stocksFromUpdate on a finance/crypto update', () => {
+  /** One pair the way Stocks + Crypto sends it, the whole price as a number beside text cut to cents. */
+  function cryptoPair(ticker: string, price: number, percent: number): SourceInstance {
+    return {
+      instanceId: ticker,
+      properties: {
+        ticker: { shortText: { text: ticker } },
+        price: { shortText: { text: price.toFixed(2) }, numericValue: { value: price, unit: 'USD' } },
+        day_change_percent: { shortText: { text: `${percent.toFixed(2)}%` }, numericValue: { value: percent, unit: '%' } },
+      },
+    };
+  }
+
+  /**
+   * The text of a coin under a cent reads 0.00, so the number has to win or the packer has no digits
+   * to give the watch and the crypto panel reads 0.00 too.
+   */
+  test('keeps the whole price of a coin under a cent', () => {
+    const result = numbers([cryptoPair('SHIB', 0.00001234, -1.5)]);
+
+    expect(result).toEqual([['SHIB', 0.00001234, -1.5]]);
+  });
+
+  /** The crypto strip has the same four slots, in the wearer's order, as the stock strip. */
+  test("keeps the plugin's order and stops at the strip's slots", () => {
+    const pairs = ['BTC', 'ETH', 'SOL', 'DOGE', 'SHIB'].map((ticker, index) => cryptoPair(ticker, 100 - index, 0));
+
+    const result = numbers(pairs).map(([ticker]) => ticker);
+
+    expect(result).toEqual(['BTC', 'ETH', 'SOL', 'DOGE']);
+  });
+});
+
 describe('stockErrorStatus', () => {
   /** The watch shows the status in an 11 character slot, so a word that ran past it would be cut on the wrist. */
   test.each([

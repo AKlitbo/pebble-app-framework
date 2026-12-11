@@ -24,9 +24,9 @@
 
 // a kind is held once at most, so the queue and the failed set never need more slots than there are
 // kinds. the weather, stock, calendar, settings, and fresh reply kinds fit in the 6 every face has,
-// with one to spare. phone battery, now playing, and served frames each add a slot, only on a face that compiles them
-// in, so a face with every kind can have all of them fail at once and keep each one for the retry.
-// sizing to the kinds a face has keeps every other face's outbox the size it was
+// with one to spare. phone battery, now playing, crypto, and served frames each add a slot, only on a
+// face that compiles them in, so a face with every kind can have all of them fail at once and keep
+// each one for the retry. sizing to the kinds a face has keeps every other face's outbox the size it was
 #if defined(APPMESSAGE_HAS_PHONE)
 #define OUTBOX_PHONE_SLOTS 1 ///< the phone battery request has a slot
 #else
@@ -37,6 +37,11 @@
 #else
 #define OUTBOX_MUSIC_SLOTS 0 ///< no now playing request on this face
 #endif
+#if defined(APPMESSAGE_HAS_CRYPTO)
+#define OUTBOX_CRYPTO_SLOTS 1 ///< the crypto request has a slot
+#else
+#define OUTBOX_CRYPTO_SLOTS 0 ///< no crypto request on this face
+#endif
 
 #if defined(APPMESSAGE_HAS_FRAMES)
 #define OUTBOX_FRAMES_SLOTS 1 ///< the served frame request has a slot
@@ -45,7 +50,7 @@
 #endif
 
 /// Most jobs the work queue or the failed set holds at once
-#define OUTBOX_QUEUE_MAX (6 + OUTBOX_PHONE_SLOTS + OUTBOX_MUSIC_SLOTS + OUTBOX_FRAMES_SLOTS)
+#define OUTBOX_QUEUE_MAX (6 + OUTBOX_PHONE_SLOTS + OUTBOX_MUSIC_SLOTS + OUTBOX_CRYPTO_SLOTS + OUTBOX_FRAMES_SLOTS)
 
 /**
  * @brief What an outbox job sends.
@@ -60,7 +65,8 @@ typedef enum
     OUTBOX_CALENDAR, ///< A calendar request
     OUTBOX_PHONE,    ///< A phone battery request
     OUTBOX_MUSIC,    ///< A now playing request
-    OUTBOX_FRAMES    ///< A served frame request
+    OUTBOX_FRAMES,   ///< A served frame request
+    OUTBOX_CRYPTO    ///< A crypto request
 } OutboxKind;
 
 /**

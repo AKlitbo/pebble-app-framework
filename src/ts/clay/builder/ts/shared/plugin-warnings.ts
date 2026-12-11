@@ -4,10 +4,10 @@
  *
  * The framework records where each plugin kind stands as the page opens, in the row with the
  * `pf-plugin-kinds` class. A face that reads no plugin has no such row, so this shows nothing there.
- * A now playing or phone battery panel only ever reads a plugin. A weather, stock, or calendar panel
- * only reads one while its Data Source is the Pebble app plugin. The framework's `builderPluginSources`
- * page code reads those selects and hands the answer to every builder that made one of these, through
- * the `_pfPluginSources` hook on the builder's own element.
+ * A now playing, phone battery, or crypto panel only ever reads a plugin. A weather, stock, or
+ * calendar panel only reads one while its Data Source is the Pebble app plugin. The framework's
+ * `builderPluginSources` page code reads those selects and hands the answer to every builder that made
+ * one of these, through the `_pfPluginSources` hook on the builder's own element.
  *
  * The face says which kind each of its panels reads. Everything else, the wording included, is the
  * same on every face.
@@ -19,7 +19,7 @@
 import { CALLOUT_BADGE, CALLOUT_BOX } from '../../../callout-style';
 
 /** A kind of data a panel can read from a plugin, by its name in the face's providers list. */
-export type PluginKind = 'weather' | 'stocks' | 'calendar' | 'music' | 'phone';
+export type PluginKind = 'weather' | 'stocks' | 'calendar' | 'music' | 'phone' | 'crypto';
 
 /**
  * Where a kind's plugins stand as the page opens, the `PluginKindState` the plugin page records. It
@@ -63,6 +63,7 @@ export const KIND_NEEDS: ReadonlyArray<readonly [PluginKind, string]> = [
   ['music', 'a music plugin'],
   ['weather', 'a weather plugin'],
   ['stocks', 'a stock plugin'],
+  ['crypto', 'a crypto plugin'],
   ['calendar', 'a calendar plugin'],
 ];
 

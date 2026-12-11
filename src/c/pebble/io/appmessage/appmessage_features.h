@@ -12,7 +12,8 @@
  * APPMESSAGE_HAS_WEATHER_AIR are defined for each weather group the face declares whole.
  * APPMESSAGE_HAS_PHONE is defined when it shows the phone's battery, and APPMESSAGE_HAS_MUSIC when it
  * shows what the phone is playing. APPMESSAGE_HAS_MUSIC_ART is defined when it shows album art too.
- * APPMESSAGE_HAS_FRAMES is defined when the phone serves the face's frames.
+ * APPMESSAGE_HAS_CRYPTO is defined when it shows crypto pairs. APPMESSAGE_HAS_FRAMES is defined when
+ * the phone serves the face's frames.
  *
  * A face that declares part of a set stops the build here, with each missing key named. The manifest
  * build refuses the same sets before it writes any sandbox, naming the face, so these are what still
@@ -187,6 +188,17 @@
 #define APPMESSAGE_HAS_MUSIC_ART 1 ///< the face declares the album art key beside the now playing keys
 #elif defined(HAS_MESSAGE_KEY_MUSIC_ARTWORK)
 #error "album art needs MUSIC_TITLE, MUSIC_ARTIST, MUSIC_PLAYING, and MUSIC_REQUEST in messageKeys beside MUSIC_ARTWORK"
+#endif
+
+// a face shows crypto pairs when it declares both crypto keys. the watch asks with one and reads the
+// strip off the other, so one without the other could never show a pair, and the build stops and
+// names the missing one
+#if defined(HAS_MESSAGE_KEY_CRYPTO_STRIP) && defined(HAS_MESSAGE_KEY_CRYPTO_REQUEST)
+#define APPMESSAGE_HAS_CRYPTO 1 ///< the face declares both crypto keys
+#elif defined(HAS_MESSAGE_KEY_CRYPTO_STRIP)
+#error "crypto needs CRYPTO_REQUEST in messageKeys beside CRYPTO_STRIP"
+#elif defined(HAS_MESSAGE_KEY_CRYPTO_REQUEST)
+#error "crypto needs CRYPTO_STRIP in messageKeys beside CRYPTO_REQUEST"
 #endif
 
 // a face has served frames when it declares both frame keys. the watch asks with the first and the

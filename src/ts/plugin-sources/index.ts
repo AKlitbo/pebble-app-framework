@@ -18,7 +18,8 @@ import { calendarPlugins as calendarMode } from './calendar';
 import { stockPlugins as stockMode } from './stocks';
 import { musicPlugins as musicMode } from './music';
 import { phonePlugins as phoneMode } from './phone';
-import type { CalendarPlugins, MusicPlugins, PhonePlugins, StockPlugins, WeatherPlugins } from './types';
+import { cryptoPlugins as cryptoMode } from './crypto';
+import type { CalendarPlugins, CryptoPlugins, MusicPlugins, PhonePlugins, StockPlugins, WeatherPlugins } from './types';
 
 /** Plugin weather, or null on a face built without `PLUGIN_WEATHER`. */
 export const weatherPlugins: WeatherPlugins | null = weatherMode;
@@ -34,3 +35,6 @@ export const musicPlugins: MusicPlugins | null = musicMode;
 
 /** The phone's battery, or null on a face built without `PLUGIN_PHONE`. */
 export const phonePlugins: PhonePlugins | null = phoneMode;
+
+/** Plugin crypto pairs, or null on a face built without `PLUGIN_CRYPTO`. */
+export const cryptoPlugins: CryptoPlugins | null = cryptoMode;

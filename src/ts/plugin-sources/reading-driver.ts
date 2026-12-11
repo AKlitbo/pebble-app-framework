@@ -1,7 +1,7 @@
 /**
- * The plugin mode for a kind of data only a Pebble app plugin serves, such as now playing or the
- * phone's battery, which plugin-sources/index hands its feature on a face built with the kind's
- * define.
+ * The plugin mode for a kind of data only a Pebble app plugin serves, such as now playing, the
+ * phone's battery, or crypto, which plugin-sources/index hands its feature on a face built with the
+ * kind's define.
  *
  * Such a kind has no other source and no choice on the page. It subscribes only while the watch shows
  * it, which the watch says with its ask: 1 when a face starts the store live, and 0 when it starts it
@@ -13,9 +13,11 @@
  * subscription a moment later. A plugin
  * sends on every change, so a subscription nobody reads would wake the watch for each one. While
  * subscribed it sends each update through the feature's own deduped sender, and answers the watch's
- * ask with the last update, or with the empty reading before the first one. When no plugin serves
+ * ask with the last update, or before the first one with the empty reading, or with nothing for a
+ * kind that has none, so the watch keeps what it holds. When no plugin serves
  * the kind, or the phone ends the subscription, or the wearer has not allowed the permission, it
- * sends the reading for no plugin, so the watch clears its panel and can say why. The page hook adds the notes
+ * sends the reading for no plugin, or the kind's own reading for that error when it has one, so the
+ * watch clears its panel and can say why. The page hook adds the notes
  * saying what is wrong, with no select to hang them on, and lists the kind in the supported plugins
  * panel.
  *
@@ -23,6 +25,7 @@
  */
 
 import { followPluginChoice } from './driver';
+import { askWants, readWanted, saveWanted, wantedKey } from './wanted';
 import { pluginSourcePage } from './page';
 import type { PluginSourceTexts } from './page';
 import type { StandardReadings } from './standard';
@@ -40,35 +43,7 @@ import type { FeatureContext, FeatureHooks } from '../pkjs/feature';
  */
 export const CLEARING_CODES: readonly string[] = [NO_PLUGIN, 'PLUGIN_UNAVAILABLE', 'PERMISSION_DENIED'];
 
-/**
- * Where the phone keeps whether the watch shows a kind, so the phone code subscribes on a restart
- * only for a watch that does.
- *
- * @param category The kind's category, such as `phone`.
- * @param item The item inside it, such as `phone_state`.
- * @return The localStorage key.
- */
-export function wantedKey(category: string, item: string): string {
-  return `pf-wanted-${category}/${item}`;
-}
-
-/** Whether the watch shows the kind, false only when it last said it does not. Never said, or storage failing, reads as shown. */
-function readWanted(key: string): boolean {
-  try {
-    return localStorage.getItem(key) !== '0';
-  } catch {
-    return true;
-  }
-}
-
-/** Keeps what the watch last said. A phone that refuses the write keeps it for this session only. */
-function saveWanted(key: string, wanted: boolean): void {
-  try {
-    localStorage.setItem(key, wanted ? '1' : '0');
-  } catch {
-    // the session still follows it, and the next ask from the watch says it again
-  }
-}
+export { wantedKey } from './wanted';
 
 /** What a kind's mapping hands its driver. */
 export interface ReadingMapping<Reading> {
@@ -87,14 +62,29 @@ export interface ReadingMapping<Reading> {
    * undefined when it asked for none.
    */
   fromUpdate(envelope: SourceEnvelope | null | undefined, imageSize?: ImageSize): Reading;
-  /** The reading for nothing to show yet, which the watch clears its panel to. */
-  empty: Reading;
+  /**
+   * The reading for nothing to show yet, which the watch clears its panel to when it asks before the
+   * first update. Left out, that ask sends nothing, so the watch keeps the reading it restored, which
+   * suits a kind whose last reading is worth more than a blank panel, such as crypto's pairs.
+   */
+  empty?: Reading;
   /**
    * The reading for no plugin serving the kind, which the watch clears its panel to as well and can
    * tell apart from `empty`. It goes for a clearing error and for a plugin list with nothing serving
-   * the kind. Left out, `empty` stands in.
+   * the kind. Left out, `empty` stands in, and a kind with neither sends nothing for them.
    */
   noPlugin?: Reading;
+  /**
+   * The reading for one clearing error, for a kind that tells the errors apart on the watch, such as
+   * crypto's NO ACCESS for a permission the wearer has not allowed. Left out, or undefined for a code,
+   * `noPlugin` stands in.
+   */
+  errorReading?(code: string): Reading | undefined;
+  /**
+   * The kind as a face's `pluginSourceRows` mark, its wording, and the plugin kinds store name it,
+   * which is its name in the providers list, such as `crypto`. Left out, the category.
+   */
+  rowKind?: string;
   /** The readings a plugin has to declare for the face to read it. */
   standard: StandardReadings;
   /** The page hook's wording. */
@@ -114,6 +104,20 @@ export function createReadingDriver<Reading>(mapping: ReadingMapping<Reading>): 
     const key = wantedKey(category, item);
     const { imageSize } = controls;
     const properties = imageSize ? [...mapping.properties, ...(mapping.imageProperties || [])] : mapping.properties;
+
+    /** Sends a reading, or nothing for a reading the kind leaves out. */
+    function sendIf(reading: Reading | undefined): void {
+      if (reading !== undefined) {
+        controls.send(reading);
+      }
+    }
+
+    /** The reading a clearing error sends, the kind's own for the code when it has one. */
+    function clearedBy(code: string): Reading | undefined {
+      const reading = mapping.errorReading ? mapping.errorReading(code) : undefined;
+
+      return reading === undefined ? noPlugin : reading;
+    }
 
     /** Turns an update into the reading, at the image size the face asked for. */
     function readingFrom(envelope: SourceEnvelope): Reading {
@@ -135,7 +139,7 @@ export function createReadingDriver<Reading>(mapping: ReadingMapping<Reading>): 
       onUpdate: (envelope) => controls.send(readingFrom(envelope)),
       onError(error) {
         if (CLEARING_CODES.includes(error.code)) {
-          controls.send(noPlugin);
+          sendIf(clearedBy(error.code));
         }
       },
     });
@@ -147,18 +151,22 @@ export function createReadingDriver<Reading>(mapping: ReadingMapping<Reading>): 
      * has cleared the panel, so a watch that rebooted after the wearer took the permission away gets
      * the reading for no plugin rather than an old song. With nothing kept, a plugin list with nothing
      * serving the kind sends the reading for no plugin too, and anything else the empty reading, since
-     * an update may still be on its way.
+     * an update may still be on its way. A kind with no empty reading sends nothing then, so the watch
+     * keeps what it restored until the update lands.
      */
     function sendLatest(): void {
       const latest = subscription.latest();
-      const cleared = CLEARING_CODES.includes(subscription.state().lastError || '');
+      const lastError = subscription.state().lastError || '';
+      const cleared = CLEARING_CODES.includes(lastError);
 
       if (latest && !cleared) {
         controls.send(readingFrom(latest));
-      } else if (cleared || !choice.couldAnswer()) {
-        controls.send(noPlugin);
+      } else if (cleared) {
+        sendIf(clearedBy(lastError));
+      } else if (!choice.couldAnswer()) {
+        sendIf(noPlugin);
       } else {
-        controls.send(mapping.empty);
+        sendIf(mapping.empty);
       }
     }
 
@@ -174,13 +182,11 @@ export function createReadingDriver<Reading>(mapping: ReadingMapping<Reading>): 
       },
 
       message(payload) {
-        const ask = payload[messageKeys[mapping.requestKey]];
+        const wants = askWants(payload[messageKeys[mapping.requestKey]]);
 
-        if (ask === undefined || ask === null) {
+        if (wants === null) {
           return;
         }
-
-        const wants = Number(ask) !== 0;
 
         if (wants !== wanted) {
           wanted = wants;
@@ -214,6 +220,7 @@ export function createReadingDriver<Reading>(mapping: ReadingMapping<Reading>): 
 
       page: (config) => pluginSourcePage(config, {
         category,
+        rowKind: mapping.rowKind,
         item,
         plugins: subscription.plugins(),
         messageKeys,

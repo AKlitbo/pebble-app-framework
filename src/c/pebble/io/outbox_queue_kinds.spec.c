@@ -5,7 +5,8 @@
  * The queue and the failed set are sized from the kinds a face has. Short by one, a reconnect where
  * every request fails at once would drop the last one, and its store would sit on a stale or empty
  * reading until its next ask, which for the phone battery and now playing is the next reconnect.
- * This spec builds the outbox as a face with the phone battery, now playing, and served frame keys sees it.
+ * This spec builds the outbox as a face with the phone battery, now playing, crypto, and served frame
+ * keys sees it.
  */
 #define HAS_MESSAGE_KEY_PHONE_BATTERY 1
 #define HAS_MESSAGE_KEY_PHONE_REQUEST 1
@@ -13,6 +14,8 @@
 #define HAS_MESSAGE_KEY_MUSIC_ARTIST 1
 #define HAS_MESSAGE_KEY_MUSIC_PLAYING 1
 #define HAS_MESSAGE_KEY_MUSIC_REQUEST 1
+#define HAS_MESSAGE_KEY_CRYPTO_STRIP 1
+#define HAS_MESSAGE_KEY_CRYPTO_REQUEST 1
 #define HAS_MESSAGE_KEY_FRAME_REQUEST 1
 #define HAS_MESSAGE_KEY_FRAME_DATA 1
 
@@ -24,7 +27,7 @@
 #define RETRIES 3
 
 // every kind a face with all the keys sends, in the order a reconnect could queue them
-static const OutboxKind ALL_KINDS[] = {OUTBOX_WEATHER, OUTBOX_SETTINGS, OUTBOX_FRESH, OUTBOX_STOCK, OUTBOX_CALENDAR, OUTBOX_PHONE, OUTBOX_MUSIC, OUTBOX_FRAMES};
+static const OutboxKind ALL_KINDS[] = {OUTBOX_WEATHER, OUTBOX_SETTINGS, OUTBOX_FRESH, OUTBOX_STOCK, OUTBOX_CALENDAR, OUTBOX_PHONE, OUTBOX_MUSIC, OUTBOX_FRAMES, OUTBOX_CRYPTO};
 #define ALL_KIND_COUNT ((int)(sizeof(ALL_KINDS) / sizeof(ALL_KINDS[0])))
 
 static OutboxQueue outbox;

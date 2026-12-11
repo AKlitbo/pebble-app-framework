@@ -213,6 +213,7 @@ export interface PluginTextOverrides {
   calendar?: PluginSourceTexts;
   music?: PluginSourceTexts;
   phone?: PluginSourceTexts;
+  crypto?: PluginSourceTexts;
   panel?: PluginPanelTexts;
 }
 

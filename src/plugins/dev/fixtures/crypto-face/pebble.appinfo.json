@@ -1,0 +1,12 @@
+{
+  "name": "page-check-crypto",
+  "displayName": "Page Check Crypto",
+  "targetPlatforms": ["emery"],
+  "watchapp": { "watchface": true },
+  "messageKeys": [
+    "SETTINGS_REQUEST",
+    "SETTINGS_FRESH",
+    "CRYPTO_STRIP",
+    "CRYPTO_REQUEST"
+  ]
+}

@@ -84,13 +84,25 @@ A4 3A 00 00    15012 cents
 
 **The Ranges.** Cents in four bytes reach about 21 million dollars. Hundredths of a percent in two bytes reach about 327 percent either way. The phone rounds each number and then pins it to its range before packing, so a stock up 400 percent shows 327.67 rather than wrapping round to a large fall.
 
-**Checked at Every Step.** Nothing about a quote is fixed width, so the reader cannot know the whole length up front. It checks before each quote that its fixed 8 bytes are there, and before each label that the label fits inside the message. A message that says four quotes but stops after two is refused at the third.
+**Checked at Every Step.** Nothing about a quote is fixed width, so the reader cannot know the whole length up front. It checks before each quote that its fixed 8 bytes are there, or 9 on the crypto strip, and before each label that the label fits inside the message. A message that says four quotes but stops after two is refused at the third.
 
 **Built Aside, Kept Only When Whole.** The reader fills a fresh watchlist of its own, and copies it to the caller only once the whole message has read cleanly. So a message that fails at the third quote leaves the caller's watchlist exactly as it was, rather than two new quotes beside two old ones. The store then keeps showing its last good watchlist and does not save anything.
 
 **A Long Label Is Stepped Over Whole.** The reader cuts a label longer than the 11 characters the watch holds, and still steps past every byte of it. Stopping at the cut would leave the next quote being read from the middle of this one's label.
 
 **Empty Is Different from Missing.** An empty watchlist packs as a count of 0, which clears the watchlist on the watch. When the phone has no list at all, it sends nothing, and the watch keeps what it has. A gap in the phone's list packs as a failed quote rather than being skipped, since a skipped one would leave the count promising more quotes than follow, and the watch would refuse the lot.
+
+**The Crypto Strip Carries Places.** The crypto strip, `CRYPTO_STRIP`, is the watchlist with one more byte in each quote, right after the live flag: how many decimal places the price is scaled by. Cents would show a coin worth a fraction of a cent as 0.00. `packStockStrip` writes it when called with `withPlaces`, and `stock_wire_decode` reads it when called with `has_places`. The stock strip goes without it, byte for byte as above, and reads at 2 places. The phone works the places out from the price, in `placesFor` in `ts/pkjs/wire.ts`: 2 for a dollar or more, and `STOCK_PLACES_MAX`, 8, below that. Either way it drops places until the scaled price fits the four bytes, so a price past about 21 million dollars goes at fewer than 2 rather than being pinned. The reader refuses a quote with more places than `STOCK_PLACES_MAX`, and with it the whole message. A coin at $0.00001234, down 1.5 percent, is 14 bytes:
+
+```
+01             one quote
+01             live
+08             eight places
+D2 04 00 00    1234, so 0.00001234
+6A FF          -150, down 1.5 percent
+04             four letters follow
+53 48 49 42    SHIB
+```
 
 ## The Agenda
 

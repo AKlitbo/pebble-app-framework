@@ -1,0 +1,30 @@
+{
+  "plugins": [
+    {
+      "uuid": "9d3e6a21-5b7c-4f08-8e14-2a6c0f9b3d57",
+      "name": "My Crypto",
+      "sources": [
+        {
+          "category": "finance",
+          "items": [
+            "crypto"
+          ],
+          "properties": {
+            "ticker": [
+              "shortText"
+            ],
+            "price": [
+              "shortText",
+              "numericValue"
+            ],
+            "day_change_percent": [
+              "shortText",
+              "numericValue"
+            ]
+          }
+        }
+      ],
+      "actions": []
+    }
+  ]
+}
