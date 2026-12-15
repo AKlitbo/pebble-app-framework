@@ -112,6 +112,7 @@ export const HOW_GROUPS: readonly PageGroup[] = [
       { file: 'docs/how/engine.md', folder: 'how/engine/', title: 'The Engine' },
       { file: 'docs/how/readouts.md', folder: 'how/readouts/', title: 'Readouts' },
       { file: 'docs/how/fonts.md', folder: 'how/fonts/', title: 'Fonts' },
+      { file: 'docs/how/ring-words.md', folder: 'how/ring-words/', title: 'Words on a Curve' },
       { file: 'docs/how/icons.md', folder: 'how/icons/', title: 'Icons' },
       { file: 'docs/how/layout-strings.md', folder: 'how/layout-strings/', title: 'Layout Strings' },
     ],

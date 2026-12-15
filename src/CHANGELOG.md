@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Framework Changes
+
+#### Added
+
+- Added words that bend around the screen, for a label along a round watch's edge. List a font in `resources/ring-letters.json`, run `paf gen <face> ring-letters` to pack its letters, and draw with `ring_word_draw` from `ui/ring_words.h`. `docs/how/ring-words.md` covers the rest.
+
 ## [7.5.0] - 2026-12-11
 
 ### Framework Changes

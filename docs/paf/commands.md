@@ -241,7 +241,7 @@ A face with nothing to generate prints `<face> has nothing to generate`. An unkn
 
 ```
 $ paf gen my-face nope
-paf: no generator called nope. What the unit lists offers clay, icons, thumbnails, and background, and no plugin the unit leaves out offers it either
+paf: no generator called nope. What the unit lists offers clay, ring-letters, icons, thumbnails, and background, and no plugin the unit leaves out offers it either
 ```
 
 When a plugin the unit leaves out offers it, the message names that plugin to list instead. The order `all` runs in is under [Generators](workflows.md#generators).
@@ -258,6 +258,7 @@ Runs every check the framework and the listed plugins ship, such as whether each
 $ paf check
 == check: my-face ==
 Clay components: every face is current
+Ring letters: every face is current
 icons: every face is current
 thumbnails: every face is current
 ```

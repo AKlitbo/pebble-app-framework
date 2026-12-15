@@ -22,10 +22,15 @@
       "clay": {
         "script": "tools/clay-components/generate-components.ts",
         "when": "src/pkjs/clay/builder"
+      },
+      "ring-letters": {
+        "script": "tools/ring-letters/generate-ring-letters.ts",
+        "when": "resources/ring-letters.json"
       }
     },
     "check": [
-      "tools/clay-components/check-components.ts"
+      "tools/clay-components/check-components.ts",
+      "tools/ring-letters/check-ring-letters.ts"
     ]
   }
 }
