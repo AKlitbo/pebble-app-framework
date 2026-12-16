@@ -4,8 +4,8 @@
  *
  * An icon added to icons.json without a `paf gen <face> icons` run leaves the C side with no RESOURCE_ID for it,
  * and the face fails to build. A size changed without one leaves the old PNG, which draws at the old
- * size. A face that declares icons but has no media array to write them into is reported as well,
- * rather than being skipped.
+ * size. A pack left behind draws the wrong icon of its set. A face that declares icons but has no media
+ * array to write them into is reported as well, rather than being skipped.
  *
  * It reads the media helpers from media.ts rather than the rasterizer, so it compares JSON and PNG
  * headers without loading sharp.
@@ -16,7 +16,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { appinfoPath, faceDir, listFaceNames } from '../../tools/shared/faces.ts';
 import { checkFace, runCheck } from '../../tools/shared/checks.ts';
-import { buildMedia, iconPngPath, iconSizeProblems, iconsManifestPath, mediaOf, readPngHeader, replaceMediaArray } from './media.ts';
+import { buildMedia, iconPackPath, iconPackProblems, iconPngPath, iconSizeProblems, iconsManifestPath, mediaOf, readPngHeader, replaceMediaArray } from './media.ts';
 import type { IconManifest } from './media.ts';
 import type { MediaEntry } from '../../tools/manifest/build-manifests.ts';
 import { readText } from '../../tools/shared/files.ts';
@@ -56,7 +56,13 @@ export async function checkIcons(): Promise<string[]> {
 
       const readPng = (name: string): Buffer | null => readPngHeader(path.join(faceDir(face), iconPngPath(name)));
 
-      for (const problem of iconSizeProblems(manifest, readPng)) {
+      const readPack = (pack: string): Buffer | null => {
+        const file = path.join(faceDir(face), iconPackPath(pack));
+
+        return fs.existsSync(file) ? fs.readFileSync(file) : null;
+      };
+
+      for (const problem of [...iconSizeProblems(manifest, readPng), ...iconPackProblems(manifest, readPack)]) {
         problems.push(`${face}: ${problem}, run paf gen ${face} icons`);
       }
     });

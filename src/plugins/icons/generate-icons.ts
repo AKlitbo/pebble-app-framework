@@ -24,9 +24,13 @@
  * tint. Each icon is rasterized at its final size, since Pebble clips bitmaps rather than
  * scaling them at draw time.
  *
+ * An icon with a "pack" goes into that pack with the rest of its set, which is one resource on the watch
+ * however many icons it holds. Its PNG is still drawn, since the pack is made from it.
+ *
  * This:
  *   1. renders each glyph into resources/icons/<name>.png
- *   2. rewrites pebble.appinfo.json's media block so name -> file stays in sync
+ *   2. packs each set into resources/icons/<pack>.g.bin
+ *   3. rewrites pebble.appinfo.json's media block so name -> file stays in sync
  *
  * Re-run after editing a manifest:
  *   paf gen <face> icons    for one face
@@ -36,7 +40,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
 // the media list this rewrites is the same one build-manifests reads, so share its shape
-import { buildMedia, iconPngPath, iconSizeProblems, iconsManifestPath, mediaOf, readPngHeader, replaceMediaArray } from './media.ts';
+import { buildMedia, iconPackPath, iconPacks, iconPngPath, iconSizeProblems, iconsManifestPath, mediaOf, readPngHeader, replaceMediaArray } from './media.ts';
+import { packIcons } from './icon-pack.ts';
 import type { IconManifest } from './media.ts';
 import { appinfoPath, faceDir, listFaceNames } from '../../tools/shared/faces.ts';
 import { WORKSPACE } from '../../tools/shared/paths.ts';
@@ -372,6 +377,27 @@ export async function renderFace(dir: string, manifest: IconManifest, sources: s
   return rendered;
 }
 
+/**
+ * Writes each pack a manifest asks for from the PNGs in the face's resources/icons folder.
+ *
+ * It reads the PNGs back rather than the drawings, so an icon that kept its PNG for want of its svg is
+ * packed like the rest.
+ *
+ * @param dir The face's folder.
+ * @param manifest The face's icons.json.
+ */
+export async function packFace(dir: string, manifest: IconManifest): Promise<void> {
+  for (const [pack, names] of iconPacks(manifest)) {
+    const icons = await Promise.all(names.map(async (name) => {
+      const { data, info } = await sharp(path.join(dir, iconPngPath(name))).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+
+      return { name, width: info.width, height: info.height, rgba: data };
+    }));
+
+    await fs.promises.writeFile(path.join(dir, iconPackPath(pack)), packIcons(pack, icons));
+  }
+}
+
 /** Reads a face's resources/icons.json. */
 function readManifest(face: string): IconManifest {
   return JSON.parse(fs.readFileSync(iconsManifestPath(face), 'utf8'));
@@ -381,6 +407,8 @@ function readManifest(face: string): IconManifest {
 async function iconsFor(face: string, manifest: IconManifest, sources: string): Promise<void> {
   // resources (icons.json + rendered PNGs) and the appinfo live under the face dir
   const rendered = await renderFace(faceDir(face), manifest, sources);
+
+  await packFace(faceDir(face), manifest);
 
   // the media list is synced into the face's appinfo. its package.json is regenerated from
   // it at build time, when paf build runs build-manifests.ts

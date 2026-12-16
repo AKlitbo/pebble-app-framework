@@ -7,6 +7,7 @@
  * @ingroup lib_ui
  */
 #include "ui/icon_cache.h"
+#include "ui/icon_pack.h"
 #include <string.h>
 
 /**
@@ -185,6 +186,57 @@ IconMargins icon_margins_of(GBitmap *bmp)
 }
 
 /**
+ * @brief Loads one icon out of a pack, as the same two bit picture the SDK makes of a white icon.
+ *
+ * @param res An ICON_IN_PACK id.
+ * @return The picture, or NULL when the pack has no such icon or the heap has no room.
+ */
+static GBitmap *load_packed(uint32_t res)
+{
+    ResHandle pack = resource_get_handle(res & 0xFFFF);
+    uint32_t index = (res >> 16) - 1;
+    uint8_t count = 0;
+    uint8_t entry[ICON_PACK_ENTRY];
+    PackedIcon icon;
+    if (resource_load_byte_range(pack, 0, &count, 1) != 1 || index >= count ||
+        resource_load_byte_range(pack, ICON_PACK_HEAD + index * ICON_PACK_ENTRY, entry, sizeof(entry)) != sizeof(entry) ||
+        !icon_pack_read(entry, resource_size(pack), &icon))
+    {
+        return NULL;
+    }
+
+    GColor *palette = malloc(4 * sizeof(GColor));
+    if (!palette)
+    {
+        return NULL;
+    }
+    for (int level = 0; level < 4; level++)
+    {
+        palette[level] = (GColor){ .argb = (uint8_t)(level << 6 | 0x3F) };
+    }
+
+    // the bitmap frees the palette with itself, but only once there is one
+    GBitmap *bmp = gbitmap_create_blank_with_palette(GSize(icon.width, icon.height), GBitmapFormat2BitPalette, palette, true);
+    if (!bmp)
+    {
+        free(palette);
+        return NULL;
+    }
+
+    uint8_t *data = gbitmap_get_data(bmp);
+    uint16_t stride = gbitmap_get_bytes_per_row(bmp);
+    for (int row = 0; row < icon.height; row++)
+    {
+        if (resource_load_byte_range(pack, icon.start + row * icon.row, data + row * stride, icon.row) != icon.row)
+        {
+            gbitmap_destroy(bmp);
+            return NULL;
+        }
+    }
+    return bmp;
+}
+
+/**
  * @brief Finds or loads the cache entry for a resource id.
  *
  * One scan feeds `icon_get`, `icon_margins`, and `icon_size`, so a caller that reads more than one
@@ -206,7 +258,7 @@ static IconEntry *icon_entry(uint32_t res)
 
     // load before freeing anything, so a resource that will not load costs nothing and a later
     // call can still try it again
-    GBitmap *bmp = gbitmap_create_with_resource(res);
+    GBitmap *bmp = res >> 16 ? load_packed(res) : gbitmap_create_with_resource(res);
     if (!bmp)
     {
         return NULL;

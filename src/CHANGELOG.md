@@ -12,6 +12,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Added words that bend around the screen, for a label along a round watch's edge. List a font in `resources/ring-letters.json`, run `paf gen <face> ring-letters` to pack its letters, and draw with `ring_word_draw` from `ui/ring_words.h`. `docs/how/ring-words.md` covers the rest.
 
+### Plugin Changes
+
+#### Added
+
+- **Icons Plugin:** Added packs, which hold a whole set of icons as one of an app's 256 resources. Give each icon in `icons.json` the same `pack` name, run `paf gen <face> icons`, and draw one with `ICON_IN_PACK(RESOURCE_ID_ICONS_<PACK>, index)` from `ui/icon_cache.h`.
+
 ## [7.5.0] - 2026-12-11
 
 ### Framework Changes

@@ -11,7 +11,8 @@ import path from 'node:path';
 import sharp from 'sharp';
 import { describe, expect, test } from 'vitest';
 import { tempDir } from '../../ts/testing/temp-dir';
-import { iconSizeProblems, pngSize, readPngHeader } from './media';
+import { packIcons } from './icon-pack';
+import { iconPackProblems, iconSizeProblems, pngSize, readPngHeader } from './media';
 import type { IconManifest } from './media';
 
 /** The header of a PNG of the given size, built by hand so the size is exact. */
@@ -122,5 +123,36 @@ describe('iconSizeProblems', () => {
     const result = iconSizeProblems(manifest, () => pngOf(24, 24));
 
     expect(result).toEqual([]);
+  });
+});
+
+describe('iconPackProblems', () => {
+  const manifest: IconManifest = {
+    'moon-0': { svg: 'moon/new', size: [2, 1], pack: 'moons-sm' },
+    'moon-1': { svg: 'moon/full', size: [3, 1], pack: 'moons-sm' },
+  };
+
+  /** A pack of white icons of the given widths, one pixel tall. */
+  function packOf(...widths: number[]): Buffer {
+    return packIcons('moons-sm', widths.map((width, index) => ({ name: `moon-${index}`, width, height: 1, rgba: new Uint8Array(width * 4).fill(255) })));
+  }
+
+  /** A current pack reported as stale would fail every build with nothing to fix. */
+  test('finds nothing wrong with a pack that matches', () => {
+    const result = iconPackProblems(manifest, () => packOf(2, 3));
+
+    expect(result).toEqual([]);
+  });
+
+  /** The watch asks by place, so one icon more or fewer draws every one after it as its neighbour. */
+  test.each([
+    ['is missing', (): Buffer | null => null],
+    ['is not an icon pack', (): Buffer | null => Buffer.from([2, 0])],
+    ['does not hold the icons icons.json puts in it', (): Buffer | null => packOf(2)],
+    ['does not hold the icons icons.json puts in it', (): Buffer | null => packOf(3, 2)],
+  ])('reports a pack that %s', (problem, readPack) => {
+    const result = iconPackProblems(manifest, readPack);
+
+    expect(result).toEqual([`resources/icons/moons-sm.g.bin ${problem}`]);
   });
 });

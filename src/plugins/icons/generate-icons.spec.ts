@@ -18,7 +18,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
 import { describe, test, expect } from 'vitest';
-import { whiten, rootTag, iconSourcesDir, renderFace, holdsAnyIcon, svgSource } from './generate-icons';
+import { whiten, rootTag, iconSourcesDir, packFace, renderFace, holdsAnyIcon, svgSource } from './generate-icons';
+import { packSizes } from './icon-pack';
 import { resourceName, buildMedia } from './media';
 import type { IconManifest } from './media';
 import { tempDir } from '../../ts/testing/temp-dir';
@@ -224,6 +225,65 @@ describe('buildMedia', () => {
     expect(result.map((entry) => entry.name)).toEqual([
       'IMAGE_BG', 'ICON_WI_CLEAR', 'ICON_BLUETOOTH', 'FONT_STM',
     ]);
+  });
+});
+
+describe('buildMedia with packs', () => {
+  const manifest: IconManifest = {
+    bluetooth: { svg: 'status/bluetooth-on', size: [14, 14] },
+    'moon-0': { svg: 'moon/new', size: [17, 17], pack: 'moons-sm' },
+    'moon-1': { svg: 'moon/full', size: [17, 17], pack: 'moons-sm' },
+  };
+
+  /** A set packed to get under the app's 256 resources must count once, not once more on top of its icons. */
+  test('gives a pack one raw entry and its icons none', () => {
+    const result = buildMedia([], manifest);
+
+    expect(result).toEqual([
+      { type: 'bitmap', name: 'ICON_BLUETOOTH', file: 'icons/bluetooth.png' },
+      { type: 'raw', name: 'ICONS_MOONS_SM', file: 'icons/moons-sm.g.bin' },
+    ]);
+  });
+
+  /** A pack for one watch would ship on every watch after a re-gen, and one taken out would stay behind. */
+  test('replaces the packs it wrote before and keeps their extra fields', () => {
+    const media = [
+      { type: 'raw', name: 'ICONS_MOONS_SM', file: 'icons/moons-sm.g.bin', targetPlatforms: ['gabbro'] },
+      { type: 'raw', name: 'ICONS_DROPPED', file: 'icons/dropped.g.bin' },
+      { type: 'raw', name: 'RING_LETTERS', file: 'data/ring-letters.g.bin' },
+    ];
+
+    const result = buildMedia(media, manifest);
+
+    expect(result.map((entry) => entry.name)).toEqual(['ICON_BLUETOOTH', 'ICONS_MOONS_SM', 'RING_LETTERS']);
+    expect(result[1].targetPlatforms).toEqual(['gabbro']);
+  });
+
+  /** The name becomes a file and a C name, so a space or a slash would build neither. */
+  test('stops on a pack name that cannot be a file and a C name', () => {
+    const result = (): unknown => buildMedia([], { moon: { svg: 'moon/new', size: [17, 17], pack: 'Moons/SM' } });
+
+    expect(result).toThrow(/names the pack "Moons\/SM"/);
+  });
+});
+
+describe('packFace', () => {
+  /** The pack is made from the committed PNGs, so it has to hold them in the order icons.json lists them. */
+  test('packs a set from its PNGs in order', async () => {
+    const face = tempDir('icons-face-');
+    const dir = path.join(face, 'resources', 'icons');
+
+    fs.mkdirSync(dir, { recursive: true });
+
+    for (const [name, width] of [['b', 8], ['a', 4]] as const) {
+      await sharp({ create: { width, height: 2, channels: 4, background: { r: 255, g: 255, b: 255, alpha: 1 } } }).png().toFile(path.join(dir, `${name}.png`));
+    }
+
+    await packFace(face, { b: { svg: 'b', size: [8, 2], pack: 'set' }, a: { svg: 'a', size: [4, 2], pack: 'set' } });
+
+    const result = packSizes(fs.readFileSync(path.join(dir, 'set.g.bin')));
+
+    expect(result).toEqual([[8, 2], [4, 2]]);
   });
 });
 

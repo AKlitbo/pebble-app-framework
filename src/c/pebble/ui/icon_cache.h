@@ -39,6 +39,17 @@ typedef struct
 } IconMargins;
 
 /**
+ * @brief The id of one icon in a pack, which every call here takes in place of a resource id.
+ *
+ * A pack is one raw resource holding a whole set of icons, such as the moon's phases. The icons plugin
+ * makes one from the icons that name it in icons.json, in the order they are listed there.
+ *
+ * @param pack The pack's resource id, such as RESOURCE_ID_ICONS_MOONS_SM.
+ * @param index The icon's place in the pack, counting from 0.
+ */
+#define ICON_IN_PACK(pack, index) ((uint32_t)(pack) | ((uint32_t)(index) + 1) << 16)
+
+/**
  * @brief Hands back an icon picture from the cache, loading it the first time it is
  * asked for.
  *
@@ -46,7 +57,7 @@ typedef struct
  * so a picture held across a lookup of a different icon, such as one set on a BitmapLayer, can be
  * freed underneath it.
  *
- * @param res The resource id.
+ * @param res The resource id, or an ICON_IN_PACK id.
  * @return The cached picture, or NULL if it could not be loaded.
  */
 GBitmap *icon_get(uint32_t res);

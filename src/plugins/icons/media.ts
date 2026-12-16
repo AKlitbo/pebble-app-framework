@@ -11,11 +11,15 @@ import { faceDir } from '../../tools/shared/faces.ts';
 import { ToolError } from '../../tools/shared/tool-error.ts';
 import type { MediaEntry } from '../../tools/manifest/build-manifests.ts';
 import { mediaOf, replaceMediaArray } from '../../tools/shared/appinfo-media.ts';
+import { packSizes } from './icon-pack.ts';
 
 export { mediaOf, replaceMediaArray };
 
-/** One icon's row in resources/icons.json: which vendored svg and its final pixel size. */
-export type IconSpec = { svg: string; size: [number, number]; trim?: boolean };
+/**
+ * One icon's row in resources/icons.json: which vendored svg, its final pixel size, and the pack it goes
+ * in when it is one of a set.
+ */
+export type IconSpec = { svg: string; size: [number, number]; trim?: boolean; pack?: string };
 
 /** resources/icons.json, keyed by icon name (the file basename). */
 export type IconManifest = Record<string, IconSpec>;
@@ -41,11 +45,51 @@ export function resourceName(basename: string): string {
   return 'ICON_' + basename.toUpperCase().replace(/-/g, '_');
 }
 
-// a media entry is a face icon when it is a bitmap under an icons/ folder. media file paths
+/**
+ * Turns an icon pack's name into its Pebble resource id, for example "moons-sm" into "ICONS_MOONS_SM".
+ *
+ * @param pack The pack's name in icons.json.
+ * @return Its Pebble resource id.
+ */
+export function packResourceName(pack: string): string {
+  return 'ICONS_' + pack.toUpperCase().replace(/-/g, '_');
+}
+
+/**
+ * The packs a manifest asks for, each with its icons in the order icons.json lists them, which is the
+ * order the watch counts them in.
+ *
+ * @param manifest The face's icons.json.
+ * @return Each pack's icon names by the pack's name.
+ */
+export function iconPacks(manifest: IconManifest): Map<string, string[]> {
+  const packs = new Map<string, string[]>();
+
+  for (const [name, spec] of Object.entries(manifest)) {
+    if (spec.pack === undefined) {
+      continue;
+    }
+
+    // the name becomes a file and a C name, so anything else in it would break one or the other
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(spec.pack)) {
+      throw new ToolError(`${name} in icons.json names the pack "${spec.pack}". Use small letters, digits, and dashes, such as "moons-sm"`);
+    }
+
+    packs.set(spec.pack, [...(packs.get(spec.pack) ?? []), name]);
+  }
+
+  return packs;
+}
+
+// a media entry is a face icon when it is a bitmap or a pack under an icons/ folder. media file paths
 // are relative to the face's resources/ folder, so this matches a face's own "icons/foo.png"
 // and an icons/ folder anywhere further up the path
 function isIconEntry(entry: MediaEntry): boolean {
-  return entry.type === 'bitmap' && typeof entry.file === 'string' && /(^|\/)icons\//.test(entry.file);
+  if (typeof entry.file !== 'string' || !/(^|\/)icons\//.test(entry.file)) {
+    return false;
+  }
+
+  return entry.type === 'bitmap' || (entry.type === 'raw' && entry.file.endsWith('.g.bin'));
 }
 
 /**
@@ -54,7 +98,8 @@ function isIconEntry(entry: MediaEntry): boolean {
  * full and lands where the first old icon sat (or just before the fonts on a face
  * that had none). An icon the old block already had keeps its own extra fields, such
  * as a `memoryFormat` or `targetPlatforms`, while its path points at the face's own
- * render. Pure so it can be tested without touching disk.
+ * render. A pack is one raw entry where its first icon would be, and its icons have none of
+ * their own. Pure so it can be tested without touching disk.
  *
  * @param media The face's current media array.
  * @param manifest The face's icons.json manifest.
@@ -62,12 +107,20 @@ function isIconEntry(entry: MediaEntry): boolean {
  */
 export function buildMedia(media: MediaEntry[], manifest: IconManifest): MediaEntry[] {
   const previous = new Map(media.filter(isIconEntry).map((entry) => [entry.name, entry]));
-  const icons: MediaEntry[] = Object.keys(manifest).map((name) => ({
-    ...previous.get(resourceName(name)),
-    type: 'bitmap',
-    name: resourceName(name),
-    file: `icons/${name}.png`,
-  }));
+  const packs = iconPacks(manifest);
+  const icons: MediaEntry[] = Object.entries(manifest).flatMap(([name, spec]) => {
+    if (spec.pack === undefined) {
+      return [{ ...previous.get(resourceName(name)), type: 'bitmap', name: resourceName(name), file: `icons/${name}.png` }];
+    }
+
+    if (packs.get(spec.pack)?.[0] !== name) {
+      return [];
+    }
+
+    const id = packResourceName(spec.pack);
+
+    return [{ ...previous.get(id), type: 'raw', name: id, file: `icons/${spec.pack}.g.bin` }];
+  });
 
   let insertAt = media.findIndex(isIconEntry);
 
@@ -92,6 +145,46 @@ export function buildMedia(media: MediaEntry[], manifest: IconManifest): MediaEn
  */
 export function iconPngPath(name: string): string {
   return `resources/icons/${name}.png`;
+}
+
+/**
+ * Where an icon pack sits in its face, the path the generator writes and the check reads.
+ *
+ * @param pack The pack's name in icons.json.
+ * @return The pack's path from the face's folder, with forward slashes.
+ */
+export function iconPackPath(pack: string): string {
+  return `resources/icons/${pack}.g.bin`;
+}
+
+/**
+ * Every icon pack that is missing, cut short, or holds icons of other sizes than icons.json asks for.
+ *
+ * The watch asks for a packed icon by its place, so an icon added to the middle of a set without a fresh
+ * pack would leave every one after it drawing its neighbour. A changed svg keeps the sizes, so this
+ * cannot see that.
+ *
+ * @param manifest The face's icons.json.
+ * @param readPack Reads a committed pack by name, or gives null when there is none.
+ * @return One line per pack that is out of step, empty when every pack matches.
+ */
+export function iconPackProblems(manifest: IconManifest, readPack: (pack: string) => Buffer | null): string[] {
+  const problems: string[] = [];
+
+  for (const [pack, names] of iconPacks(manifest)) {
+    const bytes = readPack(pack);
+    const sizes = bytes && packSizes(bytes);
+
+    if (bytes === null) {
+      problems.push(`${iconPackPath(pack)} is missing`);
+    } else if (!sizes) {
+      problems.push(`${iconPackPath(pack)} is not an icon pack`);
+    } else if (JSON.stringify(sizes) !== JSON.stringify(names.map((name) => manifest[name].size))) {
+      problems.push(`${iconPackPath(pack)} does not hold the icons icons.json puts in it`);
+    }
+  }
+
+  return problems;
 }
 
 /**

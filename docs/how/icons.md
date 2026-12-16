@@ -29,6 +29,16 @@ if (icon)
 
 **Draw It Straight Away.** A picture from the cache is only safe until the next lookup of a different icon, which might free it. So a face looks it up, draws it, and lets go of it in the same paint. Setting one on a `BitmapLayer`, which keeps the pointer and draws later, can leave that layer pointing at a freed picture.
 
+## Icons from a Pack
+
+A set of icons can share one resource, since an app can hold 256 at most. [Packing a Set](icons-plugin.md#packing-a-set) covers making one. `ICON_IN_PACK` gives the id of one icon in it, by its place in `icons.json`, and everything here takes that id as it takes a resource id:
+
+```c
+GBitmap *moon = icon_get(ICON_IN_PACK(RESOURCE_ID_ICONS_MOONS_SM, phase));
+```
+
+The watch reads only that icon out of the pack, so a set of 28 costs no more memory than one of them. A place past the end of the pack gives NULL, the same as an icon that could not be loaded.
+
 ## Painting an Icon a Colour
 
 `icon_tint` repaints an icon by rewriting its colour table. Every entry that is not fully see-through gets the new red, green, and blue, and keeps its own level of see-through, so the soft edges stay soft in any colour:
