@@ -11,7 +11,7 @@
 
 import { describe, test, expect, beforeEach, afterEach, vi } from 'vitest';
 import { createPalette, groupsForSize } from './palette';
-import type { PaletteGroup, PaletteModule } from './palette';
+import type { PaletteEnv, PaletteGroup, PaletteModule, PaletteSize } from './palette';
 
 /** A panel at the given sizes and group, with the fields the palette only draws left plain. */
 function module(value: number, label: string, sizes: string[], group?: string): PaletteModule {
@@ -45,7 +45,13 @@ const SIZES = [
 ];
 
 /** Builds a palette over the panels above, with no thumbnails unless a lookup is given. */
-function mountPalette(overrides?: { thumbFor?: (value: number, size: string) => string | null; onPick?: (picked: PaletteModule, size: string) => void }) {
+function mountPalette(overrides?: {
+  thumbFor?: (value: number, size: string) => string | null;
+  onPick?: (picked: PaletteModule, size: string) => void;
+  sizes?: PaletteSize[];
+  allIcon?: PaletteEnv['allIcon'];
+  showNames?: boolean;
+}) {
   const container = document.createElement('div');
 
   document.body.appendChild(container);
@@ -54,7 +60,9 @@ function mountPalette(overrides?: { thumbFor?: (value: number, size: string) => 
     container: container,
     modules: modules,
     groups: GROUPS,
-    sizes: SIZES,
+    sizes: (overrides && overrides.sizes) || SIZES,
+    allIcon: overrides && overrides.allIcon,
+    showNames: overrides && overrides.showNames,
     thumbFor: (overrides && overrides.thumbFor) || function () {
       return null;
     },
@@ -273,6 +281,46 @@ describe('createPalette', () => {
     const result = onPick.mock.calls[0].slice(0, 2);
 
     expect(result).toEqual([modules[3], '2x2']);
+  });
+});
+
+describe('names on the tabs and tiles', () => {
+  /** A label takes over the tab's text, so the key under it is the only place the panel's size shows. */
+  test('a size with a label shows it with the key under it', () => {
+    const { container } = mountPalette({ sizes: [{ key: '1x2', wide: false, label: 'Small' }, { key: '1x4', wide: true }] });
+    const tabs = container.querySelectorAll<HTMLElement>('.pf-palette-size');
+
+    const result = Array.from(tabs).map((tab) => Array.from(tab.childNodes).map((part) => part.textContent));
+
+    expect(result).toEqual([['Small', '1x2'], ['1x4']]);
+  });
+
+  /** The fill belongs to the picture, so a name on the panel's own colour would be hard to read. */
+  test('a named tile keeps its fill behind the picture and the name outside it', () => {
+    const { container } = mountPalette({ showNames: true });
+
+    const tile = container.querySelector<HTMLElement>('.pf-palette-tile');
+    const face = tile.querySelector<HTMLElement>('.pf-palette-tile-face');
+
+    expect(tile.style.background).toBe('');
+    expect(face.style.background).not.toBe('');
+    expect(face.querySelector('.pf-palette-tile-name')).toBeNull();
+    expect(tile.querySelector('.pf-palette-tile-name').textContent).toBe('Date');
+  });
+
+  /** The All tab belongs to the palette, so a face's own icon for it has to be handed in. */
+  test('the All tab takes the icon handed in, in its colour until the tab is picked', () => {
+    const { container } = mountPalette({ allIcon: { icon: 'A', iconSvg: '<path d="M2 2h20v20H2z"/>', iconColor: '#c3c9d3' } });
+    const colour = () => container.querySelector<SVGElement>('.pf-palette-group:last-child svg').style.color;
+
+    const before = colour();
+
+    pickGroup(container, 'All');
+
+    const after = colour();
+
+    expect(before).not.toBe('');
+    expect(after).toBe('');
   });
 });
 

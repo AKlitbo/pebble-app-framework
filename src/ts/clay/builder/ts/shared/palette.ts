@@ -50,6 +50,7 @@ export const OTHER_GROUP: PaletteGroup = { name: 'Other', icon: '·' };
 
 // the group tab that shows every panel in the size
 const ALL = 'All';
+const ALL_ICON = '▦';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
@@ -167,6 +168,8 @@ function setIconCuts(row: HTMLElement): void {
 export interface PaletteSize {
   key: string;
   wide: boolean;
+  /** What the tab says, with the key in small text under it. A size with none shows its key alone. */
+  label?: string;
 }
 
 /** One group as a size tab shows it, with its panels in list order. */
@@ -240,6 +243,10 @@ export interface PaletteEnv<Module extends PaletteModule = PaletteModule> {
   groups: PaletteGroup[];
   /** The size tabs, in order. A size no panel comes in gets no tab. */
   sizes: PaletteSize[];
+  /** The All tab's icon, the same as a group's. With none it shows a small grid. */
+  allIcon?: Pick<PaletteGroup, 'icon' | 'iconSvg' | 'iconColor'>;
+  /** Writes each panel's name under its tile. */
+  showNames?: boolean;
   /** The panel's screenshot at a size, or null to show its icon on its colour. */
   thumbFor(value: number, size: string): string | null;
   /** Starts a drag from a tile, called on its pointerdown. */
@@ -300,6 +307,8 @@ export function createPalette<Module extends PaletteModule>(env: PaletteEnv<Modu
   function buildTile(module: Module, size: string): HTMLElement {
     const tile = document.createElement('div');
     const shot = env.thumbFor(module.value, size);
+    // a tile with a name keeps its fill behind the picture, so the name under it sits on the box
+    const face = env.showNames ? document.createElement('div') : tile;
 
     // a full width block shows a wide shot, so its tile gets twice the room
     tile.className = 'pf-palette-tile ' + (activeWide ? 'wide' : 'narrow');
@@ -309,18 +318,28 @@ export function createPalette<Module extends PaletteModule>(env: PaletteEnv<Modu
     if (shot) {
       const img = document.createElement('img');
 
-      tile.style.background = '#000';
+      face.style.background = '#000';
       img.className = 'pf-palette-shot';
       img.src = shot;
       img.alt = module.label;
-      tile.appendChild(img);
+      face.appendChild(img);
     } else {
       const icon = document.createElement('div');
 
-      tile.style.background = module.color;
+      face.style.background = module.color;
       icon.className = 'pf-palette-icon';
       icon.textContent = module.icon;
-      tile.appendChild(icon);
+      face.appendChild(icon);
+    }
+
+    if (env.showNames) {
+      const name = document.createElement('div');
+
+      face.className = 'pf-palette-tile-face';
+      name.className = 'pf-palette-tile-name';
+      name.textContent = module.label;
+      tile.appendChild(face);
+      tile.appendChild(name);
     }
 
     tile.addEventListener('pointerdown', function (event) {
@@ -334,6 +353,7 @@ export function createPalette<Module extends PaletteModule>(env: PaletteEnv<Modu
     const tab = document.createElement('button');
     const icon = document.createElement('span');
     const name = document.createElement('span');
+    const look = group || env.allIcon || { icon: ALL_ICON };
 
     tab.type = 'button';
     tab.className = 'pf-palette-group';
@@ -341,17 +361,17 @@ export function createPalette<Module extends PaletteModule>(env: PaletteEnv<Modu
     tab.setAttribute('aria-pressed', String(pressed));
     icon.className = 'pf-palette-group-icon';
 
-    const svg = group && group.iconSvg ? parseIcon(group.iconSvg) : null;
+    const svg = look.iconSvg ? parseIcon(look.iconSvg) : null;
 
     if (svg) {
       // a picked tab leaves the colour off, so the icon takes the tab's text colour
-      if (!pressed && group && group.iconColor) {
-        svg.style.color = group.iconColor;
+      if (!pressed && look.iconColor) {
+        svg.style.color = look.iconColor;
       }
 
       icon.appendChild(svg);
     } else {
-      icon.textContent = group ? group.icon : '▦';
+      icon.textContent = look.icon;
     }
 
     name.className = 'pf-palette-group-name';
@@ -509,7 +529,16 @@ export function createPalette<Module extends PaletteModule>(env: PaletteEnv<Modu
     tab.type = 'button';
     tab.className = 'pf-palette-size';
     tab.dataset.size = size.key;
-    tab.textContent = size.key;
+    tab.textContent = size.label || size.key;
+
+    if (size.label) {
+      const key = document.createElement('small');
+
+      key.className = 'pf-palette-size-key';
+      key.textContent = size.key;
+      tab.appendChild(key);
+    }
+
     tab.addEventListener('click', function () {
       selectSize(size);
     });

@@ -27,6 +27,13 @@
   margin-bottom: -1px;
 }
 
+/* the size key under a tab's label */
+.pf-palette-size-key {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+}
+
 /* the group tabs sit at the top of the size tab's box, so they read as that size's groups.
    each tab is as wide as its name and grows to fill its row, so no name is cut short and no
    row ends in a gap */
@@ -166,4 +173,23 @@
   width: 100%;
   height: auto;
   display: block;
+}
+
+/* a tile with its name under it: the picture's own box, and the name, which wraps rather than
+   widening the tile */
+.pf-palette-tile-face {
+  width: 100%;
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pf-palette-tile-name {
+  width: 100%;
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 1.25;
+  text-align: center;
+  overflow-wrap: anywhere;
 }

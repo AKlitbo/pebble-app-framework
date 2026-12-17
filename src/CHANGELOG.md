@@ -11,6 +11,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 #### Added
 
 - Added words that bend around the screen, for a label along a round watch's edge. List a font in `resources/ring-letters.json`, run `paf gen <face> ring-letters` to pack its letters, and draw with `ring_word_draw` from `ui/ring_words.h`. `docs/how/ring-words.md` covers the rest.
+- Added `label` to a palette size, and `showNames` and `allIcon` to `createPalette`. A builder can name its size tabs, write each panel's name under its tile, and give the All tab its own SVG icon.
 
 ### Plugin Changes
 
