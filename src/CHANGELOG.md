@@ -13,10 +13,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Added words that bend around the screen, for a label along a round watch's edge. List a font in `resources/ring-letters.json`, run `paf gen <face> ring-letters` to pack its letters, and draw with `ring_word_draw` from `ui/ring_words.h`. `docs/how/ring-words.md` covers the rest.
 - Added `label` to a palette size, and `showNames` and `allIcon` to `createPalette`. A builder can name its size tabs, write each panel's name under its tile, and give the All tab its own SVG icon.
 
+#### Changed
+
+- The phone build now leaves out the code of every provider a face's `providers` list does not name. A calendar listed as `["plugin"]` ships neither the iCal reader nor ical.js. A kind left out of `providers` still carries every provider.
+
 ### Plugin Changes
 
 #### Added
 
+- **Dev Plugin:** Added `leftOut` to the `panels` block of `paf.dev.config.json`, for a panel only some of a face's watches draw. List the panels by the watch that leaves them out, as in `"leftOut": { "gabbro": ["heart-rate"] }`. A panel walk skips them on that watch, and the `thumbnails` tool leaves their pictures alone.
 - **Icons Plugin:** Added packs, which hold a whole set of icons as one of an app's 256 resources. Give each icon in `icons.json` the same `pack` name, run `paf gen <face> icons`, and draw one with `ICON_IN_PACK(RESOURCE_ID_ICONS_<PACK>, index)` from `ui/icon_cache.h`.
 
 ## [7.5.0] - 2026-12-11

@@ -373,7 +373,7 @@ A face that builds its own weather, stock, or calendar section marks its own row
 
 ## Offering Fewer Providers
 
-A face that lists `providers` in its appinfo, as [The Phone Side](phone-side.md#what-the-phone-lets-it-reach) covers, gets its settings page narrowed to that list. The build writes the lists into the phone bundle, and the phone narrows the page before anything reads it, so Clay, the defaults, and the settings restore all see the narrowed page. A face that lists none keeps exactly the page it has.
+A face that lists `providers` in its appinfo, as [The Phone Side](phone-side.md#what-the-phone-lets-it-reach) covers, gets its settings page narrowed to that list. The build writes the lists into the phone bundle, and the phone narrows the page before anything reads it, so Clay, the defaults, and the settings restore all see the narrowed page. A face that lists none keeps exactly the page it has. The code of a provider the list leaves out stays out of the phone bundle too.
 
 **Found by Key.** The rows are found by their message keys, not by a mark: `WEATHER_PROVIDER` and `WEATHER_API_KEY` for weather, `STOCK_PROVIDER` and `STOCK_API_KEY` for stocks, and `CALENDAR_ICS_URL` for the calendar. The features read the saved provider by those keys whatever row wrote it, so a face's own sections narrow the same way as the builder's, with nothing for the face to add. A row with the provider key that carries `options` counts as the picker, so a `radiogroup` narrows like a `select`. A row with the key and no options is left as it is, with a console warning.
 

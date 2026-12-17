@@ -1,13 +1,25 @@
 /**
  * Specs for the helpers the weather and stock providers share.
  *
- * pickProvider is pinned through the two dispatchers' own fallback specs. What is left is the join
- * OWM and WeatherAPI wait on, where closing before every request reports sends a reading without
- * the extras or the forecast strip it went to fetch.
+ * pickProvider is pinned through the two dispatchers' own fallback specs, apart from a table the build
+ * cut down to the providers a face lists, which can lack the fallback. What is left is the join OWM
+ * and WeatherAPI wait on, where closing before every request reports sends a reading without the
+ * extras or the forecast strip it went to fetch.
  */
 
 import { describe, test, expect, vi } from 'vitest';
-import { joinCalls } from './providers';
+import { joinCalls, pickProvider } from './providers';
+
+describe('pickProvider', () => {
+  /** A face listing neither the saved provider nor the fallback would crash calling fetch on nothing. */
+  test('falls back to the first provider listed when the table lacks the fallback', () => {
+    const providers = { yahoo: 'yahoo', twelvedata: 'twelvedata' };
+
+    const result = pickProvider(providers, 'alphavantage', 'finnhub', 'stock');
+
+    expect(result).toBe('yahoo');
+  });
+});
 
 describe('joinCalls', () => {
   /** Closing on the first report would send the reading before Open-Meteo's extras or strip landed. */

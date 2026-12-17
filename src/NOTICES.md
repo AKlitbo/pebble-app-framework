@@ -4,7 +4,7 @@ The framework is dual-licensed under the AGPL-3.0-or-later or the PolyForm Nonco
 
 ## ical.js
 
-The phone-side calendar reader. The pkjs build copies it into the `.pbw` of a face that uses the calendar, and a face that does not ships none of it.
+The phone-side calendar reader. The pkjs build copies it into the `.pbw` of a face whose calendar can read an iCal link. A face with no calendar, or one that lists its calendar providers without `ical`, ships none of it.
 
 - **Source:** <https://github.com/kewisch/ical.js>
 - **Licence:** Mozilla Public License 2.0, published at <https://www.mozilla.org/en-US/MPL/2.0/>. The full text also ships in the package at `node_modules/ical.js/LICENSE`

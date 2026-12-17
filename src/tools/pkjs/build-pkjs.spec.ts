@@ -17,6 +17,11 @@
  * the lists that change something on the phone reach it, that a face without them carries only tsc's
  * null index, and that a face reaching past that index is refused the same way.
  *
+ * It writes each listed kind's table of providers again as well, which is what keeps the code of a
+ * provider the face left out, and ical.js, off the phone. The specs run a written table against the
+ * real provider files, and follow the requires of a real compiled tree, since one import of a
+ * provider outside its table would bring it back into every face with nothing to say so.
+ *
  * A face no unit holds, such as the dev plugin's page check fixture, gives its own root, folder, and
  * sandbox. The specs pin that its emit tree and its tsconfig follow that place, and that a sandbox at
  * targets/<target> still climbs back with ../.. as every real face's does.
@@ -25,12 +30,17 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { afterEach, beforeEach, describe, test, expect } from 'vitest';
-import { PKJS_BASE_TSCONFIG, appNameSource, bundledProviders, copyIcalJs, faceProvidersSource, facePaths, fillEmit, findGenerated, pluginIndexSource, refuseDirectPluginImports, requires, writeGeneratedEntries, writeTsconfig } from './build-pkjs';
-import type { FacePaths } from './build-pkjs';
+import { afterAll, afterEach, beforeAll, beforeEach, describe, test, expect } from 'vitest';
+import { PKJS_BASE_TSCONFIG, appNameSource, bundledProviders, cleanEmit, compile, copyIcalJs, faceProvidersSource, facePaths, fillEmit, findGenerated, pluginIndexSource, providerTableSource, refuseDirectPluginImports, requires, writeGeneratedEntries, writeTsconfig } from './build-pkjs';
+import type { FacePaths, TableKind } from './build-pkjs';
 import { PLUGIN_KINDS, pluginKindsOn } from '../manifest/plugin-kinds';
 import * as pluginEntry from '../../ts/plugin-sources/index';
+import { PROVIDERS } from '../manifest/providers';
+import type { ProviderLists } from '../manifest/providers';
 import * as providersEntry from '../../ts/face-providers/index';
+import * as calendarTable from '../../ts/calendar/providers/index';
+import * as stockTable from '../../ts/stock/providers/index';
+import * as weatherTable from '../../ts/weather/providers/index';
 import { ENGINE } from '../shared/paths';
 
 // a face-shaped folder with one component, one plain module, and a .g.js inside clay/builder
@@ -522,6 +532,130 @@ describe('the entries step', () => {
 
       expect(result).toEqual([{ 'index.js': 'tsc' }, { 'index.js': 'tsc' }]);
     });
+  });
+});
+
+describe('providerTableSource', () => {
+  /** Each kind's folder under ts/ and its real table, which every face with no list builds with. */
+  const TABLES: Record<TableKind, { folder: string; real: Record<string, unknown> }> = {
+    weather: { folder: 'weather/providers', real: weatherTable },
+    stocks: { folder: 'stock/providers', real: stockTable },
+    calendar: { folder: 'calendar/providers', real: calendarTable },
+  };
+
+  // runs a written table as it stands on the phone, against the source files its requires name
+  async function loadTable(kind: TableKind, list: string[]): Promise<Record<string, unknown>> {
+    const source = providerTableSource(kind, list);
+    const modules: Record<string, unknown> = {};
+
+    for (const match of source.matchAll(/require\('([^']+)'\)/g)) {
+      const file = path.join(ENGINE, 'ts', TABLES[kind].folder, `${match[1]}.ts`);
+
+      // vite only follows a path it can read off the source one folder deep, and these differ in depth
+      modules[match[1]] = await import(/* @vite-ignore */ file);
+    }
+
+    const exports: Record<string, unknown> = {};
+
+    new Function('exports', 'require', source)(exports, (id: string) => modules[id]);
+
+    return exports;
+  }
+
+  /**
+   * The dispatchers import the real table, and the phone runs the written one. A provider whose file
+   * or name differs between them crashes the first fetch of a face that lists it.
+   */
+  test.each(Object.keys(TABLES) as TableKind[])('gives a face listing every %s provider the real table', async (kind) => {
+    const every = PROVIDERS.filter((provider) => provider.kind === kind).map((provider) => provider.name);
+
+    const result = await loadTable(kind, every);
+
+    expect(result).toEqual({ ...TABLES[kind].real });
+  });
+
+  /** A saved provider the table does not know falls to its first row, so the face's first pick has to lead. */
+  test('keeps the face\'s order and leaves the plugin out', async () => {
+    const table = await loadTable('stocks', ['plugin', 'yahoo', 'finnhub']);
+
+    const result = Object.keys(table.providers as object);
+
+    expect(result).toEqual(['yahoo', 'finnhub']);
+  });
+});
+
+describe('the providers a compiled face reaches', () => {
+  const SANDBOX = path.join(import.meta.dirname, 'build', 'build-pkjs');
+  const FACE = 'plugin-weather-face';
+  const place = { root: ENGINE, rel: `plugins/dev/fixtures/${FACE}` };
+
+  let work: string;
+  let compiled: string;
+  let paths: FacePaths;
+
+  // the compile runs inside the framework, where tsc's root is, and its tree moves to the temp folder,
+  // since following every require through a Windows drive from WSL takes seconds a test
+  beforeAll(() => {
+    const inside = { ...place, sandbox: SANDBOX };
+    const built = facePaths(FACE, FACE, inside);
+
+    work = fs.mkdtempSync(path.join(os.tmpdir(), 'build-pkjs-providers-'));
+    compiled = path.join(work, 'compiled');
+    paths = facePaths(FACE, FACE, { ...place, sandbox: path.join(work, 'filled') });
+
+    cleanEmit(built);
+    writeTsconfig(FACE, built, inside);
+    compile(built);
+    fs.cpSync(built.emit, compiled, { recursive: true });
+    fs.rmSync(SANDBOX, { recursive: true, force: true });
+  }, 60000);
+
+  // each test fills its own copy of the one compile
+  beforeEach(() => {
+    cleanEmit(paths);
+    fs.cpSync(compiled, paths.emit, { recursive: true });
+  });
+
+  afterAll(() => {
+    fs.rmSync(work, { recursive: true, force: true });
+  });
+
+  /** The files of ts/ a face with every feature reaches, out of the ones asked about. */
+  function reached(files: string[]): string[] {
+    const ts = path.dirname(paths.faceProviders);
+    const features = ['weather', 'stock', 'calendar'].map((kind) => path.join(ts, kind, 'feature.js'));
+
+    return files.filter((file) => features.some((feature) => requires(feature, path.join(ts, file))));
+  }
+
+  const WEATHER = ['weather/providers/openmeteo.js', 'weather/providers/owm.js', 'weather/providers/weatherapi.js'];
+  const STOCKS = ['stock/providers/alphavantage.js', 'stock/providers/finnhub.js', 'stock/providers/twelvedata.js', 'stock/providers/yahoo.js'];
+  const DEFINES = { PLUGIN_WEATHER: 1, PLUGIN_STOCKS: 1, PLUGIN_CALENDAR: 1 };
+
+  /**
+   * A provider the face left out shipped anyway, ical.js and its MPL licence with it. What the plugin
+   * reads the week with has to stay, or a plugin only calendar fails on the phone.
+   */
+  test.each<[string, ProviderLists, string[], boolean]>([
+    ['a face on plugins alone', { weather: ['plugin'], stocks: ['plugin'], calendar: ['plugin'] }, ['calendar/window.js'], false],
+    ['a face listing some of each', { weather: ['plugin', 'openmeteo'], stocks: ['plugin', 'yahoo'], calendar: ['plugin', 'ical'] }, [WEATHER[0], STOCKS[3], 'calendar/window.js', 'calendar/ical.js'], true],
+    ['a face with no lists', {}, [...WEATHER, ...STOCKS, 'calendar/window.js', 'calendar/ical.js'], true],
+  ])('ships only the listed providers for %s', (_name, providers, expected, icaljs) => {
+    const built = fillEmit(paths, [], DEFINES, providers);
+
+    const result = reached([...WEATHER, ...STOCKS, 'calendar/window.js', 'calendar/ical.js']);
+
+    expect(result).toEqual(expected);
+    expect([built.icaljs, fs.existsSync(paths.icaljsTo)]).toEqual([icaljs, icaljs]);
+  });
+
+  /** OpenWeatherMap borrows readings from Open-Meteo, so a face listing it alone still needs both files. */
+  test('keeps the provider a listed one borrows from', () => {
+    fillEmit(paths, [], { PLUGIN_WEATHER: 0 }, { weather: ['owm'] });
+
+    const result = reached(WEATHER);
+
+    expect(result).toEqual(WEATHER.slice(0, 2));
   });
 });
 

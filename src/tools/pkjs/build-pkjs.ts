@@ -12,8 +12,6 @@
  *   copy     the *.g.js Clay components are committed, not tsc output, so tsc never puts
  *            them in emit/. The emitted index.js requires them by relative path, so they
  *            have to land beside it.
- *   vendor   ical.js ships from node_modules rather than the source tree, so it lands the
- *            same way for the same reason, and only for a face whose code requires the calendar reader.
  *   entries  writeGeneratedEntries writes the entry files that differ from face to face. The
  *            face's plugin defines decide which plugin code it carries, so the emitted
  *            plugin-sources/index.js is written again from PLUGIN_KINDS, with each kind that
@@ -21,8 +19,13 @@
  *            offers, so face-providers/index.js is written again with the lists that change
  *            something on the phone, or left as tsc wrote it, null, for a face with none.
  *            app-name/index.js is written again with the appinfo's displayName, which the
- *            settings page heading reads. A face whose own code reaches past either plugin
- *            index is refused first.
+ *            settings page heading reads. A kind's providers/index.js is written again to
+ *            require only the providers the face lists for it, so the code of the rest stays out
+ *            of the bundle. A face whose own code reaches past the plugin-sources or the
+ *            face-providers index is refused first.
+ *   vendor   ical.js ships from node_modules rather than the source tree, so it lands the
+ *            way the Clay components do, and only for a face whose code still requires the calendar
+ *            reader once the entries are written.
  *
  * The SDK's bundler starts at the face's entry and follows require from there, so an emitted file
  * nothing requires is left out of the bundle. The vendor and entries steps rely on that. tsc emits
@@ -296,8 +299,8 @@ export function requires(from: string, to: string): boolean {
  * Copies ical.js's prebuilt ES5 CommonJS file in beside the compiled calendar code, for a face whose
  * code requires the calendar reader.
  *
- * A face that never requires it gets no copy, even though tsc may still have emitted the calendar
- * code for the types another module borrows from it. A face that does need the library and finds it
+ * A face that never requires it gets no copy, which covers one that lists its calendar without `ical`.
+ * tsc emits the calendar code for it all the same, since it compiles every face alike. A face that does need the library and finds it
  * missing throws rather than letting the build carry on, because the require that reaches for it
  * would otherwise fail on the phone, where nobody is watching a build log.
  *
@@ -507,6 +510,59 @@ export function appNameSource(name: string | null): string {
   ].join('\n') + '\n';
 }
 
+/** The kinds whose code sits behind a table of providers, with the table's folder under ts/ and the file each provider's row requires. */
+const PROVIDER_TABLES = {
+  weather: { folder: 'weather/providers', file: (name: string) => `./${name}` },
+  stocks: { folder: 'stock/providers', file: (name: string) => `./${name}` },
+  calendar: { folder: 'calendar/providers', file: (name: string) => `../${name}` },
+};
+
+/** A kind with a table of providers. */
+export type TableKind = keyof typeof PROVIDER_TABLES;
+
+/**
+ * The providers/index.js a face that lists a kind's providers builds with.
+ *
+ * It reads the same as tsc's output for the kind's own index.ts, so the dispatcher's import of it works
+ * unchanged. Only the listed providers are required, in the face's order, so the bundler leaves the
+ * rest out. The plugin has no row, since its code comes through plugin-sources/, so a plugin only list
+ * gives an empty table.
+ *
+ * @param kind The kind of data.
+ * @param list The face's list for the kind.
+ * @return The file's text.
+ */
+export function providerTableSource(kind: TableKind, list: string[]): string {
+  const rows = list.filter((name) => name !== 'plugin').map((name) => `  ${name}: require('${PROVIDER_TABLES[kind].file(name)}').default,`);
+
+  return [
+    "'use strict';",
+    "Object.defineProperty(exports, '__esModule', { value: true });",
+    'exports.providers = {',
+    ...rows,
+    '};',
+  ].join('\n') + '\n';
+}
+
+/**
+ * Writes the emitted providers/index.js again for each kind the face lists providers for. A kind it
+ * leaves out keeps tsc's own, which holds every provider.
+ */
+function writeProviderTables(p: FacePaths, providers: ProviderLists): void {
+  for (const kind of Object.keys(PROVIDER_TABLES) as TableKind[]) {
+    const list = providers[kind];
+
+    if (!list) {
+      continue;
+    }
+
+    const dir = path.join(path.dirname(p.faceProviders), PROVIDER_TABLES[kind].folder);
+
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, 'index.js'), providerTableSource(kind, list));
+  }
+}
+
 /** Writes the emitted app-name/index.js again with the face's display name. */
 function writeAppNameEntry(p: FacePaths, name: string | null): void {
   fs.mkdirSync(p.appName, { recursive: true });
@@ -527,8 +583,9 @@ export interface GeneratedEntries {
  * tsc compiles every face's ts/ the same way, so a file that has to differ from face to face is
  * written over its compiled copy here. That is plugin-sources/index.js, which requires only the
  * plugin kinds the face's defines turn on, face-providers/index.js, which carries the providers the
- * face lists, and app-name/index.js, which carries the face's display name. Each file has a writer of
- * its own, and this runs them in turn. It runs after the compile and before the emit tree is copied
+ * face lists, the providers/index.js of each kind it lists, which requires their code alone, and
+ * app-name/index.js, which carries the face's display name. Each has a writer of its own, and this
+ * runs them in turn. It runs after the compile, and before ical.js is copied and the emit tree goes
  * into a face's other targets.
  *
  * @param p The paths for the target that compiled.
@@ -541,6 +598,7 @@ export function writeGeneratedEntries(p: FacePaths, defines: Defines, providers:
   const plugins = writePluginSourcesEntry(p, pluginKindsOn(defines));
   const offered = writeFaceProvidersEntry(p, providers);
 
+  writeProviderTables(p, providers);
   writeAppNameEntry(p, appName);
 
   return { plugins, providers: offered };
@@ -572,8 +630,10 @@ export function fillEmit(first: FacePaths, rest: FacePaths[], defines: Defines, 
 
   refuseDirectPluginImports(first);
 
-  const icaljs = copyIcalJs(first);
+  // the entries go first, since a face that lists its calendar without ical no longer requires the
+  // reader once its table is written, and ical.js is copied only for a face that does
   const entries = writeGeneratedEntries(first, defines, providers, appName);
+  const icaljs = copyIcalJs(first);
 
   for (const p of rest) {
     cleanEmit(p);

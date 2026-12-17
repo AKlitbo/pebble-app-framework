@@ -13,7 +13,7 @@
  * plugin-sources/index, so a face built without the define reads null there, carries none of it, and
  * fetches exactly as it always has.
  */
-import ical from './ical';
+import { providers } from './providers/index';
 import type { CalendarEvent } from './ical';
 import wire from '../pkjs/wire';
 import { createDedupedSender } from '../pkjs/send-queue';
@@ -137,7 +137,7 @@ const calendar: Feature = (context) => {
       }
 
       // the strip carries no notes or marks, so the events are read without them and lastEvents holds none
-      const events = ical.parseIcal(body as string);
+      const events = providers.ical.parseIcal(body as string);
 
       if (!events) {
         // an error page or a cut off body says nothing about the calendar, so the watch keeps the
