@@ -87,9 +87,20 @@ describe('goal tables', () => {
 });
 
 describe('goal rows', () => {
+  /** A saved limit is a place in the watch's table, so a menu sorted without its values would save another limit. */
+  test('lists the heart rate limits from low to high, each still naming its place on the watch', () => {
+    const result = (heartRateLimitRow().options || []).map((option) => [option.label, option.value]);
+
+    expect(result).toEqual([
+      ['120 bpm', 6], ['130 bpm', 7], ['140 bpm', 8], ['150 bpm', 0], ['160 bpm', 1],
+      ['170 bpm', 2], ['180 bpm', 3], ['190 bpm', 4], ['200 bpm', 5],
+    ]);
+  });
+
   /** Each select sends the index, and the watch reads its table by it, so the values run 0 up with no gap. */
   test('values every goal option by its index', () => {
-    const selects = goalRows({ heartRate: {} }).filter((row) => row.type === 'select' && row.messageKey !== 'HEALTH_GOAL_VIBE' && row.messageKey !== 'HEALTH_DISTANCE_UNIT');
+    const others = ['HEALTH_GOAL_VIBE', 'HEALTH_DISTANCE_UNIT', 'HEALTH_GOAL_HR'];
+    const selects = goalRows({ heartRate: {} }).filter((row) => row.type === 'select' && !others.includes(String(row.messageKey)));
 
     const result = selects.map((row) => (row.options || []).every((option, index) => option.value === index));
 
@@ -140,9 +151,9 @@ describe('goal rows', () => {
     expect(result).toEqual({
       distance: ['2 km (1.2 mi)', '3 km (1.9 mi)', '5 km (3.1 mi)', '8 km (5 mi)', '10 km (6.2 mi)', '15 km (9.3 mi)', '20 km (12.4 mi)'],
       calories: ['500 kcal', '1000 kcal', '1500 kcal', '2000 kcal', '2500 kcal', '3000 kcal'],
-      active: ['15 min', '30 min', '45 min', '60 min', '90 min'],
+      active: ['15 min', '30 min', '45 min', '60 min', '90 min', '120 min'],
       sleep: ['6 h', '7 h', '8 h', '9 h', '10 h'],
-      heart: ['150 bpm', '160 bpm', '170 bpm', '180 bpm', '190 bpm', '200 bpm'],
+      heart: ['120 bpm', '130 bpm', '140 bpm', '150 bpm', '160 bpm', '170 bpm', '180 bpm', '190 bpm', '200 bpm'],
       unit: ['Kilometres', 'Miles'],
     });
   });

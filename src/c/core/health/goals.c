@@ -16,9 +16,11 @@
 static const int16_t s_steps[] = {5000, 7500, 10000, 12500, 15000, 20000, 25000};  ///< step goals
 static const int16_t s_distance_m[] = {2000, 3000, 5000, 8000, 10000, 15000, 20000};  ///< distance goals in metres, from the page's km
 static const int16_t s_calories[] = {500, 1000, 1500, 2000, 2500, 3000};  ///< active calorie goals in kcal
-static const int16_t s_active_min[] = {15, 30, 45, 60, 90};  ///< active minute goals
+static const int16_t s_active_min[] = {15, 30, 45, 60, 90, 120};  ///< active minute goals
 static const int16_t s_sleep_h[] = {6, 7, 8, 9, 10};  ///< sleep goals in hours
-static const int16_t s_hr_limits[] = {150, 160, 170, 180, 190, 200};  ///< heart rate limits in bpm
+// a saved choice is a place in this table, so the lower limits sit at the end and the page sorts them.
+// up front they would move every saved limit to a different one
+static const int16_t s_hr_limits[] = {150, 160, 170, 180, 190, 200, 120, 130, 140};  ///< heart rate limits in bpm
 
 // each count is what a KNOWN_GOAL_* entry holds the page to, so it has to be the table's real length
 _Static_assert(GOALS_LENGTH(s_steps) == GOALS_STEPS_COUNT, "GOALS_STEPS_COUNT is not the step table's length");

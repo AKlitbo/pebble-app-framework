@@ -24,6 +24,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Dev Plugin:** Added `leftOut` to the `panels` block of `paf.dev.config.json`, for a panel only some of a face's watches draw. List the panels by the watch that leaves them out, as in `"leftOut": { "gabbro": ["heart-rate"] }`. A panel walk skips them on that watch, and the `thumbnails` tool leaves their pictures alone.
 - **Icons Plugin:** Added packs, which hold a whole set of icons as one of an app's 256 resources. Give each icon in `icons.json` the same `pack` name, run `paf gen <face> icons`, and draw one with `ICON_IN_PACK(RESOURCE_ID_ICONS_<PACK>, index)` from `ui/icon_cache.h`.
 
+### Wearer-Visible Changes
+
+#### Added
+
+- Added 120 min to the Activity Goal, and 120, 130, and 140 bpm to the Heart Rate Limit. Saved goals stay as they were, since `GOAL_HR_LIMITS` keeps the new limits after the old ones and the page sorts them.
+
 ## [7.5.0] - 2026-12-11
 
 ### Framework Changes

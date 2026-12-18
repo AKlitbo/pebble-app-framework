@@ -24,9 +24,9 @@
 #define GOALS_STEPS_COUNT    7  ///< How many step goals the page offers, from 5,000 to 25,000
 #define GOALS_DISTANCE_COUNT 7  ///< How many distance goals the page offers, from 2 km to 20 km
 #define GOALS_CALORIES_COUNT 6  ///< How many calorie goals the page offers, from 500 to 3,000 kcal
-#define GOALS_ACTIVE_COUNT   5  ///< How many active minute goals the page offers, from 15 to 90 minutes
+#define GOALS_ACTIVE_COUNT   6  ///< How many active minute goals the page offers, from 15 to 120 minutes
 #define GOALS_SLEEP_COUNT    5  ///< How many sleep goals the page offers, from 6 to 10 hours
-#define GOALS_HR_COUNT       6  ///< How many heart rate limits the page offers, from 150 to 200 bpm
+#define GOALS_HR_COUNT       9  ///< How many heart rate limits the page offers, from 120 to 200 bpm
 
 /**
  * @brief The step goal for a menu choice.

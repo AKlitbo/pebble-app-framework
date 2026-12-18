@@ -132,9 +132,9 @@ The framework keeps the daily movement goals a wearer picks, so a face that show
 | `KNOWN_GOAL_STEPS` | `HEALTH_GOAL_STEPS` | `goals_steps` | 5,000 to 25,000 steps |
 | `KNOWN_GOAL_DISTANCE` | `HEALTH_GOAL_DISTANCE` | `goals_distance_m` | 2 km to 20 km, in metres |
 | `KNOWN_GOAL_CALORIES` | `HEALTH_GOAL_CALORIES` | `goals_calories` | 500 to 3,000 kcal |
-| `KNOWN_GOAL_ACTIVE` | `HEALTH_GOAL_ACTIVE` | `goals_active_min` | 15 to 90 active minutes |
+| `KNOWN_GOAL_ACTIVE` | `HEALTH_GOAL_ACTIVE` | `goals_active_min` | 15 to 120 active minutes |
 | `KNOWN_GOAL_SLEEP` | `HEALTH_GOAL_SLEEP` | `goals_sleep_min` | 6 to 10 hours, in minutes |
-| `KNOWN_GOAL_HR` | `HEALTH_GOAL_HR` | `goals_hr_limit` | 150 to 200 bpm, the top of a heart rate bar |
+| `KNOWN_GOAL_HR` | `HEALTH_GOAL_HR` | `goals_hr_limit` | 120 to 200 bpm, the top of a heart rate bar |
 
 A face reads one as `goals_steps(settings_u8(SETTING_GOAL_STEPS))`. An index past the end of a table reads as its first goal. The distance goals are kilometres whatever the wearer's Distance Unit says, which `KNOWN_DISTANCE_UNIT` keeps, so the unit only matters when the goal is drawn. The page's rows come from [`goal-rows.ts`](../../src/ts/pkjs/goal-rows.ts), as [Daily Goals on the Page](settings-page.md#daily-goals-on-the-page) covers, and a spec there checks its lists against these tables.
 

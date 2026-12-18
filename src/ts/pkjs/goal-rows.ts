@@ -21,10 +21,13 @@ export const GOAL_CALORIES: readonly number[] = [500, 1000, 1500, 2000, 2500, 30
 export const GOAL_SLEEP_HOURS: readonly number[] = [6, 7, 8, 9, 10];
 
 /** The active minute goals, in menu order. */
-export const GOAL_ACTIVE_MINUTES: readonly number[] = [15, 30, 45, 60, 90];
+export const GOAL_ACTIVE_MINUTES: readonly number[] = [15, 30, 45, 60, 90, 120];
 
-/** The heart rate limits, in beats per minute, in menu order. */
-export const GOAL_HR_LIMITS: readonly number[] = [150, 160, 170, 180, 190, 200];
+/**
+ * The heart rate limits, in beats per minute, in the order the watch keeps them. A saved choice is a place in this
+ * list, so a new limit goes at the end whatever its size, and the menu sorts them.
+ */
+export const GOAL_HR_LIMITS: readonly number[] = [150, 160, 170, 180, 190, 200, 120, 130, 140];
 
 /**
  * The distance goals, in menu order. The watch keeps them in kilometres whatever unit the wearer
@@ -207,7 +210,8 @@ export function heartHeading(capabilities?: string[]): ClayConfigItem {
  * @return The row.
  */
 export function heartRateLimitRow(options: HeartRateLimitOptions = {}): ClayConfigItem {
-  const row = select('HEALTH_GOAL_HR', 'Heart Rate Limit', numbered(GOAL_HR_LIMITS, (bpm) => bpm + ' bpm'), 3, options.description);
+  const limits = numbered(GOAL_HR_LIMITS, (bpm) => bpm + ' bpm').sort((first, second) => GOAL_HR_LIMITS[Number(first.value)] - GOAL_HR_LIMITS[Number(second.value)]);
+  const row = select('HEALTH_GOAL_HR', 'Heart Rate Limit', limits, 3, options.description);
 
   return withCapabilities(row, options.capabilities);
 }
