@@ -16,7 +16,8 @@
  * than its header. Then it installs that .pbw itself, so the emulator runs the build it checked.
  *
  * The crop runs on its own with --shots, against a folder of screenshots already taken, so it can be
- * checked without the emulator. --out writes the pictures to another folder and skips the generator.
+ * checked without the emulator. A panel the panels block leaves out of the watch being shot has no step
+ * there and gets no picture, so the one already on disk stays. --out writes the pictures to another folder and skips the generator.
  *
  * Usage, from the unit that holds the face: paf tool <face> thumbnails [options]. USAGE below lists the
  * options.
@@ -29,7 +30,7 @@ import sharp, { type Sharp } from 'sharp';
 import { faceTargetNames } from '../../tools/manifest/build-manifests.ts';
 import { DEV_HEADER, harnessFingerprint, headerFingerprint, resolveWalk } from '../../tools/manifest/dev-header.ts';
 import { pickedWalk, unitDevSwitches, type DevSwitches } from '../../tools/manifest/dev-switches.ts';
-import { thumbnailFiles, type CropRect, type PanelStep } from '../../tools/manifest/dev-walks.ts';
+import { stepsOn, thumbnailFiles, type CropRect, type PanelStep } from '../../tools/manifest/dev-walks.ts';
 import { faceDir } from '../../tools/shared/faces.ts';
 import { WORKSPACE } from '../../tools/shared/paths.ts';
 import { ToolError, exitCodeOf, reportFailure } from '../../tools/shared/tool-error.ts';
@@ -47,7 +48,9 @@ resources/thumbnails/, and runs the thumbnails generator, from WSL with the Pebb
 Pick a panel walk for the face in the unit's paf.dev.config.json and build it with
 paf build <face> --dev first.
 
-  --emulator=<name>   the emulator to walk, emery by default
+  --emulator=<name>   the emulator to walk, emery by default. A panel the panels block leaves
+                      out of that watch is skipped, and its picture stays as it is.
+                      With --shots, the watch the screenshots came from
   --target=<target>   the build to install, for a face that ships several
   --shots=<folder>    crop the screenshots already in a folder rather than walking the emulator.
                       They are named shot_000.png, shot_001.png, and on, one a step of the walk
@@ -59,7 +62,7 @@ paf build <face> --dev first.
 export type ThumbnailArgs = {
   /** The face, or empty when only the usage was asked for. */
   face: string;
-  /** The emulator to walk. */
+  /** The emulator to walk, or the watch the --shots came from. */
   emulator: string;
   /** The target asked for with --target, or null to take the face's only one. */
   target: string | null;
@@ -165,7 +168,7 @@ export function checkBuild(header: string | null, headerTime: number, pbwTime: n
  * Step n is shot n, so the first step's panel comes out of shot_000.png. Each is cut where its size
  * sits on the screen, which the panels block says.
  *
- * @param steps The walk's steps, from resolveWalk.
+ * @param steps The steps the watch shows, from stepsOnWatch.
  * @param sizes Where each size sits, from the panels block.
  * @return The crops, in the walk's order.
  */
@@ -313,6 +316,27 @@ export function panelWalkOf(switches: DevSwitches, face: string, thumbnails: str
   return { steps: walk.steps, sizes: switches.panels.sizes, fingerprint: harnessFingerprint(switches, walk) };
 }
 
+/**
+ * The steps of a panel walk to shoot on one watch.
+ *
+ * A panel the watch leaves out draws nothing there, so it is skipped and the picture already on disk
+ * stays. A walk with nothing left to shoot stops the run, and names the watch.
+ *
+ * @param steps The walk's steps, from panelWalkOf.
+ * @param watch The watch being shot, such as emery.
+ * @param face The face, which a refusal names.
+ * @return The steps the watch shows.
+ */
+export function stepsOnWatch(steps: PanelStep[], watch: string, face: string): PanelStep[] {
+  const shown = stepsOn(steps, watch);
+
+  if (shown.length === 0) {
+    throw new ToolError(`${face}'s panels block leaves every panel of the walk out of ${watch}, so there is nothing to shoot there. Pick another watch with --emulator`);
+  }
+
+  return shown;
+}
+
 /** The face's panel walk, from the unit's paf.dev.config.json. */
 function panelWalk(face: string): { steps: PanelStep[]; sizes: Record<string, { crop: CropRect }>; fingerprint: string } {
   const switches = unitDevSwitches(WORKSPACE, face, true);
@@ -348,7 +372,8 @@ async function main(): Promise<void> {
     }
 
     const declared = faceTargetNames(args.face);
-    const { steps, sizes, fingerprint } = panelWalk(args.face);
+    const { steps: every, sizes, fingerprint } = panelWalk(args.face);
+    const steps = stepsOnWatch(every, args.emulator, args.face);
     const crops = cropPlan(steps, sizes);
     let shots: string;
 
@@ -375,6 +400,10 @@ async function main(): Promise<void> {
 
     for (const result of results) {
       console.log(`   ${result.status.padEnd(9)} ${result.file}`);
+    }
+
+    for (const step of every.filter((left) => !steps.includes(left))) {
+      console.log(`   ${'left out'.padEnd(9)} ${step.panel}-${step.size}.png, which ${args.emulator} does not draw`);
     }
 
     const moved = results.filter((result) => result.status !== 'unchanged').length;

@@ -6,10 +6,12 @@
  * name by name, a named list has to keep its own order, and a panel the C cannot show has to stop the
  * build rather than leave a gap that shifts every picture after it. A step walk's `each` multiplies its
  * screens, so the count a tap has to step through is worked out with it, and a step that sets the key
- * each steps through has to stop the build, since its value would never show.
+ * each steps through has to stop the build, since its value would never show. A panel one watch leaves
+ * out draws nothing there, so a name the block gets wrong has to stop the build rather than let a blank
+ * be shot over a good picture.
  */
 import { describe, expect, test } from 'vitest';
-import { panelSteps, readPanels, readWalks, thumbnailPanels } from './dev-walks.ts';
+import { panelSteps, readPanels, readWalks, stepsOn, thumbnailPanels } from './dev-walks.ts';
 
 const FILE = 'mosaic/paf.dev.config.json';
 
@@ -22,6 +24,7 @@ const PANELS = readPanels(
       '2x2': { id: 1, crop: { left: 4, top: 72, width: 94, height: 83 } },
     },
     ids: { battery: 'MOD_SYSTEM_BATTERY', 'phone-battery': 75, steps: 'MOD_HEALTH_STEPS' },
+    leftOut: { emery: ['battery'], gabbro: ['steps', 'phone-battery'] },
   },
   FILE,
   ''
@@ -49,8 +52,8 @@ describe('panelSteps', () => {
     const result = panelSteps({ '1x2': ['steps', 'battery'] }, PANELS, [], 'gridlock');
 
     expect(result).toEqual([
-      { panel: 'steps', size: '1x2', panelId: 'MOD_HEALTH_STEPS', sizeId: 'MSIZE_1x2' },
-      { panel: 'battery', size: '1x2', panelId: 'MOD_SYSTEM_BATTERY', sizeId: 'MSIZE_1x2' },
+      { panel: 'steps', size: '1x2', panelId: 'MOD_HEALTH_STEPS', sizeId: 'MSIZE_1x2', leftOut: ['gabbro'] },
+      { panel: 'battery', size: '1x2', panelId: 'MOD_SYSTEM_BATTERY', sizeId: 'MSIZE_1x2', leftOut: ['emery'] },
     ]);
   });
 
@@ -66,6 +69,21 @@ describe('panelSteps', () => {
     const call = () => panelSteps({ '2x4': ['steps'] }, PANELS, [], 'gridlock');
 
     expect(call).toThrow("walks gridlock's panels at 2x4, which its panels block does not list. Its sizes are 1x2, 2x2");
+  });
+});
+
+describe('stepsOn', () => {
+  /** A panel kept on a watch that leaves it out is shot blank, and one dropped from a watch that draws it never gets a picture. */
+  test.each([
+    ['emery', ['phone-battery-1x2', 'steps-2x2']],
+    ['gabbro', ['battery-2x2']],
+    ['basalt', ['phone-battery-1x2', 'battery-2x2', 'steps-2x2']],
+  ])('gives %s the panels it draws, in the walk\'s order', (watch, expected) => {
+    const steps = panelSteps('all', PANELS, ['steps-2x2.png', 'battery-2x2.png', 'phone-battery-1x2.png'], 'gridlock');
+
+    const result = stepsOn(steps, watch).map((step) => `${step.panel}-${step.size}`);
+
+    expect(result).toEqual(expected);
   });
 });
 
@@ -141,6 +159,17 @@ describe('readPanels', () => {
     const call = () => readPanels({ sizes: { '1x2': { id: 0, crop: { left: 0, top: 0, width: 1, height: 1 } } }, ids: { battery: 'MOD BATTERY' } }, FILE, '');
 
     expect(call).toThrow(`${FILE} sets panels.ids.battery to "MOD BATTERY". It takes a whole number or a C name`);
+  });
+
+  /** A misspelled panel or watch would skip nothing, and the blank would be shot over the good picture. */
+  test.each([
+    ['a panel with no id', { gabbro: ['heart-rat'] }, 'sets panels.leftOut.gabbro to leave out heart-rat, which panels.ids does not list'],
+    ['a watch Pebble does not build for', { gabro: ['heart-rate'] }, 'sets panels.leftOut.gabro, which is not a watch Pebble builds for'],
+    ['a panel on its own rather than a list', { gabbro: 'heart-rate' }, 'sets panels.leftOut.gabbro to "heart-rate". It takes a list of panel names'],
+  ])('refuses leaving out %s', (_name, leftOut, message) => {
+    const call = () => readPanels({ sizes: { '1x2': { id: 0, crop: { left: 0, top: 0, width: 1, height: 1 } } }, ids: { 'heart-rate': 1 }, leftOut }, FILE, '');
+
+    expect(call).toThrow(`${FILE} ${message}`);
   });
 
   /** The include goes into a #include line as written, so a quote in it would end the line early. */

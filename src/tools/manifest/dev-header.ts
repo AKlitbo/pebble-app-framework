@@ -26,7 +26,7 @@ import { ToolError } from '../shared/tool-error.ts';
 import { STORE_NAMES, checkStoresFit, type DevStores, type EventSeed, type HealthSeed, type StockSeed, type SystemSeed, type WeatherSeed } from './dev-seeds.ts';
 import { clockText } from './dev-fields.ts';
 import { checkSettingKeys, dictSize, type DevValue } from './dev-settings.ts';
-import { panelSteps, type DevEach, type PanelStep } from './dev-walks.ts';
+import { panelSteps, stepsOn, type DevEach, type PanelStep } from './dev-walks.ts';
 import { pickedWalk, withStepScene, type DevDate, type DevSwitches } from './dev-switches.ts';
 
 /** Where the header sits in a sandbox, beside the settings page's header on the include path. */
@@ -500,6 +500,34 @@ export function completeSteps(steps: StepScreen[], launch: Record<string, DevVal
   });
 }
 
+/** Lines that build on every watch but the ones named, or the lines as they are when none is. */
+function exceptOn(watches: string[], lines: string[]): string[] {
+  if (watches.length === 0) {
+    return lines;
+  }
+
+  return [`#if ${watches.map((watch) => `!defined(PBL_PLATFORM_${watch.toUpperCase()})`).join(' && ')}`, ...lines, '#endif'];
+}
+
+/**
+ * The lines for a panel walk. One header builds for every watch, so a panel a watch leaves out sits in
+ * a guard, and the count comes from the table the watch is left with. A watch that leaves out every
+ * panel of the walk gets no walk, and shows the launch screen.
+ */
+function panelWalkLines(steps: PanelStep[], headers: string[]): string[] {
+  const none = [...new Set(steps.flatMap((step) => step.leftOut))].filter((watch) => stepsOn(steps, watch).length === 0);
+  const rows = steps.flatMap((step) => exceptOn(step.leftOut, [`    { ${step.panelId}, ${step.sizeId} }, // ${step.panel}-${step.size}`]));
+
+  return [
+    ...headers.map((header) => `#include ${cString(header)}`),
+    ...exceptOn(none, [
+      '#define DEV_CONFIG_WALK_PANELS 1',
+      '#define DEV_CONFIG_WALK_COUNT ARRAY_LENGTH(s_dev_panels)',
+      ...table('DevPanel', 's_dev_panels', rows, '{ 0, 0 }'),
+    ]),
+  ];
+}
+
 /**
  * The lines for the walk, and the biggest dictionary one of its screens needs. A panel walk's ids come
  * from its headers, and each step of a step walk points at its set of readings by the place given for
@@ -511,15 +539,7 @@ function walkLines(walk: ResolvedWalk, panelHeaders: string[], readings: number[
   }
 
   if (walk.kind === 'panels') {
-    return {
-      lines: [
-        ...panelHeaders.map((header) => `#include ${cString(header)}`),
-        '#define DEV_CONFIG_WALK_PANELS 1',
-        `#define DEV_CONFIG_WALK_COUNT ${walk.steps.length}`,
-        ...table('DevPanel', 's_dev_panels', walk.steps.map((step) => `    { ${step.panelId}, ${step.sizeId} }, // ${step.panel}-${step.size}`), '{ 0, 0 }'),
-      ],
-      dict: 0,
-    };
+    return { lines: panelWalkLines(walk.steps, panelHeaders), dict: 0 };
   }
 
   const each = walk.each;

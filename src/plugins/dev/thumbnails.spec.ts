@@ -4,7 +4,8 @@
  * Each screenshot is matched to its panel by its place in the walk, so the order of the crops, the
  * rectangle each one cuts, and the check that the walk on the emulator came back to its start are what
  * keep a picture from landing under another panel's name. The pictures are committed, so one that draws
- * what is already there must leave the file alone, which PNG bytes alone cannot tell.
+ * what is already there must leave the file alone, which PNG bytes alone cannot tell. A panel the watch
+ * being shot does not draw must leave its file alone too, since its shot is a blank.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -13,7 +14,7 @@ import { describe, expect, test } from 'vitest';
 import { tempDir } from '../../ts/testing/temp-dir.ts';
 import { harnessFingerprint } from '../../tools/manifest/dev-header.ts';
 import { readDevHarness } from '../../tools/manifest/dev-switches.ts';
-import { checkBuild, cropPlan, cropShots, panelWalkOf, parseThumbnailArgs, pixelsOf, samePixels, shootSteps } from './thumbnails.ts';
+import { checkBuild, cropPlan, cropShots, panelWalkOf, parseThumbnailArgs, pixelsOf, samePixels, shootSteps, stepsOnWatch } from './thumbnails.ts';
 import type { WalkIo } from './tap-walk.ts';
 
 /** Where a 1x2 and a 2x2 sit on Gridlock's screen when a panel is shown on its own. */
@@ -43,8 +44,8 @@ describe('cropPlan', () => {
   /** Step n is shot n, so an order out of step with the walk would name every picture after the wrong panel. */
   test('cuts each step out of its own shot at its size\'s place', () => {
     const steps = [
-      { panel: 'phone-battery', size: '1x2', panelId: '75', sizeId: '0' },
-      { panel: 'phone-battery', size: '2x2', panelId: '75', sizeId: '1' },
+      { panel: 'phone-battery', size: '1x2', panelId: '75', sizeId: '0', leftOut: [] },
+      { panel: 'phone-battery', size: '2x2', panelId: '75', sizeId: '1', leftOut: [] },
     ];
 
     const result = cropPlan(steps, SIZES);
@@ -64,7 +65,7 @@ describe('cropShots', () => {
 
     fs.writeFileSync(path.join(shots, 'shot_000.png'), await screen(SIZES['1x2'].crop, { r: 0, g: 255, b: 0 }));
 
-    const result = await cropShots(cropPlan([{ panel: 'steps', size: '1x2', panelId: '6', sizeId: '0' }], SIZES), shots, out);
+    const result = await cropShots(cropPlan([{ panel: 'steps', size: '1x2', panelId: '6', sizeId: '0', leftOut: [] }], SIZES), shots, out);
 
     expect(result).toEqual([{ file: 'steps-1x2.png', status: 'new' }]);
     expect(await corner(path.join(out, 'steps-1x2.png'))).toEqual([0, 255, 0]);
@@ -74,7 +75,7 @@ describe('cropShots', () => {
   test('leaves a picture with the same pixels alone', async () => {
     const shots = tempDir('thumbnail-shots-');
     const out = tempDir('thumbnail-out-');
-    const crops = cropPlan([{ panel: 'steps', size: '1x2', panelId: '6', sizeId: '0' }], SIZES);
+    const crops = cropPlan([{ panel: 'steps', size: '1x2', panelId: '6', sizeId: '0', leftOut: [] }], SIZES);
 
     fs.writeFileSync(path.join(shots, 'shot_000.png'), await screen(SIZES['1x2'].crop, { r: 0, g: 255, b: 0 }));
     const committed = await sharp({ create: { width: 94, height: 40, channels: 4, background: { r: 0, g: 255, b: 0, alpha: 1 } } }).png({ compressionLevel: 0 }).toBuffer();
@@ -101,7 +102,7 @@ describe('cropShots', () => {
 
   /** A walk cut short leaves its last steps with no shot, and their pictures would quietly stay as they were. */
   test('refuses a step with no shot', async () => {
-    const crops = cropPlan([{ panel: 'steps', size: '1x2', panelId: '6', sizeId: '0' }], SIZES);
+    const crops = cropPlan([{ panel: 'steps', size: '1x2', panelId: '6', sizeId: '0', leftOut: [] }], SIZES);
 
     const call = cropShots(crops, tempDir('thumbnail-shots-'), tempDir('thumbnail-out-'));
 
@@ -201,7 +202,7 @@ describe('harnessFingerprint', () => {
   /** A walk one step shorter has to read as another build, or a stale one would pass the check. */
   test('changes when the walk loses a step', () => {
     const switches = readDevHarness({}, 'paf.dev.config.json', () => []).unit;
-    const step = { panel: 'steps', size: '1x2', panelId: '6', sizeId: '0' };
+    const step = { panel: 'steps', size: '1x2', panelId: '6', sizeId: '0', leftOut: [] };
     const both = harnessFingerprint(switches, { kind: 'panels', steps: [step, { ...step, panel: 'calories' }] });
 
     const result = harnessFingerprint(switches, { kind: 'panels', steps: [step] });
@@ -222,6 +223,52 @@ describe('panelWalkOf', () => {
     const call = () => panelWalkOf(switches, 'gridlock', []);
 
     expect(call).toThrow("the thumbnails come from a panel walk, but gridlock's walk in paf.dev.config.json is presets");
+  });
+});
+
+describe('stepsOnWatch', () => {
+  const SPLIT = {
+    walk: 'thumbnails',
+    walks: { thumbnails: { panels: 'all' } },
+    panels: {
+      sizes: { '1x2': { id: 0, crop: { left: 4, top: 94, width: 94, height: 40 } } },
+      ids: { calories: 1, 'stacked-clock': 2, steps: 3 },
+      leftOut: { emery: ['stacked-clock'] },
+    },
+  };
+
+  /** The walk's steps for a face with the panels named. */
+  function stepsFor(panels: string[]) {
+    const switches = readDevHarness(SPLIT, 'paf.dev.config.json', () => []).unit;
+
+    return panelWalkOf(switches, 'gridlock', panels.map((panel) => `${panel}-1x2.png`)).steps;
+  }
+
+  /**
+   * A clock only the round watch draws was shot on emery as a blank, over its good picture. The shots
+   * after it have to close up too, since the watch skips the step, or each lands one name late.
+   */
+  test('leaves the picture of a panel the watch does not draw alone', async () => {
+    const shots = tempDir('thumbnails-');
+    const out = tempDir('thumbnails-');
+    const green = { r: 0, g: 255, b: 0 };
+
+    fs.writeFileSync(path.join(shots, 'shot_000.png'), await screen(SIZES['1x2'].crop, { r: 255, g: 0, b: 0 }));
+    fs.writeFileSync(path.join(shots, 'shot_001.png'), await screen(SIZES['1x2'].crop, green));
+    fs.writeFileSync(path.join(out, 'stacked-clock-1x2.png'), 'the good picture');
+
+    const result = await cropShots(cropPlan(stepsOnWatch(stepsFor(['calories', 'stacked-clock', 'steps']), 'emery', 'gridlock'), SIZES), shots, out);
+
+    expect(result.map((crop) => crop.file)).toEqual(['calories-1x2.png', 'steps-1x2.png']);
+    expect(await corner(path.join(out, 'steps-1x2.png'))).toEqual([0, 255, 0]);
+    expect(fs.readFileSync(path.join(out, 'stacked-clock-1x2.png'), 'utf8')).toBe('the good picture');
+  });
+
+  /** A walk of one round clock shot on emery would otherwise report no pictures and look like it worked. */
+  test('refuses a watch that draws none of the walk', () => {
+    const call = () => stepsOnWatch(stepsFor(['stacked-clock']), 'emery', 'gridlock');
+
+    expect(call).toThrow("gridlock's panels block leaves every panel of the walk out of emery");
   });
 });
 

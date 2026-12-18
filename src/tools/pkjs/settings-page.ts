@@ -33,6 +33,7 @@ import { PROVIDERS, readProviders } from '../manifest/providers.ts';
 import { customClayShape } from '../../ts/clay/custom-fn.ts';
 import { readChoice } from '../../ts/pkjs/settings-store.ts';
 import { stubModuleLoad } from '../../ts/testing/module-load.ts';
+import { PEBBLE_PLATFORMS } from '../shared/pebble.ts';
 import { ToolError } from '../shared/tool-error.ts';
 import { isObject } from '../shared/values.ts';
 import { pageForWatch, settingsPageUrl, watchPlatform, type PreviewLoaders } from '../../ts/clay/preview-pictures.ts';
@@ -51,13 +52,6 @@ export const PAGE_HEADER = path.join('page', 'settings_page.h');
 
 /** The highest value a choice can count to, since the watch keeps a count in a uint8_t. */
 const CHOICE_MAX = 254;
-
-/**
- * Every platform the SDK builds a face for when its appinfo names no targetPlatforms, as SDK 4.44 ships
- * them. The waf build checks that the platforms a header was counted on cover every one it builds, so
- * an SDK that adds a platform stops the build rather than leaving that platform's page uncounted.
- */
-export const PEBBLE_PLATFORMS = ['aplite', 'basalt', 'chalk', 'diorite', 'emery', 'flint', 'gabbro'];
 
 /** The controls whose options are a list of choices the watch can be sent. */
 const CHOICE_TYPES = ['select', 'radiogroup', 'themePreview'];

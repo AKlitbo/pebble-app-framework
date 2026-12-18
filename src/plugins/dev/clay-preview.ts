@@ -242,9 +242,9 @@ function htmlFromDataUrl(url: string): string {
 /**
  * Fills the compiled emit/ the way the build does before the bundler reads it.
  *
- * That is the committed components, ical.js for a face that uses the calendar, and the entry files
- * written from the face's defines and providers, which decide whether its plugin code is there and
- * what its settings page offers. fillEmit runs them in the build's own order, with no other targets
+ * That is the committed components, the entry files written from the face's defines and providers,
+ * which decide whether its plugin code is there and what its settings page offers, and ical.js for a
+ * face whose calendar offers its iCal link. fillEmit runs them in the build's own order, with no other targets
  * to copy into.
  *
  * @param paths The paths for the face's sandbox.

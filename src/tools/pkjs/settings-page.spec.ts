@@ -53,7 +53,6 @@ import {
   platformsOf,
   PAGE_ONLY_KEYS,
   sandboxFingerprint,
-  PEBBLE_PLATFORMS,
   settingsPageHeader,
   startFacts,
   KNOWN_FIELDS,
@@ -64,6 +63,7 @@ import {
   type StartHost,
   type StartOptions,
 } from './settings-page.ts';
+import { PEBBLE_PLATFORMS } from '../shared/pebble.ts';
 
 /**
  * Loads a page the way clay-preview does, with the keys stood in as message_keys on a fresh emery phone,

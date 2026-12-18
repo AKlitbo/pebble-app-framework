@@ -22,14 +22,19 @@
  * screen for the thumbnails tool to crop it:
  *
  *     { "include": "panels.h", "sizes": { "1x2": { "id": "SIZE_SMALL", "crop": { "left": 0, "top": 100, "width": 100, "height": 40 } } },
- *       "ids": { "phone-battery": "MOD_SYSTEM_PHONE_BATTERY" } }
+ *       "ids": { "phone-battery": "MOD_SYSTEM_PHONE_BATTERY", "heart-rate": "MOD_HEALTH_HR" },
+ *       "leftOut": { "gabbro": ["heart-rate"] } }
  *
  * An id is a whole number or a C name, and the header named by `include` is where the C names come from.
  * A panel's name is its thumbnail's, so `phone-battery` at `1x2` is `phone-battery-1x2.png`.
+ *
+ * `leftOut` lists, by watch, the panels the face does not draw there. A panel walk skips them on that
+ * watch, since each would show an empty screen, and a shoot would write it over a good picture.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { faceDir } from '../shared/faces.ts';
+import { PEBBLE_PLATFORMS } from '../shared/pebble.ts';
 import { ToolError } from '../shared/tool-error.ts';
 import { isObject } from '../shared/values.ts';
 import { onlyKnown, sets, type Where } from './dev-fields.ts';
@@ -82,10 +87,12 @@ export type DevPanels = {
   sizes: Record<string, PanelSize>;
   /** Each panel's id, by its thumbnail name. */
   ids: Record<string, string>;
+  /** The panels each watch leaves out, by the watch's platform name. */
+  leftOut: Record<string, string[]>;
 };
 
-/** One step of a panel walk, resolved against the panels block. */
-export type PanelStep = { panel: string; size: string; panelId: string; sizeId: string };
+/** One step of a panel walk, resolved against the panels block, with the watches that skip it. */
+export type PanelStep = { panel: string; size: string; panelId: string; sizeId: string; leftOut: string[] };
 
 /** The names walks cannot take, since the dev plugin's own walk already has them. */
 const RESERVED_WALKS = ['themes'];
@@ -251,12 +258,46 @@ function cId(value: unknown, where: Where, field: string): string {
 }
 
 /**
+ * The panels each watch leaves out, as `{ "gabbro": ["heart-rate"] }`. A panel with no id is refused,
+ * since a misspelled one would still be shot on the watch it was meant to be skipped on.
+ */
+function readLeftOut(value: unknown, ids: Record<string, string>, where: Where): Record<string, string[]> {
+  if (!isObject(value)) {
+    throw new ToolError(`${sets(where, 'panels.leftOut', value)}. It takes the panels each watch leaves out, such as { "gabbro": ["heart-rate"] }`);
+  }
+
+  const leftOut: Record<string, string[]> = Object.create(null);
+
+  for (const [watch, panels] of Object.entries(value)) {
+    const at = `panels.leftOut.${watch}`;
+
+    if (!PEBBLE_PLATFORMS.includes(watch)) {
+      throw new ToolError(`${where.file} sets ${where.owner}${at}, which is not a watch Pebble builds for. The watches are ${PEBBLE_PLATFORMS.join(', ')}`);
+    }
+
+    if (!Array.isArray(panels) || !panels.every((panel) => typeof panel === 'string')) {
+      throw new ToolError(`${sets(where, at, panels)}. It takes a list of panel names, such as ["heart-rate"]`);
+    }
+
+    const unknown = panels.find((panel) => !(panel in ids));
+
+    if (unknown !== undefined) {
+      throw new ToolError(`${where.file} sets ${where.owner}${at} to leave out ${unknown}, which panels.ids does not list`);
+    }
+
+    leftOut[watch] = panels;
+  }
+
+  return leftOut;
+}
+
+/**
  * Reads a `panels` block.
  *
  * @param value The block as the file holds it.
  * @param file The file as a message names it.
  * @param owner `face-a's ` for a face's entry, or empty for the top of the file.
- * @return The headers, the sizes, and the ids.
+ * @return The headers, the sizes, the ids, and the panels each watch leaves out.
  */
 export function readPanels(value: unknown, file: string, owner: string): DevPanels {
   const where = { file, owner };
@@ -265,7 +306,7 @@ export function readPanels(value: unknown, file: string, owner: string): DevPane
     throw new ToolError(`${sets(where, 'panels', value)}. It takes { "sizes": {...}, "ids": {...} }, and an include when the ids are C names`);
   }
 
-  walkFields(value, ['include', 'sizes', 'ids'], where, 'panels');
+  walkFields(value, ['include', 'sizes', 'ids', 'leftOut'], where, 'panels');
 
   const include = value.include === undefined ? [] : Array.isArray(value.include) ? value.include : [value.include];
 
@@ -323,7 +364,7 @@ export function readPanels(value: unknown, file: string, owner: string): DevPane
     ids[panel] = cId(id, where, `panels.ids.${panel}`);
   }
 
-  return { include: include as string[], sizes, ids };
+  return { include: include as string[], sizes, ids, leftOut: value.leftOut === undefined ? {} : readLeftOut(value.leftOut, ids, where) };
 }
 
 /**
@@ -369,6 +410,9 @@ export function thumbnailPanels(files: string[], sizes: string[]): { panel: stri
  * A size the panels block does not list, or a panel with no id there, stops the build, since the
  * watch could not show it and the thumbnails tool could not crop it.
  *
+ * One build serves every watch the face targets, so the steps hold every panel, each with the watches
+ * that leave it out. stepsOn gives the ones a watch shows.
+ *
  * @param walk The walk's list, `"all"` or panels by size.
  * @param panels The panels block.
  * @param thumbnails The face's thumbnail file names, which `"all"` walks.
@@ -397,5 +441,21 @@ export function panelSteps(walk: 'all' | Record<string, string[]>, panels: DevPa
     return walk === 'all' ? atSize.sort((a, b) => (a.panel < b.panel ? -1 : a.panel > b.panel ? 1 : 0)) : atSize;
   });
 
-  return sorted.map(({ panel, size }) => ({ panel, size, panelId: panels.ids[panel], sizeId: panels.sizes[size].id }));
+  const skippedOn = (panel: string) => Object.keys(panels.leftOut).filter((watch) => panels.leftOut[watch].includes(panel));
+
+  return sorted.map(({ panel, size }) => ({ panel, size, panelId: panels.ids[panel], sizeId: panels.sizes[size].id, leftOut: skippedOn(panel) }));
+}
+
+/**
+ * The steps one watch shows, which is every step but the panels it leaves out.
+ *
+ * The build guards the same steps out of the watch's own table, so the nth step here is the nth screen
+ * on that watch.
+ *
+ * @param steps The walk's steps, from panelSteps.
+ * @param watch The watch's platform name, such as emery.
+ * @return The steps it shows, in the walk's order.
+ */
+export function stepsOn(steps: PanelStep[], watch: string): PanelStep[] {
+  return steps.filter((step) => !step.leftOut.includes(watch));
 }

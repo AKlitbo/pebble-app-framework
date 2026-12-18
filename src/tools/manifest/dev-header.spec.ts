@@ -109,7 +109,35 @@ describe('renderDevHeader', () => {
 
     const result = renderDevHeader(switches(file), FACTS);
 
-    expect(result).toContain('#include "engine/catalog.h"\n#define DEV_CONFIG_WALK_PANELS 1\n#define DEV_CONFIG_WALK_COUNT 1\nstatic const DevPanel s_dev_panels[] = {\n    { MOD_SYSTEM_PHONE_BATTERY, MSIZE_1x2 }, // phone-battery-1x2\n};');
+    expect(result).toContain('#include "engine/catalog.h"\n#define DEV_CONFIG_WALK_PANELS 1\n#define DEV_CONFIG_WALK_COUNT ARRAY_LENGTH(s_dev_panels)\nstatic const DevPanel s_dev_panels[] = {\n    { MOD_SYSTEM_PHONE_BATTERY, MSIZE_1x2 }, // phone-battery-1x2\n};');
+  });
+
+  /** The switches for a walk of a clock only gabbro draws and, when asked, a heart rate only emery does. */
+  function splitWalk(panels: string[]): DevSwitches {
+    return switches({
+      walk: 'new',
+      walks: { new: { panels: { '1x2': panels } } },
+      panels: {
+        sizes: { '1x2': { id: 0, crop: { left: 4, top: 94, width: 94, height: 40 } } },
+        ids: { 'stacked-clock': 20, 'heart-rate': 7 },
+        leftOut: { emery: ['stacked-clock'], gabbro: ['heart-rate'] },
+      },
+    });
+  }
+
+  /** One header builds for both watches, so a row with no guard steps a watch to a panel it draws nothing for. */
+  test('guards a panel out of the watch that leaves it out', () => {
+    const result = renderDevHeader(splitWalk(['stacked-clock', 'heart-rate']), FACTS);
+
+    expect(result).toContain('= {\n#if !defined(PBL_PLATFORM_EMERY)\n    { 20, 0 }, // stacked-clock-1x2\n#endif\n#if !defined(PBL_PLATFORM_GABBRO)\n    { 7, 0 }, // heart-rate-1x2\n#endif\n};');
+  });
+
+  /** A table left with no rows has a count of 0, and the walk's remainder by it stops the watch's build. */
+  test('builds no walk on a watch that leaves out every panel of it', () => {
+    const result = renderDevHeader(splitWalk(['stacked-clock']), FACTS);
+
+    expect(result).toContain('#if !defined(PBL_PLATFORM_EMERY)\n#define DEV_CONFIG_WALK_PANELS 1\n');
+    expect(result).toContain('#endif\n};\n#endif\n');
   });
 
   /** A setting on a key the face lacks would stop the C on an undeclared MESSAGE_KEY with nothing to say where it came from. */

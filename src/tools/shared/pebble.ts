@@ -1,5 +1,6 @@
 /**
- * Running pebble from a tool, and turning a failed run into a message and an exit code.
+ * Running pebble from a tool, and turning a failed run into a message and an exit code. The platforms
+ * the SDK builds for are here too.
  *
  * paf build and the dev plugin's tap walk both drive pebble, and a failure has to read and exit the
  * same way from either, whether pebble failed, was killed, ran out of time, or never started.
@@ -7,6 +8,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { ToolError, exitCodeOf } from './tool-error.ts';
+
+/**
+ * Every platform the SDK builds a face for when its appinfo names no targetPlatforms, as SDK 4.44 ships
+ * them. The waf build checks that the platforms a header was counted on cover every one it builds, so
+ * an SDK that adds a platform stops the build rather than leaving that platform's page uncounted.
+ */
+export const PEBBLE_PLATFORMS = ['aplite', 'basalt', 'chalk', 'diorite', 'emery', 'flint', 'gabbro'];
 
 /** What a pebble run reports back, as far as the tools read it. */
 export type PebbleRun = {
