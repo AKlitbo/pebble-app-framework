@@ -6,7 +6,7 @@
  * then opens it in Chromium through Playwright. A page hook mistake that every spec misses shows here
  * as a page that throws, a row that never hides, or a save that loses a value.
  *
- * It builds each fixture face under fixtures/ once, then gives each scenario in SCENARIOS its own
+ * It builds each of the dev plugin's fixture faces once, then gives each scenario in SCENARIOS its own
  * copy of its face's build with the scenario's defines and providers list, and previews it through
  * clay-preview with the scenario's --plugins and --settings files. The providers list goes through
  * the build's own check, so a scenario the build would refuse stops before its page is built. Each
@@ -47,32 +47,32 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import type { Browser, Page } from 'playwright';
-import { cleanEmit, compile, facePaths, writeTsconfig, type FacePaths, type FacePlace } from '../../tools/pkjs/build-pkjs.ts';
-import { checkMessageKeys } from '../../tools/manifest/build-manifests.ts';
-import { NO_START, fillAppinfo } from '../../tools/manifest/feature-keys.ts';
-import { readProviders } from '../../tools/manifest/providers.ts';
-import { ENGINE } from '../../tools/shared/paths.ts';
-import { stubModuleLoad } from '../../ts/testing/module-load.ts';
-import { ToolError, reportFailure } from '../../tools/shared/tool-error.ts';
-import { isMainScript } from '../../tools/shared/entry.ts';
-import { forgetCompiled, installHost, messageKeysOf, startFacts } from '../../tools/pkjs/settings-page.ts';
-import { fillPreviewEmit, readPluginsFile, renderPage, hasPluginDefines } from './clay-preview.ts';
-import { CLAY_ROW_PADDING } from '../../ts/clay/page-style-component.ts';
+import { cleanEmit, compile, facePaths, writeTsconfig, type FacePaths, type FacePlace } from '../src/tools/pkjs/build-pkjs.ts';
+import { checkMessageKeys } from '../src/tools/manifest/build-manifests.ts';
+import { NO_START, fillAppinfo } from '../src/tools/manifest/feature-keys.ts';
+import { readProviders } from '../src/tools/manifest/providers.ts';
+import { ENGINE } from '../src/tools/shared/paths.ts';
+import { stubModuleLoad } from '../src/ts/testing/module-load.ts';
+import { ToolError, reportFailure } from '../src/tools/shared/tool-error.ts';
+import { isMainScript } from '../src/tools/shared/entry.ts';
+import { forgetCompiled, installHost, messageKeysOf, startFacts } from '../src/tools/pkjs/settings-page.ts';
+import { fillPreviewEmit, readPluginsFile, renderPage, hasPluginDefines } from '../src/plugins/dev/clay-preview.ts';
+import { CLAY_ROW_PADDING } from '../src/ts/clay/page-style-component.ts';
 
 /** The folder holding the fixture faces, the plugins files, and the settings files. */
-export const FIXTURES = path.join(import.meta.dirname, 'fixtures');
+export const FIXTURES = path.join(ENGINE, 'plugins', 'dev', 'fixtures');
 
 /** The fixture face a scenario previews unless it names another. */
 export const FIXTURE_FACE = path.join(FIXTURES, 'face');
 
 /** The --plugins files the scenarios name. */
-export const PLUGIN_FILES = path.join(import.meta.dirname, 'fixtures', 'plugins');
+export const PLUGIN_FILES = path.join(FIXTURES, 'plugins');
 
 /** The --settings files the scenarios name, each a returning wearer's saved values. */
-export const SETTINGS_FILES = path.join(import.meta.dirname, 'fixtures', 'settings');
+export const SETTINGS_FILES = path.join(FIXTURES, 'settings');
 
 /** Where the builds and the pages go. */
-const OUT_DIR = path.join(import.meta.dirname, 'build', 'page-check');
+const OUT_DIR = path.join(ENGINE, 'plugins', 'dev', 'build', 'page-check');
 
 /** The fixture face's name, which the preview and the key check use. */
 const FACE = 'page-check';

@@ -12,7 +12,7 @@
  * appinfo, and writes what the watch needs from it into page/settings_page.h in each sandbox. That is a
  * SETTINGS_COUNT_<KEY> for each choice the page offers and a SETTINGS_DEFAULT_<KEY> for each default
  * it opens with, which the KNOWN_* macros and a face's own fields take their counts and defaults from.
- * The dev plugin's clay-preview and page-check load the page here too, so all three see the page the
+ * The dev plugin's clay-preview and tools/page-check.ts load the page here too, so all see the page the
  * phone would open.
  *
  * The phone's globals are stand-ins, a Pebble with a handful of calls and a localStorage, so a face

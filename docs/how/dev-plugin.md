@@ -335,7 +335,7 @@ The files under `src/plugins/dev/fixtures/plugins/` in the framework are worked 
 
 ## Checking the Page in a Browser
 
-[`page-check.ts`](../../src/plugins/dev/page-check.ts) builds the preview for a list of scenarios and opens each page in Playwright's headless Chromium. The specs check each piece of the settings page on its own, and this is the one check that runs the whole page the way the phone does, with the features' `page` hooks folded in and Clay drawing it. It runs in the framework repo, from its root:
+[`page-check.ts`](../../tools/page-check.ts) builds the preview for a list of scenarios and opens each page in Playwright's headless Chromium. The specs check each piece of the settings page on its own, and this is the one check that runs the whole page the way the phone does, with the features' `page` hooks folded in and Clay drawing it. It runs in the framework repo, from its root:
 
 ```sh
 npm run check:pages
