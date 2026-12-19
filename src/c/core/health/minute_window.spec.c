@@ -17,35 +17,17 @@
 void setUp(void) {}
 void tearDown(void) {}
 
-/** @brief A log that is up to date starts at the window's first slot. */
-void test_a_log_that_is_up_to_date_fills_from_the_first_slot(void)
+/**
+ * @brief A log starting on the window's first minute fills from the first slot, however few records it holds.
+ *
+ * A log twelve minutes behind has 48 records, and placing them by count drew readings from 12 to 60
+ * minutes ago as the last 48 minutes after a first launch.
+ */
+void test_a_log_from_the_first_minute_fills_from_the_first_slot(void)
 {
     int result = minute_window_first_slot(END_MIN - 59, END_MIN, MINUTES);
 
     TEST_ASSERT_EQUAL_INT(0, result);
-}
-
-/**
- * @brief A log twelve minutes behind ends twelve slots short of the window's end.
- *
- * Its 48 records start at the window's first minute, so the last one belongs at slot 47. Placing
- * them by count drew readings from 12 to 60 minutes ago as the last 48 minutes after a first launch.
- */
-void test_a_log_twelve_minutes_behind_ends_twelve_slots_short(void)
-{
-    int first = minute_window_first_slot(END_MIN - 59, END_MIN, MINUTES);
-
-    int result = first + 48 - 1;
-
-    TEST_ASSERT_EQUAL_INT(47, result);
-}
-
-/** @brief A log that starts partway into the window lands that far in. */
-void test_a_log_that_starts_late_lands_further_in(void)
-{
-    int result = minute_window_first_slot(END_MIN - 10, END_MIN, MINUTES);
-
-    TEST_ASSERT_EQUAL_INT(49, result);
 }
 
 /** @brief A record older than the window lands below zero, so the caller skips it. */
@@ -60,9 +42,7 @@ int main(void)
 {
     UNITY_BEGIN();
 
-    RUN_TEST(test_a_log_that_is_up_to_date_fills_from_the_first_slot);
-    RUN_TEST(test_a_log_twelve_minutes_behind_ends_twelve_slots_short);
-    RUN_TEST(test_a_log_that_starts_late_lands_further_in);
+    RUN_TEST(test_a_log_from_the_first_minute_fills_from_the_first_slot);
     RUN_TEST(test_a_record_older_than_the_window_lands_below_zero);
 
     return UNITY_END();

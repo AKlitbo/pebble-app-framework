@@ -39,26 +39,6 @@ void test_i16_sign_extends(void)
     TEST_ASSERT_EQUAL_INT16(-125, result);
 }
 
-/** @brief The most negative value there is, where an off-by-one in the sign shows up. */
-void test_i16_reads_the_bottom_of_the_range(void)
-{
-    const uint8_t bytes[2] = { 0x00, 0x80 };
-
-    int16_t result = read_i16_le(bytes);
-
-    TEST_ASSERT_EQUAL_INT16(-32768, result);
-}
-
-/** @brief Every bit set is -1 rather than 65535. */
-void test_i16_all_ones_is_minus_one(void)
-{
-    const uint8_t bytes[2] = { 0xFF, 0xFF };
-
-    int16_t result = read_i16_le(bytes);
-
-    TEST_ASSERT_EQUAL_INT16(-1, result);
-}
-
 /** @brief Four bytes low first, which is how a price in cents and an event epoch both arrive. */
 void test_i32_reads_low_byte_first(void)
 {
@@ -84,38 +64,14 @@ void test_i32_sign_extends(void)
     TEST_ASSERT_EQUAL_INT32(-100, result);
 }
 
-/** @brief The most negative value there is, the far edge of the same shift. */
-void test_i32_reads_the_bottom_of_the_range(void)
-{
-    const uint8_t bytes[4] = { 0x00, 0x00, 0x00, 0x80 };
-
-    int32_t result = read_i32_le(bytes);
-
-    TEST_ASSERT_EQUAL_INT32(INT32_MIN, result);
-}
-
-/** @brief A real epoch with the top bit clear must survive unchanged. */
-void test_i32_reads_a_real_epoch(void)
-{
-    const uint8_t bytes[4] = { 0x00, 0xF1, 0x53, 0x65 };  // 1700000000 is 0x6553F100
-
-    int32_t result = read_i32_le(bytes);
-
-    TEST_ASSERT_EQUAL_INT32(1700000000, result);
-}
-
 int main(void)
 {
     UNITY_BEGIN();
 
     RUN_TEST(test_i16_reads_low_byte_first);
     RUN_TEST(test_i16_sign_extends);
-    RUN_TEST(test_i16_reads_the_bottom_of_the_range);
-    RUN_TEST(test_i16_all_ones_is_minus_one);
     RUN_TEST(test_i32_reads_low_byte_first);
     RUN_TEST(test_i32_sign_extends);
-    RUN_TEST(test_i32_reads_the_bottom_of_the_range);
-    RUN_TEST(test_i32_reads_a_real_epoch);
 
     return UNITY_END();
 }

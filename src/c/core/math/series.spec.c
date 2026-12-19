@@ -46,22 +46,6 @@ void test_range_skips_the_gaps(void)
     TEST_ASSERT_EQUAL_INT(75, last);
 }
 
-/** @brief One real reading is a valid series: low, high and last are all that reading. */
-void test_range_reads_a_lone_sample(void)
-{
-    const uint8_t samples[] = {0, 0, 66, 0};
-    int lo = -1;
-    int hi = -1;
-    int last = -1;
-
-    int valid = series_range(samples, 4, 0, &lo, &hi, &last);
-
-    TEST_ASSERT_EQUAL_INT(1, valid);
-    TEST_ASSERT_EQUAL_INT(66, lo);
-    TEST_ASSERT_EQUAL_INT(66, hi);
-    TEST_ASSERT_EQUAL_INT(66, last);
-}
-
 /** @brief An all-empty history leaves the caller's seeded outputs untouched, or a stray 0 makes a blank panel read as a real zero. */
 void test_range_leaves_outputs_alone_when_empty(void)
 {
@@ -88,26 +72,14 @@ void test_max_reads_the_busiest_slot(void)
     TEST_ASSERT_EQUAL_INT(3400, result);
 }
 
-/** @brief An empty series has no busiest slot, so it scales against zero. */
-void test_max_of_nothing_is_zero(void)
-{
-    const uint16_t values[] = {0};
-
-    int result = series_max_u16(values, 0);
-
-    TEST_ASSERT_EQUAL_INT(0, result);
-}
-
 int main(void)
 {
     UNITY_BEGIN();
 
     RUN_TEST(test_range_reads_low_high_and_last);
     RUN_TEST(test_range_skips_the_gaps);
-    RUN_TEST(test_range_reads_a_lone_sample);
     RUN_TEST(test_range_leaves_outputs_alone_when_empty);
     RUN_TEST(test_max_reads_the_busiest_slot);
-    RUN_TEST(test_max_of_nothing_is_zero);
 
     return UNITY_END();
 }

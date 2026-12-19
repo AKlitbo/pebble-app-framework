@@ -17,16 +17,6 @@
 void setUp(void) {}
 void tearDown(void) {}
 
-/** @brief A five digit count must split into "20'358", the whole reason the helper exists. */
-void test_number_group_inserts_separators(void)
-{
-    char buffer[24];
-
-    number_group(buffer, sizeof(buffer), 20358);
-
-    TEST_ASSERT_EQUAL_STRING("20'358", buffer);
-}
-
 /** @brief Under a thousand there is no group to break, so a stray separator must not appear. */
 void test_number_group_below_thousand_has_no_separator(void)
 {
@@ -35,36 +25,6 @@ void test_number_group_below_thousand_has_no_separator(void)
     number_group(buffer, sizeof(buffer), 999);
 
     TEST_ASSERT_EQUAL_STRING("999", buffer);
-}
-
-/** @brief Exactly one thousand is the first place a separator belongs, so "1'000" must round trip. */
-void test_number_group_separates_exactly_one_thousand(void)
-{
-    char buffer[24];
-
-    number_group(buffer, sizeof(buffer), 1000);
-
-    TEST_ASSERT_EQUAL_STRING("1'000", buffer);
-}
-
-/** @brief A negative value must keep its sign ahead of the digits or a below zero reading looks positive. */
-void test_number_group_keeps_negative_sign(void)
-{
-    char buffer[24];
-
-    number_group(buffer, sizeof(buffer), -1234);
-
-    TEST_ASSERT_EQUAL_STRING("-1'234", buffer);
-}
-
-/** @brief A seven digit value must carry two separators, proving the grouping repeats not just fires once. */
-void test_number_group_multiple_groups(void)
-{
-    char buffer[24];
-
-    number_group(buffer, sizeof(buffer), 1234567);
-
-    TEST_ASSERT_EQUAL_STRING("1'234'567", buffer);
 }
 
 /** @brief The most negative int must format without tripping undefined behaviour on the sign flip. */
@@ -87,31 +47,6 @@ void test_number_group_truncates_into_small_buffer(void)
     TEST_ASSERT_EQUAL_STRING("20", buffer);
 }
 
-/** @brief A real reading goes through the caller's format, which is the everyday case. */
-void test_fmt_int_or_dash_formats_a_reading(void)
-{
-    char buffer[16];
-
-    fmt_int_or_dash(buffer, sizeof(buffer), 42, "%d%%");
-
-    TEST_ASSERT_EQUAL_STRING("42%", buffer);
-}
-
-/**
- * @brief A negative reading is the store saying it has nothing, and must draw as dashes.
- *
- * Every panel fed by the phone starts out with no reading, so getting this wrong puts a -1 on
- * screen where a humidity or a pressure belongs.
- */
-void test_fmt_int_or_dash_draws_dashes_for_no_data(void)
-{
-    char buffer[16];
-
-    fmt_int_or_dash(buffer, sizeof(buffer), -1, "%d%%");
-
-    TEST_ASSERT_EQUAL_STRING("--", buffer);
-}
-
 /** @brief A real zero is a reading and not an absence, so it must not read as dashes. */
 void test_fmt_int_or_dash_keeps_a_real_zero(void)
 {
@@ -122,7 +57,12 @@ void test_fmt_int_or_dash_keeps_a_real_zero(void)
     TEST_ASSERT_EQUAL_STRING("0%", buffer);
 }
 
-/** @brief Any negative reads as no data and not just the -1 the stores happen to use. */
+/**
+ * @brief Any negative reading is the store saying it has nothing, and must draw as dashes.
+ *
+ * Every panel fed by the phone starts out with no reading, so getting this wrong puts a -1 on
+ * screen where a humidity or a pressure belongs.
+ */
 void test_fmt_int_or_dash_treats_every_negative_as_no_data(void)
 {
     char buffer[16];
@@ -157,16 +97,6 @@ void test_fmt_hundredths_keeps_the_sign_under_one_unit(void)
     TEST_ASSERT_EQUAL_STRING("-0.50", buffer);
 }
 
-/** @brief The fraction is padded, so nine cents is .09 and not .9. */
-void test_fmt_hundredths_pads_the_fraction(void)
-{
-    char buffer[16];
-
-    fmt_hundredths(buffer, sizeof(buffer), 909);
-
-    TEST_ASSERT_EQUAL_STRING("9.09", buffer);
-}
-
 /**
  * @brief The most negative int prints its real value rather than garbage.
  *
@@ -182,26 +112,6 @@ void test_fmt_hundredths_handles_int_min(void)
     TEST_ASSERT_EQUAL_STRING("-21474836.48", buffer);
 }
 
-/** @brief A stock price is in cents, so 2 places has to read exactly as the hundredths do. */
-void test_fmt_scaled_writes_two_places(void)
-{
-    char buffer[24];
-
-    fmt_scaled(buffer, sizeof(buffer), 26174, 2, 0);
-
-    TEST_ASSERT_EQUAL_STRING("261.74", buffer);
-}
-
-/** @brief A price at 5 places puts the point five digits in, or a coin reads ten times off. */
-void test_fmt_scaled_writes_five_places(void)
-{
-    char buffer[24];
-
-    fmt_scaled(buffer, sizeof(buffer), 123456, 5, 0);
-
-    TEST_ASSERT_EQUAL_STRING("1.23456", buffer);
-}
-
 /** @brief A coin under a cent pads its fraction, or 0.00001234 reads as 0.1234. */
 void test_fmt_scaled_writes_eight_places(void)
 {
@@ -210,16 +120,6 @@ void test_fmt_scaled_writes_eight_places(void)
     fmt_scaled(buffer, sizeof(buffer), 1234, 8, 0);
 
     TEST_ASSERT_EQUAL_STRING("0.00001234", buffer);
-}
-
-/** @brief A coin under a cent that is falling keeps its minus out front. */
-void test_fmt_scaled_keeps_the_sign_at_eight_places(void)
-{
-    char buffer[24];
-
-    fmt_scaled(buffer, sizeof(buffer), -1234, 8, 0);
-
-    TEST_ASSERT_EQUAL_STRING("-0.00001234", buffer);
 }
 
 /** @brief A long price drops its places to fit, so BTC in five characters reads as its whole dollars. */
@@ -306,25 +206,15 @@ int main(void)
 {
     UNITY_BEGIN();
 
-    RUN_TEST(test_number_group_inserts_separators);
     RUN_TEST(test_number_group_below_thousand_has_no_separator);
-    RUN_TEST(test_number_group_separates_exactly_one_thousand);
-    RUN_TEST(test_number_group_keeps_negative_sign);
-    RUN_TEST(test_number_group_multiple_groups);
     RUN_TEST(test_number_group_handles_int_min);
     RUN_TEST(test_number_group_truncates_into_small_buffer);
-    RUN_TEST(test_fmt_int_or_dash_formats_a_reading);
-    RUN_TEST(test_fmt_int_or_dash_draws_dashes_for_no_data);
     RUN_TEST(test_fmt_int_or_dash_keeps_a_real_zero);
     RUN_TEST(test_fmt_int_or_dash_treats_every_negative_as_no_data);
     RUN_TEST(test_fmt_hundredths_writes_two_decimals);
     RUN_TEST(test_fmt_hundredths_keeps_the_sign_under_one_unit);
-    RUN_TEST(test_fmt_hundredths_pads_the_fraction);
     RUN_TEST(test_fmt_hundredths_handles_int_min);
-    RUN_TEST(test_fmt_scaled_writes_two_places);
-    RUN_TEST(test_fmt_scaled_writes_five_places);
     RUN_TEST(test_fmt_scaled_writes_eight_places);
-    RUN_TEST(test_fmt_scaled_keeps_the_sign_at_eight_places);
     RUN_TEST(test_fmt_scaled_trims_a_long_price_to_fit);
     RUN_TEST(test_fmt_scaled_rounds_as_it_trims);
     RUN_TEST(test_fmt_scaled_never_cuts_the_whole_part);

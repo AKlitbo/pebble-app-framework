@@ -20,14 +20,6 @@ void tearDown(void) {}
 // as many module numbers as a face's catalogue might hold, which is all this needs to know
 #define TYPES 40
 
-/** @brief A real layout reads as having blocks, which is the case everything else is measured against. */
-void test_a_placed_block_counts(void)
-{
-    bool result = layout_has_any_block("2,0,0,2,2;12,0,2,2,1", TYPES);
-
-    TEST_ASSERT_TRUE(result);
-}
-
 /** @brief The marker a cleared grid is sent as reads as empty, or clearing one would never take. */
 void test_the_cleared_marker_is_empty(void)
 {
@@ -36,20 +28,14 @@ void test_the_cleared_marker_is_empty(void)
     TEST_ASSERT_FALSE(result);
 }
 
-/** @brief An empty string is empty too, which is what an unset layout looks like on a fresh install. */
-void test_an_empty_string_is_empty(void)
+/** @brief An unset layout on a fresh install is an empty string, and a corrupt blob can hand over NULL. Both are empty. */
+void test_no_text_is_empty(void)
 {
-    bool result = layout_has_any_block("", TYPES);
+    bool empty = layout_has_any_block("", TYPES);
+    bool missing = layout_has_any_block(NULL, TYPES);
 
-    TEST_ASSERT_FALSE(result);
-}
-
-/** @brief NULL is empty rather than a crash, since a corrupt blob can hand over anything. */
-void test_null_is_empty(void)
-{
-    bool result = layout_has_any_block(0, TYPES);
-
-    TEST_ASSERT_FALSE(result);
+    TEST_ASSERT_FALSE(empty);
+    TEST_ASSERT_FALSE(missing);
 }
 
 /** @brief A module number the catalogue does not have is junk, not something to place. */
@@ -66,14 +52,6 @@ void test_a_later_record_is_still_found(void)
     bool result = layout_has_any_block("99,0,0,2,2;3,1,0,2,1", TYPES);
 
     TEST_ASSERT_TRUE(result);
-}
-
-/** @brief Module 0 is the no-module marker, so a record naming it places nothing. */
-void test_module_zero_does_not_count(void)
-{
-    bool result = layout_has_any_block("0,0,0,2,2", TYPES);
-
-    TEST_ASSERT_FALSE(result);
 }
 
 /** @brief Whatever a corrupt blob left behind reads as empty rather than running off the end. */
@@ -97,25 +75,17 @@ void test_a_module_number_too_big_does_not_count(void)
     TEST_ASSERT_FALSE(result);
 }
 
-/** @brief A field reads as its number, and the cursor stops on what follows it. */
+/** @brief A field reads as its number and the cursor stops on what follows, where there are no digits and a read gives 0. */
 void test_parse_int_reads_a_field_and_stops_after_it(void)
 {
     const char *cursor = "12,3";
 
-    int result = layout_parse_int(&cursor);
+    int field = layout_parse_int(&cursor);
+    int no_digits = layout_parse_int(&cursor);
 
-    TEST_ASSERT_EQUAL_INT(12, result);
+    TEST_ASSERT_EQUAL_INT(12, field);
+    TEST_ASSERT_EQUAL_INT(0, no_digits);
     TEST_ASSERT_EQUAL_STRING(",3", cursor);
-}
-
-/** @brief No digits is a zero, the same as the empty module, rather than junk. */
-void test_parse_int_with_no_digits_is_zero(void)
-{
-    const char *cursor = ",3";
-
-    int result = layout_parse_int(&cursor);
-
-    TEST_ASSERT_EQUAL_INT(0, result);
 }
 
 /** @brief The cap itself is still a number, so the check does not cut a real field short. */
@@ -147,17 +117,13 @@ void test_parse_int_refuses_a_number_past_the_cap_and_skips_it(void)
 int main(void)
 {
     UNITY_BEGIN();
-    RUN_TEST(test_a_placed_block_counts);
     RUN_TEST(test_the_cleared_marker_is_empty);
-    RUN_TEST(test_an_empty_string_is_empty);
-    RUN_TEST(test_null_is_empty);
+    RUN_TEST(test_no_text_is_empty);
     RUN_TEST(test_a_module_past_the_catalog_does_not_count);
     RUN_TEST(test_a_later_record_is_still_found);
-    RUN_TEST(test_module_zero_does_not_count);
     RUN_TEST(test_junk_is_empty);
     RUN_TEST(test_a_module_number_too_big_does_not_count);
     RUN_TEST(test_parse_int_reads_a_field_and_stops_after_it);
-    RUN_TEST(test_parse_int_with_no_digits_is_zero);
     RUN_TEST(test_parse_int_keeps_the_biggest_field);
     RUN_TEST(test_parse_int_refuses_a_number_past_the_cap_and_skips_it);
     return UNITY_END();

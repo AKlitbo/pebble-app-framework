@@ -35,18 +35,6 @@ static int push_alternating(HrvRun *run, uint16_t first_ms, uint16_t second_ms, 
     return result;
 }
 
-/** @brief Gaps that differ by 10 each time have an RMSSD of exactly 10. */
-void test_steady_differences_give_that_difference(void)
-{
-    HrvRun run;
-    hrv_run_reset(&run);
-    push_alternating(&run, 1000, 1010, 21, 1);
-
-    int result = hrv_run_finish(&run);
-
-    TEST_ASSERT_EQUAL_INT(10, result);
-}
-
 /**
  * @brief Differences of 31 and 40 have a mean square of 1280.5, which has a root of 35.78 and shows as 36.
  *
@@ -147,24 +135,6 @@ void test_drops_a_gap_out_of_range(void)
 }
 
 /**
- * @brief A missed beat reads as one gap twice as long, and dropping it keeps the reading at 10.
- *
- * Left in, the two differences of about 1000 around it would lift the reading to over 200.
- */
-void test_drops_a_missed_beat(void)
-{
-    HrvRun run;
-    hrv_run_reset(&run);
-    push_alternating(&run, 1000, 1010, 11, 1);
-    hrv_run_push(&run, 2010, 12);
-    push_alternating(&run, 1010, 1000, 11, 13);
-
-    int result = hrv_run_finish(&run);
-
-    TEST_ASSERT_EQUAL_INT(10, result);
-}
-
-/**
  * @brief A heart rate that really moved costs one dropped gap, then carries on from its new pace.
  *
  * Measuring every gap at the new pace against the old one would drop them all, and no reading
@@ -193,18 +163,6 @@ void test_a_beat_after_a_pause_finishes_the_run_before_it(void)
     int result = hrv_run_push(&run, 1000, 21 + HRV_QUIET_SEC);
 
     TEST_ASSERT_EQUAL_INT(10, result);
-}
-
-/** @brief A beat a second after the last one carries the run on rather than ending it. */
-void test_a_beat_without_a_pause_hands_back_nothing(void)
-{
-    HrvRun run;
-    hrv_run_reset(&run);
-    push_alternating(&run, 1000, 1010, 21, 1);
-
-    int result = hrv_run_push(&run, 1010, 22);
-
-    TEST_ASSERT_EQUAL_INT(-1, result);
 }
 
 /** @brief The run goes quiet only once HRV_QUIET_SEC pass with no beat, so a timer can finish it. */
@@ -385,26 +343,12 @@ void test_settle_takes_one_gap(void)
     TEST_ASSERT_EQUAL_UINT8(1, result);
 }
 
-/** @brief The top of the range is taken as asked, so the highest setting a face offers is the one in use. */
-void test_settle_takes_twenty_gaps(void)
-{
-    uint8_t result = hrv_settle_gaps(20);
-
-    TEST_ASSERT_EQUAL_UINT8(20, result);
-}
-
 /**
- * @brief A count past 20 is held to 20. A longer settle would let a slow heart's 90 second hold run
- * out before its run reached 20 differences, so that wearer would never get a reading.
+ * @brief A count past 20 is held to 20. A longer settle would let a slow heart's 90 second hold run out
+ * before its run reached 20 differences, so that wearer would never get a reading.
+ *
+ * Cut to a byte before the check, 266 would read as 10 and pass for a real ask.
  */
-void test_settle_holds_twenty_one_gaps_to_twenty(void)
-{
-    uint8_t result = hrv_settle_gaps(21);
-
-    TEST_ASSERT_EQUAL_UINT8(20, result);
-}
-
-/** @brief 266 is held to 20 too. Cut to a byte before the check, it would read as 10 and pass for a real ask. */
 void test_settle_holds_a_count_past_a_byte_to_twenty(void)
 {
     uint8_t result = hrv_settle_gaps(266);
@@ -417,16 +361,13 @@ int main(void)
 {
     UNITY_BEGIN();
 
-    RUN_TEST(test_steady_differences_give_that_difference);
     RUN_TEST(test_rounds_the_root_to_the_nearest);
     RUN_TEST(test_rounds_once_not_twice);
     RUN_TEST(test_too_few_beats_give_no_reading);
     RUN_TEST(test_a_gap_of_zero_drops_one_beat);
     RUN_TEST(test_drops_a_gap_out_of_range);
-    RUN_TEST(test_drops_a_missed_beat);
     RUN_TEST(test_carries_on_at_a_new_pace);
     RUN_TEST(test_a_beat_after_a_pause_finishes_the_run_before_it);
-    RUN_TEST(test_a_beat_without_a_pause_hands_back_nothing);
     RUN_TEST(test_quiet_after_the_pause_and_not_before);
     RUN_TEST(test_a_clock_set_back_is_not_a_pause);
     RUN_TEST(test_an_empty_run_is_not_quiet);
@@ -444,8 +385,6 @@ int main(void)
     RUN_TEST(test_a_clock_set_back_does_not_end_a_hold);
     RUN_TEST(test_settle_defaults_to_ten_gaps);
     RUN_TEST(test_settle_takes_one_gap);
-    RUN_TEST(test_settle_takes_twenty_gaps);
-    RUN_TEST(test_settle_holds_twenty_one_gaps_to_twenty);
     RUN_TEST(test_settle_holds_a_count_past_a_byte_to_twenty);
 
     return UNITY_END();

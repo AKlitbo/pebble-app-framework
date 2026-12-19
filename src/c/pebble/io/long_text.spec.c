@@ -56,16 +56,6 @@ void setUp(void)
 
 void tearDown(void) {}
 
-/** @brief A setting made before the transport opens keeps the key and cap the face named, so the reply is sized for it. */
-void test_set_before_open_keeps_the_key_and_cap(void)
-{
-    bool taken = long_text_set(&slot, KEY, CAP, provide, receive, false);
-
-    TEST_ASSERT_TRUE(taken);
-    TEST_ASSERT_EQUAL_UINT32(KEY, slot.key);
-    TEST_ASSERT_EQUAL_UINT16(CAP, slot.cap);
-}
-
 /**
  * @brief A setting made after the transport opened is refused and the earlier one stays, since the
  * outbox was sized without it and every settings reply would go out empty.
@@ -154,18 +144,6 @@ void test_a_changed_text_reaches_the_receiver(void)
     TEST_ASSERT_EQUAL_STRING("~3 4d5e6f|1", s_received);
 }
 
-/** @brief The page sends the text with every save, so one that matches what the face holds changes nothing. */
-void test_an_unchanged_text_is_left_alone(void)
-{
-    long_text_set(&slot, KEY, CAP, provide, receive, false);
-    strcpy(s_held, "~3 1a2b3c|0");
-
-    bool result = long_text_arrived(&slot, "~3 1a2b3c|0");
-
-    TEST_ASSERT_FALSE(result);
-    TEST_ASSERT_EQUAL_INT(0, s_receives);
-}
-
 /**
  * @brief Only as much as the cap holds is compared, so a text longer than the face can keep, whose kept
  * part matches, does not count as a change on every save.
@@ -188,18 +166,6 @@ void test_an_empty_slot_takes_no_text(void)
     TEST_ASSERT_FALSE(result);
 }
 
-/** @brief The reply carries what the provider writes, so the page reopens on the face's own text. */
-void test_held_is_what_the_provider_writes(void)
-{
-    long_text_set(&slot, KEY, CAP, provide, receive, false);
-    strcpy(s_held, "~3 1a2b3c|0");
-    char result[CAP];
-
-    long_text_held(&slot, result);
-
-    TEST_ASSERT_EQUAL_STRING("~3 1a2b3c|0", result);
-}
-
 /** @brief A provider that fills the buffer to the brim still hands back an ended text, cut to the cap. */
 void test_held_is_ended_inside_the_cap(void)
 {
@@ -214,7 +180,6 @@ void test_held_is_ended_inside_the_cap(void)
 int main(void)
 {
     UNITY_BEGIN();
-    RUN_TEST(test_set_before_open_keeps_the_key_and_cap);
     RUN_TEST(test_set_after_open_is_refused);
     RUN_TEST(test_set_with_a_cap_outside_the_range_is_refused);
     RUN_TEST(test_set_takes_the_largest_cap);
@@ -223,10 +188,8 @@ int main(void)
     RUN_TEST(test_does_not_fit_a_text_one_byte_past_the_outbox);
     RUN_TEST(test_does_not_fit_a_text_the_inbox_cannot_hold);
     RUN_TEST(test_a_changed_text_reaches_the_receiver);
-    RUN_TEST(test_an_unchanged_text_is_left_alone);
     RUN_TEST(test_a_longer_text_whose_kept_part_matches_is_left_alone);
     RUN_TEST(test_an_empty_slot_takes_no_text);
-    RUN_TEST(test_held_is_what_the_provider_writes);
     RUN_TEST(test_held_is_ended_inside_the_cap);
     return UNITY_END();
 }

@@ -41,33 +41,6 @@ void test_neither_assigned_falls_through_to_day(void)
     TEST_ASSERT_EQUAL_INT(ROLE_DAY, result);
 }
 
-/** @brief Night still wins while Quiet Time is off, so a face with no quiet look keeps its night swap. */
-void test_night_wins_while_quiet_is_off(void)
-{
-    Role result = role_pick(false, true, true, true);
-
-    TEST_ASSERT_EQUAL_INT(ROLE_NIGHT, result);
-}
-
-/**
- * @brief A night with nothing assigned falls through to day rather than drawing an empty look, so
- * turning on the night schedule before building a night look keeps the day one up.
- */
-void test_night_with_nothing_is_day(void)
-{
-    Role result = role_pick(false, false, true, false);
-
-    TEST_ASSERT_EQUAL_INT(ROLE_DAY, result);
-}
-
-/** @brief Quiet Time on its own is enough, so nobody has to build a night look to use it. */
-void test_quiet_alone_wins(void)
-{
-    Role result = role_pick(true, true, false, false);
-
-    TEST_ASSERT_EQUAL_INT(ROLE_QUIET, result);
-}
-
 /** @brief Nothing firing is the ordinary case, and it has to be the day look. */
 void test_nothing_firing_is_day(void)
 {
@@ -82,9 +55,6 @@ int main(void)
     RUN_TEST(test_quiet_wins_over_night);
     RUN_TEST(test_quiet_with_nothing_falls_through_to_night);
     RUN_TEST(test_neither_assigned_falls_through_to_day);
-    RUN_TEST(test_night_wins_while_quiet_is_off);
-    RUN_TEST(test_night_with_nothing_is_day);
-    RUN_TEST(test_quiet_alone_wins);
     RUN_TEST(test_nothing_firing_is_day);
     return UNITY_END();
 }

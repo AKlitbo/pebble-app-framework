@@ -55,7 +55,9 @@ void test_every_kind_fits_in_the_queue(void)
 /**
  * @brief Every kind failing at once is all kept for the retry, and all of it goes back on the next pass.
  *
- * A phone that is waking up nacks each request in turn, so the whole set can fail in one pass.
+ * A phone that is waking up nacks each request in turn, so the whole set can fail in one pass. The phone
+ * asks for the settings once per launch, so a settings reply lost to a busy phone at cold boot left a
+ * wiped watch on defaults all session. The short fresh reply is what tells the phone to restore one.
  */
 void test_every_kind_failing_at_once_is_all_kept(void)
 {

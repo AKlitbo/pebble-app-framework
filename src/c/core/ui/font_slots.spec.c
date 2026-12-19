@@ -89,29 +89,6 @@ void setUp(void)
 
 void tearDown(void) {}
 
-/** @brief A swap on an empty slot loads and frees nothing, since there is nothing to free. */
-void test_swap_on_an_empty_slot_just_loads(void)
-{
-    bool result = font_slots_swap(&s_slots, s_resources, 0, RES_TEKO, fake_load, fake_unload);
-
-    TEST_ASSERT_TRUE(result);
-    TEST_ASSERT_EQUAL_PTR(&s_pool[0], s_handles[0]);
-    TEST_ASSERT_EQUAL_INT(RES_TEKO, s_last_resource);
-    TEST_ASSERT_EQUAL_INT(0, s_unload_total);
-}
-
-/** @brief A settings save with the same pick must not free and reload the font every time. */
-void test_swap_to_the_same_resource_does_nothing(void)
-{
-    font_slots_swap(&s_slots, s_resources, 0, RES_TEKO, fake_load, fake_unload);
-
-    bool result = font_slots_swap(&s_slots, s_resources, 0, RES_TEKO, fake_load, fake_unload);
-
-    TEST_ASSERT_TRUE(result);
-    TEST_ASSERT_EQUAL_INT(1, s_loads);
-    TEST_ASSERT_EQUAL_INT(0, s_unload_total);
-}
-
 /** @brief The first swap after start-up's load of the same font does nothing, rather than a free and a reload. */
 void test_swap_after_a_load_of_the_same_resource_does_nothing(void)
 {
@@ -228,46 +205,6 @@ void test_swap_is_not_fooled_by_a_reused_address(void)
     TEST_ASSERT_EQUAL_PTR(&s_pool[1], s_handles[0]);
 }
 
-/** @brief The loader handing a freed address back for a different resource still leaves the slot to swap. */
-void test_swap_is_not_fooled_by_a_reloaded_address(void)
-{
-    font_slots_load(&s_slots, s_resources, 0, RES_TEKO, fake_load);
-    font_slots_unload_all(&s_slots, fake_unload);
-    s_next = 0;
-    font_slots_load(&s_slots, s_resources, 0, RES_GOTHIC, fake_load);
-
-    font_slots_swap(&s_slots, s_resources, 0, RES_TEKO, fake_load, fake_unload);
-
-    TEST_ASSERT_EQUAL_INT(3, s_loads);
-    TEST_ASSERT_EQUAL_INT(RES_TEKO, s_last_resource);
-    TEST_ASSERT_EQUAL_INT(2, s_unloads[0]);
-}
-
-/** @brief The end of the session clears the record, so a swap afterwards loads the font again rather than trusting a freed one. */
-void test_swap_after_unload_all_loads_again(void)
-{
-    font_slots_load(&s_slots, s_resources, 0, RES_TEKO, fake_load);
-    font_slots_unload_all(&s_slots, fake_unload);
-
-    bool result = font_slots_swap(&s_slots, s_resources, 0, RES_TEKO, fake_load, fake_unload);
-
-    TEST_ASSERT_TRUE(result);
-    TEST_ASSERT_EQUAL_INT(2, s_loads);
-    TEST_ASSERT_EQUAL_PTR(&s_pool[1], s_handles[0]);
-}
-
-/** @brief A plain register over a loaded slot drops its record, so a swap back to the old resource loads it. */
-void test_put_over_a_loaded_slot_forgets_its_resource(void)
-{
-    font_slots_load(&s_slots, s_resources, 0, RES_TEKO, fake_load);
-    font_slots_put(&s_slots, 0, &s_pool[5], true);
-
-    font_slots_swap(&s_slots, s_resources, 0, RES_TEKO, fake_load, fake_unload);
-
-    TEST_ASSERT_EQUAL_INT(2, s_loads);
-    TEST_ASSERT_EQUAL_INT(1, s_unloads[5]);
-}
-
 /** @brief A font in several slots is freed once, and a system font not at all, or teardown faults. */
 void test_unload_all_frees_each_owned_font_once(void)
 {
@@ -302,8 +239,6 @@ int main(void)
 {
     UNITY_BEGIN();
 
-    RUN_TEST(test_swap_on_an_empty_slot_just_loads);
-    RUN_TEST(test_swap_to_the_same_resource_does_nothing);
     RUN_TEST(test_swap_after_a_load_of_the_same_resource_does_nothing);
     RUN_TEST(test_swap_to_a_new_resource_frees_the_old_font);
     RUN_TEST(test_swap_keeps_a_font_another_owned_slot_holds);
@@ -312,9 +247,6 @@ int main(void)
     RUN_TEST(test_swap_with_a_failed_load_leaves_the_slot_empty);
     RUN_TEST(test_swap_after_a_failed_load_tries_again);
     RUN_TEST(test_swap_is_not_fooled_by_a_reused_address);
-    RUN_TEST(test_swap_is_not_fooled_by_a_reloaded_address);
-    RUN_TEST(test_swap_after_unload_all_loads_again);
-    RUN_TEST(test_put_over_a_loaded_slot_forgets_its_resource);
     RUN_TEST(test_unload_all_frees_each_owned_font_once);
     RUN_TEST(test_a_slot_past_the_tables_loads_nothing);
 

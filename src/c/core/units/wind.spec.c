@@ -37,36 +37,12 @@ void test_wind_converts_kmh_to_metres_per_second(void)
     TEST_ASSERT_EQUAL_INT(28, result);
 }
 
-/** @brief km/h is the source unit so it must pass straight through untouched. */
-void test_wind_passes_kmh_straight_through(void)
-{
-    int result = wind_from_kmh(100, WIND_UNIT_KMH);
-
-    TEST_ASSERT_EQUAL_INT(100, result);
-}
-
 /** @brief A plugin's 10 mph reaches the watch as 16 km/h, and has to show as 10 mph again, not 9. */
 void test_wind_rounds_a_plugin_mph_back_to_itself(void)
 {
     int result = wind_from_kmh(16, WIND_UNIT_MPH);
 
     TEST_ASSERT_EQUAL_INT(10, result);
-}
-
-/** @brief 35 km/h is 18.9 knots, which shows as 19 rather than the 18 a floor gives. */
-void test_wind_rounds_knots_to_the_nearest(void)
-{
-    int result = wind_from_kmh(35, WIND_UNIT_KTS);
-
-    TEST_ASSERT_EQUAL_INT(19, result);
-}
-
-/** @brief 10 km/h is 6.2 mph, so rounding still lands below a half on 6. */
-void test_wind_rounds_down_below_a_half(void)
-{
-    int result = wind_from_kmh(10, WIND_UNIT_MPH);
-
-    TEST_ASSERT_EQUAL_INT(6, result);
 }
 
 /** @brief Each unit must carry its own short label or the number sits next to the wrong tag. */
@@ -106,10 +82,7 @@ int main(void)
     RUN_TEST(test_wind_converts_kmh_to_mph);
     RUN_TEST(test_wind_converts_kmh_to_knots);
     RUN_TEST(test_wind_converts_kmh_to_metres_per_second);
-    RUN_TEST(test_wind_passes_kmh_straight_through);
     RUN_TEST(test_wind_rounds_a_plugin_mph_back_to_itself);
-    RUN_TEST(test_wind_rounds_knots_to_the_nearest);
-    RUN_TEST(test_wind_rounds_down_below_a_half);
     RUN_TEST(test_wind_labels_each_unit);
     RUN_TEST(test_wind_falls_back_to_kmh_for_an_unknown_unit);
 

@@ -61,24 +61,21 @@ void test_nothing_known_counts_as_still(void)
     TEST_ASSERT_EQUAL_INT(HRV_STATE_STILL, result);
 }
 
-/** @brief Not walking, the level a face gets by default, keeps still and busy bursts and leaves out walking ones. */
-void test_not_walking_leaves_out_only_walking(void)
+/**
+ * @brief Not walking, the level a face gets by default, leaves out only walking bursts. Still keeps only
+ * still ones, and any keeps every one.
+ */
+void test_each_count_level_keeps_its_own_bursts(void)
 {
     bool still = hrv_log_counts(HRV_STATE_STILL, HRV_COUNT_NOT_WALKING);
     bool busy = hrv_log_counts(HRV_STATE_BUSY, HRV_COUNT_NOT_WALKING);
     bool walking = hrv_log_counts(HRV_STATE_WALKING, HRV_COUNT_NOT_WALKING);
+    bool busy_when_still = hrv_log_counts(HRV_STATE_BUSY, HRV_COUNT_STILL);
+    bool walking_when_any = hrv_log_counts(HRV_STATE_WALKING, HRV_COUNT_ANY);
 
     TEST_ASSERT_TRUE(still);
     TEST_ASSERT_TRUE(busy);
     TEST_ASSERT_FALSE(walking);
-}
-
-/** @brief The still level keeps only still bursts, and any keeps every one. */
-void test_still_and_any_levels(void)
-{
-    bool busy_when_still = hrv_log_counts(HRV_STATE_BUSY, HRV_COUNT_STILL);
-    bool walking_when_any = hrv_log_counts(HRV_STATE_WALKING, HRV_COUNT_ANY);
-
     TEST_ASSERT_FALSE(busy_when_still);
     TEST_ASSERT_TRUE(walking_when_any);
 }
@@ -318,14 +315,6 @@ void test_a_large_reading_is_capped(void)
     TEST_ASSERT_EQUAL_INT(HRV_LOG_MS_MAX, ms);
 }
 
-/** @brief The whole log fits one persist slot with its tag in front, or saving it to flash would fail. */
-void test_the_log_fits_one_persist_slot(void)
-{
-    size_t result = sizeof(HrvLog) + 4;
-
-    TEST_ASSERT_TRUE(result <= 256);
-}
-
 /** Unity needs each test naming, so a new one above is added here too. */
 int main(void)
 {
@@ -335,8 +324,7 @@ int main(void)
     RUN_TEST(test_a_busy_wrist_without_steps_is_not_walking);
     RUN_TEST(test_steps_decide_walking);
     RUN_TEST(test_nothing_known_counts_as_still);
-    RUN_TEST(test_not_walking_leaves_out_only_walking);
-    RUN_TEST(test_still_and_any_levels);
+    RUN_TEST(test_each_count_level_keeps_its_own_bursts);
     RUN_TEST(test_history_reads_newest_first);
     RUN_TEST(test_history_drops_the_oldest_when_full);
     RUN_TEST(test_history_past_the_readings_is_empty);
@@ -352,7 +340,6 @@ int main(void)
     RUN_TEST(test_a_nap_stays_out_of_the_night);
     RUN_TEST(test_sleep_from_nine_in_the_evening_counts_for_the_night);
     RUN_TEST(test_a_large_reading_is_capped);
-    RUN_TEST(test_the_log_fits_one_persist_slot);
 
     return UNITY_END();
 }

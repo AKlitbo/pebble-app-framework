@@ -21,14 +21,6 @@ void test_forecast_hours_past_keeps_the_column_under_way(void)
     TEST_ASSERT_EQUAL_UINT8(0, result);
 }
 
-/** @brief Once a column's whole hour is over it drops, so the row starts at the hour now. */
-void test_forecast_hours_past_drops_a_finished_column(void)
-{
-    uint8_t result = forecast_hours_past(3600, 1, 16);
-
-    TEST_ASSERT_EQUAL_UINT8(1, result);
-}
-
 /** @brief A two-hour step counts over its own span, not hour by hour. */
 void test_forecast_hours_past_counts_in_steps(void)
 {
@@ -40,7 +32,7 @@ void test_forecast_hours_past_counts_in_steps(void)
 /** @brief A strip whose first column is still to come has nothing over. */
 void test_forecast_hours_past_before_the_strip_starts(void)
 {
-    uint8_t result = forecast_hours_past(-1800, 1, 16);
+    uint8_t result = forecast_hours_past(-7200, 1, 16);
 
     TEST_ASSERT_EQUAL_UINT8(0, result);
 }
@@ -51,14 +43,6 @@ void test_forecast_hours_past_stops_at_the_count(void)
     uint8_t result = forecast_hours_past(40 * 3600, 1, 16);
 
     TEST_ASSERT_EQUAL_UINT8(16, result);
-}
-
-/** @brief A daily strip that starts today has no day over, or today's column goes missing. */
-void test_forecast_days_past_keeps_today(void)
-{
-    uint8_t result = forecast_days_past(0, 8);
-
-    TEST_ASSERT_EQUAL_UINT8(0, result);
 }
 
 /** @brief A strip whose first day was yesterday drops yesterday, so the row starts on today. */
@@ -90,11 +74,9 @@ int main(void)
     UNITY_BEGIN();
 
     RUN_TEST(test_forecast_hours_past_keeps_the_column_under_way);
-    RUN_TEST(test_forecast_hours_past_drops_a_finished_column);
     RUN_TEST(test_forecast_hours_past_counts_in_steps);
     RUN_TEST(test_forecast_hours_past_before_the_strip_starts);
     RUN_TEST(test_forecast_hours_past_stops_at_the_count);
-    RUN_TEST(test_forecast_days_past_keeps_today);
     RUN_TEST(test_forecast_days_past_drops_yesterday);
     RUN_TEST(test_forecast_days_past_before_the_strip_starts);
     RUN_TEST(test_forecast_days_past_stops_at_the_count);

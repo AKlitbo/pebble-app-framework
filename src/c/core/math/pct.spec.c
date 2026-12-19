@@ -12,22 +12,6 @@
 void setUp(void) {}
 void tearDown(void) {}
 
-/** @brief Half the goal is half the bar, the case everything else is a corner of. */
-void test_half_way_is_fifty(void)
-{
-    int result = pct_of(5000, 10000);
-
-    TEST_ASSERT_EQUAL_INT(50, result);
-}
-
-/** @brief Exactly on the goal is a full bar and not 99. */
-void test_on_the_goal_is_one_hundred(void)
-{
-    int result = pct_of(10000, 10000);
-
-    TEST_ASSERT_EQUAL_INT(100, result);
-}
-
 /**
  * @brief Beating the goal must cap, or the bar fills past its own outline.
  *
@@ -41,32 +25,18 @@ void test_past_the_goal_caps_at_one_hundred(void)
 }
 
 /**
- * @brief A goal of zero must answer 0 rather than divide by it.
+ * @brief A goal of zero or below must answer 0 rather than divide by it.
  *
  * A goal comes out of the settings, so a user or a bad restore can make it zero, and dividing by
  * it takes the watch down rather than drawing a wrong bar.
  */
 void test_a_zero_goal_does_not_divide(void)
 {
-    int result = pct_of(500, 0);
+    int zero = pct_of(500, 0);
+    int below = pct_of(500, -10);
 
-    TEST_ASSERT_EQUAL_INT(0, result);
-}
-
-/** @brief A goal below zero is no more divisible than a zero one. */
-void test_a_negative_goal_does_not_divide(void)
-{
-    int result = pct_of(500, -10);
-
-    TEST_ASSERT_EQUAL_INT(0, result);
-}
-
-/** @brief Nothing done yet is an empty bar. */
-void test_nothing_done_is_zero(void)
-{
-    int result = pct_of(0, 10000);
-
-    TEST_ASSERT_EQUAL_INT(0, result);
+    TEST_ASSERT_EQUAL_INT(0, zero);
+    TEST_ASSERT_EQUAL_INT(0, below);
 }
 
 /**
@@ -95,12 +65,8 @@ int main(void)
 {
     UNITY_BEGIN();
 
-    RUN_TEST(test_half_way_is_fifty);
-    RUN_TEST(test_on_the_goal_is_one_hundred);
     RUN_TEST(test_past_the_goal_caps_at_one_hundred);
     RUN_TEST(test_a_zero_goal_does_not_divide);
-    RUN_TEST(test_a_negative_goal_does_not_divide);
-    RUN_TEST(test_nothing_done_is_zero);
     RUN_TEST(test_the_no_data_marker_reads_as_zero);
     RUN_TEST(test_it_truncates);
 

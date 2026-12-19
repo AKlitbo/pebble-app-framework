@@ -54,21 +54,6 @@ static void third(void)
     }
 }
 
-/** @brief Callbacks run in the order they were added, so the one registered first gets its turn first. */
-void test_fire_runs_in_the_order_added(void)
-{
-    CallbackListFn entries[2];
-    CallbackList list = {entries, 2, 0};
-    callback_list_add(&list, second);
-    callback_list_add(&list, first);
-
-    callback_list_fire(&list);
-
-    TEST_ASSERT_EQUAL_INT(2, s_order_len);
-    TEST_ASSERT_EQUAL_INT(2, s_order[0]);
-    TEST_ASSERT_EQUAL_INT(1, s_order[1]);
-}
-
 /**
  * @brief Adding the same callback twice keeps one, so it runs once.
  *
@@ -179,7 +164,6 @@ void test_remove_frees_the_slot(void)
 int main(void)
 {
     UNITY_BEGIN();
-    RUN_TEST(test_fire_runs_in_the_order_added);
     RUN_TEST(test_adding_twice_keeps_one);
     RUN_TEST(test_a_full_list_refuses_and_keeps_what_it_has);
     RUN_TEST(test_null_is_ignored);

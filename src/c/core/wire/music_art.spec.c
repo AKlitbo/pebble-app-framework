@@ -72,7 +72,8 @@ void test_a_long_run_is_refused(void)
 /** @brief More colours than a 4-bit pixel can name would overrun the palette the store allocates. */
 void test_too_many_colours_are_refused(void)
 {
-    const uint8_t art_bytes[] = {1, 1, 17};
+    // as long as its header claims, so only the cap can turn it away
+    const uint8_t art_bytes[MUSIC_ART_HEADER + 17 + 1] = {1, 1, 17};
     MusicArt art;
 
     bool result = music_art_read(art_bytes, sizeof(art_bytes), &art);
@@ -83,12 +84,16 @@ void test_too_many_colours_are_refused(void)
 /** @brief A side past the cap is larger than any face sized its inbox and panel for. */
 void test_a_side_past_the_cap_is_refused(void)
 {
-    const uint8_t art_bytes[] = {MUSIC_ART_SIDE_MAX + 1, 1, 1, 0xC0};
+    // each is as long as its header claims, so only the cap can turn it away. 101 across takes 51 bytes a row
+    const uint8_t wide[MUSIC_ART_HEADER + 1 + 51] = {101, 1, 1, 0xC0};
+    const uint8_t tall[MUSIC_ART_HEADER + 1 + 101] = {1, 101, 1, 0xC0};
     MusicArt art;
 
-    bool result = music_art_read(art_bytes, sizeof(art_bytes), &art);
+    bool wide_read = music_art_read(wide, sizeof(wide), &art);
+    bool tall_read = music_art_read(tall, sizeof(tall), &art);
 
-    TEST_ASSERT_FALSE(result);
+    TEST_ASSERT_FALSE(wide_read);
+    TEST_ASSERT_FALSE(tall_read);
 }
 
 /** @brief A header with no bytes behind it is no art rather than a read past the end. */

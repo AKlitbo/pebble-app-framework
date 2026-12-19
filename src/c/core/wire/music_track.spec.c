@@ -29,17 +29,6 @@ void test_a_new_track_is_taken_and_changes(void)
     TEST_ASSERT_TRUE(track.playing);
 }
 
-/** @brief The same track again changes nothing, so a repeat never wakes the face. */
-void test_the_same_track_again_is_no_change(void)
-{
-    MusicTrack track = {0};
-    music_track_set(&track, "Clocks", "Coldplay", true);
-
-    bool result = music_track_set(&track, "Clocks", "Coldplay", true);
-
-    TEST_ASSERT_FALSE(result);
-}
-
 /** @brief A pause of the same track is a change, or the glyph would show playing through the silence. */
 void test_a_pause_is_a_change(void)
 {
@@ -52,21 +41,12 @@ void test_a_pause_is_a_change(void)
     TEST_ASSERT_FALSE(track.playing);
 }
 
-/** @brief A line past the buffer is cut to fit and ends, so a long title never runs into the memory after it. */
-void test_a_long_title_is_cut_and_ends(void)
-{
-    MusicTrack track = {0};
-    char sent[MUSIC_TEXT_LEN + 20];
-    memset(sent, 'a', sizeof(sent) - 1);
-    sent[sizeof(sent) - 1] = '\0';
-
-    music_track_set(&track, sent, "", true);
-
-    TEST_ASSERT_EQUAL_INT(MUSIC_TEXT_LEN - 1, (int)strlen(track.title));
-}
-
-/** @brief The same long title again matches what was kept of it, so a repeat of it is no change either. */
-void test_the_same_long_title_again_is_no_change(void)
+/**
+ * @brief A long title is cut to fit and ends, and the same one again matches what was kept of it.
+ *
+ * Uncut it would run into the memory after it, and a repeat read as new would wake the face to redraw.
+ */
+void test_a_long_title_is_cut_and_a_repeat_is_no_change(void)
 {
     MusicTrack track = {0};
     char sent[MUSIC_TEXT_LEN + 20];
@@ -76,6 +56,7 @@ void test_the_same_long_title_again_is_no_change(void)
 
     bool result = music_track_set(&track, sent, "", true);
 
+    TEST_ASSERT_EQUAL_INT(MUSIC_TEXT_LEN - 1, (int)strlen(track.title));
     TEST_ASSERT_FALSE(result);
 }
 
@@ -116,10 +97,8 @@ int main(void)
 {
     UNITY_BEGIN();
     RUN_TEST(test_a_new_track_is_taken_and_changes);
-    RUN_TEST(test_the_same_track_again_is_no_change);
     RUN_TEST(test_a_pause_is_a_change);
-    RUN_TEST(test_a_long_title_is_cut_and_ends);
-    RUN_TEST(test_the_same_long_title_again_is_no_change);
+    RUN_TEST(test_a_long_title_is_cut_and_a_repeat_is_no_change);
     RUN_TEST(test_the_empty_message_clears_the_track);
     RUN_TEST(test_a_missing_line_reads_as_empty);
     RUN_TEST(test_an_artist_alone_is_a_track);

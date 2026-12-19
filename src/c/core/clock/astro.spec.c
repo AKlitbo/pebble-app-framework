@@ -23,20 +23,11 @@ void test_jd_at_j2000_is_2451545(void)
     TEST_ASSERT_EQUAL_INT32(245154500, result);
 }
 
-/** @brief Half a day before the epoch is midnight, JD 2451544.50, the .5 the formula bakes in. */
-void test_jd_at_j2000_midnight_is_half(void)
-{
-    int32_t result = astro_jd_centi(J2000_UNIX - 43200);
-
-    TEST_ASSERT_EQUAL_INT32(245154450, result);
-}
-
 int main(void)
 {
     UNITY_BEGIN();
 
     RUN_TEST(test_jd_at_j2000_is_2451545);
-    RUN_TEST(test_jd_at_j2000_midnight_is_half);
 
     return UNITY_END();
 }

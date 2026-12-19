@@ -56,7 +56,10 @@ void test_add_leaves_out_a_missing_reading(void)
     TEST_ASSERT_EQUAL_INT(70, avg);
 }
 
-/** @brief An hour outside the day is left out rather than written past the end of the table. */
+/**
+ * @brief An hour outside the day is left out rather than written past the end of the table. That leaves
+ * the day empty, so all three answer none and the panel shows dashes.
+ */
 void test_add_leaves_out_an_hour_outside_the_day(void)
 {
     HrDay day;
@@ -69,7 +72,9 @@ void test_add_leaves_out_an_hour_outside_the_day(void)
     int high = 0;
     hr_day_stats(&day, &low, &avg, &high);
 
+    TEST_ASSERT_EQUAL_INT(-1, low);
     TEST_ASSERT_EQUAL_INT(-1, avg);
+    TEST_ASSERT_EQUAL_INT(-1, high);
 }
 
 /** @brief The day's low and high come from single readings, not from the hourly averages. */
@@ -114,22 +119,6 @@ void test_stats_weigh_each_reading_rather_than_each_hour(void)
     TEST_ASSERT_EQUAL_INT(78, avg);
 }
 
-/** @brief A day with nothing in it answers none for all three, so the panel shows dashes. */
-void test_stats_are_none_for_an_empty_day(void)
-{
-    HrDay day;
-    hr_day_clear(&day);
-
-    int low = 0;
-    int avg = 0;
-    int high = 0;
-    hr_day_stats(&day, &low, &avg, &high);
-
-    TEST_ASSERT_EQUAL_INT(-1, low);
-    TEST_ASSERT_EQUAL_INT(-1, avg);
-    TEST_ASSERT_EQUAL_INT(-1, high);
-}
-
 /** @brief A full hour stops taking readings rather than wrapping its count back to 0. */
 void test_add_stops_at_a_full_hour(void)
 {
@@ -155,7 +144,6 @@ int main(void)
     RUN_TEST(test_add_leaves_out_an_hour_outside_the_day);
     RUN_TEST(test_stats_take_the_lowest_and_highest_reading);
     RUN_TEST(test_stats_weigh_each_reading_rather_than_each_hour);
-    RUN_TEST(test_stats_are_none_for_an_empty_day);
     RUN_TEST(test_add_stops_at_a_full_hour);
 
     return UNITY_END();

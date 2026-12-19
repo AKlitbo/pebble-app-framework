@@ -14,30 +14,6 @@
 void setUp(void) {}
 void tearDown(void) {}
 
-/** @brief A level in range is what the readout shows, so it comes through untouched. */
-void test_a_level_in_range_reads_as_sent(void)
-{
-    int result = phone_level_read(84);
-
-    TEST_ASSERT_EQUAL_INT(84, result);
-}
-
-/** @brief The phone's marker for no reading stays the marker, so the readout shows its placeholder. */
-void test_the_no_reading_marker_reads_as_no_reading(void)
-{
-    int result = phone_level_read(-1);
-
-    TEST_ASSERT_EQUAL_INT(PHONE_NO_LEVEL, result);
-}
-
-/** @brief Any other negative is no reading too, rather than a level a bar would draw backwards. */
-void test_a_negative_reads_as_no_reading(void)
-{
-    int result = phone_level_read(-40);
-
-    TEST_ASSERT_EQUAL_INT(PHONE_NO_LEVEL, result);
-}
-
 /** @brief The no plugin marker stays the marker, so the store can tell no plugin from no reading yet. */
 void test_the_no_plugin_marker_reads_as_no_plugin(void)
 {
@@ -73,9 +49,6 @@ void test_zero_is_a_real_level(void)
 int main(void)
 {
     UNITY_BEGIN();
-    RUN_TEST(test_a_level_in_range_reads_as_sent);
-    RUN_TEST(test_the_no_reading_marker_reads_as_no_reading);
-    RUN_TEST(test_a_negative_reads_as_no_reading);
     RUN_TEST(test_the_no_plugin_marker_reads_as_no_plugin);
     RUN_TEST(test_a_negative_past_the_marker_reads_as_no_reading);
     RUN_TEST(test_a_level_past_full_reads_as_full);

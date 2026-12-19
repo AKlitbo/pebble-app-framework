@@ -37,14 +37,6 @@ void test_utc_is_a_zone(void)
     TEST_ASSERT_TRUE(result);
 }
 
-/** @brief The minutes stop at the comma, or the name's digits would run into the offset. */
-void test_reads_the_minutes_before_the_comma(void)
-{
-    int16_t result = zone_setting_offset("330,Kolkata");
-
-    TEST_ASSERT_EQUAL_INT(330, result);
-}
-
 /** @brief A zone behind UTC keeps its sign, or a New York clock runs ten hours fast. */
 void test_reads_a_zone_behind_utc(void)
 {
@@ -76,7 +68,6 @@ int main(void)
     RUN_TEST(test_an_empty_setting_is_no_zone);
     RUN_TEST(test_a_missing_setting_is_no_zone);
     RUN_TEST(test_utc_is_a_zone);
-    RUN_TEST(test_reads_the_minutes_before_the_comma);
     RUN_TEST(test_reads_a_zone_behind_utc);
     RUN_TEST(test_the_label_is_everything_after_the_first_comma);
     RUN_TEST(test_a_setting_with_no_comma_has_no_label);

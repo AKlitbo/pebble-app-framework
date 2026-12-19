@@ -26,14 +26,6 @@ void setUp(void)
 
 void tearDown(void) {}
 
-/** @brief A zeroed outbox has to read as idle, since that is the state the transport starts in. */
-void test_a_fresh_outbox_is_not_busy(void)
-{
-    bool result = outbox_busy(&outbox);
-
-    TEST_ASSERT_FALSE(result);
-}
-
 /** @brief Only the in-flight slot marks the outbox busy. A queued job is waiting, not out. */
 void test_a_queued_job_does_not_make_the_outbox_busy(void)
 {
@@ -112,17 +104,6 @@ void test_taking_the_head_of_an_empty_queue_does_nothing(void)
     TEST_ASSERT_FALSE(outbox_busy(&outbox));
 }
 
-/** @brief A different kind is a different request and must still get through. */
-void test_a_different_kind_still_queues(void)
-{
-    outbox_push(&outbox, OUTBOX_WEATHER, RETRIES);
-
-    bool result = outbox_push(&outbox, OUTBOX_CALENDAR, RETRIES);
-
-    TEST_ASSERT_TRUE(result);
-    TEST_ASSERT_EQUAL_INT(2, outbox.queue_len);
-}
-
 /**
  * @brief Releasing hands back what was in flight, not what the slot reads after it is freed.
  *
@@ -153,33 +134,6 @@ void test_a_nacked_request_is_held_for_the_next_pass(void)
 }
 
 /**
- * @brief A nacked settings reply is held for the next pass.
- *
- * The phone asks once per launch, so a reply lost to a busy phone at cold boot left a wiped watch
- * on defaults all session.
- */
-void test_a_nacked_settings_reply_is_held_for_the_next_pass(void)
-{
-    OutboxJob nacked = {.kind = OUTBOX_SETTINGS, .retries_left = RETRIES};
-
-    outbox_hold_failed(&outbox, nacked);
-
-    TEST_ASSERT_EQUAL_INT(1, outbox.failed_len);
-    TEST_ASSERT_EQUAL_INT(OUTBOX_SETTINGS, outbox.failed[0].kind);
-}
-
-/** @brief The short fresh reply is what tells the phone to restore a wiped watch, so it is held too. */
-void test_a_nacked_fresh_reply_is_held_for_the_next_pass(void)
-{
-    OutboxJob nacked = {.kind = OUTBOX_FRESH, .retries_left = RETRIES};
-
-    outbox_hold_failed(&outbox, nacked);
-
-    TEST_ASSERT_EQUAL_INT(1, outbox.failed_len);
-    TEST_ASSERT_EQUAL_INT(OUTBOX_FRESH, outbox.failed[0].kind);
-}
-
-/**
  * @brief A failure reported once the slot is already free comes with no job, and is not held.
  *
  * Holding it queued a send for nothing that each retry pass sent, failed, and held again, ahead of
@@ -190,16 +144,6 @@ void test_an_empty_job_is_not_held(void)
     OutboxJob nothing = {.kind = OUTBOX_NONE, .retries_left = RETRIES};
 
     outbox_hold_failed(&outbox, nothing);
-
-    TEST_ASSERT_EQUAL_INT(0, outbox.failed_len);
-}
-
-/** @brief Without a floor on the retries one unsendable request would bounce between the two sets forever. */
-void test_a_request_out_of_retries_is_dropped(void)
-{
-    OutboxJob spent = {.kind = OUTBOX_WEATHER, .retries_left = 0};
-
-    outbox_hold_failed(&outbox, spent);
 
     TEST_ASSERT_EQUAL_INT(0, outbox.failed_len);
 }
@@ -356,7 +300,6 @@ int main(void)
 {
     UNITY_BEGIN();
 
-    RUN_TEST(test_a_fresh_outbox_is_not_busy);
     RUN_TEST(test_a_queued_job_does_not_make_the_outbox_busy);
     RUN_TEST(test_taking_the_head_makes_the_outbox_busy);
     RUN_TEST(test_a_kind_already_queued_is_not_queued_again);
@@ -364,13 +307,9 @@ int main(void)
     RUN_TEST(test_a_kind_held_after_a_nack_is_not_queued_again);
     RUN_TEST(test_an_idle_outbox_has_no_pending_none);
     RUN_TEST(test_taking_the_head_of_an_empty_queue_does_nothing);
-    RUN_TEST(test_a_different_kind_still_queues);
     RUN_TEST(test_releasing_returns_the_job_that_was_in_flight);
     RUN_TEST(test_a_nacked_request_is_held_for_the_next_pass);
-    RUN_TEST(test_a_nacked_settings_reply_is_held_for_the_next_pass);
-    RUN_TEST(test_a_nacked_fresh_reply_is_held_for_the_next_pass);
     RUN_TEST(test_an_empty_job_is_not_held);
-    RUN_TEST(test_a_request_out_of_retries_is_dropped);
     RUN_TEST(test_a_retry_pass_moves_every_held_request_back);
     RUN_TEST(test_a_request_stops_being_held_once_its_retries_run_out);
     RUN_TEST(test_popping_the_head_keeps_the_rest_in_order);

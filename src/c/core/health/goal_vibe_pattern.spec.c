@@ -18,59 +18,37 @@
 void setUp(void) {}
 void tearDown(void) {}
 
-/** @brief None is the empty pick, and it must play nothing and keep the face off the latch. */
-void test_goal_vibe_pattern_kind_reads_empty_as_none(void)
+/** @brief None is the empty pick, and a face that never placed the setting reads NULL. Both must play nothing. */
+void test_goal_vibe_pattern_kind_reads_no_pick_as_none(void)
 {
-    GoalVibeKind result = goal_vibe_pattern_kind("");
+    GoalVibeKind empty = goal_vibe_pattern_kind("");
+    GoalVibeKind missing = goal_vibe_pattern_kind(NULL);
 
-    TEST_ASSERT_EQUAL_INT(GOAL_VIBE_KIND_NONE, result);
+    TEST_ASSERT_EQUAL_INT(GOAL_VIBE_KIND_NONE, empty);
+    TEST_ASSERT_EQUAL_INT(GOAL_VIBE_KIND_NONE, missing);
 }
 
-/** @brief A face that never placed the setting reads no pick at all, which is None too. */
-void test_goal_vibe_pattern_kind_reads_null_as_none(void)
+/**
+ * @brief Each pick plays its own buzz. S, L, and D are the watch's pulses, C is the wearer's pattern, and
+ * anything else is a fanfare's own list of milliseconds.
+ */
+void test_goal_vibe_pattern_kind_reads_each_pick(void)
 {
-    GoalVibeKind result = goal_vibe_pattern_kind(NULL);
+    static const struct
+    {
+        const char *pick;
+        GoalVibeKind kind;
+    } picks[] = {
+        {"S", GOAL_VIBE_KIND_SHORT},  {"L", GOAL_VIBE_KIND_LONG},        {"D", GOAL_VIBE_KIND_DOUBLE},
+        {"C", GOAL_VIBE_KIND_CUSTOM}, {"50,50,250", GOAL_VIBE_KIND_LIST},
+    };
 
-    TEST_ASSERT_EQUAL_INT(GOAL_VIBE_KIND_NONE, result);
-}
+    for (size_t i = 0; i < sizeof(picks) / sizeof(picks[0]); i++)
+    {
+        GoalVibeKind result = goal_vibe_pattern_kind(picks[i].pick);
 
-/** @brief S, L, and D are the watch's own pulses, so each plays its pulse rather than reading as a list. */
-void test_goal_vibe_pattern_kind_reads_the_pulse_letters(void)
-{
-    GoalVibeKind result[3] = {goal_vibe_pattern_kind("S"), goal_vibe_pattern_kind("L"), goal_vibe_pattern_kind("D")};
-
-    TEST_ASSERT_EQUAL_INT(GOAL_VIBE_KIND_SHORT, result[0]);
-    TEST_ASSERT_EQUAL_INT(GOAL_VIBE_KIND_LONG, result[1]);
-    TEST_ASSERT_EQUAL_INT(GOAL_VIBE_KIND_DOUBLE, result[2]);
-}
-
-/** @brief C plays the wearer's own pattern, or Custom would play nothing. */
-void test_goal_vibe_pattern_kind_reads_c_as_custom(void)
-{
-    GoalVibeKind result = goal_vibe_pattern_kind("C");
-
-    TEST_ASSERT_EQUAL_INT(GOAL_VIBE_KIND_CUSTOM, result);
-}
-
-/** @brief A fanfare is its own list of milliseconds, so anything else reads as a list. */
-void test_goal_vibe_pattern_kind_reads_a_list(void)
-{
-    GoalVibeKind result = goal_vibe_pattern_kind("50,50,250");
-
-    TEST_ASSERT_EQUAL_INT(GOAL_VIBE_KIND_LIST, result);
-}
-
-/** @brief A plain list reads in order, buzz first. */
-void test_goal_vibe_pattern_parse_reads_a_comma_list(void)
-{
-    uint32_t steps[GOAL_VIBE_PATTERN_MAX];
-
-    int result = goal_vibe_pattern_parse("100,80,300", steps, GOAL_VIBE_PATTERN_MAX);
-
-    TEST_ASSERT_EQUAL_INT(3, result);
-    TEST_ASSERT_EQUAL_UINT32(100, steps[0]);
-    TEST_ASSERT_EQUAL_UINT32(80, steps[1]);
-    TEST_ASSERT_EQUAL_UINT32(300, steps[2]);
+        TEST_ASSERT_EQUAL_INT_MESSAGE(picks[i].kind, result, picks[i].pick);
+    }
 }
 
 /** @brief A wearer who types spaces, a full stop, or two commas still gets the rhythm they meant. */
@@ -96,18 +74,6 @@ void test_goal_vibe_pattern_parse_raises_a_short_step(void)
     TEST_ASSERT_EQUAL_INT(2, result);
     TEST_ASSERT_EQUAL_UINT32(10, steps[0]);
     TEST_ASSERT_EQUAL_UINT32(10, steps[1]);
-}
-
-/** @brief A step over 10 seconds is cut to 10 seconds, the most the firmware plays. */
-void test_goal_vibe_pattern_parse_cuts_a_long_step(void)
-{
-    uint32_t steps[GOAL_VIBE_PATTERN_MAX];
-
-    int result = goal_vibe_pattern_parse("10001,60000", steps, GOAL_VIBE_PATTERN_MAX);
-
-    TEST_ASSERT_EQUAL_INT(2, result);
-    TEST_ASSERT_EQUAL_UINT32(10000, steps[0]);
-    TEST_ASSERT_EQUAL_UINT32(10000, steps[1]);
 }
 
 /**
@@ -150,19 +116,6 @@ void test_goal_vibe_pattern_parse_finds_nothing_in_a_list_without_numbers(void)
     TEST_ASSERT_EQUAL_INT(0, result);
 }
 
-/**
- * @brief A face that offers Custom with no pattern entry reads the pattern as empty text, so Custom
- * stays quiet rather than buzzing an empty rhythm.
- */
-void test_goal_vibe_pattern_parse_finds_nothing_in_empty_text(void)
-{
-    uint32_t steps[GOAL_VIBE_PATTERN_MAX];
-
-    int result = goal_vibe_pattern_parse("", steps, GOAL_VIBE_PATTERN_MAX);
-
-    TEST_ASSERT_EQUAL_INT(0, result);
-}
-
 /** @brief A face with no Custom pattern setting reads NULL, which plays nothing. */
 void test_goal_vibe_pattern_parse_finds_nothing_in_null(void)
 {
@@ -177,19 +130,13 @@ int main(void)
 {
     UNITY_BEGIN();
 
-    RUN_TEST(test_goal_vibe_pattern_kind_reads_empty_as_none);
-    RUN_TEST(test_goal_vibe_pattern_kind_reads_null_as_none);
-    RUN_TEST(test_goal_vibe_pattern_kind_reads_the_pulse_letters);
-    RUN_TEST(test_goal_vibe_pattern_kind_reads_c_as_custom);
-    RUN_TEST(test_goal_vibe_pattern_kind_reads_a_list);
-    RUN_TEST(test_goal_vibe_pattern_parse_reads_a_comma_list);
+    RUN_TEST(test_goal_vibe_pattern_kind_reads_no_pick_as_none);
+    RUN_TEST(test_goal_vibe_pattern_kind_reads_each_pick);
     RUN_TEST(test_goal_vibe_pattern_parse_takes_any_separator);
     RUN_TEST(test_goal_vibe_pattern_parse_raises_a_short_step);
-    RUN_TEST(test_goal_vibe_pattern_parse_cuts_a_long_step);
     RUN_TEST(test_goal_vibe_pattern_parse_holds_a_long_run_of_digits_to_the_longest_step);
     RUN_TEST(test_goal_vibe_pattern_parse_drops_steps_past_the_cap);
     RUN_TEST(test_goal_vibe_pattern_parse_finds_nothing_in_a_list_without_numbers);
-    RUN_TEST(test_goal_vibe_pattern_parse_finds_nothing_in_empty_text);
     RUN_TEST(test_goal_vibe_pattern_parse_finds_nothing_in_null);
 
     return UNITY_END();

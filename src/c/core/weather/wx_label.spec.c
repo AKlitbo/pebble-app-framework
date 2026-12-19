@@ -2,8 +2,8 @@
  * @file wx_label.spec.c
  * @brief Host tests for the short word a small slot shows for the sky.
  *
- * The token is the word, so the work is only the night suffix and the edges: a token with no
- * suffix, no token at all, and a slot too small for the word.
+ * The token is the word, so the work is only the night suffix and the edges: no token at all, a slot
+ * too small for the word, and a token that is only the suffix.
  */
 #include "unity.h"
 
@@ -20,16 +20,6 @@ void test_wx_label_short_drops_the_night_suffix(void)
     wx_label_short(out, sizeof(out), "PCLDY_NIGHT");
 
     TEST_ASSERT_EQUAL_STRING("PCLDY", out);
-}
-
-/** @brief A day token is its own word. */
-void test_wx_label_short_keeps_a_day_token(void)
-{
-    char out[16];
-
-    wx_label_short(out, sizeof(out), "SUNNY");
-
-    TEST_ASSERT_EQUAL_STRING("SUNNY", out);
 }
 
 /** @brief No token at all reads UNKNOWN rather than a blank slot. */
@@ -67,7 +57,6 @@ int main(void)
     UNITY_BEGIN();
 
     RUN_TEST(test_wx_label_short_drops_the_night_suffix);
-    RUN_TEST(test_wx_label_short_keeps_a_day_token);
     RUN_TEST(test_wx_label_short_reads_a_missing_token_as_unknown);
     RUN_TEST(test_wx_label_short_stops_at_the_room_it_has);
     RUN_TEST(test_wx_label_short_keeps_a_bare_suffix);

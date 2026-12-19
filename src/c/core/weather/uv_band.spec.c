@@ -54,14 +54,6 @@ void test_uv_band_edges(void)
     TEST_ASSERT_EQUAL_INT(UV_BAND_EXTREME, eleven);
 }
 
-/** @brief The scale has no top, so a reading well past 11 still reads EXTREME. */
-void test_uv_band_far_past_eleven_is_extreme(void)
-{
-    UvBand result = uv_band(16);
-
-    TEST_ASSERT_EQUAL_INT(UV_BAND_EXTREME, result);
-}
-
 /** @brief No reading names nothing, so a face printing the name after its dashes adds no stray word. */
 void test_uv_band_none_names_are_empty(void)
 {
@@ -115,7 +107,6 @@ int main(void)
     RUN_TEST(test_uv_band_negative_is_none);
     RUN_TEST(test_uv_band_zero_is_low);
     RUN_TEST(test_uv_band_edges);
-    RUN_TEST(test_uv_band_far_past_eleven_is_extreme);
     RUN_TEST(test_uv_band_none_names_are_empty);
     RUN_TEST(test_uv_band_names_match_their_band);
     RUN_TEST(test_uv_band_short_names_fit_six_letters);

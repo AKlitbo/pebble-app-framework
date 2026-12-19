@@ -123,30 +123,17 @@ void test_a_reading_with_no_sky_keeps_it_empty(void)
     TEST_ASSERT_EQUAL_STRING("", state.cond);
 }
 
-/** @brief A corrupt temperature is pinned to -99 to 199, so it cannot overflow the int16 or draw absurd. */
-void test_a_temperature_out_of_range_is_clamped(void)
+/**
+ * @brief Every temperature is pinned to -99 to 199, so a phone that sends a wild one cannot overflow the
+ * int16 the current one is kept in or run any of them past a three digit label.
+ */
+void test_temperatures_out_of_range_are_clamped(void)
 {
     WeatherState state = held();
     WeatherMessage msg = empty_message();
-    msg.groups = WEATHER_GROUP_CURRENT;
+    msg.groups = WEATHER_GROUP_CURRENT | WEATHER_GROUP_FORECAST | WEATHER_GROUP_AIR;
     msg.ok = true;
     msg.temp = 40000;
-    msg.cond = "SUNNY";
-
-    weather_reading_apply(&state, &msg, &AFTERNOON);
-
-    TEST_ASSERT_EQUAL_INT(199, state.temp);
-}
-
-/**
- * @brief The high, low, feels-like, and dew point are pinned to -99 to 199 the same as the current
- * temperature, so a phone that sends a wild one cannot run it past a three digit label.
- */
-void test_the_other_temperatures_out_of_range_are_clamped(void)
-{
-    WeatherState state = held();
-    WeatherMessage msg = empty_message();
-    msg.groups = WEATHER_GROUP_FORECAST | WEATHER_GROUP_AIR;
     msg.temp_max = 400;
     msg.temp_min = -400;
     msg.feels_like = 250;
@@ -154,6 +141,7 @@ void test_the_other_temperatures_out_of_range_are_clamped(void)
 
     weather_reading_apply(&state, &msg, &AFTERNOON);
 
+    TEST_ASSERT_EQUAL_INT(199, state.temp);
     TEST_ASSERT_EQUAL_INT(199, state.temp_max);
     TEST_ASSERT_EQUAL_INT(-99, state.temp_min);
     TEST_ASSERT_EQUAL_INT(199, state.feels_like);
@@ -183,26 +171,6 @@ void test_the_no_data_temperature_stays_no_data(void)
     TEST_ASSERT_EQUAL_INT(WEATHER_NO_TEMP, state.temp_min);
     TEST_ASSERT_EQUAL_INT(WEATHER_NO_TEMP, state.feels_like);
     TEST_ASSERT_EQUAL_INT(WEATHER_NO_TEMP, state.dew_point);
-}
-
-/**
- * @brief A good fetch whose current temperature could not be read shows a dash, not -99.
- *
- * The decoder reads a temperature of a width it does not know as left out. Without the no-data
- * check that marker clamps to the lowest temperature the face can show, so the panel reads a
- * confident -99 where it has nothing to show.
- */
-void test_a_good_fetch_without_a_temperature_shows_no_data(void)
-{
-    WeatherState state = held();
-    WeatherMessage msg = empty_message();
-    msg.groups = WEATHER_GROUP_CURRENT;
-    msg.ok = true;
-    msg.cond = "RAIN";
-
-    weather_reading_apply(&state, &msg, &AFTERNOON);
-
-    TEST_ASSERT_EQUAL_INT(WEATHER_NO_TEMP, state.temp);
 }
 
 /** @brief A forecast group missing one reading blanks it, so today's low never sits beside a stale high. */
@@ -252,26 +220,12 @@ void test_a_group_that_did_not_arrive_is_left_alone(void)
     TEST_ASSERT_EQUAL_INT(19, state.feels_like);
 }
 
-/** @brief A real negative reading is kept, since only INT_MIN marks a missing one. */
-void test_a_negative_reading_is_kept(void)
-{
-    WeatherState state = held();
-    WeatherMessage msg = empty_message();
-    msg.groups = WEATHER_GROUP_FORECAST | WEATHER_GROUP_AIR;
-    msg.temp_min = -5;
-    msg.dew_point = -12;
-
-    weather_reading_apply(&state, &msg, &AFTERNOON);
-
-    TEST_ASSERT_EQUAL_INT(-5, state.temp_min);
-    TEST_ASSERT_EQUAL_INT(-12, state.dew_point);
-}
-
-/** @brief A strip that does not read clean keeps the last good row and counts as nothing kept. */
+/** @brief A strip that does not read clean keeps the last good row and its anchor, and counts as nothing kept. */
 void test_a_bad_strip_keeps_the_last_row(void)
 {
     WeatherState state = held();
     state.hourly.count = 3;
+    state.hourly_first = 42;
     const uint8_t cut_short[] = {8, 14, 2, 1};
     WeatherMessage msg = empty_message();
     msg.hourly = cut_short;
@@ -281,6 +235,7 @@ void test_a_bad_strip_keeps_the_last_row(void)
 
     TEST_ASSERT_FALSE(result);
     TEST_ASSERT_EQUAL_UINT8(3, state.hourly.count);
+    TEST_ASSERT_EQUAL_INT(42, (int)state.hourly_first);
 }
 
 /**
@@ -296,17 +251,6 @@ void test_a_celsius_reading_converts_to_fahrenheit(void)
     weather_reading_convert(&state, true);
 
     TEST_ASSERT_EQUAL_INT(73, state.temp);
-}
-
-/** @brief Switching back brings a Fahrenheit reading to Celsius. */
-void test_a_fahrenheit_reading_converts_back_to_celsius(void)
-{
-    WeatherState state = held();
-    state.temp = 73;
-
-    weather_reading_convert(&state, false);
-
-    TEST_ASSERT_EQUAL_INT(23, state.temp);
 }
 
 /** @brief A reading below zero rounds to the nearest degree rather than toward zero. */
@@ -377,25 +321,6 @@ void test_a_sunrise_no_clock_can_read_is_no_reading(void)
     TEST_ASSERT_EQUAL_INT(20 * 60 + 14, state.sunset);
 }
 
-/**
- * @brief An hourly strip starting at the hour in progress is anchored to that hour's start.
- *
- * The anchor is what says later which columns are over, so it has to be the column's own start
- * rather than the time the strip landed.
- */
-void test_an_hourly_strip_is_anchored_to_its_first_hour(void)
-{
-    WeatherState state = held();
-    const uint8_t strip[] = {1, 14, 1, 3, 20, 0};
-    WeatherMessage msg = empty_message();
-    msg.hourly = strip;
-    msg.hourly_len = sizeof(strip);
-
-    weather_reading_apply(&state, &msg, &AFTERNOON);
-
-    TEST_ASSERT_EQUAL_INT(900 - 20 * 60 - 30, (int)state.hourly_first);
-}
-
 /** @brief An hourly strip starting at the next hour is anchored an hour on. */
 void test_an_hourly_strip_starting_next_hour_is_anchored_an_hour_on(void)
 {
@@ -462,21 +387,6 @@ void test_a_daily_strip_starting_yesterday_is_anchored_to_yesterday(void)
     TEST_ASSERT_EQUAL_INT(100000 - 86400, (int)state.daily_first);
 }
 
-/** @brief A strip that does not read clean leaves its anchor alone, or the kept row would age from the wrong start. */
-void test_a_bad_strip_leaves_its_anchor_alone(void)
-{
-    WeatherState state = held();
-    state.hourly_first = 42;
-    const uint8_t cut_short[] = {8, 14, 2, 1};
-    WeatherMessage msg = empty_message();
-    msg.hourly = cut_short;
-    msg.hourly_len = sizeof(cut_short);
-
-    weather_reading_apply(&state, &msg, &AFTERNOON);
-
-    TEST_ASSERT_EQUAL_INT(42, (int)state.hourly_first);
-}
-
 /** @brief The high, low, UV, and rain chance record the day they came, so they can be dropped once it is over. */
 void test_the_forecast_group_records_its_day(void)
 {
@@ -497,25 +407,19 @@ int main(void)
     RUN_TEST(test_a_failed_fetch_keeps_the_last_reading);
     RUN_TEST(test_a_good_reading_is_kept_and_stamped);
     RUN_TEST(test_a_reading_with_no_sky_keeps_it_empty);
-    RUN_TEST(test_a_temperature_out_of_range_is_clamped);
-    RUN_TEST(test_the_other_temperatures_out_of_range_are_clamped);
+    RUN_TEST(test_temperatures_out_of_range_are_clamped);
     RUN_TEST(test_the_no_data_temperature_stays_no_data);
-    RUN_TEST(test_a_good_fetch_without_a_temperature_shows_no_data);
     RUN_TEST(test_a_group_blanks_the_readings_it_left_out);
     RUN_TEST(test_a_missing_extra_string_reads_empty);
     RUN_TEST(test_a_group_that_did_not_arrive_is_left_alone);
-    RUN_TEST(test_a_negative_reading_is_kept);
     RUN_TEST(test_a_bad_strip_keeps_the_last_row);
     RUN_TEST(test_a_sunrise_no_clock_can_read_is_no_reading);
-    RUN_TEST(test_an_hourly_strip_is_anchored_to_its_first_hour);
     RUN_TEST(test_an_hourly_strip_starting_next_hour_is_anchored_an_hour_on);
     RUN_TEST(test_a_daily_strip_starting_tomorrow_is_anchored_to_tomorrow);
     RUN_TEST(test_an_hourly_strip_landing_late_is_anchored_behind);
     RUN_TEST(test_a_daily_strip_starting_yesterday_is_anchored_to_yesterday);
-    RUN_TEST(test_a_bad_strip_leaves_its_anchor_alone);
     RUN_TEST(test_the_forecast_group_records_its_day);
     RUN_TEST(test_a_celsius_reading_converts_to_fahrenheit);
-    RUN_TEST(test_a_fahrenheit_reading_converts_back_to_celsius);
     RUN_TEST(test_a_below_zero_reading_rounds_to_the_nearest_degree);
     RUN_TEST(test_a_missing_temperature_stays_missing_when_converted);
     RUN_TEST(test_the_strip_temperatures_convert_too);

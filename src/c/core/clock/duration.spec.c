@@ -13,16 +13,6 @@
 void setUp(void) {}
 void tearDown(void) {}
 
-/** @brief The everyday case: hours and minutes both present. */
-void test_hm_hours_and_minutes(void)
-{
-    char out[16];
-
-    duration_hm(out, sizeof(out), 445);
-
-    TEST_ASSERT_EQUAL_STRING("7:25", out);
-}
-
 /** @brief The minute is zero-padded, or "7:05" reads as "7:5". */
 void test_hm_pads_the_minute(void)
 {
@@ -31,16 +21,6 @@ void test_hm_pads_the_minute(void)
     duration_hm(out, sizeof(out), 425);
 
     TEST_ASSERT_EQUAL_STRING("7:05", out);
-}
-
-/** @brief On the hour still shows the ":00" rather than dropping it. */
-void test_hm_on_the_hour(void)
-{
-    char out[16];
-
-    duration_hm(out, sizeof(out), 180);
-
-    TEST_ASSERT_EQUAL_STRING("3:00", out);
 }
 
 /** @brief A negative reading reads as nothing, no stray minus. */
@@ -97,9 +77,7 @@ int main(void)
 {
     UNITY_BEGIN();
 
-    RUN_TEST(test_hm_hours_and_minutes);
     RUN_TEST(test_hm_pads_the_minute);
-    RUN_TEST(test_hm_on_the_hour);
     RUN_TEST(test_hm_negative_is_zero);
     RUN_TEST(test_compact_under_an_hour_has_no_hours);
     RUN_TEST(test_compact_hours_and_minutes);

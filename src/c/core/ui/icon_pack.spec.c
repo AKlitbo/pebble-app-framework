@@ -17,7 +17,11 @@ void tearDown(void)
 {
 }
 
-/** @brief The layout the plugin writes. A swapped pair of bytes would draw another icon's pixels. */
+/**
+ * @brief The layout the plugin writes. A swapped pair of bytes would draw another icon's pixels.
+ *
+ * A row starts on a new byte, so 17 pixels take five bytes. Four would shear every row after the first.
+ */
 void test_read_finds_the_size_and_the_start(void)
 {
     const uint8_t entry[] = {17, 16, 0x21, 0x01};
@@ -28,19 +32,8 @@ void test_read_finds_the_size_and_the_start(void)
     TEST_ASSERT_TRUE(result);
     TEST_ASSERT_EQUAL_INT(17, icon.width);
     TEST_ASSERT_EQUAL_INT(16, icon.height);
-    TEST_ASSERT_EQUAL_INT(289, icon.start);
-}
-
-/** @brief A row starts on a new byte, so 17 pixels take five bytes. Four would shear every row after the first. */
-void test_read_rounds_a_row_up_to_whole_bytes(void)
-{
-    const uint8_t entry[] = {17, 16, 0, 0};
-    PackedIcon icon;
-
-    bool result = icon_pack_read(entry, 1000, &icon);
-
-    TEST_ASSERT_TRUE(result);
     TEST_ASSERT_EQUAL_INT(5, icon.row);
+    TEST_ASSERT_EQUAL_INT(289, icon.start);
 }
 
 /** @brief The last icon ends exactly where the pack does, so it must not be turned away. */
@@ -80,7 +73,6 @@ int main(void)
 {
     UNITY_BEGIN();
     RUN_TEST(test_read_finds_the_size_and_the_start);
-    RUN_TEST(test_read_rounds_a_row_up_to_whole_bytes);
     RUN_TEST(test_read_takes_an_icon_ending_at_the_packs_end);
     RUN_TEST(test_read_refuses_pixels_past_the_end);
     RUN_TEST(test_read_refuses_an_empty_icon);

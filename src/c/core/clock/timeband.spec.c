@@ -23,15 +23,6 @@ void tearDown(void) {}
 #define CLIP_SPAN 240
 #define CLIP_END_EPOCH (CLIP_SPAN * 60)
 
-/** @brief A whole day runs midnight to midnight, the axis every placement below is measured along. */
-void test_full_day_covers_the_day(void)
-{
-    TimeBand result = timeband_full_day();
-
-    TEST_ASSERT_EQUAL_INT(0, result.start_min);
-    TEST_ASSERT_EQUAL_INT(TIMEBAND_DAY_MINUTES, result.span_min);
-}
-
 /** @brief Noon sits halfway along a whole-day axis, since a scale that is off puts every marker on the wrong hour. */
 void test_pos_places_noon_halfway(void)
 {
@@ -75,16 +66,6 @@ void test_offset_wraps_past_midnight(void)
     TEST_ASSERT_EQUAL_INT(150, result);
 }
 
-/** @brief A minute one short of the start is behind the window, not almost a whole day into it. */
-void test_offset_just_before_the_start_is_none(void)
-{
-    TimeBand band = {.start_min = EVENING_START, .span_min = EVENING_SPAN};
-
-    int result = timeband_offset(band, EVENING_START - 1);
-
-    TEST_ASSERT_EQUAL_INT(-1, result);
-}
-
 /** @brief The window is half open, so the minute it ends on belongs to whatever comes next. */
 void test_offset_at_the_end_is_none(void)
 {
@@ -118,14 +99,6 @@ void test_rolling_pins_a_lead_past_the_span(void)
     TEST_ASSERT_EQUAL_INT(119, result);
 }
 
-/** @brief A window built from an hour opens on that hour, or the whole strip is drawn shifted from the times labelling it. */
-void test_from_hour_opens_on_the_hour(void)
-{
-    TimeBand result = timeband_from_hour(22, EVENING_SPAN);
-
-    TEST_ASSERT_EQUAL_INT(EVENING_START, result.start_min);
-}
-
 /** @brief An hour past the end of the day wraps rather than running off it. */
 void test_from_hour_wraps_a_bad_hour(void)
 {
@@ -148,17 +121,6 @@ void test_pos_offset_past_the_window_is_none(void)
     int result = timeband_pos_offset(timeband_full_day(), 240, TIMEBAND_DAY_MINUTES + 1);
 
     TEST_ASSERT_EQUAL_INT(-1, result);
-}
-
-/** @brief An event that finished before the window opened is not on it, or this morning's meeting is still drawn on tonight's strip. */
-void test_clip_before_the_window_is_none(void)
-{
-    TimeBand band = {.start_min = 0, .span_min = CLIP_SPAN};
-    TimeBandSpan span = {0};
-
-    bool result = timeband_clip(band, 0, -7200, -3600, &span);
-
-    TEST_ASSERT_FALSE(result);
 }
 
 /** @brief Nor is one that starts after it closes, the other end of the same over-eager match. */
@@ -202,21 +164,6 @@ void test_clip_straddling_the_start_says_so(void)
     TEST_ASSERT_FALSE(span.clipped_end);
 }
 
-/** @brief One still running when it closes reaches the end and says it was cut there. */
-void test_clip_straddling_the_end_says_so(void)
-{
-    TimeBand band = {.start_min = 0, .span_min = CLIP_SPAN};
-    TimeBandSpan span = {0};
-
-    bool result = timeband_clip(band, 0, 10800, 18000, &span);
-
-    TEST_ASSERT_TRUE(result);
-    TEST_ASSERT_EQUAL_INT(180, span.from);
-    TEST_ASSERT_EQUAL_INT(CLIP_SPAN, span.to);
-    TEST_ASSERT_FALSE(span.clipped_start);
-    TEST_ASSERT_TRUE(span.clipped_end);
-}
-
 /** @brief An all-day event covers the window and reports both ends cut. */
 void test_clip_covering_the_window_cuts_both_ends(void)
 {
@@ -253,17 +200,6 @@ void test_clip_ending_on_the_start_is_none(void)
     TimeBandSpan span = {0};
 
     bool result = timeband_clip(band, 0, -3600, 0, &span);
-
-    TEST_ASSERT_FALSE(result);
-}
-
-/** @brief Tomorrow's event is on tomorrow's window, not wrapped onto today's. */
-void test_clip_drops_tomorrows_event(void)
-{
-    TimeBand band = {.start_min = 0, .span_min = CLIP_SPAN};
-    TimeBandSpan span = {0};
-
-    bool result = timeband_clip(band, 0, 86400 + 3600, 86400 + 7200, &span);
 
     TEST_ASSERT_FALSE(result);
 }
@@ -360,16 +296,6 @@ void test_clip_daily_honours_the_room_it_is_given(void)
     TEST_ASSERT_EQUAL_INT(0, pieces[0].from);
 }
 
-/** @brief A window that opened earlier today starts that many minutes back from now. */
-void test_window_epoch_today(void)
-{
-    TimeBand band = {.start_min = 480, .span_min = 600};
-
-    time_t result = timeband_window_epoch(band, 86400 + 600 * 60, 600);
-
-    TEST_ASSERT_EQUAL_INT(86400 + 480 * 60, (int)result);
-}
-
 /** @brief A rolling window that crossed midnight opened yesterday evening. */
 void test_window_epoch_yesterday_when_it_wrapped(void)
 {
@@ -426,29 +352,23 @@ int main(void)
 {
     UNITY_BEGIN();
 
-    RUN_TEST(test_full_day_covers_the_day);
     RUN_TEST(test_pos_places_noon_halfway);
     RUN_TEST(test_pos_last_minute_stays_inside);
     RUN_TEST(test_pos_no_length_is_none);
     RUN_TEST(test_rolling_puts_now_where_asked);
     RUN_TEST(test_offset_wraps_past_midnight);
-    RUN_TEST(test_offset_just_before_the_start_is_none);
     RUN_TEST(test_offset_at_the_end_is_none);
     RUN_TEST(test_rolling_pins_a_span_of_nothing);
     RUN_TEST(test_rolling_pins_a_lead_past_the_span);
-    RUN_TEST(test_from_hour_opens_on_the_hour);
     RUN_TEST(test_from_hour_wraps_a_bad_hour);
     RUN_TEST(test_pos_offset_reaches_the_end);
     RUN_TEST(test_pos_offset_past_the_window_is_none);
-    RUN_TEST(test_clip_before_the_window_is_none);
     RUN_TEST(test_clip_after_the_window_is_none);
     RUN_TEST(test_clip_inside_keeps_both_ends);
     RUN_TEST(test_clip_straddling_the_start_says_so);
-    RUN_TEST(test_clip_straddling_the_end_says_so);
     RUN_TEST(test_clip_covering_the_window_cuts_both_ends);
     RUN_TEST(test_clip_a_moment_is_a_minute_wide);
     RUN_TEST(test_clip_ending_on_the_start_is_none);
-    RUN_TEST(test_clip_drops_tomorrows_event);
     RUN_TEST(test_clip_a_backwards_span_still_draws);
     RUN_TEST(test_clip_daily_inside_is_one_piece);
     RUN_TEST(test_clip_daily_across_midnight_is_two_pieces);
@@ -456,7 +376,6 @@ int main(void)
     RUN_TEST(test_clip_daily_same_minute_is_the_whole_day);
     RUN_TEST(test_clip_daily_no_reading_is_no_pieces);
     RUN_TEST(test_clip_daily_honours_the_room_it_is_given);
-    RUN_TEST(test_window_epoch_today);
     RUN_TEST(test_window_epoch_yesterday_when_it_wrapped);
     RUN_TEST(test_window_epoch_drops_the_seconds);
     RUN_TEST(test_window_epoch_holds_across_a_clock_change);

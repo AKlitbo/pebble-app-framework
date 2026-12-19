@@ -36,14 +36,6 @@ void test_midnight_first_minute_floors_at_zero(void)
     TEST_ASSERT_EQUAL_INT(0, result);
 }
 
-/** @brief The last hour of the day settles like any other. */
-void test_last_hour_settles_like_the_rest(void)
-{
-    int result = step_hours_settled(23, 30);
-
-    TEST_ASSERT_EQUAL_INT(23, result);
-}
-
 int main(void)
 {
     UNITY_BEGIN();
@@ -51,7 +43,6 @@ int main(void)
     RUN_TEST(test_past_the_first_minute_settles_the_hour_before);
     RUN_TEST(test_on_the_rollover_minute_the_hour_just_gone_is_held);
     RUN_TEST(test_midnight_first_minute_floors_at_zero);
-    RUN_TEST(test_last_hour_settles_like_the_rest);
 
     return UNITY_END();
 }

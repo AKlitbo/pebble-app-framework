@@ -28,39 +28,27 @@ static uint16_t put_event(uint8_t *buffer, uint16_t offset, int32_t start, int32
     return put_text(buffer, offset, location);
 }
 
-/** @brief A clean event must unpack fully or the agenda shows a blank row. */
-void test_reads_a_clean_event(void)
+/** @brief Clean events must unpack fully, the all day flag included, or the agenda shows a blank row or a wrong time. */
+void test_reads_clean_events(void)
 {
     uint8_t buffer[64];
     uint16_t len = 0;
-    buffer[len++] = 1;
+    buffer[len++] = 2;
     len = put_event(buffer, len, 1700000000, 1700003600, false, "Standup", "Room 4");
-
-    CalendarStrip out;
-    bool result = calendar_wire_decode(buffer, len, &out);
-
-    TEST_ASSERT_TRUE(result);
-    TEST_ASSERT_EQUAL_UINT8(1, out.count);
-    TEST_ASSERT_EQUAL_INT64(1700000000, out.event[0].start);
-    TEST_ASSERT_EQUAL_INT64(1700003600, out.event[0].end);
-    TEST_ASSERT_FALSE(out.event[0].all_day);
-    TEST_ASSERT_EQUAL_STRING("Standup", out.event[0].title);
-    TEST_ASSERT_EQUAL_STRING("Room 4", out.event[0].location);
-}
-
-/** @brief The all-day flag rides bit 0, and a set bit must read as set. */
-void test_reads_the_all_day_flag(void)
-{
-    uint8_t buffer[64];
-    uint16_t len = 0;
-    buffer[len++] = 1;
     len = put_event(buffer, len, 1700000000, 1700086400, true, "Leave", "");
 
     CalendarStrip out;
     bool result = calendar_wire_decode(buffer, len, &out);
 
     TEST_ASSERT_TRUE(result);
-    TEST_ASSERT_TRUE(out.event[0].all_day);
+    TEST_ASSERT_EQUAL_UINT8(2, out.count);
+    TEST_ASSERT_EQUAL_INT64(1700000000, out.event[0].start);
+    TEST_ASSERT_EQUAL_INT64(1700003600, out.event[0].end);
+    TEST_ASSERT_FALSE(out.event[0].all_day);
+    TEST_ASSERT_EQUAL_STRING("Standup", out.event[0].title);
+    TEST_ASSERT_EQUAL_STRING("Room 4", out.event[0].location);
+    TEST_ASSERT_TRUE(out.event[1].all_day);
+    TEST_ASSERT_EQUAL_STRING("Leave", out.event[1].title);
 }
 
 /**
@@ -91,18 +79,6 @@ void test_pins_a_count_past_the_array(void)
     TEST_ASSERT_TRUE(result);
     TEST_ASSERT_EQUAL_UINT8(CALENDAR_SLOTS_MAX, out.count);
     TEST_ASSERT_EQUAL_STRING("E5", out.event[CALENDAR_SLOTS_MAX - 1].title);
-}
-
-/** @brief A message that stops inside an event's fixed part is refused. */
-void test_refuses_a_message_that_stops_mid_event(void)
-{
-    // claims two events but the bytes stop inside the first one's header
-    uint8_t buffer[6] = { 2, 0x00, 0x11, 0x22, 0x33, 0x44 };
-
-    CalendarStrip out;
-    bool result = calendar_wire_decode(buffer, sizeof(buffer), &out);
-
-    TEST_ASSERT_FALSE(result);
 }
 
 /** @brief A title reaching past the message is refused rather than read out of bounds. */
@@ -242,10 +218,8 @@ int main(void)
 {
     UNITY_BEGIN();
 
-    RUN_TEST(test_reads_a_clean_event);
-    RUN_TEST(test_reads_the_all_day_flag);
+    RUN_TEST(test_reads_clean_events);
     RUN_TEST(test_pins_a_count_past_the_array);
-    RUN_TEST(test_refuses_a_message_that_stops_mid_event);
     RUN_TEST(test_refuses_a_title_past_the_message);
     RUN_TEST(test_refuses_a_message_that_stops_after_the_title);
     RUN_TEST(test_refuses_a_location_past_the_message);

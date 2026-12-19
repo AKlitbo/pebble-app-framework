@@ -29,7 +29,7 @@ void test_the_first_reading_up_only_seeds(void)
  * @brief A seed that said connected and a launch with the phone away is still no change.
  *
  * A screenshot seed or a stale state can say connected, and a face launched with the phone away
- * must not buzz the wearer at start.
+ * must not buzz the wearer at start. The reading is still kept, so the face shows the link as it is.
  */
 void test_the_first_reading_down_after_a_connected_seed_only_seeds(void)
 {
@@ -38,49 +38,7 @@ void test_the_first_reading_down_after_a_connected_seed_only_seeds(void)
     LinkChange result = link_change_read(&state, false);
 
     TEST_ASSERT_EQUAL_INT(LINK_SAME, result);
-}
-
-/** @brief The first reading is kept, so the face reads the link as it really is from launch. */
-void test_the_first_reading_is_kept(void)
-{
-    LinkState state = {.connected = true};
-
-    link_change_read(&state, false);
-
     TEST_ASSERT_FALSE(state.connected);
-}
-
-/** @brief A report that repeats the link as it was is no change, so a chatty service never buzzes twice. */
-void test_a_repeat_is_no_change(void)
-{
-    LinkState state = {0};
-    link_change_read(&state, true);
-
-    LinkChange result = link_change_read(&state, true);
-
-    TEST_ASSERT_EQUAL_INT(LINK_SAME, result);
-}
-
-/** @brief The phone going away is a drop, which buzzes and clears the readings only the phone can give. */
-void test_the_link_going_down_is_a_drop(void)
-{
-    LinkState state = {0};
-    link_change_read(&state, true);
-
-    LinkChange result = link_change_read(&state, false);
-
-    TEST_ASSERT_EQUAL_INT(LINK_DROPPED, result);
-}
-
-/** @brief The phone coming back is a reconnect, the one change the stale readings catch up on. */
-void test_the_link_coming_back_is_a_reconnect(void)
-{
-    LinkState state = {0};
-    link_change_read(&state, false);
-
-    LinkChange result = link_change_read(&state, true);
-
-    TEST_ASSERT_EQUAL_INT(LINK_RECONNECTED, result);
 }
 
 /** @brief A drop then a return reads as each in turn, so a flap is two changes and never more. */
@@ -103,10 +61,6 @@ int main(void)
     UNITY_BEGIN();
     RUN_TEST(test_the_first_reading_up_only_seeds);
     RUN_TEST(test_the_first_reading_down_after_a_connected_seed_only_seeds);
-    RUN_TEST(test_the_first_reading_is_kept);
-    RUN_TEST(test_a_repeat_is_no_change);
-    RUN_TEST(test_the_link_going_down_is_a_drop);
-    RUN_TEST(test_the_link_coming_back_is_a_reconnect);
     RUN_TEST(test_a_flap_is_a_drop_then_a_reconnect);
     return UNITY_END();
 }

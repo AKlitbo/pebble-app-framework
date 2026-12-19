@@ -14,21 +14,6 @@
 void setUp(void) {}
 void tearDown(void) {}
 
-/** @brief A watch lying still at a tilt reads the same every sample, so gravity alone scores 0. */
-void test_a_still_tilted_watch_scores_nothing(void)
-{
-    HrvMotion motion;
-    hrv_motion_reset(&motion);
-    for (int sample = 0; sample < 30; sample++)
-    {
-        hrv_motion_push(&motion, 300, -200, -930);
-    }
-
-    int result = hrv_motion_score(&motion);
-
-    TEST_ASSERT_EQUAL_INT(0, result);
-}
-
 /** @brief Each sample moving 10, 20, and 30 on the three axes adds up to 60 a sample. */
 void test_scores_the_movement_between_samples(void)
 {
@@ -45,7 +30,7 @@ void test_scores_the_movement_between_samples(void)
     TEST_ASSERT_EQUAL_INT(60, result);
 }
 
-/** @brief Fewer than HRV_MOTION_MIN_SAMPLES moves give no score, so one jolt cannot decide a burst. */
+/** @brief Fewer than HRV_MOTION_MIN_SAMPLES moves give no score and count as still, so one jolt cannot drop a burst. */
 void test_too_few_samples_give_no_score(void)
 {
     HrvMotion motion;
@@ -53,22 +38,11 @@ void test_too_few_samples_give_no_score(void)
     hrv_motion_push(&motion, 0, 0, -1000);
     hrv_motion_push(&motion, 900, 0, -1000);
 
-    int result = hrv_motion_score(&motion);
+    int score = hrv_motion_score(&motion);
+    bool moving = hrv_motion_over(&motion, 60);
 
-    TEST_ASSERT_EQUAL_INT(-1, result);
-}
-
-/** @brief A big jolt in the first samples is not taken as moving, since too few are in to say. */
-void test_too_few_samples_count_as_still(void)
-{
-    HrvMotion motion;
-    hrv_motion_reset(&motion);
-    hrv_motion_push(&motion, 0, 0, -1000);
-    hrv_motion_push(&motion, 900, 0, -1000);
-
-    bool result = hrv_motion_over(&motion, 60);
-
-    TEST_ASSERT_FALSE(result);
+    TEST_ASSERT_EQUAL_INT(-1, score);
+    TEST_ASSERT_FALSE(moving);
 }
 
 /** @brief A score right on the limit still counts as still, and one over it as moving. */
@@ -151,10 +125,8 @@ int main(void)
 {
     UNITY_BEGIN();
 
-    RUN_TEST(test_a_still_tilted_watch_scores_nothing);
     RUN_TEST(test_scores_the_movement_between_samples);
     RUN_TEST(test_too_few_samples_give_no_score);
-    RUN_TEST(test_too_few_samples_count_as_still);
     RUN_TEST(test_moving_starts_just_over_the_limit);
     RUN_TEST(test_an_early_scratch_can_still_pass);
     RUN_TEST(test_cannot_pass_once_the_sum_is_past_the_whole_burst);

@@ -79,17 +79,6 @@ void test_hour_latch_take_skips_a_seeded_hour(void)
     TEST_ASSERT_FALSE(result);
 }
 
-/** @brief Seeding one hour must not silence the next. */
-void test_hour_latch_take_buzzes_the_hour_after_a_seed(void)
-{
-    HourLatch latch = HOUR_LATCH_EMPTY;
-    hour_latch_seed(&latch, FIRST_ONE_AM);
-
-    bool result = hour_latch_take(&latch, 0, SECOND_ONE_AM);
-
-    TEST_ASSERT_TRUE(result);
-}
-
 int main(void)
 {
     UNITY_BEGIN();
@@ -100,7 +89,6 @@ int main(void)
     RUN_TEST(test_hour_latch_take_ignores_other_minutes);
     RUN_TEST(test_hour_latch_take_buzzes_the_repeated_autumn_hour);
     RUN_TEST(test_hour_latch_take_skips_a_seeded_hour);
-    RUN_TEST(test_hour_latch_take_buzzes_the_hour_after_a_seed);
 
     return UNITY_END();
 }

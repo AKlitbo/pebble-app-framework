@@ -12,46 +12,32 @@
 void setUp(void) {}
 void tearDown(void) {}
 
-/** @brief Index 0 must be Sunday, the anchor the rest of the week counts from. */
-void test_weekday_short_sunday_is_su(void)
+/** @brief The week runs from Sunday at 0 to Saturday at 6, so both ends of the table have to be reachable. */
+void test_weekday_short_runs_sunday_to_saturday(void)
 {
-    const char *result = weekday_short(0);
+    const char *first = weekday_short(0);
+    const char *last = weekday_short(6);
 
-    TEST_ASSERT_EQUAL_STRING("SU", result);
+    TEST_ASSERT_EQUAL_STRING("SU", first);
+    TEST_ASSERT_EQUAL_STRING("SA", last);
 }
 
-/** @brief Index 6 must be Saturday, the far end of the table. */
-void test_weekday_short_saturday_is_sa(void)
+/** @brief An index off either end must return an empty string rather than read outside the table. */
+void test_weekday_short_out_of_range_is_empty(void)
 {
-    const char *result = weekday_short(6);
+    const char *below = weekday_short(-1);
+    const char *above = weekday_short(7);
 
-    TEST_ASSERT_EQUAL_STRING("SA", result);
-}
-
-/** @brief A negative index must return an empty string rather than read before the table. */
-void test_weekday_short_below_range_is_empty(void)
-{
-    const char *result = weekday_short(-1);
-
-    TEST_ASSERT_EQUAL_STRING("", result);
-}
-
-/** @brief An index past Saturday must return an empty string rather than read past the table. */
-void test_weekday_short_above_range_is_empty(void)
-{
-    const char *result = weekday_short(7);
-
-    TEST_ASSERT_EQUAL_STRING("", result);
+    TEST_ASSERT_EQUAL_STRING("", below);
+    TEST_ASSERT_EQUAL_STRING("", above);
 }
 
 int main(void)
 {
     UNITY_BEGIN();
 
-    RUN_TEST(test_weekday_short_sunday_is_su);
-    RUN_TEST(test_weekday_short_saturday_is_sa);
-    RUN_TEST(test_weekday_short_below_range_is_empty);
-    RUN_TEST(test_weekday_short_above_range_is_empty);
+    RUN_TEST(test_weekday_short_runs_sunday_to_saturday);
+    RUN_TEST(test_weekday_short_out_of_range_is_empty);
 
     return UNITY_END();
 }

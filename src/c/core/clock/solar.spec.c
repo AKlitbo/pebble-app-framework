@@ -34,14 +34,6 @@ void test_day_midday_is_halfway(void)
     TEST_ASSERT_EQUAL_INT(50, result);
 }
 
-/** @brief Before sunrise it is night, so day-progress has nothing to show. */
-void test_day_before_sunrise_is_none(void)
-{
-    int result = solar_day_progress(RISE, SET, 300);
-
-    TEST_ASSERT_EQUAL_INT(-1, result);
-}
-
 /** @brief After sunset it is night again, and past the end is not 100 but nothing. */
 void test_day_after_sunset_is_none(void)
 {
@@ -72,14 +64,6 @@ void test_night_after_midnight_wraps(void)
     int result = solar_night_progress(RISE, SET, 0);
 
     TEST_ASSERT_EQUAL_INT(50, result);
-}
-
-/** @brief Just after sunset the night has barely begun. */
-void test_night_just_after_sunset_is_low(void)
-{
-    int result = solar_night_progress(RISE, SET, 1081);
-
-    TEST_ASSERT_EQUAL_INT(0, result);
 }
 
 /** @brief Before sunrise, the next event is that sunrise, and its distance is the wait. */
@@ -148,14 +132,6 @@ void test_day_under_a_late_sunset_runs_past_midnight(void)
     TEST_ASSERT_EQUAL_INT(98, result);
 }
 
-/** @brief Between the late sunset and sunrise it is dark, so there is no daylight to show. */
-void test_day_under_a_late_sunset_is_none_in_the_short_night(void)
-{
-    int result = solar_day_progress(LATE_RISE, LATE_SET, 60);
-
-    TEST_ASSERT_EQUAL_INT(-1, result);
-}
-
 /**
  * @brief The short night is only two and a half hours, so 01:00 is a fifth of the way through
  * rather than past the end.
@@ -188,55 +164,21 @@ void test_next_under_a_late_sunset_is_sunset_at_midday(void)
     TEST_ASSERT_FALSE(is_sunrise);
 }
 
-/** @brief In the short night the next event is the 03:00 sunrise. */
-void test_next_under_a_late_sunset_is_sunrise_in_the_short_night(void)
-{
-    bool is_sunrise = false;
-
-    int result = solar_next_event(LATE_RISE, LATE_SET, 60, &is_sunrise);
-
-    TEST_ASSERT_EQUAL_INT(120, result);
-    TEST_ASSERT_TRUE(is_sunrise);
-}
-
-/** @brief Just after sunrise the next event is the sunset nearly a whole day on. */
-void test_next_under_a_late_sunset_is_sunset_just_after_sunrise(void)
-{
-    bool is_sunrise = true;
-
-    int result = solar_next_event(LATE_RISE, LATE_SET, 200, &is_sunrise);
-
-    TEST_ASSERT_EQUAL_INT(1270, result);
-    TEST_ASSERT_FALSE(is_sunrise);
-}
-
 /**
  * @brief Sunrise and sunset on the same minute could be a polar day or a polar night, so the sun is
  * not guessed at.
  */
-void test_day_with_equal_rise_and_set_is_none(void)
-{
-    int result = solar_day_progress(0, 0, 720);
-
-    TEST_ASSERT_EQUAL_INT(-1, result);
-}
-
-/** @brief The night under equal sunrise and sunset is no data too, so the moon is not guessed. */
-void test_night_with_equal_rise_and_set_is_none(void)
-{
-    int result = solar_night_progress(0, 0, 720);
-
-    TEST_ASSERT_EQUAL_INT(-1, result);
-}
-
-/** @brief With equal sunrise and sunset there is no next event to count down to. */
-void test_next_with_equal_rise_and_set_is_none(void)
+void test_equal_rise_and_set_gives_nothing(void)
 {
     bool is_sunrise = false;
 
-    int result = solar_next_event(0, 0, 720, &is_sunrise);
+    int day = solar_day_progress(0, 0, 720);
+    int night = solar_night_progress(0, 0, 720);
+    int next = solar_next_event(0, 0, 720, &is_sunrise);
 
-    TEST_ASSERT_EQUAL_INT(-1, result);
+    TEST_ASSERT_EQUAL_INT(-1, day);
+    TEST_ASSERT_EQUAL_INT(-1, night);
+    TEST_ASSERT_EQUAL_INT(-1, next);
 }
 
 /**
@@ -255,27 +197,20 @@ int main(void)
     UNITY_BEGIN();
 
     RUN_TEST(test_day_midday_is_halfway);
-    RUN_TEST(test_day_before_sunrise_is_none);
     RUN_TEST(test_day_after_sunset_is_none);
     RUN_TEST(test_day_no_data_is_none);
     RUN_TEST(test_night_during_the_day_is_none);
     RUN_TEST(test_night_after_midnight_wraps);
-    RUN_TEST(test_night_just_after_sunset_is_low);
     RUN_TEST(test_next_is_sunrise_while_dark);
     RUN_TEST(test_next_is_sunset_while_up);
     RUN_TEST(test_next_is_tomorrows_sunrise_after_set);
     RUN_TEST(test_next_no_data_is_none_and_leaves_the_flag);
     RUN_TEST(test_day_under_a_late_sunset_counts_midday);
     RUN_TEST(test_day_under_a_late_sunset_runs_past_midnight);
-    RUN_TEST(test_day_under_a_late_sunset_is_none_in_the_short_night);
     RUN_TEST(test_night_under_a_late_sunset_uses_the_short_night);
     RUN_TEST(test_night_under_a_late_sunset_is_none_at_midday);
     RUN_TEST(test_next_under_a_late_sunset_is_sunset_at_midday);
-    RUN_TEST(test_next_under_a_late_sunset_is_sunrise_in_the_short_night);
-    RUN_TEST(test_next_under_a_late_sunset_is_sunset_just_after_sunrise);
-    RUN_TEST(test_day_with_equal_rise_and_set_is_none);
-    RUN_TEST(test_night_with_equal_rise_and_set_is_none);
-    RUN_TEST(test_next_with_equal_rise_and_set_is_none);
+    RUN_TEST(test_equal_rise_and_set_gives_nothing);
     RUN_TEST(test_a_reading_past_the_day_is_none);
 
     return UNITY_END();

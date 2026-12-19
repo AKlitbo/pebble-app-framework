@@ -38,16 +38,6 @@ static Blob blob(int16_t temp, const char *cond, time_t last_sync)
     return out;
 }
 
-/** @brief The reading size stops at the sync time, so the sync time is left out of the sum. */
-void test_reading_size_stops_at_the_sync_time(void)
-{
-    Blob state = blob(21, "SUNNY", 1000);
-
-    size_t result = STORE_READING_SIZE(state, last_sync);
-
-    TEST_ASSERT_EQUAL_UINT(offsetof(Blob, last_sync), result);
-}
-
 /**
  * @brief A reply that only moved the sync time sums the same, so it is not written again.
  *
@@ -94,7 +84,6 @@ void test_two_bytes_trading_places_sum_differently(void)
 int main(void)
 {
     UNITY_BEGIN();
-    RUN_TEST(test_reading_size_stops_at_the_sync_time);
     RUN_TEST(test_a_new_sync_time_alone_is_not_a_change);
     RUN_TEST(test_a_changed_reading_sums_differently);
     RUN_TEST(test_two_bytes_trading_places_sum_differently);

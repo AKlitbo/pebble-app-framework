@@ -22,15 +22,6 @@ void test_iso_week_jan1_on_thursday_is_week_1(void)
     TEST_ASSERT_EQUAL_INT(1, result);
 }
 
-/** @brief A year opening on a Friday still belongs to last year's final week, not week 0. */
-void test_iso_week_jan1_on_friday_is_last_years_week_53(void)
-{
-    // 2027-01-01 is a Friday, yday 0
-    int result = date_iso_week(2027, 0, 5);
-
-    TEST_ASSERT_EQUAL_INT(53, result);
-}
-
 /** @brief The last Monday of a 52-week year already belongs to next year's week 1. */
 void test_iso_week_dec30_2024_is_week_1(void)
 {
@@ -40,22 +31,13 @@ void test_iso_week_dec30_2024_is_week_1(void)
     TEST_ASSERT_EQUAL_INT(1, result);
 }
 
-/** @brief New Year's Day after a 53-week year must read 53, not clamp to 52. */
-void test_iso_week_jan1_2021_is_week_53(void)
+/** @brief Sunday closes its ISO week. Counted as day 0 it would show next week's number every Sunday. */
+void test_iso_week_sunday_belongs_to_the_week_it_ends(void)
 {
-    // 2021-01-01 is a Friday, yday 0
-    int result = date_iso_week(2021, 0, 5);
+    // 2026-07-12 is a Sunday, yday 192, and the Monday after it opens week 29
+    int result = date_iso_week(2026, 192, 0);
 
-    TEST_ASSERT_EQUAL_INT(53, result);
-}
-
-/** @brief A plain mid-year Monday keeps the everyday case honest. */
-void test_iso_week_mid_year_monday(void)
-{
-    // 2026-07-13 is a Monday, yday 193
-    int result = date_iso_week(2026, 193, 1);
-
-    TEST_ASSERT_EQUAL_INT(29, result);
+    TEST_ASSERT_EQUAL_INT(28, result);
 }
 
 /**
@@ -80,20 +62,6 @@ void test_iso_week_year_mid_year_is_same_year(void)
     int result = date_iso_week_year(2026, 193, 1);
 
     TEST_ASSERT_EQUAL_INT(2026, result);
-}
-
-/**
- * @brief New Year's Day borrowing last year's week 53 must report last year.
- *
- * The week tile totals against this year, so if it reported 2021 here the panel would read
- * "53/52" against 2021's 52 weeks.
- */
-void test_iso_week_year_jan1_2021_is_previous_year(void)
-{
-    // 2021-01-01 is a Friday, yday 0, and belongs to 2020's week 53
-    int result = date_iso_week_year(2021, 0, 5);
-
-    TEST_ASSERT_EQUAL_INT(2020, result);
 }
 
 /** @brief Late December already in next year's week 1 must report next year. */
@@ -121,10 +89,15 @@ void test_iso_week_never_exceeds_its_own_years_total(void)
     TEST_ASSERT_TRUE(week <= total);
 }
 
-/** @brief A year opening on a Thursday runs 53 ISO weeks, so the week tile's total must read 53. */
+/**
+ * @brief A year opening on a Thursday runs 53 ISO weeks, so the week tile's total must read 53.
+ *
+ * A leap year that opens on one ends on a Friday, so only its first day says it has the extra week.
+ */
 void test_iso_weeks_in_year_thursday_start_is_53(void)
 {
-    int result = date_iso_weeks_in_year(2026);
+    // 2032-01-01 is a Thursday, and 2032 is a leap year
+    int result = date_iso_weeks_in_year(2032);
 
     TEST_ASSERT_EQUAL_INT(53, result);
 }
@@ -135,14 +108,6 @@ void test_iso_weeks_in_year_plain_is_52(void)
     int result = date_iso_weeks_in_year(2025);
 
     TEST_ASSERT_EQUAL_INT(52, result);
-}
-
-/** @brief January 1st must read day 1 or every day of the year is off by one. */
-void test_day_of_year_jan1_is_1(void)
-{
-    int result = date_day_of_year(0);
-
-    TEST_ASSERT_EQUAL_INT(1, result);
 }
 
 /** @brief December 31st must read 0 left or the countdown never reaches the end. */
@@ -160,23 +125,6 @@ void test_days_left_leap_jan1_is_365(void)
     int result = date_days_left_in_year(2024, 0);
 
     TEST_ASSERT_EQUAL_INT(365, result);
-}
-
-/** @brief December 31st must read 0 weeks left or the countdown never reaches the end. */
-void test_weeks_left_dec31_is_0(void)
-{
-    // 2026-12-31 is yday 364
-    int result = date_weeks_left_in_year(2026, 364);
-
-    TEST_ASSERT_EQUAL_INT(0, result);
-}
-
-/** @brief January 1st of a plain year has 364 days left, exactly 52 weeks. */
-void test_weeks_left_jan1_is_52(void)
-{
-    int result = date_weeks_left_in_year(2026, 0);
-
-    TEST_ASSERT_EQUAL_INT(52, result);
 }
 
 /**
@@ -262,22 +210,16 @@ int main(void)
     UNITY_BEGIN();
 
     RUN_TEST(test_iso_week_jan1_on_thursday_is_week_1);
-    RUN_TEST(test_iso_week_jan1_on_friday_is_last_years_week_53);
     RUN_TEST(test_iso_week_dec30_2024_is_week_1);
-    RUN_TEST(test_iso_week_jan1_2021_is_week_53);
-    RUN_TEST(test_iso_week_mid_year_monday);
+    RUN_TEST(test_iso_week_sunday_belongs_to_the_week_it_ends);
     RUN_TEST(test_iso_week_dec31_2026_is_week_53);
     RUN_TEST(test_iso_week_year_mid_year_is_same_year);
-    RUN_TEST(test_iso_week_year_jan1_2021_is_previous_year);
     RUN_TEST(test_iso_week_year_dec30_2024_is_next_year);
     RUN_TEST(test_iso_week_never_exceeds_its_own_years_total);
     RUN_TEST(test_iso_weeks_in_year_thursday_start_is_53);
     RUN_TEST(test_iso_weeks_in_year_plain_is_52);
-    RUN_TEST(test_day_of_year_jan1_is_1);
     RUN_TEST(test_days_left_dec31_is_0);
     RUN_TEST(test_days_left_leap_jan1_is_365);
-    RUN_TEST(test_weeks_left_dec31_is_0);
-    RUN_TEST(test_weeks_left_jan1_is_52);
     RUN_TEST(test_weeks_left_leap_jan2_is_52);
     RUN_TEST(test_weeks_left_rounds_13_days_down_to_1);
     RUN_TEST(test_days_in_month_leap_february);

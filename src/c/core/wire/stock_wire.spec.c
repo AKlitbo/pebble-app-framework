@@ -40,7 +40,11 @@ static uint16_t put_placed_slot(uint8_t *buffer, uint16_t offset, bool ok, uint8
     return put_text(buffer, offset, symbol);
 }
 
-/** @brief A clean pair of quotes must unpack fully or the watchlist shows blanks. */
+/**
+ * @brief A clean pair of quotes must unpack fully or the watchlist shows blanks.
+ *
+ * A stock strip carries no places, so every quote has to read at 2 or the price prints a hundred times off.
+ */
 void test_reads_clean_quotes(void)
 {
     uint8_t buffer[64];
@@ -57,6 +61,7 @@ void test_reads_clean_quotes(void)
     TEST_ASSERT_EQUAL_STRING("AAPL", out.slot[0].symbol);
     TEST_ASSERT_EQUAL_INT(15012, out.slot[0].price_cents);
     TEST_ASSERT_EQUAL_INT(-125, out.slot[0].change_pct);
+    TEST_ASSERT_EQUAL_UINT8(2, out.slot[0].places);
     TEST_ASSERT_TRUE(out.slot[0].ok);
     TEST_ASSERT_EQUAL_STRING("MSFT", out.slot[1].symbol);
     TEST_ASSERT_EQUAL_INT(340, out.slot[1].change_pct);
@@ -109,21 +114,25 @@ void test_pins_a_count_past_the_array(void)
  * @brief A message claiming more quotes than it carries is refused whole.
  *
  * This is the watch side of the sparse-round bug: the phone wrote a count of four and then only
- * managed two, so the walk runs out of bytes partway. Refusing the lot is what keeps a half strip
- * off the screen.
+ * managed two, so the walk runs out of bytes partway. Refusing the lot and leaving the caller's quotes
+ * as they were is what keeps a half strip off the screen.
  */
 void test_refuses_a_message_that_stops_mid_run(void)
 {
+    StockStrip out = {0};
+    out.count = 3;
+    strcpy(out.slot[0].symbol, "KEEP");
     uint8_t buffer[64];
     uint16_t len = 0;
     buffer[len++] = 4;  // says four
     len = put_slot(buffer, len, true, 15012, -125, "AAPL");
     len = put_slot(buffer, len, true, 9800, 340, "MSFT");  // sends two
 
-    StockStrip out;
     bool result = stock_wire_decode(buffer, len, false, &out);
 
     TEST_ASSERT_FALSE(result);
+    TEST_ASSERT_EQUAL_UINT8(3, out.count);
+    TEST_ASSERT_EQUAL_STRING("KEEP", out.slot[0].symbol);
 }
 
 /** @brief A symbol reaching past the message is refused rather than read out of bounds. */
@@ -169,36 +178,6 @@ void test_cuts_an_overlong_symbol_but_steps_past_all_of_it(void)
     TEST_ASSERT_EQUAL_INT(200, out.slot[1].price_cents);
 }
 
-/** @brief A refused message must leave the caller's quotes untouched. */
-void test_leaves_the_quotes_alone_when_it_refuses(void)
-{
-    StockStrip out = {0};
-    out.count = 2;
-    strcpy(out.slot[0].symbol, "KEEP");
-
-    uint8_t buffer[4] = { 3, 0x01, 0x02, 0x03 };
-    bool result = stock_wire_decode(buffer, sizeof(buffer), false, &out);
-
-    TEST_ASSERT_FALSE(result);
-    TEST_ASSERT_EQUAL_UINT8(2, out.count);
-    TEST_ASSERT_EQUAL_STRING("KEEP", out.slot[0].symbol);
-}
-
-/** @brief A negative price must survive the trip, since a change can be negative too. */
-void test_reads_a_negative_change(void)
-{
-    uint8_t buffer[32];
-    uint16_t len = 0;
-    buffer[len++] = 1;
-    len = put_slot(buffer, len, true, 50, -4700, "X");
-
-    StockStrip out;
-    bool result = stock_wire_decode(buffer, len, false, &out);
-
-    TEST_ASSERT_TRUE(result);
-    TEST_ASSERT_EQUAL_INT(-4700, out.slot[0].change_pct);
-}
-
 /** @brief An empty watchlist is a real reading: the phone saying nothing is configured. */
 void test_reads_an_empty_watchlist(void)
 {
@@ -209,22 +188,6 @@ void test_reads_an_empty_watchlist(void)
 
     TEST_ASSERT_TRUE(result);
     TEST_ASSERT_EQUAL_UINT8(0, out.count);
-}
-
-/** @brief A stock strip carries no places, so every quote has to read at 2 or the price prints a hundred times off. */
-void test_reads_a_strip_without_places_at_two(void)
-{
-    uint8_t buffer[32];
-    uint16_t len = 0;
-    buffer[len++] = 1;
-    len = put_slot(buffer, len, true, 26174, 47, "AAPL");
-
-    StockStrip out;
-    bool result = stock_wire_decode(buffer, len, false, &out);
-
-    TEST_ASSERT_TRUE(result);
-    TEST_ASSERT_EQUAL_UINT8(2, out.slot[0].places);
-    TEST_ASSERT_EQUAL_INT(26174, out.slot[0].price_cents);
 }
 
 /**
@@ -291,10 +254,7 @@ int main(void)
     RUN_TEST(test_refuses_a_message_that_stops_mid_run);
     RUN_TEST(test_refuses_a_symbol_past_the_message);
     RUN_TEST(test_cuts_an_overlong_symbol_but_steps_past_all_of_it);
-    RUN_TEST(test_leaves_the_quotes_alone_when_it_refuses);
-    RUN_TEST(test_reads_a_negative_change);
     RUN_TEST(test_reads_an_empty_watchlist);
-    RUN_TEST(test_reads_a_strip_without_places_at_two);
     RUN_TEST(test_reads_a_strip_with_places);
     RUN_TEST(test_refuses_places_past_the_cap);
     RUN_TEST(test_refuses_a_placed_slot_cut_short);

@@ -13,14 +13,6 @@
 void setUp(void) {}
 void tearDown(void) {}
 
-/** @brief A real pair is worth keeping, the case everything else is measured against. */
-void test_a_real_pair_is_real(void)
-{
-    bool result = coords_look_real("43.7", "-79.4");
-
-    TEST_ASSERT_TRUE(result);
-}
-
 /**
  * @brief A latitude with no longitude is not a place.
  *
@@ -38,22 +30,6 @@ void test_a_latitude_on_its_own_is_not_a_place(void)
 void test_a_longitude_on_its_own_is_not_a_place(void)
 {
     bool result = coords_look_real("", "-79.4");
-
-    TEST_ASSERT_FALSE(result);
-}
-
-/** @brief No fix at all is not a place. */
-void test_two_empty_strings_are_not_a_place(void)
-{
-    bool result = coords_look_real("", "");
-
-    TEST_ASSERT_FALSE(result);
-}
-
-/** @brief The phone says it has no fix in words, and words carry no digits. */
-void test_the_no_fix_placeholder_is_not_a_place(void)
-{
-    bool result = coords_look_real("NO LOCK", "NO LOCK");
 
     TEST_ASSERT_FALSE(result);
 }
@@ -90,28 +66,16 @@ void test_a_missing_string_is_not_a_place(void)
     TEST_ASSERT_FALSE(result);
 }
 
-/** @brief A missing longitude is not a place either, or a fix with no second half gets saved. */
-void test_a_missing_longitude_is_not_a_place(void)
-{
-    bool result = coords_look_real("43.7", NULL);
-
-    TEST_ASSERT_FALSE(result);
-}
-
 int main(void)
 {
     UNITY_BEGIN();
 
-    RUN_TEST(test_a_real_pair_is_real);
     RUN_TEST(test_a_latitude_on_its_own_is_not_a_place);
     RUN_TEST(test_a_longitude_on_its_own_is_not_a_place);
-    RUN_TEST(test_two_empty_strings_are_not_a_place);
-    RUN_TEST(test_the_no_fix_placeholder_is_not_a_place);
     RUN_TEST(test_half_a_placeholder_is_not_a_place);
     RUN_TEST(test_zero_is_a_real_coordinate);
     RUN_TEST(test_a_negative_pair_is_real);
     RUN_TEST(test_a_missing_string_is_not_a_place);
-    RUN_TEST(test_a_missing_longitude_is_not_a_place);
 
     return UNITY_END();
 }

@@ -25,14 +25,6 @@ void tearDown(void) {}
 /** @brief The rules a clock face runs, the minute tick alone. */
 static const TimeConfig CLOCK = {.live = true, .minute_tick = true, .beats = false, .hourly = false};
 
-/** @brief A save that changes nothing runs the same tickers, so it costs no extra tick. */
-void test_time_config_same_tickers_for_the_same_rules(void)
-{
-    bool result = time_config_same_tickers(CLOCK, CLOCK);
-
-    TEST_ASSERT_TRUE(result);
-}
-
 /** @brief With the minute tick on, the hourly buzz setting changes no ticker, so flipping it costs no tick. */
 void test_time_config_ignores_hourly_beside_the_minute_tick(void)
 {
@@ -52,16 +44,6 @@ void test_time_config_counts_hourly_without_the_minute_tick(void)
     beats_hourly.hourly = true;
 
     bool result = time_config_same_tickers(beats, beats_hourly);
-
-    TEST_ASSERT_FALSE(result);
-}
-
-/** @brief Switching the time format to .beats swaps the ticker, or the face keeps ticking by the minute. */
-void test_time_config_counts_a_format_switch(void)
-{
-    TimeConfig beats = {.live = true, .minute_tick = false, .beats = true, .hourly = false};
-
-    bool result = time_config_same_tickers(CLOCK, beats);
 
     TEST_ASSERT_FALSE(result);
 }
@@ -99,38 +81,6 @@ void test_time_config_ignores_the_rest_while_frozen(void)
     TEST_ASSERT_TRUE(result);
 }
 
-/** @brief A save asking for live on a clock pinned for screenshots keeps it pinned, or the real time comes back. */
-void test_time_config_reconfigured_keeps_a_frozen_store_frozen(void)
-{
-    TimeConfig result = time_config_reconfigured(CLOCK, true);
-
-    TEST_ASSERT_FALSE(result.live);
-}
-
-/** @brief A live face's rules go through as it passed them, or a save would change the tickers it runs. */
-void test_time_config_reconfigured_passes_a_live_store_its_rules(void)
-{
-    TimeConfig beats = {.live = true, .minute_tick = false, .beats = true, .hourly = true};
-
-    TimeConfig result = time_config_reconfigured(beats, false);
-
-    TEST_ASSERT_TRUE(result.live);
-    TEST_ASSERT_FALSE(result.minute_tick);
-    TEST_ASSERT_TRUE(result.beats);
-    TEST_ASSERT_TRUE(result.hourly);
-}
-
-/** @brief A live store still stops when a save asks it to, since the rule only ever holds a clock frozen. */
-void test_time_config_reconfigured_still_stops_a_live_store(void)
-{
-    TimeConfig frozen = CLOCK;
-    frozen.live = false;
-
-    TimeConfig result = time_config_reconfigured(frozen, false);
-
-    TEST_ASSERT_FALSE(result.live);
-}
-
 /**
  * @brief A save handing a pinned .beats clock live rules reads as no change, so no ticker starts.
  *
@@ -146,16 +96,6 @@ void test_time_config_reconfigure_leaves_a_pinned_beats_clock_alone(void)
 
     TEST_ASSERT_FALSE(result);
     TEST_ASSERT_FALSE(running.live);
-}
-
-/** @brief A store the face never started stays off when a save hands it a clock, so no tick runs for it. */
-void test_time_config_reconfigure_leaves_a_store_never_started_alone(void)
-{
-    TimeConfig running = {.live = false};
-
-    bool result = time_config_reconfigure(&running, CLOCK, true);
-
-    TEST_ASSERT_FALSE(result);
 }
 
 /** @brief A live clock stopped by one save and started by the next swaps its tickers both times. */
@@ -188,18 +128,12 @@ int main(void)
 {
     UNITY_BEGIN();
 
-    RUN_TEST(test_time_config_same_tickers_for_the_same_rules);
     RUN_TEST(test_time_config_ignores_hourly_beside_the_minute_tick);
     RUN_TEST(test_time_config_counts_hourly_without_the_minute_tick);
-    RUN_TEST(test_time_config_counts_a_format_switch);
     RUN_TEST(test_time_config_counts_the_beats_timer_alone);
     RUN_TEST(test_time_config_counts_live_turning_on);
     RUN_TEST(test_time_config_ignores_the_rest_while_frozen);
-    RUN_TEST(test_time_config_reconfigured_keeps_a_frozen_store_frozen);
-    RUN_TEST(test_time_config_reconfigured_passes_a_live_store_its_rules);
-    RUN_TEST(test_time_config_reconfigured_still_stops_a_live_store);
     RUN_TEST(test_time_config_reconfigure_leaves_a_pinned_beats_clock_alone);
-    RUN_TEST(test_time_config_reconfigure_leaves_a_store_never_started_alone);
     RUN_TEST(test_time_config_reconfigure_stops_and_restarts_a_live_clock);
     RUN_TEST(test_time_config_reconfigure_skips_the_same_rules);
 

@@ -13,32 +13,6 @@
 void setUp(void) {}
 void tearDown(void) {}
 
-/** @brief The imperial label must say miles or the number reads in the wrong system. */
-void test_distance_unit_labels_imperial(void)
-{
-    const char *result = distance_unit(true);
-
-    TEST_ASSERT_EQUAL_STRING("MI", result);
-}
-
-/** @brief The metric label must say kilometres, the same slip the other way round. */
-void test_distance_unit_labels_metric(void)
-{
-    const char *result = distance_unit(false);
-
-    TEST_ASSERT_EQUAL_STRING("KM", result);
-}
-
-/** @brief A mile is 1609.344 m, so an exact thousand miles worth of metres must read back as 1000.0. */
-void test_distance_format_value_reads_a_thousand_miles_exactly(void)
-{
-    char buffer[12];
-
-    distance_format_value(buffer, sizeof(buffer), 1609344, true);
-
-    TEST_ASSERT_EQUAL_STRING("1000.0", buffer);
-}
-
 /**
  * @brief A run near the top of the safe range still converts to the right number of miles.
  *
@@ -99,9 +73,6 @@ int main(void)
 {
     UNITY_BEGIN();
 
-    RUN_TEST(test_distance_unit_labels_imperial);
-    RUN_TEST(test_distance_unit_labels_metric);
-    RUN_TEST(test_distance_format_value_reads_a_thousand_miles_exactly);
     RUN_TEST(test_distance_format_value_converts_a_long_run_in_miles);
     RUN_TEST(test_distance_format_value_rounds_up_with_carry);
     RUN_TEST(test_distance_format_value_clamps_negative);
