@@ -48,10 +48,6 @@ static const SettingsSchema s_plugin_source_schema = {
 
 /// The framework's schema once settings_init takes it on, or NULL before that or when a face schema holds its key
 static const SettingsSchema *s_tail;
-/// The choices as they were last loaded or written, so a save that changes nothing skips the write
-static PluginSourceSettings s_plugin_source_on_flash;
-/// Whether s_plugin_source_on_flash is really what the key holds
-static bool s_plugin_source_on_flash_known;
 #endif
 
 /// The framework's schema for the walk, or NULL on a face that keeps no source choice
@@ -299,34 +295,14 @@ static bool sanitize(const SettingsSchema *schema)
  */
 static void save_schema(const SettingsSchema *schema)
 {
-#if PLUGIN_SOURCE_KEEPS_ANY
-    // every save writes every schema, and the choices rarely move, so an unchanged one costs no write
-    if (schema == &s_plugin_source_schema &&
-        !plugin_source_write_needed(&s_plugin_source, &s_plugin_source_on_flash, s_plugin_source_on_flash_known))
-    {
-        return;
-    }
-#endif
-
     // a failed write is logged and not tried again
     // a write falls short when the struct is over the 256 bytes a key holds, when the app's storage is
     // full, or when the watch cannot rewrite its settings file. none of those clears on its own, so a
     // retry would cost bytes and never land
-    // the framework's schema is tried again on the next save, since its copy of flash only moves when
-    // a write lands whole. that costs one write per face save until the key takes it
     if (persist_write_data(schema->key, schema->blob, schema->blob_size) != (int)schema->blob_size)
     {
         APP_LOG(APP_LOG_LEVEL_ERROR, "settings: key %lu not saved whole", (unsigned long)schema->key);
-        return;
     }
-
-#if PLUGIN_SOURCE_KEEPS_ANY
-    if (schema == &s_plugin_source_schema)
-    {
-        s_plugin_source_on_flash = s_plugin_source;
-        s_plugin_source_on_flash_known = true;
-    }
-#endif
 }
 
 /**
@@ -375,15 +351,6 @@ static void load_schema(const SettingsSchema *schema)
                 set_version(schema, schema->version);
                 save_schema(schema);
             }
-#if PLUGIN_SOURCE_KEEPS_ANY
-            // read back clean and not saved again, so memory holds exactly what the key does. a re-save
-            // above sets the copy itself, and only when the write lands whole
-            else if (schema == &s_plugin_source_schema)
-            {
-                s_plugin_source_on_flash = s_plugin_source;
-                s_plugin_source_on_flash_known = true;
-            }
-#endif
 
             return;
         }
@@ -414,9 +381,6 @@ static void load_schema(const SettingsSchema *schema)
 static void take_plugin_source(const SettingsSchema *head)
 {
     s_tail = &s_plugin_source_schema;
-    // nothing is known about flash until the load below reads the key back clean or a write lands, so
-    // an empty key, a dropped blob, or a failed re-save all leave the next save to write
-    s_plugin_source_on_flash_known = false;
 
     if (settings_chain_has_key(head, SETTINGS_PLUGIN_SOURCE_KEY))
     {

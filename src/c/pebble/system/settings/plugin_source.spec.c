@@ -4,12 +4,10 @@
  * defaults at the longest the watch keeps.
  *
  * settings.c builds its field table from PLUGIN_SOURCE_FIELDS, so this file builds the same one. What
- * is worth pinning is that a default at the limit still builds and is kept whole, that each kind's
- * field rides its own key, and that a save skips the write only when flash already holds the choices.
- * A skip with nothing on flash would leave the key empty, and the watch would count as fresh on every
- * launch. The stock buffer is appended, so a blob saved before it has to read with the stock choice
- * on its default and the other two as saved. The defaults that have to stop the build sit in
- * tests/c/spec/stops/.
+ * is worth pinning is that a default at the limit still builds and is kept whole, and that each kind's
+ * field rides its own key. The stock buffer is appended, so a blob saved before it has to read with
+ * the stock choice on its default and the other two as saved. The defaults that have to stop the
+ * build sit in tests/c/spec/stops/.
  */
 #include "unity.h"
 
@@ -152,45 +150,6 @@ void test_version_2_blob_round_trips_the_stock_choice(void)
     TEST_ASSERT_EQUAL_STRING("ical", after.calendar);
 }
 
-/**
- * @brief With nothing known to be on flash the save writes, even with the choices on their defaults.
- *
- * A fresh watch holds the defaults. Skipping that write would leave the key empty, so every launch
- * would count as fresh and ask the phone to restore everything again.
- */
-void test_write_needed_with_nothing_on_flash(void)
-{
-    PluginSourceSettings now = { .version = 1, .weather = "openmeteo", .calendar = "ical" };
-    PluginSourceSettings on_flash = now;
-
-    bool result = plugin_source_write_needed(&now, &on_flash, false);
-
-    TEST_ASSERT_TRUE(result);
-}
-
-/** @brief A face save that leaves the choices alone writes nothing more to flash. */
-void test_write_skipped_when_flash_holds_the_choices(void)
-{
-    PluginSourceSettings now = { .version = 1, .weather = "openmeteo", .calendar = "ical" };
-    PluginSourceSettings on_flash = now;
-
-    bool result = plugin_source_write_needed(&now, &on_flash, true);
-
-    TEST_ASSERT_FALSE(result);
-}
-
-/** @brief A new pick is written, or a reset of the Pebble app would bring the old one back. */
-void test_write_needed_after_a_new_pick(void)
-{
-    PluginSourceSettings on_flash = { .version = 1, .weather = "openmeteo", .calendar = "ical" };
-    PluginSourceSettings now = on_flash;
-    strcpy(now.weather, "plugin");
-
-    bool result = plugin_source_write_needed(&now, &on_flash, true);
-
-    TEST_ASSERT_TRUE(result);
-}
-
 int main(void)
 {
     UNITY_BEGIN();
@@ -200,8 +159,5 @@ int main(void)
     RUN_TEST(test_each_field_rides_its_own_key);
     RUN_TEST(test_version_1_blob_reads_with_stock_on_its_default);
     RUN_TEST(test_version_2_blob_round_trips_the_stock_choice);
-    RUN_TEST(test_write_needed_with_nothing_on_flash);
-    RUN_TEST(test_write_skipped_when_flash_holds_the_choices);
-    RUN_TEST(test_write_needed_after_a_new_pick);
     return UNITY_END();
 }

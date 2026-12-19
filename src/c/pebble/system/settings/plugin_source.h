@@ -22,7 +22,6 @@
 #include "system/settings/settings.h"
 
 #include <stddef.h>
-#include <string.h>
 
 /**
  * @addtogroup lib_settings
@@ -163,25 +162,5 @@ _Static_assert(sizeof("" PLUGIN_SOURCE_STOCK_DEFAULT) > 1 && sizeof("" PLUGIN_SO
 
 /// The framework schema's whole field table, for inside its braces
 #define PLUGIN_SOURCE_FIELDS PLUGIN_SOURCE_WEATHER_FIELD PLUGIN_SOURCE_CALENDAR_FIELD PLUGIN_SOURCE_STOCK_FIELD
-
-/**
- * @brief Whether a save has to write the choices to flash.
- *
- * settings_save writes every schema on every save, and the choices only change when the wearer picks
- * another source. So the write is skipped while the choices match what flash holds. With nothing known
- * to be on flash it always writes, even when the choices are still the defaults. Skipping that write
- * would leave the key empty, and the watch would count as fresh on every launch.
- *
- * @param now The choices as they are now.
- * @param on_flash The choices as they were last loaded or written.
- * @param on_flash_known Whether @p on_flash is really what flash holds. False when the key was empty
- *   at launch, or was dropped for a blob the watch could not read.
- * @return True when the save has to write.
- */
-static inline bool plugin_source_write_needed(const PluginSourceSettings *now, const PluginSourceSettings *on_flash,
-                                              bool on_flash_known)
-{
-    return !on_flash_known || memcmp(now, on_flash, sizeof(*now)) != 0;
-}
 
 /** @} */
