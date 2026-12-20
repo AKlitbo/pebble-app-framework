@@ -5,12 +5,12 @@
  * A drifted branch or wrong fallback ships a watchface that compiles to the
  * wrong icon (or fails to compile), so the generated shape is pinned here.
  *
- * buildWxCond is the same kind of transform for the condition enum. A face indexes its own art by
- * those numbers, so a number off by one draws the wrong sky and a name missing from WX_COND_EACH
- * leaves a hole in a face's table.
+ * buildWxCond is the same kind of transform for the condition enum, and wx_cond.spec.c runs the header
+ * it writes. What is left to pin here is a token the watch could never look up.
  *
- * The last group checks the committed headers instead of the transform. Three things read those
- * files straight from the source tree and none of them run this generator, so a stale commit is
+ * The last two groups check the shipped vocabulary and the committed headers instead of the transform.
+ * The order of the vocabulary is the wire code the watch decodes. Three things read the headers
+ * straight from the source tree and none of them run this generator, so a stale commit is
  * invisible until a watch reads a different list from the phone.
  */
 
@@ -21,241 +21,88 @@ import { buildIconsTable, buildWxCond, GENERATED } from './build-conditions';
 import vocabulary from '../src/ts/weather/conditions.ts';
 import type { ConditionEntry, ConditionFallback } from '../src/ts/weather/conditions.ts';
 
-/** The fallback shape conditions.ts really exports: a resource plus its label. */
-const FALLBACK: ConditionFallback = { resource: 'WI_NA', labelLong: 'Unknown' };
+/** A fallback on a resource no shipped row uses, so a hard-coded one in the generator shows. */
+const FALLBACK: ConditionFallback = { resource: 'WI_CUSTOM', labelLong: 'Unknown' };
 
-/** A fallback on a named resource, for the cases that pin which resource is used. */
-function fallbackOf(resource: string): ConditionFallback {
-  return { resource: resource, labelLong: 'Unknown' };
-}
-
-/** One row, labels defaulted so an icon case only spells out the fields it is about. */
+/** One row, labels defaulted so a case only spells out the fields it is about. */
 function row(token: string, resource: string, nightResource?: string): ConditionEntry {
   return { token: token, resource: resource, nightResource: nightResource, labelLong: token };
 }
 
 // the forecast wire code is the token's position in conditions.ts, so this order is the contract
 // the generated C switch is built against. spelled out literally rather than read back off
-// conditions.ts, because a test that works out the expected code from the same array it is
-// checking moves with any reorder and can never fail on the drift it is here to catch
-const WIRE_CODES: Array<[string, number]> = [
-  ['CLEAR', 0],
-  ['PCLDY', 1],
-  ['CLDY', 2],
-  ['FOGGY', 3],
-  ['DRZL', 4],
-  ['FZDZ', 5],
-  ['RAIN', 6],
-  ['FZRN', 7],
-  ['SNOW', 8],
-  ['SHWR', 9],
-  ['SNSH', 10],
-  ['STRM', 11],
-];
+// conditions.ts, because a list worked out from the same array it is checking moves with any
+// reorder and can never fail on the drift it is here to catch
+const WIRE_ORDER = ['CLEAR', 'PCLDY', 'CLDY', 'FOGGY', 'DRZL', 'FZDZ', 'RAIN', 'FZRN', 'SNOW', 'SHWR', 'SNSH', 'STRM'];
 
 /** The code an unrecognized token falls back to, pinned as the wire value the watch decodes. */
 const UNKNOWN_WIRE_CODE = 255;
 
 describe('buildIconsTable', () => {
-  /** A missing null guard would dereference a null condition string on the watch and crash. */
-  test('returns the fallback resource when the condition pointer is null', () => {
+  /**
+   * A token mapped to the wrong resource silently shows the wrong icon. The wire carries "<token>_NIGHT"
+   * after dark, so a row with a night glyph needs a branch of its own or the moon is lost, and a row
+   * with none must not get one. A null token has to be caught before the first compare, or the watch
+   * crashes.
+   */
+  test('writes a null guard, a branch for each token, a night branch where a row has one, and the fallback', () => {
     const result = buildIconsTable({
       fallback: FALLBACK,
-      conditions: [row('RAIN', 'WI_RAIN')],
+      conditions: [row('RAIN', 'WI_RAIN', 'WI_NIGHT_RAIN'), row('DUST', 'WI_DUST')],
     });
 
-    expect(result).toContain('    if (!condition)\n    {\n        return RESOURCE_ID_ICON_WI_NA;\n    }');
+    expect(result.slice(result.indexOf('static uint32_t'))).toBe([
+      'static uint32_t wx_resource_for_table(const char *condition)',
+      '{',
+      '    if (!condition)',
+      '    {',
+      '        return RESOURCE_ID_ICON_WI_CUSTOM;',
+      '    }',
+      '',
+      '    if (!strcmp(condition, "RAIN"))',
+      '    {',
+      '        return RESOURCE_ID_ICON_WI_RAIN;',
+      '    }',
+      '',
+      '    if (!strcmp(condition, "RAIN_NIGHT"))',
+      '    {',
+      '        return RESOURCE_ID_ICON_WI_NIGHT_RAIN;',
+      '    }',
+      '',
+      '    if (!strcmp(condition, "DUST"))',
+      '    {',
+      '        return RESOURCE_ID_ICON_WI_DUST;',
+      '    }',
+      '',
+      '    return RESOURCE_ID_ICON_WI_CUSTOM;',
+      '}',
+      '',
+    ].join('\n'));
   });
-
-  /** A token mapped to the wrong resource silently shows the wrong icon, so the exact branch is pinned. */
-  test('emits a strcmp branch mapping each token to its icon resource', () => {
-    const result = buildIconsTable({
-      fallback: FALLBACK,
-      conditions: [row('RAIN', 'WI_RAIN')],
-    });
-
-    expect(result).toContain(
-      '    if (!strcmp(condition, "RAIN"))\n    {\n        return RESOURCE_ID_ICON_WI_RAIN;\n    }'
-    );
-  });
-
-  /** Two tokens sharing one glyph (FZDZ/FZRN -> WI_SLEET) must both still get their own branch. */
-  test('emits a separate branch for each token even when they share a resource', () => {
-    const result = buildIconsTable({
-      fallback: FALLBACK,
-      conditions: [
-        row('FZDZ', 'WI_SLEET'),
-        row('FZRN', 'WI_SLEET'),
-      ],
-    });
-
-    expect(result).toContain('!strcmp(condition, "FZDZ")');
-    expect(result).toContain('!strcmp(condition, "FZRN")');
-    expect(result.match(/RESOURCE_ID_ICON_WI_SLEET;/g)).toHaveLength(2);
-  });
-
-  /** The final unmatched return must use the configured fallback, not a hard-coded one. */
-  test('ends the lookup with the configured fallback resource', () => {
-    const result = buildIconsTable({
-      fallback: fallbackOf('WI_CUSTOM'),
-      conditions: [row('RAIN', 'WI_RAIN')],
-    });
-
-    expect(result.trimEnd().endsWith('    return RESOURCE_ID_ICON_WI_CUSTOM;\n}')).toBe(true);
-  });
-
-  /** The output is a header that gets #included, so it needs the include guard and the do-not-edit banner. */
-  test('emits a #pragma once header and the auto-generated banner', () => {
-    const result = buildIconsTable({
-      fallback: FALLBACK,
-      conditions: [row('RAIN', 'WI_RAIN')],
-    });
-
-    expect(result).toContain('#pragma once');
-    expect(result).toContain('// <auto-generated>');
-  });
-
-  /** Every token in the shipped vocabulary must reach the generated table. A dropped one renders WI_NA. */
-  test('covers every condition in the real vocabulary', () => {
-    const result = buildIconsTable(vocabulary);
-
-    for (const { token, resource } of vocabulary.conditions) {
-      expect(result).toContain(`!strcmp(condition, "${token}")`);
-      expect(result).toContain(`return RESOURCE_ID_ICON_${resource};`);
-    }
-  });
-
-  /** The wire carries "<token>_NIGHT" after dark. Without the generated night
-   *  branch the watch would fall through to WI_NA and lose the moon glyph. */
-  test('emits a _NIGHT branch mapping to the night resource for night-capable rows', () => {
-    const result = buildIconsTable({
-      fallback: FALLBACK,
-      conditions: [row('RAIN', 'WI_RAIN', 'WI_NIGHT_RAIN')],
-    });
-
-    expect(result).toContain(
-      '    if (!strcmp(condition, "RAIN_NIGHT"))\n    {\n        return RESOURCE_ID_ICON_WI_NIGHT_RAIN;\n    }'
-    );
-  });
-
-  /** A row with no nightResource must not emit a phantom _NIGHT branch. */
-  test('omits the _NIGHT branch when a row has no night resource', () => {
-    const result = buildIconsTable({
-      fallback: FALLBACK,
-      conditions: [row('DUST', 'WI_DUST')],
-    });
-
-    expect(result).not.toContain('DUST_NIGHT');
-  });
-
 });
 
-/** Builds the enum header for the tokens given, with the real unknown code and night ending. */
-function wxCondFor(tokens: string[], unknownCode = 255): string {
-  return buildWxCond({ fallback: FALLBACK, conditions: tokens.map((token) => row(token, 'WI_NA')) }, unknownCode, '_NIGHT');
-}
-
 describe('buildWxCond', () => {
-  /**
-   * A face indexes its art by these numbers and the forecast strips send them, so each one has to
-   * be the condition's place in the list the phone codes from.
-   */
-  test('numbers each condition by its place in the list', () => {
-    const result = wxCondFor(['CLEAR', 'RAIN']);
-
-    expect(result).toMatch(/WX_COND_CLEAR\s+= 0,/);
-    expect(result).toMatch(/WX_COND_RAIN\s+= 1,/);
-  });
-
-  /** The count sizes a face's table, so it has to be the row count. */
-  test('ends the conditions with their count and then the unknown code', () => {
-    const result = wxCondFor(['CLEAR', 'RAIN']);
-
-    expect(result).toMatch(/WX_COND_COUNT\s+= 2,/);
-    expect(result).toMatch(/WX_COND_UNKNOWN\s+= 255,/);
-  });
-
-  /** A row narrower than the longest token cuts that token short, and the lookup then never matches it. */
-  test('sizes the token rows for the longest token and its terminator', () => {
-    const result = wxCondFor(['FOG', 'THUNDER']);
-
-    expect(result).toContain('#define WX_COND_TOKEN_LEN 8 ');
-  });
-
-  /**
-   * A face's table and the watch's own lookup are both built from this list, so a name missing from
-   * it leaves a hole and a name out of place parses to its neighbour's number.
-   */
-  test('hands every name to the list in the same order as the numbers', () => {
-    const result = wxCondFor(['CLEAR', 'RAIN']);
-
-    expect(result).toContain('#define WX_COND_EACH(X) \\\n    X(CLEAR) \\\n    X(RAIN)\n');
-  });
-
-  /** The watch strips this ending to find the day token, so it has to be the one the phone adds. */
-  test('writes the night ending and its length', () => {
-    const result = wxCondFor(['CLEAR']);
-
-    expect(result).toContain('#define WX_COND_NIGHT_ENDING "_NIGHT" ');
-    expect(result).toContain('#define WX_COND_NIGHT_LEN 6 ');
-  });
-
-  /** With no rows the header would size the token rows from nothing and number no conditions at all. */
-  test('refuses an empty list', () => {
-    const build = () => wxCondFor([]);
-
-    expect(build).toThrow(/empty/);
-  });
-
-  /** A token with a character no C name can hold would ship a header that stops every face's build. */
-  test.each([['PARTLY-CLOUDY'], ['rain'], ['9AM']])('refuses a token that cannot be part of a C name (%s)', (token) => {
-    const build = () => wxCondFor([token]);
-
-    expect(build).toThrow(/C name/);
-  });
-
-  /**
-   * A token named COUNT or UNKNOWN would define its WX_COND_ name twice, and the phone already sends
-   * UNKNOWN for a sky it cannot read.
-   */
-  test.each([['COUNT'], ['UNKNOWN']])('refuses a token that takes the name of WX_COND_%s', (token) => {
-    const build = () => wxCondFor(['CLEAR', token]);
-
-    expect(build).toThrow(/takes the name/);
-  });
-
   /** The watch strips the night ending before it looks a token up, so a token ending in it could never be found. */
   test('refuses a token that ends in the night ending', () => {
-    const build = () => wxCondFor(['CLEAR', 'CLEAR_NIGHT']);
+    const vocabularyWithNight = { fallback: FALLBACK, conditions: [row('CLEAR', 'WI_NA'), row('CLEAR_NIGHT', 'WI_NA')] };
+
+    const build = () => buildWxCond(vocabularyWithNight, UNKNOWN_WIRE_CODE, '_NIGHT');
 
     expect(build).toThrow(/ends in _NIGHT/);
-  });
-
-  /** A list as long as the unknown code would give a real condition the number a face reads as unknown. */
-  test('refuses a list that reaches the unknown code', () => {
-    const build = () => wxCondFor(['C0', 'C1', 'C2'], 3);
-
-    expect(build).toThrow(/unknown code/);
   });
 });
 
 describe('codeFor', () => {
-  /** The forecast wire code is the array index, so a drift here draws the wrong icon on every column. */
-  test.each(WIRE_CODES)('maps %s to wire code %i', (token, expected) => {
-    const result = vocabulary.codeFor(token);
-
-    expect(result).toBe(expected);
-  });
-
   /**
-   * A watch built against an older vocabulary decodes by position, so inserting or dropping a token
-   * renumbers every code after it and draws the wrong sky. Adding one at the end is safe, and the
-   * pinned list above is what has to be reviewed to say so.
+   * The forecast wire code is the position in this list, so a token out of place draws the wrong icon on
+   * every column. A watch built against an older vocabulary decodes by position too, so inserting or
+   * dropping a token renumbers every code after it and draws the wrong sky. Adding one at the end is
+   * safe, and the pinned list above is what has to be reviewed to say so.
    */
-  test('ships exactly the tokens the pinned wire codes cover, in that order', () => {
+  test('ships exactly the pinned tokens, in the pinned order', () => {
     const result = vocabulary.conditions.map((entry) => entry.token);
 
-    expect(result).toEqual(WIRE_CODES.map(([token]) => token));
+    expect(result).toEqual(WIRE_ORDER);
   });
 
   /** The forecast shows day glyphs, so a night token must map to the same code as its day form. */

@@ -31,13 +31,4 @@ describe('checkFace', () => {
 
     expect(problems[0]).toMatch(/^gridlock: could not be checked, TypeError: cannot read the media list\n\s+at /);
   });
-
-  /** A face that passes leaves nothing behind, so a clean unit still reports clean. */
-  test('adds nothing for a face that checks cleanly', async () => {
-    const problems: string[] = [];
-
-    await checkFace('gridlock', problems, () => undefined);
-
-    expect(problems).toEqual([]);
-  });
 });

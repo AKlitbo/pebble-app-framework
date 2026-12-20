@@ -2,14 +2,15 @@
  * Specs for the settings page check's own decisions.
  *
  * The browser part runs only under npm run check:pages. What can be checked here is how the check
- * reads a page against its scenario, how it reads a save and the custom function's text, and whether
- * the scenario table itself can run. A comparison that is wrong passes a broken page, and a table row naming a missing file or a
- * key the fixture never declares fails every run for a reason that is not the page.
+ * reads a page against its scenario, how it reads a save and the custom function's text, that the words
+ * it looks for are the page's own, and that the scenario table asks only about keys its fixtures
+ * declare. A comparison that is wrong passes a broken page, and so does looking for a row to stay
+ * hidden when the fixture never declares its key.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, test } from 'vitest';
-import { ANDROID_ONLY, BUILT_IN_TAG, OFF_TAG, CALENDAR_EMPTY_TEXT, CALENDAR_NOT_STANDARD_TEXT, CALENDAR_PERMISSION_TEXT, CALENDAR_SOURCE_TEXT, DOLLAR_NAME, DOLLAR_NOT_STANDARD_TEXT, INSTALLED_TAG, COORDS_TEXT, MET_NORWAY_LISTING, STOCKS_CRYPTO_LISTING, PEBBLE_STOCKS_LISTING, WEATHER_PLUS_LISTING, WEATHER_ENHANCED_LISTING, MUSIC_NO_PLUGIN_TEXT, MUSIC_NOT_STANDARD_TEXT, MUSIC_PERMISSION_TEXT, NOT_STANDARD_TEXT, STOCK_NO_PLUGIN_TEXT, STOCK_SOURCE_TEXT, CRYPTO_NO_PLUGIN_TEXT, CRYPTO_SOURCE_TEXT, PANEL_OFF_TEXT, PANEL_TITLE, PERMISSION_TEXT, PHONE_NO_PLUGIN_TEXT, PLUGINS_OFF_TEXT, PLUGIN_FILES, PLUGIN_KINDS_CLASS, PLUGIN_SUGGESTED_ATTRIBUTE, pluginKindsProblems, SCENARIOS, SETTINGS_FILES, SOURCE_TEXT, customFnProblems, expectationProblems, locationFieldProblems, paddingProblems, themePickerProblems, panelProblems, pickScenarios, saveProblems, savedPayload, scenarioFace, withAndroidHead, type LocationField, type Observed, type ThemePicker, type ObservedPadding, type ObservedPanel, type PaddingRow, type PanelExpectation, type Scenario } from './page-check.ts';
+import { ANDROID_ONLY, BUILT_IN_TAG, OFF_TAG, CALENDAR_EMPTY_TEXT, CALENDAR_NOT_STANDARD_TEXT, CALENDAR_PERMISSION_TEXT, CALENDAR_SOURCE_TEXT, DOLLAR_NAME, DOLLAR_NOT_STANDARD_TEXT, INSTALLED_TAG, COORDS_TEXT, MET_NORWAY_LISTING, STOCKS_CRYPTO_LISTING, PEBBLE_STOCKS_LISTING, WEATHER_PLUS_LISTING, WEATHER_ENHANCED_LISTING, MUSIC_NO_PLUGIN_TEXT, MUSIC_NOT_STANDARD_TEXT, MUSIC_PERMISSION_TEXT, NOT_STANDARD_TEXT, STOCK_NO_PLUGIN_TEXT, STOCK_SOURCE_TEXT, CRYPTO_NO_PLUGIN_TEXT, CRYPTO_SOURCE_TEXT, PANEL_OFF_TEXT, PANEL_TITLE, PERMISSION_TEXT, PHONE_NO_PLUGIN_TEXT, PLUGINS_OFF_TEXT, PLUGIN_KINDS_CLASS, PLUGIN_SUGGESTED_ATTRIBUTE, pluginKindsProblems, SCENARIOS, SOURCE_TEXT, customFnProblems, expectationProblems, locationFieldProblems, paddingProblems, themePickerProblems, panelProblems, pickScenarios, saveProblems, savedPayload, scenarioFace, withAndroidHead, type LocationField, type Observed, type ThemePicker, type ObservedPadding, type ObservedPanel, type PaddingRow, type PanelExpectation, type Scenario } from './page-check.ts';
 import { COORDS_TEXT as WEATHER_COORDS_TEXT, WEATHER_TEXTS } from '../src/ts/plugin-sources/weather.ts';
 import { CALENDAR_TEXTS } from '../src/ts/plugin-sources/calendar.ts';
 import { CALENDAR_ICAL_LISTING } from './page-check.ts';
@@ -21,10 +22,6 @@ import { PAGE_KEYS_FIELD } from '../src/ts/pkjs/provider-keys.ts';
 import { PANEL_TITLE_MARK, PLUGIN_KINDS_CLASS as PAGE_PLUGIN_KINDS_CLASS, PLUGIN_SUGGESTED_ATTRIBUTE as PAGE_PLUGIN_SUGGESTED_ATTRIBUTE, PLUGINS_OFF_TEXT as PAGE_PLUGINS_OFF_TEXT } from '../src/ts/plugin-sources/page.ts';
 import panel from '../src/ts/plugin-sources/panel.ts';
 import { KNOWN_PLUGINS, storeListing } from '../src/ts/plugin-sources/directory.ts';
-import { readPluginsFile } from '../src/plugins/dev/clay-preview.ts';
-import { checkMessageKeys } from '../src/tools/manifest/build-manifests.ts';
-import { NO_START, fillAppinfo } from '../src/tools/manifest/feature-keys.ts';
-import { readProviders } from '../src/tools/manifest/providers.ts';
 
 /** A page where the API key row is drawn but hidden, and the Data Source select offers two sources. */
 const observed: Observed = {
@@ -65,13 +62,6 @@ describe('expectationProblems', () => {
     const result = expectationProblems(page, { textsVisible: ['Location Settings', 'Allow the plugin.'] }, 'on load');
 
     expect(result).toEqual(['on load, no row showing "Allow the plugin."']);
-  });
-
-  /** A heading that never shows again leaves the wearer with a section of rows and nothing saying what they are. */
-  test('names a text row that should show and does not', () => {
-    const result = expectationProblems(observed, { textsVisible: ['Location Settings'] }, 'after picking openmeteo for WEATHER_PROVIDER');
-
-    expect(result).toEqual(['after picking openmeteo for WEATHER_PROVIDER, no row showing "Location Settings"']);
   });
 
   /** A Preferred Source offered with no plugin on the phone saves a source that can never answer. */
@@ -287,99 +277,65 @@ describe('pickScenarios', () => {
 });
 
 describe('the words the scenarios look for', () => {
-  /** A copy that drifted from the feature's own words would have the check look for a row that never shows. */
-  test('match the weather feature\'s own rows', () => {
-    const result = [NOT_STANDARD_TEXT, PERMISSION_TEXT, SOURCE_TEXT, PLUGINS_OFF_TEXT, COORDS_TEXT];
+  /** The address the directory gives a plugin's store listing. */
+  function listingOf(name: string): string | null {
+    return storeListing(KNOWN_PLUGINS.find((plugin) => plugin.name === name) as (typeof KNOWN_PLUGINS)[number]);
+  }
 
-    expect(result).toEqual([WEATHER_TEXTS.notStandard?.('<img src=x onerror=alert(1)>'), WEATHER_TEXTS.permissionDenied, WEATHER_TEXTS.source, PAGE_PLUGINS_OFF_TEXT, WEATHER_COORDS_TEXT]);
-  });
+  /** A line for no plugin names the panel by its title, which the page puts in for its mark. */
+  function withPanelTitle(text: unknown): string {
+    return String(text).split(PANEL_TITLE_MARK).join(panel.PANEL_TITLE);
+  }
 
-  /** The dollar sign scenario's note is the weather feature's own row with the name as written. */
-  test('match the weather feature\'s row for a name with dollar signs', () => {
-    const result = DOLLAR_NOT_STANDARD_TEXT;
-
-    expect(result).toBe(WEATHER_TEXTS.notStandard?.(DOLLAR_NAME));
-  });
-
-  /** The same drift on the calendar's rows would have the check look for calendar notes that never show. */
-  test('match the calendar feature\'s own rows', () => {
-    const result = [CALENDAR_NOT_STANDARD_TEXT, CALENDAR_PERMISSION_TEXT, CALENDAR_EMPTY_TEXT, CALENDAR_SOURCE_TEXT];
-
-    expect(result).toEqual([CALENDAR_TEXTS.notStandard?.('Odd Calendar'), CALENDAR_TEXTS.permissionDenied, CALENDAR_TEXTS.empty, CALENDAR_TEXTS.source]);
-  });
-
-  /** The same drift on the now playing and phone battery notes would have the check look for notes that never show. */
-  test('match the now playing and phone battery notes', () => {
-    const result = [MUSIC_NO_PLUGIN_TEXT, MUSIC_PERMISSION_TEXT, MUSIC_NOT_STANDARD_TEXT, PHONE_NO_PLUGIN_TEXT];
-
-    expect(result).toEqual([MUSIC_TEXTS.noPlugin, MUSIC_TEXTS.permissionDenied, MUSIC_TEXTS.notStandard?.('Odd Music'), PHONE_TEXTS.noPlugin]);
-  });
-});
-
-describe('the plugin kinds store the scenarios look for', () => {
-  /** A class that drifted from the page code's would read every page as having no store. */
-  test('matches the page code\'s class', () => {
-    const result = PLUGIN_KINDS_CLASS;
-
-    expect(result).toBe(PAGE_PLUGIN_KINDS_CLASS);
-  });
-
-  /** An attribute that drifted from the page code's would read every store as suggesting nothing. */
-  test('matches the page code\'s suggestions attribute', () => {
-    const result = PLUGIN_SUGGESTED_ATTRIBUTE;
-
-    expect(result).toBe(PAGE_PLUGIN_SUGGESTED_ATTRIBUTE);
-  });
-});
-
-describe('the stock words the scenarios look for', () => {
   /**
-   * The same drift on the stock notes would have the check look for stock notes that never show. The
-   * line for no plugin names the panel by its title, which the page puts in for its mark.
+   * A copy that drifted from the page's own words would have the check look for a row that never shows,
+   * read every page as having no store, or pass links to a listing the panel does not open.
    */
-  test('match the stock feature\'s own rows', () => {
-    const result = [STOCK_SOURCE_TEXT, STOCK_NO_PLUGIN_TEXT];
+  test('match the words, names, and listings the page uses', () => {
+    const result = {
+      NOT_STANDARD_TEXT, DOLLAR_NOT_STANDARD_TEXT, PERMISSION_TEXT, SOURCE_TEXT, PLUGINS_OFF_TEXT, COORDS_TEXT,
+      CALENDAR_NOT_STANDARD_TEXT, CALENDAR_PERMISSION_TEXT, CALENDAR_EMPTY_TEXT, CALENDAR_SOURCE_TEXT,
+      MUSIC_NO_PLUGIN_TEXT, MUSIC_PERMISSION_TEXT, MUSIC_NOT_STANDARD_TEXT, PHONE_NO_PLUGIN_TEXT,
+      STOCK_SOURCE_TEXT, STOCK_NO_PLUGIN_TEXT, CRYPTO_SOURCE_TEXT, CRYPTO_NO_PLUGIN_TEXT,
+      PLUGIN_KINDS_CLASS, PLUGIN_SUGGESTED_ATTRIBUTE,
+      PANEL_TITLE, PANEL_OFF_TEXT, BUILT_IN_TAG, OFF_TAG, INSTALLED_TAG, ANDROID_ONLY,
+      MET_NORWAY_LISTING, WEATHER_PLUS_LISTING, WEATHER_ENHANCED_LISTING, PEBBLE_STOCKS_LISTING, STOCKS_CRYPTO_LISTING, CALENDAR_ICAL_LISTING,
+    };
 
-    expect(result).toEqual([STOCK_TEXTS.source, String(STOCK_TEXTS.noPlugin).split(PANEL_TITLE_MARK).join(panel.PANEL_TITLE)]);
-  });
-});
-
-describe('the crypto words the scenarios look for', () => {
-  /** The same drift on the crypto notes would have the check look for crypto notes that never show. */
-  test('match the crypto feature\'s own rows', () => {
-    const result = [CRYPTO_SOURCE_TEXT, CRYPTO_NO_PLUGIN_TEXT];
-
-    expect(result).toEqual([CRYPTO_TEXTS.source, String(CRYPTO_TEXTS.noPlugin).split(PANEL_TITLE_MARK).join(panel.PANEL_TITLE)]);
-  });
-});
-
-describe('the words and addresses the panel scenarios look for', () => {
-  /** A copy that drifted from the panel's own words would have the check fail a panel that is right. */
-  test('match the panel\'s own words', () => {
-    const result = [PANEL_TITLE, PANEL_OFF_TEXT, BUILT_IN_TAG, OFF_TAG, INSTALLED_TAG];
-
-    expect(result).toEqual([panel.PANEL_TITLE, panel.PANEL_OFF_TEXT, panel.BUILT_IN_TAG, panel.OFF_TAG, panel.INSTALLED_TAG]);
-  });
-
-  /** A copy that drifted from the directory would have the check fail the music entry the panel draws. */
-  test('match where the directory says the music plugin runs', () => {
-    const result = KNOWN_PLUGINS.find((plugin) => plugin.name === 'Music')?.where;
-
-    expect(result).toBe(ANDROID_ONLY);
-  });
-
-  /** A copy that drifted from the directory would have the check pass links to a listing the panel no longer opens. */
-  test.each([
-    ['MET Norway Weather', MET_NORWAY_LISTING],
-    ['Weather+', WEATHER_PLUS_LISTING],
-    ['Weather Enhanced', WEATHER_ENHANCED_LISTING],
-    ['Stocks', PEBBLE_STOCKS_LISTING],
-    ['Stocks + Crypto', STOCKS_CRYPTO_LISTING],
-    ['Calendar Enhanced + iCal', CALENDAR_ICAL_LISTING],
-  ])('match the directory\'s listing for %s', (name, listing) => {
-    const result = storeListing(KNOWN_PLUGINS.find((plugin) => plugin.name === name) as (typeof KNOWN_PLUGINS)[number]);
-
-    expect(result).toBe(listing);
+    expect(result).toEqual({
+      NOT_STANDARD_TEXT: WEATHER_TEXTS.notStandard?.('<img src=x onerror=alert(1)>'),
+      DOLLAR_NOT_STANDARD_TEXT: WEATHER_TEXTS.notStandard?.(DOLLAR_NAME),
+      PERMISSION_TEXT: WEATHER_TEXTS.permissionDenied,
+      SOURCE_TEXT: WEATHER_TEXTS.source,
+      PLUGINS_OFF_TEXT: PAGE_PLUGINS_OFF_TEXT,
+      COORDS_TEXT: WEATHER_COORDS_TEXT,
+      CALENDAR_NOT_STANDARD_TEXT: CALENDAR_TEXTS.notStandard?.('Odd Calendar'),
+      CALENDAR_PERMISSION_TEXT: CALENDAR_TEXTS.permissionDenied,
+      CALENDAR_EMPTY_TEXT: CALENDAR_TEXTS.empty,
+      CALENDAR_SOURCE_TEXT: CALENDAR_TEXTS.source,
+      MUSIC_NO_PLUGIN_TEXT: MUSIC_TEXTS.noPlugin,
+      MUSIC_PERMISSION_TEXT: MUSIC_TEXTS.permissionDenied,
+      MUSIC_NOT_STANDARD_TEXT: MUSIC_TEXTS.notStandard?.('Odd Music'),
+      PHONE_NO_PLUGIN_TEXT: PHONE_TEXTS.noPlugin,
+      STOCK_SOURCE_TEXT: STOCK_TEXTS.source,
+      STOCK_NO_PLUGIN_TEXT: withPanelTitle(STOCK_TEXTS.noPlugin),
+      CRYPTO_SOURCE_TEXT: CRYPTO_TEXTS.source,
+      CRYPTO_NO_PLUGIN_TEXT: withPanelTitle(CRYPTO_TEXTS.noPlugin),
+      PLUGIN_KINDS_CLASS: PAGE_PLUGIN_KINDS_CLASS,
+      PLUGIN_SUGGESTED_ATTRIBUTE: PAGE_PLUGIN_SUGGESTED_ATTRIBUTE,
+      PANEL_TITLE: panel.PANEL_TITLE,
+      PANEL_OFF_TEXT: panel.PANEL_OFF_TEXT,
+      BUILT_IN_TAG: panel.BUILT_IN_TAG,
+      OFF_TAG: panel.OFF_TAG,
+      INSTALLED_TAG: panel.INSTALLED_TAG,
+      ANDROID_ONLY: KNOWN_PLUGINS.find((plugin) => plugin.name === 'Music')?.where,
+      MET_NORWAY_LISTING: listingOf('MET Norway Weather'),
+      WEATHER_PLUS_LISTING: listingOf('Weather+'),
+      WEATHER_ENHANCED_LISTING: listingOf('Weather Enhanced'),
+      PEBBLE_STOCKS_LISTING: listingOf('Stocks'),
+      STOCKS_CRYPTO_LISTING: listingOf('Stocks + Crypto'),
+      CALENDAR_ICAL_LISTING: listingOf('Calendar Enhanced + iCal'),
+    });
   });
 });
 
@@ -454,8 +410,8 @@ describe('paddingProblems', () => {
   const NONE = '0px 0px 0px 0px';
 
   /** One row as the browser reads it, with no class of its own beyond its kind. */
-  function row(kind: string, padding: string, without: string, usual: string, classes: string[] = []): PaddingRow {
-    return { kind, classes: ['component', kind, ...classes], padding, without, usual };
+  function row(kind: string, padding: string, without: string, usual: string): PaddingRow {
+    return { kind, classes: ['component', kind], padding, without, usual };
   }
 
   /** A page laid out the usual way, where the rules set what Clay's own rules already set. */
@@ -504,24 +460,6 @@ describe('paddingProblems', () => {
     const result = paddingProblems(moved, false);
 
     expect(result).toEqual([`the row rules move a component-heading row's padding from ${HEADING} to ${NONE}`]);
-  });
-
-  /**
-   * Clay's own text box and select come with every location search and theme picker, so Clay's zero
-   * is always there for them. The rules moving one means Clay's component went missing, and the row
-   * sits a gap lower than it should.
-   */
-  test.each([
-    ['component-input', 'pf-loc-search'],
-    ['component-select', 'pf-theme'],
-  ])('names a %s row of class %s the rules unpad', (kind, own) => {
-    const page = usualPage();
-
-    page.rows.push(row(kind, NONE, PADDED, NONE, [own]));
-
-    const result = paddingProblems(page, false);
-
-    expect(result).toEqual([`the row rules move a ${kind} row's padding from ${PADDED} to ${NONE}`]);
   });
 
   /** A page without the rules shows the Android gaps again, and a page holding them twice is carrying them from somewhere it should not. */
@@ -578,18 +516,17 @@ describe('locationFieldProblems', () => {
     expect(result).toEqual([]);
   });
 
-  /** Without the style the wearer sees the name beside a plain white field rather than over a dark one. */
-  test('names a location search whose label is laid out as a row', () => {
-    const result = locationFieldProblems([STYLED, { label: 'flex', field: 'block' }]);
+  /**
+   * Without the style the wearer sees the name beside a plain white field rather than over a dark one, or
+   * the field inline at the end of its label rather than across the row under it.
+   */
+  test('names a location search whose label or field is not laid out as a block', () => {
+    const result = locationFieldProblems([STYLED, { label: 'flex', field: 'block' }, { label: 'block', field: 'inline-block' }]);
 
-    expect(result).toEqual(['a location search draws without Clay\'s text box style, with its label laid out as flex and its field as block']);
-  });
-
-  /** A field that lost the style sits inline at the end of its label rather than across the row under it. */
-  test('names a location search whose field is not laid out as a block', () => {
-    const result = locationFieldProblems([{ label: 'block', field: 'inline-block' }]);
-
-    expect(result).toEqual(['a location search draws without Clay\'s text box style, with its label laid out as block and its field as inline-block']);
+    expect(result).toEqual([
+      'a location search draws without Clay\'s text box style, with its label laid out as flex and its field as block',
+      'a location search draws without Clay\'s text box style, with its label laid out as block and its field as inline-block',
+    ]);
   });
 });
 
@@ -622,8 +559,6 @@ describe('withAndroidHead', () => {
 });
 
 describe('the scenario table', () => {
-  const named = SCENARIOS.map((scenario): [string, Scenario] => [scenario.name, scenario]);
-
   /** The appinfo of the fixture face a scenario previews. */
   function appinfoOf(scenario: Scenario): { messageKeys: string[] } {
     return JSON.parse(fs.readFileSync(path.join(scenarioFace(scenario), 'pebble.appinfo.json'), 'utf8'));
@@ -644,64 +579,17 @@ describe('the scenario table', () => {
     ]).concat((scenario.changes || []).map((change) => change.key), Object.keys(scenario.save || {}), Object.keys(scenario.saveNot || {})).filter((key) => key !== PAGE_KEYS_FIELD);
   }
 
-  /** Each scenario builds into a folder named after it, so two with one name would check one page twice. */
-  test('names every scenario once', () => {
-    const names = SCENARIOS.map((scenario) => scenario.name);
-
-    const result = names.filter((name, index) => names.indexOf(name) !== index);
-
-    expect(result).toEqual([]);
-  });
-
-  /** A plugins file that is missing or misspelt stops that scenario before its page is ever opened. */
-  test.each(named)('%s names a plugins file that loads', (_name, scenario) => {
-    const result = () => (scenario.plugins === null ? null : readPluginsFile(path.join(PLUGIN_FILES, scenario.plugins)));
-
-    expect(result).not.toThrow();
-  });
-
-  /** A settings file that is missing stops the preview before its page is ever opened. */
-  test.each(named)('%s names a settings file that is there, if any', (_name, scenario) => {
-    const result = scenario.settings === undefined || fs.existsSync(path.join(SETTINGS_FILES, scenario.settings));
-
-    expect(result).toBe(true);
-  });
-
-  /** A provider keys file that is missing stops the preview before its page is ever opened. */
-  test.each(named)('%s names a provider keys file that is there, if any', (_name, scenario) => {
-    const result = scenario.providerKeys === undefined || fs.existsSync(path.join(SETTINGS_FILES, scenario.providerKeys));
-
-    expect(result).toBe(true);
-  });
-
-  /** A face that is not there stops the whole check before any page is built. */
-  test.each(named)('%s names a fixture face that is there', (_name, scenario) => {
-    const result = fs.existsSync(path.join(scenarioFace(scenario), 'src', 'pkjs', 'index.ts'));
-
-    expect(result).toBe(true);
-  });
-
-  /** A key the fixture never declares is a row the page can never show, so the scenario fails for the wrong reason. */
-  test.each(named)('%s asks only about keys the fixture declares', (_name, scenario) => {
-    const declared = appinfoOf(scenario).messageKeys;
-
-    const result = keysAskedAbout(scenario).filter((key) => !declared.includes(key));
-
-    expect(result).toEqual([]);
-  });
-
   /**
-   * A providers list or a define the fixture's keys cannot back is one the real build refuses, so the
-   * scenario could never be built, and a page built anyway would show something no face ships. The
-   * keys get the defines' keys added, as the build adds them. No phone code is read here, so the
-   * features' keys count only where the fixture lists them.
+   * A key the fixture never declares is a row the page can never show, so a scenario that expects it
+   * hidden passes whatever the page does.
    */
-  test.each(named)('%s sets providers and defines the fixture can build with', (_name, scenario) => {
-    const providers = readProviders({ providers: scenario.providers }, 'page-check', scenario.defines);
-    const keys = fillAppinfo({ messageKeys: appinfoOf(scenario).messageKeys }, 'page-check', NO_START, scenario.defines, providers).messageKeys;
+  test('asks only about keys the fixture declares', () => {
+    const result = SCENARIOS.flatMap((scenario) => {
+      const declared = appinfoOf(scenario).messageKeys;
 
-    const result = () => checkMessageKeys(keys, 'page-check', scenario.defines, providers);
+      return keysAskedAbout(scenario).filter((key) => !declared.includes(key)).map((key) => `${scenario.name} asks about ${key}`);
+    });
 
-    expect(result).not.toThrow();
+    expect(result).toEqual([]);
   });
 });

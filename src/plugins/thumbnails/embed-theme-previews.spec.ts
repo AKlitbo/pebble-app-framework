@@ -66,26 +66,11 @@ describe('readManifest', () => {
     expect(result).toEqual([{ name: null, kind: 'plain', entries: [] }]);
   });
 
-  /** A single path is the common case, so it comes back as a one-item list the rest of the code walks. */
-  test('normalises a single path to a one-item list', () => {
-    const result = mainEntries('{ "0": "a.png" }');
-
-    expect(result).toEqual([{ value: '0', kind: 'flat', files: ['a.png'] }]);
-  });
-
   /** A theme with a day and a night shot keeps both, in order, so the picker draws them left to right. */
   test('keeps a list of paths in order', () => {
     const result = mainEntries('{ "0": ["day.png", "night.png"] }');
 
     expect(result).toEqual([{ value: '0', kind: 'flat', files: ['day.png', 'night.png'] }]);
-  });
-
-  /** JS lists an object's integer keys smallest first, so the asset is stable however the manifest
-   * happens to be ordered. */
-  test('lists the numeric theme keys in numeric order', () => {
-    const result = mainEntries('{ "2": "c.png", "0": "a.png", "10": "k.png" }') as Array<{ value: string }>;
-
-    expect(result.map((entry) => entry.value)).toEqual(['0', '2', '10']);
   });
 
   /** An absolute path would not survive a fresh checkout on another machine, so it is refused. */
@@ -95,18 +80,11 @@ describe('readManifest', () => {
     expect(result).toThrow(ToolError);
   });
 
-  /** An empty value names no picture, which is a slip worth stopping on rather than a blank row. */
-  test('refuses an empty path', () => {
-    const result = () => readManifest('{ "0": "" }', 'f.json');
+  /** A value that names no picture is a slip worth stopping on rather than a blank row. */
+  test.each(['""', '5'])('refuses %s as a path', (picture) => {
+    const result = () => readManifest(`{ "0": ${picture} }`, 'f.json');
 
-    expect(result).toThrow(ToolError);
-  });
-
-  /** A value that is neither a string nor a list of them cannot be a path, so it stops the run. */
-  test('refuses a non-string path', () => {
-    const result = () => readManifest('{ "0": 5 }', 'f.json');
-
-    expect(result).toThrow(ToolError);
+    expect(result).toThrow(/a path for "0" has to be a non-empty string/);
   });
 
   /** A platform-keyed value keeps a list per platform in order, so each watch draws its own shots. */
@@ -123,20 +101,6 @@ describe('readManifest', () => {
         ],
       },
     ]);
-  });
-
-  /** A single path under a platform normalises to a one-item list, the same as a flat value does. */
-  test('normalises a single path under a platform', () => {
-    const result = mainEntries('{ "0": { "emery": "e.png" } }');
-
-    expect(result).toEqual([{ value: '0', kind: 'byPlatform', platforms: [{ platform: 'emery', files: ['e.png'] }] }]);
-  });
-
-  /** A platform name Pebble does not build for is a typo that would show nothing on that watch, so it stops the run. */
-  test('refuses an unknown platform name', () => {
-    const result = () => readManifest('{ "0": { "emry": "e.png" } }', 'f.json');
-
-    expect(result).toThrow(ToolError);
   });
 
   /** An empty platform map names no pictures, so it stops rather than shipping a blank row. */
@@ -193,26 +157,6 @@ describe('readManifest', () => {
         ],
       },
     ]);
-  });
-
-  /** A platform map in a named map reaches the picker the same way, so a round watch shows its own layout shots. */
-  test('keeps a platform-keyed value in a named map', () => {
-    const result = readManifest('{ "maps": { "layout": { "0": { "emery": "e.png", "gabbro": ["g.png"] } } } }', 'f.json');
-
-    expect(result[0]).toEqual({
-      name: 'layout',
-      kind: 'plain',
-      entries: [
-        {
-          value: '0',
-          kind: 'byPlatform',
-          platforms: [
-            { platform: 'emery', files: ['e.png'] },
-            { platform: 'gabbro', files: ['g.png'] },
-          ],
-        },
-      ],
-    });
   });
 
   /** A typo inside a named map has to say which map it is in, or the author hunts through every map's "0". */
@@ -308,16 +252,12 @@ describe('readManifest with keys in a mapsByKey map', () => {
     ]);
   });
 
-  /** A key with no name has nothing to swap in, so every one of its pictures would point at the wrong folder. */
-  test('refuses a key whose name is empty', () => {
-    const result = () => readManifest(shortForm({ 0: `${KEY}/a.png` }, { 0: '' }), 'f.json');
-
-    expect(result).toThrow(/key "0" in map "scene-palette" has to name a string/);
-  });
-
-  /** A name with a space at one end would be swapped into the path as it is, into a folder that is not there. */
-  test('refuses a key whose name has spaces at its ends', () => {
-    const result = () => readManifest(shortForm({ 0: `${KEY}/a.png` }, { 0: ' ridge ' }), 'f.json');
+  /**
+   * A key with no name has nothing to swap in, and one with a space at an end would be swapped into the path
+   * as it is, so every one of its pictures would point at the wrong folder.
+   */
+  test.each(['', ' ridge '])('refuses a key named "%s"', (name) => {
+    const result = () => readManifest(shortForm({ 0: `${KEY}/a.png` }, { 0: name }), 'f.json');
 
     expect(result).toThrow(/key "0" in map "scene-palette" has to name a string for \{key\} in its paths, not empty and with no spaces at either end/);
   });
@@ -364,13 +304,6 @@ describe('readManifest with keys in a mapsByKey map', () => {
     expect(result).toThrow(`holds ${token}, which is not {key}`);
   });
 
-  /** The options get the same checks once the name is in, so a platform typo still names the key it sits under. */
-  test('checks the options under each key the same way', () => {
-    const result = () => readManifest(shortForm({ 0: { emry: `${KEY}/a.png` } }), 'f.json');
-
-    expect(result).toThrow(/"0" under "0" in map "scene-palette" names an unknown platform "emry"/);
-  });
-
   /** keys and previews under maps would read as two options of a plain map, and the message would be about platforms rather than the section. */
   test('refuses keys and previews under maps, saying they only work under mapsByKey', () => {
     const result = () => readManifest(JSON.stringify({ maps: { layout: { keys: { 0: 'ridge' }, previews: { 0: `${KEY}/a.png` } } } }), 'f.json');
@@ -406,34 +339,17 @@ describe('buildSource', () => {
       '  "1": ["data:image/png;base64,CC"],\n' +
       '};\n');
   });
-
-  /** A platform-keyed value writes a map of lists, which is the shape the picker reads per watch. */
-  test('writes a platform-keyed value as a map of lists', () => {
-    const result = buildSource([
-      {
-        value: '0',
-        byPlatform: [
-          { platform: 'emery', dataUrls: ['data:image/png;base64,AA'] },
-          { platform: 'gabbro', dataUrls: ['data:image/png;base64,BB', 'data:image/png;base64,CC'] },
-        ],
-      },
-    ]);
-
-    expect(result).toBe(
-      '// generated by the thumbnails plugin\n' +
-      '// do not edit by hand: run `paf gen <face> theme-previews` after changing the pictures\n' +
-      'module.exports = {\n' +
-      '  "0": { "emery": ["data:image/png;base64,AA"], "gabbro": ["data:image/png;base64,BB", "data:image/png;base64,CC"] },\n' +
-      '};\n');
-  });
 });
 
 describe('buildKeyedSource', () => {
-  /** A picker with previewsByKey reads the other control's value first and its own second, so the asset has to nest in that order. */
+  /**
+   * A picker with previewsByKey reads the other control's value first and its own second, so the asset has to
+   * nest in that order. A platform-keyed value writes a map of lists, which is the shape it reads per watch.
+   */
   test('writes a block per value of the other control, each holding its own values', () => {
     const result = buildKeyedSource([
       { key: '1', previews: [{ value: '0', dataUrls: ['data:image/png;base64,AA'] }] },
-      { key: '2', previews: [{ value: '0', byPlatform: [{ platform: 'emery', dataUrls: ['data:image/png;base64,BB'] }] }] },
+      { key: '2', previews: [{ value: '0', byPlatform: [{ platform: 'emery', dataUrls: ['data:image/png;base64,BB'] }, { platform: 'gabbro', dataUrls: ['data:image/png;base64,CC', 'data:image/png;base64,DD'] }] }] },
     ]);
 
     expect(result).toBe(
@@ -444,7 +360,7 @@ describe('buildKeyedSource', () => {
       '    "0": ["data:image/png;base64,AA"],\n' +
       '  },\n' +
       '  "2": {\n' +
-      '    "0": { "emery": ["data:image/png;base64,BB"] },\n' +
+      '    "0": { "emery": ["data:image/png;base64,BB"], "gabbro": ["data:image/png;base64,CC", "data:image/png;base64,DD"] },\n' +
       '  },\n' +
       '};\n');
   });

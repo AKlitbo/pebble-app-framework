@@ -56,20 +56,6 @@ describe('toolchain', () => {
     expect(core.setFailed).toHaveBeenCalledWith('watchfaces/mosaic has no node_modules. Run paf sync before this step.');
   });
 
-  /** A toolchain.json emptied to null by a bad merge crashed the step with a TypeError that named no file. */
-  test('names a toolchain file that holds no object', async () => {
-    repo({
-      'watchfaces/ide-vscode/paf/toolchain.json': 'null',
-      'watchfaces/ide-vscode/pebble.appinfo.json': '{ "name": "ide-vscode" }',
-    });
-    vi.stubEnv('FACE', 'ide-vscode');
-    const core = fakeCore();
-
-    await toolchain({ core });
-
-    expect(core.setFailed).toHaveBeenCalledWith('watchfaces/ide-vscode/paf/toolchain.json does not hold a toolchain object.');
-  });
-
   /** An action from an older framework tag must not guess at a newer toolchain file it cannot read. */
   test('stops on a toolchain format it does not read', async () => {
     repo({

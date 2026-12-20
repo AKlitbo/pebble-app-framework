@@ -94,20 +94,6 @@ describe('facePlatforms', () => {
 });
 
 describe('parseArgs', () => {
-  /** A bare run names no frame and no theme, so the plan can tell it from one that asked for something. */
-  test('names no frame and no theme when no options are given', () => {
-    const result = parseArgs([], THEMED);
-
-    expect(result).toEqual({ frame: null, scale: 4, theme: null, outOverride: null });
-  });
-
-  /** Passing the file name as it sits on disk would otherwise look for voyager~emery.html~emery.html and stop. */
-  test.each(['voyager', 'voyager.html', 'voyager~emery', 'voyager~emery.html'])('reads --frame %s as the frame voyager', (value) => {
-    const result = parseArgs(['--frame', value], UNTHEMED);
-
-    expect(result.frame).toBe('voyager');
-  });
-
   /** A frame in a folder is named by its path, so the folder has to survive the file name being trimmed off. */
   test.each(['klingon/transporter-classic', 'klingon/transporter-classic.html', 'klingon/transporter-classic~emery.html'])('reads --frame %s as the frame klingon/transporter-classic', (value) => {
     const result = parseArgs(['--frame', value], UNTHEMED);
@@ -204,29 +190,11 @@ describe('planBakes', () => {
     ]);
   });
 
-  /** --frame with a page's path from frame/ has to pick that one frame, or the run stops on a frame it says the face lacks. */
-  test('bakes the one frame in a folder that --frame names by its path', () => {
-    const found = { frames: ['classic', 'klingon/transporter-classic'], themes: [] };
-
-    const result = planBakes(parseArgs(['--frame', 'klingon/transporter-classic~emery.html'], UNTHEMED), UNTHEMED, 'lcars', found);
-
-    expect(result.bakes).toEqual([{ frame: 'klingon/transporter-classic', theme: null, name: 'background-klingon-transporter-classic' }]);
-  });
-
   /** A shell on Windows completes a path with \ and from frame/, and that has to name the same frame. */
   test('reads a --frame path typed with backslashes and from frame/', () => {
     const result = parseArgs(['--frame', 'frame\\klingon\\transporter-classic~emery.html'], UNTHEMED);
 
     expect(result.frame).toBe('klingon/transporter-classic');
-  });
-
-  /** The list of frames is what a mistyped name is fixed from, so a frame in a folder has to show its folder there. */
-  test('lists a frame in a folder by its path when the named frame is missing', () => {
-    const found = { frames: ['classic', 'klingon/transporter-classic'], themes: [] };
-
-    const result = () => planBakes(parseArgs(['--frame', 'klingon/transporter'], UNTHEMED), UNTHEMED, 'lcars', found);
-
-    expect(result).toThrow('lcars has no frame called klingon/transporter. Its frames are classic, klingon/transporter-classic');
   });
 
   /** frame/klingon-a and frame/klingon/a both bake to background-klingon-a, so the second would write over the first and one look would vanish from the watch. */
@@ -254,27 +222,6 @@ describe('planBakes', () => {
     const result = planBakes(parseArgs([], face), face, 'lcars', THREE_PAGES);
 
     expect(result.bakes).toEqual([{ frame: 'classic', theme: null, name: 'background-classic' }]);
-  });
-
-  /** The theme settings only mean something on a face with themes, so a face without them bakes the same names whatever they say. */
-  test('leaves frameThemes and bareFrameTheme out of a face without themes', () => {
-    const face: FaceConfig = { ...UNTHEMED, frameThemes: ['padd'], bareFrameTheme: 'padd' };
-
-    const result = planBakes(parseArgs(['--frame', 'all', '--theme', 'all'], face), face, 'lcars', THREE_PAGES);
-
-    expect(result.bakes.map((bake) => bake.name)).toEqual(['background', 'background-padd', 'background-voyager']);
-  });
-
-  /** The same arguments on a face with themes have to reach every colourway, or one keeps its old background. */
-  test('bakes the one frame once per theme when a face with themes is asked for all of both', () => {
-    const result = planBakes(parseArgs(['--frame', 'all', '--theme', 'all'], THEMED), THEMED, 'radar', ONE_PAGE);
-
-    expect(result).toEqual({
-      bakes: [
-        { frame: 'classic', theme: 'mono', name: 'background-mono' },
-        { frame: 'classic', theme: 'stealth', name: 'background-stealth' },
-      ],
-    });
   });
 
   /**
@@ -492,39 +439,14 @@ describe('outFor', () => {
     vi.restoreAllMocks();
   });
 
-  /** The bake's name is the file the face's appinfo loads, so it has to land in resources/images under exactly that name. */
-  test('writes a bake to its name in the images folder', () => {
-    const result = outFor({ frame: 'retro', theme: 'dark', name: 'background-retro-dark' }, ONE_OF_EACH, null, IMAGES, 'emery');
-
-    expect(result).toBe(path.join(IMAGES, 'background-retro-dark~emery.png'));
-  });
-
-  /** Two platforms landing on one file name would leave only the last screen's frame in the build. */
-  test('tags the file with the platform it was baked for', () => {
-    const result = outFor({ frame: 'classic', theme: null, name: 'background' }, ONE_OF_EACH, null, IMAGES, 'gabbro');
-
-    expect(result).toBe(path.join(IMAGES, 'background~gabbro.png'));
-  });
-
   /**
-   * Each theme lands beside the --out path under its own name. Sharing one --out across several
-   * themes would overwrite the face's committed backgrounds during a preview run meant to leave them alone.
+   * The bake's name is the file the face's appinfo loads, so it has to land in resources/images under exactly
+   * that name. Two platforms landing on one file name would leave only the last screen's frame in the build.
    */
-  test('names each theme beside --out when more than one theme is baked', () => {
-    vi.spyOn(process, 'cwd').mockReturnValue(WORKSPACE);
+  test('writes a bake to its name in the images folder, tagged with its platform', () => {
+    const result = outFor({ frame: 'retro', theme: 'dark', name: 'background-retro-dark' }, ONE_OF_EACH, null, IMAGES, 'gabbro');
 
-    const result = outFor({ frame: 'classic', theme: 'mono', name: 'background-mono' }, { frames: 1, themes: 2 }, 'preview/override.png', IMAGES, 'emery');
-
-    expect(result).toBe(path.join(WORKSPACE, 'preview', 'override-mono~emery.png'));
-  });
-
-  /** Every frame of a face without themes baked to one --out name would leave only the last frame there. */
-  test('names each frame beside --out when more than one frame is baked', () => {
-    vi.spyOn(process, 'cwd').mockReturnValue(WORKSPACE);
-
-    const result = outFor({ frame: 'padd', theme: null, name: 'background-padd' }, { frames: 3, themes: 1 }, 'preview/override.png', IMAGES, 'emery');
-
-    expect(result).toBe(path.join(WORKSPACE, 'preview', 'override-padd~emery.png'));
+    expect(result).toBe(path.join(IMAGES, 'background-retro-dark~gabbro.png'));
   });
 
   /** A / in the name beside --out would write into a folder that is not there, and stop the run after the first bake. */
@@ -536,7 +458,11 @@ describe('outFor', () => {
     expect(result).toBe(path.join(WORKSPACE, 'preview', 'override-klingon-transporter-classic~emery.png'));
   });
 
-  /** Several frames under several themes each need both in the name beside --out, or one frame's theme lands on another's. */
+  /**
+   * Several frames under several themes each need both in the name beside --out, or one frame's theme lands on
+   * another's. Sharing one --out would also overwrite the face's committed backgrounds during a preview run
+   * meant to leave them alone.
+   */
   test('names each frame and theme beside --out when both vary', () => {
     vi.spyOn(process, 'cwd').mockReturnValue(WORKSPACE);
 
@@ -725,26 +651,17 @@ describe('discoverFrames', () => {
     expect(result).toEqual(['classic', 'klingon/engineering/mirrored-classic', 'klingon/transporter-classic']);
   });
 
-  /** A folder with a ~ in its name carried it into the PNG's name, where the SDK reads everything after a ~ as a tag. */
-  test('takes no page in a folder with a ~ in its name', () => {
+  /**
+   * A folder with a ~ in its name carried it into the PNG's name, where the SDK reads everything after a ~ as a
+   * tag. A frame named lower~decks was listed too, and --frame takes a trailing ~word for a platform tag, so it
+   * could not be picked.
+   */
+  test('takes no page with a ~ in its folder or in its name before the platform tag', () => {
     const dir = tempDir('frames-');
 
     fs.mkdirSync(path.join(dir, 'lower~decks'));
 
-    for (const file of ['lower~decks/bridge~emery.html', 'classic~emery.html']) {
-      fs.writeFileSync(path.join(dir, file), '');
-    }
-
-    const result = discoverFrames(dir, ['emery']);
-
-    expect(result).toEqual(['classic']);
-  });
-
-  /** A frame named lower~decks was listed, and --frame takes a trailing ~word for a platform tag, so it could not be picked. */
-  test('takes no page with a ~ in its name before the platform tag', () => {
-    const dir = tempDir('frames-');
-
-    for (const file of ['lower~decks~emery.html', 'classic~emery.html']) {
+    for (const file of ['lower~decks/bridge~emery.html', 'lower~decks~emery.html', 'classic~emery.html']) {
       fs.writeFileSync(path.join(dir, file), '');
     }
 

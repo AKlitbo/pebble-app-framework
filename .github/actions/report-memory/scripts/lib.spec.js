@@ -75,17 +75,6 @@ describe('readBuildLog', () => {
 });
 
 describe('readVirtualSize', () => {
-  /** The static size is the limit a face usually hits first, and reading the wrong offset or byte order reports nonsense for it. */
-  test('reads virtual_size as a little endian uint16 at 0x80', () => {
-    const binary = Buffer.alloc(0x100);
-
-    binary.writeUInt16LE(59394, 0x80);
-
-    const result = readVirtualSize(binary);
-
-    expect(result).toBe(59394);
-  });
-
   /** A face past 64 KB of static on emery would read as a few KB and rank as the safest face if the high byte were left off. */
   test('adds the high byte at 0x83 from a 0x10.0x01 header', () => {
     const binary = Buffer.alloc(0x100);

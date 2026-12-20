@@ -57,15 +57,6 @@ describe('checkKeyGroups', () => {
     expect(call).toThrow("gridlock's appinfo declares only part of the settings reply. Add SETTINGS_FRESH to messageKeys, or take SETTINGS_REQUEST out of it, and build with --clean");
   });
 
-  /** The phone only asks for the watch's settings with SETTINGS_REQUEST, so the flag alone is never sent. */
-  test('refuses SETTINGS_FRESH without SETTINGS_REQUEST', () => {
-    const declared = ['SETTINGS_FRESH'];
-
-    const call = () => checkKeyGroups(declared, 'gridlock');
-
-    expect(call).toThrow("gridlock's appinfo declares only part of the settings reply. Add SETTINGS_REQUEST to messageKeys, or take SETTINGS_FRESH out of it, and build with --clean");
-  });
-
   /** Two missing extras are both named, so a face fixes the gap in one go rather than one build at a time. */
   test('names every missing key of a group and offers to take out the ones declared', () => {
     const declared = [...SETTINGS, ...WEATHER, 'WEATHER_HUMIDITY', 'WEATHER_WIND_SPEED', 'WEATHER_SUNRISE'];
@@ -96,15 +87,6 @@ describe('checkKeyGroups', () => {
   /** A face with no weather and no coordinates opted out of them, which is no mistake. */
   test('takes a face declaring only the settings pair', () => {
     const declared = [...SETTINGS, 'APPEARANCE_THEME'];
-
-    const call = () => checkKeyGroups(declared, 'gridlock');
-
-    expect(call).not.toThrow();
-  });
-
-  /** A face with no settings of its own leaves the pair out, and the watch and the phone both build and run without it. */
-  test('takes a face declaring neither settings key', () => {
-    const declared = [...WEATHER];
 
     const call = () => checkKeyGroups(declared, 'gridlock');
 

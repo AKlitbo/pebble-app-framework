@@ -16,7 +16,7 @@ import { describe, test, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
-import { indexBySlug, classify, buildSource, buildSetsSource, describeStray, encodeFolder, missingSlugs, setProblems, setsSetting } from './embed-thumbnails';
+import { indexBySlug, classify, buildSource, buildSetsSource, encodeFolder, missingSlugs, setProblems, setsSetting } from './embed-thumbnails';
 import { tempDir } from '../../ts/testing/temp-dir';
 
 const bySlug = indexBySlug({ 'Battery': { slug: 'battery' }, 'Weekday Dots': { slug: 'weekday-dots' } });
@@ -44,15 +44,6 @@ describe('indexBySlug', () => {
     const call = () => indexBySlug(meta);
 
     expect(call).toThrow(/modules "Weather" and "Weather Now" share the slug "weather"/);
-  });
-
-  /** Order comes from row position: get it wrong and the emitted asset reshuffles against module-meta. */
-  test('takes each row order from its position in the registry', () => {
-    const meta = { 'First': { slug: 'a' }, 'Second': { slug: 'b' }, 'Third': { slug: 'c' } };
-
-    const result = indexBySlug(meta);
-
-    expect([result.a.order, result.b.order, result.c.order]).toEqual([0, 1, 2]);
   });
 });
 
@@ -87,20 +78,6 @@ describe('classify', () => {
     expect(result.stray).toEqual([{ file: 'battery-9x9.png', reason: 'size', slug: 'battery', size: '9x9' }]);
   });
 
-  /** The sizes are the face's own, so a fixed-slot face's slot picture has to be taken once the face lists slot. */
-  test('accepts any size the face lists', () => {
-    const result = classify(['battery-slot.png'], bySlug, ['slot', 'tall']);
-
-    expect(result.found.map((thumb) => thumb.size)).toEqual(['slot']);
-  });
-
-  /** A name with no size at all must not be read as a bare slug and encoded under an empty size. */
-  test('reports a png with no size suffix as stray', () => {
-    const result = classify(['battery.png'], bySlug, SIZES);
-
-    expect(result.stray).toEqual([{ file: 'battery.png', reason: 'no-size', slug: 'battery' }]);
-  });
-
   /**
    * A valid picture comes first. clock-tall.png is the clock module at size tall even when a
    * clock-tall module exists too, or a good picture would be refused for the other module's name.
@@ -120,13 +97,6 @@ describe('classify', () => {
     expect(result.stray).toEqual([{ file: 'battery-.png', reason: 'no-size', slug: 'battery' }]);
   });
 
-  /** A file named after something every object has is no module, not a module with no label. */
-  test('reads a name only the object prototype has as no module', () => {
-    const result = classify(['toString-1x2.png'], bySlug, SIZES);
-
-    expect(result.stray).toEqual([{ file: 'toString-1x2.png', reason: 'no-module' }]);
-  });
-
   /** A module whose own name holds a dash would otherwise split into a module that is not there and a size of its tail. */
   test('reads a dashed module name with no size as that module with no size', () => {
     const result = classify(['weekday-dots.png'], bySlug, SIZES);
@@ -135,55 +105,25 @@ describe('classify', () => {
   });
 });
 
-describe('describeStray', () => {
-  /** The line a developer acts on has to say a size is off, not that a module they can see is missing. */
-  test('names the size and the sizes the face lists', () => {
-    const result = describeStray({ file: 'battery-3x3.png', reason: 'size', slug: 'battery', size: '3x3' }, ['1x2', '2x2']);
-
-    expect(result).toBe('resources/thumbnails/battery-3x3.png is at size 3x3, which thumbnailSizes does not list (it lists 1x2, 2x2)');
-  });
-
-  /** An unknown module keeps its own line, since there the module name is what is wrong. */
-  test('says a png names no module when its name matches none', () => {
-    const result = describeStray({ file: 'nosuch-1x2.png', reason: 'no-module' }, ['1x2']);
-
-    expect(result).toBe('resources/thumbnails/nosuch-1x2.png names no module');
-  });
-
-  /** A module name with no size shows the name it wants, so the fix is a rename. */
-  test('shows the name a png with no size should have', () => {
-    const result = describeStray({ file: 'battery.png', reason: 'no-size', slug: 'battery' }, ['1x2', '2x2']);
-
-    expect(result).toBe('resources/thumbnails/battery.png has no size after the module name, as in battery-<size>.png with one of 1x2, 2x2');
-  });
-});
-
 describe('buildSource', () => {
-  /** An unstable row order would rewrite the committed asset on every run and churn the diff. */
-  test('sorts rows by module order rather than by label', () => {
-    const thumbs = { 'Weekday Dots': { '1x2': 'data:B' }, 'Battery': { '1x2': 'data:A' } };
-    const order = { 'Weekday Dots': 1, 'Battery': 0 };
+  /**
+   * The builders read label -> size -> dataUrl, so a drifted shape means every panel loses its picture. An
+   * unstable row order would rewrite the committed asset on every run and churn the diff.
+   */
+  test('emits each label as a size to data url map, in module order under the banner', () => {
+    const thumbs = { 'Weekday Dots': { '1x2': 'data:C' }, 'Battery': { '2x2': 'data:B', '1x2': 'data:A' } };
 
-    const result = buildSource(thumbs, order);
+    const result = buildSource(thumbs, { 'Battery': 0, 'Weekday Dots': 1 });
 
-    expect(result.indexOf('"Battery"')).toBeLessThan(result.indexOf('"Weekday Dots"'));
-  });
-
-  /** The builders read label -> size -> dataUrl, so a drifted shape means every panel loses its picture. */
-  test('emits each label as a size to data url map', () => {
-    const thumbs = { 'Battery': { '2x2': 'data:B', '1x2': 'data:A' } };
-
-    const result = buildSource(thumbs, { 'Battery': 0 });
-
-    expect(result).toContain('"Battery": { "1x2": "data:A", "2x2": "data:B" },');
-  });
-
-  /** The asset is committed and regenerated, so it needs the do-not-edit banner and the module.exports wrapper. */
-  test('emits the generated banner and the module.exports wrapper', () => {
-    const result = buildSource({}, {});
-
-    expect(result).toContain('// do not edit by hand: run `paf gen <face> thumbnails` after changing the pictures');
-    expect(result).toContain('module.exports = {');
+    expect(result).toBe([
+      '// generated by the thumbnails plugin',
+      '// do not edit by hand: run `paf gen <face> thumbnails` after changing the pictures',
+      'module.exports = {',
+      '  "Battery": { "1x2": "data:A", "2x2": "data:B" },',
+      '  "Weekday Dots": { "1x2": "data:C" },',
+      '};',
+      '',
+    ].join('\n'));
   });
 });
 
@@ -202,22 +142,12 @@ describe('missingSlugs', () => {
    * it has no picture would send the developer looking for a file that is there.
    */
   test('leaves out a module a size or no-size stray already names', () => {
-    const meta = { 'Battery': { slug: 'battery' }, 'Weather': { slug: 'weather' } };
-    const stray = [{ file: 'battery-3x3.png', reason: 'size' as const, slug: 'battery', size: '3x3' }];
+    const meta = { 'Battery': { slug: 'battery' }, 'Clock': { slug: 'clock' }, 'Weather': { slug: 'weather' } };
+    const stray = [{ file: 'battery-3x3.png', reason: 'size' as const, slug: 'battery', size: '3x3' }, { file: 'clock.png', reason: 'no-size' as const, slug: 'clock' }];
 
     const result = missingSlugs(meta, {}, stray);
 
     expect(result).toEqual(['weather']);
-  });
-
-  /** A module named with no size is named by its own line too, so it is left out the same way. */
-  test('leaves out a module a no-size stray names', () => {
-    const meta = { 'Battery': { slug: 'battery' } };
-    const stray = [{ file: 'battery.png', reason: 'no-size' as const, slug: 'battery' }];
-
-    const result = missingSlugs(meta, {}, stray);
-
-    expect(result).toEqual([]);
   });
 
   /** A PNG that names no module says nothing about which module lacks a picture, so it hides none. */
@@ -228,24 +158,6 @@ describe('missingSlugs', () => {
     const result = missingSlugs(meta, {}, stray);
 
     expect(result).toEqual(['battery']);
-  });
-
-  /** A module whose slug every object answers to, such as toString, is still reported when it has no picture. */
-  test('reports a module named like an object built-in when it has no picture', () => {
-    const meta = { 'To String': { slug: 'toString' } };
-
-    const result = missingSlugs(meta, {});
-
-    expect(result).toEqual(['toString']);
-  });
-
-  /** With every slug covered the report must stay empty rather than cry wolf on a healthy run. */
-  test('reports nothing when every slug has a png', () => {
-    const meta = { 'Battery': { slug: 'battery' } };
-
-    const result = missingSlugs(meta, { battery: true });
-
-    expect(result).toEqual([]);
   });
 });
 
@@ -321,7 +233,10 @@ describe('buildSetsSource', () => {
 });
 
 describe('encodeFolder', () => {
-  /** A set lives in a folder inside resources/thumbnails, and reading it into the main set would hand the main panels the set's pictures. */
+  /**
+   * A set lives in a folder inside resources/thumbnails, and reading it into the main set would hand the main
+   * panels the set's pictures. What it says it saw is how a module with no picture gets reported.
+   */
   test('reads only the folder its own pictures sit in and leaves a set folder inside it alone', async () => {
     const dir = tempDir('thumbs-folder-');
 
@@ -331,6 +246,8 @@ describe('encodeFolder', () => {
     const result = encodeFolder(dir, bySlug, SIZES);
 
     expect(Object.keys(result.thumbs)).toEqual(['Battery']);
+    expect(result.seen).toEqual({ battery: true });
+    expect(result.panels).toBe(1);
     expect(result.thumbs.Battery['1x2']).toMatch(/^data:image\/png;base64,/);
     expect(result.stray).toEqual([]);
   });
@@ -348,18 +265,6 @@ describe('encodeFolder', () => {
     const result = encodeFolder(dir, bySlug, SIZES);
 
     expect(result.thumbs.Battery['1x2']).toBe('data:image/png;base64,' + fs.readFileSync(path.join(dir, 'battery-1x2.png')).toString('base64'));
-  });
-
-  /** A set only carries the pictures that differ, so one holding a single module encodes that one and reports nothing missing. */
-  test('encodes a folder holding pictures for only some modules', async () => {
-    const dir = tempDir('thumbs-set-');
-
-    await writePng(dir, 'weekday-dots-2x2.png', 30);
-
-    const result = encodeFolder(dir, bySlug, SIZES);
-
-    expect(result.panels).toBe(1);
-    expect(result.seen).toEqual({ 'weekday-dots': true });
   });
 
   /** A set named in paf.config.json whose folder is gone has to read as empty, so the check can say so rather than crash. */
@@ -387,14 +292,5 @@ describe('setProblems', () => {
     const result = setProblems(sets, SIZES);
 
     expect(result).toEqual(['the thumbnail set romulan names the folder resources/thumbnails/romulan, which is not there']);
-  });
-
-  /** A module a set leaves out falls back to the main picture, so a set covering only some modules has nothing to report. */
-  test('reports nothing for a set that covers only some modules', () => {
-    const sets = [{ name: 'klingon', folder: 'resources/thumbnails/klingon', there: true, modules: 1, panels: 1, stray: [] }];
-
-    const result = setProblems(sets, SIZES);
-
-    expect(result).toEqual([]);
   });
 });

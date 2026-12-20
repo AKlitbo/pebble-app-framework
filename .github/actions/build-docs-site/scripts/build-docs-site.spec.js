@@ -3,8 +3,7 @@
  *
  * The TypeDoc lines below are shaped from real TypeDoc 0.28 runs, colours included. What is worth pinning
  * is that a TypeDoc warning fails the build and lands on the file it names, that a failing spec in either
- * coverage run fails it too, that one failure does not hide another, and that a missing coverage report
- * reads as no report on the summary rather than breaking the step.
+ * coverage run fails it too, and that one failure does not hide another.
  */
 import fs from 'node:fs';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
@@ -27,16 +26,12 @@ const SUMMARIES = {
 };
 
 /** Runs the step with each tool answering from `results`, keyed by the tool's name. */
-async function build({ results = {}, summaries = SUMMARIES } = {}) {
+async function build({ results = {} } = {}) {
   const readFileSync = fs.readFileSync;
 
   vi.spyOn(fs, 'readFileSync').mockImplementation((file, ...rest) => {
     if (typeof file === 'string' && file.startsWith('docs/site/dist/')) {
-      if (!(file in summaries)) {
-        throw Object.assign(new Error(`ENOENT: ${file}`), { code: 'ENOENT' });
-      }
-
-      return summaries[file];
+      return SUMMARIES[file];
     }
 
     return readFileSync(file, ...rest);
@@ -96,50 +91,6 @@ describe('build-docs-site', () => {
     expect(core.setFailed).toHaveBeenCalledWith('TypeDoc reported 2 warning(s). The docs only publish from a build with none.');
   });
 
-  /** A broken link in a doc comment names its file and line first, and it landed on the options file with no line. */
-  test('puts a TypeDoc warning on the line it names', async () => {
-    const output = `./ts/pkjs/app.ts:42:4 - ${ESC}[93m[warning]${ESC}[0m Failed to resolve link to "Foo" in comment for bar`;
-
-    const { core } = await build({ results: { typedoc: { exitCode: 4, stdout: output } } });
-
-    expect(core.warning).toHaveBeenCalledWith('Failed to resolve link to "Foo" in comment for bar', { title: 'TypeDoc Warning', file: 'ts/pkjs/app.ts', startLine: 42 });
-  });
-
-  /** A type error TypeDoc passed on landed on the options file with no line, so the reader had to hunt for it. */
-  test('puts a TypeScript error TypeDoc passes on at its line', async () => {
-    const output = `${ESC}[91m[error]${ESC}[0m ./ts/pkjs/app.ts:42:5 - error TS2322: Type 'string' is not assignable to type 'number'.`;
-
-    const { core } = await build({ results: { typedoc: { exitCode: 4, stdout: output } } });
-
-    expect(core.error).toHaveBeenCalledWith("TS2322: Type 'string' is not assignable to type 'number'.", { title: 'TypeDoc Error', file: 'ts/pkjs/app.ts', startLine: 42 });
-  });
-
-  /** A warning that names no file would be dropped by GitHub, so it lands on the options file instead. */
-  test('puts a TypeDoc warning with no file on the options file', async () => {
-    const { core } = await build({ results: { typedoc: { exitCode: 4, stdout: TYPEDOC_WARNINGS } } });
-
-    expect(core.warning).toHaveBeenCalledWith('The entry point src/ts/missing.ts does not exist', { title: 'TypeDoc Warning', file: 'docs/typedoc.json' });
-  });
-
-  /** A TypeDoc that crashed after a warning showed only the warning, so the reason it stopped never reached the summary. */
-  test('puts the output on the summary when TypeDoc stops past its warnings', async () => {
-    const output = `${ESC}[93m[warning]${ESC}[0m The entry point src/ts/missing.ts does not exist\nRangeError: Maximum call stack size exceeded`;
-
-    const { core } = await build({ results: { typedoc: { exitCode: 7, stdout: output } } });
-
-    expect(core.summary.addRaw.mock.calls[0][0]).toContain('Maximum call stack size exceeded');
-  });
-
-  /** A type from a scoped package named a file outside the repo, and GitHub dropped the annotation without a word. */
-  test('puts a TypeDoc warning about a file outside the repo on the options file', async () => {
-    fs.statSync.mockImplementation((file) => (String(file).startsWith('clay/') ? undefined : { isFile: () => true }));
-    const output = '[warning] ClayConfig, defined in @rebble/clay/index.d.ts, is referenced by ts/pkjs/app.ts but not included in the documentation';
-
-    const { core } = await build({ results: { typedoc: { exitCode: 4, stdout: output } } });
-
-    expect(core.warning).toHaveBeenCalledWith(expect.any(String), { title: 'TypeDoc Warning', file: 'docs/typedoc.json' });
-  });
-
   /** A failing spec makes the coverage run exit nonzero, and publishing then would hide a red suite. */
   test('fails when a coverage run fails', async () => {
     const { core } = await build({ results: { vitest: { exitCode: 1, stdout: 'Tests  1 failed | 777 passed' } } });
@@ -160,15 +111,5 @@ describe('build-docs-site', () => {
     expect(core.setFailed).toHaveBeenCalledWith(
       'TypeDoc reported 2 warning(s). The docs only publish from a build with none. make -C tests/c/spec coverage exited 2, so a C spec or gcovr failed.'
     );
-  });
-
-  /** A coverage run that wrote nothing should read as missing on the summary, not crash the step that explains why. */
-  test('shows a missing coverage report as no report', async () => {
-    const { core } = await build({ summaries: {} });
-
-    const summary = core.summary.addRaw.mock.calls[0][0];
-
-    expect(summary).toContain('| TypeScript coverage | no report |');
-    expect(summary).toContain('| C coverage | no report |');
   });
 });

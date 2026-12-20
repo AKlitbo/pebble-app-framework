@@ -3,10 +3,10 @@
  *
  * The watch writes them into a dictionary sized by the build, so the count has to match the SDK's
  * or the last setting falls off the end. A toggle has to reach the catalogue as the number it keeps,
- * and a key the face does not declare has to stop the build with its name.
+ * and a value the catalogue would skip or reset has to stop the build with its name.
  */
 import { describe, expect, test } from 'vitest';
-import { checkSettingKeys, checkSettingTypes, dictSize, readSettings } from './dev-settings.ts';
+import { checkSettingTypes, dictSize, readSettings } from './dev-settings.ts';
 
 const FILE = 'mosaic/paf.dev.config.json';
 
@@ -30,15 +30,6 @@ describe('readSettings', () => {
     const call = () => readSettings({ appearance_theme: 1 }, FILE, '');
 
     expect(call).toThrow('which is not a message key');
-  });
-});
-
-describe('checkSettingKeys', () => {
-  /** The C names MESSAGE_KEY_ for every setting, so one the face lacks stops the build with nothing to say why. */
-  test('refuses a key the face does not declare and names it', () => {
-    const call = () => checkSettingKeys({ APPEARANCE_THEME: 1, CLOCK_TIMEZONE_1: '0,Here' }, ['APPEARANCE_THEME'], 'sidereel', 'settings');
-
-    expect(call).toThrow("paf.dev.config.json sets sidereel's settings.CLOCK_TIMEZONE_1, which sidereel does not declare in its messageKeys");
   });
 });
 

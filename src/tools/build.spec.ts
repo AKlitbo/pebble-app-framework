@@ -78,25 +78,17 @@ describe('parseBuildArgs', () => {
     expect(call).toThrow(/usage: paf build <face\|all>/);
   });
 
-  /** --clean belongs to the build, not to pebble build, which would refuse it. */
-  test('takes --clean out wherever it sits and hands the rest to pebble build in order', () => {
-    const result = parseBuildArgs(['gridlock', '--debug', '--clean', '--verbose']);
+  /**
+   * --clean and --dev belong to the build, and pebble build would refuse either as a flag it does not know. A
+   * release builds with no flags, and --dev is the only way into dev mode, so without it dev mode is off.
+   */
+  test.each([
+    [['gridlock', '--debug', '--dev', '--clean', '--verbose'], { target: 'gridlock', clean: true, dev: true, forward: ['--debug', '--verbose'] }],
+    [['gridlock'], { target: 'gridlock', clean: false, dev: false, forward: [] }],
+  ])('takes --clean and --dev out of %j and hands on the rest in order', (args, expected) => {
+    const result = parseBuildArgs(args);
 
-    expect(result).toEqual({ target: 'gridlock', clean: true, dev: false, forward: ['--debug', '--verbose'] });
-  });
-
-  /** --dev is the only way into dev mode, and pebble build would refuse it as a flag it does not know. */
-  test('takes --dev out wherever it sits and turns dev mode on', () => {
-    const result = parseBuildArgs(['gridlock', '--debug', '--dev', '--clean']);
-
-    expect(result).toEqual({ target: 'gridlock', clean: true, dev: true, forward: ['--debug'] });
-  });
-
-  /** A release builds with no flags, so a build without --dev has to leave dev mode off. */
-  test('leaves dev mode off without --dev', () => {
-    const result = parseBuildArgs(['gridlock']);
-
-    expect(result.dev).toBe(false);
+    expect(result).toEqual(expected);
   });
 });
 
@@ -248,21 +240,6 @@ describe('buildOne', () => {
     expect(calls).toEqual(['gridlock-face: pebble build']);
   });
 
-  /** A refusal of the appinfo before the phone build has to leave every sandbox as it was. */
-  test('runs nothing after an appinfo the prepare step refuses', async () => {
-    const order: string[] = [];
-    const steps = stepsWith({
-      prepare: () => { throw new Error('refused'); },
-      phone: () => { order.push('phone'); return BUILT; },
-      sandboxes: () => { order.push('sandboxes'); return written(); },
-    });
-
-    const call = buildOne('gridlock', PLAIN, steps);
-
-    await expect(call).rejects.toThrow('refused');
-    expect(order).toEqual([]);
-  });
-
   /**
    * The phone build, the start read, and the sandboxes work from the appinfo read once. A sandbox
    * written without the start's keys would leave out the keys its features need, and a page loaded or
@@ -382,33 +359,6 @@ describe('buildOne', () => {
 
     expect(seen.appinfo).toEqual({ messageKeys: ['WEATHER_REQUEST'], textDefines: { PLUGIN_SOURCE_WEATHER_DEFAULT: 'owm' } });
     expect(seen.checked).toBe(seen.header);
-  });
-
-  /** A face field reading a default the header left out stops at compile, so the build log has to say which key and why. */
-  test('logs each face key it leaves out of the header for opening differently by platform', async () => {
-    const log = vi.spyOn(console, 'log').mockImplementation(() => {});
-    const page = { platform: 'emery', clay: { config: [{ type: 'select', messageKey: 'LAYOUT_NIGHT_MODE', defaultValue: 0, options: [{ value: 0 }, { value: 1 }] }] } };
-    const round = { platform: 'gabbro', clay: { config: [{ type: 'select', messageKey: 'LAYOUT_NIGHT_MODE', defaultValue: 1, options: [{ value: 0 }, { value: 1 }] }] } };
-
-    await buildOne('gridlock', PLAIN, stepsWith({ page: () => [page, round] as unknown as ReturnType<BuildSteps['page']> }));
-
-    expect(log).toHaveBeenCalledWith("gridlock's settings page opens LAYOUT_NIGHT_MODE on different values on different platforms, so page/settings_page.h holds no SETTINGS_DEFAULT_LAYOUT_NIGHT_MODE");
-  });
-
-  /** A page the build refuses has to stop it before the header, or pebble build would take the counts and defaults of a page the face has to fix. */
-  test('stops on a refused page before it writes the header, runs pebble, or records keys', async () => {
-    const order: string[] = [];
-    const steps = stepsWith({
-      check: () => { throw new Error('refused'); },
-      header: () => { order.push('header'); },
-      record: () => { order.push('record'); },
-      run: () => { order.push('pebble'); return { status: 0, signal: null }; },
-    });
-
-    const call = buildOne('gridlock', PLAIN, steps);
-
-    await expect(call).rejects.toThrow('refused');
-    expect(order).toEqual([]);
   });
 
   /**

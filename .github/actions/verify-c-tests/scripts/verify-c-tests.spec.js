@@ -22,9 +22,11 @@ const PASSING = [
 
 const BROKEN = [
   '== ../../../src/c/core/math/pct.spec.c ==',
+  '../../../src/c/core/math/pct.spec.c:54:test_a_zero_goal_does_not_divide:FAIL',
+  '../../../src/c/core/math/pct.spec.c:61:test_skipped_for_now:IGNORE',
   '../../../src/c/core/math/pct.spec.c:70:test_nothing_done_is_zero:FAIL: Expected 7 Was 0',
   '-----------------------',
-  '8 Tests 1 Failures 0 Ignored ',
+  '8 Tests 2 Failures 1 Ignored ',
   'FAIL',
   '== ../../../src/c/core/units/wind.spec.c ==',
   "../../../src/c/core/units/wind.spec.c:100:29: error: expected expression before ';' token",
@@ -73,14 +75,22 @@ describe('verify-c-tests', () => {
     expect(core.setFailed).toHaveBeenCalledWith('make -C tests/c/spec exited 2 even though every spec passed. The log shows what stopped it.');
   });
 
-  /** The paths Unity prints are relative to tests/c/spec, and a failure pointed there lands on no file in the PR. */
-  test('annotates a failing test on its line in the repo', async () => {
+  /**
+   * The paths Unity prints are relative to tests/c/spec, and a failure pointed there lands on no file in the
+   * PR. A failure with no message after it is still a failing test the PR has to show.
+   */
+  test('annotates each failing test on its line in the repo, with or without a message', async () => {
     const { core } = await verify({ exitCode: 2, stdout: BROKEN });
 
     expect(core.error).toHaveBeenCalledWith('Expected 7 Was 0', {
       title: 'test_nothing_done_is_zero',
       file: 'src/c/core/math/pct.spec.c',
       startLine: 70,
+    });
+    expect(core.error).toHaveBeenCalledWith('Failed.', {
+      title: 'test_a_zero_goal_does_not_divide',
+      file: 'src/c/core/math/pct.spec.c',
+      startLine: 54,
     });
   });
 
@@ -100,16 +110,6 @@ describe('verify-c-tests', () => {
       startLine: 100,
       startColumn: 25,
     });
-  });
-
-  /** A warning in a core file came once per spec, and GitHub's ten annotations a step ran out before the real failure. */
-  test('reports a warning every spec repeats only once', async () => {
-    const warning = "../../../src/c/core/text/fit.c:12:5: warning: unused variable 'y' [-Wunused-variable]";
-    const stdout = ['== ../../../src/c/core/math/pct.spec.c ==', warning, '1 Tests 0 Failures 0 Ignored', '== ../../../src/c/core/math/series.spec.c ==', warning, '1 Tests 0 Failures 0 Ignored'].join('\n');
-
-    const { core } = await verify({ exitCode: 0, stdout });
-
-    expect(core.warning).toHaveBeenCalledTimes(1);
   });
 
   /** gcc names itself rather than a file for a warning about its flags, and that warning passed the no-warnings rule. */
@@ -141,25 +141,12 @@ describe('verify-c-tests', () => {
     });
   });
 
-  /** The counts in the message say at a glance how much is wrong, before anyone opens the log. */
+  /** The counts in the message and on the summary say at a glance how much is wrong, before anyone opens the log. */
   test('fails with how many tests failed and how many specs did not build or finish', async () => {
     const { core } = await verify({ exitCode: 2, stdout: BROKEN });
 
-    expect(core.setFailed).toHaveBeenCalledWith('1 test(s) failed, 1 spec(s) did not build, and 1 spec(s) did not finish.');
-  });
-
-  /** A spec that failed and then crashed was left out of the count, so the message said no test failed. */
-  test('counts the failures of a spec that crashed after them', async () => {
-    const crashed = [
-      '== ../../../src/c/core/text/text_case.spec.c ==',
-      '../../../src/c/core/text/text_case.spec.c:12:test_upper:FAIL: Expected 1 Was 0',
-      '../../../src/c/core/text/text_case.spec.c:20:test_lower:FAIL: Expected 1 Was 0',
-      'Segmentation fault (core dumped)',
-    ].join('\n');
-
-    const { core } = await verify({ exitCode: 2, stdout: crashed });
-
-    expect(core.setFailed).toHaveBeenCalledWith('2 test(s) failed, 0 spec(s) did not build, and 1 spec(s) did not finish.');
+    expect(core.setFailed).toHaveBeenCalledWith('2 test(s) failed, 1 spec(s) did not build, and 1 spec(s) did not finish.');
+    expect(core.summary.addRaw.mock.calls[0][0]).toContain('| 3 | 8 | 5 | 2 | 1 | 1 | 1 |');
   });
 
   /** A Makefile that breaks before the first spec prints no header, and reading that as a pass would hide the whole suite. */

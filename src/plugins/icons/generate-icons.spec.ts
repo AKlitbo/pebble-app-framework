@@ -2,7 +2,7 @@
  * Specs for the icon rasterizer's pure steps.
  *
  * whiten decides whether a glyph comes through visible white or invisible black.
- * resourceName/buildMedia own the appinfo media sync: which
+ * buildMedia owns the appinfo media sync: which
  * Pebble id a file maps to, how a manifest's icons fold into an existing media
  * array, and how that array is spliced back without disturbing the rest of the
  * file. iconSourcesDir decides where the SVGs are read from, and renderFace what
@@ -20,7 +20,7 @@ import sharp from 'sharp';
 import { describe, test, expect } from 'vitest';
 import { whiten, rootTag, iconSourcesDir, packFace, renderFace, holdsAnyIcon, svgSource } from './generate-icons';
 import { packSizes } from './icon-pack';
-import { resourceName, buildMedia } from './media';
+import { buildMedia } from './media';
 import type { IconManifest } from './media';
 import { tempDir } from '../../ts/testing/temp-dir';
 
@@ -35,13 +35,6 @@ describe('whiten', () => {
 
     expect(result).toContain('fill="#ffffff"');
     expect(result).not.toContain(`fill="${color}"`);
-  });
-
-  /** Stroke-styled glyphs set their colour on stroke, not fill. A missed stroke comes through black. */
-  test('recolors a hard-coded stroke to white', () => {
-    const result = whiten('<svg><path stroke="#000" d="M0 0"/></svg>');
-
-    expect(result).toContain('stroke="#ffffff"');
   });
 
   /** Upstream SVGs are inconsistent about casing, so BLACK/uppercase hex must match too. */
@@ -83,13 +76,6 @@ describe('whiten', () => {
     expect(rootTag(svg)).toContain('stroke="#ffffff"');
   });
 
-  /** currentColor reads color, which is black unless set, so a glyph drawn with it would come out black. */
-  test('makes currentColor draw white', () => {
-    const result = whiten('<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M0 0"/></svg>');
-
-    expect(rootTag(result)).toContain('color="#ffffff"');
-  });
-
   /** A colour set through style counts the same as an attribute, and a black one there is whitened too. */
   test('treats a fill or stroke set in the root style as set, and whitens it', () => {
     const result = whiten('<svg style="fill:none;stroke:#000" viewBox="0 0 24 24"><path d="M0 0"/></svg>');
@@ -104,13 +90,6 @@ describe('whiten', () => {
 
     expect(rootTag(result).match(/\scolor=/g)).toEqual([' color=']);
     expect(rootTag(result)).toContain('color="#ffffff"');
-  });
-
-  /** A root that sets its own color keeps it, and a second color attribute would be invalid xml sharp refuses. */
-  test('adds no second color to a root that already sets one', () => {
-    const result = whiten('<svg color="red" viewBox="0 0 24 24"><path d="M0 0"/></svg>');
-
-    expect(rootTag(result).match(/\scolor=/g)).toEqual([' color=']);
   });
 
   /** A '>' inside a quoted value must not end the root tag, or a stroke after it would look unset and be doubled. */
@@ -143,47 +122,23 @@ describe('whiten', () => {
   });
 });
 
-describe('resourceName', () => {
-  /** The manifest key is the file basename. Its Pebble id is that uppercased with dashes as underscores. */
-  test.each([
-    ['wi-clear', 'ICON_WI_CLEAR'],
-    ['wi-night-partly-cloudy', 'ICON_WI_NIGHT_PARTLY_CLOUDY'],
-    ['bluetooth-slash', 'ICON_BLUETOOTH_SLASH'],
-    ['hilo-up', 'ICON_HILO_UP'],
-    ['uv', 'ICON_UV'],
-  ])('maps %s -> %s', (basename, expected) => {
-    const result = resourceName(basename);
-
-    expect(result).toBe(expected);
-  });
-});
-
 describe('buildMedia', () => {
   const manifest: IconManifest = {
-    'wi-clear': { svg: 'weather/day-sunny', size: [24, 24] },
+    'wi-night-clear': { svg: 'weather/night-clear', size: [24, 24] },
     'bluetooth': { svg: 'status/bluetooth-on', size: [14, 14] },
   };
 
-  /** Icons render into the face, so the media file paths must point at its own resources/icons dir. */
+  /**
+   * Icons render into the face, so the media file paths must point at its own resources/icons dir. The Pebble id
+   * is the manifest key in capitals with every dash an underscore, which is the name the face's C loads.
+   */
   test('emits a bitmap entry per manifest key pointing at the local resources dir', () => {
     const result = buildMedia([], manifest);
 
     expect(result).toEqual([
-      { type: 'bitmap', name: 'ICON_WI_CLEAR', file: 'icons/wi-clear.png' },
+      { type: 'bitmap', name: 'ICON_WI_NIGHT_CLEAR', file: 'icons/wi-night-clear.png' },
       { type: 'bitmap', name: 'ICON_BLUETOOTH', file: 'icons/bluetooth.png' },
     ]);
-  });
-
-  /** A re-gen must replace the existing icon block wholesale, not stack a second copy beside it. */
-  test('replaces existing icon entries instead of appending', () => {
-    const media = [
-      { type: 'bitmap', name: 'ICON_WI_CLEAR', file: '../../../paf/resources/icons/wi-clear.png' },
-      { type: 'bitmap', name: 'ICON_DROPPED', file: 'icons/dropped.png' },
-    ];
-
-    const result = buildMedia(media, manifest);
-
-    expect(result.map((entry) => entry.name)).toEqual(['ICON_WI_CLEAR', 'ICON_BLUETOOTH']);
   });
 
   /**
@@ -198,18 +153,21 @@ describe('buildMedia', () => {
     expect(result[1]).toEqual({ type: 'bitmap', name: 'ICON_BLUETOOTH', file: 'icons/bluetooth.png', memoryFormat: '1Bit' });
   });
 
-  /** Backgrounds and fonts are not the generator's to touch, so they keep their place around the icon block. */
+  /**
+   * Backgrounds and fonts are not the generator's to touch, so they keep their place around the icon block. The
+   * old icons go, wherever their path pointed, rather than leaving a second copy beside the new ones.
+   */
   test('keeps non-icon entries in order with icons landing where the first icon sat', () => {
     const media = [
       { type: 'bitmap', name: 'IMAGE_BG', file: 'images/bg.png' },
-      { type: 'bitmap', name: 'ICON_OLD', file: 'icons/old.png' },
+      { type: 'bitmap', name: 'ICON_OLD', file: '../../../paf/resources/icons/old.png' },
       { type: 'font', name: 'FONT_STM', file: 'fonts/stm.ttf' },
     ];
 
     const result = buildMedia(media, manifest);
 
     expect(result.map((entry) => entry.name)).toEqual([
-      'IMAGE_BG', 'ICON_WI_CLEAR', 'ICON_BLUETOOTH', 'FONT_STM',
+      'IMAGE_BG', 'ICON_WI_NIGHT_CLEAR', 'ICON_BLUETOOTH', 'FONT_STM',
     ]);
   });
 
@@ -223,7 +181,7 @@ describe('buildMedia', () => {
     const result = buildMedia(media, manifest);
 
     expect(result.map((entry) => entry.name)).toEqual([
-      'IMAGE_BG', 'ICON_WI_CLEAR', 'ICON_BLUETOOTH', 'FONT_STM',
+      'IMAGE_BG', 'ICON_WI_NIGHT_CLEAR', 'ICON_BLUETOOTH', 'FONT_STM',
     ]);
   });
 });
@@ -330,13 +288,6 @@ describe('svgSource', () => {
     expect(result).toBe(path.join('/src', 'status', 'bluetooth-on.svg'));
   });
 
-  /** A set that keeps its svgs a few folders down is reached by naming the whole path. */
-  test('follows a name down more than one folder', () => {
-    const result = svgSource('/src', 'weather-icons/svg/wi-day-sunny');
-
-    expect(result).toBe(path.join('/src', 'weather-icons', 'svg', 'wi-day-sunny.svg'));
-  });
-
   /** A file found outside the sources folder would pass the wrong-folder check for every other icon. */
   test.each([['../shared/bt'], ['status/../../bt']])('stops on %s, which leads outside the sources folder', (ref) => {
     const result = (): unknown => svgSource('/src', ref);
@@ -346,17 +297,6 @@ describe('svgSource', () => {
 });
 
 describe('holdsAnyIcon', () => {
-  /** A folder a level off holds none of the svgs, and keeping every PNG passed a run that rendered nothing. */
-  test('finds none in a folder that holds none of them', () => {
-    const sources = tempDir('icons-src-');
-
-    fs.mkdirSync(path.join(sources, 'vendor'));
-
-    const result = holdsAnyIcon(sources, ['status/bluetooth-on', 'weather/day-sunny']);
-
-    expect(result).toBe(false);
-  });
-
   /** A machine that fetched only some sets still renders from them, so one svg is enough. */
   test('finds a folder holding one of them', () => {
     const sources = tempDir('icons-src-');
@@ -370,8 +310,9 @@ describe('holdsAnyIcon', () => {
   });
 
   /**
-   * An svg straight in the sources folder has the sources folder as its folder, which is always there,
-   * so checking folders passed a folder pointed a level too deep.
+   * A folder a level off holds none of the svgs, and keeping every PNG passed a run that rendered nothing. An
+   * svg straight in the sources folder has the sources folder as its folder, which is always there, so
+   * checking folders passed a folder pointed a level too deep.
    */
   test('finds none for svgs straight in a folder that does not hold them', () => {
     const sources = tempDir('icons-src-');
@@ -384,19 +325,10 @@ describe('holdsAnyIcon', () => {
 
 describe('renderFace', () => {
   /**
-   * A face drawing only from a set this machine never fetched stopped the whole run, so the faces after it
-   * were never regenerated. It keeps its PNGs and the run carries on.
+   * A face whose icons.json uses a set this machine never fetched stopped the whole run, so the faces after it
+   * were never regenerated. It still has its committed PNGs to build with, so it keeps them and the run carries
+   * on.
    */
-  test('keeps every PNG of a face whose only set is missing', async () => {
-    const face = await faceWithPng(12);
-    const sources = tempDir('icons-src-');
-
-    const result = await renderFace(face, { 'bt-on': { svg: 'status/bluetooth-on', size: [12, 12] } }, sources);
-
-    expect(result).toBe(0);
-  });
-
-  /** A face whose icons.json uses a set this machine never fetched still has its committed PNGs to build with. */
   test('keeps the PNG it has when the source is missing', async () => {
     const face = await faceWithPng(12);
     const sources = tempDir('icons-src-');

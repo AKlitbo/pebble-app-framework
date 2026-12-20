@@ -51,25 +51,7 @@ function fixtureManifest() {
   return { manifestPath, manifest: requireManifest(manifestPath).default, dir: path.dirname(manifestPath) };
 }
 
-describe('findManifests', () => {
-  /** A recipe the lookup misses is never generated, so its component would quietly go stale. */
-  test('finds the recipe under the face builder dir', () => {
-    const result = findManifests(FIXTURE_ROOTS).map((manifestPath) => path.basename(manifestPath));
-
-    expect(result).toEqual(['sample.manifest.ts']);
-  });
-});
-
 describe('findInitPiece', () => {
-  /** Without the init piece the bundle would have no entry to call, so a missing one must throw. */
-  test('finds the manifest piece named init', () => {
-    const { manifest } = fixtureManifest();
-
-    const result = findInitPiece(manifest);
-
-    expect(path.basename(result)).toBe('init');
-  });
-
   /** A manifest with no init piece would bundle to a component that never wires itself up. */
   test('throws when no piece is named init', () => {
     const manifest = { name: 'broken', pieces: ['ts/layout/geometry'] };
@@ -153,23 +135,20 @@ describe('minifyCss', () => {
 });
 
 describe('buildComponentSource', () => {
-  /** The manipulator calls init with the component as this, so the call has to survive into the wrapper. */
-  test('wraps the bundle and calls init with the component this', async () => {
-    const { manifestPath } = fixtureManifest();
-
-    const result = await buildComponentSource(manifestPath, FIXTURE_ROOTS);
-
-    expect(result.source).toContain('__clayComponent.init.call(this);');
-  });
-
-  /** Clay injects the template and style as strings, so both have to arrive flattened and squeezed. */
-  test('inlines the flattened template and the minified style', async () => {
+  /**
+   * Clay injects the template and style as strings, so both have to arrive flattened and squeezed. The
+   * manipulator calls init with the component as this, so that call has to survive into the wrapper. The pkjs
+   * build copies components out of the face, so one landing anywhere but the manifest's output never ships.
+   */
+  test('wraps the bundle with its template, style, and init call, for the manifest\'s output in the face', async () => {
     const { manifestPath } = fixtureManifest();
 
     const result = await buildComponentSource(manifestPath, FIXTURE_ROOTS);
 
     expect(result.source).toContain(`template: ${JSON.stringify('<div class="sample"><span class="sample-label"></span></div>')}`);
     expect(result.source).toContain(`style: ${JSON.stringify('.sample{color:#fff}')}`);
+    expect(result.source).toContain('__clayComponent.init.call(this);');
+    expect(result.output).toBe(path.join(FIXTURE_FACE, 'src', 'pkjs', 'clay', 'sample-component.g.js'));
   });
 
   /**
@@ -192,14 +171,5 @@ describe('buildComponentSource', () => {
     const result = execFileSync(process.execPath, args, { cwd: os.tmpdir(), encoding: 'utf8' });
 
     expect(result).toBe(expected);
-  });
-
-  /** The pkjs build copies components out of the face, so one landing anywhere else never ships. */
-  test('lands the component in the face at the manifest output', async () => {
-    const { manifestPath } = fixtureManifest();
-
-    const result = await buildComponentSource(manifestPath, FIXTURE_ROOTS);
-
-    expect(result.output).toBe(path.join(FIXTURE_FACE, 'src', 'pkjs', 'clay', 'sample-component.g.js'));
   });
 });

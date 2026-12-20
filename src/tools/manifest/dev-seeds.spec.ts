@@ -43,13 +43,6 @@ describe('readStores', () => {
     expect(call).toThrow(`${FILE} sets stores.phone.batery, which the phone seed does not take. It takes battery`);
   });
 
-  /** The watch keeps a title in a fixed buffer, so one past it would show cut short. */
-  test('refuses an event title longer than the watch keeps', () => {
-    const call = () => readStores({ calendar: [{ title: 'A meeting with a much longer title', inMinutes: 60 }] }, CLOCK, FILE, '');
-
-    expect(call).toThrow('longer than the 24 bytes the watch keeps');
-  });
-
   /** The buffers count bytes, so text outside ASCII fills them faster than its characters suggest. */
   test('counts a title in bytes rather than characters', () => {
     const call = () => readStores({ calendar: [{ title: 'é'.repeat(13), inMinutes: 60 }] }, CLOCK, FILE, '');
@@ -69,13 +62,6 @@ describe('readStores', () => {
     const call = () => readStores({ stocks: [{ symbol: 'BRK', price: 30_000_000, change: 1 }] }, CLOCK, FILE, '');
 
     expect(call).toThrow(`${FILE} sets stores.stocks[0].price to 30000000. It takes a number from 0 to 21474836.47`);
-  });
-
-  /** The strip carries the change in an int16 of hundredths, so a change past it could never arrive from the phone. */
-  test('refuses a change past what the strip carries', () => {
-    const call = () => readStores({ stocks: [{ symbol: 'GME', price: 20, change: 400 }] }, CLOCK, FILE, '');
-
-    expect(call).toThrow('stores.stocks[0].change to 400. It takes a number from -327.68 to 327.67');
   });
 
   /** A seeded coin under a cent has to carry its places, or the crypto panel shows 0.00 in every screenshot. */

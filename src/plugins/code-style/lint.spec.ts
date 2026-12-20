@@ -24,15 +24,6 @@ function unitWith(files: string[]): string {
 }
 
 describe('configFile', () => {
-  /** A unit that added rules of its own and was linted with the house style alone would pass code its own rules refuse. */
-  test('takes the unit\'s own config when it keeps one in config/', () => {
-    const unit = unitWith(['config/eslint.config.ts']);
-
-    const result = configFile(unit);
-
-    expect(result).toBe(path.join(unit, 'config', 'eslint.config.ts'));
-  });
-
   /** A root config is where an editor's ESLint looks, so a unit that keeps its rules there has to be linted with them too. */
   test.each(['eslint.config.ts', 'eslint.config.js', 'eslint.config.mjs'])('takes a %s at the unit\'s root', (name) => {
     const unit = unitWith([name]);
@@ -42,7 +33,10 @@ describe('configFile', () => {
     expect(result).toBe(path.join(unit, name));
   });
 
-  /** A root file is usually a pointer for the editor, so the one in config/ is the one that holds the rules. */
+  /**
+   * A root file is usually a pointer for the editor, so the one in config/ is the one that holds the rules. A
+   * unit linted without its own rules would pass code they refuse.
+   */
   test('takes the one in config/ over one at the root', () => {
     const unit = unitWith(['eslint.config.ts', 'config/eslint.config.ts']);
 

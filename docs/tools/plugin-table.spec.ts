@@ -7,20 +7,14 @@
  */
 import fs from 'node:fs';
 import { describe, expect, test } from 'vitest';
-import { currentGuide, GUIDE_FILE, markerLines, pluginTable, TABLE_END, TABLE_START, withTable } from './plugin-table.ts';
+import { currentGuide, GUIDE_FILE, pluginTable, TABLE_END, TABLE_START, withTable } from './plugin-table.ts';
 import type { TableEntry } from './plugin-table.ts';
 
 describe('the Supported Plugins table', () => {
-  /** A guide that lost a marker, or the whole table, has nothing for the table to sit between, and the check beside this would pass on it. */
-  test('holds each marker once, on a line of its own', () => {
-    const lines = fs.readFileSync(GUIDE_FILE, 'utf8').split('\n');
-
-    const result = [markerLines(lines, TABLE_START).length, markerLines(lines, TABLE_END).length];
-
-    expect(result).toEqual([1, 1]);
-  });
-
-  /** An entry changed without writing the table again leaves the docs naming plugins the panel does not, or the other way round. */
+  /**
+   * An entry changed without writing the table again leaves the docs naming plugins the panel does not, or
+   * the other way round. A guide that lost a marker, or the whole table, fails here too.
+   */
   test('matches the data file', () => {
     const result = fs.readFileSync(GUIDE_FILE, 'utf8');
 

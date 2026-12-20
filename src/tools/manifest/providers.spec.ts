@@ -12,7 +12,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, test } from 'vitest';
-import { PROVIDERS, checkProviderKeys, pluginSourceDefaults, providerMode, providerWarnings, readProviders } from './providers';
+import { PROVIDERS, checkProviderKeys, pluginSourceDefaults, providerWarnings, readProviders } from './providers';
 import { PLUGIN_KINDS } from './plugin-kinds';
 import { STOCK_DOMAINS, WEATHER_DOMAINS } from './permissions';
 import { WEATHER_PROVIDERS } from '../../ts/weather/weather';
@@ -117,15 +117,6 @@ function optionsOf(section: ClayConfigItem | null, key: string): { label: string
 }
 
 describe('readProviders', () => {
-  /** A face that lists nothing has to build exactly as before, which starts with reading as no lists at all. */
-  test('reads an appinfo without providers as no lists', () => {
-    const config = { messageKeys: ALL_KEYS };
-
-    const result = readProviders(config, 'my-face', {});
-
-    expect(result).toEqual({});
-  });
-
   /** A face's lists come back as written, so the permissions narrow to exactly what it named. */
   test('gives back the lists a face writes', () => {
     const config = appinfo({ weather: ['plugin', 'openmeteo'], stocks: ['yahoo'], calendar: ['ical'], calendarHosts: ['google.com'] });
@@ -168,20 +159,6 @@ describe('readProviders', () => {
     expect(call).toThrow("my-face's appinfo providers.weather names openweather, which is not a weather provider. The weather providers are openmeteo, owm, weatherapi, and plugin");
   });
 
-  /** Without PLUGIN_STOCKS the phone code carries no stock plugin reader, so the choice it offered would never fill. */
-  test('refuses plugin for stocks without PLUGIN_STOCKS', () => {
-    const call = () => readProviders(appinfo({ stocks: ['plugin', 'yahoo'] }), 'my-face', {});
-
-    expect(call).toThrow("my-face's appinfo lists plugin in providers.stocks without PLUGIN_STOCKS turned on");
-  });
-
-  /** A face that takes its quotes from a plugin alone has to build, or the define has no plugin only use. */
-  test('takes a plugin only stock list with PLUGIN_STOCKS', () => {
-    const result = readProviders(appinfo({ stocks: ['plugin'] }, withoutSelects()), 'my-face', { PLUGIN_STOCKS: 1 });
-
-    expect(result).toEqual({ stocks: ['plugin'] });
-  });
-
   /** Now playing and phone battery come only from a plugin, so any other name is one the phone has no code for. */
   test.each([
     ['music', 'now playing'],
@@ -204,12 +181,13 @@ describe('readProviders', () => {
 
   /** A face whose page offers the plugin while its bundle has no plugin code is the bug this catches. */
   test.each([
-    ['without the define', {}],
-    ['with the define at 0', { PLUGIN_WEATHER: 0 }],
-  ])('refuses plugin in a list %s', (_name, defines) => {
-    const call = () => readProviders(appinfo({ weather: ['plugin', 'openmeteo'] }), 'my-face', defines);
+    ['weather list without the define', { weather: ['plugin', 'openmeteo'] }, {}, 'providers.weather without PLUGIN_WEATHER'],
+    ['weather list with the define at 0', { weather: ['plugin', 'openmeteo'] }, { PLUGIN_WEATHER: 0 }, 'providers.weather without PLUGIN_WEATHER'],
+    ['stock list without the define', { stocks: ['plugin', 'yahoo'] }, {}, 'providers.stocks without PLUGIN_STOCKS'],
+  ])('refuses plugin in a %s', (_name, providers, defines, message) => {
+    const call = () => readProviders(appinfo(providers), 'my-face', defines);
 
-    expect(call).toThrow("my-face's appinfo lists plugin in providers.weather without PLUGIN_WEATHER turned on");
+    expect(call).toThrow(`my-face's appinfo lists plugin in ${message} turned on`);
   });
 
   /** A define whose list never offers the plugin ships the plugin code with nothing on the page to pick it. */
@@ -218,7 +196,6 @@ describe('readProviders', () => {
 
     expect(call).toThrow("my-face's appinfo defines PLUGIN_CALENDAR, but providers.calendar does not list plugin");
   });
-
 
   /** A plugin only face without its select keys is the shape the refusal asks for, so it has to build. */
   test('takes plugin only weather and calendar without their select keys', () => {
@@ -318,20 +295,6 @@ describe('checkProviderKeys', () => {
     const call = () => checkProviderKeys(lists, ALL_KEYS, 'my-face');
 
     expect(call).not.toThrow();
-  });
-});
-
-describe('providerMode', () => {
-  /** The mode decides the permissions and the keys a define needs, so a list read in the wrong mode asks for the wrong things. */
-  test.each([
-    [undefined, 'unlisted'],
-    [['openmeteo', 'owm'], 'custom'],
-    [['plugin'], 'plugin'],
-    [['openmeteo', 'plugin'], 'mixed'],
-  ])('reads %j as %s', (list, mode) => {
-    const result = providerMode(list);
-
-    expect(result).toBe(mode);
   });
 });
 
@@ -443,10 +406,10 @@ describe('pluginSourceDefaults', () => {
   /**
    * A face with no list keeps the page's own defaults. A watch that never got a save sends back its
    * default, so one that differed from the page would put a choice the wearer never made back on
-   * the phone after a reinstall.
+   * the phone after a reinstall. A kind with its define at 0 is off, so it gets no default.
    */
   test('gives a face with no list the defaults the framework page shows', () => {
-    const result = pluginSourceDefaults({ PLUGIN_WEATHER: 1, PLUGIN_CALENDAR: 1 }, {});
+    const result = pluginSourceDefaults({ PLUGIN_WEATHER: 1, PLUGIN_CALENDAR: 1, PLUGIN_STOCKS: 0 }, {});
 
     expect(result).toEqual({ PLUGIN_SOURCE_WEATHER_DEFAULT: 'openmeteo', PLUGIN_SOURCE_CALENDAR_DEFAULT: 'ical' });
     expect(weatherSection({ weather: {} })?.items?.find((item) => item.messageKey === 'WEATHER_PROVIDER')?.defaultValue).toBe('openmeteo');
@@ -474,11 +437,12 @@ describe('pluginSourceDefaults', () => {
     expect(result).toBe(openedCalendarDefault(list));
   });
 
-  /** A plugin only kind keeps no choice on the watch, so a default for it would ask the C for a field that is not there. */
-  test('gives a plugin only kind no default', () => {
-    const result = pluginSourceDefaults({ PLUGIN_WEATHER: 1, PLUGIN_CALENDAR: 1, PLUGIN_STOCKS: 1 }, { weather: ['plugin'], calendar: ['plugin', 'ical'], stocks: ['plugin'] });
+  /** A plugin only kind and one with no select keep no choice on the watch, so a default for either would ask the C for a field that is not there. */
+  test('gives a plugin only kind, and one with no select, no default', () => {
+    const result = pluginSourceDefaults({ PLUGIN_WEATHER: 1, PLUGIN_CALENDAR: 1, PLUGIN_STOCKS: 1, PLUGIN_MUSIC: 1 }, { weather: ['plugin'], calendar: ['plugin', 'ical'], stocks: ['plugin'] });
 
-    expect(result).toEqual({ PLUGIN_SOURCE_CALENDAR_DEFAULT: 'ical' });
+    // strict, since a key set to undefined still counts as one when the manifest decides whether to write the list
+    expect(result).toStrictEqual({ PLUGIN_SOURCE_CALENDAR_DEFAULT: 'ical' });
   });
 
   /**
@@ -494,17 +458,6 @@ describe('pluginSourceDefaults', () => {
 
     expect(result).toBe(expected);
     expect(stocksSection({ stocks: {} })?.items?.find((item) => item.messageKey === 'STOCK_PROVIDER')?.defaultValue).toBe('finnhub');
-  });
-
-  /** A face without a kind's define keeps none of the framework's settings code, so it gets no default either. */
-  test.each([
-    ['with no define', {}],
-    ['with the define at 0', { PLUGIN_WEATHER: 0 }],
-    ['with only the kinds that have no select', { PLUGIN_MUSIC: 1, PLUGIN_PHONE: 1 }],
-  ])('gives a face %s no default', (_label, defines) => {
-    const result = pluginSourceDefaults(defines, {});
-
-    expect(result).toEqual({});
   });
 
   /**

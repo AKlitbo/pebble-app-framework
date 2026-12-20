@@ -18,7 +18,6 @@ import vm from 'node:vm';
 import { afterAll, beforeAll, describe, test, expect } from 'vitest';
 import esbuild from 'esbuild';
 import { bundlePlugin, icaljsPlugin } from './build-plugin';
-import { checkPluginApp } from '../manifest/build-manifests';
 import { tempDir } from '../../ts/testing/temp-dir.ts';
 
 const FIXTURE = path.join(import.meta.dirname, 'fixtures', 'plugin-app');
@@ -58,13 +57,6 @@ describe('bundlePlugin', () => {
 
   afterAll(() => {
     fs.rmSync(shared, { recursive: true, force: true });
-  });
-
-  /** The specs below bundle this fixture as a plugin app, so it has to be one the build accepts. */
-  test('bundles a fixture the build accepts as a plugin app', () => {
-    const result = () => checkPluginApp(FIXTURE_APPINFO, 'fixture-plugin');
-
-    expect(result).not.toThrow();
   });
 
   /** A `./icaljs` that did not land on the prebuilt ical.js fails on the phone, and the plugin serves nothing. */

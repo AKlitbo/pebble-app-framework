@@ -137,10 +137,15 @@ describe('publish-release', () => {
     expect(exec.getExecOutput.mock.calls.some(([command]) => command === 'gh')).toBe(false);
   });
 
-  /** An appinfo with no platform list builds fine, and naming its asset crashed the step after the whole build. */
+  /**
+   * An appinfo with no platform list builds fine, and naming its asset crashed the step after the whole
+   * build. A manifest with no pebble block at all crashed it the same way, with a stack trace that named no
+   * file.
+   */
   test('stops with a message when a target lists no platforms', async () => {
     writeTarget('gridlock-face', ['emery']);
-    writeTarget('gridlock-app', undefined);
+    writeTarget('gridlock-app', ['emery']);
+    fs.writeFileSync(path.join(workspace, 'targets', 'gridlock-app', 'package.json'), JSON.stringify({ name: 'gridlock-app' }));
 
     const { core, exec } = await publish();
 
@@ -157,17 +162,6 @@ describe('publish-release', () => {
 
     expect(core.setFailed).not.toHaveBeenCalled();
     expect(fs.readFileSync(path.join(workspace, 'release-assets', 'calendar-ical-1.3.1.pbw'), 'utf8')).toBe('calendar-ical');
-  });
-
-  /** A manifest with no pebble block crashed the step with a stack trace rather than saying what was wrong. */
-  test('stops with a message when a manifest has no pebble block', async () => {
-    writeTarget('gridlock-face', ['emery']);
-    writeTarget('gridlock-app', ['emery']);
-    fs.writeFileSync(path.join(workspace, 'targets', 'gridlock-app', 'package.json'), JSON.stringify({ name: 'gridlock-app' }));
-
-    const { core } = await publish();
-
-    expect(core.setFailed).toHaveBeenCalledWith("targets/gridlock-app/package.json lists no targetPlatforms. Add targetPlatforms to the face's appinfo so the release can name what it installs on.");
   });
 
   /** gh failing to publish is the release not happening, and a green step there would hide it. */

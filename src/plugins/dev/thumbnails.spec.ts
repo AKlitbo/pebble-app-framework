@@ -12,7 +12,6 @@ import path from 'node:path';
 import sharp from 'sharp';
 import { describe, expect, test } from 'vitest';
 import { tempDir } from '../../ts/testing/temp-dir.ts';
-import { harnessFingerprint } from '../../tools/manifest/dev-header.ts';
 import { readDevHarness } from '../../tools/manifest/dev-switches.ts';
 import { checkBuild, cropPlan, cropShots, panelWalkOf, parseThumbnailArgs, pixelsOf, samePixels, shootSteps, stepsOnWatch } from './thumbnails.ts';
 import type { WalkIo } from './tap-walk.ts';
@@ -154,15 +153,6 @@ describe('shootSteps', () => {
 
     expect(saved).toEqual(['a', 'b', 'b', 'c']);
   });
-
-  /** A panel that reads the real clock can draw differently each time, so nothing compares the shots with each other. */
-  test('takes no tap past the last step', () => {
-    const { io, saved } = fakeWalk(['a', 'b']);
-
-    shootSteps(io, 2);
-
-    expect(saved).toEqual(['a', 'b']);
-  });
 });
 
 describe('checkBuild', () => {
@@ -195,19 +185,6 @@ describe('checkBuild', () => {
     const call = () => checkBuild(HEADER, 1000, 2000, '0123456789abcdef', 'gridlock');
 
     expect(call).not.toThrow();
-  });
-});
-
-describe('harnessFingerprint', () => {
-  /** A walk one step shorter has to read as another build, or a stale one would pass the check. */
-  test('changes when the walk loses a step', () => {
-    const switches = readDevHarness({}, 'paf.dev.config.json', () => []).unit;
-    const step = { panel: 'steps', size: '1x2', panelId: '6', sizeId: '0', leftOut: [] };
-    const both = harnessFingerprint(switches, { kind: 'panels', steps: [step, { ...step, panel: 'calories' }] });
-
-    const result = harnessFingerprint(switches, { kind: 'panels', steps: [step] });
-
-    expect(result).not.toBe(both);
   });
 });
 

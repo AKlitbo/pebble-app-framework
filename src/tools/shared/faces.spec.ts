@@ -110,9 +110,9 @@ describe('familyNameFor', () => {
     expect(result).toThrow(/cannot start with a dot or hold a quote/);
   });
 
-  /** A family folder with a space in its name built before the name was checked, and refusing it stopped every face in the family. */
-  test('takes a family name with a space in it', () => {
-    const root = path.join(tempDir('family-name-'), 'my faces');
+  /** A family folder named with a space or a dot built before the name was checked, and refusing it stopped every face in the family. */
+  test.each(['my faces', 'line.v2'])('takes the family name "%s"', (name) => {
+    const root = path.join(tempDir('family-name-'), name);
 
     fs.mkdirSync(path.join(root, 'core'), { recursive: true });
     fs.mkdirSync(path.join(root, 'ridgeline'), { recursive: true });
@@ -120,20 +120,7 @@ describe('familyNameFor', () => {
 
     const result = familyNameFor(root, 'ridgeline');
 
-    expect(result).toBe('my faces');
-  });
-
-  /** A family folder named with a dot built before the name was checked, and refusing it stopped every face in the family. */
-  test('takes a family name with a dot in it', () => {
-    const root = path.join(tempDir('family-name-'), 'line.v2');
-
-    fs.mkdirSync(path.join(root, 'core'), { recursive: true });
-    fs.mkdirSync(path.join(root, 'ridgeline'), { recursive: true });
-    fs.writeFileSync(path.join(root, 'ridgeline', 'pebble.appinfo.json'), '{ "name": "ridgeline" }');
-
-    const result = familyNameFor(root, 'ridgeline');
-
-    expect(result).toBe('line.v2');
+    expect(result).toBe(name);
   });
 
   /** A face of its own must not be handed a family name, or the build would stage a core that is not there. */

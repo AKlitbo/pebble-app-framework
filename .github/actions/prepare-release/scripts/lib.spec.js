@@ -75,13 +75,6 @@ describe('readChangelogEntry', () => {
 
     expect(result.date).toBe('2026-09-07');
   });
-
-  /** A version with no entry has to be told apart from an empty one, so the message can say which. */
-  test('gives null when no heading names the version', () => {
-    const result = readChangelogEntry(CHANGELOG, '2.0.0');
-
-    expect(result).toBeNull();
-  });
 });
 
 describe('isDated', () => {

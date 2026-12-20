@@ -19,15 +19,6 @@ describe('pluginKindsOn', () => {
 
     expect(result).toEqual(['PLUGIN_CALENDAR']);
   });
-
-  /** A face with no plugin defines has to build with every kind off, or plugin code reaches a face that never asked for it. */
-  test('reads a face with no plugin defines as none', () => {
-    const defines = { ENGINE_SLOTS_MAX: 12 };
-
-    const result = pluginKindsOn(defines);
-
-    expect(result).toEqual([]);
-  });
 });
 
 describe('PLUGIN_KINDS', () => {

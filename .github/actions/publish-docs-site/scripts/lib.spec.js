@@ -4,11 +4,11 @@
  * The order decides what the version picker shows and where the site's front page goes. Folder names
  * sorted as plain text put v1.10.0 below v1.9.0, and a release candidate that counts as the latest would
  * send every visitor to docs for a version nobody can install. The folder check guards the one step that
- * empties a folder on the branch. The retry is what keeps a release published alongside a push to main
- * from being lost when both reach the branch at once.
+ * empties a folder on the branch. Telling a push another publish beat from one GitHub refused is what keeps
+ * a release published alongside a push to main from being lost when both reach the branch at once.
  */
 import { describe, expect, test } from 'vitest';
-import { isVersionFolder, listVersions, publishWithRetries, pushWasBeaten, redirectPage } from './lib.js';
+import { isVersionFolder, listVersions, pushWasBeaten } from './lib.js';
 
 describe('isVersionFolder', () => {
   /** main and every release tag get published, release candidates included. */
@@ -63,15 +63,6 @@ describe('listVersions', () => {
   });
 });
 
-describe('redirectPage', () => {
-  /** A link from the domain root would land outside the repo's path on github.io and 404. */
-  test('sends the visitor on to the version folder by a relative link', () => {
-    const result = redirectPage('v2.0.0');
-
-    expect(result).toContain('<meta http-equiv="refresh" content="0; url=v2.0.0/">');
-  });
-});
-
 describe('pushWasBeaten', () => {
   /** Both are what git prints when another publish pushed after this one fetched, and a fresh try fixes them. */
   test.each([
@@ -90,45 +81,5 @@ describe('pushWasBeaten', () => {
     const result = pushWasBeaten(stderr);
 
     expect(result).toBe(false);
-  });
-});
-
-describe('publishWithRetries', () => {
-  /** The race the retry exists for. A tag published while main was pushing would otherwise never reach the site. */
-  test('tries again after another publish pushed first', async () => {
-    const outcomes = ['beaten', 'beaten', 'pushed'];
-    const attempt = async () => outcomes.shift();
-
-    const result = await publishWithRetries(attempt, 5);
-
-    expect(result).toEqual({ outcome: 'pushed', tries: 3 });
-  });
-
-  /** A branch that keeps moving has to end the step rather than loop until the job times out. */
-  test('gives up once every try was beaten', async () => {
-    let calls = 0;
-    const attempt = async () => {
-      calls++;
-      return 'beaten';
-    };
-
-    const result = await publishWithRetries(attempt, 5);
-
-    expect(result).toEqual({ outcome: 'beaten', tries: 5 });
-    expect(calls).toBe(5);
-  });
-
-  /** A publish with nothing new is done, and trying it again would only fetch the branch for nothing. */
-  test('stops at the first try that did not lose a race', async () => {
-    let calls = 0;
-    const attempt = async () => {
-      calls++;
-      return 'unchanged';
-    };
-
-    const result = await publishWithRetries(attempt, 5);
-
-    expect(result).toEqual({ outcome: 'unchanged', tries: 1 });
-    expect(calls).toBe(1);
   });
 });

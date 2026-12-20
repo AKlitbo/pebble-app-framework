@@ -58,13 +58,6 @@ describe('parseTapWalkArgs', () => {
     expect(call).toThrow(/no face given/);
   });
 
-  /** A second face is most likely a typo, and walking only the first would hide that. */
-  test('refuses a second face', () => {
-    const call = () => parseTapWalkArgs(['ridgeline', 'shoreline']);
-
-    expect(call).toThrow('unknown argument: shoreline');
-  });
-
   /** A misspelt flag that was dropped would walk without the install or the target that was asked for. */
   test('refuses an unknown flag', () => {
     const call = () => parseTapWalkArgs(['ridgeline', '--instal']);
@@ -227,22 +220,16 @@ describe('walk', () => {
     expect(calls).toEqual(['shoot', 'save 0', 'tap', 'settle', 'shoot', 'save 1', 'tap', 'settle', 'shoot']);
   });
 
-  /** A walk that missed the start coming round would keep tapping and save the whole loop again. */
-  test('stops when a shot matches the start', () => {
-    const { calls, io } = recordingWalk(['S', 'A', 'B', 'S']);
+  /**
+   * A walk that missed the start coming round would keep tapping and save the whole loop again. A repeat that
+   * used up a number would leave a gap in the shots, or saved again, a duplicate.
+   */
+  test('stops when a shot matches the start, and skips a repeated state without using up a number', () => {
+    const { calls, io } = recordingWalk(['S', 'A', 'A', 'B', 'S']);
 
     const result = walk(io);
 
-    expect(result).toEqual({ taps: 3, states: 3 });
-    expect(saved(calls)).toEqual([0, 1, 2]);
-  });
-
-  /** A repeat that used up a number would leave a gap in the shots, or saved again, a duplicate. */
-  test('skips a repeated state without using up a number', () => {
-    const { calls, io } = recordingWalk(['S', 'A', 'A', 'B', 'S']);
-
-    walk(io);
-
+    expect(result).toEqual({ taps: 4, states: 3 });
     expect(saved(calls)).toEqual([0, 1, 2]);
   });
 

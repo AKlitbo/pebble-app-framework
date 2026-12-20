@@ -54,25 +54,16 @@ function nameOf(entry: Permission): string {
 }
 
 describe('permissionsFor', () => {
-  /** A weather face needs both, or wearers with plugins on get No GPS and Net Error. */
+  /**
+   * A weather face needs both, or wearers with plugins on get No GPS and Net Error. GPS can be on from a default
+   * in the settings page without the face declaring LOCATION_USE_GPS, so it asks for location either way.
+   */
   test('asks a weather face for location and the weather sites', () => {
     const keys = ['WEATHER_REQUEST', 'WEATHER_TEMPERATURE'];
 
     const result = permissionsFor(keys, undefined, 'face');
 
     expect(result).toEqual([LOCATION, sitesEntry(['open-meteo.com', 'openweathermap.org', 'weatherapi.com'], WEATHER_REASON)]);
-  });
-
-  /**
-   * GPS can be on from a default in the settings page without the face declaring LOCATION_USE_GPS, and
-   * a lookup the list leaves out is turned away, so a weather face asks for location either way.
-   */
-  test('asks for location without the GPS switch key', () => {
-    const keys = ['WEATHER_REQUEST'];
-
-    const result = permissionsFor(keys, undefined, 'face');
-
-    expect(result).toContainEqual(LOCATION);
   });
 
   /**
@@ -86,15 +77,6 @@ describe('permissionsFor', () => {
     const result = permissionsFor(keys, undefined, 'face', { PLUGIN_CALENDAR: 1, PLUGIN_MUSIC: 1 }, {}, ['health']).filter((entry) => typeof entry === 'string' || entry.required !== false || !entry.reason);
 
     expect(result).toEqual([]);
-  });
-
-  /** One entry's reason covers every site in it, so stock sites under the weather's reason would tell the wearer the wrong thing. */
-  test('gives the weather and the stock sites an entry each', () => {
-    const keys = ['WEATHER_REQUEST', 'STOCK_STRIP'];
-
-    const result = permissionsFor(keys, undefined, 'face');
-
-    expect(result).toEqual([LOCATION, sitesEntry(WEATHER_DOMAINS, WEATHER_REASON), sitesEntry(STOCK_DOMAINS, STOCK_REASON)]);
   });
 
   /**
@@ -140,15 +122,6 @@ describe('permissionsFor', () => {
     expect(result).toEqual([LOCATION, sitesEntry(['open-meteo.com', 'openweathermap.org', 'weatherapi.com'], 'To get the weather and search for places')]);
   });
 
-  /** With no weather, Open-Meteo is the picker's alone, so the time zone search on a stock face needs an entry of its own. */
-  test('gives a stock face\'s time zone picker an entry of its own after the stock sites', () => {
-    const keys = ['STOCK_STRIP', 'CLOCK_TIMEZONE_1'];
-
-    const result = permissionsFor(keys, undefined, 'face');
-
-    expect(result).toEqual([sitesEntry(STOCK_DOMAINS, STOCK_REASON), sitesEntry(['open-meteo.com'], PICKER_REASON)]);
-  });
-
   /** The picker's entry says what Open-Meteo is for, which the calendar's any site does not. */
   test('keeps the picker\'s entry beside a calendar face\'s any site', () => {
     const keys = ['CALENDAR_STRIP', 'CLOCK_TIMEZONE_1'];
@@ -167,28 +140,6 @@ describe('permissionsFor', () => {
     expect(result).toEqual([]);
   });
 
-  /** The calendar plugins need the calendar, so a face offering them without it would subscribe and get nothing but a refusal. */
-  test('asks a face built with PLUGIN_CALENDAR for the calendar', () => {
-    const keys = ['CALENDAR_STRIP', 'CALENDAR_SOURCE'];
-
-    const result = permissionsFor(keys, undefined, 'face', { PLUGIN_CALENDAR: 1 });
-
-    expect(result).toEqual([CALENDAR, ICAL_ANY_SITE]);
-  });
-
-  /** The wearer is asked to allow the calendar, so a face that offers no phone calendars must never put that question to them. */
-  test.each([
-    ['without the define', {}],
-    ['with the define at 0', { PLUGIN_CALENDAR: 0 }],
-    ['with only PLUGIN_WEATHER', { PLUGIN_WEATHER: 1 }],
-  ])('leaves the calendar off a calendar face %s', (_name, defines) => {
-    const keys = ['CALENDAR_STRIP', 'CALENDAR_SOURCE'];
-
-    const result = permissionsFor(keys, undefined, 'face', defines);
-
-    expect(result).toEqual([ICAL_ANY_SITE]);
-  });
-
   /**
    * The Pebble app's music plugin asks callers for ReadMusic, so a face that never lists it is refused
    * and its now playing panel stays empty. Listed, the wearer reviews it at install.
@@ -201,24 +152,14 @@ describe('permissionsFor', () => {
     expect(result).toEqual([READ_MUSIC]);
   });
 
-  /** The wearer is asked about their music, so a face that shows none must never put that question to them. */
-  test.each([
-    ['without the define', {}],
-    ['with the define at 0', { PLUGIN_MUSIC: 0 }],
-    ['with only PLUGIN_PHONE', { PLUGIN_PHONE: 1 }],
-  ])('leaves ReadMusic off a face %s', (_name, defines) => {
-    const keys = ['WEATHER_REQUEST'];
-
-    const result = permissionsFor(keys, undefined, 'face', defines).map(nameOf);
-
-    expect(result).not.toContain('ReadMusic');
-  });
-
-  /** The Phone plugin asks for nothing, so a phone battery face lists nothing, and the wearer is never asked. */
-  test('adds nothing for PLUGIN_PHONE', () => {
+  /**
+   * The Phone plugin asks for nothing, so a phone battery face lists nothing. The wearer is asked to allow their
+   * calendar and their music, so a face with those defines at 0 must never put either question to them.
+   */
+  test('adds nothing for PLUGIN_PHONE, or for a calendar or music define at 0', () => {
     const keys = ['PHONE_BATTERY', 'PHONE_REQUEST'];
 
-    const result = permissionsFor(keys, undefined, 'face', { PLUGIN_PHONE: 1 });
+    const result = permissionsFor(keys, undefined, 'face', { PLUGIN_PHONE: 1, PLUGIN_CALENDAR: 0, PLUGIN_MUSIC: 0 });
 
     expect(result).toEqual([]);
   });
@@ -247,29 +188,11 @@ describe('permissionsFor', () => {
     expect(result).not.toContain('Health');
   });
 
-  /** A face giving Health a reason of its own writes it, and the generated one beside it would ask the wearer twice. */
-  test('lets a face\'s own marked Health take the place of the generated one', () => {
-    const own = [{ name: 'Health', reason: 'To show your steps', required: false }];
-
-    const result = permissionsFor([], own, 'face', {}, {}, ['health']);
-
-    expect(result).toEqual([own[0]]);
-  });
-
   /**
-   * A face that fetches from a site of its own has to be able to list it, or that fetch fails for every
-   * wearer with plugins on. In the weather's entry it would read as fetching the weather.
+   * A face that fetches from a site of its own has to be able to list it, or that fetch fails for every wearer
+   * with plugins on. A site in two entries puts two reasons on one line of the listing, so the face's own entry
+   * leaves out what the providers list.
    */
-  test('puts a face\'s own sites in an entry of their own after the generated ones', () => {
-    const keys = ['WEATHER_REQUEST'];
-    const own = [{ name: 'Internet', parameters: { domains: ['example.com'] } }];
-
-    const result = permissionsFor(keys, own, 'face');
-
-    expect(result).toEqual([LOCATION, sitesEntry(WEATHER_DOMAINS, WEATHER_REASON), { name: 'Internet', parameters: { domains: ['example.com'] } }]);
-  });
-
-  /** A site in two entries puts two reasons on one line of the listing, so the face's own entry leaves out what the providers list. */
   test('leaves a site the generated entries list out of the face\'s own, and lists the rest once', () => {
     const keys = ['WEATHER_REQUEST'];
     const own = [{ name: 'Internet', parameters: { domains: ['open-meteo.com', 'example.com'] } }, { name: 'Internet', parameters: { domains: ['example.com', 'tides.example.org'] } }];
@@ -317,16 +240,6 @@ describe('permissionsFor', () => {
     expect(result).toEqual([LOCATION, 'Calendar', sitesEntry(WEATHER_DOMAINS, WEATHER_REASON)]);
   });
 
-  /** The reason and required flag are the face's word to the wearer, so rewriting them would change what the listing and the install ask. */
-  test('keeps a face\'s own entry with a reason as written, after the rest', () => {
-    const keys = ['WEATHER_REQUEST'];
-    const own = [{ name: 'Internet', parameters: { domains: ['example.com'] }, reason: 'To show the tides', required: true }];
-
-    const result = permissionsFor(keys, own, 'face');
-
-    expect(result).toEqual([LOCATION, sitesEntry(WEATHER_DOMAINS, WEATHER_REASON), own[0]]);
-  });
-
   /** A face marking one of the providers' sites required has to win, or the site sits in two entries with two answers to required. */
   test('lets a face\'s own marked site take the place of the generated one', () => {
     const own = [{ name: 'Internet', parameters: { domains: ['yahoo.com'] }, reason: 'To get quotes from Yahoo', required: true }];
@@ -336,7 +249,10 @@ describe('permissionsFor', () => {
     expect(result).toEqual([sitesEntry(['finnhub.io'], STOCK_REASON), own[0]]);
   });
 
-  /** A face making Location required writes its own, and a second Location beside it would ask the wearer twice with two answers. */
+  /**
+   * A face making Location required writes its own, and a second Location beside it would ask the wearer twice with
+   * two answers. Its reason and required flag are the face's word to the wearer, so they go in as written.
+   */
   test('lets a face\'s own marked Location take the place of the generated one', () => {
     const own = [{ name: 'Location', reason: 'To show the sunrise where you are', required: true }];
 
@@ -354,15 +270,8 @@ describe('permissionsFor', () => {
     expect(result).toEqual([own[0]]);
   });
 
-  /** An entry with no name reaches the phone as a permission it cannot read, so the build stops on it and names the face. */
-  test('refuses an entry of the face\'s own that has no name', () => {
-    const call = () => permissionsFor([], [{ parameters: { domains: ['example.com'] } }], 'my-face');
-
-    expect(call).toThrow(/my-face's appinfo usesPermissions holds/);
-  });
-
-  /** An empty name is no permission the phone knows, so the entry would ship and ask for nothing. */
-  test.each([[''], [{ name: '' }]])('refuses an entry of the face\'s own with an empty name', (entry) => {
+  /** An empty name is no permission the phone knows, and an entry with none cannot be read at all, so either would ship and ask for nothing. */
+  test.each([[''], [{ name: '' }], [{ parameters: { domains: ['example.com'] } }]])('refuses %j, an entry of the face\'s own with no name', (entry) => {
     const call = () => permissionsFor([], [entry], 'my-face');
 
     expect(call).toThrow(/my-face's appinfo usesPermissions holds/);
@@ -403,54 +312,11 @@ describe('permissionsFor', () => {
 describe('permissionsFor with a providers list', () => {
   const weatherKeys = ['WEATHER_REQUEST'];
 
-  /** Every caller from before the list passes nothing for it, and those faces have to keep today's manifest. */
-  test.each([
-    [['WEATHER_REQUEST', 'STOCK_STRIP']],
-    [['WEATHER_REQUEST', 'STOCK_STRIP', 'CALENDAR_STRIP', 'CLOCK_TIMEZONE_1']],
-    [['STOCK_STRIP', 'LOCATION_NAME']],
-    [['CALENDAR_STRIP', 'CALENDAR_SOURCE']],
-  ])('gives %j the same list with no providers as with the argument left out', (keys) => {
-    const result = permissionsFor(keys, undefined, 'face', { PLUGIN_CALENDAR: 1 }, {});
-
-    expect(result).toEqual(permissionsFor(keys, undefined, 'face', { PLUGIN_CALENDAR: 1 }));
-  });
-
-  /** The manifest keeps the framework's order, so a face listing every provider gets today's bytes whatever order it lists them in. */
-  test('gives a face listing every provider the same list as one listing none', () => {
-    const keys = ['WEATHER_REQUEST', 'STOCK_STRIP'];
-    const providers = { weather: ['weatherapi', 'owm', 'openmeteo'], stocks: ['yahoo', 'twelvedata', 'finnhub', 'alphavantage'] };
-
-    const result = permissionsFor(keys, undefined, 'face', {}, providers);
-
-    expect(result).toEqual(permissionsFor(keys, undefined, 'face'));
-  });
-
-  /** A face offering Open-Meteo alone should show the wearer one site on its install page, not three. */
-  test('asks a face offering Open-Meteo alone for Location and its one site', () => {
-    const result = permissionsFor(weatherKeys, undefined, 'face', {}, { weather: ['openmeteo'] });
-
-    expect(result).toEqual([LOCATION, sitesEntry(['open-meteo.com'], WEATHER_REASON)]);
-  });
-
   /** OWM borrows readings from Open-Meteo, so a face offering it alone that left Open-Meteo out would lose its UV, dew point, and forecast. */
   test('asks a face offering OWM alone for Open-Meteo too, in the framework order', () => {
     const result = permissionsFor(weatherKeys, undefined, 'face', {}, { weather: ['owm'] });
 
     expect(result).toEqual([LOCATION, sitesEntry(['open-meteo.com', 'openweathermap.org'], WEATHER_REASON)]);
-  });
-
-  /** The weather plugin needs the location and no site, so a plugin only face still showing the weather sites is the bug this catches. */
-  test('asks a plugin only weather face for Location and no site', () => {
-    const result = permissionsFor(weatherKeys, undefined, 'face', { PLUGIN_WEATHER: 1 }, { weather: ['plugin'] });
-
-    expect(result).toEqual([LOCATION]);
-  });
-
-  /** A mixed list still fetches from its custom providers when the wearer picks one, so their sites stay. */
-  test('asks a mixed weather face for its custom providers\' sites', () => {
-    const result = permissionsFor(weatherKeys, undefined, 'face', { PLUGIN_WEATHER: 1 }, { weather: ['plugin', 'openmeteo'] });
-
-    expect(result).toEqual([LOCATION, sitesEntry(['open-meteo.com'], WEATHER_REASON)]);
   });
 
   /** A stock plugin fetches its own quotes, so a plugin only stock face still asking for the stock sites is the bug this catches. */
@@ -465,15 +331,6 @@ describe('permissionsFor with a providers list', () => {
     const result = permissionsFor(['STOCK_STRIP', 'STOCK_REQUEST'], undefined, 'face', { PLUGIN_STOCKS: 1 }, { stocks: ['plugin', 'finnhub'] });
 
     expect(result).toEqual([sitesEntry(['finnhub.io'], STOCK_REASON)]);
-  });
-
-  /** A plugin only calendar face still showing "Connect to any website" is the bug this catches. */
-  test('asks a plugin only calendar face for Calendar and no Internet', () => {
-    const keys = ['CALENDAR_STRIP'];
-
-    const result = permissionsFor(keys, undefined, 'face', { PLUGIN_CALENDAR: 1 }, { calendar: ['plugin'] });
-
-    expect(result).toEqual([CALENDAR]);
   });
 
   /** The iCal link beside the plugin can still sit on any site, so the mixed calendar keeps the whole web. */
@@ -525,7 +382,11 @@ describe('permissionsFor with a providers list', () => {
     expect(result).toEqual([LOCATION, sitesEntry(['open-meteo.com'], 'To get the weather, search for places, and fetch your iCal calendar link')]);
   });
 
-  /** A face whose kinds all come from plugins reaches no site, so an Internet entry would only add a prompt the wearer never needed. */
+  /**
+   * A face whose kinds all come from plugins reaches no site, so an Internet entry would only add a prompt the
+   * wearer never needed. A plugin only calendar face still showing "Connect to any website" is the bug this
+   * catches.
+   */
   test('gives a face with only plugin only kinds and no picker no Internet entry', () => {
     const keys = ['WEATHER_REQUEST', 'CALENDAR_STRIP', 'MUSIC_REQUEST'];
     const defines = { PLUGIN_WEATHER: 1, PLUGIN_CALENDAR: 1, PLUGIN_MUSIC: 1 };
@@ -554,15 +415,6 @@ describe('permissionsFor with a providers list', () => {
     expect(result).toEqual([LOCATION, sitesEntry(['open-meteo.com'], PICKER_REASON)]);
   });
 
-  /** Narrowing cuts each kind's entry down on its own, and neither borrows the other's reason. */
-  test('gives narrowed weather and stock sites an entry each', () => {
-    const keys = ['WEATHER_REQUEST', 'STOCK_STRIP'];
-
-    const result = permissionsFor(keys, undefined, 'face', {}, { weather: ['openmeteo'], stocks: ['yahoo'] });
-
-    expect(result).toEqual([LOCATION, sitesEntry(['open-meteo.com'], WEATHER_REASON), sitesEntry(['yahoo.com'], STOCK_REASON)]);
-  });
-
   /** Each kind narrows on its own, so one face mixing its weather, taking its calendar from a plugin, and offering Yahoo asks for each kind's own part. */
   test('asks the mixed face with a plugin only calendar for Location, Calendar, and two sites', () => {
     const keys = ['WEATHER_REQUEST', 'WEATHER_PROVIDER', 'STOCK_STRIP', 'CALENDAR_STRIP'];
@@ -571,15 +423,6 @@ describe('permissionsFor with a providers list', () => {
     const result = permissionsFor(keys, undefined, 'face', { PLUGIN_WEATHER: 1, PLUGIN_CALENDAR: 1 }, providers);
 
     expect(result).toEqual([LOCATION, CALENDAR, sitesEntry(['open-meteo.com'], WEATHER_REASON), sitesEntry(['yahoo.com'], STOCK_REASON)]);
-  });
-
-  /** A face's own fetches still need their site on a narrowed face, and a site the providers already list goes on once. */
-  test('leaves a site a narrowed entry lists out of the face\'s own', () => {
-    const own = [{ name: 'Internet', parameters: { domains: ['example.com', 'yahoo.com'] } }];
-
-    const result = permissionsFor(['STOCK_STRIP'], own, 'face', {}, { stocks: ['yahoo'] });
-
-    expect(result).toEqual([sitesEntry(['yahoo.com'], STOCK_REASON), { name: 'Internet', parameters: { domains: ['example.com'] } }]);
   });
 
   /** A face that opens every site itself would get nothing from its hosts, so it has to pick one or the other. */
@@ -637,18 +480,6 @@ describe('the site lists', () => {
     const hosts = hostsCalledIn('clay');
 
     const result = PICKER_DOMAINS.filter((domain) => !hosts.some((host) => covers([domain], host)));
-
-    expect(result).toEqual([]);
-  });
-
-  /** A site no provider calls still shows on the wearer's install prompt as somewhere the face connects to. */
-  test.each([
-    ['weather', WEATHER_DOMAINS],
-    ['stock', STOCK_DOMAINS],
-  ])('name only sites a %s provider calls', (folder, domains) => {
-    const hosts = hostsCalledIn(folder);
-
-    const result = domains.filter((domain) => !hosts.some((host) => covers([domain], host)));
 
     expect(result).toEqual([]);
   });

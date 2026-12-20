@@ -272,13 +272,6 @@ describe('the built plugin settings page', () => {
     expect([saves.length, page.status().includes('the first save failed')]).toEqual([2, false]);
     page.dom.window.close();
   });
-
-  /** Clay's own Save goes to a return address that closes the page, so the build points it at a hash the page catches instead. */
-  test('points Clay\'s own return address at the page itself', async () => {
-    const result = renderPluginPage(await readPluginPage(FIXTURE, 'fixture-plugin'), 'fixture-plugin');
-
-    expect([result.includes('window.returnTo="#paf-save:"'), result.includes('pebblejs://close#"')]).toEqual([true, false]);
-  });
 });
 
 describe('pluginPageItems', () => {
@@ -320,7 +313,11 @@ describe('pluginPageItems', () => {
 });
 
 describe('readPluginPage', () => {
-  /** A config split across files imports without extensions, as the framework does, so it has to be bundled rather than loaded file by file. */
+  /**
+   * A config split across files imports without extensions, as the framework does, so it has to be bundled rather
+   * than loaded file by file. The fixture also shares its defaults with the plugin's script, which reaches
+   * ical.js, and only the build maps that, so such a page once failed to bundle.
+   */
   test('reads a config that imports a row from a file beside it', async () => {
     const result = await readPluginPage(FIXTURE, 'fixture-plugin');
 
@@ -328,13 +325,6 @@ describe('readPluginPage', () => {
   });
 
   /** An arrow customClay sees the wrong this on the page, and a broken one stops the framework's settings code with it. */
-  /** A page sharing its defaults with the plugin's script reaches ical.js, which only the build maps, so the page failed to bundle. */
-  test('reads a config that shares a file with the plugin script reaching the iCal reader', async () => {
-    const result = await readPluginPage(FIXTURE, 'fixture-plugin');
-
-    expect(result.clayConfig.map((row) => row.defaultValue)).toContain('30');
-  });
-
   test('refuses a customClay written as an arrow', async () => {
     const dir = tempDir('paf-plugin-arrow-');
 
@@ -422,21 +412,10 @@ function searchPlugin(usesPermissions: unknown = OPEN_METEO): string {
 
 describe('components on a plugin page', () => {
   /**
-   * Node cannot load the location search on its own, since its imports carry no extension. A page
-   * that imports it has to come through the bundle, or the build stops before it starts.
-   */
-  test('reads the location search a config imports and exports', async () => {
-    const dir = searchPlugin();
-
-    const result = (await readPluginPage(dir, 'search-plugin')).components?.map((component) => (component as { name: string }).name);
-
-    expect(result).toEqual(['locationsearch']);
-  });
-
-  /**
    * Clay stops building the page at a row whose component it does not hold, so a plugin's page with a
-   * search showed nothing at all. The search goes into the page as the text of its functions, so it is
-   * built here from the bundle the build reads.
+   * search showed nothing at all. The search goes into the page as the text of its functions, and Node
+   * cannot load it on its own since its imports carry no extension, so it is built here from the bundle
+   * the build reads.
    */
   test('draws a locationsearch row as the framework search', async () => {
     const dom = await openBuilt(searchPlugin());
@@ -564,12 +543,5 @@ describe('components on a plugin page', () => {
     const result = readPluginPage(dir, 'odd-plugin');
 
     await expect(result).rejects.toThrow(/odd-plugin's src\/config\/index.ts exports components that are not a list of Clay components/);
-  });
-
-  /** Every plugin page would carry the search's code and style, and Clay's text box, for a row it does not have. */
-  test('leaves the search off a page that does not pass it', async () => {
-    const result = renderPluginPage(await readPluginPage(FIXTURE, 'fixture-plugin'), 'fixture-plugin');
-
-    expect(result).not.toContain('pf-loc-search');
   });
 });

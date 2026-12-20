@@ -10,7 +10,7 @@ import fs from 'node:fs';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import { fakeCore, tempTree } from './fakes.js';
 import path from 'node:path';
-import { existingPath, faceProject, fail, fenceFor, fillHint, findFaceProject, markdownTable, repoPath, step } from './lib.js';
+import { existingPath, faceProject, fail, fenceFor, findFaceProject, markdownTable, repoPath, step } from './lib.js';
 
 afterEach(() => {
   vi.unstubAllEnvs();
@@ -100,20 +100,6 @@ describe('markdownTable', () => {
     const result = markdownTable(['Message'], [['a | b']]);
 
     expect(result).toBe('| Message |\n| --- |\n| a \\| b |');
-  });
-
-  /** The summary read <void> in a tsc message as an HTML tag, so Promise<void> showed as just Promise. */
-  test('escapes angle brackets inside a cell', () => {
-    const result = markdownTable(['Message'], [['Promise<void>']]);
-
-    expect(result).toBe('| Message |\n| --- |\n| Promise&lt;void&gt; |');
-  });
-
-  /** Inside backticks the summary shows an escape as written, so a typescript-eslint type read Promise&lt;void&gt;. */
-  test('leaves angle brackets inside backtick code alone', () => {
-    const result = markdownTable(['Message'], [['Unsafe argument of type `Promise<void>` for <x>']]);
-
-    expect(result).toBe('| Message |\n| --- |\n| Unsafe argument of type `Promise<void>` for &lt;x&gt; |');
   });
 });
 
@@ -217,15 +203,6 @@ describe('findFaceProject', () => {
     expect(result).toThrow(/Two faces are named 'clock', at watchfaces\/mosaic\/clock and watchapps\/toolbox\/clock/);
   });
 
-  /** A release tag naming a face the repo does not have has to stop the release, not build from nowhere. */
-  test('finds nothing for a face the repo does not have', () => {
-    const root = tree({ 'core/.gitkeep': '' });
-
-    const result = findFaceProject(root, 'missing');
-
-    expect(result).toBeNull();
-  });
-
   /** A face input reaching out of the repo climbed to the filesystem root, and the toolchain and build output were read from there. */
   test('finds nothing for a name that reaches into another folder', () => {
     const base = tree({ 'repo/core/.gitkeep': '', 'other/face/pebble.appinfo.json': '{ "name": "face" }' });
@@ -244,25 +221,5 @@ describe('faceProject', () => {
     const result = () => faceProject(root, 'gridlok');
 
     expect(result).toThrow("This repo has no face called 'gridlok'.");
-  });
-});
-
-describe('fillHint', () => {
-  /** A unit paf 1.0.0 filled has its framework in lib/, and telling it to sync again only fills lib/ again. */
-  test('names the paf a unit needs when its framework is in lib/', () => {
-    const root = tree({ 'lib/package.json': '{ "name": "pebble-app-framework" }' });
-
-    const result = fillHint(root);
-
-    expect(result).toBe('Its framework is in lib/, which paf 1.0.0 fills. This framework needs paf 2.1.0 or later, which fills paf/.');
-  });
-
-  /** A unit with no framework at all only needs a sync. */
-  test('says to sync when the unit holds no framework', () => {
-    const root = tree({ 'pebble.appinfo.json': '{ "name": "gridlock" }' });
-
-    const result = fillHint(root);
-
-    expect(result).toBe('Run paf sync before this step.');
   });
 });

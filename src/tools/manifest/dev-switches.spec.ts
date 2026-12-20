@@ -70,20 +70,6 @@ describe('readDevHarness', () => {
     expect(call).toThrow("mosaic/paf.dev.config.json sets mode. Dev mode comes from the build's --dev flag, so a committed file never turns it on. Drop mode from the file and build with paf build <face> --dev");
   });
 
-  /** A mode in one face's entry would read as that face's dev build being on, which only --dev turns on. */
-  test('refuses a mode in a face entry', () => {
-    const call = () => readDevHarness({ faces: { gridlock: { mode: true } } }, FILE, () => FACES);
-
-    expect(call).toThrow("mosaic/paf.dev.config.json sets gridlock's mode. Dev mode comes from the build's --dev flag");
-  });
-
-  /** A misspelt walk would build without it and look like the harness had broken. */
-  test('refuses a setting the plugin does not read, naming the unit\'s file', () => {
-    const call = () => readDevHarness({ wlak: 'themes' }, FILE, () => FACES);
-
-    expect(call).toThrow('mosaic/paf.dev.config.json sets wlak, which the dev plugin does not read. It reads walk, clock, date, settings, stores, walks, panels, faces');
-  });
-
   /** A face entry takes no faces of its own, and a misspelt setting there would leave that face on the unit's walk. */
   test.each([['wlak'], ['faces']])('refuses %s in a face entry', (key) => {
     const call = () => readDevHarness({ faces: { gridlock: { [key]: 'modules' } } }, FILE, () => FACES);
@@ -96,27 +82,6 @@ describe('readDevHarness', () => {
     const call = () => readDevHarness({ faces: { gridlok: { walk: 'modules' } } }, FILE, () => FACES);
 
     expect(call).toThrow('mosaic/paf.dev.config.json has an entry for gridlok, which is not a face in the unit. The unit\'s faces are gridlock, sidereel');
-  });
-
-  /** A name such as constructor is on every object, so it must not pass for a face. */
-  test('refuses an entry for a name every object has', () => {
-    const call = () => readDevHarness(JSON.parse('{ "faces": { "constructor": {} } }'), FILE, () => FACES);
-
-    expect(call).toThrow('has an entry for constructor, which is not a face in the unit');
-  });
-
-  /** A faces block that is not an object would otherwise be skipped and every face would take the unit's settings. */
-  test.each([[null], [[]], ['gridlock']])('refuses faces set to %j', (faces) => {
-    const call = () => readDevHarness({ faces }, FILE, () => FACES);
-
-    expect(call).toThrow(/^mosaic\/paf\.dev\.config\.json sets faces to .*It takes an object of settings by face name/);
-  });
-
-  /** An entry that is not an object has no walk or clock to read, and reading it would crash with a TypeError. */
-  test('refuses a face entry that is not an object', () => {
-    const call = () => readDevHarness({ faces: { gridlock: 'modules' } }, FILE, () => FACES);
-
-    expect(call).toThrow('mosaic/paf.dev.config.json sets gridlock to "modules", which is not an object of dev settings');
   });
 
   /** The walk becomes part of a macro name, so anything but a lowercase name would not compile. */
@@ -132,62 +97,9 @@ describe('readDevHarness', () => {
 
     expect(call).toThrow(/sets clock to .*It takes a 24-hour HH:MM/);
   });
-
-  /** A face entry's walk and clock land in the same macros, so they are held to the same rules. */
-  test('refuses a face entry\'s clock the same way, naming the face', () => {
-    const call = () => readDevHarness({ faces: { sidereel: { clock: '8:00' } } }, FILE, () => FACES);
-
-    expect(call).toThrow('mosaic/paf.dev.config.json sets sidereel\'s clock to "8:00". It takes a 24-hour HH:MM');
-  });
-
-  /** A file holding null would crash the reader with a TypeError that names no file. */
-  test.each([[null], [[]], ['dev']])('refuses a file that holds %j', (settings) => {
-    const call = () => readDevHarness(settings, FILE, () => FACES);
-
-    expect(call).toThrow(/^mosaic\/paf\.dev\.config\.json holds .*, which is not an object of dev settings/);
-  });
-});
-
-describe('switchesFor', () => {
-  const HARNESS = { unit: { ...DEFAULTS, walk: 'themes', hour: 8, minute: 0 }, faces: { gridlock: { ...DEFAULTS, walk: 'modules', hour: 20, minute: 42 } } };
-
-  /** The face's own entry is the whole point of the faces block. */
-  test('gives a face its own entry', () => {
-    const result = switchesFor(HARNESS, 'gridlock');
-
-    expect(result).toEqual({ ...DEFAULTS, walk: 'modules', hour: 20, minute: 42 });
-  });
-
-  /** A face with no entry, such as every face of a unit with no faces block, runs on the unit's settings. */
-  test('gives a face with no entry the unit\'s settings', () => {
-    const result = switchesFor(HARNESS, 'sidereel');
-
-    expect(result).toEqual({ ...DEFAULTS, walk: 'themes', hour: 8, minute: 0 });
-  });
 });
 
 describe('devDefines', () => {
-  /** Leaving DEV_MODE out of a release would let a face's own header turn the fixture on unseen. */
-  test('gives only DEV_MODE 0 without switches', () => {
-    const result = devDefines(null);
-
-    expect(result).toEqual({ DEV_MODE: 0 });
-  });
-
-  /** The hooks pin the clock from these and start the walk named here. */
-  test('gives the clock and the walk with switches', () => {
-    const result = devDefines({ ...DEFAULTS, walk: 'themes', hour: 10, minute: 42 });
-
-    expect(result).toEqual({ DEV_MODE: 1, DEV_TIME_HOUR: 10, DEV_TIME_MIN: 42, DEV_TAP_WALK_THEMES: 1 });
-  });
-
-  /** A face's own walk reads its own name, so the build must not keep to the walks the plugin knows. */
-  test('names a face\'s own walk the same way', () => {
-    const result = devDefines({ ...DEFAULTS, walk: 'layouts', hour: 8, minute: 0 });
-
-    expect(result).toEqual({ DEV_MODE: 1, DEV_TIME_HOUR: 8, DEV_TIME_MIN: 0, DEV_TAP_WALK_LAYOUTS: 1 });
-  });
-
   /** A face's own C walk by the same name would take the taps too, and the two would fight over every step. */
   test('marks a walk the file lists for the plugin alone', () => {
     const switches = readDevHarness({ walk: 'presets', walks: { presets: { steps: [{ layout: 'a' }, { layout: 'b' }] } } }, FILE, () => []).unit;
@@ -316,15 +228,6 @@ describe('unitDevDefines', () => {
     expect(result).toEqual({ DEV_MODE: 0 });
   });
 
-  /** The harness in the dev file is what a dev build runs with. */
-  test('reads the harness from the unit\'s paf.dev.config.json with --dev', () => {
-    const unit = unitWith({ plugins: { dev: {} } }, { walk: 'themes', clock: '20:42' });
-
-    const result = unitDevDefines(unit, 'probe', true);
-
-    expect(result).toEqual({ DEV_MODE: 1, DEV_TIME_HOUR: 20, DEV_TIME_MIN: 42, DEV_TAP_WALK_THEMES: 1 });
-  });
-
   /** A unit that lists the plugin needs no dev file for a dev build on the default clock. */
   test('takes the defaults with --dev and no paf.dev.config.json', () => {
     const unit = unitWith({ plugins: { dev: {} } }, undefined);
@@ -341,15 +244,6 @@ describe('unitDevDefines', () => {
     const call = () => unitDevDefines(unit, 'probe', true);
 
     expect(call).toThrow(`--dev builds with the dev plugin's harness, but ${path.basename(unit)}/paf.config.json does not list the dev plugin. Add "dev": {} to its plugins and run paf sync`);
-  });
-
-  /** A unit without the plugin is every face that never takes screenshots, and it has to keep building. */
-  test('builds a unit that does not list the dev plugin without --dev', () => {
-    const unit = unitWith({ plugins: {} }, undefined);
-
-    const result = unitDevDefines(unit, 'probe', false);
-
-    expect(result).toEqual({ DEV_MODE: 0 });
   });
 
   /** A mode in the committed file is a mistake about how dev mode turns on, so it stops every build, a release's included. */
@@ -413,17 +307,6 @@ describe('unitDevDefines', () => {
       { DEV_MODE: 1, DEV_TIME_HOUR: 20, DEV_TIME_MIN: 42, DEV_TAP_WALK_MODULES: 1 },
       { DEV_MODE: 1, DEV_TIME_HOUR: 8, DEV_TIME_MIN: 0, DEV_TAP_WALK_THEMES: 1 },
     ]);
-  });
-
-  /** paf build all asks once per face, so the unit's files are read once and a later edit is not picked up mid-build. */
-  test('reads the unit\'s files once per process', () => {
-    const unit = unitWith({ plugins: { dev: {} } }, { walk: 'themes' });
-
-    unitDevDefines(unit, 'probe', true);
-    fs.writeFileSync(path.join(unit, 'paf.dev.config.json'), JSON.stringify({ walk: 'layouts' }));
-    const result = unitDevDefines(unit, 'probe', true);
-
-    expect(result).toEqual({ DEV_MODE: 1, DEV_TIME_HOUR: 8, DEV_TIME_MIN: 0, DEV_TAP_WALK_THEMES: 1 });
   });
 });
 

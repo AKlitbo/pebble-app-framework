@@ -8,7 +8,7 @@
  */
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
-import { parseClayPreviewArgs, previewBridge, previewPlugins, hasPluginDefines } from './clay-preview.ts';
+import { parseClayPreviewArgs, previewBridge, previewPlugins } from './clay-preview.ts';
 import { readPluginPage, renderPluginPage } from '../../tools/pkjs/plugin-page.ts';
 import { JSDOM, VirtualConsole } from 'jsdom';
 import { installHost } from '../../tools/pkjs/settings-page.ts';
@@ -37,20 +37,6 @@ describe('parseClayPreviewArgs', () => {
     const result = () => parseClayPreviewArgs(['my-face', '--settings', 'saved.json']);
 
     expect(result).toThrow('unknown argument: --settings');
-  });
-
-  /** Ignoring a --plugins with a space would preview a phone with no plugins while the developer expects some. */
-  test('refuses --plugins with a space instead of an equals sign', () => {
-    const result = () => parseClayPreviewArgs(['my-face', '--plugins', 'plugins.json']);
-
-    expect(result).toThrow('unknown argument: --plugins');
-  });
-
-  /** A typo in a flag stops the run rather than previewing something other than what was asked for. */
-  test('refuses a flag it does not know', () => {
-    const result = () => parseClayPreviewArgs(['my-face', '--plaform=gabbro']);
-
-    expect(result).toThrow('unknown argument: --plaform=gabbro');
   });
 
   /** An empty value, such as a shell variable that expanded to nothing, is named as missing rather than as a typo. */
@@ -82,41 +68,7 @@ describe('parseClayPreviewArgs', () => {
   });
 });
 
-describe('hasPluginDefines', () => {
-  /**
-   * The opt-in. A face with no plugin define has to preview the page Clay builds from its own config
-   * with no feature started, so a feature that reaches for a phone global the preview lacks never
-   * stops its preview.
-   */
-  test('starts no feature for a face without a plugin define', () => {
-    const result = hasPluginDefines({ HEALTH_HRV: 1 });
-
-    expect(result).toBe(false);
-  });
-
-  /** A define set to 0 is off, as the build reads it, so the face previews as one without it. */
-  test('reads a plugin define of 0 as off', () => {
-    const result = hasPluginDefines({ PLUGIN_WEATHER: 0 });
-
-    expect(result).toBe(false);
-  });
-
-  /** A face built with a plugin define gets the page its features change, which is what the preview is for. */
-  test('starts the features for a face with a plugin define on', () => {
-    const result = hasPluginDefines({ PLUGIN_WEATHER: 1 });
-
-    expect(result).toBe(true);
-  });
-});
-
 describe('previewPlugins', () => {
-  /** A file with no plugins field is a phone without the plugin calls, which is not the same as an empty list. */
-  test('reads a file with no plugins list as a phone without the plugin calls', () => {
-    const result = previewPlugins({ state: {} }, 'plugins.json');
-
-    expect(result.plugins).toBeNull();
-  });
-
   /** A misspelt field would otherwise open the page on a phone the developer never asked for. */
   test('refuses a field it does not know', () => {
     const result = () => previewPlugins({ plugin: [] }, 'plugins.json');

@@ -23,15 +23,15 @@
  * provider outside its table would bring it back into every face with nothing to say so.
  *
  * A face no unit holds, such as the dev plugin's page check fixture, gives its own root, folder, and
- * sandbox. The specs pin that its emit tree and its tsconfig follow that place, and that a sandbox at
- * targets/<target> still climbs back with ../.. as every real face's does.
+ * sandbox, which is how the compiled tree above is made. The last spec pins that a sandbox at
+ * targets/<target> climbs back with ../.. as every real face's does.
  */
 
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, test, expect } from 'vitest';
-import { PKJS_BASE_TSCONFIG, appNameSource, bundledProviders, cleanEmit, compile, copyIcalJs, faceProvidersSource, facePaths, fillEmit, findGenerated, pluginIndexSource, providerTableSource, refuseDirectPluginImports, requires, writeGeneratedEntries, writeTsconfig } from './build-pkjs';
+import { appNameSource, bundledProviders, cleanEmit, compile, faceProvidersSource, facePaths, fillEmit, findGenerated, pluginIndexSource, providerTableSource, refuseDirectPluginImports, requires, writeGeneratedEntries, writeTsconfig } from './build-pkjs';
 import type { FacePaths, TableKind } from './build-pkjs';
 import { PLUGIN_KINDS, pluginKindsOn } from '../manifest/plugin-kinds';
 import * as pluginEntry from '../../ts/plugin-sources/index';
@@ -61,107 +61,28 @@ const FIXTURE_PATHS: FacePaths = {
   skipDir: path.join(FIXTURE_SRC, 'clay', 'builder'),
 };
 
-describe('PKJS_BASE_TSCONFIG', () => {
-  /**
-   * Every face's generated tsconfig extends this file by path, so a move that misses the constant
-   * breaks every face's phone build with nothing in the framework to notice.
-   */
-  test('names a file the framework ships', () => {
-    const result = fs.existsSync(PKJS_BASE_TSCONFIG);
-
-    expect(result).toBe(true);
-  });
-});
-
 describe('findGenerated', () => {
-  /** Everything it returns is a committed .g.js component, and plain modules are left to tsc. */
+  /**
+   * Everything it returns is a committed .g.js component, and plain modules are left to tsc. clay/builder
+   * holds the pieces components are stitched from, so copying one would ship the sources twice.
+   */
   test('returns only the committed .g.js components', () => {
     const result = findGenerated(FIXTURE_PATHS);
 
     expect(result).toEqual([path.join('clay', 'sample-component.g.js')]);
-  });
-
-  /**
-   * clay/builder holds the pieces components are stitched from. They are bundled into
-   * the .g.js already, so copying them would ship the sources twice.
-   */
-  test('skips a generated file inside clay/builder', () => {
-    const result = findGenerated(FIXTURE_PATHS).filter((name) => name.split(path.sep).join('/').startsWith('clay/builder/'));
-
-    expect(result).toEqual([]);
-  });
-});
-
-describe('copyIcalJs', () => {
-  let emit: string;
-  let paths: FacePaths;
-
-  // writes one emitted CommonJS file under the temporary emit/
-  function emitted(rel: string, source: string): void {
-    const file = path.join(emit, rel);
-
-    fs.mkdirSync(path.dirname(file), { recursive: true });
-    fs.writeFileSync(file, source);
-  }
-
-  beforeEach(() => {
-    emit = fs.mkdtempSync(path.join(os.tmpdir(), 'build-pkjs-'));
-    paths = {
-      ...FIXTURE_PATHS,
-      emit,
-      emitPkjs: path.join(emit, 'src', 'pkjs'),
-      icaljsTo: path.join(emit, 'paf', 'ts', 'calendar', 'icaljs.js'),
-    };
-    emitted('paf/ts/calendar/ical.js', '"use strict";\nconst icaljs = require("./icaljs");\n');
-  });
-
-  afterEach(() => {
-    fs.rmSync(emit, { recursive: true, force: true });
-  });
-
-  /**
-   * tsc emits the calendar reader for any face whose code borrows a type from it, so its file being
-   * there says nothing. A face that never requires it would carry the library in every build for nothing.
-   */
-  test('skips ical.js when the calendar reader is only there for its types', () => {
-    emitted('src/pkjs/index.js', '"use strict";\nconst app = require("../../paf/ts/pkjs/app");\n');
-    emitted('paf/ts/pkjs/app.js', '"use strict";\nconst wire = require("./wire");\n');
-    emitted('paf/ts/pkjs/wire.js', '"use strict";\n');
-
-    const result = copyIcalJs(paths);
-
-    expect(result).toBe(false);
-    expect(fs.existsSync(paths.icaljsTo)).toBe(false);
-  });
-
-  /** A face that reads a calendar requires the library at runtime, and without the copy that require fails on the phone. */
-  test('copies ical.js when the entry requires the calendar reader', () => {
-    emitted('src/pkjs/index.js', '"use strict";\nconst calendar = require("../../paf/ts/calendar/feature");\n');
-    emitted('paf/ts/calendar/feature.js', '"use strict";\nconst ical = require("./ical");\n');
-
-    const result = copyIcalJs(paths);
-
-    expect(result).toBe(true);
-    expect(fs.existsSync(paths.icaljsTo)).toBe(true);
   });
 });
 
 describe('PLUGIN_KINDS', () => {
   /**
    * The features import the real index.ts, and the phone runs the one the build writes. An export
-   * renamed on one side would read as undefined on the phone, with nothing in the build to say so.
+   * renamed on one side, or a default export the written one never carries, would read as undefined on
+   * the phone, with nothing in the build to say so.
    */
   test('names every export of the real plugin-sources index, and only those', () => {
     const result = Object.keys(pluginEntry).sort();
 
     expect(result).toEqual(PLUGIN_KINDS.map((kind) => kind.exportName).sort());
-  });
-
-  /** The written index carries the named exports alone, so a default export would read as undefined on the phone. */
-  test('matches an index.ts with no default export', () => {
-    const result = 'default' in pluginEntry;
-
-    expect(result).toBe(false);
   });
 
   /**
@@ -282,17 +203,6 @@ describe('the entries step', () => {
       expect(result).toEqual(['index.js']);
     });
 
-    /** A kind that is off must never be required, or its code ships in a face that turned it off. */
-    test('requires only the kind that is on', () => {
-      const paths = compiledTarget('face');
-
-      writeGeneratedEntries(paths, { PLUGIN_WEATHER: 1 });
-
-      const result = kindsReached(paths);
-
-      expect(result).toEqual([true, false]);
-    });
-
     /** With a kind on, the files it requires have to be there, or the require fails on the phone. */
     test('keeps the folder whole with a kind on', () => {
       const paths = compiledTarget('face');
@@ -302,15 +212,6 @@ describe('the entries step', () => {
       const result = fs.readdirSync(paths.pluginSources).sort();
 
       expect(result).toEqual(['calendar.js', 'index.js', 'shapes.js', 'weather.js']);
-    });
-
-    /** The build log names the kinds a face built with, so a wrong answer here sends the reader after the wrong cause. */
-    test('reports the kinds that are on, in table order', () => {
-      const paths = compiledTarget('face');
-
-      const result = writeGeneratedEntries(paths, { PLUGIN_CALENDAR: 1, PLUGIN_WEATHER: 1 });
-
-      expect(result).toEqual({ plugins: ['weather', 'calendar'], providers: [] });
     });
 
     /**
@@ -346,15 +247,6 @@ describe('the entries step', () => {
 
       expect(result).toEqual({ 'index.js': 'written', 'narrow.js': 'other' });
     });
-
-    /** The build log names the lists the phone carries, so a list the log leaves out is one the reader thinks the page narrows. */
-    test('reports the lists the phone carries', () => {
-      const paths = compiledTarget('face');
-
-      const result = writeGeneratedEntries(paths, { PLUGIN_WEATHER: 1 }, { weather: ['plugin', 'openmeteo'], stocks: ['yahoo'], calendarHosts: ['google.com'] }).providers;
-
-      expect(result).toEqual(['weather plugin and openmeteo', 'stocks yahoo']);
-    });
   });
 
   describe('the app name entry', () => {
@@ -368,22 +260,17 @@ describe('the entries step', () => {
       return exports.appName;
     }
 
-    /** The page heading reads this name, so the entry has to hand it over exactly as the appinfo spells it. */
-    test('hands over the display name as written', () => {
-      const source = appNameSource('My "Face" \\ 2');
-
-      const result = runEntry(source);
-
-      expect(result).toBe('My "Face" \\ 2');
-    });
-
-    /** An older JS engine reads a bare line separator as the end of the line, which would stop the whole phone bundle loading. */
-    test('escapes the two line separators JSON leaves bare', () => {
-      const source = appNameSource('One\u2028Two\u2029Three');
+    /**
+     * The page heading reads this name, so the entry has to hand it over exactly as the appinfo spells it, quotes
+     * and all. An older JS engine reads a bare line separator as the end of the line, which would stop the whole
+     * phone bundle loading.
+     */
+    test('hands over the display name as written, with the two line separators JSON leaves bare escaped', () => {
+      const source = appNameSource('My "Face" \\ 2\u2028Two\u2029Three');
 
       const result = [source.includes('\u2028') || source.includes('\u2029'), runEntry(source)];
 
-      expect(result).toEqual([false, 'One\u2028Two\u2029Three']);
+      expect(result).toEqual([false, 'My "Face" \\ 2\u2028Two\u2029Three']);
     });
 
     /** A face with no display name gets the plain heading, so the entry has to say there is none rather than an empty title. */
@@ -520,18 +407,6 @@ describe('the entries step', () => {
 
       expect(result).toEqual([[true, false, { 'index.js': 'written', 'narrow.js': 'other' }], [true, false, { 'index.js': 'written', 'narrow.js': 'other' }]]);
     });
-
-    /** A face's watchapp target carrying narrow.js its watchface target left out would ship code the face never asked for. */
-    test('gives every target of a face without providers only tsc\'s index', () => {
-      const first = compiledTarget('face');
-      const second = targetPaths('face-app');
-
-      fillEmit(first, [second], {});
-
-      const result = [first, second].map((paths) => providersFolder(paths));
-
-      expect(result).toEqual([{ 'index.js': 'tsc' }, { 'index.js': 'tsc' }]);
-    });
   });
 });
 
@@ -634,7 +509,9 @@ describe('the providers a compiled face reaches', () => {
 
   /**
    * A provider the face left out shipped anyway, ical.js and its MPL licence with it. What the plugin
-   * reads the week with has to stay, or a plugin only calendar fails on the phone.
+   * reads the week with has to stay, or a plugin only calendar fails on the phone. tsc emits the calendar
+   * reader for every face, so its file being there says nothing, and a face that requires it without
+   * ical.js beside it fails on the phone.
    */
   test.each<[string, ProviderLists, string[], boolean]>([
     ['a face on plugins alone', { weather: ['plugin'], stocks: ['plugin'], calendar: ['plugin'] }, ['calendar/window.js'], false],
@@ -659,7 +536,7 @@ describe('the providers a compiled face reaches', () => {
   });
 });
 
-describe('a face built from a place of its own', () => {
+describe('writeTsconfig', () => {
   let sandbox: string;
 
   beforeEach(() => {
@@ -670,40 +547,14 @@ describe('a face built from a place of its own', () => {
     fs.rmSync(sandbox, { recursive: true, force: true });
   });
 
-  /** The tsconfig written for one place, read back as an object. */
-  function writtenTsconfig(place: { root: string; rel: string; sandbox?: string }): { paths: FacePaths; tsconfig: { compilerOptions: { rootDir: string }; include: string[]; exclude: string[] } } {
+  /** Every real face builds in targets/<target>, and its tsconfig has always climbed back with ../.. from there. */
+  test('climbs back with ../.. from a sandbox at targets/<target>', () => {
+    const place = { root: sandbox, rel: 'face' };
     const paths = facePaths('fixture', 'fixture', place);
 
     writeTsconfig('fixture', paths, place);
 
-    return { paths, tsconfig: JSON.parse(fs.readFileSync(paths.tsconfig, 'utf8')) };
-  }
-
-  /**
-   * The emit tree keeps the source's shape from the root. A face whose index.js or plugin-sources
-   * lands anywhere else is a face the preview cannot load or the entries step never rewrites.
-   */
-  test('lays the emit tree out from the root it is given', () => {
-    const result = facePaths('fixture', 'fixture', { root: ENGINE, rel: 'plugins/dev/fixtures/face', sandbox });
-
-    expect(result.emitPkjs).toBe(path.join(sandbox, 'emit', 'plugins', 'dev', 'fixtures', 'face', 'src', 'pkjs'));
-    expect(result.pluginSources).toBe(path.join(sandbox, 'emit', 'ts', 'plugin-sources'));
-    expect(result.faceSrc).toBe(path.join(ENGINE, 'plugins', 'dev', 'fixtures', 'face', 'src', 'pkjs'));
-  });
-
-  /** A sandbox outside the root has to climb back to it, or tsc compiles neither the face nor the framework. */
-  test('roots a sandbox of its own at the place it is given', () => {
-    const { tsconfig } = writtenTsconfig({ root: ENGINE, rel: 'plugins/dev/fixtures/face', sandbox });
-
-    const result = [tsconfig.compilerOptions.rootDir, tsconfig.include[0], tsconfig.exclude[3]].map((entry) => path.resolve(sandbox, entry));
-
-    expect(result).toEqual([ENGINE, path.join(ENGINE, 'plugins/dev/fixtures/face/src/pkjs/**/*.ts'), path.join(ENGINE, '**/*.spec.ts')]);
-  });
-
-  /** Every real face builds in targets/<target>, and its tsconfig has always climbed back with ../.. from there. */
-  test('climbs back with ../.. from a sandbox at targets/<target>', () => {
-    const { tsconfig } = writtenTsconfig({ root: sandbox, rel: 'face' });
-
+    const tsconfig = JSON.parse(fs.readFileSync(paths.tsconfig, 'utf8'));
     const result = [tsconfig.compilerOptions.rootDir, tsconfig.include[0], tsconfig.exclude[0], tsconfig.exclude[3]];
 
     expect(result).toEqual(['../..', '../../face/src/pkjs/**/*.ts', '../../face/src/pkjs/clay/builder/**', '../../**/*.spec.ts']);

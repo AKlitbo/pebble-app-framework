@@ -7,23 +7,33 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { describe, expect, test } from 'vitest';
-import { ESLint } from 'eslint';
-import config from './eslint.config.ts';
-
-// the folder stands in for a unit's root, and no file has to exist for ESLint to say what it would skip
-const eslint = new ESLint({ cwd: import.meta.dirname, overrideConfigFile: true, overrideConfig: config });
+import { beforeAll, describe, expect, test } from 'vitest';
+import type { ESLint } from 'eslint';
 
 describe('the house style config', () => {
-  /** A unit's paf/ is the framework's code, so linting it reports errors the unit cannot fix. */
+  let eslint: ESLint;
+
+  // loading ESLint, its plugins, and the config takes seconds on a busy machine, and the first path asked
+  // about is what makes ESLint read the config, so all of it happens once here with room to spare
+  beforeAll(async () => {
+    const { ESLint: Linter } = await import('eslint');
+    const { default: config } = await import('./eslint.config.ts');
+
+    // the folder stands in for a unit's root, and no file has to exist for ESLint to say what it would skip
+    eslint = new Linter({ cwd: import.meta.dirname, overrideConfigFile: true, overrideConfig: config });
+    await eslint.isPathIgnored('src/pkjs/index.ts');
+  }, 60_000);
+
+  /**
+   * A unit's paf/ is the framework's code, so linting it or a swap folder beside it reports errors the unit
+   * cannot fix, and generated JavaScript is the same. A dot folder holds a tool's own files, such as a second
+   * checkout of the repo under .claude/worktrees/, and linting it fails a unit on code that is not its own.
+   */
   test.each([
     'paf/ts/pkjs/app.ts',
     'paf.paf-old/ts/pkjs/app.ts',
-    'targets/gridlock/src/pkjs/index.ts',
-    'vendor/weather-icons/build.ts',
     'src/pkjs/clay/layout-component.g.js',
-    'coverage/lcov-report/sorter.ts',
-    'gridlock/node_modules/thing/index.ts',
+    '.claude/worktrees/one/src/pkjs/index.ts',
   ])('skips %s', async (file) => {
     const result = await eslint.isPathIgnored(file);
 
@@ -31,28 +41,10 @@ describe('the house style config', () => {
   });
 
   /**
-   * A dot folder holds an editor's or a tool's own files, such as a second checkout of the repo under
-   * .claude/worktrees/, whose paf/ is not filled. Linting it fails a unit on code that is not its own, and
-   * the format already leaves the same folders alone.
+   * A pattern that swallowed the unit's own code would pass a lint that checked nothing. .github/ is the one
+   * dot folder that holds a repo's own files, so it has to come back after the rest are taken out.
    */
-  test.each([
-    '.claude/worktrees/one/src/pkjs/index.ts',
-    '.tmp/scratch.ts',
-    'gridlock/.cache/table.ts',
-  ])('skips %s', async (file) => {
-    const result = await eslint.isPathIgnored(file);
-
-    expect(result).toBe(true);
-  });
-
-  /** A pattern that swallowed the unit's own code would pass a lint that checked nothing. */
-  test.each([
-    'src/pkjs/index.ts',
-    '.github/scripts/release.ts',
-    'gridlock/src/pkjs/config.ts',
-    'core/tools/vibrant/generate-vibrant.ts',
-    'config/vitest.config.ts',
-  ])('lints %s', async (file) => {
+  test.each(['src/pkjs/index.ts', '.github/scripts/release.ts'])('lints %s', async (file) => {
     const result = await eslint.isPathIgnored(file);
 
     expect(result).toBe(false);

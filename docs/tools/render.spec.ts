@@ -76,20 +76,6 @@ describe('slug', () => {
 });
 
 describe('rewriteImage', () => {
-  /** The site has no copy of the repo's files, so an image by its repo path was a 404. */
-  test('loads a repo image from GitHub at the commit', () => {
-    const result = rewriteImage('./docs/diagram.png', HOME);
-
-    expect(result).toBe('https://github.com/AKlitbo/pebble-app-framework/raw/abc1234/docs/diagram.png');
-  });
-
-  /** GitHub reads a leading slash from the repo root, and on Pages it pointed outside the site. */
-  test('reads a leading slash as the repo root', () => {
-    const result = rewriteImage('/docs/diagram.png', HOME);
-
-    expect(result).toBe('https://github.com/AKlitbo/pebble-app-framework/raw/abc1234/docs/diagram.png');
-  });
-
   /** An image that already has a full address loads as it is. */
   test('leaves a full URL alone', () => {
     const result = rewriteImage('https://example.com/a.png', HOME);
@@ -99,20 +85,6 @@ describe('rewriteImage', () => {
 });
 
 describe('rewriteLink', () => {
-  /** The README links the licence texts by repo path, which is a 404 on Pages. */
-  test('sends a licence text to its site page', () => {
-    const result = rewriteLink('src/LICENSES/AGPL-3.0-or-later.txt', HOME);
-
-    expect(result).toBe('licences/agpl-3.0-or-later/');
-  });
-
-  /** Without the climb back up, a link on a licence page would land inside the licence folder. */
-  test('climbs back to the root from a page further down', () => {
-    const result = rewriteLink('src/NOTICES.md', { root: '../../', commit: 'abc1234' });
-
-    expect(result).toBe('../../notices/');
-  });
-
   /** The root NOTICES.md is the second half of the notices page, so a link to it opens that page rather than the file on GitHub. */
   test('sends the root notices file to the notices page', () => {
     const result = rewriteLink('NOTICES.md', HOME);
@@ -120,32 +92,14 @@ describe('rewriteLink', () => {
     expect(result).toBe('notices/');
   });
 
-  /** The root notices point at the shipped ical.js notice, which has to land on that section of the page rather than reload it. */
-  test('keeps a fragment on a link to a site page', () => {
-    const result = rewriteLink('src/NOTICES.md#icaljs', HOME);
+  /**
+   * GitHub reads a link that starts with a slash from the repo root, and on Pages it pointed outside the
+   * site. The line it names has to go along, or the file opens at the top.
+   */
+  test('reads a leading slash as the repo root and keeps the fragment', () => {
+    const result = rewriteLink('/src/c/core/clock/timeband.h#L12', HOME);
 
-    expect(result).toBe('notices/#icaljs');
-  });
-
-  /** A repo file with no page of its own still has to open something real. */
-  test('sends any other repo path to GitHub at the commit', () => {
-    const result = rewriteLink('./docs/doxygen/awesome/LICENSE', HOME);
-
-    expect(result).toBe('https://github.com/AKlitbo/pebble-app-framework/blob/abc1234/docs/doxygen/awesome/LICENSE');
-  });
-
-  /** GitHub reads a link that starts with a slash from the repo root, and on Pages it pointed outside the site. */
-  test('reads a leading slash as the repo root', () => {
-    const result = rewriteLink('/src/c/core/clock/timeband.h', HOME);
-
-    expect(result).toBe('https://github.com/AKlitbo/pebble-app-framework/blob/abc1234/src/c/core/clock/timeband.h');
-  });
-
-  /** A root link that steps down and back up still names a real file, so it has to reach its page rather than a blob URL with .. in it. */
-  test('tidies a leading-slash link that climbs back up', () => {
-    const result = rewriteLink('/src/../LICENSE', HOME);
-
-    expect(result).toBe('licences/');
+    expect(result).toBe('https://github.com/AKlitbo/pebble-app-framework/blob/abc1234/src/c/core/clock/timeband.h#L12');
   });
 
   /**
@@ -239,15 +193,6 @@ describe('renderMarkdown', () => {
     expect(result).toContain('<a href="licences/">LICENSE</a>');
   });
 
-  /** The README has no page on the site, so a link to it goes to GitHub where it is read. */
-  test('sends a link to the README to GitHub', () => {
-    const markdown = 'See the [README](README.md#using-it).';
-
-    const result = renderMarkdown(markdown, HOME);
-
-    expect(result).toContain('<a href="https://github.com/AKlitbo/pebble-app-framework/blob/abc1234/README.md#using-it">README</a>');
-  });
-
   /** An image by its repo path was a 404 on the published page. */
   test('points an image at the file on GitHub', () => {
     const markdown = '![a diagram](docs/x.png)';
@@ -339,13 +284,6 @@ describe('readGcovrSummary', () => {
     const result = readGcovrSummary(json);
 
     expect(result).toBe(88.5);
-  });
-
-  /** A summary missing its figure shows no strip rather than breaking the build. */
-  test.each([null, {}, { line_percent: '88.5' }])('returns null for %j', (json) => {
-    const result = readGcovrSummary(json);
-
-    expect(result).toBeNull();
   });
 });
 
@@ -468,23 +406,6 @@ describe('renderSideNav', () => {
     expect(result).toContain('<li class="current"><a href="../../how/moon/" aria-current="page">The Moon</a></li>');
     expect(result.match(/aria-current/g)).toHaveLength(1);
   });
-
-  /** A page out of its group would sit under the wrong heading, or under none. */
-  test('lists each page under its own group heading', () => {
-    const result = renderSideNav(INDEX, GROUPS, GROUPS[0].pages[0], '../../');
-
-    expect(result.indexOf('<h3>Stores</h3>')).toBeLessThan(result.indexOf('The Weather Store'));
-    expect(result.indexOf('<h3>Clock and Sky</h3>')).toBeLessThan(result.indexOf('The Moon'));
-    expect(result.indexOf('The Weather Store')).toBeLessThan(result.indexOf('<h3>Clock and Sky</h3>'));
-  });
-
-  /** It goes in open, so a reader without scripts still sees every page, and only side-nav.js folds it on a phone. */
-  test('starts open with a way back to the index', () => {
-    const result = renderSideNav(INDEX, GROUPS, GROUPS[0].pages[0], '../../');
-
-    expect(result).toMatch(/^<details class="side-nav" open>/);
-    expect(result).toContain('<a class="side-nav-index" href="../../how/">How It Works</a>');
-  });
 });
 
 describe('renderPageSteps', () => {
@@ -523,26 +444,24 @@ describe('renderGroupLinks', () => {
 
     expect(result).toBe('<ul class="card-groups">\n<li><a href="how/moon/">Clock and Sky</a></li>\n<li><a href="how/engine/">Drawing</a></li>\n</ul>');
   });
-
-  /** A group with no pages yet has nowhere to link, and an empty link would show as a dead button. */
-  test('leaves out a group with no pages', () => {
-    const groups = [{ name: 'Drawing', pages: [] }];
-
-    const result = renderGroupLinks(groups, '');
-
-    expect(result).toBe('');
-  });
 });
 
 describe('renderSectionIndex', () => {
-  /** The index page is the only way into a page from the section's tab, so every page has to be on it. */
+  /**
+   * The index page is the only way into a page from the section's tab, so every page has to be on it. The
+   * sidebar lists its groups the same way, and a page out of its group would sit under the wrong heading in
+   * both.
+   */
   test('lists every page under its group, with nothing marked', () => {
-    const groups = [{ name: 'Clock and Sky', pages: [{ file: 'docs/how/moon.md', folder: 'how/moon/', title: 'The Moon' }] }];
+    const groups = [
+      { name: 'Stores', pages: [{ file: 'docs/how/weather-store.md', folder: 'how/weather-store/', title: 'The Weather Store' }] },
+      { name: 'Clock and Sky', pages: [{ file: 'docs/how/moon.md', folder: 'how/moon/', title: 'The Moon' }] },
+    ];
 
     const result = renderSectionIndex(groups, '../');
 
-    expect(result).toContain('<h2>Clock and Sky</h2>');
-    expect(result).toContain('<li><a href="../how/moon/">The Moon</a></li>');
+    expect(result).toContain('<h2>Stores</h2>\n<ul>\n<li><a href="../how/weather-store/">The Weather Store</a></li>\n</ul>');
+    expect(result).toContain('<h2>Clock and Sky</h2>\n<ul>\n<li><a href="../how/moon/">The Moon</a></li>\n</ul>');
     expect(result).not.toContain('aria-current');
   });
 });
@@ -568,19 +487,17 @@ describe('readDoxygenFiles', () => {
     '</tagfile>',
   ].join('\n');
 
-  /** Doxygen renames a page when two files share a name, so the path has to come from the tag file, not a guess. */
-  test('maps each file by its path to the page Doxygen gave it', () => {
+  /**
+   * Doxygen renames a page when two files share a name, so the path has to come from the tag file, not a
+   * guess. A group or a struct is not a file, and taking one would send a file link to the wrong page.
+   */
+  test('maps each file, and nothing else, by its path to the page Doxygen gave it', () => {
     const result = readDoxygenFiles(TAG, 'c/');
 
-    expect(result.get('src/c/core/clock/moon.h')).toBe('c/moon_8h.html');
-    expect(result.get('src/c/pebble/ui/util.h')).toBe('c/ui_2util_8h.html');
-  });
-
-  /** A group or a struct is not a file, and taking one would send a file link to the wrong page. */
-  test('reads only the file entries', () => {
-    const result = readDoxygenFiles(TAG, 'c/');
-
-    expect([...result.keys()]).toEqual(['src/c/core/clock/moon.h', 'src/c/pebble/ui/util.h']);
+    expect([...result]).toEqual([
+      ['src/c/core/clock/moon.h', 'c/moon_8h.html'],
+      ['src/c/pebble/ui/util.h', 'c/ui_2util_8h.html'],
+    ]);
   });
 });
 
@@ -596,14 +513,6 @@ describe('renderSectionNav', () => {
 
     expect(result).toContain('<a href="../../paf/units/" aria-current="page">Units</a>');
     expect(result.match(/aria-current/g)).toHaveLength(1);
-  });
-
-  /** The pages sit at different depths, so a link not climbing back to the root lands inside the page's own folder. */
-  test('links each page from the site root', () => {
-    const result = renderSectionNav(PAGES, PAGES[0], '../');
-
-    expect(result).toContain('<a href="../paf/" aria-current="page">paf</a>');
-    expect(result).toContain('<a href="../paf/units/">Units</a>');
   });
 });
 

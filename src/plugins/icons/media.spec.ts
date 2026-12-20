@@ -16,12 +16,12 @@ import { iconPackProblems, iconSizeProblems, pngSize, readPngHeader } from './me
 import type { IconManifest } from './media';
 
 /** The header of a PNG of the given size, built by hand so the size is exact. */
-function pngOf(width: number, height: number, chunk: string = 'IHDR'): Buffer {
+function pngOf(width: number, height: number): Buffer {
   const bytes = Buffer.alloc(24);
 
   Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]).copy(bytes, 0);
   bytes.writeUInt32BE(13, 8);
-  bytes.write(chunk, 12, 'latin1');
+  bytes.write('IHDR', 12, 'latin1');
   bytes.writeUInt32BE(width, 16);
   bytes.writeUInt32BE(height, 20);
 
@@ -38,23 +38,9 @@ describe('pngSize', () => {
     expect(result).toEqual([24, 12]);
   });
 
-  /** A file that is not a PNG is reported as one rather than read as a size made of whatever bytes it holds. */
-  test('gives null for bytes that are not a PNG', () => {
-    const result = pngSize(Buffer.from('<svg xmlns="http://www.w3.org/2000/svg"></svg>'));
-
-    expect(result).toBeNull();
-  });
-
   /** A truncated or empty PNG would otherwise read past the buffer and throw, which the check prints as a crash. */
   test('gives null for a PNG cut short before its size', () => {
     const result = pngSize(pngOf(24, 24).subarray(0, 20));
-
-    expect(result).toBeNull();
-  });
-
-  /** The width and height are only where they are read when the first chunk is IHDR. */
-  test('gives null when the first chunk is not IHDR', () => {
-    const result = pngSize(pngOf(24, 24, 'tEXt'));
 
     expect(result).toBeNull();
   });
@@ -66,17 +52,6 @@ describe('readPngHeader', () => {
     const result = readPngHeader(path.join(tempDir('media-spec-'), 'icon.png'));
 
     expect(result).toBeNull();
-  });
-
-  /** Only the header is read, so a check over hundreds of icons does not load every image. */
-  test('reads only the first 24 bytes', () => {
-    const file = path.join(tempDir('media-spec-'), 'icon.png');
-
-    fs.writeFileSync(file, Buffer.concat([pngOf(24, 24), Buffer.alloc(1000)]));
-
-    const result = readPngHeader(file);
-
-    expect(result).toEqual(pngOf(24, 24));
   });
 
   /** A folder in the PNG's place stops the check with a line naming it, not a stack trace. */

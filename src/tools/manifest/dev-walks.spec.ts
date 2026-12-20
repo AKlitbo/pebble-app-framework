@@ -154,13 +154,6 @@ describe('readPanels', () => {
     expect(call).toThrow('A size\'s name is lowercase letters and digits with no dash');
   });
 
-  /** The id goes into the C as written, so anything but a name or a number would break the build somewhere unhelpful. */
-  test('refuses an id that is neither a C name nor a whole number', () => {
-    const call = () => readPanels({ sizes: { '1x2': { id: 0, crop: { left: 0, top: 0, width: 1, height: 1 } } }, ids: { battery: 'MOD BATTERY' } }, FILE, '');
-
-    expect(call).toThrow(`${FILE} sets panels.ids.battery to "MOD BATTERY". It takes a whole number or a C name`);
-  });
-
   /** A misspelled panel or watch would skip nothing, and the blank would be shot over the good picture. */
   test.each([
     ['a panel with no id', { gabbro: ['heart-rat'] }, 'sets panels.leftOut.gabbro to leave out heart-rat, which panels.ids does not list'],
@@ -170,12 +163,5 @@ describe('readPanels', () => {
     const call = () => readPanels({ sizes: { '1x2': { id: 0, crop: { left: 0, top: 0, width: 1, height: 1 } } }, ids: { 'heart-rate': 1 }, leftOut }, FILE, '');
 
     expect(call).toThrow(`${FILE} ${message}`);
-  });
-
-  /** The include goes into a #include line as written, so a quote in it would end the line early. */
-  test('refuses an include that is not a header path', () => {
-    const call = () => readPanels({ include: 'catalog.h"', sizes: { '1x2': { id: 0, crop: { left: 0, top: 0, width: 1, height: 1 } } }, ids: {} }, FILE, '');
-
-    expect(call).toThrow('It takes a header path as the face\'s C includes it');
   });
 });

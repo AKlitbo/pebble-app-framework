@@ -75,8 +75,12 @@ function writeFramework({ version = '3.0.0', project = '.' } = {}) {
 }
 
 describe('prepare-release', () => {
-  /** The notes are what the release page shows, and the outputs are what the later steps build and publish with. */
-  test('writes the notes from the changelog entry and hands on the face, version and title', async () => {
+  /**
+   * The notes are what the release page shows, and the outputs are what the later steps build and publish
+   * with. paf/ holds a tag's shipped files with no git to ask, so the framework is named by the version its
+   * package.json carries.
+   */
+  test('writes the notes from the changelog entry and hands on the face, version, title, and framework', async () => {
     writeFace('.');
 
     const { core } = await prepare();
@@ -88,6 +92,7 @@ describe('prepare-release', () => {
     expect(core.setOutput).toHaveBeenCalledWith('version', '1.11.0');
     expect(core.setOutput).toHaveBeenCalledWith('title', 'LCARS Stardate 1.11.0');
     expect(core.setOutput).toHaveBeenCalledWith('notes-file', notesFile);
+    expect(core.setOutput).toHaveBeenCalledWith('engine-tag', 'v3.0.0');
     expect(fs.readFileSync(notesFile, 'utf8')).toBe('Released 2026-09-07.\n\n### Added\n\n- Added a Next Alarm readout.\n');
   });
 
@@ -129,25 +134,6 @@ describe('prepare-release', () => {
     expect(core.setFailed).toHaveBeenCalledWith('Version 1.11.0-rc.1+b5 is not shaped X.Y.Z or X.Y.Z-label, such as 1.11.0 or 1.11.0-rc.1.');
   });
 
-  /** A trailing comma in the root package.json crashed the step with a stack trace that named no file. */
-  test('names a package.json that is not valid JSON', async () => {
-    writeFace('.', { version: null });
-    fs.writeFileSync(path.join(workspace, 'package.json'), '{ "version": "1.11.0", }');
-
-    const { core } = await prepare();
-
-    expect(core.setFailed).toHaveBeenCalledWith(expect.stringMatching(/^package\.json is missing or is not valid JSON\./));
-  });
-
-  /** With no version anywhere the message read "package.json says undefined", which names no fix. */
-  test('says when neither the appinfo nor the repo sets a version', async () => {
-    writeFace('.', { version: null });
-
-    const { core } = await prepare();
-
-    expect(core.setFailed).toHaveBeenCalledWith('Tag lcars-stardate-v1.11.0 says version 1.11.0, but neither pebble.appinfo.json nor package.json sets a version.');
-  });
-
   /** A tag typed with the wrong version would publish a release whose name disagrees with what the watch reports. */
   test('stops when the tag version disagrees with the appinfo', async () => {
     writeFace('.', { version: '1.10.0' });
@@ -164,6 +150,24 @@ describe('prepare-release', () => {
     const { core } = await prepare();
 
     expect(core.setFailed).toHaveBeenCalledWith("CHANGELOG.md has [1.11.0] dated 'Unreleased'. Date the heading, such as 1.11.0 - 2026-09-07, before releasing.");
+  });
+
+  /** A version nobody wrote up has no notes to publish, and reading the missing entry would crash the step with a stack trace. */
+  test('stops when the changelog has no entry for the version', async () => {
+    writeFace('.', { changelog: '## [1.10.0] - 2026-08-26\n\n- Added two date formats.\n' });
+
+    const { core } = await prepare();
+
+    expect(core.setFailed).toHaveBeenCalledWith('CHANGELOG.md has no [1.11.0] entry. Write it before releasing.');
+  });
+
+  /** A dated heading with nothing under it would publish a release with blank notes. */
+  test('stops on a changelog entry with nothing in it', async () => {
+    writeFace('.', { changelog: '## [1.11.0] - 2026-09-07\n\n## [1.10.0] - 2026-08-26\n\n- Added two date formats.\n' });
+
+    const { core } = await prepare();
+
+    expect(core.setFailed).toHaveBeenCalledWith('The [1.11.0] entry in CHANGELOG.md is empty. Write it before releasing.');
   });
 
   /** A moved or pushed again tag would build for minutes and only then collide with the release already out. */
@@ -183,17 +187,6 @@ describe('prepare-release', () => {
     const { core } = await prepare(({ command, args }) => (command === 'gh' ? { exitCode: 4, stderr: 'HTTP 401: Bad credentials\n' } : UNRELEASED({ command, args })));
 
     expect(core.setFailed).toHaveBeenCalledWith('gh could not check whether lcars-stardate-v1.11.0 is already released. HTTP 401: Bad credentials');
-  });
-
-  /** paf/ holds a tag's shipped files with no git to ask, so the release names the version its package.json carries. */
-  test('names the framework by the version in paf/package.json', async () => {
-    writeFace('.');
-    writeFramework({ version: '3.0.0' });
-
-    const { core } = await prepare();
-
-    expect(core.setFailed).not.toHaveBeenCalled();
-    expect(core.setOutput).toHaveBeenCalledWith('engine-tag', 'v3.0.0');
   });
 
   /** A paf/ with no version gives no way to tell which release it holds, so the release stops. */

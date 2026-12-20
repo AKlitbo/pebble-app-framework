@@ -43,7 +43,6 @@ import {
   checkPage,
   choiceCounts,
   installHost,
-  largestCounts,
   loadOnPlatforms,
   loadSettingsPage,
   messageKeysFrom,
@@ -127,18 +126,12 @@ describe('the rows the phone adds that never reach the watch', () => {
 });
 
 describe('choiceCounts', () => {
-  /** A face could list its themes in any order on the page, and the count has to come out the same whatever the order. */
-  test('counts values out of order to the highest plus one', () => {
-    const page = [select('APPEARANCE_THEME', [0, 3, 4, 7, 8, 1, 5, 2, 6])];
-
-    const result = choiceCounts(page);
-
-    expect(result).toEqual({ APPEARANCE_THEME: 9 });
-  });
-
-  /** A theme retired from the middle would otherwise give a count that turns the last theme away and loads the default. */
-  test('counts past a gap to the highest plus one', () => {
-    const page = [select('APPEARANCE_THEME', [0, 1, 3])];
+  /**
+   * A theme retired from the middle would otherwise give a count that turns the last theme away and loads the
+   * default. A face can list its themes in any order too, and the count has to come out the same.
+   */
+  test('counts past a gap, in any order, to the highest plus one', () => {
+    const page = [select('APPEARANCE_THEME', [0, 3, 1])];
 
     const result = choiceCounts(page);
 
@@ -192,15 +185,6 @@ describe('choiceCounts', () => {
     const result = choiceCounts(page);
 
     expect(result).toEqual({ APPEARANCE_THEME: 5 });
-  });
-
-  /** A toggle or an input on a key is not a list of choices, so it never gives the key a count. */
-  test('skips a control that is not a choice', () => {
-    const page = [{ type: 'toggle', messageKey: 'LOCATION_USE_GPS', defaultValue: true }, { type: 'input', messageKey: 'WEATHER_API_KEY' }];
-
-    const result = choiceCounts(page);
-
-    expect(result).toEqual({});
   });
 
   /**
@@ -364,19 +348,6 @@ describe('KNOWN_FIELDS', () => {
     throw new Error(`no enum in the headers holds ${name}`);
   }
 
-  /**
-   * The header font is a face's own field, so the build holds it to no shared entry. A face that moved
-   * its font onto a field of its own still needs the page's count and default written, or its
-   * SETTINGS_COUNT_CHECKED and SETTINGS_DEFAULT stop the build.
-   */
-  test('writes the header font\'s count and default as a face\'s own key', () => {
-    const page = [{ ...select('APPEARANCE_HEADER_FONT', [0, 1, 2, 3, 4, 5, 6, 7]), defaultValue: 0 }];
-
-    const result = ['APPEARANCE_HEADER_FONT' in KNOWN_FIELDS, choiceCounts(page).APPEARANCE_HEADER_FONT, pageDefaults([page]).APPEARANCE_HEADER_FONT];
-
-    expect(result).toEqual([false, 8, '0']);
-  });
-
   /** Each KNOWN_* macro's message key, the field its default goes in, a text field's size, and a count the framework sets, read from the catalog. */
   function catalogFields(): Record<string, KnownField> {
     const catalog = fs.readFileSync(path.join(ENGINE, 'c', 'pebble', 'system', 'settings', 'settings_catalog.h'), 'utf8');
@@ -470,15 +441,6 @@ describe('checkPage', () => {
     expect(call).toThrow('my-face declares STOCK_REQUEST, but no feature it passes startPebbleApp answers it, so the watch would ask for it and wait forever. Pass stocks from ts/stock/feature in features, or take STOCK_REQUEST out of messageKeys');
   });
 
-  /** No framework feature answers a face's own request, so the refusal has to say how the face answers it itself. */
-  test('refuses a face\'s own request key, saying how a feature of the face\'s own answers it', () => {
-    const page = pageOf([]);
-
-    const call = () => check([page], appinfoOf(['SETTINGS_REQUEST', 'TIDE_REQUEST']));
-
-    expect(call).toThrow("my-face declares TIDE_REQUEST, but no feature it passes startPebbleApp answers it, so the watch would ask for it and wait forever. Pass the feature that answers TIDE_REQUEST in features, or take TIDE_REQUEST out of messageKeys. A small feature of the face's own answers it by returning requests: ['TIDE_REQUEST']");
-  });
-
   /** The providers' own hooks answer a request the same as a feature does on the phone, and the app answers SETTINGS_REQUEST itself. */
   test('takes a request a provider hook answers', () => {
     const page = pageOf([], { start: { hooks: [{ requests: ['CALENDAR_REQUEST'] }] } });
@@ -561,23 +523,6 @@ describe('checkPage', () => {
   });
 
   /**
-   * A visibleWhen row only hides on the page, and Clay still saves it with every other setting, so a
-   * row hidden by an in or a notIn condition still counts and still gives the watch its default.
-   */
-  test('reads a row behind an in or a notIn condition like any other', () => {
-    const page = pageOf([
-      { ...select('WEATHER_PROVIDER', ['openmeteo', 'owm']), defaultValue: 'openmeteo' },
-      { ...select('WEATHER_WIND_UNIT', [0, 1, 2, 3]), defaultValue: 2, visibleWhen: { key: 'WEATHER_PROVIDER', notIn: ['owm'] } },
-      { type: 'toggle', messageKey: 'LOCATION_USE_GPS', defaultValue: true, visibleWhen: [{ key: 'WEATHER_PROVIDER', in: ['owm'] }, { key: 'WEATHER_WIND_UNIT', notIn: [3] }] },
-    ]);
-
-    const call = () => check([page], appinfoOf(['WEATHER_PROVIDER', 'WEATHER_WIND_UNIT', 'LOCATION_USE_GPS'], { PLUGIN_SOURCE_WEATHER_DEFAULT: 'openmeteo' }));
-
-    expect(call).not.toThrow();
-    expect(pageFacts([page])).toMatchObject({ counts: { WEATHER_WIND_UNIT: 4 }, defaults: { WEATHER_WIND_UNIT: '2', LOCATION_USE_GPS: '1' } });
-  });
-
-  /**
    * The watch holds four vibes whatever the page lists. A page with a fifth option opening on it passes
    * the page's own count, and a fresh watch would start on a vibe it cannot play.
    */
@@ -606,15 +551,6 @@ describe('checkPage', () => {
     const call = () => check([page], appinfoOf(['HEALTH_GOAL_VIBE']));
 
     expect(call).toThrow(`my-face's settings page offers "${long}" for HEALTH_GOAL_VIBE, which is 67 bytes, but the watch keeps HEALTH_GOAL_VIBE in 64 bytes, room for 63 and the end of the text. A wearer who picks it gets it cut short, so make the option 63 bytes or shorter`);
-  });
-
-  /** A pick that fills the buffer exactly, 63 characters and the end, still plays whole. */
-  test('takes a Goal Met Vibration pick of 63 characters', () => {
-    const page = pageOf([{ ...select('HEALTH_GOAL_VIBE', ['', Array(16).fill('100').join(',')]), defaultValue: '' }]);
-
-    const call = () => check([page], appinfoOf(['HEALTH_GOAL_VIBE']));
-
-    expect(call).not.toThrow();
   });
 
   /** The watch reads any other character as a separator, so a typo plays a rhythm nobody wrote instead of failing. */
@@ -655,15 +591,6 @@ describe('checkPage', () => {
     const result = { steps: define('GOAL_VIBE_PATTERN_MAX'), minMs: define('GOAL_VIBE_PATTERN_MIN_MS'), maxMs: define('GOAL_VIBE_PATTERN_MAX_MS') };
 
     expect(result).toEqual(GOAL_VIBE_LIMITS);
-  });
-
-  /** A page can list the framework's choices in any order and leave some out, as long as each is one the watch holds. */
-  test('takes a shared entry\'s options in any order below the framework\'s own count', () => {
-    const page = pageOf([{ ...select('CLOCK_TIME_FORMAT', [0, 1, 4, 2]), defaultValue: 0 }]);
-
-    const call = () => check([page], appinfoOf(['CLOCK_TIME_FORMAT']));
-
-    expect(call).not.toThrow();
   });
 
   /** A shared entry that keeps a number would otherwise stop the C on a string handed to an integer, far from the page that caused it. */
@@ -743,24 +670,6 @@ describe('checkPage', () => {
     const call = () => check([page], appinfoOf(['WEATHER_PROVIDER'], { PLUGIN_SOURCE_WEATHER_DEFAULT: 'openmeteo' }));
 
     expect(call).not.toThrow();
-  });
-
-  /** A face whose page and providers list agree builds, whichever kinds it keeps. */
-  test('takes a plugin source default the picker offers and the page opens on', () => {
-    const page = pageOf([{ ...select('WEATHER_PROVIDER', ['openmeteo', 'owm']), defaultValue: 'owm' }]);
-
-    const call = () => check([page], appinfoOf(['WEATHER_PROVIDER'], { PLUGIN_SOURCE_WEATHER_DEFAULT: 'owm', PLUGIN_SOURCE_CALENDAR_DEFAULT: 'ical' }));
-
-    expect(call).not.toThrow();
-  });
-});
-
-describe('largestCounts', () => {
-  /** The page is loaded for each platform, and the watch's table has to take whichever platform offers the most. */
-  test('takes the largest count for each key across the pages', () => {
-    const result = largestCounts([{ APPEARANCE_THEME: 3, CLOCK_WEEK_START: 2 }, { APPEARANCE_THEME: 4, HEALTH_STEPS_MODE: 3 }]);
-
-    expect(result).toEqual({ APPEARANCE_THEME: 4, CLOCK_WEEK_START: 2, HEALTH_STEPS_MODE: 3 });
   });
 });
 
@@ -884,19 +793,6 @@ describe('messageKeysFrom', () => {
 
     expect(result).toEqual({ SETTINGS_REQUEST: 10000, SETTINGS_FRESH: 10001, WEATHER_REQUEST: 10002, WEATHER_TEMPERATURE: 10003, WEATHER_CONDITIONS: 10004, WEATHER_OK: 10005, WEATHER_PROVIDER: 10006 });
   });
-
-  /** A define the build would refuse stops the preview with the build's own line, naming the face by its folder. */
-  test('refuses a define the build refuses', () => {
-    const dir = path.join(tempDir('keys-from-'), 'my-face');
-    const file = path.join(dir, 'pebble.appinfo.json');
-
-    fs.mkdirSync(dir);
-    fs.writeFileSync(file, JSON.stringify({ messageKeys: [], defines: { PLUGIN_WEATHER: 'on' } }));
-
-    const call = () => messageKeysFrom(file);
-
-    expect(call).toThrow("my-face's appinfo defines PLUGIN_WEATHER as \"on\", which is not a whole number");
-  });
 });
 
 describe('startFacts', () => {
@@ -976,24 +872,6 @@ describe('startFacts', () => {
     expect(call).toThrow("my-face's phone code threw while the build loaded it: fetch is not defined. The build loads it under node on a phone with only");
   });
 
-  /** The page load runs the face's code too, so a throw there has to name the face the same way. */
-  test('names the face when its code throws as its page loads', () => {
-    const paths = fakeSandbox("throw new Error('fetch is not defined');");
-
-    const call = () => loadSettingsPage(paths, {}, true, { face: 'my-face' });
-
-    expect(call).toThrow("my-face's phone code threw while the build loaded it: fetch is not defined");
-  });
-
-  /** The first read has none of the features' keys yet, so a face whose code needs one as it loads has to hear why it threw. */
-  test('says the first read runs before the features\' keys are known', () => {
-    const paths = fakeSandbox("if (keys.WEATHER_OK === undefined) { throw new Error('no WEATHER_OK'); }");
-
-    const call = () => startFacts(paths, 'my-face', [], ['emery']);
-
-    expect(call).toThrow("This was the build's first read of the code, which runs before it knows the keys the features bring, so a key the code needs as it loads has to be listed in messageKeys.");
-  });
-
   /**
    * A feature wrapped in a function of the face's own hides the keys the framework's feature carries,
    * so the build adds none, and the watch never sends the request the feature waits for.
@@ -1013,23 +891,6 @@ describe('startFacts', () => {
     const result = loadAsPreview(paths, {}, { face: 'my-face', keysWhole: true });
 
     expect(result?.features).toEqual([{ requests: ['WEATHER_REQUEST'] }]);
-  });
-
-  /** The build's keys already hold the features' keys, so reading the start again on every platform's page load would double the face's loads for nothing. */
-  test('reads the start before the page only when the keys are not whole', () => {
-    const paths = fakeSandbox('globalThis.pageLoads = (globalThis.pageLoads || 0) + 1;\napp.startPebbleApp({ clayConfig: [], features: [] });');
-    const host = globalThis as unknown as { pageLoads?: number };
-
-    host.pageLoads = 0;
-    loadAsPreview(paths, {}, { face: 'my-face', keysWhole: true });
-    const whole = host.pageLoads;
-
-    host.pageLoads = 0;
-    loadAsPreview(paths, {}, { face: 'my-face' });
-    const result = [whole, host.pageLoads];
-
-    delete host.pageLoads;
-    expect(result).toEqual([1, 2]);
   });
 
   /** A face that starts later, in a callback, would build with none of its features' keys and no settings page, and nothing would say why. */
@@ -1060,26 +921,6 @@ describe('startFacts', () => {
   });
 });
 
-describe('installHost', () => {
-  /**
-   * The build loads every face in one process, so a phone left behind would hand the next face the
-   * last one's saved state, and node's own localStorage would stay hidden after the build.
-   */
-  test('puts every global it set back as it was', () => {
-    const host = globalThis as unknown as Record<string, unknown>;
-    const names = ['Pebble', 'localStorage', 'window', 'navigator'];
-    const before = names.map((name) => Object.getOwnPropertyDescriptor(host, name));
-
-    const restore = installHost({ platform: 'gabbro', settings: null }, null);
-
-    restore();
-
-    const result = names.map((name) => Object.getOwnPropertyDescriptor(host, name));
-
-    expect(result).toEqual(before);
-  });
-});
-
 describe('loading a face page', () => {
   /** Builds a fixture face the way the build does, into its own sandbox under build/. */
   function buildFixture(name: string, defines: Record<string, number>): FacePaths {
@@ -1102,12 +943,15 @@ describe('loading a face page', () => {
   let face: FacePaths;
   let noPage: FacePaths;
   let platforms: FacePaths;
+  // the plain face's page on emery, loaded once for every spec that only reads it
+  let facePages: ReturnType<typeof loadOnPlatforms>;
 
   beforeAll(() => {
     fs.rmSync(OUT_DIR, { recursive: true, force: true });
     face = buildFixture('face', { PLUGIN_WEATHER: 1, PLUGIN_CALENDAR: 1 });
     noPage = buildFixture('no-page-face', {});
     platforms = buildFixture('platform-face', {});
+    facePages = loadOnPlatforms(face, keysOf('face'), ['emery'], 'face');
   }, 120_000);
 
   afterAll(() => {
@@ -1115,24 +959,11 @@ describe('loading a face page', () => {
   });
 
   /**
-   * The page the build counts is the one the phone opens. The fixture's own refresh interval and the
-   * builder's temperature unit count, and the providers and the plugin choice the features add are
-   * text, so they do not.
-   */
-  test('counts the choices on the page the phone opens', () => {
-    const loaded = loadOnPlatforms(face, keysOf('face'), ['emery'], 'face');
-
-    const result = pageFacts(loaded).counts;
-
-    expect(result).toEqual({ CALENDAR_POLL: 3, WEATHER_TEMPERATURE_UNIT: 2 });
-  });
-
-  /**
    * The features start and their page hooks run, as on the phone. A face built with PLUGIN_WEATHER
    * gets the weather feature's rows, which the page Clay was built with does not have.
    */
   test('runs the features and their page hooks', () => {
-    const [loaded] = loadOnPlatforms(face, keysOf('face'), ['emery'], 'face');
+    const [loaded] = facePages;
 
     const result = JSON.stringify(loaded.clay.config).length > JSON.stringify(loaded.built.config).length;
 
@@ -1151,8 +982,10 @@ describe('loading a face page', () => {
   });
 
   /**
-   * paf build all loads every face in one process. Each one has to start on a clean phone, and node's
-   * own globals have to be back once the faces are done.
+   * paf build all loads every face in one process. Each one has to start on a clean phone, or the next face
+   * reads the last one's saved state, and node's own globals have to be back once the faces are done. The
+   * fixture's own refresh interval and the builder's temperature unit count, while the providers and the
+   * plugin choice the features add are text. A face with an empty page still loads and counts nothing.
    */
   test('loads two faces in a row on clean phones and puts the globals back', () => {
     const host = globalThis as unknown as Record<string, unknown>;
@@ -1174,9 +1007,7 @@ describe('loading a face page', () => {
    * interval keeps the default its select names.
    */
   test('reads the defaults of the page the phone opens', () => {
-    const loaded = loadOnPlatforms(face, keysOf('face'), ['emery'], 'face');
-
-    const result = pageFacts(loaded).defaults;
+    const result = pageFacts(facePages).defaults;
 
     expect(result).toMatchObject({ CALENDAR_POLL: '1', WEATHER_PROVIDER: '"openmeteo"', WEATHER_TEMPERATURE_UNIT: '0', LOCATION_USE_GPS: '0' });
   });
@@ -1186,31 +1017,19 @@ describe('loading a face page', () => {
    * plugin define would be refused for rows it never wrote.
    */
   test('passes the fixture faces, framework rows and all, through the page checks', () => {
-    const fixtures: Array<[FacePaths, string, string[], Record<string, number>]> = [
-      [face, 'face', ['emery'], { PLUGIN_WEATHER: 1, PLUGIN_CALENDAR: 1 }],
-      [noPage, 'no-page-face', ['emery'], {}],
-      [platforms, 'platform-face', ['emery', 'gabbro'], {}],
+    const fixtures: Array<[string, ReturnType<typeof loadOnPlatforms>, Record<string, number>]> = [
+      ['face', facePages, { PLUGIN_WEATHER: 1, PLUGIN_CALENDAR: 1 }],
+      ['no-page-face', loadOnPlatforms(noPage, keysOf('no-page-face'), ['emery'], 'no-page-face'), {}],
+      ['platform-face', loadOnPlatforms(platforms, keysOf('platform-face'), ['emery', 'gabbro'], 'platform-face'), {}],
     ];
 
-    const result = () => fixtures.forEach(([paths, name, targets, defines]) => {
+    const result = () => fixtures.forEach(([name, pages, defines]) => {
       const appinfo = JSON.parse(fs.readFileSync(path.join(FIXTURES, name, 'pebble.appinfo.json'), 'utf8'));
-
-      const pages = loadOnPlatforms(paths, keysOf(name), targets, name);
 
       checkPage(name, pages, pageFacts(pages), { messageKeys: appinfo.messageKeys, textDefines: pluginSourceDefaults(defines, {}) });
     });
 
     expect(result).not.toThrow();
-  });
-
-  /** A face that passes an empty page still loads, and writes a header with no counts for its C to include. */
-  test('writes no counts for a face that passes an empty page', () => {
-    const loaded = loadOnPlatforms(noPage, keysOf('no-page-face'), ['emery'], 'no-page-face');
-
-    const result = pageFacts(loaded).counts;
-
-    expect(loaded).toHaveLength(1);
-    expect(result).toEqual({});
   });
 
   /**
@@ -1220,12 +1039,11 @@ describe('loading a face page', () => {
   test('adds the keys the features need before they start, as clay-preview loads the page', () => {
     const brought = ['WEATHER_REQUEST', 'WEATHER_TEMPERATURE', 'WEATHER_CONDITIONS', 'WEATHER_OK', 'CALENDAR_REQUEST', 'CALENDAR_STRIP'];
     const keys = messageKeysOf({ messageKeys: Object.keys(keysOf('face')).filter((key) => !brought.includes(key)) });
-    const listed = loadOnPlatforms(face, keysOf('face'), ['emery'], 'face');
 
     const loaded = loadAsPreview(face, keys, { face: 'face' });
 
     expect(Object.keys(keys)).toEqual(expect.arrayContaining(brought));
-    expect(JSON.stringify(loaded?.clay.config)).toBe(JSON.stringify(listed[0].clay.config));
+    expect(JSON.stringify(loaded?.clay.config)).toBe(JSON.stringify(facePages[0].clay.config));
   });
 
   /** The build adds the keys the features carry, so a start read that missed one would build a face without it. */

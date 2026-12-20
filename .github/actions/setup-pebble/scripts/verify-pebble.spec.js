@@ -12,6 +12,7 @@ import verifyPebble from './verify-pebble.js';
 const VERSION = 'Pebble Tool v5.0.39 (active SDK: v4.17)\n';
 const SDK_LIST = 'Installed SDKs:\n4.17 (active)\n\nAvailable SDKs:\n4.33.1\n';
 const NEWER_SDK = '\x1b[1m\x1b[33mA new SDK is available: v4.33.1 (current: v4.17)\x1b[0m\n';
+const NEWER_TOOL = '\x1b[1m\x1b[33mA new pebble-tool is available: v5.0.40 (current: v5.0.39)\x1b[0m\n';
 
 // answers pebble --version and pebble sdk list, each from its own override when a spec gives one
 function pebble({ version = { stdout: VERSION }, list = { stdout: SDK_LIST } } = {}) {
@@ -76,11 +77,15 @@ describe('verify-pebble', () => {
     expect(core.summary.addRaw.mock.calls[0][0]).toContain('No module named pebble_tool');
   });
 
-  /** A newer SDK is the first thing to rule in or out when a pinned face stops building the same way. */
-  test('notes a newer SDK without failing', async () => {
-    const { core } = await verify(pebble({ version: { stdout: VERSION, stderr: NEWER_SDK } }));
+  /**
+   * A newer SDK or pebble-tool is the first thing to rule in or out when a pinned face stops building the
+   * same way. The notices come wrapped in colour codes, and left in they would stop the match.
+   */
+  test('notes a newer SDK and a newer pebble-tool without failing', async () => {
+    const { core } = await verify(pebble({ version: { stdout: VERSION, stderr: NEWER_SDK + NEWER_TOOL } }));
 
     expect(core.notice).toHaveBeenCalledWith('SDK 4.33.1 is out. This build uses 4.17.', { title: 'Newer SDK' });
+    expect(core.notice).toHaveBeenCalledWith('pebble-tool 5.0.40 is out. This build uses 5.0.39.', { title: 'Newer pebble-tool' });
     expect(core.setFailed).not.toHaveBeenCalled();
   });
 });

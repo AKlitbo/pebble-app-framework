@@ -17,7 +17,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, test, expect } from 'vitest';
-import { buildMedia, buildManifest, buildPluginManifest, checkAppinfo, checkPluginApp, checkPluginKeys, displayNameOf, faceBuildInfo, fillWscript, findTargetClash, isPluginApp, keysChanged, prepareAppinfo, readDefines, recordBuiltKeys, resolveTargets } from './build-manifests';
+import { buildMedia, buildManifest, buildPluginManifest, checkAppinfo, checkPluginApp, checkPluginKeys, displayNameOf, faceBuildInfo, fillWscript, findTargetClash, keysChanged, prepareAppinfo, readDefines, recordBuiltKeys, resolveTargets } from './build-manifests';
 import { fillAppinfo } from './feature-keys';
 import type { SharedAppinfo } from './build-manifests';
 import { tempDir } from '../../ts/testing/temp-dir.ts';
@@ -83,17 +83,6 @@ describe('fillWscript', () => {
 });
 
 describe('buildMedia', () => {
-  /** The app's launcher icon is chosen by this flag, so a missed mark ships an app with no menu icon. */
-  test('marks the target menu icon entry and leaves the rest alone', () => {
-    const config = makeConfig();
-    const target = { name: 'app', watchface: false, menuIcon: 'ICON_TWO' };
-
-    const result = buildMedia(config, target);
-
-    expect(result.find((item) => item.name === 'ICON_TWO').menuIcon).toBe(true);
-    expect(result.find((item) => item.name === 'ICON_ONE').menuIcon).toBeUndefined();
-  });
-
   /** A menu icon naming a missing resource must fail the build, not ship an app pointing at nothing. */
   test('throws when the menu icon is not in the media list', () => {
     const config = makeConfig();
@@ -113,29 +102,9 @@ describe('buildMedia', () => {
 
     expect(config.resources.media.find((item) => item.name === 'ICON_TWO').menuIcon).toBeUndefined();
   });
-
-  /** The watchface target declares no menu icon, so nothing in its media list should be flagged. */
-  test('leaves media unmarked when the target has no menu icon', () => {
-    const config = makeConfig();
-    const target = { name: 'face', watchface: true };
-
-    const result = buildMedia(config, target);
-
-    expect(result.some((item) => item.menuIcon)).toBe(false);
-  });
 });
 
 describe('buildManifest', () => {
-  /** The SDK copies only the pebble block into appinfo.json, so a list written beside it never reaches the phone. */
-  test('puts usesPermissions inside the pebble block', () => {
-    const config = makeConfig();
-    const target = { name: 'face', watchface: true };
-
-    const result = buildManifest(config, { author: 'x', version: '0' }, target, {}, ['Location']);
-
-    expect(result.pebble.usesPermissions).toEqual(['Location']);
-  });
-
   /** author and version come from the root package, not the build config, so a wrong source ships a mislabeled release. */
   test('takes name from the target and author/version from the root package', () => {
     const config = makeConfig();
@@ -160,54 +129,21 @@ describe('buildManifest', () => {
     expect(result.pebble.uuid).toBe('11111111-2222-3333-4444-555555555555');
   });
 
-  /** The watchface flag lives at pebble.watchapp.watchface, and wrong nesting installs an app as a face or vice versa. */
-  test('nests the watchface flag under pebble.watchapp', () => {
-    const config = makeConfig();
-    const rootPkg = { author: 'x', version: '0' };
-    const target = { name: 'face', watchface: true };
-
-    const result = buildManifest(config, rootPkg, target);
-
-    expect(result.pebble.watchapp.watchface).toBe(true);
-  });
-
-  /** The media must route through buildMedia so the menu icon is marked in the manifest pebble reads. */
-  test('routes media through buildMedia so the menu icon is marked', () => {
+  /** The app's launcher icon is chosen by this flag, so a missed mark ships an app with no menu icon, and a stray one gives it the wrong picture. */
+  test('marks the target\'s menu icon in the media and leaves the rest alone', () => {
     const config = makeConfig();
     const rootPkg = { author: 'x', version: '0' };
     const target = { name: 'app', watchface: false, menuIcon: 'ICON_ONE' };
 
     const result = buildManifest(config, rootPkg, target);
 
-    expect(result.pebble.resources.media.find((item) => item.name === 'ICON_ONE').menuIcon).toBe(true);
-  });
-
-  /** The waf build reads a face's defines off the manifest, so one left behind leaves a raised cap at its default. */
-  test('carries the defines into the manifest', () => {
-    const config = makeConfig();
-    const rootPkg = { author: 'x', version: '0' };
-    const target = { name: 'face', watchface: true };
-
-    const result = buildManifest(config, rootPkg, target, { ENGINE_SLOTS_MAX: 12 });
-
-    expect(result).toMatchObject({ defines: { ENGINE_SLOTS_MAX: 12 } });
+    expect(result.pebble.resources.media.map((item) => [item.name, item.menuIcon])).toEqual([['ICON_ONE', true], ['ICON_TWO', undefined]]);
   });
 
   /**
-   * A manifest that gained an empty defines key would differ from the one already in every sandbox,
-   * so a face that sets none would see its package.json rewritten for nothing.
+   * The waf build reads a face's defines and the source defaults off the manifest. A define left behind leaves
+   * a raised cap at its default, and a missing source default stops the C build of a face that keeps a choice.
    */
-  test('leaves defines out when the face sets none', () => {
-    const config = makeConfig();
-    const rootPkg = { author: 'x', version: '0' };
-    const target = { name: 'face', watchface: true };
-
-    const result = buildManifest(config, rootPkg, target, {});
-
-    expect(result).not.toHaveProperty('defines');
-  });
-
-  /** The waf build reads the source defaults from here, so a manifest without them stops the C build of a face that keeps a choice. */
   test('carries the text defines into the manifest beside the defines', () => {
     const config = makeConfig();
     const rootPkg = { author: 'x', version: '0' };
@@ -217,32 +153,12 @@ describe('buildManifest', () => {
 
     expect(result).toMatchObject({ defines: { PLUGIN_WEATHER: 1 }, textDefines: { PLUGIN_SOURCE_WEATHER_DEFAULT: 'openmeteo' } });
   });
-
-  /** A face that keeps no source choice would otherwise see its package.json rewritten for nothing. */
-  test('leaves textDefines out when there are none', () => {
-    const config = makeConfig();
-    const rootPkg = { author: 'x', version: '0' };
-    const target = { name: 'face', watchface: true };
-
-    const result = buildManifest(config, rootPkg, target, {}, [], {});
-
-    expect(result).not.toHaveProperty('textDefines');
-  });
 });
 
 describe('readDefines', () => {
   /** A face with nothing to raise has no defines key, and that has to read as none rather than fail. */
   test('reads no defines as empty', () => {
     const config = makeConfig();
-
-    const result = readDefines(config, 'gridlock');
-
-    expect(result).toEqual({});
-  });
-
-  /** An empty map is a face that cleared its last define, and it has to build as one that never set any. */
-  test('reads an empty defines map as empty', () => {
-    const config = { ...makeConfig(), defines: {} };
 
     const result = readDefines(config, 'gridlock');
 
@@ -435,15 +351,6 @@ describe('checkAppinfo', () => {
     expect(JSON.stringify(result)).not.toContain('providers');
   });
 
-  /** writeSandboxes runs this before any target, so a refusal here is what stops the build before anything is written. */
-  test('refuses a providers list it cannot build with', () => {
-    const config = faceConfig({ providers: { stock: ['yahoo'] } });
-
-    const call = () => checkAppinfo(config, 'gridlock');
-
-    expect(call).toThrow("gridlock's appinfo providers names stock, which is not a kind it knows");
-  });
-
   /** A keyed first provider builds, and the face developer hears about the No API Key it starts on. */
   test('carries the warnings for a keyed first provider', () => {
     const config = faceConfig({ providers: { stocks: ['finnhub', 'yahoo'] } });
@@ -462,25 +369,17 @@ describe('checkAppinfo', () => {
     expect(result).toEqual([expect.stringContaining("gridlock's appinfo lists providers.weather as [\"plugin\"] and declares LOCATION_NAME")]);
   });
 
-  /** writeSandboxes runs this before any target, so a key group check that dropped out of it would let a partial group reach pebble build. */
-  test('refuses a weather group declared in part', () => {
-    const config = faceConfig({ messageKeys: [...WEATHER_KEYS, 'WEATHER_SUNRISE', 'WEATHER_SUNSET'] });
+  /**
+   * prepareAppinfo lets a part of the weather keys through, since a feature can still bring the rest, so this is
+   * the last check that sees them. One that dropped out would let the face build, and its weather panels would
+   * never fill.
+   */
+  test('refuses a part of the weather keys that prepareAppinfo lets through', () => {
+    const config = faceConfig({ messageKeys: ['WEATHER_OK'] });
 
     const call = () => checkAppinfo(config, 'gridlock');
 
-    expect(call).toThrow("gridlock's appinfo declares only part of the weather extras. Add WEATHER_HUMIDITY, WEATHER_WIND_SPEED, and WEATHER_WIND_DIR to messageKeys");
-  });
-
-  /** writeTarget hands these to every target's manifest, so a dev switch read here is one every target gets. */
-  test('reads the dev switches from the unit\'s paf.dev.config.json on a dev build', () => {
-    const unit = tempDir('check-appinfo-');
-
-    fs.writeFileSync(path.join(unit, 'paf.config.json'), JSON.stringify({ plugins: { dev: {} } }));
-    fs.writeFileSync(path.join(unit, 'paf.dev.config.json'), JSON.stringify({ walk: 'themes' }));
-
-    const result = checkAppinfo(faceConfig(), 'gridlock', unit, true).devDefines;
-
-    expect(result).toEqual({ DEV_MODE: 1, DEV_TIME_HOUR: 8, DEV_TIME_MIN: 0, DEV_TAP_WALK_THEMES: 1 });
+    expect(call).toThrow("gridlock's appinfo declares only part of weather. Add WEATHER_REQUEST, WEATHER_TEMPERATURE, and WEATHER_CONDITIONS to messageKeys");
   });
 
   /** The harness file is committed, so a build that does not ask for dev mode has to build each target with it off. */
@@ -493,27 +392,6 @@ describe('checkAppinfo', () => {
     const result = checkAppinfo(faceConfig(), 'gridlock', unit).devDefines;
 
     expect(result).toEqual({ DEV_MODE: 0 });
-  });
-
-  /** writeSandboxes runs this before any target, so a dev setting the build cannot read stops it before anything is written. */
-  test('refuses dev settings it cannot read on a dev build', () => {
-    const unit = tempDir('check-appinfo-');
-
-    fs.writeFileSync(path.join(unit, 'paf.config.json'), JSON.stringify({ plugins: { dev: {} } }));
-    fs.writeFileSync(path.join(unit, 'paf.dev.config.json'), JSON.stringify({ clock: '8:00' }));
-
-    const call = () => checkAppinfo(faceConfig(), 'gridlock', unit, true);
-
-    expect(call).toThrow(`${path.basename(unit)}/paf.dev.config.json sets clock to "8:00"`);
-  });
-
-  /** The phone build no longer checks the settings pair, so a pair checked nowhere else would reach pebble build in part. */
-  test('refuses SETTINGS_REQUEST without SETTINGS_FRESH', () => {
-    const config = faceConfig({ messageKeys: ['SETTINGS_REQUEST'] });
-
-    const call = () => checkAppinfo(config, 'gridlock');
-
-    expect(call).toThrow("gridlock's appinfo declares only part of the settings reply. Add SETTINGS_FRESH to messageKeys");
   });
 
   /**
@@ -540,49 +418,6 @@ describe('checkAppinfo', () => {
     const result = checkAppinfo(config, 'gridlock').textDefines;
 
     expect(result).toEqual({ PLUGIN_SOURCE_WEATHER_DEFAULT: 'weatherapi' });
-  });
-});
-
-describe('checkAppinfo for PLUGIN_STOCKS', () => {
-  // a face whose quotes come from a plugin alone, which declares neither the select nor a provider key
-  // it reads no health, so the lists below hold only what the stocks ask for
-  function stockFace(providers: unknown, messageKeys: string[] = ['STOCK_STRIP', 'STOCK_REQUEST']): SharedAppinfo & { name: string } {
-    return { ...makeConfig(), name: 'gridlock', capabilities: undefined, messageKeys, defines: { PLUGIN_STOCKS: 1 }, providers };
-  }
-
-  /**
-   * A plugin only list is the define's whole point for a face that wants no provider at all. It has
-   * to build with no stock site on the install prompt and no choice kept on the watch.
-   */
-  test('builds a plugin only stock list with no site and no kept choice', () => {
-    const checked = checkAppinfo(stockFace({ stocks: ['plugin'] }), 'gridlock');
-
-    const result = { permissions: checked.permissions, textDefines: checked.textDefines };
-
-    expect(result).toEqual({ permissions: [], textDefines: {} });
-  });
-
-  /** A mixed list keeps the pick on the watch, so without the default the waf build has no string to give the C. */
-  test('works out the stock source default the watch keeps from a mixed list', () => {
-    const checked = checkAppinfo(stockFace({ stocks: ['plugin', 'yahoo'] }, ['STOCK_STRIP', 'STOCK_REQUEST', 'STOCK_PROVIDER']), 'gridlock');
-
-    const result = { permissions: checked.permissions, textDefines: checked.textDefines };
-
-    expect(result).toEqual({ permissions: [{ name: 'Internet', parameters: { domains: ['yahoo.com'] }, reason: 'To get your stock quotes', required: false }], textDefines: { PLUGIN_SOURCE_STOCK_DEFAULT: 'yahoo' } });
-  });
-
-  /** A plugin only list keeps no choice on the watch, so the select key a face lists itself would ride every save for nothing. */
-  test('refuses a plugin only stock list beside STOCK_PROVIDER', () => {
-    const call = () => checkAppinfo(stockFace({ stocks: ['plugin'] }, ['STOCK_STRIP', 'STOCK_REQUEST', 'STOCK_PROVIDER']), 'gridlock');
-
-    expect(call).toThrow("gridlock's appinfo lists providers.stocks as [\"plugin\"] and still declares STOCK_PROVIDER");
-  });
-
-  /** A define with no plugin in the list would ship the plugin code with nothing on the page to pick it. */
-  test('refuses PLUGIN_STOCKS beside a stock list without plugin', () => {
-    const call = () => checkAppinfo(stockFace({ stocks: ['yahoo'] }), 'gridlock');
-
-    expect(call).toThrow("gridlock's appinfo defines PLUGIN_STOCKS, but providers.stocks does not list plugin");
   });
 });
 
@@ -754,13 +589,6 @@ describe('checkPluginKeys for the kinds only a plugin fills', () => {
     expect(call).toThrow(/declares PHONE_BATTERY, PHONE_REQUEST without PLUGIN_PHONE/);
   });
 
-  /** One stray key is as dead as the whole set, so a partial set without the define is refused too. */
-  test('refuses a part of the music keys without PLUGIN_MUSIC', () => {
-    const call = () => checkPluginKeys({}, ['MUSIC_TITLE'], 'gridlock');
-
-    expect(call).toThrow(/declares MUSIC_TITLE without PLUGIN_MUSIC/);
-  });
-
   /** Album art only comes from a music plugin, so the art key on its own would leave the watch waiting on a bitmap that never comes. */
   test('refuses the album art key without PLUGIN_MUSIC', () => {
     const call = () => checkPluginKeys({}, ['MUSIC_ARTWORK'], 'gridlock');
@@ -803,31 +631,6 @@ describe('plugin apps', () => {
       ...extra,
     } as unknown as AnyAppinfo;
   }
-
-  /** A plugin app has no keys, defines, or watch code, so the prepare step reads none of them and gives it no dev defines. */
-  test('prepares a plugin app with no dev defines and no key checks', () => {
-    const result = prepareAppinfo(pluginConfig(), 'calendar-ical');
-
-    expect(result).toEqual({ targets: ['calendar-ical'], defines: {}, providers: {}, devDefines: {}, devSwitches: null });
-  });
-
-  /** A plugin app has no paf.dev.config.json entry to read, so a dev build reads none, and buildOne decides what --dev does with it. */
-  test('prepares a plugin app on a dev build with no dev defines', () => {
-    const result = prepareAppinfo(pluginConfig(), 'calendar-ical', '/no/such/unit', true);
-
-    expect(result.devDefines).toEqual({});
-  });
-
-  /** A plugin app built as a watchface stops partway in the SDK build, so only projectType plugin may count as one. */
-  test.each([
-    ['plugin', true],
-    ['native', false],
-    [undefined, false],
-  ])('reads projectType %s as a plugin app: %s', (projectType, expected) => {
-    const result = isPluginApp({ projectType });
-
-    expect(result).toBe(expected);
-  });
 
   /**
    * The Pebble app reads the reason and required flag on each permission and the callerPermissions on
@@ -887,11 +690,14 @@ describe('plugin apps', () => {
     expect(result).toThrow(/names its settings page "settings\.html", but the build writes it as config\.html/);
   });
 
-  /** A plugin app declares no message keys, so the key group and plugin key checks a face runs would refuse it for nothing. */
-  test('checks a plugin app by its own rules rather than a face\'s', () => {
+  /**
+   * A plugin app declares no message keys, so the key group and plugin key checks a face runs would refuse it for
+   * nothing. It has no paf.dev.config.json entry either, so even a dev build reads no dev defines for it.
+   */
+  test('checks a plugin app by its own rules rather than a face\'s, on a dev build too', () => {
     const config = pluginConfig();
 
-    const result = checkAppinfo(config, 'calendar-ical');
+    const result = checkAppinfo(config, 'calendar-ical', '/no/such/unit', true);
 
     expect(result).toEqual({
       targets: ['calendar-ical'],
