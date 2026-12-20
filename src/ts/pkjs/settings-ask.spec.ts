@@ -7,7 +7,8 @@
  * its defaults. This is what asks again, and only on a refusal, since the watch queues its reply
  * before it acks and a second ask after an ack only brings a second reply. The transitions worth
  * pinning are the retry on a refusal, the silence after an ack or a reply, the bound, and a second
- * start beginning a run of its own.
+ * start beginning a run of its own. The first ask, the dropped repeat of a reply, and what the
+ * features hear once the asks run out are pinned through the running app in app.spec.ts.
  */
 
 import { describe, test, expect, vi, beforeEach, afterEach } from 'vitest';
@@ -50,37 +51,12 @@ afterEach(() => {
 });
 
 describe('createSettingsAsk', () => {
-  /** The first ask has to go out on ready, or a watch that is already listening waits for nothing. */
-  test('sends the ask straight away', () => {
-    const { sends, queueSend } = recordingQueue();
-    const ask = createSettingsAsk(queueSend);
-
-    ask.start(ASK);
-
-    expect(sends.map((sent) => sent.dict)).toEqual([ASK]);
-  });
-
   /**
    * A face that opens AppMessage late turns the ready ask away, and without a second ask the restore
-   * never runs that session.
+   * never runs that session. Without the whole gap before it, nine rounds of three refused tries are
+   * over before the face has opened.
    */
-  test('asks again a gap after the watch turned the ask away', () => {
-    const { sends, queueSend } = recordingQueue();
-    const ask = createSettingsAsk(queueSend);
-
-    ask.start(ASK);
-
-    sends[0].fail();
-    vi.advanceTimersByTime(SETTINGS_ASK_RETRY_MS);
-
-    expect(sends).toHaveLength(2);
-  });
-
-  /**
-   * Without the gap the next ask follows the refusal at once, and nine rounds of three refused tries
-   * are over before the face has opened.
-   */
-  test('waits the whole gap before asking again', () => {
+  test('asks again a whole gap after the watch turned the ask away', () => {
     const { sends, queueSend } = recordingQueue();
     const ask = createSettingsAsk(queueSend);
 
@@ -88,8 +64,12 @@ describe('createSettingsAsk', () => {
 
     sends[0].fail();
     vi.advanceTimersByTime(SETTINGS_ASK_RETRY_MS - 1);
+    const beforeTheGap = sends.length;
 
-    expect(sends).toHaveLength(1);
+    vi.advanceTimersByTime(1);
+
+    expect(beforeTheGap).toBe(1);
+    expect(sends.map((sent) => sent.dict)).toEqual([ASK, ASK]);
   });
 
   /**
@@ -162,36 +142,6 @@ describe('createSettingsAsk', () => {
     expect(sends).toHaveLength(SETTINGS_ASK_RETRIES + 1);
   });
 
-  /** A watch that never took an ask is worth one line in the log, so a missing restore can be traced. */
-  test('logs once when the last ask is turned away too', () => {
-    const log = vi.spyOn(console, 'log').mockImplementation(() => {});
-    const { sends, queueSend } = recordingQueue();
-    const ask = createSettingsAsk(queueSend);
-
-    ask.start(ASK);
-
-    for (let round = 0; round < SETTINGS_ASK_RETRIES + 1; round++) {
-      refuseNewest(sends);
-    }
-
-    expect(log).toHaveBeenCalledTimes(1);
-  });
-
-  /** Anything waiting on the watch's settings has to hear that none are coming, or it waits for the rest of the session. */
-  test('says once that no reply is coming when the last ask is turned away too', () => {
-    const unanswered = vi.fn();
-    const { sends, queueSend } = recordingQueue();
-    const ask = createSettingsAsk(queueSend, unanswered);
-
-    ask.start(ASK);
-
-    for (let round = 0; round < SETTINGS_ASK_RETRIES + 1; round++) {
-      refuseNewest(sends);
-    }
-
-    expect(unanswered).toHaveBeenCalledTimes(1);
-  });
-
   /** A refusal that comes after the reply, from a lost ack, must not tell anything waiting that no reply is coming. */
   test('says nothing about a missing reply once the watch has replied', () => {
     const unanswered = vi.fn();
@@ -208,22 +158,6 @@ describe('createSettingsAsk', () => {
     sends[sends.length - 1].fail();
 
     expect(unanswered).not.toHaveBeenCalled();
-  });
-
-  /**
-   * A second reply after a seed would make the phone restore the watch with the settings it just
-   * took from it.
-   */
-  test('takes only the first reply of a run', () => {
-    const { queueSend } = recordingQueue();
-    const ask = createSettingsAsk(queueSend);
-
-    ask.start(ASK);
-    ask.answered();
-
-    const result = ask.answered();
-
-    expect(result).toBe(false);
   });
 
   /**

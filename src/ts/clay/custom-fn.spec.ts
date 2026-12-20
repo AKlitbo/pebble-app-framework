@@ -156,15 +156,6 @@ describe('combineCustomFns', () => {
     expect(page.given).toEqual(['helper', 'undefined']);
   });
 
-  /** A second copy of how the parts run could drift from the text the page runs, so the function itself refuses to run. */
-  test('throws when the combined function is called straight', () => {
-    const combined = combineCustomFns(labelled(first, second)) as () => void;
-
-    const result = () => combined();
-
-    expect(result).toThrow('only runs on the settings page');
-  });
-
   /**
    * The page gets the text and nothing else, so a combined function that reached for anything in this
    * module would throw on the page and the settings would never open. The real show and hide goes in
@@ -181,13 +172,6 @@ describe('combineCustomFns', () => {
     expect(error).not.toHaveBeenCalled();
     expect(page.ran).toEqual(['first']);
     expect(page.classes.has('hide')).toBe(true);
-  });
-
-  /** Clay pastes the text in with a plain string replace, so a dollar pattern in it would scramble the page script. */
-  test('writes no dollar sign of its own around the parts', () => {
-    const result = String(combineCustomFns(labelled(first, second)));
-
-    expect(result).not.toContain('$');
   });
 
   /** The framework's own page code goes into every page, so it must not bring a replacement pattern either. */

@@ -2,10 +2,9 @@
 /**
  * Specs for the theme preview Clay component.
  *
- * It is registered on the settings page, so Clay serialises it by writing initialize's toString. A
- * shorthand method stringifies with its name attached and stops the whole page parsing, which is the
- * invariant the first tests pin. The rest cover that every theme reaches the dropdown and that the
- * preview swaps to the chosen theme's pictures, since a wearer picks a palette by its picture.
+ * A wearer picks a palette by its picture, so what is worth pinning is that every theme reaches the
+ * dropdown, that the preview swaps to the chosen theme's pictures, and that the shots drawn are the
+ * ones for the watch in hand, masked to the shape they were taken on.
  */
 import { describe, test, expect } from 'vitest';
 import component from './theme-preview-component';
@@ -36,8 +35,8 @@ const gabbroOnlyConfig = {
 };
 
 /** Clay hands initialize the config instance second, whose meta names the watch the page opened from. */
-function clayOn(platform?: string) {
-  return { meta: { activeWatchInfo: platform ? { platform } : undefined } };
+function clayOn(platform: string) {
+  return { meta: { activeWatchInfo: { platform } } };
 }
 
 /** Runs initialize the way Clay does, passing the lodash build and the config instance. */
@@ -69,26 +68,6 @@ function previewSrcs(root: HTMLElement): string[] {
 function previewRounded(root: HTMLElement): boolean[] {
   return [...root.querySelectorAll('.pf-theme-preview img')].map((img) => (img as HTMLElement).classList.contains('pf-theme-round'));
 }
-
-describe('Clay serialisation safety', () => {
-  /**
-   * Shorthand method syntax stringifies as `initialize() {`, which Clay writes out as
-   * `initialize:initialize() {` and the config page then fails to parse, so the settings screen
-   * never opens for any component on the page.
-   */
-  test('declares initialize as a function expression, not a shorthand method', () => {
-    const result = String(component.initialize);
-
-    expect(result.startsWith('function')).toBe(true);
-  });
-
-  /** An arrow initialize would serialize fine but lose the `this` Clay binds, so $element is undefined. */
-  test('does not declare initialize as an arrow function', () => {
-    const result = String(component.initialize);
-
-    expect(result).not.toMatch(/^\(?[^)]*\)?\s*=>/);
-  });
-});
 
 describe('the dropdown', () => {
   /** Every theme has to reach the dropdown, or a palette the face offers cannot be picked. */
@@ -164,22 +143,14 @@ describe('the preview', () => {
 
     expect(result).toBe(0);
   });
-
-  /** A theme with no pictures still shows in the dropdown, so the preview area is simply empty. */
-  test('draws nothing for a theme with no pictures', () => {
-    const { context, root } = mount({ options: [{ label: 'A', value: 0 }] });
-
-    context.initialize();
-
-    const result = previewSrcs(root).length;
-
-    expect(result).toBe(0);
-  });
 });
 
 describe('platform-keyed previews', () => {
-  /** A round watch has to show its round shots, so the picker draws the opened watch's platform. */
-  test('draws the gabbro shots when the page is opened from a gabbro', () => {
+  /**
+   * A round watch has to show its round shots. Each is a square framebuffer with the corners outside
+   * the circle, so without the round mask it shows corners the watch never displays.
+   */
+  test('draws the gabbro shots, rounded, when the page is opened from a gabbro', () => {
     const { context, root } = mount(platformConfig);
 
     run(context, clayOn('gabbro'));
@@ -187,17 +158,7 @@ describe('platform-keyed previews', () => {
     const result = previewSrcs(root);
 
     expect(result).toEqual([GABBRO]);
-  });
-
-  /** The same theme on a rectangular watch draws the emery shots, not the round ones. */
-  test('draws the emery shots when the page is opened from an emery', () => {
-    const { context, root } = mount(platformConfig);
-
-    run(context, clayOn('emery'));
-
-    const result = previewSrcs(root);
-
-    expect(result).toEqual([EMERY]);
+    expect(previewRounded(root)).toEqual([true]);
   });
 
   /** A theme that left this watch's platform out still shows something, so the row is never blank
@@ -210,40 +171,6 @@ describe('platform-keyed previews', () => {
     const result = previewSrcs(root);
 
     expect(result).toEqual([EMERY]);
-  });
-
-  /** The preview tool and an old Clay can hand no watch info, which must still draw a picture. */
-  test('falls back to a platform when Clay passes no watch info', () => {
-    const { context, root } = mount(platformConfig);
-
-    run(context, clayOn());
-
-    const result = previewSrcs(root);
-
-    expect(result).toEqual([EMERY]);
-  });
-
-  /** A round watch's shot is a square framebuffer with the corners outside the circle, so it has to
-   * carry the round mask or it shows as a square box with the corners the watch never displays. */
-  test('rounds the preview when the page is opened from a round watch', () => {
-    const { context, root } = mount(platformConfig);
-
-    run(context, clayOn('gabbro'));
-
-    const result = previewRounded(root);
-
-    expect(result).toEqual([true]);
-  });
-
-  /** A rectangular watch fills its whole screen, so its shot stays a square and must not be rounded. */
-  test('leaves the preview square when the page is opened from a rectangular watch', () => {
-    const { context, root } = mount(platformConfig);
-
-    run(context, clayOn('emery'));
-
-    const result = previewRounded(root);
-
-    expect(result).toEqual([false]);
   });
 
   /** The mask follows the shot, not the watch. A round chalk opening a map with no chalk shots draws

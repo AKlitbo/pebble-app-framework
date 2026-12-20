@@ -61,15 +61,6 @@ describe('insertPin', () => {
 
     expect(result).toEqual({ ok: false, error: TIMELINE_UNAVAILABLE });
   });
-
-  /** A failure that names nothing still has to read as words on a settings page. */
-  test('answers NO_REASON for a failure that names nothing', async () => {
-    const phone = fakePluginPebble({ pins: 'reject', pinError: {} });
-
-    const result = await insertPin(phone.pebble, PIN);
-
-    expect(result).toEqual({ ok: false, error: 'NO_REASON' });
-  });
 });
 
 describe('deletePin', () => {

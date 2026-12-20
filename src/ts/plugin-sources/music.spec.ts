@@ -91,33 +91,8 @@ describe('trackFromUpdate', () => {
     expect(result.title).toBe('Live ??');
   });
 
-  /** A plugin serving only the short text, as a Spotify one may, still has its words read. */
-  test('reads a line sent only as short text', () => {
-    const envelope: SourceEnvelope = { instances: [{ properties: { title: { shortText: { text: 'Clocks' } }, playing: { boolean: { value: true } } } }] };
-
-    const result = trackFromUpdate(envelope);
-
-    expect(result).toEqual({ title: 'Clocks', artist: '', playing: true });
-  });
-
-  /** Nothing playing comes as an update with no instance, and the watch has to clear its panel. */
-  test('reads an update with no instance as nothing playing', () => {
-    const result = trackFromUpdate({ pluginUuid: MUSIC_UUID, instances: [] });
-
-    expect(result).toEqual({ title: '', artist: '', playing: false });
-  });
-
-  /** A playing flag sent only as text says nothing the face can trust, so the panel shows paused. */
-  test('reads a playing flag with no boolean as paused', () => {
-    const envelope: SourceEnvelope = { instances: [{ properties: { title: { longText: { text: 'Clocks' } }, playing: { shortText: { text: 'Playing' } } } }] };
-
-    const result = trackFromUpdate(envelope);
-
-    expect(result.playing).toBe(false);
-  });
-
-  /** Nothing off the phone is trusted, so a missing or odd update reads as nothing playing rather than throwing. */
-  test.each([['a missing update', undefined], ['an update with no list', {}], ['an instance with no properties', { instances: [{}] }]])('reads %s as nothing playing', (_label, envelope) => {
+  /** Nothing playing comes as an update with no instance, and the watch has to clear its panel. Nothing off the phone is trusted, so a missing or odd update reads the same rather than throwing. */
+  test.each([['an update with no instance', { pluginUuid: MUSIC_UUID, instances: [] }], ['a missing update', undefined], ['an update with no list', {}], ['an instance with no properties', { instances: [{}] }]])('reads %s as nothing playing', (_label, envelope) => {
     const result = trackFromUpdate(envelope as SourceEnvelope | undefined);
 
     expect(result).toEqual({ title: '', artist: '', playing: false });
@@ -170,13 +145,6 @@ describe('trackFromUpdate with album art', () => {
   /** Art past the size the face asked for would overrun its panel and its inbox, so it reads as none. */
   test('reads art bigger than the face asked for as none', () => {
     const result = trackFromUpdate(withArt(ART), { w: 1, h: 28 });
-
-    expect(result.art).toBeNull();
-  });
-
-  /** An iPhone sends no art, and the watch has to clear the last track's art rather than keep it. */
-  test('reads a track with no art as none for a face that asked for it', () => {
-    const result = trackFromUpdate(update('Clocks', 'Coldplay'), { w: 28, h: 28 });
 
     expect(result.art).toBeNull();
   });

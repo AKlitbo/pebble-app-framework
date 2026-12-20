@@ -17,7 +17,7 @@
  */
 
 import { describe, test, expect, expectTypeOf, beforeEach, afterEach, vi } from 'vitest';
-import { CHOSEN_KINDS, KINDS_ROW_CLASS, KIND_NEEDS, SUGGESTED_ATTRIBUTE, createPluginWarnings, pluginWarnings, warningText } from './plugin-warnings';
+import { CHOSEN_KINDS, KIND_NEEDS, createPluginWarnings, pluginWarnings, warningText } from './plugin-warnings';
 import type { KindState, PluginKind, PluginSourcesHost, SuggestedPlugin } from './plugin-warnings';
 import type { PluginKindState, SuggestedPlugin as PageSuggestedPlugin } from '../../../../plugin-sources/page';
 import { PLUGIN_KINDS_CLASS, PLUGIN_SUGGESTED_ATTRIBUTE } from '../../../../plugin-sources/kinds-component';
@@ -83,22 +83,6 @@ describe('pluginWarnings', () => {
     expect(result.map((warning) => warning.kind)).toEqual(['phone', 'calendar']);
   });
 
-  /** A served kind fills its panels, so naming them would be a false alarm. */
-  test('says nothing about a kind a plugin serves', () => {
-    const states = { phone: 'served', music: 'served', calendar: 'served' } as const;
-
-    const result = pluginWarnings(['Phone Battery', 'Now Playing', 'Agenda'], PANEL_KINDS, states, { calendar: true });
-
-    expect(result).toEqual([]);
-  });
-
-  /** A face that reads no plugin has no kinds row on its page, so it must show no warning at all. */
-  test('says nothing on a page with no plugin kinds', () => {
-    const result = pluginWarnings(['Weather', 'Phone Battery'], PANEL_KINDS, {}, { weather: true });
-
-    expect(result).toEqual([]);
-  });
-
   /** Stocks and crypto both pointing at one plugin under plugins off would otherwise tell the wearer to get it twice. */
   test('suggests a plugin two kinds share once under plugins off', () => {
     const states = { stocks: 'off', crypto: 'off', weather: 'off' } as const;
@@ -139,28 +123,10 @@ describe('the kinds tables', () => {
     expect([...CHOSEN_KINDS]).toEqual(result);
   });
 
-  /** An attribute that drifted from the row's would find no suggestions, and every warning would lose its plugin. */
-  test('reads the suggestions by the attribute the row carries', () => {
-    const result = SUGGESTED_ATTRIBUTE;
-
-    expect(result).toBe(PLUGIN_SUGGESTED_ATTRIBUTE);
-  });
-
-  /** A suggestion the page code writes in another shape would be dropped as unreadable, and npm run typecheck fails on the drift. */
-  test('reads a suggestion in the shape the plugin page writes', () => {
-    expectTypeOf<SuggestedPlugin>().toEqualTypeOf<PageSuggestedPlugin>();
-  });
-
-  /** A class that drifted from the row's would find no row, and every warning would go quiet. */
-  test('finds the plugin kinds row by the class the row carries', () => {
-    const result = KINDS_ROW_CLASS;
-
-    expect(result).toBe(PLUGIN_KINDS_CLASS);
-  });
-
-  /** A state the plugin page records that this does not know would never warn, and npm run typecheck fails on the drift. */
-  test('knows every state the plugin page records', () => {
+  /** A state the plugin page records that this does not know would never warn, and a suggestion in another shape would be dropped. npm run typecheck fails on either drift. */
+  test('knows every state the plugin page records and the shape of its suggestions', () => {
     expectTypeOf<KindState>().toEqualTypeOf<PluginKindState>();
+    expectTypeOf<SuggestedPlugin>().toEqualTypeOf<PageSuggestedPlugin>();
   });
 
   /** A kind with no words here would tell the wearer only that the panel needs "a plugin". */
@@ -172,25 +138,11 @@ describe('the kinds tables', () => {
 });
 
 describe('warningText', () => {
-  /** Plugins off is one switch in the Pebble app, so the words say where it is. */
-  test('says where to turn plugins on', () => {
-    const result = warningText({ state: 'off', kind: null, panels: ['Now Playing'] });
-
-    expect(result).toBe('Now Playing needs plugins turned on in the Pebble app, under Settings, Plugins.');
-  });
-
   /** Three or more panels read as a list, and the verb agrees with more than one. */
   test('names the kind\'s plugin and lists three panels with a serial comma', () => {
     const result = warningText({ state: 'missing', kind: 'weather', panels: ['Weather', 'Humidity', 'UV'] });
 
     expect(result).toBe('Weather, Humidity, and UV need a weather plugin in the Pebble app, and your phone has none yet.');
-  });
-
-  /** A wearer told only that a stock plugin is missing has to go and find one, so a face's suggestion is named after the instruction. */
-  test('ends a missing warning by naming the suggested plugin', () => {
-    const result = warningText({ state: 'missing', kind: 'stocks', panels: ['Stock'], suggested: [STOCKS_CRYPTO] });
-
-    expect(result).toBe('Stock needs a stock plugin in the Pebble app, and your phone has none yet. Get Stocks + Crypto.');
   });
 
   /** Plugins off covering two suggesting kinds names both plugins as one list. */

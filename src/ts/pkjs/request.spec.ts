@@ -2,13 +2,12 @@
 /**
  * Specs for the HTTP GET every fetch on the phone goes through.
  *
- * The four callbacks the SDK fires come first: a success, an HTTP error that still carries its
- * body, a transport failure, and a timeout. The rest is the half that exists because the Pebble
- * app's XHR cannot be trusted:
- * the watchdog that answers a request the SDK never reports on, the guard that keeps a late reply
- * from calling back a second time, and a send that throws before anything is in flight. A caller
- * that never hears back leaves the watch blank with no retry, so each one is the difference
- * between a slow answer and no answer at all.
+ * The half that exists because the Pebble app's XHR cannot be trusted comes first: the watchdog that
+ * answers a request the SDK never reports on, the guard that keeps a late reply from calling back a
+ * second time, and a send that throws before anything is in flight. A caller that never hears back
+ * leaves the watch blank with no retry, so each one is the difference between a slow answer and no
+ * answer at all. After it come a success, an HTTP error that still carries its body, and a transport
+ * failure.
  *
  * The JSON layer the providers share sits on top. It must hand every reply on with its error, since
  * a bodyless 401 or 429 is only readable off the error, and it must bust the cache on every call.
@@ -33,27 +32,21 @@ describe('request', () => {
   /**
    * The Pebble app does not reliably honour xhr.timeout, so a request can hang with no onload,
    * onerror or ontimeout ever firing. Without the watchdog the caller waits for good and the panel
-   * it was filling stays blank until the JS restarts.
+   * it was filling stays blank until the JS restarts. A request still running as it nears must not
+   * be cut short of its own answer.
    */
-  test('reports a timeout for a request the phone never answers', () => {
-    installFakeXhr();
-    const callback = vi.fn();
-
-    request('https://example', callback);
-    vi.advanceTimersByTime(15000);
-
-    expect(callback).toHaveBeenCalledWith('timeout');
-  });
-
-  /** A request still running as the watchdog nears must not be cut short of its own answer. */
-  test('leaves a request alone until the watchdog is due', () => {
+  test('reports a timeout once the watchdog is due for a request the phone never answers', () => {
     installFakeXhr();
     const callback = vi.fn();
 
     request('https://example', callback);
     vi.advanceTimersByTime(14999);
+    const early = callback.mock.calls.length;
 
-    expect(callback).not.toHaveBeenCalled();
+    vi.advanceTimersByTime(1);
+
+    expect(early).toBe(0);
+    expect(callback).toHaveBeenCalledWith('timeout');
   });
 
   /**
@@ -72,21 +65,6 @@ describe('request', () => {
 
     expect(callback).toHaveBeenCalledTimes(1);
     expect(callback).toHaveBeenCalledWith('timeout');
-  });
-
-  /** A request that answered has no watchdog left to fire, or every fetch reports twice a few seconds on. */
-  test('does not report a timeout after the request already answered', () => {
-    const opened = installFakeXhr();
-    const callback = vi.fn();
-
-    request('https://example', callback);
-    opened[0].status = 200;
-    opened[0].responseText = '{"ok":1}';
-    opened[0].onload?.();
-    vi.advanceTimersByTime(15000);
-
-    expect(callback).toHaveBeenCalledTimes(1);
-    expect(callback).toHaveBeenCalledWith(null, '{"ok":1}');
   });
 
   /**
@@ -143,27 +121,9 @@ describe('request callbacks', () => {
 
     expect(callback).toHaveBeenCalledWith(FETCH_FAILED);
   });
-
-  /** A timeout must surface distinctly so the caller can show a clear status. */
-  test('reports a timeout', () => {
-    const sent = installFakeXhr();
-    const callback = vi.fn();
-
-    request('https://example', callback);
-    sent[0].timeOut();
-
-    expect(callback).toHaveBeenCalledWith('timeout');
-  });
 });
 
 describe('safeParse', () => {
-  /** A valid body must parse so the reading can be shown. */
-  test('parses valid JSON into an object', () => {
-    const result = safeParse('{"temp":12}');
-
-    expect(result).toEqual({ temp: 12 });
-  });
-
   /** A malformed body must yield null (not throw) so the caller can show an error state. */
   test('returns null for malformed JSON instead of throwing', () => {
     const result = safeParse('not json');

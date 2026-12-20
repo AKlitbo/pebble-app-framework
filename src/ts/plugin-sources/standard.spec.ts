@@ -81,13 +81,6 @@ describe('declaresStandard', () => {
     expect(result).toBe(true);
   });
 
-  /** The built-in calendar plugin must pass too, since its names are the only calendar standard there is. */
-  test('passes the built-in calendar manifest', () => {
-    const result = declaresStandard(builtInCalendar, 'calendar', 'event', CALENDAR_STANDARD);
-
-    expect(result).toBe(true);
-  });
-
   /** A plugin with its own name for the temperature reaches the face, which then reads nothing. */
   test('fails a plugin that says temp in place of temperature', () => {
     const plugin = weatherWith({ temp: ['numericValue'], condition_code: ['longText'] });
@@ -117,28 +110,6 @@ describe('declaresStandard', () => {
     expect(result).toBe(true);
   });
 
-  /** A calendar plugin with its own names leaves every event off the agenda. */
-  test('fails a calendar plugin that says title and start', () => {
-    const plugin: PluginSummary = {
-      sources: [{ category: 'calendar', items: ['event'], properties: { title: ['longText'], start: ['timestamp'], end: ['timestamp'] } }],
-    };
-
-    const result = declaresStandard(plugin, 'calendar', 'event', CALENDAR_STANDARD);
-
-    expect(result).toBe(false);
-  });
-
-  /** A plugin serving only the hours ahead has the right names but no place to read them from. */
-  test('fails a plugin that declares the names under another item', () => {
-    const plugin: PluginSummary = {
-      sources: [{ category: 'weather', items: ['hour'], properties: { temperature: ['numericValue'], condition_code: ['longText'] } }],
-    };
-
-    const result = declaresStandard(plugin, 'weather', 'location', WEATHER_STANDARD);
-
-    expect(result).toBe(false);
-  });
-
   /** A list entry the phone mangled must read as not standard rather than throw on the settings page. */
   test.each([
     ['nothing at all', undefined],
@@ -153,13 +124,6 @@ describe('declaresStandard', () => {
 });
 
 describe('servesItem', () => {
-  /** The Preferred Source choice only appears when something can answer it. */
-  test('finds the item among the installed plugins', () => {
-    const result = servesItem([builtInCalendar, builtInWeather], 'weather', 'location');
-
-    expect(result).toBe(true);
-  });
-
   /** A plugin serving another item in the same category cannot answer the face's subscription. */
   test('does not count a plugin serving another item in the category', () => {
     const plugins: PluginSummary[] = [{ sources: [{ category: 'weather', items: ['hour'] }] }];

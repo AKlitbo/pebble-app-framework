@@ -3,19 +3,17 @@
  *
  * Each spec builds the real page the phone builds, with Clay's own base sheet and component styles,
  * and opens it in jsdom, whose computed style weighs selectors the way a browser does. What is worth
- * pinning is that the rules match Clay's own, that they reach a page with no page code and land once,
- * that every row sits the same with the sheets in either order, and that in the usual order no row
- * moves. The location search and the theme picker borrow the classes of Clay's text box and select,
- * and the page brings Clay's own style for each with them wherever they are. A text row marked
- * `pf-footer` is centred in either order.
+ * pinning is that the rules match Clay's own, that every row sits the same with the sheets in either
+ * order, and that in the usual order no row moves. The location search and the theme picker borrow the
+ * classes of Clay's text box and select, and the page brings Clay's own style for each with them
+ * wherever they are. A text row marked `pf-footer` is centred in either order.
  */
 
 import { describe, test, expect, beforeEach, afterEach, vi } from 'vitest';
 import { JSDOM, VirtualConsole } from 'jsdom';
-import { createClay, prepareSettingsPage } from '../pkjs/app';
+import { createClay } from '../pkjs/app';
 import { stubModuleLoad } from '../testing/module-load';
 import pageStyleComponent, { CLAY_ROW_PADDING } from './page-style-component';
-import type { FeatureHooks } from '../pkjs/feature';
 import type { ClayConfigItem } from './types';
 
 /** A checkbox group, whose options Clay takes as plain words, which the page's types do not cover. */
@@ -200,39 +198,11 @@ describe('the page style', () => {
   });
 
   /**
-   * The rules ride on a component rather than page code, so a face with no visibleWhen row, no
-   * plugins, and no customClay gets them while its page keeps Clay's own do-nothing custom function.
-   */
-  test('reaches a page that carries no custom function', () => {
-    const clay = createClay({ clayConfig: ROWS });
-
-    const result = openPage(pageHtml(clay));
-
-    expect(String(clay.customFn).replace(/\s/g, '')).toBe('function(){}');
-    expect(ruleSheets(result)).toHaveLength(1);
-  });
-
-  /**
-   * The phone opens the page again on every showConfiguration, and a fold that adds a row Clay has
-   * no component for builds a second Clay to borrow from. Neither may put the rules on twice.
-   */
-  test('lands once after the page is prepared on two opens', () => {
-    const clay = createClay({ clayConfig: [{ type: 'text', defaultValue: 'Intro' }] });
-    const added: ClayConfigItem = { type: 'select', messageKey: 'PICK', label: 'Pick', defaultValue: 'a', options: [{ label: 'A', value: 'a' }] };
-    const features: FeatureHooks[] = [{ page: (config) => [...config, { type: 'section', items: [added] }] }];
-    const built = { config: clay.config, customFn: clay.customFn };
-
-    prepareSettingsPage(clay, { clayConfig: [{ type: 'text', defaultValue: 'Intro' }] }, features, built);
-    prepareSettingsPage(clay, { clayConfig: [{ type: 'text', defaultValue: 'Intro' }] }, features, built);
-    const result = openPage(pageHtml(clay));
-
-    expect(ruleSheets(result)).toHaveLength(1);
-  });
-
-  /**
-   * The Android app with plugins on puts every component's style ahead of Clay's base sheet. Every row
-   * has to sit there the way it sits in the usual order. The check that the rules' sheet really sits
-   * ahead of the base sheet keeps this from passing on a page laid out the usual way.
+   * The bug the rules are for. The Android app with plugins on puts every component's style ahead of
+   * Clay's base sheet, whose padding then won, so every row Clay takes padding off got a second gap
+   * under it or beside it. Every row has to sit there the way it sits in the usual order. The check that
+   * the rules' sheet really sits ahead of the base sheet keeps this from passing on a page laid out the
+   * usual way.
    */
   test('sits every row jsdom can weigh the same with the component styles ahead of the base sheet', () => {
     const usual = wholePadding(rowPaddings(buildPage('usual')));
@@ -243,19 +213,6 @@ describe('the page style', () => {
     expect(ruleSheets(dom)[0].compareDocumentPosition(baseSheet(dom)) & dom.window.Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(result).toEqual(usual);
     expect(result.map((row) => row.kind)).toEqual(['component-heading', 'component-text', 'component-select', 'component-input', 'component-toggle', 'component-slider', 'component-color', 'component-input']);
-  });
-
-  /**
-   * The bug the rules are for. Without them the base sheet's padding wins in the Android order, so
-   * every row Clay takes padding off gets a second gap under it or beside it.
-   */
-  test('a page without the rules moves every row Clay takes padding off in the Android order', () => {
-    const usual = wholePadding(rowPaddings(buildPage('usual')));
-    const android = wholePadding(rowPaddings(buildPage('android', false)));
-
-    const result = android.filter((row, index) => row.padding !== usual[index].padding).map((row) => row.kind);
-
-    expect(result).toEqual(['component-select', 'component-input', 'component-toggle', 'component-slider', 'component-color', 'component-input']);
   });
 
   /** In the usual order the rules set what Clay's own rules already set, so no row of any kind moves. */

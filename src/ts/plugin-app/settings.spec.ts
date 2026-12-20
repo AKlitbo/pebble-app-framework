@@ -188,8 +188,8 @@ describe('the hooks', () => {
   });
 
   /**
-   * A hook that did not wait for its own callback had the page hear the error and then its late reply
-   * as well, so the page saw two answers to one message.
+   * A hook that returned without replying left the page's sendMessage waiting for good, so it hears an
+   * error then. A late reply after that would be a second answer to one message.
    */
   test('drops a reply onMessage makes after it returned', async () => {
     const runtime = fakeRuntime();
@@ -205,16 +205,6 @@ describe('the hooks', () => {
     log.mockRestore();
 
     expect(replies).toEqual([{ error: 'the plugin does not know that message' }]);
-  });
-
-  /** A hook that forgot to reply for a type it does not know left the page's sendMessage waiting for good. */
-  test('answers with the error when onMessage returns without replying', async () => {
-    const runtime = fakeRuntime();
-
-    handleSettings({}, runtime.pebble, fakeStorage(), { onMessage: () => undefined });
-    const result = await runtime.send({ type: 'someone-else' });
-
-    expect(result).toEqual({ error: 'the plugin does not know that message' });
   });
 
   /** A hook that replied and then threw had the page hear a second, error reply after its real answer. */
@@ -379,7 +369,7 @@ describe('the hooks', () => {
     ]);
   });
 
-  /** An async hook that rejected escaped the save's catch, so the failure was never logged. */
+  /** An async hook that rejected escaped the save's catch, so the failure was never logged. The settings are already kept by then, so the page must not hear that the save failed. */
   test('logs an async onSaved that rejects, with the save still answered as kept', async () => {
     const runtime = fakeRuntime();
     const log = vi.spyOn(console, 'log').mockImplementation(() => undefined);
@@ -396,16 +386,6 @@ describe('the hooks', () => {
     log.mockRestore();
 
     expect(result).toEqual([{ ok: true }, 1]);
-  });
-
-  /** The settings are already kept by the time the hook runs, so a hook that throws must not tell the page the save failed. */
-  test('answers a kept save as kept when onSaved throws', async () => {
-    const runtime = fakeRuntime();
-
-    handleSettings({}, runtime.pebble, fakeStorage(), { onSaved: () => { throw new Error('boom'); } });
-    const result = await runtime.send({ type: SAVE_MESSAGE, settings: { REFRESH: '15' } });
-
-    expect(result).toEqual({ ok: true });
   });
 });
 

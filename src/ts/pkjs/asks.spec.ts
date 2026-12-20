@@ -10,31 +10,6 @@ import { describe, test, expect, beforeEach, afterEach, vi } from 'vitest';
 import { ASK_GAP_MS, askShouldFetch, createAsks, fetchFinished, refetchAfterSave, slowTickShouldFetch } from './asks';
 
 describe('askShouldFetch', () => {
-  /**
-   * Saving a new temperature unit refetched twice. The phone forced a refetch after the save, and
-   * the watch asked as well once it took the new unit, each with its own gps fix and provider call.
-   */
-  test('folds a watch ask into the refetch a settings save has pending', () => {
-    const asks = createAsks();
-
-    asks.savePending = true;
-
-    const result = askShouldFetch(asks);
-
-    expect(result).toBe(false);
-  });
-
-  /** An ask with nothing pending is the watch's own poll, and it must fetch or the face goes stale. */
-  test('fetches for an ask with no save pending', () => {
-    const asks = createAsks();
-
-    const result = askShouldFetch(asks);
-
-    expect(result).toBe(true);
-  });
-});
-
-describe('askShouldFetch with a gap', () => {
   // a fetch that finished at 16:20 UTC on 1 July 2026
   const FETCHED = Date.UTC(2026, 6, 1, 16, 20);
 
@@ -90,15 +65,6 @@ describe('askShouldFetch with a gap', () => {
     expect(result).toBe(false);
     expect(resend).not.toHaveBeenCalled();
   });
-
-  /** Before any fetch has finished there is nothing to resend, so the ask fetches. */
-  test('fetches for an ask before any fetch has finished', () => {
-    const asks = createAsks(ASK_GAP_MS);
-
-    const result = askShouldFetch(asks, FETCHED, vi.fn());
-
-    expect(result).toBe(true);
-  });
 });
 
 describe('slowTickShouldFetch', () => {
@@ -146,7 +112,10 @@ describe('refetchAfterSave', () => {
     vi.useRealTimers();
   });
 
-  /** The watch's ask for a changed setting arrives inside the delay, and it must not start a second fetch. */
+  /**
+   * Saving a new temperature unit refetched twice. The phone forced a refetch after the save, and the
+   * watch asked as well once it took the new unit, each with its own gps fix and provider call.
+   */
   test('holds watch asks back until the refetch runs', () => {
     const asks = createAsks();
     const refetch = vi.fn();

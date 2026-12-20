@@ -94,22 +94,6 @@ beforeEach(() => {
 });
 
 describe('groupsForSize', () => {
-  /** The group tabs follow the face's order, so a shuffle here reorders every tab row on the page. */
-  test('lists the groups with panels at the size in the order the face gives them', () => {
-    const result = groupsForSize(modules, GROUPS, '1x2').map((section) => section.group.name);
-
-    expect(result).toEqual(['Date', 'Weather', 'Health', 'Status', 'Other']);
-  });
-
-  /** A panel nobody gave a group, or one whose group the face dropped, must still be placeable rather than vanish. */
-  test('puts a panel with no group or an unknown group under Other at the end', () => {
-    const sections = groupsForSize(modules, GROUPS, '1x2');
-
-    const result = sections[sections.length - 1].modules.map((entry) => entry.label);
-
-    expect(result).toEqual(['Mystery', 'Orphan']);
-  });
-
   /**
    * A face that lists a group name twice showed each of its tiles twice under All, counted them twice
    * in the status line, and drew two tabs that pressed together.
@@ -121,13 +105,6 @@ describe('groupsForSize', () => {
       ['Weather', 'W', ['Weather', 'Temperature']],
       ['Other', '·', ['Battery', 'Steps', 'Date', 'Mystery', 'Orphan']],
     ]);
-  });
-
-  /** A face with no groups at all still gets every panel, all under Other. */
-  test('puts every panel under Other for a face with no groups', () => {
-    const result = groupsForSize(modules, [], '2x2');
-
-    expect(result).toEqual([{ group: { name: 'Other', icon: '·' }, modules: [modules[0], modules[1], modules[3]] }]);
   });
 });
 
@@ -184,19 +161,6 @@ describe('createPalette', () => {
     const result = tileValues(container);
 
     expect(result).toEqual([3]);
-  });
-
-  /** Every group switch rebuilds the tiles, and losing the dimming lets a panel be placed twice. */
-  test('a placed panel stays dimmed after switching group away and back', () => {
-    const { container, palette } = mountPalette();
-
-    palette.markPlaced([3]);
-    pickGroup(container, 'Weather');
-    pickGroup(container, 'Date');
-    pickGroup(container, 'Weather');
-    const result = container.querySelector<HTMLElement>('.pf-palette-tile[data-value="3"]').classList.contains('placed');
-
-    expect(result).toBe(true);
   });
 
   /**

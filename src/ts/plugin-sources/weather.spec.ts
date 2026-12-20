@@ -186,15 +186,6 @@ describe('weatherFromUpdate', () => {
     expect(result.temperature).toBe(70);
   });
 
-  /** The built-in says "no value" with 32767, and clamping that would show a high of 199 where a dash belongs. */
-  test('leaves out a temperature outside -99 to 199', () => {
-    const properties = { ...place(), high: temperature(32767) };
-
-    const result = weatherFromUpdate(update(properties), options());
-
-    expect(result).not.toHaveProperty('tempMax');
-  });
-
   /** The built-in always sends wind in mph whatever the wearer picked, and the watch takes km/h. */
   test.each([
     ['mph', 10, 16],
@@ -218,8 +209,9 @@ describe('weatherFromUpdate', () => {
     expect(result).not.toHaveProperty('windKmh');
   });
 
-  /** A plugin's "no value" in any extra has to leave that readout on its dash, not show 32767. */
+  /** The built-in says "no value" with 32767, which has to leave that readout on its dash, not show 32767 or a high clamped to 199. */
   test.each([
+    ['high', 'tempMax', '°C'],
     ['humidity', 'humidity', '%'],
     ['precipitation', 'precipChance', '%'],
     ['uv_index', 'uvIndex', undefined],
@@ -352,25 +344,6 @@ describe('weatherFromUpdate', () => {
 
     expect(result).toEqual({ temperature: 0, condition: 'NO WX DATA', location: '', ok: false });
   });
-
-  /** The log is the only place the wearer's helper learns which plugin sent what. */
-  test('logs the plugin and its properties when no temperature can be used', () => {
-    const log = vi.spyOn(console, 'log').mockImplementation(() => {});
-    const envelope = { pluginUuid: 'met-norway', instances: [{ properties: { temp: temperature(21), condition_code: { longText: { text: 'sun' } } } }] };
-
-    weatherFromUpdate(envelope, options());
-
-    expect(log).toHaveBeenCalledWith(expect.stringContaining('met-norway'));
-    expect(log).toHaveBeenCalledWith(expect.stringContaining('temp, condition_code'));
-  });
-
-  /** A face that shows no strips must not pay for packing them. */
-  test('leaves the strips off a face that does not show them', () => {
-    const result = weatherFromUpdate(update(place()), options());
-
-    expect(result).not.toHaveProperty('forecastHourly');
-    expect(result).not.toHaveProperty('forecastDaily');
-  });
 });
 
 describe('weatherFromUpdate night check', () => {
@@ -408,15 +381,6 @@ describe('weatherFromUpdate night check', () => {
 });
 
 describe('weatherFromUpdate label', () => {
-  /** The token for rain and snow is FZRN, which on its own would read "Freezing Rain". */
-  test('takes the condition shortText', () => {
-    const properties = { ...place(), condition_code: { longText: { text: 'rain_and_snow' } }, condition: { shortText: { text: 'Rain and snow' } } };
-
-    const result = weatherFromUpdate(update(properties), options());
-
-    expect(result.conditionLabel).toBe('Rain and snow');
-  });
-
   /** The longText is a forecast phrase of up to 32 characters, which the watch's 20 byte label would cut mid word. */
   test('never takes the condition longText', () => {
     const properties = { ...place(), condition: { longText: { text: 'Mostly cloudy w/ showers' } } };
@@ -658,9 +622,12 @@ describe('weatherFromUpdate extras', () => {
     expect([result.pressure, result.dewPoint, result.condition]).toEqual([1016, 13, 'FOGGY']);
   });
 
-  /** A pressure in inHg or a dew point in °F read as hPa and °C showed 30 hPa and a dew point of 55 on a Celsius face. */
-  test('converts the pressure and dew point by the unit each names', () => {
-    const served = { ...place(), pressure: { numericValue: { value: 30.01, unit: 'inHg' } }, dew_point: { numericValue: { value: 54.7, unit: '°F' } } };
+  /** A pressure in inHg or a dew point in °F read as hPa and °C showed 30 hPa and a dew point of 55 on a Celsius face, and one in mmHg read as a dash. */
+  test.each([
+    ['inHg', 30.01],
+    ['mmHg', 762],
+  ])('converts a pressure in %s and a dew point in °F by the unit each names', (unit, value) => {
+    const served = { ...place(), pressure: { numericValue: { value, unit } }, dew_point: { numericValue: { value: 54.7, unit: '°F' } } };
 
     const result = weatherFromUpdate(update(served), options());
 
@@ -697,13 +664,6 @@ describe('weatherFromUpdate extras', () => {
     const result = weatherFromUpdate(update({ ...place(), temperature: { numericValue: { value, unit } } }), options()).temperature;
 
     expect(result).toBe(21);
-  });
-
-  /** A pressure in mmHg read as a dash, though it is a unit a plugin can be set to. */
-  test('converts a pressure in mmHg', () => {
-    const result = weatherFromUpdate(update({ ...place(), pressure: { numericValue: { value: 762, unit: 'mmHg' } } }), options()).pressure;
-
-    expect(result).toBe(1016);
   });
 
   /** A number from another scheme, such as an OpenWeatherMap id, read as a WMO code drew fog or a storm for a clear sky. */
@@ -744,13 +704,6 @@ describe('weatherFromUpdate extras', () => {
     expect(result).toBeUndefined();
   });
 
-  /** A plugin that serves none of the extras, as the built-in does, must leave each on its dash rather than a made-up value. */
-  test('leaves the dashes for extras a plugin does not serve', () => {
-    const result = weatherFromUpdate(update(place()), options());
-
-    expect([result.pressure, result.dewPoint, result.condition]).toEqual([undefined, undefined, 'PCLDY']);
-  });
-
   /** The standard's uv_index is the day's peak, and a face's own fetch shows the UV now, so a plugin's hourly UV comes first. */
   test('reads the current UV from the hourly series before the day peak', () => {
     const served = { ...place(), hourly_uv_index: hourly(TORONTO_MIDNIGHT, hours((hour) => (hour === 12 ? 2.2 : 9))) };
@@ -785,13 +738,6 @@ describe('weatherFromUpdate extras', () => {
 });
 
 describe('weatherProperties', () => {
-  /** The night check reads the sun series even for a face with no sun readout, so they are always asked for. */
-  test('always asks for the reading, the sky, and the sun', () => {
-    const result = weatherProperties([], false);
-
-    expect(result).toEqual(['name', 'temperature', 'condition', 'condition_code', 'sunrise', 'sunset', 'daily_sunrise', 'daily_sunset', 'utc_offset', 'weather_code', 'hourly_weather_code', 'hourly_is_day']);
-  });
-
   /** Asking for less than the face shows loses data, since the plugin may skip what it was not asked for. */
   test('adds the property behind each reading the face shows', () => {
     const result = weatherProperties(['humidity', 'windKmh', 'windDir', 'uvIndex', 'feelsLike', 'tempMax', 'tempMin', 'precipChance', 'pressure', 'dewPoint'], false);

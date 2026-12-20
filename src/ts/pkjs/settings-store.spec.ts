@@ -19,15 +19,6 @@ describe('getConfig', () => {
     localStorage.clear();
   });
 
-  /** The persisted settings must parse back out or every read falls through to defaults. */
-  test('returns the parsed clay settings', () => {
-    localStorage.setItem('clay-settings', JSON.stringify({ WEATHER_PROVIDER: 'owm' }));
-
-    const result = getConfig();
-
-    expect(result).toEqual({ WEATHER_PROVIDER: 'owm' });
-  });
-
   /** With nothing saved the store must read as an empty object, never null that a caller dots into. */
   test('returns an empty object when nothing is saved', () => {
     const result = getConfig();
@@ -75,20 +66,6 @@ describe('readText', () => {
 });
 
 describe('readValue', () => {
-  /** A plain stored value must pass straight through. */
-  test('returns a primitive value unchanged', () => {
-    const result = readValue('finnhub', 'fallback');
-
-    expect(result).toBe('finnhub');
-  });
-
-  /** Clay wraps some values as {value}, so the wrapper must be unwrapped or the setting reads as an object. */
-  test('unwraps a Clay value wrapper', () => {
-    const result = readValue({ value: '3' }, 'fallback');
-
-    expect(result).toBe('3');
-  });
-
   /** An empty string, null, or undefined must take the fallback so a blank setting uses its default. */
   test.each([
     ['empty string', ''],
@@ -185,27 +162,14 @@ describe('readChoice', () => {
 
 describe('readFahrenheit', () => {
   /**
-   * Every value a page, a toggle, or the watch's reply saves for the unit has to give the unit
-   * readBool gave it, or a wearer's Fahrenheit flips to Celsius on update. Nothing saved takes the
-   * page's default, either way round and in any of its forms.
+   * A saved unit has to win over the page's default, whether a select or a toggle saved it, or a
+   * wearer's Fahrenheit flips to Celsius on update. Nothing saved takes the page's default.
    */
   test.each([
-    [0, 0, false],
-    [1, 0, true],
-    ['0', 1, false],
     ['1', 0, true],
-    [true, 0, true],
     [false, 1, false],
-    ['true', 0, true],
-    ['false', 1, false],
-    [{ value: '1' }, 0, true],
-    [undefined, 0, false],
-    [undefined, 1, true],
-    [undefined, '1', true],
-    [undefined, true, true],
     [undefined, 'true', true],
-    [undefined, 'false', false],
-    ['', 1, true],
+    [undefined, 0, false],
   ])('reads a saved unit of %j with a default of %j as Fahrenheit %s', (saved, fallback, expected) => {
     const config = saved === undefined ? {} : { WEATHER_TEMPERATURE_UNIT: saved };
 

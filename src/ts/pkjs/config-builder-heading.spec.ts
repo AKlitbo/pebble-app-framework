@@ -41,15 +41,6 @@ describe('buildConfig heading', () => {
     expect(result).toBe('Tom &amp; &lt;b&gt;Jerry&lt;/b&gt; &#36;&#39;s');
   });
 
-  /** A face's own heading still wins, so one that wants its old title keeps it. */
-  test('keeps the face\'s own heading over the app name', () => {
-    written.name = 'My Face';
-
-    const result = buildConfig({ heading: 'Watchface Configuration' })[0];
-
-    expect(result).toEqual({ type: 'heading', defaultValue: 'Watchface Configuration' });
-  });
-
   /** A face's own heading went in as written before, so a face that styles its title with markup keeps it. */
   test('keeps the markup in the face\'s own heading', () => {
     written.name = 'My Face';

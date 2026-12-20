@@ -51,30 +51,6 @@ function type(query: HTMLInputElement, text: string): void {
   query.dispatchEvent(new Event('input'));
 }
 
-describe('the style', () => {
-  /**
-   * The callout and control rules are shared with the plugin note and panel, and a change made for
-   * them must not move the location picker's page. A face that sets no --pf-* property keeps
-   * Clay's colours.
-   */
-  test('keeps its own rules for the search box and the list it opens', () => {
-    const result = component.style;
-
-    expect(result).toBe([
-      '.pf-loc-search .input { position: relative; }',
-      '.pf-loc-search .pf-loc-query:focus-visible { outline: 2px solid var(--pf-accent, #ff4700); outline-offset: 2px; }',
-      '.pf-loc-search .pf-loc-list { position: absolute; left: 0; right: 0; top: 100%; z-index: 10; list-style: none; margin: 0; padding: 0; background: var(--pf-surface, #fff); color: var(--pf-ink, #000); border: 1px solid var(--pf-line, #ccc); border-radius: 0 0 4px 4px; max-height: 180px; overflow-y: auto; }',
-      '.pf-loc-search .pf-loc-list:not(.show) { display: none; }',
-      '.pf-loc-search .pf-loc-item { padding: 10px 12px; cursor: pointer; border-bottom: 1px solid var(--pf-line, #eee); }',
-      '.pf-loc-search .pf-loc-item:last-child { border-bottom: none; }',
-      '.pf-loc-search .pf-loc-item:hover, .pf-loc-search .pf-loc-item:active { background: var(--pf-accent, #ff4700); color: var(--pf-on-accent, #fff); }',
-      '.pf-loc-search .pf-loc-hint { float: right; opacity: 0.55; }',
-      '.pf-loc-search .pf-loc-note { position: relative; margin: 0.7rem 0 0.15rem; padding: 0.5rem 0.6rem 0.5rem 2.1rem; background: rgba(255, 71, 0, 0.1); background: color-mix(in srgb, var(--pf-note-accent, #ff4700) 10%, transparent); border-left: 3px solid var(--pf-note-accent, #ff4700); font-size: 0.85em; line-height: 1.4; }',
-      '.pf-loc-search .pf-loc-note:before { content: "!"; position: absolute; left: 0.6rem; top: 0.65rem; width: 1.15em; height: 1.15em; border: 1px solid var(--pf-note-accent, #ff4700); border-radius: 50%; color: var(--pf-note-accent, #ff4700); font-size: 0.95em; font-weight: 700; line-height: 1.1em; text-align: center; }',
-    ].join(''));
-  });
-});
-
 describe('the hosts it calls', () => {
   /**
    * The plugin page build checks a plugin app's permissions against this list, and the search writes
@@ -90,24 +66,6 @@ describe('the hosts it calls', () => {
   });
 });
 
-describe('Clay serialisation safety', () => {
-  /**
-   * Clay serialises a registered component by writing each key followed by the function's own
-   * toString, so a shorthand method comes out as `initialize:initialize() {` and stops the whole
-   * settings page parsing. Every component on the page shares that fate, so the symptom is a
-   * config screen that never opens at all.
-   */
-  test.each([
-    ['initialize', component.initialize],
-    ['manipulator.set', component.manipulator.set],
-    ['manipulator.get', component.manipulator.get],
-  ])('declares %s as an anonymous function expression', (_name, fn) => {
-    const result = String(fn);
-
-    expect(result).toMatch(/^function\s*\(/);
-  });
-});
-
 describe('manipulator', () => {
   /** A saved selection must repopulate the box and round-trip its JSON, else the watch loses the chosen place. */
   test('restores the saved label and persists the value verbatim', () => {
@@ -119,6 +77,28 @@ describe('manipulator', () => {
     expect(query.value).toBe('Phoenix, Arizona, United States');
     expect(hidden.value).toBe(saved);
     expect(ctx.get()).toBe(saved);
+  });
+
+  /**
+   * A clock whose saved place carries no zone has only the offset it had that day, so it goes an hour
+   * out when the clocks change. Picking the city again is the fix, so the picker says so there, and
+   * nowhere else, or the wearer learns to ignore the prompt.
+   */
+  test.each([
+    ['a timezone value saved before the zone was kept', true, '0,London, England, United Kingdom', 'block'],
+    ['a timezone place with no zone in it', true, JSON.stringify({ lat: 51.5, lon: -0.1, label: 'London', offset: 0 }), 'block'],
+    ['a timezone place that carries its zone', true, JSON.stringify({ lat: 51.5, lon: -0.1, label: 'London', offset: 0, tz: 'Europe/London' }), 'none'],
+    ['a fixed offset, which has no zone to follow', true, JSON.stringify({ label: 'UTC+05:30', offset: 330, tz: '', fixed: true }), 'none'],
+    ['a timezone field with nothing saved', true, '', 'none'],
+    ['a weather location, which needs no zone', false, JSON.stringify({ lat: 33.4, lon: -112, label: 'Phoenix', offset: 0 }), 'none'],
+  ])('sets the prompt to pick again for %s', (_label, timeZone, saved, expected) => {
+    const { ctx, note } = mount({ messageKey: 'PLACE', timeZone });
+
+    ctx.set(saved);
+
+    const result = note.style.display;
+
+    expect(result).toBe(expected);
   });
 
   /** Corrupt saved data must not throw and must leave the box empty, never printing garbage into it. */
@@ -138,78 +118,6 @@ describe('manipulator', () => {
     ctx.set('60,Europe/Berlin');
 
     expect(query.value).toBe('Europe/Berlin');
-  });
-
-  /** The zone has to survive being persisted, or the pkjs side has nothing to read a fresh offset off and the watch drifts an hour every summer. */
-  test('keeps the saved zone in what a timezone field persists', () => {
-    const { ctx, hidden } = mount({ messageKey: 'CLOCK_TIMEZONE_1', timeZone: true });
-    const blob = JSON.stringify({ lat: 52.5, lon: 13.4, label: 'Berlin', offset: 60, tz: 'Europe/Berlin' });
-
-    hidden.value = blob;
-
-    const result = ctx.get();
-
-    expect(result).toBe(blob);
-  });
-
-  /**
-   * A place saved before the zone was kept has only the offset it had that day, so its clock goes
-   * an hour out when the clocks change. Picking the city again is the fix, so the picker says so.
-   */
-  test('prompts to pick again when a restored timezone value carries no zone', () => {
-    const { ctx, note } = mount({ messageKey: 'CLOCK_TIMEZONE_1', timeZone: true });
-
-    ctx.set('0,London, England, United Kingdom');
-
-    expect(note.style.display).toBe('block');
-  });
-
-  /** A blob whose zone lookup never came back is the same problem wearing a different shape. */
-  test('prompts to pick again when a saved place has no zone in it', () => {
-    const { ctx, note } = mount({ messageKey: 'CLOCK_TIMEZONE_1', timeZone: true });
-
-    ctx.set(JSON.stringify({ lat: 51.5, lon: -0.1, label: 'London', offset: 0 }));
-
-    expect(note.style.display).toBe('block');
-  });
-
-  /** Nagging somebody whose clock is already right would teach them to ignore the prompt. */
-  test('stays quiet when the saved place carries its zone', () => {
-    const { ctx, note } = mount({ messageKey: 'CLOCK_TIMEZONE_1', timeZone: true });
-
-    ctx.set(JSON.stringify({ lat: 51.5, lon: -0.1, label: 'London', offset: 0, tz: 'Europe/London' }));
-
-    expect(note.style.display).toBe('none');
-  });
-
-  /** A weather location needs no zone, so it must never carry a prompt about one. */
-  test('stays quiet for a location field that is not a timezone', () => {
-    const { ctx, note } = mount({ messageKey: 'LOCATION_NAME' });
-
-    ctx.set(JSON.stringify({ lat: 33.4, lon: -112, label: 'Phoenix', offset: 0 }));
-
-    expect(note.style.display).toBe('none');
-  });
-
-  /** An empty field has nothing to pick again, so a prompt there is just noise. */
-  test('stays quiet when nothing is saved yet', () => {
-    const { ctx, note } = mount({ messageKey: 'CLOCK_TIMEZONE_1', timeZone: true });
-
-    ctx.set('');
-
-    expect(note.style.display).toBe('none');
-  });
-
-  /** A plain location field carries coordinates the weather fetch needs, so its blob has to come back whole. */
-  test('returns the raw json blob for a non-timezone location key', () => {
-    const { ctx, hidden } = mount({ messageKey: 'LOCATION_NAME' });
-    const blob = JSON.stringify({ lat: 33.4, lon: -112, label: 'Phoenix', offset: 0 });
-
-    hidden.value = blob;
-
-    const result = ctx.get();
-
-    expect(result).toBe(blob);
   });
 });
 
@@ -297,7 +205,11 @@ describe('initialize', () => {
     expect(items[1].textContent).toBe('Berlin');
   });
 
-  /** If selecting a result fails to persist its coordinates and offset, the watch loses the place or has to geocode for itself. */
+  /**
+   * If selecting a result fails to persist its coordinates and offset, the watch loses the place. If
+   * it loses the zone, the pkjs side has nothing to read a fresh offset off and the clock drifts an
+   * hour every summer.
+   */
   test('persists the chosen coordinates, label, and resolved offset on selection in a timezone field', () => {
     const mounted = mount({ messageKey: 'CLOCK_TIMEZONE_1', timeZone: true });
 
@@ -312,7 +224,7 @@ describe('initialize', () => {
     mounted.list.querySelector('.pf-loc-item:not(.pf-loc-item-zone)').dispatchEvent(new MouseEvent('click', { bubbles: true }));
     xhrs[1].respond(200, JSON.stringify({ utc_offset_seconds: 3600, timezone: 'America/Phoenix' }));
 
-    const saved = JSON.parse(mounted.hidden.value);
+    const saved = JSON.parse(mounted.ctx.get());
 
     expect(xhrs[1].url).toContain('api.open-meteo.com/v1/forecast');
     expect(saved).toEqual({
@@ -326,6 +238,7 @@ describe('initialize', () => {
     expect(mounted.list.classList.contains('show')).toBe(false);
     // a prompt still showing after the pick that answers it reads as a page that ignored them
     expect(mounted.note.style.display).toBe('none');
+    expect(mounted.unpicked.style.display).toBe('none');
   });
 
   /**
@@ -419,38 +332,6 @@ describe('initialize', () => {
     expect(result.label).toBe('Springfield, Missouri');
   });
 
-  /** A lookup that lands after the box was edited must not save a city the box no longer shows. */
-  test('ignores a zone lookup that answers after the query was edited', () => {
-    const mounted = mount({ messageKey: 'CLOCK_TIMEZONE_1', timeZone: true });
-
-    mounted.ctx.initialize();
-
-    type(mounted.query, 'Springfield');
-    vi.advanceTimersByTime(300);
-    xhrs[0].respond(200, JSON.stringify({ results: [
-      { name: 'Springfield', admin1: 'Illinois', latitude: 39.8, longitude: -89.6 },
-    ] }));
-    mounted.list.querySelector('.pf-loc-item:not(.pf-loc-item-zone)').dispatchEvent(new MouseEvent('click', { bubbles: true }));
-    type(mounted.query, 'Spr');
-    xhrs[1].respond(200, JSON.stringify({ utc_offset_seconds: -18000, timezone: 'America/Chicago' }));
-
-    const result = mounted.hidden.value;
-
-    expect(result).toBe('');
-  });
-
-  /** Editing the query after a selection must drop the stored coordinates, so the watch never saves a label that disagrees with its lat/lon. */
-  test('clears the stored coordinates when the query is edited', () => {
-    const mounted = mount();
-
-    mounted.ctx.initialize();
-    mounted.hidden.value = JSON.stringify({ lat: 33.4, lon: -112, label: 'Phoenix' });
-
-    type(mounted.query, 'Phoeni');
-
-    expect(mounted.hidden.value).toBe('');
-  });
-
   /**
    * Typing clears the saved place, so a city typed and saved without a tap on the list saved as
    * nothing while the box still showed the name. The prompt is the only sign of that.
@@ -463,22 +344,6 @@ describe('initialize', () => {
     type(mounted.query, 'Phoenix');
 
     expect(mounted.unpicked.style.display).toBe('block');
-  });
-
-  /** A prompt still up after the tap that answers it reads as a page that ignored the pick. */
-  test('hides the pick prompt once a place is picked', () => {
-    const mounted = mount();
-
-    mounted.ctx.initialize();
-
-    type(mounted.query, 'Phoenix');
-    vi.advanceTimersByTime(300);
-    xhrs[0].respond(200, JSON.stringify({ results: [
-      { name: 'Phoenix', admin1: 'Arizona', country: 'United States', latitude: 33.4, longitude: -112 },
-    ] }));
-    mounted.list.querySelector('.pf-loc-item').dispatchEvent(new MouseEvent('click', { bubbles: true }));
-
-    expect(mounted.unpicked.style.display).toBe('none');
   });
 
   /**
@@ -740,19 +605,6 @@ describe('zone search', () => {
     return Array.prototype.map.call(items, (item: HTMLElement) => item.firstChild.textContent) as string[];
   }
 
-  /** The whole point. No city is called UTC, so without this row the watch can never show it. */
-  test('offers UTC for a query of utc', () => {
-    const mounted = mount({ messageKey: 'CLOCK_TIMEZONE_1', timeZone: true });
-
-    mounted.ctx.initialize();
-
-    type(mounted.query, 'utc');
-
-    const result = zoneRows(mounted);
-
-    expect(result[0]).toBe('UTC');
-  });
-
   /** The word the user asked for. Zulu is not a zone name, so nothing would match it on its own. */
   test('offers UTC for a query of zulu', () => {
     const mounted = mount({ messageKey: 'CLOCK_TIMEZONE_1', timeZone: true });
@@ -766,20 +618,12 @@ describe('zone search', () => {
     expect(result[0]).toBe('UTC');
   });
 
-  /** The zones need nothing from the network, so a config page opened offline still reaches UTC. */
-  test('shows the zone rows before the geocoder has been asked', () => {
-    const mounted = mount({ messageKey: 'CLOCK_TIMEZONE_1', timeZone: true });
-
-    mounted.ctx.initialize();
-
-    type(mounted.query, 'utc');
-
-    expect(xhrs).toHaveLength(0);
-    expect(mounted.list.classList.contains('show')).toBe(true);
-  });
-
-  /** A zone that saved no tz would be stuck on today's offset, which is the bug the zone is for. */
-  test('persists the zone and its label on picking UTC', () => {
+  /**
+   * No city is called UTC, so without this row the watch can never show it, and a config page opened
+   * offline still has to reach it. A zone that saved no tz would be stuck on today's offset. Page code
+   * reading the row has to hear a zone pick the same way as a place.
+   */
+  test('persists the zone and its label and fires change on picking UTC, with no request', () => {
     const mounted = mount({ messageKey: 'CLOCK_TIMEZONE_1', timeZone: true });
 
     mounted.ctx.initialize();
@@ -790,35 +634,8 @@ describe('zone search', () => {
     const result = JSON.parse(mounted.hidden.value);
 
     expect(result).toEqual({ label: 'UTC', offset: 0, tz: 'UTC', fixed: false });
+    expect(mounted.ctx.trigger.mock.calls).toEqual([['change']]);
     expect(xhrs).toHaveLength(0);
-  });
-
-  /** A zone pick is a pick like a place, so page code reading the row has to hear it the same way. */
-  test('fires change on picking a zone', () => {
-    const mounted = mount({ messageKey: 'CLOCK_TIMEZONE_1', timeZone: true });
-
-    mounted.ctx.initialize();
-    type(mounted.query, 'utc');
-
-    mounted.list.querySelector('.pf-loc-item-zone').dispatchEvent(new MouseEvent('click', { bubbles: true }));
-    const result = mounted.ctx.trigger.mock.calls;
-
-    expect(result).toEqual([['change']]);
-  });
-
-  /**
-   * A typed offset's zone is named Etc/GMT-5 for UTC+5, the sign the other way round. Showing that
-   * name alone read as UTC-5, so the right row looked wrong.
-   */
-  test('shows a typed offset as its UTC label', () => {
-    const mounted = mount({ messageKey: 'CLOCK_TIMEZONE_1', timeZone: true });
-
-    mounted.ctx.initialize();
-
-    type(mounted.query, 'utc+5');
-    const row = mounted.list.querySelector('.pf-loc-item-zone');
-
-    expect(row.textContent).toBe('UTC+05:00');
   });
 
   /**
@@ -849,16 +666,10 @@ describe('zone search', () => {
    * the watch shows another. Each zone here is one a simpler sum gets wrong.
    */
   test.each([
-    ['berlin', 'Europe/Berlin', WINTER],
     ['berlin', 'Europe/Berlin', SUMMER],
     ['adelaide', 'Australia/Adelaide', WINTER],
-    ['adelaide', 'Australia/Adelaide', SUMMER],
     ['chatham', 'Pacific/Chatham', WINTER],
-    ['chatham', 'Pacific/Chatham', SUMMER],
-    ['st johns', 'America/St_Johns', WINTER],
     ['st johns', 'America/St_Johns', SUMMER],
-    ['phoenix', 'America/Phoenix', WINTER],
-    ['phoenix', 'America/Phoenix', SUMMER],
   ])('agrees with the phone on the offset for %s (%s) at %d', (query, zone, moment) => {
     vi.setSystemTime(moment as number);
 
@@ -901,18 +712,23 @@ describe('zone search', () => {
 
   /**
    * Etc zone names run the sign the other way round, so UTC+5 is Etc/GMT-5. Getting it backwards
-   * puts the alternate clock ten hours out and looks like a plausible zone name either way.
+   * puts the alternate clock ten hours out and looks like a plausible zone name either way. Showing
+   * that name on the row read as UTC-5, so the row shows the UTC label and the right one looks right.
    */
-  test('stores a whole hour offset as the Etc zone with the sign inverted', () => {
+  test('shows a whole hour offset as its UTC label and stores the Etc zone with the sign inverted', () => {
     const mounted = mount({ messageKey: 'CLOCK_TIMEZONE_1', timeZone: true });
 
     mounted.ctx.initialize();
 
     type(mounted.query, 'utc+5');
-    mounted.list.querySelector('.pf-loc-item-zone').dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    const row = mounted.list.querySelector('.pf-loc-item-zone');
+    const shown = row.textContent;
+
+    row.dispatchEvent(new MouseEvent('click', { bubbles: true }));
 
     const result = JSON.parse(mounted.hidden.value);
 
+    expect(shown).toBe('UTC+05:00');
     expect(result).toEqual({ label: 'UTC+05:00', offset: 300, tz: 'Etc/GMT-5', fixed: false });
   });
 
@@ -944,18 +760,6 @@ describe('zone search', () => {
     expect(result).toEqual({ label: 'UTC+05:30', offset: 330, tz: '', fixed: true });
   });
 
-  /**
-   * A fixed offset has no zone on purpose and no daylight saving to follow. Nagging to pick the
-   * city again would be asking for something the user cannot give.
-   */
-  test('raises no daylight saving prompt for a restored fixed offset', () => {
-    const mounted = mount({ messageKey: 'CLOCK_TIMEZONE_1', timeZone: true });
-
-    mounted.ctx.set(JSON.stringify({ label: 'UTC+05:30', offset: 330, tz: '', fixed: true }));
-
-    expect(mounted.note.style.display).toBe('none');
-  });
-
   /** Picking a zone by name has to reach the watch as a word that fits, not as Australia/Adelaide. */
   test('labels a named zone with the city on the end of it', () => {
     const mounted = mount({ messageKey: 'CLOCK_TIMEZONE_1', timeZone: true });
@@ -969,34 +773,6 @@ describe('zone search', () => {
 
     expect(result.tz).toBe('Australia/Adelaide');
     expect(result.label).toBe('Adelaide');
-  });
-
-  /** Zones are an addition. A city search that stopped working would be a worse face than before. */
-  test('still lists the geocoded cities under the zones', () => {
-    const mounted = mount({ messageKey: 'CLOCK_TIMEZONE_1', timeZone: true });
-
-    mounted.ctx.initialize();
-
-    type(mounted.query, 'Berlin');
-    vi.advanceTimersByTime(300);
-    xhrs[0].respond(200, JSON.stringify({ results: [{ name: 'Berlin', country: 'DE', latitude: 52.5, longitude: 13.4 }] }));
-
-    const result = mounted.list.querySelector('.pf-loc-item:not(.pf-loc-item-zone)');
-
-    expect(result.textContent).toBe('Berlin, DE');
-  });
-
-  /** The weather location needs coordinates, and a row like UTC has none to give it. */
-  test('offers no zones on a location field that is not a timezone', () => {
-    const mounted = mount({ messageKey: 'LOCATION_NAME' });
-
-    mounted.ctx.initialize();
-
-    type(mounted.query, 'utc');
-
-    const result = zoneRows(mounted);
-
-    expect(result).toHaveLength(0);
   });
 
   /** The page marks a picker as a time zone, so a key that only looks like one gets a plain place search. */

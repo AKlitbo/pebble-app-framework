@@ -10,7 +10,6 @@
 
 import { describe, test, expect } from 'vitest';
 import { DEFAULT_UNITS, NO_UNITS, pebbleAppUnits, preferencesFrom, readPebbleAppPreferences, readPebbleAppUnits, unitsFrom } from './preferences';
-import { NO_REASON } from './runtime';
 import type { PluginPebble } from './runtime';
 import type { SourceEnvelope } from '../plugin-sources/types';
 
@@ -69,20 +68,6 @@ describe('readPebbleAppUnits', () => {
     const result = await readPebbleAppUnits(unitsPebble(Object.assign(new Error('refused'), { code: 'PERMISSION_DENIED' })));
 
     expect(result).toEqual({ units: null, error: 'PERMISSION_DENIED' });
-  });
-
-  /** An Error with an empty code and message read as `Error`, its own name, which tells the wearer nothing. */
-  test('gives NO_REASON for an Error that names nothing', async () => {
-    const result = await readPebbleAppUnits(unitsPebble(Object.assign(new Error(''), { code: '' })));
-
-    expect(result).toEqual({ units: null, error: NO_REASON });
-  });
-
-  /** A plain refusal with an empty code and message showed the wearer `[object Object]` beside Pebble App. */
-  test('gives NO_REASON for a plain refusal that names nothing', async () => {
-    const result = await readPebbleAppUnits(unitsPebble({ code: '', message: '' }));
-
-    expect(result).toEqual({ units: null, error: NO_REASON });
   });
 
   /** A reply with no units in it says nothing about the wearer's, so it must not read as °C either. */

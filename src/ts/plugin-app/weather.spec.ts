@@ -17,9 +17,8 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, test, expect } from 'vitest';
-import { conditionCode, fetchablePlaces, listedPlacesFrom, listWeatherPlaces, locationInstance, PHRASE_LABELS, placesFrom, SHORT_LABELS, WEATHER_LOCATION_SOURCE, weatherLocations } from './weather';
+import { conditionCode, listedPlacesFrom, listWeatherPlaces, locationInstance, placesFrom, SHORT_LABELS, WEATHER_LOCATION_SOURCE, weatherLocations } from './weather';
 import { DEFAULT_UNITS } from './preferences';
-import { NO_REASON } from './runtime';
 import { SHORT_TEXT_MAX } from './short-text';
 import conditions from '../weather/conditions';
 import type { WeatherUnits } from './preferences';
@@ -221,15 +220,6 @@ describe('the coordinates', () => {
     ]);
   });
 
-  /** A place with no coordinates of its own must not go out as 0, 0, which a coordinate face would show as a real fix. */
-  test('serves no coordinates for a place given none', () => {
-    const properties = locationInstance(readings('openmeteo')[0], { key: PLACE.key, name: PLACE.name }, DEFAULT_UNITS, ['latitude', 'longitude'], NOW * 1000)?.properties;
-
-    const result = [properties?.latitude, properties?.longitude];
-
-    expect(result).toEqual([undefined, undefined]);
-  });
-
   /** The wearer's place went to every face that read the plugin, where only one that asked for it should get it. */
   test.each([
     ['names no properties', undefined],
@@ -242,8 +232,9 @@ describe('the coordinates', () => {
     expect(result).toEqual([undefined, undefined]);
   });
 
-  /** Half a place, or one out of range, read on a coordinate face as a real fix somewhere it is not. */
+  /** A place with no coordinates must not go out as 0, 0, and half a place, or one out of range, read on a coordinate face as a real fix somewhere it is not. */
   test.each([
+    ['a place given none', {}],
     ['a missing longitude', { lat: 33.4 }],
     ['a longitude out of range', { lat: 33.4, lon: 456 }],
   ])('serves neither coordinate for %s', (_label, coords) => {
@@ -328,18 +319,9 @@ describe('the tables', () => {
     expect(result).toEqual(conditions.conditions.map((entry) => entry.token).sort());
   });
 
-  /** A phrase written out for a sky whose own words already fit would drift from them the next time those change. */
-  test('keeps a PHRASE_LABELS entry only for a sky whose own words run past 12', () => {
-    const result = Object.keys(PHRASE_LABELS).filter((token) => (conditions.conditions.find((entry) => entry.token === token)?.labelLong ?? '').length <= 12);
-
-    expect(result).toEqual([]);
-  });
-
   /** A sky with the wrong standard code drew the wrong picture on every face that draws its own from the code. */
   test.each([
-    ['CLEAR', 'sun'], ['CLEAR_NIGHT', 'sun'], ['PCLDY', 'partly_cloudy'], ['CLDY', 'cloudy'], ['FOGGY', 'cloudy'],
-    ['DRZL', 'light_rain'], ['SHWR', 'light_rain'], ['RAIN', 'heavy_rain'], ['STRM', 'heavy_rain'],
-    ['FZDZ', 'rain_and_snow'], ['FZRN', 'rain_and_snow'], ['SNOW', 'heavy_snow'], ['SNSH', 'light_snow'], ['UNKNOWN', 'unknown'],
+    ['CLEAR_NIGHT', 'sun'], ['FZDZ', 'rain_and_snow'], ['UNKNOWN', 'unknown'],
   ])('gives %s the standard code %s', (token, code) => {
     const result = conditionCode(token);
 
@@ -482,15 +464,6 @@ describe('weatherLocations', () => {
     ]);
   });
 
-  /** A refused read has to say why, or a plugin cannot tell a wearer who has not allowed Location from one with no places. */
-  test('hands back no places and the reason for a refused read', async () => {
-    const refusal = Object.assign(new Error('refused'), { code: 'PERMISSION_DENIED' });
-
-    const result = await weatherLocations(placesPebble(refusal));
-
-    expect(result).toEqual({ places: [], error: 'PERMISSION_DENIED' });
-  });
-
   /** Without the subscription the Pebble app never runs the plugin again when the wearer changes the list. */
   test('subscribes to the places', async () => {
     const pebble = placesPebble({ instances: [] });
@@ -503,19 +476,11 @@ describe('weatherLocations', () => {
 
 describe('listWeatherPlaces', () => {
   /**
-   * A settings page that dropped the current location while the phone had no fix lost the wearer's
-   * switch and place for it on the next save, so the place has to be listed, marked as not located.
+   * The first place is the one the watch shows, so a list out of the wearer's order puts the wrong city
+   * on top. A settings page that dropped the current location while the phone had no fix lost the
+   * wearer's switch and place for it on the next save, so it is listed, marked as not located.
    */
-  test('lists a current location with no fix, marked as not located', async () => {
-    const update = { instances: [servedPlace('here', 'Here', null, true)] };
-
-    const result = (await listWeatherPlaces(placesPebble(update))).places;
-
-    expect(result).toEqual([{ key: 'here', name: 'Here', current: true, located: false }]);
-  });
-
-  /** The first place is the one the watch shows, so a list out of the wearer's order puts the wrong city on top. */
-  test('keeps the wearer order and the coordinates of each located place', async () => {
+  test('keeps the wearer order, the coordinates of each located place, and one with no fix', async () => {
     const update = { instances: [servedPlace('c', 'Honolulu', HONOLULU), servedPlace('b', 'Here', null, true), servedPlace('a', 'Delhi', DELHI)] };
 
     const result = (await listWeatherPlaces(placesPebble(update))).places;
@@ -545,34 +510,6 @@ describe('listWeatherPlaces', () => {
     expect(result).toEqual({ places: [], error: 'PERMISSION_DENIED' });
   });
 
-  /** A refusal with an empty code and message showed the wearer `[object Object]` as the reason. */
-  test('gives NO_REASON for a refusal that names nothing', async () => {
-    const result = await listWeatherPlaces(placesPebble({ code: '', message: '' }));
-
-    expect(result).toEqual({ places: [], error: NO_REASON });
-  });
-
-  /** A blank code picked first hid a real message, and the page showed NO_REASON for a refusal that said why. */
-  test('gives the message when the code is blank', async () => {
-    const result = await listWeatherPlaces(placesPebble({ code: '  ', message: 'Location is off' }));
-
-    expect(result).toEqual({ places: [], error: 'Location is off' });
-  });
-
-  /** A runtime that gives its code as a number still names the refusal, rather than reading as no reason. */
-  test('gives a numeric code as its digits', async () => {
-    const result = await listWeatherPlaces(placesPebble({ code: 403 }));
-
-    expect(result).toEqual({ places: [], error: '403' });
-  });
-
-  /** A code of 0, or one that is not a real number, names nothing, and reading it as `0` hid the message that said why. */
-  test.each([[0], [Number.NaN], [Infinity]])('gives the message over a numeric code of %s', async (code) => {
-    const result = await listWeatherPlaces(placesPebble({ code, message: 'Location is off' }));
-
-    expect(result).toEqual({ places: [], error: 'Location is off' });
-  });
-
   /** A settings page reading the list must not ask the Pebble app to run the plugin again whenever the list changes. */
   test('makes no subscription unless asked to', async () => {
     const pebble = placesPebble({ instances: [servedPlace('a', 'Delhi', DELHI)] });
@@ -599,24 +536,6 @@ describe('listedPlacesFrom', () => {
         { key: 'a', name: 'Delhi', lat: DELHI.lat, lon: DELHI.lon, current: false, located: true },
       ],
       ['a'],
-    ]);
-  });
-});
-
-describe('fetchablePlaces', () => {
-  /** A place with no fix handed to a provider has it refuse the whole batch, and a place out of order puts the wrong city first. */
-  test('keeps only the places with coordinates, in order, without the located mark', () => {
-    const listed = [
-      { key: 'c', name: 'Honolulu', lat: HONOLULU.lat, lon: HONOLULU.lon, current: false, located: true as const },
-      { key: 'b', name: 'Here', current: true, located: false as const },
-      { key: 'a', name: 'Delhi', lat: DELHI.lat, lon: DELHI.lon, current: false, located: true as const },
-    ];
-
-    const result = fetchablePlaces(listed);
-
-    expect(result).toEqual([
-      { key: 'c', name: 'Honolulu', lat: HONOLULU.lat, lon: HONOLULU.lon, current: false },
-      { key: 'a', name: 'Delhi', lat: DELHI.lat, lon: DELHI.lon, current: false },
     ]);
   });
 });

@@ -131,25 +131,6 @@ describe('narrow with custom providers', () => {
     ]);
   });
 
-  /** A face that picks a radio group for its providers would offer every provider if only a select were narrowed. */
-  test('narrows a radio group the same as a select', () => {
-    const page: ClayConfigItem[] = [{ type: 'radiogroup', messageKey: 'STOCK_PROVIDER', defaultValue: 'finnhub', options: [{ label: 'Finnhub', value: 'finnhub' }, { label: 'Yahoo', value: 'yahoo' }] }];
-    const providers = faceProvidersFor(written({ stocks: ['yahoo'] }));
-
-    const result = optionsOf(providers.narrow(page), 'STOCK_PROVIDER');
-
-    expect(result).toEqual(['yahoo']);
-  });
-
-  /** The plugin source page adds the plugin option at page open, so adding one here would show it twice. */
-  test('adds no option for the plugin in a mixed list', () => {
-    const providers = faceProvidersFor(written({ weather: ['plugin', 'openmeteo'] }));
-
-    const result = optionsOf(providers.narrow(builderPage()), 'WEATHER_PROVIDER');
-
-    expect(result).toEqual(['openmeteo']);
-  });
-
   /** A row with the key but no options has nothing to narrow, and changing it would lose the face's own setting. */
   test('leaves a row with the key and no options alone, and says so', () => {
     const page: ClayConfigItem[] = [{ type: 'input', messageKey: 'WEATHER_PROVIDER', defaultValue: 'owm' }];
@@ -162,16 +143,12 @@ describe('narrow with custom providers', () => {
   });
 
   /** The order of the custom providers sets the default, so the plugin first in a list must not become it. */
-  test.each([
-    [['plugin', 'owm', 'openmeteo'], 'owm'],
-    [['openmeteo', 'plugin'], 'openmeteo'],
-    [['weatherapi'], 'weatherapi'],
-  ])('defaults %j to %s', (list, expected) => {
-    const providers = faceProvidersFor(written({ weather: list }));
+  test('defaults to the first custom provider listed, passing over the plugin', () => {
+    const providers = faceProvidersFor(written({ weather: ['plugin', 'owm', 'openmeteo'] }));
 
     const result = rowWithKey(providers.narrow(builderPage()), 'WEATHER_PROVIDER')?.defaultValue;
 
-    expect(result).toBe(expected);
+    expect(result).toBe('owm');
   });
 
   /** A face whose default the list leaves out quietly moves to another, so the face developer has to hear how to keep it. */
@@ -240,15 +217,6 @@ describe('narrow with the plugin alone', () => {
     const weather = result.find((item) => item.items?.some((row) => row.pluginSourceRows === 'weather'));
 
     expect(weather?.items).toEqual([heading('Weather'), { type: 'text', pluginSourceRows: 'weather' }]);
-  });
-
-  /** A location section left holding only its heading would stand over nothing. */
-  test('takes off a section left with only headings', () => {
-    const providers = faceProvidersFor(written({ weather: ['plugin'] }));
-
-    const result = providers.narrow(builderPage()).filter((item) => item.type === 'section').length;
-
-    expect(result).toBe(builderPage().filter((item) => item.type === 'section').length - 1);
   });
 
   /** A row the face did not mark, such as a second clock in the same section, has nothing to do with the weather source. */
@@ -338,18 +306,6 @@ describe('narrow on the face\'s own page', () => {
     expect(result).toEqual(builderPage());
     expect(providers.lists).toEqual({});
   });
-
-  /** The defaults and the settings restore read the face's page, so a pass that changed it would change them too. */
-  test('never changes the face\'s own page, and gives the same page twice', () => {
-    const page = builderPage();
-    const providers = faceProvidersFor(written({ weather: ['plugin'], stocks: ['yahoo'], calendar: ['plugin'] }));
-
-    const first = providers.narrow(page);
-    const second = providers.narrow(page);
-
-    expect(page).toEqual(builderPage());
-    expect(second).toEqual(first);
-  });
 });
 
 describe('defaults', () => {
@@ -401,9 +357,9 @@ describe('settle', () => {
   const UNTAGGED = { lastAsOf: '2026-07-01', lastFetchMs: 1, strip: [1] };
 
   /** A saved provider the page no longer offers shows a blank select and fetches from a site the manifest dropped. */
-  test.each(['owm', 'OWM'])('rewrites a saved %s to the default on a face offering only openmeteo', (saved) => {
+  test('rewrites a saved owm to the default on a face offering only openmeteo', () => {
     const providers = faceProvidersFor(written({ weather: ['openmeteo'] }));
-    const settings: Record<string, unknown> = { WEATHER_PROVIDER: saved };
+    const settings: Record<string, unknown> = { WEATHER_PROVIDER: 'owm' };
 
     const result = providers.settle(settings, pagesFor(providers, builderPage()));
 

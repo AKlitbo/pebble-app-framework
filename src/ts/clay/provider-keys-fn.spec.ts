@@ -1,12 +1,11 @@
 /**
  * Specs for the page code that keeps an API key per provider.
  *
- * One key row serves every provider of its select, so what is worth pinning is that a switch shows
- * the new provider's key and a switch back shows the old one's, that a provider with no key gets a
- * blank row or the spare, that nothing is filed under a provider the row hides for or a blank select,
- * and that the hidden store the save carries holds every provider's key, with the row's own value
- * filed under the provider picked. The test drives a stand-in page. provider-keys-flow.spec.ts runs
- * the same code on a page Clay really wrote.
+ * One key row serves every provider of its select, so what is worth pinning is that a key typed
+ * before a switch is there on the switch back, that a provider with no key gets a blank row or the
+ * spare, and that nothing is filed under a provider the row hides for or a blank select. These specs
+ * drive a stand-in page. provider-keys-flow.spec.ts runs the same code on a page Clay really wrote,
+ * through a save and a reopen.
  */
 import { describe, test, expect } from 'vitest';
 import providerKeys from './provider-keys-fn';
@@ -75,31 +74,6 @@ function keysSaved(store: FakeRow): Record<string, { keys: Record<string, string
 }
 
 describe('provider keys page code', () => {
-  /** The bug this exists for. Finnhub and Twelve Data got the Alpha Vantage key and showed INVALID KEY. */
-  test('shows the new provider\'s key on a switch and the old one\'s on a switch back', () => {
-    const { select, key } = stockPage('alphavantage', { alphavantage: 'av-key', finnhub: 'fh-key' });
-
-    select.pick('finnhub');
-    const onFinnhub = key.get();
-
-    select.pick('alphavantage');
-
-    const result = [onFinnhub, key.get()];
-
-    expect(result).toEqual(['fh-key', 'av-key']);
-  });
-
-  /** A provider with no key of its own would otherwise be handed the last one's, which it would turn away. */
-  test('blanks the row for a provider with no key held', () => {
-    const { select, key } = stockPage('alphavantage', { alphavantage: 'av-key' });
-
-    select.pick('twelvedata');
-
-    const result = key.get();
-
-    expect(result).toBe('');
-  });
-
   /** A key typed for one provider and switched away from has to be there on the switch back, saved or not. */
   test('keeps a key typed this visit through a switch away and back', () => {
     const { select, key } = stockPage('finnhub', {});
@@ -111,27 +85,6 @@ describe('provider keys page code', () => {
     const result = key.get();
 
     expect(result).toBe('typed-key');
-  });
-
-  /** The save has to file the row's value under the provider picked, and keep every other provider's key beside it. */
-  test('keeps every provider\'s key in the store with the row\'s value under the provider picked', () => {
-    const { select, key, store } = stockPage('alphavantage', { alphavantage: 'av-key' });
-
-    select.pick('twelvedata');
-    key.pick('td-key');
-
-    const result = keysSaved(store);
-
-    expect(result).toEqual({ STOCK_PROVIDER: { keys: { alphavantage: 'av-key', twelvedata: 'td-key' }, spare: '' } });
-  });
-
-  /** A save straight after the page opens has to carry the keys the phone held, or the merge has nothing to lay over. */
-  test('fills the store as the page opens', () => {
-    const { store } = stockPage('finnhub', { finnhub: 'fh-key', twelvedata: 'td-key' });
-
-    const result = keysSaved(store);
-
-    expect(result).toEqual({ STOCK_PROVIDER: { keys: { finnhub: 'fh-key', twelvedata: 'td-key' }, spare: '' } });
   });
 
   /** A key the phone kept apart, from a row saved under Yahoo, has to reach the first provider that needs one rather than stay lost. */
@@ -190,12 +143,5 @@ describe('what the page code leans on', () => {
     const result = String(providerKeys);
 
     expect(result).not.toContain('$');
-  });
-
-  /** The page code reaches nothing outside itself, so it writes the store's key out, and the phone has to add and take out the same one. */
-  test('names the store the phone adds and takes out of the save', () => {
-    const result = String(providerKeys);
-
-    expect(result).toContain(PAGE_KEYS_FIELD);
   });
 });

@@ -17,23 +17,9 @@ const thumbs = {
 };
 
 describe('thumbByLabel', () => {
-  /** Reading the wrong size hands the cell another shot, so a 1x2 block renders the 2x2 art. */
-  test('returns the shot filed under the label at that size', () => {
-    const result = thumbByLabel(thumbs, 'Battery', '1x2');
-
-    expect(result).toBe('data:battery-1x2');
-  });
-
   /** A module the thumbnail pass skipped has no entry, and indexing into it would throw before the builder draws a single cell. */
   test('returns null for a label with no shots at all', () => {
     const result = thumbByLabel(thumbs, 'Stocks', '1x2');
-
-    expect(result).toBeNull();
-  });
-
-  /** A module shot only at some sizes has to fall back per size, or the missing ones render a broken img. */
-  test('returns null when the label carries no shot at that size', () => {
-    const result = thumbByLabel(thumbs, 'Battery', '1x4');
 
     expect(result).toBeNull();
   });

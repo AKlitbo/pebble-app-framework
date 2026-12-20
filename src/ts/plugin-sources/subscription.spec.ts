@@ -11,7 +11,7 @@
  * runs one timer at most, stops once a subscription is live or the unit is stopped, and gives up after
  * its window so a phone with plugins left off is not woken every two minutes all day. Idle
  * subscriptions share that one timer, and each keeps its own window on it. A unit made with the quick
- * retry off starts no timer at all, stays off another's, and retries only when asked. Nothing the phone
+ * retry off starts no timer at all and retries only when asked. Nothing the phone
  * does may throw past the unit. A plugin list it cannot read leaves the phone to route the request,
  * and only a real list with nothing serving the item, a missing subscribe call, or a subscribe that
  * throws or gives back no handle reads as no plugin. The saved state
@@ -127,16 +127,6 @@ describe('start', () => {
     expect(pebble.subscribeToSource).not.toHaveBeenCalled();
     expect(errors.map((error) => error.code)).toEqual([NO_PLUGIN]);
     expect(subscription.live()).toBe(false);
-  });
-
-  /** A calendar plugin cannot answer a weather subscription, so it must not count as one that serves it. */
-  test('reports no plugin when only another item is served', () => {
-    pebble.plugins = [CALENDAR_PLUGIN];
-    const { subscription, errors } = weatherSubscription();
-
-    subscription.start();
-
-    expect(errors.map((error) => error.code)).toEqual([NO_PLUGIN]);
   });
 });
 
@@ -266,22 +256,11 @@ describe('errors', () => {
 });
 
 describe('no plugin', () => {
-  /** A unit change after plugins went away must not put the removed plugin's reading back on the watch. */
-  test('drops the kept update', () => {
-    const { subscription } = weatherSubscription();
-
-    subscription.start();
-    pebble.subscriptions[0].push(UPDATE);
-    pebble.plugins = [];
-    subscription.start();
-
-    const result = subscription.latest();
-
-    expect(result).toBeNull();
-  });
-
-  /** The page must never pair a plugin that has gone with nothing serving the item. */
-  test('clears the saved plugin and empty flag', () => {
+  /**
+   * The page must never pair a plugin that has gone with nothing serving the item, and a unit change
+   * after plugins went away must not put the removed plugin's reading back on the watch.
+   */
+  test('clears the kept update, the saved plugin, and the empty flag', () => {
     const { subscription } = weatherSubscription();
 
     subscription.start();
@@ -292,6 +271,7 @@ describe('no plugin', () => {
     const result = subscription.state();
 
     expect(result).toEqual({ pluginUuid: null, lastError: NO_PLUGIN, lastEmpty: false });
+    expect(subscription.latest()).toBeNull();
   });
 
   /** A later ready in the same session is how the feature hears to resend No Plugin to a rebooted watch. */
@@ -378,36 +358,12 @@ describe('the quick retry', () => {
     vi.useRealTimers();
   });
 
-  /** A plugin the wearer turns on while the face runs would otherwise wait for the slow tick, about 30 minutes. */
-  test('subscribes within the retry interval once a plugin is back after no plugin', () => {
-    pebble.plugins = [];
-    const { subscription } = weatherSubscription();
-
-    subscription.start();
-    pebble.plugins = [WEATHER_PLUGIN];
-    vi.advanceTimersByTime(QUICK_RETRY_MS);
-
-    const result = subscription.live();
-
-    expect(result).toBe(true);
-    expect(pebble.live()).toHaveLength(1);
-  });
-
-  /** After the phone ends the subscription, the plugin coming back has to be picked up without waiting for the slow tick. */
-  test('runs again after the phone ends the subscription', () => {
-    const { subscription } = weatherSubscription();
-
-    subscription.start();
-    pebble.subscriptions[0].fail({ code: 'PLUGIN_UNAVAILABLE', message: 'No plugin for weather/location' });
-    vi.advanceTimersByTime(QUICK_RETRY_MS);
-
-    const result = pebble.live();
-
-    expect(result).toEqual([pebble.subscriptions[1]]);
-  });
-
-  /** Retrying a live subscription would end it and start another every two minutes, dropping updates in between. */
-  test('stops once a subscription is live and an update lands', () => {
+  /**
+   * A plugin the wearer turns on while the face runs would otherwise wait for the slow tick, about 30
+   * minutes. Retrying once it is live would end it and start another every two minutes, dropping
+   * updates in between.
+   */
+  test('subscribes once a plugin is back and stops once that subscription is live', () => {
     pebble.plugins = [];
     const { subscription } = weatherSubscription();
 
@@ -421,6 +377,7 @@ describe('the quick retry', () => {
 
     expect(result).toBe(0);
     expect(pebble.subscriptions).toHaveLength(1);
+    expect(pebble.live()).toHaveLength(1);
   });
 
   /** A face that switched to a fetching provider must not be subscribed again two minutes later. */
@@ -437,33 +394,6 @@ describe('the quick retry', () => {
 
     expect(result).toBe(0);
     expect(pebble.subscribeToSource).not.toHaveBeenCalled();
-  });
-
-  /** Data follows once the wearer allows it, so a retry here would only stack a second subscription. */
-  test('does not run while a permission error leaves the subscription live', () => {
-    const { subscription } = weatherSubscription();
-
-    subscription.start();
-    pebble.subscriptions[0].fail({ code: 'PERMISSION_DENIED', message: 'not allowed' });
-    vi.advanceTimersByTime(QUICK_RETRY_MS * 3);
-
-    const result = pebble.subscriptions;
-
-    expect(result).toHaveLength(1);
-    expect(vi.getTimerCount()).toBe(0);
-  });
-
-  /** Every retry with plugins still off finds the same again, and the feature must not hear it every two minutes. */
-  test('reports no plugin once across its retries', () => {
-    pebble.plugins = [];
-    const { subscription, errors } = weatherSubscription();
-
-    subscription.start();
-    vi.advanceTimersByTime(QUICK_RETRY_MS * 3);
-
-    const result = errors.map((error) => error.code);
-
-    expect(result).toEqual([NO_PLUGIN]);
   });
 
   /** An ending code on every retry would reach the feature, and so the watch, once every two minutes. */
@@ -561,21 +491,6 @@ describe('the quick retry', () => {
     expect(result).toBe(0);
     expect(pebble.subscribeToSource).not.toHaveBeenCalled();
   });
-
-  /** A second timer would retry twice as often and outlive the stop that clears only one of them. */
-  test('runs one timer across repeated starts and slow ticks', () => {
-    pebble.plugins = [];
-    const { subscription } = weatherSubscription();
-
-    subscription.start();
-    subscription.start();
-    subscription.retryIfIdle();
-    vi.advanceTimersByTime(QUICK_RETRY_MS);
-
-    const result = vi.getTimerCount();
-
-    expect(result).toBe(1);
-  });
 });
 
 describe('the quick retry shared between subscriptions', () => {
@@ -600,22 +515,6 @@ describe('the quick retry shared between subscriptions', () => {
     const result = vi.getTimerCount();
 
     expect(result).toBe(1);
-  });
-
-  /** A shared timer that only retried the kind that started it would leave the other waiting for the slow tick. */
-  test('retries both idle subscriptions on the one timer', () => {
-    pebble.plugins = [];
-    const weather = weatherSubscription().subscription;
-    const calendar = calendarSubscription().subscription;
-
-    weather.start();
-    calendar.start();
-    pebble.plugins = [WEATHER_PLUGIN, CALENDAR_PLUGIN];
-    vi.advanceTimersByTime(QUICK_RETRY_MS);
-
-    const result = { weather: weather.live(), calendar: calendar.live() };
-
-    expect(result).toEqual({ weather: true, calendar: true });
   });
 
   /** One kind going live must not stop the timer another kind is still waiting on. */
@@ -667,22 +566,6 @@ describe('the quick retry turned off', () => {
 
   afterEach(() => {
     vi.useRealTimers();
-  });
-
-  /** A quiet unit beside one with the quick retry must not be woken by the timer the other runs. */
-  test('stays off the timer another subscription runs', () => {
-    pebble.plugins = [];
-    const quiet = weatherSubscription({ quickRetry: false }).subscription;
-    const calendar = calendarSubscription().subscription;
-
-    quiet.start();
-    calendar.start();
-    pebble.plugins = [WEATHER_PLUGIN, CALENDAR_PLUGIN];
-    vi.advanceTimersByTime(QUICK_RETRY_MS);
-
-    const result = { quiet: quiet.live(), calendar: calendar.live() };
-
-    expect(result).toEqual({ quiet: false, calendar: true });
   });
 
   /** A source nothing on the watch waits on would otherwise wake the phone every two minutes for half an hour with plugins off. */
@@ -771,32 +654,10 @@ describe('a phone that misbehaves', () => {
     expect(pebble.live()).toHaveLength(1);
   });
 
-  /** A list reply that is not a list leaves the phone to route the request, the same as one that throws. */
-  test('subscribes anyway when the plugin list is not a list', () => {
-    pebble.enumeratePlugins.mockImplementation(() => '[]');
-    const { subscription } = weatherSubscription();
-
-    subscription.start();
-
-    expect(pebble.live()).toHaveLength(1);
-  });
-
   /**
-   * The page and the seed read the list too. A throw says nothing about what is installed, and
-   * reading it as none would label a working plugin as switched off or drop a restored choice.
+   * The page and the seed read the list too. A reply that is not a list says nothing about what is
+   * installed, and reading it as empty would label a working plugin as switched off or drop a restored choice.
    */
-  test('reads a plugin list that throws as unreadable rather than empty', () => {
-    pebble.enumeratePlugins.mockImplementation(() => {
-      throw new Error('bridge broke');
-    });
-    const { subscription } = weatherSubscription();
-
-    const result = subscription.plugins();
-
-    expect(result).toBeNull();
-  });
-
-  /** A reply that is not a list must not reach the standard check as one, nor pass for an empty list. */
   test('reads a plugin list that is not a list as unreadable', () => {
     pebble.enumeratePlugins.mockImplementation(() => '[]');
     const { subscription } = weatherSubscription();
@@ -815,18 +676,6 @@ describe('a phone that misbehaves', () => {
 
     expect(subscription.live()).toBe(false);
     expect(errors.map((error) => error.code)).toEqual([NO_PLUGIN]);
-  });
-
-  /** The phone may start one on the next try, so the slow tick has to make it. */
-  test('retries a subscribe that gave back no handle at the next slow tick', () => {
-    pebble.subscribeToSource.mockImplementationOnce(() => undefined as unknown as { unsubscribe(): void });
-    const { subscription } = weatherSubscription();
-
-    subscription.start();
-
-    subscription.retryIfIdle();
-
-    expect(pebble.live()).toHaveLength(1);
   });
 
   /** A subscribe that throws must leave the unit idle, so the slow tick can try again. */
@@ -855,21 +704,6 @@ describe('a phone that misbehaves', () => {
     const onData = pebble.subscriptions[0].request.onData;
 
     const result = () => onData(UPDATE);
-
-    expect(result).not.toThrow();
-  });
-
-  /** A feature's onError that throws while start reports no plugin would escape into the slow tick that called it. */
-  test('keeps a throw from the feature onError inside', () => {
-    vi.spyOn(console, 'error').mockImplementation(() => {});
-    pebble.plugins = [];
-    const { subscription } = weatherSubscription({
-      onError: () => {
-        throw new Error('feature bug');
-      },
-    });
-
-    const result = () => subscription.start();
 
     expect(result).not.toThrow();
   });

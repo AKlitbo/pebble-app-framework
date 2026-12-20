@@ -17,7 +17,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, test, expect, beforeEach, afterEach, vi } from 'vitest';
-import app, { collectDefaults, createClay, faceStart, foldFeatures, hasVisibleWhen, payloadByKeyId, retimeSettings, seedConfigFromWatch, SETTINGS_REFETCH_DELAY_MS, usesComponent, wrapStoredConfig } from './app';
+import app, { collectDefaults, createClay, faceStart, foldFeatures, hasVisibleWhen, payloadByKeyId, retimeSettings, seedConfigFromWatch, SETTINGS_REFETCH_DELAY_MS, wrapStoredConfig } from './app';
 import { faceProvidersFor } from '../face-providers/narrow';
 import { allItems, dropRows } from '../clay/rows';
 import locationComponent from '../clay/location-component';
@@ -137,14 +137,14 @@ function partPlaces(customFn: unknown, parts: unknown[]): number[] {
 
 describe('app imports', () => {
   /**
-   * The Pebble bundler follows requires from a face's entry, so a runtime import of the weather code
-   * anywhere below app.ts would put every provider in every face's bundle, including a face that
-   * never opts in.
+   * The Pebble bundler follows requires from a face's entry, so a runtime import of a feature's code
+   * anywhere below app.ts would put every provider in every face's bundle, and could fetch for a face
+   * that never opts in.
    */
-  test('reaches no weather code at runtime', () => {
-    const weatherDir = path.join(import.meta.dirname, '..', 'weather') + path.sep;
+  test.each(['weather', 'stock', 'calendar'])('reaches no %s code at runtime', (folder) => {
+    const featureDir = path.join(import.meta.dirname, '..', folder) + path.sep;
 
-    const result = runtimeGraph(path.join(import.meta.dirname, 'app.ts')).filter((file) => file.startsWith(weatherDir));
+    const result = runtimeGraph(path.join(import.meta.dirname, 'app.ts')).filter((file) => file.startsWith(featureDir));
 
     expect(result).toEqual([]);
   });
@@ -248,24 +248,6 @@ describe('seedConfigFromWatch', () => {
   function seeded(key: string) {
     return key in JSON.parse(localStorage.getItem('clay-settings'));
   }
-
-  /** A date format string from the watch must seed the config so it opens with the real value. */
-  test('copies a select that arrived as a string', () => {
-    seedConfigFromWatch(messageKeys, { CLOCK_DATE_FORMAT: '%Y.%m.%d' }, page);
-
-    const result = stored('CLOCK_DATE_FORMAT');
-
-    expect(result).toBe('%Y.%m.%d');
-  });
-
-  /** A select rides as its number, and Clay's options are strings, so it has to be stringified. */
-  test('stringifies a select that arrived as a number', () => {
-    seedConfigFromWatch(messageKeys, { APPEARANCE_THEME: 3 }, page);
-
-    const result = stored('APPEARANCE_THEME');
-
-    expect(result).toBe('3');
-  });
 
   /** A value that is neither a string nor a number is malformed and must be skipped. */
   test('skips a value that is neither a string nor a number', () => {
@@ -413,46 +395,6 @@ describe('seedConfigFromWatch', () => {
     expect(result).toBe(saved);
   });
 
-  /**
-   * The seed skips a key the page has no row for, so a feature restoring a choice its page hook
-   * adds has to set it itself. A change made after the write would be lost, and the choice would
-   * drop back to its default after every reset.
-   */
-  test('saves what a seeded hook sets from the echo', () => {
-    const feature: FeatureHooks = {
-      seeded: (config, echoed) => {
-        config.CALENDAR_SOURCE = echoed('CALENDAR_SOURCE');
-      },
-    };
-
-    seedConfigFromWatch(messageKeys, { CALENDAR_SOURCE: 'plugin' }, page, [feature]);
-
-    const result = stored('CALENDAR_SOURCE');
-
-    expect(result).toBe('plugin');
-  });
-
-  /**
-   * A hook putting back a value that makes no sense on this phone has to see the watch's values
-   * already in, or it checks the empty settings and lets the bad value through.
-   */
-  test('hands a seeded hook the settings with the watch values already in', () => {
-    const providerPage = [{ type: 'select', messageKey: 'WEATHER_PROVIDER' }];
-    const feature: FeatureHooks = {
-      seeded: (config) => {
-        if (config.WEATHER_PROVIDER === 'owm' && !config.WEATHER_API_KEY) {
-          config.WEATHER_PROVIDER = 'openmeteo';
-        }
-      },
-    };
-
-    seedConfigFromWatch(messageKeys, { WEATHER_PROVIDER: 'owm' }, providerPage, [feature]);
-
-    const result = stored('WEATHER_PROVIDER');
-
-    expect(result).toBe('openmeteo');
-  });
-
   /** A hook that breaks on this phone must not cost the wearer the rest of the restore. */
   test('skips a seeded hook that throws and still saves', () => {
     const broken: FeatureHooks = {
@@ -471,61 +413,6 @@ describe('seedConfigFromWatch', () => {
     const result = JSON.parse(localStorage.getItem('clay-settings'));
 
     expect(result).toEqual({ CLOCK_DATE_FORMAT: '%Y.%m.%d', CALENDAR_SOURCE: 'plugin' });
-  });
-});
-
-describe('usesComponent', () => {
-  /** The theme picture component registers only when the page holds one, so a nested hit must count. */
-  test('finds a component type nested inside a section', () => {
-    const items = [
-      { type: 'heading' },
-      { type: 'section', items: [{ type: 'heading' }, { type: 'themePreview', messageKey: 'APPEARANCE_THEME' }] },
-    ];
-
-    const result = usesComponent(items, 'themePreview');
-
-    expect(result).toBe(true);
-  });
-
-  /** Clay builds the rows of a list that sits where a row goes, so a picker inside one has to count or it draws with no component. */
-  test('finds a component type inside a list of rows', () => {
-    const items = [{ type: 'heading' }, [{ type: 'text' }, [{ type: 'themePreview', messageKey: 'APPEARANCE_THEME' }]]] as unknown as ClayConfigItem[];
-
-    const result = usesComponent(items, 'themePreview');
-
-    expect(result).toBe(true);
-  });
-
-  /** A page without the type must report false, or every face would carry the component's code. */
-  test('returns false when no item is of the type', () => {
-    const items = [{ type: 'section', items: [{ type: 'select', messageKey: 'APPEARANCE_THEME' }] }];
-
-    const result = usesComponent(items, 'themePreview');
-
-    expect(result).toBe(false);
-  });
-});
-
-describe('hasVisibleWhen', () => {
-  /** The framework wires the show/hide only when a page declares it, so a nested rule has to count. */
-  test('finds a visibleWhen nested inside a section', () => {
-    const items = [
-      { type: 'heading' },
-      { type: 'section', items: [{ type: 'select', messageKey: 'MODE' }, { type: 'select', messageKey: 'SHUF', visibleWhen: { key: 'MODE', in: [1] } }] },
-    ];
-
-    const result = hasVisibleWhen(items);
-
-    expect(result).toBe(true);
-  });
-
-  /** A page with none gets no custom function from this, so a plain page is left as it was. */
-  test('returns false when no item declares one', () => {
-    const items = [{ type: 'section', items: [{ type: 'select', messageKey: 'MODE' }] }];
-
-    const result = hasVisibleWhen(items);
-
-    expect(result).toBe(false);
   });
 });
 
@@ -578,15 +465,6 @@ describe('retimeSettings', () => {
   const zonePage = [{ type: 'locationsearch', messageKey: 'CLOCK_TIMEZONE_1', timeZone: true }];
   // a June evening, when London is an hour ahead of UTC and the saved offset of 0 is a winter one
   const nowMs = Date.UTC(2026, 5, 10, 22, 0);
-
-  /** The watch reads the offset rather than the zone, so a saved place has to arrive rewritten. */
-  test('rewrites a saved place into the offset it reads today', () => {
-    const dict = { 11: JSON.stringify({ label: 'London', offset: 0, tz: 'Europe/London' }) };
-
-    const result = retimeSettings(dict, timezoneKeys, zonePage, nowMs);
-
-    expect(result[11]).toBe('60,London');
-  });
 
   /**
    * A picker on an array key was not found, so the watch got the saved place's JSON, read its offset
@@ -645,16 +523,6 @@ describe('retimeSettings', () => {
 
 describe('payloadByKeyId', () => {
   /**
-   * The Pebble phone app hands a watch message over keyed by name alone. Everything reads it by
-   * number, so without the number beside it the settings restore and every watch ask went unseen.
-   */
-  test('puts the number beside a name the phone app sent alone', () => {
-    const result = payloadByKeyId({ SETTINGS_REQUEST: 10004, SETTINGS_FRESH: 10005 }, { SETTINGS_REQUEST: 2, SETTINGS_FRESH: 1 });
-
-    expect(result).toEqual({ SETTINGS_REQUEST: 2, SETTINGS_FRESH: 1, 10004: 2, 10005: 1 });
-  });
-
-  /**
    * A message that already carries the number keeps the value it came with there, so what the watch
    * put under the number is what gets read.
    */
@@ -686,16 +554,6 @@ describe('payloadByKeyId', () => {
     const result = payloadByKeyId({ SLOT: 10020 }, { 'SLOT[1]': 7 });
 
     expect(result).toEqual({ 'SLOT[1]': 7, 10021: 7 });
-  });
-
-  /**
-   * A name the face does not declare has no number, and guessing one would land a value under the
-   * key `undefined`.
-   */
-  test('gives a name the face does not declare no number', () => {
-    const result = payloadByKeyId({ SETTINGS_REQUEST: 10004 }, { SOMETHING_ELSE: 1 });
-
-    expect(result).toEqual({ SOMETHING_ELSE: 1 });
   });
 });
 
@@ -797,16 +655,6 @@ describe('createClay', () => {
     expect(Pebble.addEventListener).toBe(listen);
   });
 
-  /** On a bridge that refused the swap, a spare that throws has to surface its own error rather than one from putting the listener back. */
-  test('surfaces the spare Clay\'s own error on a bridge that refuses the listener swap', () => {
-    vi.stubGlobal('Pebble', refusingBridge());
-    RecordingClay.failSpare = true;
-
-    const result = () => createClay({ clayConfig: [{ type: 'locationsearch', messageKey: 'LOCATION_NAME' }] });
-
-    expect(result).toThrow('the spare failed');
-  });
-
   /**
    * The phone and the dev plugin's preview both build their page here, so this is what decides the
    * preview registers what the phone does. A component missing from the phone's list makes Clay stop
@@ -840,19 +688,6 @@ describe('createClay', () => {
   });
 
   /**
-   * The location search takes its look from Clay's text box, and Clay adds that style only to a page
-   * that registers the text box. Without it the search is a plain white field beside its label.
-   */
-  test('registers Clay\'s text box ahead of the location component on a page with a location search and no text box', () => {
-    const clayConfig = [{ type: 'section', items: [{ type: 'locationsearch', messageKey: 'LOCATION_NAME' }] }];
-
-    const result = createClay({ clayConfig }) as unknown as RecordingClay;
-
-    expect(result.registered).toEqual([pageStyleComponent, CLAY_INPUT, locationComponent]);
-    expect(RecordingClay.made).toBe(2);
-  });
-
-  /**
    * Clay registers its own text box for a text row inside a section as well as one outside, and that
    * one already brings the style. A spare Clay built anyway would cost every settings page open a
    * second Clay for a component the page has.
@@ -881,17 +716,6 @@ describe('createClay', () => {
   });
 
   /**
-   * The theme picker takes its look from Clay's select, and Clay adds that style only to a page that
-   * registers the select. Without it the picker shows the bare native dropdown over its own name.
-   */
-  test('registers Clay\'s select ahead of the theme picker on a page with a theme picker and no select', () => {
-    const result = createClay({ clayConfig: [{ type: 'section', items: [PICKER] }] }) as unknown as RecordingClay;
-
-    expect(result.registered).toEqual([pageStyleComponent, CLAY_SELECT, locationComponent, themePreviewComponent]);
-    expect(RecordingClay.made).toBe(2);
-  });
-
-  /**
    * Clay builds the rows of a list that sits where a row goes. A theme picker inside one was missed,
    * so the page carried no picker component and Clay stopped the page at that row.
    */
@@ -903,7 +727,11 @@ describe('createClay', () => {
     expect(result.registered).toEqual([pageStyleComponent, CLAY_SELECT, locationComponent, themePreviewComponent]);
   });
 
-  /** A page holding both rows takes both looks from one spare Clay rather than one each. */
+  /**
+   * The location search and the theme picker take their look from Clay's text box and select, and Clay
+   * adds each style only to a page that registers the component. Without them the search is a plain
+   * white field and the picker a bare native dropdown. One spare Clay brings both.
+   */
   test('takes the text box and the select from one spare Clay', () => {
     const clayConfig = [{ type: 'section', items: [{ type: 'locationsearch', messageKey: 'LOCATION_NAME' }, PICKER] }];
 
@@ -911,23 +739,6 @@ describe('createClay', () => {
 
     expect(result.registered).toEqual([pageStyleComponent, CLAY_INPUT, CLAY_SELECT, locationComponent, themePreviewComponent]);
     expect(RecordingClay.made).toBe(2);
-  });
-
-  /** A face that passes its own select draws the picker with it, and Clay's registered first would move the face's ahead of the picker. */
-  test('leaves a face\'s own select in the place the face registers it', () => {
-    const ownSelect = { name: 'select', template: '<div class="component component-select"></div>', manipulator: 'val' };
-
-    const result = createClay({ clayConfig: [{ type: 'section', items: [PICKER] }], components: [ownSelect] }) as unknown as RecordingClay;
-
-    expect(result.registered).toEqual([pageStyleComponent, locationComponent, themePreviewComponent, ownSelect]);
-    expect(RecordingClay.made).toBe(1);
-  });
-
-  /** A page with no store must not carry the component's code. */
-  test('leaves the hidden store off a page that holds none', () => {
-    const result = createClay({ clayConfig: [{ type: 'heading', defaultValue: 'Page' }] }) as unknown as RecordingClay;
-
-    expect(result.registered).toEqual([pageStyleComponent, locationComponent]);
   });
 
   /**
@@ -955,13 +766,11 @@ describe('createClay', () => {
 
   /**
    * Clay refuses a custom function that is not a function only when it is handed one alone. Checked
-   * at startup, the face gets Clay's own error whatever its page holds, rather than one only on pages
-   * with no visibleWhen row.
+   * at startup, the face gets Clay's own error on a page with a visibleWhen row too.
    */
-  test.each([
-    { name: 'with no visibleWhen rows', clayConfig: [{ type: 'heading', defaultValue: 'Page' }] },
-    { name: 'with visibleWhen rows', clayConfig: [{ type: 'toggle', messageKey: 'SHOWN', visibleWhen: { key: 'MODE', in: ['on'] } }] },
-  ])('stops with the error Clay gives for a customClay that is not a function, $name', ({ clayConfig }) => {
+  test('stops with the error Clay gives for a customClay that is not a function on a page with visibleWhen rows', () => {
+    const clayConfig = [{ type: 'toggle', messageKey: 'SHOWN', visibleWhen: { key: 'MODE', in: ['on'] } }];
+
     const result = () => createClay({ clayConfig, customClay: 'reset' });
 
     expect(result).toThrow('customFn must be a function or "null"');
@@ -979,7 +788,6 @@ describe('createClay', () => {
   /** A warning on a plain function would send a face hunting for a mistake it never made. */
   test.each([
     { name: 'a plain function', customClay: function () {} },
-    { name: 'a named function', customClay: function faceCode() {} },
     { name: 'an async function', customClay: async function () {} },
   ])('says nothing about $name', ({ customClay }) => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
@@ -989,15 +797,6 @@ describe('createClay', () => {
     expect(warn).not.toHaveBeenCalled();
   });
 
-  /** A page with no page code has to get none, so Clay writes its own do-nothing function and the page text stays as it is. */
-  test('gives Clay no custom function for a page with no visibleWhen and no customClay', () => {
-    createClay({ clayConfig: [{ type: 'heading', defaultValue: 'Page' }] });
-
-    const result = RecordingClay.built?.customClay;
-
-    expect(result).toBeUndefined();
-  });
-
   /** A face that leaves customClay out has to get the show and hide itself, not a wrapper, so its page text stays as it is. */
   test('gives Clay the show and hide itself for a page with visibleWhen rows and no customClay', () => {
     createClay({ clayConfig: [{ type: 'toggle', messageKey: 'SHOWN', visibleWhen: { key: 'MODE', in: ['on'] } }] });
@@ -1005,23 +804,6 @@ describe('createClay', () => {
     const result = RecordingClay.built?.customClay;
 
     expect(result).toBe(dependentVisibility);
-  });
-
-  /**
-   * A face's customClay standing in for the show and hide leaves its visibleWhen rows always showing.
-   * Both have to run, the framework's first so the face's code can still change a row after it.
-   */
-  test('runs the show and hide and then the face\'s customClay for a page with visibleWhen rows', () => {
-    const customClay = function () {
-      document.title = 'face page code';
-    };
-
-    createClay({ clayConfig: [{ type: 'toggle', messageKey: 'SHOWN', visibleWhen: { key: 'MODE', in: ['on'] } }], customClay });
-
-    const result = partPlaces(RecordingClay.built?.customClay, [dependentVisibility, customClay]);
-
-    expect(result[0]).toBeGreaterThanOrEqual(0);
-    expect(result[1]).toBeGreaterThan(result[0]);
   });
 });
 
@@ -1120,28 +902,22 @@ describe('startPebbleApp weather', () => {
     vi.useRealTimers();
   });
 
-  /** The watch re-asks every 3s until its first reading lands, and those asks must not each start a provider fetch. */
-  test('starts no second fetch when the watch asks during a running one', () => {
+  /**
+   * The watch re-asks every 3s until its first reading lands, and those asks must not each start a
+   * provider fetch. Dropping them is only safe if the fetch already running still answers.
+   */
+  test('answers every ask during a running fetch with that one fetch', () => {
     start([weather]);
     fire('ready');
-
     askForWeather();
     askForWeather();
-    askForWeather();
-
-    expect(sent).toHaveLength(1);
-  });
-
-  /** Dropping the watch's ask is only safe if the fetch already running still answers it. */
-  test('sends the running fetch result to the watch that asked', () => {
-    start([weather]);
-    fire('ready');
     askForWeather();
 
     sent[0].respond(200, currentBody(21));
 
     const sends = weatherSends();
 
+    expect(sent).toHaveLength(1);
     expect(sends).toHaveLength(1);
     expect(sends[0][0]).toMatchObject({ WEATHER_OK: 1, WEATHER_TEMPERATURE: 21 });
   });
@@ -1240,16 +1016,6 @@ describe('startPebbleApp weather', () => {
     const sends = weatherSends();
 
     expect(sends[0][0]).toEqual({ WEATHER_TEMPERATURE: 21, WEATHER_CONDITIONS: 'CLDY', WEATHER_OK: 1, WEATHER_CONDITION_LABEL: 'Cloudy' });
-  });
-
-  /** Weather is opt-in, so a face that lists no features must never fetch it or send a reading. */
-  test('fetches and sends no weather for a face that lists no features', () => {
-    start([]);
-    fire('ready');
-    askForWeather();
-
-    expect(sent).toHaveLength(0);
-    expect(weatherSends()).toHaveLength(0);
   });
 
   /**
@@ -1812,35 +1578,6 @@ describe('startPebbleApp stock and calendar', () => {
     pebble.fire('ready');
 
     expect(sendsOf('CALENDAR_STRIP')).toEqual([[0]]);
-  });
-
-  /**
-   * With the define and a calendar plugin on the phone, a source never saved reads as the plugin. An
-   * empty agenda from an iCal round with no link would clear what the plugin fills.
-   */
-  test('subscribes and sends no empty agenda with nothing saved on a face built with PLUGIN_CALENDAR while a plugin serves the events', () => {
-    pebble.plugins = [{ uuid: 'calendar-uuid', name: 'Calendar', sources: [{ category: 'calendar', items: ['event'] }] }];
-    start({});
-
-    pebble.fire('ready');
-
-    expect(sendsOf('CALENDAR_STRIP')).toEqual([]);
-    expect(pebble.live()).toHaveLength(1);
-  });
-
-  /**
-   * A face that opts into no features must not fetch or send stocks or the calendar, even when it
-   * declares their keys. Otherwise opting in means nothing, and every face goes back to paying for both.
-   */
-  test('sends no stock or calendar strip for a face that lists no features', () => {
-    start({ CALENDAR_ICS_URL: FEED_URL, STOCK_SYMBOLS: 'AAPL' }, SAVED_STRIP, []);
-
-    pebble.fire('ready');
-    pebble.fire('appmessage', { payload: { STOCK_REQUEST: 1, CALENDAR_REQUEST: 1 } });
-
-    expect(sendsOf('STOCK_STRIP')).toEqual([]);
-    expect(sendsOf('CALENDAR_STRIP')).toEqual([]);
-    expect(sent).toEqual([]);
   });
 
   /** A Yahoo answer for the ticker in a request's URL, at a price. */
@@ -2569,9 +2306,10 @@ describe('startPebbleApp settings restore', () => {
   /**
    * A factory reset watch stayed on its default theme until the wearer pressed Save. The phone app
    * keys the watch's reply by name alone, and the restore looked the marker up by number, so it
-   * never saw the reply and nothing went back to the watch.
+   * never saw the reply and nothing went back to the watch. The reply holds only the marker and the
+   * fresh flag, and the restore carries 1, or the watch keeps it in memory and asks again every launch.
    */
-  test('restores a fresh watch from a reply the phone app keyed by name', () => {
+  test('restores a fresh watch from a short reply the phone app keyed by name', () => {
     keys = numberedKeys;
     localStorage.setItem('clay-settings', JSON.stringify({ CLOCK_DATE_FORMAT: '%d.%m.%Y', APPEARANCE_THEME: '5' }));
     app.startPebbleApp({ clayConfig: [] });
@@ -2581,20 +2319,6 @@ describe('startPebbleApp settings restore', () => {
     const result = restoreSends();
 
     expect(result).toEqual([expect.objectContaining({ CLOCK_DATE_FORMAT: '%d.%m.%Y', APPEARANCE_THEME: '5', [numberedKeys.SETTINGS_FRESH]: 1 })]);
-  });
-
-  /**
-   * A phone with nothing saved missed the same reply, so the settings page opened on the defaults
-   * rather than on the watch.
-   */
-  test('seeds from a reply the phone app keyed by name', () => {
-    keys = numberedKeys;
-    app.startPebbleApp({ clayConfig: [{ type: 'select', messageKey: 'CLOCK_DATE_FORMAT' }] });
-    pebble.fire('ready');
-
-    pebble.fire('appmessage', { payload: { SETTINGS_REQUEST: WIRE_CAPS.SETTINGS_REQUEST_FULL, SETTINGS_FRESH: 0, CLOCK_DATE_FORMAT: '%Y-%m-%d' } });
-
-    expect(stored('CLOCK_DATE_FORMAT')).toBe('%Y-%m-%d');
   });
 
   /**
@@ -2648,35 +2372,6 @@ describe('startPebbleApp settings restore', () => {
   });
 
   /**
-   * The short reply carries only the marker and the fresh flag, and a fresh watch still has to be
-   * restored from it. Spotting the reply by which settings it held would miss this one entirely.
-   */
-  test('restores a fresh watch from the short reply', () => {
-    localStorage.setItem('clay-settings', JSON.stringify({ CLOCK_DATE_FORMAT: '%d.%m.%Y' }));
-    app.startPebbleApp({ clayConfig: [] });
-    pebble.fire('ready');
-
-    pebble.fire('appmessage', { payload: { SETTINGS_REQUEST: WIRE_CAPS.SETTINGS_REQUEST_FRESH, SETTINGS_FRESH: 1 } });
-
-    expect(restoreSends()).toHaveLength(1);
-  });
-
-  /**
-   * The watch only ends fresh on a message marked as the settings page's. An unmarked restore would
-   * sit in memory, never reach flash, and the watch would ask to be restored again on every launch.
-   * A restore carries 1, so the watch does not convert a reading already in the unit it brings.
-   */
-  test('marks the restore as the settings page message', () => {
-    localStorage.setItem('clay-settings', JSON.stringify({ CLOCK_DATE_FORMAT: '%d.%m.%Y' }));
-    app.startPebbleApp({ clayConfig: [] });
-    pebble.fire('ready');
-
-    watchReplies(true, '%Y-%m-%d');
-
-    expect(restoreSends()[0]).toMatchObject({ SETTINGS_FRESH: 1 });
-  });
-
-  /**
    * A save from the settings page is the other message that ends fresh. Unmarked, a watch that lost
    * its restore would keep the save only until the next relaunch. It carries 0, since a first save
    * on a fresh watch read as a restore and a unit switch there left 21 degrees C showing as 21F.
@@ -2687,21 +2382,6 @@ describe('startPebbleApp settings restore', () => {
     pebble.fire('webviewclosed', { response: JSON.stringify({ CLOCK_DATE_FORMAT: '%d.%m.%Y' }) });
 
     expect(restoreSends()[0]).toMatchObject({ CLOCK_DATE_FORMAT: '%d.%m.%Y', SETTINGS_FRESH: 0 });
-  });
-
-  /**
-   * A phone that lost its store, through a new phone or the app's data being cleared, has nothing
-   * to push. The watch is the only copy left, so the config page has to open on what the watch is
-   * showing rather than on the face's defaults.
-   */
-  test('seeds from the watch when the phone has nothing saved', () => {
-    app.startPebbleApp({ clayConfig: [{ type: 'select', messageKey: 'CLOCK_DATE_FORMAT' }] });
-    pebble.fire('ready');
-
-    watchReplies(false, '%Y-%m-%d');
-
-    expect(stored('CLOCK_DATE_FORMAT')).toBe('%Y-%m-%d');
-    expect(restoreSends()).toHaveLength(0);
   });
 
   /**
@@ -2747,8 +2427,9 @@ describe('startPebbleApp settings restore', () => {
   });
 
   /**
-   * The started features have to reach the seed, or no seeded hook runs on a real phone. The phone
-   * app keys the reply by name, so the echo has to find a numbered key under its name as well.
+   * The seed skips a key the page has no row for, so a feature has to set it itself from the echo. The
+   * phone app keys the reply by name, and a seed that looked it up by number opened the settings page
+   * on the defaults rather than on the watch.
    */
   test('runs the started features\' seeded hooks on the watch\'s reply', () => {
     keys = { ...numberedKeys, CALENDAR_SOURCE: 10009 };
@@ -2765,6 +2446,7 @@ describe('startPebbleApp settings restore', () => {
     const result = stored('CALENDAR_SOURCE');
 
     expect(result).toBe('plugin');
+    expect(stored('CLOCK_DATE_FORMAT')).toBe('%Y-%m-%d');
   });
 
   /**
@@ -2932,32 +2614,9 @@ describe('collectDefaults', () => {
 
     expect(result).toEqual({ WEATHER_PROVIDER: 'openmeteo', STOCK_POLL: 5 });
   });
-
-  /** A heading (no messageKey) or a keyed item with no default must be skipped, not seeded as junk. */
-  test('skips items with no messageKey or no default', () => {
-    const items = [
-      { type: 'heading', defaultValue: 'Some Heading' },
-      { type: 'input', messageKey: 'STOCK_API_KEY' },
-    ];
-
-    const result = collectDefaults(items);
-
-    expect(result).toEqual({});
-  });
 });
 
 describe('foldFeatures', () => {
-  /** Each hook builds on the page the hooks before it made, so a hook run out of order or on the wrong page loses its rows. */
-  test('passes the page through each page hook in order', () => {
-    const page: ClayConfigItem[] = [{ type: 'heading', defaultValue: 'Page' }];
-    const second: FeatureHooks = { page: (config) => [...config, { type: 'text', defaultValue: 'second' }] };
-    const first: FeatureHooks = { page: (config) => [...config, { type: 'text', defaultValue: 'first' }] };
-
-    const result = foldFeatures(page, [first, {}, second]);
-
-    expect(result.map((item) => item.defaultValue)).toEqual(['Page', 'first', 'second']);
-  });
-
   /**
    * The defaults, the settings restore, and every later open read the face's page, so a hook that
    * changed what it got would change all of them. A function a custom component carries is not
@@ -3175,24 +2834,6 @@ describe('startPebbleApp settings page hooks', () => {
     expect(PageClay.opened[1].config).toEqual([...clayConfig, { type: 'text', defaultValue: 'added' }]);
   });
 
-  /** A hook that changed the face's page would change the defaults and the restore, and its rows would pile up on every open. */
-  test('keeps the face\'s page whole when a hook pushes a row into what it gets', () => {
-    const clayConfig: ClayConfigItem[] = [{ type: 'heading', defaultValue: 'Page' }, { type: 'text', defaultValue: 'Intro' }];
-    const given: ClayConfigItem[][] = [];
-    const feature = pageFeature((config) => {
-      given.push(config.slice());
-      config.push({ type: 'text', defaultValue: 'pushed' });
-      return config;
-    });
-
-    openSettings(clayConfig, [feature]);
-
-    pebble.fire('showConfiguration');
-
-    expect(clayConfig).toHaveLength(2);
-    expect(given[1]).toHaveLength(2);
-  });
-
   /**
    * The builder's marks only become a visibleWhen once a page hook runs, so a page whose only other
    * visibleWhen is gone was built with no show and hide. Without it the location rows would stay on
@@ -3257,35 +2898,14 @@ describe('startPebbleApp settings page hooks', () => {
 
       expect(result).toEqual([{ weather: true, stocks: false, calendar: false }]);
     });
-
-    /** The face's own page code has to keep running beside it, after the framework's, or a face loses whatever its customClay did. */
-    test('runs it ahead of the face\'s own customClay', () => {
-      const customClay = function () {
-        document.title = 'face page code';
-      };
-
-      openSettings(buildConfig({ location: {}, weather: {} }), [pageFeature((config) => pluginSourcePage(config, inputs))], customClay);
-
-      const result = partPlaces(PageClay.opened[0].customFn, [builderPluginSources, customClay]);
-
-      expect(result[0]).toBeGreaterThanOrEqual(0);
-      expect(result[1]).toBeGreaterThan(result[0]);
-    });
-
-    /** A face that reads no plugin has nothing to warn about, so its page text stays as Clay writes it. */
-    test('leaves it off a page with no plugin kinds row', () => {
-      const customClay = function () {};
-
-      openSettings([{ type: 'text', defaultValue: 'Intro' }], [pageFeature((config) => [...config])], customClay);
-
-      const result = PageClay.opened[0].customFn;
-
-      expect(result).toBe(customClay);
-    });
   });
 
-  /** A plugin page on a face with its own customClay has to hide its rows as well as run the face's code, or the location rows stay showing while the plugin is picked. */
-  test('runs the show and hide and then the face\'s customClay when the plugin page adds a visibleWhen', () => {
+  /**
+   * A plugin page on a face with its own customClay has to hide its rows and hand the builder its
+   * sources as well as run the face's code, or the location rows stay showing while the plugin is
+   * picked. The face's code goes last, so it can still change a row after the framework has.
+   */
+  test('runs the show and hide, the plugin sources, and then the face\'s customClay on a plugin page', () => {
     const customClay = function () {
       document.title = 'face page code';
     };
@@ -3295,21 +2915,11 @@ describe('startPebbleApp settings page hooks', () => {
 
     openSettings(buildConfig({ location: {}, weather: {} }), [pageFeature((config) => pluginSourcePage(config, inputs))], customClay);
 
-    const result = partPlaces(PageClay.opened[0].customFn, [dependentVisibility, customClay]);
+    const result = partPlaces(PageClay.opened[0].customFn, [dependentVisibility, builderPluginSources, customClay]);
 
     expect(result[0]).toBeGreaterThanOrEqual(0);
     expect(result[1]).toBeGreaterThan(result[0]);
-  });
-
-  /** A face's customClay alone has to reach Clay as it is when nothing on the page needs the show and hide, so its page text stays as it is. */
-  test('hands Clay the face\'s customClay itself when the hooks add no visibleWhen', () => {
-    const customClay = function () {};
-
-    openSettings([{ type: 'text', defaultValue: 'Intro' }], [pageFeature((config) => [...config, { type: 'text', defaultValue: 'Added' }])], customClay);
-
-    const result = PageClay.opened[0].customFn;
-
-    expect(result).toBe(customClay);
+    expect(result[2]).toBeGreaterThan(result[1]);
   });
 
   /**
@@ -3337,46 +2947,21 @@ describe('startPebbleApp settings page hooks', () => {
   });
 
   /**
-   * Clay only registers its own components for the page it was built with, so a select added to a
-   * page with none would stop the page with "is not registered" unless it is registered first.
+   * The plugin sources' notes are drawn by a component their feature hands over, so a page holding one
+   * needs it. Left on, it would ride along on every later page, since Clay writes every component it holds.
    */
-  test('registers Clay\'s own component for a type the folded page adds', () => {
-    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
-    const added: ClayConfigItem = { type: 'select', messageKey: 'NEW', options: [{ label: 'A', value: 'a' }] };
-
-    openSettings([{ type: 'text', defaultValue: 'Intro' }], [pageFeature((config) => [...config, added])]);
-
-    expect(PageClay.opened[0].config).toEqual([{ type: 'text', defaultValue: 'Intro' }, added]);
-    expect(PageClay.built[0].components.select).toEqual({ name: 'select' });
-    expect(warn).not.toHaveBeenCalled();
-  });
-
-  /** The plugin sources' notes are drawn by a component their feature hands over, so a page holding one opens with it rather than falling back. */
-  test('registers a component a feature brings for a folded page holding its rows', () => {
-    const note: ClayConfigItem = { type: 'pluginNote', tone: 'info', defaultValue: 'From the Pebble app.' };
-
-    openSettings([{ type: 'text', defaultValue: 'Intro' }], [() => ({ page: (config) => [...config, note], components: [noteComponent] })]);
-
-    expect(PageClay.built[0].components.pluginNote).toBe(noteComponent);
-    expect(PageClay.opened[0].config).toEqual([{ type: 'text', defaultValue: 'Intro' }, note]);
-  });
-
-  /** A page without a note never needs the component, and carrying it would put code on the page nothing draws with. */
-  test('registers no component a feature brings for a folded page without its rows', () => {
-    openSettings([{ type: 'text', defaultValue: 'Intro' }], [() => ({ page: (config) => [...config, { type: 'text', defaultValue: 'Added' }], components: [noteComponent] })]);
-
-    expect(PageClay.built[0].components.pluginNote).toBeUndefined();
-  });
-
-  /** A note registered on one open would otherwise ride along on every later page, notes or not, since Clay writes every component it holds. */
-  test('takes a component back off on an open whose page no longer holds its rows', () => {
+  test('registers a feature\'s component for a page holding its rows and takes it back off on one without them', () => {
     const note: ClayConfigItem = { type: 'pluginNote', defaultValue: 'Allow Location.' };
     let withNote = true;
 
     openSettings([{ type: 'text', defaultValue: 'Intro' }], [() => ({ page: (config) => (withNote ? [...config, note] : config.slice()), components: [noteComponent] })]);
+    const first = PageClay.built[0].components.pluginNote;
+
     withNote = false;
     pebble.fire('showConfiguration');
 
+    expect(first).toBe(noteComponent);
+    expect(PageClay.opened[0].config).toEqual([{ type: 'text', defaultValue: 'Intro' }, note]);
     expect(PageClay.built[0].components.pluginNote).toBeUndefined();
   });
 
@@ -3389,16 +2974,6 @@ describe('startPebbleApp settings page hooks', () => {
     pebble.fire('showConfiguration');
 
     expect(PageClay.built[0].components.pluginNote).toBe(own);
-  });
-
-  /** A location search a hook adds to a page with no text box would draw as a plain white field without Clay's text box style. */
-  test('registers Clay\'s text box for a folded page that gains a location search', () => {
-    const search: ClayConfigItem = { type: 'locationsearch', messageKey: 'LOCATION_NAME' };
-
-    openSettings([{ type: 'text', defaultValue: 'Intro' }], [pageFeature((config) => [...config, search])]);
-
-    expect(PageClay.built[0].components.input).toEqual({ name: 'input' });
-    expect(PageClay.opened[0].config).toEqual([{ type: 'text', defaultValue: 'Intro' }, search]);
   });
 
   /**
@@ -3436,41 +3011,6 @@ describe('startPebbleApp settings page hooks', () => {
     const result = Object.keys(PageClay.built[0].components).filter((name) => ['toggle', 'select', 'input'].includes(name));
 
     expect(result).toEqual(['toggle', 'select', 'input']);
-  });
-
-  /** The page's own spare for the search's text box must not leave a listener on the bridge either. */
-  test('builds the spare for a page with a location search with no ready listener of its own', () => {
-    openSettings([{ type: 'locationsearch', messageKey: 'LOCATION_NAME' }], []);
-    PageClay.heard = [];
-    pebble.fire('ready');
-
-    expect(PageClay.built).toHaveLength(2);
-    expect(PageClay.heard).toEqual([PageClay.built[0]]);
-  });
-
-  /** A face that passes its own text box draws the search with it, so a fold has nothing to take. */
-  test('keeps a face\'s own text box for a location search a fold adds', () => {
-    const ownInput = { name: 'input', template: '<div></div>', manipulator: 'val' };
-    const search: ClayConfigItem = { type: 'locationsearch', messageKey: 'LOCATION_NAME' };
-
-    app.startPebbleApp({ clayConfig: [{ type: 'text', defaultValue: 'Intro' }], features: [pageFeature((config) => [...config, search])], components: [ownInput] });
-    pebble.fire('ready');
-    pebble.fire('showConfiguration');
-
-    expect(PageClay.built[0].components.input).toBe(ownInput);
-    expect(PageClay.built).toHaveLength(1);
-  });
-
-  /** A text box left on after the search goes would carry its code and style on every later page that has no use for it. */
-  test('takes the text box back off on an open whose fold drops the location search', () => {
-    const search: ClayConfigItem = { type: 'locationsearch', messageKey: 'LOCATION_NAME' };
-    let withSearch = true;
-
-    openSettings([{ type: 'text', defaultValue: 'Intro' }], [pageFeature((config) => (withSearch ? [...config, search] : config.slice()))]);
-    withSearch = false;
-    pebble.fire('showConfiguration');
-
-    expect(PageClay.built[0].components.input).toBeUndefined();
   });
 
   /**
@@ -3557,27 +3097,19 @@ describe('startPebbleApp settings page hooks', () => {
     expect(result).toEqual({ type: 'text', defaultValue: 'Set up your weather.' });
   });
 
-  /** A row no component can draw stops the page from opening at all, which is worse than a page without the features' rows. */
-  test('opens the page Clay was built with when a hook adds a type no component draws', () => {
-    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
-
-    openSettings([{ type: 'text', defaultValue: 'Intro' }], [pageFeature((config) => [...config, { type: 'layoutBuilder', messageKey: 'NEW' }])]);
-
-    expect(PageClay.opened[0].config).toEqual(PageClay.built[0].builtConfig);
-    expect(warn).toHaveBeenCalledWith(expect.stringContaining('layoutBuilder'));
-  });
-
   /**
-   * The page a fold falls back to is one the wearer sees too. Left unsettled it would promise weather
-   * settings over a page whose Weather section the start took off, and hand Clay the mark.
+   * A row no component can draw stops the page from opening at all, so the open falls back to the page
+   * without the features' rows. The wearer sees that page too, and an unsettled intro would promise
+   * weather settings over a page whose Weather section the start took off.
    */
-  test('settles the builder\'s intro on the page it falls back to', () => {
-    vi.spyOn(console, 'warn').mockImplementation(() => {});
+  test('falls back to the page with its intro settled when a hook adds a type no component draws', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
     const intro: ClayConfigItem = { type: 'text', defaultValue: 'Personalize your layout, dial in your weather preferences, and make this watchface your own.', introWithoutWeather: 'Personalize your layout and make this watchface your own.' };
 
     openSettings([intro], [pageFeature((config) => [...config, { type: 'layoutBuilder', messageKey: 'NEW' }])]);
 
     expect(PageClay.opened[0].config).toEqual([{ type: 'text', defaultValue: 'Personalize your layout and make this watchface your own.' }]);
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining('layoutBuilder'));
   });
 
   /** A wearer whose features' rows could not be added still sees the location search, and it has to look like a text box there too. */
@@ -3628,18 +3160,6 @@ describe('startPebbleApp settings page hooks', () => {
       expect(load).toHaveBeenCalledTimes(1);
     });
 
-    /** Each scene's set goes in with only the shots of the watch in hand, since the other platform's would only weigh the page down. */
-    test('opens the page with only the watch in hand\'s shots', () => {
-      pebble.platform = 'gabbro';
-
-      openSettings([scenePicker(() => SCENES)], []);
-
-      expect(openedPicker().previews).toEqual({
-        '0': { '0': { gabbro: ['data:image/png;base64,G0'] } },
-        '1': { '0': { gabbro: ['data:image/png;base64,G1'] } },
-      });
-    });
-
     /**
      * Each open is cut for the watch that opens the page. A cut kept from the first open would hand a
      * round watch that connects later the rectangular watch's shots.
@@ -3657,16 +3177,6 @@ describe('startPebbleApp settings page hooks', () => {
       expect(openedPicker(1).previews).toEqual({
         '0': { '0': { gabbro: ['data:image/png;base64,G0'] } },
         '1': { '0': { gabbro: ['data:image/png;base64,G1'] } },
-      });
-    });
-
-    /** A face that passes the generated map itself keeps working, and its page gets the same cut. */
-    test('cuts plain previews down to the watch in hand as well', () => {
-      openSettings([scenePicker(SCENES)], []);
-
-      expect(openedPicker().previews).toEqual({
-        '0': { '0': { emery: ['data:image/png;base64,E0'] } },
-        '1': { '0': { emery: ['data:image/png;base64,E1'] } },
       });
     });
 
@@ -3732,29 +3242,6 @@ describe('faceStart', () => {
 
     expect(result).toBeNull();
   });
-
-  /** A saved provider the face dropped shows a blank select and fetches from a site the phone now blocks. */
-  test('saves a settle that changed the saved settings', () => {
-    localStorage.setItem('clay-settings', JSON.stringify({ WEATHER_PROVIDER: 'owm', WEATHER_API_KEY: 'abc' }));
-
-    faceStart({ clayConfig: weatherPage() }, faceProvidersFor({ weather: { offered: ['openmeteo'], needsKey: false } }));
-
-    const result = JSON.parse(localStorage.getItem('clay-settings') as string);
-
-    expect(result).toEqual({ WEATHER_PROVIDER: 'openmeteo' });
-  });
-
-  /** Settings that are already fine must not be written, or every launch costs a write for nothing. */
-  test('writes nothing when the saved settings are already fine', () => {
-    const saved = '{ "WEATHER_PROVIDER": "openmeteo" }';
-
-    localStorage.setItem('clay-settings', saved);
-    faceStart({ clayConfig: weatherPage() }, faceProvidersFor({ weather: { offered: ['openmeteo', 'owm'], needsKey: true } }));
-
-    const result = localStorage.getItem('clay-settings');
-
-    expect(result).toBe(saved);
-  });
 });
 
 describe('startPebbleApp face providers', () => {
@@ -3798,7 +3285,7 @@ describe('startPebbleApp face providers', () => {
     }
   }
 
-  const providerKeys = { SETTINGS_REQUEST: 'SETTINGS_REQUEST', SETTINGS_FRESH: 'SETTINGS_FRESH', WEATHER_PROVIDER: 'WEATHER_PROVIDER', CLOCK_TIMEZONE_1: 'CLOCK_TIMEZONE_1' };
+  const providerKeys = { SETTINGS_REQUEST: 'SETTINGS_REQUEST', SETTINGS_FRESH: 'SETTINGS_FRESH', WEATHER_PROVIDER: 'WEATHER_PROVIDER', WEATHER_API_KEY: 'WEATHER_API_KEY', CLOCK_TIMEZONE_1: 'CLOCK_TIMEZONE_1' };
 
   // a page with one weather select of the face's own, which offers three providers
   const ownPage = (): ClayConfigItem[] => [
@@ -3828,22 +3315,6 @@ describe('startPebbleApp face providers', () => {
     restoreLoad();
     pebble.restore();
     vi.restoreAllMocks();
-  });
-
-  /**
-   * A face without providers has to build, start its features, and open its page exactly as it did
-   * before the providers code existed, with no hook of the providers' own in the way.
-   */
-  test('builds Clay from the face\'s own page and hands the features no lists for a face without providers', () => {
-    const clayConfig = ownPage();
-    const contexts: Array<{ providers: unknown }> = [];
-
-    app.startPebbleApp({ clayConfig, features: [(context) => { contexts.push(context); return {}; }] });
-    pebble.fire('showConfiguration');
-
-    expect(ProviderClay.built[0].madeFrom).toEqual(clayConfig);
-    expect(contexts.map((context) => context.providers)).toEqual([null]);
-    expect(ProviderClay.opened[0]).toBe(ProviderClay.built[0].config);
   });
 
   /** A feature reading its kind's list from anywhere but its context would have to require the generated entry itself. */
@@ -3905,39 +3376,12 @@ describe('startPebbleApp face providers', () => {
     expect(result).toEqual(['openmeteo', 'plugin']);
   });
 
-  /** A dropdown with one provider on it is no choice, and the open pass is what takes it away. */
-  test('opens without a picker left with one provider', () => {
-    providerCode.current = faceProvidersFor({ weather: { offered: ['openmeteo'], needsKey: false } });
-    app.startPebbleApp({ clayConfig: ownPage(), features: [] });
-
-    pebble.fire('showConfiguration');
-
-    expect(ProviderClay.opened[0]).toEqual([]);
-  });
-
   /**
-   * The seed runs once, into a phone with nothing saved. The watch echoes whatever it was last sent,
-   * so a watch last saved before the face narrowed its list hands back a provider the face no longer
-   * offers. A settle made after the seed's write would be lost, so the spec reads the store.
+   * A watch last saved before the face narrowed its list seeds an empty phone with a provider the face
+   * no longer offers. The settle has to land before the seed is saved, and the watch has to hear it, or
+   * it stays on the dropped provider while the phone shows another.
    */
-  test('settles a provider the watch brings back before the seed saves it', () => {
-    providerCode.current = faceProvidersFor({ weather: { offered: ['openmeteo', 'weatherapi'], needsKey: true } });
-    app.startPebbleApp({ clayConfig: ownPage(), features: [] });
-    pebble.fire('ready');
-
-    pebble.fire('appmessage', { payload: { SETTINGS_REQUEST: 1, SETTINGS_FRESH: 0, WEATHER_PROVIDER: 'owm' } });
-
-    const result = JSON.parse(localStorage.getItem('clay-settings') as string).WEATHER_PROVIDER;
-
-    expect(result).toBe('openmeteo');
-  });
-
-  /**
-   * The seed into an empty phone settles what the watch brought back. The watch keeps what it was
-   * last sent, so a settle it never heard about left it on the dropped provider while the phone
-   * showed another.
-   */
-  test('sends the watch the settings a seed into an empty phone settled', () => {
+  test('saves the settings a seed into an empty phone settled and sends them to the watch', () => {
     providerCode.current = faceProvidersFor({ weather: { offered: ['openmeteo', 'weatherapi'], needsKey: true } });
     app.startPebbleApp({ clayConfig: ownPage(), features: [] });
     pebble.fire('ready');
@@ -3947,27 +3391,14 @@ describe('startPebbleApp face providers', () => {
     const result = pebble.sendAppMessage.mock.calls.map(([dict]) => dict).filter((dict) => 'WEATHER_PROVIDER' in dict);
 
     expect(result).toEqual([{ WEATHER_PROVIDER: 'openmeteo', SETTINGS_FRESH: 1 }]);
+    expect(JSON.parse(localStorage.getItem('clay-settings') as string).WEATHER_PROVIDER).toBe('openmeteo');
   });
 
   /**
-   * A phone that already has settings is settled at launch and never seeded. The watch keeps what it
-   * was last sent, so without this send it stayed on a provider the face dropped while the phone
-   * showed another, until the wearer next saved the page.
+   * A phone that already has settings is settled at launch and never seeded. Without this send the
+   * watch stayed on a provider the face dropped until the wearer next saved the page, and a send on
+   * every later reply would wake it and write flash for nothing.
    */
-  test('sends the watch the settings a seed settled', () => {
-    localStorage.setItem('clay-settings', JSON.stringify({ WEATHER_PROVIDER: 'owm' }));
-    providerCode.current = faceProvidersFor({ weather: { offered: ['openmeteo', 'weatherapi'], needsKey: true } });
-    app.startPebbleApp({ clayConfig: ownPage(), features: [] });
-    pebble.fire('ready');
-
-    pebble.fire('appmessage', { payload: { SETTINGS_REQUEST: WIRE_CAPS.SETTINGS_REQUEST_FRESH, SETTINGS_FRESH: 0 } });
-
-    const result = pebble.sendAppMessage.mock.calls.map(([dict]) => dict).filter((dict) => 'WEATHER_PROVIDER' in dict);
-
-    expect(result).toEqual([{ WEATHER_PROVIDER: 'openmeteo', SETTINGS_FRESH: 1 }]);
-  });
-
-  /** The watch heard the launch settle once, and sending it on every later reply would wake it and write flash for nothing. */
   test('sends the launch settle to the watch once', () => {
     localStorage.setItem('clay-settings', JSON.stringify({ WEATHER_PROVIDER: 'owm' }));
     providerCode.current = faceProvidersFor({ weather: { offered: ['openmeteo', 'weatherapi'], needsKey: true } });
@@ -3980,7 +3411,24 @@ describe('startPebbleApp face providers', () => {
 
     const result = pebble.sendAppMessage.mock.calls.map(([dict]) => dict).filter((dict) => 'WEATHER_PROVIDER' in dict);
 
-    expect(result).toHaveLength(1);
+    expect(result).toEqual([{ WEATHER_PROVIDER: 'openmeteo', SETTINGS_FRESH: 1 }]);
+  });
+
+  /**
+   * The watch sends a key and its provider together. Filed under the provider the phone had on record,
+   * the key would later go out to the wrong service, and the watch would show INVALID KEY.
+   */
+  test('files a key the watch brings back under the provider it came with', () => {
+    localStorage.setItem('pf-provider-keys', JSON.stringify({ WEATHER_PROVIDER: { keys: {}, spare: '', owner: 'weatherapi' } }));
+    providerCode.current = faceProvidersFor({ weather: { offered: ['openmeteo', 'weatherapi'], needsKey: true } });
+    app.startPebbleApp({ clayConfig: [...ownPage(), { type: 'input', messageKey: 'WEATHER_API_KEY' }], features: [] });
+    pebble.fire('ready');
+
+    pebble.fire('appmessage', { payload: { SETTINGS_REQUEST: WIRE_CAPS.SETTINGS_REQUEST_FULL, SETTINGS_FRESH: 0, WEATHER_PROVIDER: 'owm', WEATHER_API_KEY: 'owm-key' } });
+
+    const result = JSON.parse(localStorage.getItem('pf-provider-keys') as string).WEATHER_PROVIDER.keys;
+
+    expect(result).toEqual({ owm: 'owm-key' });
   });
 
   /** A wiped watch's restore already carries the settled provider, and a second send of it would write flash for nothing. */

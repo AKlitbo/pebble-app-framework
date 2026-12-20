@@ -170,7 +170,10 @@ afterEach(() => {
 });
 
 describe('a key for each provider on a real Clay page', () => {
-  /** The case the feature exists for, switched, typed, saved, and opened again on a page Clay really wrote. */
+  /**
+   * The bug this exists for. One key row served every provider, so Finnhub and Twelve Data got the
+   * Alpha Vantage key and the watch showed INVALID KEY.
+   */
   test('brings each provider\'s key back after a save and a reopen', () => {
     const phone = phoneWith({ 'clay-settings': JSON.stringify({ STOCK_PROVIDER: 'finnhub', STOCK_API_KEY: 'FH-KEY' }) });
     const app = launch();
@@ -247,18 +250,22 @@ describe('a key for each provider on a real Clay page', () => {
     expect(result).toEqual(['LEFTOVER', { keys: { finnhub: 'LEFTOVER' }, spare: '', owner: 'finnhub' }]);
   });
 
-  /** A list that takes the key row away left its keys on the phone for good, with nothing on the page to clear them. */
+  /** A list that takes the key row away left its keys on the phone for good, with nothing on the page to clear them. The weather keys are another kind's and have to stay. */
   test('lets go of the keys when a list takes the key row away', () => {
     const phone = phoneWith({
       'clay-settings': JSON.stringify({ STOCK_PROVIDER: 'finnhub', STOCK_API_KEY: 'FH-KEY' }),
-      'pf-provider-keys': JSON.stringify({ STOCK_PROVIDER: { keys: { finnhub: 'FH-KEY' }, spare: '', owner: 'finnhub' } }),
+      'pf-provider-keys': JSON.stringify({ STOCK_PROVIDER: { keys: { finnhub: 'FH-KEY' }, spare: '', owner: 'finnhub' }, WEATHER_PROVIDER: { keys: { owm: 'OWM-KEY' }, spare: '' } }),
     });
 
-    launch({ stocks: { offered: ['yahoo'], needsKey: false } });
+    launch({ stocks: { offered: ['yahoo'], needsKey: false } }, [
+      { type: 'select', messageKey: 'WEATHER_PROVIDER', defaultValue: 'owm', options: [{ label: 'OpenWeatherMap', value: 'owm' }] },
+      { type: 'input', messageKey: 'WEATHER_API_KEY' },
+      ...stockPage(),
+    ]);
 
-    const result = phone.keys().STOCK_PROVIDER;
+    const result = phone.keys();
 
-    expect(result).toEqual({ keys: {}, spare: '' });
+    expect(result).toEqual({ STOCK_PROVIDER: { keys: {}, spare: '' }, WEATHER_PROVIDER: { keys: { owm: 'OWM-KEY' }, spare: '' } });
   });
 
   /**
@@ -316,18 +323,6 @@ describe('a key for each provider on a real Clay page', () => {
     const result = phone.keys().STOCK_PROVIDER.keys;
 
     expect(result).toEqual({ alphavantage: 'AV-OWN', finnhub: 'FH-WATCH' });
-  });
-
-  /** A face with no key row keeps no keys, so its saves have nothing to write and leave the store alone. */
-  test('writes no keys on a save from a page with no key row', () => {
-    const phone = phoneWith({});
-    const app = launch({ stocks: { offered: ['yahoo'], needsKey: false } });
-
-    app.close(app.open().save());
-
-    const result = phone.keys();
-
-    expect(result).toBe(null);
   });
 
   /**

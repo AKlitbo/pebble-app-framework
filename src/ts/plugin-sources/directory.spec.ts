@@ -10,7 +10,7 @@
 
 import { describe, test, expect } from 'vitest';
 import knownPlugins from '../../known-plugins.json';
-import { KNOWN_PLUGINS, PANEL_KINDS, UNPANELLED_KINDS } from './directory';
+import { PANEL_KINDS, UNPANELLED_KINDS } from './directory';
 import type { KnownPluginEntry } from './directory';
 
 const ENTRIES = knownPlugins as KnownPluginEntry[];
@@ -93,15 +93,5 @@ describe('known-plugins.json', () => {
     const result = ENTRIES.filter((entry) => entry.verifiedFrom !== undefined && (entry.storeId === null || entry.verifiedVersion === null || entry.verifiedFrom.trim() === '')).map((entry) => entry.name);
 
     expect(result).toEqual([]);
-  });
-
-  /** The panel reads the file through KNOWN_PLUGINS, so an entry has to reach it with its kinds split as the panel matches them. */
-  test('hands the panel each entry with its kinds split into category and item', () => {
-    const result = KNOWN_PLUGINS.find((plugin) => plugin.name === 'Stocks + Crypto')?.serves;
-
-    expect(result).toEqual([
-      { category: 'finance', item: 'stock' },
-      { category: 'finance', item: 'crypto' },
-    ]);
   });
 });

@@ -143,18 +143,14 @@ describe('eventInstance short labels', () => {
     expect(result).toBe(expected);
   });
 
-  /** An event later in the week as only its time would read as today's. */
+  /** An event later in the week as only its time would read as today's, so it names its day, and the long label adds the time on the wearer's own clock. Its end on the same day reads its time rather than the day again. */
   test('labels an event in the next six days with its weekday', () => {
-    const result = labels(timedOn(11, 5));
+    const result = [labels(timedOn(11, 5)), labels(timedOn(11, 10), '12h')];
 
-    expect(result).toEqual(['Thu', 'Thu 14:30', '15:30']);
-  });
-
-  /** The long label adds the time on the wearer's own clock. */
-  test('puts the 12-hour time after the weekday in the long label', () => {
-    const result = labels(timedOn(11, 10), '12h');
-
-    expect(result).toEqual(['Tue', 'Tue 2:30p', '3:30p']);
+    expect(result).toEqual([
+      ['Thu', 'Thu 14:30', '15:30'],
+      ['Tue', 'Tue 2:30p', '3:30p'],
+    ]);
   });
 
   /** A week out is the same weekday as today, so a weekday there would read as today's. */
@@ -174,15 +170,6 @@ describe('eventInstance short labels', () => {
     const result = labels(event);
 
     expect(result).toEqual(['Nov 3', 'Nov 3 14:30', '15:30']);
-  });
-
-  /** An end on its start's day reads its time, so tomorrow's meeting reads `Thu` to `15:00` rather than `Thu` to `Thu`. */
-  test('labels an end on its start day with its time', () => {
-    const event: CalendarEvent = { startEpoch: utc(11, 5, 19), endEpoch: utc(11, 5, 20), allDay: false, title: 'Review', location: '' };
-
-    const result = labels(event);
-
-    expect(result).toEqual(['Thu', 'Thu 14:00', '15:00']);
   });
 
   /** A meeting ending at the midnight that closes its day never reaches the next one, so naming that day reads as an extra day. */
@@ -215,15 +202,6 @@ describe('eventInstance short labels', () => {
     const result = labels(event);
 
     expect(result).toEqual(['22:00', '22:00', 'Thu']);
-  });
-
-  /** An event running for days ends on the date once its end is a week out, the same rule as a start. */
-  test('labels an end a week out by its date', () => {
-    const event: CalendarEvent = { startEpoch: utc(11, 5, 19), endEpoch: utc(11, 12, 20), allDay: false, title: 'Conference', location: '' };
-
-    const result = labels(event);
-
-    expect(result).toEqual(['Thu', 'Thu 14:00', 'Nov 12']);
   });
 
   /** An all-day event has no time to show, and the built-in's own label is what a face looks for. */

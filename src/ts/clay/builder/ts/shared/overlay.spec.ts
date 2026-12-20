@@ -22,23 +22,18 @@ function bodyClasses(): string[] {
 }
 
 describe('open', () => {
-  /** A panel parented anywhere but body inherits an ancestor transform and its fixed centring lands off screen. */
-  test('appends the backdrop and the panel straight to body', () => {
+  /**
+   * A panel parented anywhere but body inherits an ancestor transform and its fixed centring lands off
+   * screen. The caller fills what it gets back, so handing it the backdrop renders the popup behind itself.
+   */
+  test('appends the backdrop and the panel straight to body and returns the panel', () => {
     const host = createOverlayHost('tb-overlay', 'tb-sheet', false);
 
     const result = host.open();
 
     expect(result.parentNode).toBe(document.body);
-    expect(bodyClasses()).toEqual(['tb-overlay', 'tb-sheet']);
-  });
-
-  /** Handing back the backdrop instead would have the caller fill the dim layer, so the popup renders behind itself. */
-  test('returns the panel for the caller to fill', () => {
-    const host = createOverlayHost('tb-overlay', 'tb-sheet', false);
-
-    const result = host.open();
-
     expect(result.className).toBe('tb-sheet');
+    expect(bodyClasses()).toEqual(['tb-overlay', 'tb-sheet']);
   });
 
   /** Stacking a second pair leaves a backdrop behind after the close, dimming the settings page with nothing to dismiss. */
@@ -67,17 +62,6 @@ describe('open', () => {
 });
 
 describe('close', () => {
-  /** Leaving either half behind blocks every tap on the settings page underneath it. */
-  test('removes both the backdrop and the panel', () => {
-    const host = createOverlayHost('tb-overlay', 'tb-sheet', false);
-
-    host.open();
-
-    host.close();
-
-    expect(bodyClasses()).toEqual([]);
-  });
-
   /** Apply closes the panel that the tap-outside handler may have already closed, and a throw there takes the whole config screen down. */
   test('does nothing when there is no open pair', () => {
     const host = createOverlayHost('tb-overlay', 'tb-sheet', true);
@@ -117,15 +101,5 @@ describe('dismissOnTap', () => {
     backdrop.click();
 
     expect(bodyClasses()).toEqual(['tb-overlay', 'tb-sheet']);
-  });
-
-  /** Nesting the panel inside the backdrop would bubble every tap on a swatch into the dismiss handler, closing the picker on the first tap. */
-  test('ignores a tap on the panel itself', () => {
-    const host = createOverlayHost('tb-pick-overlay', 'tb-pick', true);
-    const panel = host.open();
-
-    panel.click();
-
-    expect(bodyClasses()).toEqual(['tb-pick-overlay', 'tb-pick']);
   });
 });

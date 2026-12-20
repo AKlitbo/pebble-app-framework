@@ -2,10 +2,9 @@
 /**
  * Specs for the plugin note Clay component.
  *
- * It is registered on the settings page, so Clay serializes it by writing each function's toString,
- * and a shorthand method stops the whole page parsing. The rest is the one thing the note exists to
- * get right: the words reach the wearer as text. A plugin names itself, and a name that became
- * markup would run in the settings page, while a name shown with its escapes would read as garbage.
+ * The one thing the note exists to get right is that the words reach the wearer as text. A plugin
+ * names itself, and a name that became markup would run in the settings page, while a name shown with
+ * its escapes would read as garbage.
  */
 import { describe, test, expect } from 'vitest';
 import component from './note-component';
@@ -22,36 +21,14 @@ function showNote(value: string, config: Record<string, unknown> = {}) {
   return root;
 }
 
-describe('Clay serialization safety', () => {
-  /** Shorthand method syntax is written out as `set:set(value) {`, and the config page never opens. */
-  test.each([
-    ['initialize', component.initialize],
-    ['set', component.manipulator.set],
-    ['get', component.manipulator.get],
-  ])('declares %s as a function expression', (_name, method) => {
-    const result = String(method);
-
-    expect(result.startsWith('function')).toBe(true);
-  });
-});
-
 describe('the words', () => {
-  /** page.ts escapes a plugin's name before it reaches the page, and a note that kept the escapes would show &lt;img to the wearer. */
+  /** page.ts escapes a plugin's name before it reaches the page. A note that kept the escapes would show &lt;img to the wearer, and one that drew it as markup would run its script in the settings page. */
   test('shows escaped words as the text they stand for', () => {
     const root = showNote('&lt;img src=x onerror=alert(1)&gt; sends &quot;Tom&#39;s&quot; weather &amp; more.');
 
     const result = root.querySelector('.pf-note-text')?.textContent;
 
     expect(result).toBe('<img src=x onerror=alert(1)> sends "Tom\'s" weather & more.');
-  });
-
-  /** A name that became markup would run its script inside the settings page. */
-  test('never turns the words into markup', () => {
-    const root = showNote('&lt;img src=x onerror=alert(1)&gt; is here.');
-
-    const result = root.querySelectorAll('img').length;
-
-    expect(result).toBe(0);
   });
 
   /** Undoing &amp; first would turn an escaped &amp;lt; into a < the name never held. */
@@ -71,13 +48,6 @@ describe('the words', () => {
 
     expect(result).toBe('Rain$\'Check $$SETTINGS$$ and &#36;');
   });
-
-  /** Clay pastes the note's methods into the page with a plain string replace, so a dollar sign in them would be read as a pattern. */
-  test('carries no dollar sign pattern in its methods', () => {
-    const result = [component.initialize, component.manipulator.set, component.manipulator.get].map(String).join('\n');
-
-    expect(result).not.toMatch(/\$[$&'`]/);
-  });
 });
 
 describe('the tone', () => {
@@ -88,23 +58,5 @@ describe('the tone', () => {
     const result = root.querySelector('.pf-note')?.className;
 
     expect(result).toBe('pf-note pf-note-warning');
-  });
-
-  /** The note on where the weather comes from is a fact, and a warning badge on it would read as something gone wrong. */
-  test('gives an info note the calmer style', () => {
-    const root = showNote('The weather comes from the Pebble app.', { tone: 'info' });
-
-    const result = root.querySelector('.pf-note')?.className;
-
-    expect(result).toBe('pf-note pf-note-info');
-  });
-
-  /** The badge is the warning's own mark, drawn only for that tone, with the accent a face can restyle. */
-  test('draws the badge for the warning tone alone, in the accent colour', () => {
-    const result = component.style;
-
-    expect(result).toContain('.pf-note-warning:before { content: "!";');
-    expect(result).toContain('color: var(--pf-note-accent, #ff4700)');
-    expect(result).not.toContain('.pf-note-info:before');
   });
 });

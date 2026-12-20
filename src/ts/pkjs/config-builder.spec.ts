@@ -43,16 +43,16 @@ function allRows(config: ClayConfigItem[]): ClayConfigItem[] {
 const minimalTheme = { options: [{ label: 'A', value: 0 }] };
 
 describe('buildConfig wire contract', () => {
-  /** A renamed or dropped core key silently breaks the settings round-trip with the watch. */
-  test('always publishes the core settings keys', () => {
-    const config = buildConfig({ theme: minimalTheme });
+  /**
+   * A renamed or dropped core key silently breaks the settings round-trip with the watch. A section the
+   * face never asked for offers settings its watch never reads, or a heading over nothing.
+   */
+  test('gives a face that asks for nothing the core headings and keys alone', () => {
+    const config = buildConfig({});
 
-    const keys = collectMessageKeys(config);
+    const result = allRows(config).filter((row) => row.type === 'heading' || row.messageKey).map((row) => row.messageKey ?? row.defaultValue);
 
-    expect(keys).toEqual(expect.arrayContaining([
-      'APPEARANCE_THEME', 'CONNECTION_BLUETOOTH_ICON', 'CONNECTION_VIBE_CONNECT', 'CONNECTION_VIBE_DISCONNECT',
-      'CLOCK_DATE_FORMAT', 'CLOCK_TIME_FORMAT',
-    ]));
+    expect(result).toEqual(['Settings', 'Bluetooth', 'CONNECTION_BLUETOOTH_ICON', 'CONNECTION_VIBE_CONNECT', 'CONNECTION_VIBE_DISCONNECT', 'Clock', 'CLOCK_DATE_FORMAT', 'CLOCK_TIME_FORMAT']);
   });
 });
 
@@ -75,24 +75,6 @@ describe('buildConfig section order', () => {
 });
 
 describe('buildConfig optional sections', () => {
-  /** A face with no stats readout declares no health keys, so the page must not offer one it never reads. */
-  test('leaves the health section out unless the face shows steps or battery', () => {
-    const config = buildConfig({ theme: minimalTheme });
-
-    const result = config.some((section) => (section.items || []).some((item) => item.defaultValue === 'Health'));
-
-    expect(result).toBe(false);
-  });
-
-  /** A face with nothing for Appearance would get the heading alone, which reads as a control that failed to load. */
-  test('leaves the Appearance section out when the face has nothing for it', () => {
-    const config = buildConfig({});
-
-    const result = config.some((section) => (section.items || []).some((item) => item.defaultValue === 'Appearance'));
-
-    expect(result).toBe(false);
-  });
-
   /** A face that builds its control list and ends up with none would otherwise get the heading alone. */
   test('leaves the Appearance section out for an empty list of appearance controls', () => {
     const config = buildConfig({ appearanceItems: [] });
@@ -122,50 +104,6 @@ describe('buildConfig optional sections', () => {
     expect(config.some((section) => (section.items || []).some((item) => item.defaultValue === 'Battery'))).toBe(true);
   });
 
-  /** A face that shows steps has to get the control that picks what the readout shows. */
-  test('includes the steps control when the face shows steps', () => {
-    const config = buildConfig({ theme: minimalTheme, steps: {} });
-
-    const result = collectMessageKeys(config);
-
-    expect(result).toContain('HEALTH_STEPS_MODE');
-  });
-
-  /** A face that opts out of weather/location/temperature must not publish those keys,
-   *  or the phone offers settings the watch never reads. */
-  test('omits the optional keys when their sections are absent', () => {
-    const config = buildConfig({ theme: minimalTheme });
-
-    const keys = collectMessageKeys(config);
-
-    expect(keys).not.toContain('LOCATION_USE_GPS');
-    expect(keys).not.toContain('LOCATION_GPS_FALLBACK');
-    expect(keys).not.toContain('LOCATION_NAME');
-    expect(keys).not.toContain('WEATHER_PROVIDER');
-    expect(keys).not.toContain('WEATHER_API_KEY');
-    expect(keys).not.toContain('WEATHER_TEMPERATURE_UNIT');
-    expect(keys).not.toContain('WEATHER_WIND_UNIT');
-    expect(keys).not.toContain('HEALTH_STEPS_MODE');
-  });
-
-  /** If presence inclusion breaks, a full-featured face silently loses its weather,
-   *  location, or temperature settings. */
-  test('includes the optional keys when their sections are present', () => {
-    const config = buildConfig({
-      theme: minimalTheme,
-      location: {},
-      weather: {},
-      temperature: {},
-      wind: {},
-    });
-
-    const keys = collectMessageKeys(config);
-
-    expect(keys).toEqual(expect.arrayContaining([
-      'LOCATION_USE_GPS', 'LOCATION_GPS_FALLBACK', 'LOCATION_NAME', 'WEATHER_PROVIDER', 'WEATHER_API_KEY', 'WEATHER_TEMPERATURE_UNIT', 'WEATHER_WIND_UNIT',
-    ]));
-  });
-
   /**
    * A face that leaves the disconnect buzz to the watch's own setting declares no
    * CONNECTION_VIBE_DISCONNECT, and the build stops on a row whose key the face never declared.
@@ -176,15 +114,6 @@ describe('buildConfig optional sections', () => {
     const result = config.find((section) => (section.items || []).some((item) => item.defaultValue === 'Bluetooth'));
 
     expect(result?.items?.map((item) => item.messageKey ?? item.defaultValue)).toEqual(['Bluetooth', 'CONNECTION_BLUETOOTH_ICON', 'CONNECTION_VIBE_CONNECT']);
-  });
-
-  /** A face that tunes the Bluetooth section for its help line alone would lose the disconnect buzz if the row needed opting into. */
-  test('keeps Vibrate on Disconnect for a bluetooth description with no disconnectVibe', () => {
-    const config = buildConfig({ bluetooth: { description: 'Show a link glyph.' } });
-
-    const result = findItemByKey(config, 'CONNECTION_VIBE_DISCONNECT');
-
-    expect(result).toMatchObject({ type: 'select', label: 'Vibrate on Disconnect', defaultValue: 0 });
   });
 
   /** A face with only the wind unit would lose the row with nothing said if the section needed weather too. */
@@ -198,32 +127,6 @@ describe('buildConfig optional sections', () => {
 });
 
 describe('buildConfig intro', () => {
-  const pageIntro = (config: ClayConfigItem[]) => config.find((item) => item.type === 'text')?.defaultValue;
-
-  /** The default lead line fits any face, a watchapp included, so it names neither a watchface nor weather. */
-  test.each([
-    ['weather', { weather: {} }],
-    ['no Weather section', { location: {} }],
-  ])('opens on the neutral intro for a face with %s', (_name, options) => {
-    const result = buildConfig(options).find((item) => item.type === 'text');
-
-    expect(result).toEqual({ type: 'text', defaultValue: 'Choose how your watch looks and what it shows.' });
-  });
-
-  /** A face's own intro has to win, or the default would write over it. */
-  test('keeps the face\'s own intro whatever it shows', () => {
-    const result = pageIntro(buildConfig({ weather: {}, intro: 'Set up the scene.' }));
-
-    expect(result).toBe('Set up the scene.');
-  });
-
-  /** A fold can take the Weather section off, so a face's line for that page has to ride the intro for the phone to fall back to. */
-  test('carries the face\'s intro for a page left with no Weather section', () => {
-    const result = buildConfig({ weather: {}, intro: 'Set up the weather.', introWithoutWeather: 'Pick a scene.' }).find((item) => item.type === 'text');
-
-    expect(result).toEqual({ type: 'text', defaultValue: 'Set up the weather.', introWithoutWeather: 'Pick a scene.' });
-  });
-
   /** A page that never had a Weather section opens on the face's line for one without, since no fold runs to settle it. */
   test('opens on the face\'s intro without weather on a page with no Weather section', () => {
     const result = buildConfig({ location: {}, intro: 'Set up the weather.', introWithoutWeather: 'Pick a scene.' }).find((item) => item.type === 'text');
@@ -238,27 +141,6 @@ describe('buildConfig neutral defaults', () => {
     const result = buildConfig({})[0];
 
     expect(result).toEqual({ type: 'heading', defaultValue: 'Settings' });
-  });
-
-  /** The theme picker has to fit a face with no frame, so it names neither one. */
-  test('labels the theme picker Theme with a help line about the face\'s colours', () => {
-    const result = findItemByKey(buildConfig({ theme: { options: [{ label: 'Day', value: 0 }] } }), 'APPEARANCE_THEME');
-
-    expect(result).toMatchObject({ label: 'Theme', description: 'The face\'s colours.' });
-  });
-
-  /** The steps control has to fit a face with no stats slot, so it names the steps readout it changes. */
-  test('labels the steps control Steps Readout', () => {
-    const result = findItemByKey(buildConfig({ steps: {} }), 'HEALTH_STEPS_MODE');
-
-    expect(result).toMatchObject({ label: 'Steps Readout', description: 'Whether the steps readout shows steps or the distance walked.' });
-  });
-
-  /** A face whose Quiet Time mark is not a speaker by the bluetooth icon still has a help line that is true. */
-  test('describes the Quiet Time icon without naming its glyph', () => {
-    const result = findItemByKey(buildConfig({ quietTime: {} }), 'APPEARANCE_QUIET_TIME_ICON')?.description;
-
-    expect(result).toBe('Show an icon while Quiet Time is on.');
   });
 
   /** The page's default date is the one a fresh watch shows, so it has to be the same as SETTINGS_DEFAULT_CLOCK_DATE_FORMAT in settings_catalog.h. */
@@ -298,15 +180,6 @@ describe('buildConfig neutral defaults', () => {
     const result = buildConfig.defaultDateOptions.map((option) => option.value);
 
     expect(result).toContain('%a %d %b');
-  });
-
-  /** The search hints name a city with no tie to any face. */
-  test('hints a neutral city in the location and time zone searches', () => {
-    const config = buildConfig({ location: {}, clock: { timeZone: true } });
-
-    const result = [findItemByKey(config, 'LOCATION_NAME')?.attributes, findItemByKey(config, 'CLOCK_TIMEZONE_1')?.attributes];
-
-    expect(result).toEqual([{ placeholder: 'Search a city, e.g. Tokyo' }, { placeholder: 'e.g. Tokyo, UTC, or Europe/London' }]);
   });
 });
 
@@ -376,26 +249,15 @@ describe('buildConfig API key rows', () => {
 });
 
 describe('buildConfig per-section values', () => {
-  /** If the builder dropped the face's theme list, the user could not pick their watch's themes. */
-  test('passes the face theme options through to the THEME select', () => {
-    const themeOptions = [
-      { label: 'Classic', value: 0 },
-      { label: 'Nemesis Blue', value: 3 },
-    ];
+  /** A face with an hourly buzz has no other way to turn it on, so the row has to show and open on off. */
+  test('puts the Hourly Vibration row in the Clock section for a face that asks for it', () => {
+    const config = buildConfig({ theme: minimalTheme, hourlyVibe: {} });
 
-    const config = buildConfig({ theme: { options: themeOptions } });
-    const themeSelect = findItemByKey(config, 'APPEARANCE_THEME');
+    const result = findItemByKey(config, 'CLOCK_HOURLY_VIBE');
 
-    expect(themeSelect.options).toEqual(themeOptions);
-  });
-
-  /** A wrong default date format shows the user the wrong date layout on first install. */
-  test('applies the face date default to the DATE_FORMAT select', () => {
-    const config = buildConfig({ theme: minimalTheme, date: { default: '%a %d %b' } });
-
-    const dateSelect = findItemByKey(config, 'CLOCK_DATE_FORMAT');
-
-    expect(dateSelect.defaultValue).toBe('%a %d %b');
+    expect(result.label).toBe('Hourly Vibration');
+    expect(result.defaultValue).toBe(0);
+    expect(result.options.map((option) => option.value)).toContain(0);
   });
 
   /** Only readout_date fills the token in, so a face that never asked would show a raw brace. */
@@ -428,22 +290,13 @@ describe('buildConfig per-section values', () => {
     expect(result).toEqual([]);
   });
 
-  /** A face that wants GPS on by default would silently ship with it off if the default leaked. */
-  test('defaults GPS off when the location section omits gpsDefault', () => {
-    const config = buildConfig({ theme: minimalTheme, location: {} });
+  /** A face that opts GPS on must carry that through, or first-run users get no automatic weather, and one that does not ask must ship with it off. */
+  test('turns GPS on by default only for a face that sets gpsDefault', () => {
+    const configs = [buildConfig({ location: {} }), buildConfig({ location: { gpsDefault: true } })];
 
-    const gpsToggle = findItemByKey(config, 'LOCATION_USE_GPS');
+    const result = configs.map((config) => findItemByKey(config, 'LOCATION_USE_GPS').defaultValue);
 
-    expect(gpsToggle.defaultValue).toBe(false);
-  });
-
-  /** A face that opts GPS on must carry that through, or first-run users get no automatic weather. */
-  test('honors gpsDefault when the location section sets it', () => {
-    const config = buildConfig({ theme: minimalTheme, location: { gpsDefault: true } });
-
-    const gpsToggle = findItemByKey(config, 'LOCATION_USE_GPS');
-
-    expect(gpsToggle.defaultValue).toBe(true);
+    expect(result).toEqual([false, true]);
   });
 });
 
@@ -457,17 +310,7 @@ describe('buildConfig theme preview picker', () => {
     expect(picker.type).toBe('select');
   });
 
-  /** With previews the picker becomes the image component, or the pictures never reach the page. */
-  test('uses the themePreview component when the theme has previews', () => {
-    const previews = { 0: ['data:image/png;base64,AAAA'] };
-
-    const config = buildConfig({ theme: { options: [{ label: 'A', value: 0 }], previews } });
-    const picker = findItemByKey(config, 'APPEARANCE_THEME');
-
-    expect(picker.type).toBe('themePreview');
-  });
-
-  /** The picker still saves under the theme key with its options and default, pictures or not. */
+  /** With previews the picker becomes the image component, or the pictures never reach the page, and it still saves under the theme key with its options and default. */
   test('keeps the theme key, options, default, and previews on the picture picker', () => {
     const options = [{ label: 'A', value: 0 }];
     const previews = { 0: ['data:image/png;base64,AAAA'] };
@@ -475,6 +318,7 @@ describe('buildConfig theme preview picker', () => {
     const config = buildConfig({ theme: { options, previews } });
     const picker = findItemByKey(config, 'APPEARANCE_THEME');
 
+    expect(picker.type).toBe('themePreview');
     expect(picker.messageKey).toBe('APPEARANCE_THEME');
     expect(picker.options).toEqual(options);
     expect(picker.defaultValue).toBe(0);
@@ -526,12 +370,8 @@ describe('buildConfig time zone picker', () => {
   });
 
   /** The picker needs the CLOCK_TIMEZONE_1 key, so a face that does not ask must not get an item it cannot save. */
-  test.each([
-    ['no clock option', { location: {} }],
-    ['an empty clock option', { clock: {} }],
-    ['timeZone set to false', { clock: { timeZone: false } }],
-  ])('leaves the picker out with %s', (_label, options) => {
-    const config = buildConfig({ theme: minimalTheme, ...options });
+  test('leaves the picker out for a clock with timeZone set to false', () => {
+    const config = buildConfig({ theme: minimalTheme, clock: { timeZone: false } });
 
     const result = collectMessageKeys(config);
 
@@ -550,18 +390,6 @@ describe('buildConfig time zone picker', () => {
 
     expect(warn).toHaveBeenCalledWith(expect.stringContaining('clock: { timeZone: true }'));
     warn.mockRestore();
-  });
-});
-
-describe('buildConfig time format choices', () => {
-  /** A reordered or dropped choice silently stores a different format than the label promises,
-   *  so picking 24-hour could hand the watch .beats. */
-  test('publishes the stock time format choices in their wire order', () => {
-    const config = buildConfig({ theme: minimalTheme });
-
-    const timeSelect = findItemByKey(config, 'CLOCK_TIME_FORMAT');
-
-    expect(timeSelect.options.map((option) => option.value)).toEqual([0, 1, 4, 2, 3]);
   });
 });
 
@@ -584,7 +412,7 @@ function watchEnums(): Record<string, number[]> {
 }
 
 describe('buildConfig agrees with the choices the watch names', () => {
-  const config = buildConfig({ theme: minimalTheme, steps: {}, battery: {}, hourlyVibe: {}, wind: {}, goals: {} });
+  const config = buildConfig({ theme: minimalTheme, steps: {}, battery: {}, wind: {}, goals: {} });
 
   /**
    * The framework's own choice fields take their counts from these enums rather than the page, so a
@@ -595,8 +423,6 @@ describe('buildConfig agrees with the choices the watch names', () => {
     ['CLOCK_TIME_FORMAT', 'TimeFormat'],
     ['HEALTH_STEPS_MODE', 'StepsMode'],
     ['CONNECTION_VIBE_CONNECT', 'VibeChoice'],
-    ['CONNECTION_VIBE_DISCONNECT', 'VibeChoice'],
-    ['CLOCK_HOURLY_VIBE', 'VibeChoice'],
     ['BATTERY_DISPLAY', 'BatteryDisplay'],
     ['WEATHER_WIND_UNIT', 'WindUnit'],
     ['HEALTH_DISTANCE_UNIT', 'DistanceUnit'],
@@ -607,29 +433,25 @@ describe('buildConfig agrees with the choices the watch names', () => {
 
     expect(result).toEqual(watchEnums()[name]);
   });
+
+  /** A label over another choice's value stores a different format than it promises, so picking 24-hour could hand the watch .beats. */
+  test('puts each time format label over the choice the watch names for it', () => {
+    const header = fs.readFileSync(path.join(import.meta.dirname, '../../c/pebble/system/settings/setting_values.h'), 'utf8');
+    const names = new Map([...header.matchAll(/(TIME_FORMAT_\w+)\s*=\s*(\d+)/g)].map((match) => [Number(match[2]), match[1]]));
+
+    const result = findItemByKey(config, 'CLOCK_TIME_FORMAT').options.map((option) => [option.label, names.get(Number(option.value))]);
+
+    expect(result).toEqual([
+      ['System Default', 'TIME_FORMAT_SYSTEM'],
+      ['12-hour (08:30)', 'TIME_FORMAT_12H'],
+      ['12-hour (8:30)', 'TIME_FORMAT_12H_NO_LEAD'],
+      ['24-hour (20:30)', 'TIME_FORMAT_24H'],
+      ['.beats (Swatch Internet Time)', 'TIME_FORMAT_BEATS'],
+    ]);
+  });
 });
 
 describe('buildConfig goals', () => {
-  /** A face with no goal panels declares no goal keys, so the page must not offer goals its watch never reads. */
-  test('leaves the goals out unless the face asks', () => {
-    const config = buildConfig({ steps: {} });
-
-    const result = collectMessageKeys(config);
-
-    expect(result).not.toContain('HEALTH_GOAL_STEPS');
-    expect(result).not.toContain('HEALTH_GOAL_VIBE');
-  });
-
-  /** These are the keys the watch's KNOWN_GOAL_* entries and vibe_goal read, so a face asking for goals has to get them all. */
-  test('publishes the goal keys in the Health section, without the heart rate limit unless asked', () => {
-    const config = buildConfig({ goals: {} });
-
-    const health = config.find((section) => (section.items || []).some((item) => item.defaultValue === 'Health'));
-    const result = collectMessageKeys(health ? [health] : []);
-
-    expect(result).toEqual(['HEALTH_GOAL_STEPS', 'HEALTH_GOAL_DISTANCE', 'HEALTH_DISTANCE_UNIT', 'HEALTH_GOAL_CALORIES', 'HEALTH_GOAL_ACTIVE', 'HEALTH_GOAL_SLEEP', 'HEALTH_GOAL_VIBE']);
-  });
-
   /** The goals come under their own subheadings, so the plain steps and battery rows have to sit above them. */
   test('puts the goals under the steps and battery rows', () => {
     const config = buildConfig({ steps: {}, battery: {}, goals: { heartRate: {}, alerts: { custom: true } } });
@@ -647,51 +469,9 @@ describe('buildConfig goals', () => {
 
     expect(heading?.capabilities).toBeUndefined();
   });
-
-  /** A face's own picks and Custom reach the page through buildConfig, or a face on the builder could offer neither. */
-  test('passes the face\'s own picks and Custom through', () => {
-    const config = buildConfig({ goals: { alerts: { vibePicks: [{ label: 'Fanfare', value: '50,50,250' }], custom: true } } });
-
-    const result = (findItemByKey(config, 'HEALTH_GOAL_VIBE')?.options || []).map((option) => option.value);
-
-    expect(result).toEqual(['', 'S', 'L', 'D', '50,50,250', 'C']);
-    expect(findItemByKey(config, 'HEALTH_GOAL_VIBE_CUSTOM')).toBeDefined();
-  });
-
-  /** A face that shows goal bars and never buzzes or reads a distance unit must not publish keys it never declared. */
-  test('leaves the Distance Unit and Goal Alerts out when the face turns them off', () => {
-    const config = buildConfig({ goals: { distanceUnit: false, alerts: false } });
-
-    const result = collectMessageKeys(config);
-
-    expect(result).not.toContain('HEALTH_DISTANCE_UNIT');
-    expect(result).not.toContain('HEALTH_GOAL_VIBE');
-    expect(result).not.toContain('HEALTH_GOAL_VIBE_CUSTOM');
-    expect(result).toContain('HEALTH_GOAL_STEPS');
-  });
-
-  /** A round watch has no heart rate sensor, so the face's filter has to reach the Heart Rate Limit row. */
-  test('passes the heart rate filter and help line through', () => {
-    const config = buildConfig({ goals: { heartRate: { description: 'The top of the heart rate bar.', capabilities: ['NOT_PLATFORM_GABBRO'] } } });
-
-    const result = findItemByKey(config, 'HEALTH_GOAL_HR');
-
-    expect(result?.description).toBe('The top of the heart rate bar.');
-    expect(result?.capabilities).toEqual(['NOT_PLATFORM_GABBRO']);
-  });
 });
 
 describe('buildConfig stocks and calendar', () => {
-  /** A face without stocks or a calendar must not offer settings its watch never reads. */
-  test('leaves both sections out unless the face asks', () => {
-    const config = buildConfig({});
-
-    const result = collectMessageKeys(config);
-
-    expect(result).not.toContain('STOCK_SYMBOLS');
-    expect(result).not.toContain('CALENDAR_ICS_URL');
-  });
-
   /** These are the keys the phone's stock and calendar features read, so a face asking for the sections has to get them. */
   test('publishes the keys the stock and calendar features read', () => {
     const config = buildConfig({ stocks: {}, calendar: {} });

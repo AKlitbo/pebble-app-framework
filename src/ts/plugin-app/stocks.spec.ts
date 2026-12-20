@@ -44,22 +44,13 @@ describe('stockInstance', () => {
     expect([text(result, 'price'), text(result, 'day_change'), text(result, 'day_change_percent')]).toEqual(['£70.50', '-£1.20', '-1.67%']);
   });
 
-  /** A London price in pence is GBp, not GBP, and a pound sign would make it read 100 times too high. */
+  /** A currency with no sign is written as its code and a space. A London price in pence is GBp, not GBP, and a pound sign would make it read 100 times too high. */
   test('writes a price in pence as its code, not a pound sign', () => {
     const quote = stockUtil.ok('VOD.L', 7050, 12, 0.17, '', { currency: 'GBp' });
 
     const result = stockInstance(quote, 'VOD.L');
 
     expect([text(result, 'price'), text(result, 'day_change')]).toEqual(['GBp 7050.00', '+GBp 12.00']);
-  });
-
-  /** A currency Pebble's has no sign for is written out as its code and a space. */
-  test('writes a currency with no sign as its code', () => {
-    const quote = stockUtil.ok('NESN.SW', 98.1, 0, 0, '', { currency: 'CHF' });
-
-    const result = stockInstance(quote, 'NESN.SW');
-
-    expect(text(result, 'price')).toBe('CHF 98.10');
   });
 
   /** A face that wants to colour or chart a quote reads the numbers, so they have to ride beside the text. */

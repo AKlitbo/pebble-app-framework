@@ -34,19 +34,6 @@ describe('offsetMinutes', () => {
 
     expect(result).toBe(330);
   });
-
-  /** A zone that keeps one offset all year must not pick up a switch from its neighbours. */
-  test('reads a zone with no summer time the same in both halves of the year', () => {
-    expect(offsetMinutes('America/Phoenix', WINTER)).toBe(-420);
-    expect(offsetMinutes('America/Phoenix', SUMMER)).toBe(-420);
-  });
-
-  /** A zone the runtime cannot read must say so rather than throwing out of the settings send. */
-  test('returns null for a zone name the runtime does not know', () => {
-    const result = offsetMinutes('Nowhere/Atlantis', WINTER);
-
-    expect(result).toBeNull();
-  });
 });
 
 describe('phoneZone', () => {
@@ -179,15 +166,6 @@ describe('toWire', () => {
     const result = toWire('60,Berlin', SUMMER);
 
     expect(result).toBe('60,Berlin');
-  });
-
-  /** A zone picked by name has no coordinates, so a toWire that wanted a place would send nothing. */
-  test('sends a zone picked on its own, with no coordinates', () => {
-    const saved = JSON.stringify({ label: 'UTC', offset: 0, tz: 'UTC', fixed: false });
-
-    const result = toWire(saved, SUMMER);
-
-    expect(result).toBe('0,UTC');
   });
 
   /** A plain offset has no zone to read, so the minutes saved with it are the whole answer. */

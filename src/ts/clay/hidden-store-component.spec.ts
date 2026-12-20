@@ -2,12 +2,10 @@
 /**
  * Specs for the hidden store Clay component.
  *
- * The component is tiny, but it is registered on a settings page, and Clay serialises a registered
- * component by writing each key followed by the function's own toString. A function declared with
- * shorthand method syntax stringifies with its name attached, which comes out as
- * `initialize:initialize() {` and stops the whole page parsing. Every other component on the page
- * goes down with it, so the symptom is a config screen that never opens at all. That is the
- * invariant most of this file is about, since nothing else in the build catches it.
+ * The store shows nothing and its value is found by class, so what is worth pinning is that it stays
+ * hidden, that two stores on one page can be told apart, and that initialize survives a row with no
+ * config. component-text.spec.ts checks the text Clay writes for it, and provider-keys-flow.spec.ts
+ * saves through a real one.
  */
 
 import { describe, test, expect } from 'vitest';
@@ -25,66 +23,14 @@ function mount(config?: { storeClass?: string }) {
   return { context: ctx, root: root };
 }
 
-describe('Clay serialisation safety', () => {
-  /**
-   * Shorthand method syntax stringifies as `initialize() {`, which Clay writes out as
-   * `initialize:initialize() {` and the config page then fails to parse, so the settings screen
-   * never opens for any component on the page.
-   */
-  test('declares initialize as a function expression, not a shorthand method', () => {
-    const result = String(component.initialize);
-
-    expect(result.startsWith('function')).toBe(true);
-  });
-
-  /** An arrow initialize would serialize fine but lose the `this` Clay binds, so $element is undefined. */
-  test('does not declare initialize as an arrow function', () => {
-    const result = String(component.initialize);
-
-    expect(result).not.toMatch(/^\(?[^)]*\)?\s*=>/);
-  });
-});
-
 describe('template', () => {
-  /** Without the manipulator target Clay has nothing to read or write, so the value never persists. */
-  test('marks the input as the manipulator target', () => {
+  /** A visible input would show a raw JSON blob on the settings page, and other components find the store by its class. */
+  test('renders a hidden input carrying the pf-hidden-store class', () => {
     const { root } = mount();
 
-    const result = root.getAttribute('data-manipulator-target');
+    const result = [root.getAttribute('type'), root.className];
 
-    expect(result).not.toBeNull();
-  });
-
-  /** A visible input would show a raw JSON blob on the settings page. */
-  test('renders a hidden input', () => {
-    const { root } = mount();
-
-    const result = root.getAttribute('type');
-
-    expect(result).toBe('hidden');
-  });
-
-  /** Another component finds this store by .pf-hidden-store, so dropping the class orphans the value. */
-  test('carries the pf-hidden-store handle class', () => {
-    const { root } = mount();
-
-    const result = root.classList.contains('pf-hidden-store');
-
-    expect(result).toBe(true);
-  });
-
-  /** Clay round-trips the value through its built-in val manipulator, so anything else drops it. */
-  test('uses the val manipulator', () => {
-    const result = component.manipulator;
-
-    expect(result).toBe('val');
-  });
-
-  /** The page item references this component by name, so a rename silently stops resolving. */
-  test('registers under the hiddenStore name', () => {
-    const result = component.name;
-
-    expect(result).toBe('hiddenStore');
+    expect(result).toEqual(['hidden', 'pf-hidden-store']);
   });
 });
 
@@ -99,15 +45,6 @@ describe('initialize', () => {
     context.initialize();
 
     expect(root.classList.contains('gl-layouts')).toBe(true);
-  });
-
-  /** The shared handle has to survive the extra class or every existing lookup stops matching. */
-  test('keeps the pf-hidden-store class alongside the configured one', () => {
-    const { context, root } = mount({ storeClass: 'gl-layouts' });
-
-    context.initialize();
-
-    expect(root.classList.contains('pf-hidden-store')).toBe(true);
   });
 
   /** The only store on a page needs no extra class, and adding "undefined" would break selectors. */
@@ -125,17 +62,6 @@ describe('initialize', () => {
 
     // Clay can hand over an item with no config at all, which the harness type does not allow for
     (context as { config?: unknown }).config = undefined;
-
-    const result = () => context.initialize();
-
-    expect(result).not.toThrow();
-  });
-
-  /** Same again for an unmounted element: a crash here costs the user the entire config screen. */
-  test('does not throw when the element is missing', () => {
-    const { context } = mount({ storeClass: 'gl-layouts' });
-
-    context.$element = [];
 
     const result = () => context.initialize();
 

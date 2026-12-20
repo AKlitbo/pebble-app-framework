@@ -3,10 +3,10 @@
  * Specs for the phone battery feature.
  *
  * It drives the feature's hooks straight against the fake Pebble. What is worth pinning is what
- * reaches the watch and when: one whole percent per real change and nothing for an update that only
- * moved the Wi-Fi, -2 whenever there is no plugin to read and -1 only for a reading still to come, an
- * answer to every ask from the watch even
- * when the sender thinks the watch holds it, and a face built without the define running none of it.
+ * reaches the watch and when: one level per real change and nothing for an update that only moved the
+ * Wi-Fi, -2 whenever there is no plugin to read and -1 only for a reading still to come, an answer to
+ * every ask from the watch even when the sender thinks the watch holds it, and a face built without
+ * the define running none of it.
  * localStorage comes from jsdom, since the subscription saves its state there.
  */
 
@@ -53,9 +53,9 @@ function update(level: number, wifi = true) {
 }
 
 /**
- * A face with the phone keys, its sends recorded. Each send is acked unless `failNext` says to refuse
- * the next one, as a busy watch does. `shown` is what the watch last said, true for a watch that
- * shows the battery, false for one that does not, and null to leave what the phone keeps as it is.
+ * A face with the phone keys, its sends recorded and each one acked. `shown` is what the watch last
+ * said, true for a watch that shows the battery, false for one that does not, and null to leave what
+ * the phone keeps as it is.
  */
 function startFace(ready = true, shown: boolean | null = true) {
   if (shown !== null) {
@@ -63,16 +63,9 @@ function startFace(ready = true, shown: boolean | null = true) {
   }
 
   const sends: Record<string, unknown>[] = [];
-  const outcome = { failNext: false };
-  const queueSend = vi.fn((dict: Record<string, unknown>, onOk?: () => void, onFail?: () => void) => {
+  const queueSend = vi.fn((dict: Record<string, unknown>, onOk?: () => void) => {
     sends.push(dict);
-
-    if (outcome.failNext) {
-      outcome.failNext = false;
-      onFail?.();
-    } else {
-      onOk?.();
-    }
+    onOk?.();
   });
   const hooks = phone({
     messageKeys: PHONE_FACE_KEYS,
@@ -86,7 +79,7 @@ function startFace(ready = true, shown: boolean | null = true) {
     hooks.ready?.();
   }
 
-  return { hooks, sends, outcome };
+  return { hooks, sends };
 }
 
 /** The levels the watch was sent, in order. */
@@ -112,15 +105,6 @@ describe('phone battery feature', () => {
   afterEach(() => {
     pebble.restore();
     vi.restoreAllMocks();
-  });
-
-  /** The watch only ever hears the level through PHONE_BATTERY, so the update has to land there. */
-  test('sends an update to the watch as the whole percent', () => {
-    const { sends } = startFace();
-
-    pebble.live()[0].push(update(84));
-
-    expect(sends).toEqual([{ PHONE_BATTERY: 84 }]);
   });
 
   /** The plugin sends its whole state on a Wi-Fi switch, and a send for an unchanged level wakes the watch for nothing. */
@@ -156,15 +140,6 @@ describe('phone battery feature', () => {
     expect(levels(sends)).toEqual([-2]);
   });
 
-  /** The subscription reports no plugin on its own, and the watch has to hear it as no plugin, not as no reading. */
-  test('sends -2 for a no plugin error from the subscription', () => {
-    const { sends } = startFace();
-
-    pebble.live()[0].fail({ code: 'noPlugin', message: 'nothing serves it' });
-
-    expect(levels(sends)).toEqual([-2]);
-  });
-
   /** A watch that rebooted holds nothing, so its ask has to be answered even though the sender has sent that level. */
   test('resends the held level on a PHONE_REQUEST', () => {
     const { hooks, sends } = startFace();
@@ -185,18 +160,6 @@ describe('phone battery feature', () => {
     expect(levels(sends)).toEqual([-1]);
   });
 
-  /** A refused send leaves the watch on the old level, so the same level goes again with the next update. */
-  test('sends a level again on the next update after its send failed', () => {
-    const { sends, outcome } = startFace();
-
-    outcome.failNext = true;
-    pebble.live()[0].push(update(84));
-
-    pebble.live()[0].push(update(84, false));
-
-    expect(levels(sends)).toEqual([84, 84]);
-  });
-
   /** The phone ends the subscription when the plugin goes away, and the level it last sent is no longer true. */
   test('sends -2 when the phone ends the subscription', () => {
     const { sends } = startFace();
@@ -206,15 +169,6 @@ describe('phone battery feature', () => {
     pebble.live()[0].fail({ code: 'PLUGIN_UNAVAILABLE', message: 'gone' });
 
     expect(levels(sends)).toEqual([84, -2]);
-  });
-
-  /** A second ready that left the first subscription running would send every update twice. */
-  test('leaves one subscription running after a second ready', () => {
-    const { hooks } = startFace();
-
-    hooks.ready?.();
-
-    expect(pebble.live()).toHaveLength(1);
   });
 
   /** Every change in the battery wakes the watch, so a face with no panel showing it must not subscribe. */

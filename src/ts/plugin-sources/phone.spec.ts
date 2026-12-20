@@ -23,13 +23,6 @@ function update(level: unknown, extra: Record<string, unknown> = {}): SourceEnve
 }
 
 describe('batteryFromUpdate', () => {
-  /** The level is what the panel draws, so it has to arrive as the plugin sent it. */
-  test('reads the level as a whole percent', () => {
-    const result = batteryFromUpdate(update(84));
-
-    expect(result).toBe(84);
-  });
-
   /** A fraction would never match the last send, and the watch takes whole numbers only. */
   test('rounds a fraction to the nearest whole percent', () => {
     const result = batteryFromUpdate(update(83.6));
@@ -44,24 +37,18 @@ describe('batteryFromUpdate', () => {
     expect(result).toBe(expected);
   });
 
-  /** The plugin sends no instance when it has no level and no network, which is no reading, not an empty battery. */
-  test('reads an update with no instance as no reading', () => {
-    const result = batteryFromUpdate({ pluginUuid: PHONE_UUID, instances: [] });
-
-    expect(result).toBe(-1);
-  });
-
-  /** A state holding only the Wi-Fi says nothing about the battery, so it is no reading. */
-  test('reads a state with no battery level as no reading', () => {
-    const result = batteryFromUpdate({ pluginUuid: PHONE_UUID, instances: [{ instanceId: 'phone', properties: { wifi: { boolean: { value: true } } } }] });
-
-    expect(result).toBe(-1);
-  });
-
-  /** Nothing off the phone is trusted, so text where the number goes reads as no reading rather than throwing. */
-  test.each([['text', 'lots'], ['nothing', null], ['a missing update', undefined]])('reads %s as no reading', (_label, level) => {
-    const envelope = level === undefined ? undefined : update(level);
-
+  /**
+   * The plugin sends no instance when it has no level and no network, and a state with only the Wi-Fi
+   * says nothing about the battery. Each is no reading rather than an empty battery, and so is
+   * anything odd off the phone.
+   */
+  test.each([
+    ['an update with no instance', { pluginUuid: PHONE_UUID, instances: [] }],
+    ['a state with no battery level', { pluginUuid: PHONE_UUID, instances: [{ instanceId: 'phone', properties: { wifi: { boolean: { value: true } } } }] }],
+    ['text for the level', update('lots')],
+    ['nothing for the level', update(null)],
+    ['a missing update', undefined],
+  ])('reads %s as no reading', (_label, envelope) => {
     const result = batteryFromUpdate(envelope);
 
     expect(result).toBe(-1);

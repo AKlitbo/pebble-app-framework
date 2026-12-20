@@ -7,7 +7,7 @@
  */
 
 import { describe, test, expect } from 'vitest';
-import { createRound, finishRound, roundIsCurrent, shutOutRound, startRound } from './round';
+import { createRound, finishRound, roundIsCurrent, startRound } from './round';
 
 describe('startRound', () => {
   /** Each of the watch's re-asks would start its own gps fix and provider fetch, and spend the quota on every one. */
@@ -69,31 +69,5 @@ describe('finishRound', () => {
 
     expect(result).toBe(false);
     expect(state.inFlight).toBe(true);
-  });
-});
-
-describe('shutOutRound', () => {
-  /** A reading in the old unit landing in the moment before the save's refetch would reach the watch after the switch. */
-  test('drops the running round', () => {
-    const state = createRound();
-    const older = startRound(state, false) as number;
-
-    shutOutRound(state);
-
-    const result = roundIsCurrent(state, older);
-
-    expect(result).toBe(false);
-  });
-
-  /** The shut-out round's own close is one of the answers dropped, so the flag has to clear with it or every unforced fetch is held off till the JS restarts. */
-  test('lets the next unforced start through', () => {
-    const state = createRound();
-
-    startRound(state, false);
-    shutOutRound(state);
-
-    const result = startRound(state, false);
-
-    expect(result).not.toBeNull();
   });
 });

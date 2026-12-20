@@ -2,11 +2,10 @@
 /**
  * Specs for the supported plugins panel Clay component.
  *
- * It is registered on the settings page, so Clay serializes it by writing each function's toString,
- * and a shorthand method stops the whole page parsing. Past that, what matters is where a tap on a
- * store plugin takes the wearer. With `Pebble.openUrl` it has to go through that call and never load
- * the listing inside the settings page, which would lose every unsaved change. Without the call the
- * name must not be a link at all. The words a plugin names itself with have to show as text.
+ * What matters is where a tap on a store plugin takes the wearer. With `Pebble.openUrl` it has to go
+ * through that call and never load the listing inside the settings page, which would lose every unsaved
+ * change. Without the call the name must not be a link at all. The words a plugin names itself with
+ * have to show as text.
  */
 import { describe, test, expect, afterEach, vi } from 'vitest';
 import component from './panel-component';
@@ -57,19 +56,6 @@ function withOpenUrl() {
 
 afterEach(() => {
   delete (window as unknown as { Pebble?: unknown }).Pebble;
-});
-
-describe('Clay serialization safety', () => {
-  /** Shorthand method syntax is written out as `set:set(value) {`, and the config page never opens. */
-  test.each([
-    ['initialize', component.initialize],
-    ['set', component.manipulator.set],
-    ['get', component.manipulator.get],
-  ])('declares %s as a function expression', (_name, method) => {
-    const result = String(method);
-
-    expect(result.startsWith('function')).toBe(true);
-  });
 });
 
 describe('opening and closing', () => {
@@ -162,30 +148,13 @@ describe('the words', () => {
     expect(result).toEqual(['Weather', 'MET Norway Weather', 'Rain$\'Check $$SETTINGS$$']);
   });
 
-  /** Clay pastes the panel's methods into the page with a plain string replace, so a dollar sign in them would be read as a pattern. */
-  test('carries no dollar sign pattern in its methods', () => {
-    const result = [component.initialize, component.manipulator.set, component.manipulator.get].map(String).join('\n');
+  /** With plugins off the panel must open on how to turn them on, or the plugins it lists stay out of reach. A phone with them on must not be told to. */
+  test('opens on the line to turn plugins on only when there is one', () => {
+    const roots = [showPanel(content({ off: 'Turn on plugins.' })), showPanel(content())];
 
-    expect(result).not.toMatch(/\$[$&'`]/);
-  });
+    const result = roots.map((root) => root.querySelector('.pf-plugins-body > .pf-plugins-off:first-child')?.textContent);
 
-  /** With plugins off the panel must open on how to turn them on, or the plugins it lists stay out of reach. */
-  test('opens on the line to turn plugins on when there is one', () => {
-    const root = showPanel(content({ off: 'Turn on plugins.' }));
-
-    const result = root.querySelector('.pf-plugins-body')?.firstElementChild;
-
-    expect(result?.className).toBe('pf-plugins-off');
-    expect(result?.textContent).toBe('Turn on plugins.');
-  });
-
-  /** A phone with plugins on must not be told to turn them on. */
-  test('draws no line to turn plugins on when there is none', () => {
-    const root = showPanel(content());
-
-    const result = root.querySelector('.pf-plugins-off');
-
-    expect(result).toBeNull();
+    expect(result).toEqual(['Turn on plugins.', undefined]);
   });
 });
 

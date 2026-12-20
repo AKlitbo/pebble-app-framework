@@ -5,8 +5,8 @@
  * engine reads only the tag. A tag that gains a second `-u-` extension is one `Intl` refuses, which
  * sends the wearer's locale to English, so what is worth pinning is how the keyword joins a tag that
  * already has one. The cut's floor of three letters is pinned here too, since no real locale's names
- * reach it without clashing first. The labels themselves are pinned through `eventInstance` in
- * calendar.spec.ts.
+ * reach it without clashing first. The cut itself and the labels are pinned through `eventInstance`
+ * in calendar.spec.ts.
  */
 
 import { describe, test, expect } from 'vitest';
@@ -47,12 +47,5 @@ describe('fitNames', () => {
     const result = fitNames(['Alpha', 'Bravo'], (name) => `${before}${name}`);
 
     expect(result).toBeNull();
-  });
-
-  /** The cut keeps as many letters as the room holds, so a name that fits at four is not cut to three. */
-  test('keeps as many letters as fit', () => {
-    const result = fitNames(['Alpha.', 'Bravo'], (name) => `28 ${name}`);
-
-    expect(result).toEqual(['Alph', 'Brav']);
   });
 });

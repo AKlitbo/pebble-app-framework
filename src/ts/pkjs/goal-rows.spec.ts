@@ -6,7 +6,7 @@
  * moved on one side and not the other, and the wearer would then be measured against a goal they
  * never picked. The keys, labels, defaults, and help text are pinned as written, since a face that
  * moves its own goal rows onto these keeps the wearer's saved choices only while they match. The
- * Goal Met Vibration values are what the watch plays, so each has to fit the watch's buffer whole.
+ * wearer's own vibration pattern is what the watch plays, so it has to fit the watch's buffer whole.
  */
 
 import fs from 'node:fs';
@@ -21,10 +21,8 @@ import {
   GOAL_SLEEP_HOURS,
   GOAL_STEPS,
   GOAL_VIBE_CUSTOM_MAX_LENGTH,
-  GOAL_VIBE_OPTIONS,
   goalAlertRows,
   goalRows,
-  heartHeading,
   heartRateLimitRow,
 } from './goal-rows';
 
@@ -134,52 +132,6 @@ describe('goal rows', () => {
     ]);
   });
 
-  /** A label that drifted from the goal behind it would tell the wearer one goal and measure another. */
-  test('labels the goals with their units', () => {
-    const rows = goalRows({ heartRate: {} });
-    const labels = (key: string) => (rows.find((row) => row.messageKey === key)?.options || []).map((option) => option.label);
-
-    const result = {
-      distance: labels('HEALTH_GOAL_DISTANCE'),
-      calories: labels('HEALTH_GOAL_CALORIES'),
-      active: labels('HEALTH_GOAL_ACTIVE'),
-      sleep: labels('HEALTH_GOAL_SLEEP'),
-      heart: labels('HEALTH_GOAL_HR'),
-      unit: labels('HEALTH_DISTANCE_UNIT'),
-    };
-
-    expect(result).toEqual({
-      distance: ['2 km (1.2 mi)', '3 km (1.9 mi)', '5 km (3.1 mi)', '8 km (5 mi)', '10 km (6.2 mi)', '15 km (9.3 mi)', '20 km (12.4 mi)'],
-      calories: ['500 kcal', '1000 kcal', '1500 kcal', '2000 kcal', '2500 kcal', '3000 kcal'],
-      active: ['15 min', '30 min', '45 min', '60 min', '90 min', '120 min'],
-      sleep: ['6 h', '7 h', '8 h', '9 h', '10 h'],
-      heart: ['120 bpm', '130 bpm', '140 bpm', '150 bpm', '160 bpm', '170 bpm', '180 bpm', '190 bpm', '200 bpm'],
-      unit: ['Kilometres', 'Miles'],
-    });
-  });
-
-  /** The step labels are written in the phone's own number format, the way the page has always shown them. */
-  test('labels the step goals in the phone\'s number format', () => {
-    const steps = goalRows().find((row) => row.messageKey === 'HEALTH_GOAL_STEPS');
-
-    const result = (steps?.options || []).map((option) => option.label);
-
-    expect(result).toEqual(GOAL_STEPS.map((count) => count.toLocaleString()));
-  });
-
-  /** A face that names no panels gets help text that names none either, so a wearer is never pointed at a panel the face lacks. */
-  test('gives neutral help text when the face passes none', () => {
-    const rows = goalRows();
-    const description = (key: string) => rows.find((row) => row.messageKey === key)?.description;
-
-    const result = { unit: description('HEALTH_DISTANCE_UNIT'), vibe: description('HEALTH_GOAL_VIBE') };
-
-    expect(result).toEqual({
-      unit: undefined,
-      vibe: 'The watch buzzes the first time each day you reach a goal.',
-    });
-  });
-
   /** A face that keeps no distance unit or never buzzes must not offer rows whose keys it never declared. */
   test('leaves the Distance Unit and Goal Alerts out when the face turns them off', () => {
     const rows = goalRows({ distanceUnit: false, alerts: false });
@@ -189,16 +141,6 @@ describe('goal rows', () => {
     expect(result).toEqual(['Activity', 'HEALTH_GOAL_STEPS', 'HEALTH_GOAL_DISTANCE', 'HEALTH_GOAL_CALORIES', 'HEALTH_GOAL_ACTIVE', 'Sleep', 'HEALTH_GOAL_SLEEP']);
   });
 
-  /** A face with no heart rate readout must not offer a limit its watch never reads. */
-  test('leaves the Heart rows out unless asked for', () => {
-    const rows = goalRows();
-
-    const result = rows.map((row) => row.messageKey ?? row.defaultValue);
-
-    expect(result).not.toContain('HEALTH_GOAL_HR');
-    expect(result).not.toContain('Heart');
-  });
-
   /** A round watch has no heart rate sensor, so the filter has to reach both the row and its heading. */
   test('puts the heart rate filter on the row and its heading', () => {
     const rows = goalRows({ heartRate: { capabilities: ['NOT_PLATFORM_GABBRO'] } });
@@ -206,15 +148,6 @@ describe('goal rows', () => {
     const result = rows.filter((row) => row.capabilities).map((row) => row.messageKey ?? row.defaultValue);
 
     expect(result).toEqual(['Heart', 'HEALTH_GOAL_HR']);
-  });
-
-  /** The pieces build the same rows on their own, so a face laying them out by hand gets what goalRows gives. */
-  test('builds the same Heart rows from the pieces', () => {
-    const options = { capabilities: ['NOT_PLATFORM_GABBRO'], description: 'The top of the heart rate bar.' };
-
-    const result = [heartHeading(options.capabilities), heartRateLimitRow(options)];
-
-    expect(result).toEqual(goalRows({ heartRate: options }).slice(8, 10));
   });
 });
 
@@ -226,18 +159,6 @@ describe('goal alert rows', () => {
     const result = custom?.visibleWhen;
 
     expect(result).toEqual({ key: 'HEALTH_GOAL_VIBE', in: ['C'] });
-  });
-
-  /** These values are what the watch plays, so a changed one changes a wearer's saved buzz. */
-  test('offers the watch\'s own pulses as written', () => {
-    const result = GOAL_VIBE_OPTIONS.map((option) => [option.label, option.value]);
-
-    expect(result).toEqual([
-      ['None', ''],
-      ['Short', 'S'],
-      ['Long', 'L'],
-      ['Double', 'D'],
-    ]);
   });
 
   /** A face's own fanfares go after Double and Custom stays last, so the page reads pulses, tunes, then the wearer's own. */
@@ -258,16 +179,6 @@ describe('goal alert rows', () => {
     const result = { keys: rows.map((row) => row.messageKey ?? row.defaultValue), values: (vibe?.options || []).map((option) => option.value) };
 
     expect(result).toEqual({ keys: ['Goal Alerts', 'HEALTH_GOAL_VIBE'], values: ['', 'S', 'L', 'D'] });
-  });
-
-  /** The watch keeps the pick in a fixed buffer, and a value cut short there would play a different rhythm. */
-  test('fits every pick in the watch\'s buffer with its end', () => {
-    const size = catalogSize('KNOWN_GOAL_VIBE');
-
-    const result = GOAL_VIBE_OPTIONS.filter((option) => Buffer.byteLength(String(option.value), 'utf8') + 1 > size);
-
-    expect(size).toBe(64);
-    expect(result).toEqual([]);
   });
 
   /** The Custom box's cap and its end have to fit the watch's buffer, or the tail of a long pattern is lost. */

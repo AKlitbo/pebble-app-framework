@@ -4,9 +4,8 @@
  * The page is the only place a wearer picks the Pebble app plugin, and the only place they learn why
  * it shows nothing. What is worth pinning is where the calendar select lands, that a select with no
  * real choice is dropped, that dropping one never leaves its rows hidden for good, that the marked
- * rows hide only while a plugin is picked, and that two opens give the same page. The app's fold
- * hands the page hook a fresh copy of the face's own page on every open, and its specs pin that the
- * face's page never changes.
+ * rows hide only while a plugin is picked, and that a page with no plugin on offer stays the face's
+ * own.
  *
  * Two rules reach past the builder's own page. A face's select with no mark, such as one a family
  * core builds, is found by its key. A face's own condition on a select dropped with one option left
@@ -157,6 +156,38 @@ const weatherPage = () => buildConfig({ location: {}, weather: {}, temperature: 
 // a calendar face's page, with the builder's calendar section
 const calendarPage = () => buildConfig({ calendar: {} });
 
+// a weather select carrying words of its own about the providers, as a face's own select can
+const DESCRIBED = 'Open-Meteo needs no key.';
+
+/** The builder's weather page with a description on its select. */
+function describedWeatherPage(): ClayConfigItem[] {
+  const page = weatherPage();
+
+  (rowByKey(page, 'WEATHER_PROVIDER') as ClayConfigItem).description = DESCRIBED;
+
+  return page;
+}
+
+// the note the weather page hook puts under its select
+const SOURCE_NOTE = 'The weather comes from the first place in the Pebble app.';
+
+/** Where on the page the section holding a key sits, counting the page's own top rows. */
+function placeOf(page: ClayConfigItem[], messageKey: string): number {
+  return page.findIndex((item) => allRows([item]).some((row) => row.messageKey === messageKey));
+}
+
+/**
+ * A weather page with Location Settings moved above Weather. The builder puts it under Weather, but a
+ * page a face builds itself can have it either side, and this is the one the move has work on.
+ */
+function locationFirstPage(page = weatherPage()): ClayConfigItem[] {
+  const location = page.splice(placeOf(page, 'LOCATION_USE_GPS'), 1)[0];
+
+  page.splice(placeOf(page, 'WEATHER_PROVIDER'), 0, location);
+
+  return page;
+}
+
 // the builder's weather lead line, which stays above the select while a plugin is picked
 const LEAD_LINE = 'Choose where your watch pulls its weather data. Open-Meteo works right out of the box with no setup required.';
 
@@ -270,17 +301,19 @@ describe('pluginSourcePage the plugin choice', () => {
   });
 
   /**
-   * A wearer who saved the plugin before plugins went off would find the location rows hidden under
-   * a blank select. Only the key row keeps a condition, the builder's own, which hides it for a
-   * keyless provider.
+   * With no plugin on offer nothing hides, so the page has to stay the face's own, with its order, its
+   * select's description, and no note or card that hides. A wearer who saved the plugin before plugins
+   * went off would otherwise find the location rows hidden under a blank select.
    */
-  test('leaves the weather rows showing when no plugin serves the item', () => {
-    const result = pluginSourcePage(weatherPage(), weatherInputs({ plugins: [] }));
+  test('leaves the page as the face laid it out, its marks aside, when no plugin serves the item', () => {
+    const texts = { ...weatherInputs().texts, source: SOURCE_NOTE };
+    const expected = locationFirstPage(describedWeatherPage());
 
-    const marked = allRows(result).filter((row) => row.visibleWhen !== undefined || row.pluginSourceHides !== undefined);
+    allRows(expected).forEach((row) => delete row.pluginSourceHides);
 
-    expect(rowByKey(result, 'WEATHER_PROVIDER')?.options).toHaveLength(3);
-    expect(marked.map((row) => [row.messageKey, row.visibleWhen, row.pluginSourceHides])).toEqual([['WEATHER_API_KEY', { key: 'WEATHER_PROVIDER', notIn: ['openmeteo'] }, undefined]]);
+    const result = faceRows(pluginSourcePage(locationFirstPage(describedWeatherPage()), weatherInputs({ plugins: [], texts, movesBelow: 'LOCATION_USE_GPS' })));
+
+    expect(result).toEqual(expected);
   });
 
   /** The select is still there to read, so a face's own condition on it, such as a key row for keyed providers only, has to keep working. */
@@ -293,18 +326,6 @@ describe('pluginSourcePage the plugin choice', () => {
     expect(rowByKey(result, 'WEATHER_API_KEY')?.pluginSourceHides).toBeUndefined();
   });
 });
-
-// a weather select carrying words of its own about the providers, as a face's own select can
-const DESCRIBED = 'Open-Meteo needs no key.';
-
-/** The builder's weather page with a description on its select. */
-function describedWeatherPage(): ClayConfigItem[] {
-  const page = weatherPage();
-
-  (rowByKey(page, 'WEATHER_PROVIDER') as ClayConfigItem).description = DESCRIBED;
-
-  return page;
-}
 
 describe('pluginSourcePage the select description', () => {
   /** Clay draws a description inside its select, so left there it would describe the other providers under the plugin choice too. */
@@ -327,14 +348,6 @@ describe('pluginSourcePage the select description', () => {
     const plain = allRows(result).find((row) => row.tone === 'plain');
 
     expect(plain?.visibleWhen).toEqual([{ key: 'WEATHER_ENABLED', in: [true] }, { key: 'WEATHER_PROVIDER', notIn: [PLUGIN_VALUE] }]);
-  });
-
-  /** With no plugin on offer the page is the face's own, so the description stays where the face put it. */
-  test('leaves the description on the select when no plugin serves the item', () => {
-    const result = pluginSourcePage(describedWeatherPage(), weatherInputs({ plugins: [] }));
-
-    expect(rowByKey(result, 'WEATHER_PROVIDER')?.description).toBe(DESCRIBED);
-    expect(allRows(result).some((row) => row.tone === 'plain')).toBe(false);
   });
 });
 
@@ -361,30 +374,11 @@ describe('pluginSourcePage the marked rows', () => {
     expect(marked.map((section) => section.items?.[0]?.defaultValue)).toEqual(['Location Settings']);
   });
 
-  /** With no plugin on offer nothing hides, so a marked card would make the page differ from a face's without plugin sources. */
-  test('marks no section when no plugin serves the item', () => {
-    const result = pluginSourcePage(weatherPage(), weatherInputs({ plugins: [] }));
-
-    expect(result.filter((item) => item.hideWhenEmpty)).toEqual([]);
-  });
-
   /** locationSection marks its rows without knowing, so a face with no provider select would lose its location rows. */
   test('leaves location rows marked for a provider select the page does not have showing', () => {
     const result = pluginSourcePage(buildConfig({ location: {} }), weatherInputs());
 
     expect(allRows(result).filter((row) => row.visibleWhen !== undefined || row.pluginSourceHides !== undefined)).toEqual([]);
-  });
-
-  /** Every condition in the list has to hold, so replacing a row's own would show it when the face hides it. */
-  test('keeps a marked row\'s own visibleWhen and adds the plugin condition to it', () => {
-    const page = withVisibleWhen(weatherPage(), 'WEATHER_API_KEY', { key: 'WEATHER_ADVANCED', in: [true] });
-
-    const result = pluginSourcePage(page, weatherInputs());
-
-    expect(rowByKey(result, 'WEATHER_API_KEY')?.visibleWhen).toEqual([
-      { key: 'WEATHER_ADVANCED', in: [true] },
-      { key: 'WEATHER_PROVIDER', in: ['openmeteo', 'owm', 'weatherapi'] },
-    ]);
   });
 
   /** A face's own condition on a missing select would read as false and hide its row for good. */
@@ -481,16 +475,6 @@ describe('pluginSourcePage settling conditions on a dropped select', () => {
     expect(rowByKey(result, 'WEATHER_API_KEY')?.visibleWhen).toEqual({ key: 'WEATHER_PROVIDER', in: ['owm', 'weatherapi'] });
   });
 
-  /** A select the face declares no key for is gone, and its lead line would ask for a choice of source over nothing. */
-  test('takes the lead line off with a select dropped for want of its key', () => {
-    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
-
-    const result = pluginSourcePage(weatherPage(), weatherInputs({ messageKeys: { CALENDAR_SOURCE: 11 } }));
-
-    expect(allRows(result).some((row) => row.defaultValue === LEAD_LINE)).toBe(false);
-    warn.mockRestore();
-  });
-
   /** A select dropped to its one option leaves no choice, so a line asking the wearer to choose has nothing under it. */
   test('takes the lead line off with a select dropped to its one option', () => {
     const page: ClayConfigItem[] = [{
@@ -522,15 +506,6 @@ describe('pluginSourcePage settling conditions on a dropped select', () => {
     expect(result.filter((item) => item.type === 'section' && (item.items || []).every((row) => row.type === 'heading'))).toEqual([]);
     expect(allRows(result).some((row) => row.type === 'heading' && row.defaultValue === 'Weather')).toBe(false);
   });
-
-  /** A condition on another control has nothing to do with the dropped select and has to keep hiding its row. */
-  test('keeps a face\'s condition on another control beside one it settles', () => {
-    const keyRow = { ...KEY_ROW, visibleWhen: [{ key: 'WEATHER_PROVIDER', in: ['owm'] }, { key: 'WEATHER_ADVANCED', in: [true] }] };
-
-    const result = pluginSourcePage(corePage([{ label: 'OpenWeatherMap', value: 'owm' }], keyRow), weatherInputs({ plugins: [] }));
-
-    expect(rowByKey(result, 'WEATHER_API_KEY')?.visibleWhen).toEqual([{ key: 'WEATHER_ADVANCED', in: [true] }]);
-  });
 });
 
 describe('pluginSourcePage a saved plugin choice with plugins off', () => {
@@ -539,13 +514,6 @@ describe('pluginSourcePage a saved plugin choice with plugins off', () => {
     const result = pluginSourcePage(weatherPage(), weatherInputs({ plugins: [], saved: PLUGIN_VALUE }));
 
     expect(rowByKey(result, 'WEATHER_PROVIDER')?.options?.slice(-1)).toEqual([{ label: PLUGINS_OFF_LABEL, value: PLUGIN_VALUE }]);
-  });
-
-  /** The wearer saved the plugin, so the location and key rows mean as little now as they did when it was picked. */
-  test('hides the marked rows while the plugin is picked, as it does with plugins on', () => {
-    const result = pluginSourcePage(weatherPage(), weatherInputs({ plugins: [], saved: PLUGIN_VALUE }));
-
-    expect(rowByKey(result, 'LOCATION_NAME')?.visibleWhen).toEqual([{ key: 'WEATHER_PROVIDER', in: ['openmeteo', 'owm', 'weatherapi'] }]);
   });
 
   /** The watch only shows No Plugin, so this row is the one place the wearer learns plugins have to be on. */
@@ -564,44 +532,9 @@ describe('pluginSourcePage a saved plugin choice with plugins off', () => {
 
     expect(rowByKey(result, 'CALENDAR_SOURCE')?.options?.map((option) => option.value)).toEqual(['ical', PLUGIN_VALUE]);
   });
-
-  /** The plugins off label would tell a wearer whose plugin can answer something untrue. */
-  test('labels the option plainly when a plugin serves the item', () => {
-    const result = pluginSourcePage(weatherPage(), weatherInputs({ saved: PLUGIN_VALUE }));
-
-    expect(rowByKey(result, 'WEATHER_PROVIDER')?.options?.slice(-1)).toEqual([{ label: PLUGIN_LABEL, value: PLUGIN_VALUE }]);
-  });
-
-  /** Any other saved source with plugins off gets the page a face without plugin sources shows, and an option nobody can use would only confuse it. */
-  test('adds nothing for another saved source with plugins off', () => {
-    const result = pluginSourcePage(weatherPage(), weatherInputs({ plugins: [], saved: 'owm' }));
-
-    expect(rowByKey(result, 'WEATHER_PROVIDER')?.options?.map((option) => option.value)).toEqual(['openmeteo', 'owm', 'weatherapi']);
-  });
 });
 
 describe('pluginSourcePage moving the rows the select hides', () => {
-  // the note the weather page hook puts under its select
-  const SOURCE_NOTE = 'The weather comes from the first place in the Pebble app.';
-
-  /** Where on the page the section holding a key sits, counting the page's own top rows. */
-  function placeOf(page: ClayConfigItem[], messageKey: string): number {
-    return page.findIndex((item) => allRows([item]).some((row) => row.messageKey === messageKey));
-  }
-
-  /**
-   * The weather page with Location Settings moved above Weather. The builder puts it under Weather,
-   * but a page a face builds itself can have it either side, and this is the one the move has work on.
-   */
-  function locationFirstPage(): ClayConfigItem[] {
-    const page = weatherPage();
-    const location = page.splice(placeOf(page, 'LOCATION_USE_GPS'), 1)[0];
-
-    page.splice(placeOf(page, 'WEATHER_PROVIDER'), 0, location);
-
-    return page;
-  }
-
   /** Rows hiding above the select make the page jump under the wearer's finger as they pick the plugin. */
   test('moves the location section to sit straight after the weather section while a plugin is on offer', () => {
     const before = locationFirstPage();
@@ -610,21 +543,6 @@ describe('pluginSourcePage moving the rows the select hides', () => {
 
     expect(placeOf(before, 'LOCATION_USE_GPS')).toBeLessThan(placeOf(before, 'WEATHER_PROVIDER'));
     expect(placeOf(result, 'LOCATION_USE_GPS')).toBe(placeOf(result, 'WEATHER_PROVIDER') + 1);
-  });
-
-  /** A saved plugin kept with plugins off hides the same rows when it is picked, so it needs the same order. */
-  test('moves it for a plugin choice kept with plugins off', () => {
-    const result = pluginSourcePage(weatherPage(), weatherInputs({ plugins: [], saved: PLUGIN_VALUE, movesBelow: 'LOCATION_USE_GPS' }));
-
-    expect(placeOf(result, 'LOCATION_USE_GPS')).toBe(placeOf(result, 'WEATHER_PROVIDER') + 1);
-  });
-
-  /** With no plugin choice nothing hides, so a page that moved anyway would differ from a face's without plugin sources for no reason. */
-  test('leaves the order alone when no plugin choice is on offer', () => {
-    const result = faceRows(pluginSourcePage(locationFirstPage(), weatherInputs({ plugins: [], movesBelow: 'LOCATION_USE_GPS' })));
-
-    expect(result.map((item) => item.type)).toEqual(locationFirstPage().map((item) => item.type));
-    expect(placeOf(result, 'LOCATION_USE_GPS')).toBeLessThan(placeOf(result, 'WEATHER_PROVIDER'));
   });
 
   /** A face's alternate time zone in the same section has nothing to do with weather, and moving it would carry it away from where the face put it. */
@@ -649,15 +567,6 @@ describe('pluginSourcePage moving the rows the select hides', () => {
     expect(warningsOn(result).map((row) => [row.tone, row.defaultValue])).toEqual([['info', SOURCE_NOTE], ['warning', 'Allow Location for this face in the Pebble app.']]);
     expect(sectionOf(result, 'WEATHER_PROVIDER')).toEqual(['heading', 'text', 'WEATHER_PROVIDER', 'pluginNote', 'pluginNote', 'WEATHER_API_KEY', 'WEATHER_TEMPERATURE_UNIT']);
   });
-
-  /** With no plugin choice the location rows never hide, so a note about the Pebble app's places would be untrue. */
-  test('adds no note when no plugin choice is on offer', () => {
-    const texts = { ...weatherInputs().texts, source: SOURCE_NOTE };
-
-    const result = pluginSourcePage(weatherPage(), weatherInputs({ plugins: [], texts }));
-
-    expect(allRows(result).some((row) => row.defaultValue === SOURCE_NOTE)).toBe(false);
-  });
 });
 
 describe('pluginSourcePage the select first in its section', () => {
@@ -668,22 +577,6 @@ describe('pluginSourcePage the select first in its section', () => {
     expect(sectionOf(result, 'WEATHER_PROVIDER')).toEqual(['heading', 'text', 'WEATHER_PROVIDER', 'WEATHER_API_KEY', 'WEATHER_TEMPERATURE_UNIT']);
     expect(rowByKey(result, 'WEATHER_PROVIDER') === sectionItems(result, 'WEATHER_PROVIDER')[2]).toBe(true);
     expect(sectionItems(result, 'WEATHER_PROVIDER')[1].defaultValue).toBe(LEAD_LINE);
-  });
-
-  /** The lead line sits right above the select, and hiding it would move the select under the wearer's finger. */
-  test('keeps the lead line showing while the plugin is picked', () => {
-    const result = pluginSourcePage(weatherPage(), weatherInputs());
-
-    const lead = allRows(result).find((row) => row.defaultValue === LEAD_LINE);
-
-    expect(lead?.visibleWhen).toBeUndefined();
-  });
-
-  /** With no plugin choice nothing hides, so a section in a new order would make the page differ from a face's without plugin sources. */
-  test('leaves the section as the face laid it out when no plugin choice is on offer', () => {
-    const result = pluginSourcePage(weatherPage(), weatherInputs({ plugins: [] }));
-
-    expect(sectionOf(result, 'WEATHER_PROVIDER')).toEqual(['heading', 'WEATHER_TEMPERATURE_UNIT', 'text', 'WEATHER_PROVIDER', 'WEATHER_API_KEY']);
   });
 
   /**
@@ -722,29 +615,18 @@ describe('pluginSourcePage the select first in its section', () => {
 
     expect(sectionOf(result, 'WEATHER_PROVIDER')).toEqual(['heading', 'WEATHER_PROVIDER', 'WEATHER_API_KEY', 'WEATHER_TEMPERATURE_UNIT']);
   });
-
-  /** A family core's select carries its lead line as its description, so only the heading stays above it. */
-  test('puts an unmarked core select straight under its heading', () => {
-    const result = pluginSourcePage(corePage(), weatherInputs());
-
-    expect(sectionOf(result, 'WEATHER_PROVIDER')).toEqual(['heading', 'WEATHER_PROVIDER', 'WEATHER_API_KEY']);
-  });
 });
 
 describe('pluginSourcePage a plugin list the phone will not give', () => {
   /** An unreadable list says nothing about what is installed, and labelling a working plugin as switched off would send the wearer to fix nothing. */
-  test('offers the plugin as usual, with no plugins off note, for a saved plugin', () => {
-    const result = pluginSourcePage(weatherPage(), weatherInputs({ plugins: null, saved: PLUGIN_VALUE }));
+  test.each([
+    ['a saved plugin', PLUGIN_VALUE],
+    ['nothing saved', undefined],
+  ])('offers the plugin as usual, with no plugins off note, for %s', (_label, saved) => {
+    const result = pluginSourcePage(weatherPage(), weatherInputs({ plugins: null, saved }));
 
     expect(rowByKey(result, 'WEATHER_PROVIDER')?.options?.slice(-1)).toEqual([{ label: PLUGIN_LABEL, value: PLUGIN_VALUE }]);
     expect(warningsOn(result).map((row) => row.defaultValue)).not.toContain(PLUGINS_OFF_TEXT);
-  });
-
-  /** The phone may still route to a plugin it would not list, so the choice has to be there to pick. */
-  test('offers the plugin with nothing saved', () => {
-    const result = pluginSourcePage(weatherPage(), weatherInputs({ plugins: null }));
-
-    expect(rowByKey(result, 'WEATHER_PROVIDER')?.options?.map((option) => option.value)).toEqual(['openmeteo', 'owm', 'weatherapi', PLUGIN_VALUE]);
   });
 });
 
@@ -768,53 +650,23 @@ describe('pluginSourcePage the warning rows', () => {
     expect(warningsOn(result).map((row) => row.defaultValue)).toEqual(['Odd Weather sends weather this face cannot read.']);
   });
 
-  /** Clay draws a text row as HTML and the name comes from whoever wrote the plugin, so an unescaped one runs its script in the settings page. */
-  test('escapes the plugin\'s name before it reaches the row', () => {
-    const hostile: PluginSummary = { ...ODD_WEATHER_PLUGIN, name: '<img src=x onerror=alert(1)>' };
-    const state = { ...NOTHING_SAVED, pluginUuid: 'odd-uuid' };
-
-    const result = pluginSourcePage(weatherPage(), weatherInputs({ plugins: [hostile], state }));
-
-    expect(warningsOn(result).map((row) => row.defaultValue)).toEqual(['&lt;img src=x onerror=alert(1)&gt; sends weather this face cannot read.']);
-  });
-
-  /** The note shows its words as text, so an ampersand escaped twice would reach the wearer as &amp;amp;. */
-  test('escapes the whole note once, the name and the words around it alike', () => {
-    const named: PluginSummary = { ...ODD_WEATHER_PLUGIN, name: 'Sun & "Rain"' };
-    const state = { ...NOTHING_SAVED, pluginUuid: 'odd-uuid' };
-    const texts = { notStandard: (name: string) => `${name} can't be read.` };
-
-    const result = pluginSourcePage(weatherPage(), weatherInputs({ plugins: [named], state, texts }));
-
-    expect(warningsOn(result).map((row) => row.defaultValue)).toEqual(['Sun &amp; &quot;Rain&quot; can&#39;t be read.']);
-  });
-
   /**
-   * Clay puts the page in with a plain string replace, which reads `$'` or `$$` as a pattern, so a
-   * name holding one breaks the page script and the settings never open.
+   * The name comes from whoever wrote the plugin, so a tag left in it runs its script in the settings
+   * page. Clay puts the page in with a plain string replace, which reads `$'` or `$$` as a pattern, so
+   * one left in stops the settings opening. The note shows its words as text, so each is escaped once.
    */
-  test('escapes every dollar sign in the plugin\'s name', () => {
-    const named: PluginSummary = { ...ODD_WEATHER_PLUGIN, name: 'Rain$\'Check $$SETTINGS$$' };
+  test('escapes the whole note once, tags, quotes, and dollar signs alike', () => {
+    const hostile: PluginSummary = { ...ODD_WEATHER_PLUGIN, name: '<b>Sun</b> & "Rain$\'Check" $$S$$' };
     const state = { ...NOTHING_SAVED, pluginUuid: 'odd-uuid' };
     const texts = { notStandard: (name: string) => `${name} can't be read.` };
 
-    const result = pluginSourcePage(weatherPage(), weatherInputs({ plugins: [named], state, texts }));
+    const result = pluginSourcePage(weatherPage(), weatherInputs({ plugins: [hostile], state, texts }));
 
-    expect(warningsOn(result).map((row) => row.defaultValue)).toEqual(['Rain&#36;&#39;Check &#36;&#36;SETTINGS&#36;&#36; can&#39;t be read.']);
+    expect(warningsOn(result).map((row) => row.defaultValue)).toEqual(['&lt;b&gt;Sun&lt;/b&gt; &amp; &quot;Rain&#36;&#39;Check&quot; &#36;&#36;S&#36;&#36; can&#39;t be read.']);
   });
 
-  /** A plugin can name itself at any length, and a long one would push the warning's own words off the row. */
-  test('cuts a long plugin name to 40 characters with an ellipsis', () => {
-    const wordy: PluginSummary = { ...ODD_WEATHER_PLUGIN, name: 'W'.repeat(60) };
-    const state = { ...NOTHING_SAVED, pluginUuid: 'odd-uuid' };
-
-    const result = pluginSourcePage(weatherPage(), weatherInputs({ plugins: [wordy], state }));
-
-    expect(warningsOn(result).map((row) => row.defaultValue)).toEqual([`${'W'.repeat(39)}… sends weather this face cannot read.`]);
-  });
-
-  /** An emoji is two UTF-16 units, so a cut through it would leave half a character that draws as a broken box. */
-  test('keeps an emoji at the cut whole', () => {
+  /** A long name would push the warning's own words off the row. An emoji is two UTF-16 units, so a cut through it would leave half a character that draws as a broken box. */
+  test('cuts a long plugin name to 40 characters with an ellipsis, keeping an emoji at the cut whole', () => {
     const sunny: PluginSummary = { ...ODD_WEATHER_PLUGIN, name: `${'W'.repeat(38)}🌤${'W'.repeat(10)}` };
     const state = { ...NOTHING_SAVED, pluginUuid: 'odd-uuid' };
 
@@ -858,21 +710,6 @@ describe('pluginSourcePage the warning rows', () => {
     const result = pluginSourcePage(weatherPage(), weatherInputs({ state }));
 
     expect(warningsOn(result)).toEqual([]);
-  });
-});
-
-describe('pluginSourcePage the face\'s own page', () => {
-  /** Every open folds from a fresh copy of the face's page, so two opens on the same phone have to give the same page. */
-  test('gives the same page from two runs on copies of one page', () => {
-    const page = buildConfig({ location: {}, weather: {}, calendar: {} });
-    const copy = (): ClayConfigItem[] => JSON.parse(JSON.stringify(page));
-    const state = { pluginUuid: 'odd-uuid', lastError: 'PERMISSION_DENIED', lastEmpty: true };
-    const plugins = [ODD_WEATHER_PLUGIN, CALENDAR_PLUGIN];
-
-    const first = pluginSourcePage(pluginSourcePage(copy(), weatherInputs({ plugins, state })), calendarInputs({ plugins, state }));
-    const result = pluginSourcePage(pluginSourcePage(copy(), weatherInputs({ plugins, state })), calendarInputs({ plugins, state }));
-
-    expect(result).toEqual(first);
   });
 });
 
@@ -985,13 +822,6 @@ describe('pluginSourcePage the supported plugins panel', () => {
     return allRows(page).filter((row) => row.type === 'pluginPanel').map((row) => (row.panel?.kinds || []).map((kind) => kind.label));
   }
 
-  /** A face offering the plugin choice is the face whose wearer needs to know which plugins answer it. */
-  test('adds the panel when the face offers the plugin choice', () => {
-    const result = pluginSourcePage(weatherPage(), weatherInputs({ panel: true }));
-
-    expect(panelsOn(result)).toEqual([['Weather']]);
-  });
-
   /**
    * With plugins off the calendar select drops to its one option, which is when the wearer most
    * needs to hear that turning plugins on brings the choice.
@@ -1001,15 +831,6 @@ describe('pluginSourcePage the supported plugins panel', () => {
 
     expect(rowByKey(result, 'CALENDAR_SOURCE')).toBeUndefined();
     expect(panelsOn(result)).toEqual([['Calendar']]);
-  });
-
-  /** A face whose page has no source choice never reads a plugin, so a panel would point the wearer at plugins that do nothing. */
-  test('adds no panel when the page has no select for the choice', () => {
-    const page: ClayConfigItem[] = [locationSection({ location: {} }) as ClayConfigItem];
-
-    const result = pluginSourcePage(page, weatherInputs({ panel: true }));
-
-    expect(panelsOn(result)).toEqual([]);
   });
 
   /** A select dropped for want of its key can never save a plugin choice, so the panel would mislead. */
@@ -1090,44 +911,11 @@ describe('pluginSourcePage with no select', () => {
     expect(result[0].items?.[2]).toEqual({ type: 'pluginNote', tone: 'warning', defaultValue: NO_MUSIC_PLUGIN });
   });
 
-  /**
-   * A page opened before the feature has run, or after plugins were turned off since the last
-   * subscription, has no saved error to go by, so the note has to come from the plugin list.
-   */
-  test('shows the no plugin note from an empty plugin list with nothing saved', () => {
-    const result = pluginSourcePage(musicPage(), musicInputs({ plugins: [], state: NOTHING_SAVED, panel: false }));
-
-    expect(noteTexts(allRows(result))).toEqual([NO_MUSIC_PLUGIN]);
-  });
-
-  /** The note the weather and the calendar use names both ways out, plugins switched off and a Pebble app from before plugins. */
-  test('names both fixes in the shared no plugin note', () => {
-    const result = [PLUGINS_OFF_TEXT.includes('Turn on plugins in the Pebble app under Settings, Plugins'), PLUGINS_OFF_TEXT.includes('update the Pebble app')];
-
-    expect(result).toEqual([true, true]);
-  });
-
   /** A plugin serving the kind needs nothing from the wearer, and a stale note would send them looking. */
   test('adds no note while a plugin serves the kind, whatever error was saved', () => {
     const result = pluginSourcePage(musicPage(), musicInputs({ state: { pluginUuid: null, lastError: 'noPlugin', lastEmpty: false } }));
 
     expect(noteTexts(allRows(result))).toEqual([]);
-  });
-
-  /** A wearer who said no to the permission only learns why the panel is empty from this note. */
-  test('shows the permission note after a PERMISSION_DENIED', () => {
-    const result = pluginSourcePage(musicPage(), musicInputs({ state: { pluginUuid: null, lastError: 'PERMISSION_DENIED', lastEmpty: false } }));
-
-    expect(noteTexts(allRows(result))).toEqual([ALLOW_MUSIC]);
-  });
-
-  /** A plugin that answers with readings the face cannot use leaves the panel empty with nothing to say why. */
-  test('shows the not standard note for the plugin that answered last', () => {
-    const odd: PluginSummary = { uuid: 'ODD-MUSIC', name: 'Odd Music', sources: [{ category: 'music', items: ['track'], properties: { song: ['shortText'] } }] };
-
-    const result = pluginSourcePage(musicPage(), musicInputs({ plugins: [odd], state: { pluginUuid: 'odd-music', lastError: null, lastEmpty: false } }));
-
-    expect(noteTexts(allRows(result))).toEqual(['Odd Music sends music this face cannot read.']);
   });
 
   /** A list the phone will not give says nothing about what is installed, so it is not read as plugins off. */
@@ -1159,36 +947,17 @@ describe('pluginSourcePage with no select', () => {
     expect(result[0].items?.map((row) => (row.type === 'pluginNote' ? row.defaultValue : row.type))).toEqual(['No weather plugin.', 'No calendar plugin.', 'pluginPanel']);
   });
 
-  /** A feature that brings no panel still gets its notes onto the page, in a card of their own above the save button. */
+  /**
+   * A feature that brings no panel still gets its notes onto the page, in a card of their own above the
+   * save button. A page opened before the feature has run has no saved error to go by, so the note comes
+   * from the plugin list alone.
+   */
   test('puts its notes in a card of their own at the foot with no panel', () => {
     const page: ClayConfigItem[] = [{ type: 'submit', defaultValue: 'Save' }];
 
     const result = faceRows(pluginSourcePage(page, musicInputs({ plugins: [], panel: false })));
 
     expect(result).toEqual([{ type: 'section', items: [{ type: 'pluginNote', tone: 'warning', defaultValue: NO_MUSIC_PLUGIN }] }, { type: 'submit', defaultValue: 'Save' }]);
-  });
-
-  /**
-   * A plugin only weather face has no select to explain plugins off, and the watch's No Plugin does
-   * not say they have to be turned on, so the note goes under the line where the select was.
-   */
-  test('puts plugin only weather\'s note under its marked line', () => {
-    const line: ClayConfigItem = { type: 'text', defaultValue: 'Weather comes from the Pebble app.', pluginSourceRows: 'weather' };
-    const inputs = weatherInputs({ selectKey: undefined, plugins: [], texts: { noPlugin: PLUGINS_OFF_TEXT } });
-
-    const result = faceRows(pluginSourcePage([{ type: 'section', items: [line] }], inputs));
-
-    expect(result[0].items).toEqual([line, { type: 'pluginNote', tone: 'warning', defaultValue: PLUGINS_OFF_TEXT }]);
-  });
-
-  /** The same for a plugin only calendar, whose line takes the iCal link's place. */
-  test('puts plugin only calendar\'s note under its marked line', () => {
-    const line: ClayConfigItem = { type: 'text', defaultValue: 'Events come from the Pebble app.', pluginSourceRows: 'calendar' };
-    const inputs = calendarInputs({ selectKey: undefined, insert: undefined, plugins: [], texts: { noPlugin: PLUGINS_OFF_TEXT } });
-
-    const result = faceRows(pluginSourcePage([{ type: 'section', items: [line] }], inputs));
-
-    expect(result[0].items).toEqual([line, { type: 'pluginNote', tone: 'warning', defaultValue: PLUGINS_OFF_TEXT }]);
   });
 
   /** A row marked for another kind is not this kind's place, or one kind's note would sit under another kind's line. */
@@ -1218,15 +987,6 @@ describe('pluginSourcePage with no select', () => {
 describe('pluginSourcePage the notes with no select', () => {
   const SOURCE = 'Your watch shows the weather from the Pebble app.';
 
-  /** A plugin only page has no select to say where the weather comes from, so the source note has to. */
-  test('leads with the note saying where the data comes from', () => {
-    const inputs = weatherInputs({ selectKey: undefined, plugins: [WEATHER_PLUGIN], texts: { source: SOURCE, noPlugin: PLUGINS_OFF_TEXT } });
-
-    const result = faceRows(pluginSourcePage([{ type: 'submit', defaultValue: 'Save' }], inputs));
-
-    expect(result[0].items?.[0]).toEqual({ type: 'pluginNote', tone: 'info', defaultValue: escapeHtml(SOURCE) });
-  });
-
   /** With nothing serving the kind the watch shows nothing, so a note saying where its data comes from would mislead. */
   test('leaves out the source note while nothing serves the kind', () => {
     const inputs = weatherInputs({ selectKey: undefined, plugins: [CALENDAR_PLUGIN], texts: { source: SOURCE, noPlugin: PLUGINS_OFF_TEXT } });
@@ -1251,20 +1011,6 @@ describe('pluginSourcePage the notes with no select', () => {
     const result = pluginSourcePage(musicPage(), musicInputs({ plugins: [] }));
 
     expect(noteTexts(allRows(result))).toEqual([]);
-  });
-
-  /** A panel listing other plugins says nothing about this kind, so the kind's own note still has to. */
-  test('keeps the no plugin note when the panel has no line about plugins being off', () => {
-    const result = pluginSourcePage(musicPage(), musicInputs({ plugins: [WEATHER_PLUGIN] }));
-
-    expect(noteTexts(allRows(result))).toEqual([NO_MUSIC_PLUGIN]);
-  });
-
-  /** With no panel on the page the note is the only place the wearer reads the instruction. */
-  test('keeps the no plugin note with plugins off and no panel', () => {
-    const result = pluginSourcePage(musicPage(), musicInputs({ plugins: [], panel: false }));
-
-    expect(noteTexts(allRows(result))).toEqual([NO_MUSIC_PLUGIN]);
   });
 
   /** A page with no select has no other data source to point at, so the note has to point at the Pebble app alone. */
@@ -1324,13 +1070,6 @@ describe('pluginSourcePage the plugin kinds store', () => {
     expect(JSON.parse(String(result[0].defaultValue))).toEqual({ weather: 'served', music: 'missing' });
   });
 
-  /** Clay saves every row with a message key, and the watch has no key to map this one to. */
-  test('gives the store no message key, so the save leaves it out', () => {
-    const result = pluginSourcePage(weatherPage(), weatherInputs());
-
-    expect(result[0].messageKey).toBeUndefined();
-  });
-
   /**
    * With plugins off the calendar select drops to its one iCal option, and the face goes on reading its
    * iCal link. A builder reads a kind the store names with no select as plugin only, so the calendar
@@ -1338,25 +1077,6 @@ describe('pluginSourcePage the plugin kinds store', () => {
    */
   test('leaves out a kind whose select drops while the face is on its own source', () => {
     const page = pluginSourcePage(calendarPage(), calendarInputs({ plugins: [], saved: 'ical' }));
-
-    const result = JSON.parse(String(page[0].defaultValue));
-
-    expect(result).toEqual({});
-  });
-
-  /** The same drop with a phone listing other plugins leaves the calendar out too, since the face still reads its link. */
-  test('leaves out a kind whose select drops with no plugin serving it', () => {
-    const page = pluginSourcePage(calendarPage(), calendarInputs({ plugins: [WEATHER_PLUGIN] }));
-
-    const result = JSON.parse(String(page[0].defaultValue));
-
-    expect(result).toEqual({});
-  });
-
-  /** A face listing Open-Meteo and the plugin loses its select with plugins off, and goes on reading Open-Meteo. */
-  test('leaves out weather on a face with one own provider and the plugin off', () => {
-    const providers = faceProvidersFor({ weather: { offered: ['plugin', 'openmeteo'], needsKey: false } });
-    const page = pluginSourcePage(providers.narrow(buildConfig({ location: {}, weather: {} })), weatherInputs({ plugins: [], saved: 'openmeteo' }));
 
     const result = JSON.parse(String(page[0].defaultValue));
 

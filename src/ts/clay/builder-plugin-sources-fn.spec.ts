@@ -11,7 +11,6 @@
 
 import { describe, test, expect, beforeEach } from 'vitest';
 import builderPluginSources from './builder-plugin-sources-fn';
-import { combineCustomFns } from './custom-fn';
 import { createPluginWarnings } from './builder/ts/shared/plugin-warnings';
 import type { PickedKinds, PluginKind, PluginSourcesHost } from './builder/ts/shared/plugin-warnings';
 import { pluginSourcePage, PLUGIN_KINDS_TYPE, PLUGIN_VALUE } from '../plugin-sources/page';
@@ -88,8 +87,8 @@ function warningsUnder(page: ClayConfigItem[], inputs: PluginSourceInputs, panel
   return [...root.querySelectorAll('.pf-plugin-warning')].map((warning) => String(warning.textContent));
 }
 
-/** A stand-in page over rows keyed by message key, built once the given page code has run. Returns the keys it was asked for. */
-function makePage(rows: Record<string, FakeRow>, code: typeof builderPluginSources = builderPluginSources): string[] {
+/** A stand-in page over rows keyed by message key, built once the page code has run. Returns the keys it was asked for. */
+function makePage(rows: Record<string, FakeRow>): string[] {
   const asked: string[] = [];
   let afterBuild: (() => void) | null = null;
   const page = {
@@ -106,7 +105,7 @@ function makePage(rows: Record<string, FakeRow>, code: typeof builderPluginSourc
     },
   };
 
-  code.call(page);
+  builderPluginSources.call(page);
   afterBuild?.();
 
   return asked;
@@ -194,16 +193,6 @@ describe('builder plugin sources page code', () => {
     expect(result).toEqual([]);
   });
 
-  /** A page with no builder on it has nothing to tell, so the selects are left alone. */
-  test('does nothing on a page with no hooked row', () => {
-    const stocks = select('finnhub');
-
-    makePage({ STOCK_PROVIDER: stocks });
-    const result = stocks.changeHandlers;
-
-    expect(result).toEqual([]);
-  });
-
   /**
    * The keys and the plugin value are written out here, since the page code reaches nothing outside
    * itself. A select key that drifted from the build's would read that kind as never picked.
@@ -214,43 +203,5 @@ describe('builder plugin sources page code', () => {
     const result = [...new Set(asked)].sort();
 
     expect(result).toEqual(PROVIDERS.filter((provider) => provider.plugin && provider.plugin.selectKey).map((provider) => provider.plugin.selectKey).sort());
-  });
-
-  /**
-   * The app combines this with the framework's other page code and the face's customClay, and the
-   * page runs the text Clay writes rather than the function. Losing it there would leave every chosen
-   * kind unnamed.
-   */
-  test('runs from the text Clay writes when combined with a face\'s own page code', () => {
-    const hooked = builder();
-    const combined = combineCustomFns([
-      { code: builderPluginSources, label: 'the builder plugin sources' },
-      { code: function () {}, label: 'the face\'s own page code' },
-    ]);
-    const written = new Function('return ' + String(combined))() as typeof builderPluginSources;
-
-    makePage({ LAYOUT: hooked.row, WEATHER_PROVIDER: select(PLUGIN_VALUE), STOCK_PROVIDER: select('finnhub'), CALENDAR_SOURCE: select('ical') }, written);
-    const result = hooked.heard;
-
-    expect(result).toEqual([{ weather: true, stocks: false, calendar: false }]);
-  });
-
-  /** The page code and the warnings meet only on the hook's name, so a rename on one side would leave every stock panel unnamed. */
-  test('reaches the warnings piece through its hook', () => {
-    const kinds = document.createElement('input');
-    const root = document.createElement('div') as PluginSourcesHost;
-    const watch = document.createElement('div');
-
-    kinds.className = PLUGIN_KINDS_CLASS;
-    kinds.value = '{"stocks":"missing"}';
-    document.body.appendChild(kinds);
-    root.appendChild(watch);
-    document.body.appendChild(root);
-    createPluginWarnings({ root, after: watch, panelKinds: { Stock: 'stocks' } }).update(['Stock']);
-
-    makePage({ LAYOUT: new FakeRow(root, ''), STOCK_PROVIDER: select(PLUGIN_VALUE) });
-    const result = root.querySelectorAll('.pf-plugin-warning').length;
-
-    expect(result).toBe(1);
   });
 });

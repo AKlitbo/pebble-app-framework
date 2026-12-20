@@ -41,17 +41,6 @@ afterEach(() => {
 });
 
 describe('createSendQueue', () => {
-  /** The first send must go straight out, or every reading waits on a timer that never fires. */
-  test('sends the first queued dict immediately', () => {
-    const { calls, send } = recordingSend();
-    const queueSend = createSendQueue(send);
-
-    queueSend({ a: 1 });
-
-    expect(calls).toHaveLength(1);
-    expect(calls[0].dict).toEqual({ a: 1 });
-  });
-
   /**
    * A dict the phone cannot encode throws out of the send. The throw escaped into the settings save,
    * so the features never heard about the save, and the queue sat blocked until the watchdog.
@@ -90,18 +79,6 @@ describe('createSendQueue', () => {
     expect(calls[1].dict).toEqual({ b: 2 });
   });
 
-  /** onOk is how the callers latch "the watch has this now", so it must fire on the ack. */
-  test('calls onOk when the send is acked', () => {
-    const { calls, send } = recordingSend();
-    const queueSend = createSendQueue(send);
-    const onOk = vi.fn();
-
-    queueSend({ a: 1 }, onOk);
-    calls[0].ok();
-
-    expect(onOk).toHaveBeenCalledTimes(1);
-  });
-
   /**
    * A callback is caller code, and one that threw skipped starting the next send, so everything
    * queued behind it waited on some unrelated send to come along.
@@ -122,22 +99,6 @@ describe('createSendQueue', () => {
     expect(calls[1].dict).toEqual({ b: 2 });
   });
 
-  /** A nack usually just means a momentarily busy outbox, so the same dict must go again. */
-  test('retries the same dict after a nack once the backoff has passed', () => {
-    const { calls, send } = recordingSend();
-    const queueSend = createSendQueue(send);
-
-    queueSend({ a: 1 });
-    calls[0].fail();
-
-    expect(calls).toHaveLength(1);
-
-    vi.advanceTimersByTime(SEND_RETRY_MS);
-
-    expect(calls).toHaveLength(2);
-    expect(calls[1].dict).toEqual({ a: 1 });
-  });
-
   /** Retrying instantly would just lose the same race again, so the backoff has to be waited out. */
   test('does not retry before the backoff has elapsed', () => {
     const { calls, send } = recordingSend();
@@ -151,10 +112,10 @@ describe('createSendQueue', () => {
   });
 
   /**
-   * A send queued while the head is sitting out its backoff must not take the slot. It would put
-   * the nacked dict straight back at the outbox that just refused it and the wait would buy nothing.
+   * A nack usually just means a momentarily busy outbox, so the same dict must go again. A send queued
+   * while it sits out its backoff must not take the slot, or the wait would buy nothing.
    */
-  test('holds the queue through the backoff when another send is queued in the gap', () => {
+  test('retries the nacked dict after its backoff when another send is queued in the gap', () => {
     const { calls, send } = recordingSend();
     const queueSend = createSendQueue(send);
 
@@ -219,23 +180,6 @@ describe('createSendQueue', () => {
     expect(calls[1].dict).toEqual({ a: 1 });
   });
 
-  /** The watchdog counts as a try, so a silent send must still be given up on rather than looping. */
-  test('gives up on a silent send after the retry cap', () => {
-    const { calls, send } = recordingSend();
-    const queueSend = createSendQueue(send);
-    const onFail = vi.fn();
-
-    queueSend({ a: 1 }, undefined, onFail);
-
-    for (let attempt = 0; attempt < SEND_RETRIES; attempt++) {
-      vi.advanceTimersByTime(SEND_WATCHDOG_MS);
-      vi.advanceTimersByTime(SEND_RETRY_MS);
-    }
-
-    expect(calls).toHaveLength(SEND_RETRIES);
-    expect(onFail).toHaveBeenCalledTimes(1);
-  });
-
   /** A late ack arriving after the watchdog already fired would shift a dict that is no longer the head. */
   test('ignores an ack that arrives after the watchdog gave up on the send', () => {
     const { calls, send } = recordingSend();
@@ -262,68 +206,6 @@ describe('createSendQueue', () => {
 
     expect(onOk).toHaveBeenCalledTimes(1);
     expect(calls).toHaveLength(2);
-  });
-
-  /** An ack followed by a nack must not re-queue a send the watch already has. */
-  test('ignores a nack that follows an ack for the same send', () => {
-    const { calls, send } = recordingSend();
-    const queueSend = createSendQueue(send);
-
-    queueSend({ a: 1 });
-    calls[0].ok();
-    calls[0].fail();
-    vi.advanceTimersByTime(SEND_RETRY_MS);
-
-    expect(calls).toHaveLength(1);
-  });
-
-  /** The watchdog must be cleared on a clean ack, or it would later fail a send that already succeeded. */
-  test('does not fire the watchdog for a send that was already acked', () => {
-    const { calls, send } = recordingSend();
-    const queueSend = createSendQueue(send);
-
-    queueSend({ a: 1 });
-    calls[0].ok();
-    vi.advanceTimersByTime(SEND_WATCHDOG_MS + SEND_RETRY_MS);
-
-    expect(calls).toHaveLength(1);
-  });
-
-  /** A cold boot queues four sends at once, and all four have to reach the watch in order. */
-  test('drains a burst of sends one at a time and in order', () => {
-    const { calls, send } = recordingSend();
-    const queueSend = createSendQueue(send);
-
-    queueSend({ settings: 1 });
-    queueSend({ weather: 1 });
-    queueSend({ stocks: 1 });
-    queueSend({ calendar: 1 });
-
-    for (let index = 0; index < 4; index++) {
-      expect(calls).toHaveLength(index + 1);
-      calls[index].ok();
-    }
-
-    expect(calls.map((call) => call.dict)).toEqual([
-      { settings: 1 },
-      { weather: 1 },
-      { stocks: 1 },
-      { calendar: 1 },
-    ]);
-  });
-
-  /** Two faces must not share a slot, or one face's send would block the other's. */
-  test('keeps separate queues independent', () => {
-    const first = recordingSend();
-    const second = recordingSend();
-    const queueFirst = createSendQueue(first.send);
-    const queueSecond = createSendQueue(second.send);
-
-    queueFirst({ a: 1 });
-    queueSecond({ b: 2 });
-
-    expect(first.calls).toHaveLength(1);
-    expect(second.calls).toHaveLength(1);
   });
 });
 

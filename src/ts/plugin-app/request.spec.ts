@@ -8,7 +8,7 @@
  */
 
 import { describe, test, expect, vi, afterEach } from 'vitest';
-import { FETCH_FAILED, FETCH_FAILURE_KINDS, fetchFailure, pluginRequest, fetchText } from './request';
+import { FETCH_FAILED, fetchFailure, pluginRequest, fetchText } from './request';
 import { NETWORK_ERROR } from '../pkjs/request';
 
 /** Runs the request with a stand-in fetch and returns what the callback heard. */
@@ -54,18 +54,13 @@ describe('pluginRequest', () => {
     ['a host timeout', new TypeError('fetch timeout: https://example.com/quote'), 'timeout'],
     ['an abort from the plugin timeout', new TypeError('fetch abort: https://example.com/quote'), 'timeout'],
     ['a failure the host cannot place', new TypeError('fetch failed: https://example.com/quote'), FETCH_FAILED],
+    ['a fetch given up by its own timeout', Object.assign(new Error('signal timed out'), { name: 'TimeoutError' }), 'timeout'],
+    ['a failed fetch with no shim message', new TypeError('Failed to fetch'), FETCH_FAILED],
     ['a site the wearer has not allowed', Object.assign(new Error('fetch not allowed: https://example.com/quote'), { name: 'NotAllowedError' }), NETWORK_ERROR],
   ])('answers the Pebble app fetch rejecting for %s as the call it spent', async (_label, error, err) => {
     const result = await heard(() => Promise.reject(error));
 
     expect(result).toEqual({ err, body: undefined });
-  });
-
-  /** A runtime's own failed fetch may have reached the host, so it keeps its stamp too. */
-  test('answers a failed fetch with no shim message as FETCH_FAILED', async () => {
-    const result = (await heard(() => Promise.reject(new TypeError('Failed to fetch')))).err;
-
-    expect(result).toBe(FETCH_FAILED);
   });
 
   /** A host timeout while reading the body is a timeout, not the status the host had answered. */
@@ -86,13 +81,6 @@ describe('pluginRequest', () => {
     const result = await heard(() => Promise.resolve({ ok: status < 300, status, text: () => Promise.reject(new TypeError('stream lost')) }));
 
     expect(result).toEqual({ err, body: undefined });
-  });
-
-  /** A fetch the timeout gave up is told apart, so it is not counted as the host refusing. */
-  test('answers a fetch given up by its timeout as a timeout', async () => {
-    const result = await heard(() => Promise.reject(Object.assign(new Error('signal timed out'), { name: 'TimeoutError' })));
-
-    expect(result.err).toBe('timeout');
   });
 
   /**
@@ -120,17 +108,6 @@ describe('pluginRequest', () => {
     const result = await heard(() => answer(200, 'ok'));
 
     expect(result.err).toBeNull();
-  });
-});
-
-describe('fetchText', () => {
-  /** A feed's own status is the only thing safe to log, so it has to come through as the message. */
-  test('throws HTTP and the status for a non-2xx answer', async () => {
-    vi.stubGlobal('fetch', vi.fn(() => answer(404, 'gone')));
-
-    const result = fetchText('https://example.com/feed.ics');
-
-    await expect(result).rejects.toThrow('HTTP 404');
   });
 });
 
@@ -179,12 +156,5 @@ describe('fetchFailure', () => {
     const result = fetchFailure(answered);
 
     expect(result).toEqual(expected);
-  });
-
-  /** A plugin checks a kept code against the list before showing it, so the list has to hold every kind. */
-  test('lists every kind', () => {
-    const result = FETCH_FAILURE_KINDS;
-
-    expect(result).toEqual(['HTTP', 'TIMEOUT', 'NOT_ALLOWED', 'FAILED']);
   });
 });

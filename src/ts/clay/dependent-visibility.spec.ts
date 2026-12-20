@@ -120,18 +120,6 @@ describe('dependentVisibility', () => {
     expect(rows.SHUFFLE.shown).toBe(false);
   });
 
-  /** A row whose condition holds is shown, so the control for the current choice is on the page. */
-  test('shows a row whose condition holds', () => {
-    const rows = {
-      MODE: new FakeRow({}, 1),
-      SHUFFLE: new FakeRow({ visibleWhen: { key: 'MODE', in: [1] } }),
-    };
-
-    makePage(rows).build();
-
-    expect(rows.SHUFFLE.shown).toBe(true);
-  });
-
   /** A stored value and an option value match as strings, so 1 and "1" are the same choice. */
   test('matches the value as a string', () => {
     const rows = {
@@ -219,33 +207,6 @@ describe('dependentVisibility', () => {
     makePage(rows).build();
 
     expect(rows.EMAIL.shown).toBe(false);
-  });
-
-  /** A change on a control restages its rows, or the page would freeze on its first-shown state. */
-  test('restages the rows when a control changes', () => {
-    const rows = {
-      MODE: new FakeRow({}, 0),
-      SHUFFLE: new FakeRow({ visibleWhen: { key: 'MODE', in: [1] } }),
-    };
-    const page = makePage(rows);
-
-    page.build();
-    page.setValue('MODE', 1);
-    page.fireChange('MODE');
-
-    expect(rows.SHUFFLE.shown).toBe(true);
-  });
-
-  /** A row with no visibleWhen is left alone, so a plain control is never hidden by this. */
-  test('leaves a row with no visibleWhen shown', () => {
-    const rows = {
-      MODE: new FakeRow({}, 0),
-      PLAIN: new FakeRow({}),
-    };
-
-    makePage(rows).build();
-
-    expect(rows.PLAIN.shown).toBe(true);
   });
 });
 

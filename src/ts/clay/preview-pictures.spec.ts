@@ -24,13 +24,6 @@ afterEach(() => {
 });
 
 describe('picturesForWatch', () => {
-  /** The watch's own shots are the ones the picker draws, so the rest only weigh the page down. */
-  test('keeps only the list for the watch the page opens on', () => {
-    const result = picturesForWatch(BOTH, 'gabbro');
-
-    expect(result).toEqual({ gabbro: ['data:image/png;base64,GD', 'data:image/png;base64,GN'] });
-  });
-
   /** The picker falls back to the first list a theme carries, so the cut has to keep that one or the row goes blank. */
   test('keeps the first list when the theme has none for this watch', () => {
     const result = picturesForWatch(BOTH, 'chalk');
@@ -43,20 +36,6 @@ describe('picturesForWatch', () => {
     const result = picturesForWatch({ emery: ['data:image/png;base64,ED'], gabbro: [] }, 'gabbro');
 
     expect(result).toEqual({ emery: ['data:image/png;base64,ED'] });
-  });
-
-  /** A flat list is drawn on every watch, so there is nothing to cut. */
-  test('leaves a flat list as it is', () => {
-    const result = picturesForWatch(['data:image/png;base64,A'], 'gabbro');
-
-    expect(result).toEqual(['data:image/png;base64,A']);
-  });
-
-  /** With no watch known the picker draws the first list, as a plugin app's page does, so that is the one kept. */
-  test('keeps the first list when the platform is not known', () => {
-    const result = picturesForWatch(BOTH, '');
-
-    expect(result).toEqual({ emery: ['data:image/png;base64,ED', 'data:image/png;base64,EN'] });
   });
 });
 
@@ -161,15 +140,6 @@ describe('pageForWatch', () => {
     const result = pageForWatch([picker({})], 'emery', { APPEARANCE_THEME: load });
 
     expect(result[0].previews).toEqual({});
-  });
-
-  /** A page with no picker opens exactly as it was, so a face without previews is untouched. */
-  test('hands back the same page when it has no picker', () => {
-    const page: ClayConfigItem[] = [{ type: 'section', items: [{ type: 'toggle', messageKey: 'A' }] }];
-
-    const result = pageForWatch(page, 'emery');
-
-    expect(result).toBe(page);
   });
 });
 

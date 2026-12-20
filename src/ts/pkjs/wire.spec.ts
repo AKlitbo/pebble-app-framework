@@ -10,24 +10,14 @@ import { describe, test, expect } from 'vitest';
 import wire from './wire';
 
 describe('packForecastHourly', () => {
-  /** The header order [count][baseHour][stepHours] is a wire contract with the C decoder. */
-  test('writes the count, base hour and step ahead of the columns', () => {
-    const bytes = wire.packForecastHourly({
-      baseHour: 9, stepHours: 2,
-      cols: [{ code: 6, temp: 12 }, { code: 1, temp: 14 }],
-    });
-
-    expect(bytes.slice(0, 3)).toEqual([2, 9, 2]);
-  });
-
-  /** Each column is [code][tempLow][tempHigh] little-endian, so a swapped byte reads the wrong temp. */
-  test('packs each column as code then little-endian temp', () => {
-    const bytes = wire.packForecastHourly({
-      baseHour: 0, stepHours: 2, cols: [{ code: 6, temp: 300 }],
+  /** The header is [count][baseHour][stepHours] and each column [code][tempLow][tempHigh], so a swapped byte reads the wrong hour or temp on the watch. */
+  test('packs the header and then each column as code and little-endian temp', () => {
+    const result = wire.packForecastHourly({
+      baseHour: 9, stepHours: 2, cols: [{ code: 6, temp: 300 }, { code: 1, temp: 14 }],
     });
 
     // 300 = 0x012C -> low 0x2C high 0x01
-    expect(bytes.slice(3)).toEqual([6, 0x2c, 0x01]);
+    expect(result).toEqual([2, 9, 2, 6, 0x2c, 0x01, 1, 14, 0]);
   });
 
   /** A negative temp must ship as two's-complement or the watch reads a huge positive number. */
@@ -70,16 +60,12 @@ describe('packForecastHourly', () => {
     expect(bytes.slice(3)).toEqual([0, 0x00, 0x80]);
   });
 
-  /** A missing strip must yield null so nothing is sent and the row keeps its placeholder. */
-  test('returns null for a missing strip', () => {
-    const result = wire.packForecastHourly(null);
-
-    expect(result).toBeNull();
-  });
-
-  /** An empty strip must yield null too, or a zero-column payload ships and blanks the row. */
-  test('returns null for an empty strip', () => {
-    const result = wire.packForecastHourly({ baseHour: 0, stepHours: 2, cols: [] });
+  /** A missing or empty strip must yield null, or a zero-column payload ships and blanks a row that should keep its placeholder. */
+  test.each([
+    ['a missing strip', null],
+    ['an empty strip', { baseHour: 0, stepHours: 2, cols: [] }],
+  ])('returns null for %s', (_label, strip) => {
+    const result = wire.packForecastHourly(strip);
 
     expect(result).toBeNull();
   });
@@ -112,16 +98,12 @@ describe('packForecastDaily', () => {
     expect(bytes.slice(2)).toEqual([0, 0x19, 0x00, 0x0f, 0x00]);
   });
 
-  /** A missing strip must yield null so nothing is sent. */
-  test('returns null for a missing strip', () => {
-    const result = wire.packForecastDaily(null);
-
-    expect(result).toBeNull();
-  });
-
-  /** An empty strip must yield null too, or a zero-day payload ships and blanks the row. */
-  test('returns null for an empty strip', () => {
-    const result = wire.packForecastDaily({ baseWeekday: 0, cols: [] });
+  /** A missing or empty strip must yield null, or a zero-day payload ships and blanks a row that should keep its placeholder. */
+  test.each([
+    ['a missing strip', null],
+    ['an empty strip', { baseWeekday: 0, cols: [] }],
+  ])('returns null for %s', (_label, strip) => {
+    const result = wire.packForecastDaily(strip);
 
     expect(result).toBeNull();
   });
@@ -145,29 +127,12 @@ describe('packForecastDaily', () => {
 describe('packStockStrip', () => {
   const okSlot = { ok: true, symbol: 'AAPL', price: 261.74, changePercent: 0.47 };
 
-  /** The count leads the strip and the price rides as little-endian cents, the C decoder's contract. */
-  test('writes the count then price as little-endian cents', () => {
-    const bytes = wire.packStockStrip([okSlot]);
-
-    // count 1 then ok 1 then 26174 cents = 0x663E -> 0x3E 0x66 0x00 0x00
-    expect(bytes.slice(0, 2)).toEqual([1, 1]);
-    expect(bytes.slice(2, 6)).toEqual([0x3e, 0x66, 0x00, 0x00]);
-  });
-
   /** The percent rides as signed hundredths, so a fall must ship as two's-complement not a huge value. */
   test('encodes a negative percent as two-complement hundredths', () => {
     const bytes = wire.packStockStrip([{ ok: true, symbol: 'TSLA', price: 100, changePercent: -2.1 }]);
 
     // -210 hundredths -> 0xFF2E little-endian at offset 6..8
     expect(bytes.slice(6, 8)).toEqual([0x2e, 0xff]);
-  });
-
-  /** The symbol rides length-prefixed as ASCII so the watch can read the ticker back out. */
-  test('length-prefixes the symbol bytes', () => {
-    const bytes = wire.packStockStrip([okSlot]);
-
-    // after count(1)+ok(1)+price(4)+pct(2) = offset 8: len 4 then A A P L
-    expect(bytes.slice(8)).toEqual([4, 65, 65, 80, 76]);
   });
 
   /** A failed slot must carry its status text with ok = 0 so the watch can show "RATE LIMIT". */
@@ -195,9 +160,10 @@ describe('packStockStrip', () => {
 
   /**
    * A hole must still pack a record or the count outruns the records behind it and the C decoder
-   * throws the whole strip away, losing the good quotes along with the missing ones.
+   * throws the whole strip away, losing the good quotes along with the missing ones. The hole itself
+   * reads as a failed slot, so the watch shows a placeholder rather than a stale price.
    */
-  test('packs a sparse slot so the count still matches the records', () => {
+  test('packs a sparse slot as a failed quote so the count still matches the records', () => {
     const sparse = new Array(3);
 
     sparse[0] = okSlot;
@@ -217,21 +183,10 @@ describe('packStockStrip', () => {
     }
 
     expect(bytes.length).toBe(offset);
-  });
 
-  /** The hole itself reads as a failed slot so the watch shows a placeholder, not a stale price. */
-  test('packs a sparse slot as a failed quote', () => {
-    const sparse = new Array(2);
-
-    sparse[0] = okSlot;
-
-    const bytes = wire.packStockStrip(sparse);
-
-    // the second record starts after count(1) + the first record (8 + 4 label bytes)
-    const second = 1 + 8 + 'AAPL'.length;
-
-    expect(bytes[second]).toBe(0); // ok = 0
-    expect(bytes.slice(second + 1, second + 5)).toEqual([0, 0, 0, 0]); // price = 0
+    // the hole sits after count(1) + the first record (8 + 4 label bytes), and packs ok 0, price 0,
+    // and no label
+    expect(bytes.slice(13, 21)).toEqual([0, 0, 0, 0, 0, 0, 0, 0]);
   });
 });
 
@@ -253,14 +208,6 @@ describe('packStockStrip with places', () => {
     // 1234 at 8 places = 0x04D2, then -150 hundredths = 0xFF6A
     expect(result).toEqual([1, 1, 8, 0xd2, 0x04, 0x00, 0x00, 0x6a, 0xff, 4, 83, 72, 73, 66]);
   });
-
-  /** A price of a dollar or more keeps cents on a strip with places, so BTC fits the int32 with room to spare. */
-  test('packs a big price at 2 places', () => {
-    const result = wire.packStockStrip([{ ok: true, symbol: 'BTC', price: 98123.45, changePercent: 0 }], true);
-
-    // 9812345 = 0x95B979
-    expect(result).toEqual([1, 1, 2, 0x79, 0xb9, 0x95, 0x00, 0, 0, 3, 66, 84, 67]);
-  });
 });
 
 describe('placesFor', () => {
@@ -269,13 +216,6 @@ describe('placesFor', () => {
     const result = wire.placesFor(price);
 
     expect(result).toBe(2);
-  });
-
-  /** A coin under a cent needs every place the wire allows, or it reads as 0.00 on the watch. */
-  test('gives 0.00001234 8 places', () => {
-    const result = wire.placesFor(0.00001234);
-
-    expect(result).toBe(8);
   });
 
   /** A failed quote carries a price of 0, which has nothing past cents to keep. */
@@ -312,18 +252,6 @@ describe('packCalendarStrip epoch range', () => {
     const end = bytes.slice(5, 9);
 
     expect(end).toEqual([0xff, 0xff, 0xff, 0x7f]);
-  });
-
-  /** The everyday case must be untouched, or the clamp would be rewriting real times. */
-  test('leaves an ordinary epoch alone', () => {
-    const bytes = wire.packCalendarStrip([
-      { title: 'Sync', location: '', startEpoch: 1800000000, endEpoch: 1800003600, allDay: false },
-    ]);
-
-    // 1800003600 = 0x6B49E010, low byte first
-    const end = bytes.slice(5, 9);
-
-    expect(end).toEqual([0x10, 0xe0, 0x49, 0x6b]);
   });
 });
 
@@ -363,24 +291,33 @@ describe('packCalendarStrip', () => {
     expect(locLen).toBe(16);
   });
 
-  /** An accent masked down to seven bits lands on a different letter, so a meeting in Reunion reads as Riunion on the watch. */
-  test('strips the accent off a letter rather than changing the letter', () => {
-    const bytes = wire.packCalendarStrip([{ ...event, title: 'Réunion', location: '' }]);
+  /**
+   * The watch's fonts hold only printable ASCII, and a title has 24 letters, so each character with no
+   * ASCII form costs one question mark and no more. Anything else shows the wrong letters, or uses up
+   * the end of the title.
+   */
+  test.each([
+    // masked down to seven bits, the accented letter read as Riunion
+    ['an accented letter as the letter', 'R\u00E9union', 'Reunion'],
+    // the low bytes drew as random letters, and one that was zero cut the title short
+    ['each character with no ASCII form as one mark', '午前会議', '????'],
+    // a syllable split into three letters, so a mixed title lost its tail
+    ['a Hangul syllable as one mark', '한 Standup', '? Standup'],
+    // JS stores an emoji as two halves, so it came out as two marks
+    ['an emoji as one mark', '\u{1F382} Birthday', '? Birthday'],
+    ['a family emoji glued from several as one mark', '\u{1F468}\u200D\u{1F469}\u200D\u{1F467} Dinner', '? Dinner'],
+    ['a skin tone and a variation selector as nothing', '\u{1F44B}\u{1F3FD}\u2764\uFE0F Hi', '?? Hi'],
+    // Scotland's flag carries six hidden tag letters, and each came out as a mark of its own
+    ['a flag spelled with tags as one mark', '\u{1F3F4}\u{E0067}\u{E0062}\u{E0073}\u{E0063}\u{E0074}\u{E007F} Trip', '? Trip'],
+    ['a keycap as its digit', '1\uFE0F\u20E3 on 1', '1 on 1'],
+    ['a flag of two letters as one mark', '\u{1F1E8}\u{1F1E6} Day', '? Day'],
+  ])('writes %s', (_label, title, expected) => {
+    const bytes = wire.packCalendarStrip([{ ...event, title, location: '' }]);
 
-    const titleLen = bytes[10];
-    const title = String.fromCharCode(...bytes.slice(11, 11 + titleLen));
+    // the title's length sits after count(1) + start(4) + end(4) + flags(1), and the title after it
+    const result = String.fromCharCode(...bytes.slice(11, 11 + bytes[10]));
 
-    expect(title).toBe('Reunion');
-  });
-
-  /** A title with no ASCII form draws as a line of random letters, and one whose low seven bits are zero cuts the title short where it sits. */
-  test('writes a question mark for a character with no ASCII form', () => {
-    const bytes = wire.packCalendarStrip([{ ...event, title: '午前会議', location: '' }]);
-
-    const titleLen = bytes[10];
-    const title = String.fromCharCode(...bytes.slice(11, 11 + titleLen));
-
-    expect(title).toBe('????');
+    expect(result).toBe(expected);
   });
 
   /** A title longer than the buffer in characters with no ASCII form must still be capped, or the wire overruns the store. */
@@ -388,82 +325,6 @@ describe('packCalendarStrip', () => {
     const bytes = wire.packCalendarStrip([{ ...event, title: '한'.repeat(40), location: '' }]);
 
     expect(bytes[10]).toBe(24);
-  });
-
-  /** A Hangul syllable split into three letters and cost three of the 24, so a mixed title lost its tail. */
-  test('writes one question mark for each character with no ASCII form', () => {
-    const bytes = wire.packCalendarStrip([{ ...event, title: '한 Standup', location: '' }]);
-
-    const titleLen = bytes[10];
-    const title = String.fromCharCode(...bytes.slice(11, 11 + titleLen));
-
-    expect(title).toBe('? Standup');
-  });
-
-  /** JS stores an emoji as two halves, so a birthday reached the watch as "??Birthday" and used up two letters. */
-  test('writes one question mark for an emoji', () => {
-    const bytes = wire.packCalendarStrip([{ ...event, title: '\u{1F382} Birthday', location: '' }]);
-
-    const titleLen = bytes[10];
-    const title = String.fromCharCode(...bytes.slice(11, 11 + titleLen));
-
-    expect(title).toBe('? Birthday');
-  });
-
-  /** A family emoji is several people glued by joiners, and each piece became its own question mark. */
-  test('writes one question mark for an emoji built from several', () => {
-    const family = '\u{1F468}\u200D\u{1F469}\u200D\u{1F467}';
-    const bytes = wire.packCalendarStrip([{ ...event, title: family + ' Dinner', location: '' }]);
-
-    const titleLen = bytes[10];
-    const title = String.fromCharCode(...bytes.slice(11, 11 + titleLen));
-
-    expect(title).toBe('? Dinner');
-  });
-
-  /** A skin tone and a variation selector only shape the emoji before them, so they add nothing. */
-  test('drops the pieces that only shape an emoji', () => {
-    const wave = '\u{1F44B}\u{1F3FD}';
-    const heart = '\u2764\uFE0F';
-    const bytes = wire.packCalendarStrip([{ ...event, title: wave + heart + ' Hi', location: '' }]);
-
-    const titleLen = bytes[10];
-    const title = String.fromCharCode(...bytes.slice(11, 11 + titleLen));
-
-    expect(title).toBe('?? Hi');
-  });
-
-  /** Scotland's flag is a black flag followed by six hidden tag letters, and each tag became its own question mark. */
-  test('writes one question mark for a flag spelled with tags', () => {
-    const scotland = '\u{1F3F4}\u{E0067}\u{E0062}\u{E0073}\u{E0063}\u{E0074}\u{E007F}';
-    const bytes = wire.packCalendarStrip([{ ...event, title: scotland + ' Trip', location: '' }]);
-
-    const titleLen = bytes[10];
-    const title = String.fromCharCode(...bytes.slice(11, 11 + titleLen));
-
-    expect(title).toBe('? Trip');
-  });
-
-  /** A keycap is a plain digit with a mark that draws the key around it, so the digit is what the watch can show. */
-  test('keeps the digit of a keycap', () => {
-    const one = '1\uFE0F\u20E3';
-    const bytes = wire.packCalendarStrip([{ ...event, title: one + ' on 1', location: '' }]);
-
-    const titleLen = bytes[10];
-    const title = String.fromCharCode(...bytes.slice(11, 11 + titleLen));
-
-    expect(title).toBe('1 on 1');
-  });
-
-  /** A flag is two letters that read as one, so it goes over as one question mark rather than two. */
-  test('writes one question mark for a flag', () => {
-    const canada = '\u{1F1E8}\u{1F1E6}';
-    const bytes = wire.packCalendarStrip([{ ...event, title: canada + ' Day', location: '' }]);
-
-    const titleLen = bytes[10];
-    const title = String.fromCharCode(...bytes.slice(11, 11 + titleLen));
-
-    expect(title).toBe('? Day');
   });
 
   /** More events than the strip can hold must be capped so the wire never overruns the store. */

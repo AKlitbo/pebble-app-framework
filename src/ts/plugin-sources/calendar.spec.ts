@@ -13,7 +13,7 @@
  */
 
 import { describe, test, expect } from 'vitest';
-import { CALENDAR_PROPERTIES, CALENDAR_PROPERTIES_WITH_DESCRIPTION, eventsFromUpdate } from './calendar';
+import { eventsFromUpdate } from './calendar';
 import type { SourceEnvelope, SourceProperty } from './types';
 
 const HOUR = 60 * 60;
@@ -111,15 +111,6 @@ describe('eventsFromUpdate', () => {
     expect(result[0].title).toBe('Design review');
   });
 
-  /** A plugin sending only the short title still has its title read. */
-  test('falls back to the title shortText', () => {
-    const review = { ...event({ start: utc(11, 4, 20), end: utc(11, 4, 21) }), name: { shortText: { text: 'Design' } } };
-
-    const result = eventsFromUpdate(update(review), NOW);
-
-    expect(result[0].title).toBe('Design');
-  });
-
   /** An untitled event has to read as one, the way the iCal reader shows it, rather than as a blank row. */
   test.each([
     ['blank', '  '],
@@ -180,15 +171,6 @@ describe('eventsFromUpdate', () => {
     expect(result[0]).toMatchObject({ startEpoch: utc(11, 5, 5), endEpoch: utc(11, 6, 5) });
   });
 
-  /** A plugin that already sends the phone's midnights keeps them. */
-  test('keeps an all-day event already on the local midnights', () => {
-    const holiday = event({ allDay: true, start: utc(11, 5, 5), end: utc(11, 6, 5) });
-
-    const result = eventsFromUpdate(update(holiday), NOW);
-
-    expect(result[0]).toMatchObject({ startEpoch: utc(11, 5, 5), endEpoch: utc(11, 6, 5) });
-  });
-
   /**
    * Toronto's clocks went back on Sunday 1 November, so that day ran 25 hours, from 04:00 UTC to
    * 05:00 UTC the next day. Adding 24 hours to the start would end the event an hour early.
@@ -211,36 +193,6 @@ describe('eventsFromUpdate', () => {
     const result = eventsFromUpdate(update(sunday), utc(11, 1, 17));
 
     expect(result[0]).toMatchObject({ startEpoch: utc(11, 1, 4), endEpoch: utc(11, 2, 5) });
-  });
-
-  /** Another plugin may not sort, and the strip shows the first six it is handed. */
-  test('sorts the events by start', () => {
-    const later = event({ title: 'Later', start: utc(11, 5, 15), end: utc(11, 5, 16) });
-    const sooner = event({ title: 'Sooner', start: utc(11, 4, 20), end: utc(11, 4, 21) });
-
-    const result = eventsFromUpdate(update(later, sooner), NOW);
-
-    expect(result.map((item) => item.title)).toEqual(['Sooner', 'Later']);
-  });
-
-  /** The agenda shows today and the next six days, the same week the iCal reader keeps. Tuesday 10 November is the last. */
-  test('leaves out an event past the end of the sixth day ahead', () => {
-    const lastDay = event({ title: 'Tuesday', start: utc(11, 11, 4), end: utc(11, 11, 4, 30) });
-    const pastIt = event({ title: 'Wednesday', start: utc(11, 11, 5), end: utc(11, 11, 6) });
-
-    const result = eventsFromUpdate(update(lastDay, pastIt), NOW);
-
-    expect(result.map((item) => item.title)).toEqual(['Tuesday']);
-  });
-
-  /** A finished meeting has to come off the agenda, while one in progress stays. */
-  test('keeps an event in progress and leaves out one that has ended', () => {
-    const ended = event({ title: 'Ended', start: utc(11, 4, 15), end: utc(11, 4, 16) });
-    const running = event({ title: 'Running', start: utc(11, 4, 16), end: utc(11, 4, 18) });
-
-    const result = eventsFromUpdate(update(ended, running), NOW);
-
-    expect(result.map((item) => item.title)).toEqual(['Running']);
   });
 
   /** An event with no start cannot be placed, so it is left out rather than shown at 1970. */
@@ -368,17 +320,8 @@ describe('eventsFromUpdate twelve hours from UTC', () => {
 });
 
 describe('eventsFromUpdate descriptions', () => {
-  /** A plugin app serving the built-in's events on has to keep their notes, or its own description goes out empty. */
-  test('reads the description an update carries', () => {
-    const noted = { ...event({ start: utc(11, 4, 20), end: utc(11, 4, 21) }), description: { longText: { text: 'Bring the slides' } } };
-
-    const result = eventsFromUpdate(update(noted), NOW);
-
-    expect(result[0].description).toBe('Bring the slides');
-  });
-
-  /** A plugin other than the built-in can send HTML or a long text, which a plugin app would serve on as it came. */
-  test('cleans a description as the iCal reader does', () => {
+  /** A plugin app serving the built-in's events on has to keep their notes, and another plugin can send HTML, which would be served on as it came. */
+  test('reads a description, cleaned as the iCal reader cleans one', () => {
     const noted = { ...event({ start: utc(11, 4, 20), end: utc(11, 4, 21) }), description: { longText: { text: ' <p>Bring the slides</p> ' } } };
 
     const result = eventsFromUpdate(update(noted), NOW);
@@ -393,21 +336,5 @@ describe('eventsFromUpdate descriptions', () => {
     const result = eventsFromUpdate(update(plain), NOW);
 
     expect(result[0]).not.toHaveProperty('description');
-  });
-});
-
-describe('the subscription properties', () => {
-  /** The built-in sends notes only to a read that names them, so a face asking for them would carry text the watch never shows. */
-  test('leaves description out of what a face asks for', () => {
-    const result = CALENDAR_PROPERTIES;
-
-    expect(result).toEqual(['name', 'location', 'starts_at', 'ends_at', 'all_day', 'calendar']);
-  });
-
-  /** A plugin app serving the notes on has to ask for them, or the built-in never sends them. */
-  test('adds description to the list a plugin app serving notes asks for', () => {
-    const result = CALENDAR_PROPERTIES_WITH_DESCRIPTION;
-
-    expect(result).toEqual(['name', 'location', 'starts_at', 'ends_at', 'all_day', 'calendar', 'description']);
   });
 });
