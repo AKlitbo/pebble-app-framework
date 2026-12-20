@@ -215,9 +215,10 @@ describe('now playing feature', () => {
   test('asks the plugin for the title, the artist, and playing alone', () => {
     startFace();
 
-    const result = pebble.live()[0].request.properties;
+    const result = pebble.live()[0].request;
 
-    expect(result).toEqual(['title', 'artist', 'playing']);
+    expect(result.properties).toEqual(['title', 'artist', 'playing']);
+    expect(result.iconPixelSize).toBeUndefined();
   });
 });
 
@@ -327,16 +328,6 @@ describe('now playing album art', () => {
 
     expect(result.properties).toContain('artwork');
     expect(result.iconPixelSize).toEqual({ w: 40, h: 40 });
-  });
-
-  /** Encoding a bitmap costs the phone far more than text, so a face with no art must not ask for one. */
-  test('asks for no art on the plain feature', () => {
-    startFace();
-
-    const result = pebble.live()[0].request;
-
-    expect(result.iconPixelSize).toBeUndefined();
-    expect(result.properties).not.toContain('artwork');
   });
 
   /** The watch builds its bitmap from these bytes as they come. */

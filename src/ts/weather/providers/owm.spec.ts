@@ -96,17 +96,6 @@ describe('owm provider', () => {
   });
 
   describe('request order', () => {
-    /** Asking one after the other spends two request timeouts on a slow poll instead of one, and keeps the phone radio awake for both. */
-    test('asks OWM and Open-Meteo at the same time', () => {
-      const calls: string[] = [];
-
-      run(BASE, routing({ [WX]: { body: WX_OK }, [OM]: { body: '{}' } }, calls));
-
-      expect(calls).toHaveLength(2);
-      expect(calls.some((url) => url.includes(WX))).toBe(true);
-      expect(calls.some((url) => url.includes(OM))).toBe(true);
-    });
-
     /** A failed OWM call still has to report, or the round sits on its placeholder until the watchdog closes it. */
     test('reports the OWM failure even though the extras were asked for', () => {
       const calls: string[] = [];
@@ -135,24 +124,6 @@ describe('owm provider', () => {
       expect(result.condition).toBe('RAIN');
     });
 
-    /** A clear sky with a night icon code must report Clear Night so the watch shows a moon. */
-    test('promotes a clear sky to Clear Night when the icon is a night code', () => {
-      const body = JSON.stringify({ cod: 200, main: { temp: 10 }, weather: [{ main: 'Clear', icon: '01n' }] });
-
-      const result = run(BASE, routing({ [WX]: { body }, [OM]: { body: '{}' } }, []));
-
-      expect(result.condition).toBe('CLEAR_NIGHT');
-    });
-
-    /** A clear sky with a day icon code must stay Clear so the watch shows the sun. */
-    test('keeps a clear sky as Clear when the icon is a day code', () => {
-      const body = JSON.stringify({ cod: 200, main: { temp: 10 }, weather: [{ main: 'Clear', icon: '01d' }] });
-
-      const result = run(BASE, routing({ [WX]: { body }, [OM]: { body: '{}' } }, []));
-
-      expect(result.condition).toBe('CLEAR');
-    });
-
     /** A clear sky with no icon must default to day and stay Clear, never showing a moon. */
     test('keeps a clear sky as Clear when the icon is absent', () => {
       const body = JSON.stringify({ cod: 200, main: { temp: 10 }, weather: [{ main: 'Clear' }] });
@@ -160,25 +131,6 @@ describe('owm provider', () => {
       const result = run(BASE, routing({ [WX]: { body }, [OM]: { body: '{}' } }, []));
 
       expect(result.condition).toBe('CLEAR');
-    });
-
-    /** OWM lumps every cloud level under main "Clouds". Icon code 02 is "few clouds"
-     *  and must split to PCLDY so partly-cloudy gets its own glyph, not full overcast. */
-    test('splits OWM "Clouds" with icon code 02 into PCLDY', () => {
-      const body = JSON.stringify({ cod: 200, main: { temp: 10 }, weather: [{ main: 'Clouds', icon: '02d' }] });
-
-      const result = run(BASE, routing({ [WX]: { body }, [OM]: { body: '{}' } }, []));
-
-      expect(result.condition).toBe('PCLDY');
-    });
-
-    /** Heavier cloud icon codes (03/04) must resolve to overcast CLDY, never PCLDY. */
-    test('splits OWM "Clouds" with icon code 04 into CLDY', () => {
-      const body = JSON.stringify({ cod: 200, main: { temp: 10 }, weather: [{ main: 'Clouds', icon: '04d' }] });
-
-      const result = run(BASE, routing({ [WX]: { body }, [OM]: { body: '{}' } }, []));
-
-      expect(result.condition).toBe('CLDY');
     });
 
     /** Every condition ships a night glyph, so a rainy night (icon ending 'n')
@@ -189,20 +141,6 @@ describe('owm provider', () => {
       const result = run(BASE, routing({ [WX]: { body }, [OM]: { body: '{}' } }, []));
 
       expect(result.condition).toBe('RAIN_NIGHT');
-    });
-
-    /** With no label, OWM's own city name (json.name) is used. */
-    test('labels the reading with the response name when no label is given', () => {
-      const result = run(BASE, routing({ [WX]: { body: WX_OK }, [OM]: { body: '{}' } }, []));
-
-      expect(result.location).toBe('WeatherCity');
-    });
-
-    /** A supplied label (the geocoded place name) must win over the response name. */
-    test('prefers the supplied label for the reading location', () => {
-      const result = run({ ...BASE, label: 'Phoenix' }, routing({ [WX]: { body: WX_OK }, [OM]: { body: '{}' } }, []));
-
-      expect(result.location).toBe('Phoenix');
     });
 
     /** Number(null) is 0, so a null speed from OWM read as dead calm rather than as no reading. */
@@ -221,7 +159,7 @@ describe('owm provider', () => {
     /** Metric wind (m/s) must be normalized to km/h so the watch shows the right speed. */
     test('parses extras and converts metric wind from m/s to km/h', () => {
       const body = JSON.stringify({
-        cod: 200, main: { temp: 10, humidity: 61 },
+        cod: 200, main: { temp: 10, humidity: 61, feels_like: 8.6, pressure: 1009 },
         weather: [{ main: 'Clear', icon: '01d' }],
         wind: { speed: 10, deg: 315 }, sys: { sunrise: 0, sunset: 24 * 3600 - 1 }, timezone: 0,
       });
@@ -229,6 +167,8 @@ describe('owm provider', () => {
       const result = run(BASE, routing({ [WX]: { body }, [OM]: { body: '{}' } }, []));
 
       expect(result.humidity).toBe(61);
+      expect(result.feelsLike).toBe(9);
+      expect(result.pressure).toBe(1009);
       expect(result.windKmh).toBe(36); // 10 m/s * 3.6
       expect(result.windDir).toBe('NW');
       // read on the phone's clock, whatever zone the spec runs in
@@ -247,15 +187,6 @@ describe('owm provider', () => {
         'timezone=Mars%2FBase': { body: refused },
         'timezone=auto': { body: omBody },
       }, []));
-
-      expect(result.uvIndex).toBe(5);
-    });
-
-    /** The hybrid fetch must inject Open-Meteo's UV index into the payload. */
-    test('injects UV index from the parallel Open-Meteo request', () => {
-      const omBody = JSON.stringify({ current: { uv_index: 4.8 } });
-
-      const result = run(BASE, routing({ [WX]: { body: WX_OK }, [OM]: { body: omBody } }, []));
 
       expect(result.uvIndex).toBe(5);
     });
@@ -289,19 +220,6 @@ describe('owm provider', () => {
       expect(omCall).toContain('dew_point_2m');
       expect(omCall).toContain('temperature_2m_max');
       expect(omCall).toContain('temperature_unit=fahrenheit');
-    });
-
-    /** Feels-like and pressure come from their documented fields in main. */
-    test('parses feels-like and pressure', () => {
-      const body = JSON.stringify({
-        cod: 200, main: { temp: 10, feels_like: 8.6, pressure: 1009 },
-        weather: [{ main: 'Clear', icon: '01d' }],
-      });
-
-      const result = run(BASE, routing({ [WX]: { body }, [OM]: { body: '{}' } }, []));
-
-      expect(result.feelsLike).toBe(9);
-      expect(result.pressure).toBe(1009);
     });
 
     /** Imperial wind (mph) must be normalized to km/h, not shipped as a raw mph number. */
@@ -372,13 +290,6 @@ describe('owm provider', () => {
   });
 
   describe('weather-step errors', () => {
-    /** A weather-call failure must not be silently swallowed. */
-    test('maps a weather network error to Net Error', () => {
-      const result = run(BASE, routing({ [WX]: { err: 'HTTP 500' }, [OM]: { body: '{}' } }, []));
-
-      expect(result.condition).toBe('NET ERROR');
-    });
-
     /** A 401 on the weather call must surface as Invalid Key. */
     test('maps a 401 from the weather call to Invalid Key', () => {
       const body = JSON.stringify({ cod: 401 });

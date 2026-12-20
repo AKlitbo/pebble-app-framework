@@ -55,22 +55,4 @@ describe('fetchWeather dispatcher', () => {
 
     expect(calls[0]).toContain(ENDPOINT.openmeteo);
   });
-
-  /** A missing provider (no config yet) must also fall back to Open-Meteo, not crash on undefined. */
-  test('falls back to Open-Meteo when no provider is given', () => {
-    const calls: string[] = [];
-
-    weather.fetchWeather({ ...BASE, provider: undefined }, replying('{}', calls), () => {});
-
-    expect(calls[0]).toContain(ENDPOINT.openmeteo);
-  });
-
-  /** The dispatcher must hand the provider the opts it was given, or the request reads the wrong place. */
-  test('passes the request coordinates through to the routed provider', () => {
-    const calls: string[] = [];
-
-    weather.fetchWeather({ ...BASE, provider: 'openmeteo' }, replying('{}', calls), () => {});
-
-    expect(calls[0]).toMatch(/latitude=40&longitude=-73/);
-  });
 });

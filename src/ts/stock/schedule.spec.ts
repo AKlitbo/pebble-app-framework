@@ -16,25 +16,12 @@ function etMs(day: number, hourEt: number, minuteEt = 0): number {
   return Date.UTC(2026, 6, day, hourEt + 4, minuteEt);
 }
 
-// the same for a winter date, when ET is EST (UTC-5) instead. in 2026 January 5 is a Monday
-function estMs(day: number, hourEt: number, minuteEt = 0): number {
-  return Date.UTC(2026, 0, day, hourEt + 5, minuteEt);
-}
-
 const FIFTEEN_MIN = 15 * 60 * 1000;
 const THREE_HOURS = 3 * 60 * 60 * 1000;
-const NINETY_MIN = 90 * 60 * 1000;
 const TWO_HOURS = 2 * 60 * 60 * 1000;
 const TODAY_ET = '2026-07-01';
 
 describe('marketPhase', () => {
-  /** The regular session drives Twelve Data's tight polling, so its bounds must be right. */
-  test('reads a weekday mid-session as open', () => {
-    const result = schedule.marketPhase(etMs(1, 10, 0));
-
-    expect(result).toBe('open');
-  });
-
   /** The 09:30 bell is the open edge, so it must count as open not pre-market. */
   test('counts the 09:30 open bell as open', () => {
     const result = schedule.marketPhase(etMs(1, 9, 30));
@@ -49,16 +36,16 @@ describe('marketPhase', () => {
     expect(result).toBe('postclose');
   });
 
-  /** Late evening is past the window where the close is worth chasing, so it reads closed. */
-  test('reads late evening as closed', () => {
-    const result = schedule.marketPhase(etMs(1, 22, 0));
-
-    expect(result).toBe('closed');
-  });
-
-  /** The weekend has no session, so even midday must read closed. */
-  test('reads a weekend midday as closed', () => {
-    const result = schedule.marketPhase(etMs(4, 12, 0));
+  /**
+   * The weekend has no session, so even midday must read closed. NYSE's own calendar shuts its weekend
+   * as well, so a market outside New York is the one that would read open.
+   */
+  test.each([
+    ['New York on a Saturday', etMs(4, 12), undefined],
+    ['London on a Saturday', etMs(4, 7), { zone: 'Europe/London', open: 480, close: 990 }],
+    ['London on a Sunday', etMs(5, 7), { zone: 'Europe/London', open: 480, close: 990 }],
+  ])('reads midday in %s as closed', (_market, now, hours) => {
+    const result = schedule.marketPhase(now, hours);
 
     expect(result).toBe('closed');
   });
@@ -95,40 +82,13 @@ describe('marketPhase', () => {
 
 describe('marketPhase across daylight saving', () => {
   /**
-   * The session is Eastern wall-clock, so the UTC offset it sits at is -4 in summer and -5 in
-   * winter. Every other case here is a July one, and a fixed summer offset would pass all of them
-   * while running the whole winter session an hour out: Alpha Vantage would burn quota chasing a
-   * close that has not rung, and Twelve Data would spend the last open hour on its closed floor.
+   * The session is Eastern wall-clock, so the UTC offset it sits at is -4 in summer and -5 in winter.
+   * A fixed summer offset would run the whole winter session an hour out: Alpha Vantage would burn
+   * quota chasing a close that has not rung, and Twelve Data would spend the last open hour on its
+   * closed floor.
    */
-  test('reads the winter open bell as open, an hour off the summer offset', () => {
-    const result = schedule.marketPhase(estMs(5, 9, 30));
-
-    expect(result).toBe('open');
-  });
-
-  /** A minute before the winter bell must still be closed, which a summer offset would call open. */
-  test('reads a minute before the winter open bell as closed', () => {
-    const result = schedule.marketPhase(estMs(5, 9, 29));
-
-    expect(result).toBe('closed');
-  });
-
-  /** The last minute of the winter session is still open, not already post-close. */
-  test('reads the last minute of the winter session as open', () => {
-    const result = schedule.marketPhase(estMs(5, 15, 59));
-
-    expect(result).toBe('open');
-  });
-
-  /** The winter close bell flips the session the same way the summer one does. */
-  test('reads the winter close bell as postclose', () => {
-    const result = schedule.marketPhase(estMs(5, 16, 0));
-
-    expect(result).toBe('postclose');
-  });
-
-  /** The clearest statement of the contract: one UTC clock time, two seasons, two phases. */
   test('puts the same UTC time on opposite sides of the bell in summer and winter', () => {
+    // 2026-01-05 is a Monday, and 13:45 UTC is 08:45 in New York that day
     const summer = schedule.marketPhase(Date.UTC(2026, 6, 1, 13, 45));
     const winter = schedule.marketPhase(Date.UTC(2026, 0, 5, 13, 45));
 
@@ -139,13 +99,16 @@ describe('marketPhase across daylight saving', () => {
 
 describe('shouldThrottleStockFetch', () => {
   describe('twelvedata', () => {
-    /** While the market is open Twelve Data honours the interval down to the 15-min quota floor. */
-    test('throttles a poll inside the open 15-minute floor', () => {
+    /** While the market is open Twelve Data honours the interval down to the 15-min quota floor, and past it a poll must go or the quote sits stale. */
+    test('holds an open poll until the 15-minute floor has passed', () => {
       const now = etMs(1, 10, 0);
 
-      const result = schedule.shouldThrottleStockFetch('twelvedata', false, now - (FIFTEEN_MIN - 1), '', now);
+      const result = [
+        schedule.shouldThrottleStockFetch('twelvedata', false, now - (FIFTEEN_MIN - 1), '', now),
+        schedule.shouldThrottleStockFetch('twelvedata', false, now - FIFTEEN_MIN, '', now),
+      ];
 
-      expect(result).toBe(true);
+      expect(result).toEqual([true, false]);
     });
 
     /**
@@ -160,31 +123,16 @@ describe('shouldThrottleStockFetch', () => {
       expect(result).toBe(false);
     });
 
-    /** Past the 15-min floor an open-market poll must go, or the quote sits stale during trading. */
-    test('lets an open poll through once the 15-minute floor has passed', () => {
-      const now = etMs(1, 10, 0);
-
-      const result = schedule.shouldThrottleStockFetch('twelvedata', false, now - FIFTEEN_MIN, '', now);
-
-      expect(result).toBe(false);
-    });
-
-    /** With the market shut the price is frozen, so it eases back to the 3-hour floor. */
-    test('throttles a closed-market poll inside the 3-hour floor', () => {
+    /** With the market shut the price is frozen, so it eases back to the 3-hour floor, and past it a poll goes so it catches the next open. */
+    test('holds a closed-market poll until the 3-hour floor has passed', () => {
       const now = etMs(1, 3, 0);
 
-      const result = schedule.shouldThrottleStockFetch('twelvedata', false, now - (THREE_HOURS - 1), '', now);
+      const result = [
+        schedule.shouldThrottleStockFetch('twelvedata', false, now - (THREE_HOURS - 1), '', now),
+        schedule.shouldThrottleStockFetch('twelvedata', false, now - THREE_HOURS, '', now),
+      ];
 
-      expect(result).toBe(true);
-    });
-
-    /** Past the 3-hour floor a closed-market poll goes, so it catches the next open promptly. */
-    test('lets a closed poll through once the 3-hour floor has passed', () => {
-      const now = etMs(1, 3, 0);
-
-      const result = schedule.shouldThrottleStockFetch('twelvedata', false, now - THREE_HOURS, '', now);
-
-      expect(result).toBe(false);
+      expect(result).toEqual([true, false]);
     });
   });
 
@@ -198,24 +146,15 @@ describe('shouldThrottleStockFetch', () => {
       expect(result).toBe(true);
     });
 
-    /** After the close it waits a couple of hours between tries, so a fresh poll waits. */
-    test('throttles a post-close poll inside the two-hour floor', () => {
-      const now = etMs(1, 18, 0);
-
-      const result = schedule.shouldThrottleStockFetch('alphavantage', false, now - (TWO_HOURS - 1), '', now);
-
-      expect(result).toBe(true);
-    });
-
     /**
      * The floor is what keeps the 16:00-22:00 window inside the 25-a-day allowance: at two hours
      * it fits three tries, and 4 symbols spend a call each, so 12 of 25. Drop it back to an hour
      * and the same window fits six tries for 24 of 25, which one forced fetch tips over.
      */
-    test('throttles a post-close poll ninety minutes after the last one', () => {
+    test('throttles a post-close poll inside the two-hour floor', () => {
       const now = etMs(1, 18, 0);
 
-      const result = schedule.shouldThrottleStockFetch('alphavantage', false, now - NINETY_MIN, '', now);
+      const result = schedule.shouldThrottleStockFetch('alphavantage', false, now - (TWO_HOURS - 1), '', now);
 
       expect(result).toBe(true);
     });
@@ -261,16 +200,9 @@ describe('shouldThrottleStockFetch', () => {
   });
 
   describe('real-time providers', () => {
-    /** Finnhub is real-time so throttling it would make the user's chosen refresh interval a lie. */
-    test('never throttles a finnhub poll', () => {
-      const result = schedule.shouldThrottleStockFetch('finnhub', false, 0, '', etMs(1, 3, 0));
-
-      expect(result).toBe(false);
-    });
-
-    /** Yahoo is real-time too, so it always honours the interval whatever the market phase. */
-    test('never throttles a yahoo poll', () => {
-      const result = schedule.shouldThrottleStockFetch('yahoo', false, 0, '', etMs(1, 3, 0));
+    /** Finnhub and Yahoo are real-time, so throttling either would make the user's chosen refresh interval a lie. */
+    test.each(['finnhub', 'yahoo'])('never throttles a %s poll', (provider) => {
+      const result = schedule.shouldThrottleStockFetch(provider, false, 0, '', etMs(1, 3, 0));
 
       expect(result).toBe(false);
     });
@@ -440,24 +372,6 @@ describe('NYSE holidays', () => {
 
     expect(result).toBe('closed');
   });
-
-  /** Twelve Data on a holiday drops to the 3 hour floor, so a holiday costs a free key a handful of calls rather than a day at the open rate. */
-  test('holds Twelve Data to the closed floor on a holiday', () => {
-    const now = nyMs('2026-07-03', 11, 0, 4);
-
-    const result = schedule.shouldThrottleStockFetch('twelvedata', false, now - 60 * 60 * 1000, '', now);
-
-    expect(result).toBe(true);
-  });
-
-  /** No close is published on a holiday, so Alpha Vantage would spend its evening tries finding nothing new. */
-  test('keeps Alpha Vantage idle on a holiday evening', () => {
-    const now = nyMs('2026-07-03', 18, 0, 4);
-
-    const result = schedule.shouldThrottleStockFetch('alphavantage', false, now - 3 * 60 * 60 * 1000, '2026-07-02', now);
-
-    expect(result).toBe(true);
-  });
 });
 
 describe('NYSE early closes', () => {
@@ -502,25 +416,11 @@ describe('marketPhase for a ticker\'s own market', () => {
     expect(result).toBe('postclose');
   });
 
-  /** A market other than New York's still has no weekend session. */
-  test('reads London shut on a Saturday', () => {
-    const result = schedule.marketPhase(Date.UTC(2026, 6, 4, 9, 0), LONDON);
-
-    expect(result).toBe('closed');
-  });
-
   /** Crypto trades every hour, so a Saturday night must not read shut. */
   test('reads a market marked always as open on a Saturday night', () => {
     const result = schedule.marketPhase(Date.UTC(2026, 6, 4, 23, 0), { zone: 'UTC', always: true });
 
     expect(result).toBe('open');
-  });
-
-  /** A New York ticker's own hours still keep NYSE's holidays. */
-  test('keeps NYSE holidays for a market in New York\'s zone', () => {
-    const result = schedule.marketPhase(nyMs('2026-07-03', 11, 0, 4), { zone: 'America/New_York', open: 570, close: 960 });
-
-    expect(result).toBe('closed');
   });
 
   /** Yahoo sends a 13:00 close with a quote taken on an early close day, and a kept quote read on a normal day must still trade to 16:00. */

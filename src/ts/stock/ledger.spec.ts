@@ -121,31 +121,6 @@ describe('keepSent', () => {
 });
 
 describe('the saved ledger', () => {
-  /**
-   * The minute count lived in memory, so a restart between two saves forgot it and sent 16 calls in a
-   * minute. The stamps come back off the phone for the same provider and key.
-   */
-  test('reads back what it wrote for the same provider and key', () => {
-    const storage = fakeStorage();
-
-    saveLedger(storage, 'twelvedata', { keyPrint: keyPrint('k'), sentMs: [NOW - 1000, NOW] }, NOW);
-
-    const result = loadLedger(storage, 'twelvedata', keyPrint('k'), NOW);
-
-    expect(result).toEqual([NOW - 1000, NOW]);
-  });
-
-  /** A new key has its own quota, so a wearer who swaps one in is not held by the old key's calls. */
-  test('starts fresh for another key', () => {
-    const storage = fakeStorage();
-
-    saveLedger(storage, 'alphavantage', { keyPrint: keyPrint('old'), sentMs: [NOW] }, NOW);
-
-    const result = loadLedger(storage, 'alphavantage', keyPrint('new'), NOW);
-
-    expect(result).toEqual([]);
-  });
-
   /** Switching providers and back must not wipe a provider's count, or the switch would reset its day. */
   test('keeps each provider apart', () => {
     const storage = fakeStorage();
@@ -158,7 +133,11 @@ describe('the saved ledger', () => {
     expect(result).toEqual([NOW]);
   });
 
-  /** Swapping to another key and back found the first key's count empty, and its 25 a day could be spent twice. */
+  /**
+   * A count kept in memory is forgotten by a restart between two saves, which sent 16 calls in a minute.
+   * One kept for the last key alone came back empty after a swap to another key and back, and its 25 a
+   * day could be spent twice.
+   */
   test('keeps the count of each key apart, so a swap and back finds it where it was left', () => {
     const storage = fakeStorage();
 

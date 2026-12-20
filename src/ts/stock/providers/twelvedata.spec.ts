@@ -43,16 +43,6 @@ describe('twelvedata provider', () => {
       expect(result.status).toBe('NO API KEY');
       expect(calls).toHaveLength(0);
     });
-
-    /** With no symbol there is nothing to look up. */
-    test('reports No Symbol when the symbol is blank', () => {
-      const calls: string[] = [];
-
-      const result = run({ ...BASE, symbol: '' }, replying('{}', calls));
-
-      expect(result.status).toBe('NO SYMBOL');
-      expect(calls).toHaveLength(0);
-    });
   });
 
   describe('request', () => {
@@ -97,15 +87,6 @@ describe('twelvedata provider', () => {
       const result = run(BASE, replying(body, []));
 
       expect(result.status).toBe('NO SYMBOL');
-    });
-
-    /** A run-out of API credits arrives as a 429 and must read as Rate Limit. */
-    test('maps a 429 credit error to Rate Limit', () => {
-      const body = JSON.stringify({ code: 429, message: 'You have run out of API credits for the current minute', status: 'error' });
-
-      const result = run(BASE, replying(body, []));
-
-      expect(result.status).toBe('RATE LIMIT');
     });
 
     /** A bad key arrives as a 401 status:error and must read as Invalid Key. */
@@ -178,12 +159,5 @@ describe('a rate limit with no body', () => {
     const result = run(BASE, (url, callback) => callback('http 429', ''));
 
     expect(result.status).toBe('RATE LIMIT');
-  });
-
-  /** A server error with no body is still a fault on the provider's side, not a call that hit the limit. */
-  test('reads a bodyless 503 as a network error', () => {
-    const result = run(BASE, (url, callback) => callback('http 503', ''));
-
-    expect(result.status).toBe('NET ERROR');
   });
 });

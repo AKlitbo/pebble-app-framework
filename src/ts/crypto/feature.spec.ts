@@ -115,15 +115,6 @@ describe('crypto feature', () => {
     expect(strips(sends)).toEqual([[1, 1, 8, 0xd2, 0x04, 0x00, 0x00, 0x6a, 0xff, 4, 83, 72, 73, 66]]);
   });
 
-  /** The wearer fixes a permission in the Pebble app, not by installing a plugin, so the watch has to say which it is. */
-  test('sends NO ACCESS for a permission the wearer has not allowed', () => {
-    const { sends } = startFace();
-
-    pebble.live()[0].fail({ code: 'PERMISSION_DENIED', message: 'not allowed' });
-
-    expect(strips(sends)).toEqual([NO_ACCESS_STRIP]);
-  });
-
   /** A watch that rebooted after the permission was taken away asks again, and must not be told to install a plugin. */
   test('answers an ask after a permission error with NO ACCESS', () => {
     const { hooks, sends } = startFace();

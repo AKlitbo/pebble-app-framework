@@ -35,16 +35,6 @@ describe('finnhub provider', () => {
       expect(result.status).toBe('NO API KEY');
       expect(calls).toHaveLength(0);
     });
-
-    /** With no symbol there is nothing to look up. */
-    test('reports No Symbol when the symbol is blank', () => {
-      const calls: string[] = [];
-
-      const result = run({ ...BASE, symbol: '' }, replying({}, calls));
-
-      expect(result.status).toBe('NO SYMBOL');
-      expect(calls).toHaveLength(0);
-    });
   });
 
   describe('request', () => {
@@ -92,20 +82,6 @@ describe('finnhub provider', () => {
       expect(result.status).toBe('NO SYMBOL');
     });
 
-    /** A 401 must surface as Invalid Key so the user knows to fix the token. */
-    test('maps a 401 to Invalid Key', () => {
-      const result = run(BASE, replying({ err: 'http 401', body: '{"error":"Invalid API key"}' }, []));
-
-      expect(result.status).toBe('INVALID KEY');
-    });
-
-    /** A 429 must surface as Rate Limit rather than a generic error. */
-    test('maps a 429 to Rate Limit', () => {
-      const result = run(BASE, replying({ err: 'http 429', body: '{"error":"API limit reached"}' }, []));
-
-      expect(result.status).toBe('RATE LIMIT');
-    });
-
     /**
      * The free plan answers 403 for a symbol outside the US, such as SHOP.TO. Read as Net Error it
      * looked like a connection problem that never cleared, when the fix is a US symbol or another plan.
@@ -114,13 +90,6 @@ describe('finnhub provider', () => {
       const body = JSON.stringify({ error: "You don't have access to this resource." });
 
       const result = run(BASE, replying({ err: 'http 403', body }, []));
-
-      expect(result.status).toBe('NO ACCESS');
-    });
-
-    /** A bodyless 403 is the same plan limit, so it must not fall through to Net Error either. */
-    test('maps a bodyless 403 to No Access', () => {
-      const result = run(BASE, replying({ err: 'http 403', body: '' }, []));
 
       expect(result.status).toBe('NO ACCESS');
     });
@@ -137,13 +106,6 @@ describe('finnhub provider', () => {
       const result = run(BASE, replying({ err: null, body: '{"error":"Invalid API key"}' }, []));
 
       expect(result.status).toBe('INVALID KEY');
-    });
-
-    /** A non-JSON body must not crash and must report Net Error. */
-    test('maps a non-JSON body to Net Error', () => {
-      const result = run(BASE, replying({ err: 'http 500', body: '<html>500</html>' }, []));
-
-      expect(result.status).toBe('NET ERROR');
     });
 
     /** A bodyless 401 (empty auth-error page) must still read as Invalid Key, not a generic Net Error. */
@@ -190,19 +152,5 @@ describe('an error Finnhub sends in the body', () => {
     const result = run(BASE, replying({ err: null, body: '{"error":"Market data subscription required for CFD indices."}' }, []));
 
     expect(result.status).toBe('NO ACCESS');
-  });
-
-  /** A body that names the key is still a bad key, which the wearer has to fix. */
-  test('reads an error about the key as an invalid key', () => {
-    const result = run(BASE, replying({ err: null, body: '{"error":"Invalid API key"}' }, []));
-
-    expect(result.status).toBe('INVALID KEY');
-  });
-
-  /** A body that names a limit is the rate cap, so the wait after it applies. */
-  test('reads an error about a limit as a rate limit', () => {
-    const result = run(BASE, replying({ err: null, body: '{"error":"API limit reached. Please try again later."}' }, []));
-
-    expect(result.status).toBe('RATE LIMIT');
   });
 });

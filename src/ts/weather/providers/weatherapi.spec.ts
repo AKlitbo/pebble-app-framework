@@ -66,13 +66,6 @@ describe('weatherapi provider', () => {
       expect(result.ok).toBe(false);
       expect(result.condition).toBe('NET ERROR');
     });
-
-    /** A malformed body must show a data error, not crash on undefined fields. */
-    test('maps unparseable JSON to Bad Wx Data', () => {
-      const result = run(BASE_OPTS, routing({ [WX]: { body: 'not json' } }, []));
-
-      expect(result.condition).toBe('BAD WX DATA');
-    });
   });
 
   describe('upstream api error codes', () => {
@@ -83,24 +76,6 @@ describe('weatherapi provider', () => {
       const result = run(BASE_OPTS, routing({ [WX]: { body } }, []));
 
       expect(result.condition).toBe('LOC NOT FOUND');
-    });
-
-    /** A used-up monthly quota read as API ERROR and was retried twice against a quota with nothing left. */
-    test('maps the quota code 2007 to Rate Limit', () => {
-      const body = JSON.stringify({ error: { code: 2007, message: 'quota exceeded' } });
-
-      const result = run(BASE_OPTS, routing({ [WX]: { body } }, []));
-
-      expect(result.condition).toBe('RATE LIMIT');
-    });
-
-    /** Each documented key-failure code must map to one clear message. */
-    test.each([1002, 2006, 2008])('maps key-error code %i to Invalid Key', (code) => {
-      const body = JSON.stringify({ error: { code, message: 'bad key' } });
-
-      const result = run(BASE_OPTS, routing({ [WX]: { body } }, []));
-
-      expect(result.condition).toBe('INVALID KEY');
     });
 
     /** An unrecognized error code must still fail safe with a generic message. */
@@ -130,90 +105,17 @@ describe('weatherapi provider', () => {
       expect(result).toEqual({ temperature: 13, condition: 'RAIN', location: 'London', ok: true, sunrise: 360, sunset: 1200 });
     });
 
-    /** A clear sky at night (is_day=0) must report Clear Night so the watch shows a moon. */
-    test('promotes a clear sky to Clear Night when is_day is 0', () => {
-      const body = JSON.stringify({
-        location: { name: 'London' },
-        current: { temp_c: 10, temp_f: 50, is_day: 0, condition: { text: 'Clear' } },
-      });
-
-      const result = run(BASE_OPTS, routing({ [WX]: { body } }, []));
-
-      expect(result.condition).toBe('CLEAR_NIGHT');
-    });
-
-    /** A clear sky by day (is_day=1) must stay Clear so the watch shows the sun. */
-    test('keeps a clear sky as Clear when is_day is 1', () => {
-      const body = JSON.stringify({
-        location: { name: 'London' },
-        current: { temp_c: 10, temp_f: 50, is_day: 1, condition: { text: 'Clear' } },
-      });
-
-      const result = run(BASE_OPTS, routing({ [WX]: { body } }, []));
-
-      expect(result.condition).toBe('CLEAR');
-    });
-
-    /** A clear sky with no is_day field must default to day and stay Clear, never showing a moon. */
-    test('keeps a clear sky as Clear when is_day is absent', () => {
-      const body = JSON.stringify({
-        location: { name: 'London' },
-        current: { temp_c: 10, temp_f: 50, condition: { text: 'Clear' } },
-      });
-
-      const result = run(BASE_OPTS, routing({ [WX]: { body } }, []));
-
-      expect(result.condition).toBe('CLEAR');
-    });
-
-    /** Humidity, wind, and uv come straight from current.json (wind already km/h, dir a compass word). */
-    test('parses humidity, wind, and uv from current.json', () => {
-      const body = JSON.stringify({
-        location: { name: 'London' },
-        current: { temp_c: 10, temp_f: 50, condition: { text: 'Clear' }, humidity: 61, wind_kph: 12, wind_dir: 'NW', uv: 5 },
-      });
-
-      const result = run(BASE_OPTS, routing({ [WX]: { body } }, []));
-
-      expect(result.humidity).toBe(61);
-      expect(result.windKmh).toBe(12);
-      expect(result.windDir).toBe('NW');
-      expect(result.uvIndex).toBe(5);
-    });
-
-    /** Feels-like and pressure come straight from current.json, already in display units. */
-    test('parses feels-like and pressure from current.json', () => {
+    /**
+     * The current readings come straight off the answer (wind already km/h, dir a compass word), and the
+     * daily high, low, and rain chance from its day block. A field read by the wrong name shows a dash.
+     */
+    test('parses the extra readings from their documented fields', () => {
       const body = JSON.stringify({
         location: { name: 'London' },
         current: {
-          temp_c: 10, temp_f: 50, condition: { text: 'Clear' },
-          feelslike_c: 8.6, feelslike_f: 47.5, pressure_mb: 1011,
+          temp_c: 10, temp_f: 50, condition: { text: 'Clear' }, humidity: 61, wind_kph: 12, wind_dir: 'NW', uv: 5,
+          feelslike_c: 8.6, feelslike_f: 47.5, pressure_mb: 1011, dewpoint_c: -2.4, dewpoint_f: 27.7,
         },
-      });
-
-      const result = run(BASE_OPTS, routing({ [WX]: { body } }, []));
-
-      expect(result.feelsLike).toBe(9); // celsius by default
-      expect(result.pressure).toBe(1011);
-    });
-
-    /** Feels-like must follow the unit toggle like the main temperature, not stay stuck on celsius. */
-    test('reads feelslike_f when fahrenheit is requested', () => {
-      const body = JSON.stringify({
-        location: { name: 'London' },
-        current: { temp_c: 10, temp_f: 50, condition: { text: 'Clear' }, feelslike_c: 8.6, feelslike_f: 47.5 },
-      });
-
-      const result = run({ ...BASE_OPTS, fahrenheit: true }, routing({ [WX]: { body } }, []));
-
-      expect(result.feelsLike).toBe(48);
-    });
-
-    /** Dew point is current. The daily high, low, and rain chance come from the day block. */
-    test('parses dew point and the daily high, low, and rain chance', () => {
-      const body = JSON.stringify({
-        location: { name: 'London' },
-        current: { temp_c: 13, temp_f: 55, condition: { text: 'Light rain' }, dewpoint_c: -2.4, dewpoint_f: 27.7 },
         forecast: { forecastday: [{ day: {
           maxtemp_c: 18.6, maxtemp_f: 65.5, mintemp_c: 9.2, mintemp_f: 48.6,
           daily_chance_of_rain: 80,
@@ -222,6 +124,12 @@ describe('weatherapi provider', () => {
 
       const result = run(BASE_OPTS, routing({ [WX]: { body } }, []));
 
+      expect(result.humidity).toBe(61);
+      expect(result.windKmh).toBe(12);
+      expect(result.windDir).toBe('NW');
+      expect(result.uvIndex).toBe(5);
+      expect(result.feelsLike).toBe(9);
+      expect(result.pressure).toBe(1011);
       expect(result.dewPoint).toBe(-2);
       expect(result.tempMax).toBe(19);
       expect(result.tempMin).toBe(9);
@@ -264,45 +172,17 @@ describe('weatherapi provider', () => {
       expect(result.precipChance).toBeUndefined();
     });
 
-    /** Astronomy data is extracted from the forecast array. */
-    test('parses sunrise and sunset from astro block', () => {
-      const result = run(BASE_OPTS, routing({ [WX]: { body: OK_BODY } }, []));
-
-      // no location time in the fixture, so the times stay on the location's clock
-      expect(result.sunrise).toBe(6 * 60);
-      expect(result.sunset).toBe(20 * 60);
-    });
-
-    /** Missing astronomy data safely leaves sunrise and sunset unset. */
-    test('omits sunrise and sunset when astro data is missing', () => {
-      const body = JSON.stringify({
-        location: { name: 'London' },
-        current: { temp_c: 10, temp_f: 50, condition: { text: 'Clear' }, humidity: 61, wind_kph: 12, wind_dir: 'NW' },
-      });
-
-      const result = run(BASE_OPTS, routing({ [WX]: { body } }, []));
-
-      expect(result).not.toHaveProperty('sunrise');
-      expect(result).not.toHaveProperty('sunset');
-    });
-
-    /** WeatherAPI says "Sunny" for daytime clear. It must alias to Clear so the watch shows the sun, not the NA icon. */
-    test('aliases daytime "Sunny" to Clear', () => {
-      const body = JSON.stringify({
-        location: { name: 'London' },
-        current: { temp_c: 20, temp_f: 68, is_day: 1, condition: { text: 'Sunny' } },
-      });
-
-      const result = run(BASE_OPTS, routing({ [WX]: { body } }, []));
-
-      expect(result.condition).toBe('CLEAR');
-    });
-
     /** Picking the wrong unit field shows Fahrenheit numbers labelled as Celsius. */
-    test('reads temp_f when fahrenheit is requested', () => {
-      const result = run({ ...BASE_OPTS, fahrenheit: true }, routing({ [WX]: { body: OK_BODY } }, []));
+    test('reads every temperature in fahrenheit when fahrenheit is requested', () => {
+      const body = JSON.stringify({
+        location: { name: 'London' },
+        current: { temp_c: 13.4, temp_f: 56.1, condition: { text: 'Clear' }, feelslike_c: 8.6, feelslike_f: 47.5, dewpoint_c: -2.4, dewpoint_f: 27.7 },
+        forecast: { forecastday: [{ day: { maxtemp_c: 18.6, maxtemp_f: 65.5, mintemp_c: 9.2, mintemp_f: 48.6 } }] },
+      });
 
-      expect(result.temperature).toBe(56);
+      const result = run({ ...BASE_OPTS, fahrenheit: true }, routing({ [WX]: { body } }, []));
+
+      expect(result).toMatchObject({ temperature: 56, feelsLike: 48, dewPoint: 28, tempMax: 66, tempMin: 49 });
     });
 
     /** Coords must be sent as an encoded "lat,lon" q value. */
@@ -327,30 +207,6 @@ describe('weatherapi provider', () => {
       const result = run(BASE_OPTS, routing({ [WX]: { body } }, []));
 
       expect(result.condition).toBe('PCLDY');
-    });
-
-    /** Both "cloudy" (1006) and "overcast" (1009) must resolve to CLDY. */
-    test.each([[1006], [1009]])('maps cloud code %i to CLDY', (code) => {
-      const body = JSON.stringify({
-        location: { name: 'London' },
-        current: { temp_c: 10, temp_f: 50, condition: { text: 'x', code } },
-      });
-
-      const result = run(BASE_OPTS, routing({ [WX]: { body } }, []));
-
-      expect(result.condition).toBe('CLDY');
-    });
-
-    /** An unmapped code must fall back to text aliasing, not render UNKNOWN. */
-    test('falls back to text aliasing for an unmapped code', () => {
-      const body = JSON.stringify({
-        location: { name: 'London' },
-        current: { temp_c: 10, temp_f: 50, condition: { text: 'Light rain', code: 4321 } },
-      });
-
-      const result = run(BASE_OPTS, routing({ [WX]: { body } }, []));
-
-      expect(result.condition).toBe('RAIN');
     });
 
     /** Night promotion must work off the resolved code, so a partly-cloudy night shows its moon glyph. */

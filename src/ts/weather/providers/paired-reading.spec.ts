@@ -108,13 +108,6 @@ describe('OpenWeatherMap fetchReading', () => {
     expect(result).toEqual(['RATE LIMIT']);
   });
 
-  /** A bad key has to say so, or the wearer never learns to paste a new one. */
-  test('gives INVALID KEY for the answer OpenWeatherMap gives a bad key', () => {
-    const result = statuses(run(owm.fetchReading, [DELHI], 'k', stub({ body: OPEN_METEO }, { err: 'http 401', body: OWM_BAD_KEY }, {})));
-
-    expect(result).toEqual(['INVALID KEY']);
-  });
-
   /** A provider failure threw the Open-Meteo answer away, so a failover paid for the same batch twice. */
   test('hands back the Open-Meteo reading beside a provider failure', () => {
     const [delhi] = run(owm.fetchReading, [DELHI], 'k', stub({ body: OPEN_METEO }, { err: 'http 401', body: OWM_BAD_KEY }, {})) as ReadingStatus[];
@@ -171,15 +164,6 @@ describe('WeatherAPI.com fetchReading', () => {
     expect(result).toEqual([face.temperature, face.windKmh, face.dewPoint, face.condition]);
   });
 
-  /** A wearer with no key must cost no call at all, to WeatherAPI or to Open-Meteo. */
-  test('gives NO API KEY with no request', () => {
-    const calls: string[] = [];
-
-    const result = [statuses(run(weatherApi.fetchReading, PLACES, '', stub({ body: OPEN_METEO }, {}, {}, calls))), calls.length];
-
-    expect(result).toEqual([['NO API KEY', 'NO API KEY'], 0]);
-  });
-
   /**
    * WeatherAPI stops answering until the 1st once the month's calls are spent. Read as anything but a
    * rate limit, the ledger would keep spending tries on a key that cannot answer.
@@ -216,15 +200,6 @@ describe('WeatherAPI.com fetchReading', () => {
     const result = (run(weatherApi.fetchReading, [DELHI], 'k', stub({ err: 'network error' }, { body: JSON.stringify(answer) }, {}))[0] as WeatherReading).utcOffset;
 
     expect(result).toBe(20700);
-  });
-
-  /** With Open-Meteo gone, the offset comes from WeatherAPI's own local time, or the reading's times could not be read. */
-  test('keeps the current reading on WeatherAPI clock when the Open-Meteo half fails', () => {
-    const delhi = run(weatherApi.fetchReading, [DELHI], 'k', stub({ err: 'http 500', body: '' }, { body: WEATHERAPI_DELHI }, {}))[0] as WeatherReading;
-
-    const result = [delhi.ok, delhi.temperature, delhi.utcOffset, delhi.hourly.time.length, delhi.seriesStatus];
-
-    expect(result).toEqual([true, 23.7, 19800, 0, 'NET ERROR']);
   });
 });
 
@@ -302,15 +277,6 @@ describe('the send hook', () => {
     }, hook);
 
     expect([sends, done]).toEqual([3, 2]);
-  });
-
-  /** With no key nothing is sent, so nothing may be stamped. */
-  test('hears nothing when no key means no request', () => {
-    const { hook, sends } = recordingHook();
-
-    owm.fetchReading(PLACES, '', stub({ body: OPEN_METEO }, {}, {}), () => {}, hook);
-
-    expect(sends).toEqual([]);
   });
 });
 

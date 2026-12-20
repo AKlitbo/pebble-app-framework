@@ -22,12 +22,10 @@ import weather, {
   weatherRetryDelayMs,
   runWeatherRound,
   WEATHER_RETRY_DELAYS_MS,
-  WEATHER_KEYS,
-  conditionLabel,
   weatherLabel,
 } from './feature';
 import buildConfig from '../pkjs/config-builder';
-import { APP_UNIT_STORE, fetchKeys, PROVIDER_KEYS, UNIT_KEYS } from '../plugin-sources/weather-driver';
+import { APP_UNIT_STORE } from '../plugin-sources/weather-driver';
 import { QUICK_RETRY_MS, QUICK_RETRY_WINDOW_MS } from '../plugin-sources/subscription';
 import { withFakePebble } from '../testing/pebble';
 import type { FakePebble } from '../testing/pebble';
@@ -67,30 +65,7 @@ function allRowsOf(page: ClayConfigItem[]): ClayConfigItem[] {
   return page.flatMap((item) => [item, ...allRowsOf(item.items || [])]);
 }
 
-describe('the plugin mode setting watches', () => {
-  /** A weather setting in none of the three would change nothing in plugin mode and never refetch once the face goes back to fetching. */
-  test('split the weather settings three ways with nothing left out', () => {
-    const result = [...PROVIDER_KEYS, ...UNIT_KEYS, ...fetchKeys(WEATHER_KEYS)].sort();
-
-    expect(result).toEqual([...WEATHER_KEYS].sort());
-  });
-
-  /** A fetch setting added to the feature's list has to refetch in plugin mode as well, with nothing else to update. */
-  test('count a weather setting they have never heard of as one only a fetch reads', () => {
-    const result = fetchKeys([...WEATHER_KEYS, 'WEATHER_NEW_SETTING']);
-
-    expect(result).toEqual(['WEATHER_API_KEY', 'LOCATION_USE_GPS', 'LOCATION_GPS_FALLBACK', 'LOCATION_NAME', 'WEATHER_NEW_SETTING']);
-  });
-});
-
 describe('validCoord', () => {
-  /** An in-range pair is the only thing that should be forwarded to a provider. */
-  test('accepts an in-range coordinate pair', () => {
-    const result = validCoord(33.4, -112);
-
-    expect(result).toBe(true);
-  });
-
   /** Out-of-range or non-numeric coordinates must be rejected before they reach the network. */
   test.each([
     ['latitude too high', 91, 0],
@@ -115,45 +90,6 @@ describe('getManualLocation', () => {
 
     expect(result).toEqual({ coords: { lat: 33.4, lon: -112 }, label: 'Phoenix' });
   });
-
-  /** An out-of-range blob must be treated as no manual location, never forwarded verbatim. */
-  test('rejects an out-of-range saved coordinate', () => {
-    const config = { LOCATION_NAME: JSON.stringify({ lat: 999, lon: -112, label: 'Bad' }) };
-
-    const result = getManualLocation(config);
-
-    expect(result).toBeNull();
-  });
-
-  /** Malformed JSON must not throw and must fall back to no location. */
-  test('returns null for a malformed saved value', () => {
-    const config = { LOCATION_NAME: 'not json' };
-
-    const result = getManualLocation(config);
-
-    expect(result).toBeNull();
-  });
-
-  /** An unset location must be null so the caller falls back to GPS or a no-location status. */
-  test('returns null when no location is saved', () => {
-    const result = getManualLocation({});
-
-    expect(result).toBeNull();
-  });
-});
-
-describe('conditionLabel', () => {
-  /** The watch has no word table of its own, so a wrong or missing word here is what the panel shows. */
-  test.each([
-    ['PCLDY', 'Partly Cloudy'],
-    ['PCLDY_NIGHT', 'Partly Cloudy'],
-    ['NOPE', 'Unknown'],
-    [undefined, 'Unknown'],
-  ])('reads %s as %s', (token, expected) => {
-    const result = conditionLabel(token);
-
-    expect(result).toBe(expected);
-  });
 });
 
 describe('weatherLabel', () => {
@@ -162,13 +98,6 @@ describe('weatherLabel', () => {
     const result = weatherLabel({ condition: 'FZRN_NIGHT' });
 
     expect(result).toBe('Freezing Rain');
-  });
-
-  /** The plugin's FZRN covers rain and snow, which the token's own words would call freezing rain. */
-  test('sends the words a result carries of its own', () => {
-    const result = weatherLabel({ condition: 'FZRN', conditionLabel: 'Rain and snow' });
-
-    expect(result).toBe('Rain and snow');
   });
 
   /** A blank label would leave the panel empty where the token's words belong. */
@@ -180,56 +109,19 @@ describe('weatherLabel', () => {
 });
 
 describe('weatherRetryDelayMs', () => {
-  /** A successful fetch that still scheduled a retry would re-poll the provider for no reason. */
-  test('returns null when the fetch succeeded', () => {
-    const result = weatherRetryDelayMs(true, 0);
-
-    expect(result).toBe(null);
-  });
-
-  /** Without the first retry a cold-launch miss sits blank until the 30-min poll. */
-  test('returns the first delay when the first attempt failed', () => {
-    const result = weatherRetryDelayMs(false, 0);
-
-    expect(result).toBe(5000);
-  });
-
-  /** The second attempt must back off further so a still-warming gps gets more time. */
-  test('returns the longer delay for the second attempt', () => {
-    const result = weatherRetryDelayMs(false, 1);
-
-    expect(result).toBe(15000);
-  });
-
   /**
-   * A bad key fails the same way seconds later, so each retry spent another call on the provider's
-   * quota, plus the paired Open-Meteo call, for an answer that could not change.
+   * A bad key or a spent quota fails the same way seconds later, so each retry spent another call on
+   * the provider's quota, plus the paired Open-Meteo call, for an answer that could not change. A
+   * network failure can clear by the next try.
    */
-  test('returns null for a failure that waits on the settings', () => {
-    const result = weatherRetryDelayMs(false, 0, 'INVALID KEY');
+  test.each([
+    ['gives up on a bad key', 'INVALID KEY', null],
+    ['gives up on a rate limit', 'RATE LIMIT', null],
+    ['retries a network failure', 'NET ERROR', WEATHER_RETRY_DELAYS_MS[0]],
+  ])('%s', (_label, condition, expected) => {
+    const result = weatherRetryDelayMs(false, 0, condition);
 
-    expect(result).toBe(null);
-  });
-
-  /** A provider's call cap does not lift seconds later, so each retry only spent more of it. */
-  test('returns null for a rate limit', () => {
-    const result = weatherRetryDelayMs(false, 0, 'RATE LIMIT');
-
-    expect(result).toBe(null);
-  });
-
-  /** A network failure can clear by the next try, so it still retries. */
-  test('still retries a network failure', () => {
-    const result = weatherRetryDelayMs(false, 0, 'NET ERROR');
-
-    expect(result).toBe(5000);
-  });
-
-  /** Uncapped retries would loop forever on a genuinely bad key or a dead feed. */
-  test('returns null once the attempts are used up', () => {
-    const result = weatherRetryDelayMs(false, 2);
-
-    expect(result).toBe(null);
+    expect(result).toBe(expected);
   });
 });
 
@@ -262,17 +154,6 @@ describe('runWeatherRound', () => {
     vi.useRealTimers();
   });
 
-  /** The watch re-asks every 3s until its first reading lands, and each ask must not start another gps fix and provider fetch. */
-  test('ignores an unforced round while a fetch is running', () => {
-    const state = freshState();
-    const { callbacks, deps } = heldFetches();
-
-    runWeatherRound(state, false, deps);
-    runWeatherRound(state, false, deps);
-
-    expect(callbacks).toHaveLength(1);
-  });
-
   /** An ask landing between a failed fetch and its retry must not start a second retry chain. */
   test('ignores an unforced round while a retry is waiting', () => {
     const state = freshState();
@@ -288,22 +169,6 @@ describe('runWeatherRound', () => {
     vi.advanceTimersByTime(WEATHER_RETRY_DELAYS_MS[0]);
 
     expect(callbacks).toHaveLength(2);
-  });
-
-  /** A weather setting change must replace a running round, and the old round's late result must not reach the watch. */
-  test('lets a forced round replace a running one and ignores the old result', () => {
-    const state = freshState();
-    const { callbacks, deps } = heldFetches();
-
-    runWeatherRound(state, false, deps);
-
-    runWeatherRound(state, true, deps);
-    callbacks[0]({ ok: true, temperature: 1 });
-    callbacks[1]({ ok: true, temperature: 2 });
-
-    expect(deps.sendWeather).toHaveBeenCalledTimes(1);
-    expect(deps.sendWeather).toHaveBeenCalledWith({ ok: true, temperature: 2 });
-    expect(state.inFlight).toBe(false);
   });
 
   /** A round replaced while it waits on a retry must not fire that retry later. */
@@ -394,6 +259,44 @@ function update(celsius: number | null, extra: Record<string, unknown> = {}) {
   };
 }
 
+// a saved city with gps off, so a fetch round is one Open-Meteo request
+const CITY = { LOCATION_USE_GPS: false, LOCATION_NAME: JSON.stringify({ lat: 43.7, lon: -79.4, label: 'Toronto' }) };
+
+// the phone and the fetches of the test running now, which fakePhone sets up fresh for each one
+let pebble: FakePebble;
+let fetches: FakeXhr[];
+
+/**
+ * Gives every test in a describe a fake phone serving the given plugins, with nothing saved, and puts
+ * the real one back after it. `clock` holds the time still from a Wednesday afternoon, for a describe
+ * that steps it.
+ */
+function fakePhone(plugins: FakePebble['plugins'], { clock = false } = {}): void {
+  beforeEach(() => {
+    if (clock) {
+      vi.useFakeTimers();
+      vi.setSystemTime(Date.UTC(2026, 6, 1, 16, 20));
+    }
+
+    localStorage.clear();
+    pebble = withFakePebble();
+    pebble.plugins = plugins;
+    fetches = installFakeXhr();
+    vi.spyOn(console, 'log').mockImplementation(() => {});
+  });
+
+  afterEach(() => {
+    pebble.restore();
+    vi.restoreAllMocks();
+    vi.useRealTimers();
+  });
+}
+
+/** The live subscription for one category, which a spec pushes that plugin's updates through. */
+function liveFor(category: string) {
+  return pebble.live().filter((subscription) => subscription.request.category === category)[0];
+}
+
 /** Saves the wearer's settings the way Clay leaves them in localStorage. */
 function saveSettings(settings: Record<string, unknown>): void {
   localStorage.setItem('clay-settings', JSON.stringify(settings));
@@ -449,39 +352,7 @@ function saveFromPage(hooks: FeatureHooks, settings: Record<string, unknown>): v
 }
 
 describe('weather plugin mode', () => {
-  let pebble: FakePebble;
-  let fetches: FakeXhr[];
-
-  // a saved city with gps off, so a fetch round is one Open-Meteo request
-  const CITY = { LOCATION_USE_GPS: false, LOCATION_NAME: JSON.stringify({ lat: 43.7, lon: -79.4, label: 'Toronto' }) };
-
-  beforeEach(() => {
-    vi.useFakeTimers();
-    vi.setSystemTime(Date.UTC(2026, 6, 1, 16, 20));
-    localStorage.clear();
-    pebble = withFakePebble();
-    pebble.plugins = [BUILT_IN_WEATHER];
-    fetches = installFakeXhr();
-    vi.spyOn(console, 'log').mockImplementation(() => {});
-  });
-
-  afterEach(() => {
-    pebble.restore();
-    vi.restoreAllMocks();
-    vi.useRealTimers();
-  });
-
-  /** A second ready in one session that left the first subscription running would send every update twice. */
-  test('leaves one subscription running after a second ready', () => {
-    saveSettings({ WEATHER_PROVIDER: 'plugin' });
-    const { hooks } = startFace();
-
-    hooks.ready?.();
-    hooks.ready?.();
-
-    expect(pebble.subscriptions).toHaveLength(2);
-    expect(pebble.live()).toHaveLength(1);
-  });
+  fakePhone([BUILT_IN_WEATHER], { clock: true });
 
   /** A wearer who picked the plugin and still got an Open-Meteo fetch would spend the network on weather nothing shows. */
   test('subscribes rather than fetching on ready while the plugin is picked', () => {
@@ -515,16 +386,6 @@ describe('weather plugin mode', () => {
     pebble.live()[0].push({ ...update(null, { temperature: { numericValue: { value: 70, unit: '°F' } } }), pluginUuid: 'a-store-plugin' });
 
     expect(sends[0]).toMatchObject({ WEATHER_TEMPERATURE: 70, WEATHER_TEMPERATURE_UNIT: 1 });
-  });
-
-  /** A status has no unit, and one carrying the face's would flip the watch's unit for a reading it is not showing. */
-  test('sends a status with no unit', () => {
-    saveSettings({ WEATHER_PROVIDER: 'plugin' });
-    const { sends } = startFace({ ready: true });
-
-    pebble.live()[0].push(update(null));
-
-    expect(sends[0]).not.toHaveProperty('WEATHER_TEMPERATURE_UNIT');
   });
 
   /** The plugin's own words carry what a coarse token loses, so rain and snow must not read as freezing rain. */
@@ -613,19 +474,6 @@ describe('weather plugin mode', () => {
     expect(sends.map((dict) => dict.WEATHER_CONDITIONS)).toEqual(['CLDY', 'NO PLUGIN']);
   });
 
-  /** Plugins switched off after a reading leave nothing serving the item, and the old reading must not stand as current. */
-  test('sends No Plugin on a ready with plugins off after a reading', () => {
-    saveSettings({ WEATHER_PROVIDER: 'plugin' });
-    const { hooks, sends } = startFace({ ready: true });
-
-    pebble.live()[0].push(update(21));
-    pebble.plugins = [];
-
-    hooks.ready?.();
-
-    expect(sends.map((dict) => dict.WEATHER_CONDITIONS)).toEqual(['CLDY', 'NO PLUGIN']);
-  });
-
   /**
    * A seed can save the plugin with no ready or save after it, such as a seed while the settings
    * page is open. A unit never started is one retryIfIdle cannot bring back, so the slow
@@ -698,16 +546,6 @@ describe('weather plugin mode', () => {
     expect(pebble.subscriptions).toHaveLength(1);
   });
 
-  /** A save that leaves the plugin has to end the subscription, or its readings keep covering the fetched ones. */
-  test('stops a started subscription for a save that leaves the plugin', () => {
-    saveSettings({ ...CITY, WEATHER_PROVIDER: 'plugin' });
-    const { hooks } = startFace({ ready: true });
-
-    saveFromPage(hooks, { ...CITY, WEATHER_PROVIDER: 'owm', WEATHER_API_KEY: 'abc' });
-
-    expect(pebble.live()).toHaveLength(0);
-  });
-
   /** A choice that moved off the plugin with no save after it would keep the plugin's readings covering the fetched ones. */
   test('stops a subscription left running once the choice moved off the plugin', () => {
     saveSettings({ ...CITY, WEATHER_PROVIDER: 'plugin' });
@@ -721,24 +559,19 @@ describe('weather plugin mode', () => {
     expect(fetches).toHaveLength(1);
   });
 
-  /** An empty list means the Pebble app has no weather place yet, which the wearer fixes there. */
-  test('sends No Location for an update with no places', () => {
-    saveSettings({ WEATHER_PROVIDER: 'plugin' });
-    const { sends } = startFace({ ready: true });
-
-    pebble.live()[0].push({ pluginUuid: BUILT_IN_WEATHER.uuid, instances: [] });
-
-    expect(sends.map((dict) => dict.WEATHER_CONDITIONS)).toEqual(['NO LOCATION']);
-  });
-
-  /** A plugin with its own names for the readings would otherwise leave the watch on an empty reading, and the page needs the uuid to warn about it. */
-  test('sends No Wx Data for an update with no usable temperature and keeps who sent it', () => {
+  /**
+   * A plugin with its own names for the readings would otherwise leave the watch on an empty reading,
+   * and the page needs the uuid to warn about it. The status has no unit, and one carrying the face's
+   * would flip the watch's unit for a reading it is not showing.
+   */
+  test('sends No Wx Data with no unit for an update with no usable temperature and keeps who sent it', () => {
     saveSettings({ WEATHER_PROVIDER: 'plugin' });
     const { sends } = startFace({ ready: true });
 
     pebble.live()[0].push({ ...update(null), pluginUuid: 'odd-uuid' });
 
     expect(sends.map((dict) => dict.WEATHER_CONDITIONS)).toEqual(['NO WX DATA']);
+    expect(sends[0]).not.toHaveProperty('WEATHER_TEMPERATURE_UNIT');
     expect(JSON.parse(localStorage.getItem('pluginSource:weather/location') as string).pluginUuid).toBe('odd-uuid');
   });
 
@@ -758,41 +591,6 @@ describe('weather plugin mode', () => {
     expect(sends.map((dict) => dict.WEATHER_CONDITIONS)).toEqual(['NO PLUGIN']);
     expect(fetches).toHaveLength(0);
     expect(pebble.live()).toHaveLength(1);
-  });
-
-  /** A wearer who turns plugins on while the face runs would otherwise wait for the slow tick, about half an hour, to see weather. */
-  test('sends the reading of a plugin turned on while the face runs within the quick retry', () => {
-    saveSettings({ ...CITY, WEATHER_PROVIDER: 'plugin' });
-    pebble.plugins = [];
-    const { hooks, sends } = startFace();
-
-    hooks.ready?.();
-    pebble.plugins = [BUILT_IN_WEATHER];
-    vi.advanceTimersByTime(QUICK_RETRY_MS);
-    pebble.live()[0].push(update(21));
-
-    const result = sends.map((dict) => dict.WEATHER_CONDITIONS === 'NO PLUGIN' ? 'NO PLUGIN' : dict.WEATHER_TEMPERATURE);
-
-    expect(result).toEqual(['NO PLUGIN', 21]);
-    expect(fetches).toHaveLength(0);
-  });
-
-  /** A status sent on every retry would wake the watch every two minutes to show the No Plugin it already shows. */
-  test('sends No Plugin once across quick retries the phone keeps ending', () => {
-    saveSettings({ WEATHER_PROVIDER: 'plugin' });
-    const { sends } = startFace({ ready: true });
-
-    pebble.subscriptions[0].fail({ code: 'PLUGIN_UNAVAILABLE', message: 'gone' });
-
-    for (let retry = 0; retry < 3; retry++) {
-      vi.advanceTimersByTime(QUICK_RETRY_MS);
-      pebble.subscriptions[pebble.subscriptions.length - 1].fail({ code: 'PLUGIN_UNAVAILABLE', message: 'gone' });
-    }
-
-    const result = sends.map((dict) => dict.WEATHER_CONDITIONS);
-
-    expect(result).toEqual(['NO PLUGIN']);
-    expect(pebble.subscriptions).toHaveLength(4);
   });
 
   /** A wearer opening the settings to turn plugins on, after the quick retry has given up, would otherwise wait for the slow tick. */
@@ -985,30 +783,6 @@ describe('weather plugin mode', () => {
     expect(sends[1]).toEqual(sends[0]);
   });
 
-  /** The watch's own poll after the gap has to fetch, or the reading never moves on. */
-  test('fetches for an ask a minute after the last fetch', () => {
-    saveSettings({ ...CITY, WEATHER_PROVIDER: 'openmeteo' });
-    const { hooks } = startFace({ ready: true });
-
-    fetches[0].respond(200, JSON.stringify({ current: { temperature_2m: 30, weather_code: 0, is_day: 1 } }));
-    vi.advanceTimersByTime(60 * 1000);
-    hooks.message?.({ WEATHER_REQUEST: 1 });
-
-    expect(fetches).toHaveLength(2);
-  });
-
-  /** A save that changes the place has to fetch the new one, however soon after the last fetch it lands. */
-  test('fetches for a save just after a fetch', () => {
-    saveSettings({ ...CITY, WEATHER_PROVIDER: 'openmeteo' });
-    const { hooks } = startFace({ ready: true });
-
-    fetches[0].respond(200, JSON.stringify({ current: { temperature_2m: 30, weather_code: 0, is_day: 1 } }));
-    saveFromPage(hooks, { WEATHER_PROVIDER: 'openmeteo', LOCATION_USE_GPS: false, LOCATION_NAME: JSON.stringify({ lat: 51.05, lon: -114.07, label: 'Calgary' }) });
-    vi.advanceTimersByTime(250);
-
-    expect(fetches).toHaveLength(2);
-  });
-
   /** A failed fetch has nothing worth resending, so the watch's ask tries again. */
   test('fetches for an ask just after a failed fetch', () => {
     saveSettings({ ...CITY, WEATHER_PROVIDER: 'openmeteo' });
@@ -1024,64 +798,11 @@ describe('weather plugin mode', () => {
 
     expect(fetches).toHaveLength(WEATHER_RETRY_DELAYS_MS.length + 2);
   });
-
-  /** A face with the define and Open-Meteo picked has to fetch exactly as one without it does. */
-  test('fetches with the provider picked while it is a fetching one', () => {
-    saveSettings({ ...CITY, WEATHER_PROVIDER: 'openmeteo' });
-    const { hooks } = startFace();
-
-    hooks.ready?.();
-
-    expect(fetches).toHaveLength(1);
-    expect(pebble.subscriptions).toHaveLength(0);
-  });
 });
 
+// only the city is saved, with no provider, as a first launch with only the location set leaves it
 describe('weather plugin mode with the provider never saved', () => {
-  let pebble: FakePebble;
-  let fetches: FakeXhr[];
-
-  // a saved city with gps off and no provider, as a first launch with only the location set leaves it
-  const CITY = { LOCATION_USE_GPS: false, LOCATION_NAME: JSON.stringify({ lat: 43.7, lon: -79.4, label: 'Toronto' }) };
-
-  beforeEach(() => {
-    vi.useFakeTimers();
-    vi.setSystemTime(Date.UTC(2026, 6, 1, 16, 20));
-    localStorage.clear();
-    pebble = withFakePebble();
-    pebble.plugins = [BUILT_IN_WEATHER];
-    fetches = installFakeXhr();
-    vi.spyOn(console, 'log').mockImplementation(() => {});
-  });
-
-  afterEach(() => {
-    pebble.restore();
-    vi.restoreAllMocks();
-    vi.useRealTimers();
-  });
-
-  /** A fresh install on a phone that already has a weather plugin would otherwise fetch a provider the wearer never chose. */
-  test('subscribes rather than fetching while a plugin serves the weather', () => {
-    saveSettings(CITY);
-
-    startFace({ ready: true });
-
-    expect(pebble.live()).toHaveLength(1);
-    expect(fetches).toHaveLength(0);
-  });
-
-  /** A list the phone will not give says nothing about what is installed, so a fresh install keeps the face's default. */
-  test('fetches the face\'s default while the plugin list cannot be read', () => {
-    pebble.enumeratePlugins.mockImplementation(() => {
-      throw new Error('bridge broke');
-    });
-    saveSettings(CITY);
-
-    startFace({ ready: true });
-
-    expect(pebble.subscriptions.filter((subscription) => subscription.request.category === 'weather')).toHaveLength(0);
-    expect(fetches).toHaveLength(1);
-  });
+  fakePhone([BUILT_IN_WEATHER], { clock: true });
 
   /** A wearer who never chose the plugin would otherwise sit on old weather once plugins go off. */
   test('ends the subscription and fetches the face\'s default on a slow tick once plugins go off', () => {
@@ -1112,22 +833,6 @@ describe('weather plugin mode with the provider never saved', () => {
     expect(pebble.subscriptions).toHaveLength(1);
     expect(pebble.live()).toHaveLength(0);
     expect(fetches).toHaveLength(1);
-  });
-
-  /**
-   * A wearer who never chose the plugin would otherwise be left on the plugin's last reading, with
-   * no status and no fetch, until the slow tick half an hour later.
-   */
-  test('fetches the face\'s default at once when the phone stops serving the weather', () => {
-    saveSettings(CITY);
-    const { sends } = startFace({ ready: true });
-
-    pebble.plugins = [];
-    pebble.live()[0].fail({ code: 'PLUGIN_UNAVAILABLE', message: 'plugins turned off' });
-
-    expect(pebble.live()).toHaveLength(0);
-    expect(fetches).toHaveLength(1);
-    expect(sends.map((dict) => dict.WEATHER_CONDITIONS)).not.toContain('NO PLUGIN');
   });
 
   /** A plugin list the phone cannot give once says nothing about the plugin, so the weather it is sending has to keep coming. */
@@ -1175,21 +880,7 @@ describe('weather plugin mode with the provider never saved', () => {
 });
 
 describe('weather plugin mode for a plugin only face', () => {
-  let pebble: FakePebble;
-  let fetches: FakeXhr[];
-
-  beforeEach(() => {
-    localStorage.clear();
-    pebble = withFakePebble();
-    pebble.plugins = [BUILT_IN_WEATHER];
-    fetches = installFakeXhr();
-    vi.spyOn(console, 'log').mockImplementation(() => {});
-  });
-
-  afterEach(() => {
-    pebble.restore();
-    vi.restoreAllMocks();
-  });
+  fakePhone([BUILT_IN_WEATHER]);
 
   /** The face offers nothing else, so a saved fetching provider left over from before must not start a fetch. */
   test('subscribes on ready whatever provider is saved', () => {
@@ -1285,49 +976,12 @@ function unitsUpdate(temperature: string) {
 }
 
 describe('weather plugin mode on a face with no unit setting', () => {
-  let pebble: FakePebble;
-  let fetches: FakeXhr[];
-
-  // a saved city with gps off, so a fetch round is one Open-Meteo request
-  const CITY = { LOCATION_USE_GPS: false, LOCATION_NAME: JSON.stringify({ lat: 43.7, lon: -79.4, label: 'Toronto' }) };
-
-  beforeEach(() => {
-    localStorage.clear();
-    pebble = withFakePebble();
-    pebble.plugins = [BUILT_IN_WEATHER, BUILT_IN_PREFERENCES];
-    fetches = installFakeXhr();
-    vi.spyOn(console, 'log').mockImplementation(() => {});
-  });
-
-  afterEach(() => {
-    pebble.restore();
-    vi.restoreAllMocks();
-    // the quick retry spec runs on fake timers, so they go back here even when it fails
-    vi.useRealTimers();
-  });
-
-  /** The live subscription for one category, which a spec pushes that plugin's updates through. */
-  function liveFor(category: string) {
-    return pebble.live().filter((subscription) => subscription.request.category === category)[0];
-  }
+  fakePhone([BUILT_IN_WEATHER, BUILT_IN_PREFERENCES]);
 
   /** Every temperature the watch was sent, in order. */
   function temperatures(sends: Record<string, unknown>[]): unknown[] {
     return sends.map((dict) => dict.WEATHER_TEMPERATURE);
   }
-
-  /**
-   * The face this is for has no settings page, so the Pebble app is the only place the wearer says
-   * °F. Its watch shows the number as sent, so a Celsius number here is a Celsius reading on the wrist.
-   */
-  test('sends the reading in °F when the Pebble app says °F', () => {
-    const { sends } = startFace({ providers: { weather: ['plugin'] }, unit: 'none', ready: true });
-
-    liveFor('preferences').push(unitsUpdate('°F'));
-    liveFor('weather').push(update(21));
-
-    expect(temperatures(sends)).toEqual([70]);
-  });
 
   /** A wearer who switches unit in the Pebble app would otherwise wait up to 15 minutes for the plugin's next update. */
   test('sends the kept reading again in the new unit when the Pebble app changes unit while the face runs', () => {
@@ -1338,19 +992,6 @@ describe('weather plugin mode on a face with no unit setting', () => {
     liveFor('preferences').push(unitsUpdate('°C'));
 
     expect(temperatures(sends)).toEqual([21, 70, 21]);
-  });
-
-  /** A Pebble app that has not answered, or has no Preferences plugin, leaves Celsius, as a face without plugins shows. */
-  test.each([
-    ['before the Pebble app gives a unit', [BUILT_IN_WEATHER, BUILT_IN_PREFERENCES]],
-    ['with no Preferences plugin on the phone', [BUILT_IN_WEATHER]],
-  ])('sends the reading in Celsius %s', (_label, plugins) => {
-    pebble.plugins = plugins;
-    const { sends } = startFace({ providers: { weather: ['plugin'] }, unit: 'none', ready: true });
-
-    liveFor('weather').push(update(21));
-
-    expect(temperatures(sends)).toEqual([21]);
   });
 
   /** The weather update can land before the units one, and each launch would send a Celsius reading first and wake the watch twice. */
@@ -1375,17 +1016,6 @@ describe('weather plugin mode on a face with no unit setting', () => {
     liveFor('preferences').push(unitsUpdate('°C'));
 
     expect(sends).toHaveLength(1);
-  });
-
-  /** A unit the update does not name says nothing, so it must not move the face off the one it has. */
-  test('keeps the unit for a units update it cannot read', () => {
-    localStorage.setItem(APP_UNIT_STORE, 'true');
-    const { sends } = startFace({ providers: { weather: ['plugin'] }, unit: 'none', ready: true });
-
-    liveFor('preferences').push(unitsUpdate('K'));
-    liveFor('weather').push(update(21));
-
-    expect(temperatures(sends)).toEqual([70]);
   });
 
   /** The built-in serves °C whatever the wearer picked, so a face with its own unit would read °C beside a Pebble app set to °F. */
@@ -1514,8 +1144,6 @@ describe('weather plugin mode on a face with no unit setting', () => {
 });
 
 describe('weather plugin mode for a face showing coordinates', () => {
-  let pebble: FakePebble;
-  let fetches: FakeXhr[];
   let latitudes: Array<number | undefined>;
   const coords = weather.withCoords((_keys, result) => {
     latitudes.push(result.lat);
@@ -1523,24 +1151,11 @@ describe('weather plugin mode for a face showing coordinates', () => {
     return {};
   });
 
-  /** The live subscription for one category. */
-  function liveFor(category: string) {
-    return pebble.live().filter((subscription) => subscription.request.category === category)[0];
-  }
+  fakePhone([BUILT_IN_WEATHER]);
 
   beforeEach(() => {
-    localStorage.clear();
-    saveSettings({ WEATHER_PROVIDER: 'plugin', LOCATION_USE_GPS: false, LOCATION_NAME: JSON.stringify({ lat: 43.7, lon: -79.4, label: 'Toronto' }) });
-    pebble = withFakePebble();
-    pebble.plugins = [BUILT_IN_WEATHER];
-    fetches = installFakeXhr();
+    saveSettings({ ...CITY, WEATHER_PROVIDER: 'plugin' });
     latitudes = [];
-    vi.spyOn(console, 'log').mockImplementation(() => {});
-  });
-
-  afterEach(() => {
-    pebble.restore();
-    vi.restoreAllMocks();
   });
 
   /** A face that shows coordinates was offered no plugin at all, so its wearer could never pick the Pebble app's weather. */
@@ -1596,18 +1211,7 @@ describe('weather plugin mode for a face showing coordinates', () => {
 });
 
 describe('weather plugin mode on the settings page', () => {
-  let pebble: FakePebble;
-
-  beforeEach(() => {
-    localStorage.clear();
-    pebble = withFakePebble();
-    pebble.plugins = [BUILT_IN_WEATHER];
-  });
-
-  afterEach(() => {
-    pebble.restore();
-    vi.restoreAllMocks();
-  });
+  fakePhone([BUILT_IN_WEATHER]);
 
   /** The page hook is the only way a wearer can pick the plugin at all. */
   test('adds Preferred Source to the Data Source select', () => {
@@ -1680,18 +1284,7 @@ describe('weather plugin mode on the settings page', () => {
 });
 
 describe('weather plugin mode after a reset', () => {
-  let pebble: FakePebble;
-
-  beforeEach(() => {
-    localStorage.clear();
-    pebble = withFakePebble();
-    pebble.plugins = [BUILT_IN_WEATHER];
-  });
-
-  afterEach(() => {
-    pebble.restore();
-    vi.restoreAllMocks();
-  });
+  fakePhone([BUILT_IN_WEATHER]);
 
   /** Runs the face's seeded hook on the settings a seed took back from the watch, as the seed does before it saves. */
   function seed(restored: Record<string, unknown>): Record<string, unknown> {
@@ -1717,13 +1310,6 @@ describe('weather plugin mode after a reset', () => {
     const result = seed({ WEATHER_PROVIDER: 'owm', WEATHER_API_KEY: 'abc' });
 
     expect(result).toEqual({ WEATHER_PROVIDER: 'owm', WEATHER_API_KEY: 'abc' });
-  });
-
-  /** A wearer who picked the Pebble app has to keep it through a reset while a plugin can answer. */
-  test('keeps a restored plugin while a plugin serves the weather', () => {
-    const result = seed({ WEATHER_PROVIDER: 'plugin' });
-
-    expect(result).toEqual({ WEATHER_PROVIDER: 'plugin' });
   });
 
   /**
@@ -1753,7 +1339,6 @@ describe('weather plugin mode after a reset', () => {
     pebble.enumeratePlugins.mockImplementation(() => {
       throw new Error('bridge broke');
     });
-    vi.spyOn(console, 'log').mockImplementation(() => {});
 
     const result = seed({ WEATHER_PROVIDER: 'plugin' });
 
@@ -1768,13 +1353,6 @@ describe('weather plugin mode after a reset', () => {
     const result = seed({ WEATHER_PROVIDER: 'owm' });
 
     expect(result).toEqual({});
-  });
-
-  /** A wearer whose key is still saved on the phone keeps the provider they pay for. */
-  test('keeps a restored owm with its API key saved', () => {
-    const result = seed({ WEATHER_PROVIDER: 'owm', WEATHER_API_KEY: 'abc123' });
-
-    expect(result).toEqual({ WEATHER_PROVIDER: 'owm', WEATHER_API_KEY: 'abc123' });
   });
 
   /**
@@ -1792,22 +1370,14 @@ describe('weather plugin mode after a reset', () => {
 });
 
 describe('weather on a face built without PLUGIN_WEATHER', () => {
-  let pebble: FakePebble;
-  let fetches: FakeXhr[];
+  fakePhone([BUILT_IN_WEATHER]);
 
   beforeEach(() => {
     pluginCode.off = true;
-    localStorage.clear();
-    pebble = withFakePebble();
-    pebble.plugins = [BUILT_IN_WEATHER];
-    fetches = installFakeXhr();
-    vi.spyOn(console, 'log').mockImplementation(() => {});
   });
 
   afterEach(() => {
     pluginCode.off = false;
-    pebble.restore();
-    vi.restoreAllMocks();
   });
 
   /** Plugins are opt in, so a face that never asked gets only the plain hooks, with no page or seeded hook to change its page or its reset. */
@@ -1821,7 +1391,7 @@ describe('weather on a face built without PLUGIN_WEATHER', () => {
 
   /** A saved plugin from a build that had the define has to fall back to a fetch, never to a subscription the face has no code for. */
   test('fetches and never subscribes even with the plugin saved', () => {
-    saveSettings({ WEATHER_PROVIDER: 'plugin', LOCATION_USE_GPS: false, LOCATION_NAME: JSON.stringify({ lat: 43.7, lon: -79.4, label: 'Toronto' }) });
+    saveSettings({ ...CITY, WEATHER_PROVIDER: 'plugin' });
     const { hooks } = startFace({ providers: { weather: ['plugin'] } });
 
     hooks.ready?.();

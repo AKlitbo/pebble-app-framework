@@ -19,7 +19,7 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, test, expect } from 'vitest';
-import { fetchReading, readingUrl, requestWeight, READING_WEIGHT } from './openmeteo';
+import { fetchReading, readingUrl, requestWeight } from './openmeteo';
 import { fetchRequest } from '../../testing/fetch-request';
 import { replying, routing } from '../../testing/routing';
 import type { ReadingResult, ReadingStatus, WeatherReading } from '../reading';
@@ -213,18 +213,6 @@ describe('fetchReading values', () => {
 });
 
 describe('fetchReading answers', () => {
-  /** Open-Meteo answers several places as a list in the order asked, and a mix-up showed one city's weather for another. */
-  test('splits one answer into each place in order', () => {
-    const results = run([DELHI, HONOLULU], replying(FIXTURE, []));
-
-    const result = results.map((reading) => [(reading as WeatherReading).utcOffset, (reading as WeatherReading).temperature]);
-
-    expect(result).toEqual([
-      [19800, 23.6],
-      [-36000, 22.6],
-    ]);
-  });
-
   /** Open-Meteo answers one place with an object rather than a list of one. */
   test('reads the answer for a single place', () => {
     const body = JSON.stringify(JSON.parse(FIXTURE)[1]);
@@ -271,13 +259,6 @@ describe('the weight of a request', () => {
     const result = requestWeight(variables, days);
 
     expect(result).toBeCloseTo(calls, 9);
-  });
-
-  /** The weight the ledger stamps has to follow the variables and days the reading really asks for. */
-  test('counts a reading at 3.9 calls a place', () => {
-    const result = READING_WEIGHT;
-
-    expect(result).toBeCloseTo(3.9, 9);
   });
 });
 

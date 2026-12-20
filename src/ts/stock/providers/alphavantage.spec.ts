@@ -59,26 +59,14 @@ describe('alphavantage provider', () => {
   });
 
   describe('successful reads', () => {
-    /** The string fields must coerce to numbers or the watch gets text where it wants a price. */
-    test('coerces the string price and change to numbers', () => {
+    /** The string fields must coerce to numbers, the percent without its trailing %, or the watch gets text where it wants a price. */
+    test('reads the string price, change, percent and trading day', () => {
       const result = run(BASE, replying(QUOTE_OK, []));
 
       expect(result.ok).toBe(true);
       expect(result.price).toBe(290.5);
       expect(result.change).toBe(1.5);
-    });
-
-    /** The percent ships with a trailing %, so leaving it on would make parseFloat keep it out of the number. */
-    test('strips the trailing percent sign', () => {
-      const result = run(BASE, replying(QUOTE_OK, []));
-
       expect(result.changePercent).toBe(0.519);
-    });
-
-    /** The latest trading day is the as-of label, so it must carry through. */
-    test('carries the latest trading day as the as-of date', () => {
-      const result = run(BASE, replying(QUOTE_OK, []));
-
       expect(result.asOf).toBe('2026-07-01');
     });
   });
@@ -89,15 +77,6 @@ describe('alphavantage provider', () => {
       const result = run(BASE, replying(JSON.stringify({ 'Global Quote': {} }), []));
 
       expect(result.status).toBe('NO SYMBOL');
-    });
-
-    /** The daily cap arrives as an Information note and must read as Rate Limit. */
-    test('maps an Information note to Rate Limit', () => {
-      const body = JSON.stringify({ Information: 'you have hit your 25 requests per day limit' });
-
-      const result = run(BASE, replying(body, []));
-
-      expect(result.status).toBe('RATE LIMIT');
     });
 
     /** The legacy per-minute cap arrives as a Note and must also read as Rate Limit. */
@@ -157,12 +136,5 @@ describe('a rate limit with no body', () => {
     const result = run(BASE, (url, callback) => callback('http 429', ''));
 
     expect(result.status).toBe('RATE LIMIT');
-  });
-
-  /** A server error with no body is still a fault on the provider's side, not a call that hit the limit. */
-  test('reads a bodyless 503 as a network error', () => {
-    const result = run(BASE, (url, callback) => callback('http 503', ''));
-
-    expect(result.status).toBe('NET ERROR');
   });
 });

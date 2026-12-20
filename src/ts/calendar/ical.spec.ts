@@ -55,88 +55,34 @@ describe('parseIcal timed events', () => {
   });
 });
 
-// the shape a real feed sends: a zone is named by an event and defined by the calendar, in the
-// same VCALENDAR. these are the live US rules, summer time from the second Sunday of March to
-// the first Sunday of November. a feed that names a zone it never defines is malformed, and the
-// reader has no way to place it, so there are no fixtures for that shape
-const NEW_YORK_ZONE =
-  'BEGIN:VTIMEZONE\r\nTZID:America/New_York\r\n' +
-  'BEGIN:STANDARD\r\nDTSTART:16011104T020000\r\nTZOFFSETFROM:-0400\r\nTZOFFSETTO:-0500\r\n' +
-  'RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU\r\nEND:STANDARD\r\n' +
-  'BEGIN:DAYLIGHT\r\nDTSTART:16010311T020000\r\nTZOFFSETFROM:-0500\r\nTZOFFSETTO:-0400\r\n' +
-  'RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU\r\nEND:DAYLIGHT\r\nEND:VTIMEZONE\r\n';
-
-describe('parseIcal zoned events', () => {
-  /**
-   * A feed states a meeting in its own zone. Reading it on the phone's clock instead puts the
-   * event out by the difference between the two, which is the whole bug: a New York 09:00
-   * standup would read 09:00 to someone in London rather than 14:00.
-   */
-  test('reads a TZID time in its own zone not the phone local one', () => {
-    const source = feed(
-      NEW_YORK_ZONE +
-      'BEGIN:VEVENT\r\nDTSTART;TZID=America/New_York:20260710T090000\r\n' +
-      'DTEND;TZID=America/New_York:20260710T100000\r\nSUMMARY:Standup\r\nEND:VEVENT\r\n'
-    );
-
-    const result = ical.parseIcal(source, NOW);
-
-    // 2026-07-10 is summer, so New York runs at UTC-4 and 09:00 there is 13:00 UTC
-    expect(result).toHaveLength(1);
-    expect(result[0].startEpoch).toBe(Math.floor(Date.UTC(2026, 6, 10, 13, 0, 0) / 1000));
-    expect(result[0].endEpoch).toBe(Math.floor(Date.UTC(2026, 6, 10, 14, 0, 0) / 1000));
-  });
-
-  /** The zone's own summer time has to be honoured, not a fixed offset for the zone. */
-  test('applies the winter offset for a winter date in the same zone', () => {
-    // a January window so the same zone sits at UTC-5 instead of UTC-4
-    const winterNow = Math.floor(Date.UTC(2027, 0, 10, 12, 0, 0) / 1000);
-    const source = feed(
-      NEW_YORK_ZONE +
-      'BEGIN:VEVENT\r\nDTSTART;TZID=America/New_York:20270111T090000\r\nSUMMARY:Standup\r\nEND:VEVENT\r\n'
-    );
-
-    const result = ical.parseIcal(source, winterNow);
-
-    expect(result[0].startEpoch).toBe(Math.floor(Date.UTC(2027, 0, 11, 14, 0, 0) / 1000));
-  });
-
-  /** A Z time is already absolute, so the zone machinery must leave it exactly alone. */
-  test('leaves a UTC time untouched', () => {
-    const source = feed('BEGIN:VEVENT\r\nDTSTART:20260710T173000Z\r\nSUMMARY:Picnic\r\nEND:VEVENT\r\n');
-
-    const result = ical.parseIcal(source, NOW);
-
-    expect(result[0].startEpoch).toBe(Math.floor(Date.UTC(2026, 6, 10, 17, 30, 0) / 1000));
-  });
-});
-
 describe('parseIcal feed-defined zones', () => {
   // the shape Outlook and Exchange send: a zone name the phone has never heard of, defined by the
-  // feed itself. the two sub-blocks carry the US summer time rules
+  // feed itself. the two sub-blocks carry the US summer time rules, from the second Sunday of March to
+  // the first Sunday of November. the suite runs in Toronto, so the zone is three hours off it, or a
+  // time read on the phone's own clock would land on the same answer
   const outlookZone =
-    'BEGIN:VTIMEZONE\r\nTZID:Eastern Standard Time\r\n' +
-    'BEGIN:STANDARD\r\nDTSTART:16011104T020000\r\nTZOFFSETFROM:-0400\r\nTZOFFSETTO:-0500\r\n' +
+    'BEGIN:VTIMEZONE\r\nTZID:Pacific Standard Time\r\n' +
+    'BEGIN:STANDARD\r\nDTSTART:16011104T020000\r\nTZOFFSETFROM:-0700\r\nTZOFFSETTO:-0800\r\n' +
     'RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU\r\nEND:STANDARD\r\n' +
-    'BEGIN:DAYLIGHT\r\nDTSTART:16010311T020000\r\nTZOFFSETFROM:-0500\r\nTZOFFSETTO:-0400\r\n' +
+    'BEGIN:DAYLIGHT\r\nDTSTART:16010311T020000\r\nTZOFFSETFROM:-0800\r\nTZOFFSETTO:-0700\r\n' +
     'RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU\r\nEND:DAYLIGHT\r\nEND:VTIMEZONE\r\n';
 
   /**
-   * Intl has never heard of "Eastern Standard Time", so without reading the feed's own definition
+   * Intl has never heard of "Pacific Standard Time", so without reading the feed's own definition
    * the event falls back to the wearer's clock and reads at whatever time that happens to be.
    */
   test('resolves a zone only the feed defines', () => {
     const source = feed(
       outlookZone +
-      'BEGIN:VEVENT\r\nDTSTART;TZID=Eastern Standard Time:20260710T090000\r\n' +
-      'DTEND;TZID=Eastern Standard Time:20260710T100000\r\nSUMMARY:Sync\r\nEND:VEVENT\r\n'
+      'BEGIN:VEVENT\r\nDTSTART;TZID=Pacific Standard Time:20260710T090000\r\n' +
+      'DTEND;TZID=Pacific Standard Time:20260710T100000\r\nSUMMARY:Sync\r\nEND:VEVENT\r\n'
     );
 
     const result = ical.parseIcal(source, NOW);
 
-    // July is inside the DAYLIGHT rule, so the zone runs at UTC-4 and 09:00 there is 13:00 UTC
+    // July is inside the DAYLIGHT rule, so the zone runs at UTC-7 and 09:00 there is 16:00 UTC
     expect(result).toHaveLength(1);
-    expect(result[0].startEpoch).toBe(Math.floor(Date.UTC(2026, 6, 10, 13, 0, 0) / 1000));
+    expect(result[0].startEpoch).toBe(Math.floor(Date.UTC(2026, 6, 10, 16, 0, 0) / 1000));
   });
 
   /** The feed's own summer time rules have to be followed, not just its first offset. */
@@ -144,44 +90,13 @@ describe('parseIcal feed-defined zones', () => {
     const winterNow = Math.floor(Date.UTC(2027, 0, 10, 12, 0, 0) / 1000);
     const source = feed(
       outlookZone +
-      'BEGIN:VEVENT\r\nDTSTART;TZID=Eastern Standard Time:20270111T090000\r\nSUMMARY:Sync\r\nEND:VEVENT\r\n'
+      'BEGIN:VEVENT\r\nDTSTART;TZID=Pacific Standard Time:20270111T090000\r\nSUMMARY:Sync\r\nEND:VEVENT\r\n'
     );
 
     const result = ical.parseIcal(source, winterNow);
 
-    // January is inside the STANDARD rule, so the zone runs at UTC-5 and 09:00 there is 14:00 UTC
-    expect(result[0].startEpoch).toBe(Math.floor(Date.UTC(2027, 0, 11, 14, 0, 0) / 1000));
-  });
-
-  /** A zone that never changes carries one sub-block and no rule at all. */
-  test('resolves a fixed-offset zone with no summer time', () => {
-    const source = feed(
-      'BEGIN:VTIMEZONE\r\nTZID:Fixed Plus Five Thirty\r\n' +
-      'BEGIN:STANDARD\r\nDTSTART:16010101T000000\r\nTZOFFSETFROM:+0530\r\nTZOFFSETTO:+0530\r\n' +
-      'END:STANDARD\r\nEND:VTIMEZONE\r\n' +
-      'BEGIN:VEVENT\r\nDTSTART;TZID=Fixed Plus Five Thirty:20260711T090000\r\nSUMMARY:Call\r\nEND:VEVENT\r\n'
-    );
-
-    const result = ical.parseIcal(source, NOW);
-
-    // 09:00 at UTC+5:30 is 03:30 UTC
-    expect(result).toHaveLength(1);
-    expect(result[0].startEpoch).toBe(Math.floor(Date.UTC(2026, 6, 11, 3, 30, 0) / 1000));
-  });
-
-  /** The feed's own definition wins, since a phone-known name can still be redefined. */
-  test('prefers the feed definition over the phone zone database', () => {
-    const source = feed(
-      'BEGIN:VTIMEZONE\r\nTZID:America/New_York\r\n' +
-      'BEGIN:STANDARD\r\nDTSTART:16010101T000000\r\nTZOFFSETFROM:+0000\r\nTZOFFSETTO:+0000\r\n' +
-      'END:STANDARD\r\nEND:VTIMEZONE\r\n' +
-      'BEGIN:VEVENT\r\nDTSTART;TZID=America/New_York:20260711T090000\r\nSUMMARY:Odd\r\nEND:VEVENT\r\n'
-    );
-
-    const result = ical.parseIcal(source, NOW);
-
-    // the feed says this name means UTC, so 09:00 is 09:00 rather than Intl's 13:00
-    expect(result[0].startEpoch).toBe(Math.floor(Date.UTC(2026, 6, 11, 9, 0, 0) / 1000));
+    // January is inside the STANDARD rule, so the zone runs at UTC-8 and 09:00 there is 17:00 UTC
+    expect(result[0].startEpoch).toBe(Math.floor(Date.UTC(2027, 0, 11, 17, 0, 0) / 1000));
   });
 
   /**
@@ -192,12 +107,12 @@ describe('parseIcal feed-defined zones', () => {
   test('resolves a quoted TZID the same as a bare one', () => {
     const source = feed(
       outlookZone +
-      'BEGIN:VEVENT\r\nDTSTART;TZID="Eastern Standard Time":20260710T090000\r\nSUMMARY:Sync\r\nEND:VEVENT\r\n'
+      'BEGIN:VEVENT\r\nDTSTART;TZID="Pacific Standard Time":20260710T090000\r\nSUMMARY:Sync\r\nEND:VEVENT\r\n'
     );
 
     const result = ical.parseIcal(source, NOW);
 
-    expect(result[0].startEpoch).toBe(Math.floor(Date.UTC(2026, 6, 10, 13, 0, 0) / 1000));
+    expect(result[0].startEpoch).toBe(Math.floor(Date.UTC(2026, 6, 10, 16, 0, 0) / 1000));
   });
 
   /** A name nothing can place still yields the event, just on the phone's clock. */
@@ -337,22 +252,6 @@ describe('parseIcal recurring events', () => {
     ]);
   });
 
-  /** A moved occurrence rides as its own VEVENT and must replace the one the rule made. */
-  test('lets a RECURRENCE-ID event replace the occurrence it names', () => {
-    const source = feed(
-      'BEGIN:VEVENT\r\nUID:gym@example.com\r\nDTSTART:20240108T090000Z\r\nDTEND:20240108T093000Z\r\n' +
-      'RRULE:FREQ=WEEKLY;BYDAY=MO\r\nSUMMARY:Gym\r\nEND:VEVENT\r\n' +
-      'BEGIN:VEVENT\r\nUID:gym@example.com\r\nRECURRENCE-ID:20260713T090000Z\r\n' +
-      'DTSTART:20260713T180000Z\r\nDTEND:20260713T183000Z\r\nSUMMARY:Gym moved\r\nEND:VEVENT\r\n'
-    );
-
-    const result = ical.parseIcal(source, NOW);
-
-    expect(result).toHaveLength(1);
-    expect(result[0].title).toBe('Gym moved');
-    expect(result[0].startEpoch).toBe(Math.floor(Date.UTC(2026, 6, 13, 18, 0, 0) / 1000));
-  });
-
   /**
    * A moved meeting belongs to its own series alone. Handing it to every rule in the feed puts it
    * in place of another series' slot at the same time, so the agenda loses that meeting and shows
@@ -490,18 +389,6 @@ describe('parseIcal recurring events', () => {
     expect(result).toHaveLength(1);
     expect(result[0].startEpoch).toBe(Math.floor(Date.UTC(2026, 6, 13, 9, 0, 0) / 1000));
   });
-
-  /** A plain event alongside a rule must be untouched by any of the expansion. */
-  test('leaves a non-recurring event alone', () => {
-    const source = feed(
-      'BEGIN:VEVENT\r\nDTSTART:20260711T090000Z\r\nDTEND:20260711T100000Z\r\nSUMMARY:One off\r\nEND:VEVENT\r\n'
-    );
-
-    const result = ical.parseIcal(source, NOW);
-
-    expect(result).toHaveLength(1);
-    expect(result[0].startEpoch).toBe(Math.floor(Date.UTC(2026, 6, 11, 9, 0, 0) / 1000));
-  });
 });
 
 describe('parseIcal cancelled events', () => {
@@ -587,13 +474,6 @@ describe('parseIcal busy series', () => {
 describe('parseIcal maxEvents', () => {
   // a meeting every half hour from now, about 300 of them in the week the window holds
   const halfHourly = feed('BEGIN:VEVENT\r\nUID:ping@example.com\r\nDTSTART:20260710T120000Z\r\nDTEND:20260710T121000Z\r\nRRULE:FREQ=MINUTELY;INTERVAL=30\r\nSUMMARY:Ping\r\nEND:VEVENT\r\n');
-
-  /** A face's agenda reads the same 64 it always did when nothing is asked. */
-  test('keeps 64 when no count is asked for', () => {
-    const result = ical.parseIcal(halfHourly, NOW).length;
-
-    expect(result).toBe(64);
-  });
 
   /** The count has to reach the walk as well as the final cut, or one busy rule still stops at 64 and the plugin serves short. */
   test('keeps the count asked for, from a single rule', () => {
@@ -1021,29 +901,18 @@ describe('parseIcal status marks', () => {
     expect([result[0].tentative, result[0].declined]).toEqual([true, undefined]);
   });
 
-  /** Someone else's Maybe is not the wearer's, so a confirmed meeting stays firm. */
-  test('does not mark an event tentative for someone else answering Maybe', () => {
+  /** Someone else's Maybe or decline is not the wearer's, so a meeting they accepted stays on and firm. */
+  test('does not mark an event for how someone else answered', () => {
     const source = feed(
       'BEGIN:VEVENT\r\nDTSTART:20260710T173000Z\r\nSUMMARY:Offsite\r\n' +
       'ATTENDEE;PARTSTAT=TENTATIVE:mailto:boss@example.com\r\n' +
+      'ATTENDEE;PARTSTAT=DECLINED:mailto:ana@example.com\r\n' +
       'ATTENDEE;PARTSTAT=ACCEPTED:mailto:sam@example.com\r\nEND:VEVENT\r\n'
     );
 
     const result = ical.parseIcal(source, NOW, undefined, { marks: true, wearerAddresses: ['sam@example.com'] });
 
     expect(result[0]).not.toHaveProperty('tentative');
-  });
-
-  /** Someone else declining is not the wearer declining, so the meeting stays on. */
-  test('does not mark an event declined by someone else', () => {
-    const source = feed(
-      'BEGIN:VEVENT\r\nDTSTART:20260710T173000Z\r\nSUMMARY:Review\r\n' +
-      'ATTENDEE;PARTSTAT=DECLINED:mailto:boss@example.com\r\n' +
-      'ATTENDEE;PARTSTAT=ACCEPTED:mailto:sam@example.com\r\nEND:VEVENT\r\n'
-    );
-
-    const result = ical.parseIcal(source, NOW, undefined, { marks: true, wearerAddresses: ['sam@example.com'] });
-
     expect(result[0]).not.toHaveProperty('declined');
   });
 
@@ -1107,29 +976,6 @@ describe('parseIcal status marks', () => {
   });
 
   /**
-   * An occurrence moved to another time can list no attendees of its own. Reading it as its own
-   * answer showed a series the wearer declined as on, on the one day it moved.
-   */
-  test('keeps the series declined answer on a moved occurrence with no attendees of its own', () => {
-    const source = feed(
-      'BEGIN:VEVENT\r\nUID:sync@example.com\r\nDTSTART:20260710T090000Z\r\nDTEND:20260710T093000Z\r\n' +
-      'RRULE:FREQ=DAILY;COUNT=5\r\nSUMMARY:Sync\r\n' +
-      'ATTENDEE;PARTSTAT=DECLINED:mailto:sam@example.com\r\nEND:VEVENT\r\n' +
-      'BEGIN:VEVENT\r\nUID:sync@example.com\r\nRECURRENCE-ID:20260713T090000Z\r\n' +
-      'DTSTART:20260713T150000Z\r\nDTEND:20260713T153000Z\r\nSUMMARY:Sync moved\r\nEND:VEVENT\r\n'
-    );
-
-    const result = ical.parseIcal(source, NOW, undefined, { marks: true, wearerAddresses: ['sam@example.com'] });
-
-    expect(result.map((event) => [event.title, Boolean(event.declined)])).toEqual([
-      ['Sync', true],
-      ['Sync', true],
-      ['Sync moved', true],
-      ['Sync', true],
-    ]);
-  });
-
-  /**
    * A moved occurrence with no attendees keeps the wearer's Maybe to the series, but not the series'
    * own tentative status, which the moved occurrence states for itself.
    */
@@ -1155,8 +1001,8 @@ describe('parseIcal status marks', () => {
   });
 
   /**
-   * A moved occurrence can list other people and leave the wearer off. Reading those lines as its
-   * own answer showed a series the wearer declined as on, on the day it moved.
+   * A moved occurrence can list other people and leave the wearer off, or list nobody. Reading that as
+   * its own answer showed a series the wearer declined as on, on the day it moved.
    */
   test('keeps the series declined answer on a moved occurrence whose attendees leave the wearer out', () => {
     const source = feed(

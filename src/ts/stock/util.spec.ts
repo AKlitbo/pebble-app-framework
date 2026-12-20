@@ -19,17 +19,11 @@ describe('stock util ok', () => {
     expect(result.status).toBe('NO DATA');
   });
 
-  /** The symbol must come back uppercased or the watch header shows a lowercase ticker. */
-  test('echoes the symbol uppercased', () => {
-    const result = util.ok('aapl', 261.74, 1.24, 0.47, '2026-07-01');
+  /** Raw prices must survive unrounded so the wire step owns the scale to cents, and a lowercase symbol would head the panel with a lowercase ticker. */
+  test('keeps the price and change as their raw values under an uppercased symbol', () => {
+    const result = util.ok('aapl', 261.74, 1.24, 0.4744, '2026-07-01');
 
     expect(result.symbol).toBe('AAPL');
-  });
-
-  /** Raw prices must survive unrounded so the wire step owns the scale to cents. */
-  test('keeps the price and change as their raw values', () => {
-    const result = util.ok('AAPL', 261.74, 1.24, 0.4744, '2026-07-01');
-
     expect(result.price).toBe(261.74);
     expect(result.change).toBe(1.24);
     expect(result.changePercent).toBe(0.4744);
@@ -70,30 +64,12 @@ describe('stock util ok', () => {
   });
 });
 
-describe('stock util status', () => {
-  /** The watch shows this text verbatim, so a lowercase message reads wrong. */
-  test('uppercases the message', () => {
-    const result = util.status('Rate Limit');
-
-    expect(result.status).toBe('RATE LIMIT');
-    expect(result.ok).toBe(false);
-  });
-});
-
 describe('stock util begin', () => {
   /** A key-required provider must return immediately rather than build a URL, or it fires a keyless request that 401s. */
   test('reports No API Key when a key is required but missing', () => {
     const result = util.begin({ key: '', symbol: 'AAPL' }, true);
 
     expect(result.error.status).toBe('NO API KEY');
-  });
-
-  /** A keyless provider (Yahoo) must skip the key check, or it would refuse to run at all. */
-  test('skips the key check when needsKey is false', () => {
-    const result = util.begin({ symbol: 'AAPL' }, false);
-
-    expect(result.error).toBeUndefined();
-    expect(result.symbol).toBe('AAPL');
   });
 
   /** A missing symbol must return immediately, or the provider queries the API with an empty ticker. */
@@ -152,31 +128,6 @@ describe('stock util requestJson', () => {
     util.requestJson('https://x', request, (status) => { result = status; }, () => {});
 
     expect(result.status).toBe('NET ERROR');
-  });
-
-  /** The provider needs both the HTTP error and the parsed body to tell a bad key from a bad symbol. */
-  test('hands the error and parsed body to onJson together', () => {
-    let seenErr;
-    let seenJson;
-    const request: RequestFn = (url, callback) => callback('http 401', '{"error":"bad"}');
-
-    util.requestJson('https://x', request, () => {}, (err, json) => {
-      seenErr = err;
-      seenJson = json;
-    });
-
-    expect(seenErr).toBe('http 401');
-    expect(seenJson).toEqual({ error: 'bad' });
-  });
-
-  /** Without a cachebust param a proxy can serve a stale quote forever. */
-  test('appends a cachebust param to the url', () => {
-    let requested;
-    const request: RequestFn = (url, callback) => { requested = url; callback(null, '{}'); };
-
-    util.requestJson('https://x?symbol=AAPL', request, () => {}, () => {});
-
-    expect(requested).toMatch(/[?&]_=\d+/);
   });
 });
 

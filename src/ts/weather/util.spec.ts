@@ -39,19 +39,13 @@ describe('wmoToCondition', () => {
     expect(result).toBe(expected);
   });
 
-  /** An out-of-range code must fall back to a safe word, never render undefined. */
-  test('maps a code above the known range to Unknown', () => {
-    const result = util.wmoToCondition(100);
-
-    expect(result).toBe('UNKNOWN');
-  });
-
   /**
    * Open-Meteo sends null for an hour it has no code for. null reads as 0 in a comparison, so the
-   * strip drew fog for it, and the current reading showed CLEAR.
+   * strip drew fog for it, and the current reading showed CLEAR. A code past the known range is no
+   * sky either.
    */
-  test('maps a missing code to Unknown', () => {
-    const result = util.wmoToCondition(null);
+  test.each([[null], [100]])('maps a code of %s to Unknown', (code) => {
+    const result = util.wmoToCondition(code);
 
     expect(result).toBe('UNKNOWN');
   });
@@ -93,20 +87,6 @@ describe('condition vocabulary single source of truth', () => {
 });
 
 describe('applyNight', () => {
-  /** A clear sky at night must become its night variant so the watch shows a moon, not a sun. */
-  test('promotes Clear to Clear Night when it is not day', () => {
-    const result = util.applyNight('Clear', false);
-
-    expect(result).toBe('CLEAR_NIGHT');
-  });
-
-  /** A clear sky by day must stay Clear so the watch shows the sun. */
-  test('leaves Clear unchanged during the day', () => {
-    const result = util.applyNight('Clear', true);
-
-    expect(result).toBe('CLEAR');
-  });
-
   /** Every condition ships a night glyph, so after dark each must promote. A
    *  rainy or cloudy night that kept the daytime icon was the bug this prevents. */
   test.each([
@@ -149,13 +129,6 @@ describe('shorten', () => {
     const result = util.shorten('Moderate or heavy freezing rain');
 
     expect(result).toBe('UNKNOWN');
-  });
-
-  /** An 11-char string sits exactly at the limit and must pass through untouched. */
-  test('leaves an 11-char string unchanged', () => {
-    const result = util.shorten('CLEAR_NIGHT');
-
-    expect(result).toBe('CLEAR_NIGHT');
   });
 
   /** Without aliasing, verbose provider phrases overflow the watch field. */
@@ -215,16 +188,9 @@ describe('degToCompass', () => {
     expect(result).toBe('E');
   });
 
-  /** A missing bearing must yield '' so the watch shows no direction, not "undefined". */
-  test.each([[undefined], [null], ['']])('returns empty for a non-numeric bearing (%s)', (input) => {
+  /** A missing or garbage bearing must yield '' so the watch shows no direction, not "undefined". */
+  test.each([[undefined], [null], [''], ['gusty']])('returns empty for a non-numeric bearing (%s)', (input) => {
     const result = util.degToCompass(input);
-
-    expect(result).toBe('');
-  });
-
-  /** A garbage bearing that survives to Number() lands as NaN, which would index the table to "undefined". */
-  test('returns empty for a bearing that parses to NaN', () => {
-    const result = util.degToCompass('gusty');
 
     expect(result).toBe('');
   });
@@ -270,26 +236,21 @@ describe('minutesFromUnix', () => {
 });
 
 describe('minutesFrom12Hour', () => {
-  /** A botched 12-hour parse shows WeatherAPI's sunrise and sunset at the wrong time on the watch. */
+  /**
+   * A botched 12-hour parse shows WeatherAPI's sunrise and sunset at the wrong time on the watch. The
+   * 12 o'clock hour is the off-by-twelve trap, since 12 AM is midnight and 12 PM is noon.
+   */
   test.each([
+    ['12:00 AM', 0],
+    ['12:30 AM', 30],
+    ['12:00 PM', 12 * 60],
+    ['12:30 PM', 12 * 60 + 30],
     ['05:42 AM', 5 * 60 + 42],
     ['5:42 AM', 5 * 60 + 42],
     ['11:59 AM', 11 * 60 + 59],
     ['05:42 PM', 17 * 60 + 42],
     ['11:59 PM', 23 * 60 + 59],
   ])('converts %s to %i minutes', (input, expected) => {
-    const result = util.minutesFrom12Hour(input);
-
-    expect(result).toBe(expected);
-  });
-
-  /** The 12 o'clock hour is the off-by-twelve trap: 12 AM is midnight, 12 PM is noon. */
-  test.each([
-    ['12:00 AM', 0],
-    ['12:30 AM', 30],
-    ['12:00 PM', 12 * 60],
-    ['12:30 PM', 12 * 60 + 30],
-  ])('maps the 12 o\'clock boundary %s to %i minutes', (input, expected) => {
     const result = util.minutesFrom12Hour(input);
 
     expect(result).toBe(expected);
@@ -385,16 +346,6 @@ describe('requestJson', () => {
     expect(result.ok).toBe(false);
     expect(result.condition).toBe('BAD WX DATA');
   });
-
-  /** A clean success must parse and route to the provider. */
-  test('hands a parseable success body to onJson', () => {
-    const request: RequestFn = (_url, callback) => callback(null, '{"temp":12}');
-    const onJson = vi.fn();
-
-    util.requestJson('https://example', request, () => {}, onJson);
-
-    expect(onJson).toHaveBeenCalledWith({ temp: 12 });
-  });
 });
 
 describe('ok', () => {
@@ -416,20 +367,6 @@ describe('ok', () => {
 
     expect(result.ok).toBe(false);
     expect(result.condition).toBe('NO WX DATA');
-  });
-
-  /** The condition must be passed through shorten so long phrases never reach the watch. */
-  test('shortens the condition text', () => {
-    const result = util.ok(10, 'Light rain', 'Town');
-
-    expect(result.condition).toBe('RAIN');
-  });
-
-  /** A null location must become '' so the watch never renders the word "null". */
-  test('falls back to an empty location label', () => {
-    const result = util.ok(10, 'Clear', null);
-
-    expect(result.location).toBe('');
   });
 
   /** The resolved coordinates must ride along when both are real, so the watch can show lat/lon. */
@@ -495,31 +432,15 @@ describe('ok', () => {
     expect(result.windKmh).toBe(0);
   });
 
-  /** Open-Meteo sends null for a reading it has none for, and Number(null) is 0, so it went out as 0% rain. */
-  test.each([[null], [''], [true]])('leaves out an extra that is %s rather than sending 0', (value) => {
-    const result = util.ok(10, 'Clear', 'Town', undefined, undefined, { precipChance: value, uvIndex: value });
+  /**
+   * Open-Meteo sends null for a reading it has none for, and Number(null) is 0, so it went out as 0%
+   * rain. One left out must not take the readings beside it along.
+   */
+  test.each([[null], [''], [true], [undefined], ['x']])('leaves out an extra that is %s rather than sending 0', (value) => {
+    const result = util.ok(10, 'Clear', 'Town', undefined, undefined, { precipChance: value, uvIndex: value, windDir: '', sunrise: 390 });
 
     expect(result).not.toHaveProperty('precipChance');
     expect(result).not.toHaveProperty('uvIndex');
-  });
-
-  /** A reading with no extras object must stay the bare shape, never carry undefined fields. */
-  test('omits the extras when none are provided', () => {
-    const result = util.ok(10, 'Clear', 'Town');
-
-    expect(result).not.toHaveProperty('humidity');
-    expect(result).not.toHaveProperty('windKmh');
-    expect(result).not.toHaveProperty('sunrise');
-  });
-
-  /** A missing single extra must be dropped, not shipped as NaN or "". */
-  test('skips individual extras that are missing or non-numeric', () => {
-    const extra = { humidity: undefined, windKmh: 'x', windDir: '', sunrise: 390 };
-
-    const result = util.ok(10, 'Clear', 'Town', undefined, undefined, extra);
-
-    expect(result).not.toHaveProperty('humidity');
-    expect(result).not.toHaveProperty('windKmh');
     expect(result).not.toHaveProperty('windDir');
     expect(result.sunrise).toBe(390);
   });

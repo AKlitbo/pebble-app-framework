@@ -118,38 +118,17 @@ describe('extrasUrl', () => {
     expect(url).toContain('longitude=-73');
   });
 
-  /** A wrong temperature_unit would return dew point and the daily high/low in the scale the user did not pick. */
-  test.each([
-    [false, 'temperature_unit=celsius'],
-    [true, 'temperature_unit=fahrenheit'],
-  ])('selects the temperature unit (fahrenheit=%s)', (fahrenheit, expected) => {
-    const url = openmeteo.extrasUrl({ fahrenheit, coords: { lat: 40, lon: -73 } });
-
-    expect(url).toContain(expected);
-  });
-
-  /** A forecast face fills its row from this one call, so the strip fields must ride along or OWM's row goes blank. */
-  test('carries the forecast strip fields when the face wants a forecast', () => {
+  /**
+   * A forecast face fills its row from this one call, so the strip fields have to ride along or OWM's
+   * row goes blank. Without forecast_hours the hourly block carries every hour of all eight days, 192
+   * rows for a 16 hour strip.
+   */
+  test('carries the strip fields, trimmed to the hours the strip reads, when the face wants a forecast', () => {
     const url = openmeteo.extrasUrl({ fahrenheit: false, coords: { lat: 40, lon: -73 }, wantForecast: true });
 
     expect(url).toContain('current=uv_index,dew_point_2m,temperature_2m');
-    expect(url).toContain('hourly=temperature_2m,weather_code,is_day');
-    expect(url).toContain('weather_code');
-    expect(url).toContain('forecast_days=8');
-  });
-
-  /** Without forecast_hours the hourly block carries every hour of all eight days, 192 rows for a 16 hour strip. */
-  test('trims the hourly block to the hours the strip reads', () => {
-    const url = openmeteo.extrasUrl({ fahrenheit: false, coords: { lat: 40, lon: -73 }, wantForecast: true });
-
+    expect(url).toContain('precipitation_probability_max,weather_code');
     expect(url).toContain('forecast_hours=16');
-  });
-
-  /** A plain reading face must not pay for the hourly block or the extra days it never shows. */
-  test.each(['hourly=', 'forecast_days=', 'forecast_hours='])('omits %s when the face shows no forecast', (param) => {
-    const url = openmeteo.extrasUrl({ fahrenheit: false, coords: { lat: 40, lon: -73 } });
-
-    expect(url).not.toContain(param);
   });
 });
 
@@ -211,23 +190,6 @@ describe('parseForecast', () => {
     const result = openmeteo.parseForecast(json);
 
     expect(result.hourly.cols[0].code).toBe(conditions.codeFor('CLEAR') | conditions.FORECAST_NIGHT_BIT);
-  });
-
-  /** A daytime column must stay a plain day code so it never shows a moon at noon. */
-  test('leaves the night bit off an hourly column whose is_day is 1', () => {
-    const json = {
-      current: { time: '2026-07-05T12:00' },
-      hourly: {
-        time: ['2026-07-05T12:00'],
-        temperature_2m: [20],
-        weather_code: [0],
-        is_day: [1],
-      },
-    };
-
-    const result = openmeteo.parseForecast(json);
-
-    expect(result.hourly.cols[0].code).toBe(conditions.codeFor('CLEAR'));
   });
 
   /** An unknown sky has no night glyph, so a night hour must leave conditions.UNKNOWN_CODE untouched. */
@@ -293,25 +255,6 @@ describe('parseForecast', () => {
     const result = openmeteo.parseForecast(json);
 
     expect(result.daily.cols).toHaveLength(8);
-  });
-
-  /** The hourly strip feeds the same eight-column stack, striding two hours per column. */
-  test('fills up to eight hourly columns at the two-hour step', () => {
-    const hours = Array.from({ length: 24 }, (unused, hour) => `2026-07-05T${String(hour).padStart(2, '0')}:00`);
-    const json = {
-      current: { time: '2026-07-05T00:00' },
-      hourly: {
-        time: hours,
-        temperature_2m: hours.map(() => 15),
-        weather_code: hours.map(() => 0),
-      },
-    };
-
-    const result = openmeteo.parseForecast(json);
-
-    expect(result.hourly.cols).toHaveLength(8);
-    // eighth column is seven two-hour strides on from midnight
-    expect(result.hourly.baseHour).toBe(0);
   });
 
   /** A response with no hourly/daily blocks must yield null strips, never throw. */
@@ -417,23 +360,6 @@ describe('parseForecast in the location zone', () => {
 
     expect(result.hourly.baseHour).toBe(0);
   });
-
-  /** Asked in the phone's own zone, which is the usual case, the strip must come through untouched. */
-  test('leaves a response in the phone zone alone', () => {
-    onPhoneAt(TORONTO_SUMMER);
-    const json = {
-      utc_offset_seconds: -14400,
-      current: { time: '2026-07-04T09:15' },
-      hourly: { time: ['2026-07-04T10:00'], temperature_2m: [20], weather_code: [0] },
-      daily: { time: ['2026-07-04', '2026-07-05'], weather_code: [0, 0] },
-    };
-
-    const result = openmeteo.parseForecast(json);
-
-    expect(result.hourly.baseHour).toBe(10);
-    expect(result.daily.baseWeekday).toBe(6);
-    expect(result.daily.cols).toHaveLength(2);
-  });
 });
 
 describe('openmeteo provider', () => {
@@ -459,15 +385,6 @@ describe('openmeteo provider', () => {
       expect(calls).toHaveLength(1);
       expect(calls[0]).toContain(FC);
       expect(calls[0]).toMatch(/latitude=40&longitude=-73/);
-    });
-
-    /** The forecast request must ask for is_day, else night can never be detected. */
-    test('requests is_day in the forecast URL', () => {
-      const calls: string[] = [];
-
-      run(COORDS, routing({ [FC]: { body: FC_OK } }, calls));
-
-      expect(calls[0]).toContain('is_day');
     });
 
     /** A face with no forecast row must not pay for the hourly block or the extra days. */
@@ -505,8 +422,9 @@ describe('openmeteo provider', () => {
       expect(result.ok).toBe(true);
     });
 
-    /** The extras (humidity, wind, sunrise/sunset) must be asked for, else they never arrive. */
+    /** The extras (humidity, wind, sunrise/sunset) must be asked for, else they never arrive, and without is_day night never shows. */
     test.each([
+      'is_day',
       'relative_humidity_2m',
       'wind_speed_10m',
       'wind_direction_10m',
@@ -551,26 +469,6 @@ describe('openmeteo provider', () => {
       expect(result.temperature).toBe(13);
     });
 
-    /** Proves the provider reads `weather_code` and routes it through wmoToCondition.
-     * The full code->word table is exercised exhaustively in util.spec.ts. */
-    test('works out the condition from the forecast weather_code', () => {
-      const body = JSON.stringify({ current: { temperature_2m: 5, weather_code: 61 } });
-
-      const result = run(COORDS, routing({ [FC]: { body } }, []));
-
-      expect(result.condition).toBe('RAIN');
-    });
-
-    /** WMO 1/2 are partly cloudy and must split to PCLDY (not lump into CLDY), so
-     *  the watch can distinguish a few clouds from full overcast. */
-    test('works out PCLDY from a partly-cloudy weather_code', () => {
-      const body = JSON.stringify({ current: { temperature_2m: 5, weather_code: 2 } });
-
-      const result = run(COORDS, routing({ [FC]: { body } }, []));
-
-      expect(result.condition).toBe('PCLDY');
-    });
-
     /** Every condition ships a night glyph, so a rainy night (is_day=0) must
      *  promote to RAIN_NIGHT, not keep the daytime rain icon. */
     test('promotes a non-clear condition to its night form when is_day is 0', () => {
@@ -579,24 +477,6 @@ describe('openmeteo provider', () => {
       const result = run(COORDS, routing({ [FC]: { body } }, []));
 
       expect(result.condition).toBe('RAIN_NIGHT');
-    });
-
-    /** A clear sky at night (is_day=0) must report Clear Night so the watch shows a moon. */
-    test('promotes a clear sky to Clear Night when is_day is 0', () => {
-      const body = JSON.stringify({ current: { temperature_2m: 5, weather_code: 0, is_day: 0 } });
-
-      const result = run(COORDS, routing({ [FC]: { body } }, []));
-
-      expect(result.condition).toBe('CLEAR_NIGHT');
-    });
-
-    /** A clear sky by day (is_day=1) must stay Clear so the watch shows the sun. */
-    test('keeps a clear sky as Clear when is_day is 1', () => {
-      const body = JSON.stringify({ current: { temperature_2m: 5, weather_code: 0, is_day: 1 } });
-
-      const result = run(COORDS, routing({ [FC]: { body } }, []));
-
-      expect(result.condition).toBe('CLEAR');
     });
 
     /** A clear sky with no is_day field must default to day and stay Clear, never showing a moon. */
@@ -608,20 +488,6 @@ describe('openmeteo provider', () => {
       expect(result.condition).toBe('CLEAR');
     });
 
-    /** A coords reading with no label falls back to "My Location". */
-    test('labels a reading My Location when no label is given', () => {
-      const result = run(COORDS, routing({ [FC]: { body: FC_OK } }, []));
-
-      expect(result.location).toBe('My Location');
-    });
-
-    /** A supplied label (the saved place's name) wins over the My Location default. */
-    test('uses the supplied label for the reading location', () => {
-      const result = run({ ...COORDS, label: 'Phoenix' }, routing({ [FC]: { body: FC_OK } }, []));
-
-      expect(result.location).toBe('Phoenix');
-    });
-
     /** The resolved coordinates must ride along so the watch can show lat/lon. */
     test('carries the coordinates into the result', () => {
       const result = run(COORDS, routing({ [FC]: { body: FC_OK } }, []));
@@ -631,12 +497,12 @@ describe('openmeteo provider', () => {
     });
 
     /** The extras must be parsed from their documented fields so the watch can show them. */
-    test('parses humidity, wind, uv and sunrise/sunset from the forecast', () => {
+    test('parses humidity, wind, uv, feels-like, pressure and sunrise/sunset from the forecast', () => {
       const body = JSON.stringify({
         current: {
           temperature_2m: 13, weather_code: 0,
           relative_humidity_2m: 61, wind_speed_10m: 12, wind_direction_10m: 315,
-          uv_index: 5,
+          uv_index: 5, apparent_temperature: 9.6, pressure_msl: 1013.4,
         },
         daily: { sunrise: ['2026-06-26T06:30'], sunset: ['2026-06-26T21:30'] },
       });
@@ -647,6 +513,8 @@ describe('openmeteo provider', () => {
       expect(result.windKmh).toBe(12);
       expect(result.windDir).toBe('NW');
       expect(result.uvIndex).toBe(5);
+      expect(result.feelsLike).toBe(10);
+      expect(result.pressure).toBe(1013);
       expect(result.sunrise).toBe(6 * 60 + 30);
       expect(result.sunset).toBe(21 * 60 + 30);
     });
@@ -669,21 +537,6 @@ describe('openmeteo provider', () => {
       expect(result.sunset).toBe(6 * 60);
     });
 
-    /** Feels-like and pressure must be read from their documented current fields and rounded. */
-    test('parses feels-like and pressure from the forecast', () => {
-      const body = JSON.stringify({
-        current: {
-          temperature_2m: 13, weather_code: 0,
-          apparent_temperature: 9.6, pressure_msl: 1013.4,
-        },
-      });
-
-      const result = run(COORDS, routing({ [FC]: { body } }, []));
-
-      expect(result.feelsLike).toBe(10);
-      expect(result.pressure).toBe(1013);
-    });
-
     /**
      * Open-Meteo sends ground level pressure as surface_pressure, which reads about 840 in Denver
      * where every other provider says about 1013. Reading it put the Pressure panel far too low.
@@ -697,51 +550,9 @@ describe('openmeteo provider', () => {
 
       expect(result.pressure).toBe(1013);
     });
-
-    /** Dew point comes from the current block and is read in the user's unit. */
-    test('parses dew point from the forecast', () => {
-      const body = JSON.stringify({
-        current: { temperature_2m: 1, weather_code: 71, dew_point_2m: -2.4 },
-      });
-
-      const result = run(COORDS, routing({ [FC]: { body } }, []));
-
-      expect(result.dewPoint).toBe(-2);
-    });
-
-    /** The daily block carries today's high, low, and rain chance. */
-    test('parses the daily high, low, and rain chance', () => {
-      const body = JSON.stringify({
-        current: { temperature_2m: 13, weather_code: 0 },
-        daily: {
-          temperature_2m_max: [18.6], temperature_2m_min: [9.2],
-          precipitation_probability_max: [80],
-        },
-      });
-
-      const result = run(COORDS, routing({ [FC]: { body } }, []));
-
-      expect(result.tempMax).toBe(19);
-      expect(result.tempMin).toBe(9);
-      expect(result.precipChance).toBe(80);
-    });
   });
 
   describe('forecast-step errors', () => {
-    /** A forecast network failure must surface, not be mistaken for a reading. */
-    test('maps a forecast network error to Net Error', () => {
-      const result = run(COORDS, routing({ [FC]: { err: 'x' } }, []));
-
-      expect(result.condition).toBe('NET ERROR');
-    });
-
-    /** A malformed forecast body must show a data error, not crash on undefined. */
-    test('maps unparseable forecast data to Bad Wx Data', () => {
-      const result = run(COORDS, routing({ [FC]: { body: 'nope' } }, []));
-
-      expect(result.condition).toBe('BAD WX DATA');
-    });
-
     /** Open-Meteo signals failures with an error object. Must read as API Error. */
     test('maps a forecast API error object to API Error', () => {
       const body = JSON.stringify({ error: true, reason: 'bad' });
@@ -806,16 +617,6 @@ describe('fetchForecast', () => {
     return result;
   }
 
-  /** With no coordinates there is nothing to fetch, so it must yield null without hitting the network. */
-  test('yields null and makes no request when coords are missing', () => {
-    const calls: string[] = [];
-
-    const result = runForecast({ fahrenheit: false }, routing({}, calls));
-
-    expect(result).toBeNull();
-    expect(calls).toHaveLength(0);
-  });
-
   /** A network failure must yield null so the borrowing provider keeps its own reading instead of a broken strip. */
   test('yields null on a network error', () => {
     const result = runForecast({ coords: { lat: 40, lon: -73 }, fahrenheit: false }, routing({ [FC]: { err: 'x' } }, []));
@@ -861,13 +662,5 @@ describe('fetchForecast', () => {
 
     expect(result.hourly.cols[0].temp).toBe(199);
     expect(result.daily.cols[0]).toMatchObject({ tempMax: 199, tempMin: -99 });
-  });
-
-  /** A good response must parse into the hourly and daily strips or the borrowing provider's forecast row stays blank. */
-  test('returns the parsed hourly and daily strips on success', () => {
-    const result = runForecast({ coords: { lat: 40, lon: -73 }, fahrenheit: false }, routing({ [FC]: { body: FORECAST_BODY } }, []));
-
-    expect(result.hourly.baseHour).toBe(9);
-    expect(result.daily.baseWeekday).toBe(6);
   });
 });

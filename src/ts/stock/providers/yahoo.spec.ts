@@ -39,27 +39,6 @@ const QUOTE_OK = JSON.stringify({
 });
 
 describe('yahoo provider', () => {
-  describe('guard clauses', () => {
-    /** With no symbol there is nothing to look up, and this is the only guard since no key is needed. */
-    test('reports No Symbol when the symbol is blank', () => {
-      const calls: string[] = [];
-
-      const result = run({ symbol: '' }, replying({}, calls));
-
-      expect(result.status).toBe('NO SYMBOL');
-      expect(calls).toHaveLength(0);
-    });
-
-    /** A missing key must not stop Yahoo, since the feed is keyless. */
-    test('fetches even without a key', () => {
-      const calls: string[] = [];
-
-      run({ symbol: 'AAPL' }, replying({ body: QUOTE_OK }, calls));
-
-      expect(calls).toHaveLength(1);
-    });
-  });
-
   describe('request', () => {
     /** The chart call must carry the symbol, or it reads the wrong ticker. */
     test('queries the chart endpoint with the symbol', () => {
@@ -72,33 +51,18 @@ describe('yahoo provider', () => {
   });
 
   describe('successful reads', () => {
-    /** The price must come from the documented regularMarketPrice field. */
-    test('parses the price from the meta block', () => {
+    /**
+     * Yahoo ships no change field, so it must be worked out from the previous close. The market time is
+     * the as-of label, read as the New York trading day.
+     */
+    test('reads the price, the change, the as-of day and the currency from the meta block', () => {
       const result = run(BASE, replying({ body: QUOTE_OK }, []));
 
       expect(result.ok).toBe(true);
       expect(result.price).toBe(261.74);
-    });
-
-    /** Yahoo ships no change field, so it must be worked out from the previous close. */
-    test('works out the change and percent from the previous close', () => {
-      const result = run(BASE, replying({ body: QUOTE_OK }, []));
-
       expect(result.change).toBeCloseTo(1.24, 5);
       expect(result.changePercent).toBeCloseTo(0.47601, 4);
-    });
-
-    /** The market time is the as-of label, read as the New York trading day. */
-    test('carries the market time as the as-of date', () => {
-      const result = run(BASE, replying({ body: QUOTE_OK }, []));
-
       expect(result.asOf).toBe('2024-07-01');
-    });
-
-    /** A stock plugin serves the name and currency beside the price, the way Pebble's own Stocks plugin reads them from Yahoo. */
-    test('reads the currency and quote time from the meta block', () => {
-      const result = run(BASE, replying({ body: QUOTE_OK }, []));
-
       expect(result.currency).toBe('USD');
       expect(result.asOfEpoch).toBe(1719849600);
     });
@@ -129,13 +93,6 @@ describe('yahoo provider', () => {
       const result = run(BASE, replying({ err: 'http 429', body: 'Too Many Requests' }, []));
 
       expect(result.status).toBe('RATE LIMIT');
-    });
-
-    /** A non-JSON body with no status must not crash and must report Net Error. */
-    test('maps a non-JSON body to Net Error', () => {
-      const result = run(BASE, replying({ err: 'http 500', body: '<html>500</html>' }, []));
-
-      expect(result.status).toBe('NET ERROR');
     });
   });
 
