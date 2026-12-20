@@ -17,18 +17,6 @@
 #include <time.h>
 
 /**
- * @brief 1 when the face builds heart rate variability in, 0 when it leaves it out.
- *
- * It is built in only for a face that sets HEALTH_HRV in its appinfo's defines. With it off nothing
- * here calls into health_hrv.c, so the linker leaves that out of the face.
- */
-#if defined(HEALTH_HRV) && HEALTH_HRV
-#define HRV_BUILT 1
-#else
-#define HRV_BUILT 0
-#endif
-
-/**
  * @var s_state
  * @brief Every health number the store holds.
  */
@@ -360,7 +348,7 @@ static void notify_if_moved(uint32_t before)
  */
 static void on_health_event(HealthEventType event, void *context)
 {
-#if HRV_BUILT
+#if HEALTH_HRV_BUILT
     // a beat gap comes about once a beat while HRV samples, and reads nothing else here
     if (event == HealthEventHRVUpdate)
     {
@@ -423,7 +411,7 @@ static void cadence_poll(void)
         return;
     }
 
-#if HRV_BUILT
+#if HEALTH_HRV_BUILT
     health_hrv_poll();
 #endif
 
@@ -442,17 +430,6 @@ static void cadence_poll(void)
     notify_if_moved(before);
 }
 
-#if HRV_BUILT
-/** @brief A new HRV reading redraws the face the same way any other reading does. */
-static void hrv_changed(void)
-{
-    if (s_cb)
-    {
-        s_cb();
-    }
-}
-#endif
-
 // --- public API ---
 
 void health_store_subscribe(void (*cb)(void))
@@ -470,14 +447,14 @@ void health_store_redraw(void)
 
 void health_store_deinit(void)
 {
-#if HRV_BUILT
+#if HEALTH_HRV_BUILT
     health_hrv_stop();
 #endif
 }
 
 void health_store_set_hrv_period(uint16_t period_sec)
 {
-#if HRV_BUILT
+#if HEALTH_HRV_BUILT
     health_hrv_set_period(period_sec);
 #else
     (void)period_sec;
@@ -487,7 +464,7 @@ void health_store_set_hrv_period(uint16_t period_sec)
 void health_store_set_hrv_rules(uint16_t still_mg, uint16_t walk_steps, uint16_t settle_gaps, HrvCount count,
                                 bool keep_all, bool live_redraw)
 {
-#if HRV_BUILT
+#if HEALTH_HRV_BUILT
     health_hrv_set_rules(still_mg, walk_steps, settle_gaps, count, keep_all, live_redraw);
 #else
     (void)still_mg;
@@ -573,20 +550,9 @@ void health_store_init(HealthConfig cfg, const HealthSeed *seed)
         refresh_activity(true);
     }
 
-#if HRV_BUILT
+#if HEALTH_HRV_BUILT
     // HRV takes the same live and seed as the rest, so a seeded store never asks the watch for beat gaps
-    HealthHrvConfig hrv = {
-        .live = cfg.live,
-        .period_sec = cfg.hrv_period_sec,
-        .still_mg = cfg.hrv_still_mg,
-        .walk_steps = cfg.hrv_walk_steps,
-        .settle_gaps = cfg.hrv_settle_gaps,
-        .count = cfg.hrv_count,
-        .keep_all = cfg.hrv_keep_all,
-        .live_redraw = cfg.hrv_live_redraw,
-        .persist_key = cfg.hrv_persist_key,
-    };
-    health_hrv_start(&hrv, seed ? seed->hrv_ms : 0, seed ? seed->hrv_log : NULL, hrv_changed);
+    health_hrv_start(&cfg, seed, health_store_redraw);
 #endif
 }
 
@@ -604,7 +570,7 @@ int health_store_distance_m(void) { return s_state.distance_m; }
 
 int health_store_hrv_ms(void)
 {
-#if HRV_BUILT
+#if HEALTH_HRV_BUILT
     return health_hrv_ms();
 #else
     return -1;
@@ -613,7 +579,7 @@ int health_store_hrv_ms(void)
 
 bool health_store_hrv_sampling(void)
 {
-#if HRV_BUILT
+#if HEALTH_HRV_BUILT
     return health_hrv_sampling();
 #else
     return false;
@@ -622,7 +588,7 @@ bool health_store_hrv_sampling(void)
 
 bool health_store_hrv_measuring(void)
 {
-#if HRV_BUILT
+#if HEALTH_HRV_BUILT
     return health_hrv_measuring();
 #else
     return false;
@@ -631,7 +597,7 @@ bool health_store_hrv_measuring(void)
 
 bool health_store_hrv_recent(int back, HrvBurst *out)
 {
-#if HRV_BUILT
+#if HEALTH_HRV_BUILT
     return health_hrv_recent(back, out);
 #else
     (void)back;
@@ -642,7 +608,7 @@ bool health_store_hrv_recent(int back, HrvBurst *out)
 
 bool health_store_hrv_live(int *score, int *steps, int *held_sec)
 {
-#if HRV_BUILT
+#if HEALTH_HRV_BUILT
     return health_hrv_live(score, steps, held_sec);
 #else
     (void)score;
@@ -654,7 +620,7 @@ bool health_store_hrv_live(int *score, int *steps, int *held_sec)
 
 uint16_t health_store_hrv_still_mg(void)
 {
-#if HRV_BUILT
+#if HEALTH_HRV_BUILT
     return health_hrv_still_mg();
 #else
     return HRV_MOTION_STILL_DEFAULT;
@@ -663,7 +629,7 @@ uint16_t health_store_hrv_still_mg(void)
 
 uint16_t health_store_hrv_walk_steps(void)
 {
-#if HRV_BUILT
+#if HEALTH_HRV_BUILT
     return health_hrv_walk_steps();
 #else
     return HRV_WALK_STEPS_DEFAULT;
@@ -672,7 +638,7 @@ uint16_t health_store_hrv_walk_steps(void)
 
 uint16_t health_store_hrv_settle_gaps(void)
 {
-#if HRV_BUILT
+#if HEALTH_HRV_BUILT
     return health_hrv_settle_gaps();
 #else
     return HRV_SETTLE_GAPS;
@@ -681,7 +647,7 @@ uint16_t health_store_hrv_settle_gaps(void)
 
 const HrvLog *health_store_hrv_log(void)
 {
-#if HRV_BUILT
+#if HEALTH_HRV_BUILT
     return health_hrv_log();
 #else
     // a face without HRV still links panels that read the log, so they get one that is empty

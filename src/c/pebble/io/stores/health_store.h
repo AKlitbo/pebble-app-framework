@@ -40,6 +40,20 @@
 #define HEALTH_HR_SENSOR 0
 #endif
 
+/**
+ * @brief 1 when heart rate variability is built in, 0 when it is left out.
+ *
+ * It is built in for a face that sets HEALTH_HRV in its appinfo's defines, on a watch with a heart
+ * rate sensor. The define is set for every watch a face builds for, so this is what leaves HRV out
+ * on gabbro. With it off nothing calls into health_hrv.c, so the linker leaves that out of the face.
+ * The HRV fields and seeds are then ignored, and the HRV getters answer none.
+ */
+#if defined(HEALTH_HRV) && HEALTH_HRV && HEALTH_HR_SENSOR
+#define HEALTH_HRV_BUILT 1
+#else
+#define HEALTH_HRV_BUILT 0
+#endif
+
 struct HealthConfig;
 struct HealthSeed;
 
@@ -92,8 +106,8 @@ typedef struct HealthConfig
     bool     active;       ///< Read the active minutes total
     bool     calories;     ///< Read the active calories total
     bool     distance;     ///< Read the walked distance, including for a steps readout that can show it instead
-    // heart rate variability only runs in a face built with HEALTH_HRV in its appinfo's defines.
-    // these are ignored otherwise, so a face without it carries none of the code
+    // heart rate variability only runs where HEALTH_HRV_BUILT is 1, which takes HEALTH_HRV in the
+    // appinfo's defines and a watch with a heart rate sensor. these are ignored anywhere else
     uint16_t hrv_period_sec;    ///< How often the watch takes a burst of beat gaps, in seconds, or 0 for no HRV
     uint16_t hrv_still_mg;      ///< The most the wrist may move for a burst to be still, in milli-g a sample, or 0 for HRV_MOTION_STILL_DEFAULT
     uint16_t hrv_walk_steps;    ///< The steps through a burst that make it a walk, or 0 for HRV_WALK_STEPS_DEFAULT
@@ -237,8 +251,8 @@ int health_store_active_min(void);
 int health_store_distance_m(void);
 
 /**
- * @brief Heart rate variability as RMSSD in ms, or -1 if we have not got one, it went stale, or the
- * face is built without HEALTH_HRV.
+ * @brief Heart rate variability as RMSSD in ms, or -1 if we have not got one, it went stale, or it
+ * is not built in.
  *
  * Only a watch whose sensor reports beat gaps gives readings, which today is the Pebble Time 2.
  */
@@ -248,7 +262,7 @@ int health_store_hrv_ms(void);
  * @brief Whether the watch took the last request for beat gaps.
  *
  * False on a watch without the sensor, with heart rate turned off in the watch's Health settings,
- * with a period of 0, or in a face built without HEALTH_HRV.
+ * with a period of 0, or where HRV is not built in.
  *
  * @return True while the watch is sampling for HRV.
  */
@@ -257,7 +271,7 @@ bool health_store_hrv_sampling(void);
 /**
  * @brief Whether a burst of beat gaps is being measured right now, with the sensor held on.
  *
- * @return True for the 40 to 90 seconds a burst is held, false otherwise and in a face built without HEALTH_HRV.
+ * @return True for the 40 to 90 seconds a burst is held, false otherwise and where HRV is not built in.
  */
 bool health_store_hrv_measuring(void);
 
@@ -265,8 +279,8 @@ bool health_store_hrv_measuring(void);
  * @brief The HRV readings kept for the panels: the latest few with what the wearer was doing,
  * today by the hour, last night's average, and the latest of each kind.
  *
- * Read it with the hrv_log functions in health/hrv_log.h. A face built without HEALTH_HRV gets an
- * empty log, so a panel that reads it still draws.
+ * Read it with the hrv_log functions in health/hrv_log.h. Where HRV is not built in the log is
+ * empty, so a panel that reads it still draws.
  *
  * @return The log. Never NULL.
  */
@@ -278,7 +292,7 @@ const HrvLog *health_store_hrv_log(void);
  *
  * @param back 0 for the newest.
  * @param[out] out The burst.
- * @return False when there is none that far back, or in a face built without HEALTH_HRV.
+ * @return False when there is none that far back, or where HRV is not built in.
  */
 bool health_store_hrv_recent(int back, HrvBurst *out);
 
@@ -288,7 +302,7 @@ bool health_store_hrv_recent(int back, HrvBurst *out);
  * @param[out] score Its movement score so far, or -1 before there is one.
  * @param[out] steps Its steps so far, or -1 when not known.
  * @param[out] held_sec How long it has been held.
- * @return False when no burst is being held, or in a face built without HEALTH_HRV.
+ * @return False when no burst is being held, or where HRV is not built in.
  */
 bool health_store_hrv_live(int *score, int *steps, int *held_sec);
 

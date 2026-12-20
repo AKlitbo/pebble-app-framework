@@ -358,47 +358,33 @@ static void hold_start(uint32_t now_sec)
 }
 
 /**
- * @brief Lets the sensor go back to the face's period once a burst is measured.
+ * @brief Ends the burst being held: files its reading, or notes it as dropped for a readout that shows
+ * each burst, and lets the sensor go back to the face's period.
  *
+ * Beats that came outside a hold have no score and never make a reading, so with no burst held this
+ * does nothing.
+ *
+ * @param ms The reading in ms, or -1 when the burst gave none.
  * @param now_sec The time now, in seconds.
  */
-static void hold_end(uint32_t now_sec)
+static void end_burst(int ms, uint32_t now_sec)
 {
     if (!s_holding)
     {
         return;
     }
 
-    hold_drop();
-    request(s_period_sec, now_sec);
-}
-
-/**
- * @brief Ends a burst whose beats went quiet: files what it measured, or notes it as dropped for a
- * readout that shows each burst, and lets the sensor go.
- *
- * Beats that came outside a hold have no score and never make a reading, so their run is only
- * emptied.
- *
- * @param now_sec The time now, in seconds.
- */
-static void end_quiet_burst(uint32_t now_sec)
-{
-    int finished = hrv_run_finish(&s_run);
-    if (!s_holding)
+    if (ms >= 0)
     {
-        return;
-    }
-
-    if (finished >= 0)
-    {
-        record(finished, now_sec);
+        record(ms, now_sec);
     }
     else
     {
         note_burst(-1, now_sec, false);
     }
-    hold_end(now_sec);
+
+    hold_drop();
+    request(s_period_sec, now_sec);
 }
 
 // --- called by the health store ---
@@ -424,7 +410,7 @@ void health_hrv_on_gap(void)
         // poll would have filed it
         if (s_run.last_at != 0)
         {
-            end_quiet_burst(now);
+            end_burst(hrv_run_finish(&s_run), now);
         }
         s_settle = s_settle_gaps;
         hold_start(now);
@@ -455,17 +441,10 @@ void health_hrv_on_gap(void)
         // held on for a reading nothing shows. the arrival time is kept, so the beats that follow
         // are not taken for a new burst
         s_run.finished_diffs = s_run.diffs;
-        note_burst(-1, now, false);
+        end_burst(-1, now);
         hrv_run_reset(&s_run);
         s_run.last_at = now;
-        hold_end(now);
         return;
-    }
-
-    // beats outside a hold have no score and never make a reading
-    if (!s_holding)
-    {
-        finished = -1;
     }
 
     bool over = s_holding && hrv_hold_over(s_held_since, now);
@@ -475,21 +454,11 @@ void health_hrv_on_gap(void)
         // still trickling in after the hold do not read as a new burst and start another one
         finished = hrv_run_finish(&s_run);
         s_run.last_at = now;
-        if (finished < 0)
-        {
-            // too few beats to give a reading, which a readout that shows each burst still shows
-            note_burst(-1, now, false);
-        }
-    }
-
-    if (finished >= 0)
-    {
-        record(finished, now);
     }
 
     if (finished >= 0 || over)
     {
-        hold_end(now);
+        end_burst(finished, now);
     }
 #endif
 }
@@ -549,7 +518,7 @@ void health_hrv_poll(void)
 
     if (hrv_run_quiet(&s_run, now))
     {
-        end_quiet_burst(now);
+        end_burst(hrv_run_finish(&s_run), now);
     }
 
     if (s_ms >= 0 && hrv_reading_stale(s_measured_at, now, s_period_sec))
@@ -594,22 +563,25 @@ static void show_latest_logged(uint32_t now_sec)
     }
 }
 
-void health_hrv_start(const HealthHrvConfig *cfg, int seed_ms, const HrvLog *seed_log, void (*changed)(void))
+void health_hrv_start(const HealthConfig *cfg, const HealthSeed *seed, void (*changed)(void))
 {
+    int seed_ms = seed ? seed->hrv_ms : 0;
+    const HrvLog *seed_log = seed ? seed->hrv_log : NULL;
+
     s_changed = changed;
 
     // a health store started again live, such as on a settings save, keeps the burst being added
     // up and the reading shown. only the rules can have changed
     if (s_live && cfg->live)
     {
-        health_hrv_set_rules(cfg->still_mg, cfg->walk_steps, cfg->settle_gaps, cfg->count, cfg->keep_all,
-                             cfg->live_redraw);
-        health_hrv_set_period(cfg->period_sec);
+        health_hrv_set_rules(cfg->hrv_still_mg, cfg->hrv_walk_steps, cfg->hrv_settle_gaps, cfg->hrv_count,
+                             cfg->hrv_keep_all, cfg->hrv_live_redraw);
+        health_hrv_set_period(cfg->hrv_period_sec);
         return;
     }
 
     bool live = cfg->live;
-    uint16_t period_sec = cfg->period_sec;
+    uint16_t period_sec = cfg->hrv_period_sec;
 
     // started again on its seed, the request an earlier start made has to stop here, since nothing
     // else would stop it
@@ -619,10 +591,10 @@ void health_hrv_start(const HealthHrvConfig *cfg, int seed_ms, const HrvLog *see
     s_period_sec = period_sec;
     s_sampling = false;
     hold_drop();
-    health_hrv_set_rules(cfg->still_mg, cfg->walk_steps, cfg->settle_gaps, cfg->count, cfg->keep_all,
-                         cfg->live_redraw);
+    health_hrv_set_rules(cfg->hrv_still_mg, cfg->hrv_walk_steps, cfg->hrv_settle_gaps, cfg->hrv_count,
+                         cfg->hrv_keep_all, cfg->hrv_live_redraw);
     // a seeded log is a fixture, so it never goes to flash over the wearer's own
-    s_persist_key = seed_log ? 0 : cfg->persist_key;
+    s_persist_key = seed_log ? 0 : cfg->hrv_persist_key;
     memset(s_recent, 0, sizeof(s_recent));
     s_recent_head = 0;
     s_settle = 0;

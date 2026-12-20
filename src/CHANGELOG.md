@@ -17,6 +17,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 #### Changed
 
 - The phone build now leaves out the code of every provider a face's `providers` list does not name. A calendar listed as `["plugin"]` ships neither the iCal reader nor ical.js. A kind left out of `providers` still carries every provider.
+- `HEALTH_HRV` no longer builds heart rate variability for a watch with no heart rate sensor, such as gabbro. The HRV calls still compile there and read none, and an HRV seed shows nothing. `HEALTH_HRV_BUILT` says where HRV is built in.
 
 ### Plugin Changes
 

@@ -145,7 +145,7 @@ Heart rate variability is how much the gap between one heartbeat and the next ch
 
 The sampling, the holds, and the movement check are in [`health_hrv.c`](../../src/c/pebble/io/stores/health_hrv.c), which only the store calls. The arithmetic, which beats count and how a run adds up, is [`hrv_run.c`](../../src/c/core/health/hrv_run.c), and the movement score is [`hrv_motion.c`](../../src/c/core/health/hrv_motion.c), both under `src/c/core/health/` with specs that run on a PC. A reading a few ms out still looks right on the wrist, so the arithmetic is pinned there.
 
-**Turning It On.** HRV is built in only for a face that sets it in its appinfo's `defines`, as `"HEALTH_HRV": 1`. Without it the HRV fields are ignored, the getters answer none, and the linker leaves the code out. A face with it asks for a period in its config:
+**Turning It On.** HRV is built in only for a face that sets it in its appinfo's `defines`, as `"HEALTH_HRV": 1`, and only on a watch with a heart rate sensor. Anywhere else the HRV fields and seeds are ignored, the getters answer none, and the linker leaves the code out. The define is set for every watch a face builds for, so a face that also builds for gabbro makes the same calls there and reads none. `HEALTH_HRV_BUILT` in `health_store.h` is 1 where HRV is built in, for a face that leaves a panel out where it is not. A face with HRV asks for a period in its config:
 
 ```c
 health_store_init((HealthConfig){.live = true, .hrv_period_sec = 300,
@@ -164,7 +164,7 @@ health_store_deinit();
 
 **Stop It in Deinit.** The watch keeps an app's request for beat gaps going for an hour after the app closes. A face that leaves out `health_store_deinit` has the sensor sampling for that hour whenever the wearer opens an app from it.
 
-**Which Watches Give a Reading.** Only a sensor that reports beat gaps gives readings, and today that is the Pebble Time 2, on emery. Gabbro and flint have no heart rate sensor, and the watch turns the request down. So does a Time 2 with heart rate turned off in its Health settings. `health_store_hrv_sampling` says whether the watch took the request. The store asks again on the face's cadence when the watch turned it down, or when no gap has come for as long as a reading takes to go stale. The asks are spaced by that same wait, three sample periods and never less than half an hour. A wearer who turns heart rate back on gets readings again without restarting the face, and a watch with no sensor is asked about twice an hour.
+**Which Watches Give a Reading.** Only a sensor that reports beat gaps gives readings, and today that is the Pebble Time 2, on emery. Gabbro and flint have no heart rate sensor, so HRV is not built in there. A Time 2 with heart rate turned off in its Health settings turns the request down. `health_store_hrv_sampling` says whether the watch took the request. The store asks again on the face's cadence when the watch turned it down, or when no gap has come for as long as a reading takes to go stale. The asks are spaced by that same wait, three sample periods and never less than half an hour. A wearer who turns heart rate back on gets readings again without restarting the face, and a watch that keeps turning it down is asked about twice an hour.
 
 ### Holding a Burst
 
@@ -200,4 +200,4 @@ One gap on its own is just the heart rate said another way. What changes with re
 
 **A Reading Goes Stale.** With the watch off the wrist no run finishes, and the last reading would sit on screen for good. So a reading goes back to none once three sample periods pass without a new one, and never sooner than half an hour. A clock the phone sets back counts as no time passed, both here and for the 15 second pause.
 
-**What It Costs.** A held burst keeps the sensor on for up to 90 seconds, and asking for beat gaps also has the watch read the heart rate, so the heart rate readout and graph get fresher as a side effect. The gaps arrive about once a beat, but only a finished run changes the reading, so the face redraws when the number moves and not on every beat. With a persist key the store writes the log to flash once a reading, which is once a sample period at most. A face built without `HEALTH_HRV` carries none of the code.
+**What It Costs.** A held burst keeps the sensor on for up to 90 seconds, and asking for beat gaps also has the watch read the heart rate, so the heart rate readout and graph get fresher as a side effect. The gaps arrive about once a beat, but only a finished run changes the reading, so the face redraws when the number moves and not on every beat. With a persist key the store writes the log to flash once a reading, which is once a sample period at most. A build with `HEALTH_HRV_BUILT` at 0 carries none of the code.
