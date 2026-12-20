@@ -6,6 +6,7 @@
  */
 #include "system/settings/settings.h"
 #include "system/settings/plugin_source.h"
+#include "system/settings/setting_number.h"
 #include "system/settings/settings_chain.h"
 
 #include "io/tuple_read.h"
@@ -27,8 +28,8 @@ static const SettingsSchema *s_primary;
 static bool s_was_fresh;
 /// Known fields indexed by id for typed reads, drawn from every schema in the chain
 static const SettingField *s_by_id[SETTING_COUNT];
-/// The schema that owns each indexed field, so a typed read hits the right blob
-static const SettingsSchema *s_owner_by_id[SETTING_COUNT];
+/// Where each indexed field's value is kept, in whichever schema's blob holds it
+static uint8_t *s_value_by_id[SETTING_COUNT];
 
 #if PLUGIN_SOURCE_KEEPS_ANY
 /// The weather, calendar, and stock source choices, kept for the phone and never read on the watch
@@ -67,7 +68,7 @@ static const SettingsSchema *s_tail;
  * @param field The setting field to get the pointer for.
  * @return A pointer to the field's storage.
  */
-static void *field_ptr(const SettingsSchema *schema, const SettingField *field)
+static uint8_t *field_ptr(const SettingsSchema *schema, const SettingField *field)
 {
     return (uint8_t *)schema->blob + field->offset;
 }
@@ -95,17 +96,17 @@ static void set_version(const SettingsSchema *schema, uint8_t version)
 }
 
 /**
- * @brief Index every schema's known fields by id, remembering the owning schema.
+ * @brief Index every schema's known fields by id, with where each one's value is kept.
  *
  * So a shared read is a direct lookup. Face-only fields (id >= SETTING_COUNT)
  * are skipped. The face reads those off its own struct. The whole chain is
  * indexed, so a shared field may live in any schema (primary or companion) and
- * the owner table keeps the typed read pointed at the right blob.
+ * the value table keeps the typed read pointed at the right blob.
  */
 static void build_index(void)
 {
     memset(s_by_id, 0, sizeof(s_by_id));
-    memset(s_owner_by_id, 0, sizeof(s_owner_by_id));
+    memset(s_value_by_id, 0, sizeof(s_value_by_id));
 
     EACH_SCHEMA(schema)
     {
@@ -115,7 +116,7 @@ static void build_index(void)
             if (field->id < SETTING_COUNT)
             {
                 s_by_id[field->id] = field;
-                s_owner_by_id[field->id] = schema;
+                s_value_by_id[field->id] = field_ptr(schema, field);
             }
         }
     }
@@ -169,6 +170,36 @@ static uint32_t color_to_hex(uint8_t argb)
 }
 
 /**
+ * @brief Put one field on its fresh-install default.
+ *
+ * @param schema The schema that owns the field.
+ * @param field The field to reset.
+ */
+static void set_default(const SettingsSchema *schema, const SettingField *field)
+{
+    uint8_t *value = field_ptr(schema, field);
+
+    switch (field->type)
+    {
+        case SETTING_BOOL:
+            *value = field->default_num != 0;
+            break;
+
+        case SETTING_ENUM_U8:
+            *value = (uint8_t)field->default_num;
+            break;
+
+        case SETTING_CSTRING:
+            cstring_fit((char *)value, field->default_str, field->size);
+            break;
+
+        case SETTING_COLOR:
+            *value = color_from_hex(field->default_num);
+            break;
+    }
+}
+
+/**
  * @brief Seed every field of one schema with its fresh-install default.
  *
  * The whole blob is zeroed first, so a schema that declares no fields (one the face fills in
@@ -184,56 +215,45 @@ static void apply_defaults(const SettingsSchema *schema)
 
     for (uint8_t i = 0; i < schema->field_count; i++)
     {
-        const SettingField *field = &schema->fields[i];
-        void *ptr = field_ptr(schema, field);
-
-        switch (field->type)
-        {
-            case SETTING_BOOL:
-                *(bool *)ptr = (field->default_num != 0);
-                break;
-
-            case SETTING_ENUM_U8:
-                *(uint8_t *)ptr = (uint8_t)field->default_num;
-                break;
-
-            case SETTING_CSTRING:
-                cstring_fit((char *)ptr, field->default_str, field->size);
-                break;
-
-            case SETTING_COLOR:
-                *(uint8_t *)ptr = color_from_hex(field->default_num);
-                break;
-        }
+        set_default(schema, &schema->fields[i]);
     }
 }
 
 /**
- * @brief Clamp a damaged cstring back to its default.
- *
- * Valid means NUL-terminated within the buffer, free of control bytes, and non-empty unless the
- * field's own default is empty. A place name can arrive as UTF-8, so anything from 0x20 up counts
- * as text and is left alone.
+ * @brief Whether a field holds a value its type allows, which a damaged blob may not.
  *
  * @param schema The schema that owns the field.
- * @param field The setting field to sanitize.
- * @return true if the string was corrected, false otherwise.
+ * @param field The field to check.
+ * @return True when the value can be used as it is.
  */
-static bool sanitize_cstring(const SettingsSchema *schema, const SettingField *field)
+static bool is_legal(const SettingsSchema *schema, const SettingField *field)
 {
-    char *str = (char *)field_ptr(schema, field);
+    const uint8_t *value = field_ptr(schema, field);
 
-    if (cstring_setting_is_clean(str, field->size, field->default_str))
+    switch (field->type)
     {
-        return false;
+        case SETTING_BOOL:
+            return *value <= 1;
+
+        case SETTING_ENUM_U8:
+            return *value < field->enum_count;
+
+        case SETTING_CSTRING:
+            // ends within its buffer, holds no control bytes, and is only empty when its default is.
+            // a place name can arrive as UTF-8, so anything from 0x20 up counts as text
+            return cstring_setting_is_clean((const char *)value, field->size, field->default_str);
+
+        case SETTING_COLOR:
+            // every colour the watch can paint is opaque, so a byte without both alpha
+            // bits set came from a damaged blob rather than a picker
+            return (*value & 0xC0) == 0xC0;
     }
 
-    cstring_fit(str, field->default_str, field->size);
     return true;
 }
 
 /**
- * @brief Clamp every field of one schema to a legal value.
+ * @brief Put every field of one schema that holds an illegal value back on its default.
  *
  * Ensures a damaged blob never renders as garbage.
  *
@@ -247,40 +267,10 @@ static bool sanitize(const SettingsSchema *schema)
     for (uint8_t i = 0; i < schema->field_count; i++)
     {
         const SettingField *field = &schema->fields[i];
-        uint8_t *byte = (uint8_t *)field_ptr(schema, field);
-
-        switch (field->type)
+        if (!is_legal(schema, field))
         {
-            case SETTING_BOOL:
-                // a corrupt blob can leave a byte outside 0/1 so reset to the default
-                if (*byte > 1)
-                {
-                    *byte = (uint8_t)(field->default_num != 0);
-                    changed = true;
-                }
-                break;
-
-            case SETTING_ENUM_U8:
-                if (*byte >= field->enum_count)
-                {
-                    *byte = (uint8_t)field->default_num;
-                    changed = true;
-                }
-                break;
-
-            case SETTING_CSTRING:
-                changed |= sanitize_cstring(schema, field);
-                break;
-
-            case SETTING_COLOR:
-                // every colour the watch can paint is opaque, so a byte without both alpha
-                // bits set came from a damaged blob rather than a picker
-                if ((*byte & 0xC0) != 0xC0)
-                {
-                    *byte = color_from_hex(field->default_num);
-                    changed = true;
-                }
-                break;
+            set_default(schema, field);
+            changed = true;
         }
     }
 
@@ -368,13 +358,29 @@ static void load_schema(const SettingsSchema *schema)
 
 #if PLUGIN_SOURCE_KEEPS_ANY
 /**
+ * @brief Logs a face field on a key the framework keeps itself.
+ *
+ * Both copies take every save, so the setting still works, but the watch then sends the key twice.
+ *
+ * @param head The face's first schema, or NULL.
+ * @param key The address of the `MESSAGE_KEY_*` the framework keeps.
+ * @param name The key's name, for the log.
+ */
+static void check_doubled(const SettingsSchema *head, const uint32_t *key, const char *name)
+{
+    if (settings_chain_has_field(head, key))
+    {
+        APP_LOG(APP_LOG_LEVEL_ERROR, "settings: the framework keeps %s, take it out", name);
+    }
+}
+
+/**
  * @brief Takes the framework's schema on, unless a face schema already holds its key, and logs a face
  * field that doubles one the framework keeps.
  *
  * A face schema on the framework's key would have the two overwrite each other on every save, so the
- * face's settings win and the choice is not kept. A doubled field still works, since both copies take
- * every save, but the watch then sends the key twice. The framework cannot see the keys a face hands
- * its stores, so a store on the same key goes unnoticed here.
+ * face's settings win and the choice is not kept. The framework cannot see the keys a face hands its
+ * stores, so a store on the same key goes unnoticed here.
  *
  * @param head The face's first schema, or NULL.
  */
@@ -384,30 +390,18 @@ static void take_plugin_source(const SettingsSchema *head)
 
     if (settings_chain_has_key(head, SETTINGS_PLUGIN_SOURCE_KEY))
     {
-        APP_LOG(APP_LOG_LEVEL_ERROR, "settings: key %d is the framework's plugin source key, so the source choice is not kept. Move the face's schema to another key",
-                SETTINGS_PLUGIN_SOURCE_KEY);
+        APP_LOG(APP_LOG_LEVEL_ERROR, "settings: key %d is the framework's, no source kept", SETTINGS_PLUGIN_SOURCE_KEY);
         s_tail = NULL;
     }
 
 #if PLUGIN_SOURCE_KEEPS_WEATHER
-    if (settings_chain_has_field(head, &MESSAGE_KEY_WEATHER_PROVIDER))
-    {
-        APP_LOG(APP_LOG_LEVEL_ERROR, "settings: the framework keeps WEATHER_PROVIDER, so take the face's own field on it out");
-    }
+    check_doubled(head, &MESSAGE_KEY_WEATHER_PROVIDER, "WEATHER_PROVIDER");
 #endif
-
 #if PLUGIN_SOURCE_KEEPS_CALENDAR
-    if (settings_chain_has_field(head, &MESSAGE_KEY_CALENDAR_SOURCE))
-    {
-        APP_LOG(APP_LOG_LEVEL_ERROR, "settings: the framework keeps CALENDAR_SOURCE, so take the face's own field on it out");
-    }
+    check_doubled(head, &MESSAGE_KEY_CALENDAR_SOURCE, "CALENDAR_SOURCE");
 #endif
-
 #if PLUGIN_SOURCE_KEEPS_STOCK
-    if (settings_chain_has_field(head, &MESSAGE_KEY_STOCK_PROVIDER))
-    {
-        APP_LOG(APP_LOG_LEVEL_ERROR, "settings: the framework keeps STOCK_PROVIDER, so take the face's own field on it out");
-    }
+    check_doubled(head, &MESSAGE_KEY_STOCK_PROVIDER, "STOCK_PROVIDER");
 #endif
 }
 #endif
@@ -476,22 +470,19 @@ void settings_mark_restored(void)
 // none of them makes
 uint8_t settings_u8(SettingId id)
 {
-    const SettingField *field = s_by_id[id];
-    return field ? *(uint8_t *)field_ptr(s_owner_by_id[id], field) : 0;
+    return s_value_by_id[id] ? *s_value_by_id[id] : 0;
 }
 
 const char *settings_str(SettingId id)
 {
-    const SettingField *field = s_by_id[id];
-    return field ? (const char *)field_ptr(s_owner_by_id[id], field) : "";
+    return s_value_by_id[id] ? (const char *)s_value_by_id[id] : "";
 }
 
 void settings_set_u8(SettingId id, uint8_t value)
 {
-    const SettingField *field = s_by_id[id];
-    if (field)
+    if (s_value_by_id[id])
     {
-        *(uint8_t *)field_ptr(s_owner_by_id[id], field) = value;
+        *s_value_by_id[id] = value;
     }
 }
 
@@ -566,7 +557,7 @@ bool settings_serialize(DictionaryIterator *iter)
         for (uint8_t i = 0; i < schema->field_count; i++)
         {
             const SettingField *field = &schema->fields[i];
-            uint8_t *byte = (uint8_t *)field_ptr(schema, field);
+            const uint8_t *byte = field_ptr(schema, field);
 
             DictionaryResult result = DICT_OK;
 
@@ -585,7 +576,7 @@ bool settings_serialize(DictionaryIterator *iter)
                 }
 
                 case SETTING_CSTRING:
-                    result = dict_write_cstring(iter, *field->message_key, (char *)byte);
+                    result = dict_write_cstring(iter, *field->message_key, (const char *)byte);
                     break;
 
                 case SETTING_COLOR:
@@ -620,6 +611,58 @@ SettingsInbound settings_apply_inbox_holding(DictionaryIterator *iter, bool (*he
 }
 #endif
 
+/**
+ * @brief Store what the phone sent for one field, when it is a value the field can take and not the
+ * one it already holds.
+ *
+ * @param schema The schema that owns the field.
+ * @param field The field the tuple is for.
+ * @param tuple The tuple the phone sent.
+ * @return True when the field's value changed.
+ */
+static bool store_inbound(const SettingsSchema *schema, const SettingField *field, const Tuple *tuple)
+{
+    uint8_t *value = field_ptr(schema, field);
+
+    if (field->type == SETTING_CSTRING)
+    {
+        // an empty save only means "no value" for a field whose default is empty, such as a
+        // picker whose None is "". any other field keeps what it holds rather than blanking
+        const char *text = tuple_str_or(tuple, NULL);
+        bool empty_is_a_value = !field->default_str || field->default_str[0] == '\0';
+        if (!text || (text[0] == '\0' && !empty_is_a_value) ||
+            cstring_fit_same((const char *)value, text, field->size))
+        {
+            return false;
+        }
+
+        cstring_fit((char *)value, text, field->size);
+        return true;
+    }
+
+    uint8_t next;
+    if (field->type == SETTING_COLOR)
+    {
+        // a colour is read as an int only, since text could be hex such as "FF0000" and reading it as
+        // decimal would land on the wrong colour. -1 is outside the 0xRRGGBB range the picker sends,
+        // so it doubles as the "wrong wire type" signal and the field keeps whatever it already held
+        int32_t hex = tuple_int_or(tuple, -1);
+        next = hex < 0 ? *value : color_from_hex((uint32_t)hex);
+    }
+    else
+    {
+        next = setting_number_byte(field, tuple_number_or(tuple, SETTING_NUMBER_NONE), *value);
+    }
+
+    if (next == *value)
+    {
+        return false;
+    }
+
+    *value = next;
+    return true;
+}
+
 SettingsInbound settings_apply_inbox(DictionaryIterator *iter)
 {
     SettingsInbound result = {false, false, false};
@@ -644,103 +687,13 @@ SettingsInbound settings_apply_inbox(DictionaryIterator *iter)
             }
 #endif
 
-            void *ptr = field_ptr(schema, field);
-
-            switch (field->type)
+            // only a field that moved counts, not every field the save carried. the config page sends
+            // the whole page each time, and a fresh weather fetch hangs off weather_changed
+            if (!store_inbound(schema, field, tuple))
             {
-                case SETTING_BOOL:
-                {
-                    // a toggle comes as an int or as digits. -1 is a value the phone never sends
-                    // for one, so it doubles as the mark for anything else and the field keeps
-                    // whatever it already held
-                    int32_t on = tuple_number_or(tuple, -1);
-                    if (on < 0)
-                    {
-                        continue;
-                    }
-
-                    bool value = (on == 1);
-                    if (*(bool *)ptr == value)
-                    {
-                        continue;
-                    }
-
-                    *(bool *)ptr = value;
-                    break;
-                }
-
-                case SETTING_ENUM_U8:
-                {
-                    // a select arrives as text and a face's own component can send an int, and
-                    // both read the same. -1 marks anything else, such as an empty select or a
-                    // word, and the field keeps what it held rather than taking the first choice.
-                    // digits too big for an int32_t read as INT32_MAX and reset to the default below
-                    int32_t value = tuple_number_or(tuple, -1);
-                    if (value == -1)
-                    {
-                        continue;
-                    }
-
-                    if (value < 0 || value >= field->enum_count)
-                    {
-                        value = (int32_t)field->default_num;  // out-of-range from the phone so clamp to default
-                    }
-
-                    if (*(uint8_t *)ptr == (uint8_t)value)
-                    {
-                        continue;
-                    }
-
-                    *(uint8_t *)ptr = (uint8_t)value;
-                    break;
-                }
-
-                case SETTING_CSTRING:
-                {
-                    // an empty save only means "no value" for a field whose default is empty, such as a
-                    // picker whose None is "". any other field keeps what it holds rather than blanking
-                    const char *value = tuple_str_or(tuple, NULL);
-                    bool empty_is_a_value = !field->default_str || field->default_str[0] == '\0';
-                    if (!value || (value[0] == '\0' && !empty_is_a_value))
-                    {
-                        continue;
-                    }
-
-                    if (cstring_fit_same((const char *)ptr, value, field->size))
-                    {
-                        continue;
-                    }
-
-                    cstring_fit((char *)ptr, value, field->size);
-                    break;
-                }
-
-                case SETTING_COLOR:
-                {
-                    // a colour is read as an int only, since text could be hex such as "FF0000"
-                    // and reading it as decimal would land on the wrong colour. -1 is outside the
-                    // 0xRRGGBB range the picker sends, so it doubles as the "wrong wire type" signal
-                    // and the field keeps whatever it already held
-                    int32_t hex = tuple_int_or(tuple, -1);
-                    if (hex < 0)
-                    {
-                        continue;
-                    }
-
-                    uint8_t value = color_from_hex((uint32_t)hex);
-                    if (*(uint8_t *)ptr == value)
-                    {
-                        continue;
-                    }
-
-                    *(uint8_t *)ptr = value;
-                    break;
-                }
+                continue;
             }
 
-            // every case above walks on when the field already reads what the phone sent, so these
-            // three mark what moved rather than what the save carried. the config page sends the
-            // whole page each time, and a fresh weather fetch hangs off weather_changed
             result.changed = true;
             result.layout_changed |= field->affects_layout;
             result.weather_changed |= field->affects_weather;

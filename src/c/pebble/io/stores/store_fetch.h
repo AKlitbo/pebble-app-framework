@@ -22,7 +22,7 @@ typedef struct
 {
     StorePoll poll;        ///< The interval, whether the store is live, and when it is next due
     AppTimer *timer;       ///< The one-shot fetch, or NULL when none is armed
-    void (*request)(void); ///< Asks the phone for this store's data
+    void (*request)(void); ///< Asks the phone for this store's data, or releases it for a store that is not live
     uint32_t first_ms;     ///< How long after launch or a catch-up call the one-shot fetch goes
 } StoreFetch;
 

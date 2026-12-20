@@ -14,6 +14,12 @@
 /// how far apart those points are
 #define SAMPLE_STEP (RING_SUB / SAMPLES)
 
+/// the shift right that takes steps to whole points, rounding down below zero too
+#define SAMPLE_SHIFT 2
+
+_Static_assert(1 << RING_SUB_SHIFT == RING_SUB, "RING_SUB_SHIFT has to match RING_SUB");
+_Static_assert(1 << SAMPLE_SHIFT == SAMPLE_STEP, "SAMPLE_SHIFT has to match SAMPLE_STEP");
+
 /// the most times a row can cross one letter's outlines. @ crosses the most, and takes 8
 #define CROSSINGS_MAX 16
 
@@ -51,12 +57,6 @@ int ring_cover_at(const RingCover *picture, int column, int row)
     const uint8_t *cover = picture->cover + (size_t)row * ring_cover_stride(picture->w);
 
     return (cover[column / 4] >> (column % 4 * 2)) & 3;
-}
-
-/** @brief A division that rounds down for a number below zero too. */
-static int floor_div(int number, int by)
-{
-    return number >= 0 ? number / by : -((by - 1 - number) / by);
 }
 
 /**
@@ -118,8 +118,8 @@ static void count_row(const RingCover *picture, const RingLetter *letter, const 
 
         for (int pair = 0; pair + 1 < found; pair += 2)
         {
-            int from = -floor_div(left - crossings[pair], SAMPLE_STEP);
-            int to = -floor_div(left - crossings[pair + 1], SAMPLE_STEP);
+            int from = -((left - crossings[pair]) >> SAMPLE_SHIFT);
+            int to = -((left - crossings[pair + 1]) >> SAMPLE_SHIFT);
 
             from = from < 0 ? 0 : from;
             to = to > picture->w * SAMPLES ? picture->w * SAMPLES : to;
@@ -144,8 +144,8 @@ void ring_letter_cover(RingCover *picture, const RingLetter *letter, const RingP
         bottom = placed[index].y > bottom ? placed[index].y : bottom;
     }
 
-    int first_row = floor_div(top, RING_SUB) - picture->y;
-    int last_row = floor_div(bottom, RING_SUB) - picture->y;
+    int first_row = (top >> RING_SUB_SHIFT) - picture->y;
+    int last_row = (bottom >> RING_SUB_SHIFT) - picture->y;
     first_row = first_row < 0 ? 0 : first_row;
     last_row = last_row >= picture->h ? picture->h - 1 : last_row;
 

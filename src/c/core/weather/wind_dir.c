@@ -6,7 +6,6 @@
  */
 #include "weather/wind_dir.h"
 
-#include <ctype.h>
 #include <stdbool.h>
 #include <stddef.h>
 
@@ -14,25 +13,28 @@
 #define POINT_COUNT 16
 
 /**
- * @brief Whether two compass abbreviations are the same, ignoring case.
+ * @brief Whether a direction names a compass point, ignoring case.
  *
- * @param a The first abbreviation.
- * @param b The second abbreviation.
+ * @param point The point's abbreviation, in capitals.
+ * @param dir The direction to check.
  * @return Whether they match, case insensitive.
  */
-static bool same_point(const char *a, const char *b)
+static bool same_point(const char *point, const char *dir)
 {
-    while (*a && *b)
+    while (*point && *dir)
     {
-        if (toupper((unsigned char)*a) != toupper((unsigned char)*b))
+        // a small letter is its capital with this one bit set, so clearing it folds the case. only a
+        // letter can land on a capital this way, so nothing else in the text reads as one. toupper
+        // would do the same and add 257 bytes of libc's tables to the app
+        if ((*dir & ~0x20) != *point)
         {
             return false;
         }
-        a++;
-        b++;
+        point++;
+        dir++;
     }
 
-    return *a == '\0' && *b == '\0';
+    return *point == '\0' && *dir == '\0';
 }
 
 /**
@@ -68,7 +70,8 @@ static int sin_milli(int degrees)
 
 int wind_bearing(const char *dir)
 {
-    static const char *const points[POINT_COUNT] = {
+    // fixed width rows rather than pointers, so the watch has no pointer per point to fix up at launch
+    static const char points[POINT_COUNT][4] = {
         "N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE",
         "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW",
     };

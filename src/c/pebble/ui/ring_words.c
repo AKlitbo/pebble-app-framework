@@ -70,12 +70,6 @@ static int text_units(ResHandle letters, const char *text)
     return width;
 }
 
-/** @brief A division that rounds down for a number below zero too. */
-static int floor_div(int number, int by)
-{
-    return number >= 0 ? number / by : -((by - 1 - number) / by);
-}
-
 /**
  * @brief Puts a letter's points on the curve.
  *
@@ -152,8 +146,8 @@ static GRect word_box(RingPlace place, int length)
         }
     }
 
-    GRect box = GRect(floor_div(left, RING_SUB) - 1, floor_div(top, RING_SUB) - 1, 0, 0);
-    box.size = GSize(floor_div(right, RING_SUB) + 2 - box.origin.x, floor_div(bottom, RING_SUB) + 2 - box.origin.y);
+    GRect box = GRect((left >> RING_SUB_SHIFT) - 1, (top >> RING_SUB_SHIFT) - 1, 0, 0);
+    box.size = GSize((right >> RING_SUB_SHIFT) + 2 - box.origin.x, (bottom >> RING_SUB_SHIFT) + 2 - box.origin.y);
     grect_clip(&box, &GRect(0, 0, PBL_DISPLAY_WIDTH, PBL_DISPLAY_HEIGHT));
     return box;
 }

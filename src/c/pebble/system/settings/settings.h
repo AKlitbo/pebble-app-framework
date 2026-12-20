@@ -88,7 +88,7 @@ typedef struct
  * load, save, serialize, and inbox decode all cover every schema. Each link owns its own
  * key, version, and blob, so a domain (e.g. weather or a colour table) can sit in its own
  * key instead of bloating the main one. The typed reads (settings_u8/str) index the whole
- * chain and remember each field's owning schema, so a shared field (id < SETTING_COUNT)
+ * chain and remember where each field's value is kept, so a shared field (id < SETTING_COUNT)
  * can live in any link. A face built with a plugin define also gets the framework's own schema,
  * on SETTINGS_PLUGIN_SOURCE_KEY. It is never linked onto the face's chain. The walk in
  * settings_chain.h visits it after the face's last schema.

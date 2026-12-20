@@ -49,13 +49,12 @@ _Static_assert(sizeof(QuoteBlob) <= PERSIST_DATA_MAX_LENGTH, "a strip of quotes 
 /** @brief One store's quotes and everything it needs to keep them fresh. Zeroed is a store not started. */
 typedef struct
 {
-    const QuoteKind *kind;          ///< How it talks to the phone, set by quote_store_init
-    QuoteBlob        blob;          ///< The quotes, laid out as the blob that gets saved
-    void (*cb)(void);               ///< Called whenever the quotes change, so the face can redraw
-    StoreFetch       fetch;         ///< The interval, the catch-up fetch, and when the next poll is due
-    uint32_t         persist_key;   ///< The persist slot the face handed the store
-    uint32_t         saved_sum;     ///< Sum of the quotes last written, so a reply that changes nothing is not written again
-    AppTimer        *release_timer; ///< The release after a launch not live, while it waits
+    const QuoteKind *kind;        ///< How it talks to the phone, set by quote_store_init
+    QuoteBlob        blob;        ///< The quotes, laid out as the blob that gets saved
+    void (*cb)(void);             ///< Called whenever the quotes change, so the face can redraw
+    StoreFetch       fetch;       ///< The interval, the catch-up fetch, and when the next poll is due
+    uint32_t         persist_key; ///< The persist slot the face handed the store
+    uint32_t         saved_sum;   ///< Sum of the quotes last written, so a reply that changes nothing is not written again
 } QuoteStore;
 
 /**
@@ -77,8 +76,9 @@ void quote_store_init(QuoteStore *store, const QuoteKind *kind, int poll_min, bo
 
 /**
  * @brief Re-apply the rules, as stock_store_reconfigure describes. A store with a release sends it when
- * this switches the store off, and asks again when it switches it back on. One that stays live keeps an
- * ask still waiting from its launch, even with polling off, since the phone subscribes on that ask.
+ * this switches the store off, and asks again when it switches it back on. An ask or a release still
+ * waiting from its launch is kept, even with polling off, since the phone subscribes on that ask and
+ * drops its subscription on that release.
  *
  * @param store The store's state.
  * @param poll_min Minutes between polls. 0 or less means no polling.

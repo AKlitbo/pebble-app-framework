@@ -199,58 +199,17 @@ static bool write_settings(DictionaryIterator *iter);
 #endif
 
 /**
- * @brief Whether this face declares the key a kind is sent under.
- *
- * @param kind The job kind to check.
- * @return True when send_job has something to write for @p kind.
- */
-static bool kind_has_key(OutboxKind kind)
-{
-    switch (kind)
-    {
-#if defined(APPMESSAGE_HAS_WEATHER)
-        case OUTBOX_WEATHER:
-#endif
-#if defined(HAS_MESSAGE_KEY_STOCK_REQUEST)
-        case OUTBOX_STOCK:
-#endif
-#if defined(HAS_MESSAGE_KEY_CALENDAR_REQUEST)
-        case OUTBOX_CALENDAR:
-#endif
-#if defined(APPMESSAGE_HAS_PHONE)
-        case OUTBOX_PHONE:
-#endif
-#if defined(APPMESSAGE_HAS_MUSIC)
-        case OUTBOX_MUSIC:
-#endif
-#if defined(APPMESSAGE_HAS_CRYPTO)
-        case OUTBOX_CRYPTO:
-#endif
-#if defined(APPMESSAGE_HAS_FRAMES)
-        case OUTBOX_FRAMES:
-#endif
-#if defined(APPMESSAGE_HAS_SETTINGS)
-        case OUTBOX_FRESH:
-        case OUTBOX_SETTINGS:
-#endif
-            return true;
-        default:
-            return false;
-    }
-}
-
-/**
  * @brief Build the message for @p kind and hand it to the outbox.
  *
  * @param kind The job kind to send.
- * @return False if the outbox refused it or a face does not declare the key for @p kind.
+ * @return False if the outbox refused it.
  */
 static bool send_job(OutboxKind kind)
 {
-    // checked before the outbox opens. an opened outbox that is never sent stays half written, and
-    // every later begin fails, which would stop every request and reply for the rest of the session
+    // once the outbox opens the message always goes out. one opened and never sent stays half written,
+    // and every later begin fails, which would stop every request and reply for the rest of the session
     DictionaryIterator *iter;
-    if (!kind_has_key(kind) || app_message_outbox_begin(&iter) != APP_MSG_OK)
+    if (app_message_outbox_begin(&iter) != APP_MSG_OK)
     {
         return false;
     }
@@ -328,7 +287,7 @@ static bool send_job(OutboxKind kind)
             break;
 #endif
         default:
-            break; // kind_has_key already turned away a kind with no key
+            break; // every enqueue sits behind its key's #if, so a kind with no key never gets here
     }
 
     return app_message_outbox_send() == APP_MSG_OK;
@@ -626,6 +585,30 @@ static void dispatch_bytes(DictionaryIterator *iter, uint32_t key,
 }
 #endif
 
+// only a face with one of these weather groups calls this, and a face with none would warn it goes unused
+#if defined(APPMESSAGE_HAS_WEATHER_EXTRAS) || defined(APPMESSAGE_HAS_WEATHER_FORECAST) || \
+    defined(APPMESSAGE_HAS_WEATHER_AIR)
+/**
+ * @brief Read one of a weather group's whole numbers, and mark the group as sent when it is there.
+ *
+ * @param iter The dictionary iterator to search.
+ * @param key The message key to look up.
+ * @param groups The message's group bits, which gain @p group when the key is there.
+ * @param group The WEATHER_GROUP_ bit the key belongs to.
+ * @return The number, or INT_MIN when the phone left it out.
+ */
+static int group_int(DictionaryIterator *iter, uint32_t key, uint8_t *groups, uint8_t group)
+{
+    Tuple *tuple = dict_find(iter, key);
+    if (tuple)
+    {
+        *groups |= group;
+    }
+
+    return tuple_int_or(tuple, INT_MIN);
+}
+#endif
+
 /**
  * @brief Apply an inbox message: weather, coords, and any changed settings.
  *
@@ -761,14 +744,10 @@ static void inbox_received_callback(DictionaryIterator *iterator, void *context)
         // the payload is phone-controlled so everything here reads through the tuple helpers. they
         // check the width as well as the type, which the type on its own cannot do: the SDK sizes
         // an int by its length and packs the tuples back to back, so reading int32 off a narrower
-        // one picks up the next tuple's key. a value the phone left out reads INT_MIN or NULL, the
-        // message's one mark for missing, and weather_reading_apply turns it into no data
-        WeatherMessage msg = {
-            .temp = INT_MIN, .humidity = INT_MIN, .wind_kmh = INT_MIN, .uv = INT_MIN,
-            .temp_max = INT_MIN, .temp_min = INT_MIN, .precip_chance = INT_MIN,
-            .feels_like = INT_MIN, .pressure = INT_MIN, .dew_point = INT_MIN,
-            .sunrise = INT_MIN, .sunset = INT_MIN,
-        };
+        // one picks up the next tuple's key. a value the phone left out of a group it sent reads
+        // INT_MIN or NULL, the message's one mark for missing, and weather_reading_apply turns it into
+        // no data. nothing reads the values of a group that was not sent
+        WeatherMessage msg = {0};
 
         Tuple *temp_t = dict_find(iterator, MESSAGE_KEY_WEATHER_TEMPERATURE);
         const char *cond = tuple_str_or(dict_find(iterator, MESSAGE_KEY_WEATHER_CONDITIONS), NULL);
@@ -793,48 +772,29 @@ static void inbox_received_callback(DictionaryIterator *iterator, void *context)
         // each group below is only read by a face that declares all of its keys, the rest leave it
         // out with them. any one of a group's keys present means the phone sent the group
 #if defined(APPMESSAGE_HAS_WEATHER_EXTRAS)
-        Tuple *humidity_t = dict_find(iterator, MESSAGE_KEY_WEATHER_HUMIDITY);
-        Tuple *wind_spd_t = dict_find(iterator, MESSAGE_KEY_WEATHER_WIND_SPEED);
+        msg.humidity = group_int(iterator, MESSAGE_KEY_WEATHER_HUMIDITY, &msg.groups, WEATHER_GROUP_EXTRA);
+        msg.wind_kmh = group_int(iterator, MESSAGE_KEY_WEATHER_WIND_SPEED, &msg.groups, WEATHER_GROUP_EXTRA);
+        msg.sunrise = group_int(iterator, MESSAGE_KEY_WEATHER_SUNRISE, &msg.groups, WEATHER_GROUP_EXTRA);
+        msg.sunset = group_int(iterator, MESSAGE_KEY_WEATHER_SUNSET, &msg.groups, WEATHER_GROUP_EXTRA);
         Tuple *wind_dir_t = dict_find(iterator, MESSAGE_KEY_WEATHER_WIND_DIR);
-        Tuple *sunrise_t = dict_find(iterator, MESSAGE_KEY_WEATHER_SUNRISE);
-        Tuple *sunset_t = dict_find(iterator, MESSAGE_KEY_WEATHER_SUNSET);
-        if (humidity_t || wind_spd_t || wind_dir_t || sunrise_t || sunset_t)
+        if (wind_dir_t)
         {
             msg.groups |= WEATHER_GROUP_EXTRA;
-            msg.humidity = tuple_int_or(humidity_t, INT_MIN);
-            msg.wind_kmh = tuple_int_or(wind_spd_t, INT_MIN);
             msg.wind_dir = tuple_str_or(wind_dir_t, NULL);
-            msg.sunrise = tuple_int_or(sunrise_t, INT_MIN);
-            msg.sunset = tuple_int_or(sunset_t, INT_MIN);
         }
 #endif
 
 #if defined(APPMESSAGE_HAS_WEATHER_FORECAST)
-        Tuple *uv_t = dict_find(iterator, MESSAGE_KEY_WEATHER_UV_INDEX);
-        Tuple *tmax_t = dict_find(iterator, MESSAGE_KEY_WEATHER_TEMP_MAX);
-        Tuple *tmin_t = dict_find(iterator, MESSAGE_KEY_WEATHER_TEMP_MIN);
-        Tuple *pchance_t = dict_find(iterator, MESSAGE_KEY_WEATHER_PRECIP_CHANCE);
-        if (uv_t || tmax_t || tmin_t || pchance_t)
-        {
-            msg.groups |= WEATHER_GROUP_FORECAST;
-            msg.uv = tuple_int_or(uv_t, INT_MIN);
-            msg.temp_max = tuple_int_or(tmax_t, INT_MIN);
-            msg.temp_min = tuple_int_or(tmin_t, INT_MIN);
-            msg.precip_chance = tuple_int_or(pchance_t, INT_MIN);
-        }
+        msg.uv = group_int(iterator, MESSAGE_KEY_WEATHER_UV_INDEX, &msg.groups, WEATHER_GROUP_FORECAST);
+        msg.temp_max = group_int(iterator, MESSAGE_KEY_WEATHER_TEMP_MAX, &msg.groups, WEATHER_GROUP_FORECAST);
+        msg.temp_min = group_int(iterator, MESSAGE_KEY_WEATHER_TEMP_MIN, &msg.groups, WEATHER_GROUP_FORECAST);
+        msg.precip_chance = group_int(iterator, MESSAGE_KEY_WEATHER_PRECIP_CHANCE, &msg.groups, WEATHER_GROUP_FORECAST);
 #endif
 
 #if defined(APPMESSAGE_HAS_WEATHER_AIR)
-        Tuple *feels_t = dict_find(iterator, MESSAGE_KEY_WEATHER_FEELS_LIKE);
-        Tuple *pressure_t = dict_find(iterator, MESSAGE_KEY_WEATHER_PRESSURE);
-        Tuple *dew_t = dict_find(iterator, MESSAGE_KEY_WEATHER_DEW_POINT);
-        if (feels_t || pressure_t || dew_t)
-        {
-            msg.groups |= WEATHER_GROUP_AIR;
-            msg.feels_like = tuple_int_or(feels_t, INT_MIN);
-            msg.pressure = tuple_int_or(pressure_t, INT_MIN);
-            msg.dew_point = tuple_int_or(dew_t, INT_MIN);
-        }
+        msg.feels_like = group_int(iterator, MESSAGE_KEY_WEATHER_FEELS_LIKE, &msg.groups, WEATHER_GROUP_AIR);
+        msg.pressure = group_int(iterator, MESSAGE_KEY_WEATHER_PRESSURE, &msg.groups, WEATHER_GROUP_AIR);
+        msg.dew_point = group_int(iterator, MESSAGE_KEY_WEATHER_DEW_POINT, &msg.groups, WEATHER_GROUP_AIR);
 #endif
 
         // the forecast strips ride as packed byte arrays. the reader owns the wire format, so they

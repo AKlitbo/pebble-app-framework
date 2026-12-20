@@ -9,7 +9,7 @@
 //------------------------------------------------------------------------------
 /**
  * @file icons_table.g.h
- * @brief Condition token to weather icon resource lookup.
+ * @brief The weather icon for each condition, by day and after dark.
  *
  * Generated from the framework's `ts/weather/conditions.ts`, so the phone and the watch read the same numbers.
  *
@@ -17,143 +17,23 @@
  */
 #pragma once
 
-/**
- * @brief Finds the icon resource for a condition token.
- *
- * A token ending in `_NIGHT` gets its night glyph where the condition has one.
- * An unknown token, or a NULL one, gets the `WEATHER_NOW_NA` icon.
- *
- * @param condition The condition token from the phone, such as `RAIN` or `RAIN_NIGHT`. May be NULL.
- * @return The `RESOURCE_ID_ICON_*` resource to load.
- *
- * @ingroup lib_ui
- */
-static uint32_t wx_resource_for_table(const char *condition)
-{
-    if (!condition)
-    {
-        return RESOURCE_ID_ICON_WEATHER_NOW_NA;
-    }
+#include "weather/wx_cond.g.h"
 
-    if (!strcmp(condition, "CLEAR"))
-    {
-        return RESOURCE_ID_ICON_WEATHER_NOW_CLEAR;
-    }
+/// The icon for a token the list does not hold, or for none at all
+#define WX_ICON_UNKNOWN RESOURCE_ID_ICON_WEATHER_NOW_NA
 
-    if (!strcmp(condition, "CLEAR_NIGHT"))
-    {
-        return RESOURCE_ID_ICON_WEATHER_NOW_NIGHT_CLEAR;
-    }
-
-    if (!strcmp(condition, "PCLDY"))
-    {
-        return RESOURCE_ID_ICON_WEATHER_NOW_PARTLY_CLOUDY;
-    }
-
-    if (!strcmp(condition, "PCLDY_NIGHT"))
-    {
-        return RESOURCE_ID_ICON_WEATHER_NOW_NIGHT_PARTLY_CLOUDY;
-    }
-
-    if (!strcmp(condition, "CLDY"))
-    {
-        return RESOURCE_ID_ICON_WEATHER_NOW_CLOUDY;
-    }
-
-    if (!strcmp(condition, "CLDY_NIGHT"))
-    {
-        return RESOURCE_ID_ICON_WEATHER_NOW_NIGHT_CLOUDY;
-    }
-
-    if (!strcmp(condition, "FOGGY"))
-    {
-        return RESOURCE_ID_ICON_WEATHER_NOW_FOG;
-    }
-
-    if (!strcmp(condition, "FOGGY_NIGHT"))
-    {
-        return RESOURCE_ID_ICON_WEATHER_NOW_NIGHT_FOG;
-    }
-
-    if (!strcmp(condition, "DRZL"))
-    {
-        return RESOURCE_ID_ICON_WEATHER_NOW_DRIZZLE;
-    }
-
-    if (!strcmp(condition, "DRZL_NIGHT"))
-    {
-        return RESOURCE_ID_ICON_WEATHER_NOW_NIGHT_DRIZZLE;
-    }
-
-    if (!strcmp(condition, "FZDZ"))
-    {
-        return RESOURCE_ID_ICON_WEATHER_NOW_SLEET;
-    }
-
-    if (!strcmp(condition, "FZDZ_NIGHT"))
-    {
-        return RESOURCE_ID_ICON_WEATHER_NOW_NIGHT_SLEET;
-    }
-
-    if (!strcmp(condition, "RAIN"))
-    {
-        return RESOURCE_ID_ICON_WEATHER_NOW_RAIN;
-    }
-
-    if (!strcmp(condition, "RAIN_NIGHT"))
-    {
-        return RESOURCE_ID_ICON_WEATHER_NOW_NIGHT_RAIN;
-    }
-
-    if (!strcmp(condition, "FZRN"))
-    {
-        return RESOURCE_ID_ICON_WEATHER_NOW_SLEET;
-    }
-
-    if (!strcmp(condition, "FZRN_NIGHT"))
-    {
-        return RESOURCE_ID_ICON_WEATHER_NOW_NIGHT_SLEET;
-    }
-
-    if (!strcmp(condition, "SNOW"))
-    {
-        return RESOURCE_ID_ICON_WEATHER_NOW_SNOW;
-    }
-
-    if (!strcmp(condition, "SNOW_NIGHT"))
-    {
-        return RESOURCE_ID_ICON_WEATHER_NOW_NIGHT_SNOW;
-    }
-
-    if (!strcmp(condition, "SHWR"))
-    {
-        return RESOURCE_ID_ICON_WEATHER_NOW_SHOWERS;
-    }
-
-    if (!strcmp(condition, "SHWR_NIGHT"))
-    {
-        return RESOURCE_ID_ICON_WEATHER_NOW_NIGHT_SHOWERS;
-    }
-
-    if (!strcmp(condition, "SNSH"))
-    {
-        return RESOURCE_ID_ICON_WEATHER_NOW_SNOW_WIND;
-    }
-
-    if (!strcmp(condition, "SNSH_NIGHT"))
-    {
-        return RESOURCE_ID_ICON_WEATHER_NOW_NIGHT_SNOW_WIND;
-    }
-
-    if (!strcmp(condition, "STRM"))
-    {
-        return RESOURCE_ID_ICON_WEATHER_NOW_THUNDERSTORM;
-    }
-
-    if (!strcmp(condition, "STRM_NIGHT"))
-    {
-        return RESOURCE_ID_ICON_WEATHER_NOW_NIGHT_THUNDERSTORM;
-    }
-
-    return RESOURCE_ID_ICON_WEATHER_NOW_NA;
-}
+/// Each condition's icon by day and then after dark, indexed by its WxCond
+static const uint16_t s_wx_icons[WX_COND_COUNT][2] = {
+    [WX_COND_CLEAR] = {RESOURCE_ID_ICON_WEATHER_NOW_CLEAR, RESOURCE_ID_ICON_WEATHER_NOW_NIGHT_CLEAR},
+    [WX_COND_PCLDY] = {RESOURCE_ID_ICON_WEATHER_NOW_PARTLY_CLOUDY, RESOURCE_ID_ICON_WEATHER_NOW_NIGHT_PARTLY_CLOUDY},
+    [WX_COND_CLDY] = {RESOURCE_ID_ICON_WEATHER_NOW_CLOUDY, RESOURCE_ID_ICON_WEATHER_NOW_NIGHT_CLOUDY},
+    [WX_COND_FOGGY] = {RESOURCE_ID_ICON_WEATHER_NOW_FOG, RESOURCE_ID_ICON_WEATHER_NOW_NIGHT_FOG},
+    [WX_COND_DRZL] = {RESOURCE_ID_ICON_WEATHER_NOW_DRIZZLE, RESOURCE_ID_ICON_WEATHER_NOW_NIGHT_DRIZZLE},
+    [WX_COND_FZDZ] = {RESOURCE_ID_ICON_WEATHER_NOW_SLEET, RESOURCE_ID_ICON_WEATHER_NOW_NIGHT_SLEET},
+    [WX_COND_RAIN] = {RESOURCE_ID_ICON_WEATHER_NOW_RAIN, RESOURCE_ID_ICON_WEATHER_NOW_NIGHT_RAIN},
+    [WX_COND_FZRN] = {RESOURCE_ID_ICON_WEATHER_NOW_SLEET, RESOURCE_ID_ICON_WEATHER_NOW_NIGHT_SLEET},
+    [WX_COND_SNOW] = {RESOURCE_ID_ICON_WEATHER_NOW_SNOW, RESOURCE_ID_ICON_WEATHER_NOW_NIGHT_SNOW},
+    [WX_COND_SHWR] = {RESOURCE_ID_ICON_WEATHER_NOW_SHOWERS, RESOURCE_ID_ICON_WEATHER_NOW_NIGHT_SHOWERS},
+    [WX_COND_SNSH] = {RESOURCE_ID_ICON_WEATHER_NOW_SNOW_WIND, RESOURCE_ID_ICON_WEATHER_NOW_NIGHT_SNOW_WIND},
+    [WX_COND_STRM] = {RESOURCE_ID_ICON_WEATHER_NOW_THUNDERSTORM, RESOURCE_ID_ICON_WEATHER_NOW_NIGHT_THUNDERSTORM},
+};

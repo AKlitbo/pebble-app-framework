@@ -127,13 +127,11 @@ static void apply_seed(const CalendarSeed *seed)
  */
 static void on_calendar_strip(const uint8_t *buf, uint16_t len)
 {
-    CalendarStrip built;
-    if (!calendar_wire_decode(buf, len, &built))
+    if (!calendar_wire_decode(buf, len, &s_state.strip))
     {
         return;
     }
 
-    s_state.strip = built;
     s_state.last_sync = time(NULL);
     persist_save();
     if (s_cb) s_cb();

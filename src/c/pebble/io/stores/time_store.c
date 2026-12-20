@@ -61,17 +61,18 @@ static void beats_fire(void *data)
 }
 
 /**
- * @brief Run the tickers the config asks for. The minute tick and the .beats timer are independent,
- * so a face can have either or both (a clock and .beats can run together). With the minute tick off,
- * hourly subscribes the hour tick instead.
+ * @brief Run the tickers the config asks for and stop the rest. A store that is not live runs none.
+ *
+ * The minute tick and the .beats timer are independent, so a face can have either or both (a clock
+ * and .beats can run together). With the minute tick off, hourly subscribes the hour tick instead.
  */
-static void start_ticker(void)
+static void set_tickers(void)
 {
-    if (s_cfg.minute_tick)
+    if (s_cfg.live && s_cfg.minute_tick)
     {
         tick_timer_service_subscribe(MINUTE_UNIT, tick_handler);
     }
-    else if (s_cfg.hourly)
+    else if (s_cfg.live && s_cfg.hourly)
     {
         // a face that needs only the top of the hour, such as an hourly buzz on a .beats clock,
         // wakes once an hour rather than every minute. the .beats timer alone lands in minute 0 of
@@ -83,27 +84,12 @@ static void start_ticker(void)
         tick_timer_service_unsubscribe();
     }
 
-    if (s_cfg.beats)
+    bool beats = s_cfg.live && s_cfg.beats;
+    if (beats && !s_beats_timer)
     {
-        if (!s_beats_timer)
-        {
-            s_beats_timer = app_timer_register(units_ms_until_next_beat(), beats_fire, NULL);
-        }
+        s_beats_timer = app_timer_register(units_ms_until_next_beat(), beats_fire, NULL);
     }
-    else if (s_beats_timer)
-    {
-        app_timer_cancel(s_beats_timer);
-        s_beats_timer = NULL;
-    }
-}
-
-/**
- * @brief Stop both tickers (seed mode / teardown).
- */
-static void stop_ticker(void)
-{
-    tick_timer_service_unsubscribe();
-    if (s_beats_timer)
+    else if (!beats && s_beats_timer)
     {
         app_timer_cancel(s_beats_timer);
         s_beats_timer = NULL;
@@ -134,14 +120,7 @@ void time_store_init(TimeConfig cfg, const struct tm *seed)
 
     // a store started again on its seed stops whatever an earlier live start left running, or that
     // ticker would keep moving the pinned time with nothing left to stop it
-    if (cfg.live)
-    {
-        start_ticker();
-    }
-    else
-    {
-        stop_ticker();
-    }
+    set_tickers();
 }
 
 void time_store_reconfigure(TimeConfig cfg)
@@ -165,14 +144,7 @@ void time_store_reconfigure(TimeConfig cfg)
         return;
     }
 
-    if (s_cfg.live)
-    {
-        start_ticker();  // swaps to the right cadence
-    }
-    else
-    {
-        stop_ticker();
-    }
+    set_tickers();
 }
 
 const struct tm *time_store_tm(void)

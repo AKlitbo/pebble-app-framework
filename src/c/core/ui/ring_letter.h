@@ -21,6 +21,7 @@
  */
 
 #define RING_SUB 16           ///< a pixel is this many steps across
+#define RING_SUB_SHIFT 4      ///< the shift right that takes steps to whole pixels, rounding down below zero too
 #define RING_LETTER_FIRST ' ' ///< the first character a resource holds
 #define RING_LETTER_LAST 'Z'  ///< the last one, so a word is in capitals
 #define RING_LETTER_UNITS 200 ///< lengths in an outline are this many to the font's size

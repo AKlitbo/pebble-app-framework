@@ -2,7 +2,7 @@
  * @file icons.c
  * @brief Weather-icon resource lookup implementation.
  *
- * The token-to-resource table lives in `icons_table.g.h`, generated from the shared
+ * The table of day and night icons lives in `icons_table.g.h`, generated from the shared
  * vocabulary in `ts/weather/conditions.ts` by the framework repo's `tools/build-conditions.ts`.
  *
  * @ingroup lib_ui
@@ -18,10 +18,14 @@
 #if defined(HAS_WEATHER_ICONS)
 
 #include "ui/weather/icons_table.g.h"
+#include "weather/wx_cond.h"
 
 uint32_t wx_resource_for(const char *condition)
 {
-    return wx_resource_for_table(condition);
+    bool night;
+    WxCond cond = wx_cond_parse(condition, &night);
+
+    return cond == WX_COND_UNKNOWN ? WX_ICON_UNKNOWN : s_wx_icons[cond][night];
 }
 
 #endif  // HAS_WEATHER_ICONS

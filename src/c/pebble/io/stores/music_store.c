@@ -9,6 +9,7 @@
 
 #include "io/appmessage/appmessage.h"
 #include "io/appmessage/appmessage_features.h"
+#include "io/stores/store_fetch.h"
 #include "io/stores/system_store.h"
 #include "wire/music_art.h"
 #include "wire/music_track.h"
@@ -29,7 +30,7 @@ static MusicTrack s_track;    ///< What the phone is playing, zeroed for nothing
 static bool s_no_plugin;      ///< True while the phone reports no plugin serving now playing
 static bool s_no_plugin_next; ///< What the phone said about no plugin for the music message on its way
 static void (*s_cb)(void);    ///< Called whenever the track changes, so the face can redraw
-static AppTimer *s_ask_timer; ///< The first ask or release after launch, while it waits
+static StoreFetch s_ask;      ///< The first ask or release after launch, while it waits
 
 #if defined(APPMESSAGE_HAS_MUSIC_ART)
 static GBitmap *s_art; ///< The album art, or NULL for none
@@ -163,29 +164,6 @@ static void on_music(const char *title, const char *artist, bool playing)
 }
 
 /**
- * @brief The first word after launch from a store that is not live, telling the phone the face no
- * longer shows this, so it ends its subscription.
- *
- * @param data The timer context (unused).
- */
-static void first_release(void *data)
-{
-    s_ask_timer = NULL;
-    appmessage_release_music();
-}
-
-/**
- * @brief The first ask after launch.
- *
- * @param data The timer context (unused).
- */
-static void first_ask(void *data)
-{
-    s_ask_timer = NULL;
-    appmessage_request_music();
-}
-
-/**
  * @brief The phone link really dropped or came back. A drop clears the track, since the watch can no
  * longer know it, and a return asks for it again.
  */
@@ -236,6 +214,15 @@ void music_store_init(MusicConfig cfg, const MusicSeed *seed)
         music_track_set(&s_track, seed->title, seed->artist, seed->playing);
     }
 
+    // the store's first word to the phone, once appmessage is open. a live store asks. one that is not
+    // tells the phone the face no longer shows this, since a phone that subscribed for an earlier
+    // layout keeps the subscription across its restarts. an ask or a release still waiting from an
+    // earlier start is replaced
+    store_fetch_stop(&s_ask);
+    s_ask.first_ms = MUSIC_FIRST_ASK_MS;
+    s_ask.request = cfg.live ? appmessage_request_music : appmessage_release_music;
+    store_fetch_arm(&s_ask);
+
     // only a live store takes its channel and the link, as stores.md and store_poll_start set out
     if (!cfg.live)
     {
@@ -243,14 +230,6 @@ void music_store_init(MusicConfig cfg, const MusicSeed *seed)
         appmessage_on_music_no_plugin(NULL);
         appmessage_on_music_art(NULL);
         system_store_remove_link_listener(on_link);
-        // a first ask still waiting is called off, so the store never asks. it tells the phone the
-        // face no longer shows this instead, once appmessage is open, since a phone that subscribed
-        // for an earlier layout keeps the subscription across its restarts
-        if (s_ask_timer)
-        {
-            app_timer_cancel(s_ask_timer);
-        }
-        s_ask_timer = app_timer_register(MUSIC_FIRST_ASK_MS, first_release, NULL);
         return;
     }
 
@@ -260,13 +239,6 @@ void music_store_init(MusicConfig cfg, const MusicSeed *seed)
     appmessage_on_music_art(on_music_art);
 #endif
     system_store_add_link_listener(on_link);
-
-    // a release still waiting from a not live start is replaced, so the phone hears the ask
-    if (s_ask_timer)
-    {
-        app_timer_cancel(s_ask_timer);
-    }
-    s_ask_timer = app_timer_register(MUSIC_FIRST_ASK_MS, first_ask, NULL);
 #else
     (void)cfg;
     (void)seed;

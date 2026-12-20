@@ -38,15 +38,17 @@ void number_group(char *buffer, size_t size, int value)
     snprintf(digits, sizeof(digits), "%u", magnitude_of(value));
 
     size_t len = strlen(digits);
+
+    // the longest int takes 15 of these, its sign, 10 digits, 3 separators, and the end
     char out[24];
     size_t w = 0;
 
-    if (value < 0 && w < sizeof(out) - 1)
+    if (value < 0)
     {
         out[w++] = '-';
     }
 
-    for (size_t i = 0; i < len && w < sizeof(out) - 1; i++)
+    for (size_t i = 0; i < len; i++)
     {
         // a separator precedes every group of three counted from the right
         if (i > 0 && (len - i) % 3 == 0)
@@ -54,10 +56,7 @@ void number_group(char *buffer, size_t size, int value)
             out[w++] = '\'';
         }
 
-        if (w < sizeof(out) - 1)
-        {
-            out[w++] = digits[i];
-        }
+        out[w++] = digits[i];
     }
 
     out[w] = '\0';

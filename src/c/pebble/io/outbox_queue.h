@@ -14,6 +14,7 @@
  */
 #pragma once
 #include <stdbool.h>
+#include <stdint.h>
 
 #include "io/appmessage/appmessage_features.h"
 
@@ -75,7 +76,7 @@ typedef enum
 typedef struct
 {
     OutboxKind kind;         ///< What this job sends
-    int        retries_left; ///< Retry passes left after a failed send
+    uint8_t    retries_left; ///< Retry passes left after a failed send
 } OutboxJob;
 
 /**
@@ -104,6 +105,46 @@ static inline bool outbox_busy(const OutboxQueue *outbox)
 }
 
 /**
+ * @brief Whether a run of jobs has one of this kind in it.
+ *
+ * @param jobs The first job to look at, the queue's or the failed set's.
+ * @param count How many jobs are in the run.
+ * @param kind The job kind to look for.
+ * @return True when one of them is that kind.
+ */
+static inline bool outbox_holds(const OutboxJob *jobs, int count, OutboxKind kind)
+{
+    for (int i = 0; i < count; i++)
+    {
+        if (jobs[i].kind == kind)
+        {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+/**
+ * @brief Add a job to the back of the work queue, if there is room for it.
+ *
+ * @param outbox The outbox to add to.
+ * @param kind The job kind to send.
+ * @param retries Retry passes left if the first send nacks.
+ * @return True when the job was added, false when the queue is full.
+ */
+static inline bool outbox_append(OutboxQueue *outbox, OutboxKind kind, int retries)
+{
+    if (outbox->queue_len >= OUTBOX_QUEUE_MAX)
+    {
+        return false;
+    }
+
+    outbox->queue[outbox->queue_len++] = (OutboxJob){.kind = kind, .retries_left = (uint8_t)retries};
+    return true;
+}
+
+/**
  * @brief Whether this kind is already somewhere in the outbox.
  *
  * Covers all three places a job can be, so a poll that repeats while an earlier one is still
@@ -115,35 +156,11 @@ static inline bool outbox_busy(const OutboxQueue *outbox)
  */
 static inline bool outbox_pending(const OutboxQueue *outbox, OutboxKind kind)
 {
-    if (kind == OUTBOX_NONE)
-    {
-        // the empty flight slot and every unused array entry read as OUTBOX_NONE, so without this
-        // an idle outbox would answer that nothing is already pending
-        return false;
-    }
-
-    if (outbox->inflight.kind == kind)
-    {
-        return true;
-    }
-
-    for (int i = 0; i < outbox->queue_len; i++)
-    {
-        if (outbox->queue[i].kind == kind)
-        {
-            return true;
-        }
-    }
-
-    for (int i = 0; i < outbox->failed_len; i++)
-    {
-        if (outbox->failed[i].kind == kind)
-        {
-            return true;
-        }
-    }
-
-    return false;
+    // the empty flight slot reads as OUTBOX_NONE, so without the first check an idle outbox would
+    // answer that nothing is already pending
+    return kind != OUTBOX_NONE &&
+           (outbox->inflight.kind == kind || outbox_holds(outbox->queue, outbox->queue_len, kind) ||
+            outbox_holds(outbox->failed, outbox->failed_len, kind));
 }
 
 /**
@@ -156,15 +173,7 @@ static inline bool outbox_pending(const OutboxQueue *outbox, OutboxKind kind)
  */
 static inline bool outbox_push(OutboxQueue *outbox, OutboxKind kind, int retries)
 {
-    if (outbox_pending(outbox, kind) || outbox->queue_len >= OUTBOX_QUEUE_MAX)
-    {
-        return false;
-    }
-
-    outbox->queue[outbox->queue_len].kind = kind;
-    outbox->queue[outbox->queue_len].retries_left = retries;
-    outbox->queue_len++;
-    return true;
+    return !outbox_pending(outbox, kind) && outbox_append(outbox, kind, retries);
 }
 
 /**
@@ -176,15 +185,7 @@ static inline bool outbox_push(OutboxQueue *outbox, OutboxKind kind, int retries
  */
 static inline bool outbox_queued(const OutboxQueue *outbox, OutboxKind kind)
 {
-    for (int i = 0; i < outbox->queue_len; i++)
-    {
-        if (outbox->queue[i].kind == kind)
-        {
-            return true;
-        }
-    }
-
-    return false;
+    return outbox_holds(outbox->queue, outbox->queue_len, kind);
 }
 
 /**
@@ -204,26 +205,8 @@ static inline bool outbox_queued(const OutboxQueue *outbox, OutboxKind kind)
  */
 static inline bool outbox_push_changed(OutboxQueue *outbox, OutboxKind kind, int retries)
 {
-    if (outbox->inflight.kind != kind)
-    {
-        return outbox_push(outbox, kind, retries);
-    }
-
-    bool held = false;
-    for (int i = 0; i < outbox->failed_len; i++)
-    {
-        held = held || outbox->failed[i].kind == kind;
-    }
-
-    if (held || outbox_queued(outbox, kind) || outbox->queue_len >= OUTBOX_QUEUE_MAX)
-    {
-        return false;
-    }
-
-    outbox->queue[outbox->queue_len].kind = kind;
-    outbox->queue[outbox->queue_len].retries_left = retries;
-    outbox->queue_len++;
-    return true;
+    return !outbox_queued(outbox, kind) && !outbox_holds(outbox->failed, outbox->failed_len, kind) &&
+           outbox_append(outbox, kind, retries);
 }
 
 /**
@@ -286,7 +269,7 @@ static inline void outbox_hold_failed(OutboxQueue *outbox, OutboxJob job)
 {
     // a failure reported once the slot is already free comes with no job, and holding it would
     // queue a send for nothing ahead of the real requests
-    if (job.kind == OUTBOX_NONE || job.retries_left <= 0)
+    if (job.kind == OUTBOX_NONE || job.retries_left == 0)
     {
         return;
     }
@@ -300,9 +283,8 @@ static inline void outbox_hold_failed(OutboxQueue *outbox, OutboxJob job)
 
     if (outbox->failed_len < OUTBOX_QUEUE_MAX)
     {
-        outbox->failed[outbox->failed_len].kind = job.kind;
-        outbox->failed[outbox->failed_len].retries_left = job.retries_left - 1;
-        outbox->failed_len++;
+        job.retries_left--;
+        outbox->failed[outbox->failed_len++] = job;
     }
 }
 

@@ -23,40 +23,6 @@ static int wrap_day(int minutes)
     return wrapped < 0 ? wrapped + TIMEBAND_DAY_MINUTES : wrapped;
 }
 
-/**
- * @brief Whole minutes in a second count, rounding down so a part minute before the window still
- * counts as the minute it started in.
- *
- * @param seconds The count, which may be negative.
- * @return The count in minutes.
- */
-static int floor_minutes(int seconds)
-{
-    int minutes = seconds / SECONDS_PER_MINUTE;
-    if (seconds % SECONDS_PER_MINUTE != 0 && seconds < 0)
-    {
-        minutes--;
-    }
-    return minutes;
-}
-
-/**
- * @brief Whole minutes in a second count, rounding up so a span ending part way through a minute
- * still covers it.
- *
- * @param seconds The count, which may be negative.
- * @return The count in minutes.
- */
-static int ceil_minutes(int seconds)
-{
-    int minutes = seconds / SECONDS_PER_MINUTE;
-    if (seconds % SECONDS_PER_MINUTE != 0 && seconds > 0)
-    {
-        minutes++;
-    }
-    return minutes;
-}
-
 TimeBand timeband_full_day(void)
 {
     return (TimeBand){.start_min = 0, .span_min = TIMEBAND_DAY_MINUTES};
@@ -137,9 +103,10 @@ bool timeband_clip(TimeBand band, time_t window_epoch, time_t start, time_t end,
     time_t last = occupied_end > window_end ? window_end : occupied_end;
 
     // both ends are pinned inside the window, so each is at most a day of seconds past its start
-    // an int holds that, and the watch then needs no 64-bit division. that is 754 bytes of libgcc
-    int from = floor_minutes((int)(first - window_epoch));
-    int to = ceil_minutes((int)(last - window_epoch));
+    // an int holds that, and the watch then needs no 64-bit division. that is 754 bytes of libgcc.
+    // the start rounds down to the minute it falls in, and the end rounds up to cover its own
+    int from = (int)(first - window_epoch) / SECONDS_PER_MINUTE;
+    int to = ((int)(last - window_epoch) + SECONDS_PER_MINUTE - 1) / SECONDS_PER_MINUTE;
 
     if (to <= from)
     {

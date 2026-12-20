@@ -4,7 +4,7 @@
  *
  * Reads the framework's src/ts/weather/conditions.ts and src/ts/pkjs/wire.ts, the two tables the phone
  * owns, and writes
- *   src/c/pebble/ui/weather/icons_table.g.h      (token  -> icon resource)
+ *   src/c/pebble/ui/weather/icons_table.g.h      (condition -> day and night icon resources)
  *   src/c/core/weather/wx_cond.g.h               (the conditions as numbers, and their names)
  *   src/c/core/wire/wire_caps.g.h                (the strip caps both sides bound against)
  *
@@ -65,61 +65,36 @@ function bannerLines(fileName: string, brief: string, source = 'ts/weather/condi
 }
 
 /**
- * Builds the C icon-lookup source from a condition vocabulary.
+ * Builds the C icon table source from a condition vocabulary.
  *
  * Pure string transform so it can be tested without touching the filesystem.
- * For each condition emits a token -> resource branch, and when the row has a
- * nightResource also emits a "<token>_NIGHT" -> nightResource branch (the wire
- * carries the _NIGHT token after dark).
+ * Each condition gets a row holding its day icon and its night one, in the place its WxCond
+ * names. The watch reads the token itself through wx_cond_parse, so a row with no nightResource
+ * holds the fallback icon for a token that comes in with the night ending.
  *
- * @param vocabulary The fallback icon plus the token/resource rows to build the lookup from.
+ * @param vocabulary The fallback icon plus the token/resource rows to build the table from.
  * @return The generated C source for icons_table.g.h.
  */
 export function buildIconsTable({ fallback, conditions }: ConditionVocabulary) {
-  const fallbackResource = `RESOURCE_ID_ICON_${fallback.resource}`;
-
-  const lines = bannerLines('icons_table.g.h', 'Condition token to weather icon resource lookup.');
+  const lines = bannerLines('icons_table.g.h', 'The weather icon for each condition, by day and after dark.');
 
   lines.push(
-    '/**',
-    ' * @brief Finds the icon resource for a condition token.',
-    ' *',
-    ' * A token ending in `_NIGHT` gets its night glyph where the condition has one.',
-    ` * An unknown token, or a NULL one, gets the \`${fallback.resource}\` icon.`,
-    ' *',
-    ' * @param condition The condition token from the phone, such as `RAIN` or `RAIN_NIGHT`. May be NULL.',
-    ' * @return The `RESOURCE_ID_ICON_*` resource to load.',
-    ' *',
-    ' * @ingroup lib_ui',
-    ' */',
-    'static uint32_t wx_resource_for_table(const char *condition)',
-    '{',
-    '    if (!condition)',
-    '    {',
-    `        return ${fallbackResource};`,
-    '    }',
-    ''
+    '#include "weather/wx_cond.g.h"',
+    '',
+    '/// The icon for a token the list does not hold, or for none at all',
+    `#define WX_ICON_UNKNOWN RESOURCE_ID_ICON_${fallback.resource}`,
+    '',
+    '/// Each condition\'s icon by day and then after dark, indexed by its WxCond',
+    'static const uint16_t s_wx_icons[WX_COND_COUNT][2] = {'
   );
 
   for (const { token, resource, nightResource } of conditions) {
-    lines.push(`    if (!strcmp(condition, "${token}"))`);
-    lines.push('    {');
-    lines.push(`        return RESOURCE_ID_ICON_${resource};`);
-    lines.push('    }');
-    lines.push('');
+    const night = nightResource ? `RESOURCE_ID_ICON_${nightResource}` : 'WX_ICON_UNKNOWN';
 
-    if (nightResource) {
-      lines.push(`    if (!strcmp(condition, "${token}_NIGHT"))`);
-      lines.push('    {');
-      lines.push(`        return RESOURCE_ID_ICON_${nightResource};`);
-      lines.push('    }');
-      lines.push('');
-    }
+    lines.push(`    [WX_COND_${token}] = {RESOURCE_ID_ICON_${resource}, ${night}},`);
   }
 
-  lines.push(`    return ${fallbackResource};`);
-  lines.push('}');
-  lines.push('');
+  lines.push('};', '');
 
   return lines.join('\n');
 }

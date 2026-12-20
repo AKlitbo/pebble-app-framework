@@ -9,6 +9,7 @@
 
 #include "io/appmessage/appmessage.h"
 #include "io/appmessage/appmessage_features.h"
+#include "io/stores/store_fetch.h"
 #include "io/stores/system_store.h"
 
 // everything below is built only for a face with the phone battery keys. any other face gets the
@@ -25,7 +26,7 @@
 
 static int s_battery = PHONE_NO_LEVEL; ///< The phone's level, PHONE_NO_LEVEL for none, or WIRE_NO_PLUGIN
 static void (*s_cb)(void);              ///< Called whenever the level changes, so the face can redraw
-static AppTimer *s_ask_timer;           ///< The first ask or release after launch, while it waits
+static StoreFetch s_ask;                ///< The first ask or release after launch, while it waits
 
 /**
  * @brief Keep a level and tell the face, unless it is the level already held.
@@ -51,29 +52,6 @@ static void set_battery(int level)
 static void on_phone_battery(int level)
 {
     set_battery(level);
-}
-
-/**
- * @brief The first word after launch from a store that is not live, telling the phone the face no
- * longer shows this, so it ends its subscription.
- *
- * @param data The timer context (unused).
- */
-static void first_release(void *data)
-{
-    s_ask_timer = NULL;
-    appmessage_release_phone();
-}
-
-/**
- * @brief The first ask after launch.
- *
- * @param data The timer context (unused).
- */
-static void first_ask(void *data)
-{
-    s_ask_timer = NULL;
-    appmessage_request_phone();
 }
 
 /**
@@ -110,31 +88,25 @@ void phone_store_init(PhoneConfig cfg, const PhoneSeed *seed)
 #if defined(APPMESSAGE_HAS_PHONE)
     s_battery = seed ? phone_level_read(seed->battery) : PHONE_NO_LEVEL;
 
+    // the store's first word to the phone, once appmessage is open. a live store asks. one that is not
+    // tells the phone the face no longer shows this, since a phone that subscribed for an earlier
+    // layout keeps the subscription across its restarts. an ask or a release still waiting from an
+    // earlier start is replaced
+    store_fetch_stop(&s_ask);
+    s_ask.first_ms = PHONE_FIRST_ASK_MS;
+    s_ask.request = cfg.live ? appmessage_request_phone : appmessage_release_phone;
+    store_fetch_arm(&s_ask);
+
     // only a live store takes its channel and the link, as stores.md and store_poll_start set out
     if (!cfg.live)
     {
         appmessage_on_phone_battery(NULL);
         system_store_remove_link_listener(on_link);
-        // a first ask still waiting is called off, so the store never asks. it tells the phone the
-        // face no longer shows this instead, once appmessage is open, since a phone that subscribed
-        // for an earlier layout keeps the subscription across its restarts
-        if (s_ask_timer)
-        {
-            app_timer_cancel(s_ask_timer);
-        }
-        s_ask_timer = app_timer_register(PHONE_FIRST_ASK_MS, first_release, NULL);
         return;
     }
 
     appmessage_on_phone_battery(on_phone_battery);
     system_store_add_link_listener(on_link);
-
-    // a release still waiting from a not live start is replaced, so the phone hears the ask
-    if (s_ask_timer)
-    {
-        app_timer_cancel(s_ask_timer);
-    }
-    s_ask_timer = app_timer_register(PHONE_FIRST_ASK_MS, first_ask, NULL);
 #else
     (void)cfg;
     (void)seed;

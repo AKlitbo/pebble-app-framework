@@ -73,38 +73,13 @@ static void restore_quotes(QuoteStore *store)
     }
 }
 
-/**
- * @brief The release after a launch not live, once appmessage is open.
- *
- * @param data The store the timer was armed for.
- */
-static void release_fire(void *data)
-{
-    QuoteStore *store = data;
-    store->release_timer = NULL;
-    store->kind->release();
-}
-
-/**
- * @brief Call off a release still waiting, so a store started live again is not released after it.
- *
- * @param store The store's state.
- */
-static void release_stop(QuoteStore *store)
-{
-    if (store->release_timer)
-    {
-        app_timer_cancel(store->release_timer);
-        store->release_timer = NULL;
-    }
-}
-
 void quote_store_init(QuoteStore *store, const QuoteKind *kind, int poll_min, bool live, uint32_t persist_key,
                       bool seeded, const StockStrip *seed)
 {
     store->kind = kind;
     store->fetch.poll.live = false; // only a live store goes live, see store_fetch_start below
-    store->fetch.request = kind->request;
+    // a store started not live never polls, so the one thing it can send is its release
+    store->fetch.request = live || !kind->release ? kind->request : kind->release;
     store->fetch.first_ms = kind->first_ms;
     store->persist_key = persist_key;
     store->blob.strip.count = 0;
@@ -137,31 +112,20 @@ void quote_store_init(QuoteStore *store, const QuoteKind *kind, int poll_min, bo
     // coming. poll_min 0 disables polling, matching reconfigure
     store_fetch_start(&store->fetch, poll_min, live, time(NULL));
 
-    if (!kind->release)
+    // a store with a release always sends one thing after launch. a live one asks, even with polling
+    // off, since the phone subscribes on that ask. one that is not live releases, since the phone keeps
+    // a subscription across its restarts, and one made for an earlier layout would wake the watch on
+    // every quote
+    if (kind->release)
     {
-        return;
-    }
-
-    release_stop(store);
-
-    if (live)
-    {
-        // the first poll is the ask the phone waits for before it subscribes, so it goes even with
-        // polling off
         store_fetch_arm(&store->fetch);
-    }
-    else
-    {
-        // the phone keeps a subscription across its restarts, so one made for an earlier layout would
-        // wake the watch on every quote. the release ends it, once appmessage is open
-        store->release_timer = app_timer_register(kind->first_ms, release_fire, store);
     }
 }
 
 void quote_store_reconfigure(QuoteStore *store, int poll_min, bool live)
 {
     bool was_live = store->fetch.poll.live;
-    bool asking = store->fetch.timer != NULL;
+    bool waiting = store->fetch.timer != NULL;
 
     // a store that never heard from the phone catches up right away, and one holding an answer
     // waits for its deadline. an empty answer, such as a cleared list, is still an answer
@@ -173,29 +137,28 @@ void quote_store_reconfigure(QuoteStore *store, int poll_min, bool live)
     }
 
     // a reconfigure with polling off cancels the armed fetch, which for a store with a release is the
-    // ask the phone subscribes on. a settings push in the first second of a launch would then leave the
-    // phone unsubscribed until the link next drops and returns, so a live store keeps that ask armed.
-    // it costs nothing more than the ask the launch was already sending, and a store with no ask
-    // waiting arms none, so a settings save does not send one each time
-    if (store->fetch.poll.live && (!was_live || asking))
-    {
-        store_fetch_arm(&store->fetch);
-    }
-    else if (was_live && !store->fetch.poll.live)
+    // ask or the release its launch sends. a settings push in the first second of a launch would then
+    // leave the phone unsubscribed until the link next drops and returns, or still subscribed for a
+    // layout that is gone, so one that was waiting is armed again. it costs nothing more than the one
+    // the launch was already sending, and a store with nothing waiting arms none, so a settings save
+    // does not send one each time
+    if (was_live && !store->fetch.poll.live)
     {
         store->kind->release();
+    }
+    else if (waiting || store->fetch.poll.live != was_live)
+    {
+        store_fetch_arm(&store->fetch);
     }
 }
 
 void quote_store_take(QuoteStore *store, const uint8_t *buf, uint16_t len)
 {
-    StockStrip built;
-    if (!stock_wire_decode(buf, len, store->kind->has_places, &built))
+    if (!stock_wire_decode(buf, len, store->kind->has_places, &store->blob.strip))
     {
         return;
     }
 
-    store->blob.strip = built;
     store->blob.last_sync = time(NULL);
     save_quotes(store);
     if (store->cb) store->cb();

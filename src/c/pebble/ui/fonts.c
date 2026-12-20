@@ -79,26 +79,14 @@ GFont fonts_get(FontId id)
         return s_fonts[id];
     }
 
-    // a mis-wired zone resolves the same id every tick so log the miss once per
-    // id rather than spamming the log. out-of-range is a build-time bug so log it plainly
-    if (id < FONT_SLOTS_MAX)
+    // a mis-wired zone resolves the same id every tick, so each id logs its miss once rather than
+    // spamming the log. every id past the last slot shares the one flag on the end
+    static bool s_warned[FONT_SLOTS_MAX + 1];
+    bool *warned = &s_warned[id < FONT_SLOTS_MAX ? id : FONT_SLOTS_MAX];
+    if (!*warned)
     {
-        static bool s_warned[FONT_SLOTS_MAX];
-        if (!s_warned[id])
-        {
-            s_warned[id] = true;
-            APP_LOG(APP_LOG_LEVEL_ERROR, "fonts_get: id %d unregistered", id);
-        }
-    }
-    else
-    {
-        // out-of-range can't index s_warned[FONT_SLOTS_MAX] so dedup with its own flag
-        static bool s_oor_warned;
-        if (!s_oor_warned)
-        {
-            s_oor_warned = true;
-            APP_LOG(APP_LOG_LEVEL_ERROR, "fonts_get: id %d out of range", id);
-        }
+        *warned = true;
+        APP_LOG(APP_LOG_LEVEL_ERROR, "fonts_get: id %d unregistered", id);
     }
 
     return fonts_get_system_font(FONT_KEY_GOTHIC_24);

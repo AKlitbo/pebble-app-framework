@@ -2,7 +2,7 @@
  * Specs for the C weather-icon table generator.
  *
  * buildIconsTable is a pure codegen transform: vocabulary in, C source out.
- * A drifted branch or wrong fallback ships a watchface that compiles to the
+ * A row out of place or a wrong fallback ships a watchface that compiles to the
  * wrong icon (or fails to compile), so the generated shape is pinned here.
  *
  * buildWxCond is the same kind of transform for the condition enum, and wx_cond.spec.c runs the header
@@ -41,41 +41,26 @@ const UNKNOWN_WIRE_CODE = 255;
 describe('buildIconsTable', () => {
   /**
    * A token mapped to the wrong resource silently shows the wrong icon. The wire carries "<token>_NIGHT"
-   * after dark, so a row with a night glyph needs a branch of its own or the moon is lost, and a row
-   * with none must not get one. A null token has to be caught before the first compare, or the watch
-   * crashes.
+   * after dark, so the night icon has to sit second in its row or the moon shows by day, and a row with
+   * no night icon has to hold the fallback there. Left empty it would read as resource 0.
    */
-  test('writes a null guard, a branch for each token, a night branch where a row has one, and the fallback', () => {
+  test('writes the fallback, and a row of day and night icons for each token', () => {
     const result = buildIconsTable({
       fallback: FALLBACK,
       conditions: [row('RAIN', 'WI_RAIN', 'WI_NIGHT_RAIN'), row('DUST', 'WI_DUST')],
     });
 
-    expect(result.slice(result.indexOf('static uint32_t'))).toBe([
-      'static uint32_t wx_resource_for_table(const char *condition)',
-      '{',
-      '    if (!condition)',
-      '    {',
-      '        return RESOURCE_ID_ICON_WI_CUSTOM;',
-      '    }',
+    expect(result.slice(result.indexOf('#include'))).toBe([
+      '#include "weather/wx_cond.g.h"',
       '',
-      '    if (!strcmp(condition, "RAIN"))',
-      '    {',
-      '        return RESOURCE_ID_ICON_WI_RAIN;',
-      '    }',
+      '/// The icon for a token the list does not hold, or for none at all',
+      '#define WX_ICON_UNKNOWN RESOURCE_ID_ICON_WI_CUSTOM',
       '',
-      '    if (!strcmp(condition, "RAIN_NIGHT"))',
-      '    {',
-      '        return RESOURCE_ID_ICON_WI_NIGHT_RAIN;',
-      '    }',
-      '',
-      '    if (!strcmp(condition, "DUST"))',
-      '    {',
-      '        return RESOURCE_ID_ICON_WI_DUST;',
-      '    }',
-      '',
-      '    return RESOURCE_ID_ICON_WI_CUSTOM;',
-      '}',
+      "/// Each condition's icon by day and then after dark, indexed by its WxCond",
+      'static const uint16_t s_wx_icons[WX_COND_COUNT][2] = {',
+      '    [WX_COND_RAIN] = {RESOURCE_ID_ICON_WI_RAIN, RESOURCE_ID_ICON_WI_NIGHT_RAIN},',
+      '    [WX_COND_DUST] = {RESOURCE_ID_ICON_WI_DUST, WX_ICON_UNKNOWN},',
+      '};',
       '',
     ].join('\n'));
   });
