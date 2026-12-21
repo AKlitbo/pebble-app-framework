@@ -12,6 +12,7 @@
 #include "io/stores/health_store_parts.h"
 #include "health/hrv_run.h"
 
+#include <stddef.h>
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
@@ -30,6 +31,9 @@ static struct
     int distance_m; ///< Distance walked, in metres
 } s_state;
 
+/// everything in s_state after the heart rate, which is summed by itself
+#define STATE_TOTALS_SIZE (sizeof(s_state) - offsetof(__typeof__(s_state), steps))
+
 static void (*s_cb)(void); ///< Called whenever a reading changes, so the face can redraw
 static bool s_live;        ///< True once subscribed to the live health service, so the minute poll does nothing in seed mode
 
@@ -40,6 +44,11 @@ static bool s_live;        ///< True once subscribed to the live health service,
  * with NULL for one it left out.
  */
 static const HealthPart *s_parts[HEALTH_PART_COUNT];
+
+static uint8_t s_shown = HEALTH_SHOWS_ALL; ///< The HealthShown readings whose changes redraw the face
+
+/// what health_store_set_shown calls each part, in the order s_parts holds them
+static const uint8_t s_part_shown[HEALTH_PART_COUNT] = {HEALTH_SHOWS_HR_HISTORY, HEALTH_SHOWS_STEP_HISTORY, HEALTH_SHOWS_HR_DAY};
 
 /**
  * @name Costly readings
@@ -301,16 +310,21 @@ static void refresh_activity(bool force)
 }
 
 /**
- * @brief The readings and every named part's state summed, so a change anywhere shows.
+ * @brief The readings and every named part's state summed, so a change anywhere shows. A reading the
+ * face does not show is left out.
  *
  * @return The sum.
  */
 static uint32_t state_sum(void)
 {
-    uint32_t sum = store_sum(&s_state, sizeof(s_state));
+    uint32_t sum = store_sum(&s_state.steps, STATE_TOTALS_SIZE);
+    if (s_shown & HEALTH_SHOWS_HEART_RATE)
+    {
+        sum += store_sum(&s_state.hr, sizeof(s_state.hr));
+    }
     for (int i = 0; i < HEALTH_PART_COUNT; i++)
     {
-        if (s_parts[i] && s_parts[i]->sum)
+        if (s_parts[i] && s_parts[i]->sum && (s_shown & s_part_shown[i]))
         {
             sum += s_parts[i]->sum();
         }
@@ -435,6 +449,11 @@ static void cadence_poll(void)
 void health_store_subscribe(void (*cb)(void))
 {
     s_cb = cb;
+}
+
+void health_store_set_shown(uint8_t shown)
+{
+    s_shown = shown;
 }
 
 void health_store_redraw(void)

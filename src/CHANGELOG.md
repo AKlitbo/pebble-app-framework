@@ -11,6 +11,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 #### Added
 
 - Added `engine_set_background`, which has the engine draw only the slots a change reaches. Call it before `engine_init` in place of `window_set_background_color`, and again when the colour changes. A face that does not call it draws as before. `docs/how/engine.md` covers what it asks of a face.
+- Added `health_store_set_shown`, so a heart rate or chart that is not on the screen no longer redraws the face when it changes. Pass the `HEALTH_SHOWS_` readings the face shows.
 
 ## [7.6.0] - 2026-12-21
 

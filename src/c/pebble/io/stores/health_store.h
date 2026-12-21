@@ -155,6 +155,29 @@ void health_store_init(HealthConfig cfg, const HealthSeed *seed);
 void health_store_subscribe(void (*cb)(void));
 
 /**
+ * @brief The readings a face can say it shows, for health_store_set_shown. Add them together.
+ */
+typedef enum
+{
+    HEALTH_SHOWS_HEART_RATE = 1 << 0,   ///< The heart rate now
+    HEALTH_SHOWS_HR_HISTORY = 1 << 1,   ///< The last hour of heart rate
+    HEALTH_SHOWS_STEP_HISTORY = 1 << 2, ///< Today's steps by the hour
+    HEALTH_SHOWS_HR_DAY = 1 << 3,       ///< Today's heart rate by the hour
+    HEALTH_SHOWS_ALL = 0xFF,            ///< Everything, which is what a store starts with
+} HealthShown;
+
+/**
+ * @brief Says which readings are on the screen, so a change to one that is not never redraws the face.
+ *
+ * The store keeps every reading up to date either way, so one that comes back into view is current.
+ * The totals, such as the steps and the sleep, always count. A face with panels the wearer picks calls
+ * this at launch and on each settings save. One that never calls it is redrawn for any change.
+ *
+ * @param shown The HealthShown readings on the screen, added together.
+ */
+void health_store_set_shown(uint8_t shown);
+
+/**
  * @brief Stops what the store asked of the watch. Call from the face's deinit.
  *
  * The watch keeps an app's request for heart rate variability going for an hour after the app

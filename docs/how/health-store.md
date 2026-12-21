@@ -54,6 +54,14 @@ Events alone are not enough. Heart rate events are sparse, so a graph built only
 
 **A Redraw Only When Something Moved.** The store sums its readings before and after each round and asks the face to redraw only when the sum changed. Most minute ticks bring back the same numbers, and a redraw for nothing would rerun every health panel. A face graphing the heart rate still gets a redraw a minute, since its window slides.
 
+**Only for What Is on the Screen.** A face whose panels the wearer picks may name a chart in its `HealthConfig` that no panel shows right now. `health_store_set_shown` tells the store which of the heart rate and the three charts are on the screen, and a change to any other never redraws the face:
+
+```c
+health_store_set_shown(HEALTH_SHOWS_HEART_RATE | HEALTH_SHOWS_STEP_HISTORY);
+```
+
+The face calls it at launch and on each settings save. The store keeps every reading up to date either way, so a chart that comes back has its data. The day's totals always count, so a goal buzz that runs from the redraw still works with no health panel placed. A store that is never told counts everything.
+
 ## The Heart Rate Window
 
 The window is 60 one-byte slots, oldest on the left and the current minute in the last slot, with 0 meaning no reading. Each time the store reads the heart rate it writes the watch's current reading into the current minute's slot. When the minute moves on, the window slides left and the minutes that passed with no reading are left at 0. A clock that jumps back would put the window's minutes in the future, so the window starts over from the new time.
