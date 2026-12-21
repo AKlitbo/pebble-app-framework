@@ -62,6 +62,7 @@ var annotated_dup =
     [ "OutboxJob", "structOutboxJob.html", "structOutboxJob" ],
     [ "OutboxQueue", "structOutboxQueue.html", "structOutboxQueue" ],
     [ "PackedIcon", "structPackedIcon.html", "structPackedIcon" ],
+    [ "PaintArea", "structPaintArea.html", "structPaintArea" ],
     [ "PhoneConfig", "structPhoneConfig.html", "structPhoneConfig" ],
     [ "PhoneSeed", "structPhoneSeed.html", "structPhoneSeed" ],
     [ "PluginSourceSettings", "structPluginSourceSettings.html", "structPluginSourceSettings" ],

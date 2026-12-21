@@ -74,6 +74,8 @@ var group__lib__core =
     [ "frame_show.h", "frame__show_8h.html", null ],
     [ "icon_pack.c", "icon__pack_8c.html", null ],
     [ "icon_pack.h", "icon__pack_8h.html", null ],
+    [ "paint_area.c", "paint__area_8c.html", null ],
+    [ "paint_area.h", "paint__area_8h.html", null ],
     [ "ring_letter.c", "ring__letter_8c.html", null ],
     [ "ring_letter.h", "ring__letter_8h.html", null ],
     [ "distance.c", "distance_8c.html", null ],
@@ -229,6 +231,12 @@ var group__lib__core =
       [ "row", "structPackedIcon.html#a36840c3951b24bc1ff11b5ed23a3dcd4", null ],
       [ "start", "structPackedIcon.html#a9764a9a7c3c8414f5ef127067849db20", null ],
       [ "width", "structPackedIcon.html#abe0348d13dc6f932ba5b60960a422f68", null ]
+    ] ],
+    [ "PaintArea", "structPaintArea.html", [
+      [ "h", "structPaintArea.html#a7f324d8daa68e12a6abe013e93846b9a", null ],
+      [ "w", "structPaintArea.html#adc8a5ffb60b11d16d66559d97433c5bb", null ],
+      [ "x", "structPaintArea.html#aba949a1c8b11e0f9b1c295473f69a79d", null ],
+      [ "y", "structPaintArea.html#a7caa1fe8598aeeeb6eb9a1136a2f76ff", null ]
     ] ],
     [ "RingPoint", "structRingPoint.html", [
       [ "x", "structRingPoint.html#a0af02ffe74a4b1d9dcf84593108b6705", null ],
@@ -654,6 +662,9 @@ var group__lib__core =
     [ "music_track_set", "group__lib__core.html#gacfcf657cc8e3fec58597ccf478164315", null ],
     [ "night_schedule_active", "group__lib__core.html#gab655e624866f012b97621268f0038504", null ],
     [ "number_group", "group__lib__core.html#ga3633a279bf5254234b2a8549d98e80de", null ],
+    [ "paint_area_around", "group__lib__core.html#gaf4537c839547f8d109dde62eb73771e9", null ],
+    [ "paint_area_empty", "group__lib__core.html#gaab62b6d766c49b759c3fb4fcdb060817", null ],
+    [ "paint_area_spread", "group__lib__core.html#ga4307fde6efed745639a74a86ccd35612", null ],
     [ "pct_of", "group__lib__core.html#ga0fa2f5ff0207c0179c689d0277bdfffd", null ],
     [ "phone_level_read", "group__lib__core.html#ga77ee9672eb59f523d0871ebda12fd0a3", null ],
     [ "plot_y", "group__lib__core.html#gadc6c8c4764edd2d25babbc4689eaa73b", null ],

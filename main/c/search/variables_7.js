@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['h_0',['h',['../structRingCover.html#a96f8e690a80ef45a1672b81b61f93e69',1,'RingCover']]],
+  ['h_0',['h',['../structPaintArea.html#a7f324d8daa68e12a6abe013e93846b9a',1,'PaintArea::h'],['../structRingCover.html#a96f8e690a80ef45a1672b81b61f93e69',1,'RingCover::h']]],
   ['handles_1',['handles',['../structFontSlots.html#afac089c41cbf3630803b0196b642c052',1,'FontSlots']]],
   ['has_5fplaces_2',['has_places',['../structQuoteKind.html#ad8d24e3f743e58a0ab8602496d1adf7c',1,'QuoteKind']]],
   ['hash_3',['hash',['../structFrameSlot.html#a30bab23e1057154713dec721b0821cf0',1,'FrameSlot::hash'],['../structFrameTransfer.html#afbfcb7219be92ee4f9da81f07b22ad6c',1,'FrameTransfer::hash'],['../structFrameKey.html#abebd0a9eee5be159e350bb1aba6a3d31',1,'FrameKey::hash'],['../structFrameChunk.html#a6a6b690985bddb67d5917fb7192a24fb',1,'FrameChunk::hash']]],

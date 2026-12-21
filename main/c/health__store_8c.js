@@ -1,6 +1,7 @@
 var health__store_8c =
 [
     [ "HEALTH_PART_COUNT", "health__store_8c.html#a7c28568717007967741130ef80d37059", null ],
+    [ "STATE_TOTALS_SIZE", "health__store_8c.html#a05f7e461483e9b31e91eac739b05a0a6", null ],
     [ "STEP_CATCHUP_HOURS", "health__store_8c.html#ae8aeac449ddb0996fbb979993bc46de9", null ],
     [ "cadence_poll", "health__store_8c.html#ac219f20bf18466869ec6ecc7820e97a6", null ],
     [ "health_hour_start", "group__lib__stores.html#ga0ea9c8677cce316fa3d469d08faafc52", null ],
@@ -25,6 +26,7 @@ var health__store_8c =
     [ "health_store_redraw", "group__lib__stores.html#ga91ad7f45647093a68eb19f67e6605c26", null ],
     [ "health_store_set_hrv_period", "group__lib__stores.html#gad4831647379f8aee421bde9e18cf09b9", null ],
     [ "health_store_set_hrv_rules", "group__lib__stores.html#ga4e877491cc83ecdeacdb4cf786979cd6", null ],
+    [ "health_store_set_shown", "group__lib__stores.html#gaa0d15ab952136aaeb59b50e949dd7bbf", null ],
     [ "health_store_sleep_min", "group__lib__stores.html#gaae218db51d5633570091919ba1e07ab4", null ],
     [ "health_store_steps", "group__lib__stores.html#ga38cd6bed400162ebab1a2284484c4445", null ],
     [ "health_store_subscribe", "group__lib__stores.html#ga3d23a155e70dad9fd2ac23f2ec39775c", null ],
@@ -41,7 +43,9 @@ var health__store_8c =
     [ "s_cb", "health__store_8c.html#a0d75601f9ac1a6725c17065d338a664a", null ],
     [ "s_distance", "health__store_8c.html#a09c973a046d205986bf3f25f8cdf198e", null ],
     [ "s_live", "health__store_8c.html#a86591675781beec649ac9e8db3485c4f", null ],
+    [ "s_part_shown", "health__store_8c.html#a0dbb82c262992e00a9b0119fdbd54c8b", null ],
     [ "s_parts", "health__store_8c.html#a2df5ab1454cc36e44a2fb0ac05c77164", null ],
+    [ "s_shown", "health__store_8c.html#a2dffa7ddd45e0d742068645554b0257b", null ],
     [ "s_sleep", "health__store_8c.html#a60233dc911b0cddbb4943118bdcd6a49", null ],
     [ "s_state", "health__store_8c.html#a864af5e865991c4e111dc08d165206ea", null ]
 ];

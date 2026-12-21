@@ -3379,6 +3379,74 @@
     </member>
   </compound>
   <compound kind="file">
+    <name>paint_area.c</name>
+    <path>src/c/core/ui/</path>
+    <filename>paint__area_8c.html</filename>
+    <includes id="paint__area_8h" name="paint_area.h" local="yes" import="no" module="no" objc="no">ui/paint_area.h</includes>
+    <member kind="function" static="yes">
+      <type>static PaintArea</type>
+      <name>shared</name>
+      <anchorfile>paint__area_8c.html</anchorfile>
+      <anchor>adeffdc527977cd3e04a7338e897de442</anchor>
+      <arglist>(PaintArea first, PaintArea second)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static bool</type>
+      <name>touches</name>
+      <anchorfile>paint__area_8c.html</anchorfile>
+      <anchor>ac10324abc64b2906ba8fb357f028a993</anchor>
+      <arglist>(PaintArea area, const PaintArea *wipe, uint8_t count)</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>paint_area_empty</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gaab62b6d766c49b759c3fb4fcdb060817</anchor>
+      <arglist>(PaintArea area)</arglist>
+    </member>
+    <member kind="function">
+      <type>PaintArea</type>
+      <name>paint_area_around</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gaf4537c839547f8d109dde62eb73771e9</anchor>
+      <arglist>(PaintArea first, PaintArea second)</arglist>
+    </member>
+    <member kind="function">
+      <type>PaintArea</type>
+      <name>paint_area_spread</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga4307fde6efed745639a74a86ccd35612</anchor>
+      <arglist>(const PaintArea *frames, const PaintArea *changed, PaintArea *wipe, uint8_t count)</arglist>
+    </member>
+  </compound>
+  <compound kind="file">
+    <name>paint_area.h</name>
+    <path>src/c/core/ui/</path>
+    <filename>paint__area_8h.html</filename>
+    <class kind="struct">PaintArea</class>
+    <member kind="function">
+      <type>bool</type>
+      <name>paint_area_empty</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gaab62b6d766c49b759c3fb4fcdb060817</anchor>
+      <arglist>(PaintArea area)</arglist>
+    </member>
+    <member kind="function">
+      <type>PaintArea</type>
+      <name>paint_area_around</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gaf4537c839547f8d109dde62eb73771e9</anchor>
+      <arglist>(PaintArea first, PaintArea second)</arglist>
+    </member>
+    <member kind="function">
+      <type>PaintArea</type>
+      <name>paint_area_spread</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga4307fde6efed745639a74a86ccd35612</anchor>
+      <arglist>(const PaintArea *frames, const PaintArea *changed, PaintArea *wipe, uint8_t count)</arglist>
+    </member>
+  </compound>
+  <compound kind="file">
     <name>ring_letter.c</name>
     <path>src/c/core/ui/</path>
     <filename>ring__letter_8c.html</filename>
@@ -7300,6 +7368,13 @@
     <class kind="struct">[struct].s_state</class>
     <member kind="define">
       <type>#define</type>
+      <name>STATE_TOTALS_SIZE</name>
+      <anchorfile>health__store_8c.html</anchorfile>
+      <anchor>a05f7e461483e9b31e91eac739b05a0a6</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
       <name>HEALTH_PART_COUNT</name>
       <anchorfile>health__store_8c.html</anchorfile>
       <anchor>a7c28568717007967741130ef80d37059</anchor>
@@ -7402,6 +7477,13 @@
       <anchorfile>group__lib__stores.html</anchorfile>
       <anchor>ga3d23a155e70dad9fd2ac23f2ec39775c</anchor>
       <arglist>(void(*cb)(void))</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>health_store_set_shown</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>gaa0d15ab952136aaeb59b50e949dd7bbf</anchor>
+      <arglist>(uint8_t shown)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -7579,6 +7661,20 @@
       <arglist>[HEALTH_PART_COUNT]</arglist>
     </member>
     <member kind="variable" static="yes">
+      <type>static uint8_t</type>
+      <name>s_shown</name>
+      <anchorfile>health__store_8c.html</anchorfile>
+      <anchor>a2dffa7ddd45e0d742068645554b0257b</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static const uint8_t</type>
+      <name>s_part_shown</name>
+      <anchorfile>health__store_8c.html</anchorfile>
+      <anchor>a0dbb82c262992e00a9b0119fdbd54c8b</anchor>
+      <arglist>[HEALTH_PART_COUNT]</arglist>
+    </member>
+    <member kind="variable" static="yes">
       <type>static bool</type>
       <name>s_sleep</name>
       <anchorfile>health__store_8c.html</anchorfile>
@@ -7701,6 +7797,43 @@
       <anchor>gae837bb856deb22a451dd505b6c72e844</anchor>
       <arglist></arglist>
     </member>
+    <member kind="enumeration">
+      <type></type>
+      <name>HealthShown</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>gab0d3ba0dbed5acd44b6976a4bbe3b1f2</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>HEALTH_SHOWS_HEART_RATE</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>ggab0d3ba0dbed5acd44b6976a4bbe3b1f2a6daf9216188ec237ec07cb74859e48b5</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>HEALTH_SHOWS_HR_HISTORY</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>ggab0d3ba0dbed5acd44b6976a4bbe3b1f2a5cb638cd3e8d98dcc9aa616a7bf714d5</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>HEALTH_SHOWS_STEP_HISTORY</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>ggab0d3ba0dbed5acd44b6976a4bbe3b1f2a973b7fa6edfe36dbd13295ce44a67949</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>HEALTH_SHOWS_HR_DAY</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>ggab0d3ba0dbed5acd44b6976a4bbe3b1f2ab38edd30126937ae603421f0df486932</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>HEALTH_SHOWS_ALL</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>ggab0d3ba0dbed5acd44b6976a4bbe3b1f2ab4656a2da84f7ae907f43d92d92bf4bb</anchor>
+      <arglist></arglist>
+    </member>
     <member kind="function">
       <type>void</type>
       <name>health_store_init</name>
@@ -7714,6 +7847,13 @@
       <anchorfile>group__lib__stores.html</anchorfile>
       <anchor>ga3d23a155e70dad9fd2ac23f2ec39775c</anchor>
       <arglist>(void(*cb)(void))</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>health_store_set_shown</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>gaa0d15ab952136aaeb59b50e949dd7bbf</anchor>
+      <arglist>(uint8_t shown)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -11289,6 +11429,56 @@
     <filename>engine_8c.html</filename>
     <includes id="engine_8h" name="engine.h" local="yes" import="no" module="no" objc="no">ui/engine/engine.h</includes>
     <includes id="cstring__fit_8h" name="cstring_fit.h" local="yes" import="no" module="no" objc="no">text/cstring_fit.h</includes>
+    <includes id="paint__area_8h" name="paint_area.h" local="yes" import="no" module="no" objc="no">ui/paint_area.h</includes>
+    <member kind="function" static="yes">
+      <type>static PaintArea</type>
+      <name>area_of</name>
+      <anchorfile>engine_8c.html</anchorfile>
+      <anchor>a59012b37530b88e43dc46df46086325a</anchor>
+      <arglist>(GRect rect)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static GRect</type>
+      <name>rect_of</name>
+      <anchorfile>engine_8c.html</anchorfile>
+      <anchor>ab82524b8c6da0385b447961d022a660d</anchor>
+      <arglist>(PaintArea area)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static Layer *</type>
+      <name>slot_layer</name>
+      <anchorfile>engine_8c.html</anchorfile>
+      <anchor>aa6354ee775ae5da031a63522ef4b3b71</anchor>
+      <arglist>(uint8_t i)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static PaintArea</type>
+      <name>slot_area</name>
+      <anchorfile>engine_8c.html</anchorfile>
+      <anchor>a51190cf36c29897a89dd8003d091d6f8</anchor>
+      <arglist>(uint8_t i)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static void</type>
+      <name>canvas_update</name>
+      <anchorfile>engine_8c.html</anchorfile>
+      <anchor>a7fd5a1322d76874f4cc9f23e4733343b</anchor>
+      <arglist>(Layer *layer, GContext *ctx)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static void</type>
+      <name>begin_marking</name>
+      <anchorfile>engine_8c.html</anchorfile>
+      <anchor>a8820a7e83f3f01ef78a4adb02ec2ed34</anchor>
+      <arglist>(void)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static void</type>
+      <name>settle_canvas</name>
+      <anchorfile>engine_8c.html</anchorfile>
+      <anchor>a6830b0d7ecb3ab8b7ebf561ab645b72d</anchor>
+      <arglist>(void)</arglist>
+    </member>
     <member kind="function" static="yes">
       <type>static void</type>
       <name>draw_update</name>
@@ -11316,6 +11506,13 @@
       <anchorfile>group__lib__ui.html</anchorfile>
       <anchor>ga80e9c91268f57dc6bd9233afc9d7a19f</anchor>
       <arglist>(Window *window, EngineBuild build_cb)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>engine_set_background</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>ga73250a5bb3124a736c95087b02e40bb9</anchor>
+      <arglist>(GColor background)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -11401,6 +11598,118 @@
       <anchor>a7e54b2f45f314ed1fcc886592c28d8ea</anchor>
       <arglist></arglist>
     </member>
+    <member kind="variable" static="yes">
+      <type>static Layer *</type>
+      <name>s_canvas</name>
+      <anchorfile>engine_8c.html</anchorfile>
+      <anchor>a6520629ff1c6abeda1b8fa94ce7b0747</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static bool</type>
+      <name>s_changed_only</name>
+      <anchorfile>engine_8c.html</anchorfile>
+      <anchor>adbd06a450b4ab71053ecb8c6de5fabd1</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static GColor</type>
+      <name>s_background</name>
+      <anchorfile>engine_8c.html</anchorfile>
+      <anchor>aea48db660ae679ae71942021fdee52ec</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static bool</type>
+      <name>s_whole</name>
+      <anchorfile>engine_8c.html</anchorfile>
+      <anchor>a41e13a66436aa64e059bfd16454a2851</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static bool</type>
+      <name>s_fill_whole</name>
+      <anchorfile>engine_8c.html</anchorfile>
+      <anchor>a58e20a813c8776a8caebab09a691de06</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static bool</type>
+      <name>s_painted</name>
+      <anchorfile>engine_8c.html</anchorfile>
+      <anchor>a105eb3821905516dd0967c46d0350bc8</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static PaintArea</type>
+      <name>s_changed</name>
+      <anchorfile>engine_8c.html</anchorfile>
+      <anchor>a0887604f908deaeddc1bf1ee05c15ffd</anchor>
+      <arglist>[ENGINE_SLOTS_MAX]</arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static PaintArea</type>
+      <name>s_wipe</name>
+      <anchorfile>engine_8c.html</anchorfile>
+      <anchor>ae48a2e7ec94fff5fb4f65e37b9a054a5</anchor>
+      <arglist>[ENGINE_SLOTS_MAX]</arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static Layer *</type>
+      <name>s_canvas</name>
+      <anchorfile>engine_8c.html</anchorfile>
+      <anchor>a6520629ff1c6abeda1b8fa94ce7b0747</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static bool</type>
+      <name>s_changed_only</name>
+      <anchorfile>engine_8c.html</anchorfile>
+      <anchor>adbd06a450b4ab71053ecb8c6de5fabd1</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static GColor</type>
+      <name>s_background</name>
+      <anchorfile>engine_8c.html</anchorfile>
+      <anchor>aea48db660ae679ae71942021fdee52ec</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static bool</type>
+      <name>s_whole</name>
+      <anchorfile>engine_8c.html</anchorfile>
+      <anchor>a41e13a66436aa64e059bfd16454a2851</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static bool</type>
+      <name>s_fill_whole</name>
+      <anchorfile>engine_8c.html</anchorfile>
+      <anchor>a58e20a813c8776a8caebab09a691de06</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static bool</type>
+      <name>s_painted</name>
+      <anchorfile>engine_8c.html</anchorfile>
+      <anchor>a105eb3821905516dd0967c46d0350bc8</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static PaintArea</type>
+      <name>s_changed</name>
+      <anchorfile>engine_8c.html</anchorfile>
+      <anchor>a0887604f908deaeddc1bf1ee05c15ffd</anchor>
+      <arglist>[ENGINE_SLOTS_MAX]</arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static PaintArea</type>
+      <name>s_wipe</name>
+      <anchorfile>engine_8c.html</anchorfile>
+      <anchor>ae48a2e7ec94fff5fb4f65e37b9a054a5</anchor>
+      <arglist>[ENGINE_SLOTS_MAX]</arglist>
+    </member>
   </compound>
   <compound kind="file">
     <name>engine.h</name>
@@ -11428,6 +11737,13 @@
       <anchorfile>group__lib__ui.html</anchorfile>
       <anchor>ga80e9c91268f57dc6bd9233afc9d7a19f</anchor>
       <arglist>(Window *window, EngineBuild build)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>engine_set_background</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>ga73250a5bb3124a736c95087b02e40bb9</anchor>
+      <arglist>(GColor background)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -14729,6 +15045,38 @@
     </member>
   </compound>
   <compound kind="struct">
+    <name>PaintArea</name>
+    <filename>structPaintArea.html</filename>
+    <member kind="variable">
+      <type>int16_t</type>
+      <name>x</name>
+      <anchorfile>structPaintArea.html</anchorfile>
+      <anchor>aba949a1c8b11e0f9b1c295473f69a79d</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>int16_t</type>
+      <name>y</name>
+      <anchorfile>structPaintArea.html</anchorfile>
+      <anchor>a7caa1fe8598aeeeb6eb9a1136a2f76ff</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>int16_t</type>
+      <name>w</name>
+      <anchorfile>structPaintArea.html</anchorfile>
+      <anchor>adc8a5ffb60b11d16d66559d97433c5bb</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>int16_t</type>
+      <name>h</name>
+      <anchorfile>structPaintArea.html</anchorfile>
+      <anchor>a7f324d8daa68e12a6abe013e93846b9a</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="struct">
     <name>PhoneConfig</name>
     <filename>structPhoneConfig.html</filename>
     <member kind="variable">
@@ -16290,6 +16638,8 @@
     <file path="src/c/core/ui/">frame_show.h</file>
     <file path="src/c/core/ui/">icon_pack.c</file>
     <file path="src/c/core/ui/">icon_pack.h</file>
+    <file path="src/c/core/ui/">paint_area.c</file>
+    <file path="src/c/core/ui/">paint_area.h</file>
     <file path="src/c/core/ui/">ring_letter.c</file>
     <file path="src/c/core/ui/">ring_letter.h</file>
     <file path="src/c/core/units/">distance.c</file>
@@ -16345,6 +16695,7 @@
     <class kind="struct">FrameHold</class>
     <class kind="struct">FrameShowStep</class>
     <class kind="struct">PackedIcon</class>
+    <class kind="struct">PaintArea</class>
     <class kind="struct">RingPoint</class>
     <class kind="struct">RingLetter</class>
     <class kind="struct">RingCover</class>
@@ -18353,6 +18704,27 @@
     </member>
     <member kind="function">
       <type>bool</type>
+      <name>paint_area_empty</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gaab62b6d766c49b759c3fb4fcdb060817</anchor>
+      <arglist>(PaintArea area)</arglist>
+    </member>
+    <member kind="function">
+      <type>PaintArea</type>
+      <name>paint_area_around</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gaf4537c839547f8d109dde62eb73771e9</anchor>
+      <arglist>(PaintArea first, PaintArea second)</arglist>
+    </member>
+    <member kind="function">
+      <type>PaintArea</type>
+      <name>paint_area_spread</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga4307fde6efed745639a74a86ccd35612</anchor>
+      <arglist>(const PaintArea *frames, const PaintArea *changed, PaintArea *wipe, uint8_t count)</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
       <name>ring_letter_read</name>
       <anchorfile>group__lib__core.html</anchorfile>
       <anchor>gab22817af725be7ae9636f21c1e023bd2</anchor>
@@ -19588,6 +19960,43 @@
       <anchor>ga96c4cb6d425115a65f787896786b232f</anchor>
       <arglist>(bool connected)</arglist>
     </member>
+    <member kind="enumeration">
+      <type></type>
+      <name>HealthShown</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>gab0d3ba0dbed5acd44b6976a4bbe3b1f2</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>HEALTH_SHOWS_HEART_RATE</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>ggab0d3ba0dbed5acd44b6976a4bbe3b1f2a6daf9216188ec237ec07cb74859e48b5</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>HEALTH_SHOWS_HR_HISTORY</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>ggab0d3ba0dbed5acd44b6976a4bbe3b1f2a5cb638cd3e8d98dcc9aa616a7bf714d5</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>HEALTH_SHOWS_STEP_HISTORY</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>ggab0d3ba0dbed5acd44b6976a4bbe3b1f2a973b7fa6edfe36dbd13295ce44a67949</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>HEALTH_SHOWS_HR_DAY</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>ggab0d3ba0dbed5acd44b6976a4bbe3b1f2ab38edd30126937ae603421f0df486932</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>HEALTH_SHOWS_ALL</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>ggab0d3ba0dbed5acd44b6976a4bbe3b1f2ab4656a2da84f7ae907f43d92d92bf4bb</anchor>
+      <arglist></arglist>
+    </member>
     <member kind="function">
       <type>void</type>
       <name>calendar_store_init</name>
@@ -19790,6 +20199,13 @@
       <anchorfile>group__lib__stores.html</anchorfile>
       <anchor>ga3d23a155e70dad9fd2ac23f2ec39775c</anchor>
       <arglist>(void(*cb)(void))</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>health_store_set_shown</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>gaa0d15ab952136aaeb59b50e949dd7bbf</anchor>
+      <arglist>(uint8_t shown)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -21623,6 +22039,13 @@
       <anchorfile>group__lib__ui.html</anchorfile>
       <anchor>ga80e9c91268f57dc6bd9233afc9d7a19f</anchor>
       <arglist>(Window *window, EngineBuild build)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>engine_set_background</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>ga73250a5bb3124a736c95087b02e40bb9</anchor>
+      <arglist>(GColor background)</arglist>
     </member>
     <member kind="function">
       <type>void</type>

@@ -348,6 +348,10 @@ Files</h2></td></tr>
 <tr class="memdesc:icon__pack_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads where one icon sits in a pack. See the header for the layout. <br /></td></tr>
 <tr class="memitem:src_2Fc_2Fcore_2Fui_2Ficon_5Fpack_2Eh" id="r_src_2Fc_2Fcore_2Fui_2Ficon_5Fpack_2Eh"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="icon__pack_8h.html">src/c/core/ui/icon_pack.h</a></td></tr>
 <tr class="memdesc:icon__pack_8h"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads where one icon sits in a pack, a raw resource holding a whole set of icons. <br /></td></tr>
+<tr class="memitem:src_2Fc_2Fcore_2Fui_2Fpaint_5Farea_2Ec" id="r_src_2Fc_2Fcore_2Fui_2Fpaint_5Farea_2Ec"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="paint__area_8c.html">src/c/core/ui/paint_area.c</a></td></tr>
+<tr class="memdesc:paint__area_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Which slots a change reaches. See <a class="el" href="paint__area_8h.html" title="Works out which slots have to be drawn again when some of them change, for a face that paints only wh...">paint_area.h</a>. <br /></td></tr>
+<tr class="memitem:src_2Fc_2Fcore_2Fui_2Fpaint_5Farea_2Eh" id="r_src_2Fc_2Fcore_2Fui_2Fpaint_5Farea_2Eh"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="paint__area_8h.html">src/c/core/ui/paint_area.h</a></td></tr>
+<tr class="memdesc:paint__area_8h"><td class="mdescLeft">&#160;</td><td class="mdescRight">Works out which slots have to be drawn again when some of them change, for a face that paints only what changed. <br /></td></tr>
 <tr class="memitem:src_2Fc_2Fcore_2Fui_2Fring_5Fletter_2Ec" id="r_src_2Fc_2Fcore_2Fui_2Fring_5Fletter_2Ec"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="ring__letter_8c.html">src/c/core/ui/ring_letter.c</a></td></tr>
 <tr class="memdesc:ring__letter_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads a packed letter outline and works out how much of each pixel it covers. <br /></td></tr>
 <tr class="memitem:src_2Fc_2Fcore_2Fui_2Fring_5Fletter_2Eh" id="r_src_2Fc_2Fcore_2Fui_2Fring_5Fletter_2Eh"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="ring__letter_8h.html">src/c/core/ui/ring_letter.h</a></td></tr>
@@ -456,6 +460,8 @@ Data Structures</h2></td></tr>
 <tr class="memitem:FrameShowStep" id="r_FrameShowStep"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structFrameShowStep.html">FrameShowStep</a></td></tr>
 <tr class="memitem:PackedIcon" id="r_PackedIcon"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structPackedIcon.html">PackedIcon</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One icon in a pack.  <a href="structPackedIcon.html#details">More...</a><br /></td></tr>
+<tr class="memitem:PaintArea" id="r_PaintArea"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structPaintArea.html">PaintArea</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">An area of the screen. One with no width or no height is empty.  <a href="structPaintArea.html#details">More...</a><br /></td></tr>
 <tr class="memitem:RingPoint" id="r_RingPoint"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structRingPoint.html">RingPoint</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A place on the screen, in 1/16ths of a pixel.  <a href="structRingPoint.html#details">More...</a><br /></td></tr>
 <tr class="memitem:RingLetter" id="r_RingLetter"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structRingLetter.html">RingLetter</a></td></tr>
@@ -1111,6 +1117,12 @@ Functions</h2></td></tr>
 <tr class="memdesc:ga75ce50fd71b81cccce9a5a5a4ca1b560"><td class="mdescLeft">&#160;</td><td class="mdescRight">Marks the hold run out, so the next decide for its frame shows the fallback.  <br /></td></tr>
 <tr class="memitem:gafdbbfc4c3d85edb1b1e21aed76b84176" id="r_gafdbbfc4c3d85edb1b1e21aed76b84176"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#gafdbbfc4c3d85edb1b1e21aed76b84176">icon_pack_read</a> (const uint8_t *entry, uint32_t pack_size, <a class="el" href="structPackedIcon.html">PackedIcon</a> *icon)</td></tr>
 <tr class="memdesc:gafdbbfc4c3d85edb1b1e21aed76b84176"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads an icon's entry, refusing one whose pixels run past the end of the pack.  <br /></td></tr>
+<tr class="memitem:gaab62b6d766c49b759c3fb4fcdb060817" id="r_gaab62b6d766c49b759c3fb4fcdb060817"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#gaab62b6d766c49b759c3fb4fcdb060817">paint_area_empty</a> (<a class="el" href="structPaintArea.html">PaintArea</a> area)</td></tr>
+<tr class="memdesc:gaab62b6d766c49b759c3fb4fcdb060817"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether an area covers nothing.  <br /></td></tr>
+<tr class="memitem:gaf4537c839547f8d109dde62eb73771e9" id="r_gaf4537c839547f8d109dde62eb73771e9"><td class="memItemLeft"><a class="el" href="structPaintArea.html">PaintArea</a>&#160;</td><td class="memItemRight"><a class="el" href="#gaf4537c839547f8d109dde62eb73771e9">paint_area_around</a> (<a class="el" href="structPaintArea.html">PaintArea</a> first, <a class="el" href="structPaintArea.html">PaintArea</a> second)</td></tr>
+<tr class="memdesc:gaf4537c839547f8d109dde62eb73771e9"><td class="mdescLeft">&#160;</td><td class="mdescRight">The smallest area holding both. An empty one adds nothing.  <br /></td></tr>
+<tr class="memitem:ga4307fde6efed745639a74a86ccd35612" id="r_ga4307fde6efed745639a74a86ccd35612"><td class="memItemLeft"><a class="el" href="structPaintArea.html">PaintArea</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga4307fde6efed745639a74a86ccd35612">paint_area_spread</a> (const <a class="el" href="structPaintArea.html">PaintArea</a> *frames, const <a class="el" href="structPaintArea.html">PaintArea</a> *changed, <a class="el" href="structPaintArea.html">PaintArea</a> *wipe, uint8_t count)</td></tr>
+<tr class="memdesc:ga4307fde6efed745639a74a86ccd35612"><td class="mdescLeft">&#160;</td><td class="mdescRight">Works out what to wipe and draw for the slots that changed.  <br /></td></tr>
 <tr class="memitem:gab22817af725be7ae9636f21c1e023bd2" id="r_gab22817af725be7ae9636f21c1e023bd2"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#gab22817af725be7ae9636f21c1e023bd2">ring_letter_read</a> (const uint8_t *block, size_t length, <a class="el" href="structRingLetter.html">RingLetter</a> *out)</td></tr>
 <tr class="memdesc:gab22817af725be7ae9636f21c1e023bd2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads a letter's outlines out of its bytes.  <br /></td></tr>
 <tr class="memitem:ga37f6917c1505144bb0c81e215f98479f" id="r_ga37f6917c1505144bb0c81e215f98479f"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#ga37f6917c1505144bb0c81e215f98479f">ring_cover_stride</a> (int width)</td></tr>
@@ -5685,6 +5697,106 @@ Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a id="gaf4537c839547f8d109dde62eb73771e9" name="gaf4537c839547f8d109dde62eb73771e9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf4537c839547f8d109dde62eb73771e9">&#9670;&#160;</a></span>paint_area_around()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structPaintArea.html">PaintArea</a> paint_area_around </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structPaintArea.html">PaintArea</a></td>          <td class="paramname"><span class="paramname"><em>first</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structPaintArea.html">PaintArea</a></td>          <td class="paramname"><span class="paramname"><em>second</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The smallest area holding both. An empty one adds nothing. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">first</td><td>One area. </td></tr>
+    <tr><td class="paramname">second</td><td>The other. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The area around the two. </dd></dl>
+
+</div>
+</div>
+<a id="gaab62b6d766c49b759c3fb4fcdb060817" name="gaab62b6d766c49b759c3fb4fcdb060817"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaab62b6d766c49b759c3fb4fcdb060817">&#9670;&#160;</a></span>paint_area_empty()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool paint_area_empty </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structPaintArea.html">PaintArea</a></td>          <td class="paramname"><span class="paramname"><em>area</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Whether an area covers nothing. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">area</td><td>The area. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>true when it has no width or no height. </dd></dl>
+
+</div>
+</div>
+<a id="ga4307fde6efed745639a74a86ccd35612" name="ga4307fde6efed745639a74a86ccd35612"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga4307fde6efed745639a74a86ccd35612">&#9670;&#160;</a></span>paint_area_spread()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structPaintArea.html">PaintArea</a> paint_area_spread </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structPaintArea.html">PaintArea</a> *</td>          <td class="paramname"><span class="paramname"><em>frames</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structPaintArea.html">PaintArea</a> *</td>          <td class="paramname"><span class="paramname"><em>changed</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structPaintArea.html">PaintArea</a> *</td>          <td class="paramname"><span class="paramname"><em>wipe</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>count</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Works out what to wipe and draw for the slots that changed. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir"></td><td class="paramname">frames</td><td>Where each slot sits, empty for one that has no layer. </td></tr>
+    <tr><td class="paramdir"></td><td class="paramname">changed</td><td>What changed in each slot, empty for a slot that did not change. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">wipe</td><td>What to fill with the background before drawing, a slot each. A slot left empty here is not touched, so it is not drawn. </td></tr>
+    <tr><td class="paramdir"></td><td class="paramname">count</td><td>How many slots all three hold. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The box all the drawing is cut to, or an empty one when nothing changed. </dd></dl>
 
 </div>
 </div>

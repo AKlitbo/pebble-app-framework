@@ -14,11 +14,12 @@ var searchData=
   ['settings_5frequest_5ffresh_11',['SETTINGS_REQUEST_FRESH',['../wire__caps_8g_8h.html#af3f7cd976bebfe18d94f7bd7ba7f0c6c',1,'wire_caps.g.h']]],
   ['settings_5frequest_5ffull_12',['SETTINGS_REQUEST_FULL',['../wire__caps_8g_8h.html#a64a4a567320a2aa7601c97c663e9a399',1,'wire_caps.g.h']]],
   ['starts_5fat_13',['STARTS_AT',['../ring__words_8c.html#afa00c9ac9f2245109d2986ac37070e3c',1,'ring_words.c']]],
-  ['step_5fcatchup_5fhours_14',['STEP_CATCHUP_HOURS',['../health__store_8c.html#ae8aeac449ddb0996fbb979993bc46de9',1,'health_store.c']]],
-  ['stock_5ffirst_5fpoll_5fms_15',['STOCK_FIRST_POLL_MS',['../stock__store_8c.html#add7b6eb41b69d99664bcf9d324a8019d',1,'stock_store.c']]],
-  ['stock_5fplaces_5fmax_16',['STOCK_PLACES_MAX',['../wire__caps_8g_8h.html#ab96fe3449d5cf8dbe6c2711fcb2f2375',1,'wire_caps.g.h']]],
-  ['stock_5frelease_17',['STOCK_RELEASE',['../stock__store_8c.html#ad7d1f75c307a1dd97127950a4c7755e5',1,'stock_store.c']]],
-  ['stock_5fslots_5fmax_18',['STOCK_SLOTS_MAX',['../wire__caps_8g_8h.html#acbdbc38584ba08e982342b3f916cdb6b',1,'wire_caps.g.h']]],
-  ['stock_5fsymbol_5flen_19',['STOCK_SYMBOL_LEN',['../wire__caps_8g_8h.html#a12ebf366686d792fba83b752e39cb3f9',1,'wire_caps.g.h']]],
-  ['stock_5fwire_5fcents_20',['STOCK_WIRE_CENTS',['../stock__wire_8c.html#a1f78972febe35b5ea15448ff76627ca9',1,'stock_wire.c']]]
+  ['state_5ftotals_5fsize_14',['STATE_TOTALS_SIZE',['../health__store_8c.html#a05f7e461483e9b31e91eac739b05a0a6',1,'health_store.c']]],
+  ['step_5fcatchup_5fhours_15',['STEP_CATCHUP_HOURS',['../health__store_8c.html#ae8aeac449ddb0996fbb979993bc46de9',1,'health_store.c']]],
+  ['stock_5ffirst_5fpoll_5fms_16',['STOCK_FIRST_POLL_MS',['../stock__store_8c.html#add7b6eb41b69d99664bcf9d324a8019d',1,'stock_store.c']]],
+  ['stock_5fplaces_5fmax_17',['STOCK_PLACES_MAX',['../wire__caps_8g_8h.html#ab96fe3449d5cf8dbe6c2711fcb2f2375',1,'wire_caps.g.h']]],
+  ['stock_5frelease_18',['STOCK_RELEASE',['../stock__store_8c.html#ad7d1f75c307a1dd97127950a4c7755e5',1,'stock_store.c']]],
+  ['stock_5fslots_5fmax_19',['STOCK_SLOTS_MAX',['../wire__caps_8g_8h.html#acbdbc38584ba08e982342b3f916cdb6b',1,'wire_caps.g.h']]],
+  ['stock_5fsymbol_5flen_20',['STOCK_SYMBOL_LEN',['../wire__caps_8g_8h.html#a12ebf366686d792fba83b752e39cb3f9',1,'wire_caps.g.h']]],
+  ['stock_5fwire_5fcents_21',['STOCK_WIRE_CENTS',['../stock__wire_8c.html#a1f78972febe35b5ea15448ff76627ca9',1,'stock_wire.c']]]
 ];

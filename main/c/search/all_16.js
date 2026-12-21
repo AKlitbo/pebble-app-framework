@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['w_0',['w',['../structRingCover.html#aa524ca516ea611ecc452c4e849888584',1,'RingCover::w'],['../structIconMargins.html#a6009de65228c00ea94faf8a265d22337',1,'IconMargins::w']]],
+  ['w_0',['w',['../structPaintArea.html#adc8a5ffb60b11d16d66559d97433c5bb',1,'PaintArea::w'],['../structRingCover.html#aa524ca516ea611ecc452c4e849888584',1,'RingCover::w'],['../structIconMargins.html#a6009de65228c00ea94faf8a265d22337',1,'IconMargins::w']]],
   ['wait_1',['wait',['../structRingWord.html#a900ba3b3b02dc16d829cde73f4126191',1,'RingWord']]],
   ['wday_2',['wday',['../structWeatherClock.html#a8e6c870f60a2694eaa5e8af7755bf724',1,'WeatherClock']]],
   ['weather_3',['weather',['../structPluginSourceSettings.html#a2b47841bbff1c8c327755fcc07dc4fd4',1,'PluginSourceSettings']]],

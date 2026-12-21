@@ -6,8 +6,9 @@ var searchData=
   ['beats_5ffrom_5fms_3',['beats_from_ms',['../group__lib__core.html#ga748d1547c38334f1800f0d0bf0ddfb63',1,'beats_from_ms(int32_t ms_into_bmt_day):&#160;beats.c'],['../group__lib__core.html#ga748d1547c38334f1800f0d0bf0ddfb63',1,'beats_from_ms(int32_t ms_into_bmt_day):&#160;beats.c']]],
   ['beats_5fhas_5ftoken_4',['beats_has_token',['../group__lib__core.html#gaaed371b1b105688cc7ca824ba6ed0090',1,'beats_has_token(const char *format):&#160;beats.c'],['../group__lib__core.html#gaaed371b1b105688cc7ca824ba6ed0090',1,'beats_has_token(const char *format):&#160;beats.c']]],
   ['beats_5fms_5ffrom_5fhms_5',['beats_ms_from_hms',['../group__lib__core.html#ga60ea394a4edab1661bfdfcec61a49a73',1,'beats_ms_from_hms(int hour, int minute, int second, uint16_t ms):&#160;beats.c'],['../group__lib__core.html#ga60ea394a4edab1661bfdfcec61a49a73',1,'beats_ms_from_hms(int hour, int minute, int second, uint16_t ms):&#160;beats.c']]],
-  ['boot_5ffire_6',['boot_fire',['../weather__store_8c.html#a57f5cd13bc80a504451172b29ed6e7de',1,'weather_store.c']]],
-  ['build_7',['build',['../engine_8c.html#a79a6b7fc5a64b226b38077e891474536',1,'engine.c']]],
-  ['build_5findex_8',['build_index',['../settings_8c.html#a06306d4021a430cb7838afe79711bc82',1,'settings.c']]],
-  ['burst_5fstate_9',['burst_state',['../health__hrv_8c.html#ad1e68f4522e89cf530f16fc0b97b5794',1,'health_hrv.c']]]
+  ['begin_5fmarking_6',['begin_marking',['../engine_8c.html#a8820a7e83f3f01ef78a4adb02ec2ed34',1,'engine.c']]],
+  ['boot_5ffire_7',['boot_fire',['../weather__store_8c.html#a57f5cd13bc80a504451172b29ed6e7de',1,'weather_store.c']]],
+  ['build_8',['build',['../engine_8c.html#a79a6b7fc5a64b226b38077e891474536',1,'engine.c']]],
+  ['build_5findex_9',['build_index',['../settings_8c.html#a06306d4021a430cb7838afe79711bc82',1,'settings.c']]],
+  ['burst_5fstate_10',['burst_state',['../health__hrv_8c.html#ad1e68f4522e89cf530f16fc0b97b5794',1,'health_hrv.c']]]
 ];

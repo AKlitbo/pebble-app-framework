@@ -50,11 +50,12 @@ var searchData=
   ['appmessage_5frequest_5fweather_47',['appmessage_request_weather',['../group__lib__io.html#gaf552756e4da1e1818775bb984bdd36c0',1,'appmessage_request_weather(void):&#160;appmessage.c'],['../group__lib__io.html#gaf552756e4da1e1818775bb984bdd36c0',1,'appmessage_request_weather(void):&#160;appmessage.c']]],
   ['appmessage_5fsend_5fframe_5frequest_48',['appmessage_send_frame_request',['../group__lib__io.html#ga1754d3362268471534598b62f0670aa9',1,'appmessage_send_frame_request(void):&#160;appmessage.c'],['../group__lib__io.html#ga1754d3362268471534598b62f0670aa9',1,'appmessage_send_frame_request(void):&#160;appmessage.c']]],
   ['appmessage_5fset_5flong_5ftext_49',['appmessage_set_long_text',['../group__lib__io.html#ga678097ce4bd264a3488b7aa2e029d35b',1,'appmessage_set_long_text(uint32_t key, uint16_t cap, LongTextProvider provider, LongTextReceiver receiver):&#160;appmessage.c'],['../group__lib__io.html#ga678097ce4bd264a3488b7aa2e029d35b',1,'appmessage_set_long_text(uint32_t key, uint16_t cap, LongTextProvider provider, LongTextReceiver receiver):&#160;appmessage.c']]],
-  ['artist_50',['artist',['../structMusicTrack.html#a29074906d638e30c2c9d76034e9d2fa4',1,'MusicTrack::artist'],['../structMusicSeed.html#a4723f047d981cabde8f045172453d66b',1,'MusicSeed::artist']]],
-  ['asleep_51',['asleep',['../structDevHrvReading.html#a1399eb8035a3bf586ffdc75451a51357',1,'DevHrvReading']]],
-  ['astro_2ec_52',['astro.c',['../astro_8c.html',1,'']]],
-  ['astro_2eh_53',['astro.h',['../astro_8h.html',1,'']]],
-  ['astro_5fjd_5fcenti_54',['astro_jd_centi',['../group__lib__core.html#ga8847a29aa0210773d90c83257417e30d',1,'astro_jd_centi(time_t utc):&#160;astro.c'],['../group__lib__core.html#ga8847a29aa0210773d90c83257417e30d',1,'astro_jd_centi(time_t utc):&#160;astro.c']]],
-  ['at_5fmin_55',['at_min',['../structHrvLog.html#a898e4d69bd130a381d7e5b2a27704d93',1,'HrvLog']]],
-  ['at_5fsec_56',['at_sec',['../structHrvBurst.html#a0b575b957833471898c947e909993977',1,'HrvBurst']]]
+  ['area_5fof_50',['area_of',['../engine_8c.html#a59012b37530b88e43dc46df46086325a',1,'engine.c']]],
+  ['artist_51',['artist',['../structMusicTrack.html#a29074906d638e30c2c9d76034e9d2fa4',1,'MusicTrack::artist'],['../structMusicSeed.html#a4723f047d981cabde8f045172453d66b',1,'MusicSeed::artist']]],
+  ['asleep_52',['asleep',['../structDevHrvReading.html#a1399eb8035a3bf586ffdc75451a51357',1,'DevHrvReading']]],
+  ['astro_2ec_53',['astro.c',['../astro_8c.html',1,'']]],
+  ['astro_2eh_54',['astro.h',['../astro_8h.html',1,'']]],
+  ['astro_5fjd_5fcenti_55',['astro_jd_centi',['../group__lib__core.html#ga8847a29aa0210773d90c83257417e30d',1,'astro_jd_centi(time_t utc):&#160;astro.c'],['../group__lib__core.html#ga8847a29aa0210773d90c83257417e30d',1,'astro_jd_centi(time_t utc):&#160;astro.c']]],
+  ['at_5fmin_56',['at_min',['../structHrvLog.html#a898e4d69bd130a381d7e5b2a27704d93',1,'HrvLog']]],
+  ['at_5fsec_57',['at_sec',['../structHrvBurst.html#a0b575b957833471898c947e909993977',1,'HrvBurst']]]
 ];

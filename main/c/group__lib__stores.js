@@ -243,6 +243,13 @@ var group__lib__stores =
     [ "HealthPart", "group__lib__stores.html#ga23f35f535d443dacbf52ac58dde0b22c", null ],
     [ "HealthSeed", "group__lib__stores.html#gae837bb856deb22a451dd505b6c72e844", null ],
     [ "MinuteRecordFn", "group__lib__stores.html#ga67ca3e59cfbc387a8cc491a82a19a3a5", null ],
+    [ "HealthShown", "group__lib__stores.html#gab0d3ba0dbed5acd44b6976a4bbe3b1f2", [
+      [ "HEALTH_SHOWS_HEART_RATE", "group__lib__stores.html#ggab0d3ba0dbed5acd44b6976a4bbe3b1f2a6daf9216188ec237ec07cb74859e48b5", null ],
+      [ "HEALTH_SHOWS_HR_HISTORY", "group__lib__stores.html#ggab0d3ba0dbed5acd44b6976a4bbe3b1f2a5cb638cd3e8d98dcc9aa616a7bf714d5", null ],
+      [ "HEALTH_SHOWS_STEP_HISTORY", "group__lib__stores.html#ggab0d3ba0dbed5acd44b6976a4bbe3b1f2a973b7fa6edfe36dbd13295ce44a67949", null ],
+      [ "HEALTH_SHOWS_HR_DAY", "group__lib__stores.html#ggab0d3ba0dbed5acd44b6976a4bbe3b1f2ab38edd30126937ae603421f0df486932", null ],
+      [ "HEALTH_SHOWS_ALL", "group__lib__stores.html#ggab0d3ba0dbed5acd44b6976a4bbe3b1f2ab4656a2da84f7ae907f43d92d92bf4bb", null ]
+    ] ],
     [ "calendar_store_age_s", "group__lib__stores.html#ga53bd3d81fba50d07ccee2739d53c22ae", null ],
     [ "calendar_store_event", "group__lib__stores.html#ga3b326a92ec3b996da7b21ffe32934106", null ],
     [ "calendar_store_init", "group__lib__stores.html#gad9d0b53b9a4f189dd3a591801401ec35", null ],
@@ -294,6 +301,7 @@ var group__lib__stores =
     [ "health_store_redraw", "group__lib__stores.html#ga91ad7f45647093a68eb19f67e6605c26", null ],
     [ "health_store_set_hrv_period", "group__lib__stores.html#gad4831647379f8aee421bde9e18cf09b9", null ],
     [ "health_store_set_hrv_rules", "group__lib__stores.html#ga4e877491cc83ecdeacdb4cf786979cd6", null ],
+    [ "health_store_set_shown", "group__lib__stores.html#gaa0d15ab952136aaeb59b50e949dd7bbf", null ],
     [ "health_store_sleep_min", "group__lib__stores.html#gaae218db51d5633570091919ba1e07ab4", null ],
     [ "health_store_step_hourly", "group__lib__stores.html#ga34ce959b4e7f9802230c7e1319b3bf28", null ],
     [ "health_store_step_hours", "group__lib__stores.html#ga7f6eb32c1ad9a2a9ffa41d13dc507204", null ],

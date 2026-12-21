@@ -203,6 +203,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('health__store_
 <code>#include &quot;<a class="el" href="health__hrv_8h_source.html">io/stores/health_hrv.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="health__store__parts_8h_source.html">io/stores/health_store_parts.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="hrv__run_8h_source.html">health/hrv_run.h</a>&quot;</code><br />
+<code>#include &lt;stddef.h&gt;</code><br />
 <code>#include &lt;stdlib.h&gt;</code><br />
 <code>#include &lt;string.h&gt;</code><br />
 <code>#include &lt;time.h&gt;</code><br />
@@ -213,6 +214,9 @@ Data Structures</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
 Macros</h2></td></tr>
+<tr class="memitem:a05f7e461483e9b31e91eac739b05a0a6" id="r_a05f7e461483e9b31e91eac739b05a0a6"><td class="memItemLeft"><a id="a05f7e461483e9b31e91eac739b05a0a6" name="a05f7e461483e9b31e91eac739b05a0a6"></a>
+#define&#160;</td><td class="memItemRight"><b>STATE_TOTALS_SIZE</b>&#160;&#160;&#160;(sizeof(<a class="el" href="#a864af5e865991c4e111dc08d165206ea">s_state</a>) - offsetof(__typeof__(<a class="el" href="#a864af5e865991c4e111dc08d165206ea">s_state</a>), steps))</td></tr>
+<tr class="memdesc:a05f7e461483e9b31e91eac739b05a0a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">everything in s_state after the heart rate, which is summed by itself <br /></td></tr>
 <tr class="memitem:a7c28568717007967741130ef80d37059" id="r_a7c28568717007967741130ef80d37059"><td class="memItemLeft"><a id="a7c28568717007967741130ef80d37059" name="a7c28568717007967741130ef80d37059"></a>
 #define&#160;</td><td class="memItemRight"><b>HEALTH_PART_COUNT</b>&#160;&#160;&#160;3</td></tr>
 <tr class="memdesc:a7c28568717007967741130ef80d37059"><td class="mdescLeft">&#160;</td><td class="mdescRight">How many parts a face can name. <br /></td></tr>
@@ -238,7 +242,7 @@ Functions</h2></td></tr>
 <tr class="memitem:ad11a87cd6fe81b62297e02012fd47e6d" id="r_ad11a87cd6fe81b62297e02012fd47e6d"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#ad11a87cd6fe81b62297e02012fd47e6d">refresh_activity</a> (bool force)</td></tr>
 <tr class="memdesc:ad11a87cd6fe81b62297e02012fd47e6d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Refresh the day's activity totals, steps, distance, calories, sleep, and active time, and hand the step count to each part.  <br /></td></tr>
 <tr class="memitem:a00147e6b69266575007151b658718ee9" id="r_a00147e6b69266575007151b658718ee9"><td class="memItemLeft">static uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#a00147e6b69266575007151b658718ee9">state_sum</a> (void)</td></tr>
-<tr class="memdesc:a00147e6b69266575007151b658718ee9"><td class="mdescLeft">&#160;</td><td class="mdescRight">The readings and every named part's state summed, so a change anywhere shows.  <br /></td></tr>
+<tr class="memdesc:a00147e6b69266575007151b658718ee9"><td class="mdescLeft">&#160;</td><td class="mdescRight">The readings and every named part's state summed, so a change anywhere shows. A reading the face does not show is left out.  <br /></td></tr>
 <tr class="memitem:a1cf17fd9b8be04e83da4326f31779975" id="r_a1cf17fd9b8be04e83da4326f31779975"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a1cf17fd9b8be04e83da4326f31779975">notify_if_moved</a> (uint32_t before)</td></tr>
 <tr class="memdesc:a1cf17fd9b8be04e83da4326f31779975"><td class="mdescLeft">&#160;</td><td class="mdescRight">Asks the face for a repaint only when a reading really moved.  <br /></td></tr>
 <tr class="memitem:a9db8db45c6d49c4ea12cd407be92143c" id="r_a9db8db45c6d49c4ea12cd407be92143c"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a9db8db45c6d49c4ea12cd407be92143c">on_health_event</a> (HealthEventType event, void *context)</td></tr>
@@ -247,6 +251,8 @@ Functions</h2></td></tr>
 <tr class="memdesc:ac219f20bf18466869ec6ecc7820e97a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">The store's turn on the face's cadence, registered at init so no face wires it by hand.  <br /></td></tr>
 <tr class="memitem:ga3d23a155e70dad9fd2ac23f2ec39775c" id="r_ga3d23a155e70dad9fd2ac23f2ec39775c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group__lib__stores.html#ga3d23a155e70dad9fd2ac23f2ec39775c">health_store_subscribe</a> (void(*cb)(void))</td></tr>
 <tr class="memdesc:ga3d23a155e70dad9fd2ac23f2ec39775c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Hand it the function to call when the numbers change (the screen redraw).  <br /></td></tr>
+<tr class="memitem:gaa0d15ab952136aaeb59b50e949dd7bbf" id="r_gaa0d15ab952136aaeb59b50e949dd7bbf"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group__lib__stores.html#gaa0d15ab952136aaeb59b50e949dd7bbf">health_store_set_shown</a> (uint8_t shown)</td></tr>
+<tr class="memdesc:gaa0d15ab952136aaeb59b50e949dd7bbf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Says which readings are on the screen, so a change to one that is not never redraws the face.  <br /></td></tr>
 <tr class="memitem:ga91ad7f45647093a68eb19f67e6605c26" id="r_ga91ad7f45647093a68eb19f67e6605c26"><td class="memItemLeft">
 void&#160;</td><td class="memItemRight"><b>health_store_redraw</b> (void)</td></tr>
 <tr class="memdesc:ga91ad7f45647093a68eb19f67e6605c26"><td class="mdescLeft">&#160;</td><td class="mdescRight">Asks the face to redraw, for a part whose own timer changed what it holds. <br /></td></tr>
@@ -311,6 +317,12 @@ static bool&#160;</td><td class="memItemRight"><b>s_live</b></td></tr>
 <tr class="memitem:a2df5ab1454cc36e44a2fb0ac05c77164" id="r_a2df5ab1454cc36e44a2fb0ac05c77164"><td class="memItemLeft"><a id="a2df5ab1454cc36e44a2fb0ac05c77164" name="a2df5ab1454cc36e44a2fb0ac05c77164"></a>
 static const <a class="el" href="structHealthPart.html">HealthPart</a> *&#160;</td><td class="memItemRight"><b>s_parts</b> [<a class="el" href="#a7c28568717007967741130ef80d37059">HEALTH_PART_COUNT</a>]</td></tr>
 <tr class="memdesc:a2df5ab1454cc36e44a2fb0ac05c77164"><td class="mdescLeft">&#160;</td><td class="mdescRight">The parts the face named, the heart rate graph, the hourly steps, and the heart rate day, with NULL for one it left out. <br /></td></tr>
+<tr class="memitem:a2dffa7ddd45e0d742068645554b0257b" id="r_a2dffa7ddd45e0d742068645554b0257b"><td class="memItemLeft"><a id="a2dffa7ddd45e0d742068645554b0257b" name="a2dffa7ddd45e0d742068645554b0257b"></a>
+static uint8_t&#160;</td><td class="memItemRight"><b>s_shown</b> = <a class="el" href="group__lib__stores.html#ggab0d3ba0dbed5acd44b6976a4bbe3b1f2ab4656a2da84f7ae907f43d92d92bf4bb">HEALTH_SHOWS_ALL</a></td></tr>
+<tr class="memdesc:a2dffa7ddd45e0d742068645554b0257b"><td class="mdescLeft">&#160;</td><td class="mdescRight">The <a class="el" href="group__lib__stores.html#gab0d3ba0dbed5acd44b6976a4bbe3b1f2" title="The readings a face can say it shows, for health_store_set_shown. Add them together.">HealthShown</a> readings whose changes redraw the face. <br /></td></tr>
+<tr class="memitem:a0dbb82c262992e00a9b0119fdbd54c8b" id="r_a0dbb82c262992e00a9b0119fdbd54c8b"><td class="memItemLeft"><a id="a0dbb82c262992e00a9b0119fdbd54c8b" name="a0dbb82c262992e00a9b0119fdbd54c8b"></a>
+static const uint8_t&#160;</td><td class="memItemRight"><b>s_part_shown</b> [<a class="el" href="#a7c28568717007967741130ef80d37059">HEALTH_PART_COUNT</a>] = {<a class="el" href="group__lib__stores.html#ggab0d3ba0dbed5acd44b6976a4bbe3b1f2a5cb638cd3e8d98dcc9aa616a7bf714d5">HEALTH_SHOWS_HR_HISTORY</a>, <a class="el" href="group__lib__stores.html#ggab0d3ba0dbed5acd44b6976a4bbe3b1f2a973b7fa6edfe36dbd13295ce44a67949">HEALTH_SHOWS_STEP_HISTORY</a>, <a class="el" href="group__lib__stores.html#ggab0d3ba0dbed5acd44b6976a4bbe3b1f2ab38edd30126937ae603421f0df486932">HEALTH_SHOWS_HR_DAY</a>}</td></tr>
+<tr class="memdesc:a0dbb82c262992e00a9b0119fdbd54c8b"><td class="mdescLeft">&#160;</td><td class="mdescRight">what health_store_set_shown calls each part, in the order s_parts holds them <br /></td></tr>
 <tr id="var-members-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Costly readings</div></td></tr>
 <tr><td colspan="2" class="ititle"><div class="groupText"><p>These four cost a flash read every time they are asked for, so only a face that shows one pays. </p>
 </div></td></tr>
@@ -607,7 +619,7 @@ static bool&#160;</td><td class="memItemRight"><b>s_distance</b></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>The readings and every named part's state summed, so a change anywhere shows. </p>
+<p>The readings and every named part's state summed, so a change anywhere shows. A reading the face does not show is left out. </p>
 <dl class="section return"><dt>Returns</dt><dd>The sum. </dd></dl>
 
 </div>

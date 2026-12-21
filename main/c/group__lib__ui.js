@@ -70,6 +70,7 @@ var group__lib__ui =
     [ "engine_mark_dirty", "group__lib__ui.html#gaec392c631ca5f1420f4ad730f2c0c8c5", null ],
     [ "engine_mark_dirty_tags", "group__lib__ui.html#ga8cfbff710717e1257d8545775d7171b0", null ],
     [ "engine_rebuild", "group__lib__ui.html#ga878b25483298cd1601b2191e7eb9da87", null ],
+    [ "engine_set_background", "group__lib__ui.html#ga73250a5bb3124a736c95087b02e40bb9", null ],
     [ "fonts_get", "group__lib__ui.html#ga7a313b71a1524d1183f9163522710472", null ],
     [ "fonts_load", "group__lib__ui.html#ga5dd98d76023121d74003ec12118e65b2", null ],
     [ "fonts_register", "group__lib__ui.html#gad49c536818ff15a0e7535e258fbdd59b", null ],
