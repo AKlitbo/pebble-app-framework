@@ -1,0 +1,263 @@
+<!-- HTML header for doxygen 1.18.0 -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Pebble App Framework: src/c/pebble/ui/ring_words.h Source File</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="pebble.css" rel="stylesheet" type="text/css"/>
+<!-- the site's light and dark rules, which the shared bar's toggle switches -->
+<script type="text/javascript" src="../theme.js"></script>
+<script type="text/javascript" src="../versions.js"></script>
+<script type="text/javascript">
+  // doxygen 1.18.0 builds the outline panel on the right by running each name through its own
+  // escapeHtml and then setting the result as plain text, so a path reads c&#x2F;core&#x2F;clock on
+  // the page. this waits for the panel, then watches only the panel and puts the real characters back
+  // in each link, once each. the rest of the page changing never runs it
+  // TODO: remove once Doxygen stops double escaping names in navtree.js
+  (function () {
+    var entities = {
+      '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"',
+      '&#39;': "'", '&#x2F;': '/', '&#x60;': '`', '&#x3D;': '='
+    };
+    function unescapeOutline(panel) {
+      panel.querySelectorAll('a:not([data-unescaped])').forEach(function (link) {
+        // mark before changing the text, so the change cannot trigger this again
+        link.setAttribute('data-unescaped', '');
+        link.textContent = link.textContent.replace(
+          /&(?:amp|lt|gt|quot|#39|#x2F|#x60|#x3D);/g,
+          function (entity) {
+            return entities[entity];
+          }
+        );
+      });
+    }
+    function watchPanel(panel) {
+      unescapeOutline(panel);
+      new MutationObserver(function () {
+        unescapeOutline(panel);
+      }).observe(panel, { childList: true, subtree: true });
+    }
+    var panel = document.getElementById('page-nav-contents');
+    if (panel) {
+      watchPanel(panel);
+      return;
+    }
+    // the panel is not built yet, so wait for it and stop looking once it is there. a page with no outline
+    // never builds one, so the looking stops once the page has loaded either way
+    var finder = new MutationObserver(function () {
+      var found = document.getElementById('page-nav-contents');
+      if (found) {
+        finder.disconnect();
+        watchPanel(found);
+      }
+    });
+    finder.observe(document.documentElement, { childList: true, subtree: true });
+    window.addEventListener('load', function () {
+      finder.disconnect();
+    });
+  })();
+</script>
+<!-- site-bar head -->
+<link rel="stylesheet" href="../site-bar.css">
+<!-- /site-bar head -->
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<nav class="site-bar" aria-label="Docs site">
+  <a class="site-bar-home" href="../index.html">
+    <img src="../logo.svg" alt="" width="22" height="22" />
+    <span>Pebble App Framework</span>
+  </a>
+  <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
+    <option value="v7.6.0" selected>v7.6.0</option>
+  </select>
+  <div class="site-bar-links">
+    <a data-section="how" href="../how/index.html">How It Works</a>
+    <a data-section="paf" href="../paf/index.html">CLI</a>
+    <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
+    <a data-section="ts" href="../ts/index.html">Phone API</a>
+    <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
+    <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
+  </div>
+  <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework">
+    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+      <path
+        d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
+      />
+    </svg>
+    <span>GitHub</span>
+  </a>
+  <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
+  <svg viewBox="0 0 14 14" aria-hidden="true">
+    <rect class="edge" x="0.75" y="0.75" width="12.5" height="12.5" />
+    <rect class="theme-toggle-lit" x="3" y="3" width="4" height="8" />
+  </svg>
+  <span class="theme-toggle-label">Theme</span>
+</button>
+
+</nav>
+<div id="titlearea">
+<div id="projectname"><a href="index.html">Pebble App Framework: Device API</a></div>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('ring__words_8h_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">ring_words.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="ring__words_8h.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &lt;pebble.h&gt;</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno"><a class="line" href="group__lib__ui.html#gab1a6fa63c9492510dafed51bbf4a118a">   23</a></span><span class="preprocessor">#define RING_TEXT_MAX 40</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span></div>
+<div class="foldopen" id="foldopen00026" data-start="{" data-end="};">
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno"><a class="line" href="structRingPlace.html">   26</a></span><span class="keyword">typedef</span> <span class="keyword">struct</span></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>{</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno"><a class="line" href="structRingPlace.html#a344e456a8a4328a3c34a3ee0758f7574">   28</a></span>    int16_t <a class="code hl_variable" href="structRingPlace.html#a344e456a8a4328a3c34a3ee0758f7574">degrees</a>;  </div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="structRingPlace.html#abd135c04eae705ba173beff7a828b750">   29</a></span>    int16_t <a class="code hl_variable" href="structRingPlace.html#abd135c04eae705ba173beff7a828b750">radius</a>;   </div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="structRingPlace.html#a7c6935b8663fd65fc507abb116ec717f">   30</a></span>    uint8_t <a class="code hl_variable" href="structRingPlace.html#a7c6935b8663fd65fc507abb116ec717f">size</a>;     </div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="structRingPlace.html#a1cfa4e069c48a98527700ea54af13eb1">   31</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structRingPlace.html#a1cfa4e069c48a98527700ea54af13eb1">bold</a>;        </div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>} <a class="code hl_struct" href="structRingPlace.html">RingPlace</a>;</div>
+</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span></div>
+<div class="foldopen" id="foldopen00035" data-start="{" data-end="};">
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="structRingWord.html">   35</a></span><span class="keyword">typedef</span> <span class="keyword">struct</span></div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>{</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="structRingWord.html#a73d3771dcda96f11431a02ff58932d97">   37</a></span>    <span class="keywordtype">char</span> <a class="code hl_variable" href="structRingWord.html#a73d3771dcda96f11431a02ff58932d97">text</a>[<a class="code hl_define" href="group__lib__ui.html#gab1a6fa63c9492510dafed51bbf4a118a">RING_TEXT_MAX</a>]; </div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="structRingWord.html#a81a315481f170e96d54694b9a1f6e0be">   38</a></span>    uint32_t <a class="code hl_variable" href="structRingWord.html#a81a315481f170e96d54694b9a1f6e0be">letters</a>;         </div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno"><a class="line" href="structRingWord.html#a083a3d359c0049ace7a619682f2cd0c4">   39</a></span>    <a class="code hl_struct" href="structRingPlace.html">RingPlace</a> <a class="code hl_variable" href="structRingWord.html#a083a3d359c0049ace7a619682f2cd0c4">place</a>;          </div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="structRingWord.html#a911c04e6405b5409cb563fd4e87b04dd">   40</a></span>    GRect <a class="code hl_variable" href="structRingWord.html#a911c04e6405b5409cb563fd4e87b04dd">box</a>;                </div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno"><a class="line" href="structRingWord.html#a3cff58adc9745235a25119e1e7299ff0">   41</a></span>    uint8_t *<a class="code hl_variable" href="structRingWord.html#a3cff58adc9745235a25119e1e7299ff0">cover</a>;           </div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno"><a class="line" href="structRingWord.html#a81fc7d521faee5f8144f7eb77c605bb8">   42</a></span>    int16_t <a class="code hl_variable" href="structRingWord.html#a81fc7d521faee5f8144f7eb77c605bb8">units</a>;            </div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="structRingWord.html#ab7d841ed9c79b71cafb75eeef1e77158">   43</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structRingWord.html#ab7d841ed9c79b71cafb75eeef1e77158">made</a>;                </div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="structRingWord.html#a900ba3b3b02dc16d829cde73f4126191">   44</a></span>    uint8_t <a class="code hl_variable" href="structRingWord.html#a900ba3b3b02dc16d829cde73f4126191">wait</a>;             </div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>} <a class="code hl_struct" href="structRingWord.html">RingWord</a>;</div>
+</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span></div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span><span class="keywordtype">void</span> <a class="code hl_function" href="group__lib__ui.html#gab3220222259368d7f50c0c4aafbbdfce">ring_word_draw</a>(GContext *ctx, <a class="code hl_struct" href="structRingWord.html">RingWord</a> *word, uint32_t letters, <span class="keyword">const</span> <span class="keywordtype">char</span> *text, <a class="code hl_struct" href="structRingPlace.html">RingPlace</a> place, GColor ink);</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span></div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span><span class="keywordtype">int</span> <a class="code hl_function" href="group__lib__ui.html#ga5ff455e9b028cc81f348a4d593b2987d">ring_word_length</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structRingWord.html">RingWord</a> *word, uint32_t letters, <span class="keyword">const</span> <span class="keywordtype">char</span> *text, <span class="keywordtype">int</span> size);</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span></div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span><span class="keywordtype">void</span> <a class="code hl_function" href="group__lib__ui.html#gae970c861134a01150829d46536a9ab32">ring_word_free</a>(<a class="code hl_struct" href="structRingWord.html">RingWord</a> *word);</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span></div>
+<div class="ttc" id="agroup__lib__ui_html_ga5ff455e9b028cc81f348a4d593b2987d"><div class="ttname"><a href="group__lib__ui.html#ga5ff455e9b028cc81f348a4d593b2987d">ring_word_length</a></div><div class="ttdeci">int ring_word_length(const RingWord *word, uint32_t letters, const char *text, int size)</div><div class="ttdoc">How long a text is along its curve, for a caller picking a size that fits or drawing a block behind i...</div><div class="ttdef"><b>Definition</b> ring_words.c:310</div></div>
+<div class="ttc" id="agroup__lib__ui_html_gab1a6fa63c9492510dafed51bbf4a118a"><div class="ttname"><a href="group__lib__ui.html#gab1a6fa63c9492510dafed51bbf4a118a">RING_TEXT_MAX</a></div><div class="ttdeci">#define RING_TEXT_MAX</div><div class="ttdoc">The longest word with its NUL. Anything past it is cut off.</div><div class="ttdef"><b>Definition</b> ring_words.h:23</div></div>
+<div class="ttc" id="agroup__lib__ui_html_gab3220222259368d7f50c0c4aafbbdfce"><div class="ttname"><a href="group__lib__ui.html#gab3220222259368d7f50c0c4aafbbdfce">ring_word_draw</a></div><div class="ttdeci">void ring_word_draw(GContext *ctx, RingWord *word, uint32_t letters, const char *text, RingPlace place, GColor ink)</div><div class="ttdoc">Draws a word along its curve. In the lower half of the screen its feet point outward,...</div><div class="ttdef"><b>Definition</b> ring_words.c:265</div></div>
+<div class="ttc" id="agroup__lib__ui_html_gae970c861134a01150829d46536a9ab32"><div class="ttname"><a href="group__lib__ui.html#gae970c861134a01150829d46536a9ab32">ring_word_free</a></div><div class="ttdeci">void ring_word_free(RingWord *word)</div><div class="ttdoc">Frees a word&#39;s picture, for a change of layout and for closing the face.</div><div class="ttdef"><b>Definition</b> ring_words.c:317</div></div>
+<div class="ttc" id="astructRingPlace_html"><div class="ttname"><a href="structRingPlace.html">RingPlace</a></div><div class="ttdoc">Where a word sits.</div><div class="ttdef"><b>Definition</b> ring_words.h:27</div></div>
+<div class="ttc" id="astructRingPlace_html_a1cfa4e069c48a98527700ea54af13eb1"><div class="ttname"><a href="structRingPlace.html#a1cfa4e069c48a98527700ea54af13eb1">RingPlace::bold</a></div><div class="ttdeci">bool bold</div><div class="ttdoc">darkens partly covered pixels, for a font whose strokes are under a pixel wide</div><div class="ttdef"><b>Definition</b> ring_words.h:31</div></div>
+<div class="ttc" id="astructRingPlace_html_a344e456a8a4328a3c34a3ee0758f7574"><div class="ttname"><a href="structRingPlace.html#a344e456a8a4328a3c34a3ee0758f7574">RingPlace::degrees</a></div><div class="ttdeci">int16_t degrees</div><div class="ttdoc">the middle of the word, clockwise from three o&#39;clock</div><div class="ttdef"><b>Definition</b> ring_words.h:28</div></div>
+<div class="ttc" id="astructRingPlace_html_a7c6935b8663fd65fc507abb116ec717f"><div class="ttname"><a href="structRingPlace.html#a7c6935b8663fd65fc507abb116ec717f">RingPlace::size</a></div><div class="ttdeci">uint8_t size</div><div class="ttdoc">its font size</div><div class="ttdef"><b>Definition</b> ring_words.h:30</div></div>
+<div class="ttc" id="astructRingPlace_html_abd135c04eae705ba173beff7a828b750"><div class="ttname"><a href="structRingPlace.html#abd135c04eae705ba173beff7a828b750">RingPlace::radius</a></div><div class="ttdeci">int16_t radius</div><div class="ttdoc">from the middle of the screen to the middle of its capitals, in tenths of a pixel</div><div class="ttdef"><b>Definition</b> ring_words.h:29</div></div>
+<div class="ttc" id="astructRingWord_html"><div class="ttname"><a href="structRingWord.html">RingWord</a></div><div class="ttdoc">A word and the picture of what it last drew. Start it zeroed, and only this file reads inside.</div><div class="ttdef"><b>Definition</b> ring_words.h:36</div></div>
+<div class="ttc" id="astructRingWord_html_a083a3d359c0049ace7a619682f2cd0c4"><div class="ttname"><a href="structRingWord.html#a083a3d359c0049ace7a619682f2cd0c4">RingWord::place</a></div><div class="ttdeci">RingPlace place</div><div class="ttdoc">where it was made for</div><div class="ttdef"><b>Definition</b> ring_words.h:39</div></div>
+<div class="ttc" id="astructRingWord_html_a3cff58adc9745235a25119e1e7299ff0"><div class="ttname"><a href="structRingWord.html#a3cff58adc9745235a25119e1e7299ff0">RingWord::cover</a></div><div class="ttdeci">uint8_t * cover</div><div class="ttdoc">how covered each one is, or NULL for nothing to draw</div><div class="ttdef"><b>Definition</b> ring_words.h:41</div></div>
+<div class="ttc" id="astructRingWord_html_a73d3771dcda96f11431a02ff58932d97"><div class="ttname"><a href="structRingWord.html#a73d3771dcda96f11431a02ff58932d97">RingWord::text</a></div><div class="ttdeci">char text[RING_TEXT_MAX]</div><div class="ttdoc">what the picture says</div><div class="ttdef"><b>Definition</b> ring_words.h:37</div></div>
+<div class="ttc" id="astructRingWord_html_a81a315481f170e96d54694b9a1f6e0be"><div class="ttname"><a href="structRingWord.html#a81a315481f170e96d54694b9a1f6e0be">RingWord::letters</a></div><div class="ttdeci">uint32_t letters</div><div class="ttdoc">the resource it came from</div><div class="ttdef"><b>Definition</b> ring_words.h:38</div></div>
+<div class="ttc" id="astructRingWord_html_a81fc7d521faee5f8144f7eb77c605bb8"><div class="ttname"><a href="structRingWord.html#a81fc7d521faee5f8144f7eb77c605bb8">RingWord::units</a></div><div class="ttdeci">int16_t units</div><div class="ttdoc">the text&#39;s width, in the outlines&#39; units</div><div class="ttdef"><b>Definition</b> ring_words.h:42</div></div>
+<div class="ttc" id="astructRingWord_html_a900ba3b3b02dc16d829cde73f4126191"><div class="ttname"><a href="structRingWord.html#a900ba3b3b02dc16d829cde73f4126191">RingWord::wait</a></div><div class="ttdeci">uint8_t wait</div><div class="ttdoc">paints until a word short of some letters is tried again</div><div class="ttdef"><b>Definition</b> ring_words.h:44</div></div>
+<div class="ttc" id="astructRingWord_html_a911c04e6405b5409cb563fd4e87b04dd"><div class="ttname"><a href="structRingWord.html#a911c04e6405b5409cb563fd4e87b04dd">RingWord::box</a></div><div class="ttdeci">GRect box</div><div class="ttdoc">the pixels it covers, on the screen</div><div class="ttdef"><b>Definition</b> ring_words.h:40</div></div>
+<div class="ttc" id="astructRingWord_html_ab7d841ed9c79b71cafb75eeef1e77158"><div class="ttname"><a href="structRingWord.html#ab7d841ed9c79b71cafb75eeef1e77158">RingWord::made</a></div><div class="ttdeci">bool made</div><div class="ttdoc">whether cover is for this text and place, whole or not</div><div class="ttdef"><b>Definition</b> ring_words.h:43</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>src</b></li><li class="navelem"><b>c</b></li><li class="navelem"><b>pebble</b></li><li class="navelem"><b>ui</b></li><li class="navelem"><a href="ring__words_8h.html">ring_words.h</a></li>
+    <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

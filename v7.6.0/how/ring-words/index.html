@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Words on a Curve · Pebble App Framework</title>
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <script src="../../theme.js"></script>
+    <script src="../../versions.js"></script>
+    <script src="../../diagrams.js" defer></script>
+    <script src="../../side-nav.js" defer></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap"
+    />
+    <link rel="stylesheet" href="../../site.css" />
+    <link rel="stylesheet" href="../../site-bar.css" />
+  </head>
+  <body>
+    <nav class="site-bar" aria-label="Docs site">
+  <a class="site-bar-home" href="../../index.html">
+    <img src="../../logo.svg" alt="" width="22" height="22" />
+    <span>Pebble App Framework</span>
+  </a>
+  <select class="site-bar-version" aria-label="Docs version" data-root="../../" disabled>
+    <option value="v7.6.0" selected>v7.6.0</option>
+  </select>
+  <div class="site-bar-links">
+    <a data-section="how" aria-current="location" href="../../how/index.html">How It Works</a>
+    <a data-section="paf" href="../../paf/index.html">CLI</a>
+    <a data-section="c" href="../../c/index.html">Device API</a>
+    <a data-section="ts" href="../../ts/index.html">Phone API</a>
+    <a data-section="coverage-c" href="../../coverage/c/index.html">C Coverage</a>
+    <a data-section="coverage-ts" href="../../coverage/ts/index.html">TS Coverage</a>
+  </div>
+  <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework">
+    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+      <path
+        d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
+      />
+    </svg>
+    <span>GitHub</span>
+  </a>
+  <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
+  <svg viewBox="0 0 14 14" aria-hidden="true">
+    <rect class="edge" x="0.75" y="0.75" width="12.5" height="12.5" />
+    <rect class="theme-toggle-lit" x="3" y="3" width="4" height="8" />
+  </svg>
+  <span class="theme-toggle-label">Theme</span>
+</button>
+
+</nav>
+
+    <div class="wrap">
+      <div class="page-layout">
+        <details class="side-nav" open>
+<summary>Pages</summary>
+<nav aria-label="How It Works pages">
+<a class="side-nav-index" href="../../how/">How It Works</a>
+<h3>Settings and Messages</h3>
+<ul>
+<li><a href="../../how/life-of-a-setting/">The Life of a Setting</a></li>
+<li><a href="../../how/phone-side/">The Phone Side</a></li>
+<li><a href="../../how/settings-page/">The Settings Page</a></li>
+<li><a href="../../how/plugin-sources/">Pebble App Plugins</a></li>
+<li><a href="../../how/plugin-apps/">Plugin Apps</a></li>
+<li><a href="../../how/settings-on-the-watch/">Settings on the Watch</a></li>
+<li><a href="../../how/talking-to-the-phone/">Talking to the Phone</a></li>
+<li><a href="../../how/message-formats/">The Message Formats</a></li>
+</ul>
+<h3>Stores</h3>
+<ul>
+<li><a href="../../how/stores/">How the Stores Work</a></li>
+<li><a href="../../how/time-store/">The Time Store</a></li>
+<li><a href="../../how/system-store/">The System Store</a></li>
+<li><a href="../../how/location-store/">The Location Store</a></li>
+<li><a href="../../how/weather-store/">The Weather Store</a></li>
+<li><a href="../../how/weather-readings/">Weather Readings</a></li>
+<li><a href="../../how/fetching-the-weather/">Fetching the Weather</a></li>
+<li><a href="../../how/stock-store/">The Stock Store</a></li>
+<li><a href="../../how/crypto-store/">The Crypto Store</a></li>
+<li><a href="../../how/calendar-store/">The Calendar Store</a></li>
+<li><a href="../../how/health-store/">The Health Store</a></li>
+<li><a href="../../how/phone-and-music-stores/">The Phone and Music Stores</a></li>
+</ul>
+<h3>Clock and Sky</h3>
+<ul>
+<li><a href="../../how/moon/">The Moon</a></li>
+<li><a href="../../how/beats/">.beats</a></li>
+<li><a href="../../how/julian-date/">The Julian Date</a></li>
+<li><a href="../../how/sunrise-and-sunset/">Sunrise and Sunset</a></li>
+<li><a href="../../how/tides/">Tides</a></li>
+<li><a href="../../how/time-zones/">Time Zones</a></li>
+<li><a href="../../how/time-bands/">Time Bands and Night Hours</a></li>
+<li><a href="../../how/dates-and-durations/">Dates and Durations</a></li>
+</ul>
+<h3>Drawing</h3>
+<ul>
+<li><a href="../../how/engine/">The Engine</a></li>
+<li><a href="../../how/readouts/">Readouts</a></li>
+<li><a href="../../how/fonts/">Fonts</a></li>
+<li class="current"><a href="../../how/ring-words/" aria-current="page">Words on a Curve</a></li>
+<li><a href="../../how/icons/">Icons</a></li>
+<li><a href="../../how/layout-strings/">Layout Strings</a></li>
+</ul>
+<h3>Text, Numbers, and Feedback</h3>
+<ul>
+<li><a href="../../how/fitting-text/">Fitting Text</a></li>
+<li><a href="../../how/numbers-and-units/">Numbers and Units</a></li>
+<li><a href="../../how/vibrations/">Vibrations</a></li>
+</ul>
+<h3>Plugins</h3>
+<ul>
+<li><a href="../../how/icons-plugin/">The Icons Plugin</a></li>
+<li><a href="../../how/frame-plugin/">The Frame Plugin</a></li>
+<li><a href="../../how/served-frames/">Served Frames</a></li>
+<li><a href="../../how/thumbnails-plugin/">The Thumbnails Plugin</a></li>
+<li><a href="../../how/dev-plugin/">The Dev Plugin</a></li>
+</ul>
+<h3>CI</h3>
+<ul>
+<li><a href="../../how/ci-builds/">Building in CI</a></li>
+<li><a href="../../how/ci-memory/">Memory Reports</a></li>
+<li><a href="../../how/ci-releases/">Releases</a></li>
+</ul>
+</nav>
+</details>
+        <main class="page">
+          <h1>Words on a Curve</h1>
+          
+          <div class="readme"><p>On a round watch, a label can follow the edge of the screen. The SDK only draws text level, so the framework draws these words itself from the font&#39;s letter outlines. A face names the font, the text, and a place on the curve, and gets smooth letters that turn with it. Each word is worked out once into a small picture and copied to the screen after that, so a label that never changes costs next to nothing on a repaint.</p>
+<p>The drawing is in <a href="../../c/ring__words_8h.html"><code>ring_words.h</code></a> and <a href="../../c/ring__words_8c.html"><code>ring_words.c</code></a>, and the filling of a letter in <a href="../../c/ring__letter_8h.html"><code>ring_letter.h</code></a> and <a href="../../c/ring__letter_8c.html"><code>ring_letter.c</code></a>. The outlines are packed by <a href="https://github.com/AKlitbo/pebble-app-framework/blob/5f203dc8cfb4959417cd27910305c783efb6f9bb/src/tools/ring-letters/generate-ring-letters.ts"><code>generate-ring-letters.ts</code></a>.</p>
+<h2 id="packing-a-font">Packing a Font</h2>
+<p>A face lists each resource to pack and the font it comes from in <code>resources/ring-letters.json</code>, both as paths from <code>resources/</code>:</p>
+<pre class="shiki site" style="background-color:var(--code-background);color:var(--code-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--code-foreground)">{</span></span>
+<span class="line"><span style="color:var(--code-token-keyword)">  "data/ring-letters.g.bin"</span><span style="color:var(--code-token-punctuation)">:</span><span style="color:var(--code-token-string-expression)"> "fonts/MyFont-Regular.ttf"</span></span>
+<span class="line"><span style="color:var(--code-foreground)">}</span></span></code></pre>
+<p><code>paf gen &lt;face&gt; ring-letters</code> writes the files, and the face adds each one to its appinfo&#39;s media as a raw resource:</p>
+<pre class="shiki site" style="background-color:var(--code-background);color:var(--code-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--code-foreground)">{ </span><span style="color:var(--code-token-keyword)">"type"</span><span style="color:var(--code-token-punctuation)">:</span><span style="color:var(--code-token-string-expression)"> "raw"</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-token-keyword)"> "name"</span><span style="color:var(--code-token-punctuation)">:</span><span style="color:var(--code-token-string-expression)"> "RING_LETTERS"</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-token-keyword)"> "file"</span><span style="color:var(--code-token-punctuation)">:</span><span style="color:var(--code-token-string-expression)"> "data/ring-letters.g.bin"</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-token-keyword)"> "targetPlatforms"</span><span style="color:var(--code-token-punctuation)">:</span><span style="color:var(--code-foreground)"> [</span><span style="color:var(--code-token-string-expression)">"gabbro"</span><span style="color:var(--code-foreground)">] }</span></span></code></pre>
+<p>The files are committed, and <code>paf check</code> reports one that no longer matches its font.</p>
+<p><strong>Space to Z.</strong> A pack holds the characters from space to <code>Z</code>, which covers capitals, digits, and most punctuation. A word is written in capitals, and a character past <code>Z</code> is left out of it. A font comes to about 1.5 to 7 KB.</p>
+<p><strong>TrueType Only.</strong> The outlines are read straight from the font file&#39;s <code>glyf</code> table, so an <code>.otf</code> with PostScript outlines is refused. A variable font packs at its default weight.</p>
+<h2 id="drawing-a-word">Drawing a Word</h2>
+<p>The face keeps one <code>RingWord</code> for each place that shows a word, zeroed to start with, and draws through it:</p>
+<pre class="shiki site" style="background-color:var(--code-background);color:var(--code-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--code-token-keyword)">static</span><span style="color:var(--code-foreground)"> RingWord s_title;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--code-foreground)">RingPlace place </span><span style="color:var(--code-token-keyword)">=</span><span style="color:var(--code-foreground)"> {.degrees </span><span style="color:var(--code-token-keyword)">=</span><span style="color:var(--code-token-constant)"> 270</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-foreground)"> .radius </span><span style="color:var(--code-token-keyword)">=</span><span style="color:var(--code-token-constant)"> 1200</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-foreground)"> .size </span><span style="color:var(--code-token-keyword)">=</span><span style="color:var(--code-token-constant)"> 13</span><span style="color:var(--code-foreground)">};</span></span>
+<span class="line"><span style="color:var(--code-token-function)">ring_word_draw</span><span style="color:var(--code-foreground)">(ctx</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-token-keyword)"> &#x26;</span><span style="color:var(--code-foreground)">s_title</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-foreground)"> RESOURCE_ID_RING_LETTERS</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-token-string-expression)"> "WEATHER"</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-foreground)"> place</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-foreground)"> GColorWhite);</span></span></code></pre>
+<p><strong>Where It Goes.</strong> <code>degrees</code> is the middle of the word, clockwise from three o&#39;clock, so 270 is the top of the screen. <code>radius</code> runs from the middle of the screen to the middle of the capitals, in tenths of a pixel. In the lower half of the screen the letters&#39; feet point outward, so a word there still reads from left to right.</p>
+<p><strong>Thin Strokes.</strong> A stroke thinner than a pixel never fills one, so it comes out paler than the ink. <code>bold</code> counts a partly covered pixel for more, which brings a light font back up to full strength.</p>
+<p><strong>Measuring.</strong> <code>ring_word_length</code> gives a text&#39;s length along the curve in pixels. A face uses it to pick a <code>size</code> that fits the room it has, since the word is drawn at the size it is given and runs over past that, or to draw a block behind the word.</p>
+<p><strong>Straight to the Screen.</strong> The word is blended into the frame buffer, with its edges mixed into whatever is already there. So the face draws the background first, and the word is not cut to the layer that draws it.</p>
+<h2 id="the-kept-picture">The Kept Picture</h2>
+<p>A word&#39;s picture holds four levels for each pixel, four pixels to a byte, in a box around the word. A ten letter label at size 13 takes under 1 KB of heap. It is made again only when the text, the font, or the place changes.</p>
+<p><strong>When the Heap Is Short.</strong> A letter that finds no room is left out and the rest still draw. The word is tried again ten paints later, rather than on every one, since each try reads every letter from flash.</p>
+<p><code>ring_word_free</code> gives the picture back, for a change of layout and for closing the face.</p>
+</div>
+          <nav class="page-steps" aria-label="Previous and next pages">
+<a class="page-step page-step-prev" rel="prev" href="../../how/fonts/"><span>Previous</span>Fonts</a>
+<a class="page-step page-step-next" rel="next" href="../../how/icons/"><span>Next</span>Icons</a>
+</nav>
+        </main>
+      </div>
+
+      <footer class="site-foot">
+  <div class="foot-cols">
+    <div class="foot-col">
+      <div class="section-label">Project</div>
+      <a href="../../changelog/"><span>Changelog</span><span>CHANGELOG.md</span></a>
+      <a href="../../notices/"><span>Third-Party Notices</span><span>NOTICES.md</span></a>
+    </div>
+    <div class="foot-col">
+      <div class="section-label">Licence Options (Choose One)</div>
+      <a href="../../licences/agpl-3.0-or-later/"><span>GNU Affero GPL</span><span>3.0-or-later</span></a>
+      <a href="../../licences/polyform-noncommercial-1.0.0/"><span>PolyForm Noncommercial</span><span>1.0.0</span></a>
+    </div>
+  </div>
+  <div class="foot-base">
+    <a href="https://github.com/AKlitbo/pebble-app-framework">AKlitbo/pebble-app-framework</a>
+    <span>Built from v7.6.0</span>
+  </div>
+</footer>
+
+    </div>
+  </body>
+</html>
