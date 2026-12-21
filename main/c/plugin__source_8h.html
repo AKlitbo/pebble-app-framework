@@ -199,7 +199,6 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('plugin__source
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &quot;<a class="el" href="settings_8h_source.html">system/settings/settings.h</a>&quot;</code><br />
 <code>#include &lt;stddef.h&gt;</code><br />
-<code>#include &lt;string.h&gt;</code><br />
 </div>
 <p><a href="plugin__source_8h_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
@@ -248,11 +247,6 @@ Macros</h2></td></tr>
 <tr class="memitem:ga172fb13323b731d043aefa0d66a751ce" id="r_ga172fb13323b731d043aefa0d66a751ce"><td class="memItemLeft">
 #define&#160;</td><td class="memItemRight"><b>PLUGIN_SOURCE_FIELDS</b>&#160;&#160;&#160;<a class="el" href="group__lib__settings.html#gadefc10b23da283a35b2957a7e6e6082c">PLUGIN_SOURCE_WEATHER_FIELD</a> <a class="el" href="group__lib__settings.html#gaed0d9a6d4a3165af7fd1c790795ca7fb">PLUGIN_SOURCE_CALENDAR_FIELD</a> <a class="el" href="group__lib__settings.html#ga107f6bcaca5337f26612fb0e0848e169">PLUGIN_SOURCE_STOCK_FIELD</a></td></tr>
 <tr class="memdesc:ga172fb13323b731d043aefa0d66a751ce"><td class="mdescLeft">&#160;</td><td class="mdescRight">The framework schema's whole field table, for inside its braces. <br /></td></tr>
-</table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
-Functions</h2></td></tr>
-<tr class="memitem:ga54bef5368ed91eec6a9cfef4521c6e02" id="r_ga54bef5368ed91eec6a9cfef4521c6e02"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="group__lib__settings.html#ga54bef5368ed91eec6a9cfef4521c6e02">plugin_source_write_needed</a> (const <a class="el" href="structPluginSourceSettings.html">PluginSourceSettings</a> *now, const <a class="el" href="structPluginSourceSettings.html">PluginSourceSettings</a> *on_flash, bool on_flash_known)</td></tr>
-<tr class="memdesc:ga54bef5368ed91eec6a9cfef4521c6e02"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether a save has to write the choices to flash.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>The struct the framework keeps the weather, calendar, and stock source choices in, for a face built with a plugin define, and the checks that decide which of them it keeps. </p>

@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['end_5fquiet_5fburst_0',['end_quiet_burst',['../health__hrv_8c.html#a4a4b4d4148f1efa19b86b8ef9c2f9087',1,'health_hrv.c']]],
+  ['end_5fburst_0',['end_burst',['../health__hrv_8c.html#ac1780d65de6a66f21a84e95b43f6d0c0',1,'health_hrv.c']]],
   ['engine_5fdeinit_1',['engine_deinit',['../group__lib__ui.html#ga371c44d7e8c48ce708a69bfd413a2a0e',1,'engine_deinit(void):&#160;engine.c'],['../group__lib__ui.html#ga371c44d7e8c48ce708a69bfd413a2a0e',1,'engine_deinit(void):&#160;engine.c']]],
   ['engine_5finit_2',['engine_init',['../group__lib__ui.html#ga80e9c91268f57dc6bd9233afc9d7a19f',1,'engine_init(Window *window, EngineBuild build_cb):&#160;engine.c'],['../group__lib__ui.html#ga80e9c91268f57dc6bd9233afc9d7a19f',1,'engine_init(Window *window, EngineBuild build):&#160;engine.c']]],
   ['engine_5fmark_5fdirty_3',['engine_mark_dirty',['../group__lib__ui.html#gaec392c631ca5f1420f4ad730f2c0c8c5',1,'engine_mark_dirty(void):&#160;engine.c'],['../group__lib__ui.html#gaec392c631ca5f1420f4ad730f2c0c8c5',1,'engine_mark_dirty(void):&#160;engine.c']]],

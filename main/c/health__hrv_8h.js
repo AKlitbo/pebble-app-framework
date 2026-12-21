@@ -11,7 +11,7 @@ var health__hrv_8h =
     [ "health_hrv_set_period", "group__lib__stores.html#ga3de2b90ca51ac9d5544c9cebf2eb7239", null ],
     [ "health_hrv_set_rules", "group__lib__stores.html#gaca781624ec8eabf5d4916cfd2a731d57", null ],
     [ "health_hrv_settle_gaps", "group__lib__stores.html#gaa0582954b31101fd5c9649ac6a4c3b19", null ],
-    [ "health_hrv_start", "group__lib__stores.html#ga302a123979f2732edb6738c61c8d0650", null ],
+    [ "health_hrv_start", "group__lib__stores.html#ga380739d2f6003826a6e159375934b755", null ],
     [ "health_hrv_still_mg", "group__lib__stores.html#ga07a3890b8ec14d604f9c33f3882885fb", null ],
     [ "health_hrv_stop", "group__lib__stores.html#gaeb21c567d464de358f3f62a99315af26", null ],
     [ "health_hrv_walk_steps", "group__lib__stores.html#ga3681a65febb8fb93ba84f3413ffac786", null ]

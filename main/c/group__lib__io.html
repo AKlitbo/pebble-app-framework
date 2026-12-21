@@ -449,6 +449,10 @@ void&#160;</td><td class="memItemRight"><b>frame_link_end_hold</b> (void)</td></
 <tr class="memdesc:gae41cbb38ef15413be76eead3aa97d4f5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Hands a text that arrived to the receiver when it differs from the one the face holds.  <br /></td></tr>
 <tr class="memitem:ga2c94fc09107a6527a82ec145fd784a9d" id="r_ga2c94fc09107a6527a82ec145fd784a9d"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#ga2c94fc09107a6527a82ec145fd784a9d">outbox_busy</a> (const <a class="el" href="structOutboxQueue.html">OutboxQueue</a> *outbox)</td></tr>
 <tr class="memdesc:ga2c94fc09107a6527a82ec145fd784a9d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether anything is in flight, which is what says the outbox is busy.  <br /></td></tr>
+<tr class="memitem:ga3a9da78397613b68ff0e70fd4b993fc4" id="r_ga3a9da78397613b68ff0e70fd4b993fc4"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#ga3a9da78397613b68ff0e70fd4b993fc4">outbox_holds</a> (const <a class="el" href="structOutboxJob.html">OutboxJob</a> *jobs, int count, <a class="el" href="#ga247b62ae1a0fa87cef6e3e8b7f738f17">OutboxKind</a> kind)</td></tr>
+<tr class="memdesc:ga3a9da78397613b68ff0e70fd4b993fc4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether a run of jobs has one of this kind in it.  <br /></td></tr>
+<tr class="memitem:gaf73ae5a76593fd065f11695828467c63" id="r_gaf73ae5a76593fd065f11695828467c63"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#gaf73ae5a76593fd065f11695828467c63">outbox_append</a> (<a class="el" href="structOutboxQueue.html">OutboxQueue</a> *outbox, <a class="el" href="#ga247b62ae1a0fa87cef6e3e8b7f738f17">OutboxKind</a> kind, int retries)</td></tr>
+<tr class="memdesc:gaf73ae5a76593fd065f11695828467c63"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add a job to the back of the work queue, if there is room for it.  <br /></td></tr>
 <tr class="memitem:ga6f6fa750435ac4704bb55298be9b7e27" id="r_ga6f6fa750435ac4704bb55298be9b7e27"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#ga6f6fa750435ac4704bb55298be9b7e27">outbox_pending</a> (const <a class="el" href="structOutboxQueue.html">OutboxQueue</a> *outbox, <a class="el" href="#ga247b62ae1a0fa87cef6e3e8b7f738f17">OutboxKind</a> kind)</td></tr>
 <tr class="memdesc:ga6f6fa750435ac4704bb55298be9b7e27"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether this kind is already somewhere in the outbox.  <br /></td></tr>
 <tr class="memitem:ga219aad77cbe9215d9c3cd1aacd33a457" id="r_ga219aad77cbe9215d9c3cd1aacd33a457"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#ga219aad77cbe9215d9c3cd1aacd33a457">outbox_push</a> (<a class="el" href="structOutboxQueue.html">OutboxQueue</a> *outbox, <a class="el" href="#ga247b62ae1a0fa87cef6e3e8b7f738f17">OutboxKind</a> kind, int retries)</td></tr>
@@ -1059,7 +1063,7 @@ void&#160;</td><td class="memItemRight"><b>frame_link_end_hold</b> (void)</td></
 <div class="fragment"><div class="line"><a class="code hl_function" href="#ga678097ce4bd264a3488b7aa2e029d35b">appmessage_set_long_text</a>(MESSAGE_KEY_APPEARANCE_PALETTE, 400, palette_write, palette_store);</div>
 <div class="line"><a class="code hl_function" href="#gab954f122b1dd5b44dfd5bda314c53831">appmessage_open</a>(4096);</div>
 <div class="ttc" id="agroup__lib__io_html_ga678097ce4bd264a3488b7aa2e029d35b"><div class="ttname"><a href="#ga678097ce4bd264a3488b7aa2e029d35b">appmessage_set_long_text</a></div><div class="ttdeci">void appmessage_set_long_text(uint32_t key, uint16_t cap, LongTextProvider provider, LongTextReceiver receiver)</div><div class="ttdoc">Sets up one text setting too long for the settings blob, on a message key of the face&#39;s own.</div><div class="ttdef"><b>Definition</b> appmessage.c:143</div></div>
-<div class="ttc" id="agroup__lib__io_html_gab954f122b1dd5b44dfd5bda314c53831"><div class="ttname"><a href="#gab954f122b1dd5b44dfd5bda314c53831">appmessage_open</a></div><div class="ttdeci">void appmessage_open(uint32_t inbox_size)</div><div class="ttdoc">Register the SDK callbacks and open the inbox and outbox.</div><div class="ttdef"><b>Definition</b> appmessage.c:982</div></div>
+<div class="ttc" id="agroup__lib__io_html_gab954f122b1dd5b44dfd5bda314c53831"><div class="ttname"><a href="#gab954f122b1dd5b44dfd5bda314c53831">appmessage_open</a></div><div class="ttdeci">void appmessage_open(uint32_t inbox_size)</div><div class="ttdoc">Register the SDK callbacks and open the inbox and outbox.</div><div class="ttdef"><b>Definition</b> appmessage.c:942</div></div>
 </div><!-- fragment --><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">key</td><td>The <span class="tt">MESSAGE_KEY_*</span> value the text rides on, which the face declares. </td></tr>
@@ -1489,6 +1493,51 @@ void&#160;</td><td class="memItemRight"><b>frame_link_end_hold</b> (void)</td></
 
 </div>
 </div>
+<a id="gaf73ae5a76593fd065f11695828467c63" name="gaf73ae5a76593fd065f11695828467c63"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf73ae5a76593fd065f11695828467c63">&#9670;&#160;</a></span>outbox_append()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool outbox_append </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structOutboxQueue.html">OutboxQueue</a> *</td>          <td class="paramname"><span class="paramname"><em>outbox</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#ga247b62ae1a0fa87cef6e3e8b7f738f17">OutboxKind</a></td>          <td class="paramname"><span class="paramname"><em>kind</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>retries</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Add a job to the back of the work queue, if there is room for it. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">outbox</td><td>The outbox to add to. </td></tr>
+    <tr><td class="paramname">kind</td><td>The job kind to send. </td></tr>
+    <tr><td class="paramname">retries</td><td>Retry passes left if the first send nacks. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>True when the job was added, false when the queue is full. </dd></dl>
+
+</div>
+</div>
 <a id="ga2c94fc09107a6527a82ec145fd784a9d" name="ga2c94fc09107a6527a82ec145fd784a9d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga2c94fc09107a6527a82ec145fd784a9d">&#9670;&#160;</a></span>outbox_busy()</h2>
 
@@ -1592,6 +1641,51 @@ void&#160;</td><td class="memItemRight"><b>frame_link_end_hold</b> (void)</td></
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a id="ga3a9da78397613b68ff0e70fd4b993fc4" name="ga3a9da78397613b68ff0e70fd4b993fc4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga3a9da78397613b68ff0e70fd4b993fc4">&#9670;&#160;</a></span>outbox_holds()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool outbox_holds </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structOutboxJob.html">OutboxJob</a> *</td>          <td class="paramname"><span class="paramname"><em>jobs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>count</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#ga247b62ae1a0fa87cef6e3e8b7f738f17">OutboxKind</a></td>          <td class="paramname"><span class="paramname"><em>kind</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Whether a run of jobs has one of this kind in it. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">jobs</td><td>The first job to look at, the queue's or the failed set's. </td></tr>
+    <tr><td class="paramname">count</td><td>How many jobs are in the run. </td></tr>
+    <tr><td class="paramname">kind</td><td>The job kind to look for. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>True when one of them is that kind. </dd></dl>
 
 </div>
 </div>

@@ -973,20 +973,6 @@
       <anchor>a53741af02acdd92c6c86ff7ec2e9656b</anchor>
       <arglist>(int minutes)</arglist>
     </member>
-    <member kind="function" static="yes">
-      <type>static int</type>
-      <name>floor_minutes</name>
-      <anchorfile>timeband_8c.html</anchorfile>
-      <anchor>a8e06291a2bccc7a786852acbf98622af</anchor>
-      <arglist>(int seconds)</arglist>
-    </member>
-    <member kind="function" static="yes">
-      <type>static int</type>
-      <name>ceil_minutes</name>
-      <anchorfile>timeband_8c.html</anchorfile>
-      <anchor>a2d5083d8663f9050b440ca1e555a108c</anchor>
-      <arglist>(int seconds)</arglist>
-    </member>
     <member kind="function">
       <type>TimeBand</type>
       <name>timeband_full_day</name>
@@ -3353,6 +3339,207 @@
     </member>
   </compound>
   <compound kind="file">
+    <name>icon_pack.c</name>
+    <path>src/c/core/ui/</path>
+    <filename>icon__pack_8c.html</filename>
+    <includes id="icon__pack_8h" name="icon_pack.h" local="yes" import="no" module="no" objc="no">ui/icon_pack.h</includes>
+    <member kind="function">
+      <type>bool</type>
+      <name>icon_pack_read</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gafdbbfc4c3d85edb1b1e21aed76b84176</anchor>
+      <arglist>(const uint8_t *entry, uint32_t pack_size, PackedIcon *icon)</arglist>
+    </member>
+  </compound>
+  <compound kind="file">
+    <name>icon_pack.h</name>
+    <path>src/c/core/ui/</path>
+    <filename>icon__pack_8h.html</filename>
+    <class kind="struct">PackedIcon</class>
+    <member kind="define">
+      <type>#define</type>
+      <name>ICON_PACK_HEAD</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga6cb73db4b7877b199cc5ef81e826cc7e</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>ICON_PACK_ENTRY</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga53ac73b3cbf5afba718974a67896752d</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>icon_pack_read</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gafdbbfc4c3d85edb1b1e21aed76b84176</anchor>
+      <arglist>(const uint8_t *entry, uint32_t pack_size, PackedIcon *icon)</arglist>
+    </member>
+  </compound>
+  <compound kind="file">
+    <name>ring_letter.c</name>
+    <path>src/c/core/ui/</path>
+    <filename>ring__letter_8c.html</filename>
+    <includes id="ring__letter_8h" name="ring_letter.h" local="yes" import="no" module="no" objc="no">ui/ring_letter.h</includes>
+    <member kind="define">
+      <type>#define</type>
+      <name>SAMPLES</name>
+      <anchorfile>ring__letter_8c.html</anchorfile>
+      <anchor>ad0c329adebc27917fc0a4f51079acf6a</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>SAMPLE_STEP</name>
+      <anchorfile>ring__letter_8c.html</anchorfile>
+      <anchor>ab0ad7e747377ae1ac9490e5300c324ea</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>SAMPLE_SHIFT</name>
+      <anchorfile>ring__letter_8c.html</anchorfile>
+      <anchor>a40d460f72a15e25e6d1c05707662ca3d</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>CROSSINGS_MAX</name>
+      <anchorfile>ring__letter_8c.html</anchorfile>
+      <anchor>a5c293c56b15eb9a2cb0b82f595ac7140</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>ring_letter_read</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gab22817af725be7ae9636f21c1e023bd2</anchor>
+      <arglist>(const uint8_t *block, size_t length, RingLetter *out)</arglist>
+    </member>
+    <member kind="function">
+      <type>size_t</type>
+      <name>ring_cover_stride</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga37f6917c1505144bb0c81e215f98479f</anchor>
+      <arglist>(int width)</arglist>
+    </member>
+    <member kind="function">
+      <type>int</type>
+      <name>ring_cover_at</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gad24c53ddc4ec71440862bb9a2f250792</anchor>
+      <arglist>(const RingCover *picture, int column, int row)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static int</type>
+      <name>find_crossings</name>
+      <anchorfile>ring__letter_8c.html</anchorfile>
+      <anchor>a258c4338124e75641192ffe397e4cae2</anchor>
+      <arglist>(const RingLetter *letter, const RingPoint *placed, int y, int16_t crossings[CROSSINGS_MAX])</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static void</type>
+      <name>count_row</name>
+      <anchorfile>ring__letter_8c.html</anchorfile>
+      <anchor>a2cbc76da34b3bc49a6001f12238ecb78</anchor>
+      <arglist>(const RingCover *picture, const RingLetter *letter, const RingPoint *placed, int row, uint8_t *hits)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>ring_letter_cover</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gad7789687639eb7721352ba1222daf84d</anchor>
+      <arglist>(RingCover *picture, const RingLetter *letter, const RingPoint *placed, bool bold, uint8_t *hits)</arglist>
+    </member>
+  </compound>
+  <compound kind="file">
+    <name>ring_letter.h</name>
+    <path>src/c/core/ui/</path>
+    <filename>ring__letter_8h.html</filename>
+    <class kind="struct">RingPoint</class>
+    <class kind="struct">RingLetter</class>
+    <class kind="struct">RingCover</class>
+    <member kind="define">
+      <type>#define</type>
+      <name>RING_SUB</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga73c90f11f8b44800ae44bbc99b1059e6</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>RING_SUB_SHIFT</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gaddffd2b5bd8001f1b9ff7b39db9a8d6c</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>RING_LETTER_FIRST</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gab06a9f8ac4a6f8dfa2ac6b66533d7a83</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>RING_LETTER_LAST</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga974fa6e516365da054b0b0565bac86b6</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>RING_LETTER_UNITS</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga3acf6bd5393aa21d477b2fb9afbe39c3</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>RING_LETTER_ORIGIN_X</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gaa55ad9080b6601e4465fc85065a97f93</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>RING_LETTER_ORIGIN_Y</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gad43d20d8ec481be92e6ff8e17df4df17</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>ring_letter_read</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gab22817af725be7ae9636f21c1e023bd2</anchor>
+      <arglist>(const uint8_t *block, size_t length, RingLetter *out)</arglist>
+    </member>
+    <member kind="function">
+      <type>size_t</type>
+      <name>ring_cover_stride</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga37f6917c1505144bb0c81e215f98479f</anchor>
+      <arglist>(int width)</arglist>
+    </member>
+    <member kind="function">
+      <type>int</type>
+      <name>ring_cover_at</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gad24c53ddc4ec71440862bb9a2f250792</anchor>
+      <arglist>(const RingCover *picture, int column, int row)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>ring_letter_cover</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gad7789687639eb7721352ba1222daf84d</anchor>
+      <arglist>(RingCover *picture, const RingLetter *letter, const RingPoint *placed, bool bold, uint8_t *hits)</arglist>
+    </member>
+  </compound>
+  <compound kind="file">
     <name>distance.c</name>
     <path>src/c/core/units/</path>
     <filename>distance_8c.html</filename>
@@ -3810,8 +3997,8 @@
       <type>static bool</type>
       <name>same_point</name>
       <anchorfile>wind__dir_8c.html</anchorfile>
-      <anchor>abc8fa95a19e620685d08ceb068af93da</anchor>
-      <arglist>(const char *a, const char *b)</arglist>
+      <anchor>a10421277807b6879b1c7961677902237</anchor>
+      <arglist>(const char *point, const char *dir)</arglist>
     </member>
     <member kind="function" static="yes">
       <type>static int</type>
@@ -4830,13 +5017,6 @@
     </member>
     <member kind="function" static="yes">
       <type>static bool</type>
-      <name>kind_has_key</name>
-      <anchorfile>appmessage_8c.html</anchorfile>
-      <anchor>ab81a6739f4c1e01e98a42af4a9a83b96</anchor>
-      <arglist>(OutboxKind kind)</arglist>
-    </member>
-    <member kind="function" static="yes">
-      <type>static bool</type>
       <name>send_job</name>
       <anchorfile>appmessage_8c.html</anchorfile>
       <anchor>a8227736a721829bfecf2b2649e296d98</anchor>
@@ -5802,6 +5982,20 @@
     </member>
     <member kind="function" static="yes">
       <type>static bool</type>
+      <name>outbox_holds</name>
+      <anchorfile>group__lib__io.html</anchorfile>
+      <anchor>ga3a9da78397613b68ff0e70fd4b993fc4</anchor>
+      <arglist>(const OutboxJob *jobs, int count, OutboxKind kind)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static bool</type>
+      <name>outbox_append</name>
+      <anchorfile>group__lib__io.html</anchorfile>
+      <anchor>gaf73ae5a76593fd065f11695828467c63</anchor>
+      <arglist>(OutboxQueue *outbox, OutboxKind kind, int retries)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static bool</type>
       <name>outbox_pending</name>
       <anchorfile>group__lib__io.html</anchorfile>
       <anchor>ga6f6fa750435ac4704bb55298be9b7e27</anchor>
@@ -6551,17 +6745,10 @@
     </member>
     <member kind="function" static="yes">
       <type>static void</type>
-      <name>hold_end</name>
+      <name>end_burst</name>
       <anchorfile>health__hrv_8c.html</anchorfile>
-      <anchor>a50a51e28dd5c0c6eb1e1c5a0856ed882</anchor>
-      <arglist>(uint32_t now_sec)</arglist>
-    </member>
-    <member kind="function" static="yes">
-      <type>static void</type>
-      <name>end_quiet_burst</name>
-      <anchorfile>health__hrv_8c.html</anchorfile>
-      <anchor>a4a4b4d4148f1efa19b86b8ef9c2f9087</anchor>
-      <arglist>(uint32_t now_sec)</arglist>
+      <anchor>ac1780d65de6a66f21a84e95b43f6d0c0</anchor>
+      <arglist>(int ms, uint32_t now_sec)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -6588,8 +6775,8 @@
       <type>void</type>
       <name>health_hrv_start</name>
       <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>ga302a123979f2732edb6738c61c8d0650</anchor>
-      <arglist>(const HealthHrvConfig *cfg, int seed_ms, const HrvLog *seed_log, void(*changed)(void))</arglist>
+      <anchor>ga380739d2f6003826a6e159375934b755</anchor>
+      <arglist>(const HealthConfig *cfg, const HealthSeed *seed, void(*changed)(void))</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -6863,13 +7050,13 @@
     <path>src/c/pebble/io/stores/</path>
     <filename>health__hrv_8h.html</filename>
     <includes id="hrv__log_8h" name="hrv_log.h" local="yes" import="no" module="no" objc="no">health/hrv_log.h</includes>
-    <class kind="struct">HealthHrvConfig</class>
+    <includes id="health__store_8h" name="health_store.h" local="yes" import="no" module="no" objc="no">io/stores/health_store.h</includes>
     <member kind="function">
       <type>void</type>
       <name>health_hrv_start</name>
       <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>ga302a123979f2732edb6738c61c8d0650</anchor>
-      <arglist>(const HealthHrvConfig *cfg, int seed_ms, const HrvLog *seed_log, void(*changed)(void))</arglist>
+      <anchor>ga380739d2f6003826a6e159375934b755</anchor>
+      <arglist>(const HealthConfig *cfg, const HealthSeed *seed, void(*changed)(void))</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -7111,13 +7298,6 @@
     <includes id="health__store__parts_8h" name="health_store_parts.h" local="yes" import="no" module="no" objc="no">io/stores/health_store_parts.h</includes>
     <includes id="hrv__run_8h" name="hrv_run.h" local="yes" import="no" module="no" objc="no">health/hrv_run.h</includes>
     <class kind="struct">[struct].s_state</class>
-    <member kind="define">
-      <type>#define</type>
-      <name>HRV_BUILT</name>
-      <anchorfile>health__store_8c.html</anchorfile>
-      <anchor>aaf317adbbde86f789a9ab27e98beeab7</anchor>
-      <arglist></arglist>
-    </member>
     <member kind="define">
       <type>#define</type>
       <name>HEALTH_PART_COUNT</name>
@@ -7470,6 +7650,13 @@
       <name>HEALTH_HR_SENSOR</name>
       <anchorfile>group__lib__stores.html</anchorfile>
       <anchor>ga0736746982e40115c0c7a4185694247d</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>HEALTH_HRV_BUILT</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>gabaab0935c09eb64241a94e5b15c15bdc</anchor>
       <arglist></arglist>
     </member>
     <member kind="define">
@@ -7895,6 +8082,7 @@
     <includes id="music__store_8h" name="music_store.h" local="yes" import="no" module="no" objc="no">io/stores/music_store.h</includes>
     <includes id="appmessage_8h" name="appmessage.h" local="yes" import="no" module="no" objc="no">io/appmessage/appmessage.h</includes>
     <includes id="appmessage__features_8h" name="appmessage_features.h" local="yes" import="no" module="no" objc="no">io/appmessage/appmessage_features.h</includes>
+    <includes id="store__fetch_8h" name="store_fetch.h" local="yes" import="no" module="no" objc="no">io/stores/store_fetch.h</includes>
     <includes id="system__store_8h" name="system_store.h" local="yes" import="no" module="no" objc="no">io/stores/system_store.h</includes>
     <includes id="music__art_8h" name="music_art.h" local="yes" import="no" module="no" objc="no">wire/music_art.h</includes>
     <includes id="music__track_8h" name="music_track.h" local="yes" import="no" module="no" objc="no">wire/music_track.h</includes>
@@ -8039,6 +8227,7 @@
     <includes id="phone__store_8h" name="phone_store.h" local="yes" import="no" module="no" objc="no">io/stores/phone_store.h</includes>
     <includes id="appmessage_8h" name="appmessage.h" local="yes" import="no" module="no" objc="no">io/appmessage/appmessage.h</includes>
     <includes id="appmessage__features_8h" name="appmessage_features.h" local="yes" import="no" module="no" objc="no">io/appmessage/appmessage_features.h</includes>
+    <includes id="store__fetch_8h" name="store_fetch.h" local="yes" import="no" module="no" objc="no">io/stores/store_fetch.h</includes>
     <includes id="system__store_8h" name="system_store.h" local="yes" import="no" module="no" objc="no">io/stores/system_store.h</includes>
     <member kind="function">
       <type>void</type>
@@ -8131,20 +8320,6 @@
       <name>restore_quotes</name>
       <anchorfile>quote__store_8c.html</anchorfile>
       <anchor>a2ea1af86e761b6c2359adc6e1099533a</anchor>
-      <arglist>(QuoteStore *store)</arglist>
-    </member>
-    <member kind="function" static="yes">
-      <type>static void</type>
-      <name>release_fire</name>
-      <anchorfile>quote__store_8c.html</anchorfile>
-      <anchor>a549bc3aa7a924571bed00e7bfa3fde82</anchor>
-      <arglist>(void *data)</arglist>
-    </member>
-    <member kind="function" static="yes">
-      <type>static void</type>
-      <name>release_stop</name>
-      <anchorfile>quote__store_8c.html</anchorfile>
-      <anchor>a0fa6aa33d75be75979a5cf5034351699</anchor>
       <arglist>(QuoteStore *store)</arglist>
     </member>
     <member kind="function">
@@ -9146,16 +9321,9 @@
     </member>
     <member kind="function" static="yes">
       <type>static void</type>
-      <name>start_ticker</name>
+      <name>set_tickers</name>
       <anchorfile>time__store_8c.html</anchorfile>
-      <anchor>ab8e8312ec2a60fbeb416d80c0858872f</anchor>
-      <arglist>(void)</arglist>
-    </member>
-    <member kind="function" static="yes">
-      <type>static void</type>
-      <name>stop_ticker</name>
-      <anchorfile>time__store_8c.html</anchorfile>
-      <anchor>a598578fd5c48946f7fd5962c92b526b5</anchor>
+      <anchor>a3cd310ee12221d175e49bacd3819b6d1</anchor>
       <arglist>(void)</arglist>
     </member>
     <member kind="function">
@@ -9905,12 +10073,25 @@
       <anchor>ga172fb13323b731d043aefa0d66a751ce</anchor>
       <arglist></arglist>
     </member>
-    <member kind="function" static="yes">
-      <type>static bool</type>
-      <name>plugin_source_write_needed</name>
+  </compound>
+  <compound kind="file">
+    <name>setting_number.h</name>
+    <path>src/c/pebble/system/settings/</path>
+    <filename>setting__number_8h.html</filename>
+    <includes id="settings_8h" name="settings.h" local="yes" import="no" module="no" objc="no">system/settings/settings.h</includes>
+    <member kind="define">
+      <type>#define</type>
+      <name>SETTING_NUMBER_NONE</name>
       <anchorfile>group__lib__settings.html</anchorfile>
-      <anchor>ga54bef5368ed91eec6a9cfef4521c6e02</anchor>
-      <arglist>(const PluginSourceSettings *now, const PluginSourceSettings *on_flash, bool on_flash_known)</arglist>
+      <anchor>ga0100d33870811870c4f3caf40aaef2a0</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static uint8_t</type>
+      <name>setting_number_byte</name>
+      <anchorfile>group__lib__settings.html</anchorfile>
+      <anchor>ga41be4842608abba1703a67d1e933cd7c</anchor>
+      <arglist>(const SettingField *field, int32_t number, uint8_t held)</arglist>
     </member>
   </compound>
   <compound kind="file">
@@ -10092,6 +10273,7 @@
     <filename>settings_8c.html</filename>
     <includes id="settings_8h" name="settings.h" local="yes" import="no" module="no" objc="no">system/settings/settings.h</includes>
     <includes id="plugin__source_8h" name="plugin_source.h" local="yes" import="no" module="no" objc="no">system/settings/plugin_source.h</includes>
+    <includes id="setting__number_8h" name="setting_number.h" local="yes" import="no" module="no" objc="no">system/settings/setting_number.h</includes>
     <includes id="settings__chain_8h" name="settings_chain.h" local="yes" import="no" module="no" objc="no">system/settings/settings_chain.h</includes>
     <includes id="tuple__read_8h" name="tuple_read.h" local="yes" import="no" module="no" objc="no">io/tuple_read.h</includes>
     <includes id="cstring__fit_8h" name="cstring_fit.h" local="yes" import="no" module="no" objc="no">text/cstring_fit.h</includes>
@@ -10110,10 +10292,10 @@
       <arglist>(schema)</arglist>
     </member>
     <member kind="function" static="yes">
-      <type>static void *</type>
+      <type>static uint8_t *</type>
       <name>field_ptr</name>
       <anchorfile>settings_8c.html</anchorfile>
-      <anchor>a9c02c31794700bb68b55537aba182399</anchor>
+      <anchor>a4e451783c285432de757a8e07473193d</anchor>
       <arglist>(const SettingsSchema *schema, const SettingField *field)</arglist>
     </member>
     <member kind="function" static="yes">
@@ -10160,6 +10342,13 @@
     </member>
     <member kind="function" static="yes">
       <type>static void</type>
+      <name>set_default</name>
+      <anchorfile>settings_8c.html</anchorfile>
+      <anchor>a06291abc8405abe00b6c197ff8b0a184</anchor>
+      <arglist>(const SettingsSchema *schema, const SettingField *field)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static void</type>
       <name>apply_defaults</name>
       <anchorfile>settings_8c.html</anchorfile>
       <anchor>a8fd085e0bf9151d4771683129cb2964c</anchor>
@@ -10167,9 +10356,9 @@
     </member>
     <member kind="function" static="yes">
       <type>static bool</type>
-      <name>sanitize_cstring</name>
+      <name>is_legal</name>
       <anchorfile>settings_8c.html</anchorfile>
-      <anchor>ae0e0f648471d2d0721f39364d0fd7311</anchor>
+      <anchor>ae0d9630a4e939723991708cd2264a602</anchor>
       <arglist>(const SettingsSchema *schema, const SettingField *field)</arglist>
     </member>
     <member kind="function" static="yes">
@@ -10277,6 +10466,13 @@
       <anchor>ga8a25e0c1aea6e4cb033cefa62a590458</anchor>
       <arglist>(DictionaryIterator *iter)</arglist>
     </member>
+    <member kind="function" static="yes">
+      <type>static bool</type>
+      <name>store_inbound</name>
+      <anchorfile>settings_8c.html</anchorfile>
+      <anchor>ab65ceffae451702a5088368044bc321a</anchor>
+      <arglist>(const SettingsSchema *schema, const SettingField *field, const Tuple *tuple)</arglist>
+    </member>
     <member kind="function">
       <type>SettingsInbound</type>
       <name>settings_apply_inbox</name>
@@ -10306,10 +10502,10 @@
       <arglist>[SETTING_COUNT]</arglist>
     </member>
     <member kind="variable" static="yes">
-      <type>static const SettingsSchema *</type>
-      <name>s_owner_by_id</name>
+      <type>static uint8_t *</type>
+      <name>s_value_by_id</name>
       <anchorfile>settings_8c.html</anchorfile>
-      <anchor>a8e4e35842d12414042a0ffc65b36328e</anchor>
+      <anchor>a67c840328dc8fb92273a29fd2607fbc4</anchor>
       <arglist>[SETTING_COUNT]</arglist>
     </member>
   </compound>
@@ -11419,6 +11615,7 @@
     <path>src/c/pebble/ui/</path>
     <filename>icon__cache_8c.html</filename>
     <includes id="icon__cache_8h" name="icon_cache.h" local="yes" import="no" module="no" objc="no">ui/icon_cache.h</includes>
+    <includes id="icon__pack_8h" name="icon_pack.h" local="yes" import="no" module="no" objc="no">ui/icon_pack.h</includes>
     <class kind="struct">IconEntry</class>
     <member kind="define">
       <type>#define</type>
@@ -11447,6 +11644,13 @@
       <anchorfile>group__lib__ui.html</anchorfile>
       <anchor>gabad4c43378e5bd3628da4131b2343ad5</anchor>
       <arglist>(GBitmap *bmp)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static GBitmap *</type>
+      <name>load_packed</name>
+      <anchorfile>icon__cache_8c.html</anchorfile>
+      <anchor>a32eefcee2acfc95d12d224bbafa8f564</anchor>
+      <arglist>(uint32_t res)</arglist>
     </member>
     <member kind="function" static="yes">
       <type>static IconEntry *</type>
@@ -11530,6 +11734,13 @@
       <anchorfile>group__lib__ui.html</anchorfile>
       <anchor>gacd235799baa707d5f8b99169732c0625</anchor>
       <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>ICON_IN_PACK</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>ga0d203af7c19ae9fa9a8a3722f2605988</anchor>
+      <arglist>(pack, index)</arglist>
     </member>
     <member kind="function">
       <type>GBitmap *</type>
@@ -11772,6 +11983,160 @@
     </member>
   </compound>
   <compound kind="file">
+    <name>ring_words.c</name>
+    <path>src/c/pebble/ui/</path>
+    <filename>ring__words_8c.html</filename>
+    <includes id="ring__words_8h" name="ring_words.h" local="yes" import="no" module="no" objc="no">ui/ring_words.h</includes>
+    <includes id="ring__letter_8h" name="ring_letter.h" local="yes" import="no" module="no" objc="no">ui/ring_letter.h</includes>
+    <member kind="define">
+      <type>#define</type>
+      <name>STARTS_AT</name>
+      <anchorfile>ring__words_8c.html</anchorfile>
+      <anchor>afa00c9ac9f2245109d2986ac37070e3c</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>RETRY_PAINTS</name>
+      <anchorfile>ring__words_8c.html</anchorfile>
+      <anchor>a1d2df45dffbc54ff2616345a38dcdbb5</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>BOX_STEPS</name>
+      <anchorfile>ring__words_8c.html</anchorfile>
+      <anchor>ac0ec55cad8e0e20ea061d0376d90bd16</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static bool</type>
+      <name>letter_range</name>
+      <anchorfile>ring__words_8c.html</anchorfile>
+      <anchor>a810088ea20da1827d9d068a19bce7656</anchor>
+      <arglist>(ResHandle letters, char character, uint32_t *at, size_t *length)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static int</type>
+      <name>letter_width</name>
+      <anchorfile>ring__words_8c.html</anchorfile>
+      <anchor>a826341dee6b3683a0f1636bbf7cad0c3</anchor>
+      <arglist>(ResHandle letters, char character)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static int</type>
+      <name>text_units</name>
+      <anchorfile>ring__words_8c.html</anchorfile>
+      <anchor>a44bb341031b49fe61962bc074341b15d</anchor>
+      <arglist>(ResHandle letters, const char *text)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static void</type>
+      <name>place_letter</name>
+      <anchorfile>ring__words_8c.html</anchorfile>
+      <anchor>ae8e99bccf59dc319f552aaf25da77a65</anchor>
+      <arglist>(const RingLetter *letter, RingPlace place, int cap, int along, RingPoint *placed)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static GRect</type>
+      <name>word_box</name>
+      <anchorfile>ring__words_8c.html</anchorfile>
+      <anchor>a25eed16b7893aa55be88e594f7d2f3c7</anchor>
+      <arglist>(RingPlace place, int length)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static bool</type>
+      <name>add_letter</name>
+      <anchorfile>ring__words_8c.html</anchorfile>
+      <anchor>a032862787a2abd74c1fc4fbf4db42d31</anchor>
+      <arglist>(RingCover *picture, const RingWord *word, ResHandle letters, char character, int cap, int along, uint8_t *hits)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static bool</type>
+      <name>make_word</name>
+      <anchorfile>ring__words_8c.html</anchorfile>
+      <anchor>ac1262c167b56beeda92823abe35c924a</anchor>
+      <arglist>(RingWord *word)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static uint8_t</type>
+      <name>inked</name>
+      <anchorfile>ring__words_8c.html</anchorfile>
+      <anchor>aaf6f9efc5c1093011e0c3ae3f8d59670</anchor>
+      <arglist>(uint8_t under, int level, uint8_t ink)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static bool</type>
+      <name>same_place</name>
+      <anchorfile>ring__words_8c.html</anchorfile>
+      <anchor>a1c5fb82dbea54964d0435ea9d00d65e7</anchor>
+      <arglist>(RingPlace one, RingPlace other)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static bool</type>
+      <name>same_text</name>
+      <anchorfile>ring__words_8c.html</anchorfile>
+      <anchor>a272a30bf5b2a7f34bfd08fed28ef92f3</anchor>
+      <arglist>(const RingWord *word, uint32_t letters, const char *text)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>ring_word_draw</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>gab3220222259368d7f50c0c4aafbbdfce</anchor>
+      <arglist>(GContext *ctx, RingWord *word, uint32_t letters, const char *text, RingPlace place, GColor ink)</arglist>
+    </member>
+    <member kind="function">
+      <type>int</type>
+      <name>ring_word_length</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>ga5ff455e9b028cc81f348a4d593b2987d</anchor>
+      <arglist>(const RingWord *word, uint32_t letters, const char *text, int size)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>ring_word_free</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>gae970c861134a01150829d46536a9ab32</anchor>
+      <arglist>(RingWord *word)</arglist>
+    </member>
+  </compound>
+  <compound kind="file">
+    <name>ring_words.h</name>
+    <path>src/c/pebble/ui/</path>
+    <filename>ring__words_8h.html</filename>
+    <class kind="struct">RingPlace</class>
+    <class kind="struct">RingWord</class>
+    <member kind="define">
+      <type>#define</type>
+      <name>RING_TEXT_MAX</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>gab1a6fa63c9492510dafed51bbf4a118a</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>ring_word_draw</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>gab3220222259368d7f50c0c4aafbbdfce</anchor>
+      <arglist>(GContext *ctx, RingWord *word, uint32_t letters, const char *text, RingPlace place, GColor ink)</arglist>
+    </member>
+    <member kind="function">
+      <type>int</type>
+      <name>ring_word_length</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>ga5ff455e9b028cc81f348a4d593b2987d</anchor>
+      <arglist>(const RingWord *word, uint32_t letters, const char *text, int size)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>ring_word_free</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>gae970c861134a01150829d46536a9ab32</anchor>
+      <arglist>(RingWord *word)</arglist>
+    </member>
+  </compound>
+  <compound kind="file">
     <name>icons.c</name>
     <path>src/c/pebble/ui/weather/</path>
     <filename>icons_8c.html</filename>
@@ -11794,12 +12159,20 @@
     <name>icons_table.g.h</name>
     <path>src/c/pebble/ui/weather/</path>
     <filename>icons__table_8g_8h.html</filename>
-    <member kind="function" static="yes">
-      <type>static uint32_t</type>
-      <name>wx_resource_for_table</name>
-      <anchorfile>group__lib__ui.html</anchorfile>
-      <anchor>ga7bdf911d493eb75876b96a13b80a6e41</anchor>
-      <arglist>(const char *condition)</arglist>
+    <includes id="wx__cond_8g_8h" name="wx_cond.g.h" local="yes" import="no" module="no" objc="no">weather/wx_cond.g.h</includes>
+    <member kind="define">
+      <type>#define</type>
+      <name>WX_ICON_UNKNOWN</name>
+      <anchorfile>icons__table_8g_8h.html</anchorfile>
+      <anchor>ac03e399b65ce924ec257508fd05a6cac</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static const uint16_t</type>
+      <name>s_wx_icons</name>
+      <anchorfile>icons__table_8g_8h.html</anchorfile>
+      <anchor>ad53e6ea8069191666e8c60971286c099</anchor>
+      <arglist>[WX_COND_COUNT][2]</arglist>
     </member>
   </compound>
   <compound kind="file">
@@ -12359,6 +12732,20 @@
       <arglist>[20]</arglist>
     </member>
     <member kind="variable">
+      <type>CalendarStrip</type>
+      <name>strip</name>
+      <anchorfile>struct_0fstruct_0e_8s__state.html</anchorfile>
+      <anchor>a159cde20b06213ce3c284be791802f9d</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>time_t</type>
+      <name>last_sync</name>
+      <anchorfile>struct_0fstruct_0e_8s__state.html</anchorfile>
+      <anchor>a76fab064443fccad957cca54b5bf2c27</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
       <type>int</type>
       <name>battery_level</name>
       <anchorfile>struct_0fstruct_0e_8s__state.html</anchorfile>
@@ -12419,20 +12806,6 @@
       <name>distance_m</name>
       <anchorfile>struct_0fstruct_0e_8s__state.html</anchorfile>
       <anchor>a6bae943d352d4ea4b1a3f3085e626110</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>CalendarStrip</type>
-      <name>strip</name>
-      <anchorfile>struct_0fstruct_0e_8s__state.html</anchorfile>
-      <anchor>a159cde20b06213ce3c284be791802f9d</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>time_t</type>
-      <name>last_sync</name>
-      <anchorfile>struct_0fstruct_0e_8s__state.html</anchorfile>
-      <anchor>a76fab064443fccad957cca54b5bf2c27</anchor>
       <arglist></arglist>
     </member>
   </compound>
@@ -13532,73 +13905,6 @@
     </member>
   </compound>
   <compound kind="struct">
-    <name>HealthHrvConfig</name>
-    <filename>structHealthHrvConfig.html</filename>
-    <member kind="variable">
-      <type>bool</type>
-      <name>live</name>
-      <anchorfile>structHealthHrvConfig.html</anchorfile>
-      <anchor>a581da6804d052936dc3e6dbdbbe8d0ce</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>uint16_t</type>
-      <name>period_sec</name>
-      <anchorfile>structHealthHrvConfig.html</anchorfile>
-      <anchor>a75deb2b8f8899dbbb62b936ab5c52f26</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>uint16_t</type>
-      <name>still_mg</name>
-      <anchorfile>structHealthHrvConfig.html</anchorfile>
-      <anchor>ae51ccd02a82b1544b151d29f59605603</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>uint16_t</type>
-      <name>walk_steps</name>
-      <anchorfile>structHealthHrvConfig.html</anchorfile>
-      <anchor>a6ee174215aaaf176978fe25a5af47d03</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>uint16_t</type>
-      <name>settle_gaps</name>
-      <anchorfile>structHealthHrvConfig.html</anchorfile>
-      <anchor>aa95836d24b5b59e300ce09786aa14aa4</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>HrvCount</type>
-      <name>count</name>
-      <anchorfile>structHealthHrvConfig.html</anchorfile>
-      <anchor>aa23c616a682cecedddf36b6569275652</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>bool</type>
-      <name>keep_all</name>
-      <anchorfile>structHealthHrvConfig.html</anchorfile>
-      <anchor>a8d5344dcfe1a958c87e8cfe469d36e13</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>bool</type>
-      <name>live_redraw</name>
-      <anchorfile>structHealthHrvConfig.html</anchorfile>
-      <anchor>ac7610afd71927b65c5544bc3e264762f</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>uint32_t</type>
-      <name>persist_key</name>
-      <anchorfile>structHealthHrvConfig.html</anchorfile>
-      <anchor>afbb9c1c8fbd170998832acf2a1654c08</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="struct">
     <name>HealthPart</name>
     <filename>structHealthPart.html</filename>
     <member kind="variable">
@@ -14344,10 +14650,10 @@
       <arglist></arglist>
     </member>
     <member kind="variable">
-      <type>int</type>
+      <type>uint8_t</type>
       <name>retries_left</name>
       <anchorfile>structOutboxJob.html</anchorfile>
-      <anchor>ad67e53a2715d5da68bcfc499b76ac9f1</anchor>
+      <anchor>afc8ab2079aa15d2838ffd546d0e08dbf</anchor>
       <arglist></arglist>
     </member>
   </compound>
@@ -14387,6 +14693,38 @@
       <name>inflight</name>
       <anchorfile>structOutboxQueue.html</anchorfile>
       <anchor>a862c21cc48afbee03d844a6d56a404f0</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="struct">
+    <name>PackedIcon</name>
+    <filename>structPackedIcon.html</filename>
+    <member kind="variable">
+      <type>uint8_t</type>
+      <name>width</name>
+      <anchorfile>structPackedIcon.html</anchorfile>
+      <anchor>abe0348d13dc6f932ba5b60960a422f68</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>uint8_t</type>
+      <name>height</name>
+      <anchorfile>structPackedIcon.html</anchorfile>
+      <anchor>ada4a6f5a0c9723076514d3b0b7469e32</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>uint8_t</type>
+      <name>row</name>
+      <anchorfile>structPackedIcon.html</anchorfile>
+      <anchor>a36840c3951b24bc1ff11b5ed23a3dcd4</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>uint16_t</type>
+      <name>start</name>
+      <anchorfile>structPackedIcon.html</anchorfile>
+      <anchor>a9764a9a7c3c8414f5ef127067849db20</anchor>
       <arglist></arglist>
     </member>
   </compound>
@@ -14553,11 +14891,192 @@
       <anchor>a2b852b7752050433275ae12ad2c2edaf</anchor>
       <arglist></arglist>
     </member>
+  </compound>
+  <compound kind="struct">
+    <name>RingCover</name>
+    <filename>structRingCover.html</filename>
     <member kind="variable">
-      <type>AppTimer *</type>
-      <name>release_timer</name>
-      <anchorfile>structQuoteStore.html</anchorfile>
-      <anchor>ac3d81fee32e1b2fcccc34def30fb6568</anchor>
+      <type>int16_t</type>
+      <name>x</name>
+      <anchorfile>structRingCover.html</anchorfile>
+      <anchor>a52f5a50b3d55b6dd22a39a4aef182cb1</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>int16_t</type>
+      <name>y</name>
+      <anchorfile>structRingCover.html</anchorfile>
+      <anchor>aeb850cbec5829c33792c4055823e2f12</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>int16_t</type>
+      <name>w</name>
+      <anchorfile>structRingCover.html</anchorfile>
+      <anchor>aa524ca516ea611ecc452c4e849888584</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>int16_t</type>
+      <name>h</name>
+      <anchorfile>structRingCover.html</anchorfile>
+      <anchor>a96f8e690a80ef45a1672b81b61f93e69</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>uint8_t *</type>
+      <name>cover</name>
+      <anchorfile>structRingCover.html</anchorfile>
+      <anchor>adee9eb1c3f2aee945e3abc0d0bb84dac</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="struct">
+    <name>RingLetter</name>
+    <filename>structRingLetter.html</filename>
+    <member kind="variable">
+      <type>uint8_t</type>
+      <name>advance</name>
+      <anchorfile>structRingLetter.html</anchorfile>
+      <anchor>a8f556c98ca34bb0a0b68218385fee5c8</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>uint8_t</type>
+      <name>outlines</name>
+      <anchorfile>structRingLetter.html</anchorfile>
+      <anchor>a39808a9fe615cdc41eba7ed6bc801ac4</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>const uint8_t *</type>
+      <name>counts</name>
+      <anchorfile>structRingLetter.html</anchorfile>
+      <anchor>a355604e4b8d7101781c8162c9625d2ba</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>const uint8_t *</type>
+      <name>points</name>
+      <anchorfile>structRingLetter.html</anchorfile>
+      <anchor>abe8878adcffa91eb555c194e04eca78f</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>int</type>
+      <name>total</name>
+      <anchorfile>structRingLetter.html</anchorfile>
+      <anchor>a6a52a6aa6b1ced737eba3eb11fc620cc</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="struct">
+    <name>RingPlace</name>
+    <filename>structRingPlace.html</filename>
+    <member kind="variable">
+      <type>int16_t</type>
+      <name>degrees</name>
+      <anchorfile>structRingPlace.html</anchorfile>
+      <anchor>a344e456a8a4328a3c34a3ee0758f7574</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>int16_t</type>
+      <name>radius</name>
+      <anchorfile>structRingPlace.html</anchorfile>
+      <anchor>abd135c04eae705ba173beff7a828b750</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>uint8_t</type>
+      <name>size</name>
+      <anchorfile>structRingPlace.html</anchorfile>
+      <anchor>a7c6935b8663fd65fc507abb116ec717f</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>bool</type>
+      <name>bold</name>
+      <anchorfile>structRingPlace.html</anchorfile>
+      <anchor>a1cfa4e069c48a98527700ea54af13eb1</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="struct">
+    <name>RingPoint</name>
+    <filename>structRingPoint.html</filename>
+    <member kind="variable">
+      <type>int16_t</type>
+      <name>x</name>
+      <anchorfile>structRingPoint.html</anchorfile>
+      <anchor>a0af02ffe74a4b1d9dcf84593108b6705</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>int16_t</type>
+      <name>y</name>
+      <anchorfile>structRingPoint.html</anchorfile>
+      <anchor>a74454d215b4c75aa8b658ee64442f464</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="struct">
+    <name>RingWord</name>
+    <filename>structRingWord.html</filename>
+    <member kind="variable">
+      <type>char</type>
+      <name>text</name>
+      <anchorfile>structRingWord.html</anchorfile>
+      <anchor>a73d3771dcda96f11431a02ff58932d97</anchor>
+      <arglist>[RING_TEXT_MAX]</arglist>
+    </member>
+    <member kind="variable">
+      <type>uint32_t</type>
+      <name>letters</name>
+      <anchorfile>structRingWord.html</anchorfile>
+      <anchor>a81a315481f170e96d54694b9a1f6e0be</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>RingPlace</type>
+      <name>place</name>
+      <anchorfile>structRingWord.html</anchorfile>
+      <anchor>a083a3d359c0049ace7a619682f2cd0c4</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>GRect</type>
+      <name>box</name>
+      <anchorfile>structRingWord.html</anchorfile>
+      <anchor>a911c04e6405b5409cb563fd4e87b04dd</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>uint8_t *</type>
+      <name>cover</name>
+      <anchorfile>structRingWord.html</anchorfile>
+      <anchor>a3cff58adc9745235a25119e1e7299ff0</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>int16_t</type>
+      <name>units</name>
+      <anchorfile>structRingWord.html</anchorfile>
+      <anchor>a81fc7d521faee5f8144f7eb77c605bb8</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>bool</type>
+      <name>made</name>
+      <anchorfile>structRingWord.html</anchorfile>
+      <anchor>ab7d841ed9c79b71cafb75eeef1e77158</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>uint8_t</type>
+      <name>wait</name>
+      <anchorfile>structRingWord.html</anchorfile>
+      <anchor>a900ba3b3b02dc16d829cde73f4126191</anchor>
       <arglist></arglist>
     </member>
   </compound>
@@ -15769,6 +16288,10 @@
     <file path="src/c/core/ui/">font_slots.c</file>
     <file path="src/c/core/ui/">font_slots.h</file>
     <file path="src/c/core/ui/">frame_show.h</file>
+    <file path="src/c/core/ui/">icon_pack.c</file>
+    <file path="src/c/core/ui/">icon_pack.h</file>
+    <file path="src/c/core/ui/">ring_letter.c</file>
+    <file path="src/c/core/ui/">ring_letter.h</file>
     <file path="src/c/core/units/">distance.c</file>
     <file path="src/c/core/units/">distance.h</file>
     <file path="src/c/core/units/">wind.c</file>
@@ -15821,6 +16344,10 @@
     <class kind="struct">FontSlots</class>
     <class kind="struct">FrameHold</class>
     <class kind="struct">FrameShowStep</class>
+    <class kind="struct">PackedIcon</class>
+    <class kind="struct">RingPoint</class>
+    <class kind="struct">RingLetter</class>
+    <class kind="struct">RingCover</class>
     <class kind="struct">WeatherMessage</class>
     <class kind="struct">WeatherState</class>
     <class kind="struct">WeatherClock</class>
@@ -16177,6 +16704,69 @@
       <name>FMT_SCALED_PLACES_MAX</name>
       <anchorfile>group__lib__core.html</anchorfile>
       <anchor>ga3c67c109edbbdab44304618301470a60</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>ICON_PACK_HEAD</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga6cb73db4b7877b199cc5ef81e826cc7e</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>ICON_PACK_ENTRY</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga53ac73b3cbf5afba718974a67896752d</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>RING_SUB</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga73c90f11f8b44800ae44bbc99b1059e6</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>RING_SUB_SHIFT</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gaddffd2b5bd8001f1b9ff7b39db9a8d6c</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>RING_LETTER_FIRST</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gab06a9f8ac4a6f8dfa2ac6b66533d7a83</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>RING_LETTER_LAST</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga974fa6e516365da054b0b0565bac86b6</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>RING_LETTER_UNITS</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga3acf6bd5393aa21d477b2fb9afbe39c3</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>RING_LETTER_ORIGIN_X</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gaa55ad9080b6601e4465fc85065a97f93</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>RING_LETTER_ORIGIN_Y</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gad43d20d8ec481be92e6ff8e17df4df17</anchor>
       <arglist></arglist>
     </member>
     <member kind="define">
@@ -17755,6 +18345,41 @@
       <arglist>(FrameHold *hold)</arglist>
     </member>
     <member kind="function">
+      <type>bool</type>
+      <name>icon_pack_read</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gafdbbfc4c3d85edb1b1e21aed76b84176</anchor>
+      <arglist>(const uint8_t *entry, uint32_t pack_size, PackedIcon *icon)</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>ring_letter_read</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gab22817af725be7ae9636f21c1e023bd2</anchor>
+      <arglist>(const uint8_t *block, size_t length, RingLetter *out)</arglist>
+    </member>
+    <member kind="function">
+      <type>size_t</type>
+      <name>ring_cover_stride</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga37f6917c1505144bb0c81e215f98479f</anchor>
+      <arglist>(int width)</arglist>
+    </member>
+    <member kind="function">
+      <type>int</type>
+      <name>ring_cover_at</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gad24c53ddc4ec71440862bb9a2f250792</anchor>
+      <arglist>(const RingCover *picture, int column, int row)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>ring_letter_cover</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gad7789687639eb7721352ba1222daf84d</anchor>
+      <arglist>(RingCover *picture, const RingLetter *letter, const RingPoint *placed, bool bold, uint8_t *hits)</arglist>
+    </member>
+    <member kind="function">
       <type>const char *</type>
       <name>distance_unit</name>
       <anchorfile>group__lib__core.html</anchorfile>
@@ -18636,6 +19261,20 @@
     </member>
     <member kind="function" static="yes">
       <type>static bool</type>
+      <name>outbox_holds</name>
+      <anchorfile>group__lib__io.html</anchorfile>
+      <anchor>ga3a9da78397613b68ff0e70fd4b993fc4</anchor>
+      <arglist>(const OutboxJob *jobs, int count, OutboxKind kind)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static bool</type>
+      <name>outbox_append</name>
+      <anchorfile>group__lib__io.html</anchorfile>
+      <anchor>gaf73ae5a76593fd065f11695828467c63</anchor>
+      <arglist>(OutboxQueue *outbox, OutboxKind kind, int retries)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static bool</type>
       <name>outbox_pending</name>
       <anchorfile>group__lib__io.html</anchorfile>
       <anchor>ga6f6fa750435ac4704bb55298be9b7e27</anchor>
@@ -18772,7 +19411,6 @@
     <class kind="struct">CalendarSeed</class>
     <class kind="struct">CryptoConfig</class>
     <class kind="struct">CryptoSeed</class>
-    <class kind="struct">HealthHrvConfig</class>
     <class kind="struct">HealthPart</class>
     <class kind="struct">HealthConfig</class>
     <class kind="struct">HealthSeed</class>
@@ -18793,14 +19431,21 @@
     <class kind="struct">SystemSeed</class>
     <class kind="struct">WeatherConfig</class>
     <class kind="struct">WeatherSeed</class>
-    <class kind="struct">[struct].s_window</class>
     <class kind="struct">[struct].s_state</class>
+    <class kind="struct">[struct].s_window</class>
     <class kind="struct">[struct].s_hours</class>
     <member kind="define">
       <type>#define</type>
       <name>HEALTH_HR_SENSOR</name>
       <anchorfile>group__lib__stores.html</anchorfile>
       <anchor>ga0736746982e40115c0c7a4185694247d</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>HEALTH_HRV_BUILT</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>gabaab0935c09eb64241a94e5b15c15bdc</anchor>
       <arglist></arglist>
     </member>
     <member kind="define">
@@ -19031,8 +19676,8 @@
       <type>void</type>
       <name>health_hrv_start</name>
       <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>ga302a123979f2732edb6738c61c8d0650</anchor>
-      <arglist>(const HealthHrvConfig *cfg, int seed_ms, const HrvLog *seed_log, void(*changed)(void))</arglist>
+      <anchor>ga380739d2f6003826a6e159375934b755</anchor>
+      <arglist>(const HealthConfig *cfg, const HealthSeed *seed, void(*changed)(void))</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -20006,6 +20651,7 @@
     <title>Settings</title>
     <filename>group__lib__settings.html</filename>
     <file path="src/c/pebble/system/settings/">plugin_source.h</file>
+    <file path="src/c/pebble/system/settings/">setting_number.h</file>
     <file path="src/c/pebble/system/settings/">setting_values.h</file>
     <file path="src/c/pebble/system/settings/">settings.c</file>
     <file path="src/c/pebble/system/settings/">settings.h</file>
@@ -20104,6 +20750,13 @@
       <name>PLUGIN_SOURCE_FIELDS</name>
       <anchorfile>group__lib__settings.html</anchorfile>
       <anchor>ga172fb13323b731d043aefa0d66a751ce</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>SETTING_NUMBER_NONE</name>
+      <anchorfile>group__lib__settings.html</anchorfile>
+      <anchor>ga0100d33870811870c4f3caf40aaef2a0</anchor>
       <arglist></arglist>
     </member>
     <member kind="define">
@@ -20661,11 +21314,11 @@
       <arglist></arglist>
     </member>
     <member kind="function" static="yes">
-      <type>static bool</type>
-      <name>plugin_source_write_needed</name>
+      <type>static uint8_t</type>
+      <name>setting_number_byte</name>
       <anchorfile>group__lib__settings.html</anchorfile>
-      <anchor>ga54bef5368ed91eec6a9cfef4521c6e02</anchor>
-      <arglist>(const PluginSourceSettings *now, const PluginSourceSettings *on_flash, bool on_flash_known)</arglist>
+      <anchor>ga41be4842608abba1703a67d1e933cd7c</anchor>
+      <arglist>(const SettingField *field, int32_t number, uint8_t held)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -20896,6 +21549,8 @@
     <file path="src/c/pebble/ui/">icon_cache.h</file>
     <file path="src/c/pebble/ui/">readouts.c</file>
     <file path="src/c/pebble/ui/">readouts.h</file>
+    <file path="src/c/pebble/ui/">ring_words.c</file>
+    <file path="src/c/pebble/ui/">ring_words.h</file>
     <file path="src/c/pebble/ui/weather/">icons.c</file>
     <file path="src/c/pebble/ui/weather/">icons.h</file>
     <file path="src/c/pebble/ui/weather/">icons_table.g.h</file>
@@ -20903,6 +21558,8 @@
     <file path="src/c/pebble/ui/">zone.h</file>
     <class kind="struct">EngineSlot</class>
     <class kind="struct">IconMargins</class>
+    <class kind="struct">RingPlace</class>
+    <class kind="struct">RingWord</class>
     <class kind="struct">Zone</class>
     <member kind="define">
       <type>#define</type>
@@ -20930,6 +21587,20 @@
       <name>ICON_TRIM_LOG</name>
       <anchorfile>group__lib__ui.html</anchorfile>
       <anchor>gacd235799baa707d5f8b99169732c0625</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>ICON_IN_PACK</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>ga0d203af7c19ae9fa9a8a3722f2605988</anchor>
+      <arglist>(pack, index)</arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>RING_TEXT_MAX</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>gab1a6fa63c9492510dafed51bbf4a118a</anchor>
       <arglist></arglist>
     </member>
     <member kind="typedef">
@@ -21157,17 +21828,31 @@
       <arglist>(char *out, size_t n)</arglist>
     </member>
     <member kind="function">
+      <type>void</type>
+      <name>ring_word_draw</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>gab3220222259368d7f50c0c4aafbbdfce</anchor>
+      <arglist>(GContext *ctx, RingWord *word, uint32_t letters, const char *text, RingPlace place, GColor ink)</arglist>
+    </member>
+    <member kind="function">
+      <type>int</type>
+      <name>ring_word_length</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>ga5ff455e9b028cc81f348a4d593b2987d</anchor>
+      <arglist>(const RingWord *word, uint32_t letters, const char *text, int size)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>ring_word_free</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>gae970c861134a01150829d46536a9ab32</anchor>
+      <arglist>(RingWord *word)</arglist>
+    </member>
+    <member kind="function">
       <type>uint32_t</type>
       <name>wx_resource_for</name>
       <anchorfile>group__lib__ui.html</anchorfile>
       <anchor>ga9a50b66845b71a795a1739d45b510875</anchor>
-      <arglist>(const char *condition)</arglist>
-    </member>
-    <member kind="function" static="yes">
-      <type>static uint32_t</type>
-      <name>wx_resource_for_table</name>
-      <anchorfile>group__lib__ui.html</anchorfile>
-      <anchor>ga7bdf911d493eb75876b96a13b80a6e41</anchor>
       <arglist>(const char *condition)</arglist>
     </member>
     <member kind="function">

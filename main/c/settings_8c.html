@@ -199,6 +199,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('settings_8c.ht
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &quot;<a class="el" href="settings_8h_source.html">system/settings/settings.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="plugin__source_8h_source.html">system/settings/plugin_source.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="setting__number_8h_source.html">system/settings/setting_number.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="settings__chain_8h_source.html">system/settings/settings_chain.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="tuple__read_8h_source.html">io/tuple_read.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="cstring__fit_8h_source.html">text/cstring_fit.h</a>&quot;</code><br />
@@ -215,26 +216,28 @@ Macros</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a9c02c31794700bb68b55537aba182399" id="r_a9c02c31794700bb68b55537aba182399"><td class="memItemLeft">static void *&#160;</td><td class="memItemRight"><a class="el" href="#a9c02c31794700bb68b55537aba182399">field_ptr</a> (const <a class="el" href="structSettingsSchema.html">SettingsSchema</a> *schema, const <a class="el" href="structSettingField.html">SettingField</a> *field)</td></tr>
-<tr class="memdesc:a9c02c31794700bb68b55537aba182399"><td class="mdescLeft">&#160;</td><td class="mdescRight">A pointer to a field's storage inside its owning schema's blob.  <br /></td></tr>
+<tr class="memitem:a4e451783c285432de757a8e07473193d" id="r_a4e451783c285432de757a8e07473193d"><td class="memItemLeft">static uint8_t *&#160;</td><td class="memItemRight"><a class="el" href="#a4e451783c285432de757a8e07473193d">field_ptr</a> (const <a class="el" href="structSettingsSchema.html">SettingsSchema</a> *schema, const <a class="el" href="structSettingField.html">SettingField</a> *field)</td></tr>
+<tr class="memdesc:a4e451783c285432de757a8e07473193d"><td class="mdescLeft">&#160;</td><td class="mdescRight">A pointer to a field's storage inside its owning schema's blob.  <br /></td></tr>
 <tr class="memitem:a50844639d64b22a4b3af0facb74ccf31" id="r_a50844639d64b22a4b3af0facb74ccf31"><td class="memItemLeft">static uint8_t&#160;</td><td class="memItemRight"><a class="el" href="#a50844639d64b22a4b3af0facb74ccf31">get_version</a> (const <a class="el" href="structSettingsSchema.html">SettingsSchema</a> *schema)</td></tr>
 <tr class="memdesc:a50844639d64b22a4b3af0facb74ccf31"><td class="mdescLeft">&#160;</td><td class="mdescRight">The version byte lives at the head of every schema's struct.  <br /></td></tr>
 <tr class="memitem:ad62598c57dd65d4124722127957f24cd" id="r_ad62598c57dd65d4124722127957f24cd"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#ad62598c57dd65d4124722127957f24cd">set_version</a> (const <a class="el" href="structSettingsSchema.html">SettingsSchema</a> *schema, uint8_t version)</td></tr>
 <tr class="memdesc:ad62598c57dd65d4124722127957f24cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the version byte at the head of a schema's struct.  <br /></td></tr>
 <tr class="memitem:a06306d4021a430cb7838afe79711bc82" id="r_a06306d4021a430cb7838afe79711bc82"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a06306d4021a430cb7838afe79711bc82">build_index</a> (void)</td></tr>
-<tr class="memdesc:a06306d4021a430cb7838afe79711bc82"><td class="mdescLeft">&#160;</td><td class="mdescRight">Index every schema's known fields by id, remembering the owning schema.  <br /></td></tr>
+<tr class="memdesc:a06306d4021a430cb7838afe79711bc82"><td class="mdescLeft">&#160;</td><td class="mdescRight">Index every schema's known fields by id, with where each one's value is kept.  <br /></td></tr>
 <tr class="memitem:a6a4ffb328a62269e89060788a3940157" id="r_a6a4ffb328a62269e89060788a3940157"><td class="memItemLeft">static uint8_t&#160;</td><td class="memItemRight"><a class="el" href="#a6a4ffb328a62269e89060788a3940157">color_channel</a> (uint32_t byte)</td></tr>
 <tr class="memdesc:a6a4ffb328a62269e89060788a3940157"><td class="mdescLeft">&#160;</td><td class="mdescRight">One 0..255 colour byte down to the two bits a GColor channel holds.  <br /></td></tr>
 <tr class="memitem:a4e4f02059ce1a056a7ea9757a4c6129d" id="r_a4e4f02059ce1a056a7ea9757a4c6129d"><td class="memItemLeft">static uint8_t&#160;</td><td class="memItemRight"><a class="el" href="#a4e4f02059ce1a056a7ea9757a4c6129d">color_from_hex</a> (uint32_t hex)</td></tr>
 <tr class="memdesc:a4e4f02059ce1a056a7ea9757a4c6129d"><td class="mdescLeft">&#160;</td><td class="mdescRight">A 0xRRGGBB number as one opaque GColor byte.  <br /></td></tr>
 <tr class="memitem:a616476f1136e572530e52bedc804b1ad" id="r_a616476f1136e572530e52bedc804b1ad"><td class="memItemLeft">static uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#a616476f1136e572530e52bedc804b1ad">color_to_hex</a> (uint8_t argb)</td></tr>
 <tr class="memdesc:a616476f1136e572530e52bedc804b1ad"><td class="mdescLeft">&#160;</td><td class="mdescRight">A GColor byte back to the 0xRRGGBB number the config page reads.  <br /></td></tr>
+<tr class="memitem:a06291abc8405abe00b6c197ff8b0a184" id="r_a06291abc8405abe00b6c197ff8b0a184"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a06291abc8405abe00b6c197ff8b0a184">set_default</a> (const <a class="el" href="structSettingsSchema.html">SettingsSchema</a> *schema, const <a class="el" href="structSettingField.html">SettingField</a> *field)</td></tr>
+<tr class="memdesc:a06291abc8405abe00b6c197ff8b0a184"><td class="mdescLeft">&#160;</td><td class="mdescRight">Put one field on its fresh-install default.  <br /></td></tr>
 <tr class="memitem:a8fd085e0bf9151d4771683129cb2964c" id="r_a8fd085e0bf9151d4771683129cb2964c"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a8fd085e0bf9151d4771683129cb2964c">apply_defaults</a> (const <a class="el" href="structSettingsSchema.html">SettingsSchema</a> *schema)</td></tr>
 <tr class="memdesc:a8fd085e0bf9151d4771683129cb2964c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Seed every field of one schema with its fresh-install default.  <br /></td></tr>
-<tr class="memitem:ae0e0f648471d2d0721f39364d0fd7311" id="r_ae0e0f648471d2d0721f39364d0fd7311"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#ae0e0f648471d2d0721f39364d0fd7311">sanitize_cstring</a> (const <a class="el" href="structSettingsSchema.html">SettingsSchema</a> *schema, const <a class="el" href="structSettingField.html">SettingField</a> *field)</td></tr>
-<tr class="memdesc:ae0e0f648471d2d0721f39364d0fd7311"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clamp a damaged cstring back to its default.  <br /></td></tr>
+<tr class="memitem:ae0d9630a4e939723991708cd2264a602" id="r_ae0d9630a4e939723991708cd2264a602"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#ae0d9630a4e939723991708cd2264a602">is_legal</a> (const <a class="el" href="structSettingsSchema.html">SettingsSchema</a> *schema, const <a class="el" href="structSettingField.html">SettingField</a> *field)</td></tr>
+<tr class="memdesc:ae0d9630a4e939723991708cd2264a602"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether a field holds a value its type allows, which a damaged blob may not.  <br /></td></tr>
 <tr class="memitem:a65b158704b02954e590b5e35d81a1557" id="r_a65b158704b02954e590b5e35d81a1557"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#a65b158704b02954e590b5e35d81a1557">sanitize</a> (const <a class="el" href="structSettingsSchema.html">SettingsSchema</a> *schema)</td></tr>
-<tr class="memdesc:a65b158704b02954e590b5e35d81a1557"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clamp every field of one schema to a legal value.  <br /></td></tr>
+<tr class="memdesc:a65b158704b02954e590b5e35d81a1557"><td class="mdescLeft">&#160;</td><td class="mdescRight">Put every field of one schema that holds an illegal value back on its default.  <br /></td></tr>
 <tr class="memitem:a2cf5365c5efd32d58fee43dc10e0cb09" id="r_a2cf5365c5efd32d58fee43dc10e0cb09"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a2cf5365c5efd32d58fee43dc10e0cb09">save_schema</a> (const <a class="el" href="structSettingsSchema.html">SettingsSchema</a> *schema)</td></tr>
 <tr class="memdesc:a2cf5365c5efd32d58fee43dc10e0cb09"><td class="mdescLeft">&#160;</td><td class="mdescRight">Persist one schema's struct under its key, logging an error when the whole struct did not reach flash.  <br /></td></tr>
 <tr class="memitem:ade6ab9e36147a4fcf04acd1f5264a98b" id="r_ade6ab9e36147a4fcf04acd1f5264a98b"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#ade6ab9e36147a4fcf04acd1f5264a98b">load_schema</a> (const <a class="el" href="structSettingsSchema.html">SettingsSchema</a> *schema)</td></tr>
@@ -263,6 +266,8 @@ Functions</h2></td></tr>
 <tr class="memdesc:ga281a4f818f93bf883410d0222e21713b"><td class="mdescLeft">&#160;</td><td class="mdescRight">The most outbox bytes every field of the active face could ever take once written.  <br /></td></tr>
 <tr class="memitem:ga8a25e0c1aea6e4cb033cefa62a590458" id="r_ga8a25e0c1aea6e4cb033cefa62a590458"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="group__lib__settings.html#ga8a25e0c1aea6e4cb033cefa62a590458">settings_serialize</a> (DictionaryIterator *iter)</td></tr>
 <tr class="memdesc:ga8a25e0c1aea6e4cb033cefa62a590458"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write every field of the active face into an outbox iterator.  <br /></td></tr>
+<tr class="memitem:ab65ceffae451702a5088368044bc321a" id="r_ab65ceffae451702a5088368044bc321a"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#ab65ceffae451702a5088368044bc321a">store_inbound</a> (const <a class="el" href="structSettingsSchema.html">SettingsSchema</a> *schema, const <a class="el" href="structSettingField.html">SettingField</a> *field, const Tuple *tuple)</td></tr>
+<tr class="memdesc:ab65ceffae451702a5088368044bc321a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Store what the phone sent for one field, when it is a value the field can take and not the one it already holds.  <br /></td></tr>
 <tr class="memitem:ga226c66180fb376a5888b279eca034417" id="r_ga226c66180fb376a5888b279eca034417"><td class="memItemLeft"><a class="el" href="structSettingsInbound.html">SettingsInbound</a>&#160;</td><td class="memItemRight"><a class="el" href="group__lib__settings.html#ga226c66180fb376a5888b279eca034417">settings_apply_inbox</a> (DictionaryIterator *iter)</td></tr>
 <tr class="memdesc:ga226c66180fb376a5888b279eca034417"><td class="mdescLeft">&#160;</td><td class="mdescRight">Apply any settings present in an inbox message to the active face.  <br /></td></tr>
 </table><table class="memberdecls">
@@ -276,9 +281,9 @@ static const <a class="el" href="structSettingsSchema.html">SettingsSchema</a> *
 <tr class="memitem:adcdaae53b13f19b99ab529c1fcf20f70" id="r_adcdaae53b13f19b99ab529c1fcf20f70"><td class="memItemLeft"><a id="adcdaae53b13f19b99ab529c1fcf20f70" name="adcdaae53b13f19b99ab529c1fcf20f70"></a>
 static const <a class="el" href="structSettingField.html">SettingField</a> *&#160;</td><td class="memItemRight"><b>s_by_id</b> [<a class="el" href="group__lib__settings.html#gga5b6861430c47031f602e2af972953f53a426d509db457c0ed090c5cbe59517a33">SETTING_COUNT</a>]</td></tr>
 <tr class="memdesc:adcdaae53b13f19b99ab529c1fcf20f70"><td class="mdescLeft">&#160;</td><td class="mdescRight">Known fields indexed by id for typed reads, drawn from every schema in the chain. <br /></td></tr>
-<tr class="memitem:a8e4e35842d12414042a0ffc65b36328e" id="r_a8e4e35842d12414042a0ffc65b36328e"><td class="memItemLeft"><a id="a8e4e35842d12414042a0ffc65b36328e" name="a8e4e35842d12414042a0ffc65b36328e"></a>
-static const <a class="el" href="structSettingsSchema.html">SettingsSchema</a> *&#160;</td><td class="memItemRight"><b>s_owner_by_id</b> [<a class="el" href="group__lib__settings.html#gga5b6861430c47031f602e2af972953f53a426d509db457c0ed090c5cbe59517a33">SETTING_COUNT</a>]</td></tr>
-<tr class="memdesc:a8e4e35842d12414042a0ffc65b36328e"><td class="mdescLeft">&#160;</td><td class="mdescRight">The schema that owns each indexed field, so a typed read hits the right blob. <br /></td></tr>
+<tr class="memitem:a67c840328dc8fb92273a29fd2607fbc4" id="r_a67c840328dc8fb92273a29fd2607fbc4"><td class="memItemLeft"><a id="a67c840328dc8fb92273a29fd2607fbc4" name="a67c840328dc8fb92273a29fd2607fbc4"></a>
+static uint8_t *&#160;</td><td class="memItemRight"><b>s_value_by_id</b> [<a class="el" href="group__lib__settings.html#gga5b6861430c47031f602e2af972953f53a426d509db457c0ed090c5cbe59517a33">SETTING_COUNT</a>]</td></tr>
+<tr class="memdesc:a67c840328dc8fb92273a29fd2607fbc4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Where each indexed field's value is kept, in whichever schema's blob holds it. <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>The persist API implementation. </p>
@@ -299,8 +304,8 @@ static const <a class="el" href="structSettingsSchema.html">SettingsSchema</a> *
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_define" href="group__lib__settings.html#gac06564560a442b796c3ae56c1be2f4a9">SETTINGS_CHAIN_EACH</a>(schema, <a class="code hl_variable" href="#a103a9efc5cd332137f9d11dca75ae011">s_primary</a>, <a class="code hl_define" href="#a94cecdf0ca24c34090b67ae74219410d">SCHEMA_TAIL</a>)</div>
 <div class="ttc" id="agroup__lib__settings_html_gac06564560a442b796c3ae56c1be2f4a9"><div class="ttname"><a href="group__lib__settings.html#gac06564560a442b796c3ae56c1be2f4a9">SETTINGS_CHAIN_EACH</a></div><div class="ttdeci">#define SETTINGS_CHAIN_EACH(schema, head, tail)</div><div class="ttdoc">Walks the face&#39;s schemas and then the framework&#39;s, for a for loop&#39;s header.</div><div class="ttdef"><b>Definition</b> settings_chain.h:58</div></div>
-<div class="ttc" id="asettings_8c_html_a103a9efc5cd332137f9d11dca75ae011"><div class="ttname"><a href="#a103a9efc5cd332137f9d11dca75ae011">s_primary</a></div><div class="ttdeci">static const SettingsSchema * s_primary</div><div class="ttdoc">The face&#39;s first schema, registered by settings_init. The walk goes through its companions and then t...</div><div class="ttdef"><b>Definition</b> settings.c:18</div></div>
-<div class="ttc" id="asettings_8c_html_a94cecdf0ca24c34090b67ae74219410d"><div class="ttname"><a href="#a94cecdf0ca24c34090b67ae74219410d">SCHEMA_TAIL</a></div><div class="ttdeci">#define SCHEMA_TAIL</div><div class="ttdoc">The framework&#39;s schema for the walk, or NULL on a face that keeps no source choice.</div><div class="ttdef"><b>Definition</b> settings.c:61</div></div>
+<div class="ttc" id="asettings_8c_html_a103a9efc5cd332137f9d11dca75ae011"><div class="ttname"><a href="#a103a9efc5cd332137f9d11dca75ae011">s_primary</a></div><div class="ttdeci">static const SettingsSchema * s_primary</div><div class="ttdoc">The face&#39;s first schema, registered by settings_init. The walk goes through its companions and then t...</div><div class="ttdef"><b>Definition</b> settings.c:19</div></div>
+<div class="ttc" id="asettings_8c_html_a94cecdf0ca24c34090b67ae74219410d"><div class="ttname"><a href="#a94cecdf0ca24c34090b67ae74219410d">SCHEMA_TAIL</a></div><div class="ttdeci">#define SCHEMA_TAIL</div><div class="ttdoc">The framework&#39;s schema for the walk, or NULL on a face that keeps no source choice.</div><div class="ttdef"><b>Definition</b> settings.c:58</div></div>
 </div><!-- fragment -->
 <p>Walks the face's schemas and then the framework's, for a <span class="tt">for</span> loop's header. </p>
 
@@ -364,8 +369,8 @@ static const <a class="el" href="structSettingsSchema.html">SettingsSchema</a> *
 </table>
 </div><div class="memdoc">
 
-<p>Index every schema's known fields by id, remembering the owning schema. </p>
-<p>So a shared read is a direct lookup. Face-only fields (id &gt;= SETTING_COUNT) are skipped. The face reads those off its own struct. The whole chain is indexed, so a shared field may live in any schema (primary or companion) and the owner table keeps the typed read pointed at the right blob. </p>
+<p>Index every schema's known fields by id, with where each one's value is kept. </p>
+<p>So a shared read is a direct lookup. Face-only fields (id &gt;= SETTING_COUNT) are skipped. The face reads those off its own struct. The whole chain is indexed, so a shared field may live in any schema (primary or companion) and the value table keeps the typed read pointed at the right blob. </p>
 
 </div>
 </div>
@@ -516,8 +521,8 @@ static const <a class="el" href="structSettingsSchema.html">SettingsSchema</a> *
 
 </div>
 </div>
-<a id="a9c02c31794700bb68b55537aba182399" name="a9c02c31794700bb68b55537aba182399"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9c02c31794700bb68b55537aba182399">&#9670;&#160;</a></span>field_ptr()</h2>
+<a id="a4e451783c285432de757a8e07473193d" name="a4e451783c285432de757a8e07473193d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4e451783c285432de757a8e07473193d">&#9670;&#160;</a></span>field_ptr()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -526,7 +531,7 @@ static const <a class="el" href="structSettingsSchema.html">SettingsSchema</a> *
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void * field_ptr </td>
+          <td class="memname">uint8_t * field_ptr </td>
           <td>(</td>
           <td class="paramtype">const <a class="el" href="structSettingsSchema.html">SettingsSchema</a> *</td>          <td class="paramname"><span class="paramname"><em>schema</em></span>, </td>
         </tr>
@@ -624,6 +629,45 @@ static const <a class="el" href="structSettingsSchema.html">SettingsSchema</a> *
 
 </div>
 </div>
+<a id="ae0d9630a4e939723991708cd2264a602" name="ae0d9630a4e939723991708cd2264a602"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae0d9630a4e939723991708cd2264a602">&#9670;&#160;</a></span>is_legal()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool is_legal </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structSettingsSchema.html">SettingsSchema</a> *</td>          <td class="paramname"><span class="paramname"><em>schema</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structSettingField.html">SettingField</a> *</td>          <td class="paramname"><span class="paramname"><em>field</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Whether a field holds a value its type allows, which a damaged blob may not. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">schema</td><td>The schema that owns the field. </td></tr>
+    <tr><td class="paramname">field</td><td>The field to check. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>True when the value can be used as it is. </dd></dl>
+
+</div>
+</div>
 <a id="ade6ab9e36147a4fcf04acd1f5264a98b" name="ade6ab9e36147a4fcf04acd1f5264a98b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ade6ab9e36147a4fcf04acd1f5264a98b">&#9670;&#160;</a></span>load_schema()</h2>
 
@@ -680,7 +724,7 @@ static const <a class="el" href="structSettingsSchema.html">SettingsSchema</a> *
 </table>
 </div><div class="memdoc">
 
-<p>Clamp every field of one schema to a legal value. </p>
+<p>Put every field of one schema that holds an illegal value back on its default. </p>
 <p>Ensures a damaged blob never renders as garbage.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
@@ -689,46 +733,6 @@ static const <a class="el" href="structSettingsSchema.html">SettingsSchema</a> *
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true if anything was corrected so the caller can re-save. </dd></dl>
-
-</div>
-</div>
-<a id="ae0e0f648471d2d0721f39364d0fd7311" name="ae0e0f648471d2d0721f39364d0fd7311"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae0e0f648471d2d0721f39364d0fd7311">&#9670;&#160;</a></span>sanitize_cstring()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">bool sanitize_cstring </td>
-          <td>(</td>
-          <td class="paramtype">const <a class="el" href="structSettingsSchema.html">SettingsSchema</a> *</td>          <td class="paramname"><span class="paramname"><em>schema</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const <a class="el" href="structSettingField.html">SettingField</a> *</td>          <td class="paramname"><span class="paramname"><em>field</em></span>&#160;)</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Clamp a damaged cstring back to its default. </p>
-<p>Valid means NUL-terminated within the buffer, free of control bytes, and non-empty unless the field's own default is empty. A place name can arrive as UTF-8, so anything from 0x20 up counts as text and is left alone.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">schema</td><td>The schema that owns the field. </td></tr>
-    <tr><td class="paramname">field</td><td>The setting field to sanitize. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>true if the string was corrected, false otherwise. </dd></dl>
 
 </div>
 </div>
@@ -759,6 +763,44 @@ static const <a class="el" href="structSettingsSchema.html">SettingsSchema</a> *
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">schema</td><td>The schema to save. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a06291abc8405abe00b6c197ff8b0a184" name="a06291abc8405abe00b6c197ff8b0a184"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a06291abc8405abe00b6c197ff8b0a184">&#9670;&#160;</a></span>set_default()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void set_default </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structSettingsSchema.html">SettingsSchema</a> *</td>          <td class="paramname"><span class="paramname"><em>schema</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structSettingField.html">SettingField</a> *</td>          <td class="paramname"><span class="paramname"><em>field</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Put one field on its fresh-install default. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">schema</td><td>The schema that owns the field. </td></tr>
+    <tr><td class="paramname">field</td><td>The field to reset. </td></tr>
   </table>
   </dd>
 </dl>
@@ -800,6 +842,51 @@ static const <a class="el" href="structSettingsSchema.html">SettingsSchema</a> *
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a id="ab65ceffae451702a5088368044bc321a" name="ab65ceffae451702a5088368044bc321a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab65ceffae451702a5088368044bc321a">&#9670;&#160;</a></span>store_inbound()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool store_inbound </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structSettingsSchema.html">SettingsSchema</a> *</td>          <td class="paramname"><span class="paramname"><em>schema</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structSettingField.html">SettingField</a> *</td>          <td class="paramname"><span class="paramname"><em>field</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Tuple *</td>          <td class="paramname"><span class="paramname"><em>tuple</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Store what the phone sent for one field, when it is a value the field can take and not the one it already holds. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">schema</td><td>The schema that owns the field. </td></tr>
+    <tr><td class="paramname">field</td><td>The field the tuple is for. </td></tr>
+    <tr><td class="paramname">tuple</td><td>The tuple the phone sent. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>True when the field's value changed. </dd></dl>
 
 </div>
 </div>

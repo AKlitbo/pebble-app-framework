@@ -79,7 +79,8 @@ reads distance in, so the miles in each label are only there to read by.</p>
 </div></li>
 <li class="tsd-parameter">
 <h5 id="goal_hr_limits"><span class="tsd-kind-property">GOAL_HR_LIMITS</span><span class="tsd-signature-symbol">: </span><span class="tsd-signature-keyword">readonly</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">[]</span></h5>
-<div class="tsd-comment tsd-typography"><p>The heart rate limits, in beats per minute, in menu order.</p>
+<div class="tsd-comment tsd-typography"><p>The heart rate limits, in beats per minute, in the order the watch keeps them. A saved choice is a place in this
+list, so a new limit goes at the end whatever its size, and the menu sorts them.</p>
 </div></li>
 <li class="tsd-parameter">
 <h5 id="goal_sleep_hours"><span class="tsd-kind-property">GOAL_SLEEP_HOURS</span><span class="tsd-signature-symbol">: </span><span class="tsd-signature-keyword">readonly</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">[]</span></h5>
@@ -118,7 +119,7 @@ these with <code>vibePicks</code>, and Custom with <code>custom</code>.</p>
 <li class="tsd-parameter">
 <h5 id="stepgoalrow"><span class="tsd-kind-property">stepGoalRow</span><span class="tsd-signature-symbol">: </span><span class="tsd-signature-symbol">()</span> <span class="tsd-signature-symbol">=&gt;</span> <a href="../interfaces/clay_types.ClayConfigItem.html" class="tsd-signature-type tsd-kind-interface">ClayConfigItem</a></h5></li></ul></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/49237de3a775211cc2ca4dd64e7fbccf8a81061e/src/ts/pkjs/goal-rows.ts#L279">pkjs/goal-rows.ts:279</a></li></ul></aside></div>
+<li>Defined in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/5f203dc8cfb4959417cd27910305c783efb6f9bb/src/ts/pkjs/goal-rows.ts#L283">pkjs/goal-rows.ts:283</a></li></ul></aside></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">

@@ -3,6 +3,7 @@ var health__store_8h =
     [ "HEALTH_HR_DAY", "group__lib__stores.html#ga5f959c79f659728bb1df249db66cefaf", null ],
     [ "HEALTH_HR_HISTORY", "group__lib__stores.html#gaf58a7b0cae4bb710b1c4834cd90df0ba", null ],
     [ "HEALTH_HR_SENSOR", "group__lib__stores.html#ga0736746982e40115c0c7a4185694247d", null ],
+    [ "HEALTH_HRV_BUILT", "group__lib__stores.html#gabaab0935c09eb64241a94e5b15c15bdc", null ],
     [ "HEALTH_STEP_HISTORY", "group__lib__stores.html#gaf48ed118c83053074b953aa994ace230", null ],
     [ "HealthConfig", "group__lib__stores.html#ga70156b27716f66602b46ccb5449a0e84", null ],
     [ "HealthPart", "group__lib__stores.html#ga23f35f535d443dacbf52ac58dde0b22c", null ],

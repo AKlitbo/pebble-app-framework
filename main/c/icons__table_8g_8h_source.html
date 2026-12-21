@@ -204,139 +204,42 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('icons__table_8
 <div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="comment">// &lt;/auto-generated&gt;</span></div>
 <div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="comment">//------------------------------------------------------------------------------</span></div>
 <div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="preprocessor">#pragma once</span></div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span></div>
-<div class="foldopen" id="foldopen00031" data-start="{" data-end="}">
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="group__lib__ui.html#ga7bdf911d493eb75876b96a13b80a6e41">   31</a></span><span class="keyword">static</span> uint32_t <a class="code hl_function" href="group__lib__ui.html#ga7bdf911d493eb75876b96a13b80a6e41">wx_resource_for_table</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *condition)</div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>{</div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    <span class="keywordflow">if</span> (!condition)</div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    {</div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>        <span class="keywordflow">return</span> RESOURCE_ID_ICON_WEATHER_NOW_NA;</div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    }</div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span> </div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    <span class="keywordflow">if</span> (!strcmp(condition, <span class="stringliteral">&quot;CLEAR&quot;</span>))</div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    {</div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>        <span class="keywordflow">return</span> RESOURCE_ID_ICON_WEATHER_NOW_CLEAR;</div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    }</div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span> </div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    <span class="keywordflow">if</span> (!strcmp(condition, <span class="stringliteral">&quot;CLEAR_NIGHT&quot;</span>))</div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    {</div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>        <span class="keywordflow">return</span> RESOURCE_ID_ICON_WEATHER_NOW_NIGHT_CLEAR;</div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    }</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span> </div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    <span class="keywordflow">if</span> (!strcmp(condition, <span class="stringliteral">&quot;PCLDY&quot;</span>))</div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    {</div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>        <span class="keywordflow">return</span> RESOURCE_ID_ICON_WEATHER_NOW_PARTLY_CLOUDY;</div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    }</div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span> </div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    <span class="keywordflow">if</span> (!strcmp(condition, <span class="stringliteral">&quot;PCLDY_NIGHT&quot;</span>))</div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    {</div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>        <span class="keywordflow">return</span> RESOURCE_ID_ICON_WEATHER_NOW_NIGHT_PARTLY_CLOUDY;</div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    }</div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span> </div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    <span class="keywordflow">if</span> (!strcmp(condition, <span class="stringliteral">&quot;CLDY&quot;</span>))</div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    {</div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>        <span class="keywordflow">return</span> RESOURCE_ID_ICON_WEATHER_NOW_CLOUDY;</div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    }</div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span> </div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    <span class="keywordflow">if</span> (!strcmp(condition, <span class="stringliteral">&quot;CLDY_NIGHT&quot;</span>))</div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    {</div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>        <span class="keywordflow">return</span> RESOURCE_ID_ICON_WEATHER_NOW_NIGHT_CLOUDY;</div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    }</div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span> </div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    <span class="keywordflow">if</span> (!strcmp(condition, <span class="stringliteral">&quot;FOGGY&quot;</span>))</div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    {</div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>        <span class="keywordflow">return</span> RESOURCE_ID_ICON_WEATHER_NOW_FOG;</div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    }</div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span> </div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    <span class="keywordflow">if</span> (!strcmp(condition, <span class="stringliteral">&quot;FOGGY_NIGHT&quot;</span>))</div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>    {</div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>        <span class="keywordflow">return</span> RESOURCE_ID_ICON_WEATHER_NOW_NIGHT_FOG;</div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    }</div>
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span> </div>
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    <span class="keywordflow">if</span> (!strcmp(condition, <span class="stringliteral">&quot;DRZL&quot;</span>))</div>
-<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    {</div>
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>        <span class="keywordflow">return</span> RESOURCE_ID_ICON_WEATHER_NOW_DRIZZLE;</div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    }</div>
-<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span> </div>
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    <span class="keywordflow">if</span> (!strcmp(condition, <span class="stringliteral">&quot;DRZL_NIGHT&quot;</span>))</div>
-<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    {</div>
-<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>        <span class="keywordflow">return</span> RESOURCE_ID_ICON_WEATHER_NOW_NIGHT_DRIZZLE;</div>
-<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>    }</div>
-<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span> </div>
-<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>    <span class="keywordflow">if</span> (!strcmp(condition, <span class="stringliteral">&quot;FZDZ&quot;</span>))</div>
-<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>    {</div>
-<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>        <span class="keywordflow">return</span> RESOURCE_ID_ICON_WEATHER_NOW_SLEET;</div>
-<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>    }</div>
-<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span> </div>
-<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>    <span class="keywordflow">if</span> (!strcmp(condition, <span class="stringliteral">&quot;FZDZ_NIGHT&quot;</span>))</div>
-<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>    {</div>
-<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>        <span class="keywordflow">return</span> RESOURCE_ID_ICON_WEATHER_NOW_NIGHT_SLEET;</div>
-<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>    }</div>
-<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span> </div>
-<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>    <span class="keywordflow">if</span> (!strcmp(condition, <span class="stringliteral">&quot;RAIN&quot;</span>))</div>
-<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>    {</div>
-<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>        <span class="keywordflow">return</span> RESOURCE_ID_ICON_WEATHER_NOW_RAIN;</div>
-<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>    }</div>
-<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span> </div>
-<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>    <span class="keywordflow">if</span> (!strcmp(condition, <span class="stringliteral">&quot;RAIN_NIGHT&quot;</span>))</div>
-<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>    {</div>
-<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>        <span class="keywordflow">return</span> RESOURCE_ID_ICON_WEATHER_NOW_NIGHT_RAIN;</div>
-<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>    }</div>
-<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span> </div>
-<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>    <span class="keywordflow">if</span> (!strcmp(condition, <span class="stringliteral">&quot;FZRN&quot;</span>))</div>
-<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>    {</div>
-<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>        <span class="keywordflow">return</span> RESOURCE_ID_ICON_WEATHER_NOW_SLEET;</div>
-<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>    }</div>
-<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span> </div>
-<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>    <span class="keywordflow">if</span> (!strcmp(condition, <span class="stringliteral">&quot;FZRN_NIGHT&quot;</span>))</div>
-<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>    {</div>
-<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>        <span class="keywordflow">return</span> RESOURCE_ID_ICON_WEATHER_NOW_NIGHT_SLEET;</div>
-<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>    }</div>
-<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span> </div>
-<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>    <span class="keywordflow">if</span> (!strcmp(condition, <span class="stringliteral">&quot;SNOW&quot;</span>))</div>
-<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>    {</div>
-<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>        <span class="keywordflow">return</span> RESOURCE_ID_ICON_WEATHER_NOW_SNOW;</div>
-<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>    }</div>
-<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span> </div>
-<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>    <span class="keywordflow">if</span> (!strcmp(condition, <span class="stringliteral">&quot;SNOW_NIGHT&quot;</span>))</div>
-<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>    {</div>
-<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>        <span class="keywordflow">return</span> RESOURCE_ID_ICON_WEATHER_NOW_NIGHT_SNOW;</div>
-<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>    }</div>
-<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span> </div>
-<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>    <span class="keywordflow">if</span> (!strcmp(condition, <span class="stringliteral">&quot;SHWR&quot;</span>))</div>
-<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>    {</div>
-<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>        <span class="keywordflow">return</span> RESOURCE_ID_ICON_WEATHER_NOW_SHOWERS;</div>
-<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>    }</div>
-<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span> </div>
-<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>    <span class="keywordflow">if</span> (!strcmp(condition, <span class="stringliteral">&quot;SHWR_NIGHT&quot;</span>))</div>
-<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>    {</div>
-<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>        <span class="keywordflow">return</span> RESOURCE_ID_ICON_WEATHER_NOW_NIGHT_SHOWERS;</div>
-<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>    }</div>
-<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span> </div>
-<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>    <span class="keywordflow">if</span> (!strcmp(condition, <span class="stringliteral">&quot;SNSH&quot;</span>))</div>
-<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>    {</div>
-<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>        <span class="keywordflow">return</span> RESOURCE_ID_ICON_WEATHER_NOW_SNOW_WIND;</div>
-<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>    }</div>
-<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span> </div>
-<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>    <span class="keywordflow">if</span> (!strcmp(condition, <span class="stringliteral">&quot;SNSH_NIGHT&quot;</span>))</div>
-<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>    {</div>
-<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>        <span class="keywordflow">return</span> RESOURCE_ID_ICON_WEATHER_NOW_NIGHT_SNOW_WIND;</div>
-<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>    }</div>
-<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span> </div>
-<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>    <span class="keywordflow">if</span> (!strcmp(condition, <span class="stringliteral">&quot;STRM&quot;</span>))</div>
-<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>    {</div>
-<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>        <span class="keywordflow">return</span> RESOURCE_ID_ICON_WEATHER_NOW_THUNDERSTORM;</div>
-<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>    }</div>
-<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span> </div>
-<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>    <span class="keywordflow">if</span> (!strcmp(condition, <span class="stringliteral">&quot;STRM_NIGHT&quot;</span>))</div>
-<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>    {</div>
-<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>        <span class="keywordflow">return</span> RESOURCE_ID_ICON_WEATHER_NOW_NIGHT_THUNDERSTORM;</div>
-<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>    }</div>
-<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span> </div>
-<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>    <span class="keywordflow">return</span> RESOURCE_ID_ICON_WEATHER_NOW_NA;</div>
-<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>}</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span> </div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="preprocessor">#include &quot;<a class="code" href="wx__cond_8g_8h.html">weather/wx_cond.g.h</a>&quot;</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno"><a class="line" href="icons__table_8g_8h.html#ac03e399b65ce924ec257508fd05a6cac">   23</a></span><span class="preprocessor">#define WX_ICON_UNKNOWN RESOURCE_ID_ICON_WEATHER_NOW_NA</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span></div>
+<div class="foldopen" id="foldopen00026" data-start="{" data-end="};">
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno"><a class="line" href="icons__table_8g_8h.html#ad53e6ea8069191666e8c60971286c099">   26</a></span><span class="keyword">static</span> <span class="keyword">const</span> uint16_t <a class="code hl_variable" href="icons__table_8g_8h.html#ad53e6ea8069191666e8c60971286c099">s_wx_icons</a>[<a class="code hl_enumvalue" href="group__lib__core.html#gga9421de4c15783a83fa65e156b89c355fa9d358fbc807306dd0ef5ad8a31fea111">WX_COND_COUNT</a>][2] = {</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>    [<a class="code hl_enumvalue" href="group__lib__core.html#gga9421de4c15783a83fa65e156b89c355fab715353cef1077a4f81bf3022d7ff1b9">WX_COND_CLEAR</a>] = {RESOURCE_ID_ICON_WEATHER_NOW_CLEAR, RESOURCE_ID_ICON_WEATHER_NOW_NIGHT_CLEAR},</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    [<a class="code hl_enumvalue" href="group__lib__core.html#gga9421de4c15783a83fa65e156b89c355fac70ab838717568275ae531dd04313b0f">WX_COND_PCLDY</a>] = {RESOURCE_ID_ICON_WEATHER_NOW_PARTLY_CLOUDY, RESOURCE_ID_ICON_WEATHER_NOW_NIGHT_PARTLY_CLOUDY},</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    [<a class="code hl_enumvalue" href="group__lib__core.html#gga9421de4c15783a83fa65e156b89c355fad8df7a26e7019b059a665529b925a1a8">WX_COND_CLDY</a>] = {RESOURCE_ID_ICON_WEATHER_NOW_CLOUDY, RESOURCE_ID_ICON_WEATHER_NOW_NIGHT_CLOUDY},</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    [<a class="code hl_enumvalue" href="group__lib__core.html#gga9421de4c15783a83fa65e156b89c355fa449e280c8168731280d7cd25cf8d2ee0">WX_COND_FOGGY</a>] = {RESOURCE_ID_ICON_WEATHER_NOW_FOG, RESOURCE_ID_ICON_WEATHER_NOW_NIGHT_FOG},</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    [<a class="code hl_enumvalue" href="group__lib__core.html#gga9421de4c15783a83fa65e156b89c355fa497b0ea7e083043fa33361b05c2a933f">WX_COND_DRZL</a>] = {RESOURCE_ID_ICON_WEATHER_NOW_DRIZZLE, RESOURCE_ID_ICON_WEATHER_NOW_NIGHT_DRIZZLE},</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    [<a class="code hl_enumvalue" href="group__lib__core.html#gga9421de4c15783a83fa65e156b89c355fa2bd9ef49b035063b5d4c5d1f90c654b6">WX_COND_FZDZ</a>] = {RESOURCE_ID_ICON_WEATHER_NOW_SLEET, RESOURCE_ID_ICON_WEATHER_NOW_NIGHT_SLEET},</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    [<a class="code hl_enumvalue" href="group__lib__core.html#gga9421de4c15783a83fa65e156b89c355fa37a4645d62ffb97e6e5f5911281319d5">WX_COND_RAIN</a>] = {RESOURCE_ID_ICON_WEATHER_NOW_RAIN, RESOURCE_ID_ICON_WEATHER_NOW_NIGHT_RAIN},</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    [<a class="code hl_enumvalue" href="group__lib__core.html#gga9421de4c15783a83fa65e156b89c355fa7457a58717005e93765d76a649d80428">WX_COND_FZRN</a>] = {RESOURCE_ID_ICON_WEATHER_NOW_SLEET, RESOURCE_ID_ICON_WEATHER_NOW_NIGHT_SLEET},</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    [<a class="code hl_enumvalue" href="group__lib__core.html#gga9421de4c15783a83fa65e156b89c355fa87f5b81c4f0572ae827f093f3e055b90">WX_COND_SNOW</a>] = {RESOURCE_ID_ICON_WEATHER_NOW_SNOW, RESOURCE_ID_ICON_WEATHER_NOW_NIGHT_SNOW},</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    [<a class="code hl_enumvalue" href="group__lib__core.html#gga9421de4c15783a83fa65e156b89c355fa4019d928980d25431663c7dba6ec1266">WX_COND_SHWR</a>] = {RESOURCE_ID_ICON_WEATHER_NOW_SHOWERS, RESOURCE_ID_ICON_WEATHER_NOW_NIGHT_SHOWERS},</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    [<a class="code hl_enumvalue" href="group__lib__core.html#gga9421de4c15783a83fa65e156b89c355fa1d9077d97bc0b0e07fdbd1169aede0b7">WX_COND_SNSH</a>] = {RESOURCE_ID_ICON_WEATHER_NOW_SNOW_WIND, RESOURCE_ID_ICON_WEATHER_NOW_NIGHT_SNOW_WIND},</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    [<a class="code hl_enumvalue" href="group__lib__core.html#gga9421de4c15783a83fa65e156b89c355fa9313c6631d59f675046fc9da15aff092">WX_COND_STRM</a>] = {RESOURCE_ID_ICON_WEATHER_NOW_THUNDERSTORM, RESOURCE_ID_ICON_WEATHER_NOW_NIGHT_THUNDERSTORM},</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>};</div>
 </div>
-<div class="ttc" id="agroup__lib__ui_html_ga7bdf911d493eb75876b96a13b80a6e41"><div class="ttname"><a href="group__lib__ui.html#ga7bdf911d493eb75876b96a13b80a6e41">wx_resource_for_table</a></div><div class="ttdeci">static uint32_t wx_resource_for_table(const char *condition)</div><div class="ttdoc">Finds the icon resource for a condition token.</div><div class="ttdef"><b>Definition</b> icons_table.g.h:31</div></div>
+<div class="ttc" id="agroup__lib__core_html_gga9421de4c15783a83fa65e156b89c355fa1d9077d97bc0b0e07fdbd1169aede0b7"><div class="ttname"><a href="group__lib__core.html#gga9421de4c15783a83fa65e156b89c355fa1d9077d97bc0b0e07fdbd1169aede0b7">WX_COND_SNSH</a></div><div class="ttdeci">@ WX_COND_SNSH</div><div class="ttdoc">Snow Showers.</div><div class="ttdef"><b>Definition</b> wx_cond.g.h:43</div></div>
+<div class="ttc" id="agroup__lib__core_html_gga9421de4c15783a83fa65e156b89c355fa2bd9ef49b035063b5d4c5d1f90c654b6"><div class="ttname"><a href="group__lib__core.html#gga9421de4c15783a83fa65e156b89c355fa2bd9ef49b035063b5d4c5d1f90c654b6">WX_COND_FZDZ</a></div><div class="ttdeci">@ WX_COND_FZDZ</div><div class="ttdoc">Freezing Drizzle.</div><div class="ttdef"><b>Definition</b> wx_cond.g.h:38</div></div>
+<div class="ttc" id="agroup__lib__core_html_gga9421de4c15783a83fa65e156b89c355fa37a4645d62ffb97e6e5f5911281319d5"><div class="ttname"><a href="group__lib__core.html#gga9421de4c15783a83fa65e156b89c355fa37a4645d62ffb97e6e5f5911281319d5">WX_COND_RAIN</a></div><div class="ttdeci">@ WX_COND_RAIN</div><div class="ttdoc">Rain.</div><div class="ttdef"><b>Definition</b> wx_cond.g.h:39</div></div>
+<div class="ttc" id="agroup__lib__core_html_gga9421de4c15783a83fa65e156b89c355fa4019d928980d25431663c7dba6ec1266"><div class="ttname"><a href="group__lib__core.html#gga9421de4c15783a83fa65e156b89c355fa4019d928980d25431663c7dba6ec1266">WX_COND_SHWR</a></div><div class="ttdeci">@ WX_COND_SHWR</div><div class="ttdoc">Showers.</div><div class="ttdef"><b>Definition</b> wx_cond.g.h:42</div></div>
+<div class="ttc" id="agroup__lib__core_html_gga9421de4c15783a83fa65e156b89c355fa449e280c8168731280d7cd25cf8d2ee0"><div class="ttname"><a href="group__lib__core.html#gga9421de4c15783a83fa65e156b89c355fa449e280c8168731280d7cd25cf8d2ee0">WX_COND_FOGGY</a></div><div class="ttdeci">@ WX_COND_FOGGY</div><div class="ttdoc">Fog.</div><div class="ttdef"><b>Definition</b> wx_cond.g.h:36</div></div>
+<div class="ttc" id="agroup__lib__core_html_gga9421de4c15783a83fa65e156b89c355fa497b0ea7e083043fa33361b05c2a933f"><div class="ttname"><a href="group__lib__core.html#gga9421de4c15783a83fa65e156b89c355fa497b0ea7e083043fa33361b05c2a933f">WX_COND_DRZL</a></div><div class="ttdeci">@ WX_COND_DRZL</div><div class="ttdoc">Drizzle.</div><div class="ttdef"><b>Definition</b> wx_cond.g.h:37</div></div>
+<div class="ttc" id="agroup__lib__core_html_gga9421de4c15783a83fa65e156b89c355fa7457a58717005e93765d76a649d80428"><div class="ttname"><a href="group__lib__core.html#gga9421de4c15783a83fa65e156b89c355fa7457a58717005e93765d76a649d80428">WX_COND_FZRN</a></div><div class="ttdeci">@ WX_COND_FZRN</div><div class="ttdoc">Freezing Rain.</div><div class="ttdef"><b>Definition</b> wx_cond.g.h:40</div></div>
+<div class="ttc" id="agroup__lib__core_html_gga9421de4c15783a83fa65e156b89c355fa87f5b81c4f0572ae827f093f3e055b90"><div class="ttname"><a href="group__lib__core.html#gga9421de4c15783a83fa65e156b89c355fa87f5b81c4f0572ae827f093f3e055b90">WX_COND_SNOW</a></div><div class="ttdeci">@ WX_COND_SNOW</div><div class="ttdoc">Snow.</div><div class="ttdef"><b>Definition</b> wx_cond.g.h:41</div></div>
+<div class="ttc" id="agroup__lib__core_html_gga9421de4c15783a83fa65e156b89c355fa9313c6631d59f675046fc9da15aff092"><div class="ttname"><a href="group__lib__core.html#gga9421de4c15783a83fa65e156b89c355fa9313c6631d59f675046fc9da15aff092">WX_COND_STRM</a></div><div class="ttdeci">@ WX_COND_STRM</div><div class="ttdoc">Thunderstorm.</div><div class="ttdef"><b>Definition</b> wx_cond.g.h:44</div></div>
+<div class="ttc" id="agroup__lib__core_html_gga9421de4c15783a83fa65e156b89c355fa9d358fbc807306dd0ef5ad8a31fea111"><div class="ttname"><a href="group__lib__core.html#gga9421de4c15783a83fa65e156b89c355fa9d358fbc807306dd0ef5ad8a31fea111">WX_COND_COUNT</a></div><div class="ttdeci">@ WX_COND_COUNT</div><div class="ttdoc">How many conditions there are. Not a condition itself.</div><div class="ttdef"><b>Definition</b> wx_cond.g.h:45</div></div>
+<div class="ttc" id="agroup__lib__core_html_gga9421de4c15783a83fa65e156b89c355fab715353cef1077a4f81bf3022d7ff1b9"><div class="ttname"><a href="group__lib__core.html#gga9421de4c15783a83fa65e156b89c355fab715353cef1077a4f81bf3022d7ff1b9">WX_COND_CLEAR</a></div><div class="ttdeci">@ WX_COND_CLEAR</div><div class="ttdoc">Clear.</div><div class="ttdef"><b>Definition</b> wx_cond.g.h:33</div></div>
+<div class="ttc" id="agroup__lib__core_html_gga9421de4c15783a83fa65e156b89c355fac70ab838717568275ae531dd04313b0f"><div class="ttname"><a href="group__lib__core.html#gga9421de4c15783a83fa65e156b89c355fac70ab838717568275ae531dd04313b0f">WX_COND_PCLDY</a></div><div class="ttdeci">@ WX_COND_PCLDY</div><div class="ttdoc">Partly Cloudy.</div><div class="ttdef"><b>Definition</b> wx_cond.g.h:34</div></div>
+<div class="ttc" id="agroup__lib__core_html_gga9421de4c15783a83fa65e156b89c355fad8df7a26e7019b059a665529b925a1a8"><div class="ttname"><a href="group__lib__core.html#gga9421de4c15783a83fa65e156b89c355fad8df7a26e7019b059a665529b925a1a8">WX_COND_CLDY</a></div><div class="ttdeci">@ WX_COND_CLDY</div><div class="ttdoc">Cloudy.</div><div class="ttdef"><b>Definition</b> wx_cond.g.h:35</div></div>
+<div class="ttc" id="aicons__table_8g_8h_html_ad53e6ea8069191666e8c60971286c099"><div class="ttname"><a href="icons__table_8g_8h.html#ad53e6ea8069191666e8c60971286c099">s_wx_icons</a></div><div class="ttdeci">static const uint16_t s_wx_icons[WX_COND_COUNT][2]</div><div class="ttdoc">Each condition&#39;s icon by day and then after dark, indexed by its WxCond.</div><div class="ttdef"><b>Definition</b> icons_table.g.h:26</div></div>
+<div class="ttc" id="awx__cond_8g_8h_html"><div class="ttname"><a href="wx__cond_8g_8h.html">wx_cond.g.h</a></div><div class="ttdoc">The weather conditions as numbers, in the order of the shared list.</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

@@ -198,6 +198,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('icon__cache_8c
 <p>Icon store. A small cache that maps a resource id to its picture and is shared across a face, so each icon loads once and is freed in one place. Also carries the palette tint and the auto-trim margin scan.  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &quot;<a class="el" href="icon__cache_8h_source.html">ui/icon_cache.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="icon__pack_8h_source.html">ui/icon_pack.h</a>&quot;</code><br />
 <code>#include &lt;string.h&gt;</code><br />
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
@@ -218,6 +219,8 @@ Functions</h2></td></tr>
 <tr class="memdesc:aa9b17bd6491a4fb807f99fb1b0a66a40"><td class="mdescLeft">&#160;</td><td class="mdescRight">Alpha of a single pixel, 0 to 3, across the bitmap formats the colour platforms produce.  <br /></td></tr>
 <tr class="memitem:gabad4c43378e5bd3628da4131b2343ad5" id="r_gabad4c43378e5bd3628da4131b2343ad5"><td class="memItemLeft"><a class="el" href="structIconMargins.html">IconMargins</a>&#160;</td><td class="memItemRight"><a class="el" href="group__lib__ui.html#gabad4c43378e5bd3628da4131b2343ad5">icon_margins_of</a> (GBitmap *bmp)</td></tr>
 <tr class="memdesc:gabad4c43378e5bd3628da4131b2343ad5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Measures the transparent margins of any bitmap, for icons that live outside the shared cache such as a weather picture that reloads as the weather changes. All zero when auto-trim is off or the bitmap is NULL.  <br /></td></tr>
+<tr class="memitem:a32eefcee2acfc95d12d224bbafa8f564" id="r_a32eefcee2acfc95d12d224bbafa8f564"><td class="memItemLeft">static GBitmap *&#160;</td><td class="memItemRight"><a class="el" href="#a32eefcee2acfc95d12d224bbafa8f564">load_packed</a> (uint32_t res)</td></tr>
+<tr class="memdesc:a32eefcee2acfc95d12d224bbafa8f564"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loads one icon out of a pack, as the same two bit picture the SDK makes of a white icon.  <br /></td></tr>
 <tr class="memitem:aaa420ba9eb1f45c44be31a81a75e521c" id="r_aaa420ba9eb1f45c44be31a81a75e521c"><td class="memItemLeft">static <a class="el" href="structIconEntry.html">IconEntry</a> *&#160;</td><td class="memItemRight"><a class="el" href="#aaa420ba9eb1f45c44be31a81a75e521c">icon_entry</a> (uint32_t res)</td></tr>
 <tr class="memdesc:aaa420ba9eb1f45c44be31a81a75e521c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finds or loads the cache entry for a resource id.  <br /></td></tr>
 <tr class="memitem:ga7968af6a0c5eadec10e501121ec97760" id="r_ga7968af6a0c5eadec10e501121ec97760"><td class="memItemLeft">GBitmap *&#160;</td><td class="memItemRight"><a class="el" href="group__lib__ui.html#ga7968af6a0c5eadec10e501121ec97760">icon_get</a> (uint32_t res)</td></tr>
@@ -297,6 +300,40 @@ static uint8_t&#160;</td><td class="memItemRight"><b>s_cache_count</b></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The cache entry, or NULL when the icon can't be cached. </dd></dl>
+
+</div>
+</div>
+<a id="a32eefcee2acfc95d12d224bbafa8f564" name="a32eefcee2acfc95d12d224bbafa8f564"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a32eefcee2acfc95d12d224bbafa8f564">&#9670;&#160;</a></span>load_packed()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">GBitmap * load_packed </td>
+          <td>(</td>
+          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>res</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Loads one icon out of a pack, as the same two bit picture the SDK makes of a white icon. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">res</td><td>An ICON_IN_PACK id. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The picture, or NULL when the pack has no such icon or the heap has no room. </dd></dl>
 
 </div>
 </div>

@@ -12,6 +12,5 @@ var plugin__source_8h =
     [ "PLUGIN_SOURCE_STOCK_LEN", "group__lib__settings.html#gab7b533cd87d097621a76ce43e2fa7b82", null ],
     [ "PLUGIN_SOURCE_VERSION", "group__lib__settings.html#ga2443bbd036bbbdda30abfa06a473bdd0", null ],
     [ "PLUGIN_SOURCE_WEATHER_FIELD", "group__lib__settings.html#gadefc10b23da283a35b2957a7e6e6082c", null ],
-    [ "PLUGIN_SOURCE_WEATHER_LEN", "group__lib__settings.html#ga990cbb3116efef955c98d6f789302b35", null ],
-    [ "plugin_source_write_needed", "group__lib__settings.html#ga54bef5368ed91eec6a9cfef4521c6e02", null ]
+    [ "PLUGIN_SOURCE_WEATHER_LEN", "group__lib__settings.html#ga990cbb3116efef955c98d6f789302b35", null ]
 ];

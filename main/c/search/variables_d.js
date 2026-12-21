@@ -8,5 +8,6 @@ var searchData=
   ['on_5fstock_5fstrip_5',['on_stock_strip',['../struct_0fstruct_0e_8s__handlers.html#a9956f39bd575f4584916564bd5703ef7',1,'[struct].s_handlers']]],
   ['on_5funit_5fchanged_6',['on_unit_changed',['../struct_0fstruct_0e_8s__handlers.html#a16abc213f8353b8189883a65cc18c656',1,'[struct].s_handlers']]],
   ['on_5fweather_7',['on_weather',['../struct_0fstruct_0e_8s__handlers.html#a69f4025ef640e22fdbdfd1b8abda2563',1,'[struct].s_handlers']]],
-  ['over_8',['over',['../structFrameHold.html#a43e21085c4dfaa8d4102d7b5ba37ec28',1,'FrameHold']]]
+  ['outlines_8',['outlines',['../structRingLetter.html#a39808a9fe615cdc41eba7ed6bc801ac4',1,'RingLetter']]],
+  ['over_9',['over',['../structFrameHold.html#a43e21085c4dfaa8d4102d7b5ba37ec28',1,'FrameHold']]]
 ];

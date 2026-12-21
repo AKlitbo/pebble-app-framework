@@ -202,6 +202,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('group__lib__se
 Files</h2></td></tr>
 <tr class="memitem:src_2Fc_2Fpebble_2Fsystem_2Fsettings_2Fplugin_5Fsource_2Eh" id="r_src_2Fc_2Fpebble_2Fsystem_2Fsettings_2Fplugin_5Fsource_2Eh"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="plugin__source_8h.html">src/c/pebble/system/settings/plugin_source.h</a></td></tr>
 <tr class="memdesc:plugin__source_8h"><td class="mdescLeft">&#160;</td><td class="mdescRight">The struct the framework keeps the weather, calendar, and stock source choices in, for a face built with a plugin define, and the checks that decide which of them it keeps. <br /></td></tr>
+<tr class="memitem:src_2Fc_2Fpebble_2Fsystem_2Fsettings_2Fsetting_5Fnumber_2Eh" id="r_src_2Fc_2Fpebble_2Fsystem_2Fsettings_2Fsetting_5Fnumber_2Eh"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="setting__number_8h.html">src/c/pebble/system/settings/setting_number.h</a></td></tr>
+<tr class="memdesc:setting__number_8h"><td class="mdescLeft">&#160;</td><td class="mdescRight">What a toggle or a choice stores for the number the phone sent. <br /></td></tr>
 <tr class="memitem:src_2Fc_2Fpebble_2Fsystem_2Fsettings_2Fsetting_5Fvalues_2Eh" id="r_src_2Fc_2Fpebble_2Fsystem_2Fsettings_2Fsetting_5Fvalues_2Eh"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="setting__values_8h.html">src/c/pebble/system/settings/setting_values.h</a></td></tr>
 <tr class="memdesc:setting__values_8h"><td class="mdescLeft">&#160;</td><td class="mdescRight">Named values for the multi-choice settings. <br /></td></tr>
 <tr class="memitem:src_2Fc_2Fpebble_2Fsystem_2Fsettings_2Fsettings_2Ec" id="r_src_2Fc_2Fpebble_2Fsystem_2Fsettings_2Fsettings_2Ec"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="settings_8c.html">src/c/pebble/system/settings/settings.c</a></td></tr>
@@ -264,6 +266,9 @@ Macros</h2></td></tr>
 <tr class="memitem:ga172fb13323b731d043aefa0d66a751ce" id="r_ga172fb13323b731d043aefa0d66a751ce"><td class="memItemLeft"><a id="ga172fb13323b731d043aefa0d66a751ce" name="ga172fb13323b731d043aefa0d66a751ce"></a>
 #define&#160;</td><td class="memItemRight"><b>PLUGIN_SOURCE_FIELDS</b>&#160;&#160;&#160;<a class="el" href="#gadefc10b23da283a35b2957a7e6e6082c">PLUGIN_SOURCE_WEATHER_FIELD</a> <a class="el" href="#gaed0d9a6d4a3165af7fd1c790795ca7fb">PLUGIN_SOURCE_CALENDAR_FIELD</a> <a class="el" href="#ga107f6bcaca5337f26612fb0e0848e169">PLUGIN_SOURCE_STOCK_FIELD</a></td></tr>
 <tr class="memdesc:ga172fb13323b731d043aefa0d66a751ce"><td class="mdescLeft">&#160;</td><td class="mdescRight">The framework schema's whole field table, for inside its braces. <br /></td></tr>
+<tr class="memitem:ga0100d33870811870c4f3caf40aaef2a0" id="r_ga0100d33870811870c4f3caf40aaef2a0"><td class="memItemLeft"><a id="ga0100d33870811870c4f3caf40aaef2a0" name="ga0100d33870811870c4f3caf40aaef2a0"></a>
+#define&#160;</td><td class="memItemRight"><b>SETTING_NUMBER_NONE</b>&#160;&#160;&#160;(-1)</td></tr>
+<tr class="memdesc:ga0100d33870811870c4f3caf40aaef2a0"><td class="mdescLeft">&#160;</td><td class="mdescRight">What the reader hands over when the phone's value was not a number at all, such as an empty select or a word. <br /></td></tr>
 <tr class="memitem:ga23404e19f790c5308f720b0237438e4f" id="r_ga23404e19f790c5308f720b0237438e4f"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ga23404e19f790c5308f720b0237438e4f">SETTINGS_PLUGIN_SOURCE_KEY</a>&#160;&#160;&#160;249</td></tr>
 <tr class="memdesc:ga23404e19f790c5308f720b0237438e4f"><td class="mdescLeft">&#160;</td><td class="mdescRight">The persist key the framework keeps the weather, calendar, and stock source choices on, so a face leaves it free.  <br /></td></tr>
 <tr class="memitem:ga9f418302396c6aa0b9d2bc9a2e75a9b0" id="r_ga9f418302396c6aa0b9d2bc9a2e75a9b0"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ga9f418302396c6aa0b9d2bc9a2e75a9b0">SETTINGS_BLOB_SIZE</a>(blob)</td></tr>
@@ -410,8 +415,8 @@ Enumerations</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:ga54bef5368ed91eec6a9cfef4521c6e02" id="r_ga54bef5368ed91eec6a9cfef4521c6e02"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#ga54bef5368ed91eec6a9cfef4521c6e02">plugin_source_write_needed</a> (const <a class="el" href="structPluginSourceSettings.html">PluginSourceSettings</a> *now, const <a class="el" href="structPluginSourceSettings.html">PluginSourceSettings</a> *on_flash, bool on_flash_known)</td></tr>
-<tr class="memdesc:ga54bef5368ed91eec6a9cfef4521c6e02"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether a save has to write the choices to flash.  <br /></td></tr>
+<tr class="memitem:ga41be4842608abba1703a67d1e933cd7c" id="r_ga41be4842608abba1703a67d1e933cd7c"><td class="memItemLeft">static uint8_t&#160;</td><td class="memItemRight"><a class="el" href="#ga41be4842608abba1703a67d1e933cd7c">setting_number_byte</a> (const <a class="el" href="structSettingField.html">SettingField</a> *field, int32_t number, uint8_t held)</td></tr>
+<tr class="memdesc:ga41be4842608abba1703a67d1e933cd7c"><td class="mdescLeft">&#160;</td><td class="mdescRight">The byte a SETTING_BOOL or a SETTING_ENUM_U8 field stores for a number off the phone.  <br /></td></tr>
 <tr class="memitem:gabf78fb93dcb30f9c8f17cc2eaa9a934e" id="r_gabf78fb93dcb30f9c8f17cc2eaa9a934e"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#gabf78fb93dcb30f9c8f17cc2eaa9a934e">settings_init</a> (const <a class="el" href="structSettingsSchema.html">SettingsSchema</a> *schema)</td></tr>
 <tr class="memdesc:gabf78fb93dcb30f9c8f17cc2eaa9a934e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Load a face's settings from their saved blobs, applying defaults first.  <br /></td></tr>
 <tr class="memitem:ga40b5dc5d02dfa2e8a630782dc5be7263" id="r_ga40b5dc5d02dfa2e8a630782dc5be7263"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ga40b5dc5d02dfa2e8a630782dc5be7263">settings_was_fresh</a> (void)</td></tr>
@@ -653,7 +658,7 @@ Functions</h2></td></tr>
 <div class="line">  .type = <a class="code hl_enumvalue" href="#gga8dfa1a122b59a38c38cc2824be723338a75134673575de8e48aec0067e543b066">SETTING_ENUM_U8</a>, .offset = (off), \</div>
 <div class="line">  .enum_count = <a class="code hl_define" href="#ga60da601435a75b4d496364449dd1060a">SETTINGS_COUNT_CHECKED</a>(HEALTH_GOAL_ACTIVE, <a class="code hl_define" href="group__lib__core.html#ga9aa2223ab51a75abd6ea2770d3b5b306">GOALS_ACTIVE_COUNT</a>), \</div>
 <div class="line">  .default_num = <a class="code hl_define" href="#gacefbc55594446448ad80ff74406626a7">SETTINGS_DEFAULT</a>(HEALTH_GOAL_ACTIVE) }</div>
-<div class="ttc" id="agroup__lib__core_html_ga9aa2223ab51a75abd6ea2770d3b5b306"><div class="ttname"><a href="group__lib__core.html#ga9aa2223ab51a75abd6ea2770d3b5b306">GOALS_ACTIVE_COUNT</a></div><div class="ttdeci">#define GOALS_ACTIVE_COUNT</div><div class="ttdoc">How many active minute goals the page offers, from 15 to 90 minutes.</div><div class="ttdef"><b>Definition</b> goals.h:27</div></div>
+<div class="ttc" id="agroup__lib__core_html_ga9aa2223ab51a75abd6ea2770d3b5b306"><div class="ttname"><a href="group__lib__core.html#ga9aa2223ab51a75abd6ea2770d3b5b306">GOALS_ACTIVE_COUNT</a></div><div class="ttdeci">#define GOALS_ACTIVE_COUNT</div><div class="ttdoc">How many active minute goals the page offers, from 15 to 120 minutes.</div><div class="ttdef"><b>Definition</b> goals.h:27</div></div>
 <div class="ttc" id="agroup__lib__settings_html_ga60da601435a75b4d496364449dd1060a"><div class="ttname"><a href="#ga60da601435a75b4d496364449dd1060a">SETTINGS_COUNT_CHECKED</a></div><div class="ttdeci">#define SETTINGS_COUNT_CHECKED(key, table_count)</div><div class="ttdoc">The page&#39;s count on a message key, checked against the size of the face&#39;s own table.</div><div class="ttdef"><b>Definition</b> settings_catalog.h:73</div></div>
 <div class="ttc" id="agroup__lib__settings_html_gga5b6861430c47031f602e2af972953f53ab508c79dca983bdb799f62f30d2d7cb1"><div class="ttname"><a href="#gga5b6861430c47031f602e2af972953f53ab508c79dca983bdb799f62f30d2d7cb1">SETTING_GOAL_ACTIVE</a></div><div class="ttdeci">@ SETTING_GOAL_ACTIVE</div><div class="ttdoc">The active minutes goal, as an index into goals_active_min.</div><div class="ttdef"><b>Definition</b> settings.h:41</div></div>
 </div><!-- fragment -->
@@ -747,7 +752,7 @@ Functions</h2></td></tr>
 <div class="line">  .type = <a class="code hl_enumvalue" href="#gga8dfa1a122b59a38c38cc2824be723338a75134673575de8e48aec0067e543b066">SETTING_ENUM_U8</a>, .offset = (off), \</div>
 <div class="line">  .enum_count = <a class="code hl_define" href="#ga60da601435a75b4d496364449dd1060a">SETTINGS_COUNT_CHECKED</a>(HEALTH_GOAL_HR, <a class="code hl_define" href="group__lib__core.html#gac1411d018ff4bd6f7fc23ec4b5be7b65">GOALS_HR_COUNT</a>), \</div>
 <div class="line">  .default_num = <a class="code hl_define" href="#gacefbc55594446448ad80ff74406626a7">SETTINGS_DEFAULT</a>(HEALTH_GOAL_HR) }</div>
-<div class="ttc" id="agroup__lib__core_html_gac1411d018ff4bd6f7fc23ec4b5be7b65"><div class="ttname"><a href="group__lib__core.html#gac1411d018ff4bd6f7fc23ec4b5be7b65">GOALS_HR_COUNT</a></div><div class="ttdeci">#define GOALS_HR_COUNT</div><div class="ttdoc">How many heart rate limits the page offers, from 150 to 200 bpm.</div><div class="ttdef"><b>Definition</b> goals.h:29</div></div>
+<div class="ttc" id="agroup__lib__core_html_gac1411d018ff4bd6f7fc23ec4b5be7b65"><div class="ttname"><a href="group__lib__core.html#gac1411d018ff4bd6f7fc23ec4b5be7b65">GOALS_HR_COUNT</a></div><div class="ttdeci">#define GOALS_HR_COUNT</div><div class="ttdoc">How many heart rate limits the page offers, from 120 to 200 bpm.</div><div class="ttdef"><b>Definition</b> goals.h:29</div></div>
 <div class="ttc" id="agroup__lib__settings_html_gga5b6861430c47031f602e2af972953f53aede10bd18247edce24e871748cd46bec"><div class="ttname"><a href="#gga5b6861430c47031f602e2af972953f53aede10bd18247edce24e871748cd46bec">SETTING_GOAL_HR</a></div><div class="ttdeci">@ SETTING_GOAL_HR</div><div class="ttdoc">The heart rate limit, as an index into goals_hr_limit.</div><div class="ttdef"><b>Definition</b> settings.h:43</div></div>
 </div><!-- fragment -->
 <p>Setting definition for the Heart Rate Limit, an index into goals_hr_limit. </p>
@@ -1455,7 +1460,7 @@ Functions</h2></td></tr>
 
 <p>A face's persistence identity. </p>
 <p>Its storage key, current schema version, the face struct to load into (its first byte must be the uint8_t version), that struct's size and the size it first shipped at, the field table that drives defaults/sanitize/serialization, and an optional migration hook to rescue pre-versioned data. SETTINGS_BLOB fills in the struct and both sizes.</p>
-<p>A face can persist more than one struct by chaining schemas through companion: each schema points to the next and the last one is NULL. settings_init walks the chain so load, save, serialize, and inbox decode all cover every schema. Each link owns its own key, version, and blob, so a domain (e.g. weather or a colour table) can sit in its own key instead of bloating the main one. The typed reads (settings_u8/str) index the whole chain and remember each field's owning schema, so a shared field (id &lt; SETTING_COUNT) can live in any link. A face built with a plugin define also gets the framework's own schema, on SETTINGS_PLUGIN_SOURCE_KEY. It is never linked onto the face's chain. The walk in <a class="el" href="settings__chain_8h.html" title="The walk over a face&#39;s settings schemas, and the checks a launch makes over them.">settings_chain.h</a> visits it after the face's last schema. </p>
+<p>A face can persist more than one struct by chaining schemas through companion: each schema points to the next and the last one is NULL. settings_init walks the chain so load, save, serialize, and inbox decode all cover every schema. Each link owns its own key, version, and blob, so a domain (e.g. weather or a colour table) can sit in its own key instead of bloating the main one. The typed reads (settings_u8/str) index the whole chain and remember where each field's value is kept, so a shared field (id &lt; SETTING_COUNT) can live in any link. A face built with a plugin define also gets the framework's own schema, on SETTINGS_PLUGIN_SOURCE_KEY. It is never linked onto the face's chain. The walk in <a class="el" href="settings__chain_8h.html" title="The walk over a face&#39;s settings schemas, and the checks a launch makes over them.">settings_chain.h</a> visits it after the face's last schema. </p>
 
 </div>
 </div>
@@ -1684,8 +1689,8 @@ Functions</h2></td></tr>
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
-<a id="ga54bef5368ed91eec6a9cfef4521c6e02" name="ga54bef5368ed91eec6a9cfef4521c6e02"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga54bef5368ed91eec6a9cfef4521c6e02">&#9670;&#160;</a></span>plugin_source_write_needed()</h2>
+<a id="ga41be4842608abba1703a67d1e933cd7c" name="ga41be4842608abba1703a67d1e933cd7c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga41be4842608abba1703a67d1e933cd7c">&#9670;&#160;</a></span>setting_number_byte()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1694,19 +1699,19 @@ Functions</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">bool plugin_source_write_needed </td>
+          <td class="memname">uint8_t setting_number_byte </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="structPluginSourceSettings.html">PluginSourceSettings</a> *</td>          <td class="paramname"><span class="paramname"><em>now</em></span>, </td>
+          <td class="paramtype">const <a class="el" href="structSettingField.html">SettingField</a> *</td>          <td class="paramname"><span class="paramname"><em>field</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const <a class="el" href="structPluginSourceSettings.html">PluginSourceSettings</a> *</td>          <td class="paramname"><span class="paramname"><em>on_flash</em></span>, </td>
+          <td class="paramtype">int32_t</td>          <td class="paramname"><span class="paramname"><em>number</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>on_flash_known</em></span>&#160;)</td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>held</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -1716,17 +1721,17 @@ Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Whether a save has to write the choices to flash. </p>
-<p>settings_save writes every schema on every save, and the choices only change when the wearer picks another source. So the write is skipped while the choices match what flash holds. With nothing known to be on flash it always writes, even when the choices are still the defaults. Skipping that write would leave the key empty, and the watch would count as fresh on every launch.</p>
+<p>The byte a SETTING_BOOL or a SETTING_ENUM_U8 field stores for a number off the phone. </p>
+<p>Text that is not a number keeps what the field held rather than taking the first choice. A choice out of range, negative ones included, goes back to the field's default. Digits too big for an int32_t read as INT32_MAX and land there too. A toggle is on for 1 alone and keeps what it held for anything negative.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">now</td><td>The choices as they are now. </td></tr>
-    <tr><td class="paramname">on_flash</td><td>The choices as they were last loaded or written. </td></tr>
-    <tr><td class="paramname">on_flash_known</td><td>Whether <code class="param">on_flash</code> is really what flash holds. False when the key was empty at launch, or was dropped for a blob the watch could not read. </td></tr>
+    <tr><td class="paramname">field</td><td>The field the number is for. </td></tr>
+    <tr><td class="paramname">number</td><td>The number the phone sent, or SETTING_NUMBER_NONE. </td></tr>
+    <tr><td class="paramname">held</td><td>The byte the field holds now. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>True when the save has to write. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>The byte to store, which is <code class="param">held</code> when the number is not one the field can take. </dd></dl>
 
 </div>
 </div>

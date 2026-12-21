@@ -1,7 +1,6 @@
 var health__store_8c =
 [
     [ "HEALTH_PART_COUNT", "health__store_8c.html#a7c28568717007967741130ef80d37059", null ],
-    [ "HRV_BUILT", "health__store_8c.html#aaf317adbbde86f789a9ab27e98beeab7", null ],
     [ "STEP_CATCHUP_HOURS", "health__store_8c.html#ae8aeac449ddb0996fbb979993bc46de9", null ],
     [ "cadence_poll", "health__store_8c.html#ac219f20bf18466869ec6ecc7820e97a6", null ],
     [ "health_hour_start", "group__lib__stores.html#ga0ea9c8677cce316fa3d469d08faafc52", null ],

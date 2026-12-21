@@ -198,6 +198,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('outbox__queue_
 <p>The outbox's work queue, its failed set, and the slot holding whatever is in flight.  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &lt;stdbool.h&gt;</code><br />
+<code>#include &lt;stdint.h&gt;</code><br />
 <code>#include &quot;<a class="el" href="appmessage__features_8h_source.html">io/appmessage/appmessage_features.h</a>&quot;</code><br />
 </div>
 <p><a href="outbox__queue_8h_source.html">Go to the source code of this file.</a></p>
@@ -250,6 +251,10 @@ Enumerations</h2></td></tr>
 Functions</h2></td></tr>
 <tr class="memitem:ga2c94fc09107a6527a82ec145fd784a9d" id="r_ga2c94fc09107a6527a82ec145fd784a9d"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="group__lib__io.html#ga2c94fc09107a6527a82ec145fd784a9d">outbox_busy</a> (const <a class="el" href="structOutboxQueue.html">OutboxQueue</a> *outbox)</td></tr>
 <tr class="memdesc:ga2c94fc09107a6527a82ec145fd784a9d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether anything is in flight, which is what says the outbox is busy.  <br /></td></tr>
+<tr class="memitem:ga3a9da78397613b68ff0e70fd4b993fc4" id="r_ga3a9da78397613b68ff0e70fd4b993fc4"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="group__lib__io.html#ga3a9da78397613b68ff0e70fd4b993fc4">outbox_holds</a> (const <a class="el" href="structOutboxJob.html">OutboxJob</a> *jobs, int count, <a class="el" href="group__lib__io.html#ga247b62ae1a0fa87cef6e3e8b7f738f17">OutboxKind</a> kind)</td></tr>
+<tr class="memdesc:ga3a9da78397613b68ff0e70fd4b993fc4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether a run of jobs has one of this kind in it.  <br /></td></tr>
+<tr class="memitem:gaf73ae5a76593fd065f11695828467c63" id="r_gaf73ae5a76593fd065f11695828467c63"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="group__lib__io.html#gaf73ae5a76593fd065f11695828467c63">outbox_append</a> (<a class="el" href="structOutboxQueue.html">OutboxQueue</a> *outbox, <a class="el" href="group__lib__io.html#ga247b62ae1a0fa87cef6e3e8b7f738f17">OutboxKind</a> kind, int retries)</td></tr>
+<tr class="memdesc:gaf73ae5a76593fd065f11695828467c63"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add a job to the back of the work queue, if there is room for it.  <br /></td></tr>
 <tr class="memitem:ga6f6fa750435ac4704bb55298be9b7e27" id="r_ga6f6fa750435ac4704bb55298be9b7e27"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="group__lib__io.html#ga6f6fa750435ac4704bb55298be9b7e27">outbox_pending</a> (const <a class="el" href="structOutboxQueue.html">OutboxQueue</a> *outbox, <a class="el" href="group__lib__io.html#ga247b62ae1a0fa87cef6e3e8b7f738f17">OutboxKind</a> kind)</td></tr>
 <tr class="memdesc:ga6f6fa750435ac4704bb55298be9b7e27"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether this kind is already somewhere in the outbox.  <br /></td></tr>
 <tr class="memitem:ga219aad77cbe9215d9c3cd1aacd33a457" id="r_ga219aad77cbe9215d9c3cd1aacd33a457"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="group__lib__io.html#ga219aad77cbe9215d9c3cd1aacd33a457">outbox_push</a> (<a class="el" href="structOutboxQueue.html">OutboxQueue</a> *outbox, <a class="el" href="group__lib__io.html#ga247b62ae1a0fa87cef6e3e8b7f738f17">OutboxKind</a> kind, int retries)</td></tr>

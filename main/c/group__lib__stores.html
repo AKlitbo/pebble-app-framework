@@ -287,8 +287,6 @@ Data Structures</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The rules a face hands the store, built from its own settings so the store names no SETTING_*.  <a href="structCryptoConfig.html#details">More...</a><br /></td></tr>
 <tr class="memitem:CryptoSeed" id="r_CryptoSeed"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structCryptoSeed.html">CryptoSeed</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Optional prefill: shown until the first real reading lands, or pinned when live = false.  <a href="structCryptoSeed.html#details">More...</a><br /></td></tr>
-<tr class="memitem:HealthHrvConfig" id="r_HealthHrvConfig"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structHealthHrvConfig.html">HealthHrvConfig</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The HRV rules the health store passes on from its own config.  <a href="structHealthHrvConfig.html#details">More...</a><br /></td></tr>
 <tr class="memitem:HealthPart" id="r_HealthPart"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structHealthPart.html">HealthPart</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">An optional part of the store, such as the heart rate graph.  <a href="structHealthPart.html#details">More...</a><br /></td></tr>
 <tr class="memitem:HealthConfig" id="r_HealthConfig"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structHealthConfig.html">HealthConfig</a></td></tr>
@@ -329,14 +327,16 @@ Data Structures</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The rules a face hands the store, built from its own settings so the store names no SETTING_*.  <a href="structWeatherConfig.html#details">More...</a><br /></td></tr>
 <tr class="memitem:WeatherSeed" id="r_WeatherSeed"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structWeatherSeed.html">WeatherSeed</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Optional prefill: shown until the first real reading lands, or pinned when live = false.  <a href="structWeatherSeed.html#details">More...</a><br /></td></tr>
-<tr class="memitem:_5Bstruct_5D_2Es_5Fwindow" id="r__5Bstruct_5D_2Es_5Fwindow"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_0fstruct_0e_8s__window.html">[struct].s_window</a></td></tr>
 <tr class="memitem:_5Bstruct_5D_2Es_5Fstate" id="r__5Bstruct_5D_2Es_5Fstate"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_0fstruct_0e_8s__state.html">[struct].s_state</a></td></tr>
+<tr class="memitem:_5Bstruct_5D_2Es_5Fwindow" id="r__5Bstruct_5D_2Es_5Fwindow"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_0fstruct_0e_8s__window.html">[struct].s_window</a></td></tr>
 <tr class="memitem:_5Bstruct_5D_2Es_5Fhours" id="r__5Bstruct_5D_2Es_5Fhours"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_0fstruct_0e_8s__hours.html">[struct].s_hours</a></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
 Macros</h2></td></tr>
 <tr class="memitem:ga0736746982e40115c0c7a4185694247d" id="r_ga0736746982e40115c0c7a4185694247d"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ga0736746982e40115c0c7a4185694247d">HEALTH_HR_SENSOR</a>&#160;&#160;&#160;0</td></tr>
 <tr class="memdesc:ga0736746982e40115c0c7a4185694247d"><td class="mdescLeft">&#160;</td><td class="mdescRight">1 on a platform where a watch model carries a heart rate sensor, 0 everywhere else.  <br /></td></tr>
+<tr class="memitem:gabaab0935c09eb64241a94e5b15c15bdc" id="r_gabaab0935c09eb64241a94e5b15c15bdc"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#gabaab0935c09eb64241a94e5b15c15bdc">HEALTH_HRV_BUILT</a>&#160;&#160;&#160;0</td></tr>
+<tr class="memdesc:gabaab0935c09eb64241a94e5b15c15bdc"><td class="mdescLeft">&#160;</td><td class="mdescRight">1 when heart rate variability is built in, 0 when it is left out.  <br /></td></tr>
 <tr class="memitem:gaf58a7b0cae4bb710b1c4834cd90df0ba" id="r_gaf58a7b0cae4bb710b1c4834cd90df0ba"><td class="memItemLeft"><a id="gaf58a7b0cae4bb710b1c4834cd90df0ba" name="gaf58a7b0cae4bb710b1c4834cd90df0ba"></a>
 #define&#160;</td><td class="memItemRight"><b>HEALTH_HR_HISTORY</b>&#160;&#160;&#160;(&amp;<a class="el" href="#gab3c6bccf52afd82d7b55d77836e6ae39">health_part_hr_history</a>)</td></tr>
 <tr class="memdesc:gaf58a7b0cae4bb710b1c4834cd90df0ba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Keeps the last hour of heart rate, a reading a minute, and saves it under persist_key. <br /></td></tr>
@@ -423,8 +423,8 @@ int&#160;</td><td class="memItemRight"><b>calendar_store_age_s</b> (void)</td></
 <tr class="memdesc:ga0e2dd63c14df31851de4d12c7219ed90"><td class="mdescLeft">&#160;</td><td class="mdescRight">One slot by index, or NULL when the index is past what is filled.  <br /></td></tr>
 <tr class="memitem:ga6379084ef539b99b7229bcc1627b96cb" id="r_ga6379084ef539b99b7229bcc1627b96cb"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#ga6379084ef539b99b7229bcc1627b96cb">crypto_store_age_s</a> (void)</td></tr>
 <tr class="memdesc:ga6379084ef539b99b7229bcc1627b96cb"><td class="mdescLeft">&#160;</td><td class="mdescRight">How long ago the last reading turned up.  <br /></td></tr>
-<tr class="memitem:ga302a123979f2732edb6738c61c8d0650" id="r_ga302a123979f2732edb6738c61c8d0650"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga302a123979f2732edb6738c61c8d0650">health_hrv_start</a> (const <a class="el" href="structHealthHrvConfig.html">HealthHrvConfig</a> *cfg, int seed_ms, const <a class="el" href="structHrvLog.html">HrvLog</a> *seed_log, void(*changed)(void))</td></tr>
-<tr class="memdesc:ga302a123979f2732edb6738c61c8d0650"><td class="mdescLeft">&#160;</td><td class="mdescRight">Starts HRV with the health store's rules, or starts it again with new ones.  <br /></td></tr>
+<tr class="memitem:ga380739d2f6003826a6e159375934b755" id="r_ga380739d2f6003826a6e159375934b755"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga380739d2f6003826a6e159375934b755">health_hrv_start</a> (const <a class="el" href="structHealthConfig.html">HealthConfig</a> *cfg, const <a class="el" href="structHealthSeed.html">HealthSeed</a> *seed, void(*changed)(void))</td></tr>
+<tr class="memdesc:ga380739d2f6003826a6e159375934b755"><td class="mdescLeft">&#160;</td><td class="mdescRight">Starts HRV with the health store's rules, or starts it again with new ones.  <br /></td></tr>
 <tr class="memitem:ga3de2b90ca51ac9d5544c9cebf2eb7239" id="r_ga3de2b90ca51ac9d5544c9cebf2eb7239"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga3de2b90ca51ac9d5544c9cebf2eb7239">health_hrv_set_period</a> (uint16_t period_sec)</td></tr>
 <tr class="memdesc:ga3de2b90ca51ac9d5544c9cebf2eb7239"><td class="mdescLeft">&#160;</td><td class="mdescRight">Changes how often the watch takes a burst. A period of 0 stops the sampling and puts the reading back to none on a live store, and a seeded store keeps its seed.  <br /></td></tr>
 <tr class="memitem:gaca781624ec8eabf5d4916cfd2a731d57" id="r_gaca781624ec8eabf5d4916cfd2a731d57"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#gaca781624ec8eabf5d4916cfd2a731d57">health_hrv_set_rules</a> (uint16_t still_mg, uint16_t walk_steps, uint16_t settle_gaps, <a class="el" href="group__lib__core.html#ga7e84a97be9f69040bef94b003e32be1a">HrvCount</a> count, bool keep_all, bool live_redraw)</td></tr>
@@ -505,7 +505,7 @@ int&#160;</td><td class="memItemRight"><b>health_store_active_min</b> (void)</td
 int&#160;</td><td class="memItemRight"><b>health_store_distance_m</b> (void)</td></tr>
 <tr class="memdesc:ga82d8e5fff446bf3a7e20228c8cb49df9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Today's walked distance in meters, or 0 if we cannot read it. <br /></td></tr>
 <tr class="memitem:ga46bf291eab60978c19fcd948808a0196" id="r_ga46bf291eab60978c19fcd948808a0196"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#ga46bf291eab60978c19fcd948808a0196">health_store_hrv_ms</a> (void)</td></tr>
-<tr class="memdesc:ga46bf291eab60978c19fcd948808a0196"><td class="mdescLeft">&#160;</td><td class="mdescRight">Heart rate variability as RMSSD in ms, or -1 if we have not got one, it went stale, or the face is built without HEALTH_HRV.  <br /></td></tr>
+<tr class="memdesc:ga46bf291eab60978c19fcd948808a0196"><td class="mdescLeft">&#160;</td><td class="mdescRight">Heart rate variability as RMSSD in ms, or -1 if we have not got one, it went stale, or it is not built in.  <br /></td></tr>
 <tr class="memitem:gab79c3a58fb2df070dbd4e0abcce41a22" id="r_gab79c3a58fb2df070dbd4e0abcce41a22"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#gab79c3a58fb2df070dbd4e0abcce41a22">health_store_hrv_sampling</a> (void)</td></tr>
 <tr class="memdesc:gab79c3a58fb2df070dbd4e0abcce41a22"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether the watch took the last request for beat gaps.  <br /></td></tr>
 <tr class="memitem:ga847895390fe76e993bc34ea4f2202a59" id="r_ga847895390fe76e993bc34ea4f2202a59"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ga847895390fe76e993bc34ea4f2202a59">health_store_hrv_measuring</a> (void)</td></tr>
@@ -579,7 +579,7 @@ void&#160;</td><td class="memItemRight"><b>phone_store_subscribe</b> (void(*cb)(
 <tr class="memitem:gada43b1823f5880bdeef3e6dc0f5232e2" id="r_gada43b1823f5880bdeef3e6dc0f5232e2"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#gada43b1823f5880bdeef3e6dc0f5232e2">quote_store_init</a> (<a class="el" href="structQuoteStore.html">QuoteStore</a> *store, const <a class="el" href="structQuoteKind.html">QuoteKind</a> *kind, int poll_min, bool live, uint32_t persist_key, bool seeded, const <a class="el" href="structStockStrip.html">StockStrip</a> *seed)</td></tr>
 <tr class="memdesc:gada43b1823f5880bdeef3e6dc0f5232e2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Start a store with its rules, from a seed or from the quotes saved last time.  <br /></td></tr>
 <tr class="memitem:ga8c01c1499b88d3295e1d4e3ba64e7157" id="r_ga8c01c1499b88d3295e1d4e3ba64e7157"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga8c01c1499b88d3295e1d4e3ba64e7157">quote_store_reconfigure</a> (<a class="el" href="structQuoteStore.html">QuoteStore</a> *store, int poll_min, bool live)</td></tr>
-<tr class="memdesc:ga8c01c1499b88d3295e1d4e3ba64e7157"><td class="mdescLeft">&#160;</td><td class="mdescRight">Re-apply the rules, as stock_store_reconfigure describes. A store with a release sends it when this switches the store off, and asks again when it switches it back on. One that stays live keeps an ask still waiting from its launch, even with polling off, since the phone subscribes on that ask.  <br /></td></tr>
+<tr class="memdesc:ga8c01c1499b88d3295e1d4e3ba64e7157"><td class="mdescLeft">&#160;</td><td class="mdescRight">Re-apply the rules, as stock_store_reconfigure describes. A store with a release sends it when this switches the store off, and asks again when it switches it back on. An ask or a release still waiting from its launch is kept, even with polling off, since the phone subscribes on that ask and drops its subscription on that release.  <br /></td></tr>
 <tr class="memitem:gafad8b8616124093c6825c181935789b0" id="r_gafad8b8616124093c6825c181935789b0"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#gafad8b8616124093c6825c181935789b0">quote_store_take</a> (<a class="el" href="structQuoteStore.html">QuoteStore</a> *store, const uint8_t *buf, uint16_t len)</td></tr>
 <tr class="memdesc:gafad8b8616124093c6825c181935789b0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Takes a strip off the channel and keeps it. A strip that does not read clean leaves the last good quotes where they are, so a bad one can never blank the list.  <br /></td></tr>
 <tr class="memitem:ga649354d71f520e9ac47908f73e8ff598" id="r_ga649354d71f520e9ac47908f73e8ff598"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga649354d71f520e9ac47908f73e8ff598">quote_store_turn</a> (<a class="el" href="structQuoteStore.html">QuoteStore</a> *store)</td></tr>
@@ -797,6 +797,23 @@ Store tags</h2></td></tr>
 <p>The platform is the only thing that tells. The health service never checks for the sensor itself, so <span class="tt">health_service_metric_accessible</span> for the heart rate gives a watch built without one the same answers as a watch with one. In PebbleOS, <span class="tt">fw/applib/health_service.c</span> returns NotSupported only for a time range or aggregation it cannot answer, and NoPermission only for the wearer's heart rate setting. The emulator's setting is always on (<span class="tt">fw/shell/sdk/prefs.c</span>), so it reports a heart rate as there on gabbro. The boards that build the sensor in, with <span class="tt">CONFIG_HRM</span> in their <span class="tt">defconfig</span>, are obelix, the Pebble Time 2 on emery, and qemu_emery. Asterix on flint and getafix on gabbro have none.</p>
 <p>Diorite is in because the Pebble 2 HR has a sensor. The Pebble 2 SE on the same platform has none, and the health service cannot tell the two apart, so its heart rate slot shows dashes.</p>
 <p>A new platform with a sensor joins the list here. </p>
+
+</div>
+</div>
+<a id="gabaab0935c09eb64241a94e5b15c15bdc" name="gabaab0935c09eb64241a94e5b15c15bdc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gabaab0935c09eb64241a94e5b15c15bdc">&#9670;&#160;</a></span>HEALTH_HRV_BUILT</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define HEALTH_HRV_BUILT&#160;&#160;&#160;0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>1 when heart rate variability is built in, 0 when it is left out. </p>
+<p>It is built in for a face that sets HEALTH_HRV in its appinfo's defines, on a watch with a heart rate sensor. The define is set for every watch a face builds for, so this is what leaves HRV out on gabbro. With it off nothing calls into <a class="el" href="health__hrv_8c.html" title="The heart rate variability half of the health store.">health_hrv.c</a>, so the linker leaves that out of the face. The HRV fields and seeds are then ignored, and the HRV getters answer none. </p>
 
 </div>
 </div>
@@ -1360,8 +1377,8 @@ Store tags</h2></td></tr>
 
 </div>
 </div>
-<a id="ga302a123979f2732edb6738c61c8d0650" name="ga302a123979f2732edb6738c61c8d0650"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga302a123979f2732edb6738c61c8d0650">&#9670;&#160;</a></span>health_hrv_start()</h2>
+<a id="ga380739d2f6003826a6e159375934b755" name="ga380739d2f6003826a6e159375934b755"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga380739d2f6003826a6e159375934b755">&#9670;&#160;</a></span>health_hrv_start()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1369,17 +1386,12 @@ Store tags</h2></td></tr>
         <tr>
           <td class="memname">void health_hrv_start </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="structHealthHrvConfig.html">HealthHrvConfig</a> *</td>          <td class="paramname"><span class="paramname"><em>cfg</em></span>, </td>
+          <td class="paramtype">const <a class="el" href="structHealthConfig.html">HealthConfig</a> *</td>          <td class="paramname"><span class="paramname"><em>cfg</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>seed_ms</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const <a class="el" href="structHrvLog.html">HrvLog</a> *</td>          <td class="paramname"><span class="paramname"><em>seed_log</em></span>, </td>
+          <td class="paramtype">const <a class="el" href="structHealthSeed.html">HealthSeed</a> *</td>          <td class="paramname"><span class="paramname"><em>seed</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -1393,9 +1405,8 @@ Store tags</h2></td></tr>
 <p>Started again live on a live store, only the period and the movement rules change, and the burst being added up, the reading shown, and the log are kept. Started with <span class="tt">live</span> false, any request an earlier start made is stopped and the seed is shown instead.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">cfg</td><td>The rules. </td></tr>
-    <tr><td class="paramname">seed_ms</td><td>A reading to start with, or 0 or less for none. </td></tr>
-    <tr><td class="paramname">seed_log</td><td>A log to start with for screenshots, or NULL to restore the saved one. </td></tr>
+    <tr><td class="paramname">cfg</td><td>The health store's rules. Only <span class="tt">live</span> and the HRV ones are read. </td></tr>
+    <tr><td class="paramname">seed</td><td>The health store's seed, or NULL for none. Its <span class="tt">hrv_ms</span> is a reading to start with, and its <span class="tt">hrv_log</span> a log for screenshots, with NULL there restoring the saved one. </td></tr>
     <tr><td class="paramname">changed</td><td>Called whenever the reading or the log changes, so the face can redraw. </td></tr>
   </table>
   </dd>
@@ -1562,7 +1573,7 @@ Store tags</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>False when no burst is being held, or in a face built without HEALTH_HRV. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>False when no burst is being held, or where HRV is not built in. </dd></dl>
 
 </div>
 </div>
@@ -1582,7 +1593,7 @@ Store tags</h2></td></tr>
 </div><div class="memdoc">
 
 <p>The HRV readings kept for the panels: the latest few with what the wearer was doing, today by the hour, last night's average, and the latest of each kind. </p>
-<p>Read it with the hrv_log functions in <a class="el" href="hrv__log_8h.html" title="The heart rate variability readings kept for a face&#39;s panels: the last few with what the wearer was d...">health/hrv_log.h</a>. A face built without HEALTH_HRV gets an empty log, so a panel that reads it still draws.</p>
+<p>Read it with the hrv_log functions in <a class="el" href="hrv__log_8h.html" title="The heart rate variability readings kept for a face&#39;s panels: the last few with what the wearer was d...">health/hrv_log.h</a>. Where HRV is not built in the log is empty, so a panel that reads it still draws.</p>
 <dl class="section return"><dt>Returns</dt><dd>The log. Never NULL. </dd></dl>
 
 </div>
@@ -1603,7 +1614,7 @@ Store tags</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Whether a burst of beat gaps is being measured right now, with the sensor held on. </p>
-<dl class="section return"><dt>Returns</dt><dd>True for the 40 to 90 seconds a burst is held, false otherwise and in a face built without HEALTH_HRV. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>True for the 40 to 90 seconds a burst is held, false otherwise and where HRV is not built in. </dd></dl>
 
 </div>
 </div>
@@ -1622,7 +1633,7 @@ Store tags</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Heart rate variability as RMSSD in ms, or -1 if we have not got one, it went stale, or the face is built without HEALTH_HRV. </p>
+<p>Heart rate variability as RMSSD in ms, or -1 if we have not got one, it went stale, or it is not built in. </p>
 <p>Only a watch whose sensor reports beat gaps gives readings, which today is the Pebble Time 2. </p>
 
 </div>
@@ -1654,7 +1665,7 @@ Store tags</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>False when there is none that far back, or in a face built without HEALTH_HRV. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>False when there is none that far back, or where HRV is not built in. </dd></dl>
 
 </div>
 </div>
@@ -1674,7 +1685,7 @@ Store tags</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Whether the watch took the last request for beat gaps. </p>
-<p>False on a watch without the sensor, with heart rate turned off in the watch's Health settings, with a period of 0, or in a face built without HEALTH_HRV.</p>
+<p>False on a watch without the sensor, with heart rate turned off in the watch's Health settings, with a period of 0, or where HRV is not built in.</p>
 <dl class="section return"><dt>Returns</dt><dd>True while the watch is sampling for HRV. </dd></dl>
 
 </div>
@@ -2260,7 +2271,7 @@ Store tags</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Re-apply the rules, as stock_store_reconfigure describes. A store with a release sends it when this switches the store off, and asks again when it switches it back on. One that stays live keeps an ask still waiting from its launch, even with polling off, since the phone subscribes on that ask. </p>
+<p>Re-apply the rules, as stock_store_reconfigure describes. A store with a release sends it when this switches the store off, and asks again when it switches it back on. An ask or a release still waiting from its launch is kept, even with polling off, since the phone subscribes on that ask and drops its subscription on that release. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">store</td><td>The store's state. </td></tr>

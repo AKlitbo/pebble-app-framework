@@ -217,12 +217,16 @@ Files</h2></td></tr>
 <tr class="memitem:src_2Fc_2Fpebble_2Fui_2Freadouts_2Eh" id="r_src_2Fc_2Fpebble_2Fui_2Freadouts_2Eh"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="readouts_8h.html">src/c/pebble/ui/readouts.h</a></td></tr>
 <tr class="memdesc:readouts_8h"><td class="mdescLeft">&#160;</td><td class="mdescRight">Text formatters shared by the faces: pull a value from a store, honour the relevant setting, and format it into a buffer. Each matches the engine's text-slot signature, so a slot binds straight to one (e.g. <span class="tt">{ .zone = &amp;s_zones[ZONE_TIME],
 .text = <a class="el" href="#ga5f1ce126b5f8ddfb48e78d1077355883" title="Format the clock per the Time Format setting: 24h, 12h, system, or .beats.">readout_time</a> }</span>). <br /></td></tr>
+<tr class="memitem:src_2Fc_2Fpebble_2Fui_2Fring_5Fwords_2Ec" id="r_src_2Fc_2Fpebble_2Fui_2Fring_5Fwords_2Ec"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="ring__words_8c.html">src/c/pebble/ui/ring_words.c</a></td></tr>
+<tr class="memdesc:ring__words_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Words that bend around the middle of the screen. See <a class="el" href="ring__words_8h.html" title="Words that bend around the middle of the screen, such as a label along a round watch&#39;s edge.">ring_words.h</a>. <br /></td></tr>
+<tr class="memitem:src_2Fc_2Fpebble_2Fui_2Fring_5Fwords_2Eh" id="r_src_2Fc_2Fpebble_2Fui_2Fring_5Fwords_2Eh"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="ring__words_8h.html">src/c/pebble/ui/ring_words.h</a></td></tr>
+<tr class="memdesc:ring__words_8h"><td class="mdescLeft">&#160;</td><td class="mdescRight">Words that bend around the middle of the screen, such as a label along a round watch's edge. <br /></td></tr>
 <tr class="memitem:src_2Fc_2Fpebble_2Fui_2Fweather_2Ficons_2Ec" id="r_src_2Fc_2Fpebble_2Fui_2Fweather_2Ficons_2Ec"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="icons_8c.html">src/c/pebble/ui/weather/icons.c</a></td></tr>
 <tr class="memdesc:icons_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Weather-icon resource lookup implementation. <br /></td></tr>
 <tr class="memitem:src_2Fc_2Fpebble_2Fui_2Fweather_2Ficons_2Eh" id="r_src_2Fc_2Fpebble_2Fui_2Fweather_2Ficons_2Eh"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="icons_8h.html">src/c/pebble/ui/weather/icons.h</a></td></tr>
 <tr class="memdesc:icons_8h"><td class="mdescLeft">&#160;</td><td class="mdescRight">Condition-string to weather-icon resource lookup. <br /></td></tr>
 <tr class="memitem:src_2Fc_2Fpebble_2Fui_2Fweather_2Ficons_5Ftable_2Eg_2Eh" id="r_src_2Fc_2Fpebble_2Fui_2Fweather_2Ficons_5Ftable_2Eg_2Eh"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="icons__table_8g_8h.html">src/c/pebble/ui/weather/icons_table.g.h</a></td></tr>
-<tr class="memdesc:icons__table_8g_8h"><td class="mdescLeft">&#160;</td><td class="mdescRight">Condition token to weather icon resource lookup. <br /></td></tr>
+<tr class="memdesc:icons__table_8g_8h"><td class="mdescLeft">&#160;</td><td class="mdescRight">The weather icon for each condition, by day and after dark. <br /></td></tr>
 <tr class="memitem:src_2Fc_2Fpebble_2Fui_2Fzone_2Ec" id="r_src_2Fc_2Fpebble_2Fui_2Fzone_2Ec"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="zone_8c.html">src/c/pebble/ui/zone.c</a></td></tr>
 <tr class="memdesc:zone_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Layout primitives implementation. <br /></td></tr>
 <tr class="memitem:src_2Fc_2Fpebble_2Fui_2Fzone_2Eh" id="r_src_2Fc_2Fpebble_2Fui_2Fzone_2Eh"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="zone_8h.html">src/c/pebble/ui/zone.h</a></td></tr>
@@ -234,6 +238,10 @@ Data Structures</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One slot of a face. Set <span class="tt"><a class="el" href="structEngineSlot.html#a69694269a011f100691b29354f0ca5c5" title="Text slot area and font tiers.">zone</a></span> (+ <span class="tt"><a class="el" href="structEngineSlot.html#a8a5ac19edbcc57bc74acebfa446f4180" title="Text slot, pulls and formats from a store.">text</a></span>) for a text-slot, or <span class="tt"><a class="el" href="structEngineSlot.html#a0cc398600007b0b9eafeb67ca50b9201" title="Draw slot layer frame.">frame</a></span> (+ <span class="tt"><a class="el" href="structEngineSlot.html#a1b963e9e7f45ae3fdd2a683646ad1124" title="Draw slot paint.">draw</a></span>) for a draw-slot. Never both. A text-slot with no <span class="tt"><a class="el" href="structEngineSlot.html#a8a5ac19edbcc57bc74acebfa446f4180" title="Text slot, pulls and formats from a store.">text</a></span> stays empty, and so does a draw-slot with no <span class="tt"><a class="el" href="structEngineSlot.html#a1b963e9e7f45ae3fdd2a683646ad1124" title="Draw slot paint.">draw</a></span>.  <a href="structEngineSlot.html#details">More...</a><br /></td></tr>
 <tr class="memitem:IconMargins" id="r_IconMargins"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structIconMargins.html">IconMargins</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The transparent border around an icon's opaque art, in pixels per side.  <a href="structIconMargins.html#details">More...</a><br /></td></tr>
+<tr class="memitem:RingPlace" id="r_RingPlace"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structRingPlace.html">RingPlace</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Where a word sits.  <a href="structRingPlace.html#details">More...</a><br /></td></tr>
+<tr class="memitem:RingWord" id="r_RingWord"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structRingWord.html">RingWord</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A word and the picture of what it last drew. Start it zeroed, and only this file reads inside.  <a href="structRingWord.html#details">More...</a><br /></td></tr>
 <tr class="memitem:Zone" id="r_Zone"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structZone.html">Zone</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Everything needed to present one text slot. Where it sits, and which registered font, alignment, and colour to use, plus up to three smaller font and rect tiers to step down to when the text would overflow.  <a href="structZone.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
@@ -243,6 +251,11 @@ Macros</h2></td></tr>
 <tr class="memitem:ga4ca1872518ba74eea31ab554588e7398" id="r_ga4ca1872518ba74eea31ab554588e7398"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ga4ca1872518ba74eea31ab554588e7398">FONT_SLOTS_MAX</a>&#160;&#160;&#160;24</td></tr>
 <tr class="memitem:ga0218b6d868d6c02e798e1f43e04a8d28" id="r_ga0218b6d868d6c02e798e1f43e04a8d28"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ga0218b6d868d6c02e798e1f43e04a8d28">ICON_AUTOTRIM</a>&#160;&#160;&#160;1</td></tr>
 <tr class="memitem:gacd235799baa707d5f8b99169732c0625" id="r_gacd235799baa707d5f8b99169732c0625"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#gacd235799baa707d5f8b99169732c0625">ICON_TRIM_LOG</a>&#160;&#160;&#160;0</td></tr>
+<tr class="memitem:ga0d203af7c19ae9fa9a8a3722f2605988" id="r_ga0d203af7c19ae9fa9a8a3722f2605988"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ga0d203af7c19ae9fa9a8a3722f2605988">ICON_IN_PACK</a>(pack,  index)</td></tr>
+<tr class="memdesc:ga0d203af7c19ae9fa9a8a3722f2605988"><td class="mdescLeft">&#160;</td><td class="mdescRight">The id of one icon in a pack, which every call here takes in place of a resource id.  <br /></td></tr>
+<tr class="memitem:gab1a6fa63c9492510dafed51bbf4a118a" id="r_gab1a6fa63c9492510dafed51bbf4a118a"><td class="memItemLeft"><a id="gab1a6fa63c9492510dafed51bbf4a118a" name="gab1a6fa63c9492510dafed51bbf4a118a"></a>
+#define&#160;</td><td class="memItemRight"><b>RING_TEXT_MAX</b>&#160;&#160;&#160;40</td></tr>
+<tr class="memdesc:gab1a6fa63c9492510dafed51bbf4a118a"><td class="mdescLeft">&#160;</td><td class="mdescRight">The longest word with its NUL. Anything past it is cut off. <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
 Typedefs</h2></td></tr>
@@ -318,10 +331,14 @@ void&#160;</td><td class="memItemRight"><b>icons_cleanup</b> (void)</td></tr>
 <tr class="memdesc:gacea2f8a4dcf1bff5344807e02a4842aa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Format the longitude string, or "--" when there is no fix.  <br /></td></tr>
 <tr class="memitem:ga89ae84ee592aa9854c2e5047545b145d" id="r_ga89ae84ee592aa9854c2e5047545b145d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga89ae84ee592aa9854c2e5047545b145d">readout_phone_battery</a> (char *out, size_t n)</td></tr>
 <tr class="memdesc:ga89ae84ee592aa9854c2e5047545b145d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Format the phone's battery as a percent, such as "84%", or "--" when there is no reading.  <br /></td></tr>
+<tr class="memitem:gab3220222259368d7f50c0c4aafbbdfce" id="r_gab3220222259368d7f50c0c4aafbbdfce"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#gab3220222259368d7f50c0c4aafbbdfce">ring_word_draw</a> (GContext *ctx, <a class="el" href="structRingWord.html">RingWord</a> *word, uint32_t letters, const char *text, <a class="el" href="structRingPlace.html">RingPlace</a> place, GColor ink)</td></tr>
+<tr class="memdesc:gab3220222259368d7f50c0c4aafbbdfce"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draws a word along its curve. In the lower half of the screen its feet point outward, so it never reads upside down.  <br /></td></tr>
+<tr class="memitem:ga5ff455e9b028cc81f348a4d593b2987d" id="r_ga5ff455e9b028cc81f348a4d593b2987d"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#ga5ff455e9b028cc81f348a4d593b2987d">ring_word_length</a> (const <a class="el" href="structRingWord.html">RingWord</a> *word, uint32_t letters, const char *text, int size)</td></tr>
+<tr class="memdesc:ga5ff455e9b028cc81f348a4d593b2987d"><td class="mdescLeft">&#160;</td><td class="mdescRight">How long a text is along its curve, for a caller picking a size that fits or drawing a block behind it.  <br /></td></tr>
+<tr class="memitem:gae970c861134a01150829d46536a9ab32" id="r_gae970c861134a01150829d46536a9ab32"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#gae970c861134a01150829d46536a9ab32">ring_word_free</a> (<a class="el" href="structRingWord.html">RingWord</a> *word)</td></tr>
+<tr class="memdesc:gae970c861134a01150829d46536a9ab32"><td class="mdescLeft">&#160;</td><td class="mdescRight">Frees a word's picture, for a change of layout and for closing the face.  <br /></td></tr>
 <tr class="memitem:ga9a50b66845b71a795a1739d45b510875" id="r_ga9a50b66845b71a795a1739d45b510875"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#ga9a50b66845b71a795a1739d45b510875">wx_resource_for</a> (const char *condition)</td></tr>
 <tr class="memdesc:ga9a50b66845b71a795a1739d45b510875"><td class="mdescLeft">&#160;</td><td class="mdescRight">Look up the weather-icon resource for a condition abbreviation.  <br /></td></tr>
-<tr class="memitem:ga7bdf911d493eb75876b96a13b80a6e41" id="r_ga7bdf911d493eb75876b96a13b80a6e41"><td class="memItemLeft">static uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#ga7bdf911d493eb75876b96a13b80a6e41">wx_resource_for_table</a> (const char *condition)</td></tr>
-<tr class="memdesc:ga7bdf911d493eb75876b96a13b80a6e41"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finds the icon resource for a condition token.  <br /></td></tr>
 <tr class="memitem:ga43295bc3eba00fc026a19f6533e2533b" id="r_ga43295bc3eba00fc026a19f6533e2533b"><td class="memItemLeft">TextLayer *&#160;</td><td class="memItemRight"><a class="el" href="#ga43295bc3eba00fc026a19f6533e2533b">zone_make_layer</a> (Layer *parent, const <a class="el" href="structZone.html">Zone</a> *zone)</td></tr>
 <tr class="memdesc:ga43295bc3eba00fc026a19f6533e2533b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a transparent text layer for a zone and attaches it to the parent layer.  <br /></td></tr>
 <tr class="memitem:ga9caa8b2be1e2c9459049c7e6a37d8f7b" id="r_ga9caa8b2be1e2c9459049c7e6a37d8f7b"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga9caa8b2be1e2c9459049c7e6a37d8f7b">zone_set_text_fit</a> (TextLayer *layer, const <a class="el" href="structZone.html">Zone</a> *zone, const char *text)</td></tr>
@@ -373,6 +390,38 @@ void&#160;</td><td class="memItemRight"><b>icons_cleanup</b> (void)</td></tr>
       </table>
 </div><div class="memdoc">
 <p>Auto-trim measures each icon's see-through margin once on load so placement can follow the visible art. Set to 0 to pin the full bitmap box instead </p>
+
+</div>
+</div>
+<a id="ga0d203af7c19ae9fa9a8a3722f2605988" name="ga0d203af7c19ae9fa9a8a3722f2605988"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga0d203af7c19ae9fa9a8a3722f2605988">&#9670;&#160;</a></span>ICON_IN_PACK</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define ICON_IN_PACK</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>pack</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>index</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Value:</b><div class="fragment"><div class="line">((uint32_t)(pack) | ((uint32_t)(index) + 1) &lt;&lt; 16)</div>
+</div><!-- fragment -->
+<p>The id of one icon in a pack, which every call here takes in place of a resource id. </p>
+<p>A pack is one raw resource holding a whole set of icons, such as the moon's phases. The icons plugin makes one from the icons that name it in icons.json, in the order they are listed there.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">pack</td><td>The pack's resource id, such as RESOURCE_ID_ICONS_MOONS_SM. </td></tr>
+    <tr><td class="paramname">index</td><td>The icon's place in the pack, counting from 0. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -714,7 +763,7 @@ void&#160;</td><td class="memItemRight"><b>icons_cleanup</b> (void)</td></tr>
 <p>Draw it straight away rather than keeping it. A full cache frees its oldest icon to make room, so a picture held across a lookup of a different icon, such as one set on a BitmapLayer, can be freed underneath it.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">res</td><td>The resource id. </td></tr>
+    <tr><td class="paramname">res</td><td>The resource id, or an ICON_IN_PACK id. </td></tr>
   </table>
   </dd>
 </dl>
@@ -932,7 +981,7 @@ void&#160;</td><td class="memItemRight"><b>icons_cleanup</b> (void)</td></tr>
 </div><div class="memdoc">
 
 <p>Format heart rate variability in ms, or "--" with no reading. </p>
-<p>A face built without HEALTH_HRV always gets "--".</p>
+<p>Where HRV is not built in, as HEALTH_HRV_BUILT in <a class="el" href="health__store_8h.html" title="Active health store. It subscribes to the watch&#39;s health service itself and holds the readings,...">health_store.h</a> says, it is always "--".</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[out]</td><td class="paramname">out</td><td>Output buffer. </td></tr>
@@ -1186,6 +1235,130 @@ void&#160;</td><td class="memItemRight"><b>icons_cleanup</b> (void)</td></tr>
 
 </div>
 </div>
+<a id="gab3220222259368d7f50c0c4aafbbdfce" name="gab3220222259368d7f50c0c4aafbbdfce"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gab3220222259368d7f50c0c4aafbbdfce">&#9670;&#160;</a></span>ring_word_draw()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ring_word_draw </td>
+          <td>(</td>
+          <td class="paramtype">GContext *</td>          <td class="paramname"><span class="paramname"><em>ctx</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structRingWord.html">RingWord</a> *</td>          <td class="paramname"><span class="paramname"><em>word</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>letters</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>text</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structRingPlace.html">RingPlace</a></td>          <td class="paramname"><span class="paramname"><em>place</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">GColor</td>          <td class="paramname"><span class="paramname"><em>ink</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Draws a word along its curve. In the lower half of the screen its feet point outward, so it never reads upside down. </p>
+<p>It draws straight onto the screen, so it is not cut to the layer calling it.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ctx</td><td>The graphics context. </td></tr>
+    <tr><td class="paramname">word</td><td>The word. </td></tr>
+    <tr><td class="paramname">letters</td><td>The resource <span class="tt">paf gen &lt;face&gt; ring-letters</span> packed for the font. </td></tr>
+    <tr><td class="paramname">text</td><td>What it says, in capitals. A character past Z is left out. </td></tr>
+    <tr><td class="paramname">place</td><td>Where it goes. </td></tr>
+    <tr><td class="paramname">ink</td><td>Its colour, blended at the edges with whatever is under it. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gae970c861134a01150829d46536a9ab32" name="gae970c861134a01150829d46536a9ab32"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae970c861134a01150829d46536a9ab32">&#9670;&#160;</a></span>ring_word_free()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ring_word_free </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structRingWord.html">RingWord</a> *</td>          <td class="paramname"><span class="paramname"><em>word</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Frees a word's picture, for a change of layout and for closing the face. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">word</td><td>The word, which draws again as new afterwards. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga5ff455e9b028cc81f348a4d593b2987d" name="ga5ff455e9b028cc81f348a4d593b2987d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga5ff455e9b028cc81f348a4d593b2987d">&#9670;&#160;</a></span>ring_word_length()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int ring_word_length </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structRingWord.html">RingWord</a> *</td>          <td class="paramname"><span class="paramname"><em>word</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>letters</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>text</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>size</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>How long a text is along its curve, for a caller picking a size that fits or drawing a block behind it. </p>
+<p>The answer is kept with the word once it is drawn, so asking again for the same text reads nothing.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">word</td><td>The word the text is for. </td></tr>
+    <tr><td class="paramname">letters</td><td>The font's resource. </td></tr>
+    <tr><td class="paramname">text</td><td>What it says. </td></tr>
+    <tr><td class="paramname">size</td><td>The font size. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The length in pixels, rounded up. </dd></dl>
+
+</div>
+</div>
 <a id="ga9a50b66845b71a795a1739d45b510875" name="ga9a50b66845b71a795a1739d45b510875"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga9a50b66845b71a795a1739d45b510875">&#9670;&#160;</a></span>wx_resource_for()</h2>
 
@@ -1209,41 +1382,6 @@ void&#160;</td><td class="memItemRight"><b>icons_cleanup</b> (void)</td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The corresponding resource ID. </dd></dl>
-
-</div>
-</div>
-<a id="ga7bdf911d493eb75876b96a13b80a6e41" name="ga7bdf911d493eb75876b96a13b80a6e41"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga7bdf911d493eb75876b96a13b80a6e41">&#9670;&#160;</a></span>wx_resource_for_table()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">uint32_t wx_resource_for_table </td>
-          <td>(</td>
-          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>condition</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Finds the icon resource for a condition token. </p>
-<p>A token ending in <span class="tt">_NIGHT</span> gets its night glyph where the condition has one. An unknown token, or a NULL one, gets the <span class="tt">WEATHER_NOW_NA</span> icon.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">condition</td><td>The condition token from the phone, such as <span class="tt">RAIN</span> or <span class="tt">RAIN_NIGHT</span>. May be NULL. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>The <span class="tt">RESOURCE_ID_ICON_*</span> resource to load. </dd></dl>
 
 </div>
 </div>

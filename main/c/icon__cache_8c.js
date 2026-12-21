@@ -10,6 +10,7 @@ var icon__cache_8c =
     [ "icon_size", "group__lib__ui.html#gaa15abf7931b6be2b608974a6c263c56e", null ],
     [ "icon_tint", "group__lib__ui.html#gafa86e8ce9e0e424a0bb3b08e7dd3c04e", null ],
     [ "icons_cleanup", "group__lib__ui.html#ga3b5138fb45e8c6ce2ed2648318eefdab", null ],
+    [ "load_packed", "icon__cache_8c.html#a32eefcee2acfc95d12d224bbafa8f564", null ],
     [ "px_alpha", "icon__cache_8c.html#aa9b17bd6491a4fb807f99fb1b0a66a40", null ],
     [ "s_cache", "icon__cache_8c.html#a18da54972932ec5215eb68625bc9b2fc", null ],
     [ "s_cache_count", "icon__cache_8c.html#a087e3f140143741a1c109e184bb4f93c", null ],

@@ -1,8 +1,8 @@
 var searchData=
 [
-  ['field_5fptr_0',['field_ptr',['../settings_8c.html#a9c02c31794700bb68b55537aba182399',1,'settings.c']]],
+  ['field_5fptr_0',['field_ptr',['../settings_8c.html#a4e451783c285432de757a8e07473193d',1,'settings.c']]],
   ['field_5fvalue_5fsize_5fmax_1',['field_value_size_max',['../settings_8c.html#af2864a2798c5e8551ec3217923c20354',1,'settings.c']]],
-  ['floor_5fminutes_2',['floor_minutes',['../timeband_8c.html#a8e06291a2bccc7a786852acbf98622af',1,'timeband.c']]],
+  ['find_5fcrossings_2',['find_crossings',['../ring__letter_8c.html#a258c4338124e75641192ffe397e4cae2',1,'ring_letter.c']]],
   ['fmt_5fhundredths_3',['fmt_hundredths',['../group__lib__core.html#gafa9f63d99d2011c46da1397b798fc529',1,'fmt_hundredths(char *buffer, size_t size, int value):&#160;number_format.c'],['../group__lib__core.html#gafa9f63d99d2011c46da1397b798fc529',1,'fmt_hundredths(char *buffer, size_t size, int value):&#160;number_format.c']]],
   ['fmt_5fint_5for_5fdash_4',['fmt_int_or_dash',['../group__lib__core.html#ga145e042f4414e0854e809ac7c7b086ca',1,'fmt_int_or_dash(char *buffer, size_t size, int value, const char *fmt):&#160;number_format.c'],['../group__lib__core.html#ga145e042f4414e0854e809ac7c7b086ca',1,'fmt_int_or_dash(char *buffer, size_t size, int value, const char *fmt):&#160;number_format.c']]],
   ['fmt_5fpct_5fsigned_5',['fmt_pct_signed',['../group__lib__core.html#gad8460f42bd55675f97ac3b2feae4fde0',1,'fmt_pct_signed(char *buffer, size_t size, int value):&#160;number_format.c'],['../group__lib__core.html#gad8460f42bd55675f97ac3b2feae4fde0',1,'fmt_pct_signed(char *buffer, size_t size, int value):&#160;number_format.c']]],

@@ -8,8 +8,6 @@ var quote__store_8c =
     [ "quote_store_slot", "group__lib__stores.html#gaa537c6081398195e79baa524de8d5c75", null ],
     [ "quote_store_take", "group__lib__stores.html#gafad8b8616124093c6825c181935789b0", null ],
     [ "quote_store_turn", "group__lib__stores.html#ga649354d71f520e9ac47908f73e8ff598", null ],
-    [ "release_fire", "quote__store_8c.html#a549bc3aa7a924571bed00e7bfa3fde82", null ],
-    [ "release_stop", "quote__store_8c.html#a0fa6aa33d75be75979a5cf5034351699", null ],
     [ "restore_quotes", "quote__store_8c.html#a2ea1af86e761b6c2359adc6e1099533a", null ],
     [ "save_quotes", "quote__store_8c.html#ad3fbd1ca3a2423499bbe3f457bc146b5", null ]
 ];

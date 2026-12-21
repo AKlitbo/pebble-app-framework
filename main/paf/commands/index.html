@@ -212,7 +212,7 @@ wrote src/pkjs/clay/panel-picker.g.js (24000 bytes)
 …</code></pre>
 <p>A face with nothing to generate prints <code>&lt;face&gt; has nothing to generate</code>. An unknown kind names what the unit does offer:</p>
 <pre><code>$ paf gen my-face nope
-paf: no generator called nope. What the unit lists offers clay, icons, thumbnails, and background, and no plugin the unit leaves out offers it either</code></pre>
+paf: no generator called nope. What the unit lists offers clay, ring-letters, icons, thumbnails, and background, and no plugin the unit leaves out offers it either</code></pre>
 <p>When a plugin the unit leaves out offers it, the message names that plugin to list instead. The order <code>all</code> runs in is under <a href="../../paf/workflows/#generators">Generators</a>.</p>
 <h2 id="paf-check">paf check</h2>
 <pre><code>paf check [unit]</code></pre>
@@ -220,6 +220,7 @@ paf: no generator called nope. What the unit lists offers clay, icons, thumbnail
 <pre><code>$ paf check
 == check: my-face ==
 Clay components: every face is current
+Ring letters: every face is current
 icons: every face is current
 thumbnails: every face is current</code></pre>
 <p>For a stale face, run its generators again with <code>paf gen &lt;face&gt; all</code>.</p>

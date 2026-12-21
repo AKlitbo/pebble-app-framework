@@ -56,6 +56,8 @@
 <div class="tsd-signature tsd-anchor-link" id="pickprovider"><span class="tsd-kind-call-signature">pickProvider</span><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#pickproviderp">P</a><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">providers</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Record</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <a class="tsd-signature-type tsd-kind-type-parameter" href="#pickproviderp">P</a><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">name</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">unknown</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">fallback</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">kind</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a class="tsd-signature-type tsd-kind-type-parameter" href="#pickproviderp">P</a><a href="#pickprovider" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
 <div class="tsd-description">
 <div class="tsd-comment tsd-typography"><p>Finds the provider a face saved, or the fallback when the name is not one of the table's own.</p>
+<p>The build leaves a provider the face does not list out of the table, which can take the fallback
+with it. The table's first provider then stands in, which is the first one the face lists.</p>
 <p>Only the table's own keys count. A saved <code>constructor</code> would otherwise pull a built-in off the
 object's prototype and crash calling <code>.fetch</code> on it.</p>
 </div>
@@ -67,7 +69,7 @@ object's prototype and crash calling <code>.fetch</code> on it.</p>
 <h4 class="tsd-parameters-title">Parameters</h4>
 <ul class="tsd-parameter-list">
 <li><span><span class="tsd-kind-parameter">providers</span>: <span class="tsd-signature-type">Record</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <a class="tsd-signature-type tsd-kind-type-parameter" href="#pickproviderp">P</a><span class="tsd-signature-symbol">&gt;</span></span>
-<div class="tsd-comment tsd-typography"><p>The provider modules by lowercase name.</p>
+<div class="tsd-comment tsd-typography"><p>The provider modules by lowercase name, at least one.</p>
 </div></li>
 <li><span><span class="tsd-kind-parameter">name</span>: <span class="tsd-signature-type">unknown</span></span>
 <div class="tsd-comment tsd-typography"><p>The provider name from settings, in any case, or nothing when none is saved yet.</p>
@@ -81,7 +83,7 @@ object's prototype and crash calling <code>.fetch</code> on it.</p>
 <h4 class="tsd-returns-title">Returns <a class="tsd-signature-type tsd-kind-type-parameter" href="#pickproviderp">P</a></h4><p>The provider to call.</p>
 <aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/49237de3a775211cc2ca4dd64e7fbccf8a81061e/src/ts/pkjs/providers.ts#L24">pkjs/providers.ts:24</a></li></ul></aside></div></li></ul></section></div>
+<li>Defined in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/5f203dc8cfb4959417cd27910305c783efb6f9bb/src/ts/pkjs/providers.ts#L27">pkjs/providers.ts:27</a></li></ul></aside></div></li></ul></section></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">

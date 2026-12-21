@@ -6,7 +6,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Pebble App Framework: HealthHrvConfig Struct Reference</title>
+<title>Pebble App Framework: src/c/pebble/system/settings/setting_number.h Source File</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
@@ -168,7 +168,7 @@ document.addEventListener('DOMContentLoaded', codefold.init);
   </div>
 </div>
 <script type="text/javascript">
-document.addEventListener('DOMContentLoaded',() => { initNavTree('structHealthHrvConfig.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('setting__number_8h_source.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
@@ -191,64 +191,49 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('structHealthHr
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">HealthHrvConfig Struct Reference<div class="ingroups"><a class="el" href="group__lib__stores.html">Stores</a></div></div></div>
+  <div class="headertitle"><div class="title">setting_number.h</div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>The HRV rules the health store passes on from its own config.  
- <a href="#details">More...</a></p>
-
-<p><code>#include &lt;<a class="el" href="health__hrv_8h_source.html">health_hrv.h</a>&gt;</code></p>
-<table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
-Data Fields</h2></td></tr>
-<tr class="memitem:a581da6804d052936dc3e6dbdbbe8d0ce" id="r_a581da6804d052936dc3e6dbdbbe8d0ce"><td class="memItemLeft"><a id="a581da6804d052936dc3e6dbdbbe8d0ce" name="a581da6804d052936dc3e6dbdbbe8d0ce"></a>
-bool&#160;</td><td class="memItemRight"><b>live</b></td></tr>
-<tr class="memdesc:a581da6804d052936dc3e6dbdbbe8d0ce"><td class="mdescLeft">&#160;</td><td class="mdescRight">True asks the watch for beat gaps, and false just keeps the seed. <br /></td></tr>
-<tr class="memitem:a75deb2b8f8899dbbb62b936ab5c52f26" id="r_a75deb2b8f8899dbbb62b936ab5c52f26"><td class="memItemLeft"><a id="a75deb2b8f8899dbbb62b936ab5c52f26" name="a75deb2b8f8899dbbb62b936ab5c52f26"></a>
-uint16_t&#160;</td><td class="memItemRight"><b>period_sec</b></td></tr>
-<tr class="memdesc:a75deb2b8f8899dbbb62b936ab5c52f26"><td class="mdescLeft">&#160;</td><td class="mdescRight">How often the watch takes a burst, in seconds, or 0 for not at all. <br /></td></tr>
-<tr class="memitem:ae51ccd02a82b1544b151d29f59605603" id="r_ae51ccd02a82b1544b151d29f59605603"><td class="memItemLeft"><a id="ae51ccd02a82b1544b151d29f59605603" name="ae51ccd02a82b1544b151d29f59605603"></a>
-uint16_t&#160;</td><td class="memItemRight"><b>still_mg</b></td></tr>
-<tr class="memdesc:ae51ccd02a82b1544b151d29f59605603"><td class="mdescLeft">&#160;</td><td class="mdescRight">The most the wrist may move for a burst to be still, or 0 for HRV_MOTION_STILL_DEFAULT. <br /></td></tr>
-<tr class="memitem:a6ee174215aaaf176978fe25a5af47d03" id="r_a6ee174215aaaf176978fe25a5af47d03"><td class="memItemLeft"><a id="a6ee174215aaaf176978fe25a5af47d03" name="a6ee174215aaaf176978fe25a5af47d03"></a>
-uint16_t&#160;</td><td class="memItemRight"><b>walk_steps</b></td></tr>
-<tr class="memdesc:a6ee174215aaaf176978fe25a5af47d03"><td class="mdescLeft">&#160;</td><td class="mdescRight">The steps through a burst that make it a walk, or 0 for HRV_WALK_STEPS_DEFAULT. <br /></td></tr>
-<tr class="memitem:aa95836d24b5b59e300ce09786aa14aa4" id="r_aa95836d24b5b59e300ce09786aa14aa4"><td class="memItemLeft"><a id="aa95836d24b5b59e300ce09786aa14aa4" name="aa95836d24b5b59e300ce09786aa14aa4"></a>
-uint16_t&#160;</td><td class="memItemRight"><b>settle_gaps</b></td></tr>
-<tr class="memdesc:aa95836d24b5b59e300ce09786aa14aa4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gaps left out at the start of a burst, or 0 for HRV_SETTLE_GAPS. <br /></td></tr>
-<tr class="memitem:aa23c616a682cecedddf36b6569275652" id="r_aa23c616a682cecedddf36b6569275652"><td class="memItemLeft"><a id="aa23c616a682cecedddf36b6569275652" name="aa23c616a682cecedddf36b6569275652"></a>
-<a class="el" href="group__lib__core.html#ga7e84a97be9f69040bef94b003e32be1a">HrvCount</a>&#160;</td><td class="memItemRight"><b>count</b></td></tr>
-<tr class="memdesc:aa23c616a682cecedddf36b6569275652"><td class="mdescLeft">&#160;</td><td class="mdescRight">Which bursts count for the main reading. <br /></td></tr>
-<tr class="memitem:a8d5344dcfe1a958c87e8cfe469d36e13" id="r_a8d5344dcfe1a958c87e8cfe469d36e13"><td class="memItemLeft"><a id="a8d5344dcfe1a958c87e8cfe469d36e13" name="a8d5344dcfe1a958c87e8cfe469d36e13"></a>
-bool&#160;</td><td class="memItemRight"><b>keep_all</b></td></tr>
-<tr class="memdesc:a8d5344dcfe1a958c87e8cfe469d36e13"><td class="mdescLeft">&#160;</td><td class="mdescRight">Measure a burst that cannot count rather than drop it, for a panel that shows it. <br /></td></tr>
-<tr class="memitem:ac7610afd71927b65c5544bc3e264762f" id="r_ac7610afd71927b65c5544bc3e264762f"><td class="memItemLeft"><a id="ac7610afd71927b65c5544bc3e264762f" name="ac7610afd71927b65c5544bc3e264762f"></a>
-bool&#160;</td><td class="memItemRight"><b>live_redraw</b></td></tr>
-<tr class="memdesc:ac7610afd71927b65c5544bc3e264762f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Redraw the face once a second while a burst is held, for a readout that shows each burst. <br /></td></tr>
-<tr class="memitem:afbb9c1c8fbd170998832acf2a1654c08" id="r_afbb9c1c8fbd170998832acf2a1654c08"><td class="memItemLeft"><a id="afbb9c1c8fbd170998832acf2a1654c08" name="afbb9c1c8fbd170998832acf2a1654c08"></a>
-uint32_t&#160;</td><td class="memItemRight"><b>persist_key</b></td></tr>
-<tr class="memdesc:afbb9c1c8fbd170998832acf2a1654c08"><td class="mdescLeft">&#160;</td><td class="mdescRight">The persist slot for the log, or 0 to keep it in memory only. <br /></td></tr>
-</table>
-<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>The HRV rules the health store passes on from its own config. </p>
-</div><hr/>The documentation for this struct was generated from the following file:<ul>
-<li>src/c/pebble/io/stores/<a class="el" href="health__hrv_8h_source.html">health_hrv.h</a></li>
-</ul>
-</div><!-- contents -->
+<a href="setting__number_8h.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;<a class="code" href="settings_8h.html">system/settings/settings.h</a>&quot;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno"><a class="line" href="group__lib__settings.html#ga0100d33870811870c4f3caf40aaef2a0">   20</a></span><span class="preprocessor">#define SETTING_NUMBER_NONE (-1)</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span></div>
+<div class="foldopen" id="foldopen00035" data-start="{" data-end="}">
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="group__lib__settings.html#ga41be4842608abba1703a67d1e933cd7c">   35</a></span><span class="keyword">static</span> <span class="keyword">inline</span> uint8_t <a class="code hl_function" href="group__lib__settings.html#ga41be4842608abba1703a67d1e933cd7c">setting_number_byte</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structSettingField.html">SettingField</a> *field, int32_t number, uint8_t held)</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>{</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    <span class="keywordflow">if</span> (field-&gt;<a class="code hl_variable" href="structSettingField.html#ae67eb62444a3ef84ce77260694c533c1">type</a> == <a class="code hl_enumvalue" href="group__lib__settings.html#gga8dfa1a122b59a38c38cc2824be723338ae6502b94eb9c2d9511fef893f08cf3be">SETTING_BOOL</a>)</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    {</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>        <span class="keywordflow">return</span> number &lt; 0 ? held : number == 1;</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    }</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span> </div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    <span class="keywordflow">if</span> (number == <a class="code hl_define" href="group__lib__settings.html#ga0100d33870811870c4f3caf40aaef2a0">SETTING_NUMBER_NONE</a>)</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    {</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>        <span class="keywordflow">return</span> held;</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    }</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span> </div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    <span class="keywordtype">bool</span> offered = number &gt;= 0 &amp;&amp; number &lt; field-&gt;<a class="code hl_variable" href="structSettingField.html#a1b26f28a04acef7e3ea2af0b7e1f1707">enum_count</a>;</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    <span class="keywordflow">return</span> (uint8_t)(offered ? (uint32_t)number : field-&gt;<a class="code hl_variable" href="structSettingField.html#ab9dc0056bfc6811d5be0dd8600042c14">default_num</a>);</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>}</div>
+</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span></div>
+<div class="ttc" id="agroup__lib__settings_html_ga0100d33870811870c4f3caf40aaef2a0"><div class="ttname"><a href="group__lib__settings.html#ga0100d33870811870c4f3caf40aaef2a0">SETTING_NUMBER_NONE</a></div><div class="ttdeci">#define SETTING_NUMBER_NONE</div><div class="ttdoc">What the reader hands over when the phone&#39;s value was not a number at all, such as an empty select or...</div><div class="ttdef"><b>Definition</b> setting_number.h:20</div></div>
+<div class="ttc" id="agroup__lib__settings_html_ga41be4842608abba1703a67d1e933cd7c"><div class="ttname"><a href="group__lib__settings.html#ga41be4842608abba1703a67d1e933cd7c">setting_number_byte</a></div><div class="ttdeci">static uint8_t setting_number_byte(const SettingField *field, int32_t number, uint8_t held)</div><div class="ttdoc">The byte a SETTING_BOOL or a SETTING_ENUM_U8 field stores for a number off the phone.</div><div class="ttdef"><b>Definition</b> setting_number.h:35</div></div>
+<div class="ttc" id="agroup__lib__settings_html_gga8dfa1a122b59a38c38cc2824be723338ae6502b94eb9c2d9511fef893f08cf3be"><div class="ttname"><a href="group__lib__settings.html#gga8dfa1a122b59a38c38cc2824be723338ae6502b94eb9c2d9511fef893f08cf3be">SETTING_BOOL</a></div><div class="ttdeci">@ SETTING_BOOL</div><div class="ttdoc">0 or 1, taken as an int or as digits and sent back as a byte. default_num holds the default</div><div class="ttdef"><b>Definition</b> settings.h:54</div></div>
+<div class="ttc" id="asettings_8h_html"><div class="ttname"><a href="settings_8h.html">settings.h</a></div><div class="ttdoc">The persist API. A per-face SettingField table drives versioned load and save, sanitizing,...</div></div>
+<div class="ttc" id="astructSettingField_html"><div class="ttname"><a href="structSettingField.html">SettingField</a></div><div class="ttdoc">Blueprint for a single setting.</div><div class="ttdef"><b>Definition</b> settings.h:64</div></div>
+<div class="ttc" id="astructSettingField_html_a1b26f28a04acef7e3ea2af0b7e1f1707"><div class="ttname"><a href="structSettingField.html#a1b26f28a04acef7e3ea2af0b7e1f1707">SettingField::enum_count</a></div><div class="ttdeci">uint8_t enum_count</div><div class="ttdoc">How many values are allowed, so the highest is one less, for SETTING_ENUM_U8 only.</div><div class="ttdef"><b>Definition</b> settings.h:70</div></div>
+<div class="ttc" id="astructSettingField_html_ab9dc0056bfc6811d5be0dd8600042c14"><div class="ttname"><a href="structSettingField.html#ab9dc0056bfc6811d5be0dd8600042c14">SettingField::default_num</a></div><div class="ttdeci">uint32_t default_num</div><div class="ttdoc">Default on a fresh install for BOOL and ENUM_U8, and the 0xRRGGBB colour for COLOR.</div><div class="ttdef"><b>Definition</b> settings.h:71</div></div>
+<div class="ttc" id="astructSettingField_html_ae67eb62444a3ef84ce77260694c533c1"><div class="ttname"><a href="structSettingField.html#ae67eb62444a3ef84ce77260694c533c1">SettingField::type</a></div><div class="ttdeci">SettingType type</div><div class="ttdoc">Drives both the wire encoding and the cleanup pass.</div><div class="ttdef"><b>Definition</b> settings.h:67</div></div>
+</div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
-<div id="page-nav" class="page-nav-panel">
-<div id="page-nav-resize-handle"></div>
-<div id="page-nav-tree">
-<div id="page-nav-contents">
-</div><!-- page-nav-contents -->
-</div><!-- page-nav-tree -->
-</div><!-- page-nav -->
 </div><!-- container -->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="navelem"><a href="structHealthHrvConfig.html">HealthHrvConfig</a></li>
+    <li class="navelem"><b>src</b></li><li class="navelem"><b>c</b></li><li class="navelem"><b>pebble</b></li><li class="navelem"><b>system</b></li><li class="navelem"><b>settings</b></li><li class="navelem"><a href="setting__number_8h.html">setting_number.h</a></li>
     <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>

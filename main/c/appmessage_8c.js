@@ -35,7 +35,6 @@ var appmessage_8c =
     [ "enqueue_shown", "appmessage_8c.html#a0634e145e1fa9873a56bbc18a35e01f8", null ],
     [ "inbox_dropped_callback", "appmessage_8c.html#a84466f8e93f6160cfe1de858608d07ce", null ],
     [ "inbox_received_callback", "appmessage_8c.html#a0d534305af0a10edbc3c427bae3e975c", null ],
-    [ "kind_has_key", "appmessage_8c.html#ab81a6739f4c1e01e98a42af4a9a83b96", null ],
     [ "outbox_failed_callback", "appmessage_8c.html#a6b185c8da29188c8cae40cdca98e100b", null ],
     [ "outbox_sent_callback", "appmessage_8c.html#a0369d40d54958ca96f392694cf507399", null ],
     [ "pump", "appmessage_8c.html#a5f7778c42828f5ddb907706658b382e8", null ],

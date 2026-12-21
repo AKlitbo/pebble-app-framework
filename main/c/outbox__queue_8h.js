@@ -17,9 +17,11 @@ var outbox__queue_8h =
       [ "OUTBOX_FRAMES", "group__lib__io.html#gga247b62ae1a0fa87cef6e3e8b7f738f17a9891bb012ea027ddba018ec43085f41e", null ],
       [ "OUTBOX_CRYPTO", "group__lib__io.html#gga247b62ae1a0fa87cef6e3e8b7f738f17a451f37dfc9dc5e2d1e57ba5ddbf59c08", null ]
     ] ],
+    [ "outbox_append", "group__lib__io.html#gaf73ae5a76593fd065f11695828467c63", null ],
     [ "outbox_busy", "group__lib__io.html#ga2c94fc09107a6527a82ec145fd784a9d", null ],
     [ "outbox_clear", "group__lib__io.html#ga7a65d4b95956b231936a0de61759fca9", null ],
     [ "outbox_hold_failed", "group__lib__io.html#ga1a93146eec16ce495449829a38274d31", null ],
+    [ "outbox_holds", "group__lib__io.html#ga3a9da78397613b68ff0e70fd4b993fc4", null ],
     [ "outbox_pending", "group__lib__io.html#ga6f6fa750435ac4704bb55298be9b7e27", null ],
     [ "outbox_pop_front", "group__lib__io.html#gaa5025f0a1f281cb9b6b3f74c2a7f7481", null ],
     [ "outbox_push", "group__lib__io.html#ga219aad77cbe9215d9c3cd1aacd33a457", null ],

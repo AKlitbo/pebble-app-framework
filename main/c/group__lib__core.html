@@ -344,6 +344,14 @@ Files</h2></td></tr>
 <tr class="memdesc:font__slots_8h"><td class="mdescLeft">&#160;</td><td class="mdescRight">The decisions behind the font registry: who owns each slot's font, when a swap has nothing to do, and when a font can be freed. <br /></td></tr>
 <tr class="memitem:src_2Fc_2Fcore_2Fui_2Fframe_5Fshow_2Eh" id="r_src_2Fc_2Fcore_2Fui_2Fframe_5Fshow_2Eh"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="frame__show_8h.html">src/c/core/ui/frame_show.h</a></td></tr>
 <tr class="memdesc:frame__show_8h"><td class="mdescLeft">&#160;</td><td class="mdescRight">Decides what a face with served frames shows when the frame it wants is not on the watch. <br /></td></tr>
+<tr class="memitem:src_2Fc_2Fcore_2Fui_2Ficon_5Fpack_2Ec" id="r_src_2Fc_2Fcore_2Fui_2Ficon_5Fpack_2Ec"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="icon__pack_8c.html">src/c/core/ui/icon_pack.c</a></td></tr>
+<tr class="memdesc:icon__pack_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads where one icon sits in a pack. See the header for the layout. <br /></td></tr>
+<tr class="memitem:src_2Fc_2Fcore_2Fui_2Ficon_5Fpack_2Eh" id="r_src_2Fc_2Fcore_2Fui_2Ficon_5Fpack_2Eh"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="icon__pack_8h.html">src/c/core/ui/icon_pack.h</a></td></tr>
+<tr class="memdesc:icon__pack_8h"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads where one icon sits in a pack, a raw resource holding a whole set of icons. <br /></td></tr>
+<tr class="memitem:src_2Fc_2Fcore_2Fui_2Fring_5Fletter_2Ec" id="r_src_2Fc_2Fcore_2Fui_2Fring_5Fletter_2Ec"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="ring__letter_8c.html">src/c/core/ui/ring_letter.c</a></td></tr>
+<tr class="memdesc:ring__letter_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads a packed letter outline and works out how much of each pixel it covers. <br /></td></tr>
+<tr class="memitem:src_2Fc_2Fcore_2Fui_2Fring_5Fletter_2Eh" id="r_src_2Fc_2Fcore_2Fui_2Fring_5Fletter_2Eh"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="ring__letter_8h.html">src/c/core/ui/ring_letter.h</a></td></tr>
+<tr class="memdesc:ring__letter_8h"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads a packed letter outline and works out how much of each pixel it covers. <br /></td></tr>
 <tr class="memitem:src_2Fc_2Fcore_2Funits_2Fdistance_2Ec" id="r_src_2Fc_2Fcore_2Funits_2Fdistance_2Ec"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="distance_8c.html">src/c/core/units/distance.c</a></td></tr>
 <tr class="memdesc:distance_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pure distance conversions and formatting, no SDK behind them. <br /></td></tr>
 <tr class="memitem:src_2Fc_2Fcore_2Funits_2Fdistance_2Eh" id="r_src_2Fc_2Fcore_2Funits_2Fdistance_2Eh"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="distance_8h.html">src/c/core/units/distance.h</a></td></tr>
@@ -446,6 +454,14 @@ Data Structures</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The registry's tables, one entry a slot in each.  <a href="structFontSlots.html#details">More...</a><br /></td></tr>
 <tr class="memitem:FrameHold" id="r_FrameHold"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structFrameHold.html">FrameHold</a></td></tr>
 <tr class="memitem:FrameShowStep" id="r_FrameShowStep"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structFrameShowStep.html">FrameShowStep</a></td></tr>
+<tr class="memitem:PackedIcon" id="r_PackedIcon"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structPackedIcon.html">PackedIcon</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One icon in a pack.  <a href="structPackedIcon.html#details">More...</a><br /></td></tr>
+<tr class="memitem:RingPoint" id="r_RingPoint"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structRingPoint.html">RingPoint</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A place on the screen, in 1/16ths of a pixel.  <a href="structRingPoint.html#details">More...</a><br /></td></tr>
+<tr class="memitem:RingLetter" id="r_RingLetter"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structRingLetter.html">RingLetter</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One letter's outlines, pointing into the bytes they were read from.  <a href="structRingLetter.html#details">More...</a><br /></td></tr>
+<tr class="memitem:RingCover" id="r_RingCover"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structRingCover.html">RingCover</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A picture of how much of each pixel is covered, 0 to 3, four pixels to a byte.  <a href="structRingCover.html#details">More...</a><br /></td></tr>
 <tr class="memitem:WeatherMessage" id="r_WeatherMessage"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structWeatherMessage.html">WeatherMessage</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One weather message as the transport read it, before anything is kept.  <a href="structWeatherMessage.html#details">More...</a><br /></td></tr>
 <tr class="memitem:WeatherState" id="r_WeatherState"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structWeatherState.html">WeatherState</a></td></tr>
@@ -516,14 +532,14 @@ Macros</h2></td></tr>
 #define&#160;</td><td class="memItemRight"><b>GOALS_CALORIES_COUNT</b>&#160;&#160;&#160;6</td></tr>
 <tr class="memdesc:gababbb2d611b78a66c6555ba6deb9c311"><td class="mdescLeft">&#160;</td><td class="mdescRight">How many calorie goals the page offers, from 500 to 3,000 kcal. <br /></td></tr>
 <tr class="memitem:ga9aa2223ab51a75abd6ea2770d3b5b306" id="r_ga9aa2223ab51a75abd6ea2770d3b5b306"><td class="memItemLeft"><a id="ga9aa2223ab51a75abd6ea2770d3b5b306" name="ga9aa2223ab51a75abd6ea2770d3b5b306"></a>
-#define&#160;</td><td class="memItemRight"><b>GOALS_ACTIVE_COUNT</b>&#160;&#160;&#160;5</td></tr>
-<tr class="memdesc:ga9aa2223ab51a75abd6ea2770d3b5b306"><td class="mdescLeft">&#160;</td><td class="mdescRight">How many active minute goals the page offers, from 15 to 90 minutes. <br /></td></tr>
+#define&#160;</td><td class="memItemRight"><b>GOALS_ACTIVE_COUNT</b>&#160;&#160;&#160;6</td></tr>
+<tr class="memdesc:ga9aa2223ab51a75abd6ea2770d3b5b306"><td class="mdescLeft">&#160;</td><td class="mdescRight">How many active minute goals the page offers, from 15 to 120 minutes. <br /></td></tr>
 <tr class="memitem:gaa47b70e875f3592b0e9282c2052c97e1" id="r_gaa47b70e875f3592b0e9282c2052c97e1"><td class="memItemLeft"><a id="gaa47b70e875f3592b0e9282c2052c97e1" name="gaa47b70e875f3592b0e9282c2052c97e1"></a>
 #define&#160;</td><td class="memItemRight"><b>GOALS_SLEEP_COUNT</b>&#160;&#160;&#160;5</td></tr>
 <tr class="memdesc:gaa47b70e875f3592b0e9282c2052c97e1"><td class="mdescLeft">&#160;</td><td class="mdescRight">How many sleep goals the page offers, from 6 to 10 hours. <br /></td></tr>
 <tr class="memitem:gac1411d018ff4bd6f7fc23ec4b5be7b65" id="r_gac1411d018ff4bd6f7fc23ec4b5be7b65"><td class="memItemLeft"><a id="gac1411d018ff4bd6f7fc23ec4b5be7b65" name="gac1411d018ff4bd6f7fc23ec4b5be7b65"></a>
-#define&#160;</td><td class="memItemRight"><b>GOALS_HR_COUNT</b>&#160;&#160;&#160;6</td></tr>
-<tr class="memdesc:gac1411d018ff4bd6f7fc23ec4b5be7b65"><td class="mdescLeft">&#160;</td><td class="mdescRight">How many heart rate limits the page offers, from 150 to 200 bpm. <br /></td></tr>
+#define&#160;</td><td class="memItemRight"><b>GOALS_HR_COUNT</b>&#160;&#160;&#160;9</td></tr>
+<tr class="memdesc:gac1411d018ff4bd6f7fc23ec4b5be7b65"><td class="mdescLeft">&#160;</td><td class="mdescRight">How many heart rate limits the page offers, from 120 to 200 bpm. <br /></td></tr>
 <tr class="memitem:gae3dd69cb6828ef994edacf5f710a0707" id="r_gae3dd69cb6828ef994edacf5f710a0707"><td class="memItemLeft"><a id="gae3dd69cb6828ef994edacf5f710a0707" name="gae3dd69cb6828ef994edacf5f710a0707"></a>
 #define&#160;</td><td class="memItemRight"><b>HR_DAY_HOURS</b>&#160;&#160;&#160;24</td></tr>
 <tr class="memdesc:gae3dd69cb6828ef994edacf5f710a0707"><td class="mdescLeft">&#160;</td><td class="mdescRight">Today's hours from midnight. <br /></td></tr>
@@ -619,6 +635,33 @@ Macros</h2></td></tr>
 #define&#160;</td><td class="memItemRight"><b>LAYOUT_INT_MAX</b>&#160;&#160;&#160;9999</td></tr>
 <tr class="memdesc:ga19726e59e3c59c41210823d2d3dac836"><td class="mdescLeft">&#160;</td><td class="mdescRight">The biggest number a layout field holds. Nothing the builder writes comes close. <br /></td></tr>
 <tr class="memitem:ga3c67c109edbbdab44304618301470a60" id="r_ga3c67c109edbbdab44304618301470a60"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ga3c67c109edbbdab44304618301470a60">FMT_SCALED_PLACES_MAX</a>&#160;&#160;&#160;9</td></tr>
+<tr class="memitem:ga6cb73db4b7877b199cc5ef81e826cc7e" id="r_ga6cb73db4b7877b199cc5ef81e826cc7e"><td class="memItemLeft"><a id="ga6cb73db4b7877b199cc5ef81e826cc7e" name="ga6cb73db4b7877b199cc5ef81e826cc7e"></a>
+#define&#160;</td><td class="memItemRight"><b>ICON_PACK_HEAD</b>&#160;&#160;&#160;1</td></tr>
+<tr class="memdesc:ga6cb73db4b7877b199cc5ef81e826cc7e"><td class="mdescLeft">&#160;</td><td class="mdescRight">the bytes before the first icon's entry, which hold the count <br /></td></tr>
+<tr class="memitem:ga53ac73b3cbf5afba718974a67896752d" id="r_ga53ac73b3cbf5afba718974a67896752d"><td class="memItemLeft"><a id="ga53ac73b3cbf5afba718974a67896752d" name="ga53ac73b3cbf5afba718974a67896752d"></a>
+#define&#160;</td><td class="memItemRight"><b>ICON_PACK_ENTRY</b>&#160;&#160;&#160;4</td></tr>
+<tr class="memdesc:ga53ac73b3cbf5afba718974a67896752d"><td class="mdescLeft">&#160;</td><td class="mdescRight">the bytes in one icon's entry <br /></td></tr>
+<tr class="memitem:ga73c90f11f8b44800ae44bbc99b1059e6" id="r_ga73c90f11f8b44800ae44bbc99b1059e6"><td class="memItemLeft"><a id="ga73c90f11f8b44800ae44bbc99b1059e6" name="ga73c90f11f8b44800ae44bbc99b1059e6"></a>
+#define&#160;</td><td class="memItemRight"><b>RING_SUB</b>&#160;&#160;&#160;16</td></tr>
+<tr class="memdesc:ga73c90f11f8b44800ae44bbc99b1059e6"><td class="mdescLeft">&#160;</td><td class="mdescRight">a pixel is this many steps across <br /></td></tr>
+<tr class="memitem:gaddffd2b5bd8001f1b9ff7b39db9a8d6c" id="r_gaddffd2b5bd8001f1b9ff7b39db9a8d6c"><td class="memItemLeft"><a id="gaddffd2b5bd8001f1b9ff7b39db9a8d6c" name="gaddffd2b5bd8001f1b9ff7b39db9a8d6c"></a>
+#define&#160;</td><td class="memItemRight"><b>RING_SUB_SHIFT</b>&#160;&#160;&#160;4</td></tr>
+<tr class="memdesc:gaddffd2b5bd8001f1b9ff7b39db9a8d6c"><td class="mdescLeft">&#160;</td><td class="mdescRight">the shift right that takes steps to whole pixels, rounding down below zero too <br /></td></tr>
+<tr class="memitem:gab06a9f8ac4a6f8dfa2ac6b66533d7a83" id="r_gab06a9f8ac4a6f8dfa2ac6b66533d7a83"><td class="memItemLeft"><a id="gab06a9f8ac4a6f8dfa2ac6b66533d7a83" name="gab06a9f8ac4a6f8dfa2ac6b66533d7a83"></a>
+#define&#160;</td><td class="memItemRight"><b>RING_LETTER_FIRST</b>&#160;&#160;&#160;' '</td></tr>
+<tr class="memdesc:gab06a9f8ac4a6f8dfa2ac6b66533d7a83"><td class="mdescLeft">&#160;</td><td class="mdescRight">the first character a resource holds <br /></td></tr>
+<tr class="memitem:ga974fa6e516365da054b0b0565bac86b6" id="r_ga974fa6e516365da054b0b0565bac86b6"><td class="memItemLeft"><a id="ga974fa6e516365da054b0b0565bac86b6" name="ga974fa6e516365da054b0b0565bac86b6"></a>
+#define&#160;</td><td class="memItemRight"><b>RING_LETTER_LAST</b>&#160;&#160;&#160;'Z'</td></tr>
+<tr class="memdesc:ga974fa6e516365da054b0b0565bac86b6"><td class="mdescLeft">&#160;</td><td class="mdescRight">the last one, so a word is in capitals <br /></td></tr>
+<tr class="memitem:ga3acf6bd5393aa21d477b2fb9afbe39c3" id="r_ga3acf6bd5393aa21d477b2fb9afbe39c3"><td class="memItemLeft"><a id="ga3acf6bd5393aa21d477b2fb9afbe39c3" name="ga3acf6bd5393aa21d477b2fb9afbe39c3"></a>
+#define&#160;</td><td class="memItemRight"><b>RING_LETTER_UNITS</b>&#160;&#160;&#160;200</td></tr>
+<tr class="memdesc:ga3acf6bd5393aa21d477b2fb9afbe39c3"><td class="mdescLeft">&#160;</td><td class="mdescRight">lengths in an outline are this many to the font's size <br /></td></tr>
+<tr class="memitem:gaa55ad9080b6601e4465fc85065a97f93" id="r_gaa55ad9080b6601e4465fc85065a97f93"><td class="memItemLeft"><a id="gaa55ad9080b6601e4465fc85065a97f93" name="gaa55ad9080b6601e4465fc85065a97f93"></a>
+#define&#160;</td><td class="memItemRight"><b>RING_LETTER_ORIGIN_X</b>&#160;&#160;&#160;20</td></tr>
+<tr class="memdesc:gaa55ad9080b6601e4465fc85065a97f93"><td class="mdescLeft">&#160;</td><td class="mdescRight">added to every x, so one left of the letter's start fits a byte <br /></td></tr>
+<tr class="memitem:gad43d20d8ec481be92e6ff8e17df4df17" id="r_gad43d20d8ec481be92e6ff8e17df4df17"><td class="memItemLeft"><a id="gad43d20d8ec481be92e6ff8e17df4df17" name="gad43d20d8ec481be92e6ff8e17df4df17"></a>
+#define&#160;</td><td class="memItemRight"><b>RING_LETTER_ORIGIN_Y</b>&#160;&#160;&#160;50</td></tr>
+<tr class="memdesc:gad43d20d8ec481be92e6ff8e17df4df17"><td class="mdescLeft">&#160;</td><td class="mdescRight">added to every y, so one under the line does too <br /></td></tr>
 <tr class="memitem:gace94f04d01ec6679143f9937fc0d7d35" id="r_gace94f04d01ec6679143f9937fc0d7d35"><td class="memItemLeft"><a id="gace94f04d01ec6679143f9937fc0d7d35" name="gace94f04d01ec6679143f9937fc0d7d35"></a>
 #define&#160;</td><td class="memItemRight"><b>WEATHER_GROUP_CURRENT</b>&#160;&#160;&#160;(1u &lt;&lt; 0)</td></tr>
 <tr class="memdesc:gace94f04d01ec6679143f9937fc0d7d35"><td class="mdescLeft">&#160;</td><td class="mdescRight">The current temperature and sky arrived. <br /></td></tr>
@@ -1066,6 +1109,16 @@ Functions</h2></td></tr>
 <tr class="memdesc:gabaaa183ec69891d036f0ac1f8eaf3dd9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Works out what to show.  <br /></td></tr>
 <tr class="memitem:ga75ce50fd71b81cccce9a5a5a4ca1b560" id="r_ga75ce50fd71b81cccce9a5a5a4ca1b560"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga75ce50fd71b81cccce9a5a5a4ca1b560">frame_show_hold_over</a> (<a class="el" href="structFrameHold.html">FrameHold</a> *hold)</td></tr>
 <tr class="memdesc:ga75ce50fd71b81cccce9a5a5a4ca1b560"><td class="mdescLeft">&#160;</td><td class="mdescRight">Marks the hold run out, so the next decide for its frame shows the fallback.  <br /></td></tr>
+<tr class="memitem:gafdbbfc4c3d85edb1b1e21aed76b84176" id="r_gafdbbfc4c3d85edb1b1e21aed76b84176"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#gafdbbfc4c3d85edb1b1e21aed76b84176">icon_pack_read</a> (const uint8_t *entry, uint32_t pack_size, <a class="el" href="structPackedIcon.html">PackedIcon</a> *icon)</td></tr>
+<tr class="memdesc:gafdbbfc4c3d85edb1b1e21aed76b84176"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads an icon's entry, refusing one whose pixels run past the end of the pack.  <br /></td></tr>
+<tr class="memitem:gab22817af725be7ae9636f21c1e023bd2" id="r_gab22817af725be7ae9636f21c1e023bd2"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#gab22817af725be7ae9636f21c1e023bd2">ring_letter_read</a> (const uint8_t *block, size_t length, <a class="el" href="structRingLetter.html">RingLetter</a> *out)</td></tr>
+<tr class="memdesc:gab22817af725be7ae9636f21c1e023bd2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads a letter's outlines out of its bytes.  <br /></td></tr>
+<tr class="memitem:ga37f6917c1505144bb0c81e215f98479f" id="r_ga37f6917c1505144bb0c81e215f98479f"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#ga37f6917c1505144bb0c81e215f98479f">ring_cover_stride</a> (int width)</td></tr>
+<tr class="memdesc:ga37f6917c1505144bb0c81e215f98479f"><td class="mdescLeft">&#160;</td><td class="mdescRight">How many bytes a row of a picture takes.  <br /></td></tr>
+<tr class="memitem:gad24c53ddc4ec71440862bb9a2f250792" id="r_gad24c53ddc4ec71440862bb9a2f250792"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#gad24c53ddc4ec71440862bb9a2f250792">ring_cover_at</a> (const <a class="el" href="structRingCover.html">RingCover</a> *picture, int column, int row)</td></tr>
+<tr class="memdesc:gad24c53ddc4ec71440862bb9a2f250792"><td class="mdescLeft">&#160;</td><td class="mdescRight">How covered one pixel is.  <br /></td></tr>
+<tr class="memitem:gad7789687639eb7721352ba1222daf84d" id="r_gad7789687639eb7721352ba1222daf84d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#gad7789687639eb7721352ba1222daf84d">ring_letter_cover</a> (<a class="el" href="structRingCover.html">RingCover</a> *picture, const <a class="el" href="structRingLetter.html">RingLetter</a> *letter, const <a class="el" href="structRingPoint.html">RingPoint</a> *placed, bool bold, uint8_t *hits)</td></tr>
+<tr class="memdesc:gad7789687639eb7721352ba1222daf84d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds a letter to a picture. A pixel two letters touch keeps whichever covers more of it.  <br /></td></tr>
 <tr class="memitem:gadad9778fe90b71058c77ee83f2f26e2e" id="r_gadad9778fe90b71058c77ee83f2f26e2e"><td class="memItemLeft">const char *&#160;</td><td class="memItemRight"><a class="el" href="#gadad9778fe90b71058c77ee83f2f26e2e">distance_unit</a> (bool miles)</td></tr>
 <tr class="memdesc:gadad9778fe90b71058c77ee83f2f26e2e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Unit label for the current distance mode ("MI" or "KM").  <br /></td></tr>
 <tr class="memitem:ga93901c7cecf40133c250e13cf5cdb4bd" id="r_ga93901c7cecf40133c250e13cf5cdb4bd"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga93901c7cecf40133c250e13cf5cdb4bd">distance_format_value</a> (char *buffer, size_t size, int meters, bool miles)</td></tr>
@@ -5049,6 +5102,43 @@ Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="gafdbbfc4c3d85edb1b1e21aed76b84176" name="gafdbbfc4c3d85edb1b1e21aed76b84176"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gafdbbfc4c3d85edb1b1e21aed76b84176">&#9670;&#160;</a></span>icon_pack_read()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool icon_pack_read </td>
+          <td>(</td>
+          <td class="paramtype">const uint8_t *</td>          <td class="paramname"><span class="paramname"><em>entry</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>pack_size</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structPackedIcon.html">PackedIcon</a> *</td>          <td class="paramname"><span class="paramname"><em>icon</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Reads an icon's entry, refusing one whose pixels run past the end of the pack. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">entry</td><td>The icon's ICON_PACK_ENTRY bytes. </td></tr>
+    <tr><td class="paramname">pack_size</td><td>How many bytes the whole pack is. </td></tr>
+    <tr><td class="paramname">icon</td><td>Filled with the icon, when the entry is sound. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>False for an empty icon or one that does not fit the pack. </dd></dl>
+
+</div>
+</div>
 <a id="gadb8a7e98c9c67c5167942ae96433c21f" name="gadb8a7e98c9c67c5167942ae96433c21f"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#gadb8a7e98c9c67c5167942ae96433c21f">&#9670;&#160;</a></span>layout_has_any_block()</h2>
 
@@ -5978,6 +6068,154 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The value the four bytes encode. </dd></dl>
+
+</div>
+</div>
+<a id="gad24c53ddc4ec71440862bb9a2f250792" name="gad24c53ddc4ec71440862bb9a2f250792"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gad24c53ddc4ec71440862bb9a2f250792">&#9670;&#160;</a></span>ring_cover_at()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int ring_cover_at </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structRingCover.html">RingCover</a> *</td>          <td class="paramname"><span class="paramname"><em>picture</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>column</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>row</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>How covered one pixel is. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">picture</td><td>The picture. </td></tr>
+    <tr><td class="paramname">column</td><td>The pixel, from the picture's left. </td></tr>
+    <tr><td class="paramname">row</td><td>The pixel, from its top. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>0 for none of it to 3 for all of it. </dd></dl>
+
+</div>
+</div>
+<a id="ga37f6917c1505144bb0c81e215f98479f" name="ga37f6917c1505144bb0c81e215f98479f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga37f6917c1505144bb0c81e215f98479f">&#9670;&#160;</a></span>ring_cover_stride()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t ring_cover_stride </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>width</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>How many bytes a row of a picture takes. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">width</td><td>The picture's width in pixels. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The bytes. </dd></dl>
+
+</div>
+</div>
+<a id="gad7789687639eb7721352ba1222daf84d" name="gad7789687639eb7721352ba1222daf84d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gad7789687639eb7721352ba1222daf84d">&#9670;&#160;</a></span>ring_letter_cover()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ring_letter_cover </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structRingCover.html">RingCover</a> *</td>          <td class="paramname"><span class="paramname"><em>picture</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structRingLetter.html">RingLetter</a> *</td>          <td class="paramname"><span class="paramname"><em>letter</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structRingPoint.html">RingPoint</a> *</td>          <td class="paramname"><span class="paramname"><em>placed</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>bold</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t *</td>          <td class="paramname"><span class="paramname"><em>hits</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Adds a letter to a picture. A pixel two letters touch keeps whichever covers more of it. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">picture</td><td>The picture. Anything of the letter outside it is left off. </td></tr>
+    <tr><td class="paramname">letter</td><td>The letter. </td></tr>
+    <tr><td class="paramname">placed</td><td>Its points on the screen, one for each of the letter's, in order. </td></tr>
+    <tr><td class="paramname">bold</td><td>Counts a partly covered pixel for more, which keeps thin strokes from fading. </td></tr>
+    <tr><td class="paramname">hits</td><td>A byte for each column of the picture, used as it goes. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gab22817af725be7ae9636f21c1e023bd2" name="gab22817af725be7ae9636f21c1e023bd2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gab22817af725be7ae9636f21c1e023bd2">&#9670;&#160;</a></span>ring_letter_read()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool ring_letter_read </td>
+          <td>(</td>
+          <td class="paramtype">const uint8_t *</td>          <td class="paramname"><span class="paramname"><em>block</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>length</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structRingLetter.html">RingLetter</a> *</td>          <td class="paramname"><span class="paramname"><em>out</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Reads a letter's outlines out of its bytes. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">block</td><td>The letter's bytes, which have to outlive the letter. </td></tr>
+    <tr><td class="paramname">length</td><td>How many there are. </td></tr>
+    <tr><td class="paramname">out</td><td>Filled in with the letter. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>False when the bytes run out before the points do, and the letter is not to be drawn. </dd></dl>
 
 </div>
 </div>

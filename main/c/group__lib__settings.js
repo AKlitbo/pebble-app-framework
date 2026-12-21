@@ -1,6 +1,7 @@
 var group__lib__settings =
 [
     [ "plugin_source.h", "plugin__source_8h.html", null ],
+    [ "setting_number.h", "setting__number_8h.html", null ],
     [ "setting_values.h", "setting__values_8h.html", null ],
     [ "settings.c", "settings_8c.html", null ],
     [ "settings.h", "settings_8h.html", null ],
@@ -74,6 +75,7 @@ var group__lib__settings =
     [ "PLUGIN_SOURCE_VERSION", "group__lib__settings.html#ga2443bbd036bbbdda30abfa06a473bdd0", null ],
     [ "PLUGIN_SOURCE_WEATHER_FIELD", "group__lib__settings.html#gadefc10b23da283a35b2957a7e6e6082c", null ],
     [ "PLUGIN_SOURCE_WEATHER_LEN", "group__lib__settings.html#ga990cbb3116efef955c98d6f789302b35", null ],
+    [ "SETTING_NUMBER_NONE", "group__lib__settings.html#ga0100d33870811870c4f3caf40aaef2a0", null ],
     [ "SETTINGS_BLOB", "group__lib__settings.html#ga3af4893cdd074306b3fcc30df1cb8a00", null ],
     [ "SETTINGS_BLOB_SIZE", "group__lib__settings.html#ga9f418302396c6aa0b9d2bc9a2e75a9b0", null ],
     [ "SETTINGS_CHAIN_EACH", "group__lib__settings.html#gac06564560a442b796c3ae56c1be2f4a9", null ],
@@ -146,7 +148,7 @@ var group__lib__settings =
       [ "VIBE_DOUBLE", "group__lib__settings.html#gga7b8aec224cacf74446d899e5eaab0819ad39a0395f1a3f01c96f7ea467c9bbc26", null ],
       [ "VIBE_COUNT", "group__lib__settings.html#gga7b8aec224cacf74446d899e5eaab0819a1415e32b1347a563573ba9ce377f4856", null ]
     ] ],
-    [ "plugin_source_write_needed", "group__lib__settings.html#ga54bef5368ed91eec6a9cfef4521c6e02", null ],
+    [ "setting_number_byte", "group__lib__settings.html#ga41be4842608abba1703a67d1e933cd7c", null ],
     [ "settings_apply_inbox", "group__lib__settings.html#ga226c66180fb376a5888b279eca034417", null ],
     [ "settings_chain_first", "group__lib__settings.html#gab3b5e81aea94a408da290199d66c0800", null ],
     [ "settings_chain_has_field", "group__lib__settings.html#ga501156d20707f95fbf16d066f4120fd4", null ],

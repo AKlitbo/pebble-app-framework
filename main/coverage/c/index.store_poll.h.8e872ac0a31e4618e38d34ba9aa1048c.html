@@ -116,21 +116,21 @@
   </div>
   <div class="Box-row Box-row--focus-gray py-2 d-flex">
     <div role="gridcell" class="color-fg-muted flex-auto min-width-0 col-md-2"><a href="#l43">store_poll_due (src/c/pebble/io/stores/store_poll.h:43)</a>    </div>
-    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="13">called 13 times</div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="8">called 8 times</div>
     <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
     <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
     <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
   </div>
   <div class="Box-row Box-row--focus-gray py-2 d-flex">
     <div role="gridcell" class="color-fg-muted flex-auto min-width-0 col-md-2"><a href="#l26">store_poll_next (src/c/pebble/io/stores/store_poll.h:26)</a>    </div>
-    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="26">called 26 times</div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="13">called 13 times</div>
     <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
     <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">-%</div>
     <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
   </div>
   <div class="Box-row Box-row--focus-gray py-2 d-flex">
     <div role="gridcell" class="color-fg-muted flex-auto min-width-0 col-md-2"><a href="#l77">store_poll_reconnect_due (src/c/pebble/io/stores/store_poll.h:77)</a>    </div>
-    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="9">called 9 times</div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="5">called 5 times</div>
     <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
     <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
     <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
@@ -342,7 +342,7 @@
         <td class="lineno"><a id="l26" href="#l26">26</a></td>
         <td class="linebranch">
         </td>
-        <td class="linecount coveredLine show_coveredLine">26</td>
+        <td class="linecount coveredLine show_coveredLine">13</td>
         <td class="src  coveredLine show_coveredLine"><span class="k">static</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="kt">time_t</span><span class="w"> </span><span class="nf">store_poll_next</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">poll_min</span><span class="p">,</span><span class="w"> </span><span class="kt">time_t</span><span class="w"> </span><span class="n">now</span><span class="p">)</span></td>
       </tr>
       <tr class="source-line">
@@ -356,14 +356,14 @@
         <td class="lineno"><a id="l28" href="#l28">28</a></td>
         <td class="linebranch">
         </td>
-        <td class="linecount coveredLine show_coveredLine">26</td>
+        <td class="linecount coveredLine show_coveredLine">13</td>
         <td class="src  coveredLine show_coveredLine"><span class="w">    </span><span class="kt">time_t</span><span class="w"> </span><span class="n">interval</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">time_t</span><span class="p">)</span><span class="n">poll_min</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">SECONDS_PER_MINUTE</span><span class="p">;</span></td>
       </tr>
       <tr class="source-line">
         <td class="lineno"><a id="l29" href="#l29">29</a></td>
         <td class="linebranch">
         </td>
-        <td class="linecount coveredLine show_coveredLine">26</td>
+        <td class="linecount coveredLine show_coveredLine">13</td>
         <td class="src  coveredLine show_coveredLine"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">((</span><span class="n">now</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">interval</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">interval</span><span class="p">;</span></td>
       </tr>
       <tr class="source-line">
@@ -461,7 +461,7 @@
         <td class="lineno"><a id="l43" href="#l43">43</a></td>
         <td class="linebranch">
         </td>
-        <td class="linecount coveredLine show_coveredLine">13</td>
+        <td class="linecount coveredLine show_coveredLine">8</td>
         <td class="src  coveredLine show_coveredLine"><span class="k">static</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="nf">store_poll_due</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">poll_min</span><span class="p">,</span><span class="w"> </span><span class="kt">time_t</span><span class="w"> </span><span class="o">*</span><span class="n">next</span><span class="p">,</span><span class="w"> </span><span class="kt">time_t</span><span class="w"> </span><span class="n">now</span><span class="p">)</span></td>
       </tr>
       <tr class="source-line">
@@ -478,11 +478,11 @@
             <summary class="linebranchSummary">2/2</summary>
             <div class="linebranchContents">
               <div class="takenBranch">&check; Branch 2 &rightarrow; 3 taken 2 times.</div>
-              <div class="takenBranch">&check; Branch 2 &rightarrow; 4 taken 11 times.</div>
+              <div class="takenBranch">&check; Branch 2 &rightarrow; 4 taken 6 times.</div>
             </div>
           </details>
         </td>
-        <td class="linecount coveredLine show_coveredLine">13</td>
+        <td class="linecount coveredLine show_coveredLine">8</td>
         <td class="src  coveredLine show_coveredLine"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">poll_min</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span></td>
       </tr>
       <tr class="source-line">
@@ -517,7 +517,7 @@
         <td class="lineno"><a id="l50" href="#l50">50</a></td>
         <td class="linebranch">
         </td>
-        <td class="linecount coveredLine show_coveredLine">11</td>
+        <td class="linecount coveredLine show_coveredLine">6</td>
         <td class="src  coveredLine show_coveredLine"><span class="w">    </span><span class="kt">time_t</span><span class="w"> </span><span class="n">interval</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">time_t</span><span class="p">)</span><span class="n">poll_min</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">SECONDS_PER_MINUTE</span><span class="p">;</span></td>
       </tr>
       <tr class="source-line">
@@ -527,11 +527,11 @@
             <summary class="linebranchSummary">2/2</summary>
             <div class="linebranchContents">
               <div class="takenBranch">&check; Branch 4 &rightarrow; 5 taken 1 time.</div>
-              <div class="takenBranch">&check; Branch 4 &rightarrow; 7 taken 10 times.</div>
+              <div class="takenBranch">&check; Branch 4 &rightarrow; 7 taken 5 times.</div>
             </div>
           </details>
         </td>
-        <td class="linecount coveredLine show_coveredLine">11</td>
+        <td class="linecount coveredLine show_coveredLine">6</td>
         <td class="src  coveredLine show_coveredLine"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="n">next</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">now</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">interval</span><span class="p">)</span></td>
       </tr>
       <tr class="source-line">
@@ -568,12 +568,12 @@
           <details class="linebranchDetails">
             <summary class="linebranchSummary">2/2</summary>
             <div class="linebranchContents">
-              <div class="takenBranch">&check; Branch 7 &rightarrow; 8 taken 5 times.</div>
-              <div class="takenBranch">&check; Branch 7 &rightarrow; 9 taken 6 times.</div>
+              <div class="takenBranch">&check; Branch 7 &rightarrow; 8 taken 4 times.</div>
+              <div class="takenBranch">&check; Branch 7 &rightarrow; 9 taken 2 times.</div>
             </div>
           </details>
         </td>
-        <td class="linecount coveredLine show_coveredLine">11</td>
+        <td class="linecount coveredLine show_coveredLine">6</td>
         <td class="src  coveredLine show_coveredLine"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">now</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="o">*</span><span class="n">next</span><span class="p">)</span></td>
       </tr>
       <tr class="source-line">
@@ -587,7 +587,7 @@
         <td class="lineno"><a id="l58" href="#l58">58</a></td>
         <td class="linebranch">
         </td>
-        <td class="linecount coveredLine show_coveredLine">5</td>
+        <td class="linecount coveredLine show_coveredLine">4</td>
         <td class="src  coveredLine show_coveredLine"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span></td>
       </tr>
       <tr class="source-line">
@@ -608,14 +608,14 @@
         <td class="lineno"><a id="l61" href="#l61">61</a></td>
         <td class="linebranch">
         </td>
-        <td class="linecount coveredLine show_coveredLine">6</td>
+        <td class="linecount coveredLine show_coveredLine">2</td>
         <td class="src  coveredLine show_coveredLine"><span class="w">    </span><span class="o">*</span><span class="n">next</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">store_poll_next</span><span class="p">(</span><span class="n">poll_min</span><span class="p">,</span><span class="w"> </span><span class="n">now</span><span class="p">);</span></td>
       </tr>
       <tr class="source-line">
         <td class="lineno"><a id="l62" href="#l62">62</a></td>
         <td class="linebranch">
         </td>
-        <td class="linecount coveredLine show_coveredLine">6</td>
+        <td class="linecount coveredLine show_coveredLine">2</td>
         <td class="src  coveredLine show_coveredLine"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span></td>
       </tr>
       <tr class="source-line">
@@ -720,7 +720,7 @@
         <td class="lineno"><a id="l77" href="#l77">77</a></td>
         <td class="linebranch">
         </td>
-        <td class="linecount coveredLine show_coveredLine">9</td>
+        <td class="linecount coveredLine show_coveredLine">5</td>
         <td class="src  coveredLine show_coveredLine"><span class="k">static</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="nf">store_poll_reconnect_due</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">age_s</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">poll_min</span><span class="p">)</span></td>
       </tr>
       <tr class="source-line">
@@ -736,12 +736,12 @@
           <details class="linebranchDetails">
             <summary class="linebranchSummary">2/2</summary>
             <div class="linebranchContents">
-              <div class="takenBranch">&check; Branch 2 &rightarrow; 3 taken 2 times.</div>
-              <div class="takenBranch">&check; Branch 2 &rightarrow; 4 taken 7 times.</div>
+              <div class="takenBranch">&check; Branch 2 &rightarrow; 3 taken 1 time.</div>
+              <div class="takenBranch">&check; Branch 2 &rightarrow; 4 taken 4 times.</div>
             </div>
           </details>
         </td>
-        <td class="linecount coveredLine show_coveredLine">9</td>
+        <td class="linecount coveredLine show_coveredLine">5</td>
         <td class="src  coveredLine show_coveredLine"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">poll_min</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span></td>
       </tr>
       <tr class="source-line">
@@ -755,7 +755,7 @@
         <td class="lineno"><a id="l81" href="#l81">81</a></td>
         <td class="linebranch">
         </td>
-        <td class="linecount coveredLine show_coveredLine">2</td>
+        <td class="linecount coveredLine show_coveredLine">1</td>
         <td class="src  coveredLine show_coveredLine"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span></td>
       </tr>
       <tr class="source-line">
@@ -799,14 +799,14 @@
           <details class="linebranchDetails">
             <summary class="linebranchSummary">4/4</summary>
             <div class="linebranchContents">
-              <div class="takenBranch">&check; Branch 4 &rightarrow; 5 taken 6 times.</div>
+              <div class="takenBranch">&check; Branch 4 &rightarrow; 5 taken 3 times.</div>
               <div class="takenBranch">&check; Branch 4 &rightarrow; 6 taken 1 time.</div>
-              <div class="takenBranch">&check; Branch 5 &rightarrow; 6 taken 3 times.</div>
-              <div class="takenBranch">&check; Branch 5 &rightarrow; 7 taken 3 times.</div>
+              <div class="takenBranch">&check; Branch 5 &rightarrow; 6 taken 1 time.</div>
+              <div class="takenBranch">&check; Branch 5 &rightarrow; 7 taken 2 times.</div>
             </div>
           </details>
         </td>
-        <td class="linecount coveredLine show_coveredLine">7</td>
+        <td class="linecount coveredLine show_coveredLine">4</td>
         <td class="src  coveredLine show_coveredLine"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">age_s</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">age_s</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">poll_min</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">SECONDS_PER_MINUTE</span><span class="p">;</span></td>
       </tr>
       <tr class="source-line">
@@ -1369,7 +1369,7 @@
         <hr class="block-separator"/>
         <footer class="text-center">
           Created using <a href="http://gcovr.com/en/8.6">GCOVR (Version 8.6)</a>
-          at 2026-12-11 17:19:30
+          at 2026-12-21 15:50:21
         </footer>
       </div>
     </div>

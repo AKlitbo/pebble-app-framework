@@ -8,6 +8,8 @@ var group__lib__ui =
     [ "icon_cache.h", "icon__cache_8h.html", null ],
     [ "readouts.c", "readouts_8c.html", null ],
     [ "readouts.h", "readouts_8h.html", null ],
+    [ "ring_words.c", "ring__words_8c.html", null ],
+    [ "ring_words.h", "ring__words_8h.html", null ],
     [ "icons.c", "icons_8c.html", null ],
     [ "icons.h", "icons_8h.html", null ],
     [ "icons_table.g.h", "icons__table_8g_8h.html", null ],
@@ -27,6 +29,22 @@ var group__lib__ui =
       [ "s", "structIconMargins.html#ac096607bc2480aecff0caa913c973da6", null ],
       [ "w", "structIconMargins.html#a6009de65228c00ea94faf8a265d22337", null ]
     ] ],
+    [ "RingPlace", "structRingPlace.html", [
+      [ "bold", "structRingPlace.html#a1cfa4e069c48a98527700ea54af13eb1", null ],
+      [ "degrees", "structRingPlace.html#a344e456a8a4328a3c34a3ee0758f7574", null ],
+      [ "radius", "structRingPlace.html#abd135c04eae705ba173beff7a828b750", null ],
+      [ "size", "structRingPlace.html#a7c6935b8663fd65fc507abb116ec717f", null ]
+    ] ],
+    [ "RingWord", "structRingWord.html", [
+      [ "box", "structRingWord.html#a911c04e6405b5409cb563fd4e87b04dd", null ],
+      [ "cover", "structRingWord.html#a3cff58adc9745235a25119e1e7299ff0", null ],
+      [ "letters", "structRingWord.html#a81a315481f170e96d54694b9a1f6e0be", null ],
+      [ "made", "structRingWord.html#ab7d841ed9c79b71cafb75eeef1e77158", null ],
+      [ "place", "structRingWord.html#a083a3d359c0049ace7a619682f2cd0c4", null ],
+      [ "text", "structRingWord.html#a73d3771dcda96f11431a02ff58932d97", null ],
+      [ "units", "structRingWord.html#a81fc7d521faee5f8144f7eb77c605bb8", null ],
+      [ "wait", "structRingWord.html#a900ba3b3b02dc16d829cde73f4126191", null ]
+    ] ],
     [ "Zone", "structZone.html", [
       [ "align", "structZone.html#ad4476b64011cab9f23f617932288e4f6", null ],
       [ "color", "structZone.html#a44f03b8c83bbfaac1fc3c59936584f9a", null ],
@@ -42,7 +60,9 @@ var group__lib__ui =
     [ "ENGINE_SLOTS_MAX", "group__lib__ui.html#ga60efc891e07d5be12f10e4c1dc7f43d9", null ],
     [ "FONT_SLOTS_MAX", "group__lib__ui.html#ga4ca1872518ba74eea31ab554588e7398", null ],
     [ "ICON_AUTOTRIM", "group__lib__ui.html#ga0218b6d868d6c02e798e1f43e04a8d28", null ],
+    [ "ICON_IN_PACK", "group__lib__ui.html#ga0d203af7c19ae9fa9a8a3722f2605988", null ],
     [ "ICON_TRIM_LOG", "group__lib__ui.html#gacd235799baa707d5f8b99169732c0625", null ],
+    [ "RING_TEXT_MAX", "group__lib__ui.html#gab1a6fa63c9492510dafed51bbf4a118a", null ],
     [ "EngineBuild", "group__lib__ui.html#gafb4e0c889ad43fc740ce8968464eead4", null ],
     [ "FontId", "group__lib__ui.html#ga8cad323339ccb30f88dae519c4e198f5", null ],
     [ "engine_deinit", "group__lib__ui.html#ga371c44d7e8c48ce708a69bfd413a2a0e", null ],
@@ -75,8 +95,10 @@ var group__lib__ui =
     [ "readout_time", "group__lib__ui.html#ga5f1ce126b5f8ddfb48e78d1077355883", null ],
     [ "readout_weather_cond", "group__lib__ui.html#ga5d4d51464278e6e297e35ecf92b88666", null ],
     [ "readout_weather_temp", "group__lib__ui.html#gaee4e7d275341c91bdbae7a5adc7ddc09", null ],
+    [ "ring_word_draw", "group__lib__ui.html#gab3220222259368d7f50c0c4aafbbdfce", null ],
+    [ "ring_word_free", "group__lib__ui.html#gae970c861134a01150829d46536a9ab32", null ],
+    [ "ring_word_length", "group__lib__ui.html#ga5ff455e9b028cc81f348a4d593b2987d", null ],
     [ "wx_resource_for", "group__lib__ui.html#ga9a50b66845b71a795a1739d45b510875", null ],
-    [ "wx_resource_for_table", "group__lib__ui.html#ga7bdf911d493eb75876b96a13b80a6e41", null ],
     [ "zone_make_layer", "group__lib__ui.html#ga43295bc3eba00fc026a19f6533e2533b", null ],
     [ "zone_set_text_fit", "group__lib__ui.html#ga9caa8b2be1e2c9459049c7e6a37d8f7b", null ]
 ];

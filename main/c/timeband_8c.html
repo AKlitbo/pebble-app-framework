@@ -210,10 +210,6 @@ Macros</h2></td></tr>
 Functions</h2></td></tr>
 <tr class="memitem:a53741af02acdd92c6c86ff7ec2e9656b" id="r_a53741af02acdd92c6c86ff7ec2e9656b"><td class="memItemLeft">static int&#160;</td><td class="memItemRight"><a class="el" href="#a53741af02acdd92c6c86ff7ec2e9656b">wrap_day</a> (int minutes)</td></tr>
 <tr class="memdesc:a53741af02acdd92c6c86ff7ec2e9656b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bring any minute count into 0..1439, counting backwards from midnight for a negative one.  <br /></td></tr>
-<tr class="memitem:a8e06291a2bccc7a786852acbf98622af" id="r_a8e06291a2bccc7a786852acbf98622af"><td class="memItemLeft">static int&#160;</td><td class="memItemRight"><a class="el" href="#a8e06291a2bccc7a786852acbf98622af">floor_minutes</a> (int seconds)</td></tr>
-<tr class="memdesc:a8e06291a2bccc7a786852acbf98622af"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whole minutes in a second count, rounding down so a part minute before the window still counts as the minute it started in.  <br /></td></tr>
-<tr class="memitem:a2d5083d8663f9050b440ca1e555a108c" id="r_a2d5083d8663f9050b440ca1e555a108c"><td class="memItemLeft">static int&#160;</td><td class="memItemRight"><a class="el" href="#a2d5083d8663f9050b440ca1e555a108c">ceil_minutes</a> (int seconds)</td></tr>
-<tr class="memdesc:a2d5083d8663f9050b440ca1e555a108c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whole minutes in a second count, rounding up so a span ending part way through a minute still covers it.  <br /></td></tr>
 <tr class="memitem:ga2e4ca30c1616284c941596b66bcc6158" id="r_ga2e4ca30c1616284c941596b66bcc6158"><td class="memItemLeft">
 <a class="el" href="structTimeBand.html">TimeBand</a>&#160;</td><td class="memItemRight"><b>timeband_full_day</b> (void)</td></tr>
 <tr class="memdesc:ga2e4ca30c1616284c941596b66bcc6158"><td class="mdescLeft">&#160;</td><td class="mdescRight">A window running midnight to midnight. <br /></td></tr>
@@ -237,74 +233,6 @@ Functions</h2></td></tr>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>The window sums: build one, place a moment on it, and clip a span to it. </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
-<a id="a2d5083d8663f9050b440ca1e555a108c" name="a2d5083d8663f9050b440ca1e555a108c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2d5083d8663f9050b440ca1e555a108c">&#9670;&#160;</a></span>ceil_minutes()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">int ceil_minutes </td>
-          <td>(</td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>seconds</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Whole minutes in a second count, rounding up so a span ending part way through a minute still covers it. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">seconds</td><td>The count, which may be negative. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>The count in minutes. </dd></dl>
-
-</div>
-</div>
-<a id="a8e06291a2bccc7a786852acbf98622af" name="a8e06291a2bccc7a786852acbf98622af"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8e06291a2bccc7a786852acbf98622af">&#9670;&#160;</a></span>floor_minutes()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">int floor_minutes </td>
-          <td>(</td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>seconds</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Whole minutes in a second count, rounding down so a part minute before the window still counts as the minute it started in. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">seconds</td><td>The count, which may be negative. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>The count in minutes. </dd></dl>
-
-</div>
-</div>
 <a id="a53741af02acdd92c6c86ff7ec2e9656b" name="a53741af02acdd92c6c86ff7ec2e9656b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a53741af02acdd92c6c86ff7ec2e9656b">&#9670;&#160;</a></span>wrap_day()</h2>
 

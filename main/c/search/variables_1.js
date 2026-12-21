@@ -10,7 +10,9 @@ var searchData=
   ['blob_5fsize_7',['blob_size',['../structSettingsSchema.html#a596fbeb3c05f172304792c0479cea8cb',1,'SettingsSchema']]],
   ['bluetooth_8',['bluetooth',['../structSystemSeed.html#aace126b5167d9b3e1b8b6caa82717dee',1,'SystemSeed::bluetooth'],['../structDevShot.html#a36e1570c506bfeec9d9e8f527a4d1123',1,'DevShot::bluetooth']]],
   ['bmp_9',['bmp',['../structIconEntry.html#afe492534dca5b03d015294388fe33d3e',1,'IconEntry']]],
-  ['bpm_10',['bpm',['../structDevHourReading.html#a41b83546cbfe7a884d68041dffd78c6c',1,'DevHourReading']]],
-  ['bundled_11',['bundled',['../structFrameLinkConfig.html#abdb2d081c683dc925a51b88d7e02e7fc',1,'FrameLinkConfig']]],
-  ['bundled_5fcount_12',['bundled_count',['../structFrameLinkConfig.html#a3c3bcdd390aabc6ef5782bdd3f30fa44',1,'FrameLinkConfig']]]
+  ['bold_10',['bold',['../structRingPlace.html#a1cfa4e069c48a98527700ea54af13eb1',1,'RingPlace']]],
+  ['box_11',['box',['../structRingWord.html#a911c04e6405b5409cb563fd4e87b04dd',1,'RingWord']]],
+  ['bpm_12',['bpm',['../structDevHourReading.html#a41b83546cbfe7a884d68041dffd78c6c',1,'DevHourReading']]],
+  ['bundled_13',['bundled',['../structFrameLinkConfig.html#abdb2d081c683dc925a51b88d7e02e7fc',1,'FrameLinkConfig']]],
+  ['bundled_5fcount_14',['bundled_count',['../structFrameLinkConfig.html#a3c3bcdd390aabc6ef5782bdd3f30fa44',1,'FrameLinkConfig']]]
 ];

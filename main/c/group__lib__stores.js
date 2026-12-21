@@ -54,17 +54,6 @@ var group__lib__stores =
     [ "CryptoSeed", "structCryptoSeed.html", [
       [ "strip", "structCryptoSeed.html#a003592fb9fbcff3c597dc9630d13a4ab", null ]
     ] ],
-    [ "HealthHrvConfig", "structHealthHrvConfig.html", [
-      [ "count", "structHealthHrvConfig.html#aa23c616a682cecedddf36b6569275652", null ],
-      [ "keep_all", "structHealthHrvConfig.html#a8d5344dcfe1a958c87e8cfe469d36e13", null ],
-      [ "live", "structHealthHrvConfig.html#a581da6804d052936dc3e6dbdbbe8d0ce", null ],
-      [ "live_redraw", "structHealthHrvConfig.html#ac7610afd71927b65c5544bc3e264762f", null ],
-      [ "period_sec", "structHealthHrvConfig.html#a75deb2b8f8899dbbb62b936ab5c52f26", null ],
-      [ "persist_key", "structHealthHrvConfig.html#afbb9c1c8fbd170998832acf2a1654c08", null ],
-      [ "settle_gaps", "structHealthHrvConfig.html#aa95836d24b5b59e300ce09786aa14aa4", null ],
-      [ "still_mg", "structHealthHrvConfig.html#ae51ccd02a82b1544b151d29f59605603", null ],
-      [ "walk_steps", "structHealthHrvConfig.html#a6ee174215aaaf176978fe25a5af47d03", null ]
-    ] ],
     [ "HealthPart", "structHealthPart.html", [
       [ "heart_rate", "structHealthPart.html#a915f5979b635dc500a0c39e012dd206e", null ],
       [ "poll", "structHealthPart.html#adee53ec3450d3777577cfcc64641ddee", null ],
@@ -145,7 +134,6 @@ var group__lib__stores =
       [ "fetch", "structQuoteStore.html#ac6970c2c6aaee6a671d4865264a62e5c", null ],
       [ "kind", "structQuoteStore.html#ad287f2ba03dc6fb5eb737d47f83ec2f0", null ],
       [ "persist_key", "structQuoteStore.html#a9372791399c027b62fc4fb4bc522d71e", null ],
-      [ "release_timer", "structQuoteStore.html#ac3d81fee32e1b2fcccc34def30fb6568", null ],
       [ "saved_sum", "structQuoteStore.html#a2b852b7752050433275ae12ad2c2edaf", null ]
     ] ],
     [ "StockConfig", "structStockConfig.html", [
@@ -202,10 +190,6 @@ var group__lib__stores =
       [ "wind_dir", "structWeatherSeed.html#abe78d980ed72ae675e9e9c4aac94baf5", null ],
       [ "wind_kmh", "structWeatherSeed.html#a709b8a2cb2aa19136736b221aa2b600d", null ]
     ] ],
-    [ "[struct].s_window", "struct_0fstruct_0e_8s__window.html", [
-      [ "hr_history", "struct_0fstruct_0e_8s__window.html#a4d76d9a5f88589d6d9c83fab6cb4be15", null ],
-      [ "hr_last_min", "struct_0fstruct_0e_8s__window.html#a9b95b17d3bad6b5c13592bb635aab58f", null ]
-    ] ],
     [ "[struct].s_state", "struct_0fstruct_0e_8s__state.html", [
       [ "active_min", "struct_0fstruct_0e_8s__state.html#a11d0ef78d29da6a774cd888998da275f", null ],
       [ "battery_level", "struct_0fstruct_0e_8s__state.html#a5342d9c4d055ae70b79f91132fa02d4b", null ],
@@ -222,6 +206,10 @@ var group__lib__stores =
       [ "strip", "struct_0fstruct_0e_8s__state.html#a159cde20b06213ce3c284be791802f9d", null ],
       [ "tag", "struct_0fstruct_0e_8s__state.html#a6b42b043dd8aa439301e3ef7f088d97e", null ]
     ] ],
+    [ "[struct].s_window", "struct_0fstruct_0e_8s__window.html", [
+      [ "hr_history", "struct_0fstruct_0e_8s__window.html#a4d76d9a5f88589d6d9c83fab6cb4be15", null ],
+      [ "hr_last_min", "struct_0fstruct_0e_8s__window.html#a9b95b17d3bad6b5c13592bb635aab58f", null ]
+    ] ],
     [ "[struct].s_hours", "struct_0fstruct_0e_8s__hours.html", [
       [ "step_hourly", "struct_0fstruct_0e_8s__hours.html#abd059fa328e9264564b60957fb56696f", null ],
       [ "step_hours", "struct_0fstruct_0e_8s__hours.html#a848ed5523b067bf05dd5907529261202", null ]
@@ -229,6 +217,7 @@ var group__lib__stores =
     [ "HEALTH_HR_DAY", "group__lib__stores.html#ga5f959c79f659728bb1df249db66cefaf", null ],
     [ "HEALTH_HR_HISTORY", "group__lib__stores.html#gaf58a7b0cae4bb710b1c4834cd90df0ba", null ],
     [ "HEALTH_HR_SENSOR", "group__lib__stores.html#ga0736746982e40115c0c7a4185694247d", null ],
+    [ "HEALTH_HRV_BUILT", "group__lib__stores.html#gabaab0935c09eb64241a94e5b15c15bdc", null ],
     [ "HEALTH_STEP_HISTORY", "group__lib__stores.html#gaf48ed118c83053074b953aa994ace230", null ],
     [ "STORE_CADENCE_MAX", "group__lib__stores.html#ga60f6d598b8ff59f299aa4ded2e48b695", null ],
     [ "STORE_READING_SIZE", "group__lib__stores.html#ga50fd63663c9be7ae50341d6862e04150", null ],
@@ -278,7 +267,7 @@ var group__lib__stores =
     [ "health_hrv_set_period", "group__lib__stores.html#ga3de2b90ca51ac9d5544c9cebf2eb7239", null ],
     [ "health_hrv_set_rules", "group__lib__stores.html#gaca781624ec8eabf5d4916cfd2a731d57", null ],
     [ "health_hrv_settle_gaps", "group__lib__stores.html#gaa0582954b31101fd5c9649ac6a4c3b19", null ],
-    [ "health_hrv_start", "group__lib__stores.html#ga302a123979f2732edb6738c61c8d0650", null ],
+    [ "health_hrv_start", "group__lib__stores.html#ga380739d2f6003826a6e159375934b755", null ],
     [ "health_hrv_still_mg", "group__lib__stores.html#ga07a3890b8ec14d604f9c33f3882885fb", null ],
     [ "health_hrv_stop", "group__lib__stores.html#gaeb21c567d464de358f3f62a99315af26", null ],
     [ "health_hrv_walk_steps", "group__lib__stores.html#ga3681a65febb8fb93ba84f3413ffac786", null ],

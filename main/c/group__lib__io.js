@@ -33,7 +33,7 @@ var group__lib__io =
     ] ],
     [ "OutboxJob", "structOutboxJob.html", [
       [ "kind", "structOutboxJob.html#aa20c6b821810cd0c7e429d39ab384177", null ],
-      [ "retries_left", "structOutboxJob.html#ad67e53a2715d5da68bcfc499b76ac9f1", null ]
+      [ "retries_left", "structOutboxJob.html#afc8ab2079aa15d2838ffd546d0e08dbf", null ]
     ] ],
     [ "OutboxQueue", "structOutboxQueue.html", [
       [ "failed", "structOutboxQueue.html#a92e6621d86ce15a0c8b267ccfbd104ad", null ],
@@ -143,9 +143,11 @@ var group__lib__io =
     [ "long_text_fits", "group__lib__io.html#ga8d4c5f00c23e024894270391fb1f75aa", null ],
     [ "long_text_held", "group__lib__io.html#gafe9a63bc1dca334c9b7e8a191ad638d9", null ],
     [ "long_text_set", "group__lib__io.html#ga0cb475e40797328cd99e356a3412e8c5", null ],
+    [ "outbox_append", "group__lib__io.html#gaf73ae5a76593fd065f11695828467c63", null ],
     [ "outbox_busy", "group__lib__io.html#ga2c94fc09107a6527a82ec145fd784a9d", null ],
     [ "outbox_clear", "group__lib__io.html#ga7a65d4b95956b231936a0de61759fca9", null ],
     [ "outbox_hold_failed", "group__lib__io.html#ga1a93146eec16ce495449829a38274d31", null ],
+    [ "outbox_holds", "group__lib__io.html#ga3a9da78397613b68ff0e70fd4b993fc4", null ],
     [ "outbox_pending", "group__lib__io.html#ga6f6fa750435ac4704bb55298be9b7e27", null ],
     [ "outbox_pop_front", "group__lib__io.html#gaa5025f0a1f281cb9b6b3f74c2a7f7481", null ],
     [ "outbox_push", "group__lib__io.html#ga219aad77cbe9215d9c3cd1aacd33a457", null ],

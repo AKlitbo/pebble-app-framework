@@ -66,28 +66,28 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">0% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>0/22</span>
+                <span class='fraction'>0/25</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">0% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>0/8</span>
+                <span class='fraction'>0/10</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">0% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>0/3</span>
+                <span class='fraction'>0/4</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">0% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>0/21</span>
+                <span class='fraction'>0/24</span>
             </div>
         
             
@@ -174,7 +174,13 @@
 <a name='L68'></a><a href='#L68'>68</a>
 <a name='L69'></a><a href='#L69'>69</a>
 <a name='L70'></a><a href='#L70'>70</a>
-<a name='L71'></a><a href='#L71'>71</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L71'></a><a href='#L71'>71</a>
+<a name='L72'></a><a href='#L72'>72</a>
+<a name='L73'></a><a href='#L73'>73</a>
+<a name='L74'></a><a href='#L74'>74</a>
+<a name='L75'></a><a href='#L75'>75</a>
+<a name='L76'></a><a href='#L76'>76</a>
+<a name='L77'></a><a href='#L77'>77</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -231,6 +237,12 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
@@ -250,8 +262,8 @@
  *
  * An icon added to icons.json without a `paf gen &lt;face&gt; icons` run leaves the C side with no RESOURCE_ID for it,
  * and the face fails to build. A size changed without one leaves the old PNG, which draws at the old
- * size. A face that declares icons but has no media array to write them into is reported as well,
- * rather than being skipped.
+ * size. A pack left behind draws the wrong icon of its set. A face that declares icons but has no media
+ * array to write them into is reported as well, rather than being skipped.
  *
  * It reads the media helpers from media.ts rather than the rasterizer, so it compares JSON and PNG
  * headers without loading sharp.
@@ -262,7 +274,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { appinfoPath, faceDir, listFaceNames } from '../../tools/shared/faces.ts';
 import { checkFace, runCheck } from '../../tools/shared/checks.ts';
-import { buildMedia, iconPngPath, iconSizeProblems, iconsManifestPath, mediaOf, readPngHeader, replaceMediaArray } from './media.ts';
+import { buildMedia, iconPackPath, iconPackProblems, iconPngPath, iconSizeProblems, iconsManifestPath, mediaOf, readPngHeader, replaceMediaArray } from './media.ts';
 import type { IconManifest } from './media.ts';
 import type { MediaEntry } from '../../tools/manifest/build-manifests.ts';
 import { readText } from '../../tools/shared/files.ts';
@@ -302,7 +314,13 @@ export async function <span class="fstat-no" title="function not covered" >check
 &nbsp;
       const <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >readPng = (n</span>ame: string): Buffer | null =&gt; <span class="cstat-no" title="statement not covered" >readPngHeader(path.join(faceDir(face), iconPngPath(name)));</span></span>
 &nbsp;
-<span class="cstat-no" title="statement not covered" >      for (const problem of iconSizeProblems(manifest, readPng)) {</span>
+      const <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >readPack = (p</span>ack: string): Buffer | null =&gt; {</span>
+        const file = <span class="cstat-no" title="statement not covered" >path.join(faceDir(face), iconPackPath(pack));</span>
+&nbsp;
+<span class="cstat-no" title="statement not covered" >        return fs.existsSync(file) ? fs.readFileSync(file) : null;</span>
+      };
+&nbsp;
+<span class="cstat-no" title="statement not covered" >      for (const problem of [...iconSizeProblems(manifest, readPng), ...iconPackProblems(manifest, readPack)]) {</span>
 <span class="cstat-no" title="statement not covered" >        problems.push(`${face}: ${problem}, run paf gen ${face} icons`);</span>
       }
     });
@@ -321,7 +339,7 @@ export async function <span class="fstat-no" title="function not covered" >check
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-11T17:18:07.525Z
+                at 2026-12-21T15:49:10.248Z
             </div>
         <script src="../../../prettify.js"></script>
         <script>
