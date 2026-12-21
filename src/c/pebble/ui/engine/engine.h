@@ -76,6 +76,23 @@ typedef uint8_t (*EngineBuild)(EngineSlot *out, uint8_t max, GRect bounds);
  */
 void engine_init(Window *window, EngineBuild build);
 
+/**
+ * @brief Paint only the slots that changed, over this background.
+ *
+ * PebbleOS draws every layer whenever one is marked. A face that calls this before engine_init has
+ * only the slots a change reaches drawn, and the rest keep their pixels. That is worth it for a face
+ * that tags its slots, or draws a few of them often, such as an animation in one corner. Slots can
+ * overlap. One that touches a changed slot is drawn again with it.
+ *
+ * The engine owns the window's background from then on, so the face calls this rather than
+ * window_set_background_color, and again whenever the colour changes. That repaints the whole screen.
+ * A face with a layer of its own on the window, such as a background picture, cannot use this, since
+ * the engine fills behind each slot it draws. That picture goes in a draw slot.
+ *
+ * @param background The colour behind the slots.
+ */
+void engine_set_background(GColor background);
+
 /** @brief Tear down the slot layers. */
 void engine_deinit(void);
 

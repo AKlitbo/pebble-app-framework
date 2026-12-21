@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Framework Changes
+
+#### Added
+
+- Added `engine_set_background`, which has the engine draw only the slots a change reaches. Call it before `engine_init` in place of `window_set_background_color`, and again when the colour changes. A face that does not call it draws as before. `docs/how/engine.md` covers what it asks of a face.
+
 ## [7.6.0] - 2026-12-21
 
 ### Framework Changes

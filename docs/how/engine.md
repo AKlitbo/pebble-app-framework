@@ -112,6 +112,25 @@ weather_store_subscribe(on_weather_changed);
 
 A grid face sets each cell's tags from the stores its panel reads, so a weather reply repaints the weather panels and leaves the stock chart alone.
 
+## Painting Only What Changed
+
+Pebble draws every layer on the window whenever one of them is marked. Tags save the text work, but the paint functions of the slots that did not change still run. A face that calls `engine_set_background` before `engine_init` has only the slots a change reaches drawn:
+
+```c
+engine_set_background(GColorBlack);
+engine_init(window, build);
+```
+
+**The Rest Keep Their Pixels.** The engine gives the window a clear background, so Pebble does not wipe the screen before a repaint. It then puts the slots under one more layer, cuts that layer to a box around what changed, and hides the slots the change does not reach. The changed areas are filled with the background colour before the slots draw over them.
+
+**Slots That Overlap.** Filling a changed slot's area also wipes any part of another slot there, so the engine draws that slot again too, in the same stacking order. It draws only the part inside the box, so a backdrop as big as the window does not pull in every slot. The sums are in [`paint_area.c`](../../src/c/core/ui/paint_area.c) with their specs.
+
+**What Has to Change in the Face.** It calls `engine_set_background` rather than `window_set_background_color`, and calls it again whenever the colour changes, which repaints the whole screen. A layer the face adds to the window itself, such as a background picture, would be filled over, so that picture goes in a draw slot. A paint function that writes to the frame buffer is not cut to the box, so its slot must not overlap another one.
+
+**A Reading That Ages.** A slot is only drawn when one of its tags is marked, so a slot that shows an age, or a forecast that drops the hours that are over, needs the time's tag as well as its store's. The weather store drops a passed hour or day without calling back.
+
+**When It Pays.** It helps a face that tags its slots, or animates one corner of the screen. A face where every slot changes every minute gains nothing. One full-window slot with the time's tag also makes every minute a full repaint.
+
 ## Rebuilding
 
 `engine_rebuild` destroys every slot layer and runs the build again. A face calls it from its settings handler:
@@ -128,7 +147,7 @@ A repaint only refreshes what a slot shows. A rebuild is needed whenever the set
 
 **Old Layers Go First.** Every layer is freed before any new one is made, so a rebuild never holds two copies of the screen at once.
 
-**Every Slot Fits Again.** The rebuild clears each slot's last string, so the first repaint fits every text slot afresh against its new zone. A rebuild ends with a full repaint, so nothing else needs calling after it.
+**Every Slot Fits Again.** The rebuild clears each slot's last string, so the first repaint fits every text slot afresh against its new zone. A rebuild ends with a full repaint, the gaps between the slots included, so nothing else needs calling after it.
 
 **New Layers Land on Top.** The rebuilt slot layers are added above whatever is already on the root layer. A layer the face adds after `engine_init` ends up underneath the slots after the first rebuild, so anything that has to sit above them belongs in a draw slot.
 
