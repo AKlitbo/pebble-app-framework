@@ -54,6 +54,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Dev Plugin:** Added `stores.readings` to `paf.dev.config.json`, which seeds the complication readings slot by slot, each with a kind such as `number`, `time`, or `waiting` and the fields that kind takes, an icon from the face's resources, and a Plugin panel's goal caption. A time slot is placed against the pinned clock, so it reads the same on every run.
 - **Dev Plugin:** Added `variants` to a panel walk in `paf.dev.config.json`, which shows every panel once in each variant, back to back. A variant takes `settings`, an `id` handed to the face's `dev_show_variant(variant, panel, size)` hook, and `skip`, the panels it leaves out by thumbnail name. The `thumbnails` tool writes each variant's pictures to a folder named after it.
 
+#### Changed
+
+- **Frame Plugin:** Moved Playwright to 1.66.1, which bakes in a newer Firefox. Run `npx playwright install firefox` in the unit once after `paf sync`, or the first bake stops and asks for it.
+
 #### Removed
 
 - **Frame Plugin:** **Breaking:** Removed `paf gen <face> served`, its check, and the `serve` field of `frame.config.json`, which the background generator now refuses. Take `serve` out, delete `src/c/served_frames.g.h`, `src/pkjs/served-frames.g.js`, and `frame/served-frames.lock.g.json`, and list every frame the watch shows in the appinfo's media.

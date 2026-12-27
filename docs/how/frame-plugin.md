@@ -27,7 +27,7 @@ A unit turns the plugin on by listing it in its `paf.config.json`, the same as t
 }
 ```
 
-`paf sync` then copies the plugin into `paf/plugins/frame/` and installs Playwright and `sharp` with it. A unit that leaves it out installs neither. [Units](../paf/units.md) covers the plugin list.
+`paf sync` then copies the plugin into `paf/plugins/frame/` and installs Playwright and `sharp` with it. A unit that leaves it out installs neither. Playwright's Firefox downloads on its own, so run `npx playwright install firefox` in the unit once, and again after a framework update moves Playwright. [Units](../paf/units.md) covers the plugin list.
 
 The plugin offers one generator, `background`. Under `paf gen <face> all` it only runs for a face that holds a `frame/frame.config.json`, and it gets `--frame all --theme all`, which bakes every background the face has. [paf gen](../paf/commands.md#paf-gen) covers the command.
 
