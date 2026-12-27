@@ -1,0 +1,195 @@
+/* The TypeScript docs. The look, laid over TypeDoc's default theme.
+ *
+ * TypeDoc keeps its colours in --light-color-* and --dark-color-* variables on :root and picks one set
+ * for the theme in use, so this file hands it different values rather than restyling its rules. Both sets
+ * take the site's colours from docs/site/tokens.css, which build-site.ts loads on every TypeDoc page.
+ * Those already follow the light and dark switch, so whichever set TypeDoc picks matches the rest of the site.
+ */
+
+:root {
+  --light-color-background: var(--pf-page);
+  --light-color-background-secondary: var(--pf-card);
+  --light-color-background-active: var(--pf-raise);
+  --light-color-background-warning: var(--pf-panel);
+  --light-color-warning-text: var(--pf-ink);
+  --light-color-active-menu-item: var(--pf-raise);
+  --light-color-text: var(--pf-ink);
+  --light-color-contrast-text: var(--pf-ink);
+  --light-color-text-aside: var(--pf-muted);
+  --light-color-link: var(--pf-link);
+  --light-color-accent: var(--pf-line);
+  --light-color-focus-outline: var(--pf-accent-text);
+
+  --dark-color-background: var(--pf-page);
+  --dark-color-background-secondary: var(--pf-card);
+  --dark-color-background-active: var(--pf-raise);
+  --dark-color-background-warning: var(--pf-panel);
+  --dark-color-warning-text: var(--pf-ink);
+  --dark-color-active-menu-item: var(--pf-raise);
+  --dark-color-text: var(--pf-ink);
+  --dark-color-contrast-text: var(--pf-ink);
+  --dark-color-text-aside: var(--pf-muted);
+  --dark-color-link: var(--pf-link);
+  --dark-color-accent: var(--pf-line);
+  --dark-color-focus-outline: var(--pf-accent-text);
+
+  /* code boxes take the card colour, the same as on the guide pages */
+  --light-code-background: var(--pf-card);
+  --dark-code-background: var(--pf-card);
+
+  /* TypeDoc sizes its sticky sidebars to the window less its own toolbar, and the shared bar above the
+     toolbar pushed their last entries past the bottom until the page scrolled, out of reach on a page too
+     short to scroll. the bar's height comes off as well, 45px where it is one row, so the sidebars end that
+     much short of the bottom once the bar scrolls away, which costs less than entries nobody can reach */
+  --site-bar-height: 45px;
+
+  /* the toolbar is a finger's height, the same as every row in the shared bar */
+  --dim-toolbar-contents-height: 44px;
+}
+
+/* the colour for each kind of symbol. these are the ones TypeDoc reads, set straight rather than through its
+   light and dark sets, since TypeDoc picks between those by the system setting when no script has run and
+   these follow the site's own switch. its rules sit in a cascade layer, so these outrank them. the dark
+   colours come from the watch's 64 colour palette like the code on the guide pages. the light ones are
+   TypeDoc's own a shade darker, since a few of its picks for white fall under 4.5:1 on the warmer paper */
+:root {
+  --color-ts-accessor: #ffaa55;
+  --color-ts-class: #55aaff;
+  --color-ts-constructor: #55aaff;
+  --color-ts-enum: #ffaa55;
+  --color-ts-enum-member: #aaaaff;
+  --color-ts-function: #ffaa55;
+  --color-ts-interface: #55aaff;
+  --color-ts-keyword: #ff55aa;
+  --color-ts-method: #ffaa55;
+  --color-ts-module: #aaaaff;
+  --color-ts-namespace: #aaaaff;
+  --color-ts-parameter: var(--pf-ink);
+  --color-ts-project: #aaaaff;
+  --color-ts-property: #aaaaff;
+  --color-ts-reference: #ff55aa;
+  --color-ts-type-alias: #55aaff;
+  --color-ts-type-parameter: #ffaa55;
+  --color-ts-variable: #aaaaff;
+  --color-ts-call-signature: #ffaa55;
+  --color-ts-constructor-signature: #55aaff;
+  --color-ts-index-signature: #aaaaff;
+  --color-ts-get-signature: #ffaa55;
+  --color-ts-set-signature: #ffaa55;
+}
+
+:root.light-mode {
+  --color-ts-accessor: #a82e2e;
+  --color-ts-class: #185c9f;
+  --color-ts-constructor: #185c9f;
+  --color-ts-enum: #665a0f;
+  --color-ts-enum-member: #665a0f;
+  --color-ts-function: #572be7;
+  --color-ts-interface: #0b6b1c;
+  --color-ts-keyword: #0458b0;
+  --color-ts-method: #a02d72;
+  --color-ts-module: #8f0ea3;
+  --color-ts-namespace: #8f0ea3;
+  --color-ts-parameter: #2f47c9;
+  --color-ts-project: #8f0ea3;
+  --color-ts-property: #83491f;
+  --color-ts-reference: #b01f50;
+  --color-ts-type-alias: #ac0e5a;
+  --color-ts-type-parameter: #87490a;
+  --color-ts-variable: #2f47c9;
+  --color-ts-call-signature: #a02d72;
+  --color-ts-constructor-signature: #185c9f;
+  --color-ts-index-signature: #83491f;
+  --color-ts-get-signature: #a82e2e;
+  --color-ts-set-signature: #a82e2e;
+}
+
+/* at 1000px and under the bar folds onto two rows */
+@media (max-width: 1000px) {
+  :root {
+    --site-bar-height: 90px;
+  }
+}
+
+body {
+  font-family: var(--pf-sans);
+}
+
+/* a link inside a signature or a line of text is told apart by more than its colour */
+.tsd-signature a,
+.tsd-typography a,
+.tsd-generator a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* the shared bar across the top of the site carries the one theme toggle, so TypeDoc's own setting stays hidden */
+.tsd-theme-toggle {
+  display: none !important;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--pf-sans);
+  font-weight: 700;
+}
+
+.tsd-signature,
+code,
+pre {
+  font-family: var(--pf-mono);
+}
+
+/* a type in a signature takes the type colour, the same as Doxygen's code and the guides */
+.tsd-signature-type {
+  color: var(--pf-code-type);
+}
+
+/* the toolbar under the shared bar, set the same as the row under it on the Doxygen pages: the part's
+   name in peach mono capitals, on the card colour with a line under it */
+.tsd-page-toolbar {
+  background: var(--pf-card);
+  border-bottom: 1px solid var(--pf-line);
+}
+
+.tsd-page-toolbar .title {
+  color: var(--pf-link);
+  font: 400 14px/1 var(--pf-mono);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.tsd-page-toolbar .tsd-widget {
+  width: 44px;
+  height: 44px;
+}
+
+/* the shared bar already names the section on a phone */
+@media (max-width: 769px) {
+  .tsd-page-toolbar .title {
+    visibility: hidden;
+  }
+}
+
+@media (min-width: 770px) and (max-width: 1399px) {
+  .col-sidebar {
+    max-height: calc(
+      100vh - var(--dim-header-height) - var(--dim-footer-height) - 2 * var(--dim-container-main-margin-y) -
+        var(--site-bar-height)
+    );
+  }
+}
+
+@media (min-width: 1200px) {
+  .page-menu,
+  .site-menu {
+    max-height: calc(
+      100vh - var(--dim-header-height) - var(--dim-footer-height) - 2 * var(--dim-container-main-margin-y) -
+        var(--site-bar-height)
+    );
+  }
+}

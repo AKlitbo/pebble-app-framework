@@ -1,0 +1,287 @@
+<!-- HTML header for doxygen 1.18.0 -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Pebble App Framework: src/c/core/wire/readings_panels.h File Reference</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="pebble.css" rel="stylesheet" type="text/css"/>
+<!-- the site's light and dark rules, which the shared bar's toggle switches -->
+<script type="text/javascript" src="../theme.js"></script>
+<script type="text/javascript" src="../versions.js"></script>
+<script type="text/javascript">
+  // doxygen 1.18.0 builds the outline panel on the right by running each name through its own
+  // escapeHtml and then setting the result as plain text, so a path reads c&#x2F;core&#x2F;clock on
+  // the page. this waits for the panel, then watches only the panel and puts the real characters back
+  // in each link, once each. the rest of the page changing never runs it
+  // TODO: remove once Doxygen stops double escaping names in navtree.js
+  (function () {
+    var entities = {
+      '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"',
+      '&#39;': "'", '&#x2F;': '/', '&#x60;': '`', '&#x3D;': '='
+    };
+    function unescapeOutline(panel) {
+      panel.querySelectorAll('a:not([data-unescaped])').forEach(function (link) {
+        // mark before changing the text, so the change cannot trigger this again
+        link.setAttribute('data-unescaped', '');
+        link.textContent = link.textContent.replace(
+          /&(?:amp|lt|gt|quot|#39|#x2F|#x60|#x3D);/g,
+          function (entity) {
+            return entities[entity];
+          }
+        );
+      });
+    }
+    function watchPanel(panel) {
+      unescapeOutline(panel);
+      new MutationObserver(function () {
+        unescapeOutline(panel);
+      }).observe(panel, { childList: true, subtree: true });
+    }
+    var panel = document.getElementById('page-nav-contents');
+    if (panel) {
+      watchPanel(panel);
+      return;
+    }
+    // the panel is not built yet, so wait for it and stop looking once it is there. a page with no outline
+    // never builds one, so the looking stops once the page has loaded either way
+    var finder = new MutationObserver(function () {
+      var found = document.getElementById('page-nav-contents');
+      if (found) {
+        finder.disconnect();
+        watchPanel(found);
+      }
+    });
+    finder.observe(document.documentElement, { childList: true, subtree: true });
+    window.addEventListener('load', function () {
+      finder.disconnect();
+    });
+  })();
+</script>
+<!-- site-bar head -->
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../site-bar.css">
+<!-- /site-bar head -->
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<nav class="site-bar" aria-label="Docs site">
+  <a class="site-bar-home" href="../index.html">Pebble App Framework</a>
+  <span class="site-bar-hatch" aria-hidden="true"></span>
+  <details class="site-bar-sections" open>
+    <summary><span class="site-bar-here">Device API</span><span class="site-bar-fold">Sections</span></summary>
+    <div class="site-bar-links">
+      <a data-section="how" href="../how/index.html">How It Works</a>
+      <a data-section="paf" href="../paf/index.html">CLI</a>
+      <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
+      <a data-section="ts" href="../ts/index.html">Phone API</a>
+      <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
+      <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
+    </div>
+  </details>
+  <script src="../site-bar.js"></script>
+  <div class="site-bar-tools">
+    <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
+      <option value="v8.0.0" selected>v8.0.0</option>
+    </select>
+    <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <path
+          d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
+        />
+      </svg>
+      <span>GitHub</span>
+    </a>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
+  <svg viewBox="0 0 14 14" aria-hidden="true">
+    <rect class="edge" x="0.75" y="0.75" width="12.5" height="12.5" />
+    <rect class="theme-toggle-lit" x="3" y="3" width="4" height="8" />
+  </svg>
+  <span class="theme-toggle-label">Theme</span>
+</button>
+
+  </div>
+</nav>
+<div id="titlearea">
+<div id="projectname"><a href="index.html">Pebble App Framework: Device API</a></div>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('readings__panels_8h.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">readings_panels.h File Reference<div class="ingroups"><a class="el" href="group__lib__core.html">Core Helpers</a></div></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Where each placed Plugin panel of a face reads from: the <span class="tt">READINGS_PANELS</span> text the settings page saves, and the reader that unpacks it.  
+<a href="#details">More...</a></p>
+<div class="textblock"><code>#include &lt;stdbool.h&gt;</code><br />
+<code>#include &lt;stdint.h&gt;</code><br />
+<code>#include &quot;<a class="el" href="wire__caps_8g_8h_source.html">wire/wire_caps.g.h</a>&quot;</code><br />
+</div>
+<p><a href="readings__panels_8h_source.html">Go to the source code of this file.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Data Structures</h2></td></tr>
+<tr class="memitem:ReadingsPanelPlace" id="r_ReadingsPanelPlace"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structReadingsPanelPlace.html">ReadingsPanelPlace</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Where one placed Plugin panel reads from, and how it draws.  <a href="structReadingsPanelPlace.html#details">More...</a><br /></td></tr>
+<tr class="memitem:ReadingsPanels" id="r_ReadingsPanels"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structReadingsPanels.html">ReadingsPanels</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The whole <span class="tt">READINGS_PANELS</span> setting, unpacked.  <a href="structReadingsPanels.html#details">More...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
+Macros</h2></td></tr>
+<tr class="memitem:ga53783ff3213af28817cb9f97ec5859e2" id="r_ga53783ff3213af28817cb9f97ec5859e2"><td class="memItemLeft">
+#define&#160;</td><td class="memItemRight"><b>READINGS_PANEL_FIELDS_MAX</b>&#160;&#160;&#160;3</td></tr>
+<tr class="memdesc:ga53783ff3213af28817cb9f97ec5859e2"><td class="mdescLeft">&#160;</td><td class="mdescRight">The most fields one Plugin panel shows. <br /></td></tr>
+<tr class="memitem:ga897cc90742145ca180c7b555a306762a" id="r_ga897cc90742145ca180c7b555a306762a"><td class="memItemLeft">
+#define&#160;</td><td class="memItemRight"><b>READINGS_PANEL_RECORD</b>&#160;&#160;&#160;9</td></tr>
+<tr class="memdesc:ga897cc90742145ca180c7b555a306762a"><td class="mdescLeft">&#160;</td><td class="mdescRight">The characters in one Plugin panel's record. <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:gaffb9f17c1276477dc794dfdee6632f40" id="r_gaffb9f17c1276477dc794dfdee6632f40"><td class="memItemLeft">enum &#160;</td><td class="memItemRight"><a class="el" href="group__lib__core.html#gaffb9f17c1276477dc794dfdee6632f40">ReadingsPanelColour</a> { <br />
+&#160;&#160;<a class="el" href="group__lib__core.html#ggaffb9f17c1276477dc794dfdee6632f40a77abf6903565ca45bb95c959f3f4b641">READINGS_COLOUR_ACCENT</a>
+, <a class="el" href="group__lib__core.html#ggaffb9f17c1276477dc794dfdee6632f40a029eff74ec9c56e7d72ba2bf205b537d">READINGS_COLOUR_VALUE</a>
+, <a class="el" href="group__lib__core.html#ggaffb9f17c1276477dc794dfdee6632f40a2ac43c3124d9338317d8972cf290322a">READINGS_COLOUR_ICON</a>
+, <a class="el" href="group__lib__core.html#ggaffb9f17c1276477dc794dfdee6632f40a5db004a4825fd0db2c81c4d05a29ada7">READINGS_COLOUR_SUBTITLE</a>
+, <br />
+&#160;&#160;<a class="el" href="group__lib__core.html#ggaffb9f17c1276477dc794dfdee6632f40a275bbced9d7159ffcf60d14c6594fe3b">READINGS_COLOUR_BACKGROUND</a>
+, <a class="el" href="group__lib__core.html#ggaffb9f17c1276477dc794dfdee6632f40a8a11ed9b77d62754eeb0d822ac221966">READINGS_COLOURS</a>
+<br />
+ }</td></tr>
+<tr class="memdesc:gaffb9f17c1276477dc794dfdee6632f40"><td class="mdescLeft">&#160;</td><td class="mdescRight">The five colours a Plugin panel can set, in the order its record carries them.  <a href="group__lib__core.html#gaffb9f17c1276477dc794dfdee6632f40">More...</a><br /></td></tr>
+<tr class="memitem:ga84316354ddad03217cba14673018123f" id="r_ga84316354ddad03217cba14673018123f"><td class="memItemLeft">enum &#160;</td><td class="memItemRight"><a class="el" href="group__lib__core.html#ga84316354ddad03217cba14673018123f">ReadingsPanelStyle</a> { <a class="el" href="group__lib__core.html#gga84316354ddad03217cba14673018123fab8bb0f7182557d2a901a7c96bccc7d6a">READINGS_STYLE_BIG</a>
+, <a class="el" href="group__lib__core.html#gga84316354ddad03217cba14673018123fadf0e6f446599fd2cf8f0ac3599a60c18">READINGS_STYLE_ROWS</a>
+ }</td></tr>
+<tr class="memdesc:ga84316354ddad03217cba14673018123f"><td class="mdescLeft">&#160;</td><td class="mdescRight">How a Plugin panel lays its fields out.  <a href="group__lib__core.html#ga84316354ddad03217cba14673018123f">More...</a><br /></td></tr>
+<tr class="memitem:ga109274c39a1e47580b6cba350dbfeca4" id="r_ga109274c39a1e47580b6cba350dbfeca4"><td class="memItemLeft">enum &#160;</td><td class="memItemRight"><a class="el" href="group__lib__core.html#ga109274c39a1e47580b6cba350dbfeca4">ReadingsPanelHeader</a> { <a class="el" href="group__lib__core.html#gga109274c39a1e47580b6cba350dbfeca4a4c19f96eac8857b0115382a3366da609">READINGS_HEADER_NAME</a>
+, <a class="el" href="group__lib__core.html#gga109274c39a1e47580b6cba350dbfeca4a99528c1b675d092a00ea238d5d15969b">READINGS_HEADER_FIELD</a>
+, <a class="el" href="group__lib__core.html#gga109274c39a1e47580b6cba350dbfeca4adcbbe773ce131e409c3fc6d1b1bc923c">READINGS_HEADER_OWN</a>
+, <a class="el" href="group__lib__core.html#gga109274c39a1e47580b6cba350dbfeca4a820e91f6bbeb3a49c2a148fe640e201c">READINGS_HEADER_OFF</a>
+ }</td></tr>
+<tr class="memdesc:ga109274c39a1e47580b6cba350dbfeca4"><td class="mdescLeft">&#160;</td><td class="mdescRight">What a Plugin panel's header shows.  <a href="group__lib__core.html#ga109274c39a1e47580b6cba350dbfeca4">More...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:ga168ca6938eac5062c57e3ade1e869fde" id="r_ga168ca6938eac5062c57e3ade1e869fde"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group__lib__core.html#ga168ca6938eac5062c57e3ade1e869fde">readings_panels_read</a> (const char *text, <a class="el" href="structReadingsPanels.html">ReadingsPanels</a> *out)</td></tr>
+<tr class="memdesc:ga168ca6938eac5062c57e3ade1e869fde"><td class="mdescLeft">&#160;</td><td class="mdescRight">Unpacks the <span class="tt">READINGS_PANELS</span> text.  <br /></td></tr>
+<tr class="memitem:gabae505acaa5c9367d65b0fe4500213b5" id="r_gabae505acaa5c9367d65b0fe4500213b5"><td class="memItemLeft">uint16_t&#160;</td><td class="memItemRight"><a class="el" href="group__lib__core.html#gabae505acaa5c9367d65b0fe4500213b5">readings_panel_mask</a> (const <a class="el" href="structReadingsPanelPlace.html">ReadingsPanelPlace</a> *panel)</td></tr>
+<tr class="memdesc:gabae505acaa5c9367d65b0fe4500213b5"><td class="mdescLeft">&#160;</td><td class="mdescRight">The slots one Plugin panel reads, as a mask.  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Where each placed Plugin panel of a face reads from: the <span class="tt">READINGS_PANELS</span> text the settings page saves, and the reader that unpacks it. </p>
+<p>A face with Plugin panels shares its READINGS_SLOTS_MAX slots between the fields of the panels its layouts place, and the settings page hands each field its slot. A panel either shows fields of a plugin, or follows one of the Pebble app's complications, which gives it one field. The text says which slots each panel reads and how it draws, so the watch keeps no text of its own for a panel. The packer on the other side is <span class="tt">packReadingsPanels</span> in ts/pkjs/wire.ts, and the two have to agree exactly.</p>
+<p>Layout: READINGS_PANELS_MAX records of nine characters, one for each watch number, MOD_PLUGIN_1 first.</p><ul>
+<li>What it shows: <span class="tt">1</span> to <span class="tt">3</span> for that many plugin fields, or <span class="tt">a</span> to <span class="tt">e</span> to follow complication 1 to 5, which is one field.</li>
+<li>The first field's slot as a hex digit. The other fields follow it in order.</li>
+<li>The style, <span class="tt">B</span> big or <span class="tt">R</span> rows, in lower case for a panel drawn without its border.</li>
+<li>The header, <span class="tt">N</span> the instance's name, <span class="tt">F</span> the first field's label, <span class="tt">O</span> the wearer's own text, or <span class="tt">-</span> for none.</li>
+<li>Five colours in the order accent, value, icon, subtitle, and background, one character each. A colour is the base64url digit of a GColor8's six colour bits, <span class="tt">A</span> to <span class="tt">Z</span>, <span class="tt">a</span> to <span class="tt">z</span>, <span class="tt">0</span> to <span class="tt">9</span>, <span class="tt">-</span>, and <span class="tt">_</span>, so <span class="tt">A</span> is black and <span class="tt">_</span> is white. <span class="tt">.</span> is a channel that keeps the face's theme.</li>
+</ul>
+<p>A record starting <span class="tt">-</span> is a free number. Anything that does not read clean reads as free, so a damaged setting draws empty panels rather than another panel's readings. A text of any length other than READINGS_PANELS_LEN - 1 reads as nothing placed, so a setting saved with a shorter record is never read as records of this length. </p>
+</div></div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>src</b></li><li class="navelem"><b>c</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>wire</b></li><li class="navelem"><a href="readings__panels_8h.html">readings_panels.h</a></li>
+    <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

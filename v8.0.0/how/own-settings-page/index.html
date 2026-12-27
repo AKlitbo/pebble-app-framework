@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>A Face&#39;s Own Settings Page · Pebble App Framework</title>
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <script src="../../theme.js"></script>
+    <script src="../../versions.js"></script>
+    <script src="../../diagrams.js" defer></script>
+    <script src="../../side-nav.js" defer></script>
+    <link rel="stylesheet" href="../../tokens.css" />
+    <link rel="stylesheet" href="../../site.css" />
+    <link rel="stylesheet" href="../../site-bar.css" />
+  </head>
+  <body>
+    <nav class="site-bar" aria-label="Docs site">
+  <a class="site-bar-home" href="../../index.html">Pebble App Framework</a>
+  <span class="site-bar-hatch" aria-hidden="true"></span>
+  <details class="site-bar-sections" open>
+    <summary><span class="site-bar-here">How It Works</span><span class="site-bar-fold">Sections</span></summary>
+    <div class="site-bar-links">
+      <a data-section="how" aria-current="location" href="../../how/index.html">How It Works</a>
+      <a data-section="paf" href="../../paf/index.html">CLI</a>
+      <a data-section="c" href="../../c/index.html">Device API</a>
+      <a data-section="ts" href="../../ts/index.html">Phone API</a>
+      <a data-section="coverage-c" href="../../coverage/c/index.html">C Coverage</a>
+      <a data-section="coverage-ts" href="../../coverage/ts/index.html">TS Coverage</a>
+    </div>
+  </details>
+  <script src="../../site-bar.js"></script>
+  <div class="site-bar-tools">
+    <select class="site-bar-version" aria-label="Docs version" data-root="../../" disabled>
+      <option value="v8.0.0" selected>v8.0.0</option>
+    </select>
+    <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <path
+          d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
+        />
+      </svg>
+      <span>GitHub</span>
+    </a>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
+  <svg viewBox="0 0 14 14" aria-hidden="true">
+    <rect class="edge" x="0.75" y="0.75" width="12.5" height="12.5" />
+    <rect class="theme-toggle-lit" x="3" y="3" width="4" height="8" />
+  </svg>
+  <span class="theme-toggle-label">Theme</span>
+</button>
+
+  </div>
+</nav>
+
+    <div class="wrap">
+      <div class="page-layout">
+        <details class="side-nav" open>
+<summary>Pages</summary>
+<nav aria-label="How It Works pages">
+<a class="side-nav-index" href="../../how/">How It Works</a>
+<h3>Settings and Messages</h3>
+<ul>
+<li><a href="../../how/life-of-a-setting/">The Life of a Setting</a></li>
+<li><a href="../../how/phone-side/">The Phone Side</a></li>
+<li><a href="../../how/settings-page/">The Settings Page</a></li>
+<li class="current"><a href="../../how/own-settings-page/" aria-current="page">A Face&#39;s Own Settings Page</a></li>
+<li><a href="../../how/plugin-sources/">Pebble App Plugins</a></li>
+<li><a href="../../how/plugin-apps/">Plugin Apps</a></li>
+<li><a href="../../how/settings-on-the-watch/">Settings on the Watch</a></li>
+<li><a href="../../how/talking-to-the-phone/">Talking to the Phone</a></li>
+<li><a href="../../how/message-formats/">The Message Formats</a></li>
+</ul>
+<h3>Stores</h3>
+<ul>
+<li><a href="../../how/stores/">How the Stores Work</a></li>
+<li><a href="../../how/time-store/">The Time Store</a></li>
+<li><a href="../../how/system-store/">The System Store</a></li>
+<li><a href="../../how/location-store/">The Location Store</a></li>
+<li><a href="../../how/weather-store/">The Weather Store</a></li>
+<li><a href="../../how/weather-readings/">Weather Readings</a></li>
+<li><a href="../../how/fetching-the-weather/">Fetching the Weather</a></li>
+<li><a href="../../how/stock-store/">The Stock Store</a></li>
+<li><a href="../../how/crypto-store/">The Crypto Store</a></li>
+<li><a href="../../how/calendar-store/">The Calendar Store</a></li>
+<li><a href="../../how/health-store/">The Health Store</a></li>
+<li><a href="../../how/phone-and-music-stores/">The Phone and Music Stores</a></li>
+<li><a href="../../how/readings-store/">The Readings Store</a></li>
+</ul>
+<h3>Clock and Sky</h3>
+<ul>
+<li><a href="../../how/moon/">The Moon</a></li>
+<li><a href="../../how/beats/">.beats</a></li>
+<li><a href="../../how/julian-date/">The Julian Date</a></li>
+<li><a href="../../how/sunrise-and-sunset/">Sunrise and Sunset</a></li>
+<li><a href="../../how/tides/">Tides</a></li>
+<li><a href="../../how/time-zones/">Time Zones</a></li>
+<li><a href="../../how/time-bands/">Time Bands and Night Hours</a></li>
+<li><a href="../../how/dates-and-durations/">Dates and Durations</a></li>
+</ul>
+<h3>Drawing</h3>
+<ul>
+<li><a href="../../how/engine/">The Engine</a></li>
+<li><a href="../../how/readouts/">Readouts</a></li>
+<li><a href="../../how/fonts/">Fonts</a></li>
+<li><a href="../../how/ring-words/">Words on a Curve</a></li>
+<li><a href="../../how/icons/">Icons</a></li>
+<li><a href="../../how/layout-strings/">Layout Strings</a></li>
+</ul>
+<h3>Text, Numbers, and Feedback</h3>
+<ul>
+<li><a href="../../how/fitting-text/">Fitting Text</a></li>
+<li><a href="../../how/numbers-and-units/">Numbers and Units</a></li>
+<li><a href="../../how/vibrations/">Vibrations</a></li>
+<li><a href="../../how/wrist-wake/">Wrist Wake</a></li>
+</ul>
+<h3>Plugins</h3>
+<ul>
+<li><a href="../../how/icons-plugin/">The Icons Plugin</a></li>
+<li><a href="../../how/frame-plugin/">The Frame Plugin</a></li>
+<li><a href="../../how/thumbnails-plugin/">The Thumbnails Plugin</a></li>
+<li><a href="../../how/dev-plugin/">The Dev Plugin</a></li>
+</ul>
+<h3>CI</h3>
+<ul>
+<li><a href="../../how/ci-builds/">Building in CI</a></li>
+<li><a href="../../how/ci-memory/">Memory Reports</a></li>
+<li><a href="../../how/ci-releases/">Releases</a></li>
+</ul>
+</nav>
+</details>
+        <main class="page">
+          <h1>A Face&#39;s Own Settings Page</h1>
+          <div class="readme"><p>A face can bring its own settings page app in place of the Clay page. The framework bundles the app, carries it in the phone code, and hands it the face&#39;s settings over the Pebble app&#39;s settings page bridge. Clay stays the default, and a face on Clay changes nothing. <a href="../../how/settings-page/">The Settings Page</a> covers the Clay page.</p>
+<p>Use it for a page Clay cannot draw well, such as a layout builder with drag and drop. The face keeps its <code>config.ts</code> as the list of its settings, so every saved value keeps its key and its form, and a wearer who updates from the face&#39;s Clay release finds their settings as they left them.</p>
+<p>It needs Pebble app 2.0.0 or later, which the framework already needs. The emulator&#39;s phone has no bridge, so the loader there says to update the Pebble app.</p>
+<h2 id="the-declaration">The Declaration</h2>
+<p>A face names its page in its <code>pebble.appinfo.json</code>. The paths are from the face&#39;s own folder.</p>
+<pre class="shiki site" style="background-color:var(--code-background);color:var(--code-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--code-token-string-expression)">"settingsPage"</span><span style="color:var(--code-foreground)">: {</span></span>
+<span class="line"><span style="color:var(--code-token-keyword)">  "entry"</span><span style="color:var(--code-token-punctuation)">:</span><span style="color:var(--code-token-string-expression)"> "src/settings/page.ts"</span><span style="color:var(--code-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--code-token-keyword)">  "assets"</span><span style="color:var(--code-token-punctuation)">:</span><span style="color:var(--code-foreground)"> { </span><span style="color:var(--code-token-keyword)">"thumbs"</span><span style="color:var(--code-token-punctuation)">:</span><span style="color:var(--code-token-string-expression)"> "resources/thumbnails"</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-token-keyword)"> "round"</span><span style="color:var(--code-token-punctuation)">:</span><span style="color:var(--code-token-string-expression)"> "resources/round"</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-token-keyword)"> "face.png"</span><span style="color:var(--code-token-punctuation)">:</span><span style="color:var(--code-token-string-expression)"> "resources/face.png"</span><span style="color:var(--code-foreground)"> }</span><span style="color:var(--code-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--code-token-keyword)">  "plugins"</span><span style="color:var(--code-token-punctuation)">:</span><span style="color:var(--code-token-string-expression)"> "../tools/page-plugins.ts"</span><span style="color:var(--code-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--code-token-keyword)">  "tsconfig"</span><span style="color:var(--code-token-punctuation)">:</span><span style="color:var(--code-token-string-expression)"> "../config/tsconfig.settings.json"</span></span>
+<span class="line"><span style="color:var(--code-foreground)">}</span></span></code></pre>
+<ul>
+<li><strong><code>entry</code>:</strong> the app&#39;s entry file. Any framework that builds to plain JavaScript works, such as Preact.</li>
+<li><strong><code>assets</code>:</strong> the pictures the page asks for by name, served over the bridge one at a time so they never sit in the page itself. A folder string serves its files by their own names. A map serves a folder&#39;s files as <code>&lt;key&gt;/&lt;file&gt;</code>, or a single file under its key. Only the files straight inside a folder are served, and a file whose name starts with a dot is left out.</li>
+<li><strong><code>plugins</code>:</strong> a module whose default export is an array of esbuild plugins, such as one that compiles <code>.scss</code>.</li>
+<li><strong><code>tsconfig</code>:</strong> the file esbuild takes its JSX settings from, such as <code>jsxImportSource</code>.</li>
+</ul>
+<p>A face that names <code>settingsPage</code> gets no Clay page and cannot name <code>configPage</code> itself. A plugin app cannot name it.</p>
+<p>A Clay page keeps an API key for each weather provider and a face&#39;s own page keeps none, so the build refuses <code>settingsPage</code> on a face whose weather offers a provider that takes a key. A face with no <code>providers.weather</code> list offers them all, so it lists the ones that need none, such as <code>[&quot;plugin&quot;, &quot;openmeteo&quot;]</code>.</p>
+<h2 id="what-the-build-does">What the Build Does</h2>
+<p><code>paf build</code> bundles <code>entry</code> with esbuild into one script, with the CSS the app imports put into the script as a style tag. It gzips the script, writes it as base64 in 48 KB chunks, and does the same for each picture without the gzip. The chunks go into the phone code&#39;s <code>ts/own-page</code>, which a face on Clay finds empty. A page past 256 KB gzipped stops the build.</p>
+<p>The build also writes <code>config.html</code> into each sandbox and names it as <code>configPage</code> in the manifest, the way a plugin app&#39;s page goes. That page is a small loader holding no face code. It waits for the phone code, asks it for the app&#39;s chunks, joins them, gunzips them, and runs the app, with <code>window.ownPageAsk</code> left for the app to ask the phone with. An older Pebble app that still fires <code>showConfiguration</code> gets a page saying to update it.</p>
+<h2 id="the-host">The Host</h2>
+<p><code>ts/pkjs/settings-host.ts</code> answers the page. <code>startPebbleApp</code> starts it in place of the Clay page when the build wrote a page. Each request is <code>{ method, params }</code>, and each answer is <code>{ ok: true, result }</code> or <code>{ ok: false, error }</code>, so the page&#39;s promise always settles.</p>
+<table>
+<thead>
+<tr>
+<th align="left">Method</th>
+<th align="left">What It Answers</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>page</code></td>
+<td align="left">one chunk of the app, <code>{ data, count }</code></td>
+</tr>
+<tr>
+<td align="left"><code>asset</code></td>
+<td align="left">one chunk of a picture by name, <code>{ data, count }</code></td>
+</tr>
+<tr>
+<td align="left"><code>open</code></td>
+<td align="left">the page, the saved values, the defaults, the watch&#39;s platform, and <code>awaitingWatch</code> when the watch never sent its settings</td>
+</tr>
+<tr>
+<td align="left"><code>saveSettings</code></td>
+<td align="left">keeps the values on the phone and previews them</td>
+</tr>
+<tr>
+<td align="left"><code>alive</code></td>
+<td align="left">the page&#39;s ping, every 5 seconds or so</td>
+</tr>
+<tr>
+<td align="left"><code>searchPlace</code></td>
+<td align="left">the places a location search offers, <code>{ label, value }</code>, with the zones and offsets first on a time zone field</td>
+</tr>
+</tbody></table>
+<p>A message with no <code>method</code>, such as a plugin panel editor&#39;s <code>{ readPlugin }</code>, goes to the features as it does from a Clay page.</p>
+<h2 id="the-visit">The Visit</h2>
+<p>The Pebble app fires nothing when the wearer backs out of the page, so the host works the visit out from the requests. The first request of a visit runs each feature&#39;s <code>configOpened</code>, the same capture the Clay page&#39;s open runs.</p>
+<p><code>open</code> hands over the page a Clay page would be built from this time, folded through the features&#39; page hooks, so the app draws the rows the features add. The values come wrapped as <code>{ value }</code>, the way a Clay page hands them back. After a reinstall the phone has nothing saved, so <code>open</code> waits for the watch&#39;s settings reply first, for at most 25 seconds. If it never comes, <code>open</code> answers with the defaults and <code>awaitingWatch: true</code>. A save from those would replace the settings the watch holds, so the page should take no changes, say the watch has not answered, and ask for <code>open</code> again, which asks the watch again and waits for the reply once more.</p>
+<p><code>saveSettings</code> takes the values the page holds and lays them over the saved settings, so a page can send only what changed. The values are saved through Clay&#39;s <code>getSettings</code>, the same as a Clay save.</p>
+<h2 id="saving-and-the-commit">Saving and the Commit</h2>
+<p>A save stays on the phone, and on a face with <code>SETTINGS_PREVIEW</code> it goes to the watch as a preview, as <a href="#live-preview">Live Preview</a> covers. The watch writes the settings to flash only on a commit. The host sends the saved settings as an ordinary save, and runs each feature&#39;s <code>configSaved</code> once for each change, however many times its commit has to go:</p>
+<ul>
+<li>4 seconds after the last save, so a flash write follows a pause in editing rather than every tap</li>
+<li>when the page goes to <code>pebblejs://close</code></li>
+<li>once the pings stop for 15 seconds, which covers the back arrow</li>
+</ul>
+<p>A commit the watch turns away goes again on the next message from the watch, which is the sign it is back in range, so a save made while the watch is away lands when it reconnects. A mark in localStorage records saves the watch has not had as a commit. If the phone code is stopped first, the next launch sends the saved settings once the watch&#39;s settings reply arrives, or once the watch has turned away every ask for it.</p>
+<h2 id="live-preview">Live Preview</h2>
+<p>A face that lists <code>SETTINGS_PREVIEW</code> in its message keys, beside <code>SETTINGS_REQUEST</code> and <code>SETTINGS_FRESH</code>, gets each save shown on the watch as the wearer makes it. A face without it gets the commits alone.</p>
+<ul>
+<li><strong>A Preview:</strong> the same dict as a save with <code>SETTINGS_PREVIEW</code> set to 1. The host sends at most one every 400 ms, only the latest. The watch applies it in memory and redraws, and writes nothing.</li>
+<li><strong>While a Preview Is On:</strong> any other message, such as the time zone push, lands in memory and saves nothing. The commit saves it with the rest. An end or a timeout drops it, so the phone pushes the time zones again after an end. The weather store keeps its reading off flash until the preview ends, so a unit switch on the page never leaves a converted reading under the old unit.</li>
+<li><strong>The Commit:</strong> it always saves on the watch, even with no field moved, since after a preview every field already matches.</li>
+<li><strong>The End:</strong> <code>SETTINGS_PREVIEW</code> set to 0 puts the watch back on its saved settings through the same handling a save takes.</li>
+<li><strong>A Keep-Alive:</strong> <code>SETTINGS_PREVIEW</code> set to 1 alone goes about every 30 seconds while saves wait on a commit.</li>
+<li><strong>The Timeout:</strong> a watch that hears nothing for 90 seconds goes back to its saved settings by itself.</li>
+</ul>
+<p>The decision lives in <code>core/settings/preview.h</code>, which takes the message&#39;s kind and the clock and says whether to apply, save, hold, or revert.</p>
+<p>A face&#39;s long text setting, such as its custom colours, travels on its own channel and does not preview. It shows on the watch at the commit, so the face&#39;s page should say so beside the colours.</p>
+<h2 id="building-and-trying-it">Building and Trying It</h2>
+<p>The app is the face&#39;s own, so it brings its own specs and its own smoke test. <code>clay-preview</code> opens a Clay page, so it does not show a face&#39;s own page. A face can serve its app in Chrome on a fake host of its own that answers the same methods.</p>
+</div>
+          <nav class="page-steps" aria-label="Previous and next pages">
+<a class="page-step page-step-prev" rel="prev" href="../../how/settings-page/"><span>Previous</span>The Settings Page</a>
+<a class="page-step page-step-next" rel="next" href="../../how/plugin-sources/"><span>Next</span>Pebble App Plugins</a>
+</nav>
+        </main>
+      </div>
+
+      <footer class="site-foot">
+  <div class="foot-cols">
+    <div class="foot-col">
+      <div class="section-label">Project</div>
+      <a href="../../changelog/"><span>Changelog</span><span>CHANGELOG.md</span></a>
+      <a href="../../notices/"><span>Third-Party Notices</span><span>NOTICES.md</span></a>
+      <a href="https://aklitbo.github.io/pebble-watchface-configuration/" target="_blank" rel="noopener noreferrer"
+        ><span>Settings Site</span><span>pebble-watchface-configuration ↗</span></a
+      >
+    </div>
+    <div class="foot-col">
+      <div class="section-label">Licence Options (Choose One)</div>
+      <a href="../../licences/agpl-3.0-or-later/"><span>GNU Affero GPL</span><span>3.0-or-later</span></a>
+      <a href="../../licences/polyform-noncommercial-1.0.0/"><span>PolyForm Noncommercial</span><span>1.0.0</span></a>
+    </div>
+  </div>
+  <div class="foot-base">
+    <a href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">AKlitbo/pebble-app-framework</a>
+    <span>v8.0.0 · v8.0.0 @ 5581a16 · built 2026-12-27</span>
+  </div>
+</footer>
+
+    </div>
+  </body>
+</html>
