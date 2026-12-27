@@ -32,6 +32,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - **Dev Plugin:** Added `stores.readings` to `paf.dev.config.json`, which seeds the complication readings slot by slot, each with a kind such as `number`, `time`, or `waiting` and the fields that kind takes, and an icon from the face's resources. A time slot is placed against the pinned clock, so it reads the same on every run.
 
+#### Removed
+
+- **Frame Plugin:** **Breaking:** Removed `unpaintSelectors` from `frame.config.json`, which the background generator now refuses. Take it out and give those elements `visibility: hidden` in the page's own stylesheet.
+
 #### Fixed
 
 - **Dev Plugin:** Fixed the emulator phone's saved long text setting, such as a face's custom colours, landing over a walk the dev config lays out after its first screen. The long text is now held through such a walk.

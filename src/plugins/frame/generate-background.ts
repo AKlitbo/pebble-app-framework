@@ -80,8 +80,8 @@ const ROOT = WORKSPACE;
  * frame other than its default.
  *
  * hideSelectors drop out of the flow, so use them for something nothing else is positioned
- * against. unpaintSelectors keep their box and lose only their pixels, which is what a piece of
- * chrome the watch draws for itself needs: the bake has to leave the space exactly where it was.
+ * against. A piece of chrome the watch draws for itself, which has to keep its space in the bake,
+ * takes `visibility: hidden` in the page's own sheet.
  *
  * maxColors caps how many colours the bake may keep. 16 is the number that matters: the SDK packs
  * a 16-colour bitmap at four bits per pixel and anything above it at eight, which doubles the heap
@@ -94,7 +94,6 @@ export interface FaceConfig {
   bareBackgroundBase: string | null;
   clearTextSelectors: string[];
   hideSelectors: string[];
-  unpaintSelectors?: string[];
   maxColors?: number;
   frameThemes?: string[];
   bareFrameTheme?: string | null;
@@ -124,13 +123,28 @@ export function faceDirs(face: string): FaceDirs {
   };
 }
 
-/** Reads and parses a face's frame.config.json, which a face with a frame to bake holds. */
+/**
+ * Reads and parses a face's frame.config.json, which a face with a frame to bake holds.
+ *
+ * A config that sets `unpaintSelectors` is refused rather than baked, since the generator does not
+ * read it, and a bake that ignored it would paint those elements into the frame.
+ *
+ * @param face The face's name, for the error.
+ * @param dirs The face's folders, from `faceDirs`.
+ * @return The parsed config.
+ */
 export function loadFaceConfig(face: string, dirs: FaceDirs): FaceConfig {
   if (!fs.existsSync(dirs.config)) {
     throw new ToolError(`${face} has no frame/frame.config.json to bake from`);
   }
 
-  return JSON.parse(fs.readFileSync(dirs.config, 'utf8'));
+  const config = JSON.parse(fs.readFileSync(dirs.config, 'utf8'));
+
+  if (config && typeof config === 'object' && 'unpaintSelectors' in config) {
+    throw new ToolError(`${face} sets unpaintSelectors in its frame.config.json, which the background generator does not take. Give those elements visibility: hidden in the page's own stylesheet, so they keep their space and draw nothing`);
+  }
+
+  return config;
 }
 
 /**
@@ -774,7 +788,6 @@ async function main(): Promise<void> {
 
   const clearSel = faceCfg.clearTextSelectors.join(', ');
   const hideSel = faceCfg.hideSelectors.join(', ');
-  const unpaintSel = (faceCfg.unpaintSelectors || []).join(', ');
 
   for (const one of pages) {
     const { w: screenW, h: screenH } = PLATFORM_DIMS[one.platform];
@@ -799,7 +812,7 @@ async function main(): Promise<void> {
       }
 
       await page.evaluate(
-        ({ clear, hide, unpaint }: { clear: string; hide: string; unpaint: string }) => {
+        ({ clear, hide }: { clear: string; hide: string }) => {
           if (clear) {
             document.querySelectorAll(clear).forEach((el) => {
               el.textContent = '';
@@ -811,17 +824,8 @@ async function main(): Promise<void> {
               (el as HTMLElement).style.display = 'none';
             });
           }
-
-          // visibility rather than display so the box still takes up its space
-          // it also takes the element's ::before and ::after along with it
-          // which is where a frame often keeps its decorations, such as its corner cut-outs
-          if (unpaint) {
-            document.querySelectorAll(unpaint).forEach((el) => {
-              (el as HTMLElement).style.visibility = 'hidden';
-            });
-          }
         },
-        { clear: clearSel, hide: hideSel, unpaint: unpaintSel }
+        { clear: clearSel, hide: hideSel }
       );
 
       // networkidle does not guarantee custom webfonts are painted, so await the font api

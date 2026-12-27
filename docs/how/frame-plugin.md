@@ -70,7 +70,6 @@ resources/images/
   "bareBackgroundBase": "day",
   "clearTextSelectors": [".time", ".date"],
   "hideSelectors": [".label h3"],
-  "unpaintSelectors": [".text-bar"],
   "maxColors": 16
 }
 ```
@@ -83,10 +82,11 @@ resources/images/
 | `bareBackgroundBase` | the frame whose PNG is plain `background`, or `null` for none |
 | `clearTextSelectors` | elements whose text is emptied before the picture |
 | `hideSelectors` | elements taken out of the layout before the picture |
-| `unpaintSelectors` | elements that keep their space but draw nothing |
 | `maxColors` | the most colours the bake may keep, left out for no cap |
 | `frameThemes` | on a face with themes and more than one frame, the themes each frame other than `defaultFrame` bakes under, needed for `--frame all` |
 | `bareFrameTheme` | on a face with themes and more than one frame, the theme under which a frame other than `defaultFrame` leaves the theme out of its file name, left out or `null` for none |
+
+A piece of chrome the watch draws for itself, such as a bar its text sits on, has to keep its space in the bake and draw nothing. Give it `visibility: hidden` in the page's own stylesheet. A config that sets `unpaintSelectors` is refused.
 
 ## Frames and Themes
 
@@ -137,7 +137,7 @@ The generator drives Firefox through Playwright. It uses Firefox rather than Chr
 
 **Stylesheets First.** Firefox draws a page whose stylesheet is missing without a word, and a frame whose palette sheet went missing would bake with every colour it set left out. So before baking anything, the generator opens every page it is about to bake and checks each local stylesheet link is a file that is there. It checks each link from the page's own folder, as the browser loads it, so a page moved into a folder that still links `css/frame.css` is caught here. One missing stops the run before any PNG is rewritten. A sheet from the web is not checked, since one that fails shows as the wrong font rather than a bare frame. A themed run skips the page's own theme links, since it swaps them out anyway.
 
-**Taking Out the Readouts.** For each bake the generator loads the page, swaps in the theme when there is one, and then clears, hides, and unpaints the elements the config names, which takes out everything the watch draws for itself. Hiding closes the layout up around the element, so it suits something nothing else is placed against. Unpainting leaves a hole exactly where the element was, its `::before` and `::after` included, so it suits chrome the watch draws itself.
+**Taking Out the Readouts.** For each bake the generator loads the page, swaps in the theme when there is one, and then clears and hides the elements the config names, which takes out everything the watch draws for itself. Hiding closes the layout up around the element, so it suits something nothing else is placed against. Chrome the watch draws itself keeps its space through `visibility: hidden` in the page's own stylesheet.
 
 It then waits for the page's fonts to finish loading, plus a fifth of a second, since a page that has stopped loading can still be waiting to paint a web font.
 

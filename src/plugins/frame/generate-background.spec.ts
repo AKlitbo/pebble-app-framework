@@ -14,14 +14,15 @@
  * discoverThemes decide which frames and themes all bakes, so one missed keeps an old
  * background and a stray one bakes over a real one. A frame in a folder under frame/ is named by its
  * path and bakes to that path with each / as a -, so the name it gets, the file it lands on, and the
- * page and stylesheets it is read from are pinned too. The render pipeline
+ * page and stylesheets it is read from are pinned too. loadFaceConfig refuses a config field the
+ * generator does not read, since a bake that skipped it would paint chrome into the frame. The render pipeline
  * itself drives Firefox and sharp and is left to integration use, `paf gen <face> background`.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { describe, test, expect, vi, afterEach } from 'vitest';
-import { capColors, discoverFrames, discoverThemes, facePlatforms, framePage, missingStylesheets, outFor, parseArgs, planBakes } from './generate-background';
+import { capColors, discoverFrames, discoverThemes, facePlatforms, framePage, loadFaceConfig, missingStylesheets, outFor, parseArgs, planBakes } from './generate-background';
 import type { FaceConfig } from './generate-background';
 import { WORKSPACE } from '../../tools/shared/paths';
 import { tempDir } from '../../ts/testing/temp-dir';
@@ -555,6 +556,20 @@ describe('capColors', () => {
     const result = capColors(buffer, 1);
 
     expect(Array.from(result)).toEqual([255, 0, 0, 255, 255, 0, 0, 255]);
+  });
+});
+
+describe('loadFaceConfig', () => {
+  /** A config still listing unpaintSelectors baked the watch's own text bar into the frame, drawn twice on the watch. */
+  test('refuses a config that sets unpaintSelectors', () => {
+    const dir = tempDir('frame-config-');
+    const dirs = { appinfo: path.join(dir, 'pebble.appinfo.json'), frameDir: dir, cssDir: dir, imagesDir: dir, config: path.join(dir, 'frame.config.json') };
+
+    fs.writeFileSync(dirs.config, JSON.stringify({ defaultFrame: 'day', unpaintSelectors: ['.text-bar'] }));
+
+    const call = () => loadFaceConfig('desk', dirs);
+
+    expect(call).toThrow('desk sets unpaintSelectors in its frame.config.json, which the background generator does not take');
   });
 });
 
