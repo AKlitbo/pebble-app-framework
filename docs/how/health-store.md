@@ -100,7 +100,7 @@ sequenceDiagram
   Face->>Face: first paint, with real numbers
   opt HEALTH_STEP_HISTORY named
     Note over Store: a 0 ms timer, after the paint
-    Store->>Health: the minute log since midnight, six hours at a time
+    Store->>Health: the minute log since midnight, three hours at a time
     Store->>Face: redraw with the step bars
   end
 ```
@@ -123,21 +123,21 @@ for (int hour = 0; hour < hours; hour++)
 
 **A Finished Hour Is Read Twice, Then Kept.** Reading an hour means scanning the watch's minute log, which blocks. The watch writes each minute's record at the top of the next minute, and at a lower priority than the face. So on the turn the hour rolls over, its last minute is usually not in the log yet. The store reads the hour just gone at the rollover and once more a minute later, then never again for the rest of the day.
 
-**Catching Up at Launch.** A face started partway through the day has every hour since midnight to read. The store reads them six hours at a time, since a scan costs the same whatever span it covers. A launch at 15:30 has fifteen finished hours, which is three scans of six, six, and three. Even batched that is several blocking scans, so the first catch-up waits for a timer that runs after the face's first paint. The face appears straight away and the bars fill in a moment later.
+**Catching Up at Launch.** A face started partway through the day has every hour since midnight to read. The store reads them three hours at a time, which keeps the room it borrows under 3 KB and takes a full day in eight scans. A launch at 15:30 has fifteen finished hours, which is five scans of three. Even batched that is several blocking scans, so the first catch-up waits for a timer that runs after the face's first paint. The face appears straight away and the bars fill in a moment later.
 
-**Room from the Heap.** The scans share room for seven hours of minute records, 420 records of 12 bytes or about 5 KB, from the heap, and give it back when they are done. A face runs out of app image first, and the heap does not count towards it. When the heap is too full to lend it, the scans wait for the next turn.
+**Room from the Heap.** The scans share room for four hours of minute records, 240 records of 12 bytes or about 2.8 KB, from the heap, and give it back when they are done. The read at each new hour borrows room for two hours, about 1.4 KB. A face runs out of app image first, and the heap does not count towards it. When the heap is too full to lend it, the scans wait for the next turn.
 
-**Days the Clocks Change.** Each bucket is an hour on the wall clock, so on a 23 or 25 hour day the bars still line up with the hours the chart labels. The batch that holds the repeated hour in autumn runs an hour longer in real time, which is why each scan has room for seven hours rather than six. On a new day, or when the clock jumps back, the store drops the buckets and reads them again.
+**Days the Clocks Change.** Each bucket is an hour on the wall clock, so on a 23 or 25 hour day the bars still line up with the hours the chart labels. The batch that holds the repeated hour in autumn runs an hour longer in real time, which is why each scan has room for four hours rather than three. On a new day, or when the clock jumps back, the store drops the buckets and reads them again.
 
 ## What the Histories Cost
 
-A part the face names carries its code and its buffer, 60 bytes for the heart rate graph, 48 for the steps, and 144 for the heart rate day. A part it leaves out carries neither, unless the face calls its getter, which keeps the buffer. Without the heart rate graph there is no read of the log at launch, no window sliding each minute, and no flash write. Without the hourly steps there are no log scans and no 5 KB borrowed from the heap. A face that shows only a heart rate and a step count pays for two cheap reads a minute.
+A part the face names carries its code and its buffer, 60 bytes for the heart rate graph, 48 for the steps, and 144 for the heart rate day. A part it leaves out carries neither, unless the face calls its getter, which keeps the buffer. Without the heart rate graph there is no read of the log at launch, no window sliding each minute, and no flash write. Without the hourly steps there are no log scans and no 2.8 KB borrowed from the heap. A face that shows only a heart rate and a step count pays for two cheap reads a minute.
 
 ## Heart Rate Through the Day
 
 With `HEALTH_HR_DAY` named, the store keeps every heart rate reading of today in its hour, as an [`HrDay`](../../src/c/core/health/hr_day.h). `health_store_hr_day` hands it back, `hr_day_hour_avg` gives an hour's average for a bar, and `hr_day_stats` gives the day's low, average, and high. An hour with no readings answers -1, so a chart leaves a gap rather than a bar at 0.
 
-The watch only answers a heart rate low, average, or high over the last two hours, so the day cannot come from those. It does log a heart rate in the same minute records as the steps, kept as long as the steps are. So once the face has painted, the store reads the log from midnight up to the minute it started, in the same six hour batches as the steps. From then on it adds each new reading as it arrives, at most one a minute, which keeps the minutes HRV holds the sensor on from outweighing the rest of the day. Only a heart rate event adds one, since a peek can hand back the same reading for up to fifteen minutes. The day empties at midnight.
+The watch only answers a heart rate low, average, or high over the last two hours, so the day cannot come from those. It does log a heart rate in the same minute records as the steps, kept as long as the steps are. So once the face has painted, the store reads the log from midnight up to the minute it started, in the same three hour batches as the steps. From then on it adds each new reading as it arrives, at most one a minute, which keeps the minutes HRV holds the sensor on from outweighing the rest of the day. Only a heart rate event adds one, since a peek can hand back the same reading for up to fifteen minutes. The day empties at midnight.
 
 The average weighs every reading the same, so an hour with many readings counts for more than an hour with one. The maths is in [`hr_day.c`](../../src/c/core/health/hr_day.c) with its specs. The day takes 144 bytes, only in a face that names it. `HealthSeed.hr_day` pins a day for screenshots, or prefills a live store in place of the log.
 

@@ -56,11 +56,10 @@ typedef void (*MinuteRecordFn)(int hour, const HealthMinuteData *record, void *c
  * @brief Walks the watch's minute log over today's hours and hands each good record, with the hour
  * it falls in, to the `each` callback.
  *
- * The records come into a buffer borrowed from the heap, so the hours go STEP_CATCHUP_HOURS (six)
- * at a time to keep that buffer a few KB. Each read blocks on a scan of the watch's whole minute
- * log, and costs the same whatever window it asks for, so a batch that size takes a day in four
- * reads. Each hour is the wall clock's own, so on a clock change day a record lands in the hour the
- * chart labels.
+ * The hours go STEP_CATCHUP_HOURS at a time into a buffer borrowed from the heap, and health_store.c
+ * says how big that buffer is and why. A walk of fewer hours than a batch borrows only room for those,
+ * so the read at each new hour takes about 1.4 KB. Each hour is the wall clock's own, so on a clock
+ * change day a record lands in the hour the chart labels.
  *
  * @param local Today's local time, broken apart.
  * @param first_hour The first hour to read.

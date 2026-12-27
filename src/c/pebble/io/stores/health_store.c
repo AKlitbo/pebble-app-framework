@@ -119,10 +119,11 @@ static int read_sum_today(HealthMetric metric, int fallback)
 /**
  * @brief How many hours a walk of the minute log asks for at a time.
  *
- * The records come into a buffer borrowed from the heap, so a batch this size keeps it a few KB.
- * A read costs the same whatever window it asks for, so this still takes a day in four reads.
+ * The walk borrows a buffer from the heap for three hours of records plus one spare hour for the night
+ * the clocks go back, at 12 bytes a minute, which comes to 2,880 bytes. A read blocks on a scan of the
+ * whole minute log and costs the same whatever window it asks for, so a day takes eight reads.
  */
-#define STEP_CATCHUP_HOURS 6
+#define STEP_CATCHUP_HOURS 3
 
 // documented in health_store_parts.h
 HealthMinuteData *health_scratch_take(int records)
@@ -137,8 +138,15 @@ bool health_walk_minute_log(const struct tm *local, int first_hour, int end_hour
                             void *context)
 {
     // room for one hour more than a batch spans on the wall clock, since the batch holding the
-    // hour the clocks go back through runs an hour longer in real time
-    const uint32_t room = (STEP_CATCHUP_HOURS + 1) * MINUTES_PER_HOUR;
+    // hour the clocks go back through runs an hour longer in real time. a read of fewer hours than a
+    // batch, such as the one at each new hour, borrows only what it reads, which a long running face's
+    // heap can still lend when it cannot lend a whole batch
+    if (first_hour >= end_hour)
+    {
+        return true;
+    }
+    int hours = end_hour - first_hour < STEP_CATCHUP_HOURS ? end_hour - first_hour : STEP_CATCHUP_HOURS;
+    const uint32_t room = (uint32_t)(hours + 1) * MINUTES_PER_HOUR;
     HealthMinuteData *scratch = health_scratch_take(room);
     if (!scratch)
     {

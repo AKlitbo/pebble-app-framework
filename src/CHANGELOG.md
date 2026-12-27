@@ -66,6 +66,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 #### Fixed
 
+- Fixed the hourly step bars no longer updating on a face that had been running a long time. The read at each new hour now borrows about 1.4 KB from the heap, and the launch catch-up about 2.8 KB, which a long running face can still lend.
 - Fixed text drawing with missing letters and noise after a settings change switched a font. `fonts_swap` now loads the new font before freeing the old one.
 - Fixed the settings page pointing to a plugins switch the Pebble app no longer has. It now says to update the Pebble app, or to enable the built-in plugin from its page in the Pebble app's Apps list. A saved plugin choice nothing can serve reads Pebble App: Preferred Source (Not Offered).
 - Fixed a dash, a minus sign, a superscript, or a ligature in a calendar title, a track, or a place name showing as a question mark. The phone now folds each to its plain form, so `Mon–Fri` reads `Mon-Fri` and `m²` reads `m2`.
