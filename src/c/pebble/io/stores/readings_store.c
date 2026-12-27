@@ -14,6 +14,7 @@
 #include "io/stores/system_store.h"
 #include "ui/wire_gbitmap.h"
 
+#include <stdlib.h>
 #include <string.h>
 
 // everything below is built only for a face with the readings keys. any other face gets the public
@@ -31,9 +32,30 @@
 /// Every slot the face keeps, one bit each
 #define READINGS_ALL_SLOTS ((uint16_t)((1u << READINGS_FACE_SLOTS) - 1u))
 
-static ReadingSlot s_slot[READINGS_FACE_SLOTS]; ///< The readings, filled up to s_count
+/**
+ * @brief What the store holds for the slots it shows.
+ *
+ * It sits in one block on the heap, taken while the mask shows a slot and given back when it shows none,
+ * so a face whose layout places no panel that reads a slot keeps that memory for everything else. With 16
+ * slots, their captions, and their icons it comes to about 1.5 KB.
+ */
+typedef struct
+{
+    ReadingSlot slot[READINGS_FACE_SLOTS]; ///< The readings, filled up to s_count
+#if defined(APPMESSAGE_HAS_READINGS_PANELS)
+    /// Each slot's note, the goal caption a Plugin panel draws under its number. Only a face with Plugin
+    /// panels keeps them, since only their fields carry one
+    char note[READINGS_FACE_SLOTS][READINGS_NOTE_LEN];
+#endif
+#if defined(APPMESSAGE_HAS_READINGS_ICON)
+    GBitmap *icon[READINGS_FACE_SLOTS]; ///< Each slot's icon, or NULL for none
+#endif
+} ReadingsHeld;
+
+static ReadingsHeld *s_held;  ///< The readings, or NULL while the face shows no slot or the heap had no room
 static uint8_t s_count;       ///< How many slots the phone sent, 0 for none
 static uint16_t s_mask;       ///< The slots the face shows, bit 0 for the first
+static uint16_t s_iconless;   ///< The slots in the mask the face draws without an icon
 static GSize s_icon_size;     ///< The size the face draws an icon at, which the ask carries
 static bool s_started;        ///< True once init has run
 static bool s_live;           ///< Whether init started the store live, which only init decides
@@ -43,23 +65,20 @@ static bool s_fresh;          ///< Whether the watch may be missing what the pho
 static uint16_t s_left;       ///< The slots a reconfigure let go that no strip has shown the phone knows of
 
 #if defined(APPMESSAGE_HAS_READINGS_PANELS)
-/// Each slot's note, the goal caption a Plugin panel draws under its number. Only a face with Plugin
-/// panels keeps them, since only their fields carry one
-static char s_note[READINGS_FACE_SLOTS][READINGS_NOTE_LEN];
-#define READINGS_NOTES s_note
+#define READINGS_NOTES (s_held->note)
 #else
 #define READINGS_NOTES NULL
 #endif
 
 /**
- * @brief Whether the face shows a slot.
+ * @brief Whether the face shows a slot and the store holds its reading.
  *
  * @param index The slot, 0 for the first.
- * @return True when the slot is inside the mask.
+ * @return True when the slot is inside the mask and the readings are held.
  */
 static bool shows_slot(uint8_t index)
 {
-    return index < READINGS_FACE_SLOTS && (s_mask & (1u << index)) != 0;
+    return s_held && index < READINGS_FACE_SLOTS && (s_mask & (1u << index)) != 0;
 }
 
 #if defined(APPMESSAGE_HAS_READINGS_ICON)
@@ -71,7 +90,7 @@ static bool shows_slot(uint8_t index)
  */
 static bool slot_has_reading(uint8_t index)
 {
-    const ReadingSlot *slot = index < s_count ? &s_slot[index] : NULL;
+    const ReadingSlot *slot = s_held && index < s_count ? &s_held->slot[index] : NULL;
     return readings_slot_shows(slot, NULL) != READING_SHOWS_DASH;
 }
 #endif
@@ -101,8 +120,7 @@ static void release(void)
 }
 
 #if defined(APPMESSAGE_HAS_READINGS_ICON)
-static GBitmap *s_icon[READINGS_FACE_SLOTS]; ///< Each slot's icon, or NULL for none
-static uint16_t s_icon_tint;                 ///< One bit per slot, set for an icon to tint
+static uint16_t s_icon_tint; ///< One bit per slot, set for an icon to tint
 
 /**
  * @brief Frees one slot's icon, if it has one.
@@ -112,13 +130,13 @@ static uint16_t s_icon_tint;                 ///< One bit per slot, set for an i
  */
 static bool drop_icon(uint8_t index)
 {
-    if (!s_icon[index])
+    if (!s_held || !s_held->icon[index])
     {
         return false;
     }
 
-    gbitmap_destroy(s_icon[index]);
-    s_icon[index] = NULL;
+    gbitmap_destroy(s_held->icon[index]);
+    s_held->icon[index] = NULL;
     s_icon_tint &= (uint16_t)~(1u << index);
     return true;
 }
@@ -142,7 +160,7 @@ static void drop_icons(void)
 static void put_icon(uint8_t index, GBitmap *icon, bool tint)
 {
     drop_icon(index);
-    s_icon[index] = icon;
+    s_held->icon[index] = icon;
     if (icon && tint)
     {
         s_icon_tint |= (uint16_t)(1u << index);
@@ -150,8 +168,9 @@ static void put_icon(uint8_t index, GBitmap *icon, bool tint)
 }
 
 /**
- * @brief Icon channel. An icon for a slot the face does not show, or one with no reading to sit
- * beside, is left out, so its bitmap never takes heap and never draws beside a dash. The phone sends
+ * @brief Icon channel. An icon for a slot the face does not show, one it draws without an icon, or
+ * one with no reading to sit beside, is left out, so its bitmap never takes heap and never draws
+ * beside a dash. The phone sends
  * the strip before the icons, so the slot's reading is already here. A heap with no room leaves the
  * slot without one, which draws as no icon.
  *
@@ -161,7 +180,7 @@ static void put_icon(uint8_t index, GBitmap *icon, bool tint)
 static void on_readings_icon(const uint8_t *buf, uint16_t len)
 {
     ReadingIcon icon;
-    if (!readings_icon_read(buf, len, &icon) || !shows_slot(icon.slot))
+    if (!readings_icon_read(buf, len, &icon) || !shows_slot(icon.slot) || (s_iconless & (1u << icon.slot)))
     {
         return;
     }
@@ -171,7 +190,7 @@ static void on_readings_icon(const uint8_t *buf, uint16_t len)
     {
         // the old one is freed first, so the heap never holds two of a slot's icons at once
         put_icon(icon.slot, wire_gbitmap_create(&icon.bitmap), icon.tint);
-        changed = changed || s_icon[icon.slot] != NULL;
+        changed = changed || s_held->icon[icon.slot] != NULL;
     }
 
     if (changed)
@@ -180,6 +199,33 @@ static void on_readings_icon(const uint8_t *buf, uint16_t len)
     }
 }
 #endif
+
+/**
+ * @brief Takes the block the readings live in, if the store does not hold it yet. A new block starts
+ * empty, with no slots sent and no icons.
+ *
+ * @return True when the store holds it, false when the heap had no room.
+ */
+static bool hold(void)
+{
+    if (!s_held)
+    {
+        s_held = calloc(1, sizeof(ReadingsHeld));
+        s_count = 0;
+    }
+    return s_held != NULL;
+}
+
+/** @brief Gives the block back, icons and all, so every slot reads as nothing until the next hold. */
+static void let_go(void)
+{
+#if defined(APPMESSAGE_HAS_READINGS_ICON)
+    drop_icons();
+#endif
+    free(s_held);
+    s_held = NULL;
+    s_count = 0;
+}
 
 /**
  * @brief Strip channel. A strip that does not read clean leaves the readings as they were.
@@ -192,7 +238,31 @@ static void on_readings_icon(const uint8_t *buf, uint16_t len)
  */
 static void on_readings_strip(const uint8_t *buf, uint16_t len)
 {
-    if (!readings_wire_decode(buf, len, s_slot, READINGS_FACE_SLOTS, &s_count, READINGS_NOTES))
+    // a strip for a face that shows no slot has nowhere to land and nothing to draw
+    if (!s_mask)
+    {
+        return;
+    }
+
+    // a heap that had no room for the block gets another try here, and one still full leaves the slots on
+    // dashes. the phone counts what it sent meanwhile as sent and holds back an unchanged icon, so a strip
+    // that has to take the block asks fresh, whether or not it reads clean, and the phone sends everything
+    // again. the strip that answers finds the block held and goes on as a plain one
+    bool late = !s_held;
+    if (!hold())
+    {
+        return;
+    }
+    if (late)
+    {
+        s_fresh = true;
+        if (!s_ask.timer)
+        {
+            ask();
+        }
+    }
+
+    if (!readings_wire_decode(buf, len, s_held->slot, READINGS_FACE_SLOTS, &s_count, READINGS_NOTES))
     {
         return;
     }
@@ -201,13 +271,13 @@ static void on_readings_strip(const uint8_t *buf, uint16_t len)
     // again. one landing before the first ask goes is the phone sending what it held already, and
     // the watch is still missing anything it sent before the launch. a slot let go that the strip
     // carries as a dash or leaves out is one the phone holds nothing for either
-    if (!s_ask.timer)
+    if (!late && !s_ask.timer)
     {
         s_fresh = false;
     }
     for (uint8_t index = 0; index < READINGS_FACE_SLOTS; index++)
     {
-        if (index >= s_count || readings_slot_shows(&s_slot[index], NULL) == READING_SHOWS_DASH)
+        if (index >= s_count || readings_slot_shows(&s_held->slot[index], NULL) == READING_SHOWS_DASH)
         {
             s_left &= (uint16_t)~(1u << index);
         }
@@ -259,37 +329,35 @@ void readings_store_init(ReadingsConfig cfg, const ReadingsSeed *seed)
     s_started = true;
     s_live = cfg.live;
     s_mask = cfg.mask & READINGS_ALL_SLOTS;
+    s_iconless = cfg.iconless & s_mask;
     s_icon_size = cfg.icon_size;
-    memset(s_slot, 0, sizeof(s_slot));
-    s_count = 0;
     // the store starts empty, so its asks go fresh until the phone answers. a phone whose code kept
     // running would otherwise hold back whatever it sent before
     s_fresh = true;
     s_left = 0;
-#if defined(APPMESSAGE_HAS_READINGS_PANELS)
-    memset(s_note, 0, sizeof(s_note));
-#endif
-#if defined(APPMESSAGE_HAS_READINGS_ICON)
-    drop_icons();
-#endif
+    let_go();
+    if (s_mask)
+    {
+        hold();
+    }
 
-    if (seed)
+    if (seed && s_held)
     {
         if (seed->slots)
         {
             s_count = seed->count < READINGS_FACE_SLOTS ? seed->count : READINGS_FACE_SLOTS;
-            memcpy(s_slot, seed->slots, s_count * sizeof(ReadingSlot));
+            memcpy(s_held->slot, seed->slots, s_count * sizeof(ReadingSlot));
         }
 #if defined(APPMESSAGE_HAS_READINGS_PANELS)
         if (seed->notes)
         {
-            memcpy(s_note, seed->notes, s_count * sizeof(s_note[0]));
+            memcpy(s_held->note, seed->notes, s_count * sizeof(s_held->note[0]));
         }
 #endif
 #if defined(APPMESSAGE_HAS_READINGS_ICON)
         for (uint8_t index = 0; index < READINGS_FACE_SLOTS; index++)
         {
-            if (seed->icon_resource[index])
+            if (seed->icon_resource[index] && !(s_iconless & (1u << index)))
             {
                 put_icon(index, gbitmap_create_with_resource(seed->icon_resource[index]),
                          (seed->icon_tint & (1u << index)) != 0);
@@ -337,10 +405,18 @@ void readings_store_reconfigure(ReadingsConfig cfg)
     }
 
     uint16_t mask = cfg.live ? (uint16_t)(cfg.mask & READINGS_ALL_SLOTS) : 0;
+    uint16_t iconless = (uint16_t)(cfg.iconless & mask);
     bool resized = !gsize_equal(&cfg.icon_size, &s_icon_size);
-    if (mask == s_mask && !resized)
+    if (mask == s_mask && iconless == s_iconless && !resized)
     {
         return;
+    }
+
+    // a slot that stays shown and leaves iconless had its icon sent while the store left it out. the phone
+    // would hold it back as unchanged, so the ask goes fresh to have everything sent again
+    if ((s_iconless & ~iconless & mask) != 0)
+    {
+        s_fresh = true;
     }
 
     // an icon at the old size stays until the phone sends the new one, so a resize never blanks it
@@ -360,13 +436,20 @@ void readings_store_reconfigure(ReadingsConfig cfg)
     // a slot the face stops showing lets its reading and icon go. the icon takes no heap for a panel
     // that is gone, and a layout that brings the slot back shows a dash until the phone answers rather
     // than a reading from before it went
-    for (uint8_t index = 0; index < READINGS_FACE_SLOTS; index++)
+    for (uint8_t index = 0; s_held && index < READINGS_FACE_SLOTS; index++)
     {
+#if defined(APPMESSAGE_HAS_READINGS_ICON)
+        // a slot the face now draws without an icon gives its icon's heap back
+        if (iconless & (1u << index))
+        {
+            drop_icon(index);
+        }
+#endif
         if ((mask & (1u << index)) == 0)
         {
-            s_slot[index] = (ReadingSlot){0};
+            s_held->slot[index] = (ReadingSlot){0};
 #if defined(APPMESSAGE_HAS_READINGS_PANELS)
-            s_note[index][0] = '\0';
+            s_held->note[index][0] = '\0';
 #endif
 #if defined(APPMESSAGE_HAS_READINGS_ICON)
             drop_icon(index);
@@ -374,10 +457,19 @@ void readings_store_reconfigure(ReadingsConfig cfg)
         }
     }
 
+    // a mask that shows nothing gives the readings' block back, and one that shows a slot again takes it.
+    // a heap with no room leaves the slots on dashes until a strip finds room. a block taken while the
+    // face already showed slots missed whatever the phone sent meanwhile, so that ask goes fresh
+    bool missed = s_mask && !s_held;
     s_mask = mask;
+    s_iconless = iconless;
     if (mask == 0)
     {
-        s_count = 0;
+        let_go();
+    }
+    else if (hold() && missed)
+    {
+        s_fresh = true;
     }
 
     // while the first ask still waits, it takes the new mask when it goes. otherwise a settings push
@@ -401,7 +493,7 @@ const ReadingSlot *readings_store_slot(uint8_t index)
         return NULL;
     }
 
-    return &s_slot[index];
+    return &s_held->slot[index];
 #else
     (void)index;
     return NULL;
@@ -416,7 +508,7 @@ const char *readings_slot_note(uint8_t index)
         return "";
     }
 
-    return s_note[index];
+    return s_held->note[index];
 #else
     (void)index;
     return "";
@@ -426,7 +518,7 @@ const char *readings_slot_note(uint8_t index)
 const GBitmap *readings_store_icon(uint8_t index, bool *tint)
 {
 #if defined(APPMESSAGE_HAS_READINGS_ICON)
-    if (!shows_slot(index) || !s_icon[index])
+    if (!shows_slot(index) || !s_held->icon[index])
     {
         return NULL;
     }
@@ -435,7 +527,7 @@ const GBitmap *readings_store_icon(uint8_t index, bool *tint)
     {
         *tint = (s_icon_tint & (1u << index)) != 0;
     }
-    return s_icon[index];
+    return s_held->icon[index];
 #else
     (void)index;
     (void)tint;
@@ -445,8 +537,11 @@ const GBitmap *readings_store_icon(uint8_t index, bool *tint)
 
 void readings_store_deinit(void)
 {
+#if defined(APPMESSAGE_HAS_READINGS)
 #if defined(APPMESSAGE_HAS_READINGS_ICON)
     appmessage_on_readings_icon(NULL);
-    drop_icons();
+#endif
+    appmessage_on_readings_strip(NULL);
+    let_go();
 #endif
 }

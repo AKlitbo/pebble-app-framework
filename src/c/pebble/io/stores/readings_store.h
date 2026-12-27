@@ -9,7 +9,8 @@
  *
  * The face says which slots it shows as a mask, bit 0 for the first, and the phone subscribes to those
  * picks and no others. A slot outside the mask reads as nothing here, so a late reply for slots the
- * face no longer shows never reaches a panel.
+ * face no longer shows never reaches a panel. The readings take their memory from the heap only while
+ * the mask shows a slot, and give it back when it shows none.
  *
  * Nothing is saved to flash. After a launch the slots read as nothing until the phone answers, a
  * few seconds later. The readings stay through a phone link drop, since most change slowly, and the
@@ -40,6 +41,7 @@ typedef struct
     bool    live; ///< True takes the phone's readings and asks for them. False just keeps the seed for screenshots
     uint16_t mask; ///< The slots the face shows, bit 0 for the first. 0 shows none and asks the phone for none
     GSize icon_size; ///< The size the face draws an icon at, each side up to READINGS_ICON_SIDE_MAX. Left 0 by 0, the phone sends the size its phone code gives
+    uint16_t iconless; ///< The slots in the mask the face draws without an icon, which the store keeps no icon for. 0 keeps one for every slot
 } ReadingsConfig;
 
 /**
@@ -123,7 +125,7 @@ const char *readings_slot_note(uint8_t index);
 const GBitmap *readings_store_icon(uint8_t index, bool *tint);
 
 /**
- * @brief Frees the icons the store holds. Call it from the face's deinit.
+ * @brief Frees the readings and icons the store holds. Call it from the face's deinit.
  */
 void readings_store_deinit(void);
 
