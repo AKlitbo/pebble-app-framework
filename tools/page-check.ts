@@ -349,6 +349,11 @@ const PANEL_STOCKS = { label: 'Stocks', plugins: [{ name: 'Stocks', tag: 'v1.0.4
 export const CRYPTO_SOURCE_TEXT = 'Your watch shows the first 4 crypto pairs your plugin sends, the ones set up in that plugin\'s own settings in the Pebble app.';
 export const CRYPTO_NO_PLUGIN_TEXT = 'This face needs a crypto plugin, and the Pebble app has none built in. Get one from the Pebble app store, such as those listed under Plugins This Face Supports, then pick it under Preferred Sources in the Pebble app.';
 
+// the readings notes, from READINGS_TEXTS in ts/plugin-sources/readings.ts, copied for the same reason
+// and checked by the same spec
+export const READINGS_SOURCE_TEXT = 'Your watch shows the readings picked under Settings, Plugins, Complications in the Pebble app.';
+export const READINGS_NO_PLUGIN_TEXT = "Complications come from the Preferences plugin built into the Pebble app. Update the Pebble app, or if Preferences is disabled, open it from the plugins in the Pebble app's Apps list and tap Enable.";
+
 // the panel's crypto plugins on a phone that lists none, and on one that lists the crypto fixture plugin
 const PANEL_CRYPTO_NONE = { label: 'Crypto', plugins: [{ name: 'Stocks + Crypto', tag: 'v1.0.1', listing: STOCKS_CRYPTO_LISTING }] };
 const PANEL_CRYPTO = { label: 'Crypto', plugins: [...PANEL_CRYPTO_NONE.plugins, { name: 'My Crypto', tag: 'Installed' }] };
@@ -1386,6 +1391,28 @@ export const SCENARIOS: Scenario[] = [
     panel: { kinds: [PANEL_CRYPTO_NONE], off: false },
     pluginKinds: { crypto: 'missing' },
     pluginSuggestions: { crypto: { name: 'Stocks + Crypto', listing: STOCKS_CRYPTO_LISTING } },
+  },
+  {
+    // a face showing complication readings on a Pebble app with its Preferences plugin. the source note
+    // shows, and there is no supported plugins panel, since the picks are made in the Pebble app
+    name: 'readings-served',
+    face: 'readings-face',
+    defines: { PLUGIN_READINGS: 1 },
+    plugins: 'preferences.json',
+    load: { notesVisible: [READINGS_SOURCE_TEXT], notesHidden: [READINGS_NO_PLUGIN_TEXT] },
+    absent: [PANEL_SELECTOR],
+    pluginKinds: { readings: 'served' },
+  },
+  {
+    // the same face on a Pebble app from before plugins, which lists none. the note says to update it
+    // or enable Preferences, with its warning badge, since no panel stands in for it
+    name: 'readings-older-app',
+    face: 'readings-face',
+    defines: { PLUGIN_READINGS: 1 },
+    plugins: 'older-app.json',
+    load: { notesVisible: [READINGS_NO_PLUGIN_TEXT], badged: [READINGS_NO_PLUGIN_TEXT], notesHidden: [READINGS_SOURCE_TEXT] },
+    absent: [PANEL_SELECTOR],
+    pluginKinds: { readings: 'off' },
   },
 ];
 

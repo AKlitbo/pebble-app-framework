@@ -23,7 +23,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { writeIfChanged } from '../shared/files.ts';
 import { ToolError } from '../shared/tool-error.ts';
-import { STORE_NAMES, checkStoresFit, type DevStores, type EventSeed, type HealthSeed, type StockSeed, type SystemSeed, type WeatherSeed } from './dev-seeds.ts';
+import { STORE_NAMES, checkStoresFit, type DevStores, type EventSeed, type HealthSeed, type ReadingKindName, type ReadingSlotSeed, type StockSeed, type SystemSeed, type WeatherSeed } from './dev-seeds.ts';
+import { WIRE_CAPS } from '../../ts/pkjs/wire.ts';
 import { clockText } from './dev-fields.ts';
 import { checkSettingKeys, dictSize, type DevValue } from './dev-settings.ts';
 import { panelSteps, stepsOn, type DevEach, type PanelStep } from './dev-walks.ts';
@@ -73,6 +74,8 @@ export type HeaderFacts = {
   defines: Record<string, number>;
   /** The file names in the face's resources/thumbnails folder, which a panel walk of all the panels steps through. */
   thumbnails: string[];
+  /** The face's bitmap resources every platform builds, by name, which a seeded reading's icon names. */
+  bitmaps: string[];
 };
 
 /**
@@ -378,6 +381,47 @@ function calendarLines(seeds: EventSeed[][]): string[] {
   return ['#define DEV_CONFIG_SEEDS_CALENDAR 1', ...table('DevEvent', 's_dev_events', events, '{ "", "", false, 0, 0, 0 }'), ...table('DevRun', 's_dev_calendar', runs, '{ 0, 0 }')];
 }
 
+/** The C constant each reading kind is written as, so the watch reads the kind the seed names. */
+const READING_KIND_CONSTANTS: Record<ReadingKindName, string> = {
+  empty: 'READINGS_KIND_EMPTY',
+  text: 'READINGS_KIND_TEXT',
+  number: 'READINGS_KIND_NUMBER',
+  time: 'READINGS_KIND_TIMESTAMP',
+  yesNo: 'READINGS_KIND_BOOLEAN',
+  waiting: 'READINGS_KIND_WAITING',
+  noPlugin: 'READINGS_KIND_NO_PLUGIN',
+  unavailable: 'READINGS_KIND_UNAVAILABLE',
+};
+
+/**
+ * The lines for the complication readings seeds, one strip each, with each time slot's place against
+ * the pinned clock and each slot's icon beside it.
+ */
+function readingsLines(seeds: ReadingSlotSeed[][]): string[] {
+  const all = <T>(slots: ReadingSlotSeed[], pick: (slot: ReadingSlotSeed) => T, none: T): T[] =>
+    Array.from({ length: WIRE_CAPS.READINGS_SLOTS_MAX }, (_unused, index) => (index < slots.length ? pick(slots[index]) : none));
+
+  const strips = seeds.flatMap((slots) => {
+    // a left-out gauge is no gauge, since 0 would draw an empty bar
+    const rows = slots.map((slot) => `                { .epoch = 0, .kind = ${READING_KIND_CONSTANTS[slot.kind]}, .gauge = ${slot.gauge ?? 'READINGS_NO_GAUGE'}, .name = ${cString(slot.name)}, .label = ${cString(slot.label)}, .value = ${cString(slot.value)}, .unit = ${cString(slot.unit)} },`);
+    const tint = slots.reduce((bits, slot, index) => (slot.icon !== null && slot.tint ? bits | (1 << index) : bits), 0);
+
+    return [
+      '    {',
+      `        .strip = { .count = ${slots.length}, .slot = {`,
+      ...rows,
+      '        } },',
+      `        .at_minute = { ${all(slots, (slot) => slot.atMinute ?? -1, -1).join(', ')} },`,
+      `        .in_days = { ${all(slots, (slot) => slot.inDays, 0).join(', ')} },`,
+      `        .icon = { ${all(slots, (slot) => (slot.icon === null ? '0' : `RESOURCE_ID_${slot.icon}`), '0').join(', ')} },`,
+      `        .tint = ${tint},`,
+      '    },',
+    ];
+  });
+
+  return ['#define DEV_CONFIG_SEEDS_READINGS 1', ...table('DevReadingStrip', 's_dev_reading_strips', strips, '{ 0 }')];
+}
+
 /** The lines for one store's seeds. */
 function storeLines(name: (typeof STORE_NAMES)[number], seeds: unknown[]): string[] {
   switch (name) {
@@ -400,6 +444,8 @@ function storeLines(name: (typeof STORE_NAMES)[number], seeds: unknown[]): strin
       return quoteLines(seeds as StockSeed[][], 'DEV_CONFIG_SEEDS_CRYPTO', 's_dev_crypto');
     case 'calendar':
       return calendarLines(seeds as EventSeed[][]);
+    case 'readings':
+      return readingsLines(seeds as ReadingSlotSeed[][]);
     case 'location':
       return ['#define DEV_CONFIG_SEEDS_LOCATION 1', ...table('LocationSeed', 's_dev_location', (seeds as Array<{ lat: string; lon: string }>).map((seed) => `    { .lat = ${cString(seed.lat)}, .lon = ${cString(seed.lon)} },`), '{ 0 }')];
   }
@@ -608,7 +654,7 @@ export function renderDevHeader(switches: DevSwitches, facts: HeaderFacts): stri
   const shown = [readingsOf(switches), ...(walk?.kind === 'steps' ? walk.steps.map((step) => step.readings) : [])];
 
   for (const readings of shown) {
-    checkStoresFit(readings.stores, facts.keys, facts.defines, facts.face);
+    checkStoresFit(readings.stores, facts.keys, facts.defines, facts.face, facts.bitmaps);
     checkHrvClock(readings, facts.face);
   }
 

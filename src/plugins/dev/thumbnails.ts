@@ -307,7 +307,7 @@ function runGenerator(face: string): void {
  * @return The steps, the sizes, and the fingerprint.
  */
 export function panelWalkOf(switches: DevSwitches, face: string, thumbnails: string[]): { steps: PanelStep[]; sizes: Record<string, { crop: CropRect }>; fingerprint: string } {
-  const walk = pickedWalk(switches)?.kind === 'panels' ? resolveWalk(switches, { face, keys: [], defines: {}, thumbnails }) : null;
+  const walk = pickedWalk(switches)?.kind === 'panels' ? resolveWalk(switches, { face, keys: [], defines: {}, thumbnails, bitmaps: [] }) : null;
 
   if (walk === null || walk.kind !== 'panels' || !switches.panels) {
     throw new ToolError(`the thumbnails come from a panel walk, but ${face}'s walk in paf.dev.config.json is ${switches.walk === null ? 'none' : switches.walk}. Pick a walk that lists panels, such as { "panels": "all" }, and build with paf build ${face} --dev`);

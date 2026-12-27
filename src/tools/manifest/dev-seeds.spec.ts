@@ -119,6 +119,13 @@ describe('readStores', () => {
     expect(call).toThrow('to start at or before the run ahead of it ends');
   });
 
+  /** A misspelt reading kind would draw as some other state, so it stops the build naming the kinds. */
+  test('refuses a reading kind it does not know', () => {
+    const call = () => readStores({ readings: [{ kind: 'numbr', value: '74' }] }, CLOCK, FILE, '');
+
+    expect(call).toThrow('A slot takes a kind, one of empty, text, number, time, yesNo, waiting, noPlugin, unavailable');
+  });
+
   /** A store the block leaves out keeps the fixture, which the C reads as the store not being seeded. */
   test('leaves every store the block does not name to the fixture', () => {
     const result = readStores({ phone: { battery: 84 } }, CLOCK, FILE, '');
@@ -132,7 +139,7 @@ describe('checkStoresFit', () => {
   test('refuses a stock seed for a face without STOCK_STRIP', () => {
     const stores = readStores({ stocks: [{ symbol: 'F', price: 11.92, change: 2.15 }] }, CLOCK, FILE, '');
 
-    const call = () => checkStoresFit(stores, ['WEATHER_TEMPERATURE'], {}, 'ridgeline');
+    const call = () => checkStoresFit(stores, ['WEATHER_TEMPERATURE'], {}, 'ridgeline', []);
 
     expect(call).toThrow("paf.dev.config.json seeds ridgeline's stocks store, but ridgeline does not declare STOCK_STRIP");
   });
@@ -141,8 +148,17 @@ describe('checkStoresFit', () => {
   test('refuses an HRV seed for a face built without HEALTH_HRV', () => {
     const stores = readStores({ health: { hrvMs: 41 } }, CLOCK, FILE, '');
 
-    const call = () => checkStoresFit(stores, [], {}, 'sidereel');
+    const call = () => checkStoresFit(stores, [], {}, 'sidereel', []);
 
     expect(call).toThrow('does not set HEALTH_HRV');
+  });
+
+  /** An icon the face does not pack would stop the C build on an undeclared resource, or load nothing. */
+  test('refuses a reading icon the face has no bitmap for', () => {
+    const stores = readStores({ readings: [{ kind: 'number', value: '74', icon: 'ICON_PHONE' }] }, CLOCK, FILE, '');
+
+    const call = () => checkStoresFit(stores, ['READINGS_STRIP', 'READINGS_REQUEST', 'READINGS_ICON'], {}, 'gridlock', ['ICON_HEART']);
+
+    expect(call).toThrow('the icon ICON_PHONE, which is not a bitmap in gridlock');
   });
 });

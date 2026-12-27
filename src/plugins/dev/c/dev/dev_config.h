@@ -21,6 +21,7 @@
 #include "health/hrv_log.h"
 #include "io/stores/health_store.h"
 #include "io/stores/system_store.h"
+#include "io/stores/readings_store.h"
 
 /**
  * @addtogroup lib_dev
@@ -55,6 +56,7 @@ typedef enum
     DEV_STORE_CALENDAR,
     DEV_STORE_LOCATION,
     DEV_STORE_CRYPTO,
+    DEV_STORE_READINGS,
     DEV_STORE_COUNT ///< How many stores there are, not a store of its own
 } DevStore;
 
@@ -139,6 +141,19 @@ typedef struct
     uint16_t hrv_count;           ///< How many readings hrv_log holds
 } DevHealth;
 
+/**
+ * @brief One complication readings seed: the strip, when each time slot falls against the pinned
+ * clock, and each slot's icon.
+ */
+typedef struct
+{
+    ReadingsStrip strip;                   ///< The slots, a time slot's epoch filled in as it is seeded
+    int16_t at_minute[READINGS_SLOTS_MAX]; ///< A time slot's minute of the day, or -1 for a slot that is not a time
+    int16_t in_days[READINGS_SLOTS_MAX];   ///< The days after the pinned day a time slot falls on, before it when below 0
+    uint32_t icon[READINGS_SLOTS_MAX];     ///< Each slot's icon resource, or 0 for none
+    uint8_t tint;                          ///< One bit a slot, set for an icon to tint
+} DevReadingStrip;
+
 /** @brief One system seed, with its next alarm counted from when the stores are seeded. */
 typedef struct
 {
@@ -193,6 +208,14 @@ bool dev_config_holds(uint32_t key);
 uint8_t dev_config_pick(DevStore store);
 
 /**
+ * @brief Which of the config's dates the screen on show pins, for a store whose readings are placed
+ * against the date and so has to be seeded again when it moves.
+ *
+ * @return The date's place among the config's dates, or DEV_NONE when the screen pins none.
+ */
+uint8_t dev_config_date_pick(void);
+
+/**
  * @brief Sets a time to the clock the screen on show pins, and to its date when it pins one. That is
  * the launch's clock until a walk the config lays out moves onto a step with a clock of its own.
  *
@@ -233,6 +256,9 @@ static inline void dev_config_apply_settings(void) {}
 
 /** @brief Has no seeds with dev mode off. @param store Unused. @return DEV_NONE. */
 static inline uint8_t dev_config_pick(DevStore store) { (void)store; return DEV_NONE; }
+
+/** @brief Pins no date with dev mode off. @return DEV_NONE. */
+static inline uint8_t dev_config_date_pick(void) { return DEV_NONE; }
 
 /** @brief Leaves the time alone with dev mode off. @param when Unused. */
 static inline void dev_config_pin(struct tm *when) { (void)when; }

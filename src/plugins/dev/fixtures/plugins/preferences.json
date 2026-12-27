@@ -1,0 +1,32 @@
+{
+  "plugins": [
+    {
+      "uuid": "00000000-0000-0000-0001-000000000009",
+      "name": "Preferences",
+      "sources": [
+        {
+          "category": "preferences",
+          "items": [
+            "complications"
+          ],
+          "properties": {
+            "category": [
+              "shortText"
+            ],
+            "item": [
+              "shortText"
+            ],
+            "index": [
+              "numericValue"
+            ],
+            "property": [
+              "shortText"
+            ]
+          },
+          "supportsMultiple": true
+        }
+      ],
+      "actions": []
+    }
+  ]
+}

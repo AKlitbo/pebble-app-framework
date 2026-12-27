@@ -22,6 +22,7 @@
 #include "io/stores/calendar_store.h"
 #include "io/stores/phone_store.h"
 #include "io/stores/music_store.h"
+#include "io/stores/readings_store.h"
 #include "io/appmessage/appmessage_features.h"
 #include "system/settings/settings.h"
 #include "ui/engine/engine.h"
@@ -189,20 +190,24 @@ static void seed_shot_weather(const DevShot *shot)
 
 /** @brief The stores seeded once at launch, and again only when a screen picks another seed for one. */
 static const DevStore s_rest[] = {DEV_STORE_LOCATION, DEV_STORE_STOCKS, DEV_STORE_CALENDAR, DEV_STORE_PHONE, DEV_STORE_MUSIC,
-                                  DEV_STORE_CRYPTO};
+                                  DEV_STORE_CRYPTO, DEV_STORE_READINGS};
 
 /// The seed each store in s_rest last took, by the same place, or DEV_NONE for the fixture
 static uint8_t s_rest_picks[ARRAY_LENGTH(s_rest)];
 
+/// The date the readings were last placed against, since their times move with it
+static uint8_t s_rest_date;
+
 /**
- * @brief Seed one of the location, stock, calendar, phone battery, now playing, and crypto stores, from
- * the config where it gives the screen on show readings, and from the fixture or empty otherwise.
+ * @brief Seed one of the location, stock, calendar, phone battery, now playing, crypto, and
+ * complication readings stores, from the config where it gives the screen on show readings, and from
+ * the fixture or empty otherwise.
  *
  * The stock and calendar stores start empty and pinned, so a settings save that reconfigures them live
  * leaves them alone rather than fetching real quotes and agendas. A face without their keys skips them
  * here, so the harness never drags their buffers into its dev build. The phone battery, now playing,
- * and crypto stores start empty and pinned too, since the seeded system store hears no link change and
- * a live one would hold its reading through a drop.
+ * crypto, and readings stores start empty and pinned too, since the seeded system store hears no link
+ * change and a live one would hold its reading through a drop.
  *
  * @param store The store.
  */
@@ -251,15 +256,20 @@ static void seed_rest_store(DevStore store)
             crypto_store_init((CryptoConfig){.live = false, .poll_min = 0}, NULL);
             break;
 #endif
+#if defined(APPMESSAGE_HAS_READINGS)
+        case DEV_STORE_READINGS:
+            readings_store_init((ReadingsConfig){.live = false, .mask = 0}, NULL);
+            break;
+#endif
         default:
             break;
     }
 }
 
 /**
- * @brief Seed the location, stock, calendar, phone battery, now playing, and crypto stores.
+ * @brief Seed the location, stock, calendar, phone battery, now playing, crypto, and readings stores.
  *
- * Starting the phone battery, now playing, or crypto store not live tells the phone the face no longer
+ * Starting the phone battery, now playing, crypto, or readings store not live tells the phone the face no longer
  * wants the reading, and each start arms its timers again, so after launch a store is only seeded again when
  * the screen on show picks another seed for it.
  *
@@ -267,16 +277,23 @@ static void seed_rest_store(DevStore store)
  */
 static void seed_rest(bool all)
 {
+    // the readings' times are placed against the pinned date, so a screen that pins another date seeds
+    // them again even when it keeps their seed
+    uint8_t date = dev_config_date_pick();
+
     for (uint8_t index = 0; index < ARRAY_LENGTH(s_rest); index++)
     {
         uint8_t pick = dev_config_pick(s_rest[index]);
+        bool moved = s_rest[index] == DEV_STORE_READINGS && date != s_rest_date;
 
-        if (all || pick != s_rest_picks[index])
+        if (all || pick != s_rest_picks[index] || moved)
         {
             seed_rest_store(s_rest[index]);
             s_rest_picks[index] = pick;
         }
     }
+
+    s_rest_date = date;
 }
 
 /** @brief Run the face's hook and repaint everything, once the settings and the stores are in place. */

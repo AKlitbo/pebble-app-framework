@@ -151,3 +151,14 @@ const struct tm *time_store_tm(void)
 {
     return &s_tm;
 }
+
+// kept out of line, since inlining the struct copy at every call site costs about 120 bytes of binary
+__attribute__((noinline)) time_t time_store_day_at(const struct tm *day, int hour, int minute)
+{
+    struct tm at = *day;
+    at.tm_hour = hour;
+    at.tm_min = minute;
+    at.tm_sec = 0;
+    at.tm_isdst = -1;  // let mktime work out whether the time falls in summer time
+    return mktime(&at);
+}

@@ -1,0 +1,12 @@
+{
+  "name": "page-check-readings",
+  "displayName": "Page Check Readings",
+  "targetPlatforms": ["emery"],
+  "watchapp": { "watchface": true },
+  "messageKeys": [
+    "SETTINGS_REQUEST",
+    "SETTINGS_FRESH",
+    "READINGS_STRIP",
+    "READINGS_REQUEST"
+  ]
+}

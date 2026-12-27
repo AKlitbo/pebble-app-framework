@@ -8,6 +8,8 @@
 #pragma once
 #include <pebble.h>
 
+#include "io/stores/time_store.h"
+
 /**
  * @addtogroup lib_stores
  * @{
@@ -18,18 +20,6 @@
  */
 void health_store_redraw(void);
 
-/**
- * @brief When a local hour of today starts.
- *
- * Counted on the wall clock rather than as hours since midnight, because on the days the clocks
- * change the two part ways by an hour. An hour past the end of the day rolls onto the next
- * midnight, and the hour a spring change skips starts where the one after it does.
- *
- * @param today Today's local time, broken apart.
- * @param hour The hour of the day, 0 to 24.
- * @return The epoch the hour starts at.
- */
-time_t health_hour_start(const struct tm *today, int hour);
 
 #if defined(PBL_HEALTH)
 /**

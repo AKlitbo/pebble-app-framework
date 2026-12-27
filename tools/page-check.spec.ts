@@ -10,7 +10,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, test } from 'vitest';
-import { ANDROID_ONLY, BUILT_IN_TAG, OFF_TAG, CALENDAR_EMPTY_TEXT, CALENDAR_NOT_STANDARD_TEXT, CALENDAR_PERMISSION_TEXT, CALENDAR_SOURCE_TEXT, DOLLAR_NAME, DOLLAR_NOT_STANDARD_TEXT, INSTALLED_TAG, COORDS_TEXT, MET_NORWAY_LISTING, STOCKS_CRYPTO_LISTING, PEBBLE_STOCKS_LISTING, WEATHER_PLUS_LISTING, WEATHER_ENHANCED_LISTING, MUSIC_NO_PLUGIN_TEXT, MUSIC_NOT_STANDARD_TEXT, MUSIC_PERMISSION_TEXT, NOT_STANDARD_TEXT, STOCK_NO_PLUGIN_TEXT, STOCK_SOURCE_TEXT, CRYPTO_NO_PLUGIN_TEXT, CRYPTO_SOURCE_TEXT, PANEL_OFF_TEXT, PANEL_TITLE, PERMISSION_TEXT, PHONE_NO_PLUGIN_TEXT, PLUGINS_OFF_TEXT, PLUGIN_KINDS_CLASS, PLUGIN_SUGGESTED_ATTRIBUTE, pluginKindsProblems, SCENARIOS, SOURCE_TEXT, customFnProblems, expectationProblems, locationFieldProblems, paddingProblems, themePickerProblems, panelProblems, pickScenarios, saveProblems, savedPayload, scenarioFace, withAndroidHead, type LocationField, type Observed, type ThemePicker, type ObservedPadding, type ObservedPanel, type PaddingRow, type PanelExpectation, type Scenario } from './page-check.ts';
+import { ANDROID_ONLY, BUILT_IN_TAG, OFF_TAG, CALENDAR_EMPTY_TEXT, CALENDAR_NOT_STANDARD_TEXT, CALENDAR_PERMISSION_TEXT, CALENDAR_SOURCE_TEXT, DOLLAR_NAME, DOLLAR_NOT_STANDARD_TEXT, INSTALLED_TAG, COORDS_TEXT, MET_NORWAY_LISTING, STOCKS_CRYPTO_LISTING, PEBBLE_STOCKS_LISTING, WEATHER_PLUS_LISTING, WEATHER_ENHANCED_LISTING, MUSIC_NO_PLUGIN_TEXT, MUSIC_NOT_STANDARD_TEXT, MUSIC_PERMISSION_TEXT, NOT_STANDARD_TEXT, STOCK_NO_PLUGIN_TEXT, STOCK_SOURCE_TEXT, CRYPTO_NO_PLUGIN_TEXT, CRYPTO_SOURCE_TEXT, READINGS_NO_PLUGIN_TEXT, READINGS_SOURCE_TEXT, PANEL_OFF_TEXT, PANEL_TITLE, PERMISSION_TEXT, PHONE_NO_PLUGIN_TEXT, PLUGINS_OFF_TEXT, PLUGIN_KINDS_CLASS, PLUGIN_SUGGESTED_ATTRIBUTE, pluginKindsProblems, SCENARIOS, SOURCE_TEXT, customFnProblems, expectationProblems, locationFieldProblems, paddingProblems, themePickerProblems, panelProblems, pickScenarios, saveProblems, savedPayload, scenarioFace, withAndroidHead, type LocationField, type Observed, type ThemePicker, type ObservedPadding, type ObservedPanel, type PaddingRow, type PanelExpectation, type Scenario } from './page-check.ts';
 import { COORDS_TEXT as WEATHER_COORDS_TEXT, WEATHER_TEXTS } from '../src/ts/plugin-sources/weather.ts';
 import { CALENDAR_TEXTS } from '../src/ts/plugin-sources/calendar.ts';
 import { CALENDAR_ICAL_LISTING } from './page-check.ts';
@@ -18,6 +18,7 @@ import { MUSIC_TEXTS } from '../src/ts/plugin-sources/music.ts';
 import { PHONE_TEXTS } from '../src/ts/plugin-sources/phone.ts';
 import { STOCK_TEXTS } from '../src/ts/plugin-sources/stocks.ts';
 import { CRYPTO_TEXTS } from '../src/ts/plugin-sources/crypto.ts';
+import { READINGS_TEXTS } from '../src/ts/plugin-sources/readings.ts';
 import { PAGE_KEYS_FIELD } from '../src/ts/pkjs/provider-keys.ts';
 import { PANEL_TITLE_MARK, PLUGIN_KINDS_CLASS as PAGE_PLUGIN_KINDS_CLASS, PLUGIN_SUGGESTED_ATTRIBUTE as PAGE_PLUGIN_SUGGESTED_ATTRIBUTE, PLUGINS_OFF_TEXT as PAGE_PLUGINS_OFF_TEXT } from '../src/ts/plugin-sources/page.ts';
 import panel from '../src/ts/plugin-sources/panel.ts';
@@ -297,6 +298,7 @@ describe('the words the scenarios look for', () => {
       CALENDAR_NOT_STANDARD_TEXT, CALENDAR_PERMISSION_TEXT, CALENDAR_EMPTY_TEXT, CALENDAR_SOURCE_TEXT,
       MUSIC_NO_PLUGIN_TEXT, MUSIC_PERMISSION_TEXT, MUSIC_NOT_STANDARD_TEXT, PHONE_NO_PLUGIN_TEXT,
       STOCK_SOURCE_TEXT, STOCK_NO_PLUGIN_TEXT, CRYPTO_SOURCE_TEXT, CRYPTO_NO_PLUGIN_TEXT,
+      READINGS_SOURCE_TEXT, READINGS_NO_PLUGIN_TEXT,
       PLUGIN_KINDS_CLASS, PLUGIN_SUGGESTED_ATTRIBUTE,
       PANEL_TITLE, PANEL_OFF_TEXT, BUILT_IN_TAG, OFF_TAG, INSTALLED_TAG, ANDROID_ONLY,
       MET_NORWAY_LISTING, WEATHER_PLUS_LISTING, WEATHER_ENHANCED_LISTING, PEBBLE_STOCKS_LISTING, STOCKS_CRYPTO_LISTING, CALENDAR_ICAL_LISTING,
@@ -321,6 +323,8 @@ describe('the words the scenarios look for', () => {
       STOCK_NO_PLUGIN_TEXT: withPanelTitle(STOCK_TEXTS.noPlugin),
       CRYPTO_SOURCE_TEXT: CRYPTO_TEXTS.source,
       CRYPTO_NO_PLUGIN_TEXT: withPanelTitle(CRYPTO_TEXTS.noPlugin),
+      READINGS_SOURCE_TEXT: READINGS_TEXTS.source,
+      READINGS_NO_PLUGIN_TEXT: READINGS_TEXTS.noPlugin,
       PLUGIN_KINDS_CLASS: PAGE_PLUGIN_KINDS_CLASS,
       PLUGIN_SUGGESTED_ATTRIBUTE: PAGE_PLUGIN_SUGGESTED_ATTRIBUTE,
       PANEL_TITLE: panel.PANEL_TITLE,

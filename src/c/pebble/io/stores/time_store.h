@@ -40,4 +40,18 @@ void time_store_subscribe(void (*cb)(void));
 /** @brief The time we hold right now. */
 const struct tm *time_store_tm(void);
 
+/**
+ * @brief When a local time of a given day falls, as an epoch.
+ *
+ * Counted on the wall clock rather than as minutes since midnight, because on the days the clocks
+ * change the two part ways by an hour. An hour past the end of the day rolls onto the next midnight,
+ * and a time a spring change skips lands where the one after it does.
+ *
+ * @param day The day, broken apart in local time. Only its date is read.
+ * @param hour The hour of the day, 0 to 24.
+ * @param minute The minute of the hour.
+ * @return The epoch the time falls at.
+ */
+time_t time_store_day_at(const struct tm *day, int hour, int minute);
+
 /** @} */

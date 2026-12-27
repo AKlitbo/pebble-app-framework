@@ -89,7 +89,7 @@ static void read_step_hourly(void)
     if (s_settled_hours < cur_hour)
     {
         int sums[HOURS_PER_DAY] = {0};
-        if (!health_walk_minute_log(&local, s_settled_hours, cur_hour, health_hour_start(&local, cur_hour),
+        if (!health_walk_minute_log(&local, s_settled_hours, cur_hour, time_store_day_at(&local, cur_hour, 0),
                                     add_record_steps, sums))
         {
             return; // no room, so leave the buckets as they are and try again next turn

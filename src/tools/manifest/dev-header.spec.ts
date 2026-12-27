@@ -19,7 +19,7 @@ import { readDevHarness, switchesFor, type DevSwitches } from './dev-switches.ts
 const FILE = 'mosaic/paf.dev.config.json';
 
 /** A face with the keys and defines the specs below seed. */
-const FACTS: HeaderFacts = { face: 'gridlock', keys: ['APPEARANCE_THEME', 'LAYOUT', 'CLOCK_TIMEZONE_1'], defines: {}, thumbnails: [] };
+const FACTS: HeaderFacts = { face: 'gridlock', keys: ['APPEARANCE_THEME', 'LAYOUT', 'CLOCK_TIMEZONE_1'], defines: {}, thumbnails: [], bitmaps: [] };
 
 /** The switches the file gives a face with no entry of its own. */
 function switches(file: Record<string, unknown>): DevSwitches {
@@ -56,7 +56,7 @@ describe('renderDevHeader', () => {
     const result = renderDevHeader(switches({ date: '2026-07-13', clock: '10:42' }), FACTS);
 
     expect(result).toContain('static const DevDate s_dev_dates[] = {\n    { 126, 6, 13, 1, 193 }, // 2026-07-13\n};');
-    expect(result).toContain('    { 642, 0, { DEV_NONE, DEV_NONE, DEV_NONE, DEV_NONE, DEV_NONE, DEV_NONE, DEV_NONE, DEV_NONE, DEV_NONE } }, // 10:42\n');
+    expect(result).toContain('    { 642, 0, { DEV_NONE, DEV_NONE, DEV_NONE, DEV_NONE, DEV_NONE, DEV_NONE, DEV_NONE, DEV_NONE, DEV_NONE, DEV_NONE } }, // 10:42\n');
   });
 
   /** Each step reads its own slice of one settings table, so an offset one out applies the next step's settings. */
@@ -97,6 +97,21 @@ describe('renderDevHeader', () => {
 
     expect(result).toContain('#define DEV_CONFIG_SEEDS_CRYPTO 1\n');
     expect(result).toContain('            { .symbol = "SHIB", .price_cents = 1234, .change_pct = -150, .ok = true, .places = 8 },\n');
+  });
+
+  /**
+   * A complication slot is written with its kind as the watch's own constant, no gauge as the marker
+   * rather than 0, and a time slot's place against the pinned clock. A wrong constant or a 0 gauge
+   * compiles clean and draws a dash or an empty bar, and a lost place reads as 1970.
+   */
+  test('writes a reading slot with its kind, no gauge, and its time', () => {
+    const facts: HeaderFacts = { ...FACTS, keys: [...FACTS.keys, 'READINGS_STRIP', 'READINGS_REQUEST'] };
+
+    const result = renderDevHeader(switches({ stores: { readings: [{ kind: 'time', label: 'STARTS AT', at: '18:40', inDays: 1 }] } }), facts);
+
+    expect(result).toContain('{ .epoch = 0, .kind = READINGS_KIND_TIMESTAMP, .gauge = READINGS_NO_GAUGE, .name = "", .label = "STARTS AT", .value = "", .unit = "" },');
+    expect(result).toContain('.at_minute = { 1120, -1, -1, -1, -1 },');
+    expect(result).toContain('.in_days = { 1, 0, 0, 0, 0 },');
   });
 
   /** A panel walk's ids are the face's C names, so the header has to include where they come from. */
@@ -192,8 +207,8 @@ describe('step readings', () => {
     const result = readingRows(renderDevHeader(picked, SCENES));
 
     expect(result).toEqual([
-      '{ 642, DEV_NONE, { 0, DEV_NONE, DEV_NONE, DEV_NONE, DEV_NONE, DEV_NONE, DEV_NONE, DEV_NONE, DEV_NONE } }, // 10:42',
-      '{ 1390, DEV_NONE, { 1, DEV_NONE, 0, DEV_NONE, DEV_NONE, DEV_NONE, DEV_NONE, DEV_NONE, DEV_NONE } }, // 23:10',
+      '{ 642, DEV_NONE, { 0, DEV_NONE, DEV_NONE, DEV_NONE, DEV_NONE, DEV_NONE, DEV_NONE, DEV_NONE, DEV_NONE, DEV_NONE } }, // 10:42',
+      '{ 1390, DEV_NONE, { 1, DEV_NONE, 0, DEV_NONE, DEV_NONE, DEV_NONE, DEV_NONE, DEV_NONE, DEV_NONE, DEV_NONE } }, // 23:10',
     ]);
   });
 

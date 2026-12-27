@@ -102,6 +102,23 @@ const WATCH_ONLY_FIELDS = ['messageKeys', 'resources', 'defines', 'textDefines',
 export type MediaEntry = { type: string; name: string; file?: string; menuIcon?: boolean; [key: string]: unknown };
 
 /**
+ * The media types the SDK packs as one bitmap under the entry's own name. A `png-trans` entry is left
+ * out, since the SDK packs it as two, `_WHITE` and `_BLACK`, and has no resource under the name itself.
+ */
+const BITMAP_TYPES = ['bitmap', 'png', 'pbi'];
+
+/**
+ * The names of the bitmaps a face packs for every platform it builds. One limited by `targetPlatforms`
+ * is left out, since the dev header builds for every target and its id would be missing on the others.
+ *
+ * @param media The face's resources.media.
+ * @return The names.
+ */
+function everyPlatformBitmaps(media: MediaEntry[] | undefined): string[] {
+  return (media || []).filter((entry) => BITMAP_TYPES.includes(entry.type) && entry.targetPlatforms === undefined).map((entry) => entry.name);
+}
+
+/**
  * The per-face build identity: the bits that make a manifest a watchface or a watchapp.
  *
  * A target shares the face's uuid unless it names its own. Sharing one means the watch holds only
@@ -920,7 +937,7 @@ export function writeSandboxes(face: string, prepared: PreparedFace, start: Face
   const rekeyed = pluginApp ? [] : prepared.targets.map((target) => path.join(ROOT, 'targets', target.name)).filter((sandbox) => keysChanged(sandbox, config.messageKeys));
 
   // the header is the face's, so it is checked and written once for all its targets
-  const devHeader = checked.devSwitches ? renderDevHeader(checked.devSwitches, { face, keys: [...keyNames(config.messageKeys)], defines: checked.defines, thumbnails: thumbnailFiles(face) }) : null;
+  const devHeader = checked.devSwitches ? renderDevHeader(checked.devSwitches, { face, keys: [...keyNames(config.messageKeys)], defines: checked.defines, thumbnails: thumbnailFiles(face), bitmaps: everyPlatformBitmaps(config.resources.media) }) : null;
 
   return { paths: prepared.targets.map((target) => writeTarget(face, config, rootPkg, target, checked, devHeader)), checked, messageKeys: config.messageKeys, pluginApp, rekeyed };
 }

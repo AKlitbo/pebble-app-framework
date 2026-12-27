@@ -81,6 +81,50 @@ export type StockSeed = { symbol: string; priceCents: number; changeHundredths: 
 /** One agenda event, placed against the watch's clock when the stores are seeded. */
 export type EventSeed = { title: string; location: string; allDay: boolean; inMinutes: number; minutes: number; inDays: number };
 
+/** The kinds a complication slot's seed can be, named in words, with the wire kind each stands for. */
+export const READING_KINDS = {
+  empty: WIRE_CAPS.READINGS_KIND_EMPTY,
+  text: WIRE_CAPS.READINGS_KIND_TEXT,
+  number: WIRE_CAPS.READINGS_KIND_NUMBER,
+  time: WIRE_CAPS.READINGS_KIND_TIMESTAMP,
+  yesNo: WIRE_CAPS.READINGS_KIND_BOOLEAN,
+  waiting: WIRE_CAPS.READINGS_KIND_WAITING,
+  noPlugin: WIRE_CAPS.READINGS_KIND_NO_PLUGIN,
+  unavailable: WIRE_CAPS.READINGS_KIND_UNAVAILABLE,
+} as const;
+
+/** One complication slot's kind, named in words. */
+export type ReadingKindName = keyof typeof READING_KINDS;
+
+/**
+ * One complication slot, as the phone would send it after fitting its text. A time slot's moment is
+ * placed against the pinned clock on the watch, `atMinute` on the day `inDays` after the pinned one.
+ */
+export type ReadingSlotSeed = {
+  kind: ReadingKindName;
+  name: string;
+  label: string;
+  value: string;
+  unit: string;
+  gauge: number | null;
+  atMinute: number | null;
+  inDays: number;
+  icon: string | null;
+  tint: boolean;
+};
+
+/** The fields each kind takes beside `kind`, which are the ones the phone sends for it. */
+const READING_FIELDS: Record<ReadingKindName, readonly string[]> = {
+  number: ['value', 'unit', 'gauge', 'name', 'label', 'icon', 'tint'],
+  text: ['value', 'name', 'label', 'icon', 'tint'],
+  yesNo: ['value', 'name', 'label', 'icon', 'tint'],
+  time: ['at', 'inDays', 'name', 'label', 'icon', 'tint'],
+  empty: [],
+  waiting: [],
+  noPlugin: [],
+  unavailable: [],
+};
+
 /** Every store a dev build can seed from the config, each null when the config leaves it to the fixture. */
 export type DevStores = {
   weather: WeatherSeed | null;
@@ -92,16 +136,17 @@ export type DevStores = {
   calendar: EventSeed[] | null;
   location: { lat: string; lon: string } | null;
   crypto: StockSeed[] | null;
+  readings: ReadingSlotSeed[] | null;
 };
 
 /** The names of the stores, in the order the block lists them. */
-export const STORE_NAMES = ['weather', 'health', 'system', 'phone', 'music', 'stocks', 'calendar', 'location', 'crypto'] as const;
+export const STORE_NAMES = ['weather', 'health', 'system', 'phone', 'music', 'stocks', 'calendar', 'location', 'crypto', 'readings'] as const;
 
 /** One store's name. */
 export type StoreName = (typeof STORE_NAMES)[number];
 
 /** No store seeded from the config, which is a dev build on the fixture alone. */
-export const NO_STORES: DevStores = { weather: null, health: null, system: null, phone: null, music: null, stocks: null, calendar: null, location: null, crypto: null };
+export const NO_STORES: DevStores = { weather: null, health: null, system: null, phone: null, music: null, stocks: null, calendar: null, location: null, crypto: null, readings: null };
 
 /** The weather fields that hold a whole number, with the C field each fills. */
 const WEATHER_NUMBERS = ['temp', 'humidity', 'windKmh', 'uv', 'tempMax', 'tempMin', 'precipChance', 'feelsLike', 'pressure', 'dewPoint'] as const;
@@ -503,6 +548,60 @@ function readCalendar(value: unknown, where: Where): EventSeed[] {
 }
 
 /**
+ * The complication slots, in slot order, each `{ "kind": "number", "label": "BATTERY", "value": "74", "unit": "%" }`.
+ *
+ * Each kind takes only the fields the phone sends for it, so a seed never shows a state no wearer sees.
+ * A time slot takes `at` as `HH:MM` and `inDays`, and the watch places it against the pinned clock.
+ */
+function readReadings(value: unknown, where: Where): ReadingSlotSeed[] {
+  const field = 'stores.readings';
+
+  return list(value, WIRE_CAPS.READINGS_SLOTS_MAX, where, field).map((slot, index) => {
+    const at = `${field}[${index}]`;
+
+    if (!isObject(slot) || typeof slot.kind !== 'string' || !(slot.kind in READING_KINDS)) {
+      throw new ToolError(`${sets(where, at, slot)}. A slot takes a kind, one of ${Object.keys(READING_KINDS).join(', ')}, such as { "kind": "number", "label": "BATTERY", "value": "74", "unit": "%" }`);
+    }
+
+    const kind = slot.kind as ReadingKindName;
+
+    seedFields(slot, ['kind', ...READING_FIELDS[kind]], where, at);
+
+    const needs = (name: string): void => {
+      if (!(name in slot)) {
+        throw new ToolError(`${where.file} sets ${where.owner}${at} as a ${kind} slot with no ${name}, which a ${kind} reading always carries`);
+      }
+    };
+
+    if (kind === 'time') {
+      needs('at');
+    } else if (READING_FIELDS[kind].includes('value')) {
+      needs('value');
+    }
+
+    const readingValue = 'value' in slot ? text(slot.value, WIRE_CAPS.READINGS_VALUE_MAX, where, `${at}.value`) : '';
+
+    // the phone only ever sends ON or OFF for a yes or no reading
+    if (kind === 'yesNo' && readingValue !== 'ON' && readingValue !== 'OFF') {
+      throw new ToolError(`${sets(where, `${at}.value`, slot.value)}. A yesNo slot holds ON or OFF`);
+    }
+
+    return {
+      kind,
+      name: 'name' in slot ? text(slot.name, WIRE_CAPS.READINGS_NAME_MAX, where, `${at}.name`) : '',
+      label: 'label' in slot ? text(slot.label, WIRE_CAPS.READINGS_LABEL_MAX, where, `${at}.label`) : '',
+      value: readingValue,
+      unit: 'unit' in slot ? text(slot.unit, WIRE_CAPS.READINGS_UNIT_MAX, where, `${at}.unit`) : '',
+      gauge: optionalNumber(slot, 'gauge', 0, 100, where, at),
+      atMinute: 'at' in slot ? minuteOfDay(slot.at, where, `${at}.at`) : null,
+      inDays: 'inDays' in slot ? wholeNumber(slot.inDays, -30, 30, where, `${at}.inDays`) : 0,
+      icon: 'icon' in slot ? text(slot.icon, 64, where, `${at}.icon`) : null,
+      tint: 'tint' in slot ? flag(slot.tint, where, `${at}.tint`) : false,
+    };
+  });
+}
+
+/**
  * Reads a `stores` block.
  *
  * @param value The block as the file holds it.
@@ -575,6 +674,10 @@ export function readStores(value: unknown, clockMinute: number, file: string, ow
     stores.calendar = readCalendar(value.calendar, where);
   }
 
+  if ('readings' in value) {
+    stores.readings = readReadings(value.readings, where);
+  }
+
   if ('location' in value) {
     const location = block('location');
 
@@ -596,6 +699,7 @@ const STORE_NEEDS: Record<StoreName, { key: string; what: string } | null> = {
   calendar: { key: 'CALENDAR_STRIP', what: 'CALENDAR_STRIP' },
   location: { key: 'LOCATION_LATITUDE', what: 'the coordinate keys' },
   crypto: { key: 'CRYPTO_STRIP', what: 'the crypto keys' },
+  readings: { key: 'READINGS_STRIP', what: 'the readings keys' },
 };
 
 /**
@@ -606,8 +710,9 @@ const STORE_NEEDS: Record<StoreName, { key: string; what: string } | null> = {
  * @param keys The face's message keys, its own and the ones its features bring.
  * @param defines The face's C defines, which HEALTH_HRV is one of.
  * @param face The face, which a refusal names.
+ * @param bitmaps The face's bitmap resources every platform builds, by name, which a reading's icon names.
  */
-export function checkStoresFit(stores: DevStores, keys: string[], defines: Record<string, number>, face: string): void {
+export function checkStoresFit(stores: DevStores, keys: string[], defines: Record<string, number>, face: string, bitmaps: string[]): void {
   for (const name of STORE_NAMES) {
     const need = STORE_NEEDS[name];
 
@@ -620,5 +725,20 @@ export function checkStoresFit(stores: DevStores, keys: string[], defines: Recor
 
   if (health && (health.hrvLog !== null || health.hrvMs !== null) && !defines.HEALTH_HRV) {
     throw new ToolError(`paf.dev.config.json seeds ${face}'s HRV, but ${face} does not set HEALTH_HRV in its appinfo's defines, so it builds without HRV`);
+  }
+
+  // an icon the build could not load would quietly leave the shot without it
+  for (const slot of stores.readings || []) {
+    if (slot.icon === null) {
+      continue;
+    }
+
+    if (!keys.includes('READINGS_ICON')) {
+      throw new ToolError(`paf.dev.config.json gives ${face}'s readings an icon, but ${face} declares no READINGS_ICON, so it draws no icons. Start the feature as readings.with({ iconSize })`);
+    }
+
+    if (!bitmaps.includes(slot.icon)) {
+      throw new ToolError(`paf.dev.config.json gives ${face}'s readings the icon ${slot.icon}, which is not a bitmap in ${face}'s resources that every platform builds`);
+    }
   }
 }

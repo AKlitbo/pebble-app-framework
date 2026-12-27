@@ -32,6 +32,8 @@ Init takes the current time straight away, so the face's first paint has a time 
 
 `time_store_tm()` returns the store's own copy of the time. The SDK's `localtime` hands back one shared buffer that the next call overwrites, so a face reading the store's copy never sees the time change under it because some other code broke a time apart.
 
+`time_store_day_at` gives the epoch a local time of a given day falls at, such as 09:00 tomorrow. It counts on the wall clock rather than adding minutes to midnight, since on the days the clocks change the two part ways by an hour.
+
 ## Picking the Tickers
 
 The minute tick and the .beats timer are independent, so a face can run either one or both. With the minute tick off, `hourly` adds the SDK's hour tick.

@@ -131,17 +131,6 @@ HealthMinuteData *health_scratch_take(int records)
 }
 #endif
 
-// documented in health_store_parts.h. kept out of line, since inlining the struct copy at every call site costs about 120 bytes of binary
-__attribute__((noinline)) time_t health_hour_start(const struct tm *today, int hour)
-{
-    struct tm at = *today;
-    at.tm_hour = hour;
-    at.tm_min = 0;
-    at.tm_sec = 0;
-    at.tm_isdst = -1;  // let mktime work out whether the hour falls in summer time
-    return mktime(&at);
-}
-
 #if defined(PBL_HEALTH)
 // documented in health_store_parts.h
 bool health_walk_minute_log(const struct tm *local, int first_hour, int end_hour, time_t until, MinuteRecordFn each,
@@ -164,12 +153,12 @@ bool health_walk_minute_log(const struct tm *local, int first_hour, int end_hour
             span = STEP_CATCHUP_HOURS;
         }
 
-        time_t want_end = health_hour_start(local, h + span);
+        time_t want_end = time_store_day_at(local, h + span, 0);
         if (want_end > until)
         {
             want_end = until;
         }
-        time_t q_start = health_hour_start(local, h);
+        time_t q_start = time_store_day_at(local, h, 0);
         if (q_start >= want_end)
         {
             continue; // nothing to ask for in this batch
@@ -196,7 +185,7 @@ bool health_walk_minute_log(const struct tm *local, int first_hour, int end_hour
         // q_start comes back moved on to the first record the watch held, so a record's place
         // in the array says nothing about its hour. only its own time does
         int bucket = h;
-        time_t bucket_end = health_hour_start(local, h + 1);
+        time_t bucket_end = time_store_day_at(local, h + 1, 0);
         for (uint32_t i = 0; i < got; i++)
         {
             time_t record_at = q_start + (time_t)i * SECONDS_PER_MINUTE;
@@ -213,7 +202,7 @@ bool health_walk_minute_log(const struct tm *local, int first_hour, int end_hour
             while (record_at >= bucket_end && bucket < h + span - 1)
             {
                 bucket++;
-                bucket_end = health_hour_start(local, bucket + 1);
+                bucket_end = time_store_day_at(local, bucket + 1, 0);
             }
 
             if (!scratch[i].is_invalid)

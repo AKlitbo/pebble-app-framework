@@ -71,7 +71,7 @@ static bool read_hr_day(void)
 
     // today's hours come from the start minute itself, so a midnight passing during the read
     // cannot move them. the hour the store started in is the last one read, up to that minute
-    struct tm local = *localtime(&until);  // a copy, since mktime in health_hour_start reuses the same buffer
+    struct tm local = *localtime(&until);  // a copy, since mktime in time_store_day_at reuses the same buffer
     return health_walk_minute_log(&local, 0, local.tm_hour + 1, until, add_record_hr, &s_day);
 #else
     return true;

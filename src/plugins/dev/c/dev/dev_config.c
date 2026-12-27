@@ -23,6 +23,8 @@
 #include "io/stores/calendar_store.h"
 #include "io/stores/phone_store.h"
 #include "io/stores/music_store.h"
+#include "io/stores/readings_store.h"
+#include "io/stores/time_store.h"
 #include "io/appmessage/appmessage_features.h"
 #include "health/hr_day.h"
 #include "weather/weather_reading.h"
@@ -154,6 +156,15 @@ bool dev_config_holds(uint32_t key)
 uint8_t dev_config_pick(DevStore store)
 {
     return shown()->store[store];
+}
+
+uint8_t dev_config_date_pick(void)
+{
+#if defined(DEV_CONFIG_HAS_DATE)
+    return shown()->date;
+#else
+    return DEV_NONE;
+#endif
 }
 
 void dev_config_pin(struct tm *when)
@@ -346,6 +357,47 @@ static void seed_calendar(uint8_t which)
 }
 #endif
 
+#if defined(DEV_CONFIG_SEEDS_READINGS)
+/**
+ * @brief Seeds the complication readings from one of the config's seeds, each time slot placed against
+ * the pinned clock.
+ *
+ * A reading's time is written against the time store, which a dev build pins, so a slot placed on the
+ * pinned day reads the same on every run. The table is const, so the strip is copied before its times
+ * go in. The mask takes all five slots, since a seeded store ignores the face's reconfigure and a panel
+ * reads only its own slot.
+ *
+ * @param which The seed, by its place in the config's readings seeds.
+ */
+static void seed_readings(uint8_t which)
+{
+    static ReadingsStrip s_strip;
+    const DevReadingStrip *seed = &s_dev_reading_strips[which];
+    ReadingsSeed readings = {.strip = &s_strip, .icon_tint = seed->tint};
+
+    s_strip = seed->strip;
+
+    for (uint8_t index = 0; index < READINGS_SLOTS_MAX; index++)
+    {
+        int minute = seed->at_minute[index];
+
+        if (minute >= 0)
+        {
+            // whole days are counted from the pinned day's noon, which lands on the right date whatever
+            // the clocks did in between, then the time is set on that date's wall clock. adding days of
+            // seconds to the time itself would put it an hour out across a change of the clocks
+            time_t noon = time_store_day_at(time_store_tm(), 12, 0) + seed->in_days[index] * SECONDS_PER_DAY;
+            struct tm day = *localtime(&noon);
+            s_strip.slot[index].epoch = (int32_t)time_store_day_at(&day, minute / 60, minute % 60);
+        }
+
+        readings.icon_resource[index] = seed->icon[index];
+    }
+
+    readings_store_init((ReadingsConfig){.live = false, .mask = (1u << READINGS_SLOTS_MAX) - 1u}, &readings);
+}
+#endif
+
 bool dev_config_seed(DevStore store)
 {
     uint8_t which = shown()->store[store];
@@ -400,6 +452,11 @@ bool dev_config_seed(DevStore store)
 #if defined(DEV_CONFIG_SEEDS_CALENDAR)
         case DEV_STORE_CALENDAR:
             seed_calendar(which);
+            return true;
+#endif
+#if defined(DEV_CONFIG_SEEDS_READINGS)
+        case DEV_STORE_READINGS:
+            seed_readings(which);
             return true;
 #endif
 #if defined(DEV_CONFIG_SEEDS_LOCATION)
