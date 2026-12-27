@@ -110,3 +110,15 @@ def text_define_cflags(ctx, manifest):
         cflags.append('-D{}="{}"'.format(name, value))
 
     return cflags
+
+
+def link_time_optimization(ctx, manifest):
+    """
+    Whether the face asked for link-time optimization with "linkTimeOptimization": true in its
+    appinfo. build-manifests.ts checks it and only writes it when it is on. Anything but true or false
+    stops the build, since reading a broken value as off would hide the mistake.
+    """
+    value = manifest.get('linkTimeOptimization', False)
+    if not isinstance(value, bool):
+        ctx.fatal('package.json linkTimeOptimization is {!r}, which has to be true or false.'.format(value))
+    return value

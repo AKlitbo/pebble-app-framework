@@ -32,6 +32,9 @@
  * providers list, which names the weather providers it offers, is checked here too, against its
  * keys and its defines, and stays in the appinfo rather than the manifest.
  *
+ * A face can turn on link-time optimization with "linkTimeOptimization": true. It is checked here and
+ * carried into the manifest, where the waf build adds -flto to the face's compile and link.
+ *
  * The manifest also carries textDefines, the C defines the build writes as text rather than taking from
  * the face. They are the defaults of the plugin source choices the watch keeps, worked out from the
  * face's providers list, and the waf build turns each into a -D flag holding a string.
@@ -104,7 +107,7 @@ export const PLUGIN_CONFIG_PAGE = CONFIG_PAGE;
  * builds a plugin with no platforms and fills in its own resources, so the field would only sit in the
  * pbw meaning nothing, and a face moved to a plugin app would keep keys it never reads.
  */
-const WATCH_ONLY_FIELDS = ['messageKeys', 'resources', 'defines', 'textDefines', 'providers', 'targets', 'watchapp', 'watchface', 'menuIcon', 'targetPlatforms', 'enableMultiJS'];
+const WATCH_ONLY_FIELDS = ['messageKeys', 'resources', 'defines', 'textDefines', 'linkTimeOptimization', 'providers', 'targets', 'watchapp', 'watchface', 'menuIcon', 'targetPlatforms', 'enableMultiJS'];
 
 /**
  * One entry in pebble.appinfo.json's resources.media: a bitmap or font the SDK
@@ -155,6 +158,7 @@ export type SharedAppinfo = {
   resources: { media: MediaEntry[] };
   defines?: unknown;
   textDefines?: unknown;
+  linkTimeOptimization?: unknown;
   usesPermissions?: unknown;
   providers?: unknown;
   settingsPage?: unknown;
@@ -230,6 +234,19 @@ export function readDefines(config: SharedAppinfo, face: string): Defines {
   }
 
   return defines;
+}
+
+/**
+ * Refuses a linkTimeOptimization that is not true or false, since a string such as "true" would
+ * otherwise build the face with it off and nothing saying why.
+ *
+ * @param config The face's appinfo.
+ * @param face The face the appinfo belongs to, which a refusal names.
+ */
+export function checkLinkTimeOptimization(config: SharedAppinfo, face: string): void {
+  if (config.linkTimeOptimization !== undefined && typeof config.linkTimeOptimization !== 'boolean') {
+    throw new ToolError(`${face}'s appinfo sets linkTimeOptimization to ${JSON.stringify(config.linkTimeOptimization)}. Set it to true or false`);
+  }
 }
 
 /**
@@ -441,6 +458,7 @@ export function buildManifest(config: SharedAppinfo, rootPkg: RootPkg, target: T
     // sets none gets a manifest with no defines key
     ...(Object.keys(defines).length > 0 ? { defines: defines } : {}),
     ...(Object.keys(textDefines).length > 0 ? { textDefines: textDefines } : {}),
+    ...(config.linkTimeOptimization === true ? { linkTimeOptimization: true } : {}),
   };
 }
 
@@ -606,12 +624,13 @@ export interface CheckedAppinfo extends AppinfoPrep {
 /**
  * Reads and checks the parts of a face's appinfo that do not need the features it passes.
  *
- * It stops on a define, a providers list, a usesPermissions entry, a part of a key group no feature or
- * define completes, half of the settings pair, which a kept plugin source choice brings whole but a
- * face may not list in part, a plugin only list beside its select key, the keys only a plugin fills without
- * its define, a dev build in a unit without the dev plugin, or a paf.dev.config.json the build cannot
- * read. None of these needs the keys the features bring, so the
- * build runs it before the phone build, and a refusal here leaves nothing written. A plugin's keys and
+ * It stops on a define, a providers list, a usesPermissions entry, a linkTimeOptimization that is not
+ * true or false, a part of a key group no feature or define completes, half of the settings pair,
+ * which a kept plugin source choice brings whole but a face may not list in part, a plugin only list
+ * beside its select key, the keys only a plugin fills without its define, a dev build in a unit
+ * without the dev plugin, or a paf.dev.config.json the build cannot read. None of these needs the
+ * keys the features bring, so the build runs it before the phone build, and a refusal here leaves
+ * nothing written. A plugin's keys and
  * a select key are a define's alone, never a feature's, so the face's own keys give the same answer as
  * the whole list. checkAppinfo runs the key checks again on the whole list.
  *
@@ -631,6 +650,7 @@ export function prepareAppinfo(config: Appinfo, face: string, unit: string = ROO
   }
 
   checkOwnPermissions(config.usesPermissions, face);
+  checkLinkTimeOptimization(config, face);
   checkKeyGroups(config.messageKeys, face, true);
   checkRetiredKeys(config.messageKeys, face);
   checkSelectKeys(info.providers, config.messageKeys, face);

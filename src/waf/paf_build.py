@@ -7,7 +7,7 @@ import hashlib
 import os
 import re
 
-from paf_features import define_cflags, feature_cflags, read_manifest, text_define_cflags
+from paf_features import define_cflags, feature_cflags, link_time_optimization, read_manifest, text_define_cflags
 
 # the lines tools/pkjs/settings-page.ts writes into page/settings_page.h
 FINGERPRINT_LINE = re.compile(r'^// sandbox fingerprint: ([0-9a-f]{64})$', re.MULTILINE)
@@ -192,6 +192,7 @@ def build_face(ctx, source, extra_cflags=None):
     cflags = feature_cflags(ctx, manifest) + define_cflags(ctx, manifest) + text_define_cflags(ctx, manifest)
     if extra_cflags:
         cflags.extend(extra_cflags)
+    lto = link_time_optimization(ctx, manifest)
 
     for platform in ctx.env.TARGET_PLATFORMS:
         ctx.env = ctx.all_envs[platform]
@@ -200,6 +201,16 @@ def build_face(ctx, source, extra_cflags=None):
         ctx.env.append_value('INCLUDES', include_paths)
         if cflags:
             ctx.env.append_value('CFLAGS', cflags)
+        # link-time optimizing lets the linker drop code a release never reaches, such as the dev seeds
+        # behind a DEV_MODE of 0, and inline a helper with one caller across files. the whole image loads
+        # into the app's memory, so the 5 to 6 KB it trims goes to the heap. it is off unless the face
+        # asks, since a declaration that disagrees with its definition in another file can then be
+        # optimized wrongly, and the link only warns about it with -Wlto-type-mismatch. auto runs the
+        # link's jobs in parallel, which keeps the toolchain from printing a warning about running them
+        # one by one
+        if lto:
+            ctx.env.append_value('CFLAGS', ['-flto'])
+            ctx.env.append_value('LINKFLAGS', ['-flto=auto'])
 
         app_elf = '{}/pebble-app.elf'.format(ctx.env.BUILD_DIR)
 

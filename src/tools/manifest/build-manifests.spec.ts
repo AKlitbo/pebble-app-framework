@@ -3,8 +3,9 @@
  *
  * buildMedia owns the per-target media list: which entry gets the menuIcon flag, and the
  * deep-clone that keeps one target's flag from bleeding onto the other. buildManifest is the
- * package.json wire shape pebble build reads. fillWscript is the only place a sandbox learns where
- * its framework and face sit. readDefines guards what a face hands the compiler, since each define
+ * package.json wire shape pebble build reads, and the waf build turns on link-time optimization only
+ * when it carries the face's setting. fillWscript is the only place a sandbox learns where its
+ * framework and face sit. readDefines guards what a face hands the compiler, since each define
  * lands on its command line. checkPluginKeys refuses the keys only a plugin fills without its define.
  * checkAppinfo is what every target's manifest is built from, so a face without providers is pinned
  * against a literal copy of the manifest it builds today, and it is where the checks against the
@@ -153,6 +154,23 @@ describe('buildManifest', () => {
     const result = buildManifest(config, rootPkg, target, { PLUGIN_WEATHER: 1 }, [], { PLUGIN_SOURCE_WEATHER_DEFAULT: 'openmeteo' });
 
     expect(result).toMatchObject({ defines: { PLUGIN_WEATHER: 1 }, textDefines: { PLUGIN_SOURCE_WEATHER_DEFAULT: 'openmeteo' } });
+  });
+
+  /**
+   * The waf build adds -flto only when the manifest carries the setting. Left behind, a face that asked
+   * for it loses the memory it frees. Carried when off, a face that never asked could stop building on a
+   * declaration that disagrees with its definition.
+   */
+  test.each([
+    [true, true],
+    [false, undefined],
+    [undefined, undefined],
+  ])('carries linkTimeOptimization %s into the manifest as %s', (setting, expected) => {
+    const config = { ...makeConfig(), linkTimeOptimization: setting };
+
+    const result = buildManifest(config, { author: 'x', version: '0' }, { name: 'face', watchface: true });
+
+    expect(result.linkTimeOptimization).toBe(expected);
   });
 });
 
@@ -483,6 +501,7 @@ describe('prepareAppinfo', () => {
     ['a part of the coordinates', { messageKeys: ['LOCATION_LATITUDE'] }, "gridlock's appinfo declares only part of coordinates"],
     ['a part of the weather extras', { messageKeys: ['WEATHER_SUNRISE'] }, "gridlock's appinfo declares only part of the weather extras"],
     ['a plugin only list beside its select key', { messageKeys: ['WEATHER_PROVIDER'], defines: { PLUGIN_WEATHER: 1 }, providers: { weather: ['plugin'] } }, "gridlock's appinfo lists providers.weather as [\"plugin\"] and still declares WEATHER_PROVIDER"],
+    ['a linkTimeOptimization that is not true or false', { linkTimeOptimization: 'true' }, 'gridlock\'s appinfo sets linkTimeOptimization to "true". Set it to true or false'],
   ])('refuses %s before the features are read', (_name, extra, message) => {
     const config = { ...makeConfig(), name: 'gridlock', ...extra };
 

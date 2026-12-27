@@ -78,6 +78,8 @@ A platform the table does not know is measured against 64 KB for both.
 
 **The Static Size.** `.text`, `.data`, and `.bss` share the platform's app memory with the heap, so the static size is measured against all of it. From header version `0x10.0x01`, which SDK 4.39.0 and later write, `virtual_size` carries 24 bits, its low 16 at `0x80` and its high 8 at `0x83`. The action reads all 24 from such a header. An older header has padding at `0x83`, so only the low 16 bits are read from it, the same as the firmware does. A face carries little relocation table, so the static size is normally the tighter of the two.
 
+**Making Room.** A face close to either limit can turn on link-time optimization with `"linkTimeOptimization": true` in its appinfo, which typically frees 5 to 6 KB of app memory. While it is on, a declaration that disagrees with its definition in another file can be optimized wrongly, and the link only warns about it. [paf build](../paf/commands.md#paf-build) covers it.
+
 **The Heap Is Shown, Not Ranked.** The free heap is what is left of the app memory after the app, the system's own allocations, and the resources. The table shows it, and the resources, but neither plays any part in the ranking or the warnings, since no face is near the heap.
 
 **Reports Only.** Neither action fails a build for size, since the SDK already fails a build that passes either limit. A face at 95% still builds and still ships. The table shows how much room is left before a change.
