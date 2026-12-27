@@ -12,6 +12,7 @@
 #include "io/stores/store_fetch.h"
 #include "io/stores/system_store.h"
 #include "wire/music_art.h"
+#include "ui/wire_gbitmap.h"
 #include "wire/music_track.h"
 
 // everything below is built only for a face with the now playing keys. any other face gets the
@@ -53,40 +54,6 @@ static bool drop_art(void)
 }
 
 /**
- * @brief Builds a bitmap from art read off the wire.
- *
- * The palette always holds all 16 entries a 4-bit pixel can name, with the ones the phone left out
- * see-through, so a stray index draws nothing rather than reading past the colours. The bitmap frees
- * its palette when it is destroyed.
- *
- * @param art The art, checked by music_art_read.
- * @return The bitmap, or NULL when the heap has no room for it.
- */
-static GBitmap *art_bitmap(const MusicArt *art)
-{
-    GColor *palette = malloc(sizeof(GColor) * MUSIC_ART_COLOURS_MAX);
-    if (!palette)
-    {
-        return NULL;
-    }
-
-    for (int index = 0; index < MUSIC_ART_COLOURS_MAX; index++)
-    {
-        palette[index] = index < art->colours ? (GColor){.argb = art->palette[index]} : GColorClear;
-    }
-
-    GBitmap *bitmap = gbitmap_create_blank_with_palette(GSize(art->width, art->height), GBitmapFormat4BitPalette, palette, true);
-    if (!bitmap)
-    {
-        free(palette);
-        return NULL;
-    }
-
-    music_art_copy_rows(art, gbitmap_get_data(bitmap), gbitmap_get_bytes_per_row(bitmap));
-    return bitmap;
-}
-
-/**
  * @brief Album art channel. Art that does not read clean, or the phone's marker for none, clears the
  * art held, since it belonged to an earlier track.
  *
@@ -101,7 +68,7 @@ static void on_music_art(const uint8_t *buf, uint16_t len)
     if (music_art_read(buf, len, &art))
     {
         // a heap with no room leaves the art clear, which the face draws as no art
-        s_art = art_bitmap(&art);
+        s_art = wire_gbitmap_create(&art);
         changed = changed || s_art != NULL;
     }
 
