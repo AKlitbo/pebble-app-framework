@@ -97,8 +97,6 @@ export interface FaceConfig {
   maxColors?: number;
   frameThemes?: string[];
   bareFrameTheme?: string | null;
-  /** Serves every frame from the phone but the ones bundle names. See generate-served.ts. */
-  serve?: { bundle?: string[] };
 }
 
 /** The paths the generator reads and writes for one face, all inside the face's folder. */
@@ -127,7 +125,9 @@ export function faceDirs(face: string): FaceDirs {
  * Reads and parses a face's frame.config.json, which a face with a frame to bake holds.
  *
  * A config that sets `unpaintSelectors` is refused rather than baked, since the generator does not
- * read it, and a bake that ignored it would paint those elements into the frame.
+ * read it, and a bake that ignored it would paint those elements into the frame. One that sets `serve`
+ * is refused too. A served frame sits in no media entry of the appinfo, so a bake that ignored `serve`
+ * would leave it in no resource pack and the watch with nothing to draw.
  *
  * @param face The face's name, for the error.
  * @param dirs The face's folders, from `faceDirs`.
@@ -142,6 +142,10 @@ export function loadFaceConfig(face: string, dirs: FaceDirs): FaceConfig {
 
   if (config && typeof config === 'object' && 'unpaintSelectors' in config) {
     throw new ToolError(`${face} sets unpaintSelectors in its frame.config.json, which the background generator does not take. Give those elements visibility: hidden in the page's own stylesheet, so they keep their space and draw nothing`);
+  }
+
+  if (config && typeof config === 'object' && 'serve' in config) {
+    throw new ToolError(`${face} sets serve in its frame.config.json, which the background generator does not take. The phone serves no frames, so take serve out, delete src/c/served_frames.g.h, src/pkjs/served-frames.g.js, and frame/served-frames.lock.g.json, and list every frame the watch shows in the media of pebble.appinfo.json`);
   }
 
   return config;

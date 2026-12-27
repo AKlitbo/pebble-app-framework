@@ -14,8 +14,7 @@
  * shows what the phone is playing. APPMESSAGE_HAS_MUSIC_ART is defined when it shows album art too.
  * APPMESSAGE_HAS_CRYPTO is defined when it shows crypto pairs. APPMESSAGE_HAS_READINGS is defined when
  * it shows the Pebble app's complication readings, and APPMESSAGE_HAS_READINGS_ICON when it shows their
- * icons too. APPMESSAGE_HAS_STOCKS is defined when it shows stock quotes. APPMESSAGE_HAS_FRAMES is defined when
- * the phone serves the face's frames.
+ * icons too. APPMESSAGE_HAS_STOCKS is defined when it shows stock quotes.
  *
  * A face that declares part of a set stops the build here, with each missing key named. The manifest
  * build refuses the same sets before it writes any sandbox, naming the face, so these are what still
@@ -231,16 +230,6 @@
 #error "crypto needs CRYPTO_REQUEST in messageKeys beside CRYPTO_STRIP"
 #elif defined(HAS_MESSAGE_KEY_CRYPTO_REQUEST)
 #error "crypto needs CRYPTO_STRIP in messageKeys beside CRYPTO_REQUEST"
-#endif
-
-// a face has served frames when it declares both frame keys. the watch asks with the first and the
-// phone answers with the second, so one without the other stops the build with the missing one named
-#if defined(HAS_MESSAGE_KEY_FRAME_REQUEST) && defined(HAS_MESSAGE_KEY_FRAME_DATA)
-#define APPMESSAGE_HAS_FRAMES 1 ///< the face declares both served frame keys
-#elif defined(HAS_MESSAGE_KEY_FRAME_REQUEST)
-#error "served frames need FRAME_DATA in messageKeys beside FRAME_REQUEST"
-#elif defined(HAS_MESSAGE_KEY_FRAME_DATA)
-#error "served frames need FRAME_REQUEST in messageKeys beside FRAME_DATA"
 #endif
 
 // a face that keeps a plugin source choice needs the settings reply, since only that hands the

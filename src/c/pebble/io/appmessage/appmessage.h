@@ -125,22 +125,6 @@ typedef void (*MusicArtHandler)(const uint8_t *buf, uint16_t len);
 typedef void (*ReadingsHandler)(const uint8_t *buf, uint16_t len);
 
 /**
- * @brief Called with one chunk of a served frame, as the phone packed it.
- *
- * @param buf The chunk's bytes, which only live for this call.
- * @param len How many there are.
- */
-typedef void (*FrameDataHandler)(const uint8_t *buf, uint16_t len);
-
-/**
- * @brief Writes a served frame request at the moment it goes out.
- *
- * @param out Where it goes, at least FRAME_WIRE_REQUEST_MAX bytes.
- * @return How many bytes it wrote.
- */
-typedef uint16_t (*FrameRequestWriter)(uint8_t *out);
-
-/**
  * @brief Called once after every inbox message is fully handled.
  *
  * Lets a store that took several channels in one push save them together in one write, rather
@@ -163,24 +147,6 @@ void appmessage_on_music_no_plugin(MusicNoPluginHandler cb);     /**< @brief Whe
 void appmessage_on_music_art(MusicArtHandler cb);                /**< @brief Album art. Does nothing on a face without the album art key */
 void appmessage_on_readings_strip(ReadingsHandler cb);           /**< @brief Packed readings strip. Does nothing on a face without the readings keys */
 void appmessage_on_readings_icon(ReadingsHandler cb);            /**< @brief One reading's icon. Does nothing on a face without the reading icon key */
-void appmessage_on_frame_data(FrameDataHandler cb);              /**< @brief A served frame chunk. Does nothing on a face without the frame keys */
-void appmessage_on_frame_request(FrameRequestWriter cb);         /**< @brief Writes the served frame request when it goes. Does nothing on a face without the frame keys */
-
-/**
- * @brief Queues a served frame request. The writer appmessage_on_frame_request set runs when the
- * request actually goes, so it says what the watch wants then rather than when it was queued. A
- * request already waiting is kept.
- *
- * Does nothing on a face without the frame keys.
- */
-void appmessage_send_frame_request(void);
-
-/**
- * @brief The inbox size appmessage_open settled on, after holding it to what the platform allows.
- *
- * @return The size in bytes, or 0 before appmessage_open.
- */
-uint32_t appmessage_inbox_size(void);
 
 /**
  * @brief Sets up one text setting too long for the settings blob, on a message key of the face's own.

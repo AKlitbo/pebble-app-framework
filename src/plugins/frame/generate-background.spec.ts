@@ -560,16 +560,24 @@ describe('capColors', () => {
 });
 
 describe('loadFaceConfig', () => {
-  /** A config still listing unpaintSelectors baked the watch's own text bar into the frame, drawn twice on the watch. */
-  test('refuses a config that sets unpaintSelectors', () => {
+  /**
+   * A config still listing unpaintSelectors baked the watch's own text bar into the frame, drawn twice
+   * on the watch. A face that served frames kept them out of its appinfo's media, so baking it as if
+   * serve were not there would leave those frames in no resource pack and the watch with a bare
+   * background for them.
+   */
+  test.each([
+    ['unpaintSelectors', ['.text-bar']],
+    ['serve', { bundle: ['day'] }],
+  ])('refuses a config that sets %s', (field, value) => {
     const dir = tempDir('frame-config-');
     const dirs = { appinfo: path.join(dir, 'pebble.appinfo.json'), frameDir: dir, cssDir: dir, imagesDir: dir, config: path.join(dir, 'frame.config.json') };
 
-    fs.writeFileSync(dirs.config, JSON.stringify({ defaultFrame: 'day', unpaintSelectors: ['.text-bar'] }));
+    fs.writeFileSync(dirs.config, JSON.stringify({ defaultFrame: 'day', [field]: value }));
 
     const call = () => loadFaceConfig('desk', dirs);
 
-    expect(call).toThrow('desk sets unpaintSelectors in its frame.config.json, which the background generator does not take');
+    expect(call).toThrow(`desk sets ${field} in its frame.config.json, which the background generator does not take`);
   });
 });
 

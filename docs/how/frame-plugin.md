@@ -52,11 +52,11 @@ resources/images/
   background-seasons-winter~emery.png
 ```
 
-**One Page per Frame and Platform.** A frame page is named `<frame>~<platform>.html`, so the same frame drawn for a round screen sits beside it as `<frame>~gabbro.html`. Emery bakes at 200 by 228 and gabbro at 260 by 260. A frame counts only when it has a page for a platform the face's appinfo targets, so a draft page for a round screen does not become a second frame of a face that only builds for emery. A face with no appinfo, or none of its platforms known, bakes for emery. A platform the face targets with no page for the frame being baked is skipped with a warning, and the other platforms still bake.
+**One Page per Frame and Platform.** A frame page is named `<frame>~<platform>.html`, so the same frame drawn for a round screen sits beside it as `<frame>~gabbro.html`. Emery bakes at 200 by 228 and gabbro at 260 by 260. A frame counts only when it has a page for a platform the face's appinfo targets, so a draft page for a round screen does not become a second frame of a face that only builds for emery. A face with no appinfo, or none of its platforms known, bakes for emery. The generator skips a platform the face targets with no page for the frame being baked, with a warning, and the other platforms still bake.
 
 **Frames in Folders.** A face with many frames can sort its pages into folders under `frame/`, at any depth. A frame in a folder is named by its path from `frame/`, with a `/`, so `frame/seasons/winter~emery.html` is the frame `seasons/winter`. That name is the one `--frame`, `defaultFrame`, and `bareBackgroundBase` take. The PNGs all land in `resources/images/`, so each `/` becomes a `-` in the file name, and `seasons/winter` bakes to `background-seasons-winter~emery.png`. A page whose folders spell out its old name keeps the file it bakes to, so `seasons-winter~emery.html` moved to `seasons/winter~emery.html` keeps its appinfo entry and resource id. Only a `<frame>~<platform>.html` file is a page, so `css/` and a folder of scripts add no frame. A folder with a `~` in its name holds no frame, since the SDK reads what follows a `~` in a file name as a tag.
 
-**The Viewport.** The page needs an element with the class `viewport`, sized to the screen in CSS pixels. That element is what gets photographed, and nothing outside it reaches the PNG. A page can lay out the rest however it likes, such as drawing larger and scaling it down with a transform.
+**The Viewport.** The page needs an element with the class `viewport`, sized to the screen in CSS pixels. The generator photographs that element, and nothing outside it reaches the PNG. A page can lay out the rest however it likes, such as drawing larger and scaling it down with a transform.
 
 **What a Page Links.** A page links the plugin's palette at `../paf/plugins/frame/css/pebble-colors.css`, then its own stylesheets. It can also link anything the browser can load, such as a stylesheet kept elsewhere in the repo or a web font. A link is read from the page's own folder, so a page in `frame/seasons/` links `../css/frame.css` and `../../paf/plugins/frame/css/pebble-colors.css`, and loads a shared script the same way.
 
@@ -86,11 +86,11 @@ resources/images/
 | `frameThemes` | on a face with themes and more than one frame, the themes each frame other than `defaultFrame` bakes under, needed for `--frame all` |
 | `bareFrameTheme` | on a face with themes and more than one frame, the theme under which a frame other than `defaultFrame` leaves the theme out of its file name, left out or `null` for none |
 
-A piece of chrome the watch draws for itself, such as a bar its text sits on, has to keep its space in the bake and draw nothing. Give it `visibility: hidden` in the page's own stylesheet. A config that sets `unpaintSelectors` is refused.
+A piece of chrome the watch draws for itself, such as a bar its text sits on, has to keep its space in the bake and draw nothing. Give it `visibility: hidden` in the page's own stylesheet. The generator refuses a config that sets `unpaintSelectors`.
+
+Every frame a face bakes goes on the watch in its resource pack, listed in the appinfo's media. The generator refuses a config that sets `serve`, since the phone serves no frames and a bake that left those frames out of the media would leave the watch with nothing to draw for them.
 
 ## Frames and Themes
-
-`supportsTheme` says how a face has its looks.
 
 **A Page per Look.** With `supportsTheme` off, every look is a frame with a page of its own, and each page links its own palette sheets. A `theme_*.css` file such a page links is a plain stylesheet, and the generator never treats it as a theme.
 
@@ -108,7 +108,7 @@ paf gen my-themed-face background --theme all  # every theme
 
 `--frame` also takes the page's file name, so `night~emery.html` picks `night`. A frame in a folder is named by its path, as `--frame seasons/winter` or `--frame seasons/winter~emery.html`, and `all` takes in every folder. The platform tag is dropped and picks nothing, since every platform the face targets is baked whichever page is named. The generator refuses a frame or theme the face does not have and lists the names it has. It refuses a word given without its flag too, so a stray name never bakes the default frame over its background.
 
-**What Each Kind of Face Takes.** A face without themes takes `--theme all` and bakes each frame as it stands, and refuses a named theme. A face with themes has to be told which, since a bake with no theme writes a file no theme loads. A frame page or theme sheet called `all` is refused wherever it comes from, since the word already means every one.
+**What Each Kind of Face Takes.** A face without themes takes `--theme all` and bakes each frame as it stands, and the generator refuses a named theme for it. A face with themes has to be told which, since a bake with no theme writes a file no theme loads. The generator refuses a frame page or theme sheet called `all` wherever it comes from, since the word already means every one.
 
 **More than One Frame with Themes.** A face with themes can hold more pages beside its main one, such as a second desktop drawn in its own style. Each page links its own stylesheets under names without `theme_` in them, so the theme swap leaves them alone, and a theme sheet can `@import` a page's colours for that theme. The generator bakes `defaultFrame` under every theme and names each PNG after the theme alone. It bakes every other frame under the themes `frameThemes` lists, and names each PNG after the frame and the theme. A face lists the looks its other frames have:
 
@@ -127,7 +127,7 @@ paf gen my-themed-face background --theme all  # every theme
 
 `bareFrameTheme` only changes the file name. Under that theme a frame other than `defaultFrame` leaves the theme out of its PNG's name, so `retro` bakes to `background-retro` under `light` and to `background-retro-dark` under `dark`. The bake under it still swaps in that theme's sheet like any other, so a frame that should keep its page's own colours there needs a theme sheet that sets none of the variables the frame reads.
 
-`--frame all --theme all`, and so `paf gen <face> all`, bakes every frame under each of its themes. `--frame all --theme dark` bakes each frame that takes `dark`, and a named frame asked for under a theme it does not take is refused. A face that sets no `frameThemes` refuses `--frame all` and says to set it, and `bareFrameTheme` if one theme leaves the name bare, since baking each other frame under every theme would leave PNGs beside the real ones that nothing loads. A frame named with `--frame` still bakes on its own, under every theme when `frameThemes` is left out. Both settings are only read on a face with a frame other than `defaultFrame`, so a face with one frame never trips over them. With more than one frame, `defaultFrame` has to be one of them, since it is the frame the theme backgrounds are named after. A face with themes and one frame names that frame after the theme alone whatever `defaultFrame` says.
+`--frame all --theme all`, and so `paf gen <face> all`, bakes every frame under each of its themes. `--frame all --theme dark` bakes each frame that takes `dark`, and the generator refuses a named frame asked for under a theme it does not take. On a face that sets no `frameThemes` it refuses `--frame all` and says to set it, and `bareFrameTheme` if one theme leaves the name bare, since baking each other frame under every theme would leave PNGs beside the real ones that nothing loads. A frame named with `--frame` still bakes on its own, under every theme when `frameThemes` is left out. Both settings are only read on a face with a frame other than `defaultFrame`, so a face with one frame never trips over them. With more than one frame, `defaultFrame` has to be one of them, since it is the frame the theme backgrounds are named after. A face with themes and one frame names that frame after the theme alone whatever `defaultFrame` says.
 
 Before baking, the generator works out the file name for every frame under every theme it takes, and refuses two that land on one file, such as a frame called `dark` under `bareFrameTheme` beside the main frame under a theme called `dark`. It names both and writes neither. A face with or without themes is refused the same way for a frame in a folder that lands on another frame's file, such as `frame/seasons-winter~emery.html` beside `frame/seasons/winter~emery.html`.
 
@@ -170,13 +170,13 @@ The SDK stores a bitmap in the smallest form its colours allow. Up to two palett
 
 Emery and gabbro give an app 128 KB in all, for its code, its static data, and its heap together. A background at eight bits takes over a third of that on emery and over half on gabbro, before the face has loaded a font or an icon. The jump from sixteen colours to seventeen costs another 22 KB on emery, and the seventeenth is usually a few edge pixels off a curve. On a face that is already full, that is the difference between the background loading and `gbitmap_create_with_resource` handing back NULL.
 
-A face whose themes land on twenty or more palette colours, with no cap set in its config, ships those themes at eight bits.
+A face whose themes land on seventeen or more palette colours, with no cap set in its config, ships those themes at eight bits.
 
 ## Keeping to Sixteen Colours
 
 `maxColors` caps the bake. After the shrink, the generator sorts every pixel by the palette colour the SDK will round it to, with the same rounding on each colour channel, and counts each. While there are more colours than the cap, it takes the one with the fewest pixels and folds it into the nearest colour left, by straight-line distance across red, green, blue, and see-through. Ties go by the colour's value, so baking the same art again folds it the same way.
 
-Only the pixels in a folded colour are repainted, each to the exact palette colour it joined. Every other pixel keeps the value the shrink gave it, so the anti-aliasing everywhere else is left alone. The colours that go are anti-aliasing crumbs off curved chrome, a handful of pixels each, so the fold is hard to spot.
+The generator repaints only the pixels in a folded colour, each to the exact palette colour it joined. Every other pixel keeps the value the shrink gave it, so the anti-aliasing everywhere else is left alone. The colours that go are anti-aliasing crumbs off curved chrome, a handful of pixels each, so the fold is hard to spot.
 
 **Fewest Pixels Goes First.** The fold goes by count alone. A small colour that matters, such as a one-pixel accent line, can be the rarest and is folded like any crumb. A frame drawn from sixteen real colours has no room for edge crumbs at all, and its smallest real colour is what gets folded. The cap works best on art with a few colours to spare.
 
@@ -187,16 +187,6 @@ Only the pixels in a folded colour are repainted, each to the exact palette colo
 ```json
 { "type": "bitmap", "name": "IMAGE_BG_DAY", "file": "images/background.png", "memoryFormat": "SmallestPalette" }
 ```
-
-## Serving Frames from the Phone
-
-A face with more frames than its resource pack holds can keep most of them on the phone. `serve` in the frame config names the frames to keep on the watch, and the phone sends every other one the first time the watch wants it:
-
-```json
-"serve": { "bundle": ["seasons/winter"] }
-```
-
-`paf gen <face> served` packs the served frames and writes the tables the watch and the phone read, and `paf check` reports one that has fallen behind its baked PNGs. A face without `serve` bakes every frame onto the watch as before. [Served Frames](served-frames.md) covers all of it.
 
 ## The Output Files
 
