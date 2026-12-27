@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="../../../base.css" />
     <link rel="shortcut icon" type="image/x-icon" href="../../../favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="../../../theme.js"></script>
     <style type='text/css'>
         .coverage-summary .sorter {
             background-image: url(../../../sort-arrow-sprite.png);
@@ -63,7 +64,18 @@
   </div>
 </nav>
 <div class='wrapper'>
+    
     <div class='pad1'>
+        
+        <label class="theme-select quiet">
+            Theme
+            <select id="themeSelect" autocomplete="off">
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+                <option value="legacy">Legacy</option>
+            </select>
+        </label>
+
         <h1><a href="../../../index.html">All files</a> / <a href="index.html">src/plugins/icons</a> generate-icons.ts</h1>
         <div class='clearfix'>
             
@@ -107,6 +119,7 @@
         </template>
     </div>
     <div class='status-line medium'></div>
+    
     <pre><table class="coverage">
 <tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
 <a name='L2'></a><a href='#L2'>2</a>
@@ -1213,7 +1226,7 @@ export function whiten(svgText: string): string {
 // rasterize the svg big then find the opaque bounding box and crop the PNG to just the glyph
 // lets a small glyph in a padded viewBox fill the final icon at a size that matches its
 // siblings instead of shrinking with the empty viewBox padding
-async function <span class="fstat-no" title="function not covered" >trimToGlyph(s</span>vgText: string): Promise&lt;Buffer&gt; {
+async function <span class="fstat-no" title="function not covered" >trimToGlyph(</span>svgText: string): Promise&lt;Buffer&gt; {
   const HI = <span class="cstat-no" title="statement not covered" >240;</span>
   const png = <span class="cstat-no" title="statement not covered" >await sharp(Buffer.from(svgText))</span>
     .resize(HI, HI, { fit: 'contain', background: TRANSPARENT })
@@ -1222,10 +1235,10 @@ async function <span class="fstat-no" title="function not covered" >trimToGlyph(
 &nbsp;
   const { data, info } = <span class="cstat-no" title="statement not covered" >await sharp(png).raw().toBuffer({ resolveWithObject: true });</span>
   const channels = <span class="cstat-no" title="statement not covered" >info.channels;</span>
-  let minX = <span class="cstat-no" title="statement not covered" >HI, m</span>inY = <span class="cstat-no" title="statement not covered" >HI, m</span>axX = <span class="cstat-no" title="statement not covered" >-1, m</span>axY = <span class="cstat-no" title="statement not covered" >-1;</span>
+  let minX = <span class="cstat-no" title="statement not covered" >HI,</span> minY = <span class="cstat-no" title="statement not covered" >HI,</span> maxX = <span class="cstat-no" title="statement not covered" >-1,</span> maxY = <span class="cstat-no" title="statement not covered" >-1;</span>
 &nbsp;
-<span class="cstat-no" title="statement not covered" >  for (let y = <span class="cstat-no" title="statement not covered" >0; y</span> &lt; HI; y++) {</span>
-<span class="cstat-no" title="statement not covered" >    for (let x = <span class="cstat-no" title="statement not covered" >0; x</span> &lt; HI; x++) {</span>
+<span class="cstat-no" title="statement not covered" >  for (let y = <span class="cstat-no" title="statement not covered" >0;</span> y &lt; HI; y++) {</span>
+<span class="cstat-no" title="statement not covered" >    for (let x = <span class="cstat-no" title="statement not covered" >0;</span> x &lt; HI; x++) {</span>
 <span class="cstat-no" title="statement not covered" >      if (data[(y * HI + x) * channels + 3] &gt; 16) {</span>
 <span class="cstat-no" title="statement not covered" >        if (x &lt; minX) {</span>
 <span class="cstat-no" title="statement not covered" >          minX = x;</span>
@@ -1264,7 +1277,7 @@ async function render(
   opts: { trim?: boolean } = {}
 ): Promise&lt;void&gt; {
   // the svg arrives as text, already whitened by the caller, so sharp gets it as a buffer
-  const input = opts.trim ? <span class="branch-0 cbranch-no" title="branch not covered" >await trimToGlyph(svgText) : B</span>uffer.from(svgText);
+  const input = opts.trim ? <span class="branch-0 cbranch-no" title="branch not covered" >await trimToGlyph(svgText) </span>: Buffer.from(svgText);
 &nbsp;
   await sharp(input)
     .resize(width, height, {
@@ -1335,7 +1348,7 @@ export function svgSource(sources: string, ref: string): string {
 }
 &nbsp;
 // rewrite a face's config so its media icon block matches the manifest
-function <span class="fstat-no" title="function not covered" >syncMedia(a</span>ppinfoFile: string, manifest: IconManifest): void {
+function <span class="fstat-no" title="function not covered" >syncMedia(</span>appinfoFile: string, manifest: IconManifest): void {
   const raw = <span class="cstat-no" title="statement not covered" >fs.readFileSync(appinfoFile, 'utf8');</span>
   const media = <span class="cstat-no" title="statement not covered" >mediaOf(raw);</span>
 &nbsp;
@@ -1449,12 +1462,12 @@ export async function packFace(dir: string, manifest: IconManifest): Promise&lt;
 }
 &nbsp;
 /** Reads a face's resources/icons.json. */
-function <span class="fstat-no" title="function not covered" >readManifest(f</span>ace: string): IconManifest {
+function <span class="fstat-no" title="function not covered" >readManifest(</span>face: string): IconManifest {
 <span class="cstat-no" title="statement not covered" >  return JSON.parse(fs.readFileSync(iconsManifestPath(face), 'utf8'));</span>
 }
 &nbsp;
 /** Renders every icon a face's manifest asks for, then syncs its media list from the same manifest. */
-async function <span class="fstat-no" title="function not covered" >iconsFor(f</span>ace: string, manifest: IconManifest, sources: string): Promise&lt;void&gt; {
+async function <span class="fstat-no" title="function not covered" >iconsFor(</span>face: string, manifest: IconManifest, sources: string): Promise&lt;void&gt; {
   // resources (icons.json + rendered PNGs) and the appinfo live under the face dir
   const rendered = <span class="cstat-no" title="statement not covered" >await renderFace(faceDir(face), manifest, sources);</span>
 &nbsp;
@@ -1524,17 +1537,14 @@ async function <span class="fstat-no" title="function not covered" >main(): Prom
             </div><!-- /wrapper -->
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
-                <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-27T01:16:19.780Z
+                <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
+                at 2026-12-27T02:41:31.907Z
             </div>
         <script src="../../../prettify.js"></script>
-        <script>
-            window.onload = function () {
-                prettyPrint();
-            };
-        </script>
         <script src="../../../sorter.js"></script>
         <script src="../../../block-navigation.js"></script>
+        <script src="../../../tooltip.js"></script>
+        <script src="../../../init.js"></script>
     </body>
 </html>
     

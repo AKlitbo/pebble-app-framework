@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="../../../base.css" />
     <link rel="shortcut icon" type="image/x-icon" href="../../../favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="../../../theme.js"></script>
     <style type='text/css'>
         .coverage-summary .sorter {
             background-image: url(../../../sort-arrow-sprite.png);
@@ -63,7 +64,18 @@
   </div>
 </nav>
 <div class='wrapper'>
+    
     <div class='pad1'>
+        
+        <label class="theme-select quiet">
+            Theme
+            <select id="themeSelect" autocomplete="off">
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+                <option value="legacy">Legacy</option>
+            </select>
+        </label>
+
         <h1><a href="../../../index.html">All files</a> / <a href="index.html">src/plugins/dev</a> tap-walk.ts</h1>
         <div class='clearfix'>
             
@@ -107,6 +119,7 @@
         </template>
     </div>
     <div class='status-line medium'></div>
+    
     <pre><table class="coverage">
 <tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
 <a name='L2'></a><a href='#L2'>2</a>
@@ -1304,7 +1317,7 @@ export function clearOut(dir: string): void {
 }
 &nbsp;
 /** Where a target's .pbw is built. A target's name is also its sandbox's. */
-function <span class="fstat-no" title="function not covered" >pbwPath(t</span>arget: string): string {
+function <span class="fstat-no" title="function not covered" >pbwPath(</span>target: string): string {
 <span class="cstat-no" title="statement not covered" >  return path.join(WORKSPACE, 'targets', target, 'build', `${target}.pbw`);</span>
 }
 &nbsp;
@@ -1392,7 +1405,7 @@ export function walk(io: WalkIo, maxTaps: number = MAX_TAPS): WalkResult {
  * @param target The target whose .pbw goes on the emulator.
  * @param emulator The emulator, such as emery.
  */
-export function <span class="fstat-no" title="function not covered" >installFace(f</span>ace: string, target: string, emulator: string): void {
+export function <span class="fstat-no" title="function not covered" >installFace(</span>face: string, target: string, emulator: string): void {
   const pbw = <span class="cstat-no" title="statement not covered" >pbwPath(target);</span>
 &nbsp;
 <span class="cstat-no" title="statement not covered" >  if (!fs.existsSync(pbw)) {</span>
@@ -1408,7 +1421,7 @@ export function <span class="fstat-no" title="function not covered" >installFace
  * The real pebble, stopped by a timeout when it never finishes, since the walk is built to run
  * unattended and a stuck emulator would otherwise hang it on one step.
  */
-function <span class="fstat-no" title="function not covered" >pebbleRunner(t</span>imeout: number): PebbleRunner {
+function <span class="fstat-no" title="function not covered" >pebbleRunner(</span>timeout: number): PebbleRunner {
 <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >  return (a</span>rgs, cwd) =&gt; {</span>
     const run = <span class="cstat-no" title="statement not covered" >spawnSync('pebble', args, { cwd, stdio: ['ignore', 'pipe', 'pipe'], timeout });</span>
 &nbsp;
@@ -1424,12 +1437,12 @@ function <span class="fstat-no" title="function not covered" >pebbleRunner(t</sp
 }
 &nbsp;
 /** What a failed pebble step on the emulator names, in place of the folder it ran in. */
-function <span class="fstat-no" title="function not covered" >onEmulator(e</span>mulator: string): string {
+function <span class="fstat-no" title="function not covered" >onEmulator(</span>emulator: string): string {
 <span class="cstat-no" title="statement not covered" >  return `the ${emulator} emulator`;</span>
 }
 &nbsp;
 /** Waits without giving up the thread, since every step of the walk runs in order. */
-function <span class="fstat-no" title="function not covered" >sleepSync(m</span>s: number): void {
+function <span class="fstat-no" title="function not covered" >sleepSync(</span>ms: number): void {
 <span class="cstat-no" title="statement not covered" >  Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);</span>
 }
 &nbsp;
@@ -1442,7 +1455,7 @@ function <span class="fstat-no" title="function not covered" >sleepSync(m</span>
  * @param candidate Where each screenshot lands before the walk decides to keep it.
  * @return The steps.
  */
-export function <span class="fstat-no" title="function not covered" >emulatorIo(e</span>mulator: string, dir: string, candidate: string): WalkIo {
+export function <span class="fstat-no" title="function not covered" >emulatorIo(</span>emulator: string, dir: string, candidate: string): WalkIo {
   const where = <span class="cstat-no" title="statement not covered" >onEmulator(emulator);</span>
   const step = <span class="cstat-no" title="statement not covered" >pebbleRunner(STEP_TIMEOUT_MS);</span>
   // the first shot boots the emulator when it is not running yet, so it gets the longer timeout
@@ -1451,7 +1464,7 @@ export function <span class="fstat-no" title="function not covered" >emulatorIo(
 &nbsp;
 <span class="cstat-no" title="statement not covered" >  return {</span>
     folder: path.relative(process.cwd(), dir) || '.',
-<span class="fstat-no" title="function not covered" >    screenshot() {</span>
+<span class="fstat-no" title="function not covered" >    sc</span>reenshot() {
       const run = <span class="cstat-no" title="statement not covered" >booted ? step : boot;</span>
 &nbsp;
 <span class="cstat-no" title="statement not covered" >      booted = true;</span>
@@ -1466,13 +1479,13 @@ export function <span class="fstat-no" title="function not covered" >emulatorIo(
 <span class="cstat-no" title="statement not covered" >      fs.rmSync(candidate);</span>
 <span class="cstat-no" title="statement not covered" >      return png;</span>
     },
-<span class="fstat-no" title="function not covered" >    tap() {</span>
+<span class="fstat-no" title="function not covered" >    ta</span>p() {
 <span class="cstat-no" title="statement not covered" >      runPebble(['emu-tap', '--emulator', emulator], WORKSPACE, step, where);</span>
     },
-<span class="fstat-no" title="function not covered" >    settle() {</span>
+<span class="fstat-no" title="function not covered" >    se</span>ttle() {
 <span class="cstat-no" title="statement not covered" >      sleepSync(SETTLE_MS);</span>
     },
-<span class="fstat-no" title="function not covered" >    save(i</span>ndex, png) {
+<span class="fstat-no" title="function not covered" >    sa</span>ve(index, png) {
 <span class="cstat-no" title="statement not covered" >      fs.writeFileSync(path.join(dir, shotName(index)), png);</span>
     },
   };
@@ -1524,17 +1537,14 @@ function <span class="fstat-no" title="function not covered" >main(): void {</sp
             </div><!-- /wrapper -->
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
-                <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-27T01:16:19.780Z
+                <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
+                at 2026-12-27T02:41:31.907Z
             </div>
         <script src="../../../prettify.js"></script>
-        <script>
-            window.onload = function () {
-                prettyPrint();
-            };
-        </script>
         <script src="../../../sorter.js"></script>
         <script src="../../../block-navigation.js"></script>
+        <script src="../../../tooltip.js"></script>
+        <script src="../../../init.js"></script>
     </body>
 </html>
     

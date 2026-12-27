@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="../../../base.css" />
     <link rel="shortcut icon" type="image/x-icon" href="../../../favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="../../../theme.js"></script>
     <style type='text/css'>
         .coverage-summary .sorter {
             background-image: url(../../../sort-arrow-sprite.png);
@@ -63,7 +64,18 @@
   </div>
 </nav>
 <div class='wrapper'>
+    
     <div class='pad1'>
+        
+        <label class="theme-select quiet">
+            Theme
+            <select id="themeSelect" autocomplete="off">
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+                <option value="legacy">Legacy</option>
+            </select>
+        </label>
+
         <h1><a href="../../../index.html">All files</a> / <a href="index.html">src/plugins/thumbnails</a> embed-thumbnails.ts</h1>
         <div class='clearfix'>
             
@@ -107,6 +119,7 @@
         </template>
     </div>
     <div class='status-line medium'></div>
+    
     <pre><table class="coverage">
 <tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
 <a name='L2'></a><a href='#L2'>2</a>
@@ -1299,7 +1312,7 @@ const requireMeta = createRequire(import.meta.url);
  * @param face The face.
  * @return The face's resources/thumbnails folder.
  */
-export function <span class="fstat-no" title="function not covered" >thumbsDir(f</span>ace: string): string {
+export function <span class="fstat-no" title="function not covered" >thumbsDir(</span>face: string): string {
 <span class="cstat-no" title="statement not covered" >  return path.join(faceDir(face), 'resources', 'thumbnails');</span>
 }
 &nbsp;
@@ -1309,7 +1322,7 @@ export function <span class="fstat-no" title="function not covered" >thumbsDir(f
  * @param face The face to build the path for.
  * @return The generated asset's path, src/pkjs/clay/module-thumbnails.g.js under the face.
  */
-export function <span class="fstat-no" title="function not covered" >outFile(f</span>ace: string): string {
+export function <span class="fstat-no" title="function not covered" >outFile(</span>face: string): string {
 <span class="cstat-no" title="statement not covered" >  return path.join(faceDir(face), 'src', 'pkjs', 'clay', 'module-thumbnails.g.js');</span>
 }
 &nbsp;
@@ -1319,7 +1332,7 @@ export function <span class="fstat-no" title="function not covered" >outFile(f</
  * @param face The face to build the path for.
  * @return The path, src/pkjs/clay/module-thumbnail-sets.g.js under the face.
  */
-export function <span class="fstat-no" title="function not covered" >setsOutFile(f</span>ace: string): string {
+export function <span class="fstat-no" title="function not covered" >setsOutFile(</span>face: string): string {
 <span class="cstat-no" title="statement not covered" >  return path.join(faceDir(face), 'src', 'pkjs', 'clay', 'module-thumbnail-sets.g.js');</span>
 }
 &nbsp;
@@ -1380,7 +1393,7 @@ export function <span class="fstat-no" title="function not covered" >unitSets():
 }
 &nbsp;
 /** A face's module-meta.ts, loaded by path because which face it is is only known at runtime. */
-function <span class="fstat-no" title="function not covered" >moduleMetaFile(f</span>ace: string): { default: Record&lt;string, ModuleMeta&gt;; thumbnailSizes?: unknown } {
+function <span class="fstat-no" title="function not covered" >moduleMetaFile(</span>face: string): { default: Record&lt;string, ModuleMeta&gt;; thumbnailSizes?: unknown } {
   const file = <span class="cstat-no" title="statement not covered" >path.join(faceDir(face), 'src', 'pkjs', 'clay', 'module-meta.ts');</span>
 &nbsp;
   // the thumbnails are matched against the face's module list, so a face without one set up its
@@ -1393,7 +1406,7 @@ function <span class="fstat-no" title="function not covered" >moduleMetaFile(f</
 }
 &nbsp;
 /** A face's own module list. */
-function <span class="fstat-no" title="function not covered" >metaFor(f</span>ace: string): Record&lt;string, ModuleMeta&gt; {
+function <span class="fstat-no" title="function not covered" >metaFor(</span>face: string): Record&lt;string, ModuleMeta&gt; {
 <span class="cstat-no" title="statement not covered" >  return moduleMetaFile(face).default;</span>
 }
 &nbsp;
@@ -1407,7 +1420,7 @@ function <span class="fstat-no" title="function not covered" >metaFor(f</span>ac
  * @param face The face to read the sizes for.
  * @return The sizes the face's thumbnails may use.
  */
-export function <span class="fstat-no" title="function not covered" >sizesFor(f</span>ace: string): string[] {
+export function <span class="fstat-no" title="function not covered" >sizesFor(</span>face: string): string[] {
   const sizes = <span class="cstat-no" title="statement not covered" >moduleMetaFile(face).thumbnailSizes;</span>
 &nbsp;
 <span class="cstat-no" title="statement not covered" >  if (!Array.isArray(sizes) || !sizes.length || !sizes.<span class="fstat-no" title="function not covered" >every((s</span>ize) =&gt; <span class="cstat-no" title="statement not covered" >typeof size === 'string')</span>) {</span>
@@ -1617,7 +1630,7 @@ export function describeStray(stray: Stray, sizes: string[], folder: string = 'r
  * @param slug The module's slug.
  * @return The line naming the module.
  */
-export function <span class="fstat-no" title="function not covered" >describeMissing(s</span>lug: string): string {
+export function <span class="fstat-no" title="function not covered" >describeMissing(</span>slug: string): string {
 <span class="cstat-no" title="statement not covered" >  return `the ${slug} module has no thumbnail`;</span>
 }
 &nbsp;
@@ -1716,7 +1729,7 @@ export interface Built {
  * @param sets The extra sets by name with their folders, from the unit's paf.config.json unless given.
  * @return What this run would produce, encoded sources plus what it found on the way.
  */
-export function <span class="fstat-no" title="function not covered" >encodeThumbnails(f</span>ace: string, sets: Record&lt;string, string&gt; = <span class="branch-0 cbranch-no" title="branch not covered" >unitSets()): Built {</span>
+export function <span class="fstat-no" title="function not covered" >encodeThumbnails(</span>face: string, sets: Record&lt;string, string&gt; = <span class="branch-0 cbranch-no" title="branch not covered" >unitSets()): Built {</span>
   const moduleMeta = <span class="cstat-no" title="statement not covered" >metaFor(face);</span>
   const bySlug = <span class="cstat-no" title="statement not covered" >indexBySlug(moduleMeta);</span>
   const sizes = <span class="cstat-no" title="statement not covered" >sizesFor(face);</span>
@@ -1752,7 +1765,7 @@ export function <span class="fstat-no" title="function not covered" >encodeThumb
 }
 &nbsp;
 /** Writes one asset and says how big it came out. */
-function <span class="fstat-no" title="function not covered" >writeAsset(f</span>ile: string, source: string, what: string): void {
+function <span class="fstat-no" title="function not covered" >writeAsset(</span>file: string, source: string, what: string): void {
 <span class="cstat-no" title="statement not covered" >  fs.writeFileSync(file, source);</span>
 &nbsp;
   const bytes = <span class="cstat-no" title="statement not covered" >fs.statSync(file).size;</span>
@@ -1766,7 +1779,7 @@ function <span class="fstat-no" title="function not covered" >writeAsset(f</span
  *
  * @param face The face to build the thumbnail assets for.
  */
-export function <span class="fstat-no" title="function not covered" >build(f</span>ace: string): void {
+export function <span class="fstat-no" title="function not covered" >build(</span>face: string): void {
 <span class="cstat-no" title="statement not covered" >  if (!fs.existsSync(thumbsDir(face))) {</span>
 <span class="cstat-no" title="statement not covered" >    throw new ToolError(`${face} has no resources/thumbnails folder to embed`);</span>
   }
@@ -1824,17 +1837,14 @@ export function <span class="fstat-no" title="function not covered" >build(f</sp
             </div><!-- /wrapper -->
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
-                <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-27T01:16:19.780Z
+                <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
+                at 2026-12-27T02:41:31.907Z
             </div>
         <script src="../../../prettify.js"></script>
-        <script>
-            window.onload = function () {
-                prettyPrint();
-            };
-        </script>
         <script src="../../../sorter.js"></script>
         <script src="../../../block-navigation.js"></script>
+        <script src="../../../tooltip.js"></script>
+        <script src="../../../init.js"></script>
     </body>
 </html>
     

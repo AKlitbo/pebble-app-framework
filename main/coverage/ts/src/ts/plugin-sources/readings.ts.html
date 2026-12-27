@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="../../../base.css" />
     <link rel="shortcut icon" type="image/x-icon" href="../../../favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="../../../theme.js"></script>
     <style type='text/css'>
         .coverage-summary .sorter {
             background-image: url(../../../sort-arrow-sprite.png);
@@ -63,7 +64,18 @@
   </div>
 </nav>
 <div class='wrapper'>
+    
     <div class='pad1'>
+        
+        <label class="theme-select quiet">
+            Theme
+            <select id="themeSelect" autocomplete="off">
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+                <option value="legacy">Legacy</option>
+            </select>
+        </label>
+
         <h1><a href="../../../index.html">All files</a> / <a href="index.html">src/ts/plugin-sources</a> readings.ts</h1>
         <div class='clearfix'>
             
@@ -107,6 +119,7 @@
         </template>
     </div>
     <div class='status-line high'></div>
+    
     <pre><table class="coverage">
 <tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
 <a name='L2'></a><a href='#L2'>2</a>
@@ -3262,12 +3275,12 @@ export function slotPlans(config: Record&lt;string, unknown&gt;, count: number):
     const keptPanel = kept.<span class="fstat-no" title="function not covered" >find((p</span>anel) =&gt; <span class="cstat-no" title="statement not covered" >panel.number === number)</span>;
     // a damaged library entry's own text is read only when it is text, so the panel shows an empty
     // header rather than every build throwing
-    const savedText: unknown = def ? def.ownText : keptPanel ? <span class="branch-0 cbranch-no" title="branch not covered" >keptPanel.ownText : '</span>';
+    const savedText: unknown = def ? def.ownText : keptPanel ? <span class="branch-0 cbranch-no" title="branch not covered" >keptPanel.ownText </span>: '';
     const ownText = typeof savedText === 'string' ? savedText : <span class="branch-1 cbranch-no" title="branch not covered" >'';</span>
     const ownName = place.header === 'own' ? ownText : null;
     // a damaged library entry's gauges are read only when they are a list, so it draws the plugin's bar
     // rather than throwing
-    const saved = def ? def.gauges : keptPanel ? <span class="branch-0 cbranch-no" title="branch not covered" >keptPanel.gauges : u</span>ndefined;
+    const saved = def ? def.gauges : keptPanel ? <span class="branch-0 cbranch-no" title="branch not covered" >keptPanel.gauges </span>: undefined;
     const gauges: unknown[] = Array.isArray(saved) ? saved : [];
     const gaugeAt = (field: number): FieldGauge | undefined =&gt; {
       const gauge = gauges[field];
@@ -3283,7 +3296,7 @@ export function slotPlans(config: Record&lt;string, unknown&gt;, count: number):
       return;
     }
 &nbsp;
-    const from = def ? def.from : keptPanel ? <span class="branch-0 cbranch-no" title="branch not covered" >keptPanel.from : u</span>ndefined;
+    const from = def ? def.from : keptPanel ? <span class="branch-0 cbranch-no" title="branch not covered" >keptPanel.from </span>: undefined;
     const [category, item] = from ? from.source.split('/') : [];
 &nbsp;
     if (!from || !category || !item) {
@@ -3329,7 +3342,7 @@ export function cappedCopy(copy: PluginCopy): PluginCopy {
 <span class="cstat-no" title="statement not covered" >      continue;</span>
     }
 &nbsp;
-    const name = cutToBytes(typeof plugin.name === 'string' ? plugin.name : <span class="branch-1 cbranch-no" title="branch not covered" >'', P</span>ANEL_LIMITS.pluginName);
+    const name = cutToBytes(typeof plugin.name === 'string' ? plugin.name : <span class="branch-1 cbranch-no" title="branch not covered" >'',</span> PANEL_LIMITS.pluginName);
     const sources: PluginCopy[string]['sources'] = {};
     const saved = plugin.sources &amp;&amp; typeof plugin.sources === 'object' ? plugin.sources : <span class="branch-1 cbranch-no" title="branch not covered" >{};</span>
 &nbsp;
@@ -3791,7 +3804,7 @@ export function createReadingsDriver(context: FeatureContext, controls: Readings
     const group = key ? groups.get(key) : <span class="branch-1 cbranch-no" title="branch not covered" >undefined;</span>
     const latest = group ? group.subscription.latest() : <span class="branch-1 cbranch-no" title="branch not covered" >null;</span>
     const instance = group ? instanceFor(plan, group) : <span class="branch-1 cbranch-no" title="branch not covered" >undefined;</span>
-    const property = propertiesOf(instance)?.[plan.kind === 'field' ? <span class="branch-0 cbranch-no" title="branch not covered" >plan.property : p</span>ickOf(plan)?.property || <span class="branch-1 cbranch-no" title="branch not covered" >''];</span>
+    const property = propertiesOf(instance)?.[plan.kind === 'field' ? <span class="branch-0 cbranch-no" title="branch not covered" >plan.property </span>: pickOf(plan)?.property || <span class="branch-1 cbranch-no" title="branch not covered" >''];</span>
     const glyph = icon(property);
     const bitmap = glyph || <span class="branch-1 cbranch-no" title="branch not covered" >image(property);</span>
 &nbsp;
@@ -4038,11 +4051,11 @@ export function createReadingsDriver(context: FeatureContext, controls: Readings
               onUpdate(envelope) {
                 finish(envelope);
               },
-<span class="fstat-no" title="function not covered" >              onError() {</span>
+<span class="fstat-no" title="function not covered" >              on</span>Error() {
 <span class="cstat-no" title="statement not covered" >                finish(null);</span>
               },
             });
-            const timer = <span class="fstat-no" title="function not covered" >setTimeout(() =&gt; <span class="cstat-no" title="statement not covered" >f</span>inish(subscription.latest()), R</span>EAD_PLUGIN_MS);
+            const timer = <span class="fstat-no" title="function not covered" >setTimeout(()</span> =&gt; <span class="cstat-no" title="statement not covered" >finish(subscription.latest()),</span> READ_PLUGIN_MS);
 &nbsp;
             function finish(envelope: SourceEnvelope | null): void {
               <span class="missing-if-branch" title="if path not taken" >I</span>if (finished) {
@@ -4103,12 +4116,12 @@ export function createReadingsDriver(context: FeatureContext, controls: Readings
       if (fits) {
         declared += size;
       } else {
-        console.log(`Readings: ${plugin.name || <span class="branch-1 cbranch-no" title="branch not covered" >plugin.uuid}'</span>s sources are left off the page to keep it small enough to open`);
+        console.log(`Readings: ${plugin.name || <span class="branch-1 cbranch-no" title="branch not covered" >plugin.uuid}</span>'s sources are left off the page to keep it small enough to open`);
       }
 &nbsp;
       return {
         uuid: (plugin.uuid as string).toLowerCase(),
-        name: cutToBytes(typeof plugin.name === 'string' ? plugin.name : <span class="branch-1 cbranch-no" title="branch not covered" >'', P</span>ANEL_LIMITS.pluginName),
+        name: cutToBytes(typeof plugin.name === 'string' ? plugin.name : <span class="branch-1 cbranch-no" title="branch not covered" >'',</span> PANEL_LIMITS.pluginName),
         sources: fits ? sources : [],
       };
     });
@@ -4173,7 +4186,7 @@ export function createReadingsDriver(context: FeatureContext, controls: Readings
           savePicks(known);
           finish();
         },
-<span class="fstat-no" title="function not covered" >        onError() {</span>
+<span class="fstat-no" title="function not covered" >        on</span>Error() {
 <span class="cstat-no" title="statement not covered" >          finish();</span>
         },
       });
@@ -4274,7 +4287,7 @@ export function createReadingsDriver(context: FeatureContext, controls: Readings
       build();
     },
 &nbsp;
-<span class="fstat-no" title="function not covered" >    refresh(s</span>low) {
+<span class="fstat-no" title="function not covered" >    re</span>fresh(slow) {
       // a plugin sends on every change, so the slow tick only brings back a source the phone ended,
       // such as one waiting on a plugin to be turned back on
 <span class="cstat-no" title="statement not covered" >      if (slow) {</span>
@@ -4283,7 +4296,7 @@ export function createReadingsDriver(context: FeatureContext, controls: Readings
       }
     },
 &nbsp;
-<span class="fstat-no" title="function not covered" >    configOpened() {</span>
+<span class="fstat-no" title="function not covered" >    co</span>nfigOpened() {
       // a wearer opening the settings may be setting up a plugin right now
 <span class="cstat-no" title="statement not covered" >      picksSubscription.retrySoon();</span>
 <span class="cstat-no" title="statement not covered" >      groups.<span class="fstat-no" title="function not covered" >forEach((g</span>roup) =&gt; <span class="cstat-no" title="statement not covered" >group.subscription.retrySoon())</span>;</span>
@@ -4374,17 +4387,14 @@ export default { createReadingsDriver, picksOf, pickName, slotPlans, cappedCopy,
             </div><!-- /wrapper -->
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
-                <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-27T01:16:19.780Z
+                <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
+                at 2026-12-27T02:41:31.907Z
             </div>
         <script src="../../../prettify.js"></script>
-        <script>
-            window.onload = function () {
-                prettyPrint();
-            };
-        </script>
         <script src="../../../sorter.js"></script>
         <script src="../../../block-navigation.js"></script>
+        <script src="../../../tooltip.js"></script>
+        <script src="../../../init.js"></script>
     </body>
 </html>
     

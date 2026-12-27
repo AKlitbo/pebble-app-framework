@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="../../../base.css" />
     <link rel="shortcut icon" type="image/x-icon" href="../../../favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="../../../theme.js"></script>
     <style type='text/css'>
         .coverage-summary .sorter {
             background-image: url(../../../sort-arrow-sprite.png);
@@ -63,7 +64,18 @@
   </div>
 </nav>
 <div class='wrapper'>
+    
     <div class='pad1'>
+        
+        <label class="theme-select quiet">
+            Theme
+            <select id="themeSelect" autocomplete="off">
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+                <option value="legacy">Legacy</option>
+            </select>
+        </label>
+
         <h1><a href="../../../index.html">All files</a> / <a href="index.html">src/ts/weather</a> feature.ts</h1>
         <div class='clearfix'>
             
@@ -107,6 +119,7 @@
         </template>
     </div>
     <div class='status-line high'></div>
+    
     <pre><table class="coverage">
 <tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
 <a name='L2'></a><a href='#L2'>2</a>
@@ -1593,7 +1606,7 @@ function startWeather(context: FeatureContext, formatCoords: CoordsFormatter | n
     EXTRA_WEATHER_FIELDS.forEach(({ key, field }) =&gt; {
       const value = result[field];
 &nbsp;
-      <span class="missing-if-branch" title="if path not taken" >I</span>if (messageKeys[key] !== undefined &amp;&amp; <span class="branch-1 cbranch-no" title="branch not covered" >value !== undefined &amp;&amp; <span class="branch-2 cbranch-no" title="branch not covered" >v</span>alue !== '') {</span>
+      <span class="missing-if-branch" title="if path not taken" >I</span>if (messageKeys[key] !== undefined &amp;&amp; <span class="branch-1 cbranch-no" title="branch not covered" >value !== undefined </span>&amp;&amp; <span class="branch-2 cbranch-no" title="branch not covered" >value !== '')</span> {
 <span class="cstat-no" title="statement not covered" >        dict[messageKeys[key]] = value;</span>
       }
     });
@@ -1812,7 +1825,7 @@ function startWeather(context: FeatureContext, formatCoords: CoordsFormatter | n
       }
     },
 &nbsp;
-<span class="fstat-no" title="function not covered" >    message(p</span>ayload) {
+<span class="fstat-no" title="function not covered" >    me</span>ssage(payload) {
       // the watch only asks when it needs data so clear the dedupe cache to force a fresh send. a
       // round already in flight starts no second fetch, but its own result still goes out once it lands
 <span class="cstat-no" title="statement not covered" >      if (payload[messageKeys.WEATHER_REQUEST]) {</span>
@@ -1825,7 +1838,7 @@ function startWeather(context: FeatureContext, formatCoords: CoordsFormatter | n
     },
 &nbsp;
     // weather changes slowly, so it only refreshes on the slow ticks nothing else has covered
-<span class="fstat-no" title="function not covered" >    refresh(s</span>low) {
+<span class="fstat-no" title="function not covered" >    re</span>fresh(slow) {
 <span class="cstat-no" title="statement not covered" >      if (slow &amp;&amp; slowTickShouldFetch(asks)) {</span>
 <span class="cstat-no" title="statement not covered" >        getWeather();</span>
       }
@@ -1833,14 +1846,14 @@ function startWeather(context: FeatureContext, formatCoords: CoordsFormatter | n
 &nbsp;
     // the page's settings are saved once it closes, so the old values are captured here while
     // they are still in place
-<span class="fstat-no" title="function not covered" >    configOpened() {</span>
+<span class="fstat-no" title="function not covered" >    co</span>nfigOpened() {
 <span class="cstat-no" title="statement not covered" >      weatherSettings.opened();</span>
     },
 &nbsp;
     // only refetch when a weather setting actually changed, since refetching on every save (theme
     // or vibe) is wasted. the watch asks too once it takes a changed weather setting, and that ask
     // is folded into this refetch
-<span class="fstat-no" title="function not covered" >    configSaved() {</span>
+<span class="fstat-no" title="function not covered" >    co</span>nfigSaved() {
 <span class="cstat-no" title="statement not covered" >      if (weatherSettings.changed()) {</span>
         // a round still out for the old settings would land in the moment before the forced
         // refetch, and a reading in the old unit would reach the watch after the switch. shutting
@@ -1848,7 +1861,7 @@ function startWeather(context: FeatureContext, formatCoords: CoordsFormatter | n
 <span class="cstat-no" title="statement not covered" >        shutOutRound(state);</span>
 &nbsp;
         // forced so it replaces a round still fetching with the old location or provider
-<span class="cstat-no" title="statement not covered" >        refetchAfterSave(asks, <span class="fstat-no" title="function not covered" >refetchDelayMs, () =&gt; <span class="cstat-no" title="statement not covered" >g</span>etWeather(true))</span>;</span>
+<span class="cstat-no" title="statement not covered" >        refetchAfterSave(asks, <span class="fstat-no" title="function not covered" >refetchDelayMs, ()</span> =&gt; <span class="cstat-no" title="statement not covered" >getWeather(true))</span>;</span>
       }
     },
   };
@@ -1872,17 +1885,14 @@ export default weatherFeature;
             </div><!-- /wrapper -->
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
-                <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-27T01:16:19.780Z
+                <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
+                at 2026-12-27T02:41:31.907Z
             </div>
         <script src="../../../prettify.js"></script>
-        <script>
-            window.onload = function () {
-                prettyPrint();
-            };
-        </script>
         <script src="../../../sorter.js"></script>
         <script src="../../../block-navigation.js"></script>
+        <script src="../../../tooltip.js"></script>
+        <script src="../../../init.js"></script>
     </body>
 </html>
     

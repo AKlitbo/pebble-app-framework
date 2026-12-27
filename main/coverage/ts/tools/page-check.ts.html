@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="../base.css" />
     <link rel="shortcut icon" type="image/x-icon" href="../favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="../theme.js"></script>
     <style type='text/css'>
         .coverage-summary .sorter {
             background-image: url(../sort-arrow-sprite.png);
@@ -63,7 +64,18 @@
   </div>
 </nav>
 <div class='wrapper'>
+    
     <div class='pad1'>
+        
+        <label class="theme-select quiet">
+            Theme
+            <select id="themeSelect" autocomplete="off">
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+                <option value="legacy">Legacy</option>
+            </select>
+        </label>
+
         <h1><a href="../index.html">All files</a> / <a href="index.html">tools</a> page-check.ts</h1>
         <div class='clearfix'>
             
@@ -107,6 +119,7 @@
         </template>
     </div>
     <div class='status-line low'></div>
+    
     <pre><table class="coverage">
 <tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
 <a name='L2'></a><a href='#L2'>2</a>
@@ -6233,7 +6246,7 @@ export function pickScenarios(args: string[], scenarios: Scenario[]): Scenario[]
     throw new ToolError(`no scenario called ${unknown.join(', ')}. The scenarios are ${scenarios.map((scenario) =&gt; scenario.name).join(', ')}`);
   }
 &nbsp;
-  return args.length ? <span class="branch-0 cbranch-no" title="branch not covered" >scenarios.<span class="fstat-no" title="function not covered" >filter((s</span>cenario) =&gt; <span class="cstat-no" title="statement not covered" >args.includes(scenario.name))</span> : s</span>cenarios;
+  return args.length ? <span class="branch-0 cbranch-no" title="branch not covered" >scenarios.<span class="fstat-no" title="function not covered" >filter((s</span>cenario) =&gt; <span class="cstat-no" title="statement not covered" >args.includes(scenario.name))</span> </span>: scenarios;
 }
 &nbsp;
 /**
@@ -6325,7 +6338,7 @@ export function expectationProblems(observed: Observed, expected: Expectation, w
   });
 &nbsp;
   if (expected.order &amp;&amp; JSON.stringify(observed.order) !== JSON.stringify(expected.order)) {
-    problems.push(`${when}, the rows run ${observed.order.join(' then ') || <span class="branch-1 cbranch-no" title="branch not covered" >'nowhere'},</span> not ${expected.order.join(' then ')}`);
+    problems.push(`${when}, the rows run ${observed.order.join(' then ') || <span class="branch-1 cbranch-no" title="branch not covered" >'nowhere'}</span>, not ${expected.order.join(' then ')}`);
   }
 &nbsp;
   (expected.options || []).forEach(({ key, has = [], lacks = [] }) =&gt; {
@@ -6385,7 +6398,7 @@ export function panelProblems(observed: ObservedPanel, expected: PanelExpectatio
   const wanted = expected.kinds.map((kind) =&gt; kind.label);
 &nbsp;
   if (JSON.stringify(labels) !== JSON.stringify(wanted)) {
-    problems.push(`the panel lists ${labels.join(', ') || <span class="branch-1 cbranch-no" title="branch not covered" >'no kinds'},</span> not ${wanted.join(', ')}`);
+    problems.push(`the panel lists ${labels.join(', ') || <span class="branch-1 cbranch-no" title="branch not covered" >'no kinds'}</span>, not ${wanted.join(', ')}`);
     return problems;
   }
 &nbsp;
@@ -6409,7 +6422,7 @@ export function panelProblems(observed: ObservedPanel, expected: PanelExpectatio
       }
 &nbsp;
       if (seen.href !== href) {
-        problems.push(href ? `the panel links ${plugin.name} to ${seen.href || <span class="branch-1 cbranch-no" title="branch not covered" >'nothing'},</span> not ${href}` : `the panel links ${plugin.name} to ${seen.href}, but should not link it`);
+        problems.push(href ? `the panel links ${plugin.name} to ${seen.href || <span class="branch-1 cbranch-no" title="branch not covered" >'nothing'}</span>, not ${href}` : `the panel links ${plugin.name} to ${seen.href}, but should not link it`);
       }
 &nbsp;
       if (seen.address !== address) {
@@ -6478,7 +6491,7 @@ export function saveProblems(payload: Record&lt;string, unknown&gt;, expected: R
 &nbsp;
     const value = (entry as { value: unknown }).value;
 &nbsp;
-    return JSON.stringify(value) === JSON.stringify(expected[key]) ? <span class="branch-0 cbranch-no" title="branch not covered" >[] : [</span>`the save carries ${key} as ${JSON.stringify(value)}, not ${JSON.stringify(expected[key])}`];
+    return JSON.stringify(value) === JSON.stringify(expected[key]) ? <span class="branch-0 cbranch-no" title="branch not covered" >[] </span>: [`the save carries ${key} as ${JSON.stringify(value)}, not ${JSON.stringify(expected[key])}`];
   }).concat(refused);
 }
 &nbsp;
@@ -6700,17 +6713,17 @@ export function scenarioFace(scenario: Scenario): string {
  * @param faceDir The fixture face's folder.
  * @return The place facePaths and writeTsconfig take.
  */
-export function <span class="fstat-no" title="function not covered" >fixturePlace(s</span>andbox: string, faceDir: string = <span class="branch-0 cbranch-no" title="branch not covered" >FIXTURE_FACE): FacePlace {</span>
+export function <span class="fstat-no" title="function not covered" >fixturePlace(</span>sandbox: string, faceDir: string = <span class="branch-0 cbranch-no" title="branch not covered" >FIXTURE_FACE): FacePlace {</span>
 <span class="cstat-no" title="statement not covered" >  return { root: ENGINE, rel: path.relative(ENGINE, faceDir).split(path.sep).join('/'), sandbox };</span>
 }
 &nbsp;
 /** The paths a build of a fixture face reads and writes in one sandbox, laid out by facePaths. */
-function <span class="fstat-no" title="function not covered" >fixturePaths(s</span>andbox: string, faceDir: string): FacePaths {
+function <span class="fstat-no" title="function not covered" >fixturePaths(</span>sandbox: string, faceDir: string): FacePaths {
 <span class="cstat-no" title="statement not covered" >  return facePaths(FACE, FACE, fixturePlace(sandbox, faceDir));</span>
 }
 &nbsp;
 /** Compiles a fixture face and the framework's ts/ once, with the tsconfig the build writes, for every scenario to copy. */
-function <span class="fstat-no" title="function not covered" >compileFixture(s</span>andbox: string, faceDir: string): FacePaths {
+function <span class="fstat-no" title="function not covered" >compileFixture(</span>sandbox: string, faceDir: string): FacePaths {
   const paths = <span class="cstat-no" title="statement not covered" >fixturePaths(sandbox, faceDir);</span>
 &nbsp;
 <span class="cstat-no" title="statement not covered" >  cleanEmit(paths);</span>
@@ -6743,7 +6756,7 @@ const CAPTURE_CLAY = `(() =&gt; {
 })();`;
 &nbsp;
 /** The keys, texts, notes, selects, and places one expectation asks about, so the browser reads only those. */
-function <span class="fstat-no" title="function not covered" >askedAbout(e</span>xpected: Expectation): { keys: string[]; texts: string[]; notes: string[]; selects: string[]; order: string[]; places: Array&lt;{ text: string; key: string }&gt;; values: string[] } {
+function <span class="fstat-no" title="function not covered" >askedAbout(</span>expected: Expectation): { keys: string[]; texts: string[]; notes: string[]; selects: string[]; order: string[]; places: Array&lt;{ text: string; key: string }&gt;; values: string[] } {
 <span class="cstat-no" title="statement not covered" >  return {</span>
     values: Object.keys(expected.values || {}),
     order: expected.order || [],
@@ -6756,7 +6769,7 @@ function <span class="fstat-no" title="function not covered" >askedAbout(e</span
 }
 &nbsp;
 /** Reads off the page what one expectation asks about. */
-async function <span class="fstat-no" title="function not covered" >observe(p</span>age: Page, expected: Expectation): Promise&lt;Observed&gt; {
+async function <span class="fstat-no" title="function not covered" >observe(</span>page: Page, expected: Expectation): Promise&lt;Observed&gt; {
 <span class="cstat-no" title="statement not covered" >  return page.<span class="fstat-no" title="function not covered" >evaluate(({</span> keys, texts, notes, selects, order, places, values }) =&gt; {</span>
     type Item = { $element?: HTMLElement[]; $manipulatorTarget?: HTMLSelectElement[]; get?: () =&gt; unknown };
     const clay = (<span class="cstat-no" title="statement not covered" >window as unknown as { __pageCheckClay: { getItemByMessageKey(key: string): Item | undefined } }).__pageCheckClay;</span>
@@ -6825,7 +6838,7 @@ async function <span class="fstat-no" title="function not covered" >observe(p</s
 <span class="cstat-no" title="statement not covered" >    values.<span class="fstat-no" title="function not covered" >forEach((k</span>ey) =&gt; {</span>
       const item = <span class="cstat-no" title="statement not covered" >clay.getItemByMessageKey(key);</span>
 &nbsp;
-<span class="cstat-no" title="statement not covered" >      (observed.values as Record&lt;string, string | null&gt;)[key] = item &amp;&amp; item.get ? String(item.get()) : null;</span>
+      (<span class="cstat-no" title="statement not covered" >observed.values as Record&lt;string, string | null&gt;)[key] = item &amp;&amp; item.get ? String(item.get()) : null;</span>
     });
 &nbsp;
 <span class="cstat-no" title="statement not covered" >    return observed;</span>
@@ -6833,7 +6846,7 @@ async function <span class="fstat-no" title="function not covered" >observe(p</s
 }
 &nbsp;
 /** Reads the plugin kinds store the way a face's component does, and whether Clay built it first. */
-async function <span class="fstat-no" title="function not covered" >observeKinds(p</span>age: Page): Promise&lt;ObservedKinds&gt; {
+async function <span class="fstat-no" title="function not covered" >observeKinds(</span>page: Page): Promise&lt;ObservedKinds&gt; {
 <span class="cstat-no" title="statement not covered" >  return page.<span class="fstat-no" title="function not covered" >evaluate(([</span>storeClass, suggestedAttribute]) =&gt; {</span>
     const clay = (<span class="cstat-no" title="statement not covered" >window as unknown as { __pageCheckClay: { getAllItems(): Array&lt;{ $element?: HTMLElement[] }&gt; } }).__pageCheckClay;</span>
     const store = <span class="cstat-no" title="statement not covered" >document.querySelector(`.${storeClass}`) as HTMLInputElement | null;</span>
@@ -6866,8 +6879,8 @@ async function <span class="fstat-no" title="function not covered" >observeKinds
  * A row naming capabilities is skipped along with every row inside it, since Clay leaves the whole of
  * it out on a watch that lacks them, which is the page working rather than failing.
  */
-async function <span class="fstat-no" title="function not covered" >undrawnRows(p</span>age: Page): Promise&lt;string[]&gt; {
-<span class="cstat-no" title="statement not covered" >  return page.<span class="fstat-no" title="function not covered" >evaluate(() =&gt; {</span></span>
+async function <span class="fstat-no" title="function not covered" >undrawnRows(</span>page: Page): Promise&lt;string[]&gt; {
+<span class="cstat-no" title="statement not covered" >  return page.<span class="fstat-no" title="function not covered" >evaluate(()</span> =&gt; {</span>
     type Row = { messageKey?: string; capabilities?: unknown; items?: Row[] };
     const clay = (<span class="cstat-no" title="statement not covered" >window as unknown as { __pageCheckClay: { getItemByMessageKey(key: string): { $element?: HTMLElement[] } | undefined } }).__pageCheckClay;</span>
     const config = (<span class="cstat-no" title="statement not covered" >window as unknown as { clayConfig: Row[] }).clayConfig || [];</span>
@@ -6900,7 +6913,7 @@ async function <span class="fstat-no" title="function not covered" >undrawnRows(
  * order. Selectors are compared with their spaces put in one agreed form, so a Clay that writes
  * `.section&gt;.component` and one that writes `.section &gt; .component` are read the same.
  */
-async function <span class="fstat-no" title="function not covered" >observePadding(p</span>age: Page): Promise&lt;ObservedPadding&gt; {
+async function <span class="fstat-no" title="function not covered" >observePadding(</span>page: Page): Promise&lt;ObservedPadding&gt; {
 <span class="cstat-no" title="statement not covered" >  return page.<span class="fstat-no" title="function not covered" >evaluate((m</span>ark) =&gt; {</span>
     const <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >agreed = (t</span>ext: string): string =&gt; <span class="cstat-no" title="statement not covered" >text.replace(/\s*([&gt;+~,])\s*/g, '$1').replace(/\s+/g, ' ').trim();</span></span>
     const <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >holds = (s</span>heet: CSSStyleSheet, test: (selector: string) =&gt; boolean): boolean =&gt; <span class="cstat-no" title="statement not covered" >Array.from(sheet.cssRules).<span class="fstat-no" title="function not covered" >some((r</span>ule) =&gt; <span class="cstat-no" title="statement not covered" >rule instanceof CSSStyleRule &amp;&amp; test(agreed(rule.selectorText)))</span>;</span></span>
@@ -6954,8 +6967,8 @@ async function <span class="fstat-no" title="function not covered" >observePaddi
 }
 &nbsp;
 /** How the browser laid out each location search on the page, hidden or not, top to bottom. */
-async function <span class="fstat-no" title="function not covered" >observeLocationFields(p</span>age: Page): Promise&lt;LocationField[]&gt; {
-<span class="cstat-no" title="statement not covered" >  return page.<span class="fstat-no" title="function not covered" >evaluate(() =&gt; <span class="cstat-no" title="statement not covered" >A</span>rray.from(document.querySelectorAll('.pf-loc-search')).<span class="fstat-no" title="function not covered" >map((r</span>ow) =&gt; {</span></span>
+async function <span class="fstat-no" title="function not covered" >observeLocationFields(</span>page: Page): Promise&lt;LocationField[]&gt; {
+<span class="cstat-no" title="statement not covered" >  return page.<span class="fstat-no" title="function not covered" >evaluate(()</span> =&gt; <span class="cstat-no" title="statement not covered" >Array.from(document.querySelectorAll('.pf-loc-search')).<span class="fstat-no" title="function not covered" >map((r</span>ow) =&gt; {</span></span>
     const <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >display = (s</span>elector: string): string =&gt; {</span>
       const found = <span class="cstat-no" title="statement not covered" >row.querySelector(selector);</span>
 &nbsp;
@@ -6967,8 +6980,8 @@ async function <span class="fstat-no" title="function not covered" >observeLocat
 }
 &nbsp;
 /** How the browser laid out each theme picker on the page, hidden or not, top to bottom. */
-async function <span class="fstat-no" title="function not covered" >observeThemePickers(p</span>age: Page): Promise&lt;ThemePicker[]&gt; {
-<span class="cstat-no" title="statement not covered" >  return page.<span class="fstat-no" title="function not covered" >evaluate(() =&gt; <span class="cstat-no" title="statement not covered" >A</span>rray.from(document.querySelectorAll('.pf-theme')).<span class="fstat-no" title="function not covered" >map((r</span>ow) =&gt; {</span></span>
+async function <span class="fstat-no" title="function not covered" >observeThemePickers(</span>page: Page): Promise&lt;ThemePicker[]&gt; {
+<span class="cstat-no" title="statement not covered" >  return page.<span class="fstat-no" title="function not covered" >evaluate(()</span> =&gt; <span class="cstat-no" title="statement not covered" >Array.from(document.querySelectorAll('.pf-theme')).<span class="fstat-no" title="function not covered" >map((r</span>ow) =&gt; {</span></span>
     const <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >style = (s</span>elector: string): CSSStyleDeclaration | null =&gt; {</span>
       const found = <span class="cstat-no" title="statement not covered" >row.querySelector(selector);</span>
 &nbsp;
@@ -6987,8 +7000,8 @@ async function <span class="fstat-no" title="function not covered" >observeTheme
  * reads as a heading over nothing. A text row with no words counts as nothing too, so an anchor row
  * the page left behind does not keep a card looking full.
  */
-async function <span class="fstat-no" title="function not covered" >emptyCards(p</span>age: Page): Promise&lt;string[]&gt; {
-<span class="cstat-no" title="statement not covered" >  return page.<span class="fstat-no" title="function not covered" >evaluate(() =&gt; {</span></span>
+async function <span class="fstat-no" title="function not covered" >emptyCards(</span>page: Page): Promise&lt;string[]&gt; {
+<span class="cstat-no" title="statement not covered" >  return page.<span class="fstat-no" title="function not covered" >evaluate(()</span> =&gt; {</span>
     const <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >shows = (e</span>lement: Element): boolean =&gt; <span class="cstat-no" title="statement not covered" >element.isConnected &amp;&amp; element.checkVisibility();</span></span>
     const <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >empty = (r</span>ow: Element): boolean =&gt; <span class="cstat-no" title="statement not covered" >row.classList.contains('component-text') &amp;&amp; (row.textContent || '').trim() === '';</span></span>
     const <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >counts = (r</span>ow: Element): boolean =&gt; <span class="cstat-no" title="statement not covered" >!row.classList.contains('component-heading') &amp;&amp; !empty(row) &amp;&amp; shows(row);</span></span>
@@ -7000,7 +7013,7 @@ async function <span class="fstat-no" title="function not covered" >emptyCards(p
 }
 &nbsp;
 /** A problem for each card that shows with nothing in it but headings. */
-function <span class="fstat-no" title="function not covered" >emptyCardProblems(c</span>ards: string[], when: string): string[] {
+function <span class="fstat-no" title="function not covered" >emptyCardProblems(</span>cards: string[], when: string): string[] {
 <span class="cstat-no" title="statement not covered" >  return cards.<span class="fstat-no" title="function not covered" >map((c</span>ard) =&gt; <span class="cstat-no" title="statement not covered" >`${when}, ${card ? `the ${card} card` : 'a card with no heading'} shows with nothing in it`)</span>;</span>
 }
 &nbsp;
@@ -7015,7 +7028,7 @@ const FAKE_OPEN_URL = `(() =&gt; {
 })();`;
 &nbsp;
 /** Reads the supported plugins panel off the page. */
-async function <span class="fstat-no" title="function not covered" >observePanel(p</span>age: Page): Promise&lt;ObservedPanel&gt; {
+async function <span class="fstat-no" title="function not covered" >observePanel(</span>page: Page): Promise&lt;ObservedPanel&gt; {
 <span class="cstat-no" title="statement not covered" >  return page.<span class="fstat-no" title="function not covered" >evaluate((s</span>elector) =&gt; {</span>
     const panels = <span class="cstat-no" title="statement not covered" >document.querySelectorAll(selector);</span>
     const panel = <span class="cstat-no" title="statement not covered" >panels[0] as HTMLDetailsElement | undefined;</span>
@@ -7056,7 +7069,7 @@ async function <span class="fstat-no" title="function not covered" >observePanel
  * list what it should, each store link asking openUrl for its listing with the page staying where it
  * is, and closing again on a second tap.
  */
-async function <span class="fstat-no" title="function not covered" >checkPanel(p</span>age: Page, expected: PanelExpectation, openUrl: boolean): Promise&lt;string[]&gt; {
+async function <span class="fstat-no" title="function not covered" >checkPanel(</span>page: Page, expected: PanelExpectation, openUrl: boolean): Promise&lt;string[]&gt; {
   const before = <span class="cstat-no" title="statement not covered" >await observePanel(page);</span>
 &nbsp;
 <span class="cstat-no" title="statement not covered" >  if (before.count !== 1) {</span>
@@ -7124,7 +7137,7 @@ async function <span class="fstat-no" title="function not covered" >checkPanel(p
 const FAILED_LAUNCH = /^Failed to launch 'pebblejs:\/\/close#.*' because the scheme does not have a registered handler\.$/;
 &nbsp;
 /** Opens one built page and runs its scenario's checks, giving back every problem found. */
-async function <span class="fstat-no" title="function not covered" >checkPage(b</span>rowser: Browser, scenario: Scenario, html: string): Promise&lt;string[]&gt; {
+async function <span class="fstat-no" title="function not covered" >checkPage(</span>browser: Browser, scenario: Scenario, html: string): Promise&lt;string[]&gt; {
   const problems: string[] = <span class="cstat-no" title="statement not covered" >[];</span>
   const context = <span class="cstat-no" title="statement not covered" >await browser.newContext();</span>
   const page = <span class="cstat-no" title="statement not covered" >await context.newPage();</span>
@@ -7137,13 +7150,13 @@ async function <span class="fstat-no" title="function not covered" >checkPage(b<
   });
 <span class="cstat-no" title="statement not covered" >  page.on(<span class="fstat-no" title="function not covered" >'dialog', (d</span>ialog) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >    problems.push(`the page opened a dialog (${dialog.type()}) saying ${dialog.message()}`);</span>
-<span class="cstat-no" title="statement not covered" >    dialog.dismiss().<span class="fstat-no" title="function not covered" >catch(() =&gt; {</span>});</span>
+<span class="cstat-no" title="statement not covered" >    dialog.dismiss().<span class="fstat-no" title="function not covered" >catch(()</span> =&gt; {});</span>
   });
 &nbsp;
   // Playwright's own request event drops everything after the #, where the save's settings are, so
   // the navigation the page asks for is read from Chromium itself
   const devtools = <span class="cstat-no" title="statement not covered" >await context.newCDPSession(page);</span>
-  const saved: { url: string | null; landed: () =&gt; void } = <span class="cstat-no" title="statement not covered" >{ url: null, <span class="fstat-no" title="function not covered" >landed: () =&gt; {</span>} };</span>
+  const saved: { url: string | null; landed: () =&gt; void } = <span class="cstat-no" title="statement not covered" >{ url: null, <span class="fstat-no" title="function not covered" >landed: ()</span> =&gt; {} };</span>
 &nbsp;
 <span class="cstat-no" title="statement not covered" >  await devtools.send('Page.enable');</span>
 <span class="cstat-no" title="statement not covered" >  devtools.on(<span class="fstat-no" title="function not covered" >'Page.frameRequestedNavigation', (e</span>vent) =&gt; {</span>
@@ -7161,7 +7174,7 @@ async function <span class="fstat-no" title="function not covered" >checkPage(b<
     }
 &nbsp;
 <span class="cstat-no" title="statement not covered" >    await page.goto(pathToFileURL(html).href);</span>
-<span class="cstat-no" title="statement not covered" >    await page.<span class="fstat-no" title="function not covered" >waitForFunction(() =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >    await page.<span class="fstat-no" title="function not covered" >waitForFunction(()</span> =&gt; {</span>
       const clay = (<span class="cstat-no" title="statement not covered" >window as unknown as { __pageCheckClay?: { getAllItems(): unknown[] } }).__pageCheckClay;</span>
 &nbsp;
 <span class="cstat-no" title="statement not covered" >      try {</span>
@@ -7219,8 +7232,8 @@ async function <span class="fstat-no" title="function not covered" >checkPage(b<
     }
 &nbsp;
     const selectors = <span class="cstat-no" title="statement not covered" >[</span>
-      ...(scenario.absent || []).<span class="fstat-no" title="function not covered" >map((s</span>elector) =&gt; (<span class="cstat-no" title="statement not covered" >{ selector, wanted: false }))</span>,
-      ...(scenario.present || []).<span class="fstat-no" title="function not covered" >map((s</span>elector) =&gt; (<span class="cstat-no" title="statement not covered" >{ selector, wanted: true }))</span>,
+      ...(scenario.absent || []).<span class="fstat-no" title="function not covered" >map((s</span>elector) =&gt; (<span class="cstat-no" title="statement not covered" >{ selector, wanted: false })</span>),
+      ...(scenario.present || []).<span class="fstat-no" title="function not covered" >map((s</span>elector) =&gt; (<span class="cstat-no" title="statement not covered" >{ selector, wanted: true })</span>),
     ];
 &nbsp;
 <span class="cstat-no" title="statement not covered" >    for (const { selector, wanted } of selectors) {</span>
@@ -7238,7 +7251,7 @@ async function <span class="fstat-no" title="function not covered" >checkPage(b<
       const closing = <span class="cstat-no" title="statement not covered" >new <span class="fstat-no" title="function not covered" >Promise&lt;void&gt;((r</span>esolve) =&gt; {</span>
         const timer = <span class="cstat-no" title="statement not covered" >setTimeout(resolve, PAGE_WAIT_MS);</span>
 &nbsp;
-<span class="cstat-no" title="statement not covered" >        saved.<span class="fstat-no" title="function not covered" >landed = () =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >        saved.<span class="fstat-no" title="function not covered" >landed = ()</span> =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >          clearTimeout(timer);</span>
 <span class="cstat-no" title="statement not covered" >          resolve();</span>
         };
@@ -7278,7 +7291,7 @@ interface Fixture {
 }
 &nbsp;
 /** Renders one scenario's page from its own copy of the build, onto a fresh phone, on the scenario's own keys. */
-function <span class="fstat-no" title="function not covered" >renderScenario(s</span>cenario: Scenario, paths: FacePaths, messageKeys: Record&lt;string, number&gt;, withFeatures: boolean): ReturnType&lt;typeof renderPage&gt; {
+function <span class="fstat-no" title="function not covered" >renderScenario(</span>scenario: Scenario, paths: FacePaths, messageKeys: Record&lt;string, number&gt;, withFeatures: boolean): ReturnType&lt;typeof renderPage&gt; {
   const settings = <span class="cstat-no" title="statement not covered" >scenario.settings ? path.join(SETTINGS_FILES, scenario.settings) : null;</span>
 &nbsp;
 <span class="cstat-no" title="statement not covered" >  forgetCompiled(paths);</span>
@@ -7290,7 +7303,7 @@ function <span class="fstat-no" title="function not covered" >renderScenario(s</
 }
 &nbsp;
 /** Builds one scenario's page and gives back its HTML file, and any problem with the build itself. */
-function <span class="fstat-no" title="function not covered" >buildScenario(s</span>cenario: Scenario, fixture: Fixture): { html: string; problems: string[] } {
+function <span class="fstat-no" title="function not covered" >buildScenario(</span>scenario: Scenario, fixture: Fixture): { html: string; problems: string[] } {
   // a providers list or a define the face's keys cannot back is one the real build refuses, so the
   // check does too, with the same checks in the same order. the providers list is read before the
   // phone code, as the phone build reads it, and the keys are checked once the code says which
@@ -7404,17 +7417,14 @@ async function <span class="fstat-no" title="function not covered" >main(): Prom
             </div><!-- /wrapper -->
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
-                <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-27T01:16:19.780Z
+                <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
+                at 2026-12-27T02:41:31.907Z
             </div>
         <script src="../prettify.js"></script>
-        <script>
-            window.onload = function () {
-                prettyPrint();
-            };
-        </script>
         <script src="../sorter.js"></script>
         <script src="../block-navigation.js"></script>
+        <script src="../tooltip.js"></script>
+        <script src="../init.js"></script>
     </body>
 </html>
     

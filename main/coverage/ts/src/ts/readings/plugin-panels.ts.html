@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="../../../base.css" />
     <link rel="shortcut icon" type="image/x-icon" href="../../../favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="../../../theme.js"></script>
     <style type='text/css'>
         .coverage-summary .sorter {
             background-image: url(../../../sort-arrow-sprite.png);
@@ -63,7 +64,18 @@
   </div>
 </nav>
 <div class='wrapper'>
+    
     <div class='pad1'>
+        
+        <label class="theme-select quiet">
+            Theme
+            <select id="themeSelect" autocomplete="off">
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+                <option value="legacy">Legacy</option>
+            </select>
+        </label>
+
         <h1><a href="../../../index.html">All files</a> / <a href="index.html">src/ts/readings</a> plugin-panels.ts</h1>
         <div class='clearfix'>
             
@@ -107,6 +119,7 @@
         </template>
     </div>
     <div class='status-line high'></div>
+    
     <pre><table class="coverage">
 <tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
 <a name='L2'></a><a href='#L2'>2</a>
@@ -2760,7 +2773,7 @@ const GAUGE_MODES: Record&lt;NumberKind | 'unknown', FieldGauge['mode'][]&gt; = 
  * @param number The field's kind of number.
  * @return The modes, in the order the editor lists them.
  */
-export function <span class="fstat-no" title="function not covered" >gaugeModes(n</span>umber: PickNumber): FieldGauge['mode'][] {
+export function <span class="fstat-no" title="function not covered" >gaugeModes(</span>number: PickNumber): FieldGauge['mode'][] {
 <span class="cstat-no" title="statement not covered" >  return number ? GAUGE_MODES[number] : [];</span>
 }
 &nbsp;
@@ -2771,7 +2784,7 @@ export function <span class="fstat-no" title="function not covered" >gaugeModes(
  * @param number The field's kind of number.
  * @return The gauge, or undefined for none.
  */
-export function <span class="fstat-no" title="function not covered" >defaultGauge(n</span>umber: PickNumber): FieldGauge | undefined {
+export function <span class="fstat-no" title="function not covered" >defaultGauge(</span>number: PickNumber): FieldGauge | undefined {
 <span class="cstat-no" title="statement not covered" >  if (!number) {</span>
 <span class="cstat-no" title="statement not covered" >    return undefined;</span>
   }
@@ -2882,7 +2895,7 @@ function pickNumber(instance: CopiedInstance, property: string, shapes: readonly
   }
 &nbsp;
   // read with its kinds and not marked a number, so it answered something else, such as text
-  if (kinds &amp;&amp; Object.prototype.hasOwnProperty.call(instance.values || <span class="branch-1 cbranch-no" title="branch not covered" >{}, p</span>roperty)) {
+  if (kinds &amp;&amp; Object.prototype.hasOwnProperty.call(instance.values || <span class="branch-1 cbranch-no" title="branch not covered" >{},</span> property)) {
     return null;
   }
 &nbsp;
@@ -2953,7 +2966,7 @@ function fitsName(name: unknown, limit: number): name is string {
 export function pickOptions(catalogue: PanelCatalogue): PickList {
   const plugins: PickPlugin[] = [];
 &nbsp;
-  for (const plugin of catalogue.plugins || <span class="branch-1 cbranch-no" title="branch not covered" >[]) {</span>
+  for (const plugin of catalogue.plugins || <span class="branch-1 cbranch-no" title="branch not covered" >[])</span> {
     <span class="missing-if-branch" title="if path not taken" >I</span>if (!isUuid(plugin.uuid)) {
 <span class="cstat-no" title="statement not covered" >      continue;</span>
     }
@@ -2962,7 +2975,7 @@ export function pickOptions(catalogue: PanelCatalogue): PickList {
     const copied = (catalogue.copy || <span class="branch-1 cbranch-no" title="branch not covered" >{})</span>[uuid];
     const sources: PickSource[] = [];
 &nbsp;
-    for (const declaration of plugin.sources || <span class="branch-1 cbranch-no" title="branch not covered" >[]) {</span>
+    for (const declaration of plugin.sources || <span class="branch-1 cbranch-no" title="branch not covered" >[])</span> {
       const category = declaration?.category;
       const properties = Object.keys(declaration?.properties || <span class="branch-1 cbranch-no" title="branch not covered" >{})</span>.filter((property) =&gt; {
         const shapes = (declaration.properties || <span class="branch-1 cbranch-no" title="branch not covered" >{})</span>[property] || <span class="branch-1 cbranch-no" title="branch not covered" >[];</span>
@@ -2970,7 +2983,7 @@ export function pickOptions(catalogue: PanelCatalogue): PickList {
         return shapes.some((shape) =&gt; SHOWN_SHAPES.includes(shape));
       });
 &nbsp;
-      for (const item of declaration?.items || <span class="branch-1 cbranch-no" title="branch not covered" >[]) {</span>
+      for (const item of declaration?.items || <span class="branch-1 cbranch-no" title="branch not covered" >[])</span> {
         <span class="missing-if-branch" title="if path not taken" >I</span>if (!fitsName(category, PANEL_LIMITS.sourcePart) || !fitsName(item, PANEL_LIMITS.sourcePart)) {
 <span class="cstat-no" title="statement not covered" >          console.log(`Readings: left out ${plugin.name}'s ${category}/${item}, whose name holds a slash or runs long`);</span>
 <span class="cstat-no" title="statement not covered" >          continue;</span>
@@ -3014,7 +3027,7 @@ export function pickOptions(catalogue: PanelCatalogue): PickList {
       }
     }
 &nbsp;
-    plugins.push({ uuid, name: plugin.name || <span class="branch-1 cbranch-no" title="branch not covered" >copied?.name || <span class="branch-2 cbranch-no" title="branch not covered" >u</span>uid, s</span>ources });
+    plugins.push({ uuid, name: plugin.name || <span class="branch-1 cbranch-no" title="branch not covered" >copied?.name </span>|| <span class="branch-2 cbranch-no" title="branch not covered" >uuid, s</span>ources });
   }
 &nbsp;
   return { complications: catalogue.complications || <span class="branch-1 cbranch-no" title="branch not covered" >[], p</span>lugins };
@@ -3126,7 +3139,7 @@ export async function readPicks(catalogue: PanelCatalogue): Promise&lt;boolean&g
   try {
     let timer: ReturnType&lt;typeof setTimeout&gt; | undefined;
     const timeout = new Promise&lt;null&gt;((resolve) =&gt; {
-      timer = <span class="fstat-no" title="function not covered" >setTimeout(() =&gt; <span class="cstat-no" title="statement not covered" >r</span>esolve(null), R</span>EAD_PLUGIN_WAIT_MS);
+      timer = <span class="fstat-no" title="function not covered" >setTimeout(()</span> =&gt; <span class="cstat-no" title="statement not covered" >resolve(null),</span> READ_PLUGIN_WAIT_MS);
     });
     const reply = (await Promise.race([bridge.sendMessage('pkjs', { readPicks: true }), timeout])) as { complications?: unknown } | null;
 &nbsp;
@@ -3326,7 +3339,7 @@ export function checkPanel(panel: PanelDef, before?: PanelDef &amp; { placed?: b
 <span class="cstat-no" title="statement not covered" >    reasons.push('A panel shows at least one field.');</span>
   } else {
     if (size &amp;&amp; from.fields.length &gt; PANEL_FIELDS[size]) {
-      reasons.push(`A ${size} panel holds ${PANEL_FIELDS[size]} field${PANEL_FIELDS[size] === 1 ? '' : <span class="branch-1 cbranch-no" title="branch not covered" >'s'}.</span> Remove a field first.`);
+      reasons.push(`A ${size} panel holds ${PANEL_FIELDS[size]} field${PANEL_FIELDS[size] === 1 ? '' : <span class="branch-1 cbranch-no" title="branch not covered" >'s'}</span>. Remove a field first.`);
     }
 &nbsp;
     <span class="missing-if-branch" title="if path not taken" >I</span>if (!from.fields.every((field) =&gt; fitsName(field, PANEL_LIMITS.field))) {
@@ -3531,7 +3544,7 @@ export function panelReading(id: string, panel: PanelDef): { key: string; size: 
     return { key: `complication:${panel.complication}`, size: 1 };
   }
 &nbsp;
-  return { key: id, size: Math.max(1, Math.min(panel.from ? panel.from.fields.length : <span class="branch-1 cbranch-no" title="branch not covered" >1, 3</span>)) };
+  return { key: id, size: Math.max(1, Math.min(panel.from ? panel.from.fields.length : <span class="branch-1 cbranch-no" title="branch not covered" >1,</span> 3)) };
 }
 &nbsp;
 /**
@@ -3731,7 +3744,7 @@ export function keptPanels(assignment: SlotAssignment, panels: Readonly&lt;Recor
       complication: panel.complication,
       from: panel.complication === undefined ? panel.from : undefined,
       ownText: panel.ownText,
-      gauges: Array.isArray(panel.gauges) ? <span class="branch-0 cbranch-no" title="branch not covered" >panel.gauges : u</span>ndefined,
+      gauges: Array.isArray(panel.gauges) ? <span class="branch-0 cbranch-no" title="branch not covered" >panel.gauges </span>: undefined,
     };
   });
 }
@@ -3824,7 +3837,7 @@ export function panelsFromKept(kept: readonly KeptPanel[], places: readonly (Pan
       colours: colourHexes(place ? place.colours : <span class="branch-1 cbranch-no" title="branch not covered" >null)</span>,
       border: place ? place.border !== false : <span class="branch-1 cbranch-no" title="branch not covered" >true,</span>
       number: panel.number,
-      ...(panel.gauges ? <span class="branch-0 cbranch-no" title="branch not covered" >{ gauges: panel.gauges } : {</span>}),
+      ...(panel.gauges ? <span class="branch-0 cbranch-no" title="branch not covered" >{ gauges: panel.gauges } </span>: {}),
     };
 &nbsp;
     if (panel.complication !== undefined) {
@@ -3957,17 +3970,14 @@ export default { pickOptions, pickedFrom, permissionNames, readPlugin, readPicks
             </div><!-- /wrapper -->
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
-                <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-27T01:16:19.780Z
+                <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
+                at 2026-12-27T02:41:31.907Z
             </div>
         <script src="../../../prettify.js"></script>
-        <script>
-            window.onload = function () {
-                prettyPrint();
-            };
-        </script>
         <script src="../../../sorter.js"></script>
         <script src="../../../block-navigation.js"></script>
+        <script src="../../../tooltip.js"></script>
+        <script src="../../../init.js"></script>
     </body>
 </html>
     

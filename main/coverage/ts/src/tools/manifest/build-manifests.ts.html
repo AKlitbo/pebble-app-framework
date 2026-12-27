@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="../../../base.css" />
     <link rel="shortcut icon" type="image/x-icon" href="../../../favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="../../../theme.js"></script>
     <style type='text/css'>
         .coverage-summary .sorter {
             background-image: url(../../../sort-arrow-sprite.png);
@@ -63,7 +64,18 @@
   </div>
 </nav>
 <div class='wrapper'>
+    
     <div class='pad1'>
+        
+        <label class="theme-select quiet">
+            Theme
+            <select id="themeSelect" autocomplete="off">
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+                <option value="legacy">Legacy</option>
+            </select>
+        </label>
+
         <h1><a href="../../../index.html">All files</a> / <a href="index.html">src/tools/manifest</a> build-manifests.ts</h1>
         <div class='clearfix'>
             
@@ -107,6 +119,7 @@
         </template>
     </div>
     <div class='status-line medium'></div>
+    
     <pre><table class="coverage">
 <tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
 <a name='L2'></a><a href='#L2'>2</a>
@@ -2628,7 +2641,7 @@ const BITMAP_TYPES = ['bitmap', 'png', 'pbi'];
  * @param media The face's resources.media.
  * @return The names.
  */
-function <span class="fstat-no" title="function not covered" >everyPlatformBitmaps(m</span>edia: MediaEntry[] | undefined): string[] {
+function <span class="fstat-no" title="function not covered" >everyPlatformBitmaps(</span>media: MediaEntry[] | undefined): string[] {
 <span class="cstat-no" title="statement not covered" >  return (media || []).<span class="fstat-no" title="function not covered" >filter((e</span>ntry) =&gt; <span class="cstat-no" title="statement not covered" >BITMAP_TYPES.includes(entry.type) &amp;&amp; entry.targetPlatforms === undefined)</span>.<span class="fstat-no" title="function not covered" >map((e</span>ntry) =&gt; <span class="cstat-no" title="statement not covered" >entry.name)</span>;</span>
 }
 &nbsp;
@@ -2990,7 +3003,7 @@ export function checkPluginApp(config: Appinfo, face: string): void {
   const watchOnly = WATCH_ONLY_FIELDS.filter((field) =&gt; record[field] !== undefined);
 &nbsp;
   if (watchOnly.length &gt; 0) {
-    throw new ToolError(`${face} is a plugin app, which has no watch code, so its appinfo cannot set ${watchOnly.join(', ')}. Take ${watchOnly.length === 1 ? 'it' : <span class="branch-1 cbranch-no" title="branch not covered" >'them'} </span>out`);
+    throw new ToolError(`${face} is a plugin app, which has no watch code, so its appinfo cannot set ${watchOnly.join(', ')}. Take ${watchOnly.length === 1 ? 'it' : <span class="branch-1 cbranch-no" title="branch not covered" >'them'}</span> out`);
   }
 &nbsp;
   if (typeof config.name !== 'string' || !config.name) {
@@ -3042,7 +3055,7 @@ export function buildPluginManifest(config: Appinfo, rootPkg: RootPkg, permissio
       uuid: config.uuid,
       sdkVersion: config.sdkVersion,
       projectType: PLUGIN_PROJECT_TYPE,
-      ...(config.capabilities !== undefined ? <span class="branch-0 cbranch-no" title="branch not covered" >{ capabilities: config.capabilities } : {</span>}),
+      ...(config.capabilities !== undefined ? <span class="branch-0 cbranch-no" title="branch not covered" >{ capabilities: config.capabilities } </span>: {}),
       ...(config.configPage !== undefined ? { configPage: config.configPage } : <span class="branch-1 cbranch-no" title="branch not covered" >{}),</span>
       ...(permissions.length &gt; 0 ? { usesPermissions: permissions } : {}),
       plugin,
@@ -3099,7 +3112,7 @@ export function fillWscript(template: string, dirs: SandboxDirs): string {
  * @param rootPkg The root package.json.
  * @return The version, or undefined when neither file has one.
  */
-export function <span class="fstat-no" title="function not covered" >faceVersion(c</span>onfig: { version?: string }, rootPkg: { version?: string }): string | undefined {
+export function <span class="fstat-no" title="function not covered" >faceVersion(</span>config: { version?: string }, rootPkg: { version?: string }): string | undefined {
 <span class="cstat-no" title="statement not covered" >  return config.version || rootPkg.version;</span>
 }
 &nbsp;
@@ -3210,7 +3223,7 @@ export function checkAppinfo(config: Appinfo, face: string, unit: string = ROOT,
  *
  * @return The sandbox's absolute path.
  */
-function <span class="fstat-no" title="function not covered" >writeTarget(f</span>ace: string, config: Appinfo, rootPkg: RootPkg, target: Target, checked: CheckedAppinfo, devHeader: string | null): string {
+function <span class="fstat-no" title="function not covered" >writeTarget(</span>face: string, config: Appinfo, rootPkg: RootPkg, target: Target, checked: CheckedAppinfo, devHeader: string | null): string {
   // the root package.json still owns the author
   const version = <span class="cstat-no" title="statement not covered" >faceVersion(config, rootPkg) as string;</span>
   const pluginApp = <span class="cstat-no" title="statement not covered" >isPluginApp(config);</span>
@@ -3237,7 +3250,7 @@ function <span class="fstat-no" title="function not covered" >writeTarget(f</spa
  * The sandbox is named after the target, but its sources are the face's, and one face can feed several
  * targets, so the wscript is told where the face, its family core and the framework sit.
  */
-function <span class="fstat-no" title="function not covered" >faceWscript(f</span>ace: string, target: Target): string {
+function <span class="fstat-no" title="function not covered" >faceWscript(</span>face: string, target: Target): string {
   const rel = <span class="cstat-no" title="statement not covered" >faceRelative(face);</span>
   const core = <span class="cstat-no" title="statement not covered" >familyCoreFor(ROOT, rel);</span>
   const dirs: SandboxDirs = <span class="cstat-no" title="statement not covered" >{</span>
@@ -3288,7 +3301,7 @@ export function findTargetClash(targetsByFace: Record&lt;string, string[]&gt;): 
  * @param face The face to read.
  * @return The parsed appinfo.
  */
-export function <span class="fstat-no" title="function not covered" >readAppinfo(f</span>ace: string): Appinfo {
+export function <span class="fstat-no" title="function not covered" >readAppinfo(</span>face: string): Appinfo {
 <span class="cstat-no" title="statement not covered" >  return JSON.parse(fs.readFileSync(appinfoPath(face), 'utf8'));</span>
 }
 &nbsp;
@@ -3475,7 +3488,7 @@ export function readSettingsPage(appinfo: { settingsPage?: unknown; configPage?:
  * @param face The face to read.
  * @return The target names, in the order the face declares them, the defines, and the checked providers.
  */
-export function <span class="fstat-no" title="function not covered" >readFaceBuildInfo(f</span>ace: string): FaceBuildInfo {
+export function <span class="fstat-no" title="function not covered" >readFaceBuildInfo(</span>face: string): FaceBuildInfo {
   const info = <span class="cstat-no" title="statement not covered" >faceBuildInfo(readAppinfo(face), face);</span>
 &nbsp;
 <span class="cstat-no" title="statement not covered" >  refuseTargetClash(face, info.targets);</span>
@@ -3488,7 +3501,7 @@ export function <span class="fstat-no" title="function not covered" >readFaceBui
  * @param face The face to read.
  * @return The target names, in the order the face declares them.
  */
-export function <span class="fstat-no" title="function not covered" >faceTargetNames(f</span>ace: string): string[] {
+export function <span class="fstat-no" title="function not covered" >faceTargetNames(</span>face: string): string[] {
 <span class="cstat-no" title="statement not covered" >  return resolveTargets(readAppinfo(face), face).<span class="fstat-no" title="function not covered" >map((t</span>arget) =&gt; <span class="cstat-no" title="statement not covered" >target.name)</span>;</span>
 }
 &nbsp;
@@ -3516,7 +3529,7 @@ function <span class="fstat-no" title="function not covered" >allTargetNames(): 
 }
 &nbsp;
 /** Stops on a target name another face uses, or one the face declares twice. */
-function <span class="fstat-no" title="function not covered" >refuseTargetClash(f</span>ace: string, targets: string[]): void {
+function <span class="fstat-no" title="function not covered" >refuseTargetClash(</span>face: string, targets: string[]): void {
   const clash = <span class="cstat-no" title="statement not covered" >findTargetClash({ ...allTargetNames(), [face]: targets });</span>
 &nbsp;
 <span class="cstat-no" title="statement not covered" >  if (clash) {</span>
@@ -3550,7 +3563,7 @@ export interface PreparedFace {
  * @param unit The unit's folder, whose paf.dev.config.json holds the dev switches.
  * @return The appinfo, the targets, the checked defines and providers, and the keys before the features.
  */
-export function <span class="fstat-no" title="function not covered" >prepareFace(f</span>ace: string, dev: boolean = <span class="branch-0 cbranch-no" title="branch not covered" >false, u</span>nit: string = <span class="branch-0 cbranch-no" title="branch not covered" >ROOT): PreparedFace {</span>
+export function <span class="fstat-no" title="function not covered" >prepareFace(</span>face: string, dev: boolean = <span class="branch-0 cbranch-no" title="branch not covered" >false,</span> unit: string = <span class="branch-0 cbranch-no" title="branch not covered" >ROOT): PreparedFace {</span>
   const appinfo = <span class="cstat-no" title="statement not covered" >readAppinfo(face);</span>
   const targets = <span class="cstat-no" title="statement not covered" >resolveTargets(appinfo, face);</span>
 &nbsp;
@@ -3643,7 +3656,7 @@ export function recordBuiltKeys(sandbox: string, messageKeys: unknown): void {
  * @param start What the build read from the face's compiled phone code.
  * @return Each sandbox's absolute path, in the order the face declares its targets, with the checked appinfo, its message keys, and the sandboxes whose keys changed.
  */
-export function <span class="fstat-no" title="function not covered" >writeSandboxes(f</span>ace: string, prepared: PreparedFace, start: FaceStartFacts): WrittenSandboxes {
+export function <span class="fstat-no" title="function not covered" >writeSandboxes(</span>face: string, prepared: PreparedFace, start: FaceStartFacts): WrittenSandboxes {
   const pluginApp = <span class="cstat-no" title="statement not covered" >isPluginApp(prepared.appinfo);</span>
   // a plugin app's appinfo goes in as it is written, with nothing filled in
   const config = <span class="cstat-no" title="statement not covered" >pluginApp ? prepared.appinfo : fillAppinfo(prepared.appinfo, face, start, prepared.info.defines, prepared.info.providers);</span>
@@ -3672,7 +3685,7 @@ export function <span class="fstat-no" title="function not covered" >writeSandbo
  * the features the face's compiled phone code passes, so a bare face is refused rather than given a
  * manifest missing those keys.
  */
-function <span class="fstat-no" title="function not covered" >run(a</span>rgs: string[]): string[] {
+function <span class="fstat-no" title="function not covered" >run(</span>args: string[]): string[] {
 <span class="cstat-no" title="statement not covered" >  if (args[0] !== '--targets' || !args[1]) {</span>
 <span class="cstat-no" title="statement not covered" >    throw new ToolError('usage: build-manifests.ts --targets &lt;face&gt;. The sandboxes need the keys the face\'s features bring, which only the compiled phone code says, so write them with paf build &lt;face&gt;');</span>
   }
@@ -3680,7 +3693,7 @@ function <span class="fstat-no" title="function not covered" >run(a</span>rgs: s
 <span class="cstat-no" title="statement not covered" >  return faceTargetNames(args[1]);</span>
 }
 &nbsp;
-function <span class="fstat-no" title="function not covered" >main() {</span>
+function <span class="fstat-no" title="function not covered" >main(</span>) {
 <span class="cstat-no" title="statement not covered" >  try {</span>
 <span class="cstat-no" title="statement not covered" >    for (const line of run(process.argv.slice(2))) {</span>
 <span class="cstat-no" title="statement not covered" >      console.log(line);</span>
@@ -3699,17 +3712,14 @@ function <span class="fstat-no" title="function not covered" >main() {</span>
             </div><!-- /wrapper -->
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
-                <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-27T01:16:19.780Z
+                <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
+                at 2026-12-27T02:41:31.907Z
             </div>
         <script src="../../../prettify.js"></script>
-        <script>
-            window.onload = function () {
-                prettyPrint();
-            };
-        </script>
         <script src="../../../sorter.js"></script>
         <script src="../../../block-navigation.js"></script>
+        <script src="../../../tooltip.js"></script>
+        <script src="../../../init.js"></script>
     </body>
 </html>
     

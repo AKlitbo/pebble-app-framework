@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="../../../base.css" />
     <link rel="shortcut icon" type="image/x-icon" href="../../../favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="../../../theme.js"></script>
     <style type='text/css'>
         .coverage-summary .sorter {
             background-image: url(../../../sort-arrow-sprite.png);
@@ -63,7 +64,18 @@
   </div>
 </nav>
 <div class='wrapper'>
+    
     <div class='pad1'>
+        
+        <label class="theme-select quiet">
+            Theme
+            <select id="themeSelect" autocomplete="off">
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+                <option value="legacy">Legacy</option>
+            </select>
+        </label>
+
         <h1><a href="../../../index.html">All files</a> / <a href="index.html">src/plugins/dev</a> clay-preview.ts</h1>
         <div class='clearfix'>
             
@@ -107,6 +119,7 @@
         </template>
     </div>
     <div class='status-line low'></div>
+    
     <pre><table class="coverage">
 <tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
 <a name='L2'></a><a href='#L2'>2</a>
@@ -1406,7 +1419,7 @@ export function previewPlugins(parsed: unknown, file: string): PhonePlugins {
  * @param file The file's path.
  * @return The plugin list and the saved states, by their localStorage key.
  */
-export function <span class="fstat-no" title="function not covered" >readPluginsFile(f</span>ile: string): PhonePlugins {
+export function <span class="fstat-no" title="function not covered" >readPluginsFile(</span>file: string): PhonePlugins {
 <span class="cstat-no" title="statement not covered" >  if (!fs.existsSync(file)) {</span>
 <span class="cstat-no" title="statement not covered" >    throw new ToolError(`--plugins=${file} names no file`);</span>
   }
@@ -1423,7 +1436,7 @@ export function <span class="fstat-no" title="function not covered" >readPlugins
 }
 &nbsp;
 /** Pull the raw HTML out of the data url generateUrl hands back. */
-function <span class="fstat-no" title="function not covered" >htmlFromDataUrl(u</span>rl: string): string {
+function <span class="fstat-no" title="function not covered" >htmlFromDataUrl(</span>url: string): string {
   const comma = <span class="cstat-no" title="statement not covered" >url.indexOf(',');</span>
   const head = <span class="cstat-no" title="statement not covered" >url.slice(0, comma);</span>
   const body = <span class="cstat-no" title="statement not covered" >url.slice(comma + 1);</span>
@@ -1445,7 +1458,7 @@ function <span class="fstat-no" title="function not covered" >htmlFromDataUrl(u<
  * @param providers The face's checked providers list, from readProviders. Left out, the face lists none.
  * @param appName The face's display name, which the page heading shows. Left out, the heading is the plain one.
  */
-export function <span class="fstat-no" title="function not covered" >fillPreviewEmit(p</span>aths: FacePaths, defines: Record&lt;string, number&gt;, providers: ProviderLists = <span class="branch-0 cbranch-no" title="branch not covered" >{}, a</span>ppName: string | null = <span class="branch-0 cbranch-no" title="branch not covered" >null): void {</span>
+export function <span class="fstat-no" title="function not covered" >fillPreviewEmit(</span>paths: FacePaths, defines: Record&lt;string, number&gt;, providers: ProviderLists = <span class="branch-0 cbranch-no" title="branch not covered" >{},</span> appName: string | null = <span class="branch-0 cbranch-no" title="branch not covered" >null): void {</span>
 <span class="cstat-no" title="statement not covered" >  fillEmit(paths, [], defines, providers, appName);</span>
 }
 &nbsp;
@@ -1454,7 +1467,7 @@ export function <span class="fstat-no" title="function not covered" >fillPreview
  * watch app, so it never looks at the face's targets, and a face whose targets would not resolve still
  * previews. A providers list the build would refuse stops the preview the same way.
  */
-function <span class="fstat-no" title="function not covered" >faceBuild(f</span>ace: string): { defines: Record&lt;string, number&gt;; providers: ProviderLists; appName: string | null } {
+function <span class="fstat-no" title="function not covered" >faceBuild(</span>face: string): { defines: Record&lt;string, number&gt;; providers: ProviderLists; appName: string | null } {
   const appinfo = <span class="cstat-no" title="statement not covered" >readAppinfo(face);</span>
   const defines = <span class="cstat-no" title="statement not covered" >readDefines(appinfo, face);</span>
 &nbsp;
@@ -1469,7 +1482,7 @@ function <span class="fstat-no" title="function not covered" >faceBuild(f</span>
  * @param defines The face's defines, from its appinfo.
  * @return True when any plugin define is on.
  */
-export function <span class="fstat-no" title="function not covered" >hasPluginDefines(d</span>efines: Record&lt;string, number&gt;): boolean {
+export function <span class="fstat-no" title="function not covered" >hasPluginDefines(</span>defines: Record&lt;string, number&gt;): boolean {
 <span class="cstat-no" title="statement not covered" >  return pluginKindsOn(defines).length &gt; 0;</span>
 }
 &nbsp;
@@ -1489,7 +1502,7 @@ export function <span class="fstat-no" title="function not covered" >hasPluginDe
  * @param withFeatures Whether to start the features and run their hooks, as hasPluginDefines decides.
  * @return The page, and the settings page before and after the features changed it.
  */
-export function <span class="fstat-no" title="function not covered" >renderPage(a</span>rgs: Pick&lt;ClayPreviewArgs, 'face' | 'platform'&gt;, paths: FacePaths, messageKeys: Record&lt;string, number&gt;, withFeatures: boolean): RenderedPage {
+export function <span class="fstat-no" title="function not covered" >renderPage(</span>args: Pick&lt;ClayPreviewArgs, 'face' | 'platform'&gt;, paths: FacePaths, messageKeys: Record&lt;string, number&gt;, withFeatures: boolean): RenderedPage {
   // the build compiles index.ts to index.js, so a sandbox without it never compiled the face's own
   // start-up, which is a different stop from a start-up that never calls startPebbleApp
 <span class="cstat-no" title="statement not covered" >  if (!fs.existsSync(path.join(paths.emitPkjs, 'index.js'))) {</span>
@@ -1551,7 +1564,7 @@ export function previewBridge(saved: Record&lt;string, unknown&gt;): string {
  * @param settings A file of the values the plugin hands the page, or null for none saved.
  * @return The page as the browser opens it.
  */
-export async function <span class="fstat-no" title="function not covered" >renderPluginPreview(f</span>ace: string, settings: string | null): Promise&lt;string&gt; {
+export async function <span class="fstat-no" title="function not covered" >renderPluginPreview(</span>face: string, settings: string | null): Promise&lt;string&gt; {
 <span class="cstat-no" title="statement not covered" >  if (readAppinfo(face).configPage !== PLUGIN_CONFIG_PAGE) {</span>
 <span class="cstat-no" title="statement not covered" >    throw new ToolError(`${face} is a plugin app with no settings page, since its appinfo names no configPage`);</span>
   }
@@ -1581,11 +1594,11 @@ export async function <span class="fstat-no" title="function not covered" >rende
   }
 &nbsp;
   // a replacer, so a $ in a saved value goes in as written rather than as a replacement pattern
-<span class="cstat-no" title="statement not covered" >  return html.replace(<span class="fstat-no" title="function not covered" >'&lt;head&gt;', () =&gt; <span class="cstat-no" title="statement not covered" >'</span>&lt;head&gt;' + previewBridge(saved as Record&lt;string, unknown&gt;))</span>;</span>
+<span class="cstat-no" title="statement not covered" >  return html.replace(<span class="fstat-no" title="function not covered" >'&lt;head&gt;', ()</span> =&gt; <span class="cstat-no" title="statement not covered" >'&lt;head&gt;' + previewBridge(saved as Record&lt;string, unknown&gt;))</span>;</span>
 }
 &nbsp;
 /** Writes a plugin app's preview, and with --watch writes it again after every save under its src/. */
-async function <span class="fstat-no" title="function not covered" >previewPluginApp(a</span>rgs: ClayPreviewArgs): Promise&lt;void&gt; {
+async function <span class="fstat-no" title="function not covered" >previewPluginApp(</span>args: ClayPreviewArgs): Promise&lt;void&gt; {
 <span class="cstat-no" title="statement not covered" >  if (args.plugins !== null) {</span>
 <span class="cstat-no" title="statement not covered" >    throw new ToolError(`${args.face} is a plugin app, so --plugins means nothing to its page. Use --settings for the values it opens on`);</span>
   }
@@ -1612,10 +1625,10 @@ async function <span class="fstat-no" title="function not covered" >previewPlugi
   // needs the preview started again
 <span class="cstat-no" title="statement not covered" >  console.log("watching the plugin app's src/ for changes. refresh the browser after each save. restart after editing the framework.");</span>
 <span class="cstat-no" title="statement not covered" >  [path.join(faceDir(args.face), 'src')].<span class="fstat-no" title="function not covered" >filter((d</span>ir) =&gt; <span class="cstat-no" title="statement not covered" >fs.existsSync(dir))</span>.<span class="fstat-no" title="function not covered" >forEach((d</span>ir) =&gt; {</span>
-<span class="cstat-no" title="statement not covered" >    fs.watch(dir, { recursive: true <span class="fstat-no" title="function not covered" >}, () =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >    fs.watch(dir, { recursive: true <span class="fstat-no" title="function not covered" >}, ()</span> =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >      if (timer) { <span class="cstat-no" title="statement not covered" >clearTimeout(timer); }</span></span>
 &nbsp;
-<span class="cstat-no" title="statement not covered" >      timer = <span class="fstat-no" title="function not covered" >setTimeout(() =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >      timer = <span class="fstat-no" title="function not covered" >setTimeout(()</span> =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >        write().<span class="fstat-no" title="function not covered" >catch((e</span>rror) =&gt; <span class="cstat-no" title="statement not covered" >console.error('build failed: ' + (error as Error).message))</span>;</span>
       }, 150);
     });
@@ -1623,7 +1636,7 @@ async function <span class="fstat-no" title="function not covered" >previewPlugi
 }
 &nbsp;
 /** Renders the settings page to the out file so a browser can open it. */
-function <span class="fstat-no" title="function not covered" >build(a</span>rgs: ClayPreviewArgs, paths: FacePaths, messageKeys: Record&lt;string, number&gt;, defines: Record&lt;string, number&gt;): void {
+function <span class="fstat-no" title="function not covered" >build(</span>args: ClayPreviewArgs, paths: FacePaths, messageKeys: Record&lt;string, number&gt;, defines: Record&lt;string, number&gt;): void {
   const out = <span class="cstat-no" title="statement not covered" >args.out === null ? OUT : path.resolve(args.out);</span>
   const page = <span class="cstat-no" title="statement not covered" >renderPage(args, paths, messageKeys, hasPluginDefines(defines));</span>
 &nbsp;
@@ -1636,7 +1649,7 @@ function <span class="fstat-no" title="function not covered" >build(a</span>rgs:
 }
 &nbsp;
 /** Rebuilds the page after every save under the face's sources until stopped. */
-function <span class="fstat-no" title="function not covered" >watch(a</span>rgs: ClayPreviewArgs, paths: FacePaths, messageKeys: Record&lt;string, number&gt;): void {
+function <span class="fstat-no" title="function not covered" >watch(</span>args: ClayPreviewArgs, paths: FacePaths, messageKeys: Record&lt;string, number&gt;): void {
   // the face's page, the family core's shared sections, and the framework's ts, which the page
   // builders and the Clay components both come from
   const core = <span class="cstat-no" title="statement not covered" >familyCoreDir(args.face);</span>
@@ -1671,7 +1684,7 @@ function <span class="fstat-no" title="function not covered" >watch(a</span>rgs:
 <span class="cstat-no" title="statement not covered" >  console.log('watching for changes. refresh the browser after each save.');</span>
 <span class="cstat-no" title="statement not covered" >  console.log('note: edits under clay/builder need `paf gen ' + args.face + ' clay` first.');</span>
 <span class="cstat-no" title="statement not covered" >  watched.<span class="fstat-no" title="function not covered" >forEach((d</span>ir) =&gt; {</span>
-<span class="cstat-no" title="statement not covered" >    fs.watch(dir, { recursive: true <span class="fstat-no" title="function not covered" >}, () =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >    fs.watch(dir, { recursive: true <span class="fstat-no" title="function not covered" >}, ()</span> =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >      if (timer) { <span class="cstat-no" title="statement not covered" >clearTimeout(timer); }</span></span>
 &nbsp;
 <span class="cstat-no" title="statement not covered" >      timer = setTimeout(rebuild, 150);</span>
@@ -1740,17 +1753,14 @@ function <span class="fstat-no" title="function not covered" >main(): void {</sp
             </div><!-- /wrapper -->
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
-                <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-27T01:16:19.780Z
+                <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
+                at 2026-12-27T02:41:31.907Z
             </div>
         <script src="../../../prettify.js"></script>
-        <script>
-            window.onload = function () {
-                prettyPrint();
-            };
-        </script>
         <script src="../../../sorter.js"></script>
         <script src="../../../block-navigation.js"></script>
+        <script src="../../../tooltip.js"></script>
+        <script src="../../../init.js"></script>
     </body>
 </html>
     

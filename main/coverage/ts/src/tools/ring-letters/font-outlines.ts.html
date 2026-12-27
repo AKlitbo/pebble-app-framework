@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="../../../base.css" />
     <link rel="shortcut icon" type="image/x-icon" href="../../../favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="../../../theme.js"></script>
     <style type='text/css'>
         .coverage-summary .sorter {
             background-image: url(../../../sort-arrow-sprite.png);
@@ -63,7 +64,18 @@
   </div>
 </nav>
 <div class='wrapper'>
+    
     <div class='pad1'>
+        
+        <label class="theme-select quiet">
+            Theme
+            <select id="themeSelect" autocomplete="off">
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+                <option value="legacy">Legacy</option>
+            </select>
+        </label>
+
         <h1><a href="../../../index.html">All files</a> / <a href="index.html">src/tools/ring-letters</a> font-outlines.ts</h1>
         <div class='clearfix'>
             
@@ -107,6 +119,7 @@
         </template>
     </div>
     <div class='status-line medium'></div>
+    
     <pre><table class="coverage">
 <tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
 <a name='L2'></a><a href='#L2'>2</a>
@@ -624,7 +637,7 @@ export interface FontPoint {
 }
 &nbsp;
 /** The point halfway between two, which an outline passes through when two bends follow each other. */
-function <span class="fstat-no" title="function not covered" >between(o</span>ne: FontPoint, other: FontPoint): FontPoint {
+function <span class="fstat-no" title="function not covered" >between(</span>one: FontPoint, other: FontPoint): FontPoint {
 <span class="cstat-no" title="statement not covered" >  return { x: (one.x + other.x) / 2, y: (one.y + other.y) / 2, on: true };</span>
 }
 &nbsp;
@@ -725,7 +738,7 @@ export class Font {
     const data = this.data;
     const long = data.readInt16BE(this.table('head') + 50) === 1;
     const loca = this.table('loca');
-    const place = (index: number): number =&gt; (long ? <span class="branch-0 cbranch-no" title="branch not covered" >data.readUInt32BE(loca + index * 4) : d</span>ata.readUInt16BE(loca + index * 2) * 2);
+    const place = (index: number): number =&gt; (long ? <span class="branch-0 cbranch-no" title="branch not covered" >data.readUInt32BE(loca + index * 4) </span>: data.readUInt16BE(loca + index * 2) * 2);
 &nbsp;
     if (place(glyph) === place(glyph + 1)) {
       return [];
@@ -734,11 +747,11 @@ export class Font {
     const at = this.table('glyf') + place(glyph);
     const count = data.readInt16BE(at);
 &nbsp;
-    return count &lt; 0 ? <span class="branch-0 cbranch-no" title="branch not covered" >this.compound(at + 10) : t</span>his.simple(at + 10, count);
+    return count &lt; 0 ? <span class="branch-0 cbranch-no" title="branch not covered" >this.compound(at + 10) </span>: this.simple(at + 10, count);
   }
 &nbsp;
   /** The outlines of a glyph made of other glyphs, each moved into place. */
-<span class="fstat-no" title="function not covered" >  private c</span>ompound(start: number): FontPoint[][] {
+  private <span class="fstat-no" title="function not covered" >co</span>mpound(start: number): FontPoint[][] {
     const data = <span class="cstat-no" title="statement not covered" >this.data;</span>
     const out: FontPoint[][] = <span class="cstat-no" title="statement not covered" >[];</span>
     let at = <span class="cstat-no" title="statement not covered" >start;</span>
@@ -758,7 +771,7 @@ export class Font {
       const dy = <span class="cstat-no" title="statement not covered" >wide ? data.readInt16BE(at + 6) : data.readInt8(at + 5);</span>
 &nbsp;
 <span class="cstat-no" title="statement not covered" >      for (const outline of this.outlines(part)) {</span>
-<span class="cstat-no" title="statement not covered" >        out.push(outline.<span class="fstat-no" title="function not covered" >map((p</span>oint) =&gt; (<span class="cstat-no" title="statement not covered" >{ ...point, x: point.x + dx, y: point.y + dy }))</span>);</span>
+<span class="cstat-no" title="statement not covered" >        out.push(outline.<span class="fstat-no" title="function not covered" >map((p</span>oint) =&gt; (<span class="cstat-no" title="statement not covered" >{ ...point, x: point.x + dx, y: point.y + dy })</span>));</span>
       }
 &nbsp;
 <span class="cstat-no" title="statement not covered" >      at += wide ? 8 : 6;</span>
@@ -780,7 +793,7 @@ export class Font {
 &nbsp;
     while (flags.length &lt; total) {
       const flag = data[at++];
-      const times = flag &amp; 8 ? <span class="branch-0 cbranch-no" title="branch not covered" >data[at++] + 1 : 1</span>;
+      const times = flag &amp; 8 ? <span class="branch-0 cbranch-no" title="branch not covered" >data[at++] + 1 </span>: 1;
 &nbsp;
       for (let index = 0; index &lt; times; index++) {
         flags.push(flag);
@@ -807,7 +820,7 @@ export class Font {
     const ys = walk(4, 32);
     const points = flags.map((flag, index) =&gt; ({ x: xs[index], y: ys[index], on: (flag &amp; 1) === 1 }));
 &nbsp;
-    return ends.map((end, index) =&gt; points.slice(index === 0 ? 0 : <span class="branch-1 cbranch-no" title="branch not covered" >ends[index - 1] + 1, e</span>nd + 1));
+    return ends.map((end, index) =&gt; points.slice(index === 0 ? 0 : <span class="branch-1 cbranch-no" title="branch not covered" >ends[index - 1] + 1,</span> end + 1));
   }
 }
 &nbsp;
@@ -822,7 +835,7 @@ export function flatten(outline: FontPoint[]): FontPoint[] {
   const full = outline.flatMap((point, index) =&gt; {
     const next = outline[(index + 1) % outline.length];
 &nbsp;
-    return point.on || <span class="branch-1 cbranch-no" title="branch not covered" >next.on ? [</span>point] : <span class="branch-1 cbranch-no" title="branch not covered" >[point, between(point, next)];</span>
+    return point.on || <span class="branch-1 cbranch-no" title="branch not covered" >next.on </span>? [point] : <span class="branch-1 cbranch-no" title="branch not covered" >[point, between(point, next)];</span>
   });
   const first = full.findIndex((point) =&gt; point.on);
   const turned = [...full.slice(first), ...full.slice(0, first), full[first]];
@@ -839,7 +852,7 @@ export function flatten(outline: FontPoint[]): FontPoint[] {
     const from = <span class="cstat-no" title="statement not covered" >turned[index - 1];</span>
     const to = <span class="cstat-no" title="statement not covered" >turned[index + 1];</span>
 &nbsp;
-<span class="cstat-no" title="statement not covered" >    for (let step = <span class="cstat-no" title="statement not covered" >1; s</span>tep &lt; CURVE_STEPS; step++) {</span>
+<span class="cstat-no" title="statement not covered" >    for (let step = <span class="cstat-no" title="statement not covered" >1;</span> step &lt; CURVE_STEPS; step++) {</span>
       const t = <span class="cstat-no" title="statement not covered" >step / CURVE_STEPS;</span>
       const <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >bend = (a</span>: number, b: number, <span class="cstat-no" title="statement not covered" >c: number): number =&gt; (1 - t) ** 2 * a + 2 * t * (1 - t) * b + t * t * c;</span></span>
 &nbsp;
@@ -855,17 +868,14 @@ export function flatten(outline: FontPoint[]): FontPoint[] {
             </div><!-- /wrapper -->
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
-                <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-27T01:16:19.780Z
+                <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
+                at 2026-12-27T02:41:31.907Z
             </div>
         <script src="../../../prettify.js"></script>
-        <script>
-            window.onload = function () {
-                prettyPrint();
-            };
-        </script>
         <script src="../../../sorter.js"></script>
         <script src="../../../block-navigation.js"></script>
+        <script src="../../../tooltip.js"></script>
+        <script src="../../../init.js"></script>
     </body>
 </html>
     

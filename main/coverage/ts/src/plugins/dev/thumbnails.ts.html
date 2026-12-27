@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="../../../base.css" />
     <link rel="shortcut icon" type="image/x-icon" href="../../../favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="../../../theme.js"></script>
     <style type='text/css'>
         .coverage-summary .sorter {
             background-image: url(../../../sort-arrow-sprite.png);
@@ -63,7 +64,18 @@
   </div>
 </nav>
 <div class='wrapper'>
+    
     <div class='pad1'>
+        
+        <label class="theme-select quiet">
+            Theme
+            <select id="themeSelect" autocomplete="off">
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+                <option value="legacy">Legacy</option>
+            </select>
+        </label>
+
         <h1><a href="../../../index.html">All files</a> / <a href="index.html">src/plugins/dev</a> thumbnails.ts</h1>
         <div class='clearfix'>
             
@@ -107,6 +119,7 @@
         </template>
     </div>
     <div class='status-line medium'></div>
+    
     <pre><table class="coverage">
 <tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
 <a name='L2'></a><a href='#L2'>2</a>
@@ -1095,8 +1108,8 @@ export function parseThumbnailArgs(args: string[]): ThumbnailArgs {
 &nbsp;
   for (const arg of rest) {
     const equals = arg.indexOf('=');
-    const flag = equals === -1 ? <span class="branch-0 cbranch-no" title="branch not covered" >arg : a</span>rg.slice(0, equals);
-    const value = equals === -1 ? <span class="branch-0 cbranch-no" title="branch not covered" >'' : a</span>rg.slice(equals + 1);
+    const flag = equals === -1 ? <span class="branch-0 cbranch-no" title="branch not covered" >arg </span>: arg.slice(0, equals);
+    const value = equals === -1 ? <span class="branch-0 cbranch-no" title="branch not covered" >'' </span>: arg.slice(equals + 1);
 &nbsp;
     <span class="missing-if-branch" title="if path not taken" >I</span>if (value &amp;&amp; flag === '--emulator') {
 <span class="cstat-no" title="statement not covered" >      parsed.emulator = value;</span>
@@ -1236,7 +1249,7 @@ export async function cropShots(crops: Crop[], shotsDir: string, outDir: string)
     }
 &nbsp;
     await sharp(cut.data, { raw: { width: cut.width, height: cut.height, channels: 4 } }).png().toFile(file);
-    results.push({ file: crop.file, status: before ? <span class="branch-0 cbranch-no" title="branch not covered" >'changed' : '</span>new' });
+    results.push({ file: crop.file, status: before ? <span class="branch-0 cbranch-no" title="branch not covered" >'changed' </span>: 'new' });
   }
 &nbsp;
   return results;
@@ -1269,7 +1282,7 @@ function <span class="fstat-no" title="function not covered" >thumbnailsGenerato
 }
 &nbsp;
 /** Runs the thumbnails generator for the face, the way paf gen &lt;face&gt; thumbnails runs it. */
-function <span class="fstat-no" title="function not covered" >runGenerator(f</span>ace: string): void {
+function <span class="fstat-no" title="function not covered" >runGenerator(</span>face: string): void {
   const script = <span class="cstat-no" title="statement not covered" >thumbnailsGenerator();</span>
 &nbsp;
 <span class="cstat-no" title="statement not covered" >  if (!fs.existsSync(script)) {</span>
@@ -1302,7 +1315,7 @@ export function panelWalkOf(switches: DevSwitches, face: string, thumbnails: str
   const walk = pickedWalk(switches)?.kind === 'panels' ? resolveWalk(switches, { face, keys: [], defines: {}, thumbnails, bitmaps: [] }) : null;
 &nbsp;
   if (walk === null || walk.kind !== 'panels' || !switches.panels) {
-    throw new ToolError(`the thumbnails come from a panel walk, but ${face}'s walk in paf.dev.config.json is ${switches.walk === null ? <span class="branch-0 cbranch-no" title="branch not covered" >'none' : s</span>witches.walk}. Pick a walk that lists panels, such as { "panels": "all" }, and build with paf build ${face} --dev`);
+    throw new ToolError(`the thumbnails come from a panel walk, but ${face}'s walk in paf.dev.config.json is ${switches.walk === null ? <span class="branch-0 cbranch-no" title="branch not covered" >'none' </span>: switches.walk}. Pick a walk that lists panels, such as { "panels": "all" }, and build with paf build ${face} --dev`);
   }
 &nbsp;
   return { steps: walk.steps, variants: walk.variants, sizes: switches.panels.sizes, fingerprint: harnessFingerprint(switches, walk) };
@@ -1330,7 +1343,7 @@ export function stepsOnWatch(steps: PanelStep[], watch: string, face: string): P
 }
 &nbsp;
 /** The face's panel walk, from the unit's paf.dev.config.json. */
-function <span class="fstat-no" title="function not covered" >panelWalk(f</span>ace: string): PanelWalk {
+function <span class="fstat-no" title="function not covered" >panelWalk(</span>face: string): PanelWalk {
   const switches = <span class="cstat-no" title="statement not covered" >unitDevSwitches(WORKSPACE, face, true);</span>
 &nbsp;
 <span class="cstat-no" title="statement not covered" >  if (!switches) {</span>
@@ -1341,12 +1354,12 @@ function <span class="fstat-no" title="function not covered" >panelWalk(f</span>
 }
 &nbsp;
 /** A file's last write in ms, or null when there is no file. */
-function <span class="fstat-no" title="function not covered" >writtenAt(f</span>ile: string): number | null {
+function <span class="fstat-no" title="function not covered" >writtenAt(</span>file: string): number | null {
 <span class="cstat-no" title="statement not covered" >  return fs.existsSync(file) ? fs.statSync(file).mtimeMs : null;</span>
 }
 &nbsp;
 /** Checks the target's dev build against the file and installs it. */
-function <span class="fstat-no" title="function not covered" >installChecked(f</span>ace: string, target: string, emulator: string, fingerprint: string): void {
+function <span class="fstat-no" title="function not covered" >installChecked(</span>face: string, target: string, emulator: string, fingerprint: string): void {
   const sandbox = <span class="cstat-no" title="statement not covered" >path.join(WORKSPACE, 'targets', target);</span>
   const header = <span class="cstat-no" title="statement not covered" >path.join(sandbox, DEV_HEADER);</span>
 &nbsp;
@@ -1422,17 +1435,14 @@ async function <span class="fstat-no" title="function not covered" >main(): Prom
             </div><!-- /wrapper -->
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
-                <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-27T01:16:19.780Z
+                <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
+                at 2026-12-27T02:41:31.907Z
             </div>
         <script src="../../../prettify.js"></script>
-        <script>
-            window.onload = function () {
-                prettyPrint();
-            };
-        </script>
         <script src="../../../sorter.js"></script>
         <script src="../../../block-navigation.js"></script>
+        <script src="../../../tooltip.js"></script>
+        <script src="../../../init.js"></script>
     </body>
 </html>
     

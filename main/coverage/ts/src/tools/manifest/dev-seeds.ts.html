@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="../../../base.css" />
     <link rel="shortcut icon" type="image/x-icon" href="../../../favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="../../../theme.js"></script>
     <style type='text/css'>
         .coverage-summary .sorter {
             background-image: url(../../../sort-arrow-sprite.png);
@@ -63,7 +64,18 @@
   </div>
 </nav>
 <div class='wrapper'>
+    
     <div class='pad1'>
+        
+        <label class="theme-select quiet">
+            Theme
+            <select id="themeSelect" autocomplete="off">
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+                <option value="legacy">Legacy</option>
+            </select>
+        </label>
+
         <h1><a href="../../../index.html">All files</a> / <a href="index.html">src/tools/manifest</a> dev-seeds.ts</h1>
         <div class='clearfix'>
             
@@ -107,6 +119,7 @@
         </template>
     </div>
     <div class='status-line high'></div>
+    
     <pre><table class="coverage">
 <tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
 <a name='L2'></a><a href='#L2'>2</a>
@@ -2018,10 +2031,10 @@ function readWeather(block: Record&lt;string, unknown&gt;, where: Where): Weathe
     seed.cond = text(block.cond, COND_MAX, where, `${field}.cond`);
   }
 &nbsp;
-  seed.condLabel = 'condLabel' in block ? <span class="branch-0 cbranch-no" title="branch not covered" >text(block.condLabel, COND_LABEL_MAX, where, `${field}.condLabel`) : n</span>ull;
-  seed.windDir = 'windDir' in block ? <span class="branch-0 cbranch-no" title="branch not covered" >text(block.windDir, WIND_DIR_MAX, where, `${field}.windDir`) : n</span>ull;
-  seed.sunrise = 'sunrise' in block ? <span class="branch-0 cbranch-no" title="branch not covered" >minuteOfDay(block.sunrise, where, `${field}.sunrise`) : n</span>ull;
-  seed.sunset = 'sunset' in block ? <span class="branch-0 cbranch-no" title="branch not covered" >minuteOfDay(block.sunset, where, `${field}.sunset`) : n</span>ull;
+  seed.condLabel = 'condLabel' in block ? <span class="branch-0 cbranch-no" title="branch not covered" >text(block.condLabel, COND_LABEL_MAX, where, `${field}.condLabel`) </span>: null;
+  seed.windDir = 'windDir' in block ? <span class="branch-0 cbranch-no" title="branch not covered" >text(block.windDir, WIND_DIR_MAX, where, `${field}.windDir`) </span>: null;
+  seed.sunrise = 'sunrise' in block ? <span class="branch-0 cbranch-no" title="branch not covered" >minuteOfDay(block.sunrise, where, `${field}.sunrise`) </span>: null;
+  seed.sunset = 'sunset' in block ? <span class="branch-0 cbranch-no" title="branch not covered" >minuteOfDay(block.sunset, where, `${field}.sunset`) </span>: null;
   seed.hourly = 'hourly' in block ? readHourly(block.hourly, where, `${field}.hourly`) : null;
   seed.daily = 'daily' in block ? readDaily(block.daily, where, `${field}.daily`) : null;
 &nbsp;
@@ -2057,7 +2070,7 @@ function readHrvLog(value: unknown, clockMinute: number, where: Where, field: st
 <span class="cstat-no" title="statement not covered" >      throw new ToolError(`${where.file} sets ${where.owner}${at}.state to ${states.length} states for ${values.length} readings. Give one state for the run or one for each reading`);</span>
     }
 &nbsp;
-    const asleep = 'asleep' in run ? <span class="branch-0 cbranch-no" title="branch not covered" >flag(run.asleep, where, `${at}.asleep`) : f</span>alse;
+    const asleep = 'asleep' in run ? <span class="branch-0 cbranch-no" title="branch not covered" >flag(run.asleep, where, `${at}.asleep`) </span>: false;
 &nbsp;
     values.forEach((ms, slot) =&gt; {
       const state = states[slot];
@@ -2128,8 +2141,8 @@ function readSystem(block: Record&lt;string, unknown&gt;, where: Where): SystemS
 &nbsp;
   return {
     battery: wholeNumber(block.battery, 0, 100, where, `${field}.battery`),
-    charging: 'charging' in block ? <span class="branch-0 cbranch-no" title="branch not covered" >flag(block.charging, where, `${field}.charging`) : f</span>alse,
-    bluetooth: 'bluetooth' in block ? <span class="branch-0 cbranch-no" title="branch not covered" >flag(block.bluetooth, where, `${field}.bluetooth`) : t</span>rue,
+    charging: 'charging' in block ? <span class="branch-0 cbranch-no" title="branch not covered" >flag(block.charging, where, `${field}.charging`) </span>: false,
+    bluetooth: 'bluetooth' in block ? <span class="branch-0 cbranch-no" title="branch not covered" >flag(block.bluetooth, where, `${field}.bluetooth`) </span>: true,
     alarmIn: optionalNumber(block, 'alarmIn', 1, 7 * 24 * 60, where, field),
   };
 }
@@ -2166,7 +2179,7 @@ function readQuotes(value: unknown, where: Where, field: string, withPlaces: boo
 &nbsp;
     seedFields(quote, ['symbol', 'price', 'change', 'ok'], where, at);
 &nbsp;
-    const ok = 'ok' in quote ? <span class="branch-0 cbranch-no" title="branch not covered" >flag(quote.ok, where, `${at}.ok`) : t</span>rue;
+    const ok = 'ok' in quote ? <span class="branch-0 cbranch-no" title="branch not covered" >flag(quote.ok, where, `${at}.ok`) </span>: true;
 &nbsp;
     // the strip carries the price scaled by its places and the change in hundredths of a percent, as
     // the phone packs them. the wire holds the price in an int32 and the hundredths in an int16, so a
@@ -2200,7 +2213,7 @@ function readCalendar(value: unknown, where: Where): EventSeed[] {
     const allDay = 'allDay' in event ? flag(event.allDay, where, `${at}.allDay`) : false;
     const seed = {
       title: text(event.title, WIRE_CAPS.CALENDAR_TITLE_MAX, where, `${at}.title`),
-      location: 'location' in event ? <span class="branch-0 cbranch-no" title="branch not covered" >text(event.location, WIRE_CAPS.CALENDAR_LOC_MAX, where, `${at}.location`) : '</span>',
+      location: 'location' in event ? <span class="branch-0 cbranch-no" title="branch not covered" >text(event.location, WIRE_CAPS.CALENDAR_LOC_MAX, where, `${at}.location`) </span>: '',
       allDay,
       inMinutes: 0,
       minutes: 0,
@@ -2208,7 +2221,7 @@ function readCalendar(value: unknown, where: Where): EventSeed[] {
     };
 &nbsp;
     if (allDay) {
-      <span class="missing-if-branch" title="else path not taken" >E</span>if ('inMinutes' in event || <span class="branch-1 cbranch-no" title="branch not covered" >'minutes' in event) {</span>
+      <span class="missing-if-branch" title="else path not taken" >E</span>if ('inMinutes' in event || <span class="branch-1 cbranch-no" title="branch not covered" >'minutes' in event)</span> {
         throw new ToolError(`${where.file} sets ${where.owner}${at} as all day with a time. An all-day event takes inDays, the days after today it falls on`);
       }
 &nbsp;
@@ -2259,22 +2272,22 @@ function readReadings(value: unknown, where: Where): ReadingSlotSeed[] {
     const readingValue = 'value' in slot ? text(slot.value, WIRE_CAPS.READINGS_VALUE_MAX, where, `${at}.value`) : '';
 &nbsp;
     // the phone only ever sends ON or OFF for a yes or no reading
-    <span class="missing-if-branch" title="if path not taken" >I</span>if (kind === 'yesNo' &amp;&amp; <span class="branch-1 cbranch-no" title="branch not covered" >readingValue !== 'ON' &amp;&amp; <span class="branch-2 cbranch-no" title="branch not covered" >r</span>eadingValue !== 'OFF') {</span>
+    <span class="missing-if-branch" title="if path not taken" >I</span>if (kind === 'yesNo' &amp;&amp; <span class="branch-1 cbranch-no" title="branch not covered" >readingValue !== 'ON' </span>&amp;&amp; <span class="branch-2 cbranch-no" title="branch not covered" >readingValue !== 'OFF')</span> {
 <span class="cstat-no" title="statement not covered" >      throw new ToolError(`${sets(where, `${at}.value`, slot.value)}. A yesNo slot holds ON or OFF`);</span>
     }
 &nbsp;
     return {
       kind,
-      name: 'name' in slot ? <span class="branch-0 cbranch-no" title="branch not covered" >text(slot.name, WIRE_CAPS.READINGS_NAME_MAX, where, `${at}.name`) : '</span>',
+      name: 'name' in slot ? <span class="branch-0 cbranch-no" title="branch not covered" >text(slot.name, WIRE_CAPS.READINGS_NAME_MAX, where, `${at}.name`) </span>: '',
       label: 'label' in slot ? text(slot.label, WIRE_CAPS.READINGS_LABEL_MAX, where, `${at}.label`) : '',
       value: readingValue,
-      unit: 'unit' in slot ? <span class="branch-0 cbranch-no" title="branch not covered" >text(slot.unit, WIRE_CAPS.READINGS_UNIT_MAX, where, `${at}.unit`) : '</span>',
+      unit: 'unit' in slot ? <span class="branch-0 cbranch-no" title="branch not covered" >text(slot.unit, WIRE_CAPS.READINGS_UNIT_MAX, where, `${at}.unit`) </span>: '',
       gauge: optionalNumber(slot, 'gauge', 0, 100, where, at),
       atMinute: 'at' in slot ? minuteOfDay(slot.at, where, `${at}.at`) : null,
       inDays: 'inDays' in slot ? wholeNumber(slot.inDays, -30, 30, where, `${at}.inDays`) : 0,
       icon: 'icon' in slot ? text(slot.icon, 64, where, `${at}.icon`) : null,
-      tint: 'tint' in slot ? <span class="branch-0 cbranch-no" title="branch not covered" >flag(slot.tint, where, `${at}.tint`) : f</span>alse,
-      note: 'note' in slot ? <span class="branch-0 cbranch-no" title="branch not covered" >readNote(slot.note, where, `${at}.note`) : '</span>',
+      tint: 'tint' in slot ? <span class="branch-0 cbranch-no" title="branch not covered" >flag(slot.tint, where, `${at}.tint`) </span>: false,
+      note: 'note' in slot ? <span class="branch-0 cbranch-no" title="branch not covered" >readNote(slot.note, where, `${at}.note`) </span>: '',
     };
   });
 }
@@ -2283,7 +2296,7 @@ function readReadings(value: unknown, where: Where): ReadingSlotSeed[] {
  * A slot's goal caption, written as its two lines, such as ["OF 10'000", "GOAL"], or one line with no
  * word. It goes to the watch with the note's break between the two, as the phone sends it.
  */
-function <span class="fstat-no" title="function not covered" >readNote(v</span>alue: unknown, where: Where, field: string): string {
+function <span class="fstat-no" title="function not covered" >readNote(</span>value: unknown, where: Where, field: string): string {
   const lines = <span class="cstat-no" title="statement not covered" >list(value, 2, where, field).<span class="fstat-no" title="function not covered" >map((l</span>ine, index) =&gt; <span class="cstat-no" title="statement not covered" >text(line, WIRE_CAPS.READINGS_NOTE_MAX, where, `${field}[${index}]`))</span>;</span>
   const breakChar = <span class="cstat-no" title="statement not covered" >String.fromCharCode(WIRE_CAPS.READINGS_NOTE_BREAK);</span>
 &nbsp;
@@ -2428,14 +2441,14 @@ export function checkStoresFit(stores: DevStores, keys: string[], defines: Recor
 &nbsp;
   // a face without Plugin panels keeps a slot for each complication and no more, so a longer seed would
   // not fit the C arrays it goes into
-  const slots = keys.includes('READINGS_PANELS') ? <span class="branch-0 cbranch-no" title="branch not covered" >WIRE_CAPS.READINGS_SLOTS_MAX : W</span>IRE_CAPS.READINGS_COMPLICATIONS;
+  const slots = keys.includes('READINGS_PANELS') ? <span class="branch-0 cbranch-no" title="branch not covered" >WIRE_CAPS.READINGS_SLOTS_MAX </span>: WIRE_CAPS.READINGS_COMPLICATIONS;
 &nbsp;
   if (stores.readings &amp;&amp; stores.readings.length &gt; slots) {
     throw new ToolError(`paf.dev.config.json seeds ${stores.readings.length} of ${face}'s readings, but ${face} keeps ${slots} reading slots. A face keeps ${WIRE_CAPS.READINGS_SLOTS_MAX} once it has Plugin panels`);
   }
 &nbsp;
   // only a face with Plugin panels keeps notes, so a note seeded on any other face would never show
-  <span class="missing-if-branch" title="if path not taken" >I</span>if ((stores.readings || []).some((slot) =&gt; slot.note !== '') &amp;&amp; <span class="branch-1 cbranch-no" title="branch not covered" >!keys.includes('READINGS_PANELS')) {</span>
+  <span class="missing-if-branch" title="if path not taken" >I</span>if ((stores.readings || []).some((slot) =&gt; slot.note !== '') &amp;&amp; <span class="branch-1 cbranch-no" title="branch not covered" >!keys.includes('READINGS_PANELS'))</span> {
 <span class="cstat-no" title="statement not covered" >    throw new ToolError(`paf.dev.config.json gives ${face}'s readings a note, but ${face} has no Plugin panels, so it keeps no notes. Start the feature as readings.with({ pluginPanels: true })`);</span>
   }
 &nbsp;
@@ -2460,17 +2473,14 @@ export function checkStoresFit(stores: DevStores, keys: string[], defines: Recor
             </div><!-- /wrapper -->
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
-                <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-27T01:16:19.780Z
+                <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
+                at 2026-12-27T02:41:31.907Z
             </div>
         <script src="../../../prettify.js"></script>
-        <script>
-            window.onload = function () {
-                prettyPrint();
-            };
-        </script>
         <script src="../../../sorter.js"></script>
         <script src="../../../block-navigation.js"></script>
+        <script src="../../../tooltip.js"></script>
+        <script src="../../../init.js"></script>
     </body>
 </html>
     

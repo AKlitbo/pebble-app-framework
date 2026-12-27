@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="../base.css" />
     <link rel="shortcut icon" type="image/x-icon" href="../favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="../theme.js"></script>
     <style type='text/css'>
         .coverage-summary .sorter {
             background-image: url(../sort-arrow-sprite.png);
@@ -63,7 +64,18 @@
   </div>
 </nav>
 <div class='wrapper'>
+    
     <div class='pad1'>
+        
+        <label class="theme-select quiet">
+            Theme
+            <select id="themeSelect" autocomplete="off">
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+                <option value="legacy">Legacy</option>
+            </select>
+        </label>
+
         <h1><a href="../index.html">All files</a> / <a href="index.html">tools</a> fresh-unit.ts</h1>
         <div class='clearfix'>
             
@@ -107,6 +119,7 @@
         </template>
     </div>
     <div class='status-line low'></div>
+    
     <pre><table class="coverage">
 <tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
 <a name='L2'></a><a href='#L2'>2</a>
@@ -604,12 +617,12 @@ const ROOT = <span class="cstat-no" title="statement not covered" >path.resolve(
 const LOAD_TIMEOUT_MS = <span class="cstat-no" title="statement not covered" >60_000;</span>
 &nbsp;
 /** A path from the unit with forward slashes, for a message. */
-function <span class="fstat-no" title="function not covered" >from(u</span>nit: string, file: string): string {
+function <span class="fstat-no" title="function not covered" >from(</span>unit: string, file: string): string {
 <span class="cstat-no" title="statement not covered" >  return path.relative(unit, file).split(path.sep).join('/');</span>
 }
 &nbsp;
 /** Runs a program in the unit, and gives back what went wrong or null when it passed. */
-function <span class="fstat-no" title="function not covered" >run(u</span>nit: string, doing: string, command: string, args: string[]): string | null {
+function <span class="fstat-no" title="function not covered" >run(</span>unit: string, doing: string, command: string, args: string[]): string | null {
 <span class="cstat-no" title="statement not covered" >  console.log(`== ${doing}`);</span>
   // paf is a .cmd on Windows, which only a shell runs, and a shell splits an argument on its spaces
   const windows = <span class="cstat-no" title="statement not covered" >process.platform === 'win32';</span>
@@ -639,7 +652,7 @@ try {
 `;
 &nbsp;
 /** Why a script could not be loaded from a unit, or null when it loaded. */
-function <span class="fstat-no" title="function not covered" >loadProblem(u</span>nit: string, file: string): string | null {
+function <span class="fstat-no" title="function not covered" >loadProblem(</span>unit: string, file: string): string | null {
   const done = <span class="cstat-no" title="statement not covered" >spawnSync(process.execPath, ['--disable-warning=MODULE_TYPELESS_PACKAGE_JSON', '--input-type=module', '-e', LOAD, file], { cwd: unit, encoding: 'utf8', timeout: LOAD_TIMEOUT_MS });</span>
 &nbsp;
 <span class="cstat-no" title="statement not covered" >  if (done.status === 0) {</span>
@@ -660,7 +673,7 @@ function <span class="fstat-no" title="function not covered" >loadProblem(u</spa
 }
 &nbsp;
 /** Whether a package is installed where a folder inside the unit can reach it, looking no higher than the unit. */
-function <span class="fstat-no" title="function not covered" >installed(u</span>nit: string, folder: string, name: string): boolean {
+function <span class="fstat-no" title="function not covered" >installed(</span>unit: string, folder: string, name: string): boolean {
 <span class="cstat-no" title="statement not covered" >  for (let dir = <span class="cstat-no" title="statement not covered" >folder; ; d</span>ir = path.dirname(dir)) {</span>
 <span class="cstat-no" title="statement not covered" >    if (fs.existsSync(path.join(dir, 'node_modules', ...name.split('/'), 'package.json'))) {</span>
 <span class="cstat-no" title="statement not covered" >      return true;</span>
@@ -677,7 +690,7 @@ function <span class="fstat-no" title="function not covered" >installed(u</span>
  * script for a package, so one there could stand in for a package a unit's install left out, and the
  * check would pass on a broken plugin.
  */
-function <span class="fstat-no" title="function not covered" >refuseOutsidePackages(t</span>emp: string): void {
+function <span class="fstat-no" title="function not covered" >refuseOutsidePackages(</span>temp: string): void {
 <span class="cstat-no" title="statement not covered" >  for (let dir = <span class="cstat-no" title="statement not covered" >temp; ; d</span>ir = path.dirname(dir)) {</span>
 <span class="cstat-no" title="statement not covered" >    if (fs.existsSync(path.join(dir, 'node_modules'))) {</span>
 <span class="cstat-no" title="statement not covered" >      throw new ToolError(`${path.join(dir, 'node_modules')} sits above the temp folder the units are made in, so a package there could stand in for one a unit's install left out. Remove it, or point TMPDIR or TEMP at a folder with none above it`);</span>
@@ -690,7 +703,7 @@ function <span class="fstat-no" title="function not covered" >refuseOutsidePacka
 }
 &nbsp;
 /** Writes the files of a unit that is one face, listing the plugins given, with Prettier on for code-style. */
-function <span class="fstat-no" title="function not covered" >writeUnit(u</span>nit: string, plugins: string[]): void {
+function <span class="fstat-no" title="function not covered" >writeUnit(</span>unit: string, plugins: string[]): void {
   const listed = <span class="cstat-no" title="statement not covered" >Object.fromEntries(plugins.<span class="fstat-no" title="function not covered" >map((n</span>ame) =&gt; <span class="cstat-no" title="statement not covered" >[name, name === 'code-style' ? { prettier: true } : {}])</span>);</span>
 &nbsp;
 <span class="cstat-no" title="statement not covered" >  fs.writeFileSync(path.join(unit, 'paf.config.json'), JSON.stringify({ plugins: listed }, null, 2) + '\n');</span>
@@ -706,7 +719,7 @@ function <span class="fstat-no" title="function not covered" >writeUnit(u</span>
 }
 &nbsp;
 /** What is wrong with a filled unit: a package left out, a script that does not load, or a paf command that fails. */
-function <span class="fstat-no" title="function not covered" >unitProblems(u</span>nit: string, plugins: string[]): string[] {
+function <span class="fstat-no" title="function not covered" >unitProblems(</span>unit: string, plugins: string[]): string[] {
   const framework = <span class="cstat-no" title="statement not covered" >path.join(unit, 'paf');</span>
   const problems: string[] = <span class="cstat-no" title="statement not covered" >[];</span>
 &nbsp;
@@ -745,7 +758,7 @@ function <span class="fstat-no" title="function not covered" >unitProblems(u</sp
 }
 &nbsp;
 /** Makes one unit listing the plugins given, fills it, and checks it, then removes it. */
-function <span class="fstat-no" title="function not covered" >checkUnit(t</span>emp: string, plugins: string[]): string[] {
+function <span class="fstat-no" title="function not covered" >checkUnit(</span>temp: string, plugins: string[]): string[] {
   const unit = <span class="cstat-no" title="statement not covered" >fs.mkdtempSync(path.join(temp, 'paf-fresh-unit-'));</span>
 &nbsp;
 <span class="cstat-no" title="statement not covered" >  console.log(`\n##### a unit listing ${plugins.length ? plugins.join(', ') : 'no plugin'}`);</span>
@@ -810,17 +823,14 @@ function <span class="fstat-no" title="function not covered" >main(): void {</sp
             </div><!-- /wrapper -->
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
-                <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-27T01:16:19.780Z
+                <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
+                at 2026-12-27T02:41:31.907Z
             </div>
         <script src="../prettify.js"></script>
-        <script>
-            window.onload = function () {
-                prettyPrint();
-            };
-        </script>
         <script src="../sorter.js"></script>
         <script src="../block-navigation.js"></script>
+        <script src="../tooltip.js"></script>
+        <script src="../init.js"></script>
     </body>
 </html>
     

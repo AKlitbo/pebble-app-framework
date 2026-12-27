@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="../../../base.css" />
     <link rel="shortcut icon" type="image/x-icon" href="../../../favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="../../../theme.js"></script>
     <style type='text/css'>
         .coverage-summary .sorter {
             background-image: url(../../../sort-arrow-sprite.png);
@@ -63,7 +64,18 @@
   </div>
 </nav>
 <div class='wrapper'>
+    
     <div class='pad1'>
+        
+        <label class="theme-select quiet">
+            Theme
+            <select id="themeSelect" autocomplete="off">
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+                <option value="legacy">Legacy</option>
+            </select>
+        </label>
+
         <h1><a href="../../../index.html">All files</a> / <a href="index.html">src/tools/pkjs</a> settings-page.ts</h1>
         <div class='clearfix'>
             
@@ -82,9 +94,9 @@
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">92.2% </span>
+                <span class="strong">89.61% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>142/154</span>
+                <span class='fraction'>138/154</span>
             </div>
         
             
@@ -107,6 +119,7 @@
         </template>
     </div>
     <div class='status-line high'></div>
+    
     <pre><table class="coverage">
 <tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
 <a name='L2'></a><a href='#L2'>2</a>
@@ -2302,7 +2315,7 @@
 <span class="cline-any cline-yes">30x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">30x</span>
-<span class="cline-any cline-yes">2175x</span>
+<span class="cline-any cline-yes">2115x</span>
 <span class="cline-any cline-yes">540x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -3783,14 +3796,14 @@ function holdTimers(): () =&gt; void {
   const before = TIMER_CALLS.map((name) =&gt; host[name]);
   const held = new Set&lt;object&gt;();
   const hold = (): object =&gt; {
-    const handle = { <span class="fstat-no" title="function not covered" >ref: () =&gt; <span class="cstat-no" title="statement not covered" >h</span>andle, <span class="fstat-no" title="function not covered" >u</span>nref: () =&gt; <span class="cstat-no" title="statement not covered" >h</span>andle, <span class="fstat-no" title="function not covered" >h</span>asRef: () =&gt; <span class="cstat-no" title="statement not covered" >f</span>alse, <span class="fstat-no" title="function not covered" >r</span>efresh: () =&gt; <span class="cstat-no" title="statement not covered" >h</span>andle }</span>;
+    const handle = { <span class="fstat-no" title="function not covered" >ref: ()</span> =&gt; <span class="cstat-no" title="statement not covered" >handle, <span class="fstat-no" title="function not covered" >u</span>nref: ()</span> =&gt; <span class="cstat-no" title="statement not covered" >handle, <span class="fstat-no" title="function not covered" >h</span>asRef: ()</span> =&gt; <span class="cstat-no" title="statement not covered" >false, <span class="fstat-no" title="function not covered" >r</span>efresh: ()</span> =&gt; <span class="cstat-no" title="statement not covered" >handle }</span>;
 &nbsp;
     held.add(handle);
     return handle;
   };
   const clear = (<span class="fstat-no" title="function not covered" >real: unknown) =&gt; (h</span>andle: unknown): void =&gt; {
 <span class="cstat-no" title="statement not covered" >    if (!held.has(handle as object)) {</span>
-<span class="cstat-no" title="statement not covered" >      (real as (handle: unknown) =&gt; void)(handle);</span>
+      (<span class="cstat-no" title="statement not covered" >real as (handle: unknown) =&gt; void)(handle);</span>
     }
   };
 &nbsp;
@@ -3872,8 +3885,8 @@ export function installHost(phone: Phone, plugins: PhonePlugins | null): () =&gt
   const pebble: Record&lt;string, unknown&gt; = {
     platform: phone.platform,
     addEventListener: function () {},
-    getAccountToken: function () { <span class="cstat-no" title="statement not covered" >return ''; }</span>,
-    getWatchToken: function () { <span class="cstat-no" title="statement not covered" >return ''; }</span>,
+    getAccountToken: <span class="fstat-no" title="function not covered" >function () {</span> <span class="cstat-no" title="statement not covered" >return ''; }</span>,
+    getWatchToken: <span class="fstat-no" title="function not covered" >function () {</span> <span class="cstat-no" title="statement not covered" >return ''; }</span>,
     getActiveWatchInfo: function () {
       return { platform: phone.platform, firmware: { major: 4, minor: 3, patch: 0 } };
     },
@@ -3922,8 +3935,8 @@ export function installHost(phone: Phone, plugins: PhonePlugins | null): () =&gt
     writable: true,
     value: {
       getItem: function (key: string) { return key in store ? store[key] : null; },
-      setItem: function (key: string, value: string) { <span class="cstat-no" title="statement not covered" >store[key] = String(value); }</span>,
-      removeItem: function (key: string) { <span class="cstat-no" title="statement not covered" >delete store[key]; }</span>,
+      setItem: <span class="fstat-no" title="function not covered" >function (k</span>ey: string, value: string) { <span class="cstat-no" title="statement not covered" >store[key] = String(value); }</span>,
+      removeItem: <span class="fstat-no" title="function not covered" >function (k</span>ey: string) { <span class="cstat-no" title="statement not covered" >delete store[key]; }</span>,
     },
   });
 &nbsp;
@@ -4101,7 +4114,7 @@ function loadPage(paths: FacePaths, entry: string, messageKeys: Record&lt;string
     ? startFeatures(start.options, {
       messageKeys,
       defaults: start.defaults,
-<span class="fstat-no" title="function not covered" >      queueSend: () =&gt; {</span>},
+<span class="fstat-no" title="function not covered" >      queueSend: ()</span> =&gt; {},
       refetchDelayMs: app.SETTINGS_REFETCH_DELAY_MS,
       providers: start.providers,
     })
@@ -4126,7 +4139,7 @@ function loadPage(paths: FacePaths, entry: string, messageKeys: Record&lt;string
     clay,
     built,
     features,
-<span class="fstat-no" title="function not covered" >    url: () =&gt; <span class="cstat-no" title="statement not covered" >s</span>ettingsPageUrl(clay, start.previewLoaders),</span>
+<span class="fstat-no" title="function not covered" >    url: ()</span> =&gt; <span class="cstat-no" title="statement not covered" >settingsPageUrl(clay, start.previewLoaders),</span>
 <span class="fstat-no" title="function not covered" >    forPhone: (p</span>age) =&gt; <span class="cstat-no" title="statement not covered" >pageForWatch(page as ClayConfigItem[], watchPlatform(clay), start.previewLoaders),</span>
   };
 }
@@ -4310,7 +4323,7 @@ function cString(text: string): string {
 &nbsp;
 /** A whole number as C, with a negative one in brackets so it reads as one value wherever it lands. */
 function cNumber(value: number): string {
-  return value &lt; 0 ? <span class="branch-0 cbranch-no" title="branch not covered" >`(${value})` : S</span>tring(value);
+  return value &lt; 0 ? <span class="branch-0 cbranch-no" title="branch not covered" >`(${value})` </span>: String(value);
 }
 &nbsp;
 /** A control's opening value as the phone reads it, and whether its shape says the C keeps a number. */
@@ -4447,7 +4460,7 @@ export function checkCustomClay(face: string, customClay: unknown): void {
   const shape = customClayShape(customClay);
 &nbsp;
   if (shape === 'not-function') {
-    throw new ToolError(`${face}'s customClay is ${Array.isArray(customClay) ? <span class="branch-0 cbranch-no" title="branch not covered" >'a list' : `</span>a ${typeof customClay}`}, not a function. Clay runs it inside the settings page, so pass a function, or leave customClay out`);
+    throw new ToolError(`${face}'s customClay is ${Array.isArray(customClay) ? <span class="branch-0 cbranch-no" title="branch not covered" >'a list' </span>: `a ${typeof customClay}`}, not a function. Clay runs it inside the settings page, so pass a function, or leave customClay out`);
   }
 &nbsp;
   if (shape === 'not-plain') {
@@ -4894,7 +4907,7 @@ export function loadOnPlatforms(paths: FacePaths, messageKeys: Record&lt;string,
  * @param prepared What prepareFace read of the face.
  * @return Whether the face calls startPebbleApp and the keys its features need, or nothing for a face with no index.js.
  */
-export function <span class="fstat-no" title="function not covered" >readFaceStart(f</span>ace: string, prepared: PreparedFace): FaceStartFacts {
+export function <span class="fstat-no" title="function not covered" >readFaceStart(</span>face: string, prepared: PreparedFace): FaceStartFacts {
 <span class="cstat-no" title="statement not covered" >  return startFacts(facePaths(prepared.targets[0].name, face), face, prepared.baseKeys, platformsOf(prepared.appinfo));</span>
 }
 &nbsp;
@@ -4987,7 +5000,7 @@ function startCalls(paths: FacePaths, face: string, messageKeys: Record&lt;strin
  * @param messageKeys The message keys the sandboxes' manifests carry, from writeSandboxes.
  * @return The page on each platform the face targets, or empty for a face with no settings page.
  */
-export function <span class="fstat-no" title="function not covered" >loadFacePage(f</span>ace: string, prepared: PreparedFace, messageKeys: unknown): PlatformPage[] {
+export function <span class="fstat-no" title="function not covered" >loadFacePage(</span>face: string, prepared: PreparedFace, messageKeys: unknown): PlatformPage[] {
 <span class="cstat-no" title="statement not covered" >  return loadOnPlatforms(facePaths(prepared.targets[0].name, face), messageKeysOf({ messageKeys }), platformsOf(prepared.appinfo), face);</span>
 }
 &nbsp;
@@ -5015,7 +5028,7 @@ export function platformsOf(appinfo: { targetPlatforms?: unknown }): string[] {
  * @param targets The face's targets, each a sandbox.
  * @param facts What the build read from the page.
  */
-export function <span class="fstat-no" title="function not covered" >writeSettingsPage(f</span>ace: string, targets: string[], facts: PageFacts): void {
+export function <span class="fstat-no" title="function not covered" >writeSettingsPage(</span>face: string, targets: string[], facts: PageFacts): void {
 <span class="cstat-no" title="statement not covered" >  targets.<span class="fstat-no" title="function not covered" >forEach((t</span>arget) =&gt; {</span>
     const sandbox = <span class="cstat-no" title="statement not covered" >facePaths(target, face).sandbox;</span>
     const file = <span class="cstat-no" title="statement not covered" >path.join(sandbox, PAGE_HEADER);</span>
@@ -5049,17 +5062,14 @@ export function describePage(face: string, loaded: boolean, facts: PageFacts): s
             </div><!-- /wrapper -->
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
-                <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-27T01:16:19.780Z
+                <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
+                at 2026-12-27T02:41:31.907Z
             </div>
         <script src="../../../prettify.js"></script>
-        <script>
-            window.onload = function () {
-                prettyPrint();
-            };
-        </script>
         <script src="../../../sorter.js"></script>
         <script src="../../../block-navigation.js"></script>
+        <script src="../../../tooltip.js"></script>
+        <script src="../../../init.js"></script>
     </body>
 </html>
     

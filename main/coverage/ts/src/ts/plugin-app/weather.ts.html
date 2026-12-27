@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="../../../base.css" />
     <link rel="shortcut icon" type="image/x-icon" href="../../../favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="../../../theme.js"></script>
     <style type='text/css'>
         .coverage-summary .sorter {
             background-image: url(../../../sort-arrow-sprite.png);
@@ -63,7 +64,18 @@
   </div>
 </nav>
 <div class='wrapper'>
+    
     <div class='pad1'>
+        
+        <label class="theme-select quiet">
+            Theme
+            <select id="themeSelect" autocomplete="off">
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+                <option value="legacy">Legacy</option>
+            </select>
+        </label>
+
         <h1><a href="../../../index.html">All files</a> / <a href="index.html">src/ts/plugin-app</a> weather.ts</h1>
         <div class='clearfix'>
             
@@ -107,6 +119,7 @@
         </template>
     </div>
     <div class='status-line high'></div>
+    
     <pre><table class="coverage">
 <tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
 <a name='L2'></a><a href='#L2'>2</a>
@@ -1531,7 +1544,7 @@ function temperatureIn(celsius: number | null, units: WeatherUnits): number | nu
 &nbsp;
 /** A wind speed in km/h in the unit served. */
 function windIn(kmh: number | null, units: WeatherUnits): number | null {
-  return kmh === null ? <span class="branch-0 cbranch-no" title="branch not covered" >null : k</span>mh * WIND_PER_KMH[units.windSpeed];
+  return kmh === null ? <span class="branch-0 cbranch-no" title="branch not covered" >null </span>: kmh * WIND_PER_KMH[units.windSpeed];
 }
 &nbsp;
 /** A pressure in hPa in the unit served. */
@@ -1599,7 +1612,7 @@ function numberSeries(times: number[], stepSec: number, values: Array&lt;number 
   const series: SeriesShape = { start: times[0], stepSec, numericValue: { values, ...(unit ? { unit } : {}) } };
 &nbsp;
   if (words) {
-    series.shortText = { values: values.map((value) =&gt; (value === null ? <span class="branch-0 cbranch-no" title="branch not covered" >null : w</span>ords(value))) };
+    series.shortText = { values: values.map((value) =&gt; (value === null ? <span class="branch-0 cbranch-no" title="branch not covered" >null </span>: words(value))) };
   }
 &nbsp;
   return { series };
@@ -1685,7 +1698,7 @@ export function locationInstance(reading: WeatherReading, place: Pick&lt;Weather
   const percent = (value: number) =&gt; `${Math.round(value)}%`;
   const hourlyTemperatures = (values: Array&lt;number | null&gt;) =&gt; values.map((value) =&gt; temperatureIn(value, units));
   const dailyTemperatures = (values: Array&lt;number | null&gt;) =&gt; values.map((value) =&gt; temperatureIn(value, units));
-  const sun = (value: number | null) =&gt; (value === null ? <span class="branch-0 cbranch-no" title="branch not covered" >undefined : {</span> timestamp: { value } });
+  const sun = (value: number | null) =&gt; (value === null ? <span class="branch-0 cbranch-no" title="branch not covered" >undefined </span>: { timestamp: { value } });
   const code = (wmo: number | null) =&gt; (wmo === null ? undefined : { numericValue: { value: wmo } });
   // the coordinates go out as a pair, and only when both are real ones, so a face never shows half a place
   const placed = validCoords({ lat: place.lat as number, lon: place.lon as number });
@@ -1711,11 +1724,11 @@ export function locationInstance(reading: WeatherReading, place: Pick&lt;Weather
     condition_code: () =&gt; ({ longText: { text: conditionCode(reading.condition.token) } }),
     // the day's peak, as the built-in serves it and the Pebble app files it, so the watch's own
     // Weather app does not read 0 after dark. the reading now is only for a day with no peak
-    uv_index: () =&gt; numberProperty(daily.uvIndex[today] ?? <span class="branch-1 cbranch-no" title="branch not covered" >reading.uvIndex, u</span>ndefined, (value) =&gt; String(Math.round(value)), { min: 0, max: 11 }),
+    uv_index: () =&gt; numberProperty(daily.uvIndex[today] ?? <span class="branch-1 cbranch-no" title="branch not covered" >reading.uvIndex,</span> undefined, (value) =&gt; String(Math.round(value)), { min: 0, max: 11 }),
     precipitation: () =&gt; numberProperty(daily.precipitationChance[today], '%', percent, { min: 0, max: 100 }),
     humidity: () =&gt; numberProperty(reading.humidity, '%', percent, { min: 0, max: 100 }),
     wind_speed: () =&gt; numberProperty(windIn(reading.windSpeed, units), units.windSpeed, wind),
-    wind_direction: () =&gt; (reading.windDirection === null ? <span class="branch-0 cbranch-no" title="branch not covered" >undefined : {</span> numericValue: { value: reading.windDirection, unit: '°', min: 0, max: 360 } }),
+    wind_direction: () =&gt; (reading.windDirection === null ? <span class="branch-0 cbranch-no" title="branch not covered" >undefined </span>: { numericValue: { value: reading.windDirection, unit: '°', min: 0, max: 360 } }),
     utc_offset: () =&gt; ({ numericValue: { value: reading.utcOffset / 60, unit: 'min' } }),
     sunrise: () =&gt; sun(daily.sunrise[today]),
     sunset: () =&gt; sun(daily.sunset[today]),
@@ -1735,7 +1748,7 @@ export function locationInstance(reading: WeatherReading, place: Pick&lt;Weather
     hourly_dew_point: () =&gt; numberSeries(hourly.time, HOUR_SECONDS, hourlyTemperatures(hourly.dewPoint), units.temperature),
     hourly_weather_code: () =&gt; numberSeries(hourly.time, HOUR_SECONDS, hourly.condition.map((sky) =&gt; sky.wmo)),
     daily_weather_code: () =&gt; numberSeries(daily.time, DAY_SECONDS, daily.condition.map((sky) =&gt; sky.wmo)),
-    hourly_is_day: () =&gt; numberSeries(hourly.time, HOUR_SECONDS, hourly.condition.map((sky) =&gt; (sky.isDay === null ? <span class="branch-0 cbranch-no" title="branch not covered" >null : N</span>umber(sky.isDay)))),
+    hourly_is_day: () =&gt; numberSeries(hourly.time, HOUR_SECONDS, hourly.condition.map((sky) =&gt; (sky.isDay === null ? <span class="branch-0 cbranch-no" title="branch not covered" >null </span>: Number(sky.isDay)))),
     hourly_humidity: () =&gt; numberSeries(hourly.time, HOUR_SECONDS, hourly.humidity, '%'),
     hourly_wind_speed: () =&gt; numberSeries(hourly.time, HOUR_SECONDS, hourly.windSpeed.map((value) =&gt; windIn(value, units)), units.windSpeed),
     hourly_wind_direction: () =&gt; numberSeries(hourly.time, HOUR_SECONDS, hourly.windDirection, '°'),
@@ -1762,10 +1775,10 @@ export function locationInstance(reading: WeatherReading, place: Pick&lt;Weather
     dew_point: () =&gt; {
       const value = temperatureIn(reading.dewPoint, units);
 &nbsp;
-      return value === null ? <span class="branch-0 cbranch-no" title="branch not covered" >undefined : {</span> numericValue: { value, unit: units.temperature }, shortText: { text: temperature(value) } };
+      return value === null ? <span class="branch-0 cbranch-no" title="branch not covered" >undefined </span>: { numericValue: { value, unit: units.temperature }, shortText: { text: temperature(value) } };
     },
     weather_code: () =&gt; code(reading.condition.wmo),
-    source: () =&gt; ({ shortText: { text: shortName(reading.source, SOURCE_SHORT_NAMES) }, longText: { text: Object.prototype.hasOwnProperty.call(SOURCE_NAMES, reading.source) ? SOURCE_NAMES[reading.source] : <span class="branch-1 cbranch-no" title="branch not covered" >reading.source }</span> }),
+    source: () =&gt; ({ shortText: { text: shortName(reading.source, SOURCE_SHORT_NAMES) }, longText: { text: Object.prototype.hasOwnProperty.call(SOURCE_NAMES, reading.source) ? SOURCE_NAMES[reading.source] : <span class="branch-1 cbranch-no" title="branch not covered" >reading.source </span>} }),
     updated: () =&gt; ({ timestamp: { value: reading.time }, shortText: { text: clockLabel(reading.time, offsetAt) } }),
   };
 &nbsp;
@@ -1908,17 +1921,14 @@ export async function weatherLocations(pebble: PluginPebble): Promise&lt;{ place
             </div><!-- /wrapper -->
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
-                <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-27T01:16:19.780Z
+                <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
+                at 2026-12-27T02:41:31.907Z
             </div>
         <script src="../../../prettify.js"></script>
-        <script>
-            window.onload = function () {
-                prettyPrint();
-            };
-        </script>
         <script src="../../../sorter.js"></script>
         <script src="../../../block-navigation.js"></script>
+        <script src="../../../tooltip.js"></script>
+        <script src="../../../init.js"></script>
     </body>
 </html>
     

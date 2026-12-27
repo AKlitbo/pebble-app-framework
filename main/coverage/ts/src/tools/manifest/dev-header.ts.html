@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="../../../base.css" />
     <link rel="shortcut icon" type="image/x-icon" href="../../../favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="../../../theme.js"></script>
     <style type='text/css'>
         .coverage-summary .sorter {
             background-image: url(../../../sort-arrow-sprite.png);
@@ -63,7 +64,18 @@
   </div>
 </nav>
 <div class='wrapper'>
+    
     <div class='pad1'>
+        
+        <label class="theme-select quiet">
+            Theme
+            <select id="themeSelect" autocomplete="off">
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+                <option value="legacy">Legacy</option>
+            </select>
+        </label>
+
         <h1><a href="../../../index.html">All files</a> / <a href="index.html">src/tools/manifest</a> dev-header.ts</h1>
         <div class='clearfix'>
             
@@ -107,6 +119,7 @@
         </template>
     </div>
     <div class='status-line high'></div>
+    
     <pre><table class="coverage">
 <tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
 <a name='L2'></a><a href='#L2'>2</a>
@@ -2066,7 +2079,7 @@ function healthLines(seeds: HealthSeed[]): string[] {
       '        {',
       `            .hr = ${value(seed.hr, -1)}, .steps = ${value(seed.steps, -1)}, .calories = ${value(seed.calories, -1)},`,
       `            .sleep_min = ${value(seed.sleepMin, -1)}, .active_min = ${value(seed.activeMin, -1)}, .distance_m = ${value(seed.distanceM, 0)},`,
-      `            .hr_history = ${seed.hrHistory ? `s_dev_hr_history_${which}` : <span class="branch-1 cbranch-no" title="branch not covered" >'NULL'},</span> .step_hourly = ${seed.stepHourly ? <span class="branch-0 cbranch-no" title="branch not covered" >`s_dev_step_hourly_${which}` : '</span>NULL'}, .step_hours = ${seed.stepHourly ? <span class="branch-0 cbranch-no" title="branch not covered" >seed.stepHourly.length : 0</span>},`,
+      `            .hr_history = ${seed.hrHistory ? `s_dev_hr_history_${which}` : <span class="branch-1 cbranch-no" title="branch not covered" >'NULL'}</span>, .step_hourly = ${seed.stepHourly ? <span class="branch-0 cbranch-no" title="branch not covered" >`s_dev_step_hourly_${which}` </span>: 'NULL'}, .step_hours = ${seed.stepHourly ? <span class="branch-0 cbranch-no" title="branch not covered" >seed.stepHourly.length </span>: 0},`,
       `            .hrv_ms = ${value(seed.hrvMs, 0)},`,
       '        },',
       `        ${hrDay}, ${hrv},`,
@@ -2102,7 +2115,7 @@ function quoteLines(seeds: StockSeed[][], define: string, name: string): string[
 }
 &nbsp;
 /** The lines for the agenda seeds, every event in one table and each agenda a run of it. */
-function <span class="fstat-no" title="function not covered" >calendarLines(s</span>eeds: EventSeed[][]): string[] {
+function <span class="fstat-no" title="function not covered" >calendarLines(</span>seeds: EventSeed[][]): string[] {
   const events: string[] = <span class="cstat-no" title="statement not covered" >[];</span>
   const runs: string[] = <span class="cstat-no" title="statement not covered" >[];</span>
 &nbsp;
@@ -2140,7 +2153,7 @@ function readingsLines(seeds: ReadingSlotSeed[][]): string[] {
   const strips = seeds.flatMap((slots) =&gt; {
     // a left-out gauge is no gauge, since 0 would draw an empty bar
     const rows = slots.map((slot) =&gt; `                { .epoch = 0, .kind = ${READING_KIND_CONSTANTS[slot.kind]}, .gauge = ${slot.gauge ?? 'READINGS_NO_GAUGE'}, .name = ${cString(slot.name)}, .label = ${cString(slot.label)}, .value = ${cString(slot.value)}, .unit = ${cString(slot.unit)} },`);
-    const tint = slots.reduce((bits, slot, index) =&gt; (slot.icon !== null &amp;&amp; <span class="branch-1 cbranch-no" title="branch not covered" >slot.tint ? <span class="branch-0 cbranch-no" title="branch not covered" >b</span>its | (1 &lt;&lt; index) : b</span>its), 0);
+    const tint = slots.reduce((bits, slot, index) =&gt; (slot.icon !== null &amp;&amp; <span class="branch-1 cbranch-no" title="branch not covered" >slot.tint </span>? <span class="branch-0 cbranch-no" title="branch not covered" >bits | (1 &lt;&lt; index) : b</span>its), 0);
 &nbsp;
     return [
       '    {',
@@ -2148,7 +2161,7 @@ function readingsLines(seeds: ReadingSlotSeed[][]): string[] {
       '        .slot = {',
       ...rows,
       '        },',
-      `        .at_minute = { ${all(slots, (slot) =&gt; slot.atMinute ?? <span class="branch-1 cbranch-no" title="branch not covered" >-1, -</span>1).join(', ')} },`,
+      `        .at_minute = { ${all(slots, (slot) =&gt; slot.atMinute ?? <span class="branch-1 cbranch-no" title="branch not covered" >-1,</span> -1).join(', ')} },`,
       `        .in_days = { ${all(slots, (slot) =&gt; slot.inDays, 0).join(', ')} },`,
       `        .icon = { ${all(slots, (slot) =&gt; (slot.icon === null ? '0' : <span class="branch-1 cbranch-no" title="branch not covered" >`RESOURCE_ID_${slot.icon}`), '</span>0').join(', ')} },`,
       `        .tint = ${tint},`,
@@ -2499,17 +2512,14 @@ export function writeDevHeader(sandbox: string, text: string | null): void {
             </div><!-- /wrapper -->
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
-                <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-27T01:16:19.780Z
+                <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
+                at 2026-12-27T02:41:31.907Z
             </div>
         <script src="../../../prettify.js"></script>
-        <script>
-            window.onload = function () {
-                prettyPrint();
-            };
-        </script>
         <script src="../../../sorter.js"></script>
         <script src="../../../block-navigation.js"></script>
+        <script src="../../../tooltip.js"></script>
+        <script src="../../../init.js"></script>
     </body>
 </html>
     

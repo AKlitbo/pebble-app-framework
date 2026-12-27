@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="base.css" />
     <link rel="shortcut icon" type="image/x-icon" href="favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="theme.js"></script>
     <style type='text/css'>
         .coverage-summary .sorter {
             background-image: url(sort-arrow-sprite.png);
@@ -63,14 +64,25 @@
   </div>
 </nav>
 <div class='wrapper'>
+    
     <div class='pad1'>
+        
+        <label class="theme-select quiet">
+            Theme
+            <select id="themeSelect" autocomplete="off">
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+                <option value="legacy">Legacy</option>
+            </select>
+        </label>
+
         <h1>All files</h1>
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">84.65% </span>
+                <span class="strong">84.89% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>11042/13044</span>
+                <span class='fraction'>11040/13005</span>
             </div>
         
             
@@ -82,16 +94,16 @@
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">86.57% </span>
+                <span class="strong">86.34% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>2638/3047</span>
+                <span class='fraction'>2631/3047</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">84.76% </span>
+                <span class="strong">85.01% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>10308/12161</span>
+                <span class='fraction'>10306/12122</span>
             </div>
         
             
@@ -107,6 +119,7 @@
         </template>
     </div>
     <div class='status-line high'></div>
+    
     <div class="pad1">
 <table class="coverage-summary">
 <thead>
@@ -125,92 +138,77 @@
 </thead>
 <tbody><tr>
 	<td class="file low" data-value="src/plugins/code-style"><a href="src/plugins/code-style/index.html">src/plugins/code-style</a></td>
-	<td data-value="23.33" class="pic low">
-	<div class="chart"><div class="cover-fill" style="width: 23%"></div><div class="cover-empty" style="width: 77%"></div></div>
+	<td data-value="26.16" class="pic low">
+	<div class="chart"><div class="cover-fill" style="width: 26%"></div><div class="cover-empty" style="width: 74%"></div></div>
 	</td>
-	<td data-value="23.33" class="pct low">23.33%</td>
-	<td data-value="120" class="abs low">28/120</td>
+	<td data-value="26.16" class="pct low">26.16%</td>
+	<td data-value="107" class="abs low">28/107</td>
 	<td data-value="31.94" class="pct low">31.94%</td>
 	<td data-value="72" class="abs low">23/72</td>
 	<td data-value="56.25" class="pct medium">56.25%</td>
 	<td data-value="16" class="abs medium">9/16</td>
-	<td data-value="21.23" class="pct low">21.23%</td>
-	<td data-value="113" class="abs low">24/113</td>
+	<td data-value="24" class="pct low">24%</td>
+	<td data-value="100" class="abs low">24/100</td>
 	</tr>
 
 <tr>
 	<td class="file low" data-value="src/plugins/dev"><a href="src/plugins/dev/index.html">src/plugins/dev</a></td>
-	<td data-value="44.68" class="pic low">
-	<div class="chart"><div class="cover-fill" style="width: 44%"></div><div class="cover-empty" style="width: 56%"></div></div>
+	<td data-value="45.32" class="pic low">
+	<div class="chart"><div class="cover-fill" style="width: 45%"></div><div class="cover-empty" style="width: 55%"></div></div>
 	</td>
-	<td data-value="44.68" class="pct low">44.68%</td>
-	<td data-value="423" class="abs low">189/423</td>
+	<td data-value="45.32" class="pct low">45.32%</td>
+	<td data-value="417" class="abs low">189/417</td>
 	<td data-value="59.36" class="pct medium">59.36%</td>
 	<td data-value="283" class="abs medium">168/283</td>
 	<td data-value="36.76" class="pct low">36.76%</td>
 	<td data-value="68" class="abs low">25/68</td>
-	<td data-value="44.87" class="pct low">44.87%</td>
-	<td data-value="410" class="abs low">184/410</td>
+	<td data-value="45.54" class="pct low">45.54%</td>
+	<td data-value="404" class="abs low">184/404</td>
 	</tr>
 
 <tr>
 	<td class="file medium" data-value="src/plugins/frame"><a href="src/plugins/frame/index.html">src/plugins/frame</a></td>
-	<td data-value="69.23" class="pic medium">
-	<div class="chart"><div class="cover-fill" style="width: 69%"></div><div class="cover-empty" style="width: 31%"></div></div>
+	<td data-value="70.71" class="pic medium">
+	<div class="chart"><div class="cover-fill" style="width: 70%"></div><div class="cover-empty" style="width: 30%"></div></div>
 	</td>
-	<td data-value="69.23" class="pct medium">69.23%</td>
-	<td data-value="286" class="abs medium">198/286</td>
+	<td data-value="70.71" class="pct medium">70.71%</td>
+	<td data-value="280" class="abs medium">198/280</td>
 	<td data-value="83.93" class="pct high">83.93%</td>
 	<td data-value="193" class="abs high">162/193</td>
 	<td data-value="66.07" class="pct medium">66.07%</td>
 	<td data-value="56" class="abs medium">37/56</td>
-	<td data-value="70.41" class="pct medium">70.41%</td>
-	<td data-value="267" class="abs medium">188/267</td>
-	</tr>
-
-<tr>
-	<td class="file empty" data-value="src/plugins/frame/css"><a href="src/plugins/frame/css/index.html">src/plugins/frame/css</a></td>
-	<td data-value="0" class="pic empty">
-	<div class="chart"><div class="cover-fill" style="width: 0%"></div><div class="cover-empty" style="width: 100%"></div></div>
-	</td>
-	<td data-value="0" class="pct empty">0%</td>
-	<td data-value="0" class="abs empty">0/0</td>
-	<td data-value="0" class="pct empty">0%</td>
-	<td data-value="0" class="abs empty">0/0</td>
-	<td data-value="0" class="pct empty">0%</td>
-	<td data-value="0" class="abs empty">0/0</td>
-	<td data-value="0" class="pct empty">0%</td>
-	<td data-value="0" class="abs empty">0/0</td>
+	<td data-value="72.03" class="pct medium">72.03%</td>
+	<td data-value="261" class="abs medium">188/261</td>
 	</tr>
 
 <tr>
 	<td class="file medium" data-value="src/plugins/icons"><a href="src/plugins/icons/index.html">src/plugins/icons</a></td>
-	<td data-value="65.62" class="pic medium">
-	<div class="chart"><div class="cover-fill" style="width: 65%"></div><div class="cover-empty" style="width: 35%"></div></div>
+	<td data-value="67.02" class="pic medium">
+	<div class="chart"><div class="cover-fill" style="width: 67%"></div><div class="cover-empty" style="width: 33%"></div></div>
 	</td>
-	<td data-value="65.62" class="pct medium">65.62%</td>
-	<td data-value="288" class="abs medium">189/288</td>
+	<td data-value="67.02" class="pct medium">67.02%</td>
+	<td data-value="282" class="abs medium">189/282</td>
 	<td data-value="64.1" class="pct medium">64.1%</td>
 	<td data-value="156" class="abs medium">100/156</td>
 	<td data-value="71.15" class="pct medium">71.15%</td>
 	<td data-value="52" class="abs medium">37/52</td>
-	<td data-value="66.91" class="pct medium">66.91%</td>
-	<td data-value="266" class="abs medium">178/266</td>
+	<td data-value="68.46" class="pct medium">68.46%</td>
+	<td data-value="260" class="abs medium">178/260</td>
 	</tr>
 
 <tr>
 	<td class="file medium" data-value="src/plugins/thumbnails"><a href="src/plugins/thumbnails/index.html">src/plugins/thumbnails</a></td>
-	<td data-value="71.06" class="pic medium">
+	<td data-value="71.91" class="pic medium">
 	<div class="chart"><div class="cover-fill" style="width: 71%"></div><div class="cover-empty" style="width: 29%"></div></div>
 	</td>
-	<td data-value="71.06" class="pct medium">71.06%</td>
-	<td data-value="508" class="abs medium">361/508</td>
+	<td data-value="71.91" class="pct medium">71.91%</td>
+	<td data-value="502" class="abs medium">361/502</td>
 	<td data-value="70.75" class="pct medium">70.75%</td>
 	<td data-value="277" class="abs medium">196/277</td>
 	<td data-value="73.8" class="pct medium">73.8%</td>
 	<td data-value="126" class="abs medium">93/126</td>
-	<td data-value="72.12" class="pct medium">72.12%</td>
-	<td data-value="470" class="abs medium">339/470</td>
+	<td data-value="73.06" class="pct medium">73.06%</td>
+	<td data-value="464" class="abs medium">339/464</td>
 	</tr>
 
 <tr>
@@ -267,8 +265,8 @@
 	<td data-value="905" class="abs high">811/905</td>
 	<td data-value="80.65" class="pct high">80.65%</td>
 	<td data-value="579" class="abs high">467/579</td>
-	<td data-value="91.79" class="pct high">91.79%</td>
-	<td data-value="256" class="abs high">235/256</td>
+	<td data-value="90.23" class="pct high">90.23%</td>
+	<td data-value="256" class="abs high">231/256</td>
 	<td data-value="89.37" class="pct high">89.37%</td>
 	<td data-value="819" class="abs high">732/819</td>
 	</tr>
@@ -346,21 +344,6 @@
 	<td data-value="159" class="abs high">155/159</td>
 	<td data-value="96.18" class="pct high">96.18%</td>
 	<td data-value="655" class="abs high">630/655</td>
-	</tr>
-
-<tr>
-	<td class="file empty" data-value="src/ts/clay/builder/css"><a href="src/ts/clay/builder/css/index.html">src/ts/clay/builder/css</a></td>
-	<td data-value="0" class="pic empty">
-	<div class="chart"><div class="cover-fill" style="width: 0%"></div><div class="cover-empty" style="width: 100%"></div></div>
-	</td>
-	<td data-value="0" class="pct empty">0%</td>
-	<td data-value="0" class="abs empty">0/0</td>
-	<td data-value="0" class="pct empty">0%</td>
-	<td data-value="0" class="abs empty">0/0</td>
-	<td data-value="0" class="pct empty">0%</td>
-	<td data-value="0" class="abs empty">0/0</td>
-	<td data-value="0" class="pct empty">0%</td>
-	<td data-value="0" class="abs empty">0/0</td>
 	</tr>
 
 <tr>
@@ -534,13 +517,13 @@
 	<div class="chart"><div class="cover-fill" style="width: 95%"></div><div class="cover-empty" style="width: 5%"></div></div>
 	</td>
 	<td data-value="95.76" class="pct high">95.76%</td>
-	<td data-value="1937" class="abs high">1855/1937</td>
+	<td data-value="1935" class="abs high">1853/1935</td>
 	<td data-value="90.94" class="pct high">90.94%</td>
 	<td data-value="1668" class="abs high">1517/1668</td>
-	<td data-value="96.69" class="pct high">96.69%</td>
-	<td data-value="424" class="abs high">410/424</td>
+	<td data-value="95.99" class="pct high">95.99%</td>
+	<td data-value="424" class="abs high">407/424</td>
 	<td data-value="95.84" class="pct high">95.84%</td>
-	<td data-value="1853" class="abs high">1776/1853</td>
+	<td data-value="1851" class="abs high">1774/1851</td>
 	</tr>
 
 <tr>
@@ -655,17 +638,14 @@
             </div><!-- /wrapper -->
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
-                <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-27T01:16:19.780Z
+                <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
+                at 2026-12-27T02:41:31.907Z
             </div>
         <script src="prettify.js"></script>
-        <script>
-            window.onload = function () {
-                prettyPrint();
-            };
-        </script>
         <script src="sorter.js"></script>
         <script src="block-navigation.js"></script>
+        <script src="tooltip.js"></script>
+        <script src="init.js"></script>
     </body>
 </html>
     
