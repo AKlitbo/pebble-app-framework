@@ -75,7 +75,7 @@ export const CALENDAR_EVENT_SOURCE = {
   supportsMultiple: true,
   callerPermissions: ['Calendar'],
   suggestedRefreshIntervalSec: 300,
-} satisfies SourceDeclaration & { supportsMultiple: boolean; callerPermissions: string[]; suggestedRefreshIntervalSec: number };
+} satisfies SourceDeclaration & { suggestedRefreshIntervalSec: number };
 
 /** A text in both the shapes the built-in sends it in. */
 function textProperty(value: string): SourceProperty {

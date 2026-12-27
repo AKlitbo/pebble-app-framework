@@ -151,9 +151,11 @@ export interface DedupedSender {
  *
  * @param queueSend The queue every send goes through.
  * @param label What to call this sender in the log.
+ * @param onFail Called once a send has failed all its tries, for a feature whose other sends lean on
+ *   this one having landed, such as an icon the watch keeps only beside its reading.
  * @return The sender, holding what the watch last took.
  */
-export function createDedupedSender(queueSend: QueueSendFn, label: string): DedupedSender {
+export function createDedupedSender(queueSend: QueueSendFn, label: string, onFail?: () => void): DedupedSender {
   let held: string | null = null;
 
   return {
@@ -179,6 +181,7 @@ export function createDedupedSender(queueSend: QueueSendFn, label: string): Dedu
         () => {
           held = null;
           console.error(`${label}: send failed`);
+          onFail?.();
         }
       );
     },

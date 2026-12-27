@@ -115,3 +115,16 @@ export type Feature = {
    */
   messageKeys?: readonly string[];
 };
+
+/**
+ * Warns that a face lists a plugin feature but is built without its define, so the feature does
+ * nothing. Every plugin feature says it the same way.
+ *
+ * @param label What the log calls the feature, such as `Crypto`.
+ * @param name The feature's name as the face lists it, such as `crypto`.
+ * @param define The define it needs, such as `PLUGIN_CRYPTO`.
+ * @param without What the face goes without, such as `reads no crypto`.
+ */
+export function warnBuiltWithout(label: string, name: string, define: string, without: string): void {
+  console.warn(`${label}: this face lists the ${name} feature but is built without ${define}, so it ${without}. Add "${define}": 1 to the defines in its appinfo`);
+}

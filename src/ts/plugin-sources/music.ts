@@ -19,7 +19,7 @@
  * The page hook's wording lives here too, so a face built without `PLUGIN_MUSIC` carries none of it.
  */
 
-import { firstProperties, flag, image, text } from '../plugin-shapes/shapes';
+import { firstProperties, fitsSize, flag, image, text } from '../plugin-shapes/shapes';
 import { uuidKey } from './escape';
 import type { PluginSourceTexts } from './page';
 import { MUSIC_STANDARD } from './standard';
@@ -91,7 +91,7 @@ function watchArt(property: SourceProperty | undefined, size: ImageSize): MusicA
   }
 
   const art = image(property);
-  const fits = Boolean(art) && (art as MusicArtwork).width <= Math.min(size.w, WIRE_CAPS.MUSIC_ART_SIDE_MAX) && (art as MusicArtwork).height <= Math.min(size.h, WIRE_CAPS.MUSIC_ART_SIDE_MAX);
+  const fits = Boolean(art) && fitsSize(art as MusicArtwork, size, WIRE_CAPS.MUSIC_ART_SIDE_MAX);
 
   lastArt = { from, art: fits ? (art as MusicArtwork) : null };
   return lastArt.art;

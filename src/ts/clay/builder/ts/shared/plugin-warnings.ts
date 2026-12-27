@@ -22,7 +22,7 @@ import { CALLOUT_BADGE, CALLOUT_BOX } from '../../../callout-style';
 import { LINK } from '../../../control-style';
 
 /** A kind of data a panel can read from a plugin, by its name in the face's providers list. */
-export type PluginKind = 'weather' | 'stocks' | 'calendar' | 'music' | 'phone' | 'crypto';
+export type PluginKind = 'weather' | 'stocks' | 'calendar' | 'music' | 'phone' | 'crypto' | 'readings';
 
 /**
  * Where a kind's plugins stand as the page opens, the `PluginKindState` the plugin page records. It
@@ -90,6 +90,7 @@ export const KIND_NEEDS: ReadonlyArray<readonly [PluginKind, string]> = [
   ['stocks', 'a stock plugin'],
   ['crypto', 'a crypto plugin'],
   ['calendar', 'a calendar plugin'],
+  ['readings', 'the Preferences plugin'],
 ];
 
 /**

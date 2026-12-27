@@ -265,6 +265,16 @@ void test_cstring_is_clean_accepts_ending_on_the_last_byte(void)
     TEST_ASSERT_TRUE(result);
 }
 
+/** @brief A cut that lands inside a degree sign leaves it out whole, since half of one draws as a box. */
+void test_cstring_fit_whole_never_splits_a_character(void)
+{
+    char out[4];
+
+    cstring_fit_whole(out, "21\xc2\xb0" "C", sizeof(out));
+
+    TEST_ASSERT_EQUAL_STRING("21", out);
+}
+
 /** Unity needs each test naming, so a new one above is added here too. */
 int main(void)
 {
@@ -291,6 +301,7 @@ int main(void)
     RUN_TEST(test_cstring_setting_is_clean_refuses_empty_with_a_real_default);
     RUN_TEST(test_cstring_is_clean_refuses_one_that_never_ends);
     RUN_TEST(test_cstring_is_clean_accepts_ending_on_the_last_byte);
+    RUN_TEST(test_cstring_fit_whole_never_splits_a_character);
 
     return UNITY_END();
 }

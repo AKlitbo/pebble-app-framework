@@ -91,6 +91,21 @@ bool readout_date_day_first(void);
 const char *readout_moment(char *out, size_t n, time_t at);
 
 /**
+ * @brief Writes one complication slot's reading, and says what goes beside it.
+ *
+ * A timestamp goes through readout_moment(). Text, a number, and a yes or no write what the phone sent.
+ * An empty slot, one waiting on a permission, one no plugin on the phone can read, an
+ * unavailable one, and a slot the face does not show write "--", as readings_slot_shows() picks. A
+ * panel tells those apart through readings_store_slot().
+ *
+ * @param[out] out Output buffer.
+ * @param n Buffer size.
+ * @param index The slot, 0 for the first.
+ * @return The unit to draw beside the value, AM or PM beside a 12-hour time, or NULL for nothing.
+ */
+const char *readout_reading(char *out, size_t n, uint8_t index);
+
+/**
  * @brief Format the heart rate, or "--" when there is no reading.
  *
  * @param[out] out Output buffer.
@@ -161,7 +176,7 @@ void readout_lon(char *out, size_t n);
  *
  * A face built without the phone battery keys always gets "--", and so does one whose phone reports
  * no plugin serving the battery. A face that wants to say so checks phone_store_no_plugin() and
- * writes its own words, such as "PLUGINS OFF".
+ * writes its own words, such as "NO PLUGIN".
  *
  * @param[out] out Output buffer.
  * @param n Buffer size.

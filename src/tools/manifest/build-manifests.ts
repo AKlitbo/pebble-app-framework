@@ -414,8 +414,8 @@ export function checkPluginApp(config: Appinfo, face: string): void {
  *
  * The SDK reads everything about a plugin from its pebble block, projectType included. usesPermissions
  * and the plugin block go in as the appinfo writes them, since each permission's reason and required
- * flag, and each source's callerPermissions, are the Pebble app's to read and the framework's types
- * would drop them.
+ * flag, and every field of a source, are the Pebble app's to read, including any the framework's
+ * types do not name.
  *
  * @param config The plugin app's appinfo, checked by checkPluginApp.
  * @param rootPkg The author, and the version the plugin app builds as.

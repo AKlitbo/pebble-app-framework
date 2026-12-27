@@ -62,4 +62,35 @@ export function askWants(ask: unknown): boolean | null {
   return Number(ask) !== 0;
 }
 
-export default { wantedKey, readWanted, saveWanted, askWants };
+/**
+ * Which slots the watch shows, for a kind it asks for by slot rather than as a whole.
+ * @param key The kind's key, from `wantedKey`.
+ * @return The mask or the whole ask the watch last sent, as `saveWantedMask` kept it, or null when it
+ *   never sent one or storage fails.
+ */
+export function readWantedMask(key: string): number | null {
+  try {
+    const kept = localStorage.getItem(key);
+    const mask = kept === null ? NaN : Number(kept);
+
+    return Number.isInteger(mask) && mask >= 0 ? mask : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Keeps the mask the watch last sent, or the whole ask for a kind that packs more beside the mask,
+ * such as the readings' icon size. A phone that refuses the write keeps it for this session only.
+ * @param key The kind's key, from `wantedKey`.
+ * @param mask The slots the watch shows, bit 0 for the first, or the whole ask.
+ */
+export function saveWantedMask(key: string, mask: number): void {
+  try {
+    localStorage.setItem(key, String(mask));
+  } catch {
+    // the session still follows it, and the next ask from the watch says it again
+  }
+}
+
+export default { wantedKey, readWanted, saveWanted, askWants, readWantedMask, saveWantedMask };

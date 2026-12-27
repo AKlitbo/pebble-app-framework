@@ -54,6 +54,11 @@
 #else
 #define SYSTEM_STORE_LISTENS_CRYPTO 0 ///< the face does not declare CRYPTO_REQUEST
 #endif
+#if defined(HAS_MESSAGE_KEY_READINGS_REQUEST)
+#define SYSTEM_STORE_LISTENS_READINGS 1 ///< the face declares READINGS_REQUEST, so that store listens
+#else
+#define SYSTEM_STORE_LISTENS_READINGS 0 ///< the face does not declare READINGS_REQUEST
+#endif
 #if defined(HAS_MESSAGE_KEY_FRAME_REQUEST)
 #define SYSTEM_STORE_LISTENS_FRAMES 1 ///< the face declares FRAME_REQUEST, so the served frame link listens
 #else
@@ -64,7 +69,7 @@
 #define SYSTEM_STORE_LINK_LISTENER_COUNT                                                                \
     (SYSTEM_STORE_LISTENS_PHONE + SYSTEM_STORE_LISTENS_MUSIC + SYSTEM_STORE_LISTENS_WEATHER +            \
      SYSTEM_STORE_LISTENS_STOCK + SYSTEM_STORE_LISTENS_CALENDAR + SYSTEM_STORE_LISTENS_CRYPTO +           \
-     SYSTEM_STORE_LISTENS_FRAMES)
+     SYSTEM_STORE_LISTENS_READINGS + SYSTEM_STORE_LISTENS_FRAMES)
 
 /// How many slots the list holds, one for each store that listens and one spare for the face's own
 #define SYSTEM_STORE_LINK_LISTENER_SLOTS (SYSTEM_STORE_LINK_LISTENER_COUNT + 1)
@@ -136,8 +141,8 @@ void system_store_on_reconnect(void (*cb)(void));
  * It runs after the face's buzz and its reconnect callback, and never for the first reading at
  * launch. It reads the link with system_store_bluetooth, which already holds the new state. Adding
  * the same function twice does nothing. The list exists only on a face with the phone battery, now
- * playing, weather, stock, or calendar request keys, whose stores add themselves from their init. It
- * keeps one slot spare for a listener of the face's own.
+ * playing, weather, stock, calendar, crypto, readings, or served frame request keys, whose stores add
+ * themselves from their init. It keeps one slot spare for a listener of the face's own.
  *
  * @param listener The function to run. NULL is ignored.
  */

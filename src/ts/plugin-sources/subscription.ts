@@ -197,6 +197,9 @@ export function createSourceSubscription(options: SubscriptionOptions): SourceSu
   const quickRetryOn = options.quickRetry !== false;
   const storageKey = `pluginSource:${category}/${item}`;
 
+  // a unit that is not the kind's own keeps its state in memory, away from the key its page reads
+  const savesState = options.saveState !== false;
+
   // in plugin mode, from start() until stop()
   let wanted = false;
   let running = false;
@@ -226,7 +229,7 @@ export function createSourceSubscription(options: SubscriptionOptions): SourceSu
   /** The state as last saved, read from the store the first time it is asked for. */
   function loadState(): SourceState {
     if (!savedState) {
-      savedState = readStored(storageKey);
+      savedState = savesState ? readStored(storageKey) : { ...EMPTY_STATE };
     }
 
     return savedState;
@@ -242,6 +245,11 @@ export function createSourceSubscription(options: SubscriptionOptions): SourceSu
     const after = { ...before, ...change };
 
     if (after.pluginUuid === before.pluginUuid && after.lastError === before.lastError && after.lastEmpty === before.lastEmpty) {
+      return;
+    }
+
+    if (!savesState) {
+      savedState = after;
       return;
     }
 

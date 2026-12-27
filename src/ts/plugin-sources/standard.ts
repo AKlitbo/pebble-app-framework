@@ -113,4 +113,15 @@ export function servesItem(plugins: PluginSummary[], category: string, item: str
   return Array.isArray(plugins) && plugins.some((plugin) => declarationsFor(plugin, category, item).length > 0);
 }
 
-export default { declaresStandard, servesItem, WEATHER_STANDARD, CALENDAR_STANDARD, STOCK_STANDARD, PHONE_STANDARD, MUSIC_STANDARD };
+/**
+ * The readings each complication pick carries, which the Pebble app's own Preferences plugin sends
+ * for `preferences/complications`.
+ */
+export const PICKS_STANDARD: StandardReadings = {
+  category: ['shortText'],
+  item: ['shortText'],
+  index: ['numericValue'],
+  property: ['shortText'],
+};
+
+export default { PICKS_STANDARD, declaresStandard, servesItem, WEATHER_STANDARD, CALENDAR_STANDARD, STOCK_STANDARD, PHONE_STANDARD, MUSIC_STANDARD };

@@ -16,6 +16,7 @@ The stores live under `src/c/pebble/io/stores/`:
 | [Health](health-store.md) | heart rate, steps, sleep, and activity | the watch's health service |
 | [Phone](phone-and-music-stores.md) | the phone's own battery | the phone, from a Pebble app plugin |
 | [Music](phone-and-music-stores.md#what-is-playing) | what the phone is playing | the phone, from a Pebble app plugin |
+| [Readings](readings-store.md) | the Pebble app's complication readings | the phone, from Pebble app plugins |
 
 ## The Shape Every Store Takes
 
@@ -39,7 +40,7 @@ weather_store_subscribe(engine_mark_dirty);
 
 **Getters with No-Data Values.** Each reading has its own getter, and a reading that can be missing has a value that says so: -1 for a count or a percent, `WEATHER_NO_TEMP` for a temperature, and an empty string for text. A temperature needs its own value, since it can be negative and 0 is a real one. A panel checks for it and draws dashes, so a watch that has not heard from the phone yet never shows a 0 that looks real.
 
-**Reconfigure.** The time, weather, stock, crypto, and calendar stores take new rules after launch through their `_reconfigure` call, which a face runs from its settings handler. It swaps the time store's ticker, or changes how often a store polls, without losing the reading it holds. Only init decides whether a store is live. A reconfigure can switch a live store off and on again. A store its init started with `live` false stays seeded whatever `live` the reconfigure passes, so a face hands a reconfigure the same rules in a screenshot build as in a release. A store whose init never ran ignores a reconfigure. The other stores take nothing from settings once they start. The system store's buzz on a connection change reads its settings at the moment it buzzes, so it needs no reconfigure either.
+**Reconfigure.** The time, weather, stock, crypto, calendar, and readings stores take new rules after launch through their `_reconfigure` call, which a face runs from its settings handler. It swaps the time store's ticker, changes how often a store polls, or changes which readings the face shows, without losing the reading it holds. Only init decides whether a store is live. A reconfigure can switch a live store off and on again. A store its init started with `live` false stays seeded whatever `live` the reconfigure passes, so a face hands a reconfigure the same rules in a screenshot build as in a release. A store whose init never ran ignores a reconfigure. The other stores take nothing from settings once they start. The system store's buzz on a connection change reads its settings at the moment it buzzes, so it needs no reconfigure either.
 
 ## Seeded for Screenshots
 
@@ -108,7 +109,7 @@ The epoch is counted in UTC, so the deadlines fall on UTC's hours. In a time zon
 
 **After a Lost Connection.** The phone's PebbleKit JS may be closed the whole time the phone is away, so a reading can go stale while the watch waits. Each polling store catches itself up when the phone comes back. Its init adds it as a link listener on the [system store](system-store.md#the-phone-connection), and on a return it asks for its reading only when there is none, or the reading is at least the store's own interval old. So bluetooth dropping in and out never fetches faster than the normal polling, which matters most for a stock provider with a daily limit. The face writes nothing for it.
 
-`store_poll_reconnect` in `store_poll.h` decides, on the interval the store holds now, so a settings save that changes the interval moves the check with it. A store that is not live never asks, so a seeded store keeps its fixture, and a store whose polling is off stays quiet. The catch-up leaves the deadline where it was. `store_poll_reconnect_due` holds the age check alone, for a face's own polling that wants the same rule.
+`store_poll_reconnect` in `store_poll.h` decides, on the interval the store holds now, so a settings save that changes the interval moves the check with it. A store that is not live never asks, so a seeded store keeps its fixture, and a store whose polling is off stays quiet. The catch-up leaves the deadline where it was. `store_poll_reconnect_due` holds the age check alone, so a face's own polling store can use the same rule.
 
 A clock set back can make a saved reading's age negative. That counts as no reading, so the reconnect asks once and the answer puts the age right.
 

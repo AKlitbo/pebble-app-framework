@@ -1,8 +1,8 @@
 /**
  * Wire packing for the AppMessage strips.
  *
- * Turns the parsed weather forecast, stock, and calendar structures into the
- * byte layouts the watch decodes. The field order and widths here are a contract
+ * Turns the parsed weather forecast, stock, calendar, now playing, and plugin reading structures
+ * into the byte layouts the watch decodes. The field order and widths here are a contract
  * with the C side: change one and the matching decoder has to change too.
  */
 
@@ -45,6 +45,36 @@ export const WIRE_CAPS = {
   MUSIC_ART_SIDE_MAX: 100,
   /** How many colours now playing art's palette can hold, which is all a 4-bit pixel can name. */
   MUSIC_ART_COLOURS_MAX: 16,
+  /** How many plugin readings the readings strip can carry, one for each of the Pebble app's complication slots. */
+  READINGS_SLOTS_MAX: 5,
+  /** How long a reading's instance name can be, in UTF-8 bytes, such as a weather place. */
+  READINGS_NAME_MAX: 10,
+  /** How long a reading's label can be, in UTF-8 bytes, its property's name made readable. */
+  READINGS_LABEL_MAX: 16,
+  /** How long a reading's value can be, in UTF-8 bytes, room for a weather condition such as PARTLY CLOUDY. */
+  READINGS_VALUE_MAX: 16,
+  /** How long a reading's unit can be, in UTF-8 bytes, room for one such as L/100KM. */
+  READINGS_UNIT_MAX: 10,
+  /** How wide or tall a reading's icon can be, in pixels. A face asks for its own size up to this. */
+  READINGS_ICON_SIDE_MAX: 32,
+  /** A reading with no range ships this in place of its gauge, so the watch draws no bar. */
+  READINGS_NO_GAUGE: 255,
+  /** A slot with no pick in it. */
+  READINGS_KIND_EMPTY: 0,
+  /** A reading shown as its text. */
+  READINGS_KIND_TEXT: 1,
+  /** A reading that is a number, with its unit beside it and a gauge when it has a range. */
+  READINGS_KIND_NUMBER: 2,
+  /** A moment, sent as its epoch, which the watch writes as a time or a weekday when it draws. */
+  READINGS_KIND_TIMESTAMP: 3,
+  /** A yes or no reading, sent as ON or OFF. */
+  READINGS_KIND_BOOLEAN: 4,
+  /** A pick whose source waits on a permission the wearer has not given yet. */
+  READINGS_KIND_WAITING: 5,
+  /** A pick the phone cannot read because the Pebble app has its plugins turned off. */
+  READINGS_KIND_NO_PLUGIN: 6,
+  /** A pick nothing on the phone can serve or the face can draw. The highest kind, so the watch reads any kind past it as this one. */
+  READINGS_KIND_UNAVAILABLE: 7,
   /** A forecast column with no reading ships this marker so the watch draws a placeholder. */
   FORECAST_NO_TEMP: -1000,
   /** The phone's battery level for no reading, such as before the plugin's first update. */
@@ -129,31 +159,79 @@ function isModifier(code: number): boolean {
     (code >= 0x1f3fb && code <= 0x1f3ff) || code === 0x20e3 || (code >= 0xe0020 && code <= 0xe007f);
 }
 
+/** Tells whether the watch can draw one character, passed as a string of one code point. */
+export type CharTest = (char: string) => boolean;
+
+// characters with no fold of their own that read as a plain one. a minus some phones write for a
+// negative number would otherwise drop and turn -5 into 5. the micro sign folds to a Greek letter,
+// so it goes as the u that units are written with when there is no micro sign
+const PLAIN_FORMS: Record<string, string> = {
+  '\u2212': '-',
+  '\u2013': '-',
+  '\u2014': '-',
+  '\u00b5': 'u',
+  '\u03bc': 'u',
+};
+
+/** Printable ASCII, the one set every watch font carries. */
+function isPrintableAscii(char: string): boolean {
+  return /^[\x20-\x7e]$/.test(char);
+}
+
+/** How many bytes a text takes as UTF-8. */
+function utf8Length(text: string): number {
+  let length = 0;
+
+  for (let i = 0; i < text.length;) {
+    const code = text.codePointAt(i) as number;
+
+    i += code > 0xffff ? 2 : 1;
+    length += code < 0x80 ? 1 : code < 0x800 ? 2 : code < 0x10000 ? 3 : 4;
+  }
+
+  return length;
+}
+
 /**
- * Flattens text to printable ASCII, which is all the watch fonts carry a glyph for.
+ * The plainer form of a character the watch cannot draw, or an empty string when it has none.
  *
- * Each character is read on its own. NFD splits a letter from its accent, so dropping the accent
- * leaves the plain letter behind and Reunion spelled with one goes over as Reunion. Anything else
- * ASCII has no room for becomes one question mark.
+ * A few characters have a plain form by hand. The rest go through NFKD, which splits a letter from
+ * its accent and turns a superscript or a full-width letter into its plain form, and the accents are
+ * dropped.
+ */
+function foldChar(char: string): string {
+  return PLAIN_FORMS[char] ?? char.normalize('NFKD').replace(/[\u0300-\u036f]/g, '');
+}
+
+/**
+ * Fits text to what the watch can draw, in the room a field has.
+ *
+ * Each character is read on its own. One the watch can draw goes as it is. One it cannot is folded,
+ * so Reunion spelled with an accent goes over as Reunion, and `²` as `2`. One with no fold it can
+ * draw becomes `missing`.
  *
  * The walk goes by code point, so an emoji is one character rather than the two halves JS stores
  * it as. The pieces that only shape the character before them are dropped, and so is whatever a
- * joiner glues on, so a family emoji built from several people is still one question mark. A flag
+ * joiner glues on, so a family emoji built from several people is still one character. A flag
  * is a pair of letters that reads as one, and goes over as one too. The fields on the watch are short,
  * from 11 characters for a stock label to 24 for an event title, so each extra mark would cost the
  * text a real letter.
  *
- * @param text The text to flatten.
- * @param max How many characters the field on the watch holds. Left out, the result runs on.
- * @return The flattened text, no longer than max.
+ * @param text The text to fit.
+ * @param keeps Whether the watch can draw a character.
+ * @param max How many UTF-8 bytes the field on the watch holds. Left out, the result runs on. The
+ *   text is cut on a character boundary, so a character is never split in half.
+ * @param missing What a character with no drawable form becomes, such as `?`, or an empty string to drop it.
+ * @return The fitted text, no longer than max in UTF-8 bytes.
  */
-function toAscii(text: string, max?: number): string {
+function fitText(text: string, keeps: CharTest, max?: number, missing = '?'): string {
   const limit = max === undefined ? Infinity : max;
   let out = '';
+  let used = 0;
   let joined = false;
   let flagOpen = false;
 
-  for (let i = 0; i < text.length && out.length < limit;) {
+  for (let i = 0; i < text.length && used < limit;) {
     const code = text.codePointAt(i) as number;
 
     i += code > 0xffff ? 2 : 1;
@@ -177,13 +255,91 @@ function toAscii(text: string, max?: number): string {
 
     flagOpen = isFlagHalf;
 
-    // an accented letter splits into the letter and its accent, and only the letter is kept
-    const plain = String.fromCodePoint(code).normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const char = String.fromCodePoint(code);
+    let piece = missing;
 
-    out += /^[\x20-\x7e]+$/.test(plain) ? plain.slice(0, limit - out.length) : '?';
+    // half of a pair JS stores a character outside the basic plane in, left alone by a broken string,
+    // is no character at all, and written out it would not be UTF-8, which the watch draws as nothing
+    const isLoneHalf = code >= 0xd800 && code <= 0xdfff;
+
+    if (isLoneHalf) {
+      piece = missing;
+    } else if (keeps(char)) {
+      piece = char;
+    } else {
+      const folded = foldChar(char);
+
+      if (folded !== '' && Array.from(folded).every(keeps)) {
+        piece = folded;
+      }
+    }
+
+    // a fold of several characters is cut to the room left, a character at a time
+    for (const part of Array.from(piece)) {
+      const size = utf8Length(part);
+
+      if (used + size > limit) {
+        return out;
+      }
+
+      out += part;
+      used += size;
+    }
   }
 
   return out;
+}
+
+/**
+ * Flattens text to printable ASCII, which every watch font carries a glyph for. Anything with no
+ * ASCII form becomes one question mark.
+ *
+ * @param text The text to flatten.
+ * @param max How many characters the field on the watch holds. Left out, the result runs on.
+ * @return The flattened text, no longer than max.
+ */
+function toAscii(text: string, max?: number): string {
+  return fitText(text, isPrintableAscii, max);
+}
+
+/** Encodes text as UTF-8 bytes. PebbleKit JS has no TextEncoder on every phone, so it is done here. */
+function utf8Bytes(text: string): number[] {
+  const bytes: number[] = [];
+
+  for (let i = 0; i < text.length;) {
+    const code = text.codePointAt(i) as number;
+
+    i += code > 0xffff ? 2 : 1;
+
+    if (code < 0x80) {
+      bytes.push(code);
+    } else if (code < 0x800) {
+      bytes.push(0xc0 | (code >> 6), 0x80 | (code & 0x3f));
+    } else if (code < 0x10000) {
+      bytes.push(0xe0 | (code >> 12), 0x80 | ((code >> 6) & 0x3f), 0x80 | (code & 0x3f));
+    } else {
+      bytes.push(0xf0 | (code >> 18), 0x80 | ((code >> 12) & 0x3f), 0x80 | ((code >> 6) & 0x3f), 0x80 | (code & 0x3f));
+    }
+  }
+
+  return bytes;
+}
+
+/** Anything but a control character, for text that was already fitted to the face's fonts. */
+function isNotControl(char: string): boolean {
+  const code = char.codePointAt(0) as number;
+
+  return code >= 0x20 && code !== 0x7f && !(code >= 0x80 && code < 0xa0);
+}
+
+/**
+ * Pushes a length byte then the text as UTF-8, cut to the field's bytes on a character boundary. A
+ * reading's text was already fitted to the face's fonts, so only control characters are dropped here.
+ */
+function pushUtf8(bytes: number[], text: string, max: number): void {
+  const encoded = utf8Bytes(fitText(text, isNotControl, max, ''));
+
+  bytes.push(encoded.length, ...encoded);
 }
 
 /**
@@ -374,12 +530,13 @@ function packCalendarStrip(events: CalendarEvent[] | null): number[] | null {
   return bytes;
 }
 
-/** The three bytes in front of now playing art: its width, its height, and how many colours its palette holds. */
+/** The three bytes in front of a bitmap: its width, its height, and how many colours its palette holds. */
 export const MUSIC_ART_HEADER = 3;
 
 /**
- * Now playing art as the packer takes it, the same as `MusicArtwork` in plugin-sources/types.ts. It is
- * written out here since the build's tools load this file, and that one reaches the phone's globals.
+ * A bitmap as the packer takes it, the same as `MusicArtwork` in plugin-sources/types.ts and what
+ * `image()` and `icon()` read. It is written out here since the build's tools load this file, and
+ * that one reaches the phone's globals.
  */
 export interface PackableArt {
   width: number;
@@ -389,23 +546,139 @@ export interface PackableArt {
 }
 
 /**
- * Packs now playing art for the watch, or the marker that clears it.
+ * Lays out a bitmap for the watch, or the marker for none.
  *
  * The layout is [width][height][colours] then the palette, one GColor8 byte per colour, then the
  * pixels as the watch's own 4-bit palettized bitmap holds them, two to a byte with the even x in the
- * high nibble and each row padded to a whole byte. No art goes as a width and height of 0, rather
- * than an empty array, since a bridge can drop a tuple with nothing in it. The art was checked when
- * it was read, so this only lays it out.
- *
- * @param art The art, or null for none.
- * @return The bytes for `MUSIC_ARTWORK`.
+ * high nibble and each row padded to a whole byte. None goes as a width and height of 0, rather than
+ * an empty array, since a bridge can drop a tuple with nothing in it. The bitmap was checked when it
+ * was read, so this only lays it out.
  */
-function packMusicArt(art: PackableArt | null | undefined): number[] {
+function packBitmap(art: PackableArt | null | undefined): number[] {
   if (!art) {
     return [0, 0, 0];
   }
 
   return [art.width, art.height, art.palette.length, ...art.palette, ...art.pixels];
+}
+
+/**
+ * Packs now playing art for the watch, or the marker that clears it, in `packBitmap`'s layout.
+ *
+ * @param art The art, or null for none.
+ * @return The bytes for `MUSIC_ARTWORK`.
+ */
+function packMusicArt(art: PackableArt | null | undefined): number[] {
+  return packBitmap(art);
+}
+
+/** One plugin reading as the packer takes it, already turned into text and a gauge for the watch. */
+export interface PackableReading {
+  /** One of the `READINGS_KIND_` values. */
+  kind: number;
+  /** The instance's name, such as a weather place, or empty. */
+  name: string;
+  /** The property's name made readable, such as BATTERY LEVEL. */
+  label: string;
+  /** The reading as text. Empty for a timestamp, which the watch writes from the epoch. */
+  value: string;
+  /** The unit beside a number, such as % or BPM, or empty. */
+  unit: string;
+  /** 0 to 100 along the reading's range, or null when it has none. */
+  gauge: number | null;
+  /** The moment, in epoch seconds, for a timestamp. 0 otherwise. */
+  epoch: number;
+}
+
+/**
+ * Packs the plugin readings into the wire bytes the watch decodes.
+ *
+ * Layout: [count] then per slot, in slot order, [kind][gauge][epoch int32 LE] then the name, the
+ * label, the value, and the unit, each a length byte and its UTF-8. A reading with no range ships
+ * `READINGS_NO_GAUGE`, and any other gauge is held to 0 to 100. Each text is cut to its field's bytes
+ * on a character boundary. The texts go as they come, apart from control characters, so a `°` the
+ * face can draw reaches it. The caller fits all four to the face's fonts first, the value and unit
+ * through `readingOf` and the name and label through `fitReadingText`, since anything left unfitted
+ * goes as it is.
+ *
+ * @param slots The readings in slot order, or null when there are none to send.
+ * @return The packed wire bytes, or null when there is nothing to send.
+ */
+function packReadingsStrip(slots: PackableReading[] | null | undefined): number[] | null {
+  if (!slots) {
+    return null;
+  }
+
+  const kept = slots.slice(0, WIRE_CAPS.READINGS_SLOTS_MAX);
+  const bytes = [kept.length];
+
+  for (let index = 0; index < kept.length; index++) {
+    const slot = kept[index];
+    const gauge = slot && typeof slot.gauge === 'number' && Number.isFinite(slot.gauge) ? Math.min(100, Math.max(0, Math.round(slot.gauge))) : WIRE_CAPS.READINGS_NO_GAUGE;
+
+    bytes.push(slot ? slot.kind & 0xff : WIRE_CAPS.READINGS_KIND_EMPTY, gauge);
+    bytes.push(...leBytes(clampInt(slot ? slot.epoch : 0, 32), 4));
+    pushUtf8(bytes, String((slot && slot.name) || ''), WIRE_CAPS.READINGS_NAME_MAX);
+    pushUtf8(bytes, String((slot && slot.label) || ''), WIRE_CAPS.READINGS_LABEL_MAX);
+    pushUtf8(bytes, String((slot && slot.value) || ''), WIRE_CAPS.READINGS_VALUE_MAX);
+    pushUtf8(bytes, String((slot && slot.unit) || ''), WIRE_CAPS.READINGS_UNIT_MAX);
+  }
+
+  return bytes;
+}
+
+/**
+ * Packs one slot's icon for the watch, or the marker that clears it.
+ *
+ * Layout: [slot][flags] then the bitmap in `packBitmap`'s layout. Bit 0 of the flags is set for an
+ * icon the watch tints to the panel, and clear for a colour image it draws as sent. No bitmap clears
+ * the slot's icon, which is how the watch learns a pick changed to one with none.
+ *
+ * A plugin only answers at about the size asked for, so a bitmap past `READINGS_ICON_SIDE_MAX` goes
+ * as the clear marker. The watch would refuse it and keep the last pick's icon beside the new reading.
+ *
+ * @param slot The slot, 0 to `READINGS_SLOTS_MAX` - 1.
+ * @param bitmap The icon or image, or null for none.
+ * @param tint Whether it is an icon to tint rather than a colour image.
+ * @return The bytes for `READINGS_ICON`.
+ */
+function packReadingIcon(slot: number, bitmap: PackableArt | null | undefined, tint: boolean): number[] {
+  const fits = bitmap && bitmap.width <= WIRE_CAPS.READINGS_ICON_SIDE_MAX && bitmap.height <= WIRE_CAPS.READINGS_ICON_SIDE_MAX;
+
+  return [slot & 0xff, tint ? 1 : 0, ...packBitmap(fits ? bitmap : null)];
+}
+
+/** What the watch asks for its readings: the slots it shows, and the size it draws an icon at, 0 by 0 for none said. */
+export interface ReadingsAsk {
+  mask: number;
+  width: number;
+  height: number;
+}
+
+/**
+ * Reads the watch's `READINGS_REQUEST`, which `readings_wire_ask` packs on the watch.
+ *
+ * Layout: the mask in bits 0 to 7, the icon's width in bits 8 to 15, and its height in bits 16 to 23.
+ * Bits past `READINGS_SLOTS_MAX` in the mask are dropped, and so is a side past
+ * `READINGS_ICON_SIDE_MAX`, which reads as 0, the same as a size the watch did not say.
+ *
+ * @param ask The ask's value off the message.
+ * @return The ask, or null for a value that is not a whole number from 0 up.
+ */
+function readReadingsAsk(ask: unknown): ReadingsAsk | null {
+  const packed = Number(ask);
+
+  if (ask === null || ask === undefined || ask === '' || !Number.isInteger(packed) || packed < 0) {
+    return null;
+  }
+
+  const side = (shift: number) => {
+    const value = Math.floor(packed / 2 ** shift) % 256;
+
+    return value <= WIRE_CAPS.READINGS_ICON_SIDE_MAX ? value : 0;
+  };
+
+  return { mask: packed % 256 & ((1 << WIRE_CAPS.READINGS_SLOTS_MAX) - 1), width: side(8), height: side(16) };
 }
 
 export default {
@@ -415,6 +688,10 @@ export default {
   placesFor,
   packCalendarStrip,
   packMusicArt,
+  packReadingsStrip,
+  packReadingIcon,
+  readReadingsAsk,
   toAscii,
+  fitText,
   STOCK_SLOTS_MAX,
 };

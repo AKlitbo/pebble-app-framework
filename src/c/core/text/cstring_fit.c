@@ -6,6 +6,30 @@
  */
 #include "text/cstring_fit.h"
 
+void cstring_fit_whole(char *dst, const char *src, size_t size)
+{
+    if (size == 0)
+    {
+        return;
+    }
+
+    size_t len = src ? strlen(src) : 0;
+    if (len > size - 1)
+    {
+        len = size - 1;
+
+        // a byte of the form 10xxxxxx carries on the character before it, so the cut backs up past
+        // every one of them to the byte that starts the character, and leaves that out too
+        while (len > 0 && ((unsigned char)src[len] & 0xC0) == 0x80)
+        {
+            len--;
+        }
+    }
+
+    memcpy(dst, src ? src : "", len);
+    dst[len] = '\0';
+}
+
 void copy_bounded(char *dst, uint8_t cap, const uint8_t *src, uint8_t len)
 {
     if (cap == 0)

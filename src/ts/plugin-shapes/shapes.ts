@@ -10,13 +10,17 @@
  * plugin-sources taken out of its build, and a plugin app's code cannot reach into it.
  */
 
-import type { ImageShape, NumericValueShape, SeriesShape, SourceEnvelope, SourceInstance, SourceProperty } from '../plugin-sources/types';
+import type { ImageShape, ImageSize, NumericValueShape, SeriesShape, SourceEnvelope, SourceInstance, SourceProperty } from '../plugin-sources/types';
 import { WIRE_CAPS } from '../pkjs/wire';
 
 /** A number read off a `numericValue`, with its unit when the plugin gave one. */
 export interface NumericReading {
   value: number;
   unit: string | undefined;
+  /** The bottom of the range the plugin gave beside it, when it gave a finite one. */
+  min?: number;
+  /** The top of the range the plugin gave beside it, when it gave a finite one. */
+  max?: number;
 }
 
 // the shapes a series can carry values in, which all share its one axis
@@ -27,7 +31,7 @@ const SERIES_SHAPES = ['numericValue', 'shortText', 'longText', 'timestamp'];
 // offsets a mapper adds before it builds a Date, which would throw on a value past its range
 const MOMENT_MAX = 7258118400;
 
-/** A bitmap read off an `image`, with both parts decoded to bytes and checked against each other. */
+/** A bitmap read off an `image` or an `icon`, with both parts decoded to bytes and checked against each other. */
 export interface ImageReading {
   width: number;
   height: number;
@@ -107,7 +111,8 @@ export function text(property: SourceProperty | undefined, prefer: 'long' | 'sho
  * Reads a property's `numericValue`.
  *
  * @param property The property off an instance, which may be missing.
- * @return The number and its unit, or undefined when there is no usable number.
+ * @return The number and its unit, with `min` and `max` when the plugin gave finite ones, or undefined
+ *   when there is no usable number.
  */
 export function numeric(property: SourceProperty | undefined): NumericReading | undefined {
   if (!property || typeof property !== 'object') {
@@ -120,7 +125,31 @@ export function numeric(property: SourceProperty | undefined): NumericReading | 
     return undefined;
   }
 
-  return reading(shape.value, shape.unit);
+  const result = reading(shape.value, shape.unit);
+  const min = finite(shape.min);
+  const max = finite(shape.max);
+
+  // the range only goes on when the plugin gave one, so a reading with none carries no min or max
+  if (result && min !== undefined) {
+    result.min = min;
+  }
+
+  if (result && max !== undefined) {
+    result.max = max;
+  }
+
+  return result;
+}
+
+/**
+ * Reads one text shape of a property and no other, where `text` falls back from one to the other.
+ *
+ * @param property The property off an instance, which may be missing.
+ * @param shape Which text shape to read.
+ * @return The text, or undefined when that shape is missing or blank.
+ */
+export function textShape(property: SourceProperty | undefined, shape: 'shortText' | 'longText'): string | undefined {
+  return property && typeof property === 'object' ? words(property[shape]) : undefined;
 }
 
 /**
@@ -175,37 +204,54 @@ export function base64Bytes(encoded: unknown): number[] | undefined {
 }
 
 /**
- * Reads a bitmap off a property's `image`, the watch's own 4-bit palettized layout.
+ * Checks a bitmap in the watch's own 4-bit colour-table layout and reads its parts.
  *
  * The width and the height have to be whole numbers from 1 up, the palette 1 to 16 bytes, all a 4-bit
- * pixel can name, and the
- * pixels exactly the rows the size calls for, each `ceil(width / 2)` bytes. Anything else is no image,
- * since a bitmap built from a short run would draw whatever memory followed it.
- *
- * @param property The property, which may be missing or carry anything.
- * @return The image, or undefined when there is none or it does not check out.
+ * pixel can name, and the pixels exactly the rows the size calls for, each `ceil(width / 2)` bytes.
+ * Anything else is no bitmap, since one built from a short run would draw whatever memory followed it.
+ * The shape may be missing or carry anything, and it gives back undefined when there is none or it does
+ * not check out.
  */
-export function image(property: SourceProperty | undefined): ImageReading | undefined {
-  const shape: ImageShape | undefined = property && typeof property === 'object' && property.image && typeof property.image === 'object' ? property.image : undefined;
-
-  if (!shape) {
+function bitmap(shape: unknown): ImageReading | undefined {
+  if (!shape || typeof shape !== 'object') {
     return undefined;
   }
 
-  const { width, height } = shape;
+  const { width, height, palette: encodedPalette, pixels: encodedPixels } = shape as ImageShape;
 
   if (!Number.isInteger(width) || !Number.isInteger(height) || (width as number) < 1 || (height as number) < 1) {
     return undefined;
   }
 
-  const palette = base64Bytes(shape.palette);
-  const pixels = base64Bytes(shape.pixels);
+  const palette = base64Bytes(encodedPalette);
+  const pixels = base64Bytes(encodedPixels);
 
   if (!palette || !pixels || palette.length < 1 || palette.length > WIRE_CAPS.MUSIC_ART_COLOURS_MAX || pixels.length !== Math.ceil((width as number) / 2) * (height as number)) {
     return undefined;
   }
 
   return { width: width as number, height: height as number, palette, pixels };
+}
+
+/**
+ * Reads the colour bitmap off a property's `image`. The checks are `bitmap`'s.
+ *
+ * @param property The property, which may be missing or carry anything.
+ * @return The image, or undefined when there is none or it does not check out.
+ */
+export function image(property: SourceProperty | undefined): ImageReading | undefined {
+  return property && typeof property === 'object' ? bitmap(property.image) : undefined;
+}
+
+/**
+ * Reads the one-colour glyph off a property's `icon`, which a face tints to its own colours. The
+ * checks are the same as an image's, since the layout is the same.
+ *
+ * @param property The property, which may be missing or carry anything.
+ * @return The icon, or undefined when there is none or it does not check out.
+ */
+export function icon(property: SourceProperty | undefined): ImageReading | undefined {
+  return property && typeof property === 'object' ? bitmap(property.icon) : undefined;
 }
 
 /**
@@ -331,4 +377,18 @@ export function firstProperties(envelope: SourceEnvelope | null | undefined): In
   return propertiesOf(instancesOf(envelope)[0]);
 }
 
-export default { text, numeric, timestamp, flag, seriesIndex, seriesValue, instancesOf, propertiesOf, firstProperties };
+/**
+ * Whether a bitmap fits the size a face asked for and the watch's own cap. A plugin that ignored the
+ * size would otherwise fill the inbox or overrun the panel, so a bitmap past either reads as none
+ * rather than being cut.
+ *
+ * @param art The bitmap read off a property.
+ * @param size The size the face asked for.
+ * @param cap The most pixels a side the watch takes.
+ * @return True when both sides fit.
+ */
+export function fitsSize(art: ImageReading, size: ImageSize, cap: number): boolean {
+  return art.width <= Math.min(size.w, cap) && art.height <= Math.min(size.h, cap);
+}
+
+export default { text, textShape, fitsSize, numeric, timestamp, flag, seriesIndex, seriesValue, instancesOf, propertiesOf, firstProperties };

@@ -98,7 +98,7 @@ export const WEATHER_LOCATION_SOURCE = {
   supportsMultiple: true,
   callerPermissions: ['Location'],
   suggestedRefreshIntervalSec: 900,
-} satisfies SourceDeclaration & { supportsMultiple: boolean; callerPermissions: string[]; suggestedRefreshIntervalSec: number };
+} satisfies SourceDeclaration & { suggestedRefreshIntervalSec: number };
 
 /** One place in the Pebble app's weather list. */
 export interface WeatherPlace {

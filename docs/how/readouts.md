@@ -40,7 +40,7 @@ A readout holds no state and keeps no copy. It reads the store each time it is c
 
 **12 Hour without the Leading Zero.** This reads `6:30`. `clock_format_hm` writes the hour without its zero, so it never needs the C library's `%l`, which the SDK's library is not guaranteed to carry.
 
-**.beats.** The clock becomes a Swatch Internet Time reading such as `@672`, always three digits after the `@`. [.beats](beats.md) covers the maths and the timer that redraws on each beat.
+**.beats.** The clock becomes a Swatch Internet Time reading such as `@672`, always three digits after the `@`. [.beats](beats.md) covers the math and the timer that redraws on each beat.
 
 `readout_meridiem` writes `AM` or `PM` on either 12 hour choice, and on System when the watch is in 12 hour mode. On a 24 hour or .beats clock it writes an empty string, so a face can leave its AM/PM slot in place on every layout and the slot shows nothing when there is nothing to show.
 
@@ -65,6 +65,14 @@ A readout holds no state and keeps no copy. It reads the store each time it is c
 
 The weekday and month names come from `strftime`, like the date line, so the two are always in the same language. The date has no year, so a stamp from more than a year ago reads like this year's. [Dates and Durations](dates-and-durations.md#how-far-off-a-moment-is) covers how it picks.
 
+## A Reading
+
+`readout_reading` writes one of the Pebble app's complication readings from [the readings store](readings-store.md), by its slot, 0 for the first. It takes the slot as an argument, so it is not a slot readout either.
+
+- A time goes through `readout_moment`, and it returns `AM` or `PM` beside a 12 hour time.
+- Text, a number, and a yes or no write what the phone sent, and it returns the unit beside a number, such as `%`, or `NULL` when there is none.
+- An empty slot, one waiting on a permission, one no plugin on the phone can read, an unavailable one, and a slot the face does not show write `--` and return `NULL`. A panel that says why reads the slot's kind from the store.
+
 ## Health
 
 **Heart Rate.** `readout_hr` writes the beats per minute, or `--`. It prints only a rate above 0, so a reading of 0 shows `--` as well.
@@ -77,7 +85,7 @@ A step count of -1 means there is no reading, and the readout writes `--` in eve
 
 **Temperature.** `readout_weather_temp` writes the temperature with its unit letter, such as `23C` or `73F`. The weather store already holds it in the wearer's unit, so the readout only adds the letter. When the store has no temperature yet it writes `--`.
 
-**A Face with No Unit Setting.** A face built with `PLUGIN_WEATHER` and no `WEATHER_TEMPERATURE_UNIT` key gets the number alone, such as `73`. The phone sends all of that face's weather, from the plugin or from a fetch, in the unit the wearer picked in the Pebble app, as [Fetching the Weather](fetching-the-weather.md#units-and-values) covers, and the watch never hears which unit that is. Every other face keeps its letter.
+**A Face with No Unit Setting.** A face built with `PLUGIN_WEATHER` and no `WEATHER_TEMPERATURE_UNIT` key gets the number alone, such as `73`. The phone sends that face's plugin weather in the plugin's own unit, and a fetch, or a plugin with fixed units such as the built-in, in the unit the wearer picked in the Pebble app, as [Fetching the Weather](fetching-the-weather.md#units-and-values) covers. The watch never hears which unit that is. Every other face keeps its letter.
 
 **Condition.** `readout_weather_cond` writes the condition's short label, such as `RAIN` or `PCLDY`. After dark the phone sends a night form such as `CLEAR_NIGHT`, which picks the night icon (see [Icons](icons.md)). The readout trims the `_NIGHT` off, so the text reads `CLEAR` by day or night. With no condition yet it writes `--`.
 
@@ -103,4 +111,4 @@ The band is an enum, so a face can also colour the reading by it. The font has t
 
 ## The Phone's Battery
 
-`readout_phone_battery` writes the phone's battery as a percent, such as `84%`, or `--` when the watch has no reading. It has none with the phone away, with plugins off in the Pebble app, and on a face built without the phone battery keys (see [The Phone and Music Stores](phone-and-music-stores.md)).
+`readout_phone_battery` writes the phone's battery as a percent, such as `84%`, or `--` when the watch has no reading. It has none with the phone away, with no plugin on it serving the battery, and on a face built without the phone battery keys (see [The Phone and Music Stores](phone-and-music-stores.md)).

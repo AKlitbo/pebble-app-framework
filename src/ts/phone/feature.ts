@@ -10,6 +10,7 @@
  * feature logs why and does nothing.
  */
 import { createDedupedSender } from '../pkjs/send-queue';
+import { warnBuiltWithout } from '../pkjs/feature';
 import type { Feature } from '../pkjs/feature';
 import { phonePlugins } from '../plugin-sources/index';
 
@@ -24,7 +25,7 @@ const phone: Feature = (context) => {
   const { messageKeys, queueSend } = context;
 
   if (!phonePlugins) {
-    console.warn('Phone: this face lists the phone feature but is built without PLUGIN_PHONE, so it reads no phone battery. Add "PLUGIN_PHONE": 1 to the defines in its appinfo');
+    warnBuiltWithout('Phone', 'phone', 'PLUGIN_PHONE', 'reads no phone battery');
     return {};
   }
 

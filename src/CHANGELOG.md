@@ -10,6 +10,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 #### Added
 
+- Added the `icon` shape, `IconShape`, to the plugin types in `ts/plugin-sources/types.ts`, and an `icon()` reader beside `image()` in `ts/plugin-shapes/shapes.ts`, for a glyph meant to be tinted.
+- Added `supportsMultiple` and `callerPermissions` to `SourceDeclaration`, as the Pebble app's manifest spells them.
+- Added the readings message formats: `packReadingsStrip`, `packReadingIcon`, and `readReadingsAsk` in `ts/pkjs/wire.ts`, the `READINGS_` caps and kinds in `WIRE_CAPS` and `wire_caps.g.h`, and `readings_wire_decode`, `readings_icon_read`, `readings_slot_shows`, and `readings_wire_ask` in `wire/readings_wire.h`. A reading's kind says when it waits on a permission or no plugin on the phone can read it. Its texts go as UTF-8, so a character such as `°` reaches a face whose fonts can draw it. `docs/how/message-formats.md` sets out the layouts.
+- Added the complication readings, which show the readings the wearer picks under Settings, Plugins, Complications in the Pebble app. Set `PLUGIN_READINGS` in the appinfo's defines and list `readings` from `ts/readings/feature`, or `readings.with({ iconSize, labelChars, valueChars, uppercase })` for icons and the face's own character sets. On the watch, start `readings_store_init` with the mask of the slots the face shows and the size it draws an icon at, and write a slot with `readout_reading`. `docs/how/readings-store.md` covers it.
 - Added `wire_bitmap_read` in `wire/wire_bitmap.h`, which reads a bitmap in the album art layout against caps the caller passes in, and `wire_gbitmap_create` in `ui/wire_gbitmap.h`, which builds the GBitmap. Now playing art reads through both.
 - Added `readout_moment`, which writes a moment such as a sunset or the next event as a clock time when it is under a day away, a weekday within the week, and a day and month past that. `readout_clock_style` and `readout_date_day_first` give the Time Format and Date Format settings to a face's own drawing code. The choice is `moment_kind` in `clock/moment.h`, beside `clock_format_hm` in `clock/clock_format.h` and `date_days_between` and `date_format_day_first` in `clock/date.h`. `docs/how/readouts.md` covers the rules.
 
@@ -28,6 +32,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 #### Fixed
 
 - Fixed text drawing with missing letters and noise after a settings change switched a font. `fonts_swap` now loads the new font before freeing the old one.
+- Fixed a dash, a minus sign, a superscript, or a ligature in a calendar title, a track, or a place name showing as a question mark. The phone now folds each to its plain form, so `Mon–Fri` reads `Mon-Fri` and `m²` reads `m2`.
 
 ## [7.7.0] - 2026-12-21
 

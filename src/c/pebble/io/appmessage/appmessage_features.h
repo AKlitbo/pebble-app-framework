@@ -12,7 +12,9 @@
  * APPMESSAGE_HAS_WEATHER_AIR are defined for each weather group the face declares whole.
  * APPMESSAGE_HAS_PHONE is defined when it shows the phone's battery, and APPMESSAGE_HAS_MUSIC when it
  * shows what the phone is playing. APPMESSAGE_HAS_MUSIC_ART is defined when it shows album art too.
- * APPMESSAGE_HAS_CRYPTO is defined when it shows crypto pairs. APPMESSAGE_STOCK_PLUGIN_ONLY is defined
+ * APPMESSAGE_HAS_CRYPTO is defined when it shows crypto pairs. APPMESSAGE_HAS_READINGS is defined when
+ * it shows the Pebble app's complication readings, and APPMESSAGE_HAS_READINGS_ICON when it shows their
+ * icons too. APPMESSAGE_STOCK_PLUGIN_ONLY is defined
  * when its stocks come from a Pebble app plugin alone. APPMESSAGE_HAS_FRAMES is defined when
  * the phone serves the face's frames.
  *
@@ -189,6 +191,24 @@
 #define APPMESSAGE_HAS_MUSIC_ART 1 ///< the face declares the album art key beside the now playing keys
 #elif defined(HAS_MESSAGE_KEY_MUSIC_ARTWORK)
 #error "album art needs MUSIC_TITLE, MUSIC_ARTIST, MUSIC_PLAYING, and MUSIC_REQUEST in messageKeys beside MUSIC_ARTWORK"
+#endif
+
+// a face shows the Pebble app's complication readings when it declares the strip and the request. the
+// phone sends the strip and the watch asks with the request, so they are one decision
+#if defined(HAS_MESSAGE_KEY_READINGS_STRIP) && defined(HAS_MESSAGE_KEY_READINGS_REQUEST)
+#define APPMESSAGE_HAS_READINGS 1 ///< the face declares both readings keys
+#elif defined(HAS_MESSAGE_KEY_READINGS_STRIP)
+#error "readings need READINGS_REQUEST in messageKeys beside READINGS_STRIP"
+#elif defined(HAS_MESSAGE_KEY_READINGS_REQUEST)
+#error "readings need READINGS_STRIP in messageKeys beside READINGS_REQUEST"
+#endif
+
+// a reading's icon rides its own key beside the two readings keys. a face that draws only text leaves
+// it out and carries no bitmap code
+#if defined(APPMESSAGE_HAS_READINGS) && defined(HAS_MESSAGE_KEY_READINGS_ICON)
+#define APPMESSAGE_HAS_READINGS_ICON 1 ///< the face declares the icon key beside the readings keys
+#elif defined(HAS_MESSAGE_KEY_READINGS_ICON)
+#error "reading icons need READINGS_STRIP and READINGS_REQUEST in messageKeys beside READINGS_ICON"
 #endif
 
 // a face whose stocks come from a plugin alone has the plugin define and no STOCK_PROVIDER, since it

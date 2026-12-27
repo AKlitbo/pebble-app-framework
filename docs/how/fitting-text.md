@@ -29,9 +29,9 @@ static inline void cstring_fit(char *dst, const char *src, size_t size)
 
 `strncpy` on its own leaves a string that fills the buffer with no terminator, and the next `strlen` walks off the end looking for one. Copying one byte less than the room and writing the terminator into the last byte means the result is always a string, whatever came in. A `NULL` source empties the buffer rather than crashing, so a text setting with no default starts out empty.
 
-**Cut by Bytes.** The cut counts bytes, not characters, so a character past ASCII that takes two or three bytes can be split at the end. The framework leaves that alone. A face's fonts carry only the characters it shows (see [Fonts](fonts.md)), so a character past ASCII draws as a box whether it arrives whole or split, and walking back to the start of the character would cost code for nothing.
+**Cut by Bytes.** The cut counts bytes, not characters, so a character past ASCII that takes two or three bytes can be split at the end. `cstring_fit` leaves that alone. A face's fonts carry only the characters it shows (see [Fonts](fonts.md)), so most text it copies is ASCII, and a character the fonts lack draws as a box whether it arrives whole or split. Text that can carry a character past ASCII the fonts do draw, such as the `°` in a complication reading, goes through `cstring_fit_whole` instead, which cuts short of a character it would split, since half of one draws as a box.
 
-**Text with Its Length in Front.** Calendar titles and places, and stock symbols, arrive in packed messages where the phone writes a length byte before each string (see [Message Formats](message-formats.md)). `copy_bounded` takes that length as the phone's word and the room as the watch's, copies whichever is smaller, and terminates. A buffer with no room at all is left alone, since one less than no room wraps round to 255 in an 8-bit count and would copy a quarter of a kilobyte over whatever follows.
+**Text with Its Length in Front.** Calendar titles and places, stock symbols, and complication readings arrive in packed messages where the phone writes a length byte before each string (see [Message Formats](message-formats.md)). `copy_bounded` takes that length as the phone's word and the room as the watch's, copies whichever is smaller, and terminates. A buffer with no room at all is left alone, since one less than no room wraps round to 255 in an 8-bit count and would copy a quarter of a kilobyte over whatever follows.
 
 ## Telling Whether a Copy Changes Anything
 
@@ -78,9 +78,9 @@ unsigned int magnitude = magnitude_of(value);
 snprintf(buffer, size, "%s%u.%02u", sign, magnitude / 100, magnitude % 100);
 ```
 
-The obvious `"%d.%02d"` with `value / 100` and `value % 100` breaks on anything between -1 and 0. For -50 the whole part is 0, which carries no sign, and the remainder is -50, so it prints `0.-50`. Taking the sign out first gives `-0.50`. The size is worked out in unsigned maths, so even the most negative number an `int` holds prints correctly, which matters for a value that comes straight off the phone.
+The obvious `"%d.%02d"` with `value / 100` and `value % 100` breaks on anything between -1 and 0. For -50 the whole part is 0, which carries no sign, and the remainder is -50, so it prints `0.-50`. Taking the sign out first gives `-0.50`. The size is worked out in unsigned math, so even the most negative number an `int` holds prints correctly, which matters for a value that comes straight off the phone.
 
-**Prices at Any Places.** `fmt_hundredths` is `fmt_scaled` at 2 places. `fmt_scaled` takes the places a price is scaled by and a width, so a crypto quote at 8 places reads `0.00001234`, its fraction padded with zeros. With a width, places come off the end one at a time, the last one kept rounded, until the text fits, so BTC at 98123.45 in 5 characters reads `98123`. The whole part is never cut, since a price missing a digit is a different price, and a width of 0 keeps every place.
+**Prices at Any Places.** `fmt_hundredths` is `fmt_scaled` at 2 places. `fmt_scaled` takes the places a price is scaled by and a width, so a crypto quote at 8 places reads `0.00001234`, its fraction padded with zeros. With a width, places come off the end one at a time, rounding the last place kept, until the text fits, so BTC at 98123.45 in 5 characters reads `98123`. The whole part is never cut, since a price missing a digit is a different price, and a width of 0 keeps every place.
 
 `fmt_pct_signed` does the same for a percent change and adds a plus for a gain, so 125 reads `+1.25%`, -7 reads `-0.07%`, and 0 reads `0.00%` with no sign at all. The plus lets the direction read even where the face does not colour it.
 

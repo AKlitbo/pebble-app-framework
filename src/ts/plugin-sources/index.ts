@@ -19,7 +19,8 @@ import { stockPlugins as stockMode } from './stocks';
 import { musicPlugins as musicMode } from './music';
 import { phonePlugins as phoneMode } from './phone';
 import { cryptoPlugins as cryptoMode } from './crypto';
-import type { CalendarPlugins, CryptoPlugins, MusicPlugins, PhonePlugins, StockPlugins, WeatherPlugins } from './types';
+import { readingsPlugins as readingsMode } from './readings';
+import type { CalendarPlugins, CryptoPlugins, MusicPlugins, PhonePlugins, ReadingsPlugins, StockPlugins, WeatherPlugins } from './types';
 
 /** Plugin weather, or null on a face built without `PLUGIN_WEATHER`. */
 export const weatherPlugins: WeatherPlugins | null = weatherMode;
@@ -38,3 +39,6 @@ export const phonePlugins: PhonePlugins | null = phoneMode;
 
 /** Plugin crypto pairs, or null on a face built without `PLUGIN_CRYPTO`. */
 export const cryptoPlugins: CryptoPlugins | null = cryptoMode;
+
+/** The wearer's complication readings, or null on a face built without `PLUGIN_READINGS`. */
+export const readingsPlugins: ReadingsPlugins | null = readingsMode;

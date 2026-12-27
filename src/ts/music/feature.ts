@@ -8,7 +8,7 @@
  *
  * A face that shows album art starts it as `music.withArtwork({ w, h })`, with the largest size its
  * panel draws. The phone then asks the plugin for art at that size and sends it as `MUSIC_ARTWORK`,
- * the watch's own 4-bit palettized bitmap, only when the art changes. A face that starts the plain
+ * the watch's own 4-bit colour-table bitmap, only when the art changes. A face that starts the plain
  * feature asks for no art, carries no art key, and the plugin draws none.
  *
  * The watch asks again with `MUSIC_REQUEST`. A face turns it on with `PLUGIN_MUSIC` in its appinfo's
@@ -16,7 +16,9 @@
  * code lives behind plugin-sources/index, so a face built without the define reads null there and
  * carries none of it. Listed without the define, the feature logs why and does nothing.
  */
+import { artSizeFrom, createArtSender } from '../pkjs/art-sender';
 import { createDedupedSender } from '../pkjs/send-queue';
+import { warnBuiltWithout } from '../pkjs/feature';
 import type { Feature, FeatureContext, FeatureHooks } from '../pkjs/feature';
 import wire, { WIRE_CAPS } from '../pkjs/wire';
 import { musicPlugins } from '../plugin-sources/index';
@@ -41,79 +43,6 @@ export interface MusicFeature extends Feature {
 /** The message key album art rides, which the art form of the feature carries so paf build adds it. */
 export const MUSIC_ART_KEYS = ['MUSIC_ARTWORK'];
 
-/**
- * The art size a face asked for, each side rounded and held to the cap, or null for a size that is not
- * two numbers from 1 up, which asks for no art.
- */
-function artSizeFrom(size: unknown): ImageSize | null {
-  const given = size && typeof size === 'object' ? (size as Record<string, unknown>) : {};
-  const sides = [given.w, given.h].map((side) => (typeof side === 'number' && Number.isFinite(side) ? Math.round(side) : NaN));
-
-  if (sides.some((side) => !(side >= 1))) {
-    return null;
-  }
-
-  return { w: Math.min(WIRE_CAPS.MUSIC_ART_SIDE_MAX, sides[0]), h: Math.min(WIRE_CAPS.MUSIC_ART_SIDE_MAX, sides[1]) };
-}
-
-/** Sends album art to the watch, and forgets what the watch holds so the next art goes even when it matches. */
-interface ArtSender {
-  push(art: MusicArtwork | null | undefined): void;
-  forget(): void;
-}
-
-// what the art sender holds before it has sent anything, which no art is ever the same as
-const NOTHING_SENT = {};
-
-/**
- * Makes the sender for album art.
- *
- * Art the mapping read again is handed over as the same object, so an unchanged cover is told apart
- * by that alone, before any packing. Art the watch turns away, such as one too big for its inbox,
- * stays turned away until the art changes, since sending it again on every update would wake the
- * watch and hold up every other send for a cover that never lands. The watch's art is cleared in its
- * place, so the last cover never sits beside a new track. A forget, as after the watch reconnects or
- * asks again, lets the refused art try once more, since a refusal during a dropped link says nothing
- * about the art.
- */
-function createArtSender(queueSend: FeatureContext['queueSend'], key: number): ArtSender {
-  let sent: unknown = NOTHING_SENT;
-  let refused: MusicArtwork | null = null;
-
-  function push(art: MusicArtwork | null | undefined): void {
-    const next = art && art !== refused ? art : null;
-
-    if (next === sent) {
-      return;
-    }
-
-    sent = next;
-    queueSend(
-      { [key]: wire.packMusicArt(next) },
-      () => {
-        console.log('Music art: sent to Pebble');
-      },
-      () => {
-        console.error('Music art: send failed');
-        sent = NOTHING_SENT;
-
-        if (next) {
-          refused = next;
-          push(null);
-        }
-      }
-    );
-  }
-
-  return {
-    push,
-    forget() {
-      sent = NOTHING_SENT;
-      refused = null;
-    },
-  };
-}
-
 /** What `MUSIC_PLAYING` carries for a track: 1 playing, 0 paused or nothing, or the no plugin marker. */
 function playingValue(track: MusicTrack): number {
   if (track.noPlugin) {
@@ -134,7 +63,7 @@ function startMusic(context: FeatureContext, artSize: ImageSize | null): Feature
   const { messageKeys, queueSend } = context;
 
   if (!musicPlugins) {
-    console.warn('Music: this face lists the music feature but is built without PLUGIN_MUSIC, so it reads nothing playing. Add "PLUGIN_MUSIC": 1 to the defines in its appinfo');
+    warnBuiltWithout('Music', 'music', 'PLUGIN_MUSIC', 'reads nothing playing');
     return {};
   }
 
@@ -145,7 +74,8 @@ function startMusic(context: FeatureContext, artSize: ImageSize | null): Feature
   // the art goes in a message of its own through a sender of its own, so a pause or a new track with
   // the same art sends no bitmap, and art that arrives after its track still goes
   const artKey = artSize ? messageKeys.MUSIC_ARTWORK : undefined;
-  const artSender = artKey !== undefined ? createArtSender(queueSend, artKey) : null;
+  // the mapping hands back unchanged art as the same object, so the sender needs no comparison of its own
+  const artSender = artKey !== undefined ? createArtSender<MusicArtwork>(queueSend, artKey, { pack: wire.packMusicArt, label: 'Music art' }) : null;
 
   if (artSize && artKey === undefined) {
     console.warn('Music: this face asks for album art but declares no MUSIC_ARTWORK message key, so it gets none');
@@ -179,7 +109,7 @@ function startMusic(context: FeatureContext, artSize: ImageSize | null): Feature
 const music = ((context) => startMusic(context, null)) as MusicFeature;
 
 music.withArtwork = (size) => {
-  const artSize = artSizeFrom(size);
+  const artSize = artSizeFrom(size, WIRE_CAPS.MUSIC_ART_SIDE_MAX);
 
   // a size the face got wrong asks for no art at all, rather than a picture a pixel across
   if (!artSize) {

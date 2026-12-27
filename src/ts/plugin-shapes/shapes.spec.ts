@@ -10,7 +10,7 @@
  */
 
 import { describe, test, expect } from 'vitest';
-import { base64Bytes, firstProperties, flag, image, instancesOf, numeric, propertiesOf, seriesIndex, seriesValue, text, timestamp } from './shapes';
+import { base64Bytes, firstProperties, flag, icon, image, instancesOf, numeric, propertiesOf, seriesIndex, seriesValue, text, timestamp } from './shapes';
 import type { SeriesShape, SourceEnvelope, SourceProperty } from '../plugin-sources/types';
 
 // an hourly series from 2026-07-10 00:00 UTC with four points, the shape the built-in weather sends
@@ -310,6 +310,18 @@ describe('image', () => {
   /** A property sent only as text has no picture, so it must not read as one. */
   test('reads a property with no image as none', () => {
     const result = image({ shortText: { text: 'art' } });
+
+    expect(result).toBeUndefined();
+  });
+});
+
+describe('icon', () => {
+  // a 2 by 2 glyph, white ink on a see-through ground
+  const GLYPH = { width: 2, height: 2, palette: 'AP8=', pixels: 'ARA=' };
+
+  /** A face that tints the icon would tint a colour picture flat, so only the icon shape reads as one. */
+  test('does not read the image as the icon', () => {
+    const result = icon({ image: GLYPH });
 
     expect(result).toBeUndefined();
   });

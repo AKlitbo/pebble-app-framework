@@ -18,9 +18,10 @@
 /**
  * @brief Copy a string into a fixed buffer, keeping only what fits and always terminating it.
  *
- * The cut counts bytes, so a character that takes more than one byte can be split at it. The fonts
- * carry only the characters a face shows, which a character past ASCII is not, so it draws as a box
- * whether it is cut or whole, and walking back to a character boundary would cost bytes for nothing.
+ * The cut counts bytes, so a character that takes more than one byte can be split at it. Most text
+ * the watch holds is ASCII, where that never happens. A plugin reading can carry a character past
+ * ASCII that the face's fonts draw, such as a degree sign, so it goes through cstring_fit_whole
+ * instead, which never splits one.
  *
  * @param dst The buffer to write into.
  * @param src The string to copy, or NULL to empty the buffer.
@@ -85,6 +86,18 @@ static inline bool cstring_fit_same(const char *current, const char *value, size
  * @param len How many bytes there are.
  */
 void copy_bounded(char *dst, uint8_t cap, const uint8_t *src, uint8_t len);
+
+/**
+ * @brief Copy a string into a fixed buffer as cstring_fit does, but never cut a UTF-8 character in two.
+ *
+ * A cut that lands inside a character backs up to its start, so the buffer holds one character fewer
+ * rather than half of one, which a font draws as a box.
+ *
+ * @param dst The buffer to write into.
+ * @param src The string to copy, or NULL to empty the buffer.
+ * @param size The buffer's size, terminator included.
+ */
+void cstring_fit_whole(char *dst, const char *src, size_t size);
 
 /**
  * @brief Whether a byte range holds a string worth keeping.

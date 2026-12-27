@@ -91,6 +91,7 @@ export const HOW_GROUPS: readonly PageGroup[] = [
       { file: 'docs/how/calendar-store.md', folder: 'how/calendar-store/', title: 'The Calendar Store' },
       { file: 'docs/how/health-store.md', folder: 'how/health-store/', title: 'The Health Store' },
       { file: 'docs/how/phone-and-music-stores.md', folder: 'how/phone-and-music-stores/', title: 'The Phone and Music Stores' },
+      { file: 'docs/how/readings-store.md', folder: 'how/readings-store/', title: 'The Readings Store' },
     ],
   },
   {

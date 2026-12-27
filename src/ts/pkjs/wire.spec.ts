@@ -7,7 +7,7 @@
  */
 
 import { describe, test, expect } from 'vitest';
-import wire from './wire';
+import wire, { WIRE_CAPS } from './wire';
 
 describe('packForecastHourly', () => {
   /** The header is [count][baseHour][stepHours] and each column [code][tempLow][tempHigh], so a swapped byte reads the wrong hour or temp on the watch. */
@@ -364,5 +364,138 @@ describe('packMusicArt', () => {
     const result = wire.packMusicArt(art);
 
     expect(result).toEqual([0, 0, 0]);
+  });
+});
+
+describe('packReadingsStrip', () => {
+  const BATTERY = { kind: WIRE_CAPS.READINGS_KIND_NUMBER, name: 'PHONE', label: 'BATTERY LEVEL', value: '74', unit: '%', gauge: 74, epoch: 0 };
+
+  /**
+   * The watch walks these bytes field by field, so this is the same message its spec in
+   * readings_wire.spec.c decodes. A field out of place would show one reading's text in another's spot.
+   */
+  test('lays out the kind, gauge, epoch, and each text in that order', () => {
+    const result = wire.packReadingsStrip([BATTERY]);
+
+    expect(result).toEqual([
+      1,
+      WIRE_CAPS.READINGS_KIND_NUMBER, 74, 0, 0, 0, 0,
+      5, ...'PHONE'.split('').map((c) => c.charCodeAt(0)),
+      13, ...'BATTERY LEVEL'.split('').map((c) => c.charCodeAt(0)),
+      2, ...'74'.split('').map((c) => c.charCodeAt(0)),
+      1, '%'.charCodeAt(0),
+    ]);
+  });
+
+  /** A reading with no range must ship the marker, or the watch draws a bar for a temperature. */
+  test('packs a reading with no range as no gauge', () => {
+    const result = wire.packReadingsStrip([{ ...BATTERY, gauge: null }]);
+
+    expect(result?.[2]).toBe(WIRE_CAPS.READINGS_NO_GAUGE);
+  });
+
+  /** The next event's start goes as its epoch, little-endian, so the watch can write it as a time. */
+  test('packs a timestamp as its epoch, little-endian', () => {
+    const result = wire.packReadingsStrip([{ ...BATTERY, kind: WIRE_CAPS.READINGS_KIND_TIMESTAMP, gauge: null, value: '', epoch: 1764000000 }]);
+
+    expect(result?.slice(3, 7)).toEqual([0x00, 0x81, 0x24, 0x69]);
+  });
+
+  /** A degree sign goes as its two UTF-8 bytes, or a face that draws one would show 21?C. */
+  test('packs a degree sign in the unit as its UTF-8 bytes', () => {
+    const result = wire.packReadingsStrip([{ ...BATTERY, name: '', label: '', value: '21', unit: '°C' }]);
+
+    expect(result?.slice(-4)).toEqual([3, 0xc2, 0xb0, 0x43]);
+  });
+
+  /** A label longer than the watch's field is cut to it, so the watch never cuts mid-walk. */
+  test('cuts a long label to the watch field', () => {
+    const result = wire.packReadingsStrip([{ ...BATTERY, name: '', label: 'A VERY LONG PROPERTY NAME' }]);
+
+    expect(result?.[8]).toBe(WIRE_CAPS.READINGS_LABEL_MAX);
+  });
+
+  /**
+   * More readings than slots are cut to the slots, count and bytes both, so the count matches what
+   * follows and the message never outgrows the inbox a face sized for five slots.
+   */
+  test('keeps no more slots than the strip carries', () => {
+    const oneSlot = (wire.packReadingsStrip([BATTERY]) as number[]).length - 1;
+
+    const result = wire.packReadingsStrip(new Array(WIRE_CAPS.READINGS_SLOTS_MAX + 2).fill(BATTERY));
+
+    expect(result?.[0]).toBe(WIRE_CAPS.READINGS_SLOTS_MAX);
+    expect(result).toHaveLength(1 + WIRE_CAPS.READINGS_SLOTS_MAX * oneSlot);
+  });
+});
+
+describe('packReadingIcon', () => {
+  /** The watch reads the slot, then the tint flag, then a bitmap in the art layout, the same message its spec decodes. */
+  test('lays out the slot, the tint flag, then the bitmap', () => {
+    const result = wire.packReadingIcon(2, { width: 2, height: 2, palette: [0x00, 0xff], pixels: [0x01, 0x10] }, true);
+
+    expect(result).toEqual([2, 1, 2, 2, 2, 0x00, 0xff, 0x01, 0x10]);
+  });
+
+  /** The watch refuses an icon past the cap and keeps the last one, so an oversized icon has to clear the slot instead. */
+  test('packs an icon past the cap as the clear marker', () => {
+    const side = WIRE_CAPS.READINGS_ICON_SIDE_MAX + 8;
+
+    const result = wire.packReadingIcon(1, { width: side, height: side, palette: [0xff], pixels: new Array(Math.ceil(side / 2) * side).fill(0) }, true);
+
+    expect(result).toEqual([1, 1, 0, 0, 0]);
+  });
+
+  /** No bitmap has to clear the slot, or a pick that lost its icon would keep showing the old one. */
+  test('packs no bitmap as the clear marker', () => {
+    const result = wire.packReadingIcon(3, null, false);
+
+    expect(result).toEqual([3, 0, 0, 0, 0]);
+  });
+});
+
+describe('readReadingsAsk', () => {
+  /** The watch packs the mask, the width, then the height, the same number its spec pins, so a slip reads a height as a width. */
+  test('reads the mask, then the width, then the height', () => {
+    const result = wire.readReadingsAsk(0x00130e03);
+
+    expect(result).toEqual({ mask: 0x03, width: 14, height: 19 });
+  });
+});
+
+describe('fitText', () => {
+  /** Holds lowercase letters, digits, and an accented e, the way a face's font set might. */
+  const LETTERS_AND_E_ACUTE = (char: string): boolean => char === 'é' || /^[a-z0-9]$/.test(char);
+
+  /**
+   * A character the font holds goes as it is, one it does not folds to a plain form it does hold, and
+   * one with no such form drops. Folding everything would lose an accent the font can draw, and keeping
+   * everything would draw boxes.
+   */
+  test('keeps what the set holds, folds what it does not, and drops what has no plain form', () => {
+    const result = wire.fitText('é²✈', LETTERS_AND_E_ACUTE, undefined, '');
+
+    expect(result).toBe('é2');
+  });
+
+  /** A minus some phones write for a negative has no fold of its own, and dropping it turns -5 into 5. */
+  test('folds a Unicode minus to a hyphen', () => {
+    const result = wire.fitText('\u22125', (char) => /^[ -~]$/.test(char));
+
+    expect(result).toBe('-5');
+  });
+
+  /** Half of an emoji left by a broken string would go as bytes that are not UTF-8, which the watch draws as nothing. */
+  test('drops half of a pair of surrogates', () => {
+    const result = wire.fitText('a\ud83db', () => true, undefined, '');
+
+    expect(result).toBe('ab');
+  });
+
+  /** A cap in bytes falls inside the two bytes of a degree sign, and half of one is not text on the watch. */
+  test('cuts on a character boundary, never inside one', () => {
+    const result = wire.fitText('21°C', () => true, 3);
+
+    expect(result).toBe('21');
   });
 });

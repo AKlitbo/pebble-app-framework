@@ -275,6 +275,7 @@ export interface PluginTextOverrides {
   music?: PluginSourceTexts;
   phone?: PluginSourceTexts;
   crypto?: PluginSourceTexts;
+  readings?: PluginSourceTexts;
   panel?: PluginPanelTexts;
 }
 

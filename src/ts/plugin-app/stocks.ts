@@ -37,7 +37,7 @@ export const STOCK_SOURCE = {
   },
   supportsMultiple: true,
   suggestedRefreshIntervalSec: 300,
-} satisfies SourceDeclaration & { supportsMultiple: boolean; suggestedRefreshIntervalSec: number };
+} satisfies SourceDeclaration & { suggestedRefreshIntervalSec: number };
 
 /** Each provider's short name for a `shortText`, by its full name. */
 const SOURCE_SHORT_NAMES: Record<string, string> = { 'Alpha Vantage': 'AlphaV', 'Twelve Data': '12Data' };

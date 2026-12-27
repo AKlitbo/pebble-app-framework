@@ -114,6 +114,17 @@ typedef void (*MusicNoPluginHandler)(bool no_plugin);
 typedef void (*MusicArtHandler)(const uint8_t *buf, uint16_t len);
 
 /**
+ * @brief Called with a packed readings strip or one reading's icon, as raw wire bytes.
+ *
+ * The bytes are read straight off the inbox, so they only live for this call. wire/readings_wire.h
+ * reads them.
+ *
+ * @param buf The bytes as the phone packed them.
+ * @param len How many bytes there are.
+ */
+typedef void (*ReadingsHandler)(const uint8_t *buf, uint16_t len);
+
+/**
  * @brief Called with one chunk of a served frame, as the phone packed it.
  *
  * @param buf The chunk's bytes, which only live for this call.
@@ -150,6 +161,8 @@ void appmessage_on_phone_battery(PhoneBatteryHandler cb);        /**< @brief The
 void appmessage_on_music(MusicHandler cb);                       /**< @brief What the phone is playing. Does nothing on a face without the music keys */
 void appmessage_on_music_no_plugin(MusicNoPluginHandler cb);     /**< @brief Whether no plugin serves now playing, just before each music message. Does nothing on a face without the music keys */
 void appmessage_on_music_art(MusicArtHandler cb);                /**< @brief Album art. Does nothing on a face without the album art key */
+void appmessage_on_readings_strip(ReadingsHandler cb);           /**< @brief Packed readings strip. Does nothing on a face without the readings keys */
+void appmessage_on_readings_icon(ReadingsHandler cb);            /**< @brief One reading's icon. Does nothing on a face without the reading icon key */
 void appmessage_on_frame_data(FrameDataHandler cb);              /**< @brief A served frame chunk. Does nothing on a face without the frame keys */
 void appmessage_on_frame_request(FrameRequestWriter cb);         /**< @brief Writes the served frame request when it goes. Does nothing on a face without the frame keys */
 
@@ -297,5 +310,17 @@ void appmessage_request_music(void);
  * it not live. Goes out as MUSIC_REQUEST 0, and does nothing on a face without the keys.
  */
 void appmessage_release_music(void);
+
+/**
+ * @brief Tells the phone which of the Pebble app's complication slots the face shows, so it
+ * subscribes to those picks and no others. Every ask has the phone send the strip and the shown
+ * slots' icons again. The readings store calls this at launch, when the phone comes back, and when
+ * the slots it shows or its icon size change. Goes out as READINGS_REQUEST holding the ask, and does
+ * nothing on a face without the readings keys.
+ *
+ * @param ask The slots and the icon size, packed by readings_wire_ask. An ask with no slots tells
+ *   the phone the face shows none, so it ends its subscriptions.
+ */
+void appmessage_request_readings(uint32_t ask);
 
 /** @} */

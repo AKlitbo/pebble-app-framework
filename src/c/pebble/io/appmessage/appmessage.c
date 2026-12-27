@@ -49,6 +49,12 @@ static struct
 #if defined(APPMESSAGE_HAS_MUSIC_ART)
     MusicArtHandler             on_music_art;           ///< The album art arrived
 #endif
+#if defined(APPMESSAGE_HAS_READINGS)
+    ReadingsHandler             on_readings_strip;      ///< The readings strip arrived
+#endif
+#if defined(APPMESSAGE_HAS_READINGS_ICON)
+    ReadingsHandler             on_readings_icon;       ///< One reading's icon arrived
+#endif
 #if defined(APPMESSAGE_HAS_FRAMES)
     FrameDataHandler            on_frame_data;          ///< A served frame chunk arrived
     FrameRequestWriter          frame_request;          ///< Writes the served frame request when it goes
@@ -112,6 +118,24 @@ void appmessage_on_music_art(MusicArtHandler cb)
 {
 #if defined(APPMESSAGE_HAS_MUSIC_ART)
     s_handlers.on_music_art = cb;
+#else
+    (void)cb;
+#endif
+}
+
+void appmessage_on_readings_strip(ReadingsHandler cb)
+{
+#if defined(APPMESSAGE_HAS_READINGS)
+    s_handlers.on_readings_strip = cb;
+#else
+    (void)cb;
+#endif
+}
+
+void appmessage_on_readings_icon(ReadingsHandler cb)
+{
+#if defined(APPMESSAGE_HAS_READINGS_ICON)
+    s_handlers.on_readings_icon = cb;
 #else
     (void)cb;
 #endif
@@ -189,6 +213,9 @@ static bool s_crypto_shown = true; ///< CRYPTO_REQUEST says 1 while true and 0 o
 #if defined(APPMESSAGE_STOCK_PLUGIN_ONLY)
 static bool s_stock_shown = true; ///< STOCK_REQUEST says 1 while true and 0 once the face released it
 #endif
+#if defined(APPMESSAGE_HAS_READINGS)
+static uint32_t s_readings_ask; ///< READINGS_REQUEST carries this, the slots the face shows and its icon size, read when it is written
+#endif
 static AppTimer *s_retry_timer; ///< Delay before the next retry pass
 static uint32_t  s_outbox_size; ///< The outbox buffer size appmessage_open asked for
 
@@ -250,6 +277,11 @@ static bool send_job(OutboxKind kind)
             dict_write_uint8(iter, MESSAGE_KEY_CRYPTO_REQUEST, s_crypto_shown ? 1 : 0);
             break;
 #endif
+#if defined(APPMESSAGE_HAS_READINGS)
+        case OUTBOX_READINGS:
+            dict_write_uint32(iter, MESSAGE_KEY_READINGS_REQUEST, s_readings_ask);
+            break;
+#endif
 #if defined(APPMESSAGE_HAS_FRAMES)
         case OUTBOX_FRAMES:
         {
@@ -309,20 +341,14 @@ __attribute__((unused)) static void enqueue(OutboxKind kind, int retries)
 }
 
 /**
- * @brief Note whether the face shows a kind, then queue its ask or release, with one more send behind
- * an ask or release already in flight when the answer changed.
+ * @brief Queue a kind's answer, with one more send behind an answer already in flight when it changed.
  *
  * @param kind The job kind the answer goes out on.
- * @param shown The kind's answer, which the send reads when it is written.
- * @param wanted The new answer, true for an ask and false for a release.
+ * @param changed True when the answer differs from the last one, so one already in flight is stale.
  */
 // a face with none of the kinds that ask and release has nothing to call this
-__attribute__((unused)) static void enqueue_shown(OutboxKind kind, bool *shown, bool wanted)
+__attribute__((unused)) static void enqueue_changed(OutboxKind kind, bool changed)
 {
-    bool changed = *shown != wanted;
-
-    *shown = wanted;
-
     // an unchanged answer only queues when nothing of its kind is waiting, as any request does
     if (changed)
     {
@@ -334,6 +360,22 @@ __attribute__((unused)) static void enqueue_shown(OutboxKind kind, bool *shown, 
     }
 
     pump();
+}
+
+/**
+ * @brief Note whether the face shows a kind, then queue its ask or release.
+ *
+ * @param kind The job kind the answer goes out on.
+ * @param shown The kind's answer, which the send reads when it is written.
+ * @param wanted The new answer, true for an ask and false for a release.
+ */
+// a face with none of the kinds that ask and release has nothing to call this
+__attribute__((unused)) static void enqueue_shown(OutboxKind kind, bool *shown, bool wanted)
+{
+    bool changed = *shown != wanted;
+
+    *shown = wanted;
+    enqueue_changed(kind, changed);
 }
 
 void appmessage_send_frame_request(void)
@@ -484,6 +526,18 @@ void appmessage_release_music(void)
 #endif
 }
 
+void appmessage_request_readings(uint32_t ask)
+{
+#if defined(APPMESSAGE_HAS_READINGS)
+    bool changed = s_readings_ask != ask;
+
+    s_readings_ask = ask;
+    enqueue_changed(OUTBOX_READINGS, changed);
+#else
+    (void)ask;
+#endif
+}
+
 /**
  * @brief The most outbox bytes the settings reply could take, counting everything write_settings
  * writes but the long text. The outbox is opened at this and the long text at its cap, so no
@@ -554,15 +608,16 @@ static void send_settings(void)
 }
 #endif
 
-// only a face with the stock strip, the crypto strip, the calendar strip, or album art calls this, and
-// a face with none of them would warn it goes unused. the weather strips ride inside the weather
-// message instead
+// only a face with the stock strip, the crypto strip, the calendar strip, album art, or readings calls
+// this, and a face with none of them would warn it goes unused. the weather strips ride inside the
+// weather message instead
 #if defined(HAS_MESSAGE_KEY_STOCK_STRIP) || defined(APPMESSAGE_HAS_CRYPTO) || \
-    defined(HAS_MESSAGE_KEY_CALENDAR_STRIP) || defined(APPMESSAGE_HAS_MUSIC_ART)
+    defined(HAS_MESSAGE_KEY_CALENDAR_STRIP) || defined(APPMESSAGE_HAS_MUSIC_ART) || \
+    defined(APPMESSAGE_HAS_READINGS)
 /**
  * @brief Find a byte array tuple by key and hand its bytes to a handler.
  *
- * The stock, crypto, and calendar strips and the album art all ride as packed byte arrays through a
+ * The stock, crypto, and calendar strips, the album art, and the readings all ride as packed byte arrays through a
  * same-signature handler, so one dispatcher covers them. The handler comes in as an argument
  * rather than a table, so it stays out of the binary's .data section.
  *
@@ -846,6 +901,13 @@ static void inbox_received_callback(DictionaryIterator *iterator, void *context)
 #if defined(APPMESSAGE_HAS_MUSIC_ART)
     dispatch_bytes(iterator, MESSAGE_KEY_MUSIC_ARTWORK, s_handlers.on_music_art);
 #endif
+    // the strip goes before the icon, so an icon riding in the same message lands on the new strip
+#if defined(APPMESSAGE_HAS_READINGS)
+    dispatch_bytes(iterator, MESSAGE_KEY_READINGS_STRIP, s_handlers.on_readings_strip);
+#endif
+#if defined(APPMESSAGE_HAS_READINGS_ICON)
+    dispatch_bytes(iterator, MESSAGE_KEY_READINGS_ICON, s_handlers.on_readings_icon);
+#endif
 
     // the phone's battery rides as one whole number. a width the helper cannot read is no reading
 #if defined(APPMESSAGE_HAS_PHONE)
@@ -971,6 +1033,13 @@ void appmessage_open(uint32_t inbox_size)
 #if defined(APPMESSAGE_HAS_FRAMES)
     // a served frame request lists the frames it wants and holds, which runs past a one byte request
     request_size = dict_calc_buffer_size(1, (uint32_t)FRAME_WIRE_REQUEST_MAX);
+#endif
+#if defined(APPMESSAGE_HAS_READINGS)
+    // the readings ask packs the slots and the icon size into four bytes
+    if (request_size < dict_calc_buffer_size(1, (uint32_t)sizeof(uint32_t)))
+    {
+        request_size = dict_calc_buffer_size(1, (uint32_t)sizeof(uint32_t));
+    }
 #endif
     if (outbox_size < request_size)
     {

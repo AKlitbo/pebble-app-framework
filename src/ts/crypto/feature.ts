@@ -12,6 +12,7 @@
  */
 import wire from '../pkjs/wire';
 import { createDedupedSender } from '../pkjs/send-queue';
+import { warnBuiltWithout } from '../pkjs/feature';
 import type { Feature } from '../pkjs/feature';
 import { cryptoPlugins } from '../plugin-sources/index';
 
@@ -26,7 +27,7 @@ const crypto: Feature = (context) => {
   const { messageKeys, queueSend } = context;
 
   if (!cryptoPlugins) {
-    console.warn('Crypto: this face lists the crypto feature but is built without PLUGIN_CRYPTO, so it reads no crypto. Add "PLUGIN_CRYPTO": 1 to the defines in its appinfo');
+    warnBuiltWithout('Crypto', 'crypto', 'PLUGIN_CRYPTO', 'reads no crypto');
     return {};
   }
 

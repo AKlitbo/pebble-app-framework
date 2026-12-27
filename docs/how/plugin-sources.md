@@ -6,7 +6,7 @@ The phone code lives under `src/ts/plugin-sources/`, and the rest of the phone c
 
 ## Turning It On
 
-A face turns plugins on one kind of data at a time, in its appinfo's `defines`. For the weather, stocks, and the calendar it lists the `weather`, `stocks`, and `calendar` features in `startPebbleApp` as it would without plugins. Now playing, the phone's battery, and crypto have no feature without plugins, so a face lists `music` from `ts/music/feature`, `phone` from `ts/phone/feature`, and `crypto` from `ts/crypto/feature` for those three:
+A face turns plugins on one kind of data at a time, in its appinfo's `defines`. For the weather, stocks, and the calendar it lists the `weather`, `stocks`, and `calendar` features in `startPebbleApp` as it would without plugins. Now playing, the phone's battery, crypto, and the complication readings have no feature without plugins, so a face lists `music` from `ts/music/feature`, `phone` from `ts/phone/feature`, `crypto` from `ts/crypto/feature`, and `readings` from `ts/readings/feature` for those four:
 
 ```json
 "defines": {
@@ -27,12 +27,13 @@ app.startPebbleApp({ clayConfig, features: [weather, calendar] });
 | `PLUGIN_MUSIC` | `music/track` | `MUSIC_TITLE`, `MUSIC_ARTIST`, `MUSIC_PLAYING`, `MUSIC_REQUEST`, and `MUSIC_ARTWORK` with `music.withArtwork` | none | `ReadMusic` |
 | `PLUGIN_PHONE` | `phone/phone_state` | `PHONE_BATTERY`, `PHONE_REQUEST` | none | none |
 | `PLUGIN_CRYPTO` | `finance/crypto` | `CRYPTO_STRIP`, `CRYPTO_REQUEST` | none | none |
+| `PLUGIN_READINGS` | `preferences/complications`, then each picked source | `READINGS_STRIP`, `READINGS_REQUEST`, and `READINGS_ICON` with `readings.with` | none | none, each picked source asks for its own |
 
 Each define decides its own kind and nothing else. It puts that kind's plugin code in the phone bundle, adds that kind's choice and notes to the settings page, and adds its permission to the manifest, as [What the Phone Lets It Reach](phone-side.md#what-the-phone-lets-it-reach) covers. A face can take plugin weather and keep its calendar on the iCal link alone, with no calendar choice on its page and no `Calendar` prompt, by setting `PLUGIN_WEATHER` alone. A define set to `0` is off, the same as one left out. The defines also reach the watch C as `-DPLUGIN_WEATHER=1` and so on. There the weather, stock, and calendar defines keep the wearer's choice on the watch, as [Keeping the Choice through a Reset](#keeping-the-choice-through-a-reset) covers, and `PLUGIN_WEATHER` on a face with no unit key drops the unit letter, as [Units from the Plugin](#units-from-the-plugin) covers.
 
 **The Watch Needs settings_init.** With the weather, stock, or calendar define on and the select key declared, the watch keeps the wearer's choice in the framework's own settings schema, so a reset of the Pebble app brings it back. That only happens once `settings_init` has run. A face with settings of its own already calls it. A face with no settings of its own has to call `settings_init(NULL)` at launch, before `appmessage_open`, or it keeps nothing and a reset drops the wearer's pick. The outbox is sized from the settings reply when it opens, so a call after it leaves every settings reply empty, and a reinstall restores nothing. The build cannot tell whether a face calls it, so nothing warns. The choice only goes back to the phone in the settings reply, so the build adds `SETTINGS_REQUEST` and `SETTINGS_FRESH` to such a face's keys, even one with no settings of its own. [Keeping a Plugin Source](settings-on-the-watch.md#keeping-a-plugin-source) covers the rest, including key 249, which every face leaves free.
 
-**Each Define Needs Its Keys.** The build stops on a define without the keys its kind needs, so the mistake shows at build time rather than as a lost save or a subscription with nowhere to send. The select key is the one the plugin choice saves under. The calendar's select is one the page adds, and Clay saves a setting to the watch under its key's number, so the face declares `CALENDAR_SOURCE` even though its own page has no such row. A new key needs a `--clean` build. Now playing, the phone's battery, and crypto have no other source, so the build also stops on their keys without their define, since nothing on the phone would ever answer them.
+**Each Define Needs Its Keys.** The build stops on a define without the keys its kind needs, so the mistake shows at build time rather than as a lost save or a subscription with nowhere to send. The select key is the one the plugin choice saves under. The calendar's select is one the page adds, and Clay saves a setting to the watch under its key's number, so the face declares `CALENDAR_SOURCE` even though its own page has no such row. A new key needs a `--clean` build. Now playing, the phone's battery, crypto, and the complication readings have no other source, so the build also stops on their keys without their define, since nothing on the phone would ever answer them.
 
 ## The List beside the Define
 
@@ -51,7 +52,7 @@ With the define on, weather, stocks, and the calendar each run in one of three m
 * **The Plugin and Custom Providers,** such as `["plugin", "openmeteo"]`. The select offers the listed custom providers, and Preferred Source joins it the same way. The first custom provider listed is the default, wherever `plugin` sits.
 * **The Plugin Alone,** `["plugin"]`. The page has no select and none of the rows only a custom provider needs, and the feature always reads from the plugin, whatever is saved.
 
-Now playing, the phone's battery, and crypto only ever run the third way, so their list is `["plugin"]` or left out.
+Now playing, the phone's battery, crypto, and the complication readings only ever run the third way, so their list is `["plugin"]` or left out.
 
 **What Each Mode Brings.** Every mode brings the kind's keys from the table, which the build adds to the face's message keys after its own. The select key comes with no list or a mixed list, along with `SETTINGS_REQUEST` and `SETTINGS_FRESH`, and is refused beside a plugin only list, since a plugin only kind keeps no choice. A face moving a kind to `["plugin"]` that lists `WEATHER_PROVIDER`, `STOCK_PROVIDER`, or `CALENDAR_SOURCE` itself takes it out of `messageKeys` and builds with `--clean`.
 
@@ -92,6 +93,8 @@ A Pebble app from before plugins has no plugin calls at all, and the page reads 
 
 **Stocks.** A stock plugin serves one instance per ticker, and the strip shows the first four in the plugin's order. Each becomes the same quote a provider round gives, so the watch reads it through the strip it already has, and no provider call or quota is spent. A ticker the plugin has no price for keeps its slot with the plugin's status word, or `NO DATA`. An update with no tickers clears the strip only when it is the first since the plugin was picked or since the phone ended it, since an offline phone answers with none, and a watch ask resends the last update sent to the watch. On a plugin only face the phone subscribes only while the watch asks for quotes, and drops the subscription when it says it no longer shows them. [The Stock Store](stock-store.md#from-a-pebble-app-plugin) covers the reading.
 
+**Complication Readings.** The wearer picks up to five readings, from any plugin, under Settings, Plugins, Complications in the Pebble app, and the built-in Preferences plugin serves the picks as `preferences/complications`. The phone subscribes to each picked source while the watch shows its slot, as [The Readings Store](readings-store.md#the-phone-side) covers.
+
 **Crypto.** A crypto plugin, such as Stocks + Crypto, serves one instance per pair under `finance/crypto`, with the same properties as its stocks, so the phone reads it with the stocks' own mapping. The strip shows the first four pairs in the plugin's order, each with the decimal places its price needs. Only a plugin serves crypto, so it runs the way now playing and the phone's battery do, subscribing only while the watch shows it. [The Crypto Store](crypto-store.md) covers it.
 
 **The Calendar.** A calendar plugin serves one instance per event in the phone's calendars. The subscription asks for 18 events with `limit`, where the Pebble app would give the next 10. Its events go through the same week the iCal reader keeps, so the agenda reads the same from either source. An update with no events sends an empty agenda, since that is how the watch hears every event was deleted. An error sends nothing, since the watch has no status line for the calendar. [The Calendar Store](calendar-store.md#from-a-pebble-app-plugin) covers the reading and the agenda hold after a reset.
@@ -113,6 +116,7 @@ exports.calendarPlugins = null;
 exports.musicPlugins = null;
 exports.phonePlugins = null;
 exports.cryptoPlugins = null;
+exports.readingsPlugins = null;
 ```
 
 With every kind off, the build also deletes the rest of the emitted `plugin-sources/` files, so the emit tree shows plainly that the face built without plugins. The build log says which way it went, as `with plugin weather, calendar` or `without plugins`. A face's own code that requires a file in `plugin-sources/` other than its index stops the build, since that require would reach a file the swap can leave out.

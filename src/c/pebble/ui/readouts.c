@@ -17,9 +17,11 @@
 #include "io/stores/weather_store.h"
 #include "io/stores/location_store.h"
 #include "io/stores/phone_store.h"
+#include "io/stores/readings_store.h"
 #include "system/settings/settings.h"
 #include "system/settings/setting_values.h"
 #include "system/units/units.h"
+#include "text/cstring_fit.h"
 #include "text/text_case.h"
 #include "weather/wx_label.h"
 
@@ -81,6 +83,28 @@ const char *readout_moment(char *out, size_t n, time_t at)
 
     text_to_upper(out);
     return NULL;
+}
+
+const char *readout_reading(char *out, size_t n, uint8_t index)
+{
+    const ReadingSlot *slot = readings_store_slot(index);
+    bool with_unit = false;
+
+    switch (readings_slot_shows(slot, &with_unit))
+    {
+        case READING_SHOWS_MOMENT:
+            return readout_moment(out, n, (time_t)slot->epoch);
+
+        case READING_SHOWS_VALUE:
+            // a reading can hold a degree sign or an accented letter, so a short buffer is cut
+            // between characters rather than inside one
+            cstring_fit_whole(out, slot->value, n);
+            return with_unit ? slot->unit : NULL;
+
+        default:
+            snprintf(out, n, "--");
+            return NULL;
+    }
 }
 
 void readout_time(char *out, size_t n)

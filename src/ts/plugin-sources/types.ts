@@ -13,6 +13,7 @@ import type { CalendarEvent } from '../calendar/ical';
 import type { StockQuote } from '../stock/util';
 import type { WeatherResult } from '../weather/util';
 import type { FeatureContext, FeatureHooks } from '../pkjs/feature';
+import type { ReadingsControls } from './readings';
 
 /** The words of a `shortText` or a `longText`. The plugin guide sizes a `shortText` at about 7 characters. */
 export interface TextShape {
@@ -69,10 +70,10 @@ export interface SeriesShape {
 }
 
 /**
- * A colour bitmap in the watch's own 4-bit palettized layout, with both parts in base64. The pixels
- * go two to a byte with the even x in the high nibble, and each row is padded to a whole byte. The
- * palette is up to 16 GColor8 bytes. A plugin sends one only to a subscription that asks for images
- * with `iconPixelSize`, at about that size.
+ * A bitmap in the watch's own 4-bit palettized layout, with both parts in base64. The pixels go two
+ * to a byte with the even x in the high nibble, and each row is padded to a whole byte. The palette
+ * is up to 16 GColor8 bytes. A plugin sends one only to a subscription that asks for images with
+ * `iconPixelSize`, at about that size.
  */
 export interface ImageShape {
   pixels?: string;
@@ -81,14 +82,22 @@ export interface ImageShape {
   height?: number;
 }
 
+/**
+ * A glyph in the same layout as `ImageShape`, meant as one ink on a see-through ground that a face
+ * tints to its own colours. The Pebble app does not hold a plugin to two palette entries, so a face
+ * tints every entry that is not see-through rather than swapping two. A property that also has a
+ * colour version offers it as an `image` beside this. A plugin sends one only to a subscription that
+ * asks for images with `iconPixelSize`.
+ */
+export type IconShape = ImageShape;
+
 /** The names of the shapes the readers know, the way an update and a manifest spell them. */
-export type ShapeName = 'shortText' | 'longText' | 'numericValue' | 'timestamp' | 'boolean' | 'series' | 'image';
+export type ShapeName = 'shortText' | 'longText' | 'numericValue' | 'timestamp' | 'boolean' | 'series' | 'image' | 'icon';
 
 /**
  * One property of an instance, offered in any of its shapes.
  *
  * A plugin sends the shapes it has, so a temperature can come as text and as a number side by side.
- * The `icon` shape is left out, since nothing here asks for one.
  */
 export interface SourceProperty {
   shortText?: TextShape;
@@ -98,6 +107,7 @@ export interface SourceProperty {
   boolean?: BooleanShape;
   series?: SeriesShape;
   image?: ImageShape;
+  icon?: IconShape;
 }
 
 /** A size in pixels, which a subscription asks a plugin's images at. */
@@ -131,6 +141,10 @@ export interface SourceDeclaration {
   category?: string;
   items?: string[];
   properties?: Record<string, string[] | undefined>;
+  /** Whether the source can answer with more than one instance, such as several weather places. */
+  supportsMultiple?: boolean;
+  /** The permissions a caller has to have been granted before it may read the source, such as `Calendar`. */
+  callerPermissions?: string[];
 }
 
 /** One installed plugin, as `Pebble.enumeratePlugins()` lists it. */
@@ -187,6 +201,13 @@ export interface SubscriptionOptions {
    * than a window, for a source nothing on the watch waits on.
    */
   quickRetry?: boolean;
+  /**
+   * Whether the unit saves its state for the settings page, under `pluginSource:<category>/<item>`. On
+   * unless set to false. A unit that is not the kind's own, such as a reading a Complication slot
+   * shows, keeps its state in memory instead, so it never writes over the state the kind's own
+   * settings page reads.
+   */
+  saveState?: boolean;
 }
 
 /** One feature's live subscription, as subscription.ts builds it. */
@@ -339,6 +360,21 @@ export interface StockPlugins {
    * @return The hooks the feature hands the app.
    */
   driver(context: FeatureContext, controls: StockControls): FeatureHooks;
+}
+
+/**
+ * What the readings feature gets from a face built with `PLUGIN_READINGS`. It is null in
+ * plugin-sources/index for a face built without the define.
+ */
+export interface ReadingsPlugins {
+  /**
+   * Follows the wearer's complication picks and reads the plugins behind them.
+   *
+   * @param context What the app shared with the feature.
+   * @param controls How the feature sends the strip and the icons, and the face's fonts and icon size.
+   * @return The hooks the feature hands the app.
+   */
+  driver(context: FeatureContext, controls: ReadingsControls): FeatureHooks;
 }
 
 /**

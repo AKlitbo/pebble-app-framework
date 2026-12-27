@@ -29,6 +29,22 @@
 #define MUSIC_ART_SIDE_MAX 100 ///< How wide or tall now playing art can be, in pixels
 #define MUSIC_ART_COLOURS_MAX 16 ///< How many colours now playing art's palette can hold
 
+#define READINGS_SLOTS_MAX 5 ///< How many plugin readings the readings strip carries
+#define READINGS_NAME_LEN 11 ///< A reading's instance name, 10 UTF-8 bytes plus its terminator
+#define READINGS_LABEL_LEN 17 ///< A reading's label, 16 UTF-8 bytes plus its terminator
+#define READINGS_VALUE_LEN 17 ///< A reading's value, 16 UTF-8 bytes plus its terminator
+#define READINGS_UNIT_LEN 11 ///< A reading's unit, 10 UTF-8 bytes plus its terminator
+#define READINGS_ICON_SIDE_MAX 32 ///< How wide or tall a reading's icon can be, in pixels
+#define READINGS_NO_GAUGE 255 ///< A reading with no range, so the watch draws no bar
+#define READINGS_KIND_EMPTY 0 ///< A slot with no pick in it
+#define READINGS_KIND_TEXT 1 ///< A reading shown as its text
+#define READINGS_KIND_NUMBER 2 ///< A number, with its unit and a gauge when it has a range
+#define READINGS_KIND_TIMESTAMP 3 ///< A moment, which the watch writes from its epoch
+#define READINGS_KIND_BOOLEAN 4 ///< A yes or no reading, sent as ON or OFF
+#define READINGS_KIND_WAITING 5 ///< A pick waiting on a permission
+#define READINGS_KIND_NO_PLUGIN 6 ///< A pick no plugin on the phone can read
+#define READINGS_KIND_UNAVAILABLE 7 ///< A pick nothing can serve or the face can draw
+
 #define PHONE_NO_LEVEL (-1) ///< The phone's battery level for no reading
 #define WIRE_NO_PLUGIN (-2) ///< Sent in place of a plugin reading while nothing on the phone serves it
 

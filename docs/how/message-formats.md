@@ -1,12 +1,12 @@
 # The Message Formats
 
-Most values reach the watch as a single number or a piece of text in an AppMessage. The weather forecast, the stock watchlist, the calendar agenda, and served frames are lists, and AppMessage has no list type, so the phone packs each one into a run of bytes and the watch unpacks it. The framework owns both ends of each format, and the watch checks every message against its own length before it uses any of it, so a short or garbled message is turned away whole and the last good list stays on screen.
+Most values reach the watch as a single number or a piece of text in an AppMessage. The weather forecast, the stock watchlist, the calendar agenda, the plugin readings, and served frames are lists, and AppMessage has no list type, so the phone packs each one into a run of bytes and the watch unpacks it. Album art and a reading's icon are bitmaps, packed the same way. The framework owns both ends of each format, and the watch checks every message against its own length before it uses any of it, so a short or garbled message is turned away whole and the last good list stays on screen.
 
-The watch's readers live under `src/c/core/wire/`, in [`weather_wire.c`](../../src/c/core/wire/weather_wire.c), [`stock_wire.c`](../../src/c/core/wire/stock_wire.c), and [`calendar_wire.c`](../../src/c/core/wire/calendar_wire.c), with the byte readers in [`bytes_le.h`](../../src/c/core/io/bytes_le.h). The phone's packers are in [`wire.ts`](../../src/ts/pkjs/wire.ts). The readers are in `c/core` (see [Where the Code Lives](index.md#where-the-code-lives)), so they take a pointer and a length rather than anything from the SDK. A store gets the raw bytes from [the AppMessage layer](talking-to-the-phone.md), hands them to its reader, and only keeps the result when the reader says the whole message was good.
+The watch's readers live under `src/c/core/wire/`, in [`weather_wire.c`](../../src/c/core/wire/weather_wire.c), [`stock_wire.c`](../../src/c/core/wire/stock_wire.c), [`calendar_wire.c`](../../src/c/core/wire/calendar_wire.c), [`readings_wire.c`](../../src/c/core/wire/readings_wire.c), and [`wire_bitmap.c`](../../src/c/core/wire/wire_bitmap.c), with the byte readers in [`bytes_le.h`](../../src/c/core/io/bytes_le.h). The phone's packers are in [`wire.ts`](../../src/ts/pkjs/wire.ts). The readers are in `c/core` (see [Where the Code Lives](index.md#where-the-code-lives)), so they take a pointer and a length rather than anything from the SDK. A store gets the raw bytes from [the AppMessage layer](talking-to-the-phone.md), hands them to its reader, and only keeps the result when the reader says the whole message was good.
 
 ## What Every Format Shares
 
-**A Count Comes First.** Each list opens with one byte saying how many entries follow. The watch pins it to the room it has, 8 forecast columns, 4 quotes, or 6 events, so a count of 200 can never walk the reader off the end of an array. The phone cuts its lists to the same sizes, so only a damaged message ever needs the pin.
+**A Count Comes First.** Each list opens with one byte saying how many entries follow. The watch pins it to the room it has, 8 forecast columns, 4 quotes, 6 events, or 5 readings, so a count of 200 can never walk the reader off the end of an array. The phone cuts its lists to the same sizes, so only a damaged message ever needs the pin.
 
 **Numbers Are Little-Endian.** The low byte comes first. The reader builds each number a byte at a time with shifts rather than casting the pointer to a wider type, so it reads the same whatever the alignment of the bytes, and a list that starts at an odd address inside a message is no problem. Temperatures, price changes, and times are signed, and the readers keep the sign, so a temperature of -3 never reads as 65533.
 
@@ -124,6 +124,45 @@ It is read the same way as the watchlist: a check before each event's fixed 10 b
 **Times on the Watch's Own Clock.** The start and end are absolute times rather than "in 20 minutes", so a countdown on the watch stays right between fetches by reading the watch's clock against them.
 
 **Pinned to 2038.** The watch reads both times as signed 32-bit numbers, which run out in January 2038. A feed can carry an event whose end is far beyond that, and its low four bytes alone would land somewhere in 1969, putting the end before the start and every duration negative. The phone pins both times to the 32-bit range before packing, so such an event reads as running until 2038 instead.
+
+## The Readings Strip
+
+The readings strip carries up to 5 plugin readings, one for each of the Pebble app's complication slots, in slot order. A slot keeps its place even when the watch does not show it, so the third reading is always the third slot, and a slot outside the watch's mask goes as empty. Each reading is already text by the time it is packed, except a moment, which goes as its time so the watch can write it:
+
+| Bytes | Holds |
+| :-- | :-- |
+| 1 | how many readings |
+| 1 per reading | its kind: empty, text, number, moment, yes or no, waiting on a permission, unreadable with no plugin on the phone to read it, or unavailable |
+| 1 per reading | the gauge, 0 to 100 along the reading's range, or 255 for a reading with no range |
+| 4 per reading | the moment, in seconds since 1970, signed, or 0 |
+| 1 and the length | the instance's name, such as a weather place, up to 10 bytes |
+| 1 and the length | the label, the property's name made readable, up to 16 bytes |
+| 1 and the length | the value, up to 16 bytes |
+| 1 and the length | the unit beside a number, such as BPM, up to 10 bytes |
+
+It is read the same way as the watchlist, into a copy the caller only gets when every reading read cleanly. A kind the watch does not know reads as unavailable, so a newer phone's reading draws as one the face cannot show rather than in some other kind's layout, and a gauge past 100 reads as 100.
+
+**Text in the Face's Own Characters.** The readings' texts are UTF-8, where every other strip is ASCII, so a `°` or an accented letter reaches a face whose fonts can draw it. The phone fits each text to the characters the face says its fonts hold, and cuts it to its field's bytes on a character boundary, so the watch never gets half a character.
+
+**A Moment Stays a Moment.** The next event's start goes as its time, not as "14:30", so the watch writes it at draw time against its own clock and its own 12 or 24-hour setting, and it turns into a weekday on its own once the event is more than a day away.
+
+**The Watch's Ask.** `READINGS_REQUEST` goes the other way as one number: the mask of the slots the watch shows in its low byte, the width it draws an icon at in the next, the height in the one after, and a top byte of 0. `readings_wire_ask` in `readings_wire.h` packs it, and `readReadingsAsk` in `ts/pkjs/wire.ts` reads it back, with a side past 32 read as no size.
+
+## Bitmaps
+
+Album art and a reading's icon go over in one layout, the watch's own 4-bit palettized bitmap:
+
+| Bytes | Holds |
+| :-- | :-- |
+| 1 | the width in pixels |
+| 1 | the height in pixels |
+| 1 | how many colours the palette holds, 1 to 16 |
+| 1 per colour | the palette, one GColor8 byte each |
+| `(width + 1) / 2` per row | the pixels, two to a byte with the even x in the high nibble, each row padded to a whole byte |
+
+A width and height of 0 means none, which is how the phone clears art or an icon. The length has to match the header exactly, since a short run would leave the bottom rows reading past the message. [`wire_bitmap.h`](../../src/c/core/wire/wire_bitmap.h) reads it against caps the caller passes in, 100 pixels a side for art and 32 for an icon, and [`wire_gbitmap.h`](../../src/c/pebble/ui/wire_gbitmap.h) builds the GBitmap, with the palette entries the phone left out see-through.
+
+A reading's icon goes on its own message, with the slot and a flag in front of the bitmap. The flag says whether it is an icon to tint to the panel or a colour image to draw as sent.
 
 ## Text on the Way Over
 
