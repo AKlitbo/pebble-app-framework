@@ -215,16 +215,15 @@ describe('minutesFromIso', () => {
 describe('minutesFromUnix', () => {
   /**
    * A sun time read on the location's clock showed hours off for a place in another zone, since the
-   * watch keeps the phone's clock. The answer is read the same way the phone does, so this holds in
-   * any zone the spec runs in.
+   * watch keeps the phone's clock. The specs run on Toronto's clock, four hours behind UTC in June, so
+   * 11:30 UTC reads 07:30.
    */
   test('reads a unix time on the phone clock', () => {
     const unix = Date.UTC(2026, 5, 26, 11, 30) / 1000;
-    const local = new Date(unix * 1000);
 
     const result = util.minutesFromUnix(unix);
 
-    expect(result).toBe(local.getHours() * 60 + local.getMinutes());
+    expect(result).toBe(450);
   });
 
   /** A missing value must yield null rather than NaN or midnight. */
@@ -287,16 +286,15 @@ describe('minutesAtPhone', () => {
   /**
    * WeatherAPI's sun times are the location's own clock. For London while the phone is elsewhere,
    * a 06:00 sunrise has to move by the gap between the two zones, or the night schedule flips hours
-   * off. The phone's offset is read the way the code reads it, so this holds in any zone.
+   * off. The specs run on Toronto's clock, five hours behind London in June, so it lands on 01:00.
    */
   test('moves a location time onto the phone clock', () => {
     const epoch = Date.UTC(2026, 5, 26, 13, 0) / 1000;
-    const phoneOffset = -new Date(epoch * 1000).getTimezoneOffset();
     const londonNow = '2026-06-26 14:00'; // an hour ahead of UTC in the summer
 
     const result = util.minutesAtPhone(6 * 60, londonNow, epoch);
 
-    expect(result).toBe((((6 * 60 + phoneOffset - 60) % 1440) + 1440) % 1440);
+    expect(result).toBe(60);
   });
 
   /** Without the location's time now the offset cannot be read, so the time is left as it came. */
