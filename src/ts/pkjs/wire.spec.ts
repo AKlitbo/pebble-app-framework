@@ -501,12 +501,12 @@ describe('readReadingsAsk', () => {
 describe('packReadingsPanels', () => {
   /** The watch reads these records at fixed offsets, the same text its spec pins, so a slip reads one panel's slot as another's. */
   test('packs a plugin panel, a complication panel, and free numbers in the layout the watch reads', () => {
-    const plugin = { fields: 3, complication: 0, firstSlot: 10, style: 'rows', header: 'own', colours: { accent: 0x3c, value: 0xff, icon: 0xc3, sub: 0 } } as const;
-    const follows = { fields: 1, complication: 5, firstSlot: 4, style: 'big', header: 'field', colours: { accent: 0, value: 0, icon: 0, sub: 0 } } as const;
+    const plugin = { fields: 3, complication: 0, firstSlot: 10, style: 'rows', header: 'own', colours: { accent: 0xf0, value: 0xff, icon: 0xc0, sub: 0, background: 0xd6 } } as const;
+    const follows = { fields: 1, complication: 5, firstSlot: 4, style: 'big', header: 'field', colours: { accent: 0, value: 0, icon: 0, sub: 0, background: 0 } } as const;
 
     const result = wire.packReadingsPanels([plugin, follows]);
 
-    expect(result).toBe(`3ARO3CFFC300e4BF00000000${'-'.repeat(12 * 14)}`);
+    expect(result).toBe(`3AROw_A.We4BF.....${'-'.repeat(9 * 14)}`);
   });
 
   /**
@@ -514,11 +514,11 @@ describe('packReadingsPanels', () => {
    * so the wearer's border choice reaches the watch without a character of its own.
    */
   test('packs a borderless panel with its style in lower case', () => {
-    const panel = { fields: 2, complication: 0, firstSlot: 10, style: 'big', header: 'name', colours: { accent: 0, value: 0, icon: 0, sub: 0 }, border: false } as const;
+    const panel = { fields: 2, complication: 0, firstSlot: 10, style: 'big', header: 'name', colours: { accent: 0, value: 0, icon: 0, sub: 0, background: 0 }, border: false } as const;
 
     const result = wire.packReadingsPanels([panel]);
 
-    expect(result.slice(0, 12)).toBe('2AbN00000000');
+    expect(result.slice(0, 9)).toBe('2AbN.....');
   });
 
   /**
@@ -526,35 +526,44 @@ describe('packReadingsPanels', () => {
    * free. Matching it would throw on a borderless one and stop every panel record reaching the watch.
    */
   test('packs a panel whose style is an inherited name as free', () => {
-    const panel = { fields: 1, complication: 0, firstSlot: 0, style: 'constructor', header: 'name', colours: { accent: 0, value: 0, icon: 0, sub: 0 }, border: false } as unknown as PanelPlace;
+    const panel = { fields: 1, complication: 0, firstSlot: 0, style: 'constructor', header: 'name', colours: { accent: 0, value: 0, icon: 0, sub: 0, background: 0 }, border: false } as unknown as PanelPlace;
 
     const result = wire.packReadingsPanels([panel]);
 
-    expect(result.slice(0, 12)).toBe('-'.repeat(12));
+    expect(result.slice(0, 9)).toBe('-'.repeat(9));
   });
 
   /** A panel whose fields would run past the last slot packs as free, so the watch never reads a slot that is not there. */
   test('packs a panel running past the last slot as free', () => {
-    const panel = { fields: 2, complication: 0, firstSlot: 15, style: 'big', header: 'name', colours: { accent: 0, value: 0, icon: 0, sub: 0 } } as const;
+    const panel = { fields: 2, complication: 0, firstSlot: 15, style: 'big', header: 'name', colours: { accent: 0, value: 0, icon: 0, sub: 0, background: 0 } } as const;
 
     const result = wire.packReadingsPanels([panel]);
 
-    expect(result.slice(0, 12)).toBe('-'.repeat(12));
+    expect(result.slice(0, 9)).toBe('-'.repeat(9));
   });
 });
 
 describe('readReadingsPanels', () => {
   /** The phone fills each slot from these records, so a colour read from the wrong place would paint another channel. */
-  test('reads each of a panel\'s four colours back from its record', () => {
-    const text = `3ARO3CFFC300${'-'.repeat(12 * 15)}`;
+  test('reads each of a panel\'s five colours back from its record', () => {
+    const text = `3AROw_A.W${'-'.repeat(9 * 15)}`;
 
     const result = wire.readReadingsPanels(text)[0];
 
-    expect(result?.colours).toEqual({ accent: 0x3c, value: 0xff, icon: 0xc3, sub: 0 });
+    expect(result?.colours).toEqual({ accent: 0xf0, value: 0xff, icon: 0xc0, sub: 0, background: 0xd6 });
+  });
+
+  /** A colour character outside base64url, such as the `+` of plain base64, reads the record as free, as the watch reads it. */
+  test('reads a record with a bad colour character as free', () => {
+    const text = `1ABN..+..${'-'.repeat(9 * 15)}`;
+
+    const result = wire.readReadingsPanels(text)[0];
+
+    expect(result).toBeNull();
   });
 
   /**
-   * A setting saved with six character records is half as long. Read as twelve character records, two
+   * A setting saved with six character records is shorter. Read as nine character records, two
    * neighbouring panels would read as one with colours made of their characters, and every later panel
    * would land on the wrong watch number.
    */
@@ -564,6 +573,42 @@ describe('readReadingsPanels', () => {
     const result = wire.readReadingsPanels(text).filter((place) => place !== null);
 
     expect(result).toEqual([]);
+  });
+});
+
+describe('panel colours', () => {
+  /**
+   * Black, white, a mid colour, and the theme, each as the one character a record carries. Black has to
+   * stay apart from the theme, or a panel set to black would draw in the face's own colours.
+   */
+  test.each([
+    { name: 'black', byte: 0xc0, char: 'A' },
+    { name: 'white', byte: 0xff, char: '_' },
+    { name: 'a mid blue', byte: 0xd6, char: 'W' },
+    { name: 'the theme', byte: 0, char: '.' },
+  ])('writes $name as $char', ({ byte, char }) => {
+    const result = wire.packPanelColour(byte);
+
+    expect(result).toBe(char);
+  });
+
+  /** The watch reads these back as opaque colours, so a character read without its alpha bits would draw as clear. */
+  test.each([
+    { name: 'black', byte: 0xc0, char: 'A' },
+    { name: 'white', byte: 0xff, char: '_' },
+    { name: 'a mid blue', byte: 0xd6, char: 'W' },
+    { name: 'the theme', byte: 0, char: '.' },
+  ])('reads $char as $name', ({ byte, char }) => {
+    const result = wire.readPanelColour(char);
+
+    expect(result).toBe(byte);
+  });
+
+  /** A character that is no colour reads as null, so a record holding one reads as free rather than as black. */
+  test('reads a character that is no colour as null', () => {
+    const result = wire.readPanelColour('+');
+
+    expect(result).toBeNull();
   });
 });
 

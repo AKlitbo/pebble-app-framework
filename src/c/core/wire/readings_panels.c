@@ -36,6 +36,45 @@ static int hex_digit(char c)
 }
 
 /**
+ * @brief Reads one colour character, the base64url digit of a GColor8's six colour bits.
+ *
+ * @param c The character.
+ * @return The opaque colour's argb, 0 for `.`, which keeps the theme, or -1 for a character that is
+ *   not a colour.
+ */
+static int colour_digit(char c)
+{
+    int index = -1;
+    if (c == '.')
+    {
+        return 0;
+    }
+    else if (c >= 'A' && c <= 'Z')
+    {
+        index = c - 'A';
+    }
+    else if (c >= 'a' && c <= 'z')
+    {
+        index = c - 'a' + 26;
+    }
+    else if (c >= '0' && c <= '9')
+    {
+        index = c - '0' + 52;
+    }
+    else if (c == '-')
+    {
+        index = 62;
+    }
+    else if (c == '_')
+    {
+        index = 63;
+    }
+
+    // every colour a panel can take is opaque, so both alpha bits go back on
+    return index < 0 ? -1 : (0xC0 | index);
+}
+
+/**
  * @brief Reads one Plugin panel's record.
  *
  * @param record Its READINGS_PANEL_RECORD characters.
@@ -63,14 +102,13 @@ static void read_panel(const char *record, ReadingsPanelPlace *out)
     uint8_t colours[READINGS_COLOURS];
     for (int channel = 0; channel < READINGS_COLOURS; channel++)
     {
-        int high = hex_digit(record[4 + channel * 2]);
-        int low = hex_digit(record[5 + channel * 2]);
-        if (high < 0 || low < 0)
+        int colour = colour_digit(record[4 + channel]);
+        if (colour < 0)
         {
             return;
         }
 
-        colours[channel] = (uint8_t)((high << 4) | low);
+        colours[channel] = (uint8_t)colour;
     }
 
     // a run past the last slot would read slots that are not there

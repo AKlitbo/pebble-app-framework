@@ -381,17 +381,17 @@ describe('readings driver with Plugin panels', () => {
 
   /** A plugin panel record for READINGS_PANELS. */
   function plugin(fields: number, firstSlot: number, header: PanelPlace['header'] = 'name'): PanelPlace {
-    return { fields, complication: 0, firstSlot, style: 'rows', header, colours: { accent: 0, value: 0, icon: 0, sub: 0 } };
+    return { fields, complication: 0, firstSlot, style: 'rows', header, colours: { accent: 0, value: 0, icon: 0, sub: 0, background: 0 } };
   }
 
   /** A record for a panel following complication n. */
   function follows(complication: number, firstSlot: number): PanelPlace {
-    return { fields: 1, complication, firstSlot, style: 'big', header: 'name', colours: { accent: 0, value: 0, icon: 0, sub: 0 } };
+    return { fields: 1, complication, firstSlot, style: 'big', header: 'name', colours: { accent: 0, value: 0, icon: 0, sub: 0, background: 0 } };
   }
 
   /** A library panel of home entity fields, at its watch number. */
   function homePanel(number: number, instance: string, fields: string[], extra: Record<string, unknown> = {}) {
-    return { name: 'Home', size: '2x2', style: 'rows', header: 'name', ownText: '', colours: { accent: 'theme', value: 'theme', icon: 'theme', sub: 'theme' }, number, from: { plugin: { uuid: HOME_UUID, name: 'Home' }, source: 'home/entity', instance: { id: instance, label: '' }, fields }, ...extra };
+    return { name: 'Home', size: '2x2', style: 'rows', header: 'name', ownText: '', colours: { accent: 'theme', value: 'theme', icon: 'theme', sub: 'theme', background: 'theme' }, number, from: { plugin: { uuid: HOME_UUID, name: 'Home' }, source: 'home/entity', instance: { id: instance, label: '' }, fields }, ...extra };
   }
 
   /** Saves the panels and their library the way the page saves them. */

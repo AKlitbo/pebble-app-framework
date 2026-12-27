@@ -131,6 +131,6 @@ describe('library state', () => {
 
     const result = readLibraryState(JSON.stringify({ format: 'pebble-plugin-panels', version: 1, panels: [panel] })).panels[0];
 
-    expect(result).toEqual({ name: 'Phone', size: '1x2', style: 'big', header: 'field', ownText: '', complication: 1, colours: { accent: '#00AA55', value: '#00AA55', icon: '#00AA55', sub: 'theme' } });
+    expect(result).toEqual({ name: 'Phone', size: '1x2', style: 'big', header: 'field', ownText: '', complication: 1, colours: { accent: '#00AA55', value: '#00AA55', icon: '#00AA55', sub: 'theme', background: 'theme' } });
   });
 });

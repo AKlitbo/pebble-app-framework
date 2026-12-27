@@ -11,7 +11,7 @@
  * the driver in.
  */
 
-import { byteLength, WIRE_CAPS } from '../pkjs/wire';
+import { BASE64URL, byteLength, WIRE_CAPS } from '../pkjs/wire';
 
 /** The sizes a Plugin panel comes in. */
 export type PanelSize = '1x2' | '1x4' | '2x2' | '2x4';
@@ -51,7 +51,7 @@ export interface FieldGauge {
 /** The letter each word takes in a kept record. */
 const WORD_LETTERS: Record<GaugeWord, string> = { goal: 'g', limit: 'l', left: 't' };
 
-/** A Plugin panel's four colours, each `theme` or the hex of one of the 64 Pebble colours. */
+/** A Plugin panel's five colours, each `theme` or the hex of one of the 64 Pebble colours. */
 export interface PanelColours {
   /** The header block, border, and bar. */
   accent: string;
@@ -61,19 +61,22 @@ export interface PanelColours {
   icon: string;
   /** The caption line. */
   sub: string;
+  /** The fill behind the panel, which a face can paint or leave to its own background. */
+  background: string;
 }
 
 /** Every colour on the theme, as a new panel starts. */
-export const THEME_COLOURS: PanelColours = { accent: 'theme', value: 'theme', icon: 'theme', sub: 'theme' };
+export const THEME_COLOURS: PanelColours = { accent: 'theme', value: 'theme', icon: 'theme', sub: 'theme', background: 'theme' };
 
 /**
- * A panel's four colours from what a library or shared file holds. A panel saved with one `colour`
+ * A panel's five colours from what a library or shared file holds. A panel saved with one `colour`
  * paints its header, border, reading, and icon in it, so that colour reads as the accent, value, and
- * icon, and the caption stays on the theme. A channel that is not text reads as the theme, and the
- * page's own checks refuse a bad colour where a wearer can see why.
+ * icon, and the caption and background stay on the theme. A channel that is missing or not text reads
+ * as the theme, so a file saved with four colours reads with the background on the theme. The page's
+ * own checks refuse a bad colour where a wearer can see why.
  *
  * @param raw The saved panel, with `colours` or an older single `colour`.
- * @return The four colours.
+ * @return The five colours.
  */
 export function panelColours(raw: unknown): PanelColours {
   const saved = raw && typeof raw === 'object' ? (raw as { colours?: unknown; colour?: unknown }) : {};
@@ -82,12 +85,12 @@ export function panelColours(raw: unknown): PanelColours {
   if (saved.colours && typeof saved.colours === 'object') {
     const colours = saved.colours as Partial<Record<keyof PanelColours, unknown>>;
 
-    return { accent: text(colours.accent), value: text(colours.value), icon: text(colours.icon), sub: text(colours.sub) };
+    return { accent: text(colours.accent), value: text(colours.value), icon: text(colours.icon), sub: text(colours.sub), background: text(colours.background) };
   }
 
   const one = text(saved.colour);
 
-  return { accent: one, value: one, icon: one, sub: 'theme' };
+  return { accent: one, value: one, icon: one, sub: 'theme', background: 'theme' };
 }
 
 /** One Plugin panel, as the library keeps it. */
@@ -101,7 +104,7 @@ export interface PanelDef {
   header: 'name' | 'field' | 'own' | 'off';
   /** The wearer's own header text, used when header is own. */
   ownText: string;
-  /** Its four colours, each `theme` or the hex of one of the 64 Pebble colours, such as `#00AA55`. */
+  /** Its five colours, each `theme` or the hex of one of the 64 Pebble colours, such as `#00AA55`. */
   colours: PanelColours;
   /** Whether it draws its border. Left out reads as drawn, so a shared file with no border choice keeps its borders. */
   border?: boolean;
@@ -131,9 +134,6 @@ export interface KeptPanel {
   /** Each field's gauge, or undefined when every field draws the plugin's own bar. */
   gauges?: FieldGauge[];
 }
-
-/** The characters a base64url digit can be, in order. */
-const BASE64URL = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
 
 /**
  * Whether a text is a uuid, dashed, in either case.
@@ -496,7 +496,7 @@ export function readLibraryState(text: unknown): LibraryState {
       return { panels: [], parsed: false };
     }
 
-    // a library saved with one colour per panel reads into the four the panels keep now
+    // a library saved with one colour per panel, or with four, reads into the five a panel keeps
     const panels = (parsed as { panels: unknown[] }).panels.filter(isPanelShape).map((panel) => {
       const read = { ...panel, colours: panelColours(panel) } as PanelDef & { colour?: unknown };
 

@@ -495,9 +495,15 @@ export function colourByte(colour: string): number {
   return 0xc0 | (level(1) << 4) | (level(3) << 2) | level(5);
 }
 
-/** A panel's four colours as the bytes `READINGS_PANELS` carries. */
+/** A panel's five colours as the bytes `READINGS_PANELS` carries. */
 function colourBytes(colours: PanelColours): PanelColourBytes {
-  return { accent: colourByte(colours.accent), value: colourByte(colours.value), icon: colourByte(colours.icon), sub: colourByte(colours.sub) };
+  return {
+    accent: colourByte(colours.accent),
+    value: colourByte(colours.value),
+    icon: colourByte(colours.icon),
+    sub: colourByte(colours.sub),
+    background: colourByte(colours.background),
+  };
 }
 
 /** The words a gauge can end its caption with. */
@@ -598,8 +604,10 @@ export function checkPanel(panel: PanelDef, before?: PanelDef & { placed?: boole
   }
 
   const colours = panel.colours && typeof panel.colours === 'object' ? panel.colours : null;
+  // a panel saved with four colours has no background, which reads as the theme everywhere else
+  const colourOf = (channel: keyof PanelColours) => (channel === 'background' && colours?.background === undefined ? 'theme' : colours?.[channel]);
 
-  if (!colours || !PANEL_COLOUR_CHANNELS.every((channel) => colours[channel] === 'theme' || isPebbleColour(colours[channel]))) {
+  if (!colours || !PANEL_COLOUR_CHANNELS.every((channel) => colourOf(channel) === 'theme' || isPebbleColour(colourOf(channel)))) {
     reasons.push('Each colour is theme or one of the 64 Pebble colours.');
   }
 
@@ -691,7 +699,8 @@ export function exportPanels(panels: readonly PanelDef[]): string {
  * keeps no plugin fields.
  */
 function sharedPanel(raw: PanelDef): PanelDef {
-  // a file shared with one colour per panel reads into the four, the accent, value, and icon taking it
+  // a file shared with one colour per panel reads into the five, the accent, value, and icon taking it.
+  // one shared with four reads with the background on the theme
   const panel: PanelDef = { name: raw.name, size: raw.size, style: raw.style, header: raw.header, ownText: raw.ownText, colours: panelColours(raw) };
 
   if (raw.border !== undefined) {
@@ -1111,9 +1120,11 @@ function colourHex(byte: number): string {
   return `#${level(4)}${level(2)}${level(0)}`;
 }
 
-/** A record's four colour bytes back as the hexes a panel keeps, all theme for none. */
+/** A record's five colour bytes back as the hexes a panel keeps, all theme for none. */
 function colourHexes(bytes: PanelColourBytes | null): PanelColours {
-  return { accent: colourHex(bytes ? bytes.accent : 0), value: colourHex(bytes ? bytes.value : 0), icon: colourHex(bytes ? bytes.icon : 0), sub: colourHex(bytes ? bytes.sub : 0) };
+  const hex = (channel: keyof PanelColourBytes) => colourHex(bytes ? bytes[channel] : 0);
+
+  return { accent: hex('accent'), value: hex('value'), icon: hex('icon'), sub: hex('sub'), background: hex('background') };
 }
 
 /**

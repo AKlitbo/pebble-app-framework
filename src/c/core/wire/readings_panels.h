@@ -10,15 +10,16 @@
  * The packer on the other side is `packReadingsPanels` in ts/pkjs/wire.ts, and the two have to agree
  * exactly.
  *
- * Layout: READINGS_PANELS_MAX records of twelve characters, one for each watch number, MOD_PLUGIN_1 first.
+ * Layout: READINGS_PANELS_MAX records of nine characters, one for each watch number, MOD_PLUGIN_1 first.
  * - What it shows: `1` to `3` for that many plugin fields, or `a` to `e` to follow complication 1 to 5,
  *   which is one field.
  * - The first field's slot as a hex digit. The other fields follow it in order.
  * - The style, `B` big or `R` rows, in lower case for a panel drawn without its border.
  * - The header, `N` the instance's name, `F` the first field's label, `O` the wearer's own text, or `-`
  *   for none.
- * - Four colours, each two hex digits of a GColor8 in the order accent, value, icon, and subtitle, with
- *   `00` for a channel that keeps the face's theme.
+ * - Five colours in the order accent, value, icon, subtitle, and background, one character each. A
+ *   colour is the base64url digit of a GColor8's six colour bits, `A` to `Z`, `a` to `z`, `0` to `9`,
+ *   `-`, and `_`, so `A` is black and `_` is white. `.` is a channel that keeps the face's theme.
  *
  * A record starting `-` is a free number. Anything that does not read clean reads as free, so a damaged
  * setting draws empty panels rather than another panel's readings. A text of any length other than
@@ -43,16 +44,17 @@
 #define READINGS_PANEL_FIELDS_MAX 3
 
 /// The characters in one Plugin panel's record
-#define READINGS_PANEL_RECORD 12
+#define READINGS_PANEL_RECORD 9
 
-/** @brief The four colours a Plugin panel can set, in the order its record carries them. */
+/** @brief The five colours a Plugin panel can set, in the order its record carries them. */
 typedef enum
 {
-    READINGS_COLOUR_ACCENT,    ///< The header block, border, and bar
-    READINGS_COLOUR_VALUE,     ///< The reading
-    READINGS_COLOUR_ICON,      ///< The icon
-    READINGS_COLOUR_SUBTITLE,  ///< The caption line
-    READINGS_COLOURS,          ///< How many there are
+    READINGS_COLOUR_ACCENT,      ///< The header block, border, and bar
+    READINGS_COLOUR_VALUE,       ///< The reading
+    READINGS_COLOUR_ICON,        ///< The icon
+    READINGS_COLOUR_SUBTITLE,    ///< The caption line
+    READINGS_COLOUR_BACKGROUND,  ///< The fill behind the panel, which a face can paint or leave to its own background
+    READINGS_COLOURS,            ///< How many there are
 } ReadingsPanelColour;
 
 /** @brief How a Plugin panel lays its fields out. */

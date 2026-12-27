@@ -55,11 +55,11 @@ export const WIRE_CAPS = {
   /** How many Plugin panels a face can place, one watch number each. Each takes at least one reading. */
   READINGS_PANELS_MAX: 16,
   /**
-   * How long the `READINGS_PANELS` text is: twelve characters for each Plugin panel's watch number. It can
+   * How long the `READINGS_PANELS` text is: nine characters for each Plugin panel's watch number. It can
    * only grow in a later release, since the watch keeps it on key 249 and a blob longer than the
    * struct it then reads into is refused, which resets the wearer's saved choices once.
    */
-  READINGS_PANELS_TEXT_MAX: 192,
+  READINGS_PANELS_TEXT_MAX: 144,
   /** How long the text the watch keeps its placed Plugin panels in can be, in UTF-8 bytes. */
   READINGS_KEPT_MAX: 1023,
   /** How long a reading's instance name can be, in UTF-8 bytes, such as a weather place or a Plugin panel's own header text. */
@@ -762,13 +762,13 @@ export interface PanelPlace {
   style: 'big' | 'rows';
   /** What its header shows. */
   header: 'name' | 'field' | 'own' | 'off';
-  /** Its four colours, each a GColor8's argb byte, or 0 for a colour that keeps the face's theme. */
+  /** Its five colours, each a GColor8's argb byte, or 0 for a colour that keeps the face's theme. */
   colours: PanelColourBytes;
   /** Whether it draws its border. Left out reads as drawn. */
   border?: boolean;
 }
 
-/** A Plugin panel's four colours as bytes, in the order its record carries them. */
+/** A Plugin panel's five colours as bytes, in the order its record carries them. */
 export interface PanelColourBytes {
   /** The header block, border, and bar. */
   accent: number;
@@ -778,13 +778,55 @@ export interface PanelColourBytes {
   icon: number;
   /** The caption line. */
   sub: number;
+  /** The fill behind the panel, which a face can paint or leave to its own background. */
+  background: number;
 }
 
 /** The colour channels, in the order a record carries them and `readings_panels.h` reads them. */
-export const PANEL_COLOUR_CHANNELS = ['accent', 'value', 'icon', 'sub'] as const;
+export const PANEL_COLOUR_CHANNELS = ['accent', 'value', 'icon', 'sub', 'background'] as const;
+
+/** The characters a base64url digit can be, in order. A panel colour is the digit of its six colour bits. */
+export const BASE64URL = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+
+/** The character a panel colour that keeps the face's theme rides as. */
+const PANEL_THEME_CHAR = '.';
 
 /** The characters in one Plugin panel's record. */
-const PANEL_RECORD = 12;
+const PANEL_RECORD = 9;
+
+/** Where a record's colours start. */
+const PANEL_COLOURS_AT = 4;
+
+/**
+ * Writes one panel colour as the one character a `READINGS_PANELS` record carries: the base64url digit
+ * of its six colour bits, or `.` for the theme. The alpha bits are left off, since every colour a panel
+ * can take is opaque.
+ *
+ * @param byte A GColor8's argb byte, or 0 for the theme.
+ * @return The character.
+ */
+export function packPanelColour(byte: number): string {
+  const bits = Number.isInteger(byte) ? byte & 0xff : 0;
+
+  return bits === 0 ? PANEL_THEME_CHAR : BASE64URL[bits & 0x3f];
+}
+
+/**
+ * Reads one colour character of a `READINGS_PANELS` record back, as `readings_panels_read` reads it on
+ * the watch.
+ *
+ * @param char The character.
+ * @return The opaque GColor8's argb byte, 0 for `.`, or null for a character that is not a colour.
+ */
+export function readPanelColour(char: string): number | null {
+  if (char === PANEL_THEME_CHAR) {
+    return 0;
+  }
+
+  const index = typeof char === 'string' && char.length === 1 ? BASE64URL.indexOf(char) : -1;
+
+  return index < 0 ? null : 0xc0 | index;
+}
 
 /** The characters a style and a header ride as, in the order `readings_panels.h` reads them. */
 const PANEL_STYLE_CODES = { big: 'B', rows: 'R' } as const;
@@ -794,12 +836,12 @@ const PANEL_HEADER_CODES = { name: 'N', field: 'F', own: 'O', off: '-' } as cons
  * Packs where each placed Plugin panel reads from, as the `READINGS_PANELS` text that
  * `readings_panels_read` reads on the watch.
  *
- * Layout: `READINGS_PANELS_MAX` records of twelve characters, one for each watch number: `1` to `3` for
+ * Layout: `READINGS_PANELS_MAX` records of nine characters, one for each watch number: `1` to `3` for
  * that many plugin fields or `a` to `e` to follow complication 1 to 5, the first slot as a hex digit,
- * the style in lower case for a panel drawn without its border, the header, and the four colours as two
- * hex digits each, accent, value, icon, and subtitle, or twelve `-` for a free number. A record past
- * the array given, or one whose fields would run past the last slot, packs as free, so the watch never
- * reads slots that are not there.
+ * the style in lower case for a panel drawn without its border, the header, and the five colours as
+ * one `packPanelColour` character each, accent, value, icon, subtitle, and background, or nine `-` for
+ * a free number. A record past the array given, or one whose fields would run past the last slot, packs
+ * as free, so the watch never reads slots that are not there.
  *
  * @param panels One for each watch number, MOD_PLUGIN_1 first, null for a free one.
  * @return The text, `READINGS_PANELS_TEXT_MAX` characters long.
@@ -821,7 +863,7 @@ export function packReadingsPanels(panels: readonly (PanelPlace | null)[]): stri
     // the style's case carries the border, so it costs no character of its own
     const style = fits && place.border === false ? PANEL_STYLE_CODES[place.style].toLowerCase() : fits ? PANEL_STYLE_CODES[place.style] : '';
 
-    const colours = fits ? PANEL_COLOUR_CHANNELS.map((channel) => hex((place.colours?.[channel] || 0) & 0xff, 2)).join('') : '';
+    const colours = fits ? PANEL_COLOUR_CHANNELS.map((channel) => packPanelColour(place.colours?.[channel] || 0)).join('') : '';
 
     text += fits ? `${what}${hex(place.firstSlot, 1)}${style}${PANEL_HEADER_CODES[place.header]}${colours}` : '-'.repeat(PANEL_RECORD);
   }
@@ -851,16 +893,16 @@ export function readReadingsPanels(text: unknown): (PanelPlace | null)[] {
     const follows = what >= 'a' && what < String.fromCharCode(0x61 + WIRE_CAPS.READINGS_COMPLICATIONS);
     const fields = follows ? 1 : Number(what);
     const first = parseInt(record[1] || '', 16);
-    const colourText = record.slice(4, PANEL_RECORD);
+    const bytes = PANEL_COLOUR_CHANNELS.map((channel, at) => readPanelColour(record[PANEL_COLOURS_AT + at] || ''));
     const style = styles[record[2] || ''];
     const header = headers[record[3] || ''];
-    const fits = record.length === PANEL_RECORD && /^[0-9A-Fa-f]$/.test(record[1]) && /^[0-9A-Fa-f]{8}$/.test(colourText) &&
+    const fits = record.length === PANEL_RECORD && /^[0-9A-Fa-f]$/.test(record[1]) && bytes.every((byte) => byte !== null) &&
       Number.isInteger(fields) && fields >= 1 && fields <= 3 && first + fields <= WIRE_CAPS.READINGS_SLOTS_MAX && style && header;
 
     const border = record[2] === 'B' || record[2] === 'R';
 
-    const byteAt = (at: number) => parseInt(colourText.slice(at * 2, at * 2 + 2), 16);
-    const colours = { accent: byteAt(0), value: byteAt(1), icon: byteAt(2), sub: byteAt(3) };
+    const byteAt = (at: number) => bytes[at] || 0;
+    const colours = { accent: byteAt(0), value: byteAt(1), icon: byteAt(2), sub: byteAt(3), background: byteAt(4) };
 
     places.push(fits ? { fields, complication: follows ? what.charCodeAt(0) - 0x60 : 0, firstSlot: first, style, header, colours, border } : null);
   }
@@ -881,6 +923,8 @@ export default {
   packReadingsAsk,
   packReadingsPanels,
   readReadingsPanels,
+  packPanelColour,
+  readPanelColour,
   toAscii,
   fitText,
   STOCK_SLOTS_MAX,

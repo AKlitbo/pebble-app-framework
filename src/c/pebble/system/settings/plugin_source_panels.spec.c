@@ -5,7 +5,8 @@
  * settings.c builds its field table from PLUGIN_SOURCE_FIELDS, so this file builds the same one. What
  * is worth pinning is that a face with panels and no weather keeps the panels' places at all, that the
  * field rides `READINGS_PANELS`, and that a saved blob from before the panels reads with the panels on
- * their empty default, and that a blob saved with the shorter panel records reads with nothing placed.
+ * their empty default, that a blob saved with the shorter panel records reads with nothing placed, and
+ * that a text placing every panel still fits the one persist key the schema lives on.
  */
 #include "unity.h"
 
@@ -100,7 +101,7 @@ void test_version_2_blob_reads_with_the_panels_on_their_default(void)
  * @brief A 132 byte version 3 blob, saved when each panel record held six characters, reads without
  * resetting the settings, and its panels read as nothing placed.
  *
- * Read as twelve character records, the shorter text would put every panel on the wrong watch number
+ * Read as nine character records, the shorter text would put every panel on the wrong watch number
  * with colours made of its neighbours' characters, until the wearer next saved.
  */
 void test_a_blob_with_six_character_records_reads_with_nothing_placed(void)
@@ -122,11 +123,40 @@ void test_a_blob_with_six_character_records_reads_with_nothing_placed(void)
     TEST_ASSERT_EQUAL_UINT8(0, panels.panel[1].fields);
 }
 
+/**
+ * @brief A text placing all 16 panels, each with all five colours, fits the schema and reads back whole.
+ *
+ * The schema lives on one persist key, and a blob past its 256 bytes would not build, or would lose
+ * the last panels' records and read every panel as free.
+ */
+void test_a_text_placing_every_panel_fits_one_persist_key(void)
+{
+    char text[READINGS_PANELS_LEN] = "";
+    for (int index = 0; index < READINGS_PANELS_MAX; index++)
+    {
+        char record[READINGS_PANEL_RECORD + 1] = "10BNw_A.W";
+        record[1] = "0123456789ABCDEF"[index];
+        strcat(text, record);
+    }
+    PluginSourceSettings settings;
+    apply_defaults(&settings);
+    cstring_fit(settings.panels, text, sizeof(settings.panels));
+    ReadingsPanels panels;
+
+    readings_panels_read(settings.panels, &panels);
+
+    TEST_ASSERT_LESS_OR_EQUAL_size_t(PERSIST_DATA_MAX_LENGTH, sizeof(PluginSourceSettings));
+    TEST_ASSERT_EQUAL_size_t(180, sizeof(PluginSourceSettings));
+    TEST_ASSERT_EQUAL_UINT8(15, panels.panel[15].first_slot);
+    TEST_ASSERT_EQUAL_HEX8(0xD6, panels.panel[15].colours[READINGS_COLOUR_BACKGROUND]);
+}
+
 int main(void)
 {
     UNITY_BEGIN();
     RUN_TEST(test_a_face_with_panels_and_no_weather_keeps_the_panels);
     RUN_TEST(test_version_2_blob_reads_with_the_panels_on_their_default);
     RUN_TEST(test_a_blob_with_six_character_records_reads_with_nothing_placed);
+    RUN_TEST(test_a_text_placing_every_panel_fits_one_persist_key);
     return UNITY_END();
 }

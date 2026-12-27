@@ -32,7 +32,7 @@
 #define READINGS_SLOTS_MAX 16 ///< How many plugin readings the readings strip carries, which a face's complications and Plugin panel fields share
 #define READINGS_COMPLICATIONS 5 ///< How many complications the Pebble app keeps, the slots of a face without Plugin panels
 #define READINGS_PANELS_MAX 16 ///< How many Plugin panels a face can place, one watch number each
-#define READINGS_PANELS_LEN 193 ///< The READINGS_PANELS text, 192 characters plus its terminator
+#define READINGS_PANELS_LEN 145 ///< The READINGS_PANELS text, 144 characters plus its terminator
 #define READINGS_KEPT_LEN 1024 ///< The text the watch keeps its placed Plugin panels in, 1023 UTF-8 bytes plus its terminator
 #define READINGS_NAME_LEN 17 ///< A reading's instance name, 16 UTF-8 bytes plus its terminator
 #define READINGS_LABEL_LEN 17 ///< A reading's label, 16 UTF-8 bytes plus its terminator

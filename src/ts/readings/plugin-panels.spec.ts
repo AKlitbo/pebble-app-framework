@@ -18,12 +18,12 @@ const OTHER_UUID = '1c6d2e3f-4051-4b6c-9d7e-8f9a0b1c2d3e';
 
 /** A home panel with the fields given. */
 function homePanel(id: string, fields: string[], extra: Partial<PanelDef> = {}): PanelDef {
-  return { id, name: 'Garage', size: '2x2', style: 'rows', header: 'name', ownText: '', colours: { accent: 'theme', value: 'theme', icon: 'theme', sub: 'theme' }, from: { plugin: { uuid: HOME_UUID, name: 'Home' }, source: 'home/entity', instance: { id: 'binary_sensor.garage_door', label: 'Garage Door' }, fields }, ...extra };
+  return { id, name: 'Garage', size: '2x2', style: 'rows', header: 'name', ownText: '', colours: { accent: 'theme', value: 'theme', icon: 'theme', sub: 'theme', background: 'theme' }, from: { plugin: { uuid: HOME_UUID, name: 'Home' }, source: 'home/entity', instance: { id: 'binary_sensor.garage_door', label: 'Garage Door' }, fields }, ...extra };
 }
 
 /** A panel following complication n. */
 function complicationPanel(id: string, complication: number): PanelDef {
-  return { id, name: `Complication ${complication}`, size: '1x2', style: 'big', header: 'field', ownText: '', colours: { accent: 'theme', value: 'theme', icon: 'theme', sub: 'theme' }, complication };
+  return { id, name: `Complication ${complication}`, size: '1x2', style: 'big', header: 'field', ownText: '', colours: { accent: 'theme', value: 'theme', icon: 'theme', sub: 'theme', background: 'theme' }, complication };
 }
 
 /** A catalogue with one home plugin and the copy given. */
@@ -291,6 +291,18 @@ describe('checkPanel', () => {
     expect(result).toEqual(['The own header text runs past 16 bytes.']);
   });
 
+  /**
+   * A panel a page saved with four colours has no background. Refusing it would stop the wearer saving
+   * any edit to it, so the missing background passes as the theme.
+   */
+  test('takes a panel with no background', () => {
+    const fourColours = homePanel('a', ['state'], { colours: { accent: '#00AA55', value: 'theme', icon: 'theme', sub: 'theme' } as PanelDef['colours'] });
+
+    const result = checkPanel(fourColours);
+
+    expect(result).toEqual([]);
+  });
+
   /** A placed panel fills its space on every layout that places it, so its size cannot change under them. */
   test('fixes a placed panel\'s size', () => {
     const before = { ...homePanel('a', ['state']), placed: true };
@@ -355,7 +367,7 @@ describe('import and export', () => {
 
   /** A bad panel in a shared list costs only itself, and the wearer is told why. */
   test('takes the good panels and refuses a bad one with its reason', () => {
-    const text = JSON.stringify({ format: 'pebble-plugin-panels', version: 1, panels: [homePanel('a', ['state']), { ...homePanel('b', ['state']), colours: { accent: '#123456', value: 'theme', icon: 'theme', sub: 'theme' } }] });
+    const text = JSON.stringify({ format: 'pebble-plugin-panels', version: 1, panels: [homePanel('a', ['state']), { ...homePanel('b', ['state']), colours: { accent: '#123456', value: 'theme', icon: 'theme', sub: 'theme', background: 'theme' } }] });
 
     const result = importPanels(text, [], newId);
 
@@ -382,7 +394,19 @@ describe('import and export', () => {
 
     const result = importPanels(JSON.stringify({ format: 'pebble-plugin-panels', version: 1, panels: [old] }), [], newId).library[0]?.colours;
 
-    expect(result).toEqual({ accent: '#00AA55', value: '#00AA55', icon: '#00AA55', sub: 'theme' });
+    expect(result).toEqual({ accent: '#00AA55', value: '#00AA55', icon: '#00AA55', sub: 'theme', background: 'theme' });
+  });
+
+  /**
+   * A file or library saved with four colours carries no background. Checking it for every channel as
+   * it stands would refuse every panel in the file, so it imports with the background on the theme.
+   */
+  test('imports a panel shared with four colours with the background on the theme', () => {
+    const fourColours = { ...homePanel('a', ['state']), colours: { accent: '#00AA55', value: '#FFFFFF', icon: 'theme', sub: '#AAAAAA' } };
+
+    const result = importPanels(JSON.stringify({ format: 'pebble-plugin-panels', version: 1, panels: [fourColours] }), [], newId).library[0]?.colours;
+
+    expect(result).toEqual({ accent: '#00AA55', value: '#FFFFFF', icon: 'theme', sub: '#AAAAAA', background: 'theme' });
   });
 
   /** A newer face's format may mean something else in the same fields, so the whole text is refused. */
@@ -508,14 +532,14 @@ describe('the watch\'s texts', () => {
 
   /** A panel's record tells the watch which slots to read and how to draw them, so a slip draws another panel's reading. */
   test('writes each placed panel\'s record from the handout', () => {
-    const panels = { a: homePanel('a', ['state', 'last_changed'], { colours: { accent: '#00AA55', value: '#FFFFFF', icon: 'theme', sub: '#AAAAAA' }, border: false }), c: complicationPanel('c', 4) };
+    const panels = { a: homePanel('a', ['state', 'last_changed'], { colours: { accent: '#00AA55', value: '#FFFFFF', icon: 'theme', sub: '#AAAAAA', background: '#0000AA' }, border: false }), c: complicationPanel('c', 4) };
     const assignment = assignSlots([['a', 'c']], panels, null);
 
     const result = panelPlaces(assignment, panels).slice(0, 2);
 
     expect(result).toEqual([
-      { fields: 2, complication: 0, firstSlot: 0, style: 'rows', header: 'name', colours: { accent: colourByte('#00AA55'), value: colourByte('#FFFFFF'), icon: 0, sub: colourByte('#AAAAAA') }, border: false },
-      { fields: 1, complication: 4, firstSlot: 2, style: 'big', header: 'field', colours: { accent: 0, value: 0, icon: 0, sub: 0 }, border: true },
+      { fields: 2, complication: 0, firstSlot: 0, style: 'rows', header: 'name', colours: { accent: colourByte('#00AA55'), value: colourByte('#FFFFFF'), icon: 0, sub: colourByte('#AAAAAA'), background: colourByte('#0000AA') }, border: false },
+      { fields: 1, complication: 4, firstSlot: 2, style: 'big', header: 'field', colours: { accent: 0, value: 0, icon: 0, sub: 0, background: 0 }, border: true },
     ]);
   });
 });
@@ -573,7 +597,7 @@ describe('the builder\'s helpers', () => {
     const library = [homePanel('a', ['state'], { number: 2 }), complicationPanel('c', 3)];
     const places = new Array(16).fill(null);
 
-    places[1] = { fields: 1, complication: 0, firstSlot: 5, style: 'big', header: 'name', colours: { accent: 0, value: 0, icon: 0, sub: 0 } };
+    places[1] = { fields: 1, complication: 0, firstSlot: 5, style: 'big', header: 'name', colours: { accent: 0, value: 0, icon: 0, sub: 0, background: 0 } };
 
     const result = assignmentFrom(library, places);
 
@@ -585,7 +609,7 @@ describe('the builder\'s helpers', () => {
     const library = [homePanel('a', ['state'], { number: 1 })];
     const places = new Array(16).fill(null);
 
-    places[0] = { fields: 1, complication: 2, firstSlot: 0, style: 'big', header: 'name', colours: { accent: 0, value: 0, icon: 0, sub: 0 } };
+    places[0] = { fields: 1, complication: 2, firstSlot: 0, style: 'big', header: 'name', colours: { accent: 0, value: 0, icon: 0, sub: 0, background: 0 } };
 
     const result = assignmentFrom(library, places).numbers;
 
@@ -594,14 +618,14 @@ describe('the builder\'s helpers', () => {
 
   /** After a reinstall the library is empty, and a panel rebuilt with the wrong look or a blank name is one the wearer has to set up again. */
   test('rebuilds a kept panel with its record\'s look, the layout\'s size, and the instance\'s name', () => {
-    const panel = homePanel('a', ['state', 'last_changed'], { colours: { accent: '#00AA55', value: '#FFFFFF', icon: 'theme', sub: '#AAAAAA' }, border: false });
+    const panel = homePanel('a', ['state', 'last_changed'], { colours: { accent: '#00AA55', value: '#FFFFFF', icon: 'theme', sub: '#AAAAAA', background: '#0000AA' }, border: false });
     const settings = panelSettings([['a']], [['a']], [panel], null);
     const copy = { [HOME_UUID]: { name: 'Home', sources: { 'home/entity': [{ id: 'binary_sensor.garage_door', name: 'Garage Door', values: {} }] } } };
 
     const result = panelsFromKept(readKeptPanels(settings.kept), readReadingsPanels(settings.readingsPanels), { 1: '2x2' }, catalogue(copy), () => 'new');
 
     expect(result).toEqual([{
-      id: 'new', name: 'Garage Door', size: '2x2', style: 'rows', header: 'name', ownText: '', colours: { accent: '#00AA55', value: '#FFFFFF', icon: 'theme', sub: '#AAAAAA' }, border: false, number: 1,
+      id: 'new', name: 'Garage Door', size: '2x2', style: 'rows', header: 'name', ownText: '', colours: { accent: '#00AA55', value: '#FFFFFF', icon: 'theme', sub: '#AAAAAA', background: '#0000AA' }, border: false, number: 1,
       from: { plugin: { uuid: HOME_UUID, name: 'Home' }, source: 'home/entity', instance: { id: 'binary_sensor.garage_door', label: 'Garage Door' }, fields: ['state', 'last_changed'] },
     }]);
   });
