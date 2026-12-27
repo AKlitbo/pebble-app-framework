@@ -19,15 +19,9 @@
  * A face that kept its goals in fields of its own swaps them for the KNOWN_GOAL_* entries on the same
  * keys, so each entry has to keep the same count, default, and text size, or a saved goal or buzz
  * would change on the wearer's watch.
- *
- * A face that kept its header font on the catalogue's old entry writes the same field as one of its
- * own, so that field has to come out with the same key, type, count, and default, or a saved font
- * would change on the wearer's watch.
  */
 #define SETTINGS_COUNT_APPEARANCE_THEME 4
-#define SETTINGS_COUNT_APPEARANCE_HEADER_FONT 8
 #define SETTINGS_DEFAULT_APPEARANCE_THEME 3
-#define SETTINGS_DEFAULT_APPEARANCE_HEADER_FONT 0
 #define SETTINGS_DEFAULT_CLOCK_DATE_FORMAT "%b %d"
 #define SETTINGS_DEFAULT_CONNECTION_VIBE_CONNECT 2
 #define SETTINGS_COUNT_HEALTH_GOAL_STEPS 7
@@ -54,7 +48,6 @@ typedef struct
 } DateFormatBlob;
 
 uint32_t MESSAGE_KEY_APPEARANCE_THEME = 1;
-uint32_t MESSAGE_KEY_APPEARANCE_HEADER_FONT = 2;
 uint32_t MESSAGE_KEY_WEATHER_WIND_UNIT = 3;
 uint32_t MESSAGE_KEY_CLOCK_DATE_FORMAT = 4;
 uint32_t MESSAGE_KEY_CONNECTION_BLUETOOTH_ICON = 5;
@@ -75,27 +68,6 @@ void test_known_theme_takes_the_page_count(void)
     uint8_t result = fields[0].enum_count;
 
     TEST_ASSERT_EQUAL_UINT8(4, result);
-}
-
-/**
- * @brief A face's own header font field reads a saved font the way the catalogue's entry did: an enum
- * at the same offset on the same key, held to the page's eight fonts, and starting on the first.
- */
-void test_face_header_font_field_matches_the_old_entry(void)
-{
-    static const SettingField fields[] = {
-        { .id = SETTING_COUNT, .message_key = &MESSAGE_KEY_APPEARANCE_HEADER_FONT, .type = SETTING_ENUM_U8,
-          .offset = 1, .enum_count = SETTINGS_COUNT_CHECKED(APPEARANCE_HEADER_FONT, 8),
-          .default_num = SETTINGS_DEFAULT(APPEARANCE_HEADER_FONT) },
-    };
-
-    const SettingField *result = &fields[0];
-
-    TEST_ASSERT_EQUAL_PTR(&MESSAGE_KEY_APPEARANCE_HEADER_FONT, result->message_key);
-    TEST_ASSERT_EQUAL_INT(SETTING_ENUM_U8, result->type);
-    TEST_ASSERT_EQUAL_UINT16(1, result->offset);
-    TEST_ASSERT_EQUAL_UINT8(8, result->enum_count);
-    TEST_ASSERT_EQUAL_UINT32(0, result->default_num);
 }
 
 /**
@@ -225,7 +197,6 @@ int main(void)
 {
     UNITY_BEGIN();
     RUN_TEST(test_known_theme_takes_the_page_count);
-    RUN_TEST(test_face_header_font_field_matches_the_old_entry);
     RUN_TEST(test_known_wind_unit_keeps_the_four_units_with_kmh_first);
     RUN_TEST(test_known_theme_takes_the_page_default);
     RUN_TEST(test_known_date_format_takes_the_page_default);

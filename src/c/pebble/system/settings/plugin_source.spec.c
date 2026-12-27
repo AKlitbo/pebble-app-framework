@@ -5,8 +5,9 @@
  *
  * settings.c builds its field table from PLUGIN_SOURCE_FIELDS, so this file builds the same one. What
  * is worth pinning is that a default at the limit still builds and is kept whole, that the field rides
- * the weather's own key, and that a saved blob of either size the watch has kept reads with the
- * wearer's pick. The defaults that have to stop the build sit in tests/c/spec/stops/.
+ * the weather's own key, and that a saved blob of the first release's size reads with the wearer's
+ * pick. The offset checks in plugin_source.h hold the larger blobs to the same layout. The defaults
+ * that have to stop the build sit in tests/c/spec/stops/.
  */
 #include "unity.h"
 
@@ -107,35 +108,11 @@ void test_version_1_blob_keeps_the_weather_choice(void)
     TEST_ASSERT_EQUAL_STRING("plugin", settings.weather);
 }
 
-/**
- * @brief A 35 byte version 2 blob, holding calendar and stock picks after the weather, reads with the
- * weather pick.
- *
- * A struct shorter than the saved blob would turn the save away, reset the weather choice, and mark
- * the watch fresh on every face that keeps one.
- */
-void test_version_2_blob_keeps_the_weather_choice(void)
-{
-    uint8_t saved[35] = {0};
-    saved[0] = 2;
-    memcpy(&saved[1], "openmeteo", 10);
-    memcpy(&saved[13], "ical", 5);
-    memcpy(&saved[21], "plugin", 7);
-    PluginSourceSettings settings;
-    apply_defaults(&settings);
-
-    bool result = read_saved(&settings, saved, sizeof(saved));
-
-    TEST_ASSERT_TRUE(result);
-    TEST_ASSERT_EQUAL_STRING("openmeteo", settings.weather);
-}
-
 int main(void)
 {
     UNITY_BEGIN();
     RUN_TEST(test_weather_default_at_the_limit_is_kept_whole);
     RUN_TEST(test_the_field_rides_the_weather_key);
     RUN_TEST(test_version_1_blob_keeps_the_weather_choice);
-    RUN_TEST(test_version_2_blob_keeps_the_weather_choice);
     return UNITY_END();
 }

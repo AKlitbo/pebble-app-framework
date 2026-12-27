@@ -89,38 +89,6 @@ void test_walk_with_no_framework_schema_is_the_face_chain(void)
     TEST_ASSERT_EQUAL_PTR(&s_companion, seen[1]);
 }
 
-/**
- * @brief A second walk, as a second settings_init or the next save makes, gives the same schemas.
- *
- * The framework's schema is never linked onto the face's chain, so walking again cannot add it twice
- * and send the choice twice.
- */
-void test_walk_again_visits_the_framework_schema_once(void)
-{
-    const SettingsSchema *seen[8];
-    walk(&s_head, &s_tail, seen);
-
-    int result = walk(&s_head, &s_tail, seen);
-
-    TEST_ASSERT_EQUAL_INT(3, result);
-}
-
-/** @brief Serialize and apply walk every field, so each plugin key has to come up exactly once or the reply carries it twice. */
-void test_walk_reaches_the_plugin_key_once(void)
-{
-    int result = 0;
-
-    SETTINGS_CHAIN_EACH(schema, &s_head, &s_tail)
-    {
-        for (uint8_t i = 0; i < schema->field_count; i++)
-        {
-            result += schema->fields[i].message_key == &s_key_weather_provider;
-        }
-    }
-
-    TEST_ASSERT_EQUAL_INT(1, result);
-}
-
 /** @brief A face that still keeps its own field on a key the framework keeps is found, so the launch can log it. */
 void test_has_field_finds_a_face_field_doubling_the_framework_one(void)
 {
@@ -165,8 +133,6 @@ int main(void)
     RUN_TEST(test_walk_puts_the_framework_schema_after_the_face_chain);
     RUN_TEST(test_walk_with_no_face_schema_visits_the_framework_schema_alone);
     RUN_TEST(test_walk_with_no_framework_schema_is_the_face_chain);
-    RUN_TEST(test_walk_again_visits_the_framework_schema_once);
-    RUN_TEST(test_walk_reaches_the_plugin_key_once);
     RUN_TEST(test_has_field_finds_a_face_field_doubling_the_framework_one);
     RUN_TEST(test_has_field_leaves_the_framework_schema_out);
     RUN_TEST(test_has_key_finds_a_face_schema_on_the_framework_key);

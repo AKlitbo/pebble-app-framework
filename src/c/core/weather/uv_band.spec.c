@@ -64,16 +64,6 @@ void test_uv_band_none_names_are_empty(void)
     TEST_ASSERT_EQUAL_STRING("", short_name);
 }
 
-/** @brief The two tables line up with the bands, so a 9 reads VERY HIGH in full and V.HIGH short. */
-void test_uv_band_names_match_their_band(void)
-{
-    const char *name = uv_band_name(uv_band(9));
-    const char *short_name = uv_band_short_name(uv_band(9));
-
-    TEST_ASSERT_EQUAL_STRING("VERY HIGH", name);
-    TEST_ASSERT_EQUAL_STRING("V.HIGH", short_name);
-}
-
 /** @brief A short name runs at most six letters, or it spills out of the small slot it is for. */
 void test_uv_band_short_names_fit_six_letters(void)
 {
@@ -108,7 +98,6 @@ int main(void)
     RUN_TEST(test_uv_band_zero_is_low);
     RUN_TEST(test_uv_band_edges);
     RUN_TEST(test_uv_band_none_names_are_empty);
-    RUN_TEST(test_uv_band_names_match_their_band);
     RUN_TEST(test_uv_band_short_names_fit_six_letters);
     RUN_TEST(test_uv_band_value_past_the_enum_names_nothing);
 

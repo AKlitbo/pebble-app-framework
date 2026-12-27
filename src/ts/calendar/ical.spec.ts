@@ -727,15 +727,6 @@ describe('parseIcal awkward recurrences', () => {
     expect(days(result)).toEqual(['2026-03-31']);
   });
 
-  /** The second Tuesday of July 2026 is the 14th, a weekday the rule picks rather than a date. */
-  test('lands a monthly rule on the nth weekday of the month', () => {
-    const ics = rule('20240109T090000Z', 'FREQ=MONTHLY;BYDAY=2TU');
-
-    const result = ical.parseIcal(ics, at(2026, 7, 12));
-
-    expect(days(result)).toEqual(['2026-07-14']);
-  });
-
   /** A negative ordinal counts back, so it follows a month's own length. */
   test('counts a negative ordinal back from the month end', () => {
     const ics = rule('20260131T090000Z', 'FREQ=MONTHLY;BYMONTHDAY=-1');

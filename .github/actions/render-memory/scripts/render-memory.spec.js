@@ -1,9 +1,9 @@
 /**
  * Specs for the step that puts every face's memory rows on the run summary.
  *
- * It reads whatever the build jobs uploaded. What is worth pinning is that no rows at all fails rather than
- * passing with an empty table, since that means every build broke or none uploaded, and that a face close to
- * a limit is raised on the run and not only buried in the table.
+ * It reads whatever the build jobs uploaded. What is worth pinning is that no rows at all raises a warning
+ * rather than passing quietly with an empty table, since that means every build broke or none uploaded, and
+ * that a face close to a limit is raised on the run and not only buried in the table.
  */
 import fs from 'node:fs';
 import os from 'node:os';

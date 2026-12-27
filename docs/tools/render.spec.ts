@@ -13,12 +13,10 @@ import {
   fillTemplate,
   pixelStrip,
   readDoxygenFiles,
-  readGcovrSummary,
   readVitestSummary,
   renderGroupLinks,
   renderMarkdown,
   renderPageSteps,
-  renderSectionIndex,
   renderSideNav,
   renderSiteBar,
   rewriteImage,
@@ -284,17 +282,6 @@ describe('readVitestSummary', () => {
   });
 });
 
-describe('readGcovrSummary', () => {
-  /** gcovr keeps the total at the top level, so reading a file entry would show one file as the suite. */
-  test('reads the top level line percentage', () => {
-    const json = { line_percent: 88.5, files: [{ filename: 'c/core/clock/astro.c', line_percent: 100 }] };
-
-    const result = readGcovrSummary(json);
-
-    expect(result).toBe(88.5);
-  });
-});
-
 describe('pixelStrip', () => {
   /** Rounding up would draw a full strip for a suite that still misses lines. */
   test.each([
@@ -477,26 +464,6 @@ describe('renderGroupLinks', () => {
     const result = renderGroupLinks(groups, '');
 
     expect(result).toBe('<ul class="card-groups">\n<li><a href="how/moon/">Clock and Sky</a></li>\n<li><a href="how/engine/">Drawing</a></li>\n</ul>');
-  });
-});
-
-describe('renderSectionIndex', () => {
-  /**
-   * The index page is the only way into a page from the section's tab, so every page has to be on it. The
-   * sidebar lists its groups the same way, and a page out of its group would sit under the wrong heading in
-   * both.
-   */
-  test('lists every page under its group, with nothing marked', () => {
-    const groups = [
-      { name: 'Stores', pages: [{ file: 'docs/how/weather-store.md', folder: 'how/weather-store/', title: 'The Weather Store' }] },
-      { name: 'Clock and Sky', pages: [{ file: 'docs/how/moon.md', folder: 'how/moon/', title: 'The Moon' }] },
-    ];
-
-    const result = renderSectionIndex(groups, '../');
-
-    expect(result).toContain('<h2>Stores</h2>\n<ul>\n<li><a href="../how/weather-store/">The Weather Store</a></li>\n</ul>');
-    expect(result).toContain('<h2>Clock and Sky</h2>\n<ul>\n<li><a href="../how/moon/">The Moon</a></li>\n</ul>');
-    expect(result).not.toContain('aria-current');
   });
 });
 

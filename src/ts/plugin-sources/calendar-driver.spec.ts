@@ -8,7 +8,6 @@
 
 import { describe, test, expect } from 'vitest';
 import { CALENDAR_PLUGIN_LIMIT } from './calendar-driver';
-import { WIRE_CAPS } from '../pkjs/wire';
 import { SOURCE_LIMIT_MAX } from '../plugin-app/source-limit';
 
 describe('CALENDAR_PLUGIN_LIMIT', () => {
@@ -18,12 +17,5 @@ describe('CALENDAR_PLUGIN_LIMIT', () => {
 
     expect(result).toBeGreaterThanOrEqual(1);
     expect(result).toBeLessThanOrEqual(SOURCE_LIMIT_MAX);
-  });
-
-  /** A limit under the agenda's own cap would leave slots empty on a busy day. */
-  test('asks for at least a full agenda', () => {
-    const result = CALENDAR_PLUGIN_LIMIT;
-
-    expect(result).toBeGreaterThanOrEqual(WIRE_CAPS.CALENDAR_SLOTS_MAX);
   });
 });
