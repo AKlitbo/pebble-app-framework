@@ -6,8 +6,9 @@
  * reads, a heart rate curve that has to end on the latest minute, and a struct tm date the watch never
  * works out for itself. Each step's set of readings has to fall back from the step to the walk to the
  * fixture, or a store an earlier step seeded would stay on screen, and sets that come out the same have
- * to be written once, since each costs the watch memory. A header left behind by a dev build must not
- * survive a release build either.
+ * to be written once, since each costs the watch memory. A panel walk's variants have to carry every
+ * setting any of them touches and skip the panels they name, or a shot lands in the wrong folder or on
+ * the wrong theme. A header left behind by a dev build must not survive a release build either.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -124,7 +125,7 @@ describe('renderDevHeader', () => {
 
     const result = renderDevHeader(switches(file), FACTS);
 
-    expect(result).toContain('#include "engine/catalog.h"\n#define DEV_CONFIG_WALK_PANELS 1\n#define DEV_CONFIG_WALK_COUNT ARRAY_LENGTH(s_dev_panels)\nstatic const DevPanel s_dev_panels[] = {\n    { MOD_SYSTEM_PHONE_BATTERY, MSIZE_1x2 }, // phone-battery-1x2\n};');
+    expect(result).toContain('#include "engine/catalog.h"\n#define DEV_CONFIG_WALK_PANELS 1\n#define DEV_CONFIG_WALK_COUNT ARRAY_LENGTH(s_dev_panels)\nstatic const DevPanel s_dev_panels[] = {\n    { MOD_SYSTEM_PHONE_BATTERY, MSIZE_1x2, 0x0000 }, // phone-battery-1x2\n};');
   });
 
   /** The switches for a walk of a clock only gabbro draws and, when asked, a heart rate only emery does. */
@@ -144,7 +145,7 @@ describe('renderDevHeader', () => {
   test('guards a panel out of the watch that leaves it out', () => {
     const result = renderDevHeader(splitWalk(['stacked-clock', 'heart-rate']), FACTS);
 
-    expect(result).toContain('= {\n#if !defined(PBL_PLATFORM_EMERY)\n    { 20, 0 }, // stacked-clock-1x2\n#endif\n#if !defined(PBL_PLATFORM_GABBRO)\n    { 7, 0 }, // heart-rate-1x2\n#endif\n};');
+    expect(result).toContain('= {\n#if !defined(PBL_PLATFORM_EMERY)\n    { 20, 0, 0x0000 }, // stacked-clock-1x2\n#endif\n#if !defined(PBL_PLATFORM_GABBRO)\n    { 7, 0, 0x0000 }, // heart-rate-1x2\n#endif\n};');
   });
 
   /** A table left with no rows has a count of 0, and the walk's remainder by it stops the watch's build. */
@@ -172,6 +173,61 @@ describe('renderDevHeader', () => {
     const call = () => renderDevHeader(face, { ...FACTS, defines: { HEALTH_HRV: 1 } });
 
     expect(call).toThrow("pins gridlock's clock at 10:09, but its HRV log has a reading at 20:00");
+  });
+
+  /** The switches for a walk of two panels in a plain variant and a hooked one that skips the second panel. */
+  function variantWalk(skip: string[]): DevSwitches {
+    return switches({
+      walk: 'masks',
+      settings: { APPEARANCE_THEME: 1 },
+      walks: { masks: { panels: { '1x2': ['battery', 'steps'] }, variants: { vibrant: {}, mono: { settings: { APPEARANCE_THEME: 0 }, id: 'SHOT_PROBE', skip } } } },
+      panels: { sizes: { '1x2': { id: 0, crop: { left: 4, top: 94, width: 94, height: 40 } } }, ids: { battery: 3, steps: 7 } },
+    });
+  }
+
+  /** A variant that left the theme out would draw on whatever theme the variant before it set. */
+  test('gives every variant every setting the variants touch, and each panel the bits of the variants it skips', () => {
+    const result = renderDevHeader(variantWalk(['steps-1x2']), FACTS);
+
+    expect(result).toContain(
+      '#define DEV_CONFIG_WALK_VARIANTS 1\n#define DEV_CONFIG_VARIANT_HOOK 1\n#define DEV_CONFIG_VARIANT_COUNT 2\n' +
+        'static const DevSetting s_dev_variant_settings[] = {\n    { &MESSAGE_KEY_APPEARANCE_THEME, DEV_VALUE_NUMBER, 1, NULL },\n    { &MESSAGE_KEY_APPEARANCE_THEME, DEV_VALUE_NUMBER, 0, NULL },\n};\n' +
+        'static const DevVariant s_dev_variants[] = {\n    { 0, 1, 0, false }, // vibrant\n    { 1, 1, SHOT_PROBE, true }, // mono\n};\n' +
+        'static const DevPanel s_dev_panels[] = {\n    { 3, 0, 0x0000 }, // battery-1x2\n    { 7, 0, 0x0002 }, // steps-1x2\n};'
+    );
+  });
+
+  /** A face whose variants carry no id defines no dev_show_variant, so a call to it would stop the link. */
+  test('builds the variant hook only for a walk with a variant that has an id', () => {
+    const file = {
+      walk: 'masks',
+      walks: { masks: { panels: { '1x2': ['battery'] }, variants: { day: { settings: { APPEARANCE_THEME: 1 } }, night: { settings: { APPEARANCE_THEME: 0 } } } } },
+      panels: { sizes: { '1x2': { id: 0, crop: { left: 4, top: 94, width: 94, height: 40 } } }, ids: { battery: 3 } },
+    };
+
+    const result = renderDevHeader(switches(file), FACTS);
+
+    expect(result).not.toContain('DEV_CONFIG_VARIANT_HOOK');
+  });
+
+  /** A variant setting on a key the face lacks would stop the C on an undeclared MESSAGE_KEY with nothing to say where it came from. */
+  test('refuses a variant setting on a key the face does not declare', () => {
+    const file = {
+      walk: 'masks',
+      walks: { masks: { panels: { '1x2': ['battery'] }, variants: { night: { settings: { APPEARANCE_SCENE: 1 } } } } },
+      panels: { sizes: { '1x2': { id: 0, crop: { left: 4, top: 94, width: 94, height: 40 } } }, ids: { battery: 3 } },
+    };
+
+    const call = () => renderDevHeader(switches(file), FACTS);
+
+    expect(call).toThrow("sets gridlock's walks.masks.variants.night.settings.APPEARANCE_SCENE, which gridlock does not declare");
+  });
+
+  /** A misspelt skip would shoot the very panel it meant to leave out. */
+  test('refuses a skip naming a panel the walk does not show', () => {
+    const call = () => renderDevHeader(variantWalk(['steps-2x2']), FACTS);
+
+    expect(call).toThrow("has gridlock's masks variant mono skip steps-2x2, which the walk does not show");
   });
 
   /** A panel walk with no panels block has no ids to show and no crops to cut. */
@@ -249,6 +305,17 @@ describe('appliedSettings', () => {
       { where: 'walks.previews.each', settings: { APPEARANCE_SCENE: 0 } },
       { where: 'walks.previews.each', settings: { APPEARANCE_SCENE: 11 } },
     ]);
+  });
+});
+
+describe('appliedSettings', () => {
+  /** A variant's settings go through the catalogue like a step's, so the page check has to see them. */
+  test('hands each variant\'s settings to the settings page check', () => {
+    const file = { walk: 'masks', walks: { masks: { panels: 'all', variants: { mono: { settings: { APPEARANCE_THEME: 0 } } } } } };
+
+    const result = appliedSettings(switches(file));
+
+    expect(result[result.length - 1]).toEqual({ where: 'walks.masks.variants.mono.settings', settings: { APPEARANCE_THEME: 0 } });
   });
 });
 

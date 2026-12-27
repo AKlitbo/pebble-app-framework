@@ -30,6 +30,12 @@
  *
  * `leftOut` lists, by watch, the panels the face does not draw there. A panel walk skips them on that
  * watch, since each would show an empty screen, and a shoot would write it over a good picture.
+ *
+ * A panel walk can also take `variants`, screens shown back to back for every panel, each by a name
+ * with the settings it applies, an id for the face's `dev_show_variant` hook, and the panels it skips,
+ * each one optional:
+ *
+ *     { "panels": "all", "variants": { "day": { "settings": { "APPEARANCE_THEME": 1 } }, "bare": { "id": "SHOT_BARE", "skip": ["clock-1x4"] } } }
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -59,9 +65,21 @@ export type DevStep = {
 /** The one setting a step walk steps through at every step, with its values in order. */
 export type DevEach = { key: string; values: DevValue[] };
 
+/** One way a panel walk shows each panel, as the file writes it. */
+export type DevVariant = {
+  /** Its name, which the thumbnails tool names its folder after. */
+  name: string;
+  /** The settings it applies, by message key. */
+  settings: Record<string, DevValue>;
+  /** What it hands the face's dev_show_variant hook, or null to leave the hook out. */
+  id: string | null;
+  /** The panels it skips, by thumbnail name, such as `clock-1x4`. */
+  skip: string[];
+};
+
 /** A walk the config lays out, with the scene it sets for itself, or null for none. */
 export type DevWalk =
-  | { kind: 'panels'; panels: 'all' | Record<string, string[]>; scene: WalkScene | null }
+  | { kind: 'panels'; panels: 'all' | Record<string, string[]>; variants: DevVariant[]; scene: WalkScene | null }
   | { kind: 'steps'; steps: DevStep[]; each: DevEach | null; scene: WalkScene | null };
 
 /** What a walk can set for itself beside its panels or steps, which stand in for the face's while it is picked. */
@@ -93,6 +111,15 @@ export type DevPanels = {
 
 /** One step of a panel walk, resolved against the panels block, with the watches that skip it. */
 export type PanelStep = { panel: string; size: string; panelId: string; sizeId: string; leftOut: string[] };
+
+/** One screen of a panel walk: a panel, and the variant it is shown in, or null for a walk with none. */
+export type PanelScreen = { step: PanelStep; variant: DevVariant | null };
+
+/** How many variants a walk can show, since the watch keeps the ones a panel skips as bits of a uint16_t. */
+export const MAX_VARIANTS = 16;
+
+/** What a variant takes, each one optional. */
+const VARIANT_KEYS = ['settings', 'id', 'skip'];
 
 /** The names walks cannot take, since the dev plugin's own walk already has them. */
 const RESERVED_WALKS = ['themes'];
@@ -133,6 +160,41 @@ function readPanelList(value: unknown, where: Where, field: string): 'all' | Rec
   }
 
   return bySize;
+}
+
+/** A panel walk's `variants`, each by its name. */
+function readVariants(value: unknown, where: Where, field: string): DevVariant[] {
+  if (!isObject(value) || Object.keys(value).length === 0 || Object.keys(value).length > MAX_VARIANTS) {
+    throw new ToolError(`${sets(where, field, value)}. It takes 1 to ${MAX_VARIANTS} variants by name, such as { "day": { "settings": { "APPEARANCE_THEME": 1 } } }`);
+  }
+
+  return Object.entries(value).map(([name, variant]) => {
+    const at = `${field}.${name}`;
+
+    if (!PANEL_NAME.test(name)) {
+      throw new ToolError(`${where.file} sets ${where.owner}${at}. A variant's name is lowercase with dashes, such as mono-white, since the thumbnails tool names a folder after it`);
+    }
+
+    // an empty variant shows each panel on the launch settings, the way a walk with no variants does
+    if (!isObject(variant)) {
+      throw new ToolError(`${sets(where, at, variant)}. A variant takes settings, an id, skip, or none of them for the launch settings`);
+    }
+
+    walkFields(variant, VARIANT_KEYS, where, at);
+
+    const skip = variant.skip ?? [];
+
+    if (!Array.isArray(skip) || !skip.every((panel) => typeof panel === 'string')) {
+      throw new ToolError(`${sets(where, `${at}.skip`, variant.skip)}. It takes a list of panels by thumbnail name, such as ["clock-1x4"]`);
+    }
+
+    return {
+      name,
+      settings: 'settings' in variant ? readSettings(variant.settings, where.file, where.owner, `${at}.settings`) : {},
+      id: variant.id === undefined ? null : cId(variant.id, where, `${at}.id`),
+      skip,
+    };
+  });
 }
 
 /** The setting `each` steps through, as `{ "APPEARANCE_SCENE": [0, 1, 2] }`. */
@@ -178,8 +240,8 @@ function readStep(step: unknown, each: DevEach | null, where: Where, at: string)
 
 /** One walk out of `walks`. */
 function readWalk(value: unknown, where: Where, field: string): DevWalk {
-  if (!isObject(value) || ('panels' in value) === ('steps' in value || 'each' in value)) {
-    throw new ToolError(`${sets(where, field, value)}. A walk takes either panels, such as { "panels": "all" }, or steps, such as { "steps": [{ "settings": { "APPEARANCE_THEME": 1 } }] }`);
+  if (!isObject(value) || ('panels' in value) === ('steps' in value || 'each' in value) || ('variants' in value && !('panels' in value))) {
+    throw new ToolError(`${sets(where, field, value)}. A walk takes either panels, such as { "panels": "all" }, or steps, such as { "steps": [{ "settings": { "APPEARANCE_THEME": 1 } }] }, and variants go with panels`);
   }
 
   // a walk shot on another clock, such as the clock faces, carries its own clock with it
@@ -187,8 +249,11 @@ function readWalk(value: unknown, where: Where, field: string): DevWalk {
   const scene = sceneKeys.length > 0 ? { block: Object.fromEntries(sceneKeys.map((key) => [key, value[key]])), file: where.file, owner: `${where.owner}${field}.` } : null;
 
   if ('panels' in value) {
-    walkFields(value, ['panels', ...SCENE_KEYS], where, field);
-    return { kind: 'panels', panels: readPanelList(value.panels, where, `${field}.panels`), scene };
+    walkFields(value, ['panels', 'variants', ...SCENE_KEYS], where, field);
+
+    const variants = 'variants' in value ? readVariants(value.variants, where, `${field}.variants`) : [];
+
+    return { kind: 'panels', panels: readPanelList(value.panels, where, `${field}.panels`), variants, scene };
   }
 
   walkFields(value, ['steps', 'each', ...SCENE_KEYS], where, field);
@@ -458,4 +523,23 @@ export function panelSteps(walk: 'all' | Record<string, string[]>, panels: DevPa
  */
 export function stepsOn(steps: PanelStep[], watch: string): PanelStep[] {
   return steps.filter((step) => !step.leftOut.includes(watch));
+}
+
+/**
+ * The screens a panel walk taps through: every panel, each shown in every variant it does not skip,
+ * one variant after another. A walk with no variants shows each panel once.
+ *
+ * The build counts the screens this way, the watch walks its table this way, and the thumbnails tool
+ * names each shot this way, so the nth screen here is the nth shot.
+ *
+ * @param steps The walk's steps, from panelSteps or stepsOn.
+ * @param variants The walk's variants, or none.
+ * @return The screens, in the order the watch shows them.
+ */
+export function panelScreens(steps: PanelStep[], variants: DevVariant[]): PanelScreen[] {
+  if (variants.length === 0) {
+    return steps.map((step) => ({ step, variant: null }));
+  }
+
+  return steps.flatMap((step) => variants.filter((variant) => !variant.skip.includes(`${step.panel}-${step.size}`)).map((variant) => ({ step, variant })));
 }

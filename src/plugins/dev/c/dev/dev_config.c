@@ -149,6 +149,13 @@ bool dev_config_holds(uint32_t key)
         return true;
     }
 #endif
+#if defined(DEV_CONFIG_WALK_VARIANTS)
+    // every variant carries every setting the variants touch, so the first names them all
+    if (names(&s_dev_variant_settings[s_dev_variants[0].first], s_dev_variants[0].count, key))
+    {
+        return true;
+    }
+#endif
 
     return false;
 }
@@ -470,9 +477,52 @@ bool dev_config_seed(DevStore store)
     }
 }
 
+#if defined(DEV_CONFIG_WALK_VARIANTS)
+/**
+ * @brief Finds a panel walk's screen among its panels and their variants, or counts the screens.
+ *
+ * A watch that leaves panels out builds a shorter table, so the screens are counted from the table on
+ * the watch rather than by the build. Each tap walks the table from the top, which is a few thousand
+ * checks at most.
+ *
+ * @param screen The screen to find, or UINT16_MAX to count them all.
+ * @param panel Filled in with the screen's panel when it is found, or NULL to only count.
+ * @param variant Filled in with its variant the same way.
+ * @return How many screens there are, when counting.
+ */
+static uint16_t walk_variants(uint16_t screen, const DevPanel **panel, const DevVariant **variant)
+{
+    uint16_t seen = 0;
+
+    for (size_t row = 0; row < ARRAY_LENGTH(s_dev_panels); row++)
+    {
+        for (uint16_t index = 0; index < DEV_CONFIG_VARIANT_COUNT; index++)
+        {
+            if (s_dev_panels[row].skip & (1u << index))
+            {
+                continue;
+            }
+
+            if (seen == screen && panel)
+            {
+                *panel = &s_dev_panels[row];
+                *variant = &s_dev_variants[index];
+                return seen;
+            }
+
+            seen++;
+        }
+    }
+
+    return seen;
+}
+#endif
+
 uint16_t dev_config_walk_count(void)
 {
-#if defined(DEV_CONFIG_WALK_COUNT)
+#if defined(DEV_CONFIG_WALK_VARIANTS)
+    return walk_variants(UINT16_MAX, NULL, NULL);
+#elif defined(DEV_CONFIG_WALK_COUNT)
     return DEV_CONFIG_WALK_COUNT;
 #else
     return 0;
@@ -481,7 +531,24 @@ uint16_t dev_config_walk_count(void)
 
 void dev_config_walk_show(uint16_t step)
 {
-#if defined(DEV_CONFIG_WALK_PANELS)
+#if defined(DEV_CONFIG_WALK_VARIANTS)
+    // the variants of one panel come back to back, so a panel that reads the real clock draws the same in each
+    const DevPanel *panel = NULL;
+    const DevVariant *variant = NULL;
+    (void)walk_variants(step % dev_config_walk_count(), &panel, &variant);
+
+    if (panel)
+    {
+        (void)apply_settings(&s_dev_variant_settings[variant->first], variant->count, NULL);
+        dev_show_panel(panel->panel, panel->size);
+#if defined(DEV_CONFIG_VARIANT_HOOK)
+        if (variant->hooked)
+        {
+            dev_show_variant(variant->id, panel->panel, panel->size);
+        }
+#endif
+    }
+#elif defined(DEV_CONFIG_WALK_PANELS)
     const DevPanel *panel = &s_dev_panels[step % DEV_CONFIG_WALK_COUNT];
     dev_show_panel(panel->panel, panel->size);
 #elif defined(DEV_CONFIG_WALK_STEPS)

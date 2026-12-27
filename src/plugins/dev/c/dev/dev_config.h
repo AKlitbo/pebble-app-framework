@@ -10,9 +10,10 @@
  * through the hooks in dev_hooks.h. With dev mode off every call here is an empty inline, and
  * dev_config.c compiles to nothing.
  *
- * A face whose walk lists panels defines dev_show_panel, and one whose walk has a step with a layout
- * defines dev_show_layout. A dev build whose walk needs one the face lacks stops at the link, naming
- * it, and a walk that needs neither links without them.
+ * A face whose walk lists panels defines dev_show_panel, one whose panel walk has a variant with an id
+ * defines dev_show_variant, and one whose walk has a step with a layout defines dev_show_layout. A dev
+ * build whose walk needs one the face lacks stops at the link, naming it, and a walk that needs none
+ * links without them.
  *
  * @ingroup lib_dev
  */
@@ -97,12 +98,22 @@ typedef struct
     uint16_t count; ///< How many rows it holds
 } DevRun;
 
-/** @brief One screen of a panel walk. */
+/** @brief One panel of a panel walk, shown once in each variant it does not skip. */
 typedef struct
 {
-    int panel; ///< The panel, as the face's C knows it
-    int size;  ///< Its size, as the face's C knows it
+    int panel;     ///< The panel, as the face's C knows it
+    int size;      ///< Its size, as the face's C knows it
+    uint16_t skip; ///< A bit for each variant that skips this panel, by the variant's place in the table
 } DevPanel;
+
+/** @brief One way a panel walk shows each of its panels. */
+typedef struct
+{
+    uint16_t first; ///< Where its settings start in the variants' settings table
+    uint16_t count; ///< How many settings it applies
+    int id;         ///< What it hands dev_show_variant
+    bool hooked;    ///< Whether it has an id, and so whether dev_show_variant runs for it
+} DevVariant;
 
 /** @brief One heart rate reading for the day's chart. */
 typedef struct
@@ -173,6 +184,17 @@ typedef struct
 void dev_show_panel(int panel, int size);
 
 /**
+ * @brief Shows the panel just shown in one variant, for a panel walk with a variant that has an id. The
+ * face defines it, and the dev plugin calls it on each screen of such a variant, after the variant's
+ * settings and dev_show_panel, then seeds the stores, runs the face's theme hook, and rebuilds.
+ *
+ * @param variant The variant's id, as the config gives it to the C.
+ * @param panel The panel dev_show_panel just showed.
+ * @param size Its size.
+ */
+void dev_show_variant(int variant, int panel, int size);
+
+/**
  * @brief Shows one whole layout, for a walk with a step that has one. The face defines it, and the dev
  * plugin calls it on each step that has a layout, after the step's settings, then seeds the stores,
  * runs the face's theme hook, and rebuilds. A face whose walks have no layouts leaves it out.
@@ -235,16 +257,16 @@ bool dev_config_seed(DevStore store);
 
 /**
  * @brief How many screens the walk the config lays out steps through, counting a step once for each
- * value of its each.
+ * value of its each, and a panel once for each variant it does not skip.
  *
  * @return The screens, or 0 when the build's walk is not one the config lays out.
  */
 uint16_t dev_config_walk_count(void);
 
 /**
- * @brief Moves the walk the config lays out onto one screen. A panel walk shows the screen's panel. A
- * step walk applies the step's settings with the value its each is on, picks the step's clock, date,
- * and readings for the stores to take, and shows its layout. The caller then seeds the stores, runs
+ * @brief Moves the walk the config lays out onto one screen. A panel walk shows the screen's panel, in
+ * its variant when the walk has variants. A step walk applies the step's settings with the value its
+ * each is on, picks the step's clock, date, and readings for the stores to take, and shows its layout. The caller then seeds the stores, runs
  * the face's hook, and repaints.
  *
  * @param step Which screen, from 0.

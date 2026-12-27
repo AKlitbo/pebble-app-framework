@@ -5,8 +5,9 @@
  * The face's walk in the unit's paf.dev.config.json has to be a panel walk, which shows one panel a
  * step through the face's dev_show_panel hook. This takes a screenshot of each step, crops each one at
  * where the panels block says its size sits, and writes it to the face's resources/thumbnails/ as
- * `<panel>-<size>.png`. It writes a picture only when its pixels differ from the one already there, so
- * a re-shoot that matches leaves the committed file alone. Then it runs the thumbnails plugin's
+ * `<panel>-<size>.png`, or for a walk with variants as `<variant>/<panel>-<size>.png`. It writes a picture
+ * only when its pixels differ from the one already there, so a re-shoot that matches leaves the committed
+ * file alone. Then it runs the thumbnails plugin's
  * generator, which `paf gen <face> thumbnails` runs, so the settings page carries the new pictures.
  *
  * Every step of the walk is shot whether or not it draws the same as another, since the shots are
@@ -30,7 +31,7 @@ import sharp, { type Sharp } from 'sharp';
 import { faceTargetNames } from '../../tools/manifest/build-manifests.ts';
 import { DEV_HEADER, harnessFingerprint, headerFingerprint, resolveWalk } from '../../tools/manifest/dev-header.ts';
 import { pickedWalk, unitDevSwitches, type DevSwitches } from '../../tools/manifest/dev-switches.ts';
-import { stepsOn, thumbnailFiles, type CropRect, type PanelStep } from '../../tools/manifest/dev-walks.ts';
+import { panelScreens, stepsOn, thumbnailFiles, type CropRect, type DevVariant, type PanelStep } from '../../tools/manifest/dev-walks.ts';
 import { faceDir } from '../../tools/shared/faces.ts';
 import { WORKSPACE } from '../../tools/shared/paths.ts';
 import { ToolError, exitCodeOf, reportFailure } from '../../tools/shared/tool-error.ts';
@@ -53,7 +54,7 @@ paf build <face> --dev first.
                       With --shots, the watch the screenshots came from
   --target=<target>   the build to install, for a face that ships several
   --shots=<folder>    crop the screenshots already in a folder rather than walking the emulator.
-                      They are named shot_000.png, shot_001.png, and on, one a step of the walk
+                      They are named shot_000.png, shot_001.png, and on, one a screen of the walk
   --out=<folder>      write the pictures to a folder of their own rather than resources/thumbnails,
                       and leave the generator alone
   -h, --help          print this`;
@@ -79,6 +80,9 @@ export type Crop = { shot: string; rect: CropRect; file: string };
 
 /** What happened to one picture. */
 export type CropResult = { file: string; status: 'new' | 'changed' | 'unchanged' };
+
+/** A panel walk as the tool shoots it. */
+export type PanelWalk = { steps: PanelStep[]; variants: DevVariant[]; sizes: Record<string, { crop: CropRect }>; fingerprint: string };
 
 /** A picture's pixels as RGBA bytes, with its width and height. */
 export type Pixels = { data: Buffer; width: number; height: number };
@@ -163,17 +167,23 @@ export function checkBuild(header: string | null, headerTime: number, pbwTime: n
 }
 
 /**
- * The pictures a panel walk's screenshots are cut into, one a step.
+ * The pictures a panel walk's screenshots are cut into, one a screen.
  *
- * Step n is shot n, so the first step's panel comes out of shot_000.png. Each is cut where its size
- * sits on the screen, which the panels block says.
+ * Screen n is shot n, so the first screen's panel comes out of shot_000.png. A walk with variants shows
+ * each panel once a variant, back to back, and each picture goes in a folder named after its variant.
+ * Each is cut where its size sits on the screen, which the panels block says.
  *
  * @param steps The steps the watch shows, from stepsOnWatch.
  * @param sizes Where each size sits, from the panels block.
+ * @param variants The walk's variants, or none.
  * @return The crops, in the walk's order.
  */
-export function cropPlan(steps: PanelStep[], sizes: Record<string, { crop: CropRect }>): Crop[] {
-  return steps.map((step, index) => ({ shot: shotName(index), rect: sizes[step.size].crop, file: `${step.panel}-${step.size}.png` }));
+export function cropPlan(steps: PanelStep[], sizes: Record<string, { crop: CropRect }>, variants: DevVariant[] = []): Crop[] {
+  return panelScreens(steps, variants).map(({ step, variant }, index) => ({
+    shot: shotName(index),
+    rect: sizes[step.size].crop,
+    file: `${variant ? `${variant.name}/` : ''}${step.panel}-${step.size}.png`,
+  }));
 }
 
 /**
@@ -212,12 +222,10 @@ export async function pixelsOf(image: Buffer | string | Sharp): Promise<Pixels> 
  *
  * @param crops The pictures to cut, from cropPlan.
  * @param shotsDir The folder holding the screenshots.
- * @param outDir The folder the pictures go to, made when it is missing.
+ * @param outDir The folder the pictures go to, made when it is missing, along with a variant's folder in it.
  * @return What happened to each picture, in the order of the crops.
  */
 export async function cropShots(crops: Crop[], shotsDir: string, outDir: string): Promise<CropResult[]> {
-  fs.mkdirSync(outDir, { recursive: true });
-
   const results: CropResult[] = [];
 
   for (const crop of crops) {
@@ -238,6 +246,8 @@ export async function cropShots(crops: Crop[], shotsDir: string, outDir: string)
     const file = path.join(outDir, crop.file);
     const before = fs.existsSync(file);
 
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+
     if (before && samePixels(await pixelsOf(file), cut)) {
       results.push({ file: crop.file, status: 'unchanged' });
       continue;
@@ -251,13 +261,13 @@ export async function cropShots(crops: Crop[], shotsDir: string, outDir: string)
 }
 
 /**
- * Takes one screenshot a step of the walk.
+ * Takes one screenshot a screen of the walk.
  *
  * Every step is saved, the same as another or not, since the crop matches shots to steps by their
  * place. The build was checked against the file before it was installed, so the steps are the file's.
  *
  * @param io What taps, waits, shoots, and saves.
- * @param count The walk's steps.
+ * @param count The walk's screens, a step once for each variant it is shown in.
  */
 export function shootSteps(io: WalkIo, count: number): void {
   for (let step = 0; step < count; step++) {
@@ -295,7 +305,7 @@ function runGenerator(face: string): void {
 }
 
 /**
- * The panel walk a face's switches pick: its steps, its sizes, and the fingerprint of what it shows.
+ * The panel walk a face's switches pick: its steps, its variants, its sizes, and the fingerprint of what it shows.
  *
  * Any other walk is refused before its steps are worked out, since working out a step walk checks its
  * settings against the face's keys, which this has no copy of, and that refusal would name a key
@@ -304,16 +314,16 @@ function runGenerator(face: string): void {
  * @param switches The face's switches for a dev build.
  * @param face The face, which a refusal names.
  * @param thumbnails The face's thumbnail file names, which a walk of all its panels steps through.
- * @return The steps, the sizes, and the fingerprint.
+ * @return The steps, the variants, the sizes, and the fingerprint.
  */
-export function panelWalkOf(switches: DevSwitches, face: string, thumbnails: string[]): { steps: PanelStep[]; sizes: Record<string, { crop: CropRect }>; fingerprint: string } {
+export function panelWalkOf(switches: DevSwitches, face: string, thumbnails: string[]): PanelWalk {
   const walk = pickedWalk(switches)?.kind === 'panels' ? resolveWalk(switches, { face, keys: [], defines: {}, thumbnails, bitmaps: [] }) : null;
 
   if (walk === null || walk.kind !== 'panels' || !switches.panels) {
     throw new ToolError(`the thumbnails come from a panel walk, but ${face}'s walk in paf.dev.config.json is ${switches.walk === null ? 'none' : switches.walk}. Pick a walk that lists panels, such as { "panels": "all" }, and build with paf build ${face} --dev`);
   }
 
-  return { steps: walk.steps, sizes: switches.panels.sizes, fingerprint: harnessFingerprint(switches, walk) };
+  return { steps: walk.steps, variants: walk.variants, sizes: switches.panels.sizes, fingerprint: harnessFingerprint(switches, walk) };
 }
 
 /**
@@ -338,7 +348,7 @@ export function stepsOnWatch(steps: PanelStep[], watch: string, face: string): P
 }
 
 /** The face's panel walk, from the unit's paf.dev.config.json. */
-function panelWalk(face: string): { steps: PanelStep[]; sizes: Record<string, { crop: CropRect }>; fingerprint: string } {
+function panelWalk(face: string): PanelWalk {
   const switches = unitDevSwitches(WORKSPACE, face, true);
 
   if (!switches) {
@@ -372,9 +382,9 @@ async function main(): Promise<void> {
     }
 
     const declared = faceTargetNames(args.face);
-    const { steps: every, sizes, fingerprint } = panelWalk(args.face);
+    const { steps: every, variants, sizes, fingerprint } = panelWalk(args.face);
     const steps = stepsOnWatch(every, args.emulator, args.face);
-    const crops = cropPlan(steps, sizes);
+    const crops = cropPlan(steps, sizes, variants);
     let shots: string;
 
     if (args.shots !== null) {
@@ -383,13 +393,13 @@ async function main(): Promise<void> {
       shots = outFolder(DEFAULT_SHOTS);
       installChecked(args.face, pickTarget(args.face, declared, args.target), args.emulator, fingerprint);
       clearOut(shots);
-      console.log(`>> shooting ${steps.length} steps`);
+      console.log(`>> shooting ${crops.length} screens`);
 
       // the screenshot waiting to be kept sits outside the shots folder, so a failed step never leaves it there
       const scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'thumbnails-'));
 
       try {
-        shootSteps(emulatorIo(args.emulator, shots, path.join(scratch, 'candidate.png')), steps.length);
+        shootSteps(emulatorIo(args.emulator, shots, path.join(scratch, 'candidate.png')), crops.length);
       } finally {
         fs.rmSync(scratch, { recursive: true, force: true });
       }

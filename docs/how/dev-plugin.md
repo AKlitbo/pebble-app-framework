@@ -220,6 +220,25 @@ void dev_show_panel(int panel, int size)
 #endif
 ```
 
+**Variants of a Panel Walk.** `variants` shows every panel of a panel walk more than once, back to back, such as once on each theme. Each variant goes by a lowercase name with dashes, and takes `settings`, an `id`, and `skip`, each one optional:
+
+```json
+{
+  "walks": {
+    "themes-and-probes": {
+      "panels": "all",
+      "variants": {
+        "vibrant": { "settings": { "APPEARANCE_THEME": 1 } },
+        "mono": { "settings": { "APPEARANCE_THEME": 0 } },
+        "probe": { "settings": { "APPEARANCE_THEME": 0 }, "id": "SHOT_PROBE", "skip": ["clock-1x4"] }
+      }
+    }
+  }
+}
+```
+
+The watch shows the first panel in each variant in turn, then the next panel, so a walk of 100 panels in three variants taps through 300 screens, and a panel that reads the real clock draws the same moment in each. A variant's settings go through the catalogue before the panel is shown, and the build gives every variant every setting the variants touch, the way it does a step walk's steps, so a variant that leaves the theme out takes the launch theme rather than the one before it. An empty variant shows the panel on the launch settings. A variant with an `id` then hands it to the face's `dev_show_variant(variant, panel, size)`, with the panel `dev_show_panel` just showed, for anything settings cannot carry, such as colours worked out for that panel. It runs before the face's theme hook, the way `dev_show_layout` does, and a variant with no id skips it, so `dev_show_panel` puts back anything the hook changes. An id is a whole number or a C name from the panels block's `include`, and a face whose variants have none defines no hook. `skip` lists the panels a variant leaves out by thumbnail name, such as a header-off variant leaving out a panel that never has a header. A skip naming a panel the walk does not show stops the build, and so does a panel every variant skips. A walk takes up to 16 variants.
+
 **A Step Walk.** `steps` lists screens, each with the settings it applies, a layout, and a `clock`, `date`, and `stores` of its own, each one optional. A walk of the starter layouts, or of day and night, is a step walk:
 
 ```json
@@ -263,7 +282,7 @@ The build writes each set of clock, date, and readings once, however many steps 
 
 A walk or a step that pins a clock earlier than the HRV log it shows stops the build, since the log would run into the future, so it gives a health store of its own. A slip in any walk stops a dev build of every face that takes the walk, picked or not.
 
-A dev build whose walk needs a hook the face does not define stops at the link, naming it. Only a walk with a step that has a layout calls `dev_show_layout`, so a face whose walks only change settings and readings defines neither hook. The hooks go in a file of the face's own inside `#if DEV_MODE`, so a release build carries neither.
+A dev build whose walk needs a hook the face does not define stops at the link, naming it. Only a walk with a step that has a layout calls `dev_show_layout`, and only a panel walk with a variant that has an id calls `dev_show_variant`, so a face whose walks only change settings and readings defines none of them. The hooks go in a file of the face's own inside `#if DEV_MODE`, so a release build carries none of them.
 
 ### The Panels Block
 
@@ -447,6 +466,8 @@ paf tool my-face thumbnails
 ```
 
 It installs the face's dev build on the emulator, takes a screenshot of each step of the walk into `.tmp/thumbnail-shots`, crops each one where the panels block says its size sits, and writes it to the face's `resources/thumbnails/` as `<panel>-<size>.png`. Then it runs the `thumbnails` plugin's generator, the one `paf gen <face> thumbnails` runs, so the settings page carries the new pictures. A unit that does not list that plugin gets a line saying to list it and run the generator.
+
+**A Folder for Each Variant.** A walk with `variants` shows every panel once in each, and the tool writes each variant's pictures to a folder named after it, so a walk with `vibrant` and `mono` variants writes `vibrant/<panel>-<size>.png` and `mono/<panel>-<size>.png`. A panel a variant skips takes no shot in it. A walk with variants writes nothing into the face's own folder, so the main pictures come from a walk without them. The generator reads a variant's folder only when the unit names it as a [thumbnail set](thumbnails-plugin.md#extra-sets-of-pictures), and then embeds every panel in it rather than only the ones that differ, so a walk whose variants are not sets is shot with `--out`, which keeps them out of the face.
 
 **Every Step Is Shot.** The shots are matched to the walk's steps by their place in it, so the tool keeps a screenshot of every step, even one that draws the same as another, where `tap-walk` keeps each different screen once. It never compares one shot with another, since a panel that reads the real clock can draw differently from one moment to the next.
 

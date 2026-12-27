@@ -26,7 +26,7 @@ import { ToolError } from '../shared/tool-error.ts';
 import { STORE_NAMES, checkStoresFit, type DevStores, type EventSeed, type HealthSeed, type ReadingKindName, type ReadingSlotSeed, type StockSeed, type SystemSeed, type WeatherSeed } from './dev-seeds.ts';
 import { clockText } from './dev-fields.ts';
 import { checkSettingKeys, dictSize, type DevValue } from './dev-settings.ts';
-import { panelSteps, stepsOn, type DevEach, type PanelStep } from './dev-walks.ts';
+import { panelScreens, panelSteps, stepsOn, type DevEach, type DevVariant, type PanelStep } from './dev-walks.ts';
 import { pickedWalk, withStepScene, type DevDate, type DevSwitches } from './dev-switches.ts';
 
 /** Where the header sits in a sandbox, beside the settings page's header on the include path. */
@@ -61,7 +61,7 @@ type StepScreen = { settings: Record<string, DevValue>; layout: string | null };
 export type ResolvedStep = StepScreen & { readings: DevReadings };
 
 /** A walk the file lays out, resolved into what the watch steps through. */
-export type ResolvedWalk = { kind: 'panels'; steps: PanelStep[] } | { kind: 'steps'; steps: ResolvedStep[]; each: DevEach | null } | null;
+export type ResolvedWalk = { kind: 'panels'; steps: PanelStep[]; variants: DevVariant[] } | { kind: 'steps'; steps: ResolvedStep[]; each: DevEach | null } | null;
 
 /** What the header is built from, beyond the switches. */
 export type HeaderFacts = {
@@ -149,7 +149,41 @@ export function resolveWalk(switches: DevSwitches, facts: HeaderFacts): Resolved
     throw new ToolError(`paf.dev.config.json walks ${facts.face}'s ${name} through all its panels, but ${facts.face} has no thumbnails in the sizes its panels block lists. Name the panels to walk instead`);
   }
 
-  return { kind: 'panels', steps };
+  return { kind: 'panels', steps, variants: resolveVariants(walk.variants, steps, switches.settings, facts, name as string) };
+}
+
+/**
+ * Checks a panel walk's variants against its panels, and gives each every setting
+ * the variants touch, the way completeSteps does a step walk's, so a variant draws the same whichever
+ * one came before it.
+ *
+ * A skip naming no panel of the walk stops the build, since a misspelt one would shoot the panel it
+ * meant to leave out, and so does a panel every variant skips, since the walk would never show it.
+ */
+function resolveVariants(variants: DevVariant[], steps: PanelStep[], launch: Record<string, DevValue>, facts: HeaderFacts, name: string): DevVariant[] {
+  const shown = new Set(steps.map((step) => `${step.panel}-${step.size}`));
+
+  for (const variant of variants) {
+    const unknown = variant.skip.find((panel) => !shown.has(panel));
+
+    if (unknown !== undefined) {
+      throw new ToolError(`paf.dev.config.json has ${facts.face}'s ${name} variant ${variant.name} skip ${unknown}, which the walk does not show. A skip names a panel by its thumbnail, such as clock-1x4`);
+    }
+  }
+
+  if (variants.length === 0) {
+    return [];
+  }
+
+  const never = [...shown].find((panel) => variants.every((variant) => variant.skip.includes(panel)));
+
+  if (never !== undefined) {
+    throw new ToolError(`paf.dev.config.json has every variant of ${facts.face}'s ${name} skip ${never}, so the walk never shows it. Take it out of the walk instead`);
+  }
+
+  const complete = completeSteps(variants.map((variant) => ({ settings: variant.settings, layout: null })), launch, facts.face, name, 'variant');
+
+  return variants.map((variant, index) => ({ ...variant, settings: complete[index].settings }));
 }
 
 /** The line in the header that carries the fingerprint, which the thumbnails tool reads back. */
@@ -494,8 +528,8 @@ function readingLines(sets: DevReadings[], face: string): string[] {
 
 /**
  * Every settings block a dev build applies: the launch settings, each step of the picked walk when it
- * is a step walk, and each value its `each` steps through. The build checks each against the face's
- * settings page once the page is read.
+ * is a step walk, each value its `each` steps through, and each variant of a panel walk. The build
+ * checks each against the face's settings page once the page is read.
  *
  * @param switches The face's switches for a dev build.
  * @return Each block, with where it sits in the file.
@@ -505,8 +539,9 @@ export function appliedSettings(switches: DevSwitches): Array<{ where: string; s
   const walk = pickedWalk(switches);
   const steps = walk?.kind === 'steps' ? walk.steps.map((step, index) => ({ where: `walks.${name}.steps[${index}].settings`, settings: step.settings })) : [];
   const each = walk?.kind === 'steps' && walk.each ? walk.each.values.map((value) => ({ where: `walks.${name}.each`, settings: { [(walk.each as DevEach).key]: value } })) : [];
+  const variants = walk?.kind === 'panels' ? walk.variants.map((variant) => ({ where: `walks.${name}.variants.${variant.name}.settings`, settings: variant.settings })) : [];
 
-  return [{ where: 'settings', settings: switches.settings }, ...steps, ...each];
+  return [{ where: 'settings', settings: switches.settings }, ...steps, ...each, ...variants];
 }
 
 /**
@@ -524,15 +559,16 @@ export function appliedSettings(switches: DevSwitches): Array<{ where: string; s
  * @param launch The settings the face starts on.
  * @param face The face, which a refusal names.
  * @param name The walk's name, which a refusal names.
+ * @param part What a refusal calls a step, `variant` for a panel walk's variants.
  * @return The steps, each with every setting the walk touches and its layout.
  */
-export function completeSteps(steps: StepScreen[], launch: Record<string, DevValue>, face: string, name: string): StepScreen[] {
+export function completeSteps(steps: StepScreen[], launch: Record<string, DevValue>, face: string, name: string, part = 'step'): StepScreen[] {
   const touched = [...new Set(steps.flatMap((step) => Object.keys(step.settings)))];
   const first = steps[0];
   const unset = touched.filter((key) => !(key in launch) && !(key in first.settings));
 
   if (unset.length > 0) {
-    throw new ToolError(`paf.dev.config.json walks ${face}'s ${name} through ${unset.join(', ')}, which neither its settings nor the walk's first step sets, so the walk has no value to put back. Set each in settings or in the first step`);
+    throw new ToolError(`paf.dev.config.json walks ${face}'s ${name} through ${unset.join(', ')}, which neither its settings nor the walk's first ${part} sets, so the walk has no value to put back. Set each in settings or in the first ${part}`);
   }
 
   if (first.layout === null && steps.some((step) => step.layout !== null)) {
@@ -564,17 +600,48 @@ function exceptOn(watches: string[], lines: string[]): string[] {
  * a guard, and the count comes from the table the watch is left with. A watch that leaves out every
  * panel of the walk gets no walk, and shows the launch screen.
  */
-function panelWalkLines(steps: PanelStep[], headers: string[]): string[] {
+function panelWalkLines(steps: PanelStep[], variants: DevVariant[], headers: string[]): string[] {
   const none = [...new Set(steps.flatMap((step) => step.leftOut))].filter((watch) => stepsOn(steps, watch).length === 0);
-  const rows = steps.flatMap((step) => exceptOn(step.leftOut, [`    { ${step.panelId}, ${step.sizeId} }, // ${step.panel}-${step.size}`]));
+  const rows = steps.flatMap((step) => exceptOn(step.leftOut, [`    { ${step.panelId}, ${step.sizeId}${skipMask(step, variants)} }, // ${step.panel}-${step.size}`]));
 
   return [
     ...headers.map((header) => `#include ${cString(header)}`),
     ...exceptOn(none, [
       '#define DEV_CONFIG_WALK_PANELS 1',
-      '#define DEV_CONFIG_WALK_COUNT ARRAY_LENGTH(s_dev_panels)',
-      ...table('DevPanel', 's_dev_panels', rows, '{ 0, 0 }'),
+      ...(variants.length === 0 ? ['#define DEV_CONFIG_WALK_COUNT ARRAY_LENGTH(s_dev_panels)'] : variantLines(variants)),
+      ...table('DevPanel', 's_dev_panels', rows, '{ 0, 0, 0 }'),
     ]),
+  ];
+}
+
+/** A panel row's skip field, one bit for each variant that skips it. A walk with no variants writes 0, since the build stops on a field left out. */
+function skipMask(step: PanelStep, variants: DevVariant[]): string {
+  const mask = variants.reduce((bits, variant, index) => (variant.skip.includes(`${step.panel}-${step.size}`) ? bits | (1 << index) : bits), 0);
+
+  return `, 0x${mask.toString(16).padStart(4, '0')}`;
+}
+
+/**
+ * The lines for a panel walk's variants. The watch counts its screens from the panel table, since a
+ * watch that leaves panels out has fewer, and a face's dev_show_variant only has to build when a
+ * variant has an id.
+ */
+function variantLines(variants: DevVariant[]): string[] {
+  const settings: string[] = [];
+  const rows = variants.map((variant) => {
+    const entries = Object.entries(variant.settings);
+    const row = `    { ${settings.length}, ${entries.length}, ${variant.id ?? 0}, ${variant.id !== null} }, // ${variant.name}`;
+
+    settings.push(...entries.map(([key, value]) => settingRow(key, value)));
+    return row;
+  });
+
+  return [
+    '#define DEV_CONFIG_WALK_VARIANTS 1',
+    ...(variants.some((variant) => variant.id !== null) ? ['#define DEV_CONFIG_VARIANT_HOOK 1'] : []),
+    `#define DEV_CONFIG_VARIANT_COUNT ${variants.length}`,
+    ...table('DevSetting', 's_dev_variant_settings', settings, '{ NULL, DEV_VALUE_NUMBER, 0, NULL }'),
+    ...table('DevVariant', 's_dev_variants', rows, '{ 0, 0, 0, false }'),
   ];
 }
 
@@ -589,7 +656,13 @@ function walkLines(walk: ResolvedWalk, panelHeaders: string[], readings: number[
   }
 
   if (walk.kind === 'panels') {
-    return { lines: panelWalkLines(walk.steps, panelHeaders), dict: 0 };
+    const screens = panelScreens(walk.steps, walk.variants).length;
+
+    if (screens > MAX_SCREENS) {
+      throw new ToolError(`paf.dev.config.json walks ${face} through ${screens} screens, and a dev build steps through ${MAX_SCREENS}. Split the walk in two`);
+    }
+
+    return { lines: panelWalkLines(walk.steps, walk.variants, panelHeaders), dict: Math.max(0, ...walk.variants.map((variant) => dictSize(variant.settings))) };
   }
 
   const each = walk.each;
@@ -655,6 +728,15 @@ export function renderDevHeader(switches: DevSwitches, facts: HeaderFacts): stri
   checkSettingKeys(switches.settings, facts.keys, facts.face, 'settings');
 
   const walk = resolveWalk(switches, facts);
+
+  // checked here rather than in resolveWalk, since the thumbnails tool resolves a panel walk with no keys to hand.
+  // the variants as the file writes them, so a refusal names the variant that sets the key
+  const picked = pickedWalk(switches);
+
+  if (picked?.kind === 'panels') {
+    picked.variants.forEach((variant) => checkSettingKeys(variant.settings, facts.keys, facts.face, `walks.${switches.walk}.variants.${variant.name}.settings`));
+  }
+
   const shown = [readingsOf(switches), ...(walk?.kind === 'steps' ? walk.steps.map((step) => step.readings) : [])];
 
   for (const readings of shown) {

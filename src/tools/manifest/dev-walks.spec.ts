@@ -8,10 +8,11 @@
  * screens, so the count a tap has to step through is worked out with it, and a step that sets the key
  * each steps through has to stop the build, since its value would never show. A panel one watch leaves
  * out draws nothing there, so a name the block gets wrong has to stop the build rather than let a blank
- * be shot over a good picture.
+ * be shot over a good picture. A panel walk's variants multiply its screens the same way, so the order
+ * they come in, and the panels a variant skips, decide which folder every shot after them lands in.
  */
 import { describe, expect, test } from 'vitest';
-import { panelSteps, readPanels, readWalks, stepsOn, thumbnailPanels } from './dev-walks.ts';
+import { panelScreens, panelSteps, readPanels, readWalks, stepsOn, thumbnailPanels } from './dev-walks.ts';
 
 const FILE = 'mosaic/paf.dev.config.json';
 
@@ -87,7 +88,26 @@ describe('stepsOn', () => {
   });
 });
 
+describe('panelScreens', () => {
+  /** The thumbnails tool names the nth shot after the nth screen, so a skipped variant left in would push every later shot into the wrong folder. */
+  test('shows each panel in every variant back to back and leaves out the ones a variant skips', () => {
+    const walk = readWalks({ masks: { panels: 'all', variants: { day: { settings: { APPEARANCE_THEME: 1 } }, bare: { id: 'SHOT_BARE', skip: ['steps-1x2'] } } } }, FILE, '').masks;
+    const steps = panelSteps('all', PANELS, ['steps-1x2.png', 'battery-2x2.png'], 'gridlock');
+
+    const result = panelScreens(steps, walk.kind === 'panels' ? walk.variants : []).map((screen) => `${screen.variant?.name}/${screen.step.panel}-${screen.step.size}`);
+
+    expect(result).toEqual(['day/steps-1x2', 'day/battery-2x2', 'bare/battery-2x2']);
+  });
+});
+
 describe('readWalks', () => {
+  /** A variant names a folder, so a name with a slash or a capital would write the shots somewhere unexpected. */
+  test('refuses a variant name that is not lowercase with dashes', () => {
+    const call = () => readWalks({ masks: { panels: 'all', variants: { 'Probe/A': { id: 1 } } } }, FILE, '');
+
+    expect(call).toThrow(`${FILE} sets walks.masks.variants.Probe/A. A variant's name is lowercase with dashes`);
+  });
+
   /** themes is the plugin's own walk, so a listed walk by that name could never run. */
   test('refuses a walk named themes', () => {
     const call = () => readWalks({ themes: { panels: 'all' } }, FILE, '');

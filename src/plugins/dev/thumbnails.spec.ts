@@ -5,7 +5,8 @@
  * rectangle each one cuts, and the check that the walk on the emulator came back to its start are what
  * keep a picture from landing under another panel's name. The pictures are committed, so one that draws
  * what is already there must leave the file alone, which PNG bytes alone cannot tell. A panel the watch
- * being shot does not draw must leave its file alone too, since its shot is a blank.
+ * being shot does not draw must leave its file alone too, since its shot is a blank. A walk with variants
+ * shows each panel once a variant, so each shot has to land in its own variant's folder.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -53,6 +54,24 @@ describe('cropPlan', () => {
       { shot: 'shot_000.png', rect: { left: 4, top: 94, width: 94, height: 40 }, file: 'phone-battery-1x2.png' },
       { shot: 'shot_001.png', rect: { left: 4, top: 72, width: 94, height: 83 }, file: 'phone-battery-2x2.png' },
     ]);
+  });
+});
+
+describe('cropPlan with variants', () => {
+  /** A variant left out of the count, or skipped where the watch shows it, puts every later shot in the wrong folder. */
+  test('cuts each screen into its variant\'s folder and leaves out a panel a variant skips', () => {
+    const steps = [
+      { panel: 'steps', size: '1x2', panelId: '6', sizeId: '0', leftOut: [] },
+      { panel: 'clock', size: '1x2', panelId: '7', sizeId: '0', leftOut: [] },
+    ];
+    const variants = [
+      { name: 'vibrant', settings: {}, id: null, skip: [] },
+      { name: 'bare', settings: {}, id: '1', skip: ['clock-1x2'] },
+    ];
+
+    const result = cropPlan(steps, SIZES, variants).map((crop) => `${crop.shot} ${crop.file}`);
+
+    expect(result).toEqual(['shot_000.png vibrant/steps-1x2.png', 'shot_001.png bare/steps-1x2.png', 'shot_002.png vibrant/clock-1x2.png']);
   });
 });
 
@@ -200,6 +219,23 @@ describe('panelWalkOf', () => {
     const call = () => panelWalkOf(switches, 'gridlock', []);
 
     expect(call).toThrow("the thumbnails come from a panel walk, but gridlock's walk in paf.dev.config.json is presets");
+  });
+});
+
+describe('panelWalkOf with variants', () => {
+  /** The tool has no list of the face's keys, so a variant's settings checked here would refuse every variant walk that sets one. */
+  test('takes a variant walk whose variants set settings', () => {
+    const file = {
+      walk: 'masks',
+      settings: { APPEARANCE_THEME: 1 },
+      walks: { masks: { panels: { '1x2': ['steps'] }, variants: { vibrant: {}, mono: { settings: { APPEARANCE_THEME: 0 } } } } },
+      panels: { sizes: { '1x2': { id: 0, crop: { left: 4, top: 94, width: 94, height: 40 } } }, ids: { steps: 6 } },
+    };
+    const switches = readDevHarness(file, 'paf.dev.config.json', () => []).unit;
+
+    const result = panelWalkOf(switches, 'gridlock', []).variants.map((variant) => variant.settings);
+
+    expect(result).toEqual([{ APPEARANCE_THEME: 1 }, { APPEARANCE_THEME: 0 }]);
   });
 });
 
