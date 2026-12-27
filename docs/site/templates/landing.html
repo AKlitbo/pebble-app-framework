@@ -7,12 +7,7 @@
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <script src="theme.js"></script>
     <script src="versions.js"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap"
-    />
+    <link rel="stylesheet" href="tokens.css" />
     <link rel="stylesheet" href="site.css" />
     <link rel="stylesheet" href="site-bar.css" />
   </head>
@@ -20,30 +15,32 @@
     {{siteBar}}
     <div class="wrap">
       <header class="site-head">
-        <img class="logo" src="logo.svg" alt="" width="56" height="56" />
         <div class="head-text">
+          <p class="kicker">Framework Docs</p>
           <h1>Pebble App Framework</h1>
-          <p class="tagline">
+          <p class="lead">
             The shared framework behind my Pebble watchfaces and watchapps: the device C, the PebbleKit JS runtime and
-            Clay config pieces, and the build tooling every face uses. Setup and usage are in the
-            <a href="{{readmeUrl}}">README on GitHub</a>.
+            Clay config pieces, and the build tooling every face uses.
           </p>
-        </div>
-        <div class="head-side">
-          <div class="build">
-            <b>v{{version}}</b><br />
-            {{branch}} @ {{commitShort}}<br />
-            built {{built}}
+          <div class="actions">
+            <a class="btn btn-primary" href="how/">Start with How It Works</a>
+            <a class="btn btn-secondary" href="{{readmeUrl}}" target="_blank" rel="noopener noreferrer"
+              >README on GitHub</a
+            >
           </div>
         </div>
+        <img class="logo" src="logo.svg" alt="" width="112" height="112" />
       </header>
 
-      <div class="section-label">Start Here</div>
+      <h2 class="section-title">Start Here</h2>
       <div class="cards cards-wide">
-        <div class="card-slot card-slot-featured">
-          <div class="card card-featured">
-            <div class="card-top"><span class="lang">C · TS</span><span class="kind">Guides</span></div>
-            <h2><a href="how/">How It Works →</a></h2>
+        <div class="card">
+          <div class="card-bar">
+            <h3><a href="how/">How It Works</a></h3>
+            <span class="card-check"></span>
+            <span class="card-chip"><span>C · TS</span></span>
+          </div>
+          <div class="card-body">
             <p>
               Each page follows one piece of the framework from end to end: what it does for a face, how it does it, and
               the trade-offs behind it.
@@ -53,64 +50,79 @@
         </div>
       </div>
 
-      <div class="section-label">Tools</div>
+      <h2 class="section-title">Tools</h2>
       <div class="cards cards-wide">
-        <div class="card-slot">
-          <a class="card" href="paf/">
-            <div class="card-top"><span class="lang">CLI</span><span class="kind">paf</span></div>
-            <h2>The paf Command</h2>
+        <a class="card" href="paf/">
+          <div class="card-bar">
+            <h3>The paf Command</h3>
+            <span class="card-check"></span>
+            <span class="card-chip"><span>CLI</span></span>
+          </div>
+          <div class="card-body">
             <p>
               Pins each family or face to its own framework tag, then builds, generates, and checks it in place.
               Install, commands, and workflows.
             </p>
-            <div class="card-foot"><span>pebble-app-framework-cli</span><span class="go">paf/ →</span></div>
-          </a>
-        </div>
+            <div class="card-foot"><span>pebble-app-framework-cli</span><b>paf</b></div>
+          </div>
+        </a>
       </div>
 
-      <div class="section-label">Reference</div>
+      <h2 class="section-title">Reference</h2>
       <div class="cards">
-        <div class="card-slot">
-          <a class="card" href="c/">
-            <div class="card-top"><span class="lang">C</span><span class="kind">Doxygen</span></div>
-            <h2>Device API</h2>
+        <a class="card" href="c/">
+          <div class="card-bar">
+            <h3>Device API</h3>
+            <span class="card-check"></span>
+            <span class="card-chip"><span>C</span></span>
+          </div>
+          <div class="card-body">
             <p>
               The half of the framework that runs on the watch. Panels, stores, the clock, and the message formats the
               phone sends.
             </p>
-            <div class="card-foot"><span>src/c/core · src/c/pebble</span><span class="go">c/ →</span></div>
-          </a>
-        </div>
-        <div class="card-slot">
-          <a class="card" href="ts/">
-            <div class="card-top"><span class="lang">TS</span><span class="kind">TypeDoc</span></div>
-            <h2>Phone API</h2>
+            <div class="card-foot"><span>src/c/core · src/c/pebble</span><b>Doxygen</b></div>
+          </div>
+        </a>
+        <a class="card" href="ts/">
+          <div class="card-bar">
+            <h3>Phone API</h3>
+            <span class="card-check"></span>
+            <span class="card-chip"><span>TS</span></span>
+          </div>
+          <div class="card-body">
             <p>The PebbleKit JS runtime. Weather, stocks, calendar, the send queue, and the Clay settings pieces.</p>
-            <div class="card-foot"><span>src/ts · exported only</span><span class="go">ts/ →</span></div>
-          </a>
-        </div>
+            <div class="card-foot"><span>src/ts · exported only</span><b>TypeDoc</b></div>
+          </div>
+        </a>
       </div>
 
-      <div class="section-label">Test Coverage</div>
+      <h2 class="section-title">Test Coverage</h2>
       <div class="cards">
-        <div class="card-slot">
-          <a class="card" href="coverage/c/">
-            <div class="card-top"><span class="lang">C</span><span class="kind">gcovr</span></div>
-            <h2>Host C Specs</h2>
+        <a class="card" href="coverage/c/">
+          <div class="card-bar">
+            <h3>Host C Specs</h3>
+            <span class="card-check"></span>
+            <span class="card-chip"><span>C</span></span>
+          </div>
+          <div class="card-body">
             <p>Which lines of the framework's C the Unity specs reach, built with plain gcc and no Pebble SDK.</p>
             {{coverageC}}
-            <div class="card-foot"><span>make -C tests/c/spec coverage</span><span class="go">coverage/c/ →</span></div>
-          </a>
-        </div>
-        <div class="card-slot">
-          <a class="card" href="coverage/ts/">
-            <div class="card-top"><span class="lang">TS</span><span class="kind">Vitest v8</span></div>
-            <h2>TypeScript Specs</h2>
+            <div class="card-foot"><span>make -C tests/c/spec coverage</span><b>gcovr</b></div>
+          </div>
+        </a>
+        <a class="card" href="coverage/ts/">
+          <div class="card-bar">
+            <h3>TypeScript Specs</h3>
+            <span class="card-check"></span>
+            <span class="card-chip"><span>TS</span></span>
+          </div>
+          <div class="card-body">
             <p>Which lines of the phone runtime and the build tools the Vitest suite reaches.</p>
             {{coverageTs}}
-            <div class="card-foot"><span>npm run test:coverage</span><span class="go">coverage/ts/ →</span></div>
-          </a>
-        </div>
+            <div class="card-foot"><span>npm run test:coverage</span><b>Vitest v8</b></div>
+          </div>
+        </a>
       </div>
 
       {{footer}}

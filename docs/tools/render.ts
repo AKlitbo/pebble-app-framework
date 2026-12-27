@@ -11,6 +11,13 @@ import { Marked, type Token } from 'marked';
 /** Where the framework lives on GitHub. A link to a repo file with no page on the site opens it here. */
 export const REPO_URL = 'https://github.com/AKlitbo/pebble-app-framework';
 
+/**
+ * The path GitHub Pages serves the docs under, the repo's name under its owner's address, such as
+ * `/pebble-app-framework/`. Each version sits in a folder below it, and its front page sends a visitor on
+ * to the latest release.
+ */
+export const SITE_PATH = `/${REPO_URL.split('/').pop()}/`;
+
 /** A repo file with a page of its own on the site. */
 export interface SitePage {
   /** The file, by its path from the repo root. */
@@ -35,25 +42,35 @@ export const PAGES = {
   polyform: { file: 'src/LICENSES/PolyForm-Noncommercial-1.0.0.txt', folder: 'licences/polyform-noncommercial-1.0.0/', title: 'PolyForm Noncommercial License 1.0.0' },
 } satisfies Record<string, SitePage>;
 
-/**
- * The pages on paf, the command a face repo builds with, in the order the strip at the top of each one
- * lists them. The markdown sits in docs/paf/, where the pages link each other by file name.
- */
-export const PAF_PAGES: readonly SitePage[] = [
-  { file: 'docs/paf/index.md', folder: 'paf/', title: 'paf' },
-  { file: 'docs/paf/units.md', folder: 'paf/units/', title: 'Units' },
-  { file: 'docs/paf/commands.md', folder: 'paf/commands/', title: 'Commands' },
-  { file: 'docs/paf/workflows.md', folder: 'paf/workflows/', title: 'Workflows' },
-  { file: 'docs/paf/troubleshooting.md', folder: 'paf/troubleshooting/', title: 'Troubleshooting' },
-];
-
 /** A heading in a section's sidebar and on its index page, with the pages listed under it. */
 export interface PageGroup {
-  /** The heading, in Title Case. */
-  name: string;
+  /** The heading, in Title Case. Left out for a section too short to need one, whose pages then sit straight under the index link. */
+  name?: string;
   /** The pages under it, in the order they are listed. */
   pages: readonly SitePage[];
 }
+
+/**
+ * The first page on paf, the command a face repo builds with. The paf sidebar links it from the top, and it
+ * gets the sidebar beside it like the rest. The markdown sits in docs/paf/, where the pages link each other by
+ * file name.
+ */
+export const PAF_INDEX: SitePage = { file: 'docs/paf/index.md', folder: 'paf/', title: 'paf' };
+
+/** The rest of the paf pages, in the order the sidebar lists them, too few to need a heading. */
+export const PAF_GROUPS: readonly PageGroup[] = [
+  {
+    pages: [
+      { file: 'docs/paf/units.md', folder: 'paf/units/', title: 'Units' },
+      { file: 'docs/paf/commands.md', folder: 'paf/commands/', title: 'Commands' },
+      { file: 'docs/paf/workflows.md', folder: 'paf/workflows/', title: 'Workflows' },
+      { file: 'docs/paf/troubleshooting.md', folder: 'paf/troubleshooting/', title: 'Troubleshooting' },
+    ],
+  },
+];
+
+/** Every paf page, the first one included, in the order the sidebar lists them. */
+export const PAF_PAGES: readonly SitePage[] = [PAF_INDEX, ...PAF_GROUPS.flatMap((group) => group.pages)];
 
 /**
  * The index page of the pages on how the framework's code works inside. Its markdown holds the title
@@ -404,8 +421,11 @@ function createMarked(options: LinkOptions): Marked {
       },
       link({ href, title, tokens }) {
         const titleAttribute = title ? ` title="${escapeHtml(title)}"` : '';
+        const target = rewriteLink(href, options);
+        // a link that leaves the site opens in a new tab, as the settings site's do, so the docs stay open
+        const away = /^(https?:)?\/\//i.test(target) ? ' target="_blank" rel="noopener noreferrer"' : '';
 
-        return `<a href="${escapeHtml(rewriteLink(href, options))}"${titleAttribute}>${this.parser.parseInline(tokens)}</a>`;
+        return `<a href="${escapeHtml(target)}"${titleAttribute}${away}>${this.parser.parseInline(tokens)}</a>`;
       },
       image({ href, title, text }) {
         const titleAttribute = title ? ` title="${escapeHtml(title)}"` : '';
@@ -547,26 +567,7 @@ export function fillTemplate(template: string, values: Record<string, string>): 
 /** A part of the site the shared bar links to, or null for a page that is none of them. */
 export type SiteSection = 'c' | 'ts' | 'paf' | 'how' | 'coverage-c' | 'coverage-ts' | null;
 
-/**
- * The strip of links across the top of a page in a section of several pages, such as the paf pages, with
- * the page being shown marked so it stands out and reads as the current one.
- *
- * @param pages The section's pages, in the order the strip lists them.
- * @param current The page the strip sits on.
- * @param root The way back up to the site root from that page.
- * @return The strip's html.
- */
-export function renderSectionNav(pages: readonly SitePage[], current: SitePage, root: string): string {
-  const links = pages.map((page) => {
-    const mark = page.folder === current.folder ? ' aria-current="page"' : '';
-
-    return `<li><a href="${root}${page.folder}"${mark}>${escapeHtml(page.title)}</a></li>`;
-  });
-
-  return `<nav class="section-nav" aria-label="Pages in this section">\n<ul>\n${links.join('\n')}\n</ul>\n</nav>`;
-}
-
-/** Each group's heading and its list of pages, with the page being shown marked when there is one. */
+/** Each group's heading, when it has one, and its list of pages, with the page being shown marked when there is one. */
 function groupLists(groups: readonly PageGroup[], current: SitePage | null, root: string, heading: 'h2' | 'h3'): string {
   return groups.map((group) => {
     const links = group.pages.map((page) => {
@@ -575,13 +576,16 @@ function groupLists(groups: readonly PageGroup[], current: SitePage | null, root
       return `<li${here ? ' class="current"' : ''}><a href="${root}${page.folder}"${here ? ' aria-current="page"' : ''}>${escapeHtml(page.title)}</a></li>`;
     });
 
-    return `<${heading}>${escapeHtml(group.name)}</${heading}>\n<ul>\n${links.join('\n')}\n</ul>`;
+    const title = group.name === undefined ? '' : `<${heading}>${escapeHtml(group.name)}</${heading}>\n`;
+
+    return `${title}<ul>\n${links.join('\n')}\n</ul>`;
   }).join('\n');
 }
 
 /**
  * The sidebar beside a page in a grouped section, listing every page in the section under its group's
- * heading with the page being shown marked. It sits open beside the text on a wide screen, and
+ * heading with the page being shown marked. The index link at the top is marked instead on the index page
+ * itself, in a section whose index gets the sidebar too. It sits open beside the text on a wide screen, and
  * site/side-nav.js folds it into a Pages button above the text on a phone.
  *
  * @param index The section's index page, linked from the top of the sidebar.
@@ -591,11 +595,13 @@ function groupLists(groups: readonly PageGroup[], current: SitePage | null, root
  * @return The sidebar's html.
  */
 export function renderSideNav(index: SitePage, groups: readonly PageGroup[], current: SitePage, root: string): string {
+  const here = index.folder === current.folder ? ' aria-current="page"' : '';
+
   return [
     '<details class="side-nav" open>',
     '<summary>Pages</summary>',
     `<nav aria-label="${escapeHtml(index.title)} pages">`,
-    `<a class="side-nav-index" href="${root}${index.folder}">${escapeHtml(index.title)}</a>`,
+    `<a class="side-nav-index" href="${root}${index.folder}"${here}>${escapeHtml(index.title)}</a>`,
     groupLists(groups, current, root, 'h3'),
     '</nav>',
     '</details>',
@@ -610,9 +616,10 @@ export function renderSideNav(index: SitePage, groups: readonly PageGroup[], cur
  * @return The list's html, or an empty string when there are no groups.
  */
 export function renderGroupLinks(groups: readonly PageGroup[], root: string): string {
-  const links = groups
-    .filter((group) => group.pages.length > 0)
-    .map((group) => `<li><a href="${root}${group.pages[0].folder}">${escapeHtml(group.name)}</a></li>`);
+  // a group with no heading has no name to link it by, so the card leaves it out
+  const links = groups.flatMap((group) => (group.pages.length > 0 && group.name !== undefined
+    ? [`<li><a href="${root}${group.pages[0].folder}">${escapeHtml(group.name)}</a></li>`]
+    : []));
 
   return links.length === 0 ? '' : `<ul class="card-groups">\n${links.join('\n')}\n</ul>`;
 }
@@ -673,8 +680,15 @@ export interface SiteBarOptions {
   version: string;
 }
 
+// the empty spot on the Sections button that names the section the page is in
+const SECTION_NAME_SPOT = '<span class="site-bar-here"></span>';
+
 /**
  * Fills the shared bar for one page and marks the section that page belongs to.
+ *
+ * The section's name also goes on the Sections button a phone shows in place of the links, so a reader
+ * sees where they are with the list folded. The name is read from the section's own link in the template,
+ * so the two never disagree.
  *
  * @param template The bar's template, with `{{root}}`, `{{version}}`, `{{repoUrl}}`, and `{{themeToggle}}`.
  * @param options The page and the build the bar is for.
@@ -689,7 +703,14 @@ export function renderSiteBar(template: string, options: SiteBarOptions): string
     themeToggle,
   });
 
-  return section === null ? bar : bar.replace(`data-section="${section}"`, `data-section="${section}" aria-current="location"`);
+  if (section === null) {
+    return bar;
+  }
+
+  const marked = bar.replace(`data-section="${section}"`, `data-section="${section}" aria-current="location"`);
+  const name = new RegExp(`data-section="${section}"[^>]*>([^<]*)<`).exec(marked)?.[1] ?? '';
+
+  return marked.replace(SECTION_NAME_SPOT, `<span class="site-bar-here">${name}</span>`);
 }
 
 /** The kinds of page other tools write, which each need the bar in a different spot. */

@@ -40,7 +40,7 @@
       });
   }
 
-  // the palette site.css set for the current theme, read off the page so the two never drift apart
+  // the palette tokens.css set for the current theme, read off the page so the two never drift apart
   function colours() {
     var style = getComputedStyle(document.documentElement);
     var read = function (name) {
@@ -48,33 +48,39 @@
     };
 
     return {
-      background: read('--paper'),
-      primaryColor: read('--paper-raised'),
-      primaryTextColor: read('--ink'),
-      primaryBorderColor: read('--ink'),
-      secondaryColor: read('--paper'),
-      tertiaryColor: read('--paper'),
-      lineColor: read('--ink-muted'),
-      textColor: read('--ink'),
-      noteBkgColor: read('--paper-raised'),
-      noteTextColor: read('--ink'),
-      noteBorderColor: read('--rule'),
-      actorBkg: read('--paper-raised'),
-      actorBorder: read('--ink'),
-      actorTextColor: read('--ink'),
-      signalColor: read('--ink'),
-      signalTextColor: read('--ink'),
-      labelBoxBkgColor: read('--paper-raised'),
-      labelBoxBorderColor: read('--rule'),
-      fontFamily: read('--sans'),
+      background: read('--pf-card'),
+      primaryColor: read('--pf-panel'),
+      primaryTextColor: read('--pf-ink'),
+      primaryBorderColor: read('--pf-accent'),
+      secondaryColor: read('--pf-card'),
+      tertiaryColor: read('--pf-card'),
+      lineColor: read('--pf-muted'),
+      textColor: read('--pf-ink'),
+      noteBkgColor: read('--pf-raise'),
+      noteTextColor: read('--pf-ink'),
+      noteBorderColor: read('--pf-line'),
+      // each actor's box takes the orange edge, the way the site's cards take an orange bar
+      actorBkg: read('--pf-panel'),
+      actorBorder: read('--pf-accent'),
+      actorTextColor: read('--pf-ink'),
+      actorLineColor: read('--pf-muted'),
+      signalColor: read('--pf-ink'),
+      signalTextColor: read('--pf-ink'),
+      labelBoxBkgColor: read('--pf-panel'),
+      labelBoxBorderColor: read('--pf-line'),
+      fontFamily: read('--pf-sans'),
       fontSize: '14px',
-      // a chart's first line is the site's signal colour and the second is muted, so two lines read apart
+      // a chart's first line is the site's orange and the second is muted, so two lines read apart
       xyChart: {
-        backgroundColor: read('--paper-raised'),
-        plotColorPalette: read('--signal') + ', ' + read('--ink-muted'),
+        backgroundColor: read('--pf-card'),
+        plotColorPalette: read('--pf-accent') + ', ' + read('--pf-muted'),
       },
     };
   }
+
+  // each diagram keeps its own size rather than shrinking to the column, so its 14px labels stay 14px.
+  // site.css lets the box scroll sideways where a diagram is wider than the column
+  var NATURAL_SIZE = { useMaxWidth: false };
 
   function draw(mermaid, blocks) {
     blocks.forEach(function (block) {
@@ -82,7 +88,16 @@
       block.textContent = block.getAttribute('data-source');
     });
 
-    mermaid.initialize({ startOnLoad: false, theme: 'base', themeVariables: colours(), securityLevel: 'strict' });
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: 'base',
+      themeVariables: colours(),
+      securityLevel: 'strict',
+      flowchart: NATURAL_SIZE,
+      sequence: NATURAL_SIZE,
+      gantt: NATURAL_SIZE,
+      xyChart: NATURAL_SIZE,
+    });
     mermaid.run({ nodes: blocks }).catch(function () {
       // a diagram Mermaid cannot read keeps its source text, which says what it meant
     });

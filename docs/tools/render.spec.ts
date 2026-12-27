@@ -4,7 +4,7 @@
  * Nobody reads the html this writes before it goes up, so a mistake here shows as a broken page on GitHub
  * Pages. The parts worth pinning are the ones that still produce a page that loads: a title printed twice,
  * a link or an image that 404s, an anchor that misses its heading, a coverage strip drawn from a bad
- * summary, a placeholder left in the page, a section strip marking the wrong page, and a rebuild that
+ * summary, a placeholder left in the page, a sidebar marking the wrong page, and a rebuild that
  * changes a page it should leave alone.
  */
 import { describe, expect, test } from 'vitest';
@@ -19,7 +19,6 @@ import {
   renderMarkdown,
   renderPageSteps,
   renderSectionIndex,
-  renderSectionNav,
   renderSideNav,
   renderSiteBar,
   rewriteImage,
@@ -193,6 +192,15 @@ describe('renderMarkdown', () => {
     expect(result).toContain('<a href="licences/">LICENSE</a>');
   });
 
+  /** A repo file opens on GitHub, and following it in the same tab took the reader off the docs. */
+  test('opens a link that leaves the site in a new tab', () => {
+    const markdown = 'See [the action](.github/actions/setup-pebble/action.yml).';
+
+    const result = renderMarkdown(markdown, HOME);
+
+    expect(result).toContain('<a href="https://github.com/AKlitbo/pebble-app-framework/blob/abc1234/.github/actions/setup-pebble/action.yml" target="_blank" rel="noopener noreferrer">the action</a>');
+  });
+
   /** An image by its repo path was a 404 on the published page. */
   test('points an image at the file on GitHub', () => {
     const markdown = '![a diagram](docs/x.png)';
@@ -359,7 +367,7 @@ describe('rootFor', () => {
 });
 
 describe('renderSiteBar', () => {
-  const TEMPLATE = '<nav class="site-bar"><a class="site-bar-home" href="{{root}}index.html">Pebble App Framework</a><select class="site-bar-version" data-root="{{root}}"><option value="{{version}}">{{version}}</option></select><a data-section="c" href="{{root}}c/index.html">Device API</a><a data-section="coverage-c" href="{{root}}coverage/c/index.html">C Coverage</a><a href="{{repoUrl}}">GitHub</a>{{themeToggle}}</nav>';
+  const TEMPLATE = '<nav class="site-bar"><a class="site-bar-home" href="{{root}}index.html">Pebble App Framework</a><select class="site-bar-version" data-root="{{root}}"><option value="{{version}}">{{version}}</option></select><summary><span class="site-bar-here"></span>Sections</summary><a data-section="c" href="{{root}}c/index.html">Device API</a><a data-section="coverage-c" href="{{root}}coverage/c/index.html">C Coverage</a><a href="{{repoUrl}}">GitHub</a>{{themeToggle}}</nav>';
   const BUILD = { themeToggle: '<button></button>', version: 'main' };
 
   /** The bar is the only thing that tells a reader which part of the site they are in. */
@@ -370,11 +378,19 @@ describe('renderSiteBar', () => {
     expect(result.match(/aria-current/g)).toHaveLength(1);
   });
 
+  /** A phone folds the links away, so the Sections button is all that tells the reader where they are. */
+  test('names the section on the Sections button', () => {
+    const result = renderSiteBar(TEMPLATE, { ...BUILD, root: '../../', section: 'coverage-c' });
+
+    expect(result).toContain('<summary><span class="site-bar-here">C Coverage</span>Sections</summary>');
+  });
+
   /** A changelog or licence page belongs to no section, so nothing in the bar may look selected there. */
   test('marks nothing for a page outside the sections', () => {
     const result = renderSiteBar(TEMPLATE, { ...BUILD, root: '../', section: null });
 
     expect(result).not.toContain('aria-current');
+    expect(result).toContain('<span class="site-bar-here"></span>');
   });
 
   /** A PR's uploaded copy of the site has to keep its readers inside that copy, so only GitHub leaves it. */
@@ -405,6 +421,24 @@ describe('renderSideNav', () => {
 
     expect(result).toContain('<li class="current"><a href="../../how/moon/" aria-current="page">The Moon</a></li>');
     expect(result.match(/aria-current/g)).toHaveLength(1);
+  });
+
+  /** The paf index gets the sidebar too, and with nothing marked a reader on it could not tell where they are. */
+  test('marks the index link on the index page', () => {
+    const result = renderSideNav(INDEX, GROUPS, INDEX, '../');
+
+    expect(result).toContain('<a class="side-nav-index" href="../how/" aria-current="page">How It Works</a>');
+    expect(result.match(/aria-current/g)).toHaveLength(1);
+  });
+
+  /** A group without a name would otherwise print an empty heading above its pages. */
+  test('lists the pages of a group with no name under no heading', () => {
+    const pages = [{ file: 'docs/paf/units.md', folder: 'paf/units/', title: 'Units' }];
+
+    const result = renderSideNav(INDEX, [{ pages }], pages[0], '../../');
+
+    expect(result).toContain('How It Works</a>\n<ul>\n<li class="current">');
+    expect(result).not.toContain('<h3>');
   });
 });
 
@@ -498,21 +532,6 @@ describe('readDoxygenFiles', () => {
       ['src/c/core/clock/moon.h', 'c/moon_8h.html'],
       ['src/c/pebble/ui/util.h', 'c/ui_2util_8h.html'],
     ]);
-  });
-});
-
-describe('renderSectionNav', () => {
-  const PAGES = [
-    { file: 'docs/paf/index.md', folder: 'paf/', title: 'paf' },
-    { file: 'docs/paf/units.md', folder: 'paf/units/', title: 'Units' },
-  ];
-
-  /** The strip is how a reader tells which of the section's pages they are on, so exactly one link may be marked. */
-  test('marks only the page it sits on', () => {
-    const result = renderSectionNav(PAGES, PAGES[1], '../../');
-
-    expect(result).toContain('<a href="../../paf/units/" aria-current="page">Units</a>');
-    expect(result.match(/aria-current/g)).toHaveLength(1);
   });
 });
 

@@ -1,83 +1,37 @@
 /* The framework docs. The look, laid over doxygen-awesome-css.
  *
  * doxygen-awesome drives nearly everything off CSS variables set on the html element, so most of
- * this file hands it different values rather than fighting its rules. It swaps themes by putting
- * dark-mode or light-mode on the html element, so every colour here is written out once per theme.
+ * this file hands it different values rather than fighting its rules. The colours and fonts are the
+ * site's, from docs/site/tokens.css, which build-site.ts loads on every Doxygen page. They already
+ * follow the light and dark switch, so only the callout boxes below need a set for each theme.
  *
  * The look comes from the watch. An original Pebble screen is 144 by 168 with one bit per pixel. A
  * pixel is on or off and there is no grey in between. A screen like that cannot draw a soft shadow,
- * so it fakes depth by dithering black and white pixels into a checkerboard. This stylesheet plays
- * by the same rule. No blurs, no drop shadows, no gradients. Where a theme would reach for a shadow,
- * this one dithers.
+ * so this stylesheet has no blurs, no drop shadows, and no gradients.
  */
-
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
-/* TODO: keep our own copy of these two fonts under docs/doxygen so the docs do not have to ask
-   another server for them. The system fonts in the stacks below are what shows until then. */
 
 /* ---------------------------------------------------------------- palette */
 
 html {
-  /* The lit pixel. Warm white paper rather than a blue white */
-  --pb-paper: #f2f0eb;
-  --pb-paper-raised: #fbfaf7;
-  --pb-ink: #16151a;
-  --pb-ink-muted: #605c55;
-  --pb-rule: #d8d4cb;
+  --pb-paper: var(--pf-page);
+  --pb-paper-raised: var(--pf-card);
+  --pb-ink: var(--pf-ink);
+  --pb-ink-muted: var(--pf-muted);
+  --pb-rule: var(--pf-line);
+  --pb-signal: var(--pf-accent-text);
+  --pb-link: var(--pf-link);
+  --pb-link-hover: var(--pf-link-hover);
+  --pb-odd: rgba(244, 246, 249, 0.03);
 
-  /* Pebble's orange red, taken down a bit so it works on a pale background. */
-  --pb-signal: #b33100;
-  --pb-signal-hover: #9c2b00;
-  --pb-dither: rgba(22, 21, 26, 0.22);
-  --pb-odd: rgba(22, 21, 26, 0.03);
+  --pb-code-keyword: var(--pf-code-keyword);
+  --pb-code-type: var(--pf-code-type);
+  --pb-code-flow: var(--pf-code-flow);
+  --pb-code-string: var(--pf-code-string);
+  --pb-code-preprocessor: var(--pf-code-preprocessor);
 
-  /* Code colours from the watch's 64 colour palette */
-  --pb-code-keyword: #aa0055;
-  --pb-code-type: #0055aa;
-  --pb-code-flow: #aa5500;
-  --pb-code-string: #005500;
-  --pb-code-preprocessor: #005555;
-
-  /* Callout boxes */
-  --pb-note: #f0e2d8;
-  --pb-note-edge: #c43600;
-  --pb-note-ink: #5a1f00;
-  --pb-warning: #f1e8cc;
-  --pb-warning-edge: #aa5500;
-  --pb-warning-ink: #4a2a00;
-  --pb-bug: #f0d8d4;
-  --pb-bug-edge: #aa0000;
-  --pb-bug-ink: #4a0000;
-  --pb-todo: #e5e0ec;
-  --pb-todo-edge: #5500aa;
-  --pb-todo-ink: #2a0055;
-  --pb-invariant: #dde8dc;
-  --pb-invariant-edge: #005500;
-  --pb-invariant-ink: #002a00;
-
-  --pb-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --pb-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
-}
-
-html.dark-mode {
-  --pb-paper: #121114;
-  --pb-paper-raised: #1b1a1e;
-  --pb-ink: #e4e1da;
-  --pb-ink-muted: #9a968e;
-  --pb-rule: #2e2c33;
-  --pb-signal: #ff4700;
-  --pb-signal-hover: #ff7a45;
-  --pb-dither: rgba(228, 225, 218, 0.16);
-  --pb-odd: rgba(228, 225, 218, 0.03);
-
-  --pb-code-keyword: #ff55aa;
-  --pb-code-type: #55aaff;
-  --pb-code-flow: #ffaa55;
-  --pb-code-string: #aaff55;
-  --pb-code-preprocessor: #55ffff;
-
+  /* callout boxes, dark first like the rest of the site */
   --pb-note: #2a1911;
-  --pb-note-edge: #ff4700;
+  --pb-note-edge: #ff6a1f;
   --pb-note-ink: #ffcdb5;
   --pb-warning: #28220f;
   --pb-warning-edge: #ffaa00;
@@ -93,38 +47,24 @@ html.dark-mode {
   --pb-invariant-ink: #ccffcc;
 }
 
-@media (prefers-color-scheme: dark) {
-  html:not(.light-mode) {
-    --pb-paper: #121114;
-    --pb-paper-raised: #1b1a1e;
-    --pb-ink: #e4e1da;
-    --pb-ink-muted: #9a968e;
-    --pb-rule: #2e2c33;
-    --pb-signal: #ff4700;
-    --pb-signal-hover: #ff7a45;
-    --pb-dither: rgba(228, 225, 218, 0.16);
-    --pb-odd: rgba(228, 225, 218, 0.03);
-    --pb-code-keyword: #ff55aa;
-    --pb-code-type: #55aaff;
-    --pb-code-flow: #ffaa55;
-    --pb-code-string: #aaff55;
-    --pb-code-preprocessor: #55ffff;
-    --pb-note: #2a1911;
-    --pb-note-edge: #ff4700;
-    --pb-note-ink: #ffcdb5;
-    --pb-warning: #28220f;
-    --pb-warning-edge: #ffaa00;
-    --pb-warning-ink: #ffe2a8;
-    --pb-bug: #2a1414;
-    --pb-bug-edge: #ff5555;
-    --pb-bug-ink: #ffcccc;
-    --pb-todo: #1f1a29;
-    --pb-todo-edge: #aa55ff;
-    --pb-todo-ink: #e2ccff;
-    --pb-invariant: #142314;
-    --pb-invariant-edge: #55aa55;
-    --pb-invariant-ink: #ccffcc;
-  }
+html.light-mode {
+  --pb-odd: rgba(22, 21, 26, 0.03);
+
+  --pb-note: #f0e2d8;
+  --pb-note-edge: #c43600;
+  --pb-note-ink: #5a1f00;
+  --pb-warning: #f1e8cc;
+  --pb-warning-edge: #aa5500;
+  --pb-warning-ink: #4a2a00;
+  --pb-bug: #f0d8d4;
+  --pb-bug-edge: #aa0000;
+  --pb-bug-ink: #4a0000;
+  --pb-todo: #e5e0ec;
+  --pb-todo-edge: #5500aa;
+  --pb-todo-ink: #2a0055;
+  --pb-invariant: #dde8dc;
+  --pb-invariant-edge: #005500;
+  --pb-invariant-ink: #002a00;
 }
 
 /* ---------------------------------------------------------------- doxygen-awesome overrides */
@@ -133,10 +73,10 @@ html,
 html.dark-mode,
 html:not(.light-mode) {
   --primary-color: var(--pb-signal);
-  --primary-dark-color: var(--pb-signal-hover);
+  --primary-dark-color: var(--pb-signal);
   --primary-light-color: var(--pb-signal);
   --on-primary-color: var(--pb-paper);
-  --link-color: var(--pb-signal);
+  --link-color: var(--pb-link);
 
   --page-background-color: var(--pb-paper);
   --page-foreground-color: var(--pb-ink);
@@ -149,8 +89,8 @@ html:not(.light-mode) {
   --box-shadow: none;
   --odd-color: var(--pb-odd);
 
-  --font-family: var(--pb-sans);
-  --font-family-monospace: var(--pb-mono);
+  --font-family: var(--pf-sans);
+  --font-family-monospace: var(--pf-mono);
   --page-font-size: 16px;
   --navigation-font-size: 14.5px;
   --code-font-size: 14px;
@@ -160,15 +100,16 @@ html:not(.light-mode) {
   --content-maxwidth: auto;
 
   --menu-selected-background: transparent;
-  --menu-focus-background: var(--pb-signal);
-  --menu-focus-foreground: var(--pb-paper);
+  --menu-focus-background: var(--pf-raise);
+  --menu-focus-foreground: var(--pb-ink);
 
-  --header-background: var(--pb-paper);
+  --header-background: var(--pb-paper-raised);
   --header-foreground: var(--pb-ink);
 
-  --searchbar-background: var(--pb-paper-raised);
+  --searchbar-background: var(--pf-inset);
   --searchbar-foreground: var(--pb-ink);
-  --searchbar-border-radius: 3px;
+  --searchbar-border-radius: 0;
+  --searchbar-height: 36px;
 
   --code-background: var(--pb-paper-raised);
   --code-foreground: var(--pb-ink);
@@ -182,7 +123,7 @@ html:not(.light-mode) {
   --fragment-keywordflow: var(--pb-code-flow);
   --fragment-token: var(--pb-code-string);
   --fragment-comment: var(--pb-ink-muted);
-  --fragment-link: var(--pb-signal);
+  --fragment-link: var(--pb-link);
   --fragment-preprocessor: var(--pb-code-preprocessor);
   --fragment-linenumber-color: var(--pb-ink-muted);
   --fragment-linenumber-background: var(--pb-paper-raised);
@@ -234,16 +175,20 @@ h3,
 h4,
 h5,
 h6,
-div.header .title,
+div.header .title {
+  font-family: var(--pf-sans);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
 .memtitle {
-  font-family: var(--pb-mono);
+  font-family: var(--pf-mono);
   font-weight: 600;
-  letter-spacing: -0.02em;
 }
 
 div.header .title {
   padding-bottom: 0.5rem;
-  border-bottom: 2px solid var(--pb-ink);
+  border-bottom: 2px solid var(--pf-accent);
 }
 
 /* the title's own rule is the only line under the header
@@ -256,7 +201,7 @@ div.header {
    Doxygen sets it at 8pt and half the width, which is hard to read. it sits inside the title, so
    it is sized in rem to stay clear of the title's much larger font */
 div.header .title div.ingroups {
-  font-family: var(--pb-mono);
+  font-family: var(--pf-mono);
   font-size: 0.85rem;
   font-weight: 500;
   letter-spacing: 0;
@@ -269,6 +214,7 @@ div.textblock > ul,
 div.textblock > ol,
 div.memdoc > p {
   max-width: 72ch;
+  text-wrap: pretty;
 }
 
 h2.groupheader {
@@ -281,51 +227,90 @@ h2.groupheader {
 
 /* ---------------------------------------------------------------- chrome */
 
+/* the row under the shared bar, set the same as TypeDoc's toolbar on the TypeScript pages: the part's name
+   in peach mono capitals, the menu, and the search box, on the card colour with a line under it. the bar
+   sits inside #top, since Doxygen sizes its sidebar from it */
 #top {
-  border-bottom: 0;
-  padding-bottom: 4px;
-  background-image: repeating-conic-gradient(var(--pb-dither) 0% 25%, transparent 0% 50%);
-  background-size: 4px 4px;
-  background-repeat: repeat-x;
-  background-position: bottom left;
+  background: var(--pf-card);
+  border-bottom: 1px solid var(--pf-line);
 }
 
-/* the line naming this part of the site, set the way TypeDoc sets its title on the TypeScript pages
-   doxygen-awesome's link colour outranks an id rule here, so the colours are marked important */
+#titlearea {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+}
+
+/* doxygen-awesome's link colour outranks an id rule here, so the colours are marked important */
 #projectname a {
-  color: var(--pb-ink) !important;
-  font-family: var(--pb-sans);
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: normal;
+  color: var(--pf-link) !important;
+  font: 400 14px/1 var(--pf-mono);
+  letter-spacing: 1px;
+  text-transform: uppercase;
   text-decoration: none;
 }
 
 #projectname a:hover {
-  color: var(--pb-signal) !important;
+  color: var(--pf-link-hover) !important;
+}
+
+#main-nav {
+  padding: 0 10px 0 0;
+}
+
+/* the menu items are a finger's height, like every control in the shared bar */
+#main-menu > li > a {
+  line-height: 44px;
+  font-weight: 600;
+  color: var(--pf-ink-2) !important;
+}
+
+#main-menu > li > a:hover {
+  color: var(--pf-ink) !important;
+}
+
+#main-menu > li > a span.sub-arrow {
+  top: 19px;
+}
+
+/* the search box sits in the middle of the row's height, like the menu beside it */
+#main-menu > li:last-child {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 #MSearchBox {
-  border: 1px solid var(--pb-rule);
+  border: 1px solid var(--pf-line-control);
   box-shadow: none;
 }
 
 #MSearchBox .left input,
 #MSearchField {
-  font-family: var(--pb-mono);
-  font-size: 0.85rem;
+  font-family: var(--pf-mono);
+  font-size: 13px;
   color: var(--pb-ink);
 }
 
-/* Doxygen's own grey for the search placeholder falls under 4.5:1 on the raised paper */
+/* Doxygen's own grey for the search placeholder falls under 4.5:1 on the inset */
 #MSearchField::placeholder {
   color: var(--pb-ink-muted);
   opacity: 1;
 }
 
-#MSearchBox:focus-within {
-  outline: 2px solid var(--pb-signal);
-  outline-offset: 1px;
+#MSearchBox:focus-within,
+#MSearchBox.MSearchBoxActive {
+  border-color: var(--pf-accent-text);
+  box-shadow: inset 0 0 0 1px var(--pf-accent-text);
+  outline: none;
+}
+
+/* on a phone the shared bar already names the section */
+@media (max-width: 767px) {
+  #titlearea {
+    display: none;
+  }
 }
 
 #nav-tree .selected {
@@ -339,6 +324,12 @@ h2.groupheader {
 
 #nav-tree .item:hover a {
   color: var(--pb-signal);
+}
+
+/* the path along the foot of the page and the Generated by line, which Doxygen sets at 8pt */
+#nav-path ul,
+.navpath li.footer {
+  font-size: 12px;
 }
 
 /* ---------------------------------------------------------------- code */
@@ -380,7 +371,7 @@ div.memproto {
 }
 
 table.memberdecls td.memItemRight a.el {
-  font-family: var(--pb-mono);
+  font-family: var(--pf-mono);
 }
 
 table.memberdecls .mdescRight {
@@ -394,7 +385,7 @@ div.groupHeader {
   margin: 1.4rem 0 0.2rem;
   box-shadow: none;
   color: var(--pb-ink);
-  font-family: var(--pb-mono);
+  font-family: var(--pf-mono);
   font-size: 0.95rem;
   font-weight: 600;
 }
@@ -414,8 +405,8 @@ div.groupText {
 
 dl.section > dt,
 dl.params > dt {
-  font-family: var(--pb-mono);
-  font-size: 0.72rem;
+  font-family: var(--pf-mono);
+  font-size: 12px;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.12em;
@@ -424,8 +415,8 @@ dl.params > dt {
 
 table th,
 table.markdownTable th {
-  font-family: var(--pb-mono);
-  font-size: 0.78rem;
+  font-family: var(--pf-mono);
+  font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
@@ -433,7 +424,7 @@ table.markdownTable th {
 /* ---------------------------------------------------------------- utilities */
 
 :focus-visible {
-  outline: 2px solid var(--pb-signal);
+  outline: 2px solid var(--pf-accent-text);
   outline-offset: 2px;
 }
 

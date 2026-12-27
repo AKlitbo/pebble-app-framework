@@ -3,9 +3,10 @@
  *
  * Each version sits in a folder of its own on the branch, main in main/ and a release in a folder named for
  * its tag. This swaps the one folder for the new build and leaves the others alone. Then it rewrites
- * versions.json, which fills the version picker on every page, and the front page, which sends a visitor on
- * to the latest release. The branch is made the first time, with no history behind it. A push that another
- * publish beat to the branch starts over from a fresh copy of it, so two publishes at once both land.
+ * versions.json, which fills the version picker on every page, the front page, which sends a visitor on to
+ * the latest release, and the page a missing address lands on. The branch is made the first time, with no
+ * history behind it. A push that another publish beat to the branch starts over from a fresh copy of it, so
+ * two publishes at once both land.
  */
 const fs = require('node:fs');
 const os = require('node:os');
@@ -80,6 +81,15 @@ module.exports = step(async ({ core, exec }) => {
     listed = listVersions(folders);
     fs.writeFileSync(path.join(worktree, 'versions.json'), `${JSON.stringify(listed, null, 2)}\n`);
     fs.writeFileSync(path.join(worktree, 'index.html'), redirectPage(listed.latest || listed.versions[0]));
+    // GitHub Pages answers an address it has nothing at with the 404.html at the root of the branch, for
+    // every version's folder at once, so the front version's copy goes there. its links start from the
+    // site's own path, so it works at any depth. a version built before it had one leaves the root as it is
+    const missingPage = path.join(worktree, listed.latest || listed.versions[0], '404.html');
+
+    if (fs.existsSync(missingPage)) {
+      fs.copyFileSync(missingPage, path.join(worktree, '404.html'));
+    }
+
     // without it GitHub Pages runs the branch through Jekyll, which drops any file whose name starts with _
     fs.writeFileSync(path.join(worktree, '.nojekyll'), '');
 

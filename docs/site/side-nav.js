@@ -7,13 +7,15 @@
 // on a narrow screen it folds the sidebar into a Pages button. the build writes it open, so without
 // scripts it still lists every page, just above the text. the width matches the one in site.css that
 // moves it above the text
+// a window resized across that width folds or opens the sidebar to match, since a wide screen hides the
+// Pages button and a sidebar folded there would leave its column empty
 (function () {
-  var NARROW = '(max-width: 820px)';
+  var narrow = window.matchMedia('(max-width: 820px)');
   // the gap kept below the sidebar, matching its sticky top in site.css
   var GAP = 16;
 
   function fit(side) {
-    if (window.matchMedia(NARROW).matches) {
+    if (narrow.matches) {
       side.style.maxHeight = '';
       return;
     }
@@ -22,18 +24,14 @@
     side.style.maxHeight = window.innerHeight - top - GAP + 'px';
   }
 
-  function settle() {
-    var side = document.querySelector('details.side-nav');
-
-    if (!side) {
-      return;
-    }
-
-    if (window.matchMedia(NARROW).matches) {
+  function arrange(side) {
+    if (narrow.matches) {
       side.removeAttribute('open');
+      side.style.maxHeight = '';
       return;
     }
 
+    side.setAttribute('open', '');
     fit(side);
 
     var current = side.querySelector('[aria-current="page"]');
@@ -44,6 +42,19 @@
       var box = side.getBoundingClientRect();
       side.scrollTop += item.top - box.top - (side.clientHeight - item.height) / 2;
     }
+  }
+
+  function settle() {
+    var side = document.querySelector('details.side-nav');
+
+    if (!side) {
+      return;
+    }
+
+    arrange(side);
+    narrow.addEventListener('change', function () {
+      arrange(side);
+    });
 
     // the room below the sidebar grows as the site bar scrolls away, so it is fitted again, once a frame
     var waiting = false;

@@ -1,28 +1,33 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" role="img" aria-label="Pebble App Framework">
   <!--
-    The watch, its four buttons, and a screen with a row of three pixels lit, the way a readout
-    starts to fill in.
+    A Pebble Time 2. The orange case with one button high on the left and three on the right, and on its
+    dark screen a hatched header bar like the settings site's, a white readout, and a short orange line.
 
     Doxygen shows this through an img tag, so it cannot pick up the colour of the text around it and
     it never hears about the light and dark switch. Every colour in here has to work on both
-    backgrounds on its own, which is why the body is orange rather than a dark shape. The orange is
-    far enough from both to stay clear.
+    backgrounds on its own. The orange case carries the outline on a dark page, and the dark screen
+    carries it on a light one.
   -->
-  <g fill="#ff4700">
+  <defs>
+    <clipPath id="paf-c-hatch"><rect x="11.4" y="5" width="5.2" height="2.4" /></clipPath>
+  </defs>
+  <g fill="#ff6a1f">
     <!-- the four buttons. back on the left, then up and select and down on the right -->
-    <rect x="2.7" y="10.9" width="1.8" height="2.2" rx="0.8" />
-    <rect x="19.5" y="6.2" width="1.8" height="2.2" rx="0.8" />
-    <rect x="19.5" y="10.9" width="1.8" height="2.2" rx="0.8" />
-    <rect x="19.5" y="15.6" width="1.8" height="2.2" rx="0.8" />
-    <!-- the body -->
-    <rect x="4.5" y="1.5" width="15" height="21" rx="3.6" />
+    <rect x="3.3" y="5" width="1.9" height="3.8" rx="0.7" />
+    <rect x="18.8" y="5" width="1.9" height="3.8" rx="0.7" />
+    <rect x="18.8" y="10.1" width="1.9" height="3.8" rx="0.7" />
+    <rect x="18.8" y="15.2" width="1.9" height="3.8" rx="0.7" />
+    <!-- the case -->
+    <rect x="4.5" y="1.8" width="15" height="20.4" rx="3.3" />
   </g>
-  <!-- the screen -->
-  <rect x="7" y="5" width="10" height="14" rx="1.2" fill="#f2f0eb" />
-  <!-- three pixels on, in a row along the bottom -->
-  <g fill="#ff4700">
-    <rect x="8.4" y="15.4" width="2.2" height="2.2" />
-    <rect x="10.9" y="15.4" width="2.2" height="2.2" />
-    <rect x="13.4" y="15.4" width="2.2" height="2.2" />
+  <!-- the screen, with a thin bezel round it and a short chin below -->
+  <rect x="6" y="3.4" width="12" height="16.4" rx="1" fill="#0c0e11" />
+  <!-- the header bar, a solid block and then the hatch -->
+  <rect x="7.4" y="5" width="4" height="2.4" fill="#ff6a1f" />
+  <g clip-path="url(#paf-c-hatch)" stroke="#ff6a1f" stroke-width="0.7">
+    <path d="M10.2 9 L13.8 4 M12 9 L15.6 4 M13.8 9 L17.4 4 M15.6 9 L19.2 4" />
   </g>
+  <!-- the readout, and a short line under it -->
+  <rect x="7.4" y="9.8" width="9.2" height="4.8" fill="#f4f6f9" />
+  <rect x="7.4" y="16" width="5" height="1.2" fill="#ff6a1f" />
 </svg>

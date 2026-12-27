@@ -3,8 +3,8 @@
  * Builds the docs site's own pages into docs/site/dist and puts the shared bar on every page.
  *
  * Doxygen, TypeDoc, and both coverage runs have already written their parts into dist by the time this
- * runs. This adds the home page, the changelog, the notices, the licence pages, and the paf pages around
- * them, plus the stylesheets, theme script, and logo they share. The README is not rendered. The home page links it on
+ * runs. This adds the home page, the changelog, the notices, the licence pages, the paf pages, and the page
+ * a missing address lands on around them, plus the stylesheets, scripts, and logo they share. The README is not rendered. The home page links it on
  * GitHub instead. Then it goes back through every page those tools wrote
  * and adds the shared bar, so each one has a way home and the same theme toggle. It never clears dist.
  *
@@ -21,6 +21,8 @@ import {
   HOW_GROUPS,
   HOW_INDEX,
   HOW_PAGES,
+  PAF_GROUPS,
+  PAF_INDEX,
   PAF_PAGES,
   PAGES,
   REPO_URL,
@@ -36,11 +38,11 @@ import {
   renderMarkdown,
   renderPageSteps,
   renderSectionIndex,
-  renderSectionNav,
   renderSideNav,
   renderSiteBar,
   rootFor,
   SITE_NOTICES,
+  SITE_PATH,
   splitTitle,
   type GeneratedPage,
   type SiteSection,
@@ -55,8 +57,10 @@ const LICENCES = [PAGES.agpl, PAGES.polyform];
 
 // files the pages share, copied into dist as they are, by their path from the repo root
 const SHARED_FILES = [
+  'docs/site/tokens.css',
   'docs/site/site.css',
   'docs/site/site-bar.css',
+  'docs/site/site-bar.js',
   'docs/site/coverage.css',
   'docs/site/theme.js',
   'docs/site/versions.js',
@@ -66,17 +70,16 @@ const SHARED_FILES = [
   'docs/doxygen/favicon.svg',
 ];
 
-const FONTS = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">';
-
 // the folders other tools write, with the section each belongs to and the tags each page needs in its head
-// the Doxygen header already loads the tab icon, theme.js, versions.js, and the Plex fonts, and TypeDoc's
-// stylesheet brings the fonts. the coverage reports bring none of it, and they get the site's look from coverage.css
+// every page takes tokens.css, which holds the colours and fonts the tool's own restyle and the bar read.
+// the Doxygen header already loads the tab icon, theme.js, and versions.js. the coverage reports bring none
+// of it, and they get the site's look from coverage.css
 const GENERATED: { folder: string; kind: GeneratedPage; section: SiteSection; head: (root: string) => string }[] = [
   {
     folder: 'c',
     kind: 'doxygen',
     section: 'c',
-    head: (root) => `<link rel="stylesheet" href="${root}site-bar.css">\n`,
+    head: (root) => `<link rel="stylesheet" href="${root}tokens.css">\n<link rel="stylesheet" href="${root}site-bar.css">\n`,
   },
   {
     folder: 'ts',
@@ -101,14 +104,14 @@ const GENERATED: { folder: string; kind: GeneratedPage; section: SiteSection; he
 // Doxygen writes a bare list of links for web crawlers, with no header and nobody reading it, so it gets no bar
 const SKIPPED = new Set(['c/doxygen_crawl.html']);
 
-/** The tab icon, the two scripts, and the bar's stylesheet, which every page Doxygen did not write takes. */
+/** The tab icon, the two scripts, the colours, and the bar's stylesheet, which every page Doxygen did not write takes. */
 function sharedHead(root: string): string {
-  return `<link rel="icon" href="${root}favicon.svg" type="image/svg+xml">\n<script src="${root}theme.js"></script>\n<script src="${root}versions.js"></script>\n<link rel="stylesheet" href="${root}site-bar.css">\n`;
+  return `<link rel="icon" href="${root}favicon.svg" type="image/svg+xml">\n<script src="${root}theme.js"></script>\n<script src="${root}versions.js"></script>\n<link rel="stylesheet" href="${root}tokens.css">\n<link rel="stylesheet" href="${root}site-bar.css">\n`;
 }
 
-/** The shared tags plus the fonts and the coverage stylesheet, which the coverage reports bring none of. */
+/** The shared tags plus the coverage stylesheet, which the coverage reports bring none of. */
 function coverageHead(root: string): string {
-  return `${sharedHead(root)}${FONTS}\n<link rel="stylesheet" href="${root}coverage.css">\n`;
+  return `${sharedHead(root)}<link rel="stylesheet" href="${root}coverage.css">\n`;
 }
 
 /**
@@ -207,24 +210,31 @@ function siteBar(root: string, section: SiteSection): string {
   return renderSiteBar(siteBarTemplate, { root, section, themeToggle, version: branch });
 }
 
+// the settings site, which links back to these docs from its own footer
+const SETTINGS_SITE = 'https://aklitbo.github.io/pebble-watchface-configuration/';
+
+// the footer closes with the build line, the one place the version, commit, and build date show
 function footer(root: string): string {
   return fillTemplate(template('footer.html'), {
     changelog: root + PAGES.changelog.folder,
     notices: root + PAGES.notices.folder,
+    settingsSite: SETTINGS_SITE,
     agpl: root + PAGES.agpl.folder,
     polyform: root + PAGES.polyform.folder,
     repoUrl: REPO_URL,
+    version: escapeHtml(version),
     branch: escapeHtml(branch),
+    commitShort: commit.slice(0, 7),
+    built,
   });
 }
 
 /**
- * Where a page sits in the site: the section the bar marks, either the strip of links to the rest of
- * its section or the sidebar of a grouped section, and the previous and next links under its text.
+ * Where a page sits in the site: the section the bar marks, the sidebar of the section's pages, and the
+ * previous and next links under its text.
  */
 interface PagePlace {
   section?: SiteSection;
-  nav?: string;
   side?: string;
   steps?: string;
 }
@@ -236,7 +246,6 @@ function page(relative: string, title: string, body: string, place: PagePlace = 
     root,
     title: escapeHtml(title),
     sideNav: place.side ?? '',
-    sectionNav: place.nav ?? '',
     pageSteps: place.steps ?? '',
     body,
     siteBar: siteBar(root, place.section ?? null),
@@ -250,14 +259,23 @@ function page(relative: string, title: string, body: string, place: PagePlace = 
 write('index.html', fillTemplate(template('landing.html'), {
   siteBar: siteBar('', null),
   readmeUrl: `${REPO_URL}/blob/${commit}/README.md`,
-  version: escapeHtml(version),
-  branch: escapeHtml(branch),
-  commitShort: commit.slice(0, 7),
-  built,
   coverageC: pixelStrip(readGcovrSummary(readSummary('coverage/c/summary.json'))),
   coverageTs: pixelStrip(readVitestSummary(readSummary('coverage/ts/coverage-summary.json'))),
   howGroups: renderGroupLinks(HOW_GROUPS, ''),
   footer: footer(''),
+}));
+
+// the page GitHub Pages shows for an address it has nothing at. the publish step copies the latest release's
+// copy to the root of the branch, where it answers for every version's folder, so its links start from the
+// site's own path rather than from wherever the missing address was
+const missingRoot = escapeHtml(`${SITE_PATH}${encodeURI(branch)}/`);
+
+write('404.html', fillTemplate(template('404.html'), {
+  root: missingRoot,
+  siteBar: siteBar(missingRoot, null),
+  latest: SITE_PATH,
+  changelog: missingRoot + PAGES.changelog.folder,
+  footer: footer(missingRoot),
 }));
 
 // the page Doxygen wrote for each C file, so a link to one from the markdown opens its reference on the
@@ -307,7 +325,7 @@ for (const licence of LICENCES) {
   page(`${licence.folder}index.html`, licence.title, renderLicenceText(read(licence.file)));
 }
 
-// the paf pages, each with the strip of links to the others and the CLI tab marked in the bar
+// the paf pages, each with the sidebar of every paf page beside it and the CLI tab marked in the bar
 for (const pafPage of PAF_PAGES) {
   const relative = `${pafPage.folder}index.html`;
   const root = rootFor(relative);
@@ -315,7 +333,8 @@ for (const pafPage of PAF_PAGES) {
 
   page(relative, markdown.title || pafPage.title, renderMarkdown(markdown.body, { root, commit, apiPages, highlight, folder: path.posix.dirname(pafPage.file) }), {
     section: 'paf',
-    nav: renderSectionNav(PAF_PAGES, pafPage, root),
+    side: renderSideNav(PAF_INDEX, PAF_GROUPS, pafPage, root),
+    steps: renderPageSteps(PAF_PAGES, pafPage, root),
   });
 }
 

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Page Not Found · Pebble App Framework</title>
+    <link rel="icon" href="{{root}}favicon.svg" type="image/svg+xml" />
+    <script src="{{root}}theme.js"></script>
+    <script src="{{root}}versions.js"></script>
+    <link rel="stylesheet" href="{{root}}tokens.css" />
+    <link rel="stylesheet" href="{{root}}site.css" />
+    <link rel="stylesheet" href="{{root}}site-bar.css" />
+  </head>
+  <body>
+    {{siteBar}}
+    <div class="wrap">
+      <main class="page missing">
+        <p class="kicker">404</p>
+        <h1>Page Not Found</h1>
+        <p>There is no page at this address in the docs. It may have moved or been renamed in a later release.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="{{latest}}">Go to the Latest Docs</a>
+          <a class="btn btn-secondary" href="{{changelog}}">Read the Changelog</a>
+        </div>
+      </main>
+
+      {{footer}}
+    </div>
+  </body>
+</html>

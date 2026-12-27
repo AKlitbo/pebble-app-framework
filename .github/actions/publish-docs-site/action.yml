@@ -3,7 +3,8 @@ description: >
   Publishes one version of the built docs site onto the branch GitHub Pages serves, in a folder named for
   that version. The other versions on the branch are left alone. versions.json and the branch's front page
   are rewritten each time, so the version picker lists every version and the front page opens the latest
-  release. Needs a checkout with a token that can push, and contents write.
+  release. The latest release's 404.html goes to the root too, where GitHub Pages reads it for every
+  version. Needs a checkout with a token that can push, and contents write.
 
 inputs:
   site:

@@ -144,6 +144,26 @@ describe('publish-docs-site', () => {
     expect(fs.readFileSync(path.join(worktree, 'main', 'index.html'), 'utf8')).toBe('the new build');
   });
 
+  /** GitHub Pages only reads a 404 page from the root, so without the copy a broken link lands on GitHub's own with no way back. */
+  test('puts the front version\'s missing page at the root of the branch', async () => {
+    fs.writeFileSync(path.join(built, '404.html'), 'the missing page');
+
+    await publish(remote());
+
+    const result = fs.readFileSync(path.join(worktree, '404.html'), 'utf8');
+
+    expect(result).toBe('the missing page');
+  });
+
+  /** A main build is not the front page once a release exists, and its missing page would send readers to unreleased docs. */
+  test('leaves the root missing page to the latest release', async () => {
+    fs.writeFileSync(path.join(built, '404.html'), 'the main missing page');
+
+    await publish(remote({ existing: ['v2.0.0'] }));
+
+    expect(fs.existsSync(path.join(worktree, '404.html'))).toBe(false);
+  });
+
   /** A retry that pushed the same commit again would be refused forever, since it sits on the branch as it was. */
   test('starts over from a fresh fetch when another publish pushed first', async () => {
     const { core, calls } = await publish(remote({ pushes: [{ exitCode: 1, stderr: BEATEN }, {}] }));
