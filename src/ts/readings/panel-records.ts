@@ -11,7 +11,7 @@
  * the driver in.
  */
 
-import { WIRE_CAPS } from '../pkjs/wire';
+import { byteLength, WIRE_CAPS } from '../pkjs/wire';
 
 /** The sizes a Plugin panel comes in. */
 export type PanelSize = '1x2' | '1x4' | '2x2' | '2x4';
@@ -238,16 +238,6 @@ function splitRecord(record: string): string[] {
 }
 
 /**
- * The UTF-8 bytes a text takes.
- *
- * @param text The text to measure.
- * @return Its length in UTF-8 bytes.
- */
-export function utf8Bytes(text: string): number {
-  return new TextEncoder().encode(text).length;
-}
-
-/**
  * Writes the gauges as a kept record's trailing part: one entry a field joined by `/`, empty for the
  * plugin's bar with no word, the word's letter alone for the plugin's bar with a word, `o` for off, and
  * the goal with its letter, such as `10000g`. Trailing empty entries go, so a record ends `10000g`, and
@@ -376,7 +366,7 @@ export function packKeptPanels(panels: readonly KeptPanel[]): KeptPack {
 
     const next = text === '' ? record : `${text}\n${record}`;
 
-    if (utf8Bytes(next) > WIRE_CAPS.READINGS_KEPT_MAX) {
+    if (byteLength(next) > WIRE_CAPS.READINGS_KEPT_MAX) {
       left.push(panel.number);
       continue;
     }
@@ -533,4 +523,4 @@ export function readLibrary(text: unknown): PanelDef[] {
   return readLibraryState(text).panels;
 }
 
-export default { packKeptPanels, readKeptPanels, readLibrary, readLibraryState, panelColours, shortUuid, longUuid, isUuid, utf8Bytes, gaugePart, readGaugePart, PANEL_FIELDS };
+export default { packKeptPanels, readKeptPanels, readLibrary, readLibraryState, panelColours, shortUuid, longUuid, isUuid, gaugePart, readGaugePart, PANEL_FIELDS };

@@ -30,11 +30,11 @@
 
 import type { FeatureContext, FeatureHooks } from '../pkjs/feature';
 import type { PackableReading, ReadingsAsk } from '../pkjs/wire';
-import wire, { WIRE_CAPS } from '../pkjs/wire';
+import wire, { byteLength, cutToBytes, WIRE_CAPS } from '../pkjs/wire';
 import type { ImageReading } from '../plugin-shapes/shapes';
 import { fitsSize, icon, image, instancesOf, numeric, propertiesOf, textShape } from '../plugin-shapes/shapes';
 import { SOURCE_LIMIT_MAX } from '../plugin-app/source-limit';
-import { byteLength, charSet, fitReadingText, readingOf } from './reading-text';
+import { charSet, fitReadingText, readingOf } from './reading-text';
 import { fieldGauge } from './field-gauge';
 import type { FieldGauge } from '../readings/panel-records';
 import kindsComponent from './kinds-component';
@@ -49,7 +49,7 @@ import { copiedInstances, saveCopy } from './plugin-copy';
 import type { CopiedInstance } from './plugin-copy';
 import { getConfig } from '../pkjs/settings-store';
 import { readKeptPanels, readLibrary } from '../readings/panel-records';
-import { PANEL_CATALOGUE_TYPE, PANEL_LIMITS, permissionNames } from '../readings/plugin-panels';
+import { PANEL_CATALOGUE_TYPE, PANEL_LIMITS, permissionNames, readableKey } from '../readings/plugin-panels';
 import type { PanelCatalogue } from '../readings/plugin-panels';
 import panelCatalogueComponent from './panel-catalogue-component';
 import { loadCopy } from './plugin-copy';
@@ -198,11 +198,6 @@ function savePicks(picks: (ComplicationPick | null)[]): void {
   }
 }
 
-/** A word or phrase with each word starting in capitals, `battery level` as `Battery Level`. */
-function titled(text: string): string {
-  return text.replace(/\b[a-z]/g, (letter) => letter.toUpperCase());
-}
-
 /**
  * A pick as the settings page names it: what it is rather than what it reads now, its source's category
  * and its property made readable, such as Weather: Temperature.
@@ -211,7 +206,7 @@ function titled(text: string): string {
  * @return Its name.
  */
 export function pickName(pick: ComplicationPick): string {
-  return `${titled(readable(pick.category))}: ${titled(readable(pick.property))}`;
+  return `${readableKey(pick.category, true)}: ${readableKey(pick.property, true)}`;
 }
 
 /** One running subscription, shared by every masked pick from its source. */
@@ -239,11 +234,6 @@ export const READINGS_TEXTS: PluginSourceTexts = {
 /** A slot showing nothing, which the watch draws as a dash. */
 function emptySlot(kind: number = WIRE_CAPS.READINGS_KIND_EMPTY): PackableReading {
   return { kind, name: '', label: '', value: '', unit: '', gauge: null, epoch: 0 };
-}
-
-/** A property's key as a wearer reads it, `battery_level` as `battery level`. */
-function readable(key: string): string {
-  return key.replace(/[_-]+/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2');
 }
 
 /**
@@ -390,7 +380,7 @@ export function cappedCopy(copy: PluginCopy): PluginCopy {
       continue;
     }
 
-    const name = cutText(typeof plugin.name === 'string' ? plugin.name : '', PANEL_LIMITS.pluginName);
+    const name = cutToBytes(typeof plugin.name === 'string' ? plugin.name : '', PANEL_LIMITS.pluginName);
     const sources: PluginCopy[string]['sources'] = {};
     const saved = plugin.sources && typeof plugin.sources === 'object' ? plugin.sources : {};
 
@@ -418,40 +408,7 @@ export function cappedCopy(copy: PluginCopy): PluginCopy {
 
 /** The bytes a value takes once escaped for the page, as UTF-8. */
 function pageBytes(value: unknown): number {
-  const text = pageJson(value);
-
-  try {
-    return byteLength(text);
-  } catch (error) {
-    // a lone surrogate a plugin sent cannot be measured exactly, so it counts at the most it can take
-    return text.length * 3;
-  }
-}
-
-/** A text cut to a number of UTF-8 bytes, on a character's edge. */
-function cutText(text: string, max: number): string {
-  let kept = '';
-  let bytes = 0;
-
-  for (const char of Array.from(text)) {
-    let size: number;
-
-    try {
-      size = byteLength(char);
-    } catch (error) {
-      // a lone surrogate cannot be measured, so it counts as the three bytes it is written as
-      size = 3;
-    }
-
-    if (bytes + size > max) {
-      break;
-    }
-
-    kept += char;
-    bytes += size;
-  }
-
-  return kept;
+  return byteLength(pageJson(value));
 }
 
 /** Finds an instance by its `instanceId`, or by its position for `#n`. */
@@ -813,11 +770,11 @@ export function createReadingsDriver(context: FeatureContext, controls: Readings
   function slotWords(plan: SlotPlan, property: string, instanceName: string): Pick<PackableReading, 'name' | 'label'> {
     // a complication is named by its field unless its panel asks for the instance's name, since a
     // weather complication's instance is a place, and BUCKEYE over a pressure says nothing about it
-    const name = plan.ownName !== null ? plan.ownName : plan.kind === 'complication' && !plan.named ? readable(property) : instanceName;
+    const name = plan.ownName !== null ? plan.ownName : plan.kind === 'complication' && !plan.named ? readableKey(property) : instanceName;
 
     return {
       name: fitReadingText(name, labelChars, WIRE_CAPS.READINGS_NAME_MAX, controls.uppercase),
-      label: property ? fitReadingText(readable(property), labelChars, WIRE_CAPS.READINGS_LABEL_MAX, controls.uppercase) : '',
+      label: property ? fitReadingText(readableKey(property), labelChars, WIRE_CAPS.READINGS_LABEL_MAX, controls.uppercase) : '',
     };
   }
 
@@ -1202,7 +1159,7 @@ export function createReadingsDriver(context: FeatureContext, controls: Readings
 
       return {
         uuid: (plugin.uuid as string).toLowerCase(),
-        name: cutText(typeof plugin.name === 'string' ? plugin.name : '', PANEL_LIMITS.pluginName),
+        name: cutToBytes(typeof plugin.name === 'string' ? plugin.name : '', PANEL_LIMITS.pluginName),
         sources: fits ? sources : [],
       };
     });

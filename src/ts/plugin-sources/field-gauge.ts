@@ -14,9 +14,9 @@
  * Nothing here imports the readings driver.
  */
 
-import { WIRE_CAPS } from '../pkjs/wire';
+import { byteLength, WIRE_CAPS } from '../pkjs/wire';
 import type { FieldGauge } from '../readings/panel-records';
-import { byteLength, fitReadingText, groupDigits, hasRange, isBarePercent } from './reading-text';
+import { fitReadingText, groupDigits, hasRange, isBarePercent } from './reading-text';
 import type { ReadingText } from './reading-text';
 
 /** How the face shapes the caption. */

@@ -11,10 +11,10 @@
 
 import type { ClayConfigItem } from '../clay/types';
 import type { PanelColourBytes, PanelPlace } from '../pkjs/wire';
-import { PANEL_COLOUR_CHANNELS, packReadingsPanels, WIRE_CAPS } from '../pkjs/wire';
+import { byteLength, cutToBytes, PANEL_COLOUR_CHANNELS, packReadingsPanels, WIRE_CAPS } from '../pkjs/wire';
 import type { CopiedInstance, NumberKind, PluginCopy } from '../plugin-sources/plugin-copy';
 import type { SourceDeclaration } from '../plugin-sources/types';
-import { isUuid, packKeptPanels, PANEL_FIELDS, panelColours, utf8Bytes } from './panel-records';
+import { isUuid, packKeptPanels, PANEL_FIELDS, panelColours } from './panel-records';
 import type { FieldGauge, GaugeWord, KeptPanel, PanelColours, PanelDef, PanelSize } from './panel-records';
 
 export type { PanelColours, PanelDef, PanelSize, KeptPanel, FieldGauge, GaugeWord, LibraryState } from './panel-records';
@@ -229,9 +229,18 @@ function pickNumber(instance: CopiedInstance, property: string, shapes: readonly
   return declared ? 'unknown' : null;
 }
 
-/** A key as a wearer reads it, `battery_level` as `Battery Level`. */
-function readable(key: string): string {
-  return key.replace(/[_-]+/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2').replace(/\b\w/g, (letter) => letter.toUpperCase());
+/**
+ * A plugin's key as a wearer reads it, `battery_level` as `battery level`, or as `Battery Level` with
+ * capitals.
+ *
+ * @param key The key, in snake, kebab, or camel case.
+ * @param capitals Whether each word starts with a capital.
+ * @return The key as words.
+ */
+export function readableKey(key: string, capitals: boolean = false): string {
+  const words = key.replace(/[_-]+/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2');
+
+  return capitals ? words.replace(/\b[a-z]/g, (letter) => letter.toUpperCase()) : words;
 }
 
 /**
@@ -266,7 +275,7 @@ export function permissionNames(permissions: unknown): string[] | null {
 
 /** Whether a name fits its byte limit and holds no `/`, which the source form splits on. */
 function fitsName(name: unknown, limit: number): name is string {
-  return typeof name === 'string' && name !== '' && !name.includes('/') && utf8Bytes(name) <= limit;
+  return typeof name === 'string' && name !== '' && !name.includes('/') && byteLength(name) <= limit;
 }
 
 /**
@@ -319,14 +328,14 @@ export function pickOptions(catalogue: PanelCatalogue): PickList {
         const names = permissionNames(declaration.callerPermissions);
         const needs = names || [];
         // a permission with no name is still one the face may not have, so the label says so without naming it
-        const needWords = names === null ? 'a permission' : names.map(readable).join(', ');
+        const needWords = names === null ? 'a permission' : names.map((name) => readableKey(name, true)).join(', ');
         // the copy and a reply folded in come from plugins, so an instance that is not one is passed over
         const saved: unknown = copied?.sources?.[`${category}/${item}`];
         const read = (Array.isArray(saved) ? saved : []).filter(isCopiedInstance);
         const instances = (read.length > 0 ? read : [{ id: '#0', name: '', values: {} }])
-          .filter((instance) => utf8Bytes(instance.id) <= PANEL_LIMITS.instanceId)
+          .filter((instance) => byteLength(instance.id) <= PANEL_LIMITS.instanceId)
           .map((instance, position) => {
-            const name = (typeof instance.name === 'string' && instance.name) || `${readable(item)} ${position + 1}`;
+            const name = (typeof instance.name === 'string' && instance.name) || `${readableKey(item, true)} ${position + 1}`;
 
             return {
               id: instance.id,
@@ -334,14 +343,14 @@ export function pickOptions(catalogue: PanelCatalogue): PickList {
               name,
               fields: offered.map((property) => ({
                 property,
-                label: readable(property),
+                label: readableKey(property, true),
                 value: valueOf(instance, property),
                 number: pickNumber(instance, property, (declaration.properties || {})[property] || []),
               })),
             };
           });
 
-        sources.push({ source: `${category}/${item}`, label: `${readable(category)}: ${readable(item)}`, needs, instances });
+        sources.push({ source: `${category}/${item}`, label: `${readableKey(category, true)}: ${readableKey(item, true)}`, needs, instances });
       }
     }
 
@@ -592,11 +601,11 @@ export function checkPanel(panel: PanelDef, before?: PanelDef & { placed?: boole
     reasons.push('The header is name, field, own, or off.');
   }
 
-  if (typeof panel.name !== 'string' || utf8Bytes(panel.name) > PANEL_LIMITS.name) {
+  if (typeof panel.name !== 'string' || byteLength(panel.name) > PANEL_LIMITS.name) {
     reasons.push(`The name runs past ${PANEL_LIMITS.name} bytes.`);
   }
 
-  if (typeof panel.ownText !== 'string' || utf8Bytes(panel.ownText) > PANEL_LIMITS.ownText) {
+  if (typeof panel.ownText !== 'string' || byteLength(panel.ownText) > PANEL_LIMITS.ownText) {
     reasons.push(`The own header text runs past ${PANEL_LIMITS.ownText} bytes.`);
   }
 
@@ -633,7 +642,7 @@ export function checkPanel(panel: PanelDef, before?: PanelDef & { placed?: boole
     reasons.push('The plugin is not a uuid.');
   }
 
-  if (typeof from.plugin?.name !== 'string' || utf8Bytes(from.plugin.name) > PANEL_LIMITS.pluginName) {
+  if (typeof from.plugin?.name !== 'string' || byteLength(from.plugin.name) > PANEL_LIMITS.pluginName) {
     reasons.push(`The plugin's name runs past ${PANEL_LIMITS.pluginName} bytes.`);
   }
 
@@ -649,7 +658,7 @@ export function checkPanel(panel: PanelDef, before?: PanelDef & { placed?: boole
     reasons.push("The instance's label is text.");
   }
 
-  if (typeof from.instance?.id !== 'string' || utf8Bytes(from.instance.id) > PANEL_LIMITS.instanceId || (typeof label === 'string' && utf8Bytes(label) > PANEL_LIMITS.instanceLabel)) {
+  if (typeof from.instance?.id !== 'string' || byteLength(from.instance.id) > PANEL_LIMITS.instanceId || (typeof label === 'string' && byteLength(label) > PANEL_LIMITS.instanceLabel)) {
     reasons.push(`The instance's id runs past ${PANEL_LIMITS.instanceId} bytes or its label past ${PANEL_LIMITS.instanceLabel}.`);
   }
 
@@ -686,21 +695,6 @@ export function exportPanels(panels: readonly PanelDef[]): string {
   });
 
   return JSON.stringify({ format: PANELS_FORMAT, version: PANELS_VERSION, panels: shared }, null, 2);
-}
-
-/** Cuts a text to a number of UTF-8 bytes on a character boundary. */
-function cutToBytes(text: string, bytes: number): string {
-  let cut = '';
-
-  for (const char of text) {
-    if (utf8Bytes(cut + char) > bytes) {
-      break;
-    }
-
-    cut += char;
-  }
-
-  return cut;
 }
 
 /**
@@ -780,7 +774,7 @@ export interface ImportResult {
 export function importPanels(text: string, library: readonly PanelDef[], newId: () => string): ImportResult {
   const result: ImportResult = { library: library.slice(), taken: [], refused: [], error: null };
 
-  if (utf8Bytes(text) > IMPORT_BYTES_MAX) {
+  if (byteLength(text) > IMPORT_BYTES_MAX) {
     return { ...result, error: `The text runs past ${IMPORT_BYTES_MAX / 1024} KB.` };
   }
 
@@ -825,7 +819,7 @@ export function importPanels(text: string, library: readonly PanelDef[], newId: 
 
     // the base is cut short of the suffix, so the name a repeat is saved under still fits its limit
     for (let copy = 2; result.library.some((held) => held.name === name); copy++) {
-      name = `${cutToBytes(panel.name, PANEL_LIMITS.name - utf8Bytes(` (${copy})`))} (${copy})`;
+      name = `${cutToBytes(panel.name, PANEL_LIMITS.name - byteLength(` (${copy})`))} (${copy})`;
     }
 
     // panels following one complication share its slot, so one brought in takes the gauge of a panel

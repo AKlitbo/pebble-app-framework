@@ -5,11 +5,11 @@
  * never show, or one it leaves out that it could, a slot handout that moves another panel's reading or
  * goes past the sixteen the watch has, a shared panel that slips past the checks, a layout from
  * another phone that shows this wearer's panels in its places, and a reopened page or a reinstall that
- * moves or loses the panels the watch already shows.
+ * moves or loses the panels the watch already shows, and a plugin's key that does not read as words.
  */
 
 import { describe, test, expect, afterEach, vi } from 'vitest';
-import { assignmentFrom, assignSlots, checkPanel, colourByte, emptyPluginRecords, exportPanels, importPanels, keptPanels, panelPlaces, panelsFromKept, panelReading, panelSettings, pickedFrom, pickOptions, readKeptPanels, readPicks, readPlugin, READ_PLUGIN_WAIT_MS, shareComplicationGauge } from './plugin-panels';
+import { assignmentFrom, assignSlots, checkPanel, colourByte, emptyPluginRecords, exportPanels, importPanels, keptPanels, panelPlaces, panelsFromKept, panelReading, panelSettings, pickedFrom, pickOptions, readableKey, readKeptPanels, readPicks, readPlugin, READ_PLUGIN_WAIT_MS, shareComplicationGauge } from './plugin-panels';
 import { readReadingsPanels } from '../pkjs/wire';
 import type { PanelCatalogue, PanelDef } from './plugin-panels';
 
@@ -644,5 +644,19 @@ describe('the builder\'s helpers', () => {
     const result = JSON.parse(panelSettings([['a']], [['a']], library, null).libraryText).panels.map((panel: PanelDef) => panel.number);
 
     expect(result).toEqual([1, undefined]);
+  });
+});
+
+describe('readableKey', () => {
+  /** A plugin's raw key is what names a reading, so battery_level has to read as words. */
+  test.each([
+    ['snake case', 'battery_level', false, 'battery level'],
+    ['kebab case', 'heart-rate', false, 'heart rate'],
+    ['camel case', 'stepCount', true, 'Step Count'],
+    ['capitals', 'battery_level', true, 'Battery Level'],
+  ])('reads %s', (_name, key, capitals, expected) => {
+    const result = readableKey(key, capitals);
+
+    expect(result).toBe(expected);
   });
 });

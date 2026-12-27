@@ -3,11 +3,12 @@
  *
  * These byte layouts are a contract with the C decoders, so the field order, the
  * little-endian widths, the no-reading marker value, and the store-buffer caps are
- * pinned here: a swapped or dropped byte reads the wrong value on the watch.
+ * pinned here: a swapped or dropped byte reads the wrong value on the watch. The UTF-8 count and cut
+ * are pinned too, since they decide whether a name fits its field.
  */
 
 import { describe, test, expect } from 'vitest';
-import wire, { WIRE_CAPS } from './wire';
+import wire, { byteLength, cutToBytes, WIRE_CAPS } from './wire';
 import type { PanelPlace } from './wire';
 
 describe('packForecastHourly', () => {
@@ -600,5 +601,40 @@ describe('fitText', () => {
     const result = wire.fitText('21°C', () => true, 3);
 
     expect(result).toBe('21');
+  });
+});
+
+describe('byteLength', () => {
+  /**
+   * The watch's fields count UTF-8 bytes, so a degree sign or an emoji that counted as one would let a
+   * name past its field and refuse the whole panel. A lone surrogate counts as the three bytes it goes
+   * as, rather than throwing.
+   */
+  test.each([
+    ['plain ASCII', 'Steps', 5],
+    ['a two byte sign', '21°', 4],
+    ['a three byte sign', '€5', 4],
+    ['an emoji', 'a\u{1F600}', 5],
+    ['a lone surrogate', 'a\ud83d', 4],
+  ])('counts %s', (_name, text, expected) => {
+    const result = byteLength(text);
+
+    expect(result).toBe(expected);
+  });
+});
+
+describe('cutToBytes', () => {
+  /** A cut through the middle of a character would send the watch a broken byte that draws as a box. */
+  test('stops before a character that would not fit whole', () => {
+    const result = cutToBytes('ab\u{1F600}c', 5);
+
+    expect(result).toBe('ab');
+  });
+
+  /** A text that fits comes back as it was, so a short name is never trimmed. */
+  test('keeps a text that fits', () => {
+    const result = cutToBytes('21°', 4);
+
+    expect(result).toBe('21°');
   });
 });

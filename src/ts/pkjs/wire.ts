@@ -188,8 +188,14 @@ function isPrintableAscii(char: string): boolean {
   return /^[\x20-\x7e]$/.test(char);
 }
 
-/** How many bytes a text takes as UTF-8. */
-function utf8Length(text: string): number {
+/**
+ * The UTF-8 bytes a text takes, which is how the watch's fields count. A lone surrogate a plugin sent
+ * counts as the three bytes it goes as.
+ *
+ * @param text The text to measure.
+ * @return Its length in UTF-8 bytes.
+ */
+export function byteLength(text: string): number {
   let length = 0;
 
   for (let i = 0; i < text.length;) {
@@ -286,7 +292,7 @@ function fitText(text: string, keeps: CharTest, max?: number, missing = '?'): st
 
     // a fold of several characters is cut to the room left, a character at a time
     for (const part of Array.from(piece)) {
-      const size = utf8Length(part);
+      const size = byteLength(part);
 
       if (used + size > limit) {
         return out;
@@ -333,6 +339,31 @@ function utf8Bytes(text: string): number[] {
   }
 
   return bytes;
+}
+
+/**
+ * Cuts a text to a number of UTF-8 bytes, on a character's edge.
+ *
+ * @param text The text to cut.
+ * @param max The most bytes it can take.
+ * @return The longest start of the text that fits.
+ */
+export function cutToBytes(text: string, max: number): string {
+  let kept = '';
+  let bytes = 0;
+
+  for (const char of text) {
+    const size = byteLength(char);
+
+    if (bytes + size > max) {
+      break;
+    }
+
+    kept += char;
+    bytes += size;
+  }
+
+  return kept;
 }
 
 /** Anything but a control character, for text that was already fitted to the face's fonts. */

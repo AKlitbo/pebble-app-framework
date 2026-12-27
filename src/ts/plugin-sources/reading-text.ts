@@ -30,7 +30,7 @@
 import { flag, numeric, textShape, timestamp } from '../plugin-shapes/shapes';
 import type { NumericReading } from '../plugin-shapes/shapes';
 import type { CharTest, PackableReading } from '../pkjs/wire';
-import wire, { WIRE_CAPS } from '../pkjs/wire';
+import wire, { byteLength, WIRE_CAPS } from '../pkjs/wire';
 import type { SourceProperty } from './types';
 
 /**
@@ -62,16 +62,6 @@ const ONLY_A_NUMBER = /^[-+\u2212]?[\d.,\s]*\d[\d.,\s]*$/;
 
 // the digits after a number's last point or comma, which is how much detail the text shows
 const SHOWN_TAIL = /[.,](\d+)$/;
-
-/**
- * The UTF-8 bytes a text takes, which is how the watch's fields count.
- *
- * @param text The text to measure.
- * @return Its length in UTF-8 bytes.
- */
-export function byteLength(text: string): number {
-  return encodeURIComponent(text).replace(/%[0-9A-F]{2}/g, 'x').length;
-}
 
 /** Printable ASCII, the set a face gets when it names none or names one that does not compile. */
 function printableAscii(char: string): boolean {
