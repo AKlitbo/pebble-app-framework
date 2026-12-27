@@ -26,14 +26,6 @@ export const SAVE_MESSAGE = 'paf-settings-save';
 /** Where the settings that are not secret are kept in `localStorage`, as one JSON value. */
 export const SETTINGS_KEY = 'paf-plugin-settings';
 
-/**
- * How long a save's `onSaved` hook should take at most, well inside the page's five second wait.
- *
- * @deprecated Nothing reads it. The plugin runtime has no timers, so `handleSettings` waits for the hook
- * with no cap. It goes in the next major.
- */
-export const SAVE_HOOK_LIMIT_MS = 4000;
-
 /** What a plugin app tells the settings helpers about its own settings. */
 export interface SettingsOptions {
   /** The keys kept in `Pebble.secureStorage` rather than `localStorage`, such as an iCal link. */

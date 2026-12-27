@@ -12,8 +12,6 @@ A `TimeBand` is two numbers, the minute of the day it opens on and how many minu
 
 **`timeband_full_day`.** Midnight to midnight, for a 24 hour dial.
 
-**`timeband_rolling`.** A window that keeps the moment it is built around a set distance in, such as a strip that always shows the last two hours and the next ten.
-
 **`timeband_from_hour`.** A window that opens on the top of an hour. The hourly forecast carries the hour it starts on, so a strip built from that hour lands each forecast column on an even share of the axis.
 
 ## Placing a Moment

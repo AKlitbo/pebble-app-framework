@@ -92,7 +92,7 @@ describe('prepare-release', () => {
     expect(core.setOutput).toHaveBeenCalledWith('version', '1.11.0');
     expect(core.setOutput).toHaveBeenCalledWith('title', 'LCARS Stardate 1.11.0');
     expect(core.setOutput).toHaveBeenCalledWith('notes-file', notesFile);
-    expect(core.setOutput).toHaveBeenCalledWith('engine-tag', 'v3.0.0');
+    expect(core.info).toHaveBeenCalledWith('lcars-stardate-v1.11.0 is ready to release on framework v3.0.0.');
     expect(fs.readFileSync(notesFile, 'utf8')).toBe('Released 2026-09-07.\n\n### Added\n\n- Added a Next Alarm readout.\n');
   });
 
@@ -223,7 +223,7 @@ describe('prepare-release', () => {
     const { core } = await prepare();
 
     expect(core.setFailed).not.toHaveBeenCalled();
-    expect(core.setOutput).toHaveBeenCalledWith('engine-tag', 'v3.1.0');
+    expect(core.info).toHaveBeenCalledWith('gridlock-v1.3.1 is ready to release on framework v3.1.0.');
     expect(fs.readFileSync(path.join(workspace, 'release-notes.md'), 'utf8')).toBe('Released 2026-09-07.\n\n- Fixed the grey bell.\n');
   });
 });

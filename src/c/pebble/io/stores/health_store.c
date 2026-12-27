@@ -564,11 +564,6 @@ void health_store_init(HealthConfig cfg, const HealthSeed *seed)
 #endif
 }
 
-bool health_store_has_hr(void)
-{
-    return HEALTH_HR_SENSOR;
-}
-
 int health_store_hr(void)         { return s_state.hr; }
 int health_store_steps(void)      { return s_state.steps; }
 int health_store_calories(void)   { return s_state.calories; }

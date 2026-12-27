@@ -242,22 +242,6 @@ int health_store_step_hours(void);
 /** @brief The heart rate in beats per minute, or -1 if we have not got one yet. */
 int health_store_hr(void);
 
-/**
- * @brief Whether this watch can give a heart rate at all, for a face that leaves its heart rate
- * slot out rather than showing dashes forever.
- *
- * It answers HEALTH_HR_SENSOR, which goes by the platform, since the health service cannot say
- * whether a sensor is there (see HEALTH_HR_SENSOR). A watch off the wrist, one that has not taken
- * its first reading yet, and one with heart rate turned off in Health all answer true, since the
- * sensor is there and the slot fills once it reads.
- *
- * The answer never changes on a given watch, so a face can ask once, such as when it lays out its
- * screen. It works before the store is started and in a seeded build alike.
- *
- * @return true when the watch has a heart rate sensor.
- */
-bool health_store_has_hr(void);
-
 /** @brief The steps taken so far today, or -1 if we have not got one yet. */
 int health_store_steps(void);
 

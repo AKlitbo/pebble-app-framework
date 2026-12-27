@@ -4,8 +4,7 @@
  *
  * The art comes off a phone and becomes a bitmap the watch draws, so the length check is what
  * matters. A run shorter than its header says draws whatever memory follows the message, and one
- * past the caps would not fit the bitmap the store allocates. The row copy is pinned too, since a
- * bitmap can pad its rows wider than the art's.
+ * past the caps would not fit the bitmap the store allocates.
  */
 #include "unity.h"
 
@@ -56,7 +55,7 @@ void test_a_short_run_is_refused(void)
     TEST_ASSERT_FALSE(result);
 }
 
-/** @brief A run with bytes left over means the two sides disagree on the layout, so none of it is trusted. */
+/** @brief A run with bytes left over means the two sides disagree on the layout, so the whole run is refused. */
 void test_a_long_run_is_refused(void)
 {
     uint8_t longer[sizeof(ART_3X2) + 1];
@@ -106,20 +105,6 @@ void test_a_run_shorter_than_the_header_is_refused(void)
     TEST_ASSERT_FALSE(result);
 }
 
-/** @brief Each row lands at the start of the bitmap's own row, so a wider stride leaves the padding alone. */
-void test_rows_copy_to_the_bitmap_stride(void)
-{
-    MusicArt art;
-    music_art_read(ART_3X2, sizeof(ART_3X2), &art);
-    uint8_t bitmap[8];
-    memset(bitmap, 0xEE, sizeof(bitmap));
-
-    music_art_copy_rows(&art, bitmap, 4);
-
-    const uint8_t expected[8] = {0x01, 0x00, 0xEE, 0xEE, 0x10, 0x10, 0xEE, 0xEE};
-    TEST_ASSERT_EQUAL_UINT8_ARRAY(expected, bitmap, sizeof(expected));
-}
-
 int main(void)
 {
     UNITY_BEGIN();
@@ -130,6 +115,5 @@ int main(void)
     RUN_TEST(test_too_many_colours_are_refused);
     RUN_TEST(test_a_side_past_the_cap_is_refused);
     RUN_TEST(test_a_run_shorter_than_the_header_is_refused);
-    RUN_TEST(test_rows_copy_to_the_bitmap_stride);
     return UNITY_END();
 }

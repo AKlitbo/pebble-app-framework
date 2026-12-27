@@ -40,13 +40,4 @@ typedef WireBitmap MusicArt;
  */
 bool music_art_read(const uint8_t *buf, uint16_t len, MusicArt *out);
 
-/**
- * @brief Copies the art's rows into a bitmap's own rows.
- *
- * @param art The art read off the wire.
- * @param[out] dst The bitmap's first row.
- * @param dst_row_bytes How far apart the bitmap's rows sit, at least art->row_bytes.
- */
-void music_art_copy_rows(const MusicArt *art, uint8_t *dst, uint16_t dst_row_bytes);
-
 /** @} */

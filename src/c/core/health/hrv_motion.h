@@ -65,18 +65,6 @@ void hrv_motion_push(HrvMotion *motion, int16_t x_mg, int16_t y_mg, int16_t z_mg
 int hrv_motion_score(const HrvMotion *motion);
 
 /**
- * @brief Whether the wrist has moved more than a limit through the burst so far.
- *
- * Too few samples counts as not over, so a burst is not judged before the accelerometer has said
- * anything.
- *
- * @param motion The movement to read.
- * @param max_mg The limit, in milli-g a sample.
- * @return True once the score is over the limit.
- */
-bool hrv_motion_over(const HrvMotion *motion, uint16_t max_mg);
-
-/**
  * @brief Whether the burst can no longer finish under a limit, however still the wrist stays.
  *
  * The score is an average, so a scratch early in a burst lifts it for a while and stillness after

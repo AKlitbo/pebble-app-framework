@@ -25,12 +25,6 @@
 #define ENGINE_SLOTS_MAX 10
 #endif
 
-// the engine sizes its arrays by ENGINE_SLOTS_MAX alone, so a face setting this name for twelve slots
-// would size its own loops by twelve and write past the engine's ten
-#ifdef ENGINE_MAX_SLOTS
-#error "ENGINE_MAX_SLOTS is not read by the engine. Set ENGINE_SLOTS_MAX instead"
-#endif
-
 // the slot count and every slot index are a uint8_t, and the clamp on the count needs one value
 // above the cap to compare against. at 255 the SDK's -Werror stops the build on a compare that
 // can never be true

@@ -2,8 +2,8 @@
  * @file icon_cache.h
  * @brief A small load-once icon store keyed by resource id, shared across a face so each
  * icon picture loads a single time and frees in one place. Alongside it sits the palette
- * tint and an optional auto-trim that measures each icon's transparent border so a caller
- * can pin the visible art instead of the padded bitmap box.
+ * tint and an auto-trim that measures each icon's transparent border so a caller can pin
+ * the visible art instead of the padded bitmap box.
  *
  * @ingroup lib_ui
  */
@@ -14,18 +14,6 @@
  * @addtogroup lib_ui
  * @{
  */
-
-/// Auto-trim measures each icon's see-through margin once on load so placement can follow
-/// the visible art. Set to 0 to pin the full bitmap box instead
-#ifndef ICON_AUTOTRIM
-#define ICON_AUTOTRIM 1
-#endif
-
-/// Logs each icon's measured N/E/S/W on first load so you can check the numbers. Off by
-/// default in the shared lib so a normal build stays quiet. A face can switch it on
-#ifndef ICON_TRIM_LOG
-#define ICON_TRIM_LOG 0
-#endif
 
 /**
  * @brief The transparent border around an icon's opaque art, in pixels per side.
@@ -72,8 +60,7 @@ GSize icon_size(uint32_t res);
 
 /**
  * @brief The measured transparent margins of a cached icon. Loads and measures it the
- * first time, then returns the cached numbers. All zero when auto-trim is off or the
- * icon could not load.
+ * first time, then returns the cached numbers. All zero when the icon could not load.
  *
  * @param res The resource id.
  * @return The N/E/S/W transparent margins.
@@ -83,7 +70,7 @@ IconMargins icon_margins(uint32_t res);
 /**
  * @brief Measures the transparent margins of any bitmap, for icons that live outside the
  * shared cache such as a weather picture that reloads as the weather changes. All zero
- * when auto-trim is off or the bitmap is NULL.
+ * when the bitmap is NULL or fully see-through.
  *
  * @param bmp The bitmap to scan.
  * @return The N/E/S/W transparent margins.

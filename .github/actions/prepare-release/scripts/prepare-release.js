@@ -150,7 +150,6 @@ module.exports = step(async ({ core, exec }) => {
   core.setOutput('version', parts.version);
   core.setOutput('title', title);
   core.setOutput('notes-file', notesFile);
-  core.setOutput('engine-tag', engineTag);
 
   const summary = [
     `## Releasing ${title}`,

@@ -114,16 +114,6 @@ const char *readout_reading(char *out, size_t n, uint8_t index);
 void readout_hr(char *out, size_t n);
 
 /**
- * @brief Format heart rate variability in ms, or "--" with no reading.
- *
- * Where HRV is not built in, as HEALTH_HRV_BUILT in health_store.h says, it is always "--".
- *
- * @param[out] out Output buffer.
- * @param n Buffer size.
- */
-void readout_hrv(char *out, size_t n);
-
-/**
  * @brief Format the step count, or the distance walked per the Steps Mode setting.
  *
  * @param[out] out Output buffer.

@@ -38,17 +38,6 @@ typedef struct
 TimeBand timeband_full_day(void);
 
 /**
- * @brief A window that puts a given moment a fixed way into it.
- *
- * @param now_min The moment to place, minutes past midnight.
- * @param span_min How long the window runs, pinned to 1..1440.
- * @param lead_min How far into it the moment sits, pinned to 0..span_min - 1. The window's last
- *   minute is the furthest in, since its far end belongs to whatever comes next.
- * @return The window, its start wrapped into 0..1439.
- */
-TimeBand timeband_rolling(int now_min, int span_min, int lead_min);
-
-/**
  * @brief A window starting at the top of a given hour.
  *
  * The hourly forecast carries its own base hour, so feeding it in here lands the strip's columns on

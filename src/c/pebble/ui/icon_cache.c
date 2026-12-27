@@ -142,7 +142,6 @@ static uint8_t px_alpha(GBitmapFormat fmt, const uint8_t *data, const GColor *pa
 IconMargins icon_margins_of(GBitmap *bmp)
 {
     IconMargins m = { 0, 0, 0, 0 };
-#if ICON_AUTOTRIM
     if (!bmp)
     {
         return m;
@@ -179,9 +178,6 @@ IconMargins icon_margins_of(GBitmap *bmp)
         m.s = (bounds.size.h - 1) - max_y;
         m.w = min_x;
     }
-#else
-    (void)bmp;
-#endif
     return m;
 }
 
@@ -287,10 +283,6 @@ static IconEntry *icon_entry(uint32_t res)
     }
 
     IconMargins margin = icon_margins_of(bmp);
-#if ICON_TRIM_LOG
-    APP_LOG(APP_LOG_LEVEL_DEBUG, "icon res=%lu fmt=%d N=%d E=%d S=%d W=%d",
-            (unsigned long)res, (int)gbitmap_get_format(bmp), margin.n, margin.e, margin.s, margin.w);
-#endif
     // the fresh value clears tint and tinted too, so a reused slot never carries the old icon's
     // colour and the first draw always writes the palette
     *entry = (IconEntry){ .res = res, .bmp = bmp, .margin = margin, .used = ++s_use_clock };

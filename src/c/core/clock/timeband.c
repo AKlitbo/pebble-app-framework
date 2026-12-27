@@ -28,15 +28,6 @@ TimeBand timeband_full_day(void)
     return (TimeBand){.start_min = 0, .span_min = TIMEBAND_DAY_MINUTES};
 }
 
-TimeBand timeband_rolling(int now_min, int span_min, int lead_min)
-{
-    int span = clamp_int(span_min, 1, TIMEBAND_DAY_MINUTES);
-    // the far end belongs to the next window, so the last minute is as far in as the moment can sit
-    int lead = clamp_int(lead_min, 0, span - 1);
-
-    return (TimeBand){.start_min = wrap_day(now_min - lead), .span_min = span};
-}
-
 TimeBand timeband_from_hour(int base_hour, int span_min)
 {
     int hour = wrap_day(base_hour * 60) / 60;

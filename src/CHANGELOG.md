@@ -17,6 +17,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Added `wire_bitmap_read` in `wire/wire_bitmap.h`, which reads a bitmap in the album art layout against caps the caller passes in, and `wire_gbitmap_create` in `ui/wire_gbitmap.h`, which builds the GBitmap. Now playing art reads through both.
 - Added `readout_moment`, which writes a moment such as a sunset or the next event as a clock time when it is under a day away, a weekday within the week, and a day and month past that. `readout_clock_style` and `readout_date_day_first` give the Time Format and Date Format settings to a face's own drawing code. The choice is `moment_kind` in `clock/moment.h`, beside `clock_format_hm` in `clock/clock_format.h` and `date_days_between` and `date_format_day_first` in `clock/date.h`. `docs/how/readouts.md` covers the rules.
 
+#### Removed
+
+- **Breaking:** Removed `SAVE_HOOK_LIMIT_MS`, since `handleSettings` waits for an `onSaved` hook with no cap. Delete any import of it.
+- **Breaking:** Removed `handleActions` and `answerAction` with `ts/plugin-app/actions.ts`, the `ts/plugin-sources/shapes.ts` path to the shape readers, `FETCH_FAILURE_KINDS`, the Clay builder's `shared/io-panel` and `shared/overlay`, `music_art_copy_rows`, `timeband_rolling`, `hrv_motion_over`, `readout_hrv`, `health_store_has_hr`, the `ICON_AUTOTRIM` and `ICON_TRIM_LOG` switches, and the `ENGINE_MAX_SLOTS` guard. Answer actions with `Pebble.registerActionHandler`, import the shape readers from `ts/plugin-shapes/shapes`, call `wire_bitmap_copy_rows` for the art's rows, test `HEALTH_HR_SENSOR` for a heart rate sensor, and delete calls to the rest. Icons are always trimmed.
+
 #### Fixed
 
 - Fixed a face built with `PLUGIN_CRYPTO` that leaves out the crypto feature being told to write a feature of its own. The build now names `crypto` from `ts/crypto/feature`.

@@ -4,8 +4,8 @@
  *
  * A face that asks for readings at rest only gets one when this says still, so a score that counts
  * the pull of gravity as movement would throw every burst away. The check that drops a burst early
- * has to wait until the burst cannot come back under, or one scratch costs a reading. Too few samples has to count as still, or a burst is
- * dropped before the accelerometer has said anything.
+ * has to wait until the burst cannot come back under, or one scratch costs a reading. Too few
+ * samples has to give no score, or a burst is judged before the accelerometer has said anything.
  */
 #include "unity.h"
 
@@ -30,7 +30,7 @@ void test_scores_the_movement_between_samples(void)
     TEST_ASSERT_EQUAL_INT(60, result);
 }
 
-/** @brief Fewer than HRV_MOTION_MIN_SAMPLES moves give no score and count as still, so one jolt cannot drop a burst. */
+/** @brief Fewer than HRV_MOTION_MIN_SAMPLES moves give no score, so one jolt cannot drop a burst. */
 void test_too_few_samples_give_no_score(void)
 {
     HrvMotion motion;
@@ -38,32 +38,9 @@ void test_too_few_samples_give_no_score(void)
     hrv_motion_push(&motion, 0, 0, -1000);
     hrv_motion_push(&motion, 900, 0, -1000);
 
-    int score = hrv_motion_score(&motion);
-    bool moving = hrv_motion_over(&motion, 60);
+    int result = hrv_motion_score(&motion);
 
-    TEST_ASSERT_EQUAL_INT(-1, score);
-    TEST_ASSERT_FALSE(moving);
-}
-
-/** @brief A score right on the limit still counts as still, and one over it as moving. */
-void test_moving_starts_just_over_the_limit(void)
-{
-    HrvMotion at_limit;
-    HrvMotion over_limit;
-    hrv_motion_reset(&at_limit);
-    hrv_motion_reset(&over_limit);
-    for (int sample = 0; sample <= HRV_MOTION_MIN_SAMPLES; sample++)
-    {
-        int16_t side = (int16_t)(sample % 2 == 0 ? 0 : 1);
-        hrv_motion_push(&at_limit, (int16_t)(side * 60), 0, -1000);
-        hrv_motion_push(&over_limit, (int16_t)(side * (61)), 0, -1000);
-    }
-
-    bool still = hrv_motion_over(&at_limit, 60);
-    bool moving = hrv_motion_over(&over_limit, 60);
-
-    TEST_ASSERT_FALSE(still);
-    TEST_ASSERT_TRUE(moving);
+    TEST_ASSERT_EQUAL_INT(-1, result);
 }
 
 /**
@@ -81,10 +58,10 @@ void test_an_early_scratch_can_still_pass(void)
         hrv_motion_push(&motion, (int16_t)(sample % 2 == 0 ? 0 : 500), 0, -1000);
     }
 
-    bool over = hrv_motion_over(&motion, 60);
+    int score = hrv_motion_score(&motion);
     bool cannot = hrv_motion_cannot_pass(&motion, 60, 900);
 
-    TEST_ASSERT_TRUE(over);
+    TEST_ASSERT_GREATER_THAN_INT(60, score);
     TEST_ASSERT_FALSE(cannot);
 }
 
@@ -127,7 +104,6 @@ int main(void)
 
     RUN_TEST(test_scores_the_movement_between_samples);
     RUN_TEST(test_too_few_samples_give_no_score);
-    RUN_TEST(test_moving_starts_just_over_the_limit);
     RUN_TEST(test_an_early_scratch_can_still_pass);
     RUN_TEST(test_cannot_pass_once_the_sum_is_past_the_whole_burst);
     RUN_TEST(test_a_reset_forgets_the_last_sample);

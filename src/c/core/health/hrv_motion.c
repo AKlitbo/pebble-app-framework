@@ -52,11 +52,6 @@ int hrv_motion_score(const HrvMotion *motion)
     return (int)(motion->sum / motion->samples);
 }
 
-bool hrv_motion_over(const HrvMotion *motion, uint16_t max_mg)
-{
-    return hrv_motion_score(motion) > max_mg;
-}
-
 bool hrv_motion_cannot_pass(const HrvMotion *motion, uint16_t max_mg, uint32_t max_samples)
 {
     // the most movement the longest burst can hold and still average at the limit. the sum only

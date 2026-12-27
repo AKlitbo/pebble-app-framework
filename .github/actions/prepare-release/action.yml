@@ -30,9 +30,6 @@ outputs:
   notes-file:
     description: The release notes, written from the face's changelog entry.
     value: ${{ steps.prepare.outputs.notes-file }}
-  engine-tag:
-    description: The framework tag the release builds on.
-    value: ${{ steps.prepare.outputs.engine-tag }}
 
 runs:
   using: composite

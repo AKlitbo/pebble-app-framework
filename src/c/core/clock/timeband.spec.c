@@ -47,15 +47,6 @@ void test_pos_no_length_is_none(void)
     TEST_ASSERT_EQUAL_INT(-1, result);
 }
 
-/** @brief A rolling window opens the requested distance before the moment it is built around. */
-void test_rolling_puts_now_where_asked(void)
-{
-    TimeBand result = timeband_rolling(1380, EVENING_SPAN, 60);
-
-    TEST_ASSERT_EQUAL_INT(EVENING_START, result.start_min);
-    TEST_ASSERT_EQUAL_INT(EVENING_SPAN, result.span_min);
-}
-
 /** @brief An hour past midnight is measured from the previous evening, not from midnight. */
 void test_offset_wraps_past_midnight(void)
 {
@@ -74,29 +65,6 @@ void test_offset_at_the_end_is_none(void)
     int result = timeband_offset(band, 840);
 
     TEST_ASSERT_EQUAL_INT(-1, result);
-}
-
-/** @brief A span of nothing is not a window, so it is pinned to a minute. */
-void test_rolling_pins_a_span_of_nothing(void)
-{
-    TimeBand result = timeband_rolling(600, 0, 0);
-
-    TEST_ASSERT_EQUAL_INT(1, result.span_min);
-}
-
-/**
- * @brief Asking for a moment further in than the window is long pins it to the last minute.
- *
- * Pinned to the span itself, now sat on the far end, which belongs to the next window. The window
- * built around now did not hold it, so the now marker was not drawn.
- */
-void test_rolling_pins_a_lead_past_the_span(void)
-{
-    TimeBand band = timeband_rolling(600, 120, 500);
-
-    int result = timeband_offset(band, 600);
-
-    TEST_ASSERT_EQUAL_INT(119, result);
 }
 
 /** @brief An hour past the end of the day wraps rather than running off it. */
@@ -355,11 +323,8 @@ int main(void)
     RUN_TEST(test_pos_places_noon_halfway);
     RUN_TEST(test_pos_last_minute_stays_inside);
     RUN_TEST(test_pos_no_length_is_none);
-    RUN_TEST(test_rolling_puts_now_where_asked);
     RUN_TEST(test_offset_wraps_past_midnight);
     RUN_TEST(test_offset_at_the_end_is_none);
-    RUN_TEST(test_rolling_pins_a_span_of_nothing);
-    RUN_TEST(test_rolling_pins_a_lead_past_the_span);
     RUN_TEST(test_from_hour_wraps_a_bad_hour);
     RUN_TEST(test_pos_offset_reaches_the_end);
     RUN_TEST(test_pos_offset_past_the_window_is_none);

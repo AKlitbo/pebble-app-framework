@@ -353,15 +353,15 @@ describe('the entries step', () => {
     }
 
     /**
-     * A face reaching past the index for shapes.js would fail on the phone with "Cannot find module"
+     * A face reaching past the index for music.js would fail on the phone with "Cannot find module"
      * once the build takes the file out, so it has to be refused at build time, naming the file.
      */
     test('refuses a face file that requires a plugin-sources file other than the index', () => {
-      const paths = compiledFace('"use strict";\nconst shapes_1 = require("../../../paf/ts/plugin-sources/shapes");\n');
+      const paths = compiledFace('"use strict";\nconst music_1 = require("../../../paf/ts/plugin-sources/music");\n');
 
       const call = () => refuseDirectPluginImports(paths);
 
-      expect(call).toThrow('face/src/pkjs/index.js imports ../../../paf/ts/plugin-sources/shapes, which reaches past the plugin-sources index');
+      expect(call).toThrow('face/src/pkjs/index.js imports ../../../paf/ts/plugin-sources/music, which reaches past the plugin-sources index');
     });
 
     /** A face reaching for narrow.js directly would fail on the phone once a build without providers takes the file out. */

@@ -41,9 +41,6 @@ function errorParts(error: unknown): { name: string; message: string } {
  */
 export type FetchFailureKind = 'HTTP' | 'TIMEOUT' | 'NOT_ALLOWED' | 'FAILED';
 
-/** Every `FetchFailureKind`, for a plugin app that checks a kept code before showing it. */
-export const FETCH_FAILURE_KINDS: readonly FetchFailureKind[] = ['HTTP', 'TIMEOUT', 'NOT_ALLOWED', 'FAILED'];
-
 /** What went wrong with a fetch, as `fetchFailure` sorts it. */
 export interface FetchFailure {
   kind: FetchFailureKind;
