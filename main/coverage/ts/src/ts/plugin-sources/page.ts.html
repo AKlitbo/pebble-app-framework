@@ -18,38 +18,41 @@
 <link rel="icon" href="../../../../../favicon.svg" type="image/svg+xml">
 <script src="../../../../../theme.js"></script>
 <script src="../../../../../versions.js"></script>
+<link rel="stylesheet" href="../../../../../tokens.css">
 <link rel="stylesheet" href="../../../../../site-bar.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
 <link rel="stylesheet" href="../../../../../coverage.css">
 <!-- /site-bar head -->
 </head>
     
 <body>
 <nav class="site-bar" aria-label="Docs site">
-  <a class="site-bar-home" href="../../../../../index.html">
-    <img src="../../../../../logo.svg" alt="" width="22" height="22" />
-    <span>Pebble App Framework</span>
-  </a>
-  <select class="site-bar-version" aria-label="Docs version" data-root="../../../../../" disabled>
-    <option value="main" selected>main</option>
-  </select>
-  <div class="site-bar-links">
-    <a data-section="how" href="../../../../../how/index.html">How It Works</a>
-    <a data-section="paf" href="../../../../../paf/index.html">CLI</a>
-    <a data-section="c" href="../../../../../c/index.html">Device API</a>
-    <a data-section="ts" href="../../../../../ts/index.html">Phone API</a>
-    <a data-section="coverage-c" href="../../../../../coverage/c/index.html">C Coverage</a>
-    <a data-section="coverage-ts" aria-current="location" href="../../../../../coverage/ts/index.html">TS Coverage</a>
-  </div>
-  <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework">
-    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-      <path
-        d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
-      />
-    </svg>
-    <span>GitHub</span>
-  </a>
-  <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
+  <a class="site-bar-home" href="../../../../../index.html">Pebble App Framework</a>
+  <span class="site-bar-hatch" aria-hidden="true"></span>
+  <details class="site-bar-sections" open>
+    <summary><span class="site-bar-here">TS Coverage</span><span class="site-bar-fold">Sections</span></summary>
+    <div class="site-bar-links">
+      <a data-section="how" href="../../../../../how/index.html">How It Works</a>
+      <a data-section="paf" href="../../../../../paf/index.html">CLI</a>
+      <a data-section="c" href="../../../../../c/index.html">Device API</a>
+      <a data-section="ts" href="../../../../../ts/index.html">Phone API</a>
+      <a data-section="coverage-c" href="../../../../../coverage/c/index.html">C Coverage</a>
+      <a data-section="coverage-ts" aria-current="location" href="../../../../../coverage/ts/index.html">TS Coverage</a>
+    </div>
+  </details>
+  <script src="../../../../../site-bar.js"></script>
+  <div class="site-bar-tools">
+    <select class="site-bar-version" aria-label="Docs version" data-root="../../../../../" disabled>
+      <option value="main" selected>main</option>
+    </select>
+    <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <path
+          d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
+        />
+      </svg>
+      <span>GitHub</span>
+    </a>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
   <svg viewBox="0 0 14 14" aria-hidden="true">
     <rect class="edge" x="0.75" y="0.75" width="12.5" height="12.5" />
     <rect class="theme-toggle-lit" x="3" y="3" width="4" height="8" />
@@ -57,6 +60,7 @@
   <span class="theme-toggle-label">Theme</span>
 </button>
 
+  </div>
 </nav>
 <div class='wrapper'>
     <div class='pad1'>
@@ -64,30 +68,30 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">97.84% </span>
+                <span class="strong">97.72% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>227/232</span>
+                <span class='fraction'>215/220</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">93.07% </span>
+                <span class="strong">91.85% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>215/231</span>
+                <span class='fraction'>203/221</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">98.18% </span>
+                <span class="strong">100% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>54/55</span>
+                <span class='fraction'>53/53</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">98.09% </span>
+                <span class="strong">97.5% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>206/210</span>
+                <span class='fraction'>195/200</span>
             </div>
         
             
@@ -896,43 +900,7 @@
 <a name='L790'></a><a href='#L790'>790</a>
 <a name='L791'></a><a href='#L791'>791</a>
 <a name='L792'></a><a href='#L792'>792</a>
-<a name='L793'></a><a href='#L793'>793</a>
-<a name='L794'></a><a href='#L794'>794</a>
-<a name='L795'></a><a href='#L795'>795</a>
-<a name='L796'></a><a href='#L796'>796</a>
-<a name='L797'></a><a href='#L797'>797</a>
-<a name='L798'></a><a href='#L798'>798</a>
-<a name='L799'></a><a href='#L799'>799</a>
-<a name='L800'></a><a href='#L800'>800</a>
-<a name='L801'></a><a href='#L801'>801</a>
-<a name='L802'></a><a href='#L802'>802</a>
-<a name='L803'></a><a href='#L803'>803</a>
-<a name='L804'></a><a href='#L804'>804</a>
-<a name='L805'></a><a href='#L805'>805</a>
-<a name='L806'></a><a href='#L806'>806</a>
-<a name='L807'></a><a href='#L807'>807</a>
-<a name='L808'></a><a href='#L808'>808</a>
-<a name='L809'></a><a href='#L809'>809</a>
-<a name='L810'></a><a href='#L810'>810</a>
-<a name='L811'></a><a href='#L811'>811</a>
-<a name='L812'></a><a href='#L812'>812</a>
-<a name='L813'></a><a href='#L813'>813</a>
-<a name='L814'></a><a href='#L814'>814</a>
-<a name='L815'></a><a href='#L815'>815</a>
-<a name='L816'></a><a href='#L816'>816</a>
-<a name='L817'></a><a href='#L817'>817</a>
-<a name='L818'></a><a href='#L818'>818</a>
-<a name='L819'></a><a href='#L819'>819</a>
-<a name='L820'></a><a href='#L820'>820</a>
-<a name='L821'></a><a href='#L821'>821</a>
-<a name='L822'></a><a href='#L822'>822</a>
-<a name='L823'></a><a href='#L823'>823</a>
-<a name='L824'></a><a href='#L824'>824</a>
-<a name='L825'></a><a href='#L825'>825</a>
-<a name='L826'></a><a href='#L826'>826</a>
-<a name='L827'></a><a href='#L827'>827</a>
-<a name='L828'></a><a href='#L828'>828</a>
-<a name='L829'></a><a href='#L829'>829</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L793'></a><a href='#L793'>793</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -969,16 +937,16 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">25x</span>
+<span class="cline-any cline-yes">26x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">25x</span>
+<span class="cline-any cline-yes">26x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">25x</span>
+<span class="cline-any cline-yes">26x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">25x</span>
+<span class="cline-any cline-yes">26x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -1005,23 +973,23 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">152x</span>
+<span class="cline-any cline-yes">114x</span>
 <span class="cline-any cline-yes">4x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">148x</span>
-<span class="cline-any cline-yes">62x</span>
+<span class="cline-any cline-yes">110x</span>
+<span class="cline-any cline-yes">31x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">86x</span>
+<span class="cline-any cline-yes">79x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">191x</span>
-<span class="cline-any cline-yes">191x</span>
+<span class="cline-any cline-yes">126x</span>
+<span class="cline-any cline-yes">126x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">191x</span>
+<span class="cline-any cline-yes">126x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -1042,14 +1010,14 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">148x</span>
-<span class="cline-any cline-yes">146x</span>
+<span class="cline-any cline-yes">110x</span>
+<span class="cline-any cline-yes">108x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">19x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">148x</span>
+<span class="cline-any cline-yes">110x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -1070,10 +1038,6 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -1083,16 +1047,16 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">567x</span>
+<span class="cline-any cline-yes">409x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">148x</span>
-<span class="cline-any cline-yes">140x</span>
-<span class="cline-any cline-yes">140x</span>
+<span class="cline-any cline-yes">110x</span>
+<span class="cline-any cline-yes">107x</span>
+<span class="cline-any cline-yes">107x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">148x</span>
+<span class="cline-any cline-yes">110x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">148x</span>
+<span class="cline-any cline-yes">110x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -1104,30 +1068,28 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">43x</span>
+<span class="cline-any cline-yes">16x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">43x</span>
+<span class="cline-any cline-yes">16x</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">43x</span>
+<span class="cline-any cline-yes">16x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">43x</span>
-<span class="cline-any cline-yes">43x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">339x</span>
+<span class="cline-any cline-yes">16x</span>
+<span class="cline-any cline-yes">16x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">236x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">25x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">26x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -1138,23 +1100,25 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">148x</span>
-<span class="cline-any cline-yes">148x</span>
-<span class="cline-any cline-yes">148x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">148x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">110x</span>
+<span class="cline-any cline-yes">110x</span>
+<span class="cline-any cline-yes">110x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">110x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">148x</span>
+<span class="cline-any cline-yes">110x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">148x</span>
-<span class="cline-any cline-yes">75x</span>
+<span class="cline-any cline-yes">110x</span>
+<span class="cline-any cline-yes">42x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">148x</span>
+<span class="cline-any cline-yes">110x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -1262,34 +1226,19 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">155x</span>
+<span class="cline-any cline-yes">668x</span>
+<span class="cline-any cline-yes">51x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">617x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">232x</span>
-<span class="cline-any cline-yes">1002x</span>
-<span class="cline-any cline-yes">75x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">927x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">1002x</span>
+<span class="cline-any cline-yes">668x</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">157x</span>
+<span class="cline-any cline-yes">104x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -1325,7 +1274,7 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">61x</span>
+<span class="cline-any cline-yes">56x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -1339,65 +1288,33 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">64x</span>
+<span class="cline-any cline-yes">39x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">64x</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">63x</span>
-<span class="cline-any cline-yes">63x</span>
-<span class="cline-any cline-yes">63x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">63x</span>
-<span class="cline-any cline-yes">72x</span>
+<span class="cline-any cline-yes">39x</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">63x</span>
+<span class="cline-any cline-yes">39x</span>
+<span class="cline-any cline-yes">39x</span>
+<span class="cline-any cline-yes">39x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">63x</span>
-<span class="cline-any cline-yes">25x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">63x</span>
-<span class="cline-any cline-yes">63x</span>
-<span class="cline-any cline-yes">63x</span>
-<span class="cline-any cline-yes">74x</span>
+<span class="cline-any cline-yes">39x</span>
+<span class="cline-any cline-yes">46x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">63x</span>
+<span class="cline-any cline-yes">39x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">157x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">419x</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">416x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">39x</span>
 <span class="cline-any cline-yes">27x</span>
-<span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">24x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">24x</span>
-<span class="cline-any cline-yes">25x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">24x</span>
+<span class="cline-any cline-yes">39x</span>
+<span class="cline-any cline-yes">39x</span>
+<span class="cline-any cline-yes">39x</span>
+<span class="cline-any cline-yes">60x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">39x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -1405,19 +1322,209 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">114x</span>
-<span class="cline-any cline-yes">114x</span>
-<span class="cline-any cline-yes">1364x</span>
+<span class="cline-any cline-yes">75x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">114x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">61x</span>
+<span class="cline-any cline-yes">61x</span>
+<span class="cline-any cline-yes">904x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">139x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">22x</span>
+<span class="cline-any cline-yes">328x</span>
+<span class="cline-any cline-yes">82x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">16x</span>
+<span class="cline-any cline-yes">186x</span>
+<span class="cline-any cline-yes">16x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">154x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">39x</span>
+<span class="cline-any cline-yes">861x</span>
+<span class="cline-any cline-yes">35x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">39x</span>
+<span class="cline-any cline-yes">861x</span>
+<span class="cline-any cline-yes">656x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">205x</span>
+<span class="cline-any cline-yes">205x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">68x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">16x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">58x</span>
+<span class="cline-any cline-yes">58x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">58x</span>
+<span class="cline-any cline-yes">58x</span>
+<span class="cline-any cline-yes">15x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">58x</span>
+<span class="cline-any cline-yes">8x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">58x</span>
+<span class="cline-any cline-yes">5x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">58x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">58x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">39x</span>
+<span class="cline-any cline-yes">37x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">36x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">50x</span>
-<span class="cline-any cline-yes">430x</span>
-<span class="cline-any cline-yes">84x</span>
+<span class="cline-any cline-yes">50x</span>
+<span class="cline-any cline-yes">50x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">50x</span>
+<span class="cline-any cline-yes">50x</span>
+<span class="cline-any cline-yes">50x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">115x</span>
+<span class="cline-any cline-yes">39x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">50x</span>
+<span class="cline-any cline-yes">5x</span>
+<span class="cline-any cline-yes">5x</span>
+<span class="cline-any cline-yes">5x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">5x</span>
+<span class="cline-any cline-yes">5x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">5x</span>
+<span class="cline-any cline-yes">5x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">5x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">45x</span>
+<span class="cline-any cline-yes">6x</span>
+<span class="cline-any cline-yes">6x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">39x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">39x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">39x</span>
+<span class="cline-any cline-yes">6x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">39x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">658x</span>
+<span class="cline-any cline-yes">39x</span>
+<span class="cline-any cline-yes">50x</span>
+<span class="cline-any cline-yes">50x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">50x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">50x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -1425,43 +1532,23 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">99x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">99x</span>
+<span class="cline-any cline-yes">28x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">176x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">43x</span>
-<span class="cline-any cline-yes">268x</span>
-<span class="cline-any cline-yes">43x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">229x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">64x</span>
-<span class="cline-any cline-yes">1330x</span>
 <span class="cline-any cline-yes">33x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">64x</span>
-<span class="cline-any cline-yes">1330x</span>
-<span class="cline-any cline-yes">1067x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">263x</span>
-<span class="cline-any cline-yes">263x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -1473,188 +1560,41 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">81x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">41x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">49x</span>
+<span class="cline-any cline-yes">49x</span>
+<span class="cline-any cline-yes">49x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">49x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">49x</span>
+<span class="cline-any cline-yes">49x</span>
+<span class="cline-any cline-yes">49x</span>
+<span class="cline-any cline-yes">49x</span>
+<span class="cline-any cline-yes">49x</span>
+<span class="cline-any cline-yes">49x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">66x</span>
-<span class="cline-any cline-yes">66x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">66x</span>
-<span class="cline-any cline-yes">66x</span>
-<span class="cline-any cline-yes">14x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">66x</span>
-<span class="cline-any cline-yes">8x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">66x</span>
-<span class="cline-any cline-yes">5x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">66x</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">66x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">64x</span>
-<span class="cline-any cline-yes">53x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">180x</span>
-<span class="cline-any cline-yes">11x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">11x</span>
-<span class="cline-any cline-yes">11x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">83x</span>
-<span class="cline-any cline-yes">83x</span>
-<span class="cline-any cline-yes">83x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">83x</span>
-<span class="cline-any cline-yes">83x</span>
-<span class="cline-any cline-yes">83x</span>
-<span class="cline-any cline-yes">83x</span>
-<span class="cline-any cline-yes">83x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">165x</span>
-<span class="cline-any cline-yes">64x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">83x</span>
-<span class="cline-any cline-yes">12x</span>
-<span class="cline-any cline-yes">12x</span>
-<span class="cline-any cline-yes">12x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">12x</span>
-<span class="cline-any cline-yes">12x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">12x</span>
-<span class="cline-any cline-yes">12x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">12x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">71x</span>
-<span class="cline-any cline-yes">7x</span>
-<span class="cline-any cline-yes">7x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">64x</span>
-<span class="cline-any cline-yes">9x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">64x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">64x</span>
-<span class="cline-any cline-yes">6x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">64x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">1046x</span>
-<span class="cline-any cline-yes">64x</span>
-<span class="cline-any cline-yes">83x</span>
-<span class="cline-any cline-yes">83x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">83x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">83x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">168x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">23x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">34x</span>
-<span class="cline-any cline-yes">34x</span>
-<span class="cline-any cline-yes">34x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">34x</span>
-<span class="cline-any cline-yes">18x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">34x</span>
-<span class="cline-any cline-yes">34x</span>
-<span class="cline-any cline-yes">34x</span>
-<span class="cline-any cline-yes">34x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">34x</span>
-<span class="cline-any cline-yes">12x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">113x</span>
-<span class="cline-any cline-yes">121x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">22x</span>
-<span class="cline-any cline-yes">7x</span>
+<span class="cline-any cline-yes">49x</span>
 <span class="cline-any cline-yes">15x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">127x</span>
+<span class="cline-any cline-yes">135x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">34x</span>
+<span class="cline-any cline-yes">9x</span>
+<span class="cline-any cline-yes">25x</span>
 <span class="cline-any cline-yes">6x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">9x</span>
+<span class="cline-any cline-yes">19x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -1712,25 +1652,19 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">110x</span>
+<span class="cline-any cline-yes">110x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">110x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">148x</span>
-<span class="cline-any cline-yes">148x</span>
+<span class="cline-any cline-yes">110x</span>
+<span class="cline-any cline-yes">49x</span>
+<span class="cline-any cline-yes">49x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">148x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">148x</span>
-<span class="cline-any cline-yes">34x</span>
-<span class="cline-any cline-yes">34x</span>
+<span class="cline-any cline-yes">61x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">114x</span>
-<span class="cline-any cline-yes">28x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">114x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">114x</span>
+<span class="cline-any cline-yes">61x</span>
 <span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-yes">3x</span>
@@ -1738,25 +1672,23 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">114x</span>
-<span class="cline-any cline-yes">31x</span>
+<span class="cline-any cline-yes">61x</span>
+<span class="cline-any cline-yes">11x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">31x</span>
-<span class="cline-any cline-yes">31x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">31x</span>
+<span class="cline-any cline-yes">11x</span>
+<span class="cline-any cline-yes">11x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">83x</span>
+<span class="cline-any cline-yes">11x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">50x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">83x</span>
-<span class="cline-any cline-yes">26x</span>
+<span class="cline-any cline-yes">50x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">83x</span>
+<span class="cline-any cline-yes">50x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -1779,13 +1711,13 @@
  * feature reads the choice by. A face whose select comes from a family core with no mark still gets
  * the choice.
  *
- * A kind with no source choice, such as now playing or a face whose providers list is the plugin
+ * A kind with no source choice, such as now playing or a face whose weather list is the plugin
  * alone, has no select. For it the page only gets the notes, always shown, straight after the row
  * the face marks with `pluginSourceRows` for that kind, or else at the foot of the page.
  */
 &nbsp;
 import { declaresStandard, servesItem } from './standard';
-import { escapeHtml, shownName, uuidKey } from './escape';
+import { escapeHtml, pageJson, shownName, uuidKey } from './escape';
 import { addPluginsPanel, PANEL_TITLE, PANEL_TYPE } from './panel';
 import { KNOWN_PLUGINS, storeListing } from './directory';
 import type { PluginPanelTexts } from './panel';
@@ -1803,16 +1735,16 @@ export const PLUGIN_VALUE = 'plugin';
 export const PLUGIN_LABEL = 'Pebble App: Preferred Source';
 &nbsp;
 /** The label the option keeps while it is the saved choice and no plugin on the phone serves the item. */
-export const PLUGINS_OFF_LABEL = 'Pebble App: Preferred Source (Plugins Off)';
+export const PLUGINS_OFF_LABEL = 'Pebble App: Preferred Source (Not Offered)';
 &nbsp;
 /** The row under the select while the saved plugin choice has no plugin on the phone to serve it. */
-export const PLUGINS_OFF_TEXT = 'The Pebble app is not offering this source right now. Turn on plugins in the Pebble app under Settings, Plugins, or update the Pebble app.';
+export const PLUGINS_OFF_TEXT = "The Pebble app is not offering this source right now. Update the Pebble app, or if the plugin that serves it is disabled, open it from the plugins in the Pebble app's Apps list and tap Enable.";
 &nbsp;
 /**
  * Where a kind's plugins stand as the settings page opens.
  *
- * - `off`: the phone lists no plugins at all, which is plugins off in the Pebble app, or a Pebble
- *   app from before plugins.
+ * - `off`: the phone lists no plugins at all, which is every plugin disabled in the Pebble app, or a phone
+ *   with no plugin calls, such as the build's page probe.
  * - `missing`: the phone lists plugins, and none of them serves the kind.
  * - `served`: a plugin on the phone serves the kind. A list the phone will not give reads as served
  *   too, since the phone may still route to a plugin it does not list, and the page offers the
@@ -1896,13 +1828,9 @@ function readSuggestions(value: unknown): Record&lt;string, SuggestedPlugin&gt; 
   }
 }
 &nbsp;
-/**
- * The suggestions as JSON with `&lt;`, `&gt;`, `&amp;`, and the dollar sign written as JSON escapes. Clay pastes
- * the page into a script block with a plain string replace, so a `&lt;/script&gt;` would end the block and a
- * dollar sign could read as a replace pattern. JSON.parse turns the escapes back.
- */
+/** The suggestions as JSON escaped for the page, as `pageJson` writes it. */
 function writeSuggestions(suggestions: Record&lt;string, SuggestedPlugin&gt;): string {
-  return JSON.stringify(suggestions).replace(<span class="fstat-no" title="function not covered" >/[&lt;&gt;&amp;$]/g, (c</span>har) =&gt; <span class="cstat-no" title="statement not covered" >'\\u' + char.charCodeAt(0).toString(16).padStart(4, '0'))</span>;
+  return pageJson(suggestions);
 }
 &nbsp;
 /**
@@ -1944,12 +1872,12 @@ function forgetKindState(page: ClayConfigItem[], kind: string): void {
   store.defaultValue = JSON.stringify(states);
 }
 &nbsp;
-/** The kind's name in the providers list, which the plugin kinds store names it by. */
+/** The kind's name, which the plugin kinds store names it by. */
 function kindOf(inputs: PluginSourceInputs): string {
   return inputs.rowKind || inputs.category;
 }
 &nbsp;
-/** The kinds a face can give its own wording for, by their names in the providers list. */
+/** The kinds a face can give its own wording for, by their kind names. */
 type OverriddenKind = Exclude&lt;keyof PluginTextOverrides, 'panel'&gt;;
 &nbsp;
 /** The mark in a text that stands for the supported plugins panel's title, as the panel shows it. */
@@ -2002,19 +1930,13 @@ export interface PluginSourceTexts {
   source?: string;
   /**
    * The row for a kind with no source choice while the plugin list read at page open has nothing
-   * serving it, which is also what a phone with plugins off reports. It says how to turn them on, or
+   * serving it, which is also what a phone with every plugin disabled reports. It says how to enable them, or
    * for a kind the Pebble app has no plugin of its own for, how to get one. A kind with a source choice
-   * shows it under the select too, in place of the line to turn plugins on, while the phone lists
+   * shows it under the select too, in place of the line saying how to enable plugins, while the phone lists
    * other plugins. `{panel}` in it stands for the supported plugins panel's title, as `PANEL_TITLE_MARK`
    * describes.
    */
   noPlugin?: string;
-  /**
-   * The option's label while the plugin is the saved choice and the phone lists plugins but none
-   * serving the kind, for a kind the Pebble app has no plugin of its own for. Left out, the option
-   * reads as Plugins Off.
-   */
-  notInstalledLabel?: string;
   /**
    * The store plugin a layout builder's warning for the kind suggests, by its `storeSlug` in
    * known-plugins.json, such as `stocks-crypto`. The warning ends by naming it, linked to its listing.
@@ -2026,9 +1948,10 @@ export interface PluginSourceTexts {
 /**
  * A face's own wording for the plugin rows, which it passes startPebbleApp as `pluginTexts`.
  *
- * Each kind goes by its name in the providers list, and each text it names takes the place of the
- * framework's own for that kind. `panel` holds the supported plugins panel's title and intro. A text
- * left out keeps the framework's wording.
+ * Each kind goes by its kind name, and each text it names takes the place of the
+ * framework's own for that kind. `panel` holds the supported plugins panel's title and intro, or
+ * `false` to leave the panel off the page. A text left out keeps the framework's wording, and an empty
+ * one leaves its row off.
  */
 export interface PluginTextOverrides {
   weather?: PluginSourceTexts;
@@ -2037,15 +1960,8 @@ export interface PluginTextOverrides {
   music?: PluginSourceTexts;
   phone?: PluginSourceTexts;
   crypto?: PluginSourceTexts;
-  panel?: PluginPanelTexts;
-}
-&nbsp;
-/** A select a feature adds because the face's page has none, and where it goes. */
-export interface PluginSourceInsert {
-  /** The select itself, carrying its `pluginSource` mark. */
-  select: ClayConfigItem;
-  /** The messageKey of the row whose section the select joins, such as `CALENDAR_ICS_URL`. */
-  anchorKey: string;
+  readings?: PluginSourceTexts;
+  panel?: PluginPanelTexts | false;
 }
 &nbsp;
 /** What a feature's page hook hands pluginSourcePage. */
@@ -2058,9 +1974,8 @@ export interface PluginSourceInputs {
   /** The category the feature subscribes to, such as `weather`. */
   category: string;
   /**
-   * The kind as a face's `pluginSourceRows` mark and the plugin kinds store name it, which is its name
-   * in the providers list, such as `stocks`. Left out, the category, which is the same name for every
-   * other kind.
+   * The kind as a face's `pluginSourceRows` mark and the plugin kinds store name it, which is its kind
+   * name, such as `stocks`. Left out, the category, which is the same name for every other kind.
    */
   rowKind?: string;
   /** The item inside it, such as `location`. */
@@ -2080,8 +1995,6 @@ export interface PluginSourceInputs {
   texts: PluginSourceTexts;
   /** A line to join on to whichever source line wins, the feature's or the face's, such as a note on coordinates. */
   sourceExtra?: string;
-  /** The select to add when the face's page has none, as the calendar does. */
-  insert?: PluginSourceInsert;
   /** The select's saved value. A saved plugin choice keeps its option while no plugin serves the item. */
   saved?: unknown;
   /**
@@ -2098,7 +2011,7 @@ export interface PluginSourceInputs {
   movesBelow?: string;
   /**
    * Whether the page gets the supported plugins panel at its foot, listing the plugins that serve
-   * this item. It goes on whenever the face offers the plugin choice, with plugins on or off.
+   * this item. It goes on whenever the face offers the plugin choice, with plugins listed or not.
    */
   panel?: boolean;
 }
@@ -2153,7 +2066,7 @@ function moveBelowSelect(page: ClayConfigItem[], select: ClayConfigItem, rowKey:
  * moves up. That is a row marked as the select's lead line, or a text row with no mark.
  */
 function leadsInto(item: ClayConfigItem, selectKey: string): boolean {
-  return item.pluginSourceLead === selectKey || (item.type === 'text' &amp;&amp; item.pluginSourceHides === undefined);
+  return item.pluginSourceLead === selectKey || (item.type === 'text' &amp;&amp; <span class="branch-2 cbranch-no" title="branch not covered" >item.pluginSourceHides === undefined);</span>
 }
 &nbsp;
 /**
@@ -2169,8 +2082,8 @@ function leadsInto(item: ClayConfigItem, selectKey: string): boolean {
 function putSelectFirst(page: ClayConfigItem[], select: ClayConfigItem, selectKey: string): void {
   const holder = sectionOf(page, select);
 &nbsp;
-  if (!holder || !holder.section.items) {
-    return;
+  <span class="missing-if-branch" title="if path not taken" >I</span>if (!holder || !holder.section.items) {
+<span class="cstat-no" title="statement not covered" >    return;</span>
   }
 &nbsp;
   const rows = holder.section.items;
@@ -2197,33 +2110,11 @@ function putSelectFirst(page: ClayConfigItem[], select: ClayConfigItem, selectKe
 }
 &nbsp;
 /**
- * Whether a row opens its section, so an added select goes below it. That is a heading, or a text
+ * Whether a row opens its section, so the select goes below it. That is a heading, or a text
  * row with no mark, since a marked text row belongs with the rows it hides along with.
  */
 function isLeading(item: ClayConfigItem): boolean {
   return item.type === 'heading' || (item.type === 'text' &amp;&amp; item.pluginSourceHides === undefined);
-}
-&nbsp;
-/** Puts the feature's select in the section holding its anchor row, below that section's leading rows. */
-function insertSelect(page: ClayConfigItem[], insert: PluginSourceInsert, selectKey: string): void {
-  // a page that already has the select keeps its own, rather than showing two
-  if (allItems(page).some((item) =&gt; item.messageKey === selectKey)) {
-    return;
-  }
-&nbsp;
-  const section = listHolding(page, (item) =&gt; item.messageKey === insert.anchorKey);
-&nbsp;
-  if (!section) {
-    return;
-  }
-&nbsp;
-  let at = 0;
-&nbsp;
-  while (at &lt; section.length &amp;&amp; isLeading(section[at])) {
-    at++;
-  }
-&nbsp;
-  section.splice(at, 0, { ...insert.select });
 }
 &nbsp;
 /**
@@ -2360,22 +2251,19 @@ function moveDescription(page: ClayConfigItem[], select: ClayConfigItem, selectK
 function placeChoice(page: ClayConfigItem[], select: ClayConfigItem, inputs: PluginSourceInputs, selectKey: string): void {
   // a list the phone will not give says nothing about what is installed, and the phone may still
   // route a subscription to a plugin, so the choice is offered as usual. only a list read as having
-  // nothing to serve the item keeps a saved plugin as plugins off
+  // nothing to serve the item keeps a saved plugin as Not Offered
   const listed = inputs.plugins;
   const offersPlugin = listed === null || servesItem(listed, inputs.category, inputs.item);
   const options = select.options || <span class="branch-1 cbranch-no" title="branch not covered" >[];</span>
 &nbsp;
-  // a phone that lists other plugins has them on, so a kind the Pebble app has no plugin of its own
-  // for is missing one rather than switched off. such a kind offers its choice even with none saved,
-  // labelled as missing, so a wearer learns a plugin can feed it and the note says where to get one
+  // a phone that lists other plugins has them on, so a kind with a line of its own for no plugin says
+  // that under the select rather than how to enable plugins
   const pluginsOn = listed !== null &amp;&amp; listed.length &gt; 0;
-  const missingOffered = pluginsOn &amp;&amp; !offersPlugin &amp;&amp; Boolean(inputs.texts.notInstalledLabel);
-  const keptOff = listed !== null &amp;&amp; !offersPlugin &amp;&amp; (inputs.saved === PLUGIN_VALUE || missingOffered);
-  const keptLabel = pluginsOn &amp;&amp; inputs.texts.notInstalledLabel ? inputs.texts.notInstalledLabel : PLUGINS_OFF_LABEL;
+  const keptOff = listed !== null &amp;&amp; !offersPlugin &amp;&amp; inputs.saved === PLUGIN_VALUE;
   const keptText = pluginsOn &amp;&amp; inputs.texts.noPlugin ? inputs.texts.noPlugin : PLUGINS_OFF_TEXT;
 &nbsp;
   if ((offersPlugin || keptOff) &amp;&amp; !options.some((option) =&gt; option.value === PLUGIN_VALUE)) {
-    select.options = [...options, { label: offersPlugin ? PLUGIN_LABEL : keptLabel, value: PLUGIN_VALUE }];
+    select.options = [...options, { label: offersPlugin ? PLUGIN_LABEL : PLUGINS_OFF_LABEL, value: PLUGIN_VALUE }];
   }
 &nbsp;
   // the face's own conditions on a select dropped with one option are settled against the value the
@@ -2431,7 +2319,19 @@ function placeChoice(page: ClayConfigItem[], select: ClayConfigItem, inputs: Plu
   moveDescription(page, select, selectKey);
 }
 &nbsp;
-/** Whether the supported plugins panel is on the page and opens on its line saying to turn plugins on. */
+/**
+ * Adds the feature's kind to the supported plugins panel when the feature asks for the panel and the
+ * face has not turned it off with `panel: false` in its `pluginTexts`.
+ */
+function addPanel(page: ClayConfigItem[], inputs: PluginSourceInputs): void {
+  const wording = pluginTexts().panel;
+&nbsp;
+  if (inputs.panel &amp;&amp; wording !== false) {
+    addPluginsPanel(page, inputs.category, inputs.item, inputs.plugins, wording);
+  }
+}
+&nbsp;
+/** Whether the supported plugins panel is on the page and opens on its line saying how to enable plugins. */
 function panelSaysPluginsOff(page: ClayConfigItem[]): boolean {
   const panel = findRow(page, (row) =&gt; row.type === PANEL_TYPE);
 &nbsp;
@@ -2444,12 +2344,14 @@ function panelSaysPluginsOff(page: ClayConfigItem[]): boolean {
  *
  * The note saying where the data comes from leads, when the kind has one and something on the phone
  * serves it. With nothing serving the kind, the watch shows nothing, so that note is left out and the
- * one note says how to turn plugins on. The list is read at page open rather than taken from the saved
+ * one note says how to enable plugins. The list is read at page open rather than taken from the saved
  * error, so the note is right on a page opened before the feature has run, and after plugins were
  * turned off since the last subscription. A panel that opens on its own line saying the same takes the
  * place of that note, so the wearer reads the instruction once. That relies on the panel being on the
- * page already, which every caller makes sure of by passing `panel: true`. A
- * list the phone will not give says nothing about what is installed, so it gets the warnings the
+ * page already, which a kind asking for it makes sure of by passing `panel: true`. When the face turns
+ * that panel off, the line saying how to turn plugins on takes the place of the kind's own note. A kind
+ * that never asks for the panel, such as the complication readings, keeps its own note, since that
+ * note already names the plugin to enable. A list the phone will not give says nothing about what is installed, so it gets the warnings the
  * saved state calls for, as a list serving the kind does, with the not standard wording that points
  * at the Pebble app alone.
  *
@@ -2461,12 +2363,14 @@ function placeNotes(page: ClayConfigItem[], inputs: PluginSourceInputs): void {
   const listed = inputs.plugins;
   const missing = listed !== null &amp;&amp; !servesItem(listed, inputs.category, inputs.item);
 &nbsp;
-  if (inputs.panel) {
-    addPluginsPanel(page, inputs.category, inputs.item, inputs.plugins, pluginTexts().panel);
-  }
+  addPanel(page, inputs);
 &nbsp;
+  // with plugins off and the face's panel turned off, the note says how to turn them on, as a kept plugin
+  // choice does, since the kind's own line points at the panel or only says to install a plugin
+  const pluginsOff = Boolean(inputs.panel) &amp;&amp; Array.isArray(listed) &amp;&amp; listed.length === 0 &amp;&amp; !findRow(page, (row) =&gt; row.type === PANEL_TYPE);
+  const noPluginText = pluginsOff ? PLUGINS_OFF_TEXT : texts.noPlugin;
   const source = texts.source &amp;&amp; !missing ? [noteRow(texts.source, 'info')] : [];
-  const noPlugin = texts.noPlugin &amp;&amp; !panelSaysPluginsOff(page) ? [noteRow(texts.noPlugin)] : [];
+  const noPlugin = noPluginText &amp;&amp; !panelSaysPluginsOff(page) ? [noteRow(noPluginText)] : [];
   const noSelect = { ...inputs, texts: { ...texts, notStandard: texts.notStandardNoSelect || texts.notStandard } };
   const notes = [...source, ...(missing ? noPlugin : warningRows(noSelect, noteRow))];
 &nbsp;
@@ -2495,10 +2399,8 @@ function placeNotes(page: ClayConfigItem[], inputs: PluginSourceInputs): void {
  *    otherwise put a setting the watch cannot map into the save.
  * 3. It adds the Preferred Source option when a plugin on the phone serves the item, and opens the
  *    select on it when the feature says the choice was never saved. When none does
- *    and the plugin is the saved choice, the option stays as Preferred Source (Plugins Off), so a save
- *    keeps the choice and the plugin answers again once the wearer turns plugins back on. A kind with
- *    a `notInstalledLabel` takes that label instead while the phone lists other plugins, and offers
- *    the option then even with nothing saved, so a wearer learns a plugin can feed it.
+ *    and the plugin is the saved choice, the option stays as Preferred Source (Not Offered), so a save
+ *    keeps the choice and the plugin answers again once the wearer enables it.
  *    A plugin list the phone will not give offers the option as usual.
  * 4. It drops a select left with one option, which is no choice at all.
  * 5. With no select left on the page, it takes the select's marks off every row, drops the lead line
@@ -2512,8 +2414,8 @@ function placeNotes(page: ClayConfigItem[], inputs: PluginSourceInputs): void {
  *    sources. It hides each marked row while a plugin is picked, and a section whose rows all hide
  *    goes with them.
  * 7. It then puts the feature's note on where the data comes from under the select, and the warning
- *    rows the saved state calls for after it. A plugin choice kept with plugins off gets the one row
- *    saying how to turn them on in place of the warnings, or the kind's `noPlugin` row while the phone
+ *    rows the saved state calls for after it. A plugin choice kept with no plugins listed gets the one row
+ *    saying how to enable them in place of the warnings, or the kind's `noPlugin` row while the phone
  *    lists other plugins.
  *
  * Once the select has passed step 2, a feature that asks for it also gets the supported plugins
@@ -2526,9 +2428,9 @@ function placeNotes(page: ClayConfigItem[], inputs: PluginSourceInputs): void {
  * the plugin whatever the page shows.
  *
  * A kind with no source choice passes no select key, and none of the steps above apply. It gets its
- * notes alone, always shown: where its data comes from, then the one saying to turn plugins on while
+ * notes alone, always shown: where its data comes from, then the one saying how to enable plugins while
  * nothing on the phone serves the kind, or else the warnings the saved state calls for. A panel
- * opening on its own line to turn plugins on stands in for that note. They go straight after the row
+ * opening on its own line saying how to enable plugins stands in for that note. They go straight after the row
  * the face marks with `pluginSourceRows` for the kind, or at the foot of the page just above the panel.
  *
  * @param page The settings page so far, the page hook's own copy. It is changed in place.
@@ -2550,10 +2452,6 @@ export function pluginSourcePage(page: ClayConfigItem[], given: PluginSourceInpu
   if (selectKey === undefined) {
     placeNotes(page, inputs);
     return page;
-  }
-&nbsp;
-  if (inputs.insert) {
-    insertSelect(page, inputs.insert, selectKey);
   }
 &nbsp;
   let select = findSelect(page, inputs);
@@ -2578,11 +2476,9 @@ export function pluginSourcePage(page: ClayConfigItem[], given: PluginSourceInpu
 &nbsp;
   placeChoice(page, select, inputs, selectKey);
 &nbsp;
-  // the panel goes on whenever the face offers the choice, with plugins on or off, since plugins off
+  // the panel goes on whenever the face offers the choice, with plugins listed or not, since no plugins
   // is when the wearer most needs to hear what to turn on and where to get it
-  if (inputs.panel) {
-    addPluginsPanel(page, inputs.category, inputs.item, inputs.plugins, pluginTexts().panel);
-  }
+  addPanel(page, inputs);
 &nbsp;
   return page;
 }
@@ -2595,7 +2491,7 @@ export default { pluginKindState, pluginSourcePage, suggestedPlugin, PLUGIN_KIND
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-21T22:54:26.303Z
+                at 2026-12-27T01:16:19.780Z
             </div>
         <script src="../../../prettify.js"></script>
         <script>

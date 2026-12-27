@@ -18,38 +18,41 @@
 <link rel="icon" href="../../../../../favicon.svg" type="image/svg+xml">
 <script src="../../../../../theme.js"></script>
 <script src="../../../../../versions.js"></script>
+<link rel="stylesheet" href="../../../../../tokens.css">
 <link rel="stylesheet" href="../../../../../site-bar.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
 <link rel="stylesheet" href="../../../../../coverage.css">
 <!-- /site-bar head -->
 </head>
     
 <body>
 <nav class="site-bar" aria-label="Docs site">
-  <a class="site-bar-home" href="../../../../../index.html">
-    <img src="../../../../../logo.svg" alt="" width="22" height="22" />
-    <span>Pebble App Framework</span>
-  </a>
-  <select class="site-bar-version" aria-label="Docs version" data-root="../../../../../" disabled>
-    <option value="main" selected>main</option>
-  </select>
-  <div class="site-bar-links">
-    <a data-section="how" href="../../../../../how/index.html">How It Works</a>
-    <a data-section="paf" href="../../../../../paf/index.html">CLI</a>
-    <a data-section="c" href="../../../../../c/index.html">Device API</a>
-    <a data-section="ts" href="../../../../../ts/index.html">Phone API</a>
-    <a data-section="coverage-c" href="../../../../../coverage/c/index.html">C Coverage</a>
-    <a data-section="coverage-ts" aria-current="location" href="../../../../../coverage/ts/index.html">TS Coverage</a>
-  </div>
-  <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework">
-    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-      <path
-        d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
-      />
-    </svg>
-    <span>GitHub</span>
-  </a>
-  <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
+  <a class="site-bar-home" href="../../../../../index.html">Pebble App Framework</a>
+  <span class="site-bar-hatch" aria-hidden="true"></span>
+  <details class="site-bar-sections" open>
+    <summary><span class="site-bar-here">TS Coverage</span><span class="site-bar-fold">Sections</span></summary>
+    <div class="site-bar-links">
+      <a data-section="how" href="../../../../../how/index.html">How It Works</a>
+      <a data-section="paf" href="../../../../../paf/index.html">CLI</a>
+      <a data-section="c" href="../../../../../c/index.html">Device API</a>
+      <a data-section="ts" href="../../../../../ts/index.html">Phone API</a>
+      <a data-section="coverage-c" href="../../../../../coverage/c/index.html">C Coverage</a>
+      <a data-section="coverage-ts" aria-current="location" href="../../../../../coverage/ts/index.html">TS Coverage</a>
+    </div>
+  </details>
+  <script src="../../../../../site-bar.js"></script>
+  <div class="site-bar-tools">
+    <select class="site-bar-version" aria-label="Docs version" data-root="../../../../../" disabled>
+      <option value="main" selected>main</option>
+    </select>
+    <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <path
+          d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
+        />
+      </svg>
+      <span>GitHub</span>
+    </a>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
   <svg viewBox="0 0 14 14" aria-hidden="true">
     <rect class="edge" x="0.75" y="0.75" width="12.5" height="12.5" />
     <rect class="theme-toggle-lit" x="3" y="3" width="4" height="8" />
@@ -57,6 +60,7 @@
   <span class="theme-toggle-label">Theme</span>
 </button>
 
+  </div>
 </nav>
 <div class='wrapper'>
     <div class='pad1'>
@@ -71,9 +75,9 @@
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">62% </span>
+                <span class="strong">63.1% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>62/100</span>
+                <span class='fraction'>65/103</span>
             </div>
         
             
@@ -530,7 +534,18 @@
 <a name='L424'></a><a href='#L424'>424</a>
 <a name='L425'></a><a href='#L425'>425</a>
 <a name='L426'></a><a href='#L426'>426</a>
-<a name='L427'></a><a href='#L427'>427</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L427'></a><a href='#L427'>427</a>
+<a name='L428'></a><a href='#L428'>428</a>
+<a name='L429'></a><a href='#L429'>429</a>
+<a name='L430'></a><a href='#L430'>430</a>
+<a name='L431'></a><a href='#L431'>431</a>
+<a name='L432'></a><a href='#L432'>432</a>
+<a name='L433'></a><a href='#L433'>433</a>
+<a name='L434'></a><a href='#L434'>434</a>
+<a name='L435'></a><a href='#L435'>435</a>
+<a name='L436'></a><a href='#L436'>436</a>
+<a name='L437'></a><a href='#L437'>437</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -574,6 +589,9 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -705,7 +723,13 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">7x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">10x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -747,8 +771,6 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">5x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">5x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -771,6 +793,8 @@
 <span class="cline-any cline-yes">4x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">4x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">4x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -839,13 +863,13 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">4x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">4x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -963,8 +987,9 @@
  * The face's walk in the unit's paf.dev.config.json has to be a panel walk, which shows one panel a
  * step through the face's dev_show_panel hook. This takes a screenshot of each step, crops each one at
  * where the panels block says its size sits, and writes it to the face's resources/thumbnails/ as
- * `&lt;panel&gt;-&lt;size&gt;.png`. It writes a picture only when its pixels differ from the one already there, so
- * a re-shoot that matches leaves the committed file alone. Then it runs the thumbnails plugin's
+ * `&lt;panel&gt;-&lt;size&gt;.png`, or for a walk with variants as `&lt;variant&gt;/&lt;panel&gt;-&lt;size&gt;.png`. It writes a picture
+ * only when its pixels differ from the one already there, so a re-shoot that matches leaves the committed
+ * file alone. Then it runs the thumbnails plugin's
  * generator, which `paf gen &lt;face&gt; thumbnails` runs, so the settings page carries the new pictures.
  *
  * Every step of the walk is shot whether or not it draws the same as another, since the shots are
@@ -988,7 +1013,7 @@ import sharp, { type Sharp } from 'sharp';
 import { faceTargetNames } from '../../tools/manifest/build-manifests.ts';
 import { DEV_HEADER, harnessFingerprint, headerFingerprint, resolveWalk } from '../../tools/manifest/dev-header.ts';
 import { pickedWalk, unitDevSwitches, type DevSwitches } from '../../tools/manifest/dev-switches.ts';
-import { stepsOn, thumbnailFiles, type CropRect, type PanelStep } from '../../tools/manifest/dev-walks.ts';
+import { panelScreens, stepsOn, thumbnailFiles, type CropRect, type DevVariant, type PanelStep } from '../../tools/manifest/dev-walks.ts';
 import { faceDir } from '../../tools/shared/faces.ts';
 import { WORKSPACE } from '../../tools/shared/paths.ts';
 import { ToolError, exitCodeOf, reportFailure } from '../../tools/shared/tool-error.ts';
@@ -1011,7 +1036,7 @@ paf build &lt;face&gt; --dev first.
                       With --shots, the watch the screenshots came from
   --target=&lt;target&gt;   the build to install, for a face that ships several
   --shots=&lt;folder&gt;    crop the screenshots already in a folder rather than walking the emulator.
-                      They are named shot_000.png, shot_001.png, and on, one a step of the walk
+                      They are named shot_000.png, shot_001.png, and on, one a screen of the walk
   --out=&lt;folder&gt;      write the pictures to a folder of their own rather than resources/thumbnails,
                       and leave the generator alone
   -h, --help          print this`;
@@ -1037,6 +1062,9 @@ export type Crop = { shot: string; rect: CropRect; file: string };
 &nbsp;
 /** What happened to one picture. */
 export type CropResult = { file: string; status: 'new' | 'changed' | 'unchanged' };
+&nbsp;
+/** A panel walk as the tool shoots it. */
+export type PanelWalk = { steps: PanelStep[]; variants: DevVariant[]; sizes: Record&lt;string, { crop: CropRect }&gt;; fingerprint: string };
 &nbsp;
 /** A picture's pixels as RGBA bytes, with its width and height. */
 export type Pixels = { data: Buffer; width: number; height: number };
@@ -1121,17 +1149,23 @@ export function checkBuild(header: string | null, headerTime: number, pbwTime: n
 }
 &nbsp;
 /**
- * The pictures a panel walk's screenshots are cut into, one a step.
+ * The pictures a panel walk's screenshots are cut into, one a screen.
  *
- * Step n is shot n, so the first step's panel comes out of shot_000.png. Each is cut where its size
- * sits on the screen, which the panels block says.
+ * Screen n is shot n, so the first screen's panel comes out of shot_000.png. A walk with variants shows
+ * each panel once a variant, back to back, and each picture goes in a folder named after its variant.
+ * Each is cut where its size sits on the screen, which the panels block says.
  *
  * @param steps The steps the watch shows, from stepsOnWatch.
  * @param sizes Where each size sits, from the panels block.
+ * @param variants The walk's variants, or none.
  * @return The crops, in the walk's order.
  */
-export function cropPlan(steps: PanelStep[], sizes: Record&lt;string, { crop: CropRect }&gt;): Crop[] {
-  return steps.map((step, index) =&gt; ({ shot: shotName(index), rect: sizes[step.size].crop, file: `${step.panel}-${step.size}.png` }));
+export function cropPlan(steps: PanelStep[], sizes: Record&lt;string, { crop: CropRect }&gt;, variants: DevVariant[] = []): Crop[] {
+  return panelScreens(steps, variants).map(({ step, variant }, index) =&gt; ({
+    shot: shotName(index),
+    rect: sizes[step.size].crop,
+    file: `${variant ? `${variant.name}/` : ''}${step.panel}-${step.size}.png`,
+  }));
 }
 &nbsp;
 /**
@@ -1170,12 +1204,10 @@ export async function pixelsOf(image: Buffer | string | Sharp): Promise&lt;Pixel
  *
  * @param crops The pictures to cut, from cropPlan.
  * @param shotsDir The folder holding the screenshots.
- * @param outDir The folder the pictures go to, made when it is missing.
+ * @param outDir The folder the pictures go to, made when it is missing, along with a variant's folder in it.
  * @return What happened to each picture, in the order of the crops.
  */
 export async function cropShots(crops: Crop[], shotsDir: string, outDir: string): Promise&lt;CropResult[]&gt; {
-  fs.mkdirSync(outDir, { recursive: true });
-&nbsp;
   const results: CropResult[] = [];
 &nbsp;
   for (const crop of crops) {
@@ -1196,6 +1228,8 @@ export async function cropShots(crops: Crop[], shotsDir: string, outDir: string)
     const file = path.join(outDir, crop.file);
     const before = fs.existsSync(file);
 &nbsp;
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+&nbsp;
     if (before &amp;&amp; samePixels(await pixelsOf(file), cut)) {
       results.push({ file: crop.file, status: 'unchanged' });
       continue;
@@ -1209,13 +1243,13 @@ export async function cropShots(crops: Crop[], shotsDir: string, outDir: string)
 }
 &nbsp;
 /**
- * Takes one screenshot a step of the walk.
+ * Takes one screenshot a screen of the walk.
  *
  * Every step is saved, the same as another or not, since the crop matches shots to steps by their
  * place. The build was checked against the file before it was installed, so the steps are the file's.
  *
  * @param io What taps, waits, shoots, and saves.
- * @param count The walk's steps.
+ * @param count The walk's screens, a step once for each variant it is shown in.
  */
 export function shootSteps(io: WalkIo, count: number): void {
   for (let step = 0; step &lt; count; step++) {
@@ -1253,7 +1287,7 @@ function <span class="fstat-no" title="function not covered" >runGenerator(f</sp
 }
 &nbsp;
 /**
- * The panel walk a face's switches pick: its steps, its sizes, and the fingerprint of what it shows.
+ * The panel walk a face's switches pick: its steps, its variants, its sizes, and the fingerprint of what it shows.
  *
  * Any other walk is refused before its steps are worked out, since working out a step walk checks its
  * settings against the face's keys, which this has no copy of, and that refusal would name a key
@@ -1262,16 +1296,16 @@ function <span class="fstat-no" title="function not covered" >runGenerator(f</sp
  * @param switches The face's switches for a dev build.
  * @param face The face, which a refusal names.
  * @param thumbnails The face's thumbnail file names, which a walk of all its panels steps through.
- * @return The steps, the sizes, and the fingerprint.
+ * @return The steps, the variants, the sizes, and the fingerprint.
  */
-export function panelWalkOf(switches: DevSwitches, face: string, thumbnails: string[]): { steps: PanelStep[]; sizes: Record&lt;string, { crop: CropRect }&gt;; fingerprint: string } {
-  const walk = pickedWalk(switches)?.kind === 'panels' ? resolveWalk(switches, { face, keys: [], defines: {}, thumbnails }) : null;
+export function panelWalkOf(switches: DevSwitches, face: string, thumbnails: string[]): PanelWalk {
+  const walk = pickedWalk(switches)?.kind === 'panels' ? resolveWalk(switches, { face, keys: [], defines: {}, thumbnails, bitmaps: [] }) : null;
 &nbsp;
   if (walk === null || walk.kind !== 'panels' || !switches.panels) {
     throw new ToolError(`the thumbnails come from a panel walk, but ${face}'s walk in paf.dev.config.json is ${switches.walk === null ? <span class="branch-0 cbranch-no" title="branch not covered" >'none' : s</span>witches.walk}. Pick a walk that lists panels, such as { "panels": "all" }, and build with paf build ${face} --dev`);
   }
 &nbsp;
-  return { steps: walk.steps, sizes: switches.panels.sizes, fingerprint: harnessFingerprint(switches, walk) };
+  return { steps: walk.steps, variants: walk.variants, sizes: switches.panels.sizes, fingerprint: harnessFingerprint(switches, walk) };
 }
 &nbsp;
 /**
@@ -1296,7 +1330,7 @@ export function stepsOnWatch(steps: PanelStep[], watch: string, face: string): P
 }
 &nbsp;
 /** The face's panel walk, from the unit's paf.dev.config.json. */
-function <span class="fstat-no" title="function not covered" >panelWalk(f</span>ace: string): { steps: PanelStep[]; sizes: Record&lt;string, { crop: CropRect }&gt;; fingerprint: string } {
+function <span class="fstat-no" title="function not covered" >panelWalk(f</span>ace: string): PanelWalk {
   const switches = <span class="cstat-no" title="statement not covered" >unitDevSwitches(WORKSPACE, face, true);</span>
 &nbsp;
 <span class="cstat-no" title="statement not covered" >  if (!switches) {</span>
@@ -1330,9 +1364,9 @@ async function <span class="fstat-no" title="function not covered" >main(): Prom
     }
 &nbsp;
     const declared = <span class="cstat-no" title="statement not covered" >faceTargetNames(args.face);</span>
-    const { steps: every, sizes, fingerprint } = <span class="cstat-no" title="statement not covered" >panelWalk(args.face);</span>
+    const { steps: every, variants, sizes, fingerprint } = <span class="cstat-no" title="statement not covered" >panelWalk(args.face);</span>
     const steps = <span class="cstat-no" title="statement not covered" >stepsOnWatch(every, args.emulator, args.face);</span>
-    const crops = <span class="cstat-no" title="statement not covered" >cropPlan(steps, sizes);</span>
+    const crops = <span class="cstat-no" title="statement not covered" >cropPlan(steps, sizes, variants);</span>
     let shots: string;
 &nbsp;
 <span class="cstat-no" title="statement not covered" >    if (args.shots !== null) {</span>
@@ -1341,13 +1375,13 @@ async function <span class="fstat-no" title="function not covered" >main(): Prom
 <span class="cstat-no" title="statement not covered" >      shots = outFolder(DEFAULT_SHOTS);</span>
 <span class="cstat-no" title="statement not covered" >      installChecked(args.face, pickTarget(args.face, declared, args.target), args.emulator, fingerprint);</span>
 <span class="cstat-no" title="statement not covered" >      clearOut(shots);</span>
-<span class="cstat-no" title="statement not covered" >      console.log(`&gt;&gt; shooting ${steps.length} steps`);</span>
+<span class="cstat-no" title="statement not covered" >      console.log(`&gt;&gt; shooting ${crops.length} screens`);</span>
 &nbsp;
       // the screenshot waiting to be kept sits outside the shots folder, so a failed step never leaves it there
       const scratch = <span class="cstat-no" title="statement not covered" >fs.mkdtempSync(path.join(os.tmpdir(), 'thumbnails-'));</span>
 &nbsp;
 <span class="cstat-no" title="statement not covered" >      try {</span>
-<span class="cstat-no" title="statement not covered" >        shootSteps(emulatorIo(args.emulator, shots, path.join(scratch, 'candidate.png')), steps.length);</span>
+<span class="cstat-no" title="statement not covered" >        shootSteps(emulatorIo(args.emulator, shots, path.join(scratch, 'candidate.png')), crops.length);</span>
       } finally {
 <span class="cstat-no" title="statement not covered" >        fs.rmSync(scratch, { recursive: true, force: true });</span>
       }
@@ -1389,7 +1423,7 @@ async function <span class="fstat-no" title="function not covered" >main(): Prom
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-21T22:54:26.303Z
+                at 2026-12-27T01:16:19.780Z
             </div>
         <script src="../../../prettify.js"></script>
         <script>

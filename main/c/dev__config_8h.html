@@ -74,36 +74,40 @@
   })();
 </script>
 <!-- site-bar head -->
+<link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="../site-bar.css">
 <!-- /site-bar head -->
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
 <nav class="site-bar" aria-label="Docs site">
-  <a class="site-bar-home" href="../index.html">
-    <img src="../logo.svg" alt="" width="22" height="22" />
-    <span>Pebble App Framework</span>
-  </a>
-  <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
-    <option value="main" selected>main</option>
-  </select>
-  <div class="site-bar-links">
-    <a data-section="how" href="../how/index.html">How It Works</a>
-    <a data-section="paf" href="../paf/index.html">CLI</a>
-    <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
-    <a data-section="ts" href="../ts/index.html">Phone API</a>
-    <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
-    <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
-  </div>
-  <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework">
-    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-      <path
-        d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
-      />
-    </svg>
-    <span>GitHub</span>
-  </a>
-  <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
+  <a class="site-bar-home" href="../index.html">Pebble App Framework</a>
+  <span class="site-bar-hatch" aria-hidden="true"></span>
+  <details class="site-bar-sections" open>
+    <summary><span class="site-bar-here">Device API</span><span class="site-bar-fold">Sections</span></summary>
+    <div class="site-bar-links">
+      <a data-section="how" href="../how/index.html">How It Works</a>
+      <a data-section="paf" href="../paf/index.html">CLI</a>
+      <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
+      <a data-section="ts" href="../ts/index.html">Phone API</a>
+      <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
+      <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
+    </div>
+  </details>
+  <script src="../site-bar.js"></script>
+  <div class="site-bar-tools">
+    <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
+      <option value="main" selected>main</option>
+    </select>
+    <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <path
+          d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
+        />
+      </svg>
+      <span>GitHub</span>
+    </a>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
   <svg viewBox="0 0 14 14" aria-hidden="true">
     <rect class="edge" x="0.75" y="0.75" width="12.5" height="12.5" />
     <rect class="theme-toggle-lit" x="3" y="3" width="4" height="8" />
@@ -111,6 +115,7 @@
   <span class="theme-toggle-label">Theme</span>
 </button>
 
+  </div>
 </nav>
 <div id="titlearea">
 <div id="projectname"><a href="index.html">Pebble App Framework: Device API</a></div>
@@ -201,6 +206,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('dev__config_8h
 <code>#include &quot;<a class="el" href="hrv__log_8h_source.html">health/hrv_log.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="health__store_8h_source.html">io/stores/health_store.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="system__store_8h_source.html">io/stores/system_store.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="readings__store_8h_source.html">io/stores/readings_store.h</a>&quot;</code><br />
 </div>
 <p><a href="dev__config_8h_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
@@ -217,7 +223,9 @@ Data Structures</h2></td></tr>
 <tr class="memitem:DevRun" id="r_DevRun"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structDevRun.html">DevRun</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A run of rows in a table, such as one agenda's events.  <a href="structDevRun.html#details">More...</a><br /></td></tr>
 <tr class="memitem:DevPanel" id="r_DevPanel"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structDevPanel.html">DevPanel</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One screen of a panel walk.  <a href="structDevPanel.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One panel of a panel walk, shown once in each variant it does not skip.  <a href="structDevPanel.html#details">More...</a><br /></td></tr>
+<tr class="memitem:DevVariant" id="r_DevVariant"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structDevVariant.html">DevVariant</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One way a panel walk shows each of its panels.  <a href="structDevVariant.html#details">More...</a><br /></td></tr>
 <tr class="memitem:DevHourReading" id="r_DevHourReading"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structDevHourReading.html">DevHourReading</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One heart rate reading for the day's chart.  <a href="structDevHourReading.html#details">More...</a><br /></td></tr>
 <tr class="memitem:DevHrvReading" id="r_DevHrvReading"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structDevHrvReading.html">DevHrvReading</a></td></tr>
@@ -226,6 +234,8 @@ Data Structures</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One agenda event, placed against the watch's clock when the stores are seeded.  <a href="structDevEvent.html#details">More...</a><br /></td></tr>
 <tr class="memitem:DevHealth" id="r_DevHealth"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structDevHealth.html">DevHealth</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One health seed, with the day's heart rate and the HRV log the store builds from it.  <a href="structDevHealth.html#details">More...</a><br /></td></tr>
+<tr class="memitem:DevReadingStrip" id="r_DevReadingStrip"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structDevReadingStrip.html">DevReadingStrip</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One complication readings seed: the strip, when each time slot falls against the pinned clock, and each slot's icon.  <a href="structDevReadingStrip.html#details">More...</a><br /></td></tr>
 <tr class="memitem:DevSystem" id="r_DevSystem"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structDevSystem.html">DevSystem</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One system seed, with its next alarm counted from when the stores are seeded.  <a href="structDevSystem.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
@@ -253,6 +263,7 @@ Enumerations</h2></td></tr>
 , <b>DEV_STORE_LOCATION</b>
 , <br />
 &#160;&#160;<b>DEV_STORE_CRYPTO</b>
+, <b>DEV_STORE_READINGS</b>
 , <a class="el" href="group__lib__dev.html#gga72f9ed7498486290682f9f71e83a35c2a48645b2e6a5c3efc51e5ae3956b240c2">DEV_STORE_COUNT</a>
 <br />
  }</td></tr>
@@ -262,6 +273,8 @@ Enumerations</h2></td></tr>
 Functions</h2></td></tr>
 <tr class="memitem:gad48bb03bf89822c657c3afd02edebe70" id="r_gad48bb03bf89822c657c3afd02edebe70"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group__lib__dev.html#gad48bb03bf89822c657c3afd02edebe70">dev_show_panel</a> (int panel, int size)</td></tr>
 <tr class="memdesc:gad48bb03bf89822c657c3afd02edebe70"><td class="mdescLeft">&#160;</td><td class="mdescRight">Shows one panel on its own at one size, for a walk that lists panels. The face defines it, and the dev plugin calls it on each step of the walk, then runs the face's theme hook and rebuilds.  <br /></td></tr>
+<tr class="memitem:ga8db570cf37220083d4182303700265c3" id="r_ga8db570cf37220083d4182303700265c3"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group__lib__dev.html#ga8db570cf37220083d4182303700265c3">dev_show_variant</a> (int variant, int panel, int size)</td></tr>
+<tr class="memdesc:ga8db570cf37220083d4182303700265c3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Shows the panel just shown in one variant, for a panel walk with a variant that has an id. The face defines it, and the dev plugin calls it on each screen of such a variant, after the variant's settings and dev_show_panel, then seeds the stores, runs the face's theme hook, and rebuilds.  <br /></td></tr>
 <tr class="memitem:ga4e8d69cd43d2406d1ebbc9d2ae56bc58" id="r_ga4e8d69cd43d2406d1ebbc9d2ae56bc58"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group__lib__dev.html#ga4e8d69cd43d2406d1ebbc9d2ae56bc58">dev_show_layout</a> (const char *layout)</td></tr>
 <tr class="memdesc:ga4e8d69cd43d2406d1ebbc9d2ae56bc58"><td class="mdescLeft">&#160;</td><td class="mdescRight">Shows one whole layout, for a walk with a step that has one. The face defines it, and the dev plugin calls it on each step that has a layout, after the step's settings, then seeds the stores, runs the face's theme hook, and rebuilds. A face whose walks have no layouts leaves it out.  <br /></td></tr>
 <tr class="memitem:gaf30f694e40ab6afd85e1968d4760430a" id="r_gaf30f694e40ab6afd85e1968d4760430a"><td class="memItemLeft">
@@ -269,6 +282,8 @@ static void&#160;</td><td class="memItemRight"><b>dev_config_apply_settings</b> 
 <tr class="memdesc:gaf30f694e40ab6afd85e1968d4760430a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Does nothing with dev mode off. <br /></td></tr>
 <tr class="memitem:ga0e8ac61910770193b47dd05ef3fc5957" id="r_ga0e8ac61910770193b47dd05ef3fc5957"><td class="memItemLeft">static uint8_t&#160;</td><td class="memItemRight"><a class="el" href="group__lib__dev.html#ga0e8ac61910770193b47dd05ef3fc5957">dev_config_pick</a> (<a class="el" href="group__lib__dev.html#ga72f9ed7498486290682f9f71e83a35c2">DevStore</a> store)</td></tr>
 <tr class="memdesc:ga0e8ac61910770193b47dd05ef3fc5957"><td class="mdescLeft">&#160;</td><td class="mdescRight">Has no seeds with dev mode off.  <br /></td></tr>
+<tr class="memitem:gad13522365b30059bb224c0179b7687fe" id="r_gad13522365b30059bb224c0179b7687fe"><td class="memItemLeft">static uint8_t&#160;</td><td class="memItemRight"><a class="el" href="group__lib__dev.html#gad13522365b30059bb224c0179b7687fe">dev_config_date_pick</a> (void)</td></tr>
+<tr class="memdesc:gad13522365b30059bb224c0179b7687fe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pins no date with dev mode off.  <br /></td></tr>
 <tr class="memitem:ga44e8f0128ee27bae8fedcbc7d767e60e" id="r_ga44e8f0128ee27bae8fedcbc7d767e60e"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="group__lib__dev.html#ga44e8f0128ee27bae8fedcbc7d767e60e">dev_config_pin</a> (struct tm *when)</td></tr>
 <tr class="memdesc:ga44e8f0128ee27bae8fedcbc7d767e60e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Leaves the time alone with dev mode off.  <br /></td></tr>
 <tr class="memitem:gaca1272da503307b016c82d6507b5097d" id="r_gaca1272da503307b016c82d6507b5097d"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="group__lib__dev.html#gaca1272da503307b016c82d6507b5097d">dev_config_seed</a> (<a class="el" href="group__lib__dev.html#ga72f9ed7498486290682f9f71e83a35c2">DevStore</a> store)</td></tr>
@@ -281,7 +296,7 @@ static void&#160;</td><td class="memItemRight"><b>dev_config_apply_settings</b> 
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>What a dev build takes from the unit's paf.dev.config.json beyond the walk: the clock and date each screen pins, the settings it applies at launch, the readings it seeds in place of the fixture, and the steps of a walk the file lays out as a list. </p>
 <p>paf build &ndash;dev writes the face's share of the file into a header the build puts beside the settings page's, and <a class="el" href="dev__config_8c.html" title="The part of the dev harness the unit&#39;s paf.dev.config.json lays out: the settings applied at launch,...">dev_config.c</a> is the only file that includes it. The harness in <a class="el" href="dev__walk_8c.html" title="The shared dev harness. It seeds the stores from a fixed fixture, or from the unit&#39;s paf....">dev_walk.c</a> asks here before it seeds each store, and runs a listed walk through here, so a face reaches all of it through the hooks in <a class="el" href="dev__hooks_8h.html" title="The calls a face makes to run the dev harness, and the switches they read. The build sets the switche...">dev_hooks.h</a>. With dev mode off every call here is an empty inline, and <a class="el" href="dev__config_8c.html" title="The part of the dev harness the unit&#39;s paf.dev.config.json lays out: the settings applied at launch,...">dev_config.c</a> compiles to nothing.</p>
-<p>A face whose walk lists panels defines dev_show_panel, and one whose walk has a step with a layout defines dev_show_layout. A dev build whose walk needs one the face lacks stops at the link, naming it, and a walk that needs neither links without them. </p>
+<p>A face whose walk lists panels defines dev_show_panel, one whose panel walk has a variant with an id defines dev_show_variant, and one whose walk has a step with a layout defines dev_show_layout. A dev build whose walk needs one the face lacks stops at the link, naming it, and a walk that needs none links without them. </p>
 </div></div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">

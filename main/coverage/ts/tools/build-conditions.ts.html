@@ -18,38 +18,41 @@
 <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
 <script src="../../../theme.js"></script>
 <script src="../../../versions.js"></script>
+<link rel="stylesheet" href="../../../tokens.css">
 <link rel="stylesheet" href="../../../site-bar.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
 <link rel="stylesheet" href="../../../coverage.css">
 <!-- /site-bar head -->
 </head>
     
 <body>
 <nav class="site-bar" aria-label="Docs site">
-  <a class="site-bar-home" href="../../../index.html">
-    <img src="../../../logo.svg" alt="" width="22" height="22" />
-    <span>Pebble App Framework</span>
-  </a>
-  <select class="site-bar-version" aria-label="Docs version" data-root="../../../" disabled>
-    <option value="main" selected>main</option>
-  </select>
-  <div class="site-bar-links">
-    <a data-section="how" href="../../../how/index.html">How It Works</a>
-    <a data-section="paf" href="../../../paf/index.html">CLI</a>
-    <a data-section="c" href="../../../c/index.html">Device API</a>
-    <a data-section="ts" href="../../../ts/index.html">Phone API</a>
-    <a data-section="coverage-c" href="../../../coverage/c/index.html">C Coverage</a>
-    <a data-section="coverage-ts" aria-current="location" href="../../../coverage/ts/index.html">TS Coverage</a>
-  </div>
-  <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework">
-    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-      <path
-        d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
-      />
-    </svg>
-    <span>GitHub</span>
-  </a>
-  <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
+  <a class="site-bar-home" href="../../../index.html">Pebble App Framework</a>
+  <span class="site-bar-hatch" aria-hidden="true"></span>
+  <details class="site-bar-sections" open>
+    <summary><span class="site-bar-here">TS Coverage</span><span class="site-bar-fold">Sections</span></summary>
+    <div class="site-bar-links">
+      <a data-section="how" href="../../../how/index.html">How It Works</a>
+      <a data-section="paf" href="../../../paf/index.html">CLI</a>
+      <a data-section="c" href="../../../c/index.html">Device API</a>
+      <a data-section="ts" href="../../../ts/index.html">Phone API</a>
+      <a data-section="coverage-c" href="../../../coverage/c/index.html">C Coverage</a>
+      <a data-section="coverage-ts" aria-current="location" href="../../../coverage/ts/index.html">TS Coverage</a>
+    </div>
+  </details>
+  <script src="../../../site-bar.js"></script>
+  <div class="site-bar-tools">
+    <select class="site-bar-version" aria-label="Docs version" data-root="../../../" disabled>
+      <option value="main" selected>main</option>
+    </select>
+    <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <path
+          d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
+        />
+      </svg>
+      <span>GitHub</span>
+    </a>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
   <svg viewBox="0 0 14 14" aria-hidden="true">
     <rect class="edge" x="0.75" y="0.75" width="12.5" height="12.5" />
     <rect class="theme-toggle-lit" x="3" y="3" width="4" height="8" />
@@ -57,6 +60,7 @@
   <span class="theme-toggle-label">Theme</span>
 </button>
 
+  </div>
 </nav>
 <div class='wrapper'>
     <div class='pad1'>
@@ -64,9 +68,9 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">88.37% </span>
+                <span class="strong">90.09% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>76/86</span>
+                <span class='fraction'>91/101</span>
             </div>
         
             
@@ -78,16 +82,16 @@
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">82.35% </span>
+                <span class="strong">81.25% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>14/17</span>
+                <span class='fraction'>13/16</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">89.02% </span>
+                <span class="strong">90.72% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>73/82</span>
+                <span class='fraction'>88/97</span>
             </div>
         
             
@@ -403,7 +407,21 @@
 <a name='L297'></a><a href='#L297'>297</a>
 <a name='L298'></a><a href='#L298'>298</a>
 <a name='L299'></a><a href='#L299'>299</a>
-<a name='L300'></a><a href='#L300'>300</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L300'></a><a href='#L300'>300</a>
+<a name='L301'></a><a href='#L301'>301</a>
+<a name='L302'></a><a href='#L302'>302</a>
+<a name='L303'></a><a href='#L303'>303</a>
+<a name='L304'></a><a href='#L304'>304</a>
+<a name='L305'></a><a href='#L305'>305</a>
+<a name='L306'></a><a href='#L306'>306</a>
+<a name='L307'></a><a href='#L307'>307</a>
+<a name='L308'></a><a href='#L308'>308</a>
+<a name='L309'></a><a href='#L309'>309</a>
+<a name='L310'></a><a href='#L310'>310</a>
+<a name='L311'></a><a href='#L311'>311</a>
+<a name='L312'></a><a href='#L312'>312</a>
+<a name='L313'></a><a href='#L313'>313</a>
+<a name='L314'></a><a href='#L314'>314</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -629,44 +647,58 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">28x</span>
+<span class="cline-any cline-yes">38x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">28x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">7x</span>
+<span class="cline-any cline-yes">38x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -945,6 +977,29 @@ export function buildWireCaps(caps: typeof WIRE_CAPS, nightBit: number): string 
   entry('MUSIC_ART_SIDE_MAX', caps.MUSIC_ART_SIDE_MAX, 'How wide or tall now playing art can be, in pixels');
   entry('MUSIC_ART_COLOURS_MAX', caps.MUSIC_ART_COLOURS_MAX, 'How many colours now playing art\'s palette can hold');
   lines.push('');
+  entry('READINGS_SLOTS_MAX', caps.READINGS_SLOTS_MAX, 'How many plugin readings the readings strip carries, which a face\'s complications and Plugin panel fields share');
+  entry('READINGS_COMPLICATIONS', caps.READINGS_COMPLICATIONS, 'How many complications the Pebble app keeps, the slots of a face without Plugin panels');
+  entry('READINGS_PANELS_MAX', caps.READINGS_PANELS_MAX, 'How many Plugin panels a face can place, one watch number each');
+  entry('READINGS_PANELS_LEN', caps.READINGS_PANELS_TEXT_MAX + 1, `The READINGS_PANELS text, ${caps.READINGS_PANELS_TEXT_MAX} characters plus its terminator`);
+  entry('READINGS_KEPT_LEN', caps.READINGS_KEPT_MAX + 1, `The text the watch keeps its placed Plugin panels in, ${caps.READINGS_KEPT_MAX} UTF-8 bytes plus its terminator`);
+  entry('READINGS_NAME_LEN', caps.READINGS_NAME_MAX + 1, `A reading's instance name, ${caps.READINGS_NAME_MAX} UTF-8 bytes plus its terminator`);
+  entry('READINGS_LABEL_LEN', caps.READINGS_LABEL_MAX + 1, `A reading's label, ${caps.READINGS_LABEL_MAX} UTF-8 bytes plus its terminator`);
+  entry('READINGS_VALUE_LEN', caps.READINGS_VALUE_MAX + 1, `A reading's value, ${caps.READINGS_VALUE_MAX} UTF-8 bytes plus its terminator`);
+  entry('READINGS_UNIT_LEN', caps.READINGS_UNIT_MAX + 1, `A reading's unit, ${caps.READINGS_UNIT_MAX} UTF-8 bytes plus its terminator`);
+  entry('READINGS_NOTE_LEN', caps.READINGS_NOTE_MAX + 1, `A reading's note, ${caps.READINGS_NOTE_MAX} UTF-8 bytes plus its terminator`);
+  entry('READINGS_NOTE_BREAK', caps.READINGS_NOTE_BREAK, 'The character between a note\'s two parts, the OF line and its word');
+  entry('READINGS_ICON_SIDE_MAX', caps.READINGS_ICON_SIDE_MAX, 'How wide or tall a reading\'s icon can be, in pixels');
+  entry('READINGS_ASK_FRESH', `0x${caps.READINGS_ASK_FRESH.toString(16).toUpperCase()}`, 'Set in the readings ask when the watch may be missing what the phone sent, so it all goes again');
+  entry('READINGS_NO_GAUGE', caps.READINGS_NO_GAUGE, 'A reading with no range, so the watch draws no bar');
+  entry('READINGS_KIND_EMPTY', caps.READINGS_KIND_EMPTY, 'A slot with no pick in it');
+  entry('READINGS_KIND_TEXT', caps.READINGS_KIND_TEXT, 'A reading shown as its text');
+  entry('READINGS_KIND_NUMBER', caps.READINGS_KIND_NUMBER, 'A number, with its unit and a gauge when it has a range');
+  entry('READINGS_KIND_TIMESTAMP', caps.READINGS_KIND_TIMESTAMP, 'A moment, which the watch writes from its epoch');
+  entry('READINGS_KIND_BOOLEAN', caps.READINGS_KIND_BOOLEAN, 'A yes or no reading, sent as ON or OFF');
+  entry('READINGS_KIND_WAITING', caps.READINGS_KIND_WAITING, 'A pick waiting on a permission');
+  entry('READINGS_KIND_NO_PLUGIN', caps.READINGS_KIND_NO_PLUGIN, 'A pick no plugin on the phone can read');
+  entry('READINGS_KIND_UNAVAILABLE', caps.READINGS_KIND_UNAVAILABLE, 'A pick nothing can serve or the face can draw');
+  lines.push('');
   entry('PHONE_NO_LEVEL', caps.PHONE_NO_LEVEL, 'The phone\'s battery level for no reading');
   entry('WIRE_NO_PLUGIN', caps.NO_PLUGIN_MARKER, 'Sent in place of a plugin reading while nothing on the phone serves it');
   lines.push('');
@@ -956,16 +1011,7 @@ export function buildWireCaps(caps: typeof WIRE_CAPS, nightBit: number): string 
   entry('SETTINGS_REQUEST_FULL', caps.SETTINGS_REQUEST_FULL, 'A settings request for the watch\'s whole snapshot');
   entry('SETTINGS_REQUEST_FRESH', caps.SETTINGS_REQUEST_FRESH, 'A settings request for only whether the watch booted empty');
   lines.push('');
-  entry('FRAME_WIRE_VERSION', caps.FRAME_WIRE_VERSION, 'The version both served frame messages open with');
-  entry('FRAME_WIRE_UNIT', caps.FRAME_CHUNK_UNIT, 'A served frame chunk starts on a multiple of this, the most one persist value holds');
-  entry('FRAME_WIRE_MAX_WANT', caps.FRAME_WANT_MAX, 'How many frames one request asks for');
-  entry('FRAME_WIRE_SLOT_UNITS', caps.FRAME_SLOT_UNITS, 'How many chunk units one kept frame can take');
-  entry('FRAME_WIRE_NOT_AVAILABLE', caps.FRAME_NOT_AVAILABLE, 'The flag on a chunk for a frame the phone does not have');
-  caps.FRAME_PLATFORMS.forEach((platform, code) =&gt; {
-    entry(`FRAME_PLATFORM_${platform.toUpperCase()}`, code, `The code a request carries from ${platform}`);
-  });
 &nbsp;
-  lines.push('');
   return lines.join('\n');
 }
 &nbsp;
@@ -1008,7 +1054,7 @@ function <span class="fstat-no" title="function not covered" >main() {</span>
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-21T22:54:26.303Z
+                at 2026-12-27T01:16:19.780Z
             </div>
         <script src="../prettify.js"></script>
         <script>

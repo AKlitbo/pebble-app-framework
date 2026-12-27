@@ -24,7 +24,13 @@
   // the same page in another version, or that version's home page when the page is not in it
   function go(site, version) {
     var home = new URL('../' + version + '/', site);
-    var same = new URL(pageInside(site), home);
+    // the path is whatever address landed here, the 404 page included, so a crafted one such as //elsewhere
+    // could point outside the docs. anything that leaves this version's folder goes to its home page
+    var same = new URL('./' + pageInside(site), home);
+    if (same.origin !== home.origin || same.pathname.indexOf(home.pathname) !== 0) {
+      location.href = home.href;
+      return;
+    }
     fetch(same, { method: 'HEAD' })
       .then(function (response) {
         location.href = response.ok ? same.href : home.href;

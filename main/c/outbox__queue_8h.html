@@ -74,36 +74,40 @@
   })();
 </script>
 <!-- site-bar head -->
+<link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="../site-bar.css">
 <!-- /site-bar head -->
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
 <nav class="site-bar" aria-label="Docs site">
-  <a class="site-bar-home" href="../index.html">
-    <img src="../logo.svg" alt="" width="22" height="22" />
-    <span>Pebble App Framework</span>
-  </a>
-  <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
-    <option value="main" selected>main</option>
-  </select>
-  <div class="site-bar-links">
-    <a data-section="how" href="../how/index.html">How It Works</a>
-    <a data-section="paf" href="../paf/index.html">CLI</a>
-    <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
-    <a data-section="ts" href="../ts/index.html">Phone API</a>
-    <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
-    <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
-  </div>
-  <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework">
-    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-      <path
-        d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
-      />
-    </svg>
-    <span>GitHub</span>
-  </a>
-  <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
+  <a class="site-bar-home" href="../index.html">Pebble App Framework</a>
+  <span class="site-bar-hatch" aria-hidden="true"></span>
+  <details class="site-bar-sections" open>
+    <summary><span class="site-bar-here">Device API</span><span class="site-bar-fold">Sections</span></summary>
+    <div class="site-bar-links">
+      <a data-section="how" href="../how/index.html">How It Works</a>
+      <a data-section="paf" href="../paf/index.html">CLI</a>
+      <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
+      <a data-section="ts" href="../ts/index.html">Phone API</a>
+      <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
+      <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
+    </div>
+  </details>
+  <script src="../site-bar.js"></script>
+  <div class="site-bar-tools">
+    <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
+      <option value="main" selected>main</option>
+    </select>
+    <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <path
+          d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
+        />
+      </svg>
+      <span>GitHub</span>
+    </a>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
   <svg viewBox="0 0 14 14" aria-hidden="true">
     <rect class="edge" x="0.75" y="0.75" width="12.5" height="12.5" />
     <rect class="theme-toggle-lit" x="3" y="3" width="4" height="8" />
@@ -111,6 +115,7 @@
   <span class="theme-toggle-label">Theme</span>
 </button>
 
+  </div>
 </nav>
 <div id="titlearea">
 <div id="projectname"><a href="index.html">Pebble App Framework: Device API</a></div>
@@ -221,11 +226,11 @@ Macros</h2></td></tr>
 <tr class="memitem:ga2ae89e5840ceb52b80e66a2f58beb43b" id="r_ga2ae89e5840ceb52b80e66a2f58beb43b"><td class="memItemLeft">
 #define&#160;</td><td class="memItemRight"><b>OUTBOX_CRYPTO_SLOTS</b>&#160;&#160;&#160;0</td></tr>
 <tr class="memdesc:ga2ae89e5840ceb52b80e66a2f58beb43b"><td class="mdescLeft">&#160;</td><td class="mdescRight">no crypto request on this face <br /></td></tr>
-<tr class="memitem:gac8c184cfe3893001ce0b357073c20ac4" id="r_gac8c184cfe3893001ce0b357073c20ac4"><td class="memItemLeft">
-#define&#160;</td><td class="memItemRight"><b>OUTBOX_FRAMES_SLOTS</b>&#160;&#160;&#160;0</td></tr>
-<tr class="memdesc:gac8c184cfe3893001ce0b357073c20ac4"><td class="mdescLeft">&#160;</td><td class="mdescRight">no served frames on this face <br /></td></tr>
+<tr class="memitem:ga3750e442c6dc44c69e82ec03a385c677" id="r_ga3750e442c6dc44c69e82ec03a385c677"><td class="memItemLeft">
+#define&#160;</td><td class="memItemRight"><b>OUTBOX_READINGS_SLOTS</b>&#160;&#160;&#160;0</td></tr>
+<tr class="memdesc:ga3750e442c6dc44c69e82ec03a385c677"><td class="mdescLeft">&#160;</td><td class="mdescRight">no readings request on this face <br /></td></tr>
 <tr class="memitem:gacb075235dabec7bf871cfc5698a42526" id="r_gacb075235dabec7bf871cfc5698a42526"><td class="memItemLeft">
-#define&#160;</td><td class="memItemRight"><b>OUTBOX_QUEUE_MAX</b>&#160;&#160;&#160;(6 + <a class="el" href="group__lib__io.html#gadaf079e1656e97a39ec7774e22eb9703">OUTBOX_PHONE_SLOTS</a> + <a class="el" href="group__lib__io.html#ga96bed56e5b3532f2e5e466e3270c88c3">OUTBOX_MUSIC_SLOTS</a> + <a class="el" href="group__lib__io.html#ga2ae89e5840ceb52b80e66a2f58beb43b">OUTBOX_CRYPTO_SLOTS</a> + <a class="el" href="group__lib__io.html#gac8c184cfe3893001ce0b357073c20ac4">OUTBOX_FRAMES_SLOTS</a>)</td></tr>
+#define&#160;</td><td class="memItemRight"><b>OUTBOX_QUEUE_MAX</b>&#160;&#160;&#160;(6 + <a class="el" href="group__lib__io.html#gadaf079e1656e97a39ec7774e22eb9703">OUTBOX_PHONE_SLOTS</a> + <a class="el" href="group__lib__io.html#ga96bed56e5b3532f2e5e466e3270c88c3">OUTBOX_MUSIC_SLOTS</a> + <a class="el" href="group__lib__io.html#ga2ae89e5840ceb52b80e66a2f58beb43b">OUTBOX_CRYPTO_SLOTS</a> + <a class="el" href="group__lib__io.html#ga3750e442c6dc44c69e82ec03a385c677">OUTBOX_READINGS_SLOTS</a>)</td></tr>
 <tr class="memdesc:gacb075235dabec7bf871cfc5698a42526"><td class="mdescLeft">&#160;</td><td class="mdescRight">Most jobs the work queue or the failed set holds at once. <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
@@ -241,8 +246,8 @@ Enumerations</h2></td></tr>
 , <a class="el" href="group__lib__io.html#gga247b62ae1a0fa87cef6e3e8b7f738f17ad6a78861619811337738c08f22a0b1e2">OUTBOX_PHONE</a>
 , <a class="el" href="group__lib__io.html#gga247b62ae1a0fa87cef6e3e8b7f738f17a5d61cb24ce9b5121048d838f523ae81f">OUTBOX_MUSIC</a>
 , <br />
-&#160;&#160;<a class="el" href="group__lib__io.html#gga247b62ae1a0fa87cef6e3e8b7f738f17a9891bb012ea027ddba018ec43085f41e">OUTBOX_FRAMES</a>
-, <a class="el" href="group__lib__io.html#gga247b62ae1a0fa87cef6e3e8b7f738f17a451f37dfc9dc5e2d1e57ba5ddbf59c08">OUTBOX_CRYPTO</a>
+&#160;&#160;<a class="el" href="group__lib__io.html#gga247b62ae1a0fa87cef6e3e8b7f738f17a451f37dfc9dc5e2d1e57ba5ddbf59c08">OUTBOX_CRYPTO</a>
+, <a class="el" href="group__lib__io.html#gga247b62ae1a0fa87cef6e3e8b7f738f17a31c1c24e315d8733e64617dfcb5a72b4">OUTBOX_READINGS</a>
 <br />
  }</td></tr>
 <tr class="memdesc:ga247b62ae1a0fa87cef6e3e8b7f738f17"><td class="mdescLeft">&#160;</td><td class="mdescRight">What an outbox job sends.  <a href="group__lib__io.html#ga247b62ae1a0fa87cef6e3e8b7f738f17">More...</a><br /></td></tr>
@@ -261,6 +266,8 @@ Functions</h2></td></tr>
 <tr class="memdesc:ga219aad77cbe9215d9c3cd1aacd33a457"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add a job to the work queue unless its kind is already pending.  <br /></td></tr>
 <tr class="memitem:ga61f141d0e03b5998406b6e8ba6001f37" id="r_ga61f141d0e03b5998406b6e8ba6001f37"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="group__lib__io.html#ga61f141d0e03b5998406b6e8ba6001f37">outbox_queued</a> (const <a class="el" href="structOutboxQueue.html">OutboxQueue</a> *outbox, <a class="el" href="group__lib__io.html#ga247b62ae1a0fa87cef6e3e8b7f738f17">OutboxKind</a> kind)</td></tr>
 <tr class="memdesc:ga61f141d0e03b5998406b6e8ba6001f37"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether this kind is waiting in the work queue, leaving the flight slot and the failed set out.  <br /></td></tr>
+<tr class="memitem:ga3cce5694e5e68786ffd45d9cbda6c365" id="r_ga3cce5694e5e68786ffd45d9cbda6c365"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="group__lib__io.html#ga3cce5694e5e68786ffd45d9cbda6c365">outbox_unwritten</a> (const <a class="el" href="structOutboxQueue.html">OutboxQueue</a> *outbox, <a class="el" href="group__lib__io.html#ga247b62ae1a0fa87cef6e3e8b7f738f17">OutboxKind</a> kind)</td></tr>
+<tr class="memdesc:ga3cce5694e5e68786ffd45d9cbda6c365"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether a job of this kind is still to be written, queued or held after a nack. The one in flight is already written, so it is left out.  <br /></td></tr>
 <tr class="memitem:ga0a47c1a67c21a2a9d395230901f44f42" id="r_ga0a47c1a67c21a2a9d395230901f44f42"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="group__lib__io.html#ga0a47c1a67c21a2a9d395230901f44f42">outbox_push_changed</a> (<a class="el" href="structOutboxQueue.html">OutboxQueue</a> *outbox, <a class="el" href="group__lib__io.html#ga247b62ae1a0fa87cef6e3e8b7f738f17">OutboxKind</a> kind, int retries)</td></tr>
 <tr class="memdesc:ga0a47c1a67c21a2a9d395230901f44f42"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add a job for a request whose message has changed since it was last written, such as an ask that turned into a release.  <br /></td></tr>
 <tr class="memitem:gaa5025f0a1f281cb9b6b3f74c2a7f7481" id="r_gaa5025f0a1f281cb9b6b3f74c2a7f7481"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="group__lib__io.html#gaa5025f0a1f281cb9b6b3f74c2a7f7481">outbox_pop_front</a> (<a class="el" href="structOutboxQueue.html">OutboxQueue</a> *outbox)</td></tr>

@@ -16,9 +16,11 @@ var searchData=
   ['enginebuild_13',['EngineBuild',['../group__lib__ui.html#gafb4e0c889ad43fc740ce8968464eead4',1,'engine.h']]],
   ['engineslot_14',['EngineSlot',['../structEngineSlot.html',1,'']]],
   ['enqueue_15',['enqueue',['../appmessage_8c.html#a4d5c99898dbd4b6c81ee21ab84e99965',1,'appmessage.c']]],
-  ['enqueue_5fshown_16',['enqueue_shown',['../appmessage_8c.html#a0634e145e1fa9873a56bbc18a35e01f8',1,'appmessage.c']]],
-  ['entries_17',['entries',['../structCallbackList.html#a7cb0e28a0c100340f47600574a57e79a',1,'CallbackList']]],
-  ['enum_5fcount_18',['enum_count',['../structSettingField.html#a1b26f28a04acef7e3ea2af0b7e1f1707',1,'SettingField']]],
-  ['enum_5ftext_19',['enum_text',['../settings_8c.html#a895927e65d1e699baf9e552d266c02cc',1,'settings.c']]],
-  ['event_20',['event',['../structCalendarStrip.html#ab1ebd00551b1b306009bf85fca08746e',1,'CalendarStrip::event'],['../structCalendarPersist.html#aec7795407c3e51ac596988c7e65e4ad1',1,'CalendarPersist::event']]]
+  ['enqueue_5fchanged_16',['enqueue_changed',['../appmessage_8c.html#a7f7526b9f4174ab6b33098e167798af3',1,'appmessage.c']]],
+  ['enqueue_5fshown_17',['enqueue_shown',['../appmessage_8c.html#a0634e145e1fa9873a56bbc18a35e01f8',1,'appmessage.c']]],
+  ['entries_18',['entries',['../structCallbackList.html#a7cb0e28a0c100340f47600574a57e79a',1,'CallbackList']]],
+  ['enum_5fcount_19',['enum_count',['../structSettingField.html#a1b26f28a04acef7e3ea2af0b7e1f1707',1,'SettingField']]],
+  ['enum_5ftext_20',['enum_text',['../settings_8c.html#a895927e65d1e699baf9e552d266c02cc',1,'settings.c']]],
+  ['epoch_21',['epoch',['../structReadingSlot.html#a0e7c032000ed2bc0f2c4796ee1c48bd6',1,'ReadingSlot']]],
+  ['event_22',['event',['../structCalendarStrip.html#ab1ebd00551b1b306009bf85fca08746e',1,'CalendarStrip::event'],['../structCalendarPersist.html#aec7795407c3e51ac596988c7e65e4ad1',1,'CalendarPersist::event']]]
 ];

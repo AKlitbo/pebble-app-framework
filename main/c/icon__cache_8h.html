@@ -74,36 +74,40 @@
   })();
 </script>
 <!-- site-bar head -->
+<link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="../site-bar.css">
 <!-- /site-bar head -->
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
 <nav class="site-bar" aria-label="Docs site">
-  <a class="site-bar-home" href="../index.html">
-    <img src="../logo.svg" alt="" width="22" height="22" />
-    <span>Pebble App Framework</span>
-  </a>
-  <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
-    <option value="main" selected>main</option>
-  </select>
-  <div class="site-bar-links">
-    <a data-section="how" href="../how/index.html">How It Works</a>
-    <a data-section="paf" href="../paf/index.html">CLI</a>
-    <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
-    <a data-section="ts" href="../ts/index.html">Phone API</a>
-    <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
-    <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
-  </div>
-  <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework">
-    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-      <path
-        d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
-      />
-    </svg>
-    <span>GitHub</span>
-  </a>
-  <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
+  <a class="site-bar-home" href="../index.html">Pebble App Framework</a>
+  <span class="site-bar-hatch" aria-hidden="true"></span>
+  <details class="site-bar-sections" open>
+    <summary><span class="site-bar-here">Device API</span><span class="site-bar-fold">Sections</span></summary>
+    <div class="site-bar-links">
+      <a data-section="how" href="../how/index.html">How It Works</a>
+      <a data-section="paf" href="../paf/index.html">CLI</a>
+      <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
+      <a data-section="ts" href="../ts/index.html">Phone API</a>
+      <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
+      <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
+    </div>
+  </details>
+  <script src="../site-bar.js"></script>
+  <div class="site-bar-tools">
+    <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
+      <option value="main" selected>main</option>
+    </select>
+    <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <path
+          d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
+        />
+      </svg>
+      <span>GitHub</span>
+    </a>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
   <svg viewBox="0 0 14 14" aria-hidden="true">
     <rect class="edge" x="0.75" y="0.75" width="12.5" height="12.5" />
     <rect class="theme-toggle-lit" x="3" y="3" width="4" height="8" />
@@ -111,6 +115,7 @@
   <span class="theme-toggle-label">Theme</span>
 </button>
 
+  </div>
 </nav>
 <div id="titlearea">
 <div id="projectname"><a href="index.html">Pebble App Framework: Device API</a></div>
@@ -195,7 +200,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('icon__cache_8h
 </div><!--header-->
 <div class="contents">
 
-<p>A small load-once icon store keyed by resource id, shared across a face so each icon picture loads a single time and frees in one place. Alongside it sits the palette tint and an optional auto-trim that measures each icon's transparent border so a caller can pin the visible art instead of the padded bitmap box.  
+<p>A small load-once icon store keyed by resource id, shared across a face so each icon picture loads a single time and frees in one place. Alongside it sits the palette tint and an auto-trim that measures each icon's transparent border so a caller can pin the visible art instead of the padded bitmap box.  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &lt;pebble.h&gt;</code><br />
 </div>
@@ -208,8 +213,6 @@ Data Structures</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
 Macros</h2></td></tr>
-<tr class="memitem:ga0218b6d868d6c02e798e1f43e04a8d28" id="r_ga0218b6d868d6c02e798e1f43e04a8d28"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="group__lib__ui.html#ga0218b6d868d6c02e798e1f43e04a8d28">ICON_AUTOTRIM</a>&#160;&#160;&#160;1</td></tr>
-<tr class="memitem:gacd235799baa707d5f8b99169732c0625" id="r_gacd235799baa707d5f8b99169732c0625"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="group__lib__ui.html#gacd235799baa707d5f8b99169732c0625">ICON_TRIM_LOG</a>&#160;&#160;&#160;0</td></tr>
 <tr class="memitem:ga0d203af7c19ae9fa9a8a3722f2605988" id="r_ga0d203af7c19ae9fa9a8a3722f2605988"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="group__lib__ui.html#ga0d203af7c19ae9fa9a8a3722f2605988">ICON_IN_PACK</a>(pack,  index)</td></tr>
 <tr class="memdesc:ga0d203af7c19ae9fa9a8a3722f2605988"><td class="mdescLeft">&#160;</td><td class="mdescRight">The id of one icon in a pack, which every call here takes in place of a resource id.  <br /></td></tr>
 </table><table class="memberdecls">
@@ -220,9 +223,9 @@ Functions</h2></td></tr>
 <tr class="memitem:gaa15abf7931b6be2b608974a6c263c56e" id="r_gaa15abf7931b6be2b608974a6c263c56e"><td class="memItemLeft">GSize&#160;</td><td class="memItemRight"><a class="el" href="group__lib__ui.html#gaa15abf7931b6be2b608974a6c263c56e">icon_size</a> (uint32_t res)</td></tr>
 <tr class="memdesc:gaa15abf7931b6be2b608974a6c263c56e"><td class="mdescLeft">&#160;</td><td class="mdescRight">The size of an icon in pixels. Gives back GSize(0,0) if it could not load.  <br /></td></tr>
 <tr class="memitem:ga2040f8e16081e8b48289641c6914c73f" id="r_ga2040f8e16081e8b48289641c6914c73f"><td class="memItemLeft"><a class="el" href="structIconMargins.html">IconMargins</a>&#160;</td><td class="memItemRight"><a class="el" href="group__lib__ui.html#ga2040f8e16081e8b48289641c6914c73f">icon_margins</a> (uint32_t res)</td></tr>
-<tr class="memdesc:ga2040f8e16081e8b48289641c6914c73f"><td class="mdescLeft">&#160;</td><td class="mdescRight">The measured transparent margins of a cached icon. Loads and measures it the first time, then returns the cached numbers. All zero when auto-trim is off or the icon could not load.  <br /></td></tr>
+<tr class="memdesc:ga2040f8e16081e8b48289641c6914c73f"><td class="mdescLeft">&#160;</td><td class="mdescRight">The measured transparent margins of a cached icon. Loads and measures it the first time, then returns the cached numbers. All zero when the icon could not load.  <br /></td></tr>
 <tr class="memitem:gabad4c43378e5bd3628da4131b2343ad5" id="r_gabad4c43378e5bd3628da4131b2343ad5"><td class="memItemLeft"><a class="el" href="structIconMargins.html">IconMargins</a>&#160;</td><td class="memItemRight"><a class="el" href="group__lib__ui.html#gabad4c43378e5bd3628da4131b2343ad5">icon_margins_of</a> (GBitmap *bmp)</td></tr>
-<tr class="memdesc:gabad4c43378e5bd3628da4131b2343ad5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Measures the transparent margins of any bitmap, for icons that live outside the shared cache such as a weather picture that reloads as the weather changes. All zero when auto-trim is off or the bitmap is NULL.  <br /></td></tr>
+<tr class="memdesc:gabad4c43378e5bd3628da4131b2343ad5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Measures the transparent margins of any bitmap, for icons that live outside the shared cache such as a weather picture that reloads as the weather changes. All zero when the bitmap is NULL or fully see-through.  <br /></td></tr>
 <tr class="memitem:gafa86e8ce9e0e424a0bb3b08e7dd3c04e" id="r_gafa86e8ce9e0e424a0bb3b08e7dd3c04e"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group__lib__ui.html#gafa86e8ce9e0e424a0bb3b08e7dd3c04e">icon_tint</a> (GBitmap *bmp, GColor color)</td></tr>
 <tr class="memdesc:gafa86e8ce9e0e424a0bb3b08e7dd3c04e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Paints an icon a different colour. It only works on icons saved as little colour-table pictures. Other kinds it just leaves alone. The see-through pixels stay see-through so the edges keep looking clean.  <br /></td></tr>
 <tr class="memitem:gab859f1d276edd74cad316c2b811d79cc" id="r_gab859f1d276edd74cad316c2b811d79cc"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group__lib__ui.html#gab859f1d276edd74cad316c2b811d79cc">icon_align_trim</a> (GAlign align, <a class="el" href="structIconMargins.html">IconMargins</a> margins, int *trim_dx, int *trim_dy)</td></tr>
@@ -232,7 +235,7 @@ void&#160;</td><td class="memItemRight"><b>icons_cleanup</b> (void)</td></tr>
 <tr class="memdesc:ga3b5138fb45e8c6ce2ed2648318eefdab"><td class="mdescLeft">&#160;</td><td class="mdescRight">Frees every icon picture in the cache. <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>A small load-once icon store keyed by resource id, shared across a face so each icon picture loads a single time and frees in one place. Alongside it sits the palette tint and an optional auto-trim that measures each icon's transparent border so a caller can pin the visible art instead of the padded bitmap box. </p>
+<div class="textblock"><p>A small load-once icon store keyed by resource id, shared across a face so each icon picture loads a single time and frees in one place. Alongside it sits the palette tint and an auto-trim that measures each icon's transparent border so a caller can pin the visible art instead of the padded bitmap box. </p>
 </div></div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">

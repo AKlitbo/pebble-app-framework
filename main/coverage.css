@@ -2,8 +2,9 @@
  *
  * build-site.ts links this after each report's own stylesheet, so these rules win over theirs.
  *
- * gcovr keeps most of its colours in variables on the html element's theme class, so its look is mostly new
- * values for those. Vitest's report writes its colours straight into its rules, so those are overridden one
+ * The site's colours and fonts come from tokens.css, which build-site.ts links before this. gcovr keeps
+ * most of its colours in variables on the html element's theme class, so its look is mostly new values
+ * for those. Vitest's report writes its colours straight into its rules, so those are overridden one
  * by one. Both keep red, yellow, and green for low, medium, and high coverage, in shades that read on
  * either background.
  *
@@ -12,12 +13,30 @@
  */
 
 :root {
-  --cov-paper: #f2f0eb;
-  --cov-raised: #fbfaf7;
-  --cov-ink: #16151a;
-  --cov-muted: #605c55;
-  --cov-rule: #d8d4cb;
-  --cov-signal: #b33100;
+  --cov-paper: var(--pf-page);
+  --cov-raised: var(--pf-card);
+  --cov-ink: var(--pf-ink);
+  --cov-muted: var(--pf-muted);
+  --cov-rule: var(--pf-line);
+  --cov-signal: var(--pf-link);
+  --cov-code-comment: var(--pf-muted);
+  --cov-code-keyword: var(--pf-code-keyword);
+  --cov-code-type: var(--pf-code-type);
+  --cov-code-string: var(--pf-code-string);
+  --cov-code-number: var(--pf-code-flow);
+  --cov-code-preprocessor: var(--pf-code-preprocessor);
+
+  /* low, medium, and high coverage, dark first like the rest of the site */
+  --cov-high: #1e3519;
+  --cov-high-strong: #6fbf4a;
+  --cov-medium: #2f2710;
+  --cov-medium-strong: #e0b43a;
+  --cov-low: #3f1b1e;
+  --cov-low-strong: #ff6b5e;
+  --cov-none: #22262d;
+}
+
+html.light-mode {
   --cov-high: #d3e6c4;
   --cov-high-strong: #3f7d20;
   --cov-medium: #f1e4b2;
@@ -25,64 +44,6 @@
   --cov-low: #f1d0d3;
   --cov-low-strong: #b3261e;
   --cov-none: #e6e1d8;
-  --cov-code-comment: #605c55;
-  --cov-code-keyword: #aa0055;
-  --cov-code-type: #0055aa;
-  --cov-code-string: #005500;
-  --cov-code-number: #8a4500;
-  --cov-code-preprocessor: #005555;
-  --cov-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --cov-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
-  color-scheme: light;
-}
-
-html.dark-mode {
-  --cov-paper: #121114;
-  --cov-raised: #1b1a1e;
-  --cov-ink: #e4e1da;
-  --cov-muted: #9a968e;
-  --cov-rule: #2e2c33;
-  --cov-signal: #ff4700;
-  --cov-high: #1e3519;
-  --cov-high-strong: #6fbf4a;
-  --cov-medium: #2f2710;
-  --cov-medium-strong: #e0b43a;
-  --cov-low: #3f1b1e;
-  --cov-low-strong: #ff6b5e;
-  --cov-none: #25232a;
-  --cov-code-comment: #9a968e;
-  --cov-code-keyword: #ff55aa;
-  --cov-code-type: #55aaff;
-  --cov-code-string: #aaff55;
-  --cov-code-number: #ffaa55;
-  --cov-code-preprocessor: #55ffff;
-  color-scheme: dark;
-}
-
-/* with no script the system setting decides, as it does in site.css */
-@media (prefers-color-scheme: dark) {
-  html:not(.light-mode) {
-    --cov-paper: #121114;
-    --cov-raised: #1b1a1e;
-    --cov-ink: #e4e1da;
-    --cov-muted: #9a968e;
-    --cov-rule: #2e2c33;
-    --cov-signal: #ff4700;
-    --cov-high: #1e3519;
-    --cov-high-strong: #6fbf4a;
-    --cov-medium: #2f2710;
-    --cov-medium-strong: #e0b43a;
-    --cov-low: #3f1b1e;
-    --cov-low-strong: #ff6b5e;
-    --cov-none: #25232a;
-    --cov-code-comment: #9a968e;
-    --cov-code-keyword: #ff55aa;
-    --cov-code-type: #55aaff;
-    --cov-code-string: #aaff55;
-    --cov-code-number: #ffaa55;
-    --cov-code-preprocessor: #55ffff;
-    color-scheme: dark;
-  }
 }
 
 /* ---------------------------------------------------------------- both reports */
@@ -96,7 +57,7 @@ body {
 /* gcovr leaves the browser's own body margin in place, which would inset the shared bar from the edges */
 body {
   margin: 0 !important;
-  font-family: var(--cov-sans) !important;
+  font-family: var(--pf-sans) !important;
 }
 
 /* Istanbul's wrapper is as tall as the window so its footer sits at the bottom, and with the bar above it
@@ -109,6 +70,7 @@ body:has(> .wrapper) {
 
 body:has(> .wrapper) > .wrapper {
   flex: 1 0 auto;
+  width: 100%;
   min-height: 0;
 }
 
@@ -119,9 +81,8 @@ a {
 }
 
 h1 {
-  font-family: var(--cov-mono);
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-family: var(--pf-sans);
+  font-weight: 700;
 }
 
 pre,
@@ -130,7 +91,7 @@ code,
 table.coverage,
 .linecount,
 .linebranch {
-  font-family: var(--cov-mono) !important;
+  font-family: var(--pf-mono) !important;
 }
 
 input[type='search'] {
@@ -304,6 +265,63 @@ span.linenos.special,
   color: var(--cov-ink);
 }
 
+/* on a phone gcovr's file list keeps its columns, and the Lines, Functions, and Branches labels over them
+   draw on top of each other. each row stacks instead, with every figure under the file name carrying its
+   own label, and the legend wraps rather than running off the edge. the meter goes, since the Lines
+   figure beside it says the same */
+@media (max-width: 640px) {
+  table.legend td.legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  #summary table.coverage th,
+  #summary table.coverage td {
+    padding-inline: 4px;
+    white-space: normal;
+  }
+
+  .filelist .Box-header {
+    display: none !important;
+  }
+
+  .filelist .Box-row {
+    display: grid !important;
+    gap: 4px;
+  }
+
+  .filelist .Box-row > div:nth-child(2) {
+    display: none !important;
+  }
+
+  .filelist .Box-row > div.col-2 {
+    display: grid !important;
+    grid-template-columns: 6.5em auto 1fr;
+    justify-content: start;
+    gap: 10px;
+    width: auto;
+    font-family: var(--pf-mono);
+    white-space: nowrap;
+  }
+
+  .filelist .Box-row > div.col-2::before {
+    color: var(--cov-muted);
+  }
+
+  .filelist .Box-row > div:nth-child(3)::before {
+    content: 'Lines';
+  }
+
+  .filelist .Box-row > div:nth-child(4)::before {
+    content: 'Functions';
+  }
+
+  .filelist .Box-row > div:nth-child(5)::before {
+    content: 'Branches';
+  }
+}
+
 /* ---------------------------------------------------------------- Vitest */
 
 .quiet {
@@ -330,6 +348,14 @@ h1 a {
   border: 1px solid var(--cov-rule);
   border-radius: 0;
   color: var(--cov-muted);
+  font-size: 12px;
+}
+
+/* the summary table runs wider than a phone, so it scrolls in its own box rather than the whole page. the
+   wrapper above lets it by taking the page's width, since its own centring margins otherwise size it to
+   the widest thing in it */
+.pad1:has(> .coverage-summary) {
+  overflow-x: auto;
 }
 
 div.path a:link,

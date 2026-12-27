@@ -74,36 +74,40 @@
   })();
 </script>
 <!-- site-bar head -->
+<link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="../site-bar.css">
 <!-- /site-bar head -->
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
 <nav class="site-bar" aria-label="Docs site">
-  <a class="site-bar-home" href="../index.html">
-    <img src="../logo.svg" alt="" width="22" height="22" />
-    <span>Pebble App Framework</span>
-  </a>
-  <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
-    <option value="main" selected>main</option>
-  </select>
-  <div class="site-bar-links">
-    <a data-section="how" href="../how/index.html">How It Works</a>
-    <a data-section="paf" href="../paf/index.html">CLI</a>
-    <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
-    <a data-section="ts" href="../ts/index.html">Phone API</a>
-    <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
-    <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
-  </div>
-  <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework">
-    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-      <path
-        d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
-      />
-    </svg>
-    <span>GitHub</span>
-  </a>
-  <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
+  <a class="site-bar-home" href="../index.html">Pebble App Framework</a>
+  <span class="site-bar-hatch" aria-hidden="true"></span>
+  <details class="site-bar-sections" open>
+    <summary><span class="site-bar-here">Device API</span><span class="site-bar-fold">Sections</span></summary>
+    <div class="site-bar-links">
+      <a data-section="how" href="../how/index.html">How It Works</a>
+      <a data-section="paf" href="../paf/index.html">CLI</a>
+      <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
+      <a data-section="ts" href="../ts/index.html">Phone API</a>
+      <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
+      <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
+    </div>
+  </details>
+  <script src="../site-bar.js"></script>
+  <div class="site-bar-tools">
+    <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
+      <option value="main" selected>main</option>
+    </select>
+    <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <path
+          d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
+        />
+      </svg>
+      <span>GitHub</span>
+    </a>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
   <svg viewBox="0 0 14 14" aria-hidden="true">
     <rect class="edge" x="0.75" y="0.75" width="12.5" height="12.5" />
     <rect class="theme-toggle-lit" x="3" y="3" width="4" height="8" />
@@ -111,6 +115,7 @@
   <span class="theme-toggle-label">Theme</span>
 </button>
 
+  </div>
 </nav>
 <div id="titlearea">
 <div id="projectname"><a href="index.html">Pebble App Framework: Device API</a></div>
@@ -201,7 +206,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('group__lib__se
 <tr class="heading"><td colspan="2"><h2 id="header-files" class="groupheader"><a id="files" name="files"></a>
 Files</h2></td></tr>
 <tr class="memitem:src_2Fc_2Fpebble_2Fsystem_2Fsettings_2Fplugin_5Fsource_2Eh" id="r_src_2Fc_2Fpebble_2Fsystem_2Fsettings_2Fplugin_5Fsource_2Eh"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="plugin__source_8h.html">src/c/pebble/system/settings/plugin_source.h</a></td></tr>
-<tr class="memdesc:plugin__source_8h"><td class="mdescLeft">&#160;</td><td class="mdescRight">The struct the framework keeps the weather, calendar, and stock source choices in, for a face built with a plugin define, and the checks that decide which of them it keeps. <br /></td></tr>
+<tr class="memdesc:plugin__source_8h"><td class="mdescLeft">&#160;</td><td class="mdescRight">The struct the framework keeps its own settings in: the weather source choice, for a face built with PLUGIN_WEATHER, and where each reading sits, for a face with Plugin panels. And the checks that decide which it keeps. <br /></td></tr>
 <tr class="memitem:src_2Fc_2Fpebble_2Fsystem_2Fsettings_2Fsetting_5Fnumber_2Eh" id="r_src_2Fc_2Fpebble_2Fsystem_2Fsettings_2Fsetting_5Fnumber_2Eh"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="setting__number_8h.html">src/c/pebble/system/settings/setting_number.h</a></td></tr>
 <tr class="memdesc:setting__number_8h"><td class="mdescLeft">&#160;</td><td class="mdescRight">What a toggle or a choice stores for the number the phone sent. <br /></td></tr>
 <tr class="memitem:src_2Fc_2Fpebble_2Fsystem_2Fsettings_2Fsetting_5Fvalues_2Eh" id="r_src_2Fc_2Fpebble_2Fsystem_2Fsettings_2Fsetting_5Fvalues_2Eh"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="setting__values_8h.html">src/c/pebble/system/settings/setting_values.h</a></td></tr>
@@ -231,46 +236,44 @@ Macros</h2></td></tr>
 <tr class="memitem:ga7519f9e335dac1caa4af7e098ba595df" id="r_ga7519f9e335dac1caa4af7e098ba595df"><td class="memItemLeft"><a id="ga7519f9e335dac1caa4af7e098ba595df" name="ga7519f9e335dac1caa4af7e098ba595df"></a>
 #define&#160;</td><td class="memItemRight"><b>PLUGIN_SOURCE_KEEPS_WEATHER</b>&#160;&#160;&#160;0</td></tr>
 <tr class="memdesc:ga7519f9e335dac1caa4af7e098ba595df"><td class="mdescLeft">&#160;</td><td class="mdescRight">1 when the watch keeps the weather source choice, for a face with PLUGIN_WEATHER and WEATHER_PROVIDER <br /></td></tr>
-<tr class="memitem:ga54d7afa30c1599cabdaefe00ebe5e667" id="r_ga54d7afa30c1599cabdaefe00ebe5e667"><td class="memItemLeft"><a id="ga54d7afa30c1599cabdaefe00ebe5e667" name="ga54d7afa30c1599cabdaefe00ebe5e667"></a>
-#define&#160;</td><td class="memItemRight"><b>PLUGIN_SOURCE_KEEPS_CALENDAR</b>&#160;&#160;&#160;0</td></tr>
-<tr class="memdesc:ga54d7afa30c1599cabdaefe00ebe5e667"><td class="mdescLeft">&#160;</td><td class="mdescRight">1 when the watch keeps the calendar source choice, for a face with PLUGIN_CALENDAR and CALENDAR_SOURCE <br /></td></tr>
-<tr class="memitem:ga4527c503f4a0ba228febe0f9985ad28f" id="r_ga4527c503f4a0ba228febe0f9985ad28f"><td class="memItemLeft"><a id="ga4527c503f4a0ba228febe0f9985ad28f" name="ga4527c503f4a0ba228febe0f9985ad28f"></a>
-#define&#160;</td><td class="memItemRight"><b>PLUGIN_SOURCE_KEEPS_STOCK</b>&#160;&#160;&#160;0</td></tr>
-<tr class="memdesc:ga4527c503f4a0ba228febe0f9985ad28f"><td class="mdescLeft">&#160;</td><td class="mdescRight">1 when the watch keeps the stock source choice, for a face with PLUGIN_STOCKS and STOCK_PROVIDER <br /></td></tr>
+<tr class="memitem:gad0b3a96e42bf252d88539d92ab38a2cc" id="r_gad0b3a96e42bf252d88539d92ab38a2cc"><td class="memItemLeft"><a id="gad0b3a96e42bf252d88539d92ab38a2cc" name="gad0b3a96e42bf252d88539d92ab38a2cc"></a>
+#define&#160;</td><td class="memItemRight"><b>PLUGIN_SOURCE_KEEPS_PANELS</b>&#160;&#160;&#160;0</td></tr>
+<tr class="memdesc:gad0b3a96e42bf252d88539d92ab38a2cc"><td class="mdescLeft">&#160;</td><td class="mdescRight">1 when the watch keeps where each reading sits, for a face with Plugin panels <br /></td></tr>
 <tr class="memitem:ga256177eefe8ca85558ab1950faeb5d0b" id="r_ga256177eefe8ca85558ab1950faeb5d0b"><td class="memItemLeft"><a id="ga256177eefe8ca85558ab1950faeb5d0b" name="ga256177eefe8ca85558ab1950faeb5d0b"></a>
-#define&#160;</td><td class="memItemRight"><b>PLUGIN_SOURCE_KEEPS_ANY</b>&#160;&#160;&#160;(<a class="el" href="#ga7519f9e335dac1caa4af7e098ba595df">PLUGIN_SOURCE_KEEPS_WEATHER</a> || <a class="el" href="#ga54d7afa30c1599cabdaefe00ebe5e667">PLUGIN_SOURCE_KEEPS_CALENDAR</a> || <a class="el" href="#ga4527c503f4a0ba228febe0f9985ad28f">PLUGIN_SOURCE_KEEPS_STOCK</a>)</td></tr>
-<tr class="memdesc:ga256177eefe8ca85558ab1950faeb5d0b"><td class="mdescLeft">&#160;</td><td class="mdescRight">The watch keeps at least one source choice, so the framework's schema joins the chain. <br /></td></tr>
+#define&#160;</td><td class="memItemRight"><b>PLUGIN_SOURCE_KEEPS_ANY</b>&#160;&#160;&#160;(<a class="el" href="#ga7519f9e335dac1caa4af7e098ba595df">PLUGIN_SOURCE_KEEPS_WEATHER</a> || <a class="el" href="#gad0b3a96e42bf252d88539d92ab38a2cc">PLUGIN_SOURCE_KEEPS_PANELS</a>)</td></tr>
+<tr class="memdesc:ga256177eefe8ca85558ab1950faeb5d0b"><td class="mdescLeft">&#160;</td><td class="mdescRight">The watch keeps a source choice or the panels' places, so the framework's schema joins the chain. <br /></td></tr>
 <tr class="memitem:ga990cbb3116efef955c98d6f789302b35" id="r_ga990cbb3116efef955c98d6f789302b35"><td class="memItemLeft"><a id="ga990cbb3116efef955c98d6f789302b35" name="ga990cbb3116efef955c98d6f789302b35"></a>
 #define&#160;</td><td class="memItemRight"><b>PLUGIN_SOURCE_WEATHER_LEN</b>&#160;&#160;&#160;12</td></tr>
 <tr class="memdesc:ga990cbb3116efef955c98d6f789302b35"><td class="mdescLeft">&#160;</td><td class="mdescRight">The size of the weather source buffer. <span class="tt">weatherapi</span> is the longest value the settings page saves, and its 10 characters plus its end leave one byte spare. <br /></td></tr>
-<tr class="memitem:gab2dda1ab7a5b7a83f3f2923e285d2306" id="r_gab2dda1ab7a5b7a83f3f2923e285d2306"><td class="memItemLeft"><a id="gab2dda1ab7a5b7a83f3f2923e285d2306" name="gab2dda1ab7a5b7a83f3f2923e285d2306"></a>
-#define&#160;</td><td class="memItemRight"><b>PLUGIN_SOURCE_CALENDAR_LEN</b>&#160;&#160;&#160;8</td></tr>
-<tr class="memdesc:gab2dda1ab7a5b7a83f3f2923e285d2306"><td class="mdescLeft">&#160;</td><td class="mdescRight">The size of the calendar source buffer. <span class="tt">plugin</span> is the longest value the settings page saves, and its 6 characters plus its end leave one byte spare. <br /></td></tr>
-<tr class="memitem:gab7b533cd87d097621a76ce43e2fa7b82" id="r_gab7b533cd87d097621a76ce43e2fa7b82"><td class="memItemLeft"><a id="gab7b533cd87d097621a76ce43e2fa7b82" name="gab7b533cd87d097621a76ce43e2fa7b82"></a>
-#define&#160;</td><td class="memItemRight"><b>PLUGIN_SOURCE_STOCK_LEN</b>&#160;&#160;&#160;14</td></tr>
-<tr class="memdesc:gab7b533cd87d097621a76ce43e2fa7b82"><td class="mdescLeft">&#160;</td><td class="mdescRight">The size of the stock source buffer. <span class="tt">alphavantage</span> is the longest value the settings page saves, and its 12 characters plus its end leave one byte spare. <br /></td></tr>
+<tr class="memitem:ga6ea710cb69b355d32c65d430ae8a105f" id="r_ga6ea710cb69b355d32c65d430ae8a105f"><td class="memItemLeft"><a id="ga6ea710cb69b355d32c65d430ae8a105f" name="ga6ea710cb69b355d32c65d430ae8a105f"></a>
+#define&#160;</td><td class="memItemRight"><b>PLUGIN_SOURCE_RESERVED_LEN</b>&#160;&#160;&#160;22</td></tr>
+<tr class="memdesc:ga6ea710cb69b355d32c65d430ae8a105f"><td class="mdescLeft">&#160;</td><td class="mdescRight">The bytes after the weather source, which the watch keeps and never reads. They put the panels at byte 35, where a version 2 blob ends. <br /></td></tr>
+<tr class="memitem:ga315c6012dfe9698b144f02ce35afdfdd" id="r_ga315c6012dfe9698b144f02ce35afdfdd"><td class="memItemLeft"><a id="ga315c6012dfe9698b144f02ce35afdfdd" name="ga315c6012dfe9698b144f02ce35afdfdd"></a>
+#define&#160;</td><td class="memItemRight"><b>PLUGIN_SOURCE_PANELS_LEN</b>&#160;&#160;&#160;<a class="el" href="wire__caps_8g_8h.html#a4c709727a8dc00a429f3ed7ab6b62570">READINGS_PANELS_LEN</a></td></tr>
+<tr class="memdesc:ga315c6012dfe9698b144f02ce35afdfdd"><td class="mdescLeft">&#160;</td><td class="mdescRight">The size of the <span class="tt">READINGS_PANELS</span> buffer, which READINGS_PANELS_LEN in <a class="el" href="wire__caps_8g_8h.html" title="Strip caps and marker values shared by the phone and the watch.">wire_caps.g.h</a> sets from the phone's cap table. <br /></td></tr>
 <tr class="memitem:ga2443bbd036bbbdda30abfa06a473bdd0" id="r_ga2443bbd036bbbdda30abfa06a473bdd0"><td class="memItemLeft"><a id="ga2443bbd036bbbdda30abfa06a473bdd0" name="ga2443bbd036bbbdda30abfa06a473bdd0"></a>
-#define&#160;</td><td class="memItemRight"><b>PLUGIN_SOURCE_VERSION</b>&#160;&#160;&#160;2</td></tr>
+#define&#160;</td><td class="memItemRight"><b>PLUGIN_SOURCE_VERSION</b>&#160;&#160;&#160;3</td></tr>
 <tr class="memdesc:ga2443bbd036bbbdda30abfa06a473bdd0"><td class="mdescLeft">&#160;</td><td class="mdescRight">The schema's version, raised by one with each appended field. <br /></td></tr>
 <tr class="memitem:gaf0cade985b8b365b66441618bc5085a0" id="r_gaf0cade985b8b365b66441618bc5085a0"><td class="memItemLeft"><a id="gaf0cade985b8b365b66441618bc5085a0" name="gaf0cade985b8b365b66441618bc5085a0"></a>
 #define&#160;</td><td class="memItemRight"><b>PLUGIN_SOURCE_FIRST_SIZE</b>&#160;&#160;&#160;21</td></tr>
 <tr class="memdesc:gaf0cade985b8b365b66441618bc5085a0"><td class="mdescLeft">&#160;</td><td class="mdescRight">The struct's size in its first release, which never changes. <br /></td></tr>
 <tr class="memitem:gadefc10b23da283a35b2957a7e6e6082c" id="r_gadefc10b23da283a35b2957a7e6e6082c"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#gadefc10b23da283a35b2957a7e6e6082c">PLUGIN_SOURCE_WEATHER_FIELD</a></td></tr>
 <tr class="memdesc:gadefc10b23da283a35b2957a7e6e6082c"><td class="mdescLeft">&#160;</td><td class="mdescRight">The field the framework keeps the weather source in, with a comma after it, or nothing when the watch keeps no weather choice.  <br /></td></tr>
-<tr class="memitem:gaed0d9a6d4a3165af7fd1c790795ca7fb" id="r_gaed0d9a6d4a3165af7fd1c790795ca7fb"><td class="memItemLeft"><a id="gaed0d9a6d4a3165af7fd1c790795ca7fb" name="gaed0d9a6d4a3165af7fd1c790795ca7fb"></a>
-#define&#160;</td><td class="memItemRight"><b>PLUGIN_SOURCE_CALENDAR_FIELD</b></td></tr>
-<tr class="memdesc:gaed0d9a6d4a3165af7fd1c790795ca7fb"><td class="mdescLeft">&#160;</td><td class="mdescRight">The field the framework keeps the calendar source in, with a comma after it, or nothing when the watch keeps no calendar choice. It works as the weather one does. <br /></td></tr>
-<tr class="memitem:ga107f6bcaca5337f26612fb0e0848e169" id="r_ga107f6bcaca5337f26612fb0e0848e169"><td class="memItemLeft"><a id="ga107f6bcaca5337f26612fb0e0848e169" name="ga107f6bcaca5337f26612fb0e0848e169"></a>
-#define&#160;</td><td class="memItemRight"><b>PLUGIN_SOURCE_STOCK_FIELD</b></td></tr>
-<tr class="memdesc:ga107f6bcaca5337f26612fb0e0848e169"><td class="mdescLeft">&#160;</td><td class="mdescRight">The field the framework keeps the stock source in, with a comma after it, or nothing when the watch keeps no stock choice. It works as the weather one does. <br /></td></tr>
+<tr class="memitem:gafa1540d62535ef8adac11e12d1212602" id="r_gafa1540d62535ef8adac11e12d1212602"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#gafa1540d62535ef8adac11e12d1212602">PLUGIN_SOURCE_PANELS_FIELD</a></td></tr>
+<tr class="memdesc:gafa1540d62535ef8adac11e12d1212602"><td class="mdescLeft">&#160;</td><td class="mdescRight">The field the framework keeps <span class="tt">READINGS_PANELS</span> in, with a comma after it, or nothing on a face without Plugin panels.  <br /></td></tr>
 <tr class="memitem:ga172fb13323b731d043aefa0d66a751ce" id="r_ga172fb13323b731d043aefa0d66a751ce"><td class="memItemLeft"><a id="ga172fb13323b731d043aefa0d66a751ce" name="ga172fb13323b731d043aefa0d66a751ce"></a>
-#define&#160;</td><td class="memItemRight"><b>PLUGIN_SOURCE_FIELDS</b>&#160;&#160;&#160;<a class="el" href="#gadefc10b23da283a35b2957a7e6e6082c">PLUGIN_SOURCE_WEATHER_FIELD</a> <a class="el" href="#gaed0d9a6d4a3165af7fd1c790795ca7fb">PLUGIN_SOURCE_CALENDAR_FIELD</a> <a class="el" href="#ga107f6bcaca5337f26612fb0e0848e169">PLUGIN_SOURCE_STOCK_FIELD</a></td></tr>
+#define&#160;</td><td class="memItemRight"><b>PLUGIN_SOURCE_FIELDS</b>&#160;&#160;&#160;<a class="el" href="#gadefc10b23da283a35b2957a7e6e6082c">PLUGIN_SOURCE_WEATHER_FIELD</a> <a class="el" href="#gafa1540d62535ef8adac11e12d1212602">PLUGIN_SOURCE_PANELS_FIELD</a></td></tr>
 <tr class="memdesc:ga172fb13323b731d043aefa0d66a751ce"><td class="mdescLeft">&#160;</td><td class="mdescRight">The framework schema's whole field table, for inside its braces. <br /></td></tr>
 <tr class="memitem:ga0100d33870811870c4f3caf40aaef2a0" id="r_ga0100d33870811870c4f3caf40aaef2a0"><td class="memItemLeft"><a id="ga0100d33870811870c4f3caf40aaef2a0" name="ga0100d33870811870c4f3caf40aaef2a0"></a>
 #define&#160;</td><td class="memItemRight"><b>SETTING_NUMBER_NONE</b>&#160;&#160;&#160;(-1)</td></tr>
 <tr class="memdesc:ga0100d33870811870c4f3caf40aaef2a0"><td class="mdescLeft">&#160;</td><td class="mdescRight">What the reader hands over when the phone's value was not a number at all, such as an empty select or a word. <br /></td></tr>
 <tr class="memitem:ga23404e19f790c5308f720b0237438e4f" id="r_ga23404e19f790c5308f720b0237438e4f"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ga23404e19f790c5308f720b0237438e4f">SETTINGS_PLUGIN_SOURCE_KEY</a>&#160;&#160;&#160;249</td></tr>
 <tr class="memdesc:ga23404e19f790c5308f720b0237438e4f"><td class="mdescLeft">&#160;</td><td class="mdescRight">The persist key the framework keeps the weather, calendar, and stock source choices on, so a face leaves it free.  <br /></td></tr>
+<tr class="memitem:ga88d1fd1a0e30e6f2a563434935f386bd" id="r_ga88d1fd1a0e30e6f2a563434935f386bd"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ga88d1fd1a0e30e6f2a563434935f386bd">SETTINGS_PANELS_FIRST_KEY</a>&#160;&#160;&#160;240</td></tr>
+<tr class="memdesc:ga88d1fd1a0e30e6f2a563434935f386bd"><td class="mdescLeft">&#160;</td><td class="mdescRight">The first of the persist keys the framework keeps a face's placed Plugin panels on, so a face leaves them free.  <br /></td></tr>
+<tr class="memitem:ga60a3929e4db4ffc379eacc864a60c8fb" id="r_ga60a3929e4db4ffc379eacc864a60c8fb"><td class="memItemLeft"><a id="ga60a3929e4db4ffc379eacc864a60c8fb" name="ga60a3929e4db4ffc379eacc864a60c8fb"></a>
+#define&#160;</td><td class="memItemRight"><b>SETTINGS_PANELS_KEY_COUNT</b>&#160;&#160;&#160;5</td></tr>
+<tr class="memdesc:ga60a3929e4db4ffc379eacc864a60c8fb"><td class="mdescLeft">&#160;</td><td class="mdescRight">How many persist keys the placed Plugin panels take, from SETTINGS_PANELS_FIRST_KEY up. <br /></td></tr>
 <tr class="memitem:ga9f418302396c6aa0b9d2bc9a2e75a9b0" id="r_ga9f418302396c6aa0b9d2bc9a2e75a9b0"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ga9f418302396c6aa0b9d2bc9a2e75a9b0">SETTINGS_BLOB_SIZE</a>(blob)</td></tr>
 <tr class="memdesc:ga9f418302396c6aa0b9d2bc9a2e75a9b0"><td class="mdescLeft">&#160;</td><td class="mdescRight">The size of a settings struct, and a build that stops when the struct is too big to save. SETTINGS_BLOB uses it for a schema's <span class="tt">blob_size</span>.  <br /></td></tr>
 <tr class="memitem:ga3af4893cdd074306b3fcc30df1cb8a00" id="r_ga3af4893cdd074306b3fcc30df1cb8a00"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ga3af4893cdd074306b3fcc30df1cb8a00">SETTINGS_BLOB</a>(settings,  first)</td></tr>
@@ -419,6 +422,8 @@ Functions</h2></td></tr>
 <tr class="memdesc:ga41be4842608abba1703a67d1e933cd7c"><td class="mdescLeft">&#160;</td><td class="mdescRight">The byte a SETTING_BOOL or a SETTING_ENUM_U8 field stores for a number off the phone.  <br /></td></tr>
 <tr class="memitem:gabf78fb93dcb30f9c8f17cc2eaa9a934e" id="r_gabf78fb93dcb30f9c8f17cc2eaa9a934e"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#gabf78fb93dcb30f9c8f17cc2eaa9a934e">settings_init</a> (const <a class="el" href="structSettingsSchema.html">SettingsSchema</a> *schema)</td></tr>
 <tr class="memdesc:gabf78fb93dcb30f9c8f17cc2eaa9a934e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Load a face's settings from their saved blobs, applying defaults first.  <br /></td></tr>
+<tr class="memitem:gac589f9e6b121355751ac8720e51cf34f" id="r_gac589f9e6b121355751ac8720e51cf34f"><td class="memItemLeft">const char *&#160;</td><td class="memItemRight"><a class="el" href="#gac589f9e6b121355751ac8720e51cf34f">settings_plugin_panels</a> (void)</td></tr>
+<tr class="memdesc:gac589f9e6b121355751ac8720e51cf34f"><td class="mdescLeft">&#160;</td><td class="mdescRight">The <span class="tt">READINGS_PANELS</span> text the settings page saved, which says where each reading of a face with Plugin panels sits. <a class="el" href="group__lib__core.html#ga168ca6938eac5062c57e3ade1e869fde" title="Unpacks the READINGS_PANELS text.">readings_panels_read()</a> unpacks it.  <br /></td></tr>
 <tr class="memitem:ga40b5dc5d02dfa2e8a630782dc5be7263" id="r_ga40b5dc5d02dfa2e8a630782dc5be7263"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ga40b5dc5d02dfa2e8a630782dc5be7263">settings_was_fresh</a> (void)</td></tr>
 <tr class="memdesc:ga40b5dc5d02dfa2e8a630782dc5be7263"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether the watch booted with no saved settings, because storage was wiped by a fresh install or an update. Lets the phone know it should push its own config back rather than trust the watch's defaults.  <br /></td></tr>
 <tr class="memitem:gab9d20e3758e874e18f045827a5cd29b3" id="r_gab9d20e3758e874e18f045827a5cd29b3"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#gab9d20e3758e874e18f045827a5cd29b3">settings_save</a> (void)</td></tr>
@@ -1115,6 +1120,23 @@ Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="gafa1540d62535ef8adac11e12d1212602" name="gafa1540d62535ef8adac11e12d1212602"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gafa1540d62535ef8adac11e12d1212602">&#9670;&#160;</a></span>PLUGIN_SOURCE_PANELS_FIELD</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PLUGIN_SOURCE_PANELS_FIELD</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The field the framework keeps <span class="tt">READINGS_PANELS</span> in, with a comma after it, or nothing on a face without Plugin panels. </p>
+<p>Its default is empty, which reads as nothing placed, so a watch that never got a save shows no readings rather than guessing where they sit. </p>
+
+</div>
+</div>
 <a id="gadefc10b23da283a35b2957a7e6e6082c" name="gadefc10b23da283a35b2957a7e6e6082c"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#gadefc10b23da283a35b2957a7e6e6082c">&#9670;&#160;</a></span>PLUGIN_SOURCE_WEATHER_FIELD</h2>
 
@@ -1153,8 +1175,8 @@ Functions</h2></td></tr>
 <b>Value:</b><div class="fragment"><div class="line">.blob = &amp;(settings), \</div>
 <div class="line">.blob_size = <a class="code hl_define" href="#ga9f418302396c6aa0b9d2bc9a2e75a9b0">SETTINGS_BLOB_SIZE</a>(settings), \</div>
 <div class="line">.first_size = <a class="code hl_define" href="#ga8db432ced131d3416a56b8de4dd53bc2">SETTINGS_FIRST_SIZE_</a>(first, settings)</div>
-<div class="ttc" id="agroup__lib__settings_html_ga8db432ced131d3416a56b8de4dd53bc2"><div class="ttname"><a href="#ga8db432ced131d3416a56b8de4dd53bc2">SETTINGS_FIRST_SIZE_</a></div><div class="ttdeci">#define SETTINGS_FIRST_SIZE_(first, settings)</div><div class="ttdoc">The first size for SETTINGS_BLOB, and a build that stops when it is written as more than one token,...</div><div class="ttdef"><b>Definition</b> settings.h:186</div></div>
-<div class="ttc" id="agroup__lib__settings_html_ga9f418302396c6aa0b9d2bc9a2e75a9b0"><div class="ttname"><a href="#ga9f418302396c6aa0b9d2bc9a2e75a9b0">SETTINGS_BLOB_SIZE</a></div><div class="ttdeci">#define SETTINGS_BLOB_SIZE(blob)</div><div class="ttdoc">The size of a settings struct, and a build that stops when the struct is too big to save....</div><div class="ttdef"><b>Definition</b> settings.h:132</div></div>
+<div class="ttc" id="agroup__lib__settings_html_ga8db432ced131d3416a56b8de4dd53bc2"><div class="ttname"><a href="#ga8db432ced131d3416a56b8de4dd53bc2">SETTINGS_FIRST_SIZE_</a></div><div class="ttdeci">#define SETTINGS_FIRST_SIZE_(first, settings)</div><div class="ttdoc">The first size for SETTINGS_BLOB, and a build that stops when it is written as more than one token,...</div><div class="ttdef"><b>Definition</b> settings.h:201</div></div>
+<div class="ttc" id="agroup__lib__settings_html_ga9f418302396c6aa0b9d2bc9a2e75a9b0"><div class="ttname"><a href="#ga9f418302396c6aa0b9d2bc9a2e75a9b0">SETTINGS_BLOB_SIZE</a></div><div class="ttdeci">#define SETTINGS_BLOB_SIZE(blob)</div><div class="ttdoc">The size of a settings struct, and a build that stops when the struct is too big to save....</div><div class="ttdef"><b>Definition</b> settings.h:147</div></div>
 </div><!-- fragment -->
 <p>Sets a schema's settings struct, its size, and the size it first shipped at, for a schema's initializer. </p>
 <p>It fills in <span class="tt">.blob</span>, <span class="tt">.blob_size</span>, and <span class="tt">.first_size</span>. The first size is the struct's size in bytes in the first release that saved it, and it never changes after that release. A saved blob smaller than it cannot be this schema's. One from the first size up to today's size reads in, and every field appended since keeps its default. The struct's sizeof rises with each appended field and would turn away every older save, so the first size has to be written as the number itself, or a macro that is one. The build stops on sizeof, SETTINGS_BLOB_SIZE, a sum, brackets, or a cast written in place, and on a first size of 0 or one bigger than the struct. A constant worked out from sizeof somewhere else, such as an enum, still gets through.</p>
@@ -1165,7 +1187,7 @@ Functions</h2></td></tr>
 <div class="line">    .fields = s_fields,</div>
 <div class="line">    .field_count = ARRAY_LENGTH(s_fields),</div>
 <div class="line">};</div>
-<div class="ttc" id="agroup__lib__settings_html_ga3af4893cdd074306b3fcc30df1cb8a00"><div class="ttname"><a href="#ga3af4893cdd074306b3fcc30df1cb8a00">SETTINGS_BLOB</a></div><div class="ttdeci">#define SETTINGS_BLOB(settings, first)</div><div class="ttdoc">Sets a schema&#39;s settings struct, its size, and the size it first shipped at, for a schema&#39;s initializ...</div><div class="ttdef"><b>Definition</b> settings.h:166</div></div>
+<div class="ttc" id="agroup__lib__settings_html_ga3af4893cdd074306b3fcc30df1cb8a00"><div class="ttname"><a href="#ga3af4893cdd074306b3fcc30df1cb8a00">SETTINGS_BLOB</a></div><div class="ttdeci">#define SETTINGS_BLOB(settings, first)</div><div class="ttdoc">Sets a schema&#39;s settings struct, its size, and the size it first shipped at, for a schema&#39;s initializ...</div><div class="ttdef"><b>Definition</b> settings.h:181</div></div>
 <div class="ttc" id="astructSettingsSchema_html"><div class="ttname"><a href="structSettingsSchema.html">SettingsSchema</a></div><div class="ttdoc">A face&#39;s persistence identity.</div><div class="ttdef"><b>Definition</b> settings.h:97</div></div>
 </div><!-- fragment --><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
@@ -1382,6 +1404,23 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The first size. </dd></dl>
+
+</div>
+</div>
+<a id="ga88d1fd1a0e30e6f2a563434935f386bd" name="ga88d1fd1a0e30e6f2a563434935f386bd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga88d1fd1a0e30e6f2a563434935f386bd">&#9670;&#160;</a></span>SETTINGS_PANELS_FIRST_KEY</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define SETTINGS_PANELS_FIRST_KEY&#160;&#160;&#160;240</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The first of the persist keys the framework keeps a face's placed Plugin panels on, so a face leaves them free. </p>
+<p>The panels ride one text of up to READINGS_KEPT_LEN bytes, split across SETTINGS_PANELS_KEY_COUNT keys from this one up. Only a face with Plugin panels writes them. Every face leaves them free anyway, for its settings and its stores, since turning the panels on in a later release would otherwise land them on top of whatever the face kept there. settings_init catches a settings schema on one but cannot see a store's key. </p>
 
 </div>
 </div>
@@ -1967,7 +2006,8 @@ Functions</h2></td></tr>
 
 <p>Load a face's settings from their saved blobs, applying defaults first. </p>
 <p>Walks the companion chain so every schema in it is loaded. A saved blob is read only when its size and version fit the schema, or when the schema's migrate hook takes it, and every field read back is cleaned. A blob that fits neither is dropped and the schema stays on its defaults. A schema over the 256 bytes one persist key holds is logged as an error, since it can never be saved whole. SETTINGS_BLOB stops the build for one, so the log catches a schema written without it.</p>
-<p>A face built with <span class="tt">PLUGIN_WEATHER</span>, <span class="tt">PLUGIN_CALENDAR</span>, or <span class="tt">PLUGIN_STOCKS</span> that declares the kind's select key also gets the framework's schema for the source choice, walked after its own and saved under SETTINGS_PLUGIN_SOURCE_KEY. The choice is only kept once this has run, so a face with no settings of its own still has to call it, as settings_init(NULL), or a reset of the Pebble app drops the wearer's pick. The pick only reaches the phone in the settings reply, so the build adds SETTINGS_REQUEST and SETTINGS_FRESH to such a face's keys. Call it before appmessage_open, which sizes the outbox from the settings reply. Called after, every settings reply goes out empty and a reinstall restores nothing. A face schema on SETTINGS_PLUGIN_SOURCE_KEY is logged as an error and the framework's schema is left out. A face field on a select key the framework keeps is logged too.</p>
+<p>A face built with <span class="tt">PLUGIN_WEATHER</span>, <span class="tt">PLUGIN_CALENDAR</span>, or <span class="tt">PLUGIN_STOCKS</span> that declares the kind's select key also gets the framework's schema for the source choice, walked after its own and saved under SETTINGS_PLUGIN_SOURCE_KEY. The choice is only kept once this has run, so a face with no settings of its own still has to call it, as settings_init(NULL), or a reset of the Pebble app drops the wearer's pick. The pick only reaches the phone in the settings reply, so the build adds SETTINGS_REQUEST and SETTINGS_FRESH to such a face's keys. Call it before appmessage_open, which sizes the outbox from the settings reply. Called after, every settings reply goes out empty and a reinstall restores nothing. A face schema on SETTINGS_PLUGIN_SOURCE_KEY is logged as an error and the framework's schema is left out. A face field on a key the framework keeps is logged too, and so is a face schema on one of the keys from SETTINGS_PANELS_FIRST_KEY, which every face leaves free.</p>
+<p>A face with Plugin panels keeps <span class="tt">READINGS_PANELS</span> in the framework's schema the same way, which <a class="el" href="#gac589f9e6b121355751ac8720e51cf34f" title="The READINGS_PANELS text the settings page saved, which says where each reading of a face with Plugin...">settings_plugin_panels()</a> reads back.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">schema</td><td>The head schema defining the face's settings, or NULL for a face with none. </td></tr>
@@ -1994,6 +2034,26 @@ Functions</h2></td></tr>
 
 <p>Clears settings_was_fresh once a save or restore from the settings page has been saved. </p>
 <p>Only that message counts. Anything else the phone sends while the watch is fresh stays in memory, so the phone still sees a fresh watch and pushes its whole config back. </p>
+
+</div>
+</div>
+<a id="gac589f9e6b121355751ac8720e51cf34f" name="gac589f9e6b121355751ac8720e51cf34f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gac589f9e6b121355751ac8720e51cf34f">&#9670;&#160;</a></span>settings_plugin_panels()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char * settings_plugin_panels </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The <span class="tt">READINGS_PANELS</span> text the settings page saved, which says where each reading of a face with Plugin panels sits. <a class="el" href="group__lib__core.html#ga168ca6938eac5062c57e3ade1e869fde" title="Unpacks the READINGS_PANELS text.">readings_panels_read()</a> unpacks it. </p>
+<dl class="section return"><dt>Returns</dt><dd>The text, or "" on a face without Plugin panels, before settings_init, or when a face schema holds the framework's key. </dd></dl>
 
 </div>
 </div>

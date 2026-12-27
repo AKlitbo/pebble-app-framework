@@ -74,36 +74,40 @@
   })();
 </script>
 <!-- site-bar head -->
+<link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="../site-bar.css">
 <!-- /site-bar head -->
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
 <nav class="site-bar" aria-label="Docs site">
-  <a class="site-bar-home" href="../index.html">
-    <img src="../logo.svg" alt="" width="22" height="22" />
-    <span>Pebble App Framework</span>
-  </a>
-  <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
-    <option value="main" selected>main</option>
-  </select>
-  <div class="site-bar-links">
-    <a data-section="how" href="../how/index.html">How It Works</a>
-    <a data-section="paf" href="../paf/index.html">CLI</a>
-    <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
-    <a data-section="ts" href="../ts/index.html">Phone API</a>
-    <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
-    <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
-  </div>
-  <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework">
-    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-      <path
-        d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
-      />
-    </svg>
-    <span>GitHub</span>
-  </a>
-  <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
+  <a class="site-bar-home" href="../index.html">Pebble App Framework</a>
+  <span class="site-bar-hatch" aria-hidden="true"></span>
+  <details class="site-bar-sections" open>
+    <summary><span class="site-bar-here">Device API</span><span class="site-bar-fold">Sections</span></summary>
+    <div class="site-bar-links">
+      <a data-section="how" href="../how/index.html">How It Works</a>
+      <a data-section="paf" href="../paf/index.html">CLI</a>
+      <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
+      <a data-section="ts" href="../ts/index.html">Phone API</a>
+      <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
+      <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
+    </div>
+  </details>
+  <script src="../site-bar.js"></script>
+  <div class="site-bar-tools">
+    <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
+      <option value="main" selected>main</option>
+    </select>
+    <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <path
+          d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
+        />
+      </svg>
+      <span>GitHub</span>
+    </a>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
   <svg viewBox="0 0 14 14" aria-hidden="true">
     <rect class="edge" x="0.75" y="0.75" width="12.5" height="12.5" />
     <rect class="theme-toggle-lit" x="3" y="3" width="4" height="8" />
@@ -111,6 +115,7 @@
   <span class="theme-toggle-label">Theme</span>
 </button>
 
+  </div>
 </nav>
 <div id="titlearea">
 <div id="projectname"><a href="index.html">Pebble App Framework: Device API</a></div>
@@ -196,6 +201,19 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('globals_w.html
 
 
 <h3 class="doxsection"><a id="index_w" name="index_w"></a>- w -</h3><ul>
+<li>WAKE_CHECK_MS&#160;:&#160;<a class="el" href="group__lib__system.html#ga4177c69d7fd4c0f03dbe05733cbf574c">wake.h</a></li>
+<li>wake_face()&#160;:&#160;<a class="el" href="wake_8c.html#a03825f9f3162a9703ddd23a07f3e5ded">wake.c</a></li>
+<li>WAKE_FLICK&#160;:&#160;<a class="el" href="group__lib__system.html#gga8b599f45c9905b49b9e2cdb189c006b3a46fee6acc638d3bc1faa6ef0068c6e34">wake.h</a></li>
+<li>wake_focus()&#160;:&#160;<a class="el" href="group__lib__system.html#gaa128f95376bae556739ffea005246118">wake.c</a>, <a class="el" href="group__lib__system.html#gaa128f95376bae556739ffea005246118">wake.h</a></li>
+<li>WAKE_LOW_BATTERY&#160;:&#160;<a class="el" href="group__lib__system.html#ga20a4fd350020ce860dc59ce4face0185">wake.h</a></li>
+<li>WAKE_NONE&#160;:&#160;<a class="el" href="group__lib__system.html#gga8b599f45c9905b49b9e2cdb189c006b3a462e74ffe5d8d824613933c6b343eb85">wake.h</a></li>
+<li>WAKE_PAUSE_MS&#160;:&#160;<a class="el" href="group__lib__system.html#ga923a7b0b09b47b156fe80bb78ecbb7bb">wake.h</a></li>
+<li>WAKE_RAISE&#160;:&#160;<a class="el" href="group__lib__system.html#gga8b599f45c9905b49b9e2cdb189c006b3a39e4b8ca322870bb342174a1505298aa">wake.h</a></li>
+<li>wake_resting()&#160;:&#160;<a class="el" href="group__lib__system.html#ga7a8dcab20fc651efa62ffea81784017a">wake.c</a>, <a class="el" href="group__lib__system.html#ga7a8dcab20fc651efa62ffea81784017a">wake.h</a></li>
+<li>WAKE_SAMPLES&#160;:&#160;<a class="el" href="group__lib__system.html#gab1e5f92e47f4d132f0092f5dc3d5e93b">wake.h</a></li>
+<li>wake_start()&#160;:&#160;<a class="el" href="group__lib__system.html#ga02aca13dea1ccae6521bee2cd676bdf4">wake.c</a>, <a class="el" href="group__lib__system.html#ga02aca13dea1ccae6521bee2cd676bdf4">wake.h</a></li>
+<li>wake_stop()&#160;:&#160;<a class="el" href="group__lib__system.html#ga778a748da733d11605087739ebfcc7d2">wake.c</a>, <a class="el" href="group__lib__system.html#ga778a748da733d11605087739ebfcc7d2">wake.h</a></li>
+<li>WakeTrigger&#160;:&#160;<a class="el" href="group__lib__system.html#ga8b599f45c9905b49b9e2cdb189c006b3">wake.h</a></li>
 <li>WEATHER_BOOT_RETRIES&#160;:&#160;<a class="el" href="weather__store_8c.html#a3e000c92d82e89bbcb703377923e50fa">weather_store.c</a></li>
 <li>WEATHER_BOOT_RETRY_MS&#160;:&#160;<a class="el" href="weather__store_8c.html#aff467cb3eccd97fac6e8e0eb3dfb4ba7">weather_store.c</a></li>
 <li>weather_daily_decode()&#160;:&#160;<a class="el" href="group__lib__core.html#gac4fcf3a860dea22cf18924b3c4783405">weather_wire.c</a>, <a class="el" href="group__lib__core.html#gac4fcf3a860dea22cf18924b3c4783405">weather_wire.h</a></li>
@@ -244,16 +262,18 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('globals_w.html
 <li>WIND_UNIT_MPH&#160;:&#160;<a class="el" href="group__lib__core.html#gga81835140b8dd390d395cd5fcf7dee1b1a3d492848e908a0c4425a669ee67ee63b">wind.h</a></li>
 <li>WIND_UNIT_MS&#160;:&#160;<a class="el" href="group__lib__core.html#gga81835140b8dd390d395cd5fcf7dee1b1ae2b15fe48410daeee405fc533127c566">wind.h</a></li>
 <li>WindUnit&#160;:&#160;<a class="el" href="group__lib__core.html#ga81835140b8dd390d395cd5fcf7dee1b1">wind.h</a></li>
+<li>wire_bitmap_copy_rows()&#160;:&#160;<a class="el" href="group__lib__core.html#ga79d184da18f4032106b6d8720d14a7a6">wire_bitmap.c</a>, <a class="el" href="group__lib__core.html#ga79d184da18f4032106b6d8720d14a7a6">wire_bitmap.h</a></li>
+<li>WIRE_BITMAP_HEADER&#160;:&#160;<a class="el" href="group__lib__core.html#ga9bdd337c7019b633d602df96e98e01e0">wire_bitmap.h</a></li>
+<li>WIRE_BITMAP_PALETTE_SIZE&#160;:&#160;<a class="el" href="group__lib__core.html#gac9eb8c2da6ccb08d28f4fed55abdb4cd">wire_bitmap.h</a></li>
+<li>wire_bitmap_read()&#160;:&#160;<a class="el" href="group__lib__core.html#ga5ce9663a213d9001cfdfc7d3e8451e2a">wire_bitmap.c</a>, <a class="el" href="group__lib__core.html#ga5ce9663a213d9001cfdfc7d3e8451e2a">wire_bitmap.h</a></li>
 <li>wire_cstring_terminated()&#160;:&#160;<a class="el" href="group__lib__core.html#ga700d7a3380b25b5472c1b580502b9b3e">wire_read.h</a></li>
 <li>wire_digits_or()&#160;:&#160;<a class="el" href="group__lib__core.html#gaed7baf2dfca7dd9ada03434d0777b788">wire_read.h</a></li>
+<li>wire_gbitmap_create()&#160;:&#160;<a class="el" href="group__lib__ui.html#ga827cc717754ad0e16f848348f5ac9c06">wire_gbitmap.c</a>, <a class="el" href="group__lib__ui.html#ga827cc717754ad0e16f848348f5ac9c06">wire_gbitmap.h</a></li>
 <li>wire_int_or()&#160;:&#160;<a class="el" href="group__lib__core.html#gaac313f9ba01fb8da75be8388287f9a7a">wire_read.h</a></li>
 <li>WIRE_NO_PLUGIN&#160;:&#160;<a class="el" href="wire__caps_8g_8h.html#a2b02ee63879a504a231624dafcf53417">wire_caps.g.h</a></li>
 <li>word_box()&#160;:&#160;<a class="el" href="ring__words_8c.html#a25eed16b7893aa55be88e594f7d2f3c7">ring_words.c</a></li>
 <li>wrap_day()&#160;:&#160;<a class="el" href="timeband_8c.html#a53741af02acdd92c6c86ff7ec2e9656b">timeband.c</a></li>
-<li>write_key()&#160;:&#160;<a class="el" href="frame__wire_8c.html#a9d8eb0bd352575fea032c0ddc32a1c25">frame_wire.c</a></li>
 <li>write_scaled()&#160;:&#160;<a class="el" href="number__format_8c.html#ac829949d46b00c89f2f75afc2b5a3a0b">number_format.c</a></li>
-<li>write_u16()&#160;:&#160;<a class="el" href="frame__index_8c.html#ab2a124c3274a3741442beb3267619f99">frame_index.c</a></li>
-<li>write_u32()&#160;:&#160;<a class="el" href="frame__index_8c.html#acc994bb12d33af5c270f75475a616bba">frame_index.c</a></li>
 <li>WX_COND_CLDY&#160;:&#160;<a class="el" href="group__lib__core.html#gga9421de4c15783a83fa65e156b89c355fad8df7a26e7019b059a665529b925a1a8">wx_cond.g.h</a></li>
 <li>WX_COND_CLEAR&#160;:&#160;<a class="el" href="group__lib__core.html#gga9421de4c15783a83fa65e156b89c355fab715353cef1077a4f81bf3022d7ff1b9">wx_cond.g.h</a></li>
 <li>WX_COND_COUNT&#160;:&#160;<a class="el" href="group__lib__core.html#gga9421de4c15783a83fa65e156b89c355fa9d358fbc807306dd0ef5ad8a31fea111">wx_cond.g.h</a></li>

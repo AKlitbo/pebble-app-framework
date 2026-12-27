@@ -9,41 +9,39 @@
     <script src="../../versions.js"></script>
     <script src="../../diagrams.js" defer></script>
     <script src="../../side-nav.js" defer></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap"
-    />
+    <link rel="stylesheet" href="../../tokens.css" />
     <link rel="stylesheet" href="../../site.css" />
     <link rel="stylesheet" href="../../site-bar.css" />
   </head>
   <body>
     <nav class="site-bar" aria-label="Docs site">
-  <a class="site-bar-home" href="../../index.html">
-    <img src="../../logo.svg" alt="" width="22" height="22" />
-    <span>Pebble App Framework</span>
-  </a>
-  <select class="site-bar-version" aria-label="Docs version" data-root="../../" disabled>
-    <option value="main" selected>main</option>
-  </select>
-  <div class="site-bar-links">
-    <a data-section="how" aria-current="location" href="../../how/index.html">How It Works</a>
-    <a data-section="paf" href="../../paf/index.html">CLI</a>
-    <a data-section="c" href="../../c/index.html">Device API</a>
-    <a data-section="ts" href="../../ts/index.html">Phone API</a>
-    <a data-section="coverage-c" href="../../coverage/c/index.html">C Coverage</a>
-    <a data-section="coverage-ts" href="../../coverage/ts/index.html">TS Coverage</a>
-  </div>
-  <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework">
-    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-      <path
-        d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
-      />
-    </svg>
-    <span>GitHub</span>
-  </a>
-  <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
+  <a class="site-bar-home" href="../../index.html">Pebble App Framework</a>
+  <span class="site-bar-hatch" aria-hidden="true"></span>
+  <details class="site-bar-sections" open>
+    <summary><span class="site-bar-here">How It Works</span><span class="site-bar-fold">Sections</span></summary>
+    <div class="site-bar-links">
+      <a data-section="how" aria-current="location" href="../../how/index.html">How It Works</a>
+      <a data-section="paf" href="../../paf/index.html">CLI</a>
+      <a data-section="c" href="../../c/index.html">Device API</a>
+      <a data-section="ts" href="../../ts/index.html">Phone API</a>
+      <a data-section="coverage-c" href="../../coverage/c/index.html">C Coverage</a>
+      <a data-section="coverage-ts" href="../../coverage/ts/index.html">TS Coverage</a>
+    </div>
+  </details>
+  <script src="../../site-bar.js"></script>
+  <div class="site-bar-tools">
+    <select class="site-bar-version" aria-label="Docs version" data-root="../../" disabled>
+      <option value="main" selected>main</option>
+    </select>
+    <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <path
+          d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
+        />
+      </svg>
+      <span>GitHub</span>
+    </a>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
   <svg viewBox="0 0 14 14" aria-hidden="true">
     <rect class="edge" x="0.75" y="0.75" width="12.5" height="12.5" />
     <rect class="theme-toggle-lit" x="3" y="3" width="4" height="8" />
@@ -51,6 +49,7 @@
   <span class="theme-toggle-label">Theme</span>
 </button>
 
+  </div>
 </nav>
 
     <div class="wrap">
@@ -64,6 +63,7 @@
 <li><a href="../../how/life-of-a-setting/">The Life of a Setting</a></li>
 <li><a href="../../how/phone-side/">The Phone Side</a></li>
 <li><a href="../../how/settings-page/">The Settings Page</a></li>
+<li><a href="../../how/own-settings-page/">A Face&#39;s Own Settings Page</a></li>
 <li><a href="../../how/plugin-sources/">Pebble App Plugins</a></li>
 <li><a href="../../how/plugin-apps/">Plugin Apps</a></li>
 <li><a href="../../how/settings-on-the-watch/">Settings on the Watch</a></li>
@@ -84,6 +84,7 @@
 <li><a href="../../how/calendar-store/">The Calendar Store</a></li>
 <li><a href="../../how/health-store/">The Health Store</a></li>
 <li><a href="../../how/phone-and-music-stores/">The Phone and Music Stores</a></li>
+<li><a href="../../how/readings-store/">The Readings Store</a></li>
 </ul>
 <h3>Clock and Sky</h3>
 <ul>
@@ -110,12 +111,12 @@
 <li><a href="../../how/fitting-text/">Fitting Text</a></li>
 <li><a href="../../how/numbers-and-units/">Numbers and Units</a></li>
 <li><a href="../../how/vibrations/">Vibrations</a></li>
+<li><a href="../../how/wrist-wake/">Wrist Wake</a></li>
 </ul>
 <h3>Plugins</h3>
 <ul>
 <li><a href="../../how/icons-plugin/">The Icons Plugin</a></li>
 <li><a href="../../how/frame-plugin/">The Frame Plugin</a></li>
-<li><a href="../../how/served-frames/">Served Frames</a></li>
 <li><a href="../../how/thumbnails-plugin/">The Thumbnails Plugin</a></li>
 <li><a href="../../how/dev-plugin/">The Dev Plugin</a></li>
 </ul>
@@ -129,7 +130,6 @@
 </details>
         <main class="page">
           <h1>The Time Store</h1>
-          
           <div class="readme"><p>The time store holds the current time and runs the tickers that move it on: the minute tick, the .beats timer, or both, and an hour tick for a face that runs no minute tick but still needs the top of the hour. A face picks the ticker from its settings and reads the time back, and the store swaps tickers when the wearer changes the time format. Every other store&#39;s regular work rides on the same ticker, so the time store also decides when the weather is polled and when the step count is read.</p>
 <p>It lives in <a href="../../c/time__store_8h.html"><code>time_store.h</code></a> and <a href="../../c/time__store_8c.html"><code>time_store.c</code></a>.</p>
 <h2 id="setting-it-up">Setting It Up</h2>
@@ -149,13 +149,14 @@
 <p><strong><code>live</code></strong> runs whichever tickers are on. With <code>live</code> false the store runs none and the clock stays at the time it was seeded with.</p>
 <p>Init takes the current time straight away, so the face&#39;s first paint has a time to draw before any tick arrives. It redraws nothing, since the face subscribes afterwards.</p>
 <p><code>time_store_tm()</code> returns the store&#39;s own copy of the time. The SDK&#39;s <code>localtime</code> hands back one shared buffer that the next call overwrites, so a face reading the store&#39;s copy never sees the time change under it because some other code broke a time apart.</p>
+<p><code>time_store_day_at</code> gives the epoch a local time of a given day falls at, such as 09:00 tomorrow. It counts on the wall clock rather than adding minutes to midnight, since on the days the clocks change the two part ways by an hour.</p>
 <h2 id="picking-the-tickers">Picking the Tickers</h2>
 <p>The minute tick and the .beats timer are independent, so a face can run either one or both. With the minute tick off, <code>hourly</code> adds the SDK&#39;s hour tick.</p>
 <p><strong>The Minute Tick Alone.</strong> The usual clock. The store wakes once a minute, on the minute.</p>
 <p><strong>The .beats Timer Alone.</strong> For a face whose clock shows .beats instead of hours and minutes, as in the snippet above. The minute tick would be wasted work, since nothing on screen changes on the minute.</p>
 <p><strong>Both.</strong> For a clock face that also shows a beat somewhere, such as in the date line. Each ticker moves the time and runs the stores on its own. The stores&#39; polls go by deadline, so the extra turns never ask the phone for more.</p>
 <p><strong>The Hour Tick Alone, or with the .beats Timer.</strong> With <code>hourly</code> on and the minute tick off, the store also wakes at the top of each hour. That is a .beats clock with an hourly buzz. With the hour tick alone the time and the other stores move only once an hour, so a face that polls the weather or reads steps runs another ticker as well.</p>
-<p><strong>Neither.</strong> The time never moves and the other stores never get their turn, so nothing polls. Only a seeded face runs this way.</p>
+<p><strong>None.</strong> The time never moves and the other stores never get their turn, so nothing polls. Only a seeded face runs this way.</p>
 <p>The face&#39;s callback runs on every tick from any ticker. A face that does something on the hour checks <code>tm_min == 0</code> and needs the minute tick or <code>hourly</code> on. For an hourly buzz, <code>vibe_hourly</code> does the check and buzzes each hour once. On the .beats timer alone it can miss the hour. <a href="../../how/vibrations/#on-the-hour">Vibrations</a> covers both.</p>
 <h2 id="each-tick-in-order">Each Tick, in Order</h2>
 <p>Every ticker ends in the same few lines:</p>
@@ -196,9 +197,9 @@
 <span class="line"><span style="color:var(--code-token-comment)">    // rebuild the screen from the new settings first</span></span>
 <span class="line"><span style="color:var(--code-token-function)">    time_store_reconfigure(time_config())</span><span style="color:var(--code-foreground)">;</span></span>
 <span class="line"><span style="color:var(--code-foreground)">}</span></span></code></pre>
-<p>Reconfigure turns the minute tick on or off to match. A .beats timer that is already running is left alone, so the next beat still lands on its boundary rather than one timer later. One that is no longer wanted is cancelled. With <code>live</code> false both tickers stop and the time stays at the last tick. A store its init started with <code>live</code> false stays on its pinned time whatever a reconfigure passes, so a settings save never brings the real time back. <code>time_config_reconfigured</code> in <a href="../../c/time__config_8h.html"><code>time_config.h</code></a> holds <code>live</code> off for it.</p>
+<p>Reconfigure turns the minute tick or the hour tick on or off to match. A .beats timer that is already running is left alone, so the next beat still lands on its boundary rather than one timer later. One that is no longer wanted is cancelled. With <code>live</code> false both tickers stop and the time stays at the last tick. A store its init started with <code>live</code> false stays on its pinned time whatever a reconfigure passes, so a settings save never brings the real time back. <code>time_config_reconfigured</code> in <a href="../../c/time__config_8h.html"><code>time_config.h</code></a> holds <code>live</code> off for it.</p>
 <p>Rules that run the same tickers as the ones running change nothing, and reconfigure returns straight away. It compares what would run, so with the minute tick on a change to <code>hourly</code> alone counts as no change, and with <code>live</code> false nothing runs whatever the rest say. Most saves leave the tickers alone, and subscribing the tick again would make PebbleOS send a first tick at once, which repaints the face and gives every store another poll check for nothing. A save still starts a .beats timer that should be running and is not. The timer sets itself again on each beat, so a set that fails for want of memory ends the chain until something starts it. <code>time_config_same_tickers</code> in <a href="../../c/time__config_8h.html"><code>time_config.h</code></a> makes the check, beside <code>TimeConfig</code> itself.</p>
-<p>Reconfigure never touches the time the store holds. The settings handler rebuilds the screen anyway, and the next tick brings the time up to date.</p>
+<p>Reconfigure never sets the time the store holds. The settings handler rebuilds the screen anyway, and the next tick brings the time up to date. When reconfigure subscribes a tick, that is at once, since PebbleOS sends a first tick on every subscribe.</p>
 </div>
           <nav class="page-steps" aria-label="Previous and next pages">
 <a class="page-step page-step-prev" rel="prev" href="../../how/stores/"><span>Previous</span>How the Stores Work</a>
@@ -213,6 +214,9 @@
       <div class="section-label">Project</div>
       <a href="../../changelog/"><span>Changelog</span><span>CHANGELOG.md</span></a>
       <a href="../../notices/"><span>Third-Party Notices</span><span>NOTICES.md</span></a>
+      <a href="https://aklitbo.github.io/pebble-watchface-configuration/" target="_blank" rel="noopener noreferrer"
+        ><span>Settings Site</span><span>pebble-watchface-configuration ↗</span></a
+      >
     </div>
     <div class="foot-col">
       <div class="section-label">Licence Options (Choose One)</div>
@@ -221,8 +225,8 @@
     </div>
   </div>
   <div class="foot-base">
-    <a href="https://github.com/AKlitbo/pebble-app-framework">AKlitbo/pebble-app-framework</a>
-    <span>Built from main</span>
+    <a href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">AKlitbo/pebble-app-framework</a>
+    <span>v7.7.0 · main @ 4732391 · built 2026-12-27</span>
   </div>
 </footer>
 

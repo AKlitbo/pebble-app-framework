@@ -19,7 +19,6 @@ var health__store_8h =
     [ "health_store_calories", "group__lib__stores.html#gabe7efc42c8679e55ecb7804fb17895ec", null ],
     [ "health_store_deinit", "group__lib__stores.html#ga0e1f4e480b7ae883e73cc7270bbf7ffc", null ],
     [ "health_store_distance_m", "group__lib__stores.html#ga82d8e5fff446bf3a7e20228c8cb49df9", null ],
-    [ "health_store_has_hr", "group__lib__stores.html#ga562ecf251588c9e48d0397eda3f69325", null ],
     [ "health_store_hr", "group__lib__stores.html#gaebe919776f17167171641aeae6310796", null ],
     [ "health_store_hr_day", "group__lib__stores.html#gaa83227ebe779ce764a7ce57df3311f77", null ],
     [ "health_store_hr_history", "group__lib__stores.html#gab42f7ec6f1b3c4b0403d76027e1a856e", null ],

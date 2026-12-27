@@ -74,36 +74,40 @@
   })();
 </script>
 <!-- site-bar head -->
+<link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="../site-bar.css">
 <!-- /site-bar head -->
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
 <nav class="site-bar" aria-label="Docs site">
-  <a class="site-bar-home" href="../index.html">
-    <img src="../logo.svg" alt="" width="22" height="22" />
-    <span>Pebble App Framework</span>
-  </a>
-  <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
-    <option value="main" selected>main</option>
-  </select>
-  <div class="site-bar-links">
-    <a data-section="how" href="../how/index.html">How It Works</a>
-    <a data-section="paf" href="../paf/index.html">CLI</a>
-    <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
-    <a data-section="ts" href="../ts/index.html">Phone API</a>
-    <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
-    <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
-  </div>
-  <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework">
-    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-      <path
-        d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
-      />
-    </svg>
-    <span>GitHub</span>
-  </a>
-  <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
+  <a class="site-bar-home" href="../index.html">Pebble App Framework</a>
+  <span class="site-bar-hatch" aria-hidden="true"></span>
+  <details class="site-bar-sections" open>
+    <summary><span class="site-bar-here">Device API</span><span class="site-bar-fold">Sections</span></summary>
+    <div class="site-bar-links">
+      <a data-section="how" href="../how/index.html">How It Works</a>
+      <a data-section="paf" href="../paf/index.html">CLI</a>
+      <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
+      <a data-section="ts" href="../ts/index.html">Phone API</a>
+      <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
+      <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
+    </div>
+  </details>
+  <script src="../site-bar.js"></script>
+  <div class="site-bar-tools">
+    <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
+      <option value="main" selected>main</option>
+    </select>
+    <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <path
+          d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
+        />
+      </svg>
+      <span>GitHub</span>
+    </a>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
   <svg viewBox="0 0 14 14" aria-hidden="true">
     <rect class="edge" x="0.75" y="0.75" width="12.5" height="12.5" />
     <rect class="theme-toggle-lit" x="3" y="3" width="4" height="8" />
@@ -111,6 +115,7 @@
   <span class="theme-toggle-label">Theme</span>
 </button>
 
+  </div>
 </nav>
 <div id="titlearea">
 <div id="projectname"><a href="index.html">Pebble App Framework: Device API</a></div>
@@ -197,10 +202,10 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('globals_i.html
 
 <h3 class="doxsection"><a id="index_i" name="index_i"></a>- i -</h3><ul>
 <li>icon_align_trim()&#160;:&#160;<a class="el" href="group__lib__ui.html#gab859f1d276edd74cad316c2b811d79cc">icon_cache.c</a>, <a class="el" href="group__lib__ui.html#gab859f1d276edd74cad316c2b811d79cc">icon_cache.h</a></li>
-<li>ICON_AUTOTRIM&#160;:&#160;<a class="el" href="group__lib__ui.html#ga0218b6d868d6c02e798e1f43e04a8d28">icon_cache.h</a></li>
 <li>ICON_CACHE_MAX&#160;:&#160;<a class="el" href="icon__cache_8c.html#a25fec78ed8dc40aafa0ee6173a93e661">icon_cache.c</a></li>
 <li>icon_entry()&#160;:&#160;<a class="el" href="icon__cache_8c.html#aaa420ba9eb1f45c44be31a81a75e521c">icon_cache.c</a></li>
 <li>icon_get()&#160;:&#160;<a class="el" href="group__lib__ui.html#ga7968af6a0c5eadec10e501121ec97760">icon_cache.c</a>, <a class="el" href="group__lib__ui.html#ga7968af6a0c5eadec10e501121ec97760">icon_cache.h</a></li>
+<li>ICON_HEADER&#160;:&#160;<a class="el" href="readings__wire_8c.html#ab3cb98408b841082f215d869848e92a3">readings_wire.c</a></li>
 <li>ICON_IN_PACK&#160;:&#160;<a class="el" href="group__lib__ui.html#ga0d203af7c19ae9fa9a8a3722f2605988">icon_cache.h</a></li>
 <li>icon_margins()&#160;:&#160;<a class="el" href="group__lib__ui.html#ga2040f8e16081e8b48289641c6914c73f">icon_cache.c</a>, <a class="el" href="group__lib__ui.html#ga2040f8e16081e8b48289641c6914c73f">icon_cache.h</a></li>
 <li>icon_margins_of()&#160;:&#160;<a class="el" href="group__lib__ui.html#gabad4c43378e5bd3628da4131b2343ad5">icon_cache.c</a>, <a class="el" href="group__lib__ui.html#gabad4c43378e5bd3628da4131b2343ad5">icon_cache.h</a></li>
@@ -209,7 +214,6 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('globals_i.html
 <li>icon_pack_read()&#160;:&#160;<a class="el" href="group__lib__core.html#gafdbbfc4c3d85edb1b1e21aed76b84176">icon_pack.c</a>, <a class="el" href="group__lib__core.html#gafdbbfc4c3d85edb1b1e21aed76b84176">icon_pack.h</a></li>
 <li>icon_size()&#160;:&#160;<a class="el" href="group__lib__ui.html#gaa15abf7931b6be2b608974a6c263c56e">icon_cache.c</a>, <a class="el" href="group__lib__ui.html#gaa15abf7931b6be2b608974a6c263c56e">icon_cache.h</a></li>
 <li>icon_tint()&#160;:&#160;<a class="el" href="group__lib__ui.html#gafa86e8ce9e0e424a0bb3b08e7dd3c04e">icon_cache.c</a>, <a class="el" href="group__lib__ui.html#gafa86e8ce9e0e424a0bb3b08e7dd3c04e">icon_cache.h</a></li>
-<li>ICON_TRIM_LOG&#160;:&#160;<a class="el" href="group__lib__ui.html#gacd235799baa707d5f8b99169732c0625">icon_cache.h</a></li>
 <li>icons_cleanup()&#160;:&#160;<a class="el" href="group__lib__ui.html#ga3b5138fb45e8c6ce2ed2648318eefdab">icon_cache.c</a>, <a class="el" href="group__lib__ui.html#ga3b5138fb45e8c6ce2ed2648318eefdab">icon_cache.h</a></li>
 <li>INBOX_COMPLETE_MAX&#160;:&#160;<a class="el" href="appmessage_8c.html#ac83cbad686c149f4be2c8eeac589ca97">appmessage.c</a></li>
 <li>inbox_done()&#160;:&#160;<a class="el" href="weather__store_8c.html#a9733ae28f8c21e9ec18ae4251141d96b">weather_store.c</a></li>
@@ -219,7 +223,6 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('globals_i.html
 <li>inked()&#160;:&#160;<a class="el" href="ring__words_8c.html#aaf6f9efc5c1093011e0c3ae3f8d59670">ring_words.c</a></li>
 <li>is_leap()&#160;:&#160;<a class="el" href="date_8c.html#a506f07c45946335c5ec3a88e78ca5e78">date.c</a></li>
 <li>is_legal()&#160;:&#160;<a class="el" href="settings_8c.html#ae0d9630a4e939723991708cd2264a602">settings.c</a></li>
-<li>is_needed()&#160;:&#160;<a class="el" href="frame__index_8c.html#ae37ef88fbd0ae0fba93b0e429d9ec126">frame_index.c</a></li>
 <li>is_reading()&#160;:&#160;<a class="el" href="nightsched_8c.html#a840b33a21a7d32f781afb123a040d488">nightsched.c</a></li>
 </ul>
 </div><!-- contents -->

@@ -4,6 +4,7 @@ var time__store_8c =
     [ "set", "time__store_8c.html#af5ca081d291a55bf66553c888a21abf4", null ],
     [ "set_tickers", "time__store_8c.html#a3cd310ee12221d175e49bacd3819b6d1", null ],
     [ "tick_handler", "time__store_8c.html#a693304ffdfb2fb3a8f990f8f6bab9f45", null ],
+    [ "time_store_day_at", "group__lib__stores.html#ga10697ddd7e865ba1ea9ec833e516ac10", null ],
     [ "time_store_init", "group__lib__stores.html#ga000282fef3aa31a69a8038abb49fa576", null ],
     [ "time_store_reconfigure", "group__lib__stores.html#ga9c2eacc43d552852d63185bd4ca16379", null ],
     [ "time_store_subscribe", "group__lib__stores.html#ga03d7e9b1823247fa9d5a6ead85797571", null ],

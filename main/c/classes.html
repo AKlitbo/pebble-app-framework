@@ -74,36 +74,40 @@
   })();
 </script>
 <!-- site-bar head -->
+<link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="../site-bar.css">
 <!-- /site-bar head -->
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
 <nav class="site-bar" aria-label="Docs site">
-  <a class="site-bar-home" href="../index.html">
-    <img src="../logo.svg" alt="" width="22" height="22" />
-    <span>Pebble App Framework</span>
-  </a>
-  <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
-    <option value="main" selected>main</option>
-  </select>
-  <div class="site-bar-links">
-    <a data-section="how" href="../how/index.html">How It Works</a>
-    <a data-section="paf" href="../paf/index.html">CLI</a>
-    <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
-    <a data-section="ts" href="../ts/index.html">Phone API</a>
-    <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
-    <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
-  </div>
-  <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework">
-    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-      <path
-        d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
-      />
-    </svg>
-    <span>GitHub</span>
-  </a>
-  <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
+  <a class="site-bar-home" href="../index.html">Pebble App Framework</a>
+  <span class="site-bar-hatch" aria-hidden="true"></span>
+  <details class="site-bar-sections" open>
+    <summary><span class="site-bar-here">Device API</span><span class="site-bar-fold">Sections</span></summary>
+    <div class="site-bar-links">
+      <a data-section="how" href="../how/index.html">How It Works</a>
+      <a data-section="paf" href="../paf/index.html">CLI</a>
+      <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
+      <a data-section="ts" href="../ts/index.html">Phone API</a>
+      <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
+      <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
+    </div>
+  </details>
+  <script src="../site-bar.js"></script>
+  <div class="site-bar-tools">
+    <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
+      <option value="main" selected>main</option>
+    </select>
+    <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <path
+          d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
+        />
+      </svg>
+      <span>GitHub</span>
+    </a>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
   <svg viewBox="0 0 14 14" aria-hidden="true">
     <rect class="edge" x="0.75" y="0.75" width="12.5" height="12.5" />
     <rect class="theme-toggle-lit" x="3" y="3" width="4" height="8" />
@@ -111,6 +115,7 @@
   <span class="theme-toggle-label">Theme</span>
 </button>
 
+  </div>
 </nav>
 <div id="titlearea">
 <div id="projectname"><a href="index.html">Pebble App Framework: Device API</a></div>
@@ -194,60 +199,57 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classes.html',
   <div class="headertitle"><div class="title">Data Structure Index</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="qindex"><a class="qindex" href="#letter_B">B</a><div class="alphasepar"></div><a class="qindex" href="#letter_C">C</a><div class="alphasepar"></div><a class="qindex" href="#letter_D">D</a><div class="alphasepar"></div><a class="qindex" href="#letter_E">E</a><div class="alphasepar"></div><a class="qindex" href="#letter_F">F</a><div class="alphasepar"></div><a class="qindex" href="#letter_G">G</a><div class="alphasepar"></div><a class="qindex" href="#letter_H">H</a><div class="alphasepar"></div><a class="qindex" href="#letter_I">I</a><div class="alphasepar"></div><a class="qindex" href="#letter_L">L</a><div class="alphasepar"></div><a class="qindex" href="#letter_M">M</a><div class="alphasepar"></div><a class="qindex" href="#letter_O">O</a><div class="alphasepar"></div><a class="qindex" href="#letter_P">P</a><div class="alphasepar"></div><a class="qindex" href="#letter_Q">Q</a><div class="alphasepar"></div><a class="qindex" href="#letter_R">R</a><div class="alphasepar"></div><a class="qindex" href="#letter_S">S</a><div class="alphasepar"></div><a class="qindex" href="#letter_T">T</a><div class="alphasepar"></div><a class="qindex" href="#letter_W">W</a><div class="alphasepar"></div><a class="qindex" href="#letter_Z">Z</a></div>
+<div class="qindex"><a class="qindex" href="#letter_C">C</a><div class="alphasepar"></div><a class="qindex" href="#letter_D">D</a><div class="alphasepar"></div><a class="qindex" href="#letter_E">E</a><div class="alphasepar"></div><a class="qindex" href="#letter_F">F</a><div class="alphasepar"></div><a class="qindex" href="#letter_G">G</a><div class="alphasepar"></div><a class="qindex" href="#letter_H">H</a><div class="alphasepar"></div><a class="qindex" href="#letter_I">I</a><div class="alphasepar"></div><a class="qindex" href="#letter_L">L</a><div class="alphasepar"></div><a class="qindex" href="#letter_M">M</a><div class="alphasepar"></div><a class="qindex" href="#letter_O">O</a><div class="alphasepar"></div><a class="qindex" href="#letter_P">P</a><div class="alphasepar"></div><a class="qindex" href="#letter_Q">Q</a><div class="alphasepar"></div><a class="qindex" href="#letter_R">R</a><div class="alphasepar"></div><a class="qindex" href="#letter_S">S</a><div class="alphasepar"></div><a class="qindex" href="#letter_T">T</a><div class="alphasepar"></div><a class="qindex" href="#letter_W">W</a><div class="alphasepar"></div><a class="qindex" href="#letter_Z">Z</a></div>
 <div class="classindex">
 <dl class="classindex even">
-<dt class="alphachar"><a id="letter_B" name="letter_B">B</a></dt>
-<dd><a class="el" href="structBundledFrame.html">BundledFrame</a></dd></dl>
-<dl class="classindex odd">
 <dt class="alphachar"><a id="letter_C" name="letter_C">C</a></dt>
 <dd><a class="el" href="structCalendarConfig.html">CalendarConfig</a></dd><dd><a class="el" href="structCalendarEvent.html">CalendarEvent</a></dd><dd><a class="el" href="structCalendarPersist.html">CalendarPersist</a></dd><dd><a class="el" href="structCalendarSeed.html">CalendarSeed</a></dd><dd><a class="el" href="structCalendarStrip.html">CalendarStrip</a></dd><dd><a class="el" href="structCallbackList.html">CallbackList</a></dd><dd><a class="el" href="structCryptoConfig.html">CryptoConfig</a></dd><dd><a class="el" href="structCryptoSeed.html">CryptoSeed</a></dd></dl>
-<dl class="classindex even">
-<dt class="alphachar"><a id="letter_D" name="letter_D">D</a></dt>
-<dd><a class="el" href="structDevDate.html">DevDate</a></dd><dd><a class="el" href="structDevEvent.html">DevEvent</a></dd><dd><a class="el" href="structDevHealth.html">DevHealth</a></dd><dd><a class="el" href="structDevHourReading.html">DevHourReading</a></dd><dd><a class="el" href="structDevHrvReading.html">DevHrvReading</a></dd><dd><a class="el" href="structDevPanel.html">DevPanel</a></dd><dd><a class="el" href="structDevReadings.html">DevReadings</a></dd><dd><a class="el" href="structDevRun.html">DevRun</a></dd><dd><a class="el" href="structDevSetting.html">DevSetting</a></dd><dd><a class="el" href="structDevShot.html">DevShot</a></dd><dd><a class="el" href="structDevStep.html">DevStep</a></dd><dd><a class="el" href="structDevSystem.html">DevSystem</a></dd></dl>
 <dl class="classindex odd">
+<dt class="alphachar"><a id="letter_D" name="letter_D">D</a></dt>
+<dd><a class="el" href="structDevDate.html">DevDate</a></dd><dd><a class="el" href="structDevEvent.html">DevEvent</a></dd><dd><a class="el" href="structDevHealth.html">DevHealth</a></dd><dd><a class="el" href="structDevHourReading.html">DevHourReading</a></dd><dd><a class="el" href="structDevHrvReading.html">DevHrvReading</a></dd><dd><a class="el" href="structDevPanel.html">DevPanel</a></dd><dd><a class="el" href="structDevReadings.html">DevReadings</a></dd><dd><a class="el" href="structDevReadingStrip.html">DevReadingStrip</a></dd><dd><a class="el" href="structDevRun.html">DevRun</a></dd><dd><a class="el" href="structDevSetting.html">DevSetting</a></dd><dd><a class="el" href="structDevShot.html">DevShot</a></dd><dd><a class="el" href="structDevStep.html">DevStep</a></dd><dd><a class="el" href="structDevSystem.html">DevSystem</a></dd><dd><a class="el" href="structDevVariant.html">DevVariant</a></dd></dl>
+<dl class="classindex even">
 <dt class="alphachar"><a id="letter_E" name="letter_E">E</a></dt>
 <dd><a class="el" href="structEngineSlot.html">EngineSlot</a></dd></dl>
-<dl class="classindex even">
-<dt class="alphachar"><a id="letter_F" name="letter_F">F</a></dt>
-<dd><a class="el" href="structFontSlots.html">FontSlots</a></dd><dd><a class="el" href="structFrameChunk.html">FrameChunk</a></dd><dd><a class="el" href="structFrameHold.html">FrameHold</a></dd><dd><a class="el" href="structFrameIndex.html">FrameIndex</a></dd><dd><a class="el" href="structFrameKey.html">FrameKey</a></dd><dd><a class="el" href="structFrameLinkConfig.html">FrameLinkConfig</a></dd><dd><a class="el" href="structFrameShowStep.html">FrameShowStep</a></dd><dd><a class="el" href="structFrameSlot.html">FrameSlot</a></dd><dd><a class="el" href="structFrameTransfer.html">FrameTransfer</a></dd></dl>
 <dl class="classindex odd">
+<dt class="alphachar"><a id="letter_F" name="letter_F">F</a></dt>
+<dd><a class="el" href="structFontSlots.html">FontSlots</a></dd></dl>
+<dl class="classindex even">
 <dt class="alphachar"><a id="letter_G" name="letter_G">G</a></dt>
 <dd><a class="el" href="structGoalLatch.html">GoalLatch</a></dd></dl>
-<dl class="classindex even">
+<dl class="classindex odd">
 <dt class="alphachar"><a id="letter_H" name="letter_H">H</a></dt>
 <dd><a class="el" href="structHealthConfig.html">HealthConfig</a></dd><dd><a class="el" href="structHealthPart.html">HealthPart</a></dd><dd><a class="el" href="structHealthSaved.html">HealthSaved</a></dd><dd><a class="el" href="structHealthSeed.html">HealthSeed</a></dd><dd><a class="el" href="structHourLatch.html">HourLatch</a></dd><dd><a class="el" href="structHrDay.html">HrDay</a></dd><dd><a class="el" href="structHrHour.html">HrHour</a></dd><dd><a class="el" href="structHrvBurst.html">HrvBurst</a></dd><dd><a class="el" href="structHrvLog.html">HrvLog</a></dd><dd><a class="el" href="structHrvMotion.html">HrvMotion</a></dd><dd><a class="el" href="structHrvRun.html">HrvRun</a></dd><dd><a class="el" href="structHrvSaved.html">HrvSaved</a></dd></dl>
-<dl class="classindex odd">
+<dl class="classindex even">
 <dt class="alphachar"><a id="letter_I" name="letter_I">I</a></dt>
 <dd><a class="el" href="structIconEntry.html">IconEntry</a></dd><dd><a class="el" href="structIconMargins.html">IconMargins</a></dd></dl>
-<dl class="classindex even">
+<dl class="classindex odd">
 <dt class="alphachar"><a id="letter_L" name="letter_L">L</a></dt>
 <dd><a class="el" href="structLinkState.html">LinkState</a></dd><dd><a class="el" href="structLocationConfig.html">LocationConfig</a></dd><dd><a class="el" href="structLocationSeed.html">LocationSeed</a></dd><dd><a class="el" href="structLongText.html">LongText</a></dd></dl>
-<dl class="classindex odd">
-<dt class="alphachar"><a id="letter_M" name="letter_M">M</a></dt>
-<dd><a class="el" href="structMusicArt.html">MusicArt</a></dd><dd><a class="el" href="structMusicConfig.html">MusicConfig</a></dd><dd><a class="el" href="structMusicSeed.html">MusicSeed</a></dd><dd><a class="el" href="structMusicTrack.html">MusicTrack</a></dd></dl>
 <dl class="classindex even">
+<dt class="alphachar"><a id="letter_M" name="letter_M">M</a></dt>
+<dd><a class="el" href="structMomentParts.html">MomentParts</a></dd><dd><a class="el" href="structMusicConfig.html">MusicConfig</a></dd><dd><a class="el" href="structMusicSeed.html">MusicSeed</a></dd><dd><a class="el" href="structMusicTrack.html">MusicTrack</a></dd></dl>
+<dl class="classindex odd">
 <dt class="alphachar"><a id="letter_O" name="letter_O">O</a></dt>
 <dd><a class="el" href="structOutboxJob.html">OutboxJob</a></dd><dd><a class="el" href="structOutboxQueue.html">OutboxQueue</a></dd></dl>
-<dl class="classindex odd">
+<dl class="classindex even">
 <dt class="alphachar"><a id="letter_P" name="letter_P">P</a></dt>
 <dd><a class="el" href="structPackedIcon.html">PackedIcon</a></dd><dd><a class="el" href="structPaintArea.html">PaintArea</a></dd><dd><a class="el" href="structPhoneConfig.html">PhoneConfig</a></dd><dd><a class="el" href="structPhoneSeed.html">PhoneSeed</a></dd><dd><a class="el" href="structPluginSourceSettings.html">PluginSourceSettings</a></dd></dl>
-<dl class="classindex even">
+<dl class="classindex odd">
 <dt class="alphachar"><a id="letter_Q" name="letter_Q">Q</a></dt>
 <dd><a class="el" href="structQuoteBlob.html">QuoteBlob</a></dd><dd><a class="el" href="structQuoteKind.html">QuoteKind</a></dd><dd><a class="el" href="structQuoteStore.html">QuoteStore</a></dd></dl>
-<dl class="classindex odd">
-<dt class="alphachar"><a id="letter_R" name="letter_R">R</a></dt>
-<dd><a class="el" href="structRingCover.html">RingCover</a></dd><dd><a class="el" href="structRingLetter.html">RingLetter</a></dd><dd><a class="el" href="structRingPlace.html">RingPlace</a></dd><dd><a class="el" href="structRingPoint.html">RingPoint</a></dd><dd><a class="el" href="structRingWord.html">RingWord</a></dd></dl>
 <dl class="classindex even">
-<dt class="alphachar"><a id="letter_S" name="letter_S">S</a></dt>
-<dd><a class="el" href="structSettingField.html">SettingField</a></dd><dd><a class="el" href="structSettingsInbound.html">SettingsInbound</a></dd><dd><a class="el" href="structSettingsSchema.html">SettingsSchema</a></dd><dd><a class="el" href="structStockConfig.html">StockConfig</a></dd><dd><a class="el" href="structStockSeed.html">StockSeed</a></dd><dd><a class="el" href="structStockSlot.html">StockSlot</a></dd><dd><a class="el" href="structStockStrip.html">StockStrip</a></dd><dd><a class="el" href="structStoreFetch.html">StoreFetch</a></dd><dd><a class="el" href="structStorePoll.html">StorePoll</a></dd><dd><a class="el" href="struct_0fstruct_0e_8s__fixed.html">[struct].s_fixed</a></dd><dd><a class="el" href="struct_0fstruct_0e_8s__handlers.html">[struct].s_handlers</a></dd><dd><a class="el" href="struct_0fstruct_0e_8s__hours.html">[struct].s_hours</a></dd><dd><a class="el" href="struct_0fstruct_0e_8s__state.html">[struct].s_state</a></dd><dd><a class="el" href="struct_0fstruct_0e_8s__window.html">[struct].s_window</a></dd><dd><a class="el" href="structSystemConfig.html">SystemConfig</a></dd><dd><a class="el" href="structSystemSeed.html">SystemSeed</a></dd></dl>
+<dt class="alphachar"><a id="letter_R" name="letter_R">R</a></dt>
+<dd><a class="el" href="structRaiseLook.html">RaiseLook</a></dd><dd><a class="el" href="structReadingIcon.html">ReadingIcon</a></dd><dd><a class="el" href="structReadingsConfig.html">ReadingsConfig</a></dd><dd><a class="el" href="structReadingSlot.html">ReadingSlot</a></dd><dd><a class="el" href="structReadingsPanelPlace.html">ReadingsPanelPlace</a></dd><dd><a class="el" href="structReadingsPanels.html">ReadingsPanels</a></dd><dd><a class="el" href="structReadingsSeed.html">ReadingsSeed</a></dd><dd><a class="el" href="structRingCover.html">RingCover</a></dd><dd><a class="el" href="structRingLetter.html">RingLetter</a></dd><dd><a class="el" href="structRingPlace.html">RingPlace</a></dd><dd><a class="el" href="structRingPoint.html">RingPoint</a></dd><dd><a class="el" href="structRingWord.html">RingWord</a></dd></dl>
 <dl class="classindex odd">
+<dt class="alphachar"><a id="letter_S" name="letter_S">S</a></dt>
+<dd><a class="el" href="structSettingField.html">SettingField</a></dd><dd><a class="el" href="structSettingsInbound.html">SettingsInbound</a></dd><dd><a class="el" href="structSettingsPreview.html">SettingsPreview</a></dd><dd><a class="el" href="structSettingsSchema.html">SettingsSchema</a></dd><dd><a class="el" href="structStockConfig.html">StockConfig</a></dd><dd><a class="el" href="structStockSeed.html">StockSeed</a></dd><dd><a class="el" href="structStockSlot.html">StockSlot</a></dd><dd><a class="el" href="structStockStrip.html">StockStrip</a></dd><dd><a class="el" href="structStoreFetch.html">StoreFetch</a></dd><dd><a class="el" href="structStorePoll.html">StorePoll</a></dd><dd><a class="el" href="struct_0fstruct_0e_8s__fixed.html">[struct].s_fixed</a></dd><dd><a class="el" href="struct_0fstruct_0e_8s__handlers.html">[struct].s_handlers</a></dd><dd><a class="el" href="struct_0fstruct_0e_8s__hours.html">[struct].s_hours</a></dd><dd><a class="el" href="struct_0fstruct_0e_8s__state.html">[struct].s_state</a></dd><dd><a class="el" href="struct_0fstruct_0e_8s__window.html">[struct].s_window</a></dd><dd><a class="el" href="structSystemConfig.html">SystemConfig</a></dd><dd><a class="el" href="structSystemSeed.html">SystemSeed</a></dd></dl>
+<dl class="classindex even">
 <dt class="alphachar"><a id="letter_T" name="letter_T">T</a></dt>
 <dd><a class="el" href="structTimeBand.html">TimeBand</a></dd><dd><a class="el" href="structTimeBandSpan.html">TimeBandSpan</a></dd><dd><a class="el" href="structTimeConfig.html">TimeConfig</a></dd></dl>
-<dl class="classindex even">
-<dt class="alphachar"><a id="letter_W" name="letter_W">W</a></dt>
-<dd><a class="el" href="structWeatherClock.html">WeatherClock</a></dd><dd><a class="el" href="structWeatherConfig.html">WeatherConfig</a></dd><dd><a class="el" href="structWeatherDaily.html">WeatherDaily</a></dd><dd><a class="el" href="structWeatherDayCol.html">WeatherDayCol</a></dd><dd><a class="el" href="structWeatherHourCol.html">WeatherHourCol</a></dd><dd><a class="el" href="structWeatherHourly.html">WeatherHourly</a></dd><dd><a class="el" href="structWeatherMessage.html">WeatherMessage</a></dd><dd><a class="el" href="structWeatherSeed.html">WeatherSeed</a></dd><dd><a class="el" href="structWeatherState.html">WeatherState</a></dd></dl>
 <dl class="classindex odd">
+<dt class="alphachar"><a id="letter_W" name="letter_W">W</a></dt>
+<dd><a class="el" href="structWakeConfig.html">WakeConfig</a></dd><dd><a class="el" href="structWeatherClock.html">WeatherClock</a></dd><dd><a class="el" href="structWeatherConfig.html">WeatherConfig</a></dd><dd><a class="el" href="structWeatherDaily.html">WeatherDaily</a></dd><dd><a class="el" href="structWeatherDayCol.html">WeatherDayCol</a></dd><dd><a class="el" href="structWeatherHourCol.html">WeatherHourCol</a></dd><dd><a class="el" href="structWeatherHourly.html">WeatherHourly</a></dd><dd><a class="el" href="structWeatherMessage.html">WeatherMessage</a></dd><dd><a class="el" href="structWeatherSeed.html">WeatherSeed</a></dd><dd><a class="el" href="structWeatherState.html">WeatherState</a></dd><dd><a class="el" href="structWireBitmap.html">WireBitmap</a></dd></dl>
+<dl class="classindex even">
 <dt class="alphachar"><a id="letter_Z" name="letter_Z">Z</a></dt>
 <dd><a class="el" href="structZone.html">Zone</a></dd></dl>
 </div>

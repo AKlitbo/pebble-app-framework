@@ -74,36 +74,40 @@
   })();
 </script>
 <!-- site-bar head -->
+<link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="../site-bar.css">
 <!-- /site-bar head -->
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
 <nav class="site-bar" aria-label="Docs site">
-  <a class="site-bar-home" href="../index.html">
-    <img src="../logo.svg" alt="" width="22" height="22" />
-    <span>Pebble App Framework</span>
-  </a>
-  <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
-    <option value="main" selected>main</option>
-  </select>
-  <div class="site-bar-links">
-    <a data-section="how" href="../how/index.html">How It Works</a>
-    <a data-section="paf" href="../paf/index.html">CLI</a>
-    <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
-    <a data-section="ts" href="../ts/index.html">Phone API</a>
-    <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
-    <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
-  </div>
-  <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework">
-    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-      <path
-        d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
-      />
-    </svg>
-    <span>GitHub</span>
-  </a>
-  <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
+  <a class="site-bar-home" href="../index.html">Pebble App Framework</a>
+  <span class="site-bar-hatch" aria-hidden="true"></span>
+  <details class="site-bar-sections" open>
+    <summary><span class="site-bar-here">Device API</span><span class="site-bar-fold">Sections</span></summary>
+    <div class="site-bar-links">
+      <a data-section="how" href="../how/index.html">How It Works</a>
+      <a data-section="paf" href="../paf/index.html">CLI</a>
+      <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
+      <a data-section="ts" href="../ts/index.html">Phone API</a>
+      <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
+      <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
+    </div>
+  </details>
+  <script src="../site-bar.js"></script>
+  <div class="site-bar-tools">
+    <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
+      <option value="main" selected>main</option>
+    </select>
+    <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <path
+          d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
+        />
+      </svg>
+      <span>GitHub</span>
+    </a>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
   <svg viewBox="0 0 14 14" aria-hidden="true">
     <rect class="edge" x="0.75" y="0.75" width="12.5" height="12.5" />
     <rect class="theme-toggle-lit" x="3" y="3" width="4" height="8" />
@@ -111,6 +115,7 @@
   <span class="theme-toggle-label">Theme</span>
 </button>
 
+  </div>
 </nav>
 <div id="titlearea">
 <div id="projectname"><a href="index.html">Pebble App Framework: Device API</a></div>
@@ -211,7 +216,7 @@ Files</h2></td></tr>
 <tr class="memitem:src_2Fc_2Fpebble_2Fui_2Ficon_5Fcache_2Ec" id="r_src_2Fc_2Fpebble_2Fui_2Ficon_5Fcache_2Ec"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="icon__cache_8c.html">src/c/pebble/ui/icon_cache.c</a></td></tr>
 <tr class="memdesc:icon__cache_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Icon store. A small cache that maps a resource id to its picture and is shared across a face, so each icon loads once and is freed in one place. Also carries the palette tint and the auto-trim margin scan. <br /></td></tr>
 <tr class="memitem:src_2Fc_2Fpebble_2Fui_2Ficon_5Fcache_2Eh" id="r_src_2Fc_2Fpebble_2Fui_2Ficon_5Fcache_2Eh"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="icon__cache_8h.html">src/c/pebble/ui/icon_cache.h</a></td></tr>
-<tr class="memdesc:icon__cache_8h"><td class="mdescLeft">&#160;</td><td class="mdescRight">A small load-once icon store keyed by resource id, shared across a face so each icon picture loads a single time and frees in one place. Alongside it sits the palette tint and an optional auto-trim that measures each icon's transparent border so a caller can pin the visible art instead of the padded bitmap box. <br /></td></tr>
+<tr class="memdesc:icon__cache_8h"><td class="mdescLeft">&#160;</td><td class="mdescRight">A small load-once icon store keyed by resource id, shared across a face so each icon picture loads a single time and frees in one place. Alongside it sits the palette tint and an auto-trim that measures each icon's transparent border so a caller can pin the visible art instead of the padded bitmap box. <br /></td></tr>
 <tr class="memitem:src_2Fc_2Fpebble_2Fui_2Freadouts_2Ec" id="r_src_2Fc_2Fpebble_2Fui_2Freadouts_2Ec"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="readouts_8c.html">src/c/pebble/ui/readouts.c</a></td></tr>
 <tr class="memdesc:readouts_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Text formatters shared by the faces, bound to the engine's text-slots. <br /></td></tr>
 <tr class="memitem:src_2Fc_2Fpebble_2Fui_2Freadouts_2Eh" id="r_src_2Fc_2Fpebble_2Fui_2Freadouts_2Eh"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="readouts_8h.html">src/c/pebble/ui/readouts.h</a></td></tr>
@@ -227,6 +232,10 @@ Files</h2></td></tr>
 <tr class="memdesc:icons_8h"><td class="mdescLeft">&#160;</td><td class="mdescRight">Condition-string to weather-icon resource lookup. <br /></td></tr>
 <tr class="memitem:src_2Fc_2Fpebble_2Fui_2Fweather_2Ficons_5Ftable_2Eg_2Eh" id="r_src_2Fc_2Fpebble_2Fui_2Fweather_2Ficons_5Ftable_2Eg_2Eh"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="icons__table_8g_8h.html">src/c/pebble/ui/weather/icons_table.g.h</a></td></tr>
 <tr class="memdesc:icons__table_8g_8h"><td class="mdescLeft">&#160;</td><td class="mdescRight">The weather icon for each condition, by day and after dark. <br /></td></tr>
+<tr class="memitem:src_2Fc_2Fpebble_2Fui_2Fwire_5Fgbitmap_2Ec" id="r_src_2Fc_2Fpebble_2Fui_2Fwire_5Fgbitmap_2Ec"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="wire__gbitmap_8c.html">src/c/pebble/ui/wire_gbitmap.c</a></td></tr>
+<tr class="memdesc:wire__gbitmap_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Builds a GBitmap from a bitmap the phone sent. <br /></td></tr>
+<tr class="memitem:src_2Fc_2Fpebble_2Fui_2Fwire_5Fgbitmap_2Eh" id="r_src_2Fc_2Fpebble_2Fui_2Fwire_5Fgbitmap_2Eh"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="wire__gbitmap_8h.html">src/c/pebble/ui/wire_gbitmap.h</a></td></tr>
+<tr class="memdesc:wire__gbitmap_8h"><td class="mdescLeft">&#160;</td><td class="mdescRight">Builds a GBitmap from a bitmap the phone sent, such as now playing art or a reading's icon. <br /></td></tr>
 <tr class="memitem:src_2Fc_2Fpebble_2Fui_2Fzone_2Ec" id="r_src_2Fc_2Fpebble_2Fui_2Fzone_2Ec"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="zone_8c.html">src/c/pebble/ui/zone.c</a></td></tr>
 <tr class="memdesc:zone_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Layout primitives implementation. <br /></td></tr>
 <tr class="memitem:src_2Fc_2Fpebble_2Fui_2Fzone_2Eh" id="r_src_2Fc_2Fpebble_2Fui_2Fzone_2Eh"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="zone_8h.html">src/c/pebble/ui/zone.h</a></td></tr>
@@ -249,8 +258,6 @@ Data Structures</h2></td></tr>
 Macros</h2></td></tr>
 <tr class="memitem:ga60efc891e07d5be12f10e4c1dc7f43d9" id="r_ga60efc891e07d5be12f10e4c1dc7f43d9"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ga60efc891e07d5be12f10e4c1dc7f43d9">ENGINE_SLOTS_MAX</a>&#160;&#160;&#160;10</td></tr>
 <tr class="memitem:ga4ca1872518ba74eea31ab554588e7398" id="r_ga4ca1872518ba74eea31ab554588e7398"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ga4ca1872518ba74eea31ab554588e7398">FONT_SLOTS_MAX</a>&#160;&#160;&#160;24</td></tr>
-<tr class="memitem:ga0218b6d868d6c02e798e1f43e04a8d28" id="r_ga0218b6d868d6c02e798e1f43e04a8d28"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ga0218b6d868d6c02e798e1f43e04a8d28">ICON_AUTOTRIM</a>&#160;&#160;&#160;1</td></tr>
-<tr class="memitem:gacd235799baa707d5f8b99169732c0625" id="r_gacd235799baa707d5f8b99169732c0625"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#gacd235799baa707d5f8b99169732c0625">ICON_TRIM_LOG</a>&#160;&#160;&#160;0</td></tr>
 <tr class="memitem:ga0d203af7c19ae9fa9a8a3722f2605988" id="r_ga0d203af7c19ae9fa9a8a3722f2605988"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ga0d203af7c19ae9fa9a8a3722f2605988">ICON_IN_PACK</a>(pack,  index)</td></tr>
 <tr class="memdesc:ga0d203af7c19ae9fa9a8a3722f2605988"><td class="mdescLeft">&#160;</td><td class="mdescRight">The id of one icon in a pack, which every call here takes in place of a resource id.  <br /></td></tr>
 <tr class="memitem:gab1a6fa63c9492510dafed51bbf4a118a" id="r_gab1a6fa63c9492510dafed51bbf4a118a"><td class="memItemLeft"><a id="gab1a6fa63c9492510dafed51bbf4a118a" name="gab1a6fa63c9492510dafed51bbf4a118a"></a>
@@ -299,9 +306,9 @@ void&#160;</td><td class="memItemRight"><b>engine_mark_dirty</b> (void)</td></tr
 <tr class="memitem:gaa15abf7931b6be2b608974a6c263c56e" id="r_gaa15abf7931b6be2b608974a6c263c56e"><td class="memItemLeft">GSize&#160;</td><td class="memItemRight"><a class="el" href="#gaa15abf7931b6be2b608974a6c263c56e">icon_size</a> (uint32_t res)</td></tr>
 <tr class="memdesc:gaa15abf7931b6be2b608974a6c263c56e"><td class="mdescLeft">&#160;</td><td class="mdescRight">The size of an icon in pixels. Gives back GSize(0,0) if it could not load.  <br /></td></tr>
 <tr class="memitem:ga2040f8e16081e8b48289641c6914c73f" id="r_ga2040f8e16081e8b48289641c6914c73f"><td class="memItemLeft"><a class="el" href="structIconMargins.html">IconMargins</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga2040f8e16081e8b48289641c6914c73f">icon_margins</a> (uint32_t res)</td></tr>
-<tr class="memdesc:ga2040f8e16081e8b48289641c6914c73f"><td class="mdescLeft">&#160;</td><td class="mdescRight">The measured transparent margins of a cached icon. Loads and measures it the first time, then returns the cached numbers. All zero when auto-trim is off or the icon could not load.  <br /></td></tr>
+<tr class="memdesc:ga2040f8e16081e8b48289641c6914c73f"><td class="mdescLeft">&#160;</td><td class="mdescRight">The measured transparent margins of a cached icon. Loads and measures it the first time, then returns the cached numbers. All zero when the icon could not load.  <br /></td></tr>
 <tr class="memitem:gabad4c43378e5bd3628da4131b2343ad5" id="r_gabad4c43378e5bd3628da4131b2343ad5"><td class="memItemLeft"><a class="el" href="structIconMargins.html">IconMargins</a>&#160;</td><td class="memItemRight"><a class="el" href="#gabad4c43378e5bd3628da4131b2343ad5">icon_margins_of</a> (GBitmap *bmp)</td></tr>
-<tr class="memdesc:gabad4c43378e5bd3628da4131b2343ad5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Measures the transparent margins of any bitmap, for icons that live outside the shared cache such as a weather picture that reloads as the weather changes. All zero when auto-trim is off or the bitmap is NULL.  <br /></td></tr>
+<tr class="memdesc:gabad4c43378e5bd3628da4131b2343ad5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Measures the transparent margins of any bitmap, for icons that live outside the shared cache such as a weather picture that reloads as the weather changes. All zero when the bitmap is NULL or fully see-through.  <br /></td></tr>
 <tr class="memitem:gafa86e8ce9e0e424a0bb3b08e7dd3c04e" id="r_gafa86e8ce9e0e424a0bb3b08e7dd3c04e"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#gafa86e8ce9e0e424a0bb3b08e7dd3c04e">icon_tint</a> (GBitmap *bmp, GColor color)</td></tr>
 <tr class="memdesc:gafa86e8ce9e0e424a0bb3b08e7dd3c04e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Paints an icon a different colour. It only works on icons saved as little colour-table pictures. Other kinds it just leaves alone. The see-through pixels stay see-through so the edges keep looking clean.  <br /></td></tr>
 <tr class="memitem:gab859f1d276edd74cad316c2b811d79cc" id="r_gab859f1d276edd74cad316c2b811d79cc"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#gab859f1d276edd74cad316c2b811d79cc">icon_align_trim</a> (GAlign align, <a class="el" href="structIconMargins.html">IconMargins</a> margins, int *trim_dx, int *trim_dy)</td></tr>
@@ -317,10 +324,16 @@ void&#160;</td><td class="memItemRight"><b>icons_cleanup</b> (void)</td></tr>
 <tr class="memdesc:ga27e66e5fb5efa50e5cd3a641ca95f3e1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Format the date in the chosen format, upper-cased.  <br /></td></tr>
 <tr class="memitem:gac815591cccd1783227eb1a656212c8c5" id="r_gac815591cccd1783227eb1a656212c8c5"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#gac815591cccd1783227eb1a656212c8c5">readout_date_shows_beats</a> (void)</td></tr>
 <tr class="memdesc:gac815591cccd1783227eb1a656212c8c5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether the chosen date format ends in a .beats reading.  <br /></td></tr>
+<tr class="memitem:gab5f1a09dd549eed8ea0973e29360a7f3" id="r_gab5f1a09dd549eed8ea0973e29360a7f3"><td class="memItemLeft"><a class="el" href="group__lib__core.html#gac0a74990212c4be674e0784dd1df2603">ClockStyle</a>&#160;</td><td class="memItemRight"><a class="el" href="#gab5f1a09dd549eed8ea0973e29360a7f3">readout_clock_style</a> (void)</td></tr>
+<tr class="memdesc:gab5f1a09dd549eed8ea0973e29360a7f3"><td class="mdescLeft">&#160;</td><td class="mdescRight">The clock style the Time Format setting asks for.  <br /></td></tr>
+<tr class="memitem:ga03a6ae4fb3a993db28104efdaef51836" id="r_ga03a6ae4fb3a993db28104efdaef51836"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ga03a6ae4fb3a993db28104efdaef51836">readout_date_day_first</a> (void)</td></tr>
+<tr class="memdesc:ga03a6ae4fb3a993db28104efdaef51836"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether the chosen date format puts the day before the month.  <br /></td></tr>
+<tr class="memitem:ga44e8f31126a1a23f0d32d6f111a060d4" id="r_ga44e8f31126a1a23f0d32d6f111a060d4"><td class="memItemLeft">const char *&#160;</td><td class="memItemRight"><a class="el" href="#ga44e8f31126a1a23f0d32d6f111a060d4">readout_moment</a> (char *out, size_t n, time_t at)</td></tr>
+<tr class="memdesc:ga44e8f31126a1a23f0d32d6f111a060d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes a moment, such as a sunset or the next event, as short as it reads against now.  <br /></td></tr>
+<tr class="memitem:ga28c3a3d0f49949d2d6a526bcbfba46ad" id="r_ga28c3a3d0f49949d2d6a526bcbfba46ad"><td class="memItemLeft">const char *&#160;</td><td class="memItemRight"><a class="el" href="#ga28c3a3d0f49949d2d6a526bcbfba46ad">readout_reading</a> (char *out, size_t n, uint8_t index)</td></tr>
+<tr class="memdesc:ga28c3a3d0f49949d2d6a526bcbfba46ad"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes one complication slot's reading, and says what goes beside it.  <br /></td></tr>
 <tr class="memitem:gab74d674a3402d0c3ccb145f54ee4d5dc" id="r_gab74d674a3402d0c3ccb145f54ee4d5dc"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#gab74d674a3402d0c3ccb145f54ee4d5dc">readout_hr</a> (char *out, size_t n)</td></tr>
 <tr class="memdesc:gab74d674a3402d0c3ccb145f54ee4d5dc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Format the heart rate, or "--" when there is no reading.  <br /></td></tr>
-<tr class="memitem:ga3323a26d3294679e221801278ed1b808" id="r_ga3323a26d3294679e221801278ed1b808"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga3323a26d3294679e221801278ed1b808">readout_hrv</a> (char *out, size_t n)</td></tr>
-<tr class="memdesc:ga3323a26d3294679e221801278ed1b808"><td class="mdescLeft">&#160;</td><td class="mdescRight">Format heart rate variability in ms, or "--" with no reading.  <br /></td></tr>
 <tr class="memitem:ga46b62b70722c1a8885049b5dd237aa7e" id="r_ga46b62b70722c1a8885049b5dd237aa7e"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga46b62b70722c1a8885049b5dd237aa7e">readout_steps</a> (char *out, size_t n)</td></tr>
 <tr class="memdesc:ga46b62b70722c1a8885049b5dd237aa7e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Format the step count, or the distance walked per the Steps Mode setting.  <br /></td></tr>
 <tr class="memitem:gaee4e7d275341c91bdbae7a5adc7ddc09" id="r_gaee4e7d275341c91bdbae7a5adc7ddc09"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#gaee4e7d275341c91bdbae7a5adc7ddc09">readout_weather_temp</a> (char *out, size_t n)</td></tr>
@@ -341,6 +354,8 @@ void&#160;</td><td class="memItemRight"><b>icons_cleanup</b> (void)</td></tr>
 <tr class="memdesc:gae970c861134a01150829d46536a9ab32"><td class="mdescLeft">&#160;</td><td class="mdescRight">Frees a word's picture, for a change of layout and for closing the face.  <br /></td></tr>
 <tr class="memitem:ga9a50b66845b71a795a1739d45b510875" id="r_ga9a50b66845b71a795a1739d45b510875"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#ga9a50b66845b71a795a1739d45b510875">wx_resource_for</a> (const char *condition)</td></tr>
 <tr class="memdesc:ga9a50b66845b71a795a1739d45b510875"><td class="mdescLeft">&#160;</td><td class="mdescRight">Look up the weather-icon resource for a condition abbreviation.  <br /></td></tr>
+<tr class="memitem:ga827cc717754ad0e16f848348f5ac9c06" id="r_ga827cc717754ad0e16f848348f5ac9c06"><td class="memItemLeft">GBitmap *&#160;</td><td class="memItemRight"><a class="el" href="#ga827cc717754ad0e16f848348f5ac9c06">wire_gbitmap_create</a> (const <a class="el" href="structWireBitmap.html">WireBitmap</a> *bitmap)</td></tr>
+<tr class="memdesc:ga827cc717754ad0e16f848348f5ac9c06"><td class="mdescLeft">&#160;</td><td class="mdescRight">Builds a GBitmap from a bitmap read off the wire.  <br /></td></tr>
 <tr class="memitem:ga43295bc3eba00fc026a19f6533e2533b" id="r_ga43295bc3eba00fc026a19f6533e2533b"><td class="memItemLeft">TextLayer *&#160;</td><td class="memItemRight"><a class="el" href="#ga43295bc3eba00fc026a19f6533e2533b">zone_make_layer</a> (Layer *parent, const <a class="el" href="structZone.html">Zone</a> *zone)</td></tr>
 <tr class="memdesc:ga43295bc3eba00fc026a19f6533e2533b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a transparent text layer for a zone and attaches it to the parent layer.  <br /></td></tr>
 <tr class="memitem:ga9caa8b2be1e2c9459049c7e6a37d8f7b" id="r_ga9caa8b2be1e2c9459049c7e6a37d8f7b"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga9caa8b2be1e2c9459049c7e6a37d8f7b">zone_set_text_fit</a> (TextLayer *layer, const <a class="el" href="structZone.html">Zone</a> *zone, const char *text)</td></tr>
@@ -380,21 +395,6 @@ void&#160;</td><td class="memItemRight"><b>icons_cleanup</b> (void)</td></tr>
 
 </div>
 </div>
-<a id="ga0218b6d868d6c02e798e1f43e04a8d28" name="ga0218b6d868d6c02e798e1f43e04a8d28"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga0218b6d868d6c02e798e1f43e04a8d28">&#9670;&#160;</a></span>ICON_AUTOTRIM</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define ICON_AUTOTRIM&#160;&#160;&#160;1</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-<p>Auto-trim measures each icon's see-through margin once on load so placement can follow the visible art. Set to 0 to pin the full bitmap box instead </p>
-
-</div>
-</div>
 <a id="ga0d203af7c19ae9fa9a8a3722f2605988" name="ga0d203af7c19ae9fa9a8a3722f2605988"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga0d203af7c19ae9fa9a8a3722f2605988">&#9670;&#160;</a></span>ICON_IN_PACK</h2>
 
@@ -424,21 +424,6 @@ void&#160;</td><td class="memItemRight"><b>icons_cleanup</b> (void)</td></tr>
   </table>
   </dd>
 </dl>
-
-</div>
-</div>
-<a id="gacd235799baa707d5f8b99169732c0625" name="gacd235799baa707d5f8b99169732c0625"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#gacd235799baa707d5f8b99169732c0625">&#9670;&#160;</a></span>ICON_TRIM_LOG</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define ICON_TRIM_LOG&#160;&#160;&#160;0</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-<p>Logs each icon's measured N/E/S/W on first load so you can check the numbers. Off by default in the shared lib so a normal build stays quiet. A face can switch it on </p>
 
 </div>
 </div>
@@ -789,7 +774,7 @@ void&#160;</td><td class="memItemRight"><b>icons_cleanup</b> (void)</td></tr>
 </div><div class="memdoc">
 
 <p>Hands back an icon picture from the cache, loading it the first time it is asked for. </p>
-<p>Draw it straight away rather than keeping it. A full cache frees its oldest icon to make room, so a picture held across a lookup of a different icon, such as one set on a BitmapLayer, can be freed underneath it.</p>
+<p>Draw it straight away rather than keeping it. A full cache frees its oldest icon to make room, and a load short of heap frees the oldest ones until it fits, so a picture held across a lookup of a different icon, such as one set on a BitmapLayer, can be freed underneath it.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">res</td><td>The resource id, or an ICON_IN_PACK id. </td></tr>
@@ -815,7 +800,7 @@ void&#160;</td><td class="memItemRight"><b>icons_cleanup</b> (void)</td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>The measured transparent margins of a cached icon. Loads and measures it the first time, then returns the cached numbers. All zero when auto-trim is off or the icon could not load. </p>
+<p>The measured transparent margins of a cached icon. Loads and measures it the first time, then returns the cached numbers. All zero when the icon could not load. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">res</td><td>The resource id. </td></tr>
@@ -841,7 +826,7 @@ void&#160;</td><td class="memItemRight"><b>icons_cleanup</b> (void)</td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Measures the transparent margins of any bitmap, for icons that live outside the shared cache such as a weather picture that reloads as the weather changes. All zero when auto-trim is off or the bitmap is NULL. </p>
+<p>Measures the transparent margins of any bitmap, for icons that live outside the shared cache such as a weather picture that reloads as the weather changes. All zero when the bitmap is NULL or fully see-through. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">bmp</td><td>The bitmap to scan. </td></tr>
@@ -908,6 +893,27 @@ void&#160;</td><td class="memItemRight"><b>icons_cleanup</b> (void)</td></tr>
 
 </div>
 </div>
+<a id="gab5f1a09dd549eed8ea0973e29360a7f3" name="gab5f1a09dd549eed8ea0973e29360a7f3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gab5f1a09dd549eed8ea0973e29360a7f3">&#9670;&#160;</a></span>readout_clock_style()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group__lib__core.html#gac0a74990212c4be674e0784dd1df2603">ClockStyle</a> readout_clock_style </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The clock style the Time Format setting asks for. </p>
+<p>System and .beats both follow the watch's own 12 or 24-hour setting, since a time other than now written as beats would read as an odd number.</p>
+<dl class="section return"><dt>Returns</dt><dd>The style for clock_format_hm and moment_format. </dd></dl>
+
+</div>
+</div>
 <a id="ga27e66e5fb5efa50e5cd3a641ca95f3e1" name="ga27e66e5fb5efa50e5cd3a641ca95f3e1"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga27e66e5fb5efa50e5cd3a641ca95f3e1">&#9670;&#160;</a></span>readout_date()</h2>
 
@@ -936,6 +942,26 @@ void&#160;</td><td class="memItemRight"><b>icons_cleanup</b> (void)</td></tr>
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a id="ga03a6ae4fb3a993db28104efdaef51836" name="ga03a6ae4fb3a993db28104efdaef51836"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga03a6ae4fb3a993db28104efdaef51836">&#9670;&#160;</a></span>readout_date_day_first()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool readout_date_day_first </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Whether the chosen date format puts the day before the month. </p>
+<dl class="section return"><dt>Returns</dt><dd>true when the day comes first, or the format has no day or no month. </dd></dl>
 
 </div>
 </div>
@@ -980,37 +1006,6 @@ void&#160;</td><td class="memItemRight"><b>icons_cleanup</b> (void)</td></tr>
 </div><div class="memdoc">
 
 <p>Format the heart rate, or "--" when there is no reading. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramdir">[out]</td><td class="paramname">out</td><td>Output buffer. </td></tr>
-    <tr><td class="paramdir"></td><td class="paramname">n</td><td>Buffer size. </td></tr>
-  </table>
-  </dd>
-</dl>
-
-</div>
-</div>
-<a id="ga3323a26d3294679e221801278ed1b808" name="ga3323a26d3294679e221801278ed1b808"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga3323a26d3294679e221801278ed1b808">&#9670;&#160;</a></span>readout_hrv()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void readout_hrv </td>
-          <td>(</td>
-          <td class="paramtype">char *</td>          <td class="paramname"><span class="paramname"><em>out</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>n</em></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Format heart rate variability in ms, or "--" with no reading. </p>
-<p>Where HRV is not built in, as HEALTH_HRV_BUILT in <a class="el" href="health__store_8h.html" title="Active health store. It subscribes to the watch&#39;s health service itself and holds the readings,...">health_store.h</a> says, it is always "--".</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[out]</td><td class="paramname">out</td><td>Output buffer. </td></tr>
@@ -1111,6 +1106,44 @@ void&#160;</td><td class="memItemRight"><b>icons_cleanup</b> (void)</td></tr>
 
 </div>
 </div>
+<a id="ga44e8f31126a1a23f0d32d6f111a060d4" name="ga44e8f31126a1a23f0d32d6f111a060d4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga44e8f31126a1a23f0d32d6f111a060d4">&#9670;&#160;</a></span>readout_moment()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char * readout_moment </td>
+          <td>(</td>
+          <td class="paramtype">char *</td>          <td class="paramname"><span class="paramname"><em>out</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>n</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">time_t</td>          <td class="paramname"><span class="paramname"><em>at</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Writes a moment, such as a sunset or the next event, as short as it reads against now. </p>
+<p>Under 24 hours away, before or after, it is a clock time in the Time Format setting's style. Further off and up to six days away it is the weekday, THU. A week or more away it is the day and month, in the order the date format uses, 24 DEC or DEC 24. The weekday and month names come from the watch's strftime, so they are in the same language as the date line. An epoch of 0 or less is no time at all and writes "--".</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[out]</td><td class="paramname">out</td><td>Output buffer. Seven characters hold every result in English. </td></tr>
+    <tr><td class="paramdir"></td><td class="paramname">n</td><td>Buffer size. </td></tr>
+    <tr><td class="paramdir"></td><td class="paramname">at</td><td>The moment, as an epoch. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>"AM" or "PM" to draw beside a 12-hour clock time, otherwise NULL. </dd></dl>
+
+</div>
+</div>
 <a id="ga89ae84ee592aa9854c2e5047545b145d" name="ga89ae84ee592aa9854c2e5047545b145d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga89ae84ee592aa9854c2e5047545b145d">&#9670;&#160;</a></span>readout_phone_battery()</h2>
 
@@ -1131,7 +1164,7 @@ void&#160;</td><td class="memItemRight"><b>icons_cleanup</b> (void)</td></tr>
 </div><div class="memdoc">
 
 <p>Format the phone's battery as a percent, such as "84%", or "--" when there is no reading. </p>
-<p>A face built without the phone battery keys always gets "--", and so does one whose phone reports no plugin serving the battery. A face that wants to say so checks <a class="el" href="group__lib__stores.html#ga21a92fab0b359a3cde171f06177da305" title="Whether the phone said no plugin on it serves the battery.">phone_store_no_plugin()</a> and writes its own words, such as "PLUGINS OFF".</p>
+<p>A face built without the phone battery keys always gets "--", and so does one whose phone reports no plugin serving the battery. A face that wants to say so checks <a class="el" href="group__lib__stores.html#ga21a92fab0b359a3cde171f06177da305" title="Whether the phone said no plugin on it serves the battery.">phone_store_no_plugin()</a> and writes its own words, such as "NO PLUGIN".</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[out]</td><td class="paramname">out</td><td>Output buffer. </td></tr>
@@ -1139,6 +1172,44 @@ void&#160;</td><td class="memItemRight"><b>icons_cleanup</b> (void)</td></tr>
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a id="ga28c3a3d0f49949d2d6a526bcbfba46ad" name="ga28c3a3d0f49949d2d6a526bcbfba46ad"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga28c3a3d0f49949d2d6a526bcbfba46ad">&#9670;&#160;</a></span>readout_reading()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char * readout_reading </td>
+          <td>(</td>
+          <td class="paramtype">char *</td>          <td class="paramname"><span class="paramname"><em>out</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>n</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>index</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Writes one complication slot's reading, and says what goes beside it. </p>
+<p>A timestamp goes through <a class="el" href="#ga44e8f31126a1a23f0d32d6f111a060d4" title="Writes a moment, such as a sunset or the next event, as short as it reads against now.">readout_moment()</a>. Text, a number, and a yes or no write what the phone sent. An empty slot, one waiting on a permission, one no plugin on the phone can read, an unavailable one, and a slot the face does not show write "--", as <a class="el" href="group__lib__core.html#ga0834e2b268c3e18f403506b7e54a55cd" title="Picks what a slot shows as its value, and whether its unit goes beside it.">readings_slot_shows()</a> picks. A panel tells those apart through <a class="el" href="group__lib__stores.html#gaa591c2c15cfcc4b3830973532fd80eac" title="One slot&#39;s reading.">readings_store_slot()</a>.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[out]</td><td class="paramname">out</td><td>Output buffer. </td></tr>
+    <tr><td class="paramdir"></td><td class="paramname">n</td><td>Buffer size. </td></tr>
+    <tr><td class="paramdir"></td><td class="paramname">index</td><td>The slot, 0 for the first. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The unit to draw beside the value, AM or PM beside a 12-hour time, or NULL for nothing. </dd></dl>
 
 </div>
 </div>
@@ -1385,6 +1456,33 @@ void&#160;</td><td class="memItemRight"><b>icons_cleanup</b> (void)</td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The length in pixels, rounded up. </dd></dl>
+
+</div>
+</div>
+<a id="ga827cc717754ad0e16f848348f5ac9c06" name="ga827cc717754ad0e16f848348f5ac9c06"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga827cc717754ad0e16f848348f5ac9c06">&#9670;&#160;</a></span>wire_gbitmap_create()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">GBitmap * wire_gbitmap_create </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structWireBitmap.html">WireBitmap</a> *</td>          <td class="paramname"><span class="paramname"><em>bitmap</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Builds a GBitmap from a bitmap read off the wire. </p>
+<p>The palette always holds all WIRE_BITMAP_PALETTE_SIZE entries a 4-bit pixel can name, with the ones the phone left out see-through, so a stray index draws nothing rather than reading past the colours. The GBitmap frees its palette when it is destroyed.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">bitmap</td><td>The bitmap, checked by wire_bitmap_read. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The GBitmap, or NULL when the heap has no room for it. </dd></dl>
 
 </div>
 </div>

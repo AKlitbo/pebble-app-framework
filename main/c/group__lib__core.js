@@ -4,12 +4,16 @@ var group__lib__core =
     [ "astro.h", "astro_8h.html", null ],
     [ "beats.c", "beats_8c.html", null ],
     [ "beats.h", "beats_8h.html", null ],
+    [ "clock_format.c", "clock__format_8c.html", null ],
+    [ "clock_format.h", "clock__format_8h.html", null ],
     [ "date.c", "date_8c.html", null ],
     [ "date.h", "date_8h.html", null ],
     [ "duration.c", "duration_8c.html", null ],
     [ "duration.h", "duration_8h.html", null ],
     [ "hour_latch.c", "hour__latch_8c.html", null ],
     [ "hour_latch.h", "hour__latch_8h.html", null ],
+    [ "moment.c", "moment_8c.html", null ],
+    [ "moment.h", "moment_8h.html", null ],
     [ "moon.c", "moon_8c.html", null ],
     [ "moon.h", "moon_8h.html", null ],
     [ "nightsched.c", "nightsched_8c.html", null ],
@@ -50,7 +54,6 @@ var group__lib__core =
     [ "bytes_le.h", "bytes__le_8h.html", null ],
     [ "callback_list.c", "callback__list_8c.html", null ],
     [ "callback_list.h", "callback__list_8h.html", null ],
-    [ "frame_index.h", "frame__index_8h.html", null ],
     [ "link_change.h", "link__change_8h.html", null ],
     [ "store_live.h", "store__live_8h.html", null ],
     [ "layout_string.c", "layout__string_8c.html", null ],
@@ -61,8 +64,11 @@ var group__lib__core =
     [ "scale.h", "scale_8h.html", null ],
     [ "series.c", "series_8c.html", null ],
     [ "series.h", "series_8h.html", null ],
+    [ "raise_look.c", "raise__look_8c.html", null ],
+    [ "raise_look.h", "raise__look_8h.html", null ],
     [ "role.c", "role_8c.html", null ],
     [ "role.h", "role_8h.html", null ],
+    [ "preview.h", "preview_8h.html", null ],
     [ "cstring_fit.c", "cstring__fit_8c.html", null ],
     [ "cstring_fit.h", "cstring__fit_8h.html", null ],
     [ "number_format.c", "number__format_8c.html", null ],
@@ -71,7 +77,6 @@ var group__lib__core =
     [ "text_case.h", "text__case_8h.html", null ],
     [ "font_slots.c", "font__slots_8c.html", null ],
     [ "font_slots.h", "font__slots_8h.html", null ],
-    [ "frame_show.h", "frame__show_8h.html", null ],
     [ "icon_pack.c", "icon__pack_8c.html", null ],
     [ "icon_pack.h", "icon__pack_8h.html", null ],
     [ "paint_area.c", "paint__area_8c.html", null ],
@@ -99,20 +104,31 @@ var group__lib__core =
     [ "calendar_wire.h", "calendar__wire_8h.html", null ],
     [ "coords.c", "coords_8c.html", null ],
     [ "coords.h", "coords_8h.html", null ],
-    [ "frame_wire.h", "frame__wire_8h.html", null ],
     [ "music_art.c", "music__art_8c.html", null ],
     [ "music_art.h", "music__art_8h.html", null ],
     [ "music_track.c", "music__track_8c.html", null ],
     [ "music_track.h", "music__track_8h.html", null ],
     [ "phone_level.h", "phone__level_8h.html", null ],
+    [ "readings_panels.c", "readings__panels_8c.html", null ],
+    [ "readings_panels.h", "readings__panels_8h.html", null ],
+    [ "readings_wire.c", "readings__wire_8c.html", null ],
+    [ "readings_wire.h", "readings__wire_8h.html", null ],
     [ "stock_wire.c", "stock__wire_8c.html", null ],
     [ "stock_wire.h", "stock__wire_8h.html", null ],
     [ "weather_wire.c", "weather__wire_8c.html", null ],
     [ "weather_wire.h", "weather__wire_8h.html", null ],
+    [ "wire_bitmap.c", "wire__bitmap_8c.html", null ],
+    [ "wire_bitmap.h", "wire__bitmap_8h.html", null ],
     [ "wire_caps.g.h", "wire__caps_8g_8h.html", null ],
     [ "wire_read.h", "wire__read_8h.html", null ],
     [ "HourLatch", "structHourLatch.html", [
       [ "last_start", "structHourLatch.html#af42cb17bd6a6dfea7d7c95e87eb8f37a", null ]
+    ] ],
+    [ "MomentParts", "structMomentParts.html", [
+      [ "hour", "structMomentParts.html#a1a20d6d06052e8332b6f7c53ed3eba8b", null ],
+      [ "minute", "structMomentParts.html#a6ce3f0393f4441aa0e11b44cdc7868bf", null ],
+      [ "yday", "structMomentParts.html#aa65d95e13b498fd7377c41858199d947", null ],
+      [ "year", "structMomentParts.html#ab36b9740732d22d8c38d77defb5c787c", null ]
     ] ],
     [ "TimeConfig", "structTimeConfig.html", [
       [ "beats", "structTimeConfig.html#a9f051ec76f4f1a95058f5ec52506aabc", null ],
@@ -188,43 +204,23 @@ var group__lib__core =
       [ "entries", "structCallbackList.html#a7cb0e28a0c100340f47600574a57e79a", null ],
       [ "max", "structCallbackList.html#ad33600bd393ae2c2c781e19ac92d9daa", null ]
     ] ],
-    [ "FrameSlot", "structFrameSlot.html", [
-      [ "hash", "structFrameSlot.html#a30bab23e1057154713dec721b0821cf0", null ],
-      [ "id", "structFrameSlot.html#a0d73740d51bd8ebd95c290c2ef8bc6ce", null ],
-      [ "len", "structFrameSlot.html#a3c68953fd8b51de8c02120a764f5a1a5", null ],
-      [ "seq", "structFrameSlot.html#aa99cbfd562ec674c970d76931b9466a7", null ],
-      [ "state", "structFrameSlot.html#a9cf38693f6b4189cb27889cb5fd4a690", null ]
-    ] ],
-    [ "FrameIndex", "structFrameIndex.html", [
-      [ "seq", "structFrameIndex.html#aff87ec0e092fac10a9a103266517e03e", null ],
-      [ "slots", "structFrameIndex.html#a871c63480da10ea8a24035fa74078cc6", null ]
-    ] ],
-    [ "FrameTransfer", "structFrameTransfer.html", [
-      [ "active", "structFrameTransfer.html#aa5da298bd5a27398e382e122acce9b1a", null ],
-      [ "hash", "structFrameTransfer.html#afbfcb7219be92ee4f9da81f07b22ad6c", null ],
-      [ "id", "structFrameTransfer.html#a48cc41bc3e22cae4eb1ae8a3661a848c", null ],
-      [ "next", "structFrameTransfer.html#a59bcee05dbcc27cf1d11c7dd9fdf5d74", null ],
-      [ "slot", "structFrameTransfer.html#a45c717960929357b4810cfe58f796b76", null ],
-      [ "total", "structFrameTransfer.html#a724b29b8c92c527d3b064db616c5a2ec", null ]
-    ] ],
     [ "LinkState", "structLinkState.html", [
       [ "connected", "structLinkState.html#a1e23f35e88c771bf6c15b7af729f4997", null ],
       [ "seeded", "structLinkState.html#a1897bf6317866c03d247834e9826dbee", null ]
+    ] ],
+    [ "RaiseLook", "structRaiseLook.html", [
+      [ "held", "structRaiseLook.html#ab6620b480d1fa3f91a1855bd694491d4", null ],
+      [ "hold", "structRaiseLook.html#a0ccbc97a0c4bb6f70fb5571f74105ff4", null ],
+      [ "looking", "structRaiseLook.html#afcccdd46d13e506b7c8bd0f57e341720", null ]
+    ] ],
+    [ "SettingsPreview", "structSettingsPreview.html", [
+      [ "last", "structSettingsPreview.html#a8ce55453f39d51f371c0d87e1f26d3ca", null ],
+      [ "previewing", "structSettingsPreview.html#abe456270c58e872ee136e87fa03caf55", null ]
     ] ],
     [ "FontSlots", "structFontSlots.html", [
       [ "count", "structFontSlots.html#ac8b4c11c8402208fa0c24b6f25e9c29a", null ],
       [ "handles", "structFontSlots.html#afac089c41cbf3630803b0196b642c052", null ],
       [ "states", "structFontSlots.html#a108607742ea5763b94a195e067184c5e", null ]
-    ] ],
-    [ "FrameHold", "structFrameHold.html", [
-      [ "active", "structFrameHold.html#a0775f227ddc6f8a8d449a522d21e24e1", null ],
-      [ "id", "structFrameHold.html#ab4956df1d291480eebfffa4b1bbb818d", null ],
-      [ "over", "structFrameHold.html#a43e21085c4dfaa8d4102d7b5ba37ec28", null ]
-    ] ],
-    [ "FrameShowStep", "structFrameShowStep.html", [
-      [ "show", "structFrameShowStep.html#a71c7a27e27308200f1664b866ea7cf6d", null ],
-      [ "start", "structFrameShowStep.html#a4218764f706dcfdf53b43bc90a8715c0", null ],
-      [ "stop", "structFrameShowStep.html#a6bbff3bc97c0e68f6459a279f58e7320", null ]
     ] ],
     [ "PackedIcon", "structPackedIcon.html", [
       [ "height", "structPackedIcon.html#ada4a6f5a0c9723076514d3b0b7469e32", null ],
@@ -322,31 +318,37 @@ var group__lib__core =
       [ "count", "structCalendarStrip.html#a72c606e3a79d61f51137e7ab7630ffd2", null ],
       [ "event", "structCalendarStrip.html#ab1ebd00551b1b306009bf85fca08746e", null ]
     ] ],
-    [ "FrameKey", "structFrameKey.html", [
-      [ "hash", "structFrameKey.html#abebd0a9eee5be159e350bb1aba6a3d31", null ],
-      [ "id", "structFrameKey.html#a671ac2899d58ae4e8c4130fb44bbb152", null ]
-    ] ],
-    [ "FrameChunk", "structFrameChunk.html", [
-      [ "flags", "structFrameChunk.html#ac4cbc4d056a232aa3534879f10a812f6", null ],
-      [ "hash", "structFrameChunk.html#a6a6b690985bddb67d5917fb7192a24fb", null ],
-      [ "id", "structFrameChunk.html#a4145039efcacd29976b3f57e7bd08a94", null ],
-      [ "length", "structFrameChunk.html#a7db60d22768a4b691e6a174bb9e13b2d", null ],
-      [ "offset", "structFrameChunk.html#aaedc37571c03bbfc8dc8f899b06096a9", null ],
-      [ "payload", "structFrameChunk.html#ad937a0f79bc13b8d93740c4e929829c5", null ],
-      [ "total", "structFrameChunk.html#ab28d7cf9814d9c4119c5c96720edb7d0", null ]
-    ] ],
-    [ "MusicArt", "structMusicArt.html", [
-      [ "colours", "structMusicArt.html#aac21bd644af45e30cb42b8b98441e6d7", null ],
-      [ "height", "structMusicArt.html#ab8b474ef20a9e57f30e36a63e58fae9c", null ],
-      [ "palette", "structMusicArt.html#a1fbfc7823dfa2bab6bb54bdd3642e705", null ],
-      [ "pixels", "structMusicArt.html#a8c3a1a6dbd621b0dca06a72648ec5d92", null ],
-      [ "row_bytes", "structMusicArt.html#afcaf1424fb91baea23748f9e36fc0c30", null ],
-      [ "width", "structMusicArt.html#a7989477c3ddaf45f2d4dff57b21f1dda", null ]
-    ] ],
     [ "MusicTrack", "structMusicTrack.html", [
       [ "artist", "structMusicTrack.html#a29074906d638e30c2c9d76034e9d2fa4", null ],
       [ "playing", "structMusicTrack.html#aac9bdcbbd4c48e417f15e08049eb211d", null ],
       [ "title", "structMusicTrack.html#a583668c50deecc86873ee1e656d27055", null ]
+    ] ],
+    [ "ReadingsPanelPlace", "structReadingsPanelPlace.html", [
+      [ "bordered", "structReadingsPanelPlace.html#a8afcf683e479e993b41f11070a905863", null ],
+      [ "colours", "structReadingsPanelPlace.html#a9a24b67d819c6c7e5ff987dd7c37e7c2", null ],
+      [ "complication", "structReadingsPanelPlace.html#ab22a6bbcf664345a95d545e99573153b", null ],
+      [ "fields", "structReadingsPanelPlace.html#a223327dc3aec667e19d12221134648e0", null ],
+      [ "first_slot", "structReadingsPanelPlace.html#af85639c25a7b1011782c11b703b0934b", null ],
+      [ "header", "structReadingsPanelPlace.html#ab4193f7333868e9e983908b2d30718c8", null ],
+      [ "style", "structReadingsPanelPlace.html#ad9adeb0bcb3d7a94c04e875b5fbb3dbd", null ]
+    ] ],
+    [ "ReadingsPanels", "structReadingsPanels.html", [
+      [ "panel", "structReadingsPanels.html#a7f5227e355b3fbd5ffed91ef0d5feba1", null ]
+    ] ],
+    [ "ReadingSlot", "structReadingSlot.html", [
+      [ "epoch", "structReadingSlot.html#a0e7c032000ed2bc0f2c4796ee1c48bd6", null ],
+      [ "gauge", "structReadingSlot.html#a3d9bb8e0d5d30d2bcb5ec547025f74e5", null ],
+      [ "kind", "structReadingSlot.html#aac7113e237a84e3534347f8191694405", null ],
+      [ "label", "structReadingSlot.html#aff59c83aa3fbea5705e35ca138730b15", null ],
+      [ "name", "structReadingSlot.html#a731e9ba7e717b0e5adf1f52389726fbc", null ],
+      [ "unit", "structReadingSlot.html#a671ef6690d31e30d6102bb6cb71224a2", null ],
+      [ "value", "structReadingSlot.html#acfce265beeece5fecf5ae356cc727ffe", null ]
+    ] ],
+    [ "ReadingIcon", "structReadingIcon.html", [
+      [ "bitmap", "structReadingIcon.html#a65959ebccd56a66c9d7a60fd6bd58a60", null ],
+      [ "clear", "structReadingIcon.html#aaafac859e3c996f7a58ea2474dbcabc4", null ],
+      [ "slot", "structReadingIcon.html#a916ce8bd60aa10e5082985bfdf0c7b74", null ],
+      [ "tint", "structReadingIcon.html#ac7829f492f496f2ed68b0b37610b7ca7", null ]
     ] ],
     [ "StockSlot", "structStockSlot.html", [
       [ "change_pct", "structStockSlot.html#a8dd9ac04b08e83a1400323dcd32e76f8", null ],
@@ -379,20 +381,15 @@ var group__lib__core =
       [ "col", "structWeatherDaily.html#a989f24bc5dd7bd2740be75a9b1be6904", null ],
       [ "count", "structWeatherDaily.html#abbd4a49f7df11b0756e1418e49fb391b", null ]
     ] ],
+    [ "WireBitmap", "structWireBitmap.html", [
+      [ "colours", "structWireBitmap.html#a3659d84f6820daba98a37a4b94fd558a", null ],
+      [ "height", "structWireBitmap.html#a657c80b35a3c25600459681d5ec20f76", null ],
+      [ "palette", "structWireBitmap.html#a0b67a64d95e3812fca054178d82ceaae", null ],
+      [ "pixels", "structWireBitmap.html#a8d8a6680cc1289e5e0b7dcd7a6a3a45d", null ],
+      [ "row_bytes", "structWireBitmap.html#a52a4a05b1ea2b81e97b58df3791a71a8", null ],
+      [ "width", "structWireBitmap.html#a70cd83939ec2657b22622773803e908b", null ]
+    ] ],
     [ "FMT_SCALED_PLACES_MAX", "group__lib__core.html#ga3c67c109edbbdab44304618301470a60", null ],
-    [ "FRAME_CACHE_CHUNKS", "group__lib__core.html#ga9b5ad2fadd9bb566516b54f4e7d1d940", null ],
-    [ "FRAME_CACHE_SLOTS", "group__lib__core.html#gaa944e1c9b9af25aabda4b5048bc3c10f", null ],
-    [ "FRAME_INDEX_BYTES", "group__lib__core.html#ga6da28efa8cb35fca74e71097f663b46c", null ],
-    [ "FRAME_INDEX_VERSION", "group__lib__core.html#ga10c376b69bbae1a1e48bd092ac41dce9", null ],
-    [ "FRAME_MAX_BYTES", "group__lib__core.html#gafd2ea83cf5a641afe6c9945230172fd6", null ],
-    [ "FRAME_PLATFORM_UNKNOWN", "group__lib__core.html#ga45d710b01cf1360153f2865260766560", null ],
-    [ "FRAME_WIRE_BUDGET_CAP", "group__lib__core.html#gab7fd72ce9ee77760da8a5f42d85f6c0d", null ],
-    [ "FRAME_WIRE_FNV_START", "group__lib__core.html#gae9a18ac08387b9994a1cc1b8762a9ff2", null ],
-    [ "FRAME_WIRE_FRAME_MAX", "group__lib__core.html#gaadf15b149c70f560686999daa51461aa", null ],
-    [ "FRAME_WIRE_HEADER", "group__lib__core.html#gaf44641c2f1dcf5afb7009253c847b91b", null ],
-    [ "FRAME_WIRE_INBOX_OVERHEAD", "group__lib__core.html#ga056a36fe82f3613a1b22c4d3af2eccb4", null ],
-    [ "FRAME_WIRE_REQUEST_HEADER", "group__lib__core.html#gae074dfaa1dd8dd08b0c54607ea8a2dfa", null ],
-    [ "FRAME_WIRE_REQUEST_MAX", "group__lib__core.html#ga96388c39a1046b180595d3b506ddc2ad", null ],
     [ "GOAL_LATCH_BIT", "group__lib__core.html#ga28950c5df4ab807d7d67670be557c6a6", null ],
     [ "GOAL_LATCH_EMPTY", "group__lib__core.html#gabcf2faf3c7b9b8317e27def352a2baa6", null ],
     [ "GOAL_VIBE_PATTERN_MAX", "group__lib__core.html#gac243a4f6f24739af981d774ec0239a18", null ],
@@ -436,6 +433,15 @@ var group__lib__core =
     [ "MOON_EPOCH_UTC", "group__lib__core.html#gaf586f63d0905b47c9548a10f0310bc81", null ],
     [ "MOON_SYNODIC_SEC", "group__lib__core.html#ga550e4dc38f3305d3ad3dcd0dd394de94", null ],
     [ "MUSIC_ART_HEADER", "group__lib__core.html#ga4fb48501601d13737b2a9af40864f780", null ],
+    [ "RAISE_LOOK_DELAY_COUNT", "group__lib__core.html#ga6ba163aa2f7dd7da891fd7ea4bf1795c", null ],
+    [ "RAISE_LOOK_DELAY_MEDIUM", "group__lib__core.html#ga6178a1efe122920c439879dd1db1ea46", null ],
+    [ "RAISE_LOOK_LEAVE", "group__lib__core.html#ga9ca0bcbd85dbcb60bdc394d8f5879679", null ],
+    [ "RAISE_LOOK_LEAVE_MAX_SIN2", "group__lib__core.html#ga68ab786dea04d6b851fd276284b46ce2", null ],
+    [ "RAISE_LOOK_LEAVE_MIN_SIN2", "group__lib__core.html#ga2059bf07656171f22bebf674b2418f3d", null ],
+    [ "RAISE_LOOK_MAX_SIN2", "group__lib__core.html#ga788b2734a5236514dee1e1c2eaff5fa4", null ],
+    [ "RAISE_LOOK_MIN_SIN2", "group__lib__core.html#ga23746e479147e437c09abce8a8507d83", null ],
+    [ "READINGS_PANEL_FIELDS_MAX", "group__lib__core.html#ga53783ff3213af28817cb9f97ec5859e2", null ],
+    [ "READINGS_PANEL_RECORD", "group__lib__core.html#ga897cc90742145ca180c7b555a306762a", null ],
     [ "RING_LETTER_FIRST", "group__lib__core.html#gab06a9f8ac4a6f8dfa2ac6b66533d7a83", null ],
     [ "RING_LETTER_LAST", "group__lib__core.html#ga974fa6e516365da054b0b0565bac86b6", null ],
     [ "RING_LETTER_ORIGIN_X", "group__lib__core.html#gaa55ad9080b6601e4465fc85065a97f93", null ],
@@ -443,6 +449,7 @@ var group__lib__core =
     [ "RING_LETTER_UNITS", "group__lib__core.html#ga3acf6bd5393aa21d477b2fb9afbe39c3", null ],
     [ "RING_SUB", "group__lib__core.html#ga73c90f11f8b44800ae44bbc99b1059e6", null ],
     [ "RING_SUB_SHIFT", "group__lib__core.html#gaddffd2b5bd8001f1b9ff7b39db9a8d6c", null ],
+    [ "SETTINGS_PREVIEW_TIMEOUT_S", "group__lib__core.html#ga763c7af21693df2410f188c828b6f1ef", null ],
     [ "STEP_HOURS_PER_DAY", "group__lib__core.html#gab582a8ca15586973977cd7f48de42fa2", null ],
     [ "TIDE_PERIOD_MIN", "group__lib__core.html#gaa01e1adc5b81c1d2cc14f870a42e5f3f", null ],
     [ "TIMEBAND_DAY_MINUTES", "group__lib__core.html#gad3c2b297779efc19aa0c02f2e8635917", null ],
@@ -450,6 +457,8 @@ var group__lib__core =
     [ "WEATHER_GROUP_CURRENT", "group__lib__core.html#gace94f04d01ec6679143f9937fc0d7d35", null ],
     [ "WEATHER_GROUP_EXTRA", "group__lib__core.html#gad2a50305c20a2dc3acf340c9837a065b", null ],
     [ "WEATHER_GROUP_FORECAST", "group__lib__core.html#ga7eef9602c89fd58adb11e058618d1dd7", null ],
+    [ "WIRE_BITMAP_HEADER", "group__lib__core.html#ga9bdd337c7019b633d602df96e98e01e0", null ],
+    [ "WIRE_BITMAP_PALETTE_SIZE", "group__lib__core.html#gac9eb8c2da6ccb08d28f4fed55abdb4cd", null ],
     [ "WX_COND_EACH", "group__lib__core.html#ga710ccc7ecaa09946b618d027925b0c2a", null ],
     [ "WX_COND_NIGHT_ENDING", "group__lib__core.html#gab9a04b425ab74065b8c3c6b849594c40", null ],
     [ "WX_COND_NIGHT_LEN", "group__lib__core.html#gae204af4aba228d010c1299270dc0a7d7", null ],
@@ -457,25 +466,16 @@ var group__lib__core =
     [ "CallbackListFn", "group__lib__core.html#gace9c32cbf32397ccc0a34a750ce3ea68", null ],
     [ "FontSlotLoad", "group__lib__core.html#ga7c9edfdde131dda8d1f2cfcd8d5414c6", null ],
     [ "FontSlotUnload", "group__lib__core.html#ga82fc7dd46c44db9ab4043cc891631c8f", null ],
+    [ "MusicArt", "group__lib__core.html#gaed43d003324def1dd6a93c83bb5f3e26", null ],
+    [ "ClockStyle", "group__lib__core.html#gac0a74990212c4be674e0784dd1df2603", [
+      [ "CLOCK_STYLE_24H", "group__lib__core.html#ggac0a74990212c4be674e0784dd1df2603a13f279c9d55cf4495a7a9c3147164aaf", null ],
+      [ "CLOCK_STYLE_12H", "group__lib__core.html#ggac0a74990212c4be674e0784dd1df2603a2f4872f512026f6d2ae661852d7fafd6", null ],
+      [ "CLOCK_STYLE_12H_NO_LEAD", "group__lib__core.html#ggac0a74990212c4be674e0784dd1df2603a392a5865d87ec9b28b1044639616b913", null ]
+    ] ],
     [ "FontSlotState", "group__lib__core.html#gabd8aa4927cda7d0e7c6d41f16b59773c", [
       [ "FONT_SLOT_UNOWNED", "group__lib__core.html#ggabd8aa4927cda7d0e7c6d41f16b59773ca6ed032047afedb5d59c723e1eebe67d1", null ],
       [ "FONT_SLOT_OWNED", "group__lib__core.html#ggabd8aa4927cda7d0e7c6d41f16b59773ca5864de48c2c19f5bd37e2f160930b2ef", null ],
       [ "FONT_SLOT_LOADED", "group__lib__core.html#ggabd8aa4927cda7d0e7c6d41f16b59773cae0f587a65b22db60cbab2e14657bb54e", null ]
-    ] ],
-    [ "FrameChunkStep", "group__lib__core.html#ga6f6ede7f59233fe54afc1afaf673d27f", [
-      [ "FRAME_CHUNK_START", "group__lib__core.html#gga6f6ede7f59233fe54afc1afaf673d27fa2aafc46baad9e5db429a9ad3162b3236", null ],
-      [ "FRAME_CHUNK_WRITE", "group__lib__core.html#gga6f6ede7f59233fe54afc1afaf673d27fadb878c4815fe18ec535c1e240c3ab942", null ],
-      [ "FRAME_CHUNK_SKIP", "group__lib__core.html#gga6f6ede7f59233fe54afc1afaf673d27fad444d1946f01eeb751373c4d85df2184", null ],
-      [ "FRAME_CHUNK_REFUSE", "group__lib__core.html#gga6f6ede7f59233fe54afc1afaf673d27fa879c79f98d8fdbc5d48384acb77a2511", null ]
-    ] ],
-    [ "FrameShow", "group__lib__core.html#ga5cb80b352ae8b37f792940079974a7d5", [
-      [ "FRAME_SHOW_WANTED", "group__lib__core.html#gga5cb80b352ae8b37f792940079974a7d5a9a95993b430b77e157fc3831841aea98", null ],
-      [ "FRAME_SHOW_KEEP", "group__lib__core.html#gga5cb80b352ae8b37f792940079974a7d5a05223db770778120291c08c3caaf6cb0", null ],
-      [ "FRAME_SHOW_FALLBACK", "group__lib__core.html#gga5cb80b352ae8b37f792940079974a7d5a25dfeba8306a5af765c9fd5a77623bb3", null ]
-    ] ],
-    [ "FrameSlotState", "group__lib__core.html#ga464c799a59c47d6033e36ac5aa0e2e4c", [
-      [ "FRAME_SLOT_EMPTY", "group__lib__core.html#gga464c799a59c47d6033e36ac5aa0e2e4caea8748575608aa19256443a1a3976e51", null ],
-      [ "FRAME_SLOT_VALID", "group__lib__core.html#gga464c799a59c47d6033e36ac5aa0e2e4ca929aca1919525b4a8fb175324c2697f5", null ]
     ] ],
     [ "GoalLatchGoal", "group__lib__core.html#ga7b98b8d053da1e5e427ee85865aa164b", [
       [ "GOAL_LATCH_STEPS", "group__lib__core.html#gga7b98b8d053da1e5e427ee85865aa164ba2b5fb3c246dd8bb2ce7500002f2275ae", null ],
@@ -507,15 +507,56 @@ var group__lib__core =
       [ "LINK_DROPPED", "group__lib__core.html#ggae74178abed5fae945e1364010e009448a8d4fd3f7d66697a5ec2983845f66e644", null ],
       [ "LINK_RECONNECTED", "group__lib__core.html#ggae74178abed5fae945e1364010e009448a26d88e62a7d3a8a7278e8825d95f56b6", null ]
     ] ],
+    [ "MomentKind", "group__lib__core.html#gaa4585d1e070290c497282bd25f5e4b70", [
+      [ "MOMENT_CLOCK", "group__lib__core.html#ggaa4585d1e070290c497282bd25f5e4b70a0c79aa52995e4bea11aca4b2aa22b39b", null ],
+      [ "MOMENT_WEEKDAY", "group__lib__core.html#ggaa4585d1e070290c497282bd25f5e4b70a20fd722e3b5cfc45f2ba2389e5c05015", null ],
+      [ "MOMENT_DATE", "group__lib__core.html#ggaa4585d1e070290c497282bd25f5e4b70a84851846ec9ef41a7c721e014ac71ac0", null ]
+    ] ],
     [ "NightSchedMode", "group__lib__core.html#ga90cd678ac8db70a4a741a5ef04cd8793", [
       [ "NIGHT_SCHED_OFF", "group__lib__core.html#gga90cd678ac8db70a4a741a5ef04cd8793a6a8c99fc2f822c3b640066f69ce2d997", null ],
       [ "NIGHT_SCHED_SOLAR", "group__lib__core.html#gga90cd678ac8db70a4a741a5ef04cd8793a0ff4de0039a79b3e04a3052f98707a73", null ],
       [ "NIGHT_SCHED_FIXED", "group__lib__core.html#gga90cd678ac8db70a4a741a5ef04cd8793a8c275a9c35ee2c3bb0d2875a56b2b8be", null ]
     ] ],
+    [ "ReadingShows", "group__lib__core.html#ga125d3a9eccde42eee98fdf81c58ef928", [
+      [ "READING_SHOWS_DASH", "group__lib__core.html#gga125d3a9eccde42eee98fdf81c58ef928a95357ec80eccd222e0d1852e552c4ba2", null ],
+      [ "READING_SHOWS_VALUE", "group__lib__core.html#gga125d3a9eccde42eee98fdf81c58ef928aacd91530928288554fc133abb7b09eda", null ],
+      [ "READING_SHOWS_MOMENT", "group__lib__core.html#gga125d3a9eccde42eee98fdf81c58ef928a5c464b5c14a9d44870b93d2b01cb40ba", null ]
+    ] ],
+    [ "ReadingsPanelColour", "group__lib__core.html#gaffb9f17c1276477dc794dfdee6632f40", [
+      [ "READINGS_COLOUR_ACCENT", "group__lib__core.html#ggaffb9f17c1276477dc794dfdee6632f40a77abf6903565ca45bb95c959f3f4b641", null ],
+      [ "READINGS_COLOUR_VALUE", "group__lib__core.html#ggaffb9f17c1276477dc794dfdee6632f40a029eff74ec9c56e7d72ba2bf205b537d", null ],
+      [ "READINGS_COLOUR_ICON", "group__lib__core.html#ggaffb9f17c1276477dc794dfdee6632f40a2ac43c3124d9338317d8972cf290322a", null ],
+      [ "READINGS_COLOUR_SUBTITLE", "group__lib__core.html#ggaffb9f17c1276477dc794dfdee6632f40a5db004a4825fd0db2c81c4d05a29ada7", null ],
+      [ "READINGS_COLOURS", "group__lib__core.html#ggaffb9f17c1276477dc794dfdee6632f40a8a11ed9b77d62754eeb0d822ac221966", null ]
+    ] ],
+    [ "ReadingsPanelHeader", "group__lib__core.html#ga109274c39a1e47580b6cba350dbfeca4", [
+      [ "READINGS_HEADER_NAME", "group__lib__core.html#gga109274c39a1e47580b6cba350dbfeca4a4c19f96eac8857b0115382a3366da609", null ],
+      [ "READINGS_HEADER_FIELD", "group__lib__core.html#gga109274c39a1e47580b6cba350dbfeca4a99528c1b675d092a00ea238d5d15969b", null ],
+      [ "READINGS_HEADER_OWN", "group__lib__core.html#gga109274c39a1e47580b6cba350dbfeca4adcbbe773ce131e409c3fc6d1b1bc923c", null ],
+      [ "READINGS_HEADER_OFF", "group__lib__core.html#gga109274c39a1e47580b6cba350dbfeca4a820e91f6bbeb3a49c2a148fe640e201c", null ]
+    ] ],
+    [ "ReadingsPanelStyle", "group__lib__core.html#ga84316354ddad03217cba14673018123f", [
+      [ "READINGS_STYLE_BIG", "group__lib__core.html#gga84316354ddad03217cba14673018123fab8bb0f7182557d2a901a7c96bccc7d6a", null ],
+      [ "READINGS_STYLE_ROWS", "group__lib__core.html#gga84316354ddad03217cba14673018123fadf0e6f446599fd2cf8f0ac3599a60c18", null ]
+    ] ],
     [ "Role", "group__lib__core.html#gacdd79a1a4f81dd6ee5cddcb21149b951", [
       [ "ROLE_DAY", "group__lib__core.html#ggacdd79a1a4f81dd6ee5cddcb21149b951a01ba56e04901f02d0afcd73315f6c8eb", null ],
       [ "ROLE_NIGHT", "group__lib__core.html#ggacdd79a1a4f81dd6ee5cddcb21149b951ae389e94798afb9fed7f0cbe4e569e0b4", null ],
       [ "ROLE_QUIET", "group__lib__core.html#ggacdd79a1a4f81dd6ee5cddcb21149b951afb5b202311c68c4f734aa40f047b74e0", null ]
+    ] ],
+    [ "SettingsMessageKind", "group__lib__core.html#ga3838bdb6be293c740361e77c78691d3d", [
+      [ "SETTINGS_MESSAGE_PLAIN", "group__lib__core.html#gga3838bdb6be293c740361e77c78691d3da6bc199b7517c2da47c0d4c5d610d537e", null ],
+      [ "SETTINGS_MESSAGE_COMMIT", "group__lib__core.html#gga3838bdb6be293c740361e77c78691d3dae3f19fadb52402d60746e6d615ce236b", null ],
+      [ "SETTINGS_MESSAGE_PREVIEW", "group__lib__core.html#gga3838bdb6be293c740361e77c78691d3da02db03f638ef7ebabfd4790722deaf94", null ],
+      [ "SETTINGS_MESSAGE_END", "group__lib__core.html#gga3838bdb6be293c740361e77c78691d3dad32044a35369040999e8010aad186130", null ]
+    ] ],
+    [ "SettingsPreviewAction", "group__lib__core.html#gacb4368894ef3355fca3184deef5267ed", [
+      [ "SETTINGS_PREVIEW_SAVE_IF_MOVED", "group__lib__core.html#ggacb4368894ef3355fca3184deef5267edaf8733993120d9065bfac4bbd0cda9e5e", null ],
+      [ "SETTINGS_PREVIEW_SAVE", "group__lib__core.html#ggacb4368894ef3355fca3184deef5267edaba422484d36d47ef825f1b52d0932958", null ],
+      [ "SETTINGS_PREVIEW_APPLY", "group__lib__core.html#ggacb4368894ef3355fca3184deef5267eda058514f558283846408140c56c276be8", null ],
+      [ "SETTINGS_PREVIEW_HOLD", "group__lib__core.html#ggacb4368894ef3355fca3184deef5267edadeac064b92c557de9fd6ac29bd4a1d19", null ],
+      [ "SETTINGS_PREVIEW_REVERT", "group__lib__core.html#ggacb4368894ef3355fca3184deef5267eda46459941ac2bed92a458e027056946fd", null ],
+      [ "SETTINGS_PREVIEW_NOTHING", "group__lib__core.html#ggacb4368894ef3355fca3184deef5267edae4b61a85d43fe9c901b53807c38fe755", null ]
     ] ],
     [ "UvBand", "group__lib__core.html#ga5ca55b9e69235c86280b6f126493cf8a", [
       [ "UV_BAND_NONE", "group__lib__core.html#gga5ca55b9e69235c86280b6f126493cf8aad74569e2ebfe131e5a25d81ba63a5910", null ],
@@ -558,17 +599,22 @@ var group__lib__core =
     [ "callback_list_fire", "group__lib__core.html#ga6b4dbe785f6d28d845b326a152444ddd", null ],
     [ "callback_list_remove", "group__lib__core.html#gaa1d38a3ffb6ab6b59cb850fbef1bbc60", null ],
     [ "clamp_int", "group__lib__core.html#ga2a3f6820b74bffadc7d6f3b88eb4916d", null ],
+    [ "clock_format_hm", "group__lib__core.html#ga1a64056f265b6640e8765e699feea236", null ],
+    [ "clock_meridiem", "group__lib__core.html#ga23e71e72d9f1a52c2f002412f617ccc4", null ],
     [ "clock_window_contains", "group__lib__core.html#ga284e05094c9084b2fca021122f13488d", null ],
     [ "coords_look_real", "group__lib__core.html#ga11b6bfbd1863803faf31b81bdea9ef1f", null ],
     [ "copy_bounded", "group__lib__core.html#ga2d2900400e9b136d9d176de8838c52a4", null ],
     [ "cstring_fit", "group__lib__core.html#ga48dcd72e49fa122dc562f64605efdc75", null ],
     [ "cstring_fit_same", "group__lib__core.html#ga13d8bf38f7877df6836f074354b4bcb9", null ],
+    [ "cstring_fit_whole", "group__lib__core.html#ga15cc96da8c311ff0c15ef54d77fc0540", null ],
     [ "cstring_is_clean", "group__lib__core.html#ga6334eca7eb0a33cdf25b1bb9060afa35", null ],
     [ "cstring_setting_is_clean", "group__lib__core.html#ga58af7628a1a740a9fb7a220b3a472c22", null ],
     [ "date_day_of_year", "group__lib__core.html#gadde776e9b470fd4e9df1307415b09851", null ],
+    [ "date_days_between", "group__lib__core.html#gae9adb897098ef8db9dd81af486e8d1b2", null ],
     [ "date_days_in_month", "group__lib__core.html#gaef88f0efc2274de9f1984658aea37f9b", null ],
     [ "date_days_left_in_year", "group__lib__core.html#ga3c68f59a1602b5e27b1a05a0d63b499c", null ],
     [ "date_first_wday", "group__lib__core.html#ga0b126160626de63678618d54227455ad", null ],
+    [ "date_format_day_first", "group__lib__core.html#ga279977b474ba4fb4f1441ee81f4d7eaa", null ],
     [ "date_iso_week", "group__lib__core.html#gaee874b4db4f19a63aec92cf2c57defd2", null ],
     [ "date_iso_week_year", "group__lib__core.html#ga0c190d7c5d5f7d46fc36c3f04bd3e56a", null ],
     [ "date_iso_weeks_in_year", "group__lib__core.html#ga70f355976c89a7190d80f6d344631710", null ],
@@ -589,22 +635,6 @@ var group__lib__core =
     [ "forecast_days_past", "group__lib__core.html#ga2f750b53c34d89db9ce79a2a252ebf02", null ],
     [ "forecast_hours_past", "group__lib__core.html#ga39e6efbba632aacf61875379354b1c38", null ],
     [ "fraction_px", "group__lib__core.html#ga9ed357804da26e96f0ae19aa3d02873f", null ],
-    [ "frame_index_begin", "group__lib__core.html#gafcc155da1db9d0842cc22a1e2cae0fa6", null ],
-    [ "frame_index_chunks", "group__lib__core.html#gaf526f494d31b82e3ec19203922e3283b", null ],
-    [ "frame_index_clear", "group__lib__core.html#ga67868e871cf49a2f1b1e7f928af27a6c", null ],
-    [ "frame_index_commit", "group__lib__core.html#ga0b6b83f7a05c2f2713bce6c83b435cfa", null ],
-    [ "frame_index_find", "group__lib__core.html#ga66cdad0a0a2885a4b0cf08d6154018c2", null ],
-    [ "frame_index_pick", "group__lib__core.html#gab36e676ab7d8ebe398156c0ded2d0f5d", null ],
-    [ "frame_index_read", "group__lib__core.html#ga8031f0504903488217c4636f8fa8b247", null ],
-    [ "frame_index_reset", "group__lib__core.html#ga8cc03cd423b7c62c1e495c81278db30d", null ],
-    [ "frame_index_write", "group__lib__core.html#ga51d1976ac4d22bfb32ba696320168255", null ],
-    [ "frame_show_decide", "group__lib__core.html#gabaaa183ec69891d036f0ac1f8eaf3dd9", null ],
-    [ "frame_show_hold_over", "group__lib__core.html#ga75ce50fd71b81cccce9a5a5a4ca1b560", null ],
-    [ "frame_transfer_step", "group__lib__core.html#gadd5da40da8edb87bb17a89c4023b8614", null ],
-    [ "frame_wire_budget", "group__lib__core.html#ga1f9ecedba15241118f2d3501d7588d97", null ],
-    [ "frame_wire_fnv1a", "group__lib__core.html#ga8f89872a7124b4a50bebfbc0c98bc9d0", null ],
-    [ "frame_wire_read_chunk", "group__lib__core.html#ga8cc682f0c7d65a2607383177cb183826", null ],
-    [ "frame_wire_write_request", "group__lib__core.html#gab4eb980b49c04c4481e28449a8f8c9c5", null ],
     [ "goal_latch_update", "group__lib__core.html#ga69f228c432109fc798b2eb1a81e4c391", null ],
     [ "goal_vibe_pattern_kind", "group__lib__core.html#ga194d670c0cb59a0cd7826e2bb3b15ead", null ],
     [ "goal_vibe_pattern_parse", "group__lib__core.html#ga53d668bbd2ebdbe269acceb161a9f223", null ],
@@ -634,7 +664,6 @@ var group__lib__core =
     [ "hrv_log_state_of", "group__lib__core.html#gaf48d364de1b0985d9d0206b1023922a7", null ],
     [ "hrv_log_today", "group__lib__core.html#ga2361e1061a377a432e5ef300f78e6b4c", null ],
     [ "hrv_motion_cannot_pass", "group__lib__core.html#ga926738e9460f83ceedca4e1075a3595e", null ],
-    [ "hrv_motion_over", "group__lib__core.html#gae09067019afb5ff7d2af7ffad13e7ab2", null ],
     [ "hrv_motion_push", "group__lib__core.html#ga2d089c1610381c0c18606831554fae28", null ],
     [ "hrv_motion_reset", "group__lib__core.html#ga90849b5fc07cff2b120dc7dfc1785796", null ],
     [ "hrv_motion_score", "group__lib__core.html#ga7b2736ae74a9625bc123d925774616fb", null ],
@@ -650,13 +679,13 @@ var group__lib__core =
     [ "layout_parse_int", "group__lib__core.html#ga6de1604c8d0aab3e3a3226dccb171cce", null ],
     [ "link_change_read", "group__lib__core.html#gac9b21726fd911bc2a4498ef0472e0b02", null ],
     [ "minute_window_first_slot", "group__lib__core.html#gaf7d993bee5b11fc9f9ea5918d9f7d991", null ],
+    [ "moment_kind", "group__lib__core.html#ga4a45fb855811614de74272326bfb5283", null ],
     [ "moon_age_sec", "group__lib__core.html#gaf635be67f90fcbcc72361db3e1b899e0", null ],
     [ "moon_days_to_phase", "group__lib__core.html#ga3c81c549c8dfe4c2751f023abfe727b7", null ],
     [ "moon_glyph_index", "group__lib__core.html#ga83dfa9388ce19b76dd9f18ffc9135a67", null ],
     [ "moon_illumination_pct", "group__lib__core.html#gaa3fa4262c82f6312ffc7ac9a36ad08e1", null ],
     [ "moon_phase_name", "group__lib__core.html#ga6a99ed843383ec7d057306db91bb91fc", null ],
     [ "ms_until_next_beat", "group__lib__core.html#ga7b06de249c8214693fdf100d868f54f4", null ],
-    [ "music_art_copy_rows", "group__lib__core.html#ga8c793bbaf1382342911f99e2397d68c1", null ],
     [ "music_art_read", "group__lib__core.html#gae8a9666ccb603e39635bae61e6cd080c", null ],
     [ "music_track_has", "group__lib__core.html#ga742467746b72e45dfda1d5862875bf76", null ],
     [ "music_track_set", "group__lib__core.html#gacfcf657cc8e3fec58597ccf478164315", null ],
@@ -673,8 +702,17 @@ var group__lib__core =
     [ "progress_week_day", "group__lib__core.html#gaff5cdd910a113d27b46c4eafa496dfe3", null ],
     [ "progress_week_pct", "group__lib__core.html#gac822689c2904663255c09ddb723a262b", null ],
     [ "progress_year_pct", "group__lib__core.html#gaba8a9ff681b5347fdfe7ece5ca772dc1", null ],
+    [ "raise_look_reset", "group__lib__core.html#gabe26f41c80eaf6bf8dde456e1551f244", null ],
+    [ "raise_look_set_delay", "group__lib__core.html#gad571560799af6a77fbb0010c549ae550", null ],
+    [ "raise_look_take", "group__lib__core.html#gacf70ea68167f818483973ec794b6b131", null ],
     [ "read_i16_le", "group__lib__core.html#ga3fd54f4514af9738e081706d21fd44bc", null ],
     [ "read_i32_le", "group__lib__core.html#ga7ac2e494355ca66ce8ec8bbd881e90e9", null ],
+    [ "readings_icon_read", "group__lib__core.html#ga5b5f8086825616f154c40df4d49eb79c", null ],
+    [ "readings_panel_mask", "group__lib__core.html#gabae505acaa5c9367d65b0fe4500213b5", null ],
+    [ "readings_panels_read", "group__lib__core.html#ga168ca6938eac5062c57e3ade1e869fde", null ],
+    [ "readings_slot_shows", "group__lib__core.html#ga0834e2b268c3e18f403506b7e54a55cd", null ],
+    [ "readings_wire_ask", "group__lib__core.html#ga14e5f1b3af7716b2ad01c64d9bcd199e", null ],
+    [ "readings_wire_decode", "group__lib__core.html#ga89f399afb228db4b4321ccdc70e084ee", null ],
     [ "ring_cover_at", "group__lib__core.html#gad24c53ddc4ec71440862bb9a2f250792", null ],
     [ "ring_cover_stride", "group__lib__core.html#ga37f6917c1505144bb0c81e215f98479f", null ],
     [ "ring_letter_cover", "group__lib__core.html#gad7789687639eb7721352ba1222daf84d", null ],
@@ -685,6 +723,11 @@ var group__lib__core =
     [ "segments_filled", "group__lib__core.html#ga5e3c99e7f2fade51632dd8aa3f3988f0", null ],
     [ "series_max_u16", "group__lib__core.html#ga8cc817ecf16f05e721472b4f6714943a", null ],
     [ "series_range", "group__lib__core.html#ga4260de92aa2412a987a0d0ee799d5406", null ],
+    [ "settings_preview_expired", "group__lib__core.html#gaf58bfa742e6e2513261f422a206f85e3", null ],
+    [ "settings_preview_holds_readings", "group__lib__core.html#ga4cc690a6c2ccb6f7854f6127c1794b29", null ],
+    [ "settings_preview_kind", "group__lib__core.html#ga7cba1638d53fdcbacf6bcc9591c4f9b7", null ],
+    [ "settings_preview_take", "group__lib__core.html#ga65b98d0881a07bade330f3d44b43f028", null ],
+    [ "settings_preview_timeout", "group__lib__core.html#gab5be3bb82bf67d505131ad5370978344", null ],
     [ "solar_day_progress", "group__lib__core.html#gac982a31420ab76dbaa86ab1885c065ad", null ],
     [ "solar_next_event", "group__lib__core.html#ga974fb27e5854c3558a46a423c0e9e621", null ],
     [ "solar_night_progress", "group__lib__core.html#gaee0b6058425e523d5393b77aceb34a54", null ],
@@ -704,7 +747,6 @@ var group__lib__core =
     [ "timeband_offset", "group__lib__core.html#gac788ab450b30bbb9e4c0c16e2a96d1de", null ],
     [ "timeband_pos", "group__lib__core.html#ga4d0f6578d1e429d7c77be357109a6989", null ],
     [ "timeband_pos_offset", "group__lib__core.html#ga464dfe5bbece0af2f5539d0616fd7643", null ],
-    [ "timeband_rolling", "group__lib__core.html#ga17975bf89798eeb2baacffec94111b18", null ],
     [ "timeband_window_epoch", "group__lib__core.html#ga63e7a4d00b37b74522dc6eaab727b6f8", null ],
     [ "uv_band", "group__lib__core.html#gad6f91a09bcfc296da7c32fe552d9999b", null ],
     [ "uv_band_name", "group__lib__core.html#ga807386d3788e5e0b340cc8dc8b361115", null ],
@@ -719,6 +761,8 @@ var group__lib__core =
     [ "wind_from_kmh", "group__lib__core.html#ga56c983dede8e0be266f38d389a62c371", null ],
     [ "wind_lean", "group__lib__core.html#ga357ae2f2cfb0a32380b717e9a8ac6ce8", null ],
     [ "wind_unit_label", "group__lib__core.html#gafd0dc1755ed3d4dd661c56e5c498e84d", null ],
+    [ "wire_bitmap_copy_rows", "group__lib__core.html#ga79d184da18f4032106b6d8720d14a7a6", null ],
+    [ "wire_bitmap_read", "group__lib__core.html#ga5ce9663a213d9001cfdfc7d3e8451e2a", null ],
     [ "wire_cstring_terminated", "group__lib__core.html#ga700d7a3380b25b5472c1b580502b9b3e", null ],
     [ "wire_digits_or", "group__lib__core.html#gaed7baf2dfca7dd9ada03434d0777b788", null ],
     [ "wire_int_or", "group__lib__core.html#gaac313f9ba01fb8da75be8388287f9a7a", null ],

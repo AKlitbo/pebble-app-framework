@@ -9,41 +9,39 @@
     <script src="../../versions.js"></script>
     <script src="../../diagrams.js" defer></script>
     <script src="../../side-nav.js" defer></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap"
-    />
+    <link rel="stylesheet" href="../../tokens.css" />
     <link rel="stylesheet" href="../../site.css" />
     <link rel="stylesheet" href="../../site-bar.css" />
   </head>
   <body>
     <nav class="site-bar" aria-label="Docs site">
-  <a class="site-bar-home" href="../../index.html">
-    <img src="../../logo.svg" alt="" width="22" height="22" />
-    <span>Pebble App Framework</span>
-  </a>
-  <select class="site-bar-version" aria-label="Docs version" data-root="../../" disabled>
-    <option value="main" selected>main</option>
-  </select>
-  <div class="site-bar-links">
-    <a data-section="how" aria-current="location" href="../../how/index.html">How It Works</a>
-    <a data-section="paf" href="../../paf/index.html">CLI</a>
-    <a data-section="c" href="../../c/index.html">Device API</a>
-    <a data-section="ts" href="../../ts/index.html">Phone API</a>
-    <a data-section="coverage-c" href="../../coverage/c/index.html">C Coverage</a>
-    <a data-section="coverage-ts" href="../../coverage/ts/index.html">TS Coverage</a>
-  </div>
-  <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework">
-    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-      <path
-        d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
-      />
-    </svg>
-    <span>GitHub</span>
-  </a>
-  <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
+  <a class="site-bar-home" href="../../index.html">Pebble App Framework</a>
+  <span class="site-bar-hatch" aria-hidden="true"></span>
+  <details class="site-bar-sections" open>
+    <summary><span class="site-bar-here">How It Works</span><span class="site-bar-fold">Sections</span></summary>
+    <div class="site-bar-links">
+      <a data-section="how" aria-current="location" href="../../how/index.html">How It Works</a>
+      <a data-section="paf" href="../../paf/index.html">CLI</a>
+      <a data-section="c" href="../../c/index.html">Device API</a>
+      <a data-section="ts" href="../../ts/index.html">Phone API</a>
+      <a data-section="coverage-c" href="../../coverage/c/index.html">C Coverage</a>
+      <a data-section="coverage-ts" href="../../coverage/ts/index.html">TS Coverage</a>
+    </div>
+  </details>
+  <script src="../../site-bar.js"></script>
+  <div class="site-bar-tools">
+    <select class="site-bar-version" aria-label="Docs version" data-root="../../" disabled>
+      <option value="main" selected>main</option>
+    </select>
+    <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <path
+          d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
+        />
+      </svg>
+      <span>GitHub</span>
+    </a>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
   <svg viewBox="0 0 14 14" aria-hidden="true">
     <rect class="edge" x="0.75" y="0.75" width="12.5" height="12.5" />
     <rect class="theme-toggle-lit" x="3" y="3" width="4" height="8" />
@@ -51,6 +49,7 @@
   <span class="theme-toggle-label">Theme</span>
 </button>
 
+  </div>
 </nav>
 
     <div class="wrap">
@@ -64,6 +63,7 @@
 <li><a href="../../how/life-of-a-setting/">The Life of a Setting</a></li>
 <li><a href="../../how/phone-side/">The Phone Side</a></li>
 <li><a href="../../how/settings-page/">The Settings Page</a></li>
+<li><a href="../../how/own-settings-page/">A Face&#39;s Own Settings Page</a></li>
 <li><a href="../../how/plugin-sources/">Pebble App Plugins</a></li>
 <li><a href="../../how/plugin-apps/">Plugin Apps</a></li>
 <li><a href="../../how/settings-on-the-watch/">Settings on the Watch</a></li>
@@ -84,6 +84,7 @@
 <li><a href="../../how/calendar-store/">The Calendar Store</a></li>
 <li><a href="../../how/health-store/">The Health Store</a></li>
 <li><a href="../../how/phone-and-music-stores/">The Phone and Music Stores</a></li>
+<li><a href="../../how/readings-store/">The Readings Store</a></li>
 </ul>
 <h3>Clock and Sky</h3>
 <ul>
@@ -110,12 +111,12 @@
 <li><a href="../../how/fitting-text/">Fitting Text</a></li>
 <li><a href="../../how/numbers-and-units/">Numbers and Units</a></li>
 <li class="current"><a href="../../how/vibrations/" aria-current="page">Vibrations</a></li>
+<li><a href="../../how/wrist-wake/">Wrist Wake</a></li>
 </ul>
 <h3>Plugins</h3>
 <ul>
 <li><a href="../../how/icons-plugin/">The Icons Plugin</a></li>
 <li><a href="../../how/frame-plugin/">The Frame Plugin</a></li>
-<li><a href="../../how/served-frames/">Served Frames</a></li>
 <li><a href="../../how/thumbnails-plugin/">The Thumbnails Plugin</a></li>
 <li><a href="../../how/dev-plugin/">The Dev Plugin</a></li>
 </ul>
@@ -129,8 +130,7 @@
 </details>
         <main class="page">
           <h1>Vibrations</h1>
-          
-          <div class="readme"><p>A face built on the framework can buzz the wrist at the top of each hour, when the phone connects, and when it drops. The wearer picks the buzz for each on the settings page from the same choices, None, Short, Long, or Double. It can also buzz the first time each day the wearer meets a movement goal, with a pick of its own that can also take the face&#39;s own tunes and a pattern the wearer types. Every buzz the framework plays stays silent during Quiet Time, so a phone dropping in and out overnight never buzzes through it.</p>
+          <div class="readme"><p>A face built on the framework can buzz the wrist at the top of each hour, when the phone connects, and when it drops. The wearer picks the buzz for each on the settings page from the same choices, None, Short, Long, or Double. The face can also buzz the first time each day the wearer meets a movement goal, with a pick of its own that can take the face&#39;s own tunes and a pattern the wearer types. Every buzz the framework plays stays silent during Quiet Time, so a phone dropping in and out overnight never buzzes through it.</p>
 <p>It lives in <a href="../../c/vibe_8h.html"><code>vibe.h</code></a> and <a href="../../c/vibe_8c.html"><code>vibe.c</code></a> under <code>src/c/pebble/system/vibe/</code>.</p>
 <h2 id="the-choices">The Choices</h2>
 <p>The settings page offers each vibration as a select with the values 0 to 3, and the watch reads the same numbers:</p>
@@ -186,7 +186,7 @@
 <h2 id="playing-your-own-rhythm">Playing Your Own Rhythm</h2>
 <p><code>vibe_custom</code> plays a face&#39;s own pattern, a list of milliseconds that starts with a buzz and then switches between pause and buzz. It stays silent in Quiet Time like the rest. A face can use it for something the choices do not cover. The firmware caps each step at 10 seconds.</p>
 <h2 id="when-a-goal-is-met">When a Goal Is Met</h2>
-<p><code>vibe_goal</code> buzzes the first time each day the wearer meets their step, calorie, distance, or active minutes goal. The wearer picks the goals and the buzz on the settings page, from the rows in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/1f929425359d9b519bee9267e709ea77da9295bf/src/ts/pkjs/goal-rows.ts"><code>goal-rows.ts</code></a>, and the watch reads them through the <code>KNOWN_GOAL_*</code> entries, as <a href="../../how/settings-on-the-watch/#daily-goals">Daily Goals</a> covers. The face calls it once at startup, after both <code>health_store_init</code> and <code>time_store_init</code>, and from its health store callback beside its redraw, since the store has one subscriber:</p>
+<p><code>vibe_goal</code> buzzes the first time each day the wearer meets their step, calorie, distance, or active minutes goal. The wearer picks the goals and the buzz on the settings page, from the rows in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/4732391b31ccf84f49cb07b689186ecb35f0c7f4/src/ts/pkjs/goal-rows.ts" target="_blank" rel="noopener noreferrer"><code>goal-rows.ts</code></a>, and the watch reads them through the <code>KNOWN_GOAL_*</code> entries, as <a href="../../how/settings-on-the-watch/#daily-goals">Daily Goals</a> covers. The face calls it once at startup, after both <code>health_store_init</code> and <code>time_store_init</code>, and from its health store callback beside its redraw, since the store has one subscriber:</p>
 <pre class="shiki site" style="background-color:var(--code-background);color:var(--code-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--code-token-keyword)">static</span><span style="color:var(--code-token-keyword)"> void</span><span style="color:var(--code-token-function)"> on_health_changed</span><span style="color:var(--code-foreground)">(</span><span style="color:var(--code-token-keyword)">void</span><span style="color:var(--code-foreground)">)</span></span>
 <span class="line"><span style="color:var(--code-foreground)">{</span></span>
 <span class="line"><span style="color:var(--code-token-function)">    vibe_goal()</span><span style="color:var(--code-foreground)">;</span></span>
@@ -240,7 +240,7 @@
 </div>
           <nav class="page-steps" aria-label="Previous and next pages">
 <a class="page-step page-step-prev" rel="prev" href="../../how/numbers-and-units/"><span>Previous</span>Numbers and Units</a>
-<a class="page-step page-step-next" rel="next" href="../../how/icons-plugin/"><span>Next</span>The Icons Plugin</a>
+<a class="page-step page-step-next" rel="next" href="../../how/wrist-wake/"><span>Next</span>Wrist Wake</a>
 </nav>
         </main>
       </div>
@@ -251,6 +251,9 @@
       <div class="section-label">Project</div>
       <a href="../../changelog/"><span>Changelog</span><span>CHANGELOG.md</span></a>
       <a href="../../notices/"><span>Third-Party Notices</span><span>NOTICES.md</span></a>
+      <a href="https://aklitbo.github.io/pebble-watchface-configuration/" target="_blank" rel="noopener noreferrer"
+        ><span>Settings Site</span><span>pebble-watchface-configuration ↗</span></a
+      >
     </div>
     <div class="foot-col">
       <div class="section-label">Licence Options (Choose One)</div>
@@ -259,8 +262,8 @@
     </div>
   </div>
   <div class="foot-base">
-    <a href="https://github.com/AKlitbo/pebble-app-framework">AKlitbo/pebble-app-framework</a>
-    <span>Built from main</span>
+    <a href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">AKlitbo/pebble-app-framework</a>
+    <span>v7.7.0 · main @ 4732391 · built 2026-12-27</span>
   </div>
 </footer>
 

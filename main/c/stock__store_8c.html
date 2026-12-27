@@ -74,36 +74,40 @@
   })();
 </script>
 <!-- site-bar head -->
+<link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="../site-bar.css">
 <!-- /site-bar head -->
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
 <nav class="site-bar" aria-label="Docs site">
-  <a class="site-bar-home" href="../index.html">
-    <img src="../logo.svg" alt="" width="22" height="22" />
-    <span>Pebble App Framework</span>
-  </a>
-  <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
-    <option value="main" selected>main</option>
-  </select>
-  <div class="site-bar-links">
-    <a data-section="how" href="../how/index.html">How It Works</a>
-    <a data-section="paf" href="../paf/index.html">CLI</a>
-    <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
-    <a data-section="ts" href="../ts/index.html">Phone API</a>
-    <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
-    <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
-  </div>
-  <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework">
-    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-      <path
-        d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
-      />
-    </svg>
-    <span>GitHub</span>
-  </a>
-  <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
+  <a class="site-bar-home" href="../index.html">Pebble App Framework</a>
+  <span class="site-bar-hatch" aria-hidden="true"></span>
+  <details class="site-bar-sections" open>
+    <summary><span class="site-bar-here">Device API</span><span class="site-bar-fold">Sections</span></summary>
+    <div class="site-bar-links">
+      <a data-section="how" href="../how/index.html">How It Works</a>
+      <a data-section="paf" href="../paf/index.html">CLI</a>
+      <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
+      <a data-section="ts" href="../ts/index.html">Phone API</a>
+      <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
+      <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
+    </div>
+  </details>
+  <script src="../site-bar.js"></script>
+  <div class="site-bar-tools">
+    <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
+      <option value="main" selected>main</option>
+    </select>
+    <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <path
+          d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
+        />
+      </svg>
+      <span>GitHub</span>
+    </a>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
   <svg viewBox="0 0 14 14" aria-hidden="true">
     <rect class="edge" x="0.75" y="0.75" width="12.5" height="12.5" />
     <rect class="theme-toggle-lit" x="3" y="3" width="4" height="8" />
@@ -111,6 +115,7 @@
   <span class="theme-toggle-label">Theme</span>
 </button>
 
+  </div>
 </nav>
 <div id="titlearea">
 <div id="projectname"><a href="index.html">Pebble App Framework: Device API</a></div>
@@ -209,9 +214,6 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('stock__store_8
 Macros</h2></td></tr>
 <tr class="memitem:add7b6eb41b69d99664bcf9d324a8019d" id="r_add7b6eb41b69d99664bcf9d324a8019d"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#add7b6eb41b69d99664bcf9d324a8019d">STOCK_FIRST_POLL_MS</a>&#160;&#160;&#160;700</td></tr>
 <tr class="memdesc:add7b6eb41b69d99664bcf9d324a8019d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Delay before the first fetch after launch, in ms.  <br /></td></tr>
-<tr class="memitem:ad7d1f75c307a1dd97127950a4c7755e5" id="r_ad7d1f75c307a1dd97127950a4c7755e5"><td class="memItemLeft"><a id="ad7d1f75c307a1dd97127950a4c7755e5" name="ad7d1f75c307a1dd97127950a4c7755e5"></a>
-#define&#160;</td><td class="memItemRight"><b>STOCK_RELEASE</b>&#160;&#160;&#160;NULL</td></tr>
-<tr class="memdesc:ad7d1f75c307a1dd97127950a4c7755e5"><td class="mdescLeft">&#160;</td><td class="mdescRight">no release, for a face that fetches with its own providers <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
@@ -328,11 +330,11 @@ static <a class="el" href="structQuoteStore.html">QuoteStore</a>&#160;</td><td c
 <div class="line">    .has_places = <span class="keyword">false</span>,</div>
 <div class="line">    .first_ms = <a class="code hl_define" href="#add7b6eb41b69d99664bcf9d324a8019d">STOCK_FIRST_POLL_MS</a>,</div>
 <div class="line">    .request = <a class="code hl_function" href="group__lib__io.html#gac7dbcd76bf92e5bbf684d2c9849b5ebf">appmessage_request_stock</a>,</div>
-<div class="line">    .release = <a class="code hl_define" href="#ad7d1f75c307a1dd97127950a4c7755e5">STOCK_RELEASE</a>,</div>
+<div class="line">    .release = <a class="code hl_function" href="group__lib__io.html#ga71a8198da675ba8f53d017e5b94bd2c4">appmessage_release_stock</a>,</div>
 <div class="line">}</div>
-<div class="ttc" id="agroup__lib__io_html_gac7dbcd76bf92e5bbf684d2c9849b5ebf"><div class="ttname"><a href="group__lib__io.html#gac7dbcd76bf92e5bbf684d2c9849b5ebf">appmessage_request_stock</a></div><div class="ttdeci">void appmessage_request_stock(void)</div><div class="ttdoc">Asks the phone for fresh quotes. The stock store calls this on its turn on the shared cadence....</div><div class="ttdef"><b>Definition</b> appmessage.c:422</div></div>
+<div class="ttc" id="agroup__lib__io_html_ga71a8198da675ba8f53d017e5b94bd2c4"><div class="ttname"><a href="group__lib__io.html#ga71a8198da675ba8f53d017e5b94bd2c4">appmessage_release_stock</a></div><div class="ttdeci">void appmessage_release_stock(void)</div><div class="ttdoc">Tells the phone the face no longer shows stocks, so it ends its plugin subscription and stops waking ...</div><div class="ttdef"><b>Definition</b> appmessage.c:427</div></div>
+<div class="ttc" id="agroup__lib__io_html_gac7dbcd76bf92e5bbf684d2c9849b5ebf"><div class="ttname"><a href="group__lib__io.html#gac7dbcd76bf92e5bbf684d2c9849b5ebf">appmessage_request_stock</a></div><div class="ttdeci">void appmessage_request_stock(void)</div><div class="ttdoc">Asks the phone for fresh quotes. The stock store calls this on its turn on the shared cadence....</div><div class="ttdef"><b>Definition</b> appmessage.c:420</div></div>
 <div class="ttc" id="agroup__lib__stores_html_ga5b35a6941ad6bb200a944b38ae9fa676"><div class="ttname"><a href="group__lib__stores.html#ga5b35a6941ad6bb200a944b38ae9fa676">STORE_TAG_STOCK</a></div><div class="ttdeci">#define STORE_TAG_STOCK</div><div class="ttdoc">The stock store&#39;s blob.</div><div class="ttdef"><b>Definition</b> store_persist.h:30</div></div>
-<div class="ttc" id="astock__store_8c_html_ad7d1f75c307a1dd97127950a4c7755e5"><div class="ttname"><a href="#ad7d1f75c307a1dd97127950a4c7755e5">STOCK_RELEASE</a></div><div class="ttdeci">#define STOCK_RELEASE</div><div class="ttdoc">no release, for a face that fetches with its own providers</div><div class="ttdef"><b>Definition</b> stock_store.c:32</div></div>
 <div class="ttc" id="astock__store_8c_html_add7b6eb41b69d99664bcf9d324a8019d"><div class="ttname"><a href="#add7b6eb41b69d99664bcf9d324a8019d">STOCK_FIRST_POLL_MS</a></div><div class="ttdeci">#define STOCK_FIRST_POLL_MS</div><div class="ttdoc">Delay before the first fetch after launch, in ms.</div><div class="ttdef"><b>Definition</b> stock_store.c:24</div></div>
 </div><!-- fragment -->
 <p>How the stock store talks to the phone. The strip is in cents, so it carries no places. </p>

@@ -74,36 +74,40 @@
   })();
 </script>
 <!-- site-bar head -->
+<link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="../site-bar.css">
 <!-- /site-bar head -->
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
 <nav class="site-bar" aria-label="Docs site">
-  <a class="site-bar-home" href="../index.html">
-    <img src="../logo.svg" alt="" width="22" height="22" />
-    <span>Pebble App Framework</span>
-  </a>
-  <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
-    <option value="main" selected>main</option>
-  </select>
-  <div class="site-bar-links">
-    <a data-section="how" href="../how/index.html">How It Works</a>
-    <a data-section="paf" href="../paf/index.html">CLI</a>
-    <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
-    <a data-section="ts" href="../ts/index.html">Phone API</a>
-    <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
-    <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
-  </div>
-  <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework">
-    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-      <path
-        d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
-      />
-    </svg>
-    <span>GitHub</span>
-  </a>
-  <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
+  <a class="site-bar-home" href="../index.html">Pebble App Framework</a>
+  <span class="site-bar-hatch" aria-hidden="true"></span>
+  <details class="site-bar-sections" open>
+    <summary><span class="site-bar-here">Device API</span><span class="site-bar-fold">Sections</span></summary>
+    <div class="site-bar-links">
+      <a data-section="how" href="../how/index.html">How It Works</a>
+      <a data-section="paf" href="../paf/index.html">CLI</a>
+      <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
+      <a data-section="ts" href="../ts/index.html">Phone API</a>
+      <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
+      <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
+    </div>
+  </details>
+  <script src="../site-bar.js"></script>
+  <div class="site-bar-tools">
+    <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
+      <option value="main" selected>main</option>
+    </select>
+    <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <path
+          d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
+        />
+      </svg>
+      <span>GitHub</span>
+    </a>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
   <svg viewBox="0 0 14 14" aria-hidden="true">
     <rect class="edge" x="0.75" y="0.75" width="12.5" height="12.5" />
     <rect class="theme-toggle-lit" x="3" y="3" width="4" height="8" />
@@ -111,6 +115,7 @@
   <span class="theme-toggle-label">Theme</span>
 </button>
 
+  </div>
 </nav>
 <div id="titlearea">
 <div id="projectname"><a href="index.html">Pebble App Framework: Device API</a></div>
@@ -232,17 +237,17 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('system__store_
 <div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span><span class="preprocessor">#else</span></div>
 <div class="line"><a id="l00055" name="l00055"></a><span class="lineno"><a class="line" href="group__lib__stores.html#gaebc438db30ac5119e40e68f6c9c1379f">   55</a></span><span class="preprocessor">#define SYSTEM_STORE_LISTENS_CRYPTO 0 </span></div>
 <div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span><span class="preprocessor">#if defined(HAS_MESSAGE_KEY_FRAME_REQUEST)</span></div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span><span class="preprocessor">#define SYSTEM_STORE_LISTENS_FRAMES 1 </span></div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span><span class="preprocessor">#if defined(HAS_MESSAGE_KEY_READINGS_REQUEST)</span></div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span><span class="preprocessor">#define SYSTEM_STORE_LISTENS_READINGS 1 </span></div>
 <div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span><span class="preprocessor">#else</span></div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno"><a class="line" href="group__lib__stores.html#ga145898829a0bbaa0b3b4bcfee29bfe7b">   60</a></span><span class="preprocessor">#define SYSTEM_STORE_LISTENS_FRAMES 0 </span></div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno"><a class="line" href="group__lib__stores.html#gae5a51447fc9d3f012e2e4c740996ff30">   60</a></span><span class="preprocessor">#define SYSTEM_STORE_LISTENS_READINGS 0 </span></div>
 <div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span><span class="preprocessor">#endif</span></div>
 <div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span></div>
 <div class="foldopen" id="foldopen00064" data-start="" data-end="">
 <div class="line"><a id="l00064" name="l00064"></a><span class="lineno"><a class="line" href="group__lib__stores.html#ga3b630fdde16d8d25ef3e24c50021837d">   64</a></span><span class="preprocessor">#define SYSTEM_STORE_LINK_LISTENER_COUNT                                                                \</span></div>
 <div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span><span class="preprocessor">    (SYSTEM_STORE_LISTENS_PHONE + SYSTEM_STORE_LISTENS_MUSIC + SYSTEM_STORE_LISTENS_WEATHER +            \</span></div>
 <div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span><span class="preprocessor">     SYSTEM_STORE_LISTENS_STOCK + SYSTEM_STORE_LISTENS_CALENDAR + SYSTEM_STORE_LISTENS_CRYPTO +           \</span></div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span><span class="preprocessor">     SYSTEM_STORE_LISTENS_FRAMES)</span></div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span><span class="preprocessor">     SYSTEM_STORE_LISTENS_READINGS)</span></div>
 </div>
 <div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span></div>
 <div class="line"><a id="l00070" name="l00070"></a><span class="lineno"><a class="line" href="group__lib__stores.html#ga6289cea1d412d1482a2e5f5dff987a58">   70</a></span><span class="preprocessor">#define SYSTEM_STORE_LINK_LISTENER_SLOTS (SYSTEM_STORE_LINK_LISTENER_COUNT + 1)</span></div>
@@ -295,15 +300,15 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('system__store_
 <div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span></div>
 <div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span><span class="keywordtype">bool</span> <a class="code hl_function" href="group__lib__stores.html#ga323c6c5d1989296b9618d94e94f92daa">system_store_next_alarm</a>(time_t *out);</div>
 <div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span></div>
-<div class="ttc" id="agroup__lib__stores_html_ga0a7b3e80e633a5f021929a1f3751260f"><div class="ttname"><a href="group__lib__stores.html#ga0a7b3e80e633a5f021929a1f3751260f">system_store_battery</a></div><div class="ttdeci">int system_store_battery(void)</div><div class="ttdoc">How full the battery is from 0 to 100.</div><div class="ttdef"><b>Definition</b> system_store.c:181</div></div>
-<div class="ttc" id="agroup__lib__stores_html_ga2ebbd6eb46dfd92742b55a346d164961"><div class="ttname"><a href="group__lib__stores.html#ga2ebbd6eb46dfd92742b55a346d164961">system_store_bluetooth</a></div><div class="ttdeci">bool system_store_bluetooth(void)</div><div class="ttdoc">True when the phone link is up.</div><div class="ttdef"><b>Definition</b> system_store.c:183</div></div>
-<div class="ttc" id="agroup__lib__stores_html_ga323c6c5d1989296b9618d94e94f92daa"><div class="ttname"><a href="group__lib__stores.html#ga323c6c5d1989296b9618d94e94f92daa">system_store_next_alarm</a></div><div class="ttdeci">bool system_store_next_alarm(time_t *out)</div><div class="ttdoc">When the wearer&#39;s next enabled alarm fires.</div><div class="ttdef"><b>Definition</b> system_store.c:185</div></div>
-<div class="ttc" id="agroup__lib__stores_html_ga8d12e20cd8e402fc7c7abbfcd7454f3c"><div class="ttname"><a href="group__lib__stores.html#ga8d12e20cd8e402fc7c7abbfcd7454f3c">system_store_deinit</a></div><div class="ttdeci">void system_store_deinit(void)</div><div class="ttdoc">Stop tracking the battery + connection services.</div><div class="ttdef"><b>Definition</b> system_store.c:175</div></div>
-<div class="ttc" id="agroup__lib__stores_html_ga93e1005fb36a193016d69e406ef58f16"><div class="ttname"><a href="group__lib__stores.html#ga93e1005fb36a193016d69e406ef58f16">system_store_charging</a></div><div class="ttdeci">bool system_store_charging(void)</div><div class="ttdoc">True while the watch is plugged in.</div><div class="ttdef"><b>Definition</b> system_store.c:182</div></div>
+<div class="ttc" id="agroup__lib__stores_html_ga0a7b3e80e633a5f021929a1f3751260f"><div class="ttname"><a href="group__lib__stores.html#ga0a7b3e80e633a5f021929a1f3751260f">system_store_battery</a></div><div class="ttdeci">int system_store_battery(void)</div><div class="ttdoc">How full the battery is from 0 to 100.</div><div class="ttdef"><b>Definition</b> system_store.c:182</div></div>
+<div class="ttc" id="agroup__lib__stores_html_ga2ebbd6eb46dfd92742b55a346d164961"><div class="ttname"><a href="group__lib__stores.html#ga2ebbd6eb46dfd92742b55a346d164961">system_store_bluetooth</a></div><div class="ttdeci">bool system_store_bluetooth(void)</div><div class="ttdoc">True when the phone link is up.</div><div class="ttdef"><b>Definition</b> system_store.c:184</div></div>
+<div class="ttc" id="agroup__lib__stores_html_ga323c6c5d1989296b9618d94e94f92daa"><div class="ttname"><a href="group__lib__stores.html#ga323c6c5d1989296b9618d94e94f92daa">system_store_next_alarm</a></div><div class="ttdeci">bool system_store_next_alarm(time_t *out)</div><div class="ttdoc">When the wearer&#39;s next enabled alarm fires.</div><div class="ttdef"><b>Definition</b> system_store.c:186</div></div>
+<div class="ttc" id="agroup__lib__stores_html_ga8d12e20cd8e402fc7c7abbfcd7454f3c"><div class="ttname"><a href="group__lib__stores.html#ga8d12e20cd8e402fc7c7abbfcd7454f3c">system_store_deinit</a></div><div class="ttdeci">void system_store_deinit(void)</div><div class="ttdoc">Stop tracking the battery + connection services.</div><div class="ttdef"><b>Definition</b> system_store.c:176</div></div>
+<div class="ttc" id="agroup__lib__stores_html_ga93e1005fb36a193016d69e406ef58f16"><div class="ttname"><a href="group__lib__stores.html#ga93e1005fb36a193016d69e406ef58f16">system_store_charging</a></div><div class="ttdeci">bool system_store_charging(void)</div><div class="ttdoc">True while the watch is plugged in.</div><div class="ttdef"><b>Definition</b> system_store.c:183</div></div>
 <div class="ttc" id="agroup__lib__stores_html_ga96c4cb6d425115a65f787896786b232f"><div class="ttname"><a href="group__lib__stores.html#ga96c4cb6d425115a65f787896786b232f">BtVibePolicy</a></div><div class="ttdeci">void(*) BtVibePolicy(bool connected)</div><div class="ttdoc">Called on a real bluetooth transition (a change, not the first reading), so the face can buzz however...</div><div class="ttdef"><b>Definition</b> system_store.h:84</div></div>
-<div class="ttc" id="agroup__lib__stores_html_ga98c417e24d8488baa2bb33e39155a3e7"><div class="ttname"><a href="group__lib__stores.html#ga98c417e24d8488baa2bb33e39155a3e7">system_store_init</a></div><div class="ttdeci">void system_store_init(SystemConfig cfg, const SystemSeed *seed)</div><div class="ttdoc">Start the store with its rules. Pass seed = NULL for normal use.</div><div class="ttdef"><b>Definition</b> system_store.c:137</div></div>
-<div class="ttc" id="agroup__lib__stores_html_gaa29b6900ac64eda8dfb6dd8918ef531b"><div class="ttname"><a href="group__lib__stores.html#gaa29b6900ac64eda8dfb6dd8918ef531b">system_store_on_reconnect</a></div><div class="ttdeci">void system_store_on_reconnect(void(*cb)(void))</div><div class="ttdoc">Hand it the function to call when the phone app link comes back after a drop.</div><div class="ttdef"><b>Definition</b> system_store.c:116</div></div>
-<div class="ttc" id="agroup__lib__stores_html_gaa56e12f48eddf86b1533059128765d2e"><div class="ttname"><a href="group__lib__stores.html#gaa56e12f48eddf86b1533059128765d2e">system_store_subscribe</a></div><div class="ttdeci">void system_store_subscribe(void(*cb)(void))</div><div class="ttdoc">Hand it the function to call when something changes (the screen redraw).</div><div class="ttdef"><b>Definition</b> system_store.c:111</div></div>
+<div class="ttc" id="agroup__lib__stores_html_ga98c417e24d8488baa2bb33e39155a3e7"><div class="ttname"><a href="group__lib__stores.html#ga98c417e24d8488baa2bb33e39155a3e7">system_store_init</a></div><div class="ttdeci">void system_store_init(SystemConfig cfg, const SystemSeed *seed)</div><div class="ttdoc">Start the store with its rules. Pass seed = NULL for normal use.</div><div class="ttdef"><b>Definition</b> system_store.c:138</div></div>
+<div class="ttc" id="agroup__lib__stores_html_gaa29b6900ac64eda8dfb6dd8918ef531b"><div class="ttname"><a href="group__lib__stores.html#gaa29b6900ac64eda8dfb6dd8918ef531b">system_store_on_reconnect</a></div><div class="ttdeci">void system_store_on_reconnect(void(*cb)(void))</div><div class="ttdoc">Hand it the function to call when the phone app link comes back after a drop.</div><div class="ttdef"><b>Definition</b> system_store.c:117</div></div>
+<div class="ttc" id="agroup__lib__stores_html_gaa56e12f48eddf86b1533059128765d2e"><div class="ttname"><a href="group__lib__stores.html#gaa56e12f48eddf86b1533059128765d2e">system_store_subscribe</a></div><div class="ttdeci">void system_store_subscribe(void(*cb)(void))</div><div class="ttdoc">Hand it the function to call when something changes (the screen redraw).</div><div class="ttdef"><b>Definition</b> system_store.c:112</div></div>
 <div class="ttc" id="astructSystemConfig_html"><div class="ttname"><a href="structSystemConfig.html">SystemConfig</a></div><div class="ttdoc">The rules a face hands the store.</div><div class="ttdef"><b>Definition</b> system_store.h:90</div></div>
 <div class="ttc" id="astructSystemConfig_html_a3a51107da6d0eccf43036c688e77b2fa"><div class="ttname"><a href="structSystemConfig.html#a3a51107da6d0eccf43036c688e77b2fa">SystemConfig::live</a></div><div class="ttdeci">bool live</div><div class="ttdoc">True subscribes the services and false just keeps the fake data for screenshots.</div><div class="ttdef"><b>Definition</b> system_store.h:91</div></div>
 <div class="ttc" id="astructSystemConfig_html_a7009ff4ab3db654c9944b6cc01c4d9d2"><div class="ttname"><a href="structSystemConfig.html#a7009ff4ab3db654c9944b6cc01c4d9d2">SystemConfig::vibe</a></div><div class="ttdeci">BtVibePolicy vibe</div><div class="ttdoc">Buzz policy for a bluetooth change, or NULL for silent.</div><div class="ttdef"><b>Definition</b> system_store.h:92</div></div>

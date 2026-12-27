@@ -74,36 +74,40 @@
   })();
 </script>
 <!-- site-bar head -->
+<link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="../site-bar.css">
 <!-- /site-bar head -->
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
 <nav class="site-bar" aria-label="Docs site">
-  <a class="site-bar-home" href="../index.html">
-    <img src="../logo.svg" alt="" width="22" height="22" />
-    <span>Pebble App Framework</span>
-  </a>
-  <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
-    <option value="main" selected>main</option>
-  </select>
-  <div class="site-bar-links">
-    <a data-section="how" href="../how/index.html">How It Works</a>
-    <a data-section="paf" href="../paf/index.html">CLI</a>
-    <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
-    <a data-section="ts" href="../ts/index.html">Phone API</a>
-    <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
-    <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
-  </div>
-  <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework">
-    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-      <path
-        d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
-      />
-    </svg>
-    <span>GitHub</span>
-  </a>
-  <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
+  <a class="site-bar-home" href="../index.html">Pebble App Framework</a>
+  <span class="site-bar-hatch" aria-hidden="true"></span>
+  <details class="site-bar-sections" open>
+    <summary><span class="site-bar-here">Device API</span><span class="site-bar-fold">Sections</span></summary>
+    <div class="site-bar-links">
+      <a data-section="how" href="../how/index.html">How It Works</a>
+      <a data-section="paf" href="../paf/index.html">CLI</a>
+      <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
+      <a data-section="ts" href="../ts/index.html">Phone API</a>
+      <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
+      <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
+    </div>
+  </details>
+  <script src="../site-bar.js"></script>
+  <div class="site-bar-tools">
+    <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
+      <option value="main" selected>main</option>
+    </select>
+    <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <path
+          d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
+        />
+      </svg>
+      <span>GitHub</span>
+    </a>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
   <svg viewBox="0 0 14 14" aria-hidden="true">
     <rect class="edge" x="0.75" y="0.75" width="12.5" height="12.5" />
     <rect class="theme-toggle-lit" x="3" y="3" width="4" height="8" />
@@ -111,6 +115,7 @@
   <span class="theme-toggle-label">Theme</span>
 </button>
 
+  </div>
 </nav>
 <div id="titlearea">
 <div id="projectname"><a href="index.html">Pebble App Framework: Device API</a></div>
@@ -206,18 +211,16 @@ Files</h2></td></tr>
 <tr class="memdesc:appmessage_8h"><td class="mdescLeft">&#160;</td><td class="mdescRight">AppMessage transport. Decodes the inbox and notifies the app through per-channel handlers, and queues the outbound weather, stock, calendar, phone battery, now playing, and crypto requests through one outbox. <br /></td></tr>
 <tr class="memitem:src_2Fc_2Fpebble_2Fio_2Fappmessage_2Fappmessage_5Ffeatures_2Eh" id="r_src_2Fc_2Fpebble_2Fio_2Fappmessage_2Fappmessage_5Ffeatures_2Eh"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="appmessage__features_8h.html">src/c/pebble/io/appmessage/appmessage_features.h</a></td></tr>
 <tr class="memdesc:appmessage__features_8h"><td class="mdescLeft">&#160;</td><td class="mdescRight">Which of the phone's optional features a face has, worked out from the message keys it declares. The waf build defines a HAS_MESSAGE_KEY_* for every key in the face's messageKeys, and this turns those into one switch per feature, so every file asking the same question gets the same answer. <br /></td></tr>
-<tr class="memitem:src_2Fc_2Fpebble_2Fio_2Fframe_5Fcache_2Eh" id="r_src_2Fc_2Fpebble_2Fio_2Fframe_5Fcache_2Eh"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="frame__cache_8h.html">src/c/pebble/io/frame_cache.h</a></td></tr>
-<tr class="memdesc:frame__cache_8h"><td class="mdescLeft">&#160;</td><td class="mdescRight">Keeps the frames the phone sends in persist, so each one crosses from the phone once. <br /></td></tr>
-<tr class="memitem:src_2Fc_2Fpebble_2Fio_2Fframe_5Flink_2Eh" id="r_src_2Fc_2Fpebble_2Fio_2Fframe_5Flink_2Eh"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="frame__link_8h.html">src/c/pebble/io/frame_link.h</a></td></tr>
-<tr class="memdesc:frame__link_8h"><td class="mdescLeft">&#160;</td><td class="mdescRight">Served frames on the watch: asks the phone for the frames it is missing, keeps the ones that arrive, and loads a frame whether the watch keeps it as a resource or the phone sent it. <br /></td></tr>
-<tr class="memitem:src_2Fc_2Fpebble_2Fio_2Fframe_5Flog_2Eh" id="r_src_2Fc_2Fpebble_2Fio_2Fframe_5Flog_2Eh"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="frame__log_8h.html">src/c/pebble/io/frame_log.h</a></td></tr>
-<tr class="memdesc:frame__log_8h"><td class="mdescLeft">&#160;</td><td class="mdescRight">The served frame log lines, which only a dev build or a build with FRAMES_LOG set prints. <br /></td></tr>
 <tr class="memitem:src_2Fc_2Fpebble_2Fio_2Flong_5Ftext_2Ec" id="r_src_2Fc_2Fpebble_2Fio_2Flong_5Ftext_2Ec"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="long__text_8c.html">src/c/pebble/io/long_text.c</a></td></tr>
 <tr class="memdesc:long__text_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">The deciding behind the face's long text setting: when it can be set, whether it fits, what the reply carries, and whether an arrival changed it. <br /></td></tr>
 <tr class="memitem:src_2Fc_2Fpebble_2Fio_2Flong_5Ftext_2Eh" id="r_src_2Fc_2Fpebble_2Fio_2Flong_5Ftext_2Eh"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="long__text_8h.html">src/c/pebble/io/long_text.h</a></td></tr>
 <tr class="memdesc:long__text_8h"><td class="mdescLeft">&#160;</td><td class="mdescRight">One text setting too long for the settings blob, which rides its own message key and the face's own storage. <br /></td></tr>
 <tr class="memitem:src_2Fc_2Fpebble_2Fio_2Foutbox_5Fqueue_2Eh" id="r_src_2Fc_2Fpebble_2Fio_2Foutbox_5Fqueue_2Eh"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="outbox__queue_8h.html">src/c/pebble/io/outbox_queue.h</a></td></tr>
 <tr class="memdesc:outbox__queue_8h"><td class="mdescLeft">&#160;</td><td class="mdescRight">The outbox's work queue, its failed set, and the slot holding whatever is in flight. <br /></td></tr>
+<tr class="memitem:src_2Fc_2Fpebble_2Fio_2Freadings_5Fkept_2Ec" id="r_src_2Fc_2Fpebble_2Fio_2Freadings_5Fkept_2Ec"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="readings__kept_8c.html">src/c/pebble/io/readings_kept.c</a></td></tr>
+<tr class="memdesc:readings__kept_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Splits the placed Plugin panels across their persist keys and joins them back. <br /></td></tr>
+<tr class="memitem:src_2Fc_2Fpebble_2Fio_2Freadings_5Fkept_2Eh" id="r_src_2Fc_2Fpebble_2Fio_2Freadings_5Fkept_2Eh"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="readings__kept_8h.html">src/c/pebble/io/readings_kept.h</a></td></tr>
+<tr class="memdesc:readings__kept_8h"><td class="mdescLeft">&#160;</td><td class="mdescRight">The placed Plugin panels a face keeps on the watch, so a reinstalled Pebble app gets them back. <br /></td></tr>
 <tr class="memitem:src_2Fc_2Fpebble_2Fio_2Ftuple_5Fread_2Ec" id="r_src_2Fc_2Fpebble_2Fio_2Ftuple_5Fread_2Ec"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="tuple__read_8c.html">src/c/pebble/io/tuple_read.c</a></td></tr>
 <tr class="memdesc:tuple__read_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads a value out of an inbound message tuple. <br /></td></tr>
 <tr class="memitem:src_2Fc_2Fpebble_2Fio_2Ftuple_5Fread_2Eh" id="r_src_2Fc_2Fpebble_2Fio_2Ftuple_5Fread_2Eh"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="tuple__read_8h.html">src/c/pebble/io/tuple_read.h</a></td></tr>
@@ -225,8 +228,6 @@ Files</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Data Structures</h2></td></tr>
-<tr class="memitem:BundledFrame" id="r_BundledFrame"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structBundledFrame.html">BundledFrame</a></td></tr>
-<tr class="memitem:FrameLinkConfig" id="r_FrameLinkConfig"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structFrameLinkConfig.html">FrameLinkConfig</a></td></tr>
 <tr class="memitem:LongText" id="r_LongText"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structLongText.html">LongText</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The face's long text setting: its key, its cap, and the provider and receiver.  <a href="structLongText.html#details">More...</a><br /></td></tr>
 <tr class="memitem:OutboxJob" id="r_OutboxJob"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structOutboxJob.html">OutboxJob</a></td></tr>
@@ -237,21 +238,12 @@ Data Structures</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
 Macros</h2></td></tr>
-<tr class="memitem:gaf358b775d5f1acaf628c9456d4fdacbc" id="r_gaf358b775d5f1acaf628c9456d4fdacbc"><td class="memItemLeft"><a id="gaf358b775d5f1acaf628c9456d4fdacbc" name="gaf358b775d5f1acaf628c9456d4fdacbc"></a>
-#define&#160;</td><td class="memItemRight"><b>FRAME_CACHE_MIN_PERSIST</b>&#160;&#160;&#160;(64 * 1024)</td></tr>
-<tr class="memdesc:gaf358b775d5f1acaf628c9456d4fdacbc"><td class="mdescLeft">&#160;</td><td class="mdescRight">the least persist a watch needs for the cache to run. Older firmware allows 6 KB, too little for a full frame beside a face's settings <br /></td></tr>
-<tr class="memitem:gaf584fafa83423c68b4052a905013e883" id="r_gaf584fafa83423c68b4052a905013e883"><td class="memItemLeft"><a id="gaf584fafa83423c68b4052a905013e883" name="gaf584fafa83423c68b4052a905013e883"></a>
-#define&#160;</td><td class="memItemRight"><b>FRAME_CACHE_KEY_SPAN</b>&#160;&#160;&#160;(<a class="el" href="group__lib__core.html#gaa944e1c9b9af25aabda4b5048bc3c10f">FRAME_CACHE_SLOTS</a> * <a class="el" href="group__lib__core.html#ga9b5ad2fadd9bb566516b54f4e7d1d940">FRAME_CACHE_CHUNKS</a>)</td></tr>
-<tr class="memdesc:gaf584fafa83423c68b4052a905013e883"><td class="mdescLeft">&#160;</td><td class="mdescRight">how many persist keys the chunks take, counting up from the chunk base the face hands over <br /></td></tr>
-<tr class="memitem:ga3371db15ddb8f3b7598893ea124f1d5c" id="r_ga3371db15ddb8f3b7598893ea124f1d5c"><td class="memItemLeft"><a id="ga3371db15ddb8f3b7598893ea124f1d5c" name="ga3371db15ddb8f3b7598893ea124f1d5c"></a>
-#define&#160;</td><td class="memItemRight"><b>FRAME_LINK_NEEDS_MAX</b>&#160;&#160;&#160;4</td></tr>
-<tr class="memdesc:ga3371db15ddb8f3b7598893ea124f1d5c"><td class="mdescLeft">&#160;</td><td class="mdescRight">the most frames a face needs at once, such as the one on screen and the ones a schedule swaps to <br /></td></tr>
-<tr class="memitem:gadc7609101ebf1423642bea1090f14c89" id="r_gadc7609101ebf1423642bea1090f14c89"><td class="memItemLeft"><a id="gadc7609101ebf1423642bea1090f14c89" name="gadc7609101ebf1423642bea1090f14c89"></a>
-#define&#160;</td><td class="memItemRight"><b>FRAME_LINK_HOLD_MS</b>&#160;&#160;&#160;8000</td></tr>
-<tr class="memdesc:gadc7609101ebf1423642bea1090f14c89"><td class="mdescLeft">&#160;</td><td class="mdescRight">how long the face on show stays up waiting for a new pick's frame before frame_link_pick falls back, in ms <br /></td></tr>
 <tr class="memitem:ga342e9f4df8f2a749f12bfd1dba4a05b3" id="r_ga342e9f4df8f2a749f12bfd1dba4a05b3"><td class="memItemLeft"><a id="ga342e9f4df8f2a749f12bfd1dba4a05b3" name="ga342e9f4df8f2a749f12bfd1dba4a05b3"></a>
 #define&#160;</td><td class="memItemRight"><b>LONG_TEXT_CAP_MAX</b>&#160;&#160;&#160;1024</td></tr>
 <tr class="memdesc:ga342e9f4df8f2a749f12bfd1dba4a05b3"><td class="mdescLeft">&#160;</td><td class="mdescRight">The most bytes a long text can take, its end included. Its buffer sits on the stack for one send or compare. <br /></td></tr>
+<tr class="memitem:ga60090379793fde38cbbcf0aeeb7c4ee3" id="r_ga60090379793fde38cbbcf0aeeb7c4ee3"><td class="memItemLeft"><a id="ga60090379793fde38cbbcf0aeeb7c4ee3" name="ga60090379793fde38cbbcf0aeeb7c4ee3"></a>
+#define&#160;</td><td class="memItemRight"><b>LONG_TEXT_PIECE</b>&#160;&#160;&#160;255</td></tr>
+<tr class="memdesc:ga60090379793fde38cbbcf0aeeb7c4ee3"><td class="mdescLeft">&#160;</td><td class="mdescRight">The most text one persist key holds when a long text is split across keys, which leaves its end a byte. <br /></td></tr>
 <tr class="memitem:gadaf079e1656e97a39ec7774e22eb9703" id="r_gadaf079e1656e97a39ec7774e22eb9703"><td class="memItemLeft"><a id="gadaf079e1656e97a39ec7774e22eb9703" name="gadaf079e1656e97a39ec7774e22eb9703"></a>
 #define&#160;</td><td class="memItemRight"><b>OUTBOX_PHONE_SLOTS</b>&#160;&#160;&#160;0</td></tr>
 <tr class="memdesc:gadaf079e1656e97a39ec7774e22eb9703"><td class="mdescLeft">&#160;</td><td class="mdescRight">no phone battery request on this face <br /></td></tr>
@@ -261,11 +253,11 @@ Macros</h2></td></tr>
 <tr class="memitem:ga2ae89e5840ceb52b80e66a2f58beb43b" id="r_ga2ae89e5840ceb52b80e66a2f58beb43b"><td class="memItemLeft"><a id="ga2ae89e5840ceb52b80e66a2f58beb43b" name="ga2ae89e5840ceb52b80e66a2f58beb43b"></a>
 #define&#160;</td><td class="memItemRight"><b>OUTBOX_CRYPTO_SLOTS</b>&#160;&#160;&#160;0</td></tr>
 <tr class="memdesc:ga2ae89e5840ceb52b80e66a2f58beb43b"><td class="mdescLeft">&#160;</td><td class="mdescRight">no crypto request on this face <br /></td></tr>
-<tr class="memitem:gac8c184cfe3893001ce0b357073c20ac4" id="r_gac8c184cfe3893001ce0b357073c20ac4"><td class="memItemLeft"><a id="gac8c184cfe3893001ce0b357073c20ac4" name="gac8c184cfe3893001ce0b357073c20ac4"></a>
-#define&#160;</td><td class="memItemRight"><b>OUTBOX_FRAMES_SLOTS</b>&#160;&#160;&#160;0</td></tr>
-<tr class="memdesc:gac8c184cfe3893001ce0b357073c20ac4"><td class="mdescLeft">&#160;</td><td class="mdescRight">no served frames on this face <br /></td></tr>
+<tr class="memitem:ga3750e442c6dc44c69e82ec03a385c677" id="r_ga3750e442c6dc44c69e82ec03a385c677"><td class="memItemLeft"><a id="ga3750e442c6dc44c69e82ec03a385c677" name="ga3750e442c6dc44c69e82ec03a385c677"></a>
+#define&#160;</td><td class="memItemRight"><b>OUTBOX_READINGS_SLOTS</b>&#160;&#160;&#160;0</td></tr>
+<tr class="memdesc:ga3750e442c6dc44c69e82ec03a385c677"><td class="mdescLeft">&#160;</td><td class="mdescRight">no readings request on this face <br /></td></tr>
 <tr class="memitem:gacb075235dabec7bf871cfc5698a42526" id="r_gacb075235dabec7bf871cfc5698a42526"><td class="memItemLeft"><a id="gacb075235dabec7bf871cfc5698a42526" name="gacb075235dabec7bf871cfc5698a42526"></a>
-#define&#160;</td><td class="memItemRight"><b>OUTBOX_QUEUE_MAX</b>&#160;&#160;&#160;(6 + <a class="el" href="#gadaf079e1656e97a39ec7774e22eb9703">OUTBOX_PHONE_SLOTS</a> + <a class="el" href="#ga96bed56e5b3532f2e5e466e3270c88c3">OUTBOX_MUSIC_SLOTS</a> + <a class="el" href="#ga2ae89e5840ceb52b80e66a2f58beb43b">OUTBOX_CRYPTO_SLOTS</a> + <a class="el" href="#gac8c184cfe3893001ce0b357073c20ac4">OUTBOX_FRAMES_SLOTS</a>)</td></tr>
+#define&#160;</td><td class="memItemRight"><b>OUTBOX_QUEUE_MAX</b>&#160;&#160;&#160;(6 + <a class="el" href="#gadaf079e1656e97a39ec7774e22eb9703">OUTBOX_PHONE_SLOTS</a> + <a class="el" href="#ga96bed56e5b3532f2e5e466e3270c88c3">OUTBOX_MUSIC_SLOTS</a> + <a class="el" href="#ga2ae89e5840ceb52b80e66a2f58beb43b">OUTBOX_CRYPTO_SLOTS</a> + <a class="el" href="#ga3750e442c6dc44c69e82ec03a385c677">OUTBOX_READINGS_SLOTS</a>)</td></tr>
 <tr class="memdesc:gacb075235dabec7bf871cfc5698a42526"><td class="mdescLeft">&#160;</td><td class="mdescRight">Most jobs the work queue or the failed set holds at once. <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
@@ -290,14 +282,10 @@ Typedefs</h2></td></tr>
 <tr class="memdesc:gad9e878bfeda433149797d8e0547f4c6e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Called with whether the phone says no plugin on it serves now playing, which it sends as WIRE_NO_PLUGIN in place of playing.  <br /></td></tr>
 <tr class="memitem:ga3abd6ef7d9cd8ce0d218fd9e848ea8f7" id="r_ga3abd6ef7d9cd8ce0d218fd9e848ea8f7"><td class="memItemLeft">typedef void(*)&#160;</td><td class="memItemRight"><a class="el" href="#ga3abd6ef7d9cd8ce0d218fd9e848ea8f7">MusicArtHandler</a>(const uint8_t *buf, uint16_t len)</td></tr>
 <tr class="memdesc:ga3abd6ef7d9cd8ce0d218fd9e848ea8f7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Called with the album art the phone sent, as raw wire bytes.  <br /></td></tr>
-<tr class="memitem:gad263729dfe7affefef39afe5e8553631" id="r_gad263729dfe7affefef39afe5e8553631"><td class="memItemLeft">typedef void(*)&#160;</td><td class="memItemRight"><a class="el" href="#gad263729dfe7affefef39afe5e8553631">FrameDataHandler</a>(const uint8_t *buf, uint16_t len)</td></tr>
-<tr class="memdesc:gad263729dfe7affefef39afe5e8553631"><td class="mdescLeft">&#160;</td><td class="mdescRight">Called with one chunk of a served frame, as the phone packed it.  <br /></td></tr>
-<tr class="memitem:ga10217cef612f0248cc40cc044b1c0785" id="r_ga10217cef612f0248cc40cc044b1c0785"><td class="memItemLeft">typedef uint16_t(*)&#160;</td><td class="memItemRight"><a class="el" href="#ga10217cef612f0248cc40cc044b1c0785">FrameRequestWriter</a>(uint8_t *out)</td></tr>
-<tr class="memdesc:ga10217cef612f0248cc40cc044b1c0785"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes a served frame request at the moment it goes out.  <br /></td></tr>
+<tr class="memitem:gaf0c789f90102b932af89ddc0304610f6" id="r_gaf0c789f90102b932af89ddc0304610f6"><td class="memItemLeft">typedef void(*)&#160;</td><td class="memItemRight"><a class="el" href="#gaf0c789f90102b932af89ddc0304610f6">ReadingsHandler</a>(const uint8_t *buf, uint16_t len)</td></tr>
+<tr class="memdesc:gaf0c789f90102b932af89ddc0304610f6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Called with a packed readings strip or one reading's icon, as raw wire bytes.  <br /></td></tr>
 <tr class="memitem:gaae586b1981cefa58e0284ec05e167205" id="r_gaae586b1981cefa58e0284ec05e167205"><td class="memItemLeft">typedef void(*)&#160;</td><td class="memItemRight"><a class="el" href="#gaae586b1981cefa58e0284ec05e167205">InboxCompleteHandler</a>(void)</td></tr>
 <tr class="memdesc:gaae586b1981cefa58e0284ec05e167205"><td class="mdescLeft">&#160;</td><td class="mdescRight">Called once after every inbox message is fully handled.  <br /></td></tr>
-<tr class="memitem:gab56c233d511f479538acae01572fa962" id="r_gab56c233d511f479538acae01572fa962"><td class="memItemLeft">typedef int(*)&#160;</td><td class="memItemRight"><a class="el" href="#gab56c233d511f479538acae01572fa962">FrameNeedsFn</a>(uint16_t *out)</td></tr>
-<tr class="memdesc:gab56c233d511f479538acae01572fa962"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lists the frames the face needs now, the one it wants on screen first. Bundled frames can be listed too, and are left out of what the watch asks for.  <br /></td></tr>
 <tr class="memitem:ga0f8e59f3f412d280af3f7e20dff33fd1" id="r_ga0f8e59f3f412d280af3f7e20dff33fd1"><td class="memItemLeft">typedef void(*)&#160;</td><td class="memItemRight"><a class="el" href="#ga0f8e59f3f412d280af3f7e20dff33fd1">LongTextReceiver</a>(const char *text)</td></tr>
 <tr class="memdesc:ga0f8e59f3f412d280af3f7e20dff33fd1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Called with a long text setting the phone sent, for the face to store.  <br /></td></tr>
 <tr class="memitem:ga9b2a1b8b90fa7cf1728ca359af72042c" id="r_ga9b2a1b8b90fa7cf1728ca359af72042c"><td class="memItemLeft">typedef void(*)&#160;</td><td class="memItemRight"><a class="el" href="#ga9b2a1b8b90fa7cf1728ca359af72042c">LongTextProvider</a>(char *out, size_t size)</td></tr>
@@ -305,15 +293,6 @@ Typedefs</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
 Enumerations</h2></td></tr>
-<tr class="memitem:ga57b40d2a89dff4b208b119582ec3025e" id="r_ga57b40d2a89dff4b208b119582ec3025e"><td class="memItemLeft">enum &#160;</td><td class="memItemRight"><a class="el" href="#ga57b40d2a89dff4b208b119582ec3025e">FrameTake</a> { <a class="el" href="#gga57b40d2a89dff4b208b119582ec3025eadcdc783bf20faf164760697c58d5ba29">FRAME_TAKE_MORE</a>
-, <a class="el" href="#gga57b40d2a89dff4b208b119582ec3025ea2436def4ec017a5782c52d915bc63bb2">FRAME_TAKE_DONE</a>
-, <a class="el" href="#gga57b40d2a89dff4b208b119582ec3025ea455801d75f5e2e592b441fcc66b8313c">FRAME_TAKE_SKIPPED</a>
-, <a class="el" href="#gga57b40d2a89dff4b208b119582ec3025eadf505eee0d67d6d6ff07514f60f8aff1">FRAME_TAKE_FAILED</a>
- }</td></tr>
-<tr class="memitem:ga00690f27b0555ee9b4165ea4e128c32b" id="r_ga00690f27b0555ee9b4165ea4e128c32b"><td class="memItemLeft">enum &#160;</td><td class="memItemRight"><a class="el" href="#ga00690f27b0555ee9b4165ea4e128c32b">FrameSource</a> { <a class="el" href="#gga00690f27b0555ee9b4165ea4e128c32ba2d8d3f01de86185ab93bba13b0ebb4f3">FRAME_SOURCE_NONE</a>
-, <a class="el" href="#gga00690f27b0555ee9b4165ea4e128c32ba89cf9fb7132a60dc5a71522499bceae9">FRAME_SOURCE_RESOURCE</a>
-, <a class="el" href="#gga00690f27b0555ee9b4165ea4e128c32bac48fa72e7b3af6e1c473406732387bba">FRAME_SOURCE_CACHE</a>
- }</td></tr>
 <tr class="memitem:ga247b62ae1a0fa87cef6e3e8b7f738f17" id="r_ga247b62ae1a0fa87cef6e3e8b7f738f17"><td class="memItemLeft">enum &#160;</td><td class="memItemRight"><a class="el" href="#ga247b62ae1a0fa87cef6e3e8b7f738f17">OutboxKind</a> { <br />
 &#160;&#160;<a class="el" href="#gga247b62ae1a0fa87cef6e3e8b7f738f17a7d25a430a1d15cc7f34d60d396174dc8">OUTBOX_NONE</a>
 , <a class="el" href="#gga247b62ae1a0fa87cef6e3e8b7f738f17ab990da3519ee9e75a966f64b2a9fde49">OUTBOX_WEATHER</a>
@@ -325,8 +304,8 @@ Enumerations</h2></td></tr>
 , <a class="el" href="#gga247b62ae1a0fa87cef6e3e8b7f738f17ad6a78861619811337738c08f22a0b1e2">OUTBOX_PHONE</a>
 , <a class="el" href="#gga247b62ae1a0fa87cef6e3e8b7f738f17a5d61cb24ce9b5121048d838f523ae81f">OUTBOX_MUSIC</a>
 , <br />
-&#160;&#160;<a class="el" href="#gga247b62ae1a0fa87cef6e3e8b7f738f17a9891bb012ea027ddba018ec43085f41e">OUTBOX_FRAMES</a>
-, <a class="el" href="#gga247b62ae1a0fa87cef6e3e8b7f738f17a451f37dfc9dc5e2d1e57ba5ddbf59c08">OUTBOX_CRYPTO</a>
+&#160;&#160;<a class="el" href="#gga247b62ae1a0fa87cef6e3e8b7f738f17a451f37dfc9dc5e2d1e57ba5ddbf59c08">OUTBOX_CRYPTO</a>
+, <a class="el" href="#gga247b62ae1a0fa87cef6e3e8b7f738f17a31c1c24e315d8733e64617dfcb5a72b4">OUTBOX_READINGS</a>
 <br />
  }</td></tr>
 <tr class="memdesc:ga247b62ae1a0fa87cef6e3e8b7f738f17"><td class="mdescLeft">&#160;</td><td class="mdescRight">What an outbox job sends.  <a href="#ga247b62ae1a0fa87cef6e3e8b7f738f17">More...</a><br /></td></tr>
@@ -366,16 +345,14 @@ void&#160;</td><td class="memItemRight"><b>appmessage_on_music_no_plugin</b> (<a
 <tr class="memitem:ga4ae46c9fecd1398f3fcf16d666ba2c4f" id="r_ga4ae46c9fecd1398f3fcf16d666ba2c4f"><td class="memItemLeft"><a id="ga4ae46c9fecd1398f3fcf16d666ba2c4f" name="ga4ae46c9fecd1398f3fcf16d666ba2c4f"></a>
 void&#160;</td><td class="memItemRight"><b>appmessage_on_music_art</b> (<a class="el" href="#ga3abd6ef7d9cd8ce0d218fd9e848ea8f7">MusicArtHandler</a> cb)</td></tr>
 <tr class="memdesc:ga4ae46c9fecd1398f3fcf16d666ba2c4f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Album art. Does nothing on a face without the album art key. <br /></td></tr>
-<tr class="memitem:gaadd7c2b11d5f88ee89f4892f2e656c72" id="r_gaadd7c2b11d5f88ee89f4892f2e656c72"><td class="memItemLeft"><a id="gaadd7c2b11d5f88ee89f4892f2e656c72" name="gaadd7c2b11d5f88ee89f4892f2e656c72"></a>
-void&#160;</td><td class="memItemRight"><b>appmessage_on_frame_data</b> (<a class="el" href="#gad263729dfe7affefef39afe5e8553631">FrameDataHandler</a> cb)</td></tr>
-<tr class="memdesc:gaadd7c2b11d5f88ee89f4892f2e656c72"><td class="mdescLeft">&#160;</td><td class="mdescRight">A served frame chunk. Does nothing on a face without the frame keys. <br /></td></tr>
-<tr class="memitem:gad90f7e20959d8f47aaa1c148ce8bc692" id="r_gad90f7e20959d8f47aaa1c148ce8bc692"><td class="memItemLeft"><a id="gad90f7e20959d8f47aaa1c148ce8bc692" name="gad90f7e20959d8f47aaa1c148ce8bc692"></a>
-void&#160;</td><td class="memItemRight"><b>appmessage_on_frame_request</b> (<a class="el" href="#ga10217cef612f0248cc40cc044b1c0785">FrameRequestWriter</a> cb)</td></tr>
-<tr class="memdesc:gad90f7e20959d8f47aaa1c148ce8bc692"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes the served frame request when it goes. Does nothing on a face without the frame keys. <br /></td></tr>
-<tr class="memitem:ga1754d3362268471534598b62f0670aa9" id="r_ga1754d3362268471534598b62f0670aa9"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga1754d3362268471534598b62f0670aa9">appmessage_send_frame_request</a> (void)</td></tr>
-<tr class="memdesc:ga1754d3362268471534598b62f0670aa9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Queues a served frame request. The writer appmessage_on_frame_request set runs when the request actually goes, so it says what the watch wants then rather than when it was queued. A request already waiting is kept.  <br /></td></tr>
-<tr class="memitem:gad92225f06288c684038925d182d459f1" id="r_gad92225f06288c684038925d182d459f1"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#gad92225f06288c684038925d182d459f1">appmessage_inbox_size</a> (void)</td></tr>
-<tr class="memdesc:gad92225f06288c684038925d182d459f1"><td class="mdescLeft">&#160;</td><td class="mdescRight">The inbox size appmessage_open settled on, after holding it to what the platform allows.  <br /></td></tr>
+<tr class="memitem:gab9e3dd2b2fb3fc623b342bd2aea47d0c" id="r_gab9e3dd2b2fb3fc623b342bd2aea47d0c"><td class="memItemLeft"><a id="gab9e3dd2b2fb3fc623b342bd2aea47d0c" name="gab9e3dd2b2fb3fc623b342bd2aea47d0c"></a>
+void&#160;</td><td class="memItemRight"><b>appmessage_on_readings_strip</b> (<a class="el" href="#gaf0c789f90102b932af89ddc0304610f6">ReadingsHandler</a> cb)</td></tr>
+<tr class="memdesc:gab9e3dd2b2fb3fc623b342bd2aea47d0c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Packed readings strip. Does nothing on a face without the readings keys. <br /></td></tr>
+<tr class="memitem:gadd7af28906be5ced02827dd0d6b9b345" id="r_gadd7af28906be5ced02827dd0d6b9b345"><td class="memItemLeft"><a id="gadd7af28906be5ced02827dd0d6b9b345" name="gadd7af28906be5ced02827dd0d6b9b345"></a>
+void&#160;</td><td class="memItemRight"><b>appmessage_on_readings_icon</b> (<a class="el" href="#gaf0c789f90102b932af89ddc0304610f6">ReadingsHandler</a> cb)</td></tr>
+<tr class="memdesc:gadd7af28906be5ced02827dd0d6b9b345"><td class="mdescLeft">&#160;</td><td class="mdescRight">One reading's icon. Does nothing on a face without the reading icon key. <br /></td></tr>
+<tr class="memitem:ga264501de18e2783cc7971893ee5c3707" id="r_ga264501de18e2783cc7971893ee5c3707"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ga264501de18e2783cc7971893ee5c3707">appmessage_settings_previewing</a> (void)</td></tr>
+<tr class="memdesc:ga264501de18e2783cc7971893ee5c3707"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether a settings preview is on, so a store keeps a reading it holds off flash until it ends.  <br /></td></tr>
 <tr class="memitem:ga678097ce4bd264a3488b7aa2e029d35b" id="r_ga678097ce4bd264a3488b7aa2e029d35b"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga678097ce4bd264a3488b7aa2e029d35b">appmessage_set_long_text</a> (uint32_t key, uint16_t cap, <a class="el" href="#ga9b2a1b8b90fa7cf1728ca359af72042c">LongTextProvider</a> provider, <a class="el" href="#ga0f8e59f3f412d280af3f7e20dff33fd1">LongTextReceiver</a> receiver)</td></tr>
 <tr class="memdesc:ga678097ce4bd264a3488b7aa2e029d35b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets up one text setting too long for the settings blob, on a message key of the face's own.  <br /></td></tr>
 <tr class="memitem:ga502ebf1b6d9c87b77f5f708cd7424f86" id="r_ga502ebf1b6d9c87b77f5f708cd7424f86"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga502ebf1b6d9c87b77f5f708cd7424f86">appmessage_add_inbox_complete</a> (<a class="el" href="#gaae586b1981cefa58e0284ec05e167205">InboxCompleteHandler</a> cb)</td></tr>
@@ -387,10 +364,10 @@ void&#160;</td><td class="memItemRight"><b>appmessage_request_weather</b> (void)
 <tr class="memdesc:gaf552756e4da1e1818775bb984bdd36c0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Asks the phone for a fresh weather reading. The weather store calls this on its turn on the shared cadence. On a face that does not declare the weather keys it sends nothing and logs one warning the first time it is called. The weather keys are WEATHER_REQUEST, WEATHER_TEMPERATURE, WEATHER_CONDITIONS, and WEATHER_OK, and a face that declares only some of them fails to build, with each missing one named. <br /></td></tr>
 <tr class="memitem:gac7dbcd76bf92e5bbf684d2c9849b5ebf" id="r_gac7dbcd76bf92e5bbf684d2c9849b5ebf"><td class="memItemLeft"><a id="gac7dbcd76bf92e5bbf684d2c9849b5ebf" name="gac7dbcd76bf92e5bbf684d2c9849b5ebf"></a>
 void&#160;</td><td class="memItemRight"><b>appmessage_request_stock</b> (void)</td></tr>
-<tr class="memdesc:gac7dbcd76bf92e5bbf684d2c9849b5ebf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Asks the phone for fresh quotes. The stock store calls this on its turn on the shared cadence. On a face whose stocks come from a plugin alone it also tells the phone the face shows them, so it subscribes to the plugin. Does nothing on faces that do not declare the stock keys. <br /></td></tr>
+<tr class="memdesc:gac7dbcd76bf92e5bbf684d2c9849b5ebf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Asks the phone for fresh quotes. The stock store calls this on its turn on the shared cadence. It also tells the phone the face shows them, so it subscribes to the plugin. Goes out as STOCK_REQUEST 1, and does nothing on faces that do not declare the stock keys. <br /></td></tr>
 <tr class="memitem:ga71a8198da675ba8f53d017e5b94bd2c4" id="r_ga71a8198da675ba8f53d017e5b94bd2c4"><td class="memItemLeft"><a id="ga71a8198da675ba8f53d017e5b94bd2c4" name="ga71a8198da675ba8f53d017e5b94bd2c4"></a>
 void&#160;</td><td class="memItemRight"><b>appmessage_release_stock</b> (void)</td></tr>
-<tr class="memdesc:ga71a8198da675ba8f53d017e5b94bd2c4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tells the phone the face no longer shows stocks, so it ends its plugin subscription and stops waking the watch on every quote. The stock store calls this when a face whose stocks come from a plugin alone starts it not live or switches it off. Goes out as STOCK_REQUEST 0, and does nothing on any other face, where the phone has its own providers to fetch from. <br /></td></tr>
+<tr class="memdesc:ga71a8198da675ba8f53d017e5b94bd2c4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tells the phone the face no longer shows stocks, so it ends its plugin subscription and stops waking the watch on every quote. The stock store calls this when a face starts it not live or switches it off. Goes out as STOCK_REQUEST 0, and does nothing on faces that do not declare the stock keys. <br /></td></tr>
 <tr class="memitem:gac18380f0c5fdc613452b569ef4d88c35" id="r_gac18380f0c5fdc613452b569ef4d88c35"><td class="memItemLeft"><a id="gac18380f0c5fdc613452b569ef4d88c35" name="gac18380f0c5fdc613452b569ef4d88c35"></a>
 void&#160;</td><td class="memItemRight"><b>appmessage_request_calendar</b> (void)</td></tr>
 <tr class="memdesc:gac18380f0c5fdc613452b569ef4d88c35"><td class="mdescLeft">&#160;</td><td class="mdescRight">Asks the phone for a fresh agenda. The calendar store calls this on its turn on the shared cadence. Does nothing on faces that do not declare the calendar keys. <br /></td></tr>
@@ -412,41 +389,20 @@ void&#160;</td><td class="memItemRight"><b>appmessage_request_music</b> (void)</
 <tr class="memitem:ga7c1c49ecbcf5bf2f810e31d8ec5c45ed" id="r_ga7c1c49ecbcf5bf2f810e31d8ec5c45ed"><td class="memItemLeft"><a id="ga7c1c49ecbcf5bf2f810e31d8ec5c45ed" name="ga7c1c49ecbcf5bf2f810e31d8ec5c45ed"></a>
 void&#160;</td><td class="memItemRight"><b>appmessage_release_music</b> (void)</td></tr>
 <tr class="memdesc:ga7c1c49ecbcf5bf2f810e31d8ec5c45ed"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tells the phone the face no longer shows what is playing, so it ends its subscription and stops waking the watch on every change of track. The now playing store calls this when a face starts it not live. Goes out as MUSIC_REQUEST 0, and does nothing on a face without the keys. <br /></td></tr>
-<tr class="memitem:gac28999af5ac3c8b1cae3397b788d570b" id="r_gac28999af5ac3c8b1cae3397b788d570b"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#gac28999af5ac3c8b1cae3397b788d570b">frame_cache_init</a> (uint32_t index_key, uint32_t chunk_base)</td></tr>
-<tr class="memdesc:gac28999af5ac3c8b1cae3397b788d570b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads the slot table back, and turns the cache off on a watch with too little persist.  <br /></td></tr>
-<tr class="memitem:ga482c93cb90338b9ad4479b63214b5c97" id="r_ga482c93cb90338b9ad4479b63214b5c97"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ga482c93cb90338b9ad4479b63214b5c97">frame_cache_enabled</a> (void)</td></tr>
-<tr class="memdesc:ga482c93cb90338b9ad4479b63214b5c97"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether the cache runs on this watch.  <br /></td></tr>
-<tr class="memitem:gac45f851211df6cbcc5d0f1c58fa2cbeb" id="r_gac45f851211df6cbcc5d0f1c58fa2cbeb"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#gac45f851211df6cbcc5d0f1c58fa2cbeb">frame_cache_has</a> (<a class="el" href="structFrameKey.html">FrameKey</a> key)</td></tr>
-<tr class="memdesc:gac45f851211df6cbcc5d0f1c58fa2cbeb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether the cache holds a frame under the hash the running build expects.  <br /></td></tr>
-<tr class="memitem:gae135e47cb4b75b569f4e2a592185d7b2" id="r_gae135e47cb4b75b569f4e2a592185d7b2"><td class="memItemLeft">uint8_t *&#160;</td><td class="memItemRight"><a class="el" href="#gae135e47cb4b75b569f4e2a592185d7b2">frame_cache_read</a> (<a class="el" href="structFrameKey.html">FrameKey</a> key, uint16_t *length_out)</td></tr>
-<tr class="memdesc:gae135e47cb4b75b569f4e2a592185d7b2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads a cached frame into a new buffer, checking its hash on the way.  <br /></td></tr>
-<tr class="memitem:gaeab6944b14a0a87d1ba51bdd76f9aab9" id="r_gaeab6944b14a0a87d1ba51bdd76f9aab9"><td class="memItemLeft"><a class="el" href="#ga57b40d2a89dff4b208b119582ec3025e">FrameTake</a>&#160;</td><td class="memItemRight"><a class="el" href="#gaeab6944b14a0a87d1ba51bdd76f9aab9">frame_cache_take</a> (const <a class="el" href="structFrameChunk.html">FrameChunk</a> *chunk, const <a class="el" href="structFrameKey.html">FrameKey</a> *needed, int needed_count)</td></tr>
-<tr class="memdesc:gaeab6944b14a0a87d1ba51bdd76f9aab9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Takes one chunk of a frame from the phone.  <br /></td></tr>
-<tr class="memitem:ga196247d5450aba027e7086b0628c9d0e" id="r_ga196247d5450aba027e7086b0628c9d0e"><td class="memItemLeft"><a id="ga196247d5450aba027e7086b0628c9d0e" name="ga196247d5450aba027e7086b0628c9d0e"></a>
-void&#160;</td><td class="memItemRight"><b>frame_cache_abort</b> (void)</td></tr>
-<tr class="memdesc:ga196247d5450aba027e7086b0628c9d0e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Drops whatever frame is on its way in. Its slot stays empty. <br /></td></tr>
-<tr class="memitem:ga46d6d25fa256ce114bc2dfe9e8275e71" id="r_ga46d6d25fa256ce114bc2dfe9e8275e71"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga46d6d25fa256ce114bc2dfe9e8275e71">frame_link_open</a> (const <a class="el" href="structFrameLinkConfig.html">FrameLinkConfig</a> *config)</td></tr>
-<tr class="memdesc:ga46d6d25fa256ce114bc2dfe9e8275e71"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads the cache back and starts the launch ask. Call it before the face loads its first frame, so a kept frame shows at once. It can come before appmessage_open, since the chunk size is read from the inbox when a request goes. The config is copied.  <br /></td></tr>
-<tr class="memitem:gad945756ce29b119a880ecb42483d55f8" id="r_gad945756ce29b119a880ecb42483d55f8"><td class="memItemLeft"><a id="gad945756ce29b119a880ecb42483d55f8" name="gad945756ce29b119a880ecb42483d55f8"></a>
-void&#160;</td><td class="memItemRight"><b>frame_link_sync</b> (void)</td></tr>
-<tr class="memdesc:gad945756ce29b119a880ecb42483d55f8"><td class="mdescLeft">&#160;</td><td class="mdescRight">The frames the face needs may have changed, such as after a settings save, so ask soon. <br /></td></tr>
-<tr class="memitem:ga8db5bab39a5214e968ea124b2b1bcced" id="r_ga8db5bab39a5214e968ea124b2b1bcced"><td class="memItemLeft"><a class="el" href="#ga00690f27b0555ee9b4165ea4e128c32b">FrameSource</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga8db5bab39a5214e968ea124b2b1bcced">frame_link_source</a> (uint16_t id)</td></tr>
-<tr class="memdesc:ga8db5bab39a5214e968ea124b2b1bcced"><td class="mdescLeft">&#160;</td><td class="mdescRight">Where the watch can get a frame right now.  <br /></td></tr>
-<tr class="memitem:ga4c7808ef0b7ee32151bed8e96d7f00b6" id="r_ga4c7808ef0b7ee32151bed8e96d7f00b6"><td class="memItemLeft">GBitmap *&#160;</td><td class="memItemRight"><a class="el" href="#ga4c7808ef0b7ee32151bed8e96d7f00b6">frame_link_load</a> (uint16_t id)</td></tr>
-<tr class="memdesc:ga4c7808ef0b7ee32151bed8e96d7f00b6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loads a frame's bitmap, from its resource or from the cache.  <br /></td></tr>
-<tr class="memitem:ga4236b167c4b6b9844f23961273136b41" id="r_ga4236b167c4b6b9844f23961273136b41"><td class="memItemLeft"><a class="el" href="group__lib__core.html#ga5cb80b352ae8b37f792940079974a7d5">FrameShow</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga4236b167c4b6b9844f23961273136b41">frame_link_pick</a> (uint16_t id, bool showing)</td></tr>
-<tr class="memdesc:ga4236b167c4b6b9844f23961273136b41"><td class="mdescLeft">&#160;</td><td class="mdescRight">Works out what the face shows for a frame it wants, and asks for the frame when the watch does not have it.  <br /></td></tr>
-<tr class="memitem:gad0a0d5c677a501fea98a5401a214c899" id="r_gad0a0d5c677a501fea98a5401a214c899"><td class="memItemLeft"><a id="gad0a0d5c677a501fea98a5401a214c899" name="gad0a0d5c677a501fea98a5401a214c899"></a>
-void&#160;</td><td class="memItemRight"><b>frame_link_end_hold</b> (void)</td></tr>
-<tr class="memdesc:gad0a0d5c677a501fea98a5401a214c899"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ends any hold, such as when the face's window goes. <br /></td></tr>
+<tr class="memitem:ga9fa33249eb89698468cefbf4eed06354" id="r_ga9fa33249eb89698468cefbf4eed06354"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga9fa33249eb89698468cefbf4eed06354">appmessage_request_readings</a> (uint32_t ask)</td></tr>
+<tr class="memdesc:ga9fa33249eb89698468cefbf4eed06354"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tells the phone which of the Pebble app's complication slots the face shows, so it subscribes to those picks and no others. Every ask has the phone send the strip and the shown slots' icons again. The readings store calls this at launch, when the phone comes back, and when the slots it shows or its icon size change. Goes out as READINGS_REQUEST holding the ask, and does nothing on a face without the readings keys.  <br /></td></tr>
 <tr class="memitem:ga0cb475e40797328cd99e356a3412e8c5" id="r_ga0cb475e40797328cd99e356a3412e8c5"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ga0cb475e40797328cd99e356a3412e8c5">long_text_set</a> (<a class="el" href="structLongText.html">LongText</a> *slot, uint32_t key, uint16_t cap, <a class="el" href="#ga9b2a1b8b90fa7cf1728ca359af72042c">LongTextProvider</a> provider, <a class="el" href="#ga0f8e59f3f412d280af3f7e20dff33fd1">LongTextReceiver</a> receiver, bool opened)</td></tr>
 <tr class="memdesc:ga0cb475e40797328cd99e356a3412e8c5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets up the face's long text setting, replacing one set before.  <br /></td></tr>
 <tr class="memitem:ga8d4c5f00c23e024894270391fb1f75aa" id="r_ga8d4c5f00c23e024894270391fb1f75aa"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ga8d4c5f00c23e024894270391fb1f75aa">long_text_fits</a> (uint32_t text_bytes, uint32_t reply_bytes, uint32_t outbox_max, uint32_t inbox_room)</td></tr>
 <tr class="memdesc:ga8d4c5f00c23e024894270391fb1f75aa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether the text at its cap fits both buffers: the outbox beside the rest of the settings reply, and the inbox on its own.  <br /></td></tr>
+<tr class="memitem:gaae1355b5a8b3c867d0d96329f76343c7" id="r_gaae1355b5a8b3c867d0d96329f76343c7"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#gaae1355b5a8b3c867d0d96329f76343c7">long_text_take</a> (uint32_t text_bytes, uint32_t *reply_bytes, uint32_t outbox_max, uint32_t *inbox_left)</td></tr>
+<tr class="memdesc:gaae1355b5a8b3c867d0d96329f76343c7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Takes one long text on, when it fits beside every text taken before it, and counts its bytes against both buffers.  <br /></td></tr>
 <tr class="memitem:gafe9a63bc1dca334c9b7e8a191ad638d9" id="r_gafe9a63bc1dca334c9b7e8a191ad638d9"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#gafe9a63bc1dca334c9b7e8a191ad638d9">long_text_held</a> (const <a class="el" href="structLongText.html">LongText</a> *slot, char *out)</td></tr>
 <tr class="memdesc:gafe9a63bc1dca334c9b7e8a191ad638d9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes the text the face holds, as its provider writes it, ended inside the cap.  <br /></td></tr>
 <tr class="memitem:gae41cbb38ef15413be76eead3aa97d4f5" id="r_gae41cbb38ef15413be76eead3aa97d4f5"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#gae41cbb38ef15413be76eead3aa97d4f5">long_text_arrived</a> (const <a class="el" href="structLongText.html">LongText</a> *slot, const char *text)</td></tr>
 <tr class="memdesc:gae41cbb38ef15413be76eead3aa97d4f5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Hands a text that arrived to the receiver when it differs from the one the face holds.  <br /></td></tr>
+<tr class="memitem:gaec48e2f73e62d0f4d95e0662ceff1b0c" id="r_gaec48e2f73e62d0f4d95e0662ceff1b0c"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#gaec48e2f73e62d0f4d95e0662ceff1b0c">long_text_piece</a> (const char *text, uint8_t index, const char **start)</td></tr>
+<tr class="memdesc:gaec48e2f73e62d0f4d95e0662ceff1b0c"><td class="mdescLeft">&#160;</td><td class="mdescRight">One piece of a long text split across persist keys, LONG_TEXT_PIECE bytes each in order.  <br /></td></tr>
 <tr class="memitem:ga2c94fc09107a6527a82ec145fd784a9d" id="r_ga2c94fc09107a6527a82ec145fd784a9d"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#ga2c94fc09107a6527a82ec145fd784a9d">outbox_busy</a> (const <a class="el" href="structOutboxQueue.html">OutboxQueue</a> *outbox)</td></tr>
 <tr class="memdesc:ga2c94fc09107a6527a82ec145fd784a9d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether anything is in flight, which is what says the outbox is busy.  <br /></td></tr>
 <tr class="memitem:ga3a9da78397613b68ff0e70fd4b993fc4" id="r_ga3a9da78397613b68ff0e70fd4b993fc4"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#ga3a9da78397613b68ff0e70fd4b993fc4">outbox_holds</a> (const <a class="el" href="structOutboxJob.html">OutboxJob</a> *jobs, int count, <a class="el" href="#ga247b62ae1a0fa87cef6e3e8b7f738f17">OutboxKind</a> kind)</td></tr>
@@ -459,6 +415,8 @@ void&#160;</td><td class="memItemRight"><b>frame_link_end_hold</b> (void)</td></
 <tr class="memdesc:ga219aad77cbe9215d9c3cd1aacd33a457"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add a job to the work queue unless its kind is already pending.  <br /></td></tr>
 <tr class="memitem:ga61f141d0e03b5998406b6e8ba6001f37" id="r_ga61f141d0e03b5998406b6e8ba6001f37"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#ga61f141d0e03b5998406b6e8ba6001f37">outbox_queued</a> (const <a class="el" href="structOutboxQueue.html">OutboxQueue</a> *outbox, <a class="el" href="#ga247b62ae1a0fa87cef6e3e8b7f738f17">OutboxKind</a> kind)</td></tr>
 <tr class="memdesc:ga61f141d0e03b5998406b6e8ba6001f37"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether this kind is waiting in the work queue, leaving the flight slot and the failed set out.  <br /></td></tr>
+<tr class="memitem:ga3cce5694e5e68786ffd45d9cbda6c365" id="r_ga3cce5694e5e68786ffd45d9cbda6c365"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#ga3cce5694e5e68786ffd45d9cbda6c365">outbox_unwritten</a> (const <a class="el" href="structOutboxQueue.html">OutboxQueue</a> *outbox, <a class="el" href="#ga247b62ae1a0fa87cef6e3e8b7f738f17">OutboxKind</a> kind)</td></tr>
+<tr class="memdesc:ga3cce5694e5e68786ffd45d9cbda6c365"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether a job of this kind is still to be written, queued or held after a nack. The one in flight is already written, so it is left out.  <br /></td></tr>
 <tr class="memitem:ga0a47c1a67c21a2a9d395230901f44f42" id="r_ga0a47c1a67c21a2a9d395230901f44f42"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#ga0a47c1a67c21a2a9d395230901f44f42">outbox_push_changed</a> (<a class="el" href="structOutboxQueue.html">OutboxQueue</a> *outbox, <a class="el" href="#ga247b62ae1a0fa87cef6e3e8b7f738f17">OutboxKind</a> kind, int retries)</td></tr>
 <tr class="memdesc:ga0a47c1a67c21a2a9d395230901f44f42"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add a job for a request whose message has changed since it was last written, such as an ask that turned into a release.  <br /></td></tr>
 <tr class="memitem:gaa5025f0a1f281cb9b6b3f74c2a7f7481" id="r_gaa5025f0a1f281cb9b6b3f74c2a7f7481"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#gaa5025f0a1f281cb9b6b3f74c2a7f7481">outbox_pop_front</a> (<a class="el" href="structOutboxQueue.html">OutboxQueue</a> *outbox)</td></tr>
@@ -473,6 +431,10 @@ void&#160;</td><td class="memItemRight"><b>frame_link_end_hold</b> (void)</td></
 <tr class="memdesc:ga66fb285ede9868f85fbaa10fe36ebbba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move the whole failed set back into the work queue for another pass.  <br /></td></tr>
 <tr class="memitem:ga7a65d4b95956b231936a0de61759fca9" id="r_ga7a65d4b95956b231936a0de61759fca9"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#ga7a65d4b95956b231936a0de61759fca9">outbox_clear</a> (<a class="el" href="structOutboxQueue.html">OutboxQueue</a> *outbox)</td></tr>
 <tr class="memdesc:ga7a65d4b95956b231936a0de61759fca9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Forget everything waiting, for a phone that is no longer there.  <br /></td></tr>
+<tr class="memitem:ga172d5742b284c2171c60196e1d950913" id="r_ga172d5742b284c2171c60196e1d950913"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga172d5742b284c2171c60196e1d950913">readings_kept_write</a> (char *out, size_t size)</td></tr>
+<tr class="memdesc:ga172d5742b284c2171c60196e1d950913"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes the kept text, joined back from its keys, as a long text provider.  <br /></td></tr>
+<tr class="memitem:ga68667765b0c93de46f14769cc5999a44" id="r_ga68667765b0c93de46f14769cc5999a44"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga68667765b0c93de46f14769cc5999a44">readings_kept_store</a> (const char *text)</td></tr>
+<tr class="memdesc:ga68667765b0c93de46f14769cc5999a44"><td class="mdescLeft">&#160;</td><td class="mdescRight">Keeps a text the phone sent, split across the keys, as a long text receiver. Keys past the last piece are emptied, so a shorter text never ends with a piece of the one before it.  <br /></td></tr>
 <tr class="memitem:ga2efbc3a4f1c2f061db644fae33148a15" id="r_ga2efbc3a4f1c2f061db644fae33148a15"><td class="memItemLeft">int32_t&#160;</td><td class="memItemRight"><a class="el" href="#ga2efbc3a4f1c2f061db644fae33148a15">tuple_int_or</a> (const Tuple *tuple, int32_t fallback)</td></tr>
 <tr class="memdesc:ga2efbc3a4f1c2f061db644fae33148a15"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads an int tuple, whatever width the phone sent it at.  <br /></td></tr>
 <tr class="memitem:ga86dd1adef099205e5eb8c1d52b03ce96" id="r_ga86dd1adef099205e5eb8c1d52b03ce96"><td class="memItemLeft">const char *&#160;</td><td class="memItemRight"><a class="el" href="#ga86dd1adef099205e5eb8c1d52b03ce96">tuple_str_or</a> (const Tuple *tuple, const char *fallback)</td></tr>
@@ -527,75 +489,6 @@ void&#160;</td><td class="memItemRight"><b>frame_link_end_hold</b> (void)</td></
   </table>
   </dd>
 </dl>
-
-</div>
-</div>
-<a id="gad263729dfe7affefef39afe5e8553631" name="gad263729dfe7affefef39afe5e8553631"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#gad263729dfe7affefef39afe5e8553631">&#9670;&#160;</a></span>FrameDataHandler</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">typedef void(*) FrameDataHandler(const uint8_t *buf, uint16_t len)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Called with one chunk of a served frame, as the phone packed it. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">buf</td><td>The chunk's bytes, which only live for this call. </td></tr>
-    <tr><td class="paramname">len</td><td>How many there are. </td></tr>
-  </table>
-  </dd>
-</dl>
-
-</div>
-</div>
-<a id="gab56c233d511f479538acae01572fa962" name="gab56c233d511f479538acae01572fa962"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#gab56c233d511f479538acae01572fa962">&#9670;&#160;</a></span>FrameNeedsFn</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">typedef int(*) FrameNeedsFn(uint16_t *out)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Lists the frames the face needs now, the one it wants on screen first. Bundled frames can be listed too, and are left out of what the watch asks for. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">out</td><td>Where the ids go, FRAME_LINK_NEEDS_MAX long. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>How many it wrote. </dd></dl>
-
-</div>
-</div>
-<a id="ga10217cef612f0248cc40cc044b1c0785" name="ga10217cef612f0248cc40cc044b1c0785"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga10217cef612f0248cc40cc044b1c0785">&#9670;&#160;</a></span>FrameRequestWriter</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">typedef uint16_t(*) FrameRequestWriter(uint8_t *out)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Writes a served frame request at the moment it goes out. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">out</td><td>Where it goes, at least FRAME_WIRE_REQUEST_MAX bytes. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>How many bytes it wrote. </dd></dl>
 
 </div>
 </div>
@@ -675,7 +568,7 @@ void&#160;</td><td class="memItemRight"><b>frame_link_end_hold</b> (void)</td></
 </div><div class="memdoc">
 
 <p>Called with the album art the phone sent, as raw wire bytes. </p>
-<p>The bytes are read straight off the inbox, so they only live for this call. <a class="el" href="music__art_8h.html" title="Now playing art as the phone packs it, and the reader that checks it.">wire/music_art.h</a> reads them.</p>
+<p>The bytes are read straight off the inbox, so they only live for this call. <a class="el" href="music__art_8h.html" title="Now playing art as the phone packs it, read with the shared bitmap reader at the art&#39;s caps.">wire/music_art.h</a> reads them.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">buf</td><td>The art as the phone packed it. </td></tr>
@@ -750,6 +643,30 @@ void&#160;</td><td class="memItemRight"><b>frame_link_end_hold</b> (void)</td></
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">level</td><td>The level from 0 to 100, PHONE_NO_LEVEL when the phone has no reading yet, or WIRE_NO_PLUGIN while no plugin on the phone serves it. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gaf0c789f90102b932af89ddc0304610f6" name="gaf0c789f90102b932af89ddc0304610f6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf0c789f90102b932af89ddc0304610f6">&#9670;&#160;</a></span>ReadingsHandler</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef void(*) ReadingsHandler(const uint8_t *buf, uint16_t len)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Called with a packed readings strip or one reading's icon, as raw wire bytes. </p>
+<p>The bytes are read straight off the inbox, so they only live for this call. <a class="el" href="readings__wire_8h.html" title="Plugin readings as the phone packs them, and the readers that unpack them.">wire/readings_wire.h</a> reads them.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">buf</td><td>The bytes as the phone packed them. </td></tr>
+    <tr><td class="paramname">len</td><td>How many bytes there are. </td></tr>
   </table>
   </dd>
 </dl>
@@ -848,54 +765,6 @@ void&#160;</td><td class="memItemRight"><b>frame_link_end_hold</b> (void)</td></
 </div>
 </div>
 <a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Enumeration Type Documentation</h2>
-<a id="ga00690f27b0555ee9b4165ea4e128c32b" name="ga00690f27b0555ee9b4165ea4e128c32b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga00690f27b0555ee9b4165ea4e128c32b">&#9670;&#160;</a></span>FrameSource</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">enum <a class="el" href="#ga00690f27b0555ee9b4165ea4e128c32b">FrameSource</a></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-<p>Where the watch can get a frame right now, without asking the phone. </p>
-<table class="fieldtable">
-<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga00690f27b0555ee9b4165ea4e128c32ba2d8d3f01de86185ab93bba13b0ebb4f3" name="gga00690f27b0555ee9b4165ea4e128c32ba2d8d3f01de86185ab93bba13b0ebb4f3"></a>FRAME_SOURCE_NONE&#160;</td><td class="fielddoc"><p>not on the watch, or not a frame the table has </p>
-</td></tr>
-<tr><td class="fieldname"><a id="gga00690f27b0555ee9b4165ea4e128c32ba89cf9fb7132a60dc5a71522499bceae9" name="gga00690f27b0555ee9b4165ea4e128c32ba89cf9fb7132a60dc5a71522499bceae9"></a>FRAME_SOURCE_RESOURCE&#160;</td><td class="fielddoc"><p>bundled with the face </p>
-</td></tr>
-<tr><td class="fieldname"><a id="gga00690f27b0555ee9b4165ea4e128c32bac48fa72e7b3af6e1c473406732387bba" name="gga00690f27b0555ee9b4165ea4e128c32bac48fa72e7b3af6e1c473406732387bba"></a>FRAME_SOURCE_CACHE&#160;</td><td class="fielddoc"><p>sent by the phone earlier and kept </p>
-</td></tr>
-</table>
-
-</div>
-</div>
-<a id="ga57b40d2a89dff4b208b119582ec3025e" name="ga57b40d2a89dff4b208b119582ec3025e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga57b40d2a89dff4b208b119582ec3025e">&#9670;&#160;</a></span>FrameTake</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">enum <a class="el" href="#ga57b40d2a89dff4b208b119582ec3025e">FrameTake</a></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-<p>What taking in one chunk came to. </p>
-<table class="fieldtable">
-<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga57b40d2a89dff4b208b119582ec3025eadcdc783bf20faf164760697c58d5ba29" name="gga57b40d2a89dff4b208b119582ec3025eadcdc783bf20faf164760697c58d5ba29"></a>FRAME_TAKE_MORE&#160;</td><td class="fielddoc"><p>written, and more chunks are to come </p>
-</td></tr>
-<tr><td class="fieldname"><a id="gga57b40d2a89dff4b208b119582ec3025ea2436def4ec017a5782c52d915bc63bb2" name="gga57b40d2a89dff4b208b119582ec3025ea2436def4ec017a5782c52d915bc63bb2"></a>FRAME_TAKE_DONE&#160;</td><td class="fielddoc"><p>the last chunk, and the frame is now kept </p>
-</td></tr>
-<tr><td class="fieldname"><a id="gga57b40d2a89dff4b208b119582ec3025ea455801d75f5e2e592b441fcc66b8313c" name="gga57b40d2a89dff4b208b119582ec3025ea455801d75f5e2e592b441fcc66b8313c"></a>FRAME_TAKE_SKIPPED&#160;</td><td class="fielddoc"><p>nothing written, since the chunk was already in </p>
-</td></tr>
-<tr><td class="fieldname"><a id="gga57b40d2a89dff4b208b119582ec3025eadf505eee0d67d6d6ff07514f60f8aff1" name="gga57b40d2a89dff4b208b119582ec3025eadf505eee0d67d6d6ff07514f60f8aff1"></a>FRAME_TAKE_FAILED&#160;</td><td class="fielddoc"><p>the frame was dropped, so the watch has to ask again </p>
-</td></tr>
-</table>
-
-</div>
-</div>
 <a id="ga247b62ae1a0fa87cef6e3e8b7f738f17" name="ga247b62ae1a0fa87cef6e3e8b7f738f17"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga247b62ae1a0fa87cef6e3e8b7f738f17">&#9670;&#160;</a></span>OutboxKind</h2>
 
@@ -926,9 +795,9 @@ void&#160;</td><td class="memItemRight"><b>frame_link_end_hold</b> (void)</td></
 </td></tr>
 <tr><td class="fieldname"><a id="gga247b62ae1a0fa87cef6e3e8b7f738f17a5d61cb24ce9b5121048d838f523ae81f" name="gga247b62ae1a0fa87cef6e3e8b7f738f17a5d61cb24ce9b5121048d838f523ae81f"></a>OUTBOX_MUSIC&#160;</td><td class="fielddoc"><p>A now playing request. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="gga247b62ae1a0fa87cef6e3e8b7f738f17a9891bb012ea027ddba018ec43085f41e" name="gga247b62ae1a0fa87cef6e3e8b7f738f17a9891bb012ea027ddba018ec43085f41e"></a>OUTBOX_FRAMES&#160;</td><td class="fielddoc"><p>A served frame request. </p>
-</td></tr>
 <tr><td class="fieldname"><a id="gga247b62ae1a0fa87cef6e3e8b7f738f17a451f37dfc9dc5e2d1e57ba5ddbf59c08" name="gga247b62ae1a0fa87cef6e3e8b7f738f17a451f37dfc9dc5e2d1e57ba5ddbf59c08"></a>OUTBOX_CRYPTO&#160;</td><td class="fielddoc"><p>A crypto request. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga247b62ae1a0fa87cef6e3e8b7f738f17a31c1c24e315d8733e64617dfcb5a72b4" name="gga247b62ae1a0fa87cef6e3e8b7f738f17a31c1c24e315d8733e64617dfcb5a72b4"></a>OUTBOX_READINGS&#160;</td><td class="fielddoc"><p>A readings request, carrying the mask of the slots the face shows. </p>
 </td></tr>
 </table>
 
@@ -961,26 +830,6 @@ void&#160;</td><td class="memItemRight"><b>frame_link_end_hold</b> (void)</td></
 
 </div>
 </div>
-<a id="gad92225f06288c684038925d182d459f1" name="gad92225f06288c684038925d182d459f1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#gad92225f06288c684038925d182d459f1">&#9670;&#160;</a></span>appmessage_inbox_size()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">uint32_t appmessage_inbox_size </td>
-          <td>(</td>
-          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>The inbox size appmessage_open settled on, after holding it to what the platform allows. </p>
-<dl class="section return"><dt>Returns</dt><dd>The size in bytes, or 0 before appmessage_open. </dd></dl>
-
-</div>
-</div>
 <a id="gab954f122b1dd5b44dfd5bda314c53831" name="gab954f122b1dd5b44dfd5bda314c53831"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#gab954f122b1dd5b44dfd5bda314c53831">&#9670;&#160;</a></span>appmessage_open()</h2>
 
@@ -998,7 +847,7 @@ void&#160;</td><td class="memItemRight"><b>frame_link_end_hold</b> (void)</td></
 
 <p>Register the SDK callbacks and open the inbox and outbox. </p>
 <p>Call after settings_init and after the channel handlers are installed. The outbox is sized from the face's settings table, counting every string at its full buffer, so it needs nothing from the face.</p>
-<p>The inbox is the face's to size, because the biggest message in is the settings page's save and Clay sends every message key in it, including ones the watch never reads. Add up the longest value each key on the settings page can hold plus 7 bytes of header per key, and leave some room over. A message bigger than the inbox is dropped whole and logged with its reason, so a settings save that never lands is the sign the number is too small.</p>
+<p>The inbox is the face's to size, because the biggest message in is the settings page's save and Clay sends every message key in it, including ones the watch never reads. Add up the longest value each key on the settings page can hold plus 7 bytes of header per key, and leave some room over. A long text setting, and the kept Plugin panels on a face with them, ride the same save, so count each at its full cap too. The check this runs at open weighs each long text against the inbox on its own and not the rest of the save beside it, so it cannot catch an inbox sized for the long texts alone. A message bigger than the inbox is dropped whole and logged with its reason, so a settings save that never lands is the sign the number is too small.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">inbox_size</td><td>The inbox buffer in bytes. Anything over the platform maximum opens at the maximum. </td></tr>
@@ -1008,23 +857,28 @@ void&#160;</td><td class="memItemRight"><b>frame_link_end_hold</b> (void)</td></
 
 </div>
 </div>
-<a id="ga1754d3362268471534598b62f0670aa9" name="ga1754d3362268471534598b62f0670aa9"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga1754d3362268471534598b62f0670aa9">&#9670;&#160;</a></span>appmessage_send_frame_request()</h2>
+<a id="ga9fa33249eb89698468cefbf4eed06354" name="ga9fa33249eb89698468cefbf4eed06354"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga9fa33249eb89698468cefbf4eed06354">&#9670;&#160;</a></span>appmessage_request_readings()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void appmessage_send_frame_request </td>
+          <td class="memname">void appmessage_request_readings </td>
           <td>(</td>
-          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>ask</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Queues a served frame request. The writer appmessage_on_frame_request set runs when the request actually goes, so it says what the watch wants then rather than when it was queued. A request already waiting is kept. </p>
-<p>Does nothing on a face without the frame keys. </p>
+<p>Tells the phone which of the Pebble app's complication slots the face shows, so it subscribes to those picks and no others. Every ask has the phone send the strip and the shown slots' icons again. The readings store calls this at launch, when the phone comes back, and when the slots it shows or its icon size change. Goes out as READINGS_REQUEST holding the ask, and does nothing on a face without the readings keys. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ask</td><td>The slots and the icon size, packed by readings_wire_ask. An ask with no slots tells the phone the face shows none, so it ends its subscriptions. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -1059,11 +913,11 @@ void&#160;</td><td class="memItemRight"><b>frame_link_end_hold</b> (void)</td></
 
 <p>Sets up one text setting too long for the settings blob, on a message key of the face's own. </p>
 <p>A settings field lives in a blob of at most 256 bytes, so a face keeps a longer text itself, split over as many persist keys as it needs. The phone sends it on its key with every save. The transport hands it to the receiver only when it differs from what the provider writes, so an unchanged save changes nothing, and adds the provider's text to the settings reply so the settings page reopens on it. A later call replaces the setting.</p>
-<p>Call it before appmessage_open, which sizes the outbox to hold the text at its cap. A call after that is logged and refused, and so is one missing the provider or the receiver, or with a cap past LONG_TEXT_CAP_MAX. appmessage_open also logs and leaves out a text whose cap the outbox cannot hold beside the rest of the settings reply, or the inbox cannot hold on its own. The provider writes into a stack buffer of the cap's size for the one send or compare, so nothing holds a worst case buffer between them.</p>
+<p>Call it before appmessage_open, which sizes the outbox to hold the text at its cap. A call after that is refused, and so is one missing the provider or the receiver, or with a cap past LONG_TEXT_CAP_MAX. appmessage_open also leaves out a text whose cap the outbox cannot hold beside the rest of the settings reply, or the inbox cannot hold on its own. A dev build logs each of these. The provider writes into a stack buffer of the cap's size for the one send or compare, so nothing holds a worst case buffer between them.</p>
 <div class="fragment"><div class="line"><a class="code hl_function" href="#ga678097ce4bd264a3488b7aa2e029d35b">appmessage_set_long_text</a>(MESSAGE_KEY_APPEARANCE_PALETTE, 400, palette_write, palette_store);</div>
 <div class="line"><a class="code hl_function" href="#gab954f122b1dd5b44dfd5bda314c53831">appmessage_open</a>(4096);</div>
-<div class="ttc" id="agroup__lib__io_html_ga678097ce4bd264a3488b7aa2e029d35b"><div class="ttname"><a href="#ga678097ce4bd264a3488b7aa2e029d35b">appmessage_set_long_text</a></div><div class="ttdeci">void appmessage_set_long_text(uint32_t key, uint16_t cap, LongTextProvider provider, LongTextReceiver receiver)</div><div class="ttdoc">Sets up one text setting too long for the settings blob, on a message key of the face&#39;s own.</div><div class="ttdef"><b>Definition</b> appmessage.c:143</div></div>
-<div class="ttc" id="agroup__lib__io_html_gab954f122b1dd5b44dfd5bda314c53831"><div class="ttname"><a href="#gab954f122b1dd5b44dfd5bda314c53831">appmessage_open</a></div><div class="ttdeci">void appmessage_open(uint32_t inbox_size)</div><div class="ttdoc">Register the SDK callbacks and open the inbox and outbox.</div><div class="ttdef"><b>Definition</b> appmessage.c:942</div></div>
+<div class="ttc" id="agroup__lib__io_html_ga678097ce4bd264a3488b7aa2e029d35b"><div class="ttname"><a href="#ga678097ce4bd264a3488b7aa2e029d35b">appmessage_set_long_text</a></div><div class="ttdeci">void appmessage_set_long_text(uint32_t key, uint16_t cap, LongTextProvider provider, LongTextReceiver receiver)</div><div class="ttdoc">Sets up one text setting too long for the settings blob, on a message key of the face&#39;s own.</div><div class="ttdef"><b>Definition</b> appmessage.c:152</div></div>
+<div class="ttc" id="agroup__lib__io_html_gab954f122b1dd5b44dfd5bda314c53831"><div class="ttname"><a href="#gab954f122b1dd5b44dfd5bda314c53831">appmessage_open</a></div><div class="ttdeci">void appmessage_open(uint32_t inbox_size)</div><div class="ttdoc">Register the SDK callbacks and open the inbox and outbox.</div><div class="ttdef"><b>Definition</b> appmessage.c:1121</div></div>
 </div><!-- fragment --><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">key</td><td>The <span class="tt">MESSAGE_KEY_*</span> value the text rides on, which the face declares. </td></tr>
@@ -1076,14 +930,14 @@ void&#160;</td><td class="memItemRight"><b>frame_link_end_hold</b> (void)</td></
 
 </div>
 </div>
-<a id="ga482c93cb90338b9ad4479b63214b5c97" name="ga482c93cb90338b9ad4479b63214b5c97"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga482c93cb90338b9ad4479b63214b5c97">&#9670;&#160;</a></span>frame_cache_enabled()</h2>
+<a id="ga264501de18e2783cc7971893ee5c3707" name="ga264501de18e2783cc7971893ee5c3707"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga264501de18e2783cc7971893ee5c3707">&#9670;&#160;</a></span>appmessage_settings_previewing()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">bool frame_cache_enabled </td>
+          <td class="memname">bool appmessage_settings_previewing </td>
           <td>(</td>
           <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
@@ -1091,243 +945,9 @@ void&#160;</td><td class="memItemRight"><b>frame_link_end_hold</b> (void)</td></
       </table>
 </div><div class="memdoc">
 
-<p>Whether the cache runs on this watch. </p>
-<dl class="section return"><dt>Returns</dt><dd>False when persist is too small for it. </dd></dl>
-
-</div>
-</div>
-<a id="gac45f851211df6cbcc5d0f1c58fa2cbeb" name="gac45f851211df6cbcc5d0f1c58fa2cbeb"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#gac45f851211df6cbcc5d0f1c58fa2cbeb">&#9670;&#160;</a></span>frame_cache_has()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">bool frame_cache_has </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="structFrameKey.html">FrameKey</a></td>          <td class="paramname"><span class="paramname"><em>key</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Whether the cache holds a frame under the hash the running build expects. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">key</td><td>The frame and its hash. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>True when it can be read. </dd></dl>
-
-</div>
-</div>
-<a id="gac28999af5ac3c8b1cae3397b788d570b" name="gac28999af5ac3c8b1cae3397b788d570b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#gac28999af5ac3c8b1cae3397b788d570b">&#9670;&#160;</a></span>frame_cache_init()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void frame_cache_init </td>
-          <td>(</td>
-          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>index_key</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>chunk_base</em></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Reads the slot table back, and turns the cache off on a watch with too little persist. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">index_key</td><td>The persist key the slot table lives under. </td></tr>
-    <tr><td class="paramname">chunk_base</td><td>The first of FRAME_CACHE_KEY_SPAN persist keys the chunks live under. None of them may be one the face uses for anything else. </td></tr>
-  </table>
-  </dd>
-</dl>
-
-</div>
-</div>
-<a id="gae135e47cb4b75b569f4e2a592185d7b2" name="gae135e47cb4b75b569f4e2a592185d7b2"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#gae135e47cb4b75b569f4e2a592185d7b2">&#9670;&#160;</a></span>frame_cache_read()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">uint8_t * frame_cache_read </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="structFrameKey.html">FrameKey</a></td>          <td class="paramname"><span class="paramname"><em>key</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">uint16_t *</td>          <td class="paramname"><span class="paramname"><em>length_out</em></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Reads a cached frame into a new buffer, checking its hash on the way. </p>
-<p>A frame that reads short or whose hash no longer matches is dropped from the cache, so the watch asks the phone for it again.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">key</td><td>The frame and its hash. </td></tr>
-    <tr><td class="paramname">length_out</td><td>Where its size goes. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>The PNG's bytes, which the caller frees, or NULL. </dd></dl>
-
-</div>
-</div>
-<a id="gaeab6944b14a0a87d1ba51bdd76f9aab9" name="gaeab6944b14a0a87d1ba51bdd76f9aab9"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#gaeab6944b14a0a87d1ba51bdd76f9aab9">&#9670;&#160;</a></span>frame_cache_take()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="#ga57b40d2a89dff4b208b119582ec3025e">FrameTake</a> frame_cache_take </td>
-          <td>(</td>
-          <td class="paramtype">const <a class="el" href="structFrameChunk.html">FrameChunk</a> *</td>          <td class="paramname"><span class="paramname"><em>chunk</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const <a class="el" href="structFrameKey.html">FrameKey</a> *</td>          <td class="paramname"><span class="paramname"><em>needed</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>needed_count</em></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Takes one chunk of a frame from the phone. </p>
-<p>The first chunk picks a slot and marks it empty. Each chunk goes straight from the message into persist. The last one has every chunk read back and its hash checked before the slot is marked valid.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">chunk</td><td>The chunk, already read and checked against the build's own hash for its frame. </td></tr>
-    <tr><td class="paramname">needed</td><td>The frames the face needs right now, which a new frame never pushes out. </td></tr>
-    <tr><td class="paramname">needed_count</td><td>How many there are. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>What it came to. </dd></dl>
-
-</div>
-</div>
-<a id="ga4c7808ef0b7ee32151bed8e96d7f00b6" name="ga4c7808ef0b7ee32151bed8e96d7f00b6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga4c7808ef0b7ee32151bed8e96d7f00b6">&#9670;&#160;</a></span>frame_link_load()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">GBitmap * frame_link_load </td>
-          <td>(</td>
-          <td class="paramtype">uint16_t</td>          <td class="paramname"><span class="paramname"><em>id</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Loads a frame's bitmap, from its resource or from the cache. </p>
-<p>A frame that will not decode, such as when the heap is short, comes back NULL, so the face can show its fallback. A kept one stays kept, since its hash was checked as it was read and the same bytes would only come again.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">id</td><td>The frame. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>The bitmap, which the caller destroys, or NULL. </dd></dl>
-
-</div>
-</div>
-<a id="ga46d6d25fa256ce114bc2dfe9e8275e71" name="ga46d6d25fa256ce114bc2dfe9e8275e71"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga46d6d25fa256ce114bc2dfe9e8275e71">&#9670;&#160;</a></span>frame_link_open()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void frame_link_open </td>
-          <td>(</td>
-          <td class="paramtype">const <a class="el" href="structFrameLinkConfig.html">FrameLinkConfig</a> *</td>          <td class="paramname"><span class="paramname"><em>config</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Reads the cache back and starts the launch ask. Call it before the face loads its first frame, so a kept frame shows at once. It can come before appmessage_open, since the chunk size is read from the inbox when a request goes. The config is copied. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">config</td><td>The face's table, persist keys, and hooks. </td></tr>
-  </table>
-  </dd>
-</dl>
-
-</div>
-</div>
-<a id="ga4236b167c4b6b9844f23961273136b41" name="ga4236b167c4b6b9844f23961273136b41"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga4236b167c4b6b9844f23961273136b41">&#9670;&#160;</a></span>frame_link_pick()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="group__lib__core.html#ga5cb80b352ae8b37f792940079974a7d5">FrameShow</a> frame_link_pick </td>
-          <td>(</td>
-          <td class="paramtype">uint16_t</td>          <td class="paramname"><span class="paramname"><em>id</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>showing</em></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Works out what the face shows for a frame it wants, and asks for the frame when the watch does not have it. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">id</td><td>The frame the face wants. </td></tr>
-    <tr><td class="paramname">showing</td><td>Whether a face is already on show to keep while it comes. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>The frame, what is already on show, or the face's fallback. </dd></dl>
-
-</div>
-</div>
-<a id="ga8db5bab39a5214e968ea124b2b1bcced" name="ga8db5bab39a5214e968ea124b2b1bcced"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga8db5bab39a5214e968ea124b2b1bcced">&#9670;&#160;</a></span>frame_link_source()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="#ga00690f27b0555ee9b4165ea4e128c32b">FrameSource</a> frame_link_source </td>
-          <td>(</td>
-          <td class="paramtype">uint16_t</td>          <td class="paramname"><span class="paramname"><em>id</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Where the watch can get a frame right now. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">id</td><td>The frame. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>Bundled, kept, or neither. </dd></dl>
+<p>Whether a settings preview is on, so a store keeps a reading it holds off flash until it ends. </p>
+<p>settings_preview_holds_readings in <a class="el" href="preview_8h.html" title="Decides what a settings message does to the saved settings while the wearer edits on a page that show...">settings/preview.h</a> says why.</p>
+<dl class="section return"><dt>Returns</dt><dd>True while a preview is on, and always false on a face without SETTINGS_PREVIEW. </dd></dl>
 
 </div>
 </div>
@@ -1437,6 +1057,44 @@ void&#160;</td><td class="memItemRight"><b>frame_link_end_hold</b> (void)</td></
 
 </div>
 </div>
+<a id="gaec48e2f73e62d0f4d95e0662ceff1b0c" name="gaec48e2f73e62d0f4d95e0662ceff1b0c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaec48e2f73e62d0f4d95e0662ceff1b0c">&#9670;&#160;</a></span>long_text_piece()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t long_text_piece </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>text</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>index</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char **</td>          <td class="paramname"><span class="paramname"><em>start</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>One piece of a long text split across persist keys, LONG_TEXT_PIECE bytes each in order. </p>
+<p>Writing each piece to its own key and reading them back in order gives the text back, so the pieces a key holds never need a length of their own. A text of up to LONG_TEXT_CAP_MAX - 1 bytes takes five pieces at most.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir"></td><td class="paramname">text</td><td>The whole text, ended. </td></tr>
+    <tr><td class="paramdir"></td><td class="paramname">index</td><td>Which piece, 0 for the first. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">start</td><td>Receives where the piece starts inside <code class="param">text</code>. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>How many bytes the piece holds, or 0 for a piece past the text's end. </dd></dl>
+
+</div>
+</div>
 <a id="ga0cb475e40797328cd99e356a3412e8c5" name="ga0cb475e40797328cd99e356a3412e8c5"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga0cb475e40797328cd99e356a3412e8c5">&#9670;&#160;</a></span>long_text_set()</h2>
 
@@ -1490,6 +1148,50 @@ void&#160;</td><td class="memItemRight"><b>frame_link_end_hold</b> (void)</td></
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>True when the setting was taken. </dd></dl>
+
+</div>
+</div>
+<a id="gaae1355b5a8b3c867d0d96329f76343c7" name="gaae1355b5a8b3c867d0d96329f76343c7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaae1355b5a8b3c867d0d96329f76343c7">&#9670;&#160;</a></span>long_text_take()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool long_text_take </td>
+          <td>(</td>
+          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>text_bytes</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t *</td>          <td class="paramname"><span class="paramname"><em>reply_bytes</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>outbox_max</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t *</td>          <td class="paramname"><span class="paramname"><em>inbox_left</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Takes one long text on, when it fits beside every text taken before it, and counts its bytes against both buffers. </p>
+<p>A save from the settings page carries every long text at once, so each text has to fit the inbox beside the ones before it, not on its own, or two that each fit alone would have every save dropped.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir"></td><td class="paramname">text_bytes</td><td>What the text takes in a message at its cap, its header included. </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">reply_bytes</td><td>What the settings reply takes so far, grown by the text when it is taken. </td></tr>
+    <tr><td class="paramdir"></td><td class="paramname">outbox_max</td><td>The most the outbox can open at. </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">inbox_left</td><td>What the inbox holds past what is taken so far, shrunk by the text when it is taken. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>True when the text was taken. </dd></dl>
 
 </div>
 </div>
@@ -1988,6 +1690,100 @@ void&#160;</td><td class="memItemRight"><b>frame_link_end_hold</b> (void)</td></
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">outbox</td><td>The outbox to take from. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga3cce5694e5e68786ffd45d9cbda6c365" name="ga3cce5694e5e68786ffd45d9cbda6c365"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga3cce5694e5e68786ffd45d9cbda6c365">&#9670;&#160;</a></span>outbox_unwritten()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool outbox_unwritten </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structOutboxQueue.html">OutboxQueue</a> *</td>          <td class="paramname"><span class="paramname"><em>outbox</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#ga247b62ae1a0fa87cef6e3e8b7f738f17">OutboxKind</a></td>          <td class="paramname"><span class="paramname"><em>kind</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Whether a job of this kind is still to be written, queued or held after a nack. The one in flight is already written, so it is left out. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">outbox</td><td>The outbox to read. </td></tr>
+    <tr><td class="paramname">kind</td><td>The job kind to look for. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>True when a send of that kind will still write its message when it goes. </dd></dl>
+
+</div>
+</div>
+<a id="ga68667765b0c93de46f14769cc5999a44" name="ga68667765b0c93de46f14769cc5999a44"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga68667765b0c93de46f14769cc5999a44">&#9670;&#160;</a></span>readings_kept_store()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void readings_kept_store </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>text</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Keeps a text the phone sent, split across the keys, as a long text receiver. Keys past the last piece are emptied, so a shorter text never ends with a piece of the one before it. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">text</td><td>The text, ended. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga172d5742b284c2171c60196e1d950913" name="ga172d5742b284c2171c60196e1d950913"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga172d5742b284c2171c60196e1d950913">&#9670;&#160;</a></span>readings_kept_write()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void readings_kept_write </td>
+          <td>(</td>
+          <td class="paramtype">char *</td>          <td class="paramname"><span class="paramname"><em>out</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>size</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Writes the kept text, joined back from its keys, as a long text provider. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[out]</td><td class="paramname">out</td><td>The buffer to fill, ended, cut short to fit. </td></tr>
+    <tr><td class="paramdir"></td><td class="paramname">size</td><td>The size of <code class="param">out</code>. </td></tr>
   </table>
   </dd>
 </dl>

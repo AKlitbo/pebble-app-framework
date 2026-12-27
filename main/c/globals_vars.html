@@ -74,36 +74,40 @@
   })();
 </script>
 <!-- site-bar head -->
+<link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="../site-bar.css">
 <!-- /site-bar head -->
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
 <nav class="site-bar" aria-label="Docs site">
-  <a class="site-bar-home" href="../index.html">
-    <img src="../logo.svg" alt="" width="22" height="22" />
-    <span>Pebble App Framework</span>
-  </a>
-  <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
-    <option value="main" selected>main</option>
-  </select>
-  <div class="site-bar-links">
-    <a data-section="how" href="../how/index.html">How It Works</a>
-    <a data-section="paf" href="../paf/index.html">CLI</a>
-    <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
-    <a data-section="ts" href="../ts/index.html">Phone API</a>
-    <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
-    <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
-  </div>
-  <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework">
-    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-      <path
-        d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
-      />
-    </svg>
-    <span>GitHub</span>
-  </a>
-  <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
+  <a class="site-bar-home" href="../index.html">Pebble App Framework</a>
+  <span class="site-bar-hatch" aria-hidden="true"></span>
+  <details class="site-bar-sections" open>
+    <summary><span class="site-bar-here">Device API</span><span class="site-bar-fold">Sections</span></summary>
+    <div class="site-bar-links">
+      <a data-section="how" href="../how/index.html">How It Works</a>
+      <a data-section="paf" href="../paf/index.html">CLI</a>
+      <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
+      <a data-section="ts" href="../ts/index.html">Phone API</a>
+      <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
+      <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
+    </div>
+  </details>
+  <script src="../site-bar.js"></script>
+  <div class="site-bar-tools">
+    <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
+      <option value="main" selected>main</option>
+    </select>
+    <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <path
+          d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
+        />
+      </svg>
+      <span>GitHub</span>
+    </a>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
   <svg viewBox="0 0 14 14" aria-hidden="true">
     <rect class="edge" x="0.75" y="0.75" width="12.5" height="12.5" />
     <rect class="theme-toggle-lit" x="3" y="3" width="4" height="8" />
@@ -111,6 +115,7 @@
   <span class="theme-toggle-label">Theme</span>
 </button>
 
+  </div>
 </nav>
 <div id="titlearea">
 <div id="projectname"><a href="index.html">Pebble App Framework: Device API</a></div>
@@ -232,6 +237,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('globals_vars.h
 <li>s_cfg&#160;:&#160;<a class="el" href="time__store_8c.html#a5ed38d916996be3c73c6622ffc54a846">time_store.c</a></li>
 <li>s_changed&#160;:&#160;<a class="el" href="health__hrv_8c.html#a469c36d4178c807f64b7d5d2e077c717">health_hrv.c</a>, <a class="el" href="weather__store_8c.html#a2e6dcdd2124edeff7e300cf6de89bcda">weather_store.c</a>, <a class="el" href="engine_8c.html#a0887604f908deaeddc1bf1ee05c15ffd">engine.c</a></li>
 <li>s_changed_only&#160;:&#160;<a class="el" href="engine_8c.html#adbd06a450b4ab71053ecb8c6de5fabd1">engine.c</a></li>
+<li>s_config&#160;:&#160;<a class="el" href="wake_8c.html#acc148f07b6ad26f3830eafd05cbc8392">wake.c</a></li>
 <li>s_count&#160;:&#160;<a class="el" href="health__hrv_8c.html#acf1886a7de20037aa5be621859c81bfd">health_hrv.c</a>, <a class="el" href="engine_8c.html#a7e54b2f45f314ed1fcc886592c28d8ea">engine.c</a></li>
 <li>s_day&#160;:&#160;<a class="el" href="health__hr__day_8c.html#a8d174e6ec36fac03d6fe809d28854796">health_hr_day.c</a></li>
 <li>s_day_start&#160;:&#160;<a class="el" href="health__hr__day_8c.html#ac33dd9862e573600e675c24ddc6ae894">health_hr_day.c</a></li>
@@ -251,23 +257,28 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('globals_vars.h
 <li>s_held_since&#160;:&#160;<a class="el" href="health__hrv_8c.html#a3cf690cf6816b9f2893a1e2c572cf094">health_hrv.c</a></li>
 <li>s_hold_gaps&#160;:&#160;<a class="el" href="health__hrv_8c.html#a7eb962c39b492de944d2b3484dd3b8e6">health_hrv.c</a></li>
 <li>s_holding&#160;:&#160;<a class="el" href="health__hrv_8c.html#aa86bece94dffaa772eb12a852ea724e9">health_hrv.c</a></li>
+<li>s_holds&#160;:&#160;<a class="el" href="raise__look_8c.html#a1e1e3753ea1b6512be211f22b8263f66">raise_look.c</a></li>
 <li>s_hour&#160;:&#160;<a class="el" href="dev__walk_8c.html#ab37f9bc781877575967ffb6110c32529">dev_walk.c</a></li>
 <li>s_hour_latch&#160;:&#160;<a class="el" href="vibe_8c.html#ae7894f3fe6b89ec0d145e0333e66a1b0">vibe.c</a></li>
 <li>s_hourly_seeded&#160;:&#160;<a class="el" href="vibe_8c.html#a1a5df4ca02d3ced1f6fa3bb20fd17006">vibe.c</a></li>
 <li>s_hours&#160;:&#160;<a class="el" href="health__step__history_8c.html#a2e906b2b92f6ee4e2395c0b2387f4b3c">health_step_history.c</a></li>
 <li>s_hr_limits&#160;:&#160;<a class="el" href="goals_8c.html#ad73c96fd98656fc25c74a3891793d99b">goals.c</a></li>
+<li>s_in_view&#160;:&#160;<a class="el" href="wake_8c.html#a5bc6b2709c07d9bafa9046edfce48319">wake.c</a></li>
 <li>s_inbox_complete&#160;:&#160;<a class="el" href="appmessage_8c.html#a45764b077cf30a455153937be9f4684b">appmessage.c</a></li>
 <li>s_inbox_complete_entries&#160;:&#160;<a class="el" href="appmessage_8c.html#a69c5d4c123fa7eb457ceaddd0a25358c">appmessage.c</a></li>
-<li>s_inbox_size&#160;:&#160;<a class="el" href="appmessage_8c.html#a4d30d3a0469bc1868ff835d7ec6b140e">appmessage.c</a></li>
 <li>s_keep_all&#160;:&#160;<a class="el" href="health__hrv_8c.html#a3a2392ea513225daa7078cdb71928cbd">health_hrv.c</a></li>
+<li>s_kept_text&#160;:&#160;<a class="el" href="appmessage_8c.html#a0e4cc8d7bda8e9ed7e338dc1a417a639">appmessage.c</a></li>
 <li>s_last_min&#160;:&#160;<a class="el" href="health__hr__day_8c.html#a8edbb611e8d38fd3296c3cdc8e3c21e3">health_hr_day.c</a></li>
 <li>s_last_text&#160;:&#160;<a class="el" href="engine_8c.html#a3d49692c74bd5279da1b848ad2265459">engine.c</a></li>
 <li>s_layers&#160;:&#160;<a class="el" href="engine_8c.html#a3fa7e2e9379aa307aa925cddced90a7d">engine.c</a></li>
 <li>s_list&#160;:&#160;<a class="el" href="store__cadence_8c.html#a34430e955454940bcf64454c4c01dfc4">store_cadence.c</a></li>
+<li>s_listening&#160;:&#160;<a class="el" href="wake_8c.html#ac5e655dc46c3ca32e95ba70de6b4235f">wake.c</a></li>
 <li>s_live&#160;:&#160;<a class="el" href="health__hr__history_8c.html#a86591675781beec649ac9e8db3485c4f">health_hr_history.c</a>, <a class="el" href="health__hrv_8c.html#a86591675781beec649ac9e8db3485c4f">health_hrv.c</a>, <a class="el" href="health__store_8c.html#a86591675781beec649ac9e8db3485c4f">health_store.c</a>, <a class="el" href="location__store_8c.html#a86591675781beec649ac9e8db3485c4f">location_store.c</a>, <a class="el" href="system__store_8c.html#a86591675781beec649ac9e8db3485c4f">system_store.c</a></li>
 <li>s_live_redraw&#160;:&#160;<a class="el" href="health__hrv_8c.html#a6c33dbe33460784c1fab01e4cbfe9070">health_hrv.c</a></li>
 <li>s_log&#160;:&#160;<a class="el" href="health__hrv_8c.html#a5ef77755d7fa4a69b8bbf13431d29220">health_hrv.c</a></li>
 <li>s_long_text&#160;:&#160;<a class="el" href="appmessage_8c.html#a482a72297a6098cbfdda3d77857362c5">appmessage.c</a></li>
+<li>s_long_texts&#160;:&#160;<a class="el" href="appmessage_8c.html#a8be7735512c9970eeb554a284f1fa188">appmessage.c</a></li>
+<li>s_look&#160;:&#160;<a class="el" href="wake_8c.html#a92ae7782d9825f011ece7abf48588f3f">wake.c</a></li>
 <li>s_measured_at&#160;:&#160;<a class="el" href="health__hrv_8c.html#a3120fa28716868a7c09e026ffc878775">health_hrv.c</a></li>
 <li>s_minute&#160;:&#160;<a class="el" href="dev__walk_8c.html#ab5090bdb6421b46ebdbb010b88a0dae2">dev_walk.c</a></li>
 <li>s_mode&#160;:&#160;<a class="el" href="dev__walk_8c.html#a0dfed1fc4a58a0b8d59b3c8cfc20b767">dev_walk.c</a></li>
@@ -289,7 +300,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('globals_vars.h
 <li>s_reconnect&#160;:&#160;<a class="el" href="system__store_8c.html#aa5f439ff5804491818cbb8d665f2b0f4">system_store.c</a></li>
 <li>s_resources&#160;:&#160;<a class="el" href="fonts_8c.html#a47aabf2b33ad683b29143f2ff7d8b72e">fonts.c</a></li>
 <li>s_rest&#160;:&#160;<a class="el" href="dev__walk_8c.html#a98921b1adb1a49cb0b5a46fd09532248">dev_walk.c</a></li>
+<li>s_rest_date&#160;:&#160;<a class="el" href="dev__walk_8c.html#a783ee4999c8e87981cea43a7c6276e1a">dev_walk.c</a></li>
 <li>s_rest_picks&#160;:&#160;<a class="el" href="dev__walk_8c.html#a16cc87be5d34ca09cdcd572bac330b36">dev_walk.c</a></li>
+<li>s_resume&#160;:&#160;<a class="el" href="wake_8c.html#ac671a69ff65e0d450bd255e13afed7ea">wake.c</a></li>
 <li>s_retry_timer&#160;:&#160;<a class="el" href="appmessage_8c.html#a1c284c34e48865d6cc11ec3e4f893a1e">appmessage.c</a></li>
 <li>s_run&#160;:&#160;<a class="el" href="health__hrv_8c.html#aa3c21f0ec1e161155b8b2fe7cb2e5291">health_hrv.c</a></li>
 <li>s_sampling&#160;:&#160;<a class="el" href="health__hrv_8c.html#a8d4a86d5635c31a11d143e4fd123c9e7">health_hrv.c</a></li>
@@ -303,6 +316,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('globals_vars.h
 <li>s_sleep&#160;:&#160;<a class="el" href="health__store_8c.html#a60233dc911b0cddbb4943118bdcd6a49">health_store.c</a></li>
 <li>s_sleep_h&#160;:&#160;<a class="el" href="goals_8c.html#a58dc799937a849ec40d39be07d13bf8e">goals.c</a></li>
 <li>s_slots&#160;:&#160;<a class="el" href="engine_8c.html#ab47e3dffda0fb3da71f5308551ff8937">engine.c</a>, <a class="el" href="fonts_8c.html#a2f1b45eaa59b3a595fb8fc1eae4db075">fonts.c</a></li>
+<li>s_started&#160;:&#160;<a class="el" href="wake_8c.html#ac1a2a666632a732eeb2dbfa5711cef33">wake.c</a></li>
 <li>s_started_live&#160;:&#160;<a class="el" href="time__store_8c.html#a6e2284b49afe24146fe3b58cce5128c9">time_store.c</a></li>
 <li>s_state&#160;:&#160;<a class="el" href="calendar__store_8c.html#a5cec17681bdc44c7f6b9742712dacf24">calendar_store.c</a>, <a class="el" href="health__store_8c.html#a864af5e865991c4e111dc08d165206ea">health_store.c</a>, <a class="el" href="location__store_8c.html#ae7f03baf77e513f445e5b03585e4987e">location_store.c</a>, <a class="el" href="system__store_8c.html#a6ecec114912b30fcb280cd55636369b6">system_store.c</a>, <a class="el" href="weather__store_8c.html#a2a3db4bc36fd168193b20a09c608c773">weather_store.c</a></li>
 <li>s_states&#160;:&#160;<a class="el" href="fonts_8c.html#a2432dfac9ba36284dd7b0fc32b077d01">fonts.c</a></li>

@@ -74,36 +74,40 @@
   })();
 </script>
 <!-- site-bar head -->
+<link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="../site-bar.css">
 <!-- /site-bar head -->
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
 <nav class="site-bar" aria-label="Docs site">
-  <a class="site-bar-home" href="../index.html">
-    <img src="../logo.svg" alt="" width="22" height="22" />
-    <span>Pebble App Framework</span>
-  </a>
-  <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
-    <option value="main" selected>main</option>
-  </select>
-  <div class="site-bar-links">
-    <a data-section="how" href="../how/index.html">How It Works</a>
-    <a data-section="paf" href="../paf/index.html">CLI</a>
-    <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
-    <a data-section="ts" href="../ts/index.html">Phone API</a>
-    <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
-    <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
-  </div>
-  <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework">
-    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-      <path
-        d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
-      />
-    </svg>
-    <span>GitHub</span>
-  </a>
-  <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
+  <a class="site-bar-home" href="../index.html">Pebble App Framework</a>
+  <span class="site-bar-hatch" aria-hidden="true"></span>
+  <details class="site-bar-sections" open>
+    <summary><span class="site-bar-here">Device API</span><span class="site-bar-fold">Sections</span></summary>
+    <div class="site-bar-links">
+      <a data-section="how" href="../how/index.html">How It Works</a>
+      <a data-section="paf" href="../paf/index.html">CLI</a>
+      <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
+      <a data-section="ts" href="../ts/index.html">Phone API</a>
+      <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
+      <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
+    </div>
+  </details>
+  <script src="../site-bar.js"></script>
+  <div class="site-bar-tools">
+    <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
+      <option value="main" selected>main</option>
+    </select>
+    <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <path
+          d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
+        />
+      </svg>
+      <span>GitHub</span>
+    </a>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
   <svg viewBox="0 0 14 14" aria-hidden="true">
     <rect class="edge" x="0.75" y="0.75" width="12.5" height="12.5" />
     <rect class="theme-toggle-lit" x="3" y="3" width="4" height="8" />
@@ -111,6 +115,7 @@
   <span class="theme-toggle-label">Theme</span>
 </button>
 
+  </div>
 </nav>
 <div id="titlearea">
 <div id="projectname"><a href="index.html">Pebble App Framework: Device API</a></div>
@@ -197,29 +202,30 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('health__store_
 <a href="health__store__parts_8h.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
 <div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#pragma once</span></div>
 <div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &lt;pebble.h&gt;</span></div>
-<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span></div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span></div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="keywordtype">void</span> <a class="code hl_function" href="group__lib__stores.html#ga91ad7f45647093a68eb19f67e6605c26">health_store_redraw</a>(<span class="keywordtype">void</span>);</div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span></div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>time_t <a class="code hl_function" href="group__lib__stores.html#ga0ea9c8677cce316fa3d469d08faafc52">health_hour_start</a>(<span class="keyword">const</span> <span class="keyword">struct</span> tm *today, <span class="keywordtype">int</span> hour);</div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span> </div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span><span class="preprocessor">#if defined(PBL_HEALTH)</span><span class="preprocessor"></span></div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span><span class="keywordtype">bool</span> <a class="code hl_function" href="group__lib__stores.html#gab3d46e137f1e65f3e36baf89f1557b87">health_metric_available</a>(HealthMetric metric, time_t start, time_t end);</div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span></div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>HealthMinuteData *<a class="code hl_function" href="group__lib__stores.html#gac028dda967096a1c36f3deff186a846c">health_scratch_take</a>(<span class="keywordtype">int</span> records);</div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span></div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno"><a class="line" href="group__lib__stores.html#ga67ca3e59cfbc387a8cc491a82a19a3a5">   63</a></span><span class="keyword">typedef</span> void (*<a class="code hl_typedef" href="group__lib__stores.html#ga67ca3e59cfbc387a8cc491a82a19a3a5">MinuteRecordFn</a>)(<span class="keywordtype">int</span> hour, <span class="keyword">const</span> HealthMinuteData *record, <span class="keywordtype">void</span> *context);</div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span></div>
-<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span><span class="keywordtype">bool</span> <a class="code hl_function" href="group__lib__stores.html#gaf18cc0c1c6259577a616c734457c2f40">health_walk_minute_log</a>(<span class="keyword">const</span> <span class="keyword">struct</span> tm *local, <span class="keywordtype">int</span> first_hour, <span class="keywordtype">int</span> end_hour, time_t until,</div>
-<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>                            <a class="code hl_typedef" href="group__lib__stores.html#ga67ca3e59cfbc387a8cc491a82a19a3a5">MinuteRecordFn</a> each, <span class="keywordtype">void</span> *context);</div>
-<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span></div>
-<div class="ttc" id="agroup__lib__stores_html_ga0ea9c8677cce316fa3d469d08faafc52"><div class="ttname"><a href="group__lib__stores.html#ga0ea9c8677cce316fa3d469d08faafc52">health_hour_start</a></div><div class="ttdeci">time_t health_hour_start(const struct tm *today, int hour)</div><div class="ttdoc">When a local hour of today starts.</div><div class="ttdef"><b>Definition</b> health_store.c:135</div></div>
-<div class="ttc" id="agroup__lib__stores_html_ga67ca3e59cfbc387a8cc491a82a19a3a5"><div class="ttname"><a href="group__lib__stores.html#ga67ca3e59cfbc387a8cc491a82a19a3a5">MinuteRecordFn</a></div><div class="ttdeci">void(*) MinuteRecordFn(int hour, const HealthMinuteData *record, void *context)</div><div class="ttdoc">Called for each good record a walk of the minute log finds.</div><div class="ttdef"><b>Definition</b> health_store_parts.h:63</div></div>
-<div class="ttc" id="agroup__lib__stores_html_ga91ad7f45647093a68eb19f67e6605c26"><div class="ttname"><a href="group__lib__stores.html#ga91ad7f45647093a68eb19f67e6605c26">health_store_redraw</a></div><div class="ttdeci">void health_store_redraw(void)</div><div class="ttdoc">Asks the face to redraw, for a part whose own timer changed what it holds.</div><div class="ttdef"><b>Definition</b> health_store.c:459</div></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &quot;<a class="code" href="time__store_8h.html">io/stores/time_store.h</a>&quot;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="keywordtype">void</span> <a class="code hl_function" href="group__lib__stores.html#ga91ad7f45647093a68eb19f67e6605c26">health_store_redraw</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span> </div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span> </div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="preprocessor">#if defined(PBL_HEALTH)</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span><span class="keywordtype">bool</span> <a class="code hl_function" href="group__lib__stores.html#gab3d46e137f1e65f3e36baf89f1557b87">health_metric_available</a>(HealthMetric metric, time_t start, time_t end);</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span></div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>HealthMinuteData *<a class="code hl_function" href="group__lib__stores.html#gac028dda967096a1c36f3deff186a846c">health_scratch_take</a>(<span class="keywordtype">int</span> records);</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span></div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno"><a class="line" href="group__lib__stores.html#ga67ca3e59cfbc387a8cc491a82a19a3a5">   53</a></span><span class="keyword">typedef</span> void (*<a class="code hl_typedef" href="group__lib__stores.html#ga67ca3e59cfbc387a8cc491a82a19a3a5">MinuteRecordFn</a>)(<span class="keywordtype">int</span> hour, <span class="keyword">const</span> HealthMinuteData *record, <span class="keywordtype">void</span> *context);</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span></div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span><span class="keywordtype">bool</span> <a class="code hl_function" href="group__lib__stores.html#gaf18cc0c1c6259577a616c734457c2f40">health_walk_minute_log</a>(<span class="keyword">const</span> <span class="keyword">struct</span> tm *local, <span class="keywordtype">int</span> first_hour, <span class="keywordtype">int</span> end_hour, time_t until,</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>                            <a class="code hl_typedef" href="group__lib__stores.html#ga67ca3e59cfbc387a8cc491a82a19a3a5">MinuteRecordFn</a> each, <span class="keywordtype">void</span> *context);</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span></div>
+<div class="ttc" id="agroup__lib__stores_html_ga67ca3e59cfbc387a8cc491a82a19a3a5"><div class="ttname"><a href="group__lib__stores.html#ga67ca3e59cfbc387a8cc491a82a19a3a5">MinuteRecordFn</a></div><div class="ttdeci">void(*) MinuteRecordFn(int hour, const HealthMinuteData *record, void *context)</div><div class="ttdoc">Called for each good record a walk of the minute log finds.</div><div class="ttdef"><b>Definition</b> health_store_parts.h:53</div></div>
+<div class="ttc" id="agroup__lib__stores_html_ga91ad7f45647093a68eb19f67e6605c26"><div class="ttname"><a href="group__lib__stores.html#ga91ad7f45647093a68eb19f67e6605c26">health_store_redraw</a></div><div class="ttdeci">void health_store_redraw(void)</div><div class="ttdoc">Asks the face to redraw, for a part whose own timer changed what it holds.</div><div class="ttdef"><b>Definition</b> health_store.c:456</div></div>
 <div class="ttc" id="agroup__lib__stores_html_gab3d46e137f1e65f3e36baf89f1557b87"><div class="ttname"><a href="group__lib__stores.html#gab3d46e137f1e65f3e36baf89f1557b87">health_metric_available</a></div><div class="ttdeci">bool health_metric_available(HealthMetric metric, time_t start, time_t end)</div><div class="ttdoc">Whether the watch actually has a reading for a metric over a time span.</div><div class="ttdef"><b>Definition</b> health_store.c:69</div></div>
-<div class="ttc" id="agroup__lib__stores_html_gac028dda967096a1c36f3deff186a846c"><div class="ttname"><a href="group__lib__stores.html#gac028dda967096a1c36f3deff186a846c">health_scratch_take</a></div><div class="ttdeci">HealthMinuteData * health_scratch_take(int records)</div><div class="ttdoc">Allocate scratch room for a minute-history read, off the heap for the length of the read rather than ...</div><div class="ttdef"><b>Definition</b> health_store.c:128</div></div>
-<div class="ttc" id="agroup__lib__stores_html_gaf18cc0c1c6259577a616c734457c2f40"><div class="ttname"><a href="group__lib__stores.html#gaf18cc0c1c6259577a616c734457c2f40">health_walk_minute_log</a></div><div class="ttdeci">bool health_walk_minute_log(const struct tm *local, int first_hour, int end_hour, time_t until, MinuteRecordFn each, void *context)</div><div class="ttdoc">Walks the watch&#39;s minute log over today&#39;s hours and hands each good record, with the hour it falls in...</div><div class="ttdef"><b>Definition</b> health_store.c:147</div></div>
+<div class="ttc" id="agroup__lib__stores_html_gac028dda967096a1c36f3deff186a846c"><div class="ttname"><a href="group__lib__stores.html#gac028dda967096a1c36f3deff186a846c">health_scratch_take</a></div><div class="ttdeci">HealthMinuteData * health_scratch_take(int records)</div><div class="ttdoc">Allocate scratch room for a minute-history read, off the heap for the length of the read rather than ...</div><div class="ttdef"><b>Definition</b> health_store.c:129</div></div>
+<div class="ttc" id="agroup__lib__stores_html_gaf18cc0c1c6259577a616c734457c2f40"><div class="ttname"><a href="group__lib__stores.html#gaf18cc0c1c6259577a616c734457c2f40">health_walk_minute_log</a></div><div class="ttdeci">bool health_walk_minute_log(const struct tm *local, int first_hour, int end_hour, time_t until, MinuteRecordFn each, void *context)</div><div class="ttdoc">Walks the watch&#39;s minute log over today&#39;s hours and hands each good record, with the hour it falls in...</div><div class="ttdef"><b>Definition</b> health_store.c:137</div></div>
+<div class="ttc" id="atime__store_8h_html"><div class="ttname"><a href="time__store_8h.html">time_store.h</a></div><div class="ttdoc">Active time store. It owns the tickers (the minute tick, the swatch .beats AppTimer,...</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

@@ -74,36 +74,40 @@
   })();
 </script>
 <!-- site-bar head -->
+<link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="../site-bar.css">
 <!-- /site-bar head -->
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
 <nav class="site-bar" aria-label="Docs site">
-  <a class="site-bar-home" href="../index.html">
-    <img src="../logo.svg" alt="" width="22" height="22" />
-    <span>Pebble App Framework</span>
-  </a>
-  <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
-    <option value="main" selected>main</option>
-  </select>
-  <div class="site-bar-links">
-    <a data-section="how" href="../how/index.html">How It Works</a>
-    <a data-section="paf" href="../paf/index.html">CLI</a>
-    <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
-    <a data-section="ts" href="../ts/index.html">Phone API</a>
-    <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
-    <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
-  </div>
-  <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework">
-    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-      <path
-        d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
-      />
-    </svg>
-    <span>GitHub</span>
-  </a>
-  <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
+  <a class="site-bar-home" href="../index.html">Pebble App Framework</a>
+  <span class="site-bar-hatch" aria-hidden="true"></span>
+  <details class="site-bar-sections" open>
+    <summary><span class="site-bar-here">Device API</span><span class="site-bar-fold">Sections</span></summary>
+    <div class="site-bar-links">
+      <a data-section="how" href="../how/index.html">How It Works</a>
+      <a data-section="paf" href="../paf/index.html">CLI</a>
+      <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
+      <a data-section="ts" href="../ts/index.html">Phone API</a>
+      <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
+      <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
+    </div>
+  </details>
+  <script src="../site-bar.js"></script>
+  <div class="site-bar-tools">
+    <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
+      <option value="main" selected>main</option>
+    </select>
+    <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <path
+          d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
+        />
+      </svg>
+      <span>GitHub</span>
+    </a>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
   <svg viewBox="0 0 14 14" aria-hidden="true">
     <rect class="edge" x="0.75" y="0.75" width="12.5" height="12.5" />
     <rect class="theme-toggle-lit" x="3" y="3" width="4" height="8" />
@@ -111,6 +115,7 @@
   <span class="theme-toggle-label">Theme</span>
 </button>
 
+  </div>
 </nav>
 <div id="titlearea">
 <div id="projectname"><a href="index.html">Pebble App Framework: Device API</a></div>
@@ -218,15 +223,21 @@ Functions</h2></td></tr>
 <tr class="memitem:aa9b17bd6491a4fb807f99fb1b0a66a40" id="r_aa9b17bd6491a4fb807f99fb1b0a66a40"><td class="memItemLeft">static uint8_t&#160;</td><td class="memItemRight"><a class="el" href="#aa9b17bd6491a4fb807f99fb1b0a66a40">px_alpha</a> (GBitmapFormat fmt, const uint8_t *data, const GColor *palette, int x)</td></tr>
 <tr class="memdesc:aa9b17bd6491a4fb807f99fb1b0a66a40"><td class="mdescLeft">&#160;</td><td class="mdescRight">Alpha of a single pixel, 0 to 3, across the bitmap formats the colour platforms produce.  <br /></td></tr>
 <tr class="memitem:gabad4c43378e5bd3628da4131b2343ad5" id="r_gabad4c43378e5bd3628da4131b2343ad5"><td class="memItemLeft"><a class="el" href="structIconMargins.html">IconMargins</a>&#160;</td><td class="memItemRight"><a class="el" href="group__lib__ui.html#gabad4c43378e5bd3628da4131b2343ad5">icon_margins_of</a> (GBitmap *bmp)</td></tr>
-<tr class="memdesc:gabad4c43378e5bd3628da4131b2343ad5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Measures the transparent margins of any bitmap, for icons that live outside the shared cache such as a weather picture that reloads as the weather changes. All zero when auto-trim is off or the bitmap is NULL.  <br /></td></tr>
-<tr class="memitem:a32eefcee2acfc95d12d224bbafa8f564" id="r_a32eefcee2acfc95d12d224bbafa8f564"><td class="memItemLeft">static GBitmap *&#160;</td><td class="memItemRight"><a class="el" href="#a32eefcee2acfc95d12d224bbafa8f564">load_packed</a> (uint32_t res)</td></tr>
-<tr class="memdesc:a32eefcee2acfc95d12d224bbafa8f564"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loads one icon out of a pack, as the same two bit picture the SDK makes of a white icon.  <br /></td></tr>
+<tr class="memdesc:gabad4c43378e5bd3628da4131b2343ad5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Measures the transparent margins of any bitmap, for icons that live outside the shared cache such as a weather picture that reloads as the weather changes. All zero when the bitmap is NULL or fully see-through.  <br /></td></tr>
+<tr class="memitem:a2934bbf73d3fc29ad4abc66c8ab0dc6f" id="r_a2934bbf73d3fc29ad4abc66c8ab0dc6f"><td class="memItemLeft">static GBitmap *&#160;</td><td class="memItemRight"><a class="el" href="#a2934bbf73d3fc29ad4abc66c8ab0dc6f">load_packed</a> (uint32_t res, bool *no_room)</td></tr>
+<tr class="memdesc:a2934bbf73d3fc29ad4abc66c8ab0dc6f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loads one icon out of a pack, as the same two bit picture the SDK makes of a white icon.  <br /></td></tr>
+<tr class="memitem:aeeb8ab5406e622f1fae42501226eab36" id="r_aeeb8ab5406e622f1fae42501226eab36"><td class="memItemLeft">static GBitmap *&#160;</td><td class="memItemRight"><a class="el" href="#aeeb8ab5406e622f1fae42501226eab36">load_icon</a> (uint32_t res, bool *no_room)</td></tr>
+<tr class="memdesc:aeeb8ab5406e622f1fae42501226eab36"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loads one icon, from a pack or from its own resource.  <br /></td></tr>
+<tr class="memitem:a326db277ceed74cbd4f3349faa7f7669" id="r_a326db277ceed74cbd4f3349faa7f7669"><td class="memItemLeft">static uint8_t&#160;</td><td class="memItemRight"><a class="el" href="#a326db277ceed74cbd4f3349faa7f7669">coldest</a> (void)</td></tr>
+<tr class="memdesc:a326db277ceed74cbd4f3349faa7f7669"><td class="mdescLeft">&#160;</td><td class="mdescRight">The entry nothing has asked for the longest, the one with the lowest stamp.  <br /></td></tr>
+<tr class="memitem:a8598f6d8d65180e911480a8114d681ff" id="r_a8598f6d8d65180e911480a8114d681ff"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a8598f6d8d65180e911480a8114d681ff">drop_entry</a> (uint8_t index)</td></tr>
+<tr class="memdesc:a8598f6d8d65180e911480a8114d681ff"><td class="mdescLeft">&#160;</td><td class="mdescRight">Frees one entry's picture and moves the last entry into its place.  <br /></td></tr>
 <tr class="memitem:aaa420ba9eb1f45c44be31a81a75e521c" id="r_aaa420ba9eb1f45c44be31a81a75e521c"><td class="memItemLeft">static <a class="el" href="structIconEntry.html">IconEntry</a> *&#160;</td><td class="memItemRight"><a class="el" href="#aaa420ba9eb1f45c44be31a81a75e521c">icon_entry</a> (uint32_t res)</td></tr>
 <tr class="memdesc:aaa420ba9eb1f45c44be31a81a75e521c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finds or loads the cache entry for a resource id.  <br /></td></tr>
 <tr class="memitem:ga7968af6a0c5eadec10e501121ec97760" id="r_ga7968af6a0c5eadec10e501121ec97760"><td class="memItemLeft">GBitmap *&#160;</td><td class="memItemRight"><a class="el" href="group__lib__ui.html#ga7968af6a0c5eadec10e501121ec97760">icon_get</a> (uint32_t res)</td></tr>
 <tr class="memdesc:ga7968af6a0c5eadec10e501121ec97760"><td class="mdescLeft">&#160;</td><td class="mdescRight">Hands back an icon picture from the cache, loading it the first time it is asked for.  <br /></td></tr>
 <tr class="memitem:ga2040f8e16081e8b48289641c6914c73f" id="r_ga2040f8e16081e8b48289641c6914c73f"><td class="memItemLeft"><a class="el" href="structIconMargins.html">IconMargins</a>&#160;</td><td class="memItemRight"><a class="el" href="group__lib__ui.html#ga2040f8e16081e8b48289641c6914c73f">icon_margins</a> (uint32_t res)</td></tr>
-<tr class="memdesc:ga2040f8e16081e8b48289641c6914c73f"><td class="mdescLeft">&#160;</td><td class="mdescRight">The measured transparent margins of a cached icon. Loads and measures it the first time, then returns the cached numbers. All zero when auto-trim is off or the icon could not load.  <br /></td></tr>
+<tr class="memdesc:ga2040f8e16081e8b48289641c6914c73f"><td class="mdescLeft">&#160;</td><td class="mdescRight">The measured transparent margins of a cached icon. Loads and measures it the first time, then returns the cached numbers. All zero when the icon could not load.  <br /></td></tr>
 <tr class="memitem:gaa15abf7931b6be2b608974a6c263c56e" id="r_gaa15abf7931b6be2b608974a6c263c56e"><td class="memItemLeft">GSize&#160;</td><td class="memItemRight"><a class="el" href="group__lib__ui.html#gaa15abf7931b6be2b608974a6c263c56e">icon_size</a> (uint32_t res)</td></tr>
 <tr class="memdesc:gaa15abf7931b6be2b608974a6c263c56e"><td class="mdescLeft">&#160;</td><td class="mdescRight">The size of an icon in pixels. Gives back GSize(0,0) if it could not load.  <br /></td></tr>
 <tr class="memitem:gab859f1d276edd74cad316c2b811d79cc" id="r_gab859f1d276edd74cad316c2b811d79cc"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group__lib__ui.html#gab859f1d276edd74cad316c2b811d79cc">icon_align_trim</a> (GAlign align, <a class="el" href="structIconMargins.html">IconMargins</a> m, int *trim_dx, int *trim_dy)</td></tr>
@@ -262,12 +273,73 @@ static uint8_t&#160;</td><td class="memItemRight"><b>s_cache_count</b></td></tr>
 </div><div class="memdoc">
 
 <p>How many distinct icons the cache holds at once. </p>
-<p>It has to cover every icon one redraw touches. A busy layout, two eight column forecast strips with a pair of two icon panels under them, touches 20, so 24 leaves a little room. Past that the cache still works but thrashes. A redraw walks its icons in the same order every time, so the coldest entry is always the next one wanted, and every lookup reloads the resource and rescans its margins. A reload that fails on a busy heap leaves that icon blank.</p>
-<p>Icons nothing draws any more, such as the moon glyphs of days gone by, are what gets dropped. A face that draws more at once sets its own cap in its appinfo's <span class="tt">defines</span>. </p>
+<p>It has to cover every icon one redraw touches. A busy layout, two eight column forecast strips with a pair of two icon panels under them, touches 20, so 24 leaves a little room. Past that the cache still works but thrashes. A redraw walks its icons in the same order every time, so the coldest entry is always the next one wanted, and every lookup reloads the resource and rescans its margins.</p>
+<p>Icons nothing draws any more, such as the moon glyphs of days gone by, are what gets dropped. A face that draws more at once sets its own cap in its appinfo's <span class="tt">defines</span>. A load that fails on a busy heap drops the coldest icons one at a time until it fits, so a cache that never fills still gives way to the icon being drawn. </p>
 
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="a326db277ceed74cbd4f3349faa7f7669" name="a326db277ceed74cbd4f3349faa7f7669"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a326db277ceed74cbd4f3349faa7f7669">&#9670;&#160;</a></span>coldest()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t coldest </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The entry nothing has asked for the longest, the one with the lowest stamp. </p>
+<dl class="section return"><dt>Returns</dt><dd>Its index. The cache has to hold at least one entry. </dd></dl>
+
+</div>
+</div>
+<a id="a8598f6d8d65180e911480a8114d681ff" name="a8598f6d8d65180e911480a8114d681ff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8598f6d8d65180e911480a8114d681ff">&#9670;&#160;</a></span>drop_entry()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void drop_entry </td>
+          <td>(</td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>index</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Frees one entry's picture and moves the last entry into its place. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">index</td><td>The entry. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="aaa420ba9eb1f45c44be31a81a75e521c" name="aaa420ba9eb1f45c44be31a81a75e521c"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aaa420ba9eb1f45c44be31a81a75e521c">&#9670;&#160;</a></span>icon_entry()</h2>
 
@@ -303,8 +375,47 @@ static uint8_t&#160;</td><td class="memItemRight"><b>s_cache_count</b></td></tr>
 
 </div>
 </div>
-<a id="a32eefcee2acfc95d12d224bbafa8f564" name="a32eefcee2acfc95d12d224bbafa8f564"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a32eefcee2acfc95d12d224bbafa8f564">&#9670;&#160;</a></span>load_packed()</h2>
+<a id="aeeb8ab5406e622f1fae42501226eab36" name="aeeb8ab5406e622f1fae42501226eab36"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeeb8ab5406e622f1fae42501226eab36">&#9670;&#160;</a></span>load_icon()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">GBitmap * load_icon </td>
+          <td>(</td>
+          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>res</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool *</td>          <td class="paramname"><span class="paramname"><em>no_room</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Loads one icon, from a pack or from its own resource. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir"></td><td class="paramname">res</td><td>The resource id. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">no_room</td><td>Set true when the load failed for want of heap, and left alone otherwise. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The picture, or NULL when it did not load. </dd></dl>
+
+</div>
+</div>
+<a id="a2934bbf73d3fc29ad4abc66c8ab0dc6f" name="a2934bbf73d3fc29ad4abc66c8ab0dc6f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2934bbf73d3fc29ad4abc66c8ab0dc6f">&#9670;&#160;</a></span>load_packed()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -315,8 +426,12 @@ static uint8_t&#160;</td><td class="memItemRight"><b>s_cache_count</b></td></tr>
         <tr>
           <td class="memname">GBitmap * load_packed </td>
           <td>(</td>
-          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>res</em></span></td><td>)</td>
+          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>res</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype">bool *</td>          <td class="paramname"><span class="paramname"><em>no_room</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -329,7 +444,8 @@ static uint8_t&#160;</td><td class="memItemRight"><b>s_cache_count</b></td></tr>
 <p>Loads one icon out of a pack, as the same two bit picture the SDK makes of a white icon. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">res</td><td>An ICON_IN_PACK id. </td></tr>
+    <tr><td class="paramdir"></td><td class="paramname">res</td><td>An ICON_IN_PACK id. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">no_room</td><td>Set true when the load failed for want of heap, and left alone otherwise. </td></tr>
   </table>
   </dd>
 </dl>

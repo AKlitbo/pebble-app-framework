@@ -15,6 +15,5 @@ var searchData=
   ['inked_12',['inked',['../ring__words_8c.html#aaf6f9efc5c1093011e0c3ae3f8d59670',1,'ring_words.c']]],
   ['is_5fleap_13',['is_leap',['../date_8c.html#a506f07c45946335c5ec3a88e78ca5e78',1,'date.c']]],
   ['is_5flegal_14',['is_legal',['../settings_8c.html#ae0d9630a4e939723991708cd2264a602',1,'settings.c']]],
-  ['is_5fneeded_15',['is_needed',['../frame__index_8c.html#ae37ef88fbd0ae0fba93b0e429d9ec126',1,'frame_index.c']]],
-  ['is_5freading_16',['is_reading',['../nightsched_8c.html#a840b33a21a7d32f781afb123a040d488',1,'nightsched.c']]]
+  ['is_5freading_15',['is_reading',['../nightsched_8c.html#a840b33a21a7d32f781afb123a040d488',1,'nightsched.c']]]
 ];

@@ -22,5 +22,6 @@ var searchData=
   ['progress_5fweek_5fpct_19',['progress_week_pct',['../group__lib__core.html#gac822689c2904663255c09ddb723a262b',1,'progress_week_pct(int wday, int week_start, int hour, int min, int sec):&#160;progress.c'],['../group__lib__core.html#gac822689c2904663255c09ddb723a262b',1,'progress_week_pct(int wday, int week_start, int hour, int min, int sec):&#160;progress.c']]],
   ['progress_5fyear_5fpct_20',['progress_year_pct',['../group__lib__core.html#gaba8a9ff681b5347fdfe7ece5ca772dc1',1,'progress_year_pct(int year, int yday, int hour, int min, int sec):&#160;progress.c'],['../group__lib__core.html#gaba8a9ff681b5347fdfe7ece5ca772dc1',1,'progress_year_pct(int year, int yday, int hour, int min, int sec):&#160;progress.c']]],
   ['pump_21',['pump',['../appmessage_8c.html#a5f7778c42828f5ddb907706658b382e8',1,'appmessage.c']]],
-  ['px_5falpha_22',['px_alpha',['../icon__cache_8c.html#aa9b17bd6491a4fb807f99fb1b0a66a40',1,'icon_cache.c']]]
+  ['put_5floaded_22',['put_loaded',['../font__slots_8c.html#a7b934562bbf80d7f857049153c8dd9ba',1,'font_slots.c']]],
+  ['px_5falpha_23',['px_alpha',['../icon__cache_8c.html#aa9b17bd6491a4fb807f99fb1b0a66a40',1,'icon_cache.c']]]
 ];

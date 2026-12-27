@@ -1,8 +1,12 @@
 var searchData=
 [
-  ['id_0',['id',['../structFrameSlot.html#a0d73740d51bd8ebd95c290c2ef8bc6ce',1,'FrameSlot::id'],['../structFrameTransfer.html#a48cc41bc3e22cae4eb1ae8a3661a848c',1,'FrameTransfer::id'],['../structFrameHold.html#ab4956df1d291480eebfffa4b1bbb818d',1,'FrameHold::id'],['../structFrameKey.html#a671ac2899d58ae4e8c4130fb44bbb152',1,'FrameKey::id'],['../structFrameChunk.html#a4145039efcacd29976b3f57e7bd08a94',1,'FrameChunk::id'],['../structBundledFrame.html#a23ce74c14a816d8593298f01f10406f4',1,'BundledFrame::id'],['../structSettingField.html#aec798b7f3491ac6acec2d2188063e15b',1,'SettingField::id']]],
-  ['in_5fdays_1',['in_days',['../structDevEvent.html#a17aca433948ba72facd6ed775dbd2708',1,'DevEvent']]],
-  ['in_5fminutes_2',['in_minutes',['../structDevEvent.html#ada6cd3b717cc6cab6c4bf651e9e8257e',1,'DevEvent']]],
-  ['index_5fkey_3',['index_key',['../structFrameLinkConfig.html#a966304901fa5d06ab435e863136bf26d',1,'FrameLinkConfig']]],
-  ['inflight_4',['inflight',['../structOutboxQueue.html#a862c21cc48afbee03d844a6d56a404f0',1,'OutboxQueue']]]
+  ['icon_0',['icon',['../structDevReadingStrip.html#a65bbb538e2f1b43f3127efbcf1fd6812',1,'DevReadingStrip']]],
+  ['icon_5fresource_1',['icon_resource',['../structReadingsSeed.html#af1e0b3569eb0cbd24f3738b1f740607e',1,'ReadingsSeed']]],
+  ['icon_5fsize_2',['icon_size',['../structReadingsConfig.html#ac75040cef46638bb6178186655df5622',1,'ReadingsConfig']]],
+  ['icon_5ftint_3',['icon_tint',['../structReadingsSeed.html#a350f4fe6068069e5fe7f873e6b6a460d',1,'ReadingsSeed']]],
+  ['iconless_4',['iconless',['../structReadingsConfig.html#a2756cb47cb6a2ea1fd6a9c9a449ad1aa',1,'ReadingsConfig']]],
+  ['id_5',['id',['../structSettingField.html#aec798b7f3491ac6acec2d2188063e15b',1,'SettingField::id'],['../structDevVariant.html#abdfcfc99dd4649fb64940bff9a95dd22',1,'DevVariant::id']]],
+  ['in_5fdays_6',['in_days',['../structDevEvent.html#a17aca433948ba72facd6ed775dbd2708',1,'DevEvent::in_days'],['../structDevReadingStrip.html#ac8ae4538a3bf40ff3bd2544196f80c45',1,'DevReadingStrip::in_days']]],
+  ['in_5fminutes_7',['in_minutes',['../structDevEvent.html#ada6cd3b717cc6cab6c4bf651e9e8257e',1,'DevEvent']]],
+  ['inflight_8',['inflight',['../structOutboxQueue.html#a862c21cc48afbee03d844a6d56a404f0',1,'OutboxQueue']]]
 ];

@@ -3,6 +3,8 @@ var settings_8h =
     [ "SETTINGS_BLOB", "group__lib__settings.html#ga3af4893cdd074306b3fcc30df1cb8a00", null ],
     [ "SETTINGS_BLOB_SIZE", "group__lib__settings.html#ga9f418302396c6aa0b9d2bc9a2e75a9b0", null ],
     [ "SETTINGS_FIRST_SIZE_", "group__lib__settings.html#ga8db432ced131d3416a56b8de4dd53bc2", null ],
+    [ "SETTINGS_PANELS_FIRST_KEY", "group__lib__settings.html#ga88d1fd1a0e30e6f2a563434935f386bd", null ],
+    [ "SETTINGS_PANELS_KEY_COUNT", "group__lib__settings.html#ga60a3929e4db4ffc379eacc864a60c8fb", null ],
     [ "SETTINGS_PLUGIN_SOURCE_KEY", "group__lib__settings.html#ga23404e19f790c5308f720b0237438e4f", null ],
     [ "SettingsSchema", "group__lib__settings.html#ga4c71229864f5dc765a8b70c2c971fb99", null ],
     [ "SettingId", "group__lib__settings.html#ga5b6861430c47031f602e2af972953f53", [
@@ -39,6 +41,7 @@ var settings_8h =
     [ "settings_enum_count", "group__lib__settings.html#ga7f6e82a36168e1d570748a8c18d0a30b", null ],
     [ "settings_init", "group__lib__settings.html#gabf78fb93dcb30f9c8f17cc2eaa9a934e", null ],
     [ "settings_mark_restored", "group__lib__settings.html#ga311ba161873a4026937acc17c57525cc", null ],
+    [ "settings_plugin_panels", "group__lib__settings.html#gac589f9e6b121355751ac8720e51cf34f", null ],
     [ "settings_save", "group__lib__settings.html#gab9d20e3758e874e18f045827a5cd29b3", null ],
     [ "settings_serialize", "group__lib__settings.html#ga8a25e0c1aea6e4cb033cefa62a590458", null ],
     [ "settings_serialized_size_max", "group__lib__settings.html#ga281a4f818f93bf883410d0222e21713b", null ],

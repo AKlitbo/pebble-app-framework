@@ -8,6 +8,7 @@ var searchData=
   ['engine_5frebuild_5',['engine_rebuild',['../group__lib__ui.html#ga878b25483298cd1601b2191e7eb9da87',1,'engine_rebuild(void):&#160;engine.c'],['../group__lib__ui.html#ga878b25483298cd1601b2191e7eb9da87',1,'engine_rebuild(void):&#160;engine.c']]],
   ['engine_5fset_5fbackground_6',['engine_set_background',['../group__lib__ui.html#ga73250a5bb3124a736c95087b02e40bb9',1,'engine_set_background(GColor background):&#160;engine.c'],['../group__lib__ui.html#ga73250a5bb3124a736c95087b02e40bb9',1,'engine_set_background(GColor background):&#160;engine.c']]],
   ['enqueue_7',['enqueue',['../appmessage_8c.html#a4d5c99898dbd4b6c81ee21ab84e99965',1,'appmessage.c']]],
-  ['enqueue_5fshown_8',['enqueue_shown',['../appmessage_8c.html#a0634e145e1fa9873a56bbc18a35e01f8',1,'appmessage.c']]],
-  ['enum_5ftext_9',['enum_text',['../settings_8c.html#a895927e65d1e699baf9e552d266c02cc',1,'settings.c']]]
+  ['enqueue_5fchanged_8',['enqueue_changed',['../appmessage_8c.html#a7f7526b9f4174ab6b33098e167798af3',1,'appmessage.c']]],
+  ['enqueue_5fshown_9',['enqueue_shown',['../appmessage_8c.html#a0634e145e1fa9873a56bbc18a35e01f8',1,'appmessage.c']]],
+  ['enum_5ftext_10',['enum_text',['../settings_8c.html#a895927e65d1e699baf9e552d266c02cc',1,'settings.c']]]
 ];

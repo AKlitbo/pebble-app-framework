@@ -1,5 +1,6 @@
 var searchData=
 [
-  ['health_5fpart_5fcount_0',['HEALTH_PART_COUNT',['../health__store_8c.html#a7c28568717007967741130ef80d37059',1,'health_store.c']]],
-  ['hr_5fhistory_5fminutes_1',['HR_HISTORY_MINUTES',['../health__hr__history_8c.html#a565e5d788d520b3a16db7c546e9ee7b3',1,'health_hr_history.c']]]
+  ['icon_5fcache_5fmax_0',['ICON_CACHE_MAX',['../icon__cache_8c.html#a25fec78ed8dc40aafa0ee6173a93e661',1,'icon_cache.c']]],
+  ['icon_5fheader_1',['ICON_HEADER',['../readings__wire_8c.html#ab3cb98408b841082f215d869848e92a3',1,'readings_wire.c']]],
+  ['inbox_5fcomplete_5fmax_2',['INBOX_COMPLETE_MAX',['../appmessage_8c.html#ac83cbad686c149f4be2c8eeac589ca97',1,'appmessage.c']]]
 ];

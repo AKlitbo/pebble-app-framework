@@ -1,9 +1,20 @@
 var searchData=
 [
-  ['time_5fformat_5f12h_0',['TIME_FORMAT_12H',['../group__lib__settings.html#gga25de3b313f6a766c08b5af9f3cac864daed991c52c4fa5f4569d7213de1fa7763',1,'setting_values.h']]],
-  ['time_5fformat_5f12h_5fno_5flead_1',['TIME_FORMAT_12H_NO_LEAD',['../group__lib__settings.html#gga25de3b313f6a766c08b5af9f3cac864da9522d658e373ea077be0a0edfaf58468',1,'setting_values.h']]],
-  ['time_5fformat_5f24h_2',['TIME_FORMAT_24H',['../group__lib__settings.html#gga25de3b313f6a766c08b5af9f3cac864daf1d5570fd3277ed40a3b0378cf1a2f79',1,'setting_values.h']]],
-  ['time_5fformat_5fbeats_3',['TIME_FORMAT_BEATS',['../group__lib__settings.html#gga25de3b313f6a766c08b5af9f3cac864da7cda0e5d3eeee8e6f82b6ae89cf120d5',1,'setting_values.h']]],
-  ['time_5fformat_5fcount_4',['TIME_FORMAT_COUNT',['../group__lib__settings.html#gga25de3b313f6a766c08b5af9f3cac864da4ffd6b05b8739bfa9443b3b08aaa447f',1,'setting_values.h']]],
-  ['time_5fformat_5fsystem_5',['TIME_FORMAT_SYSTEM',['../group__lib__settings.html#gga25de3b313f6a766c08b5af9f3cac864da63335a13eb734c3302caeeb5b9d74485',1,'setting_values.h']]]
+  ['reading_5fshows_5fdash_0',['READING_SHOWS_DASH',['../group__lib__core.html#gga125d3a9eccde42eee98fdf81c58ef928a95357ec80eccd222e0d1852e552c4ba2',1,'readings_wire.h']]],
+  ['reading_5fshows_5fmoment_1',['READING_SHOWS_MOMENT',['../group__lib__core.html#gga125d3a9eccde42eee98fdf81c58ef928a5c464b5c14a9d44870b93d2b01cb40ba',1,'readings_wire.h']]],
+  ['reading_5fshows_5fvalue_2',['READING_SHOWS_VALUE',['../group__lib__core.html#gga125d3a9eccde42eee98fdf81c58ef928aacd91530928288554fc133abb7b09eda',1,'readings_wire.h']]],
+  ['readings_5fcolour_5faccent_3',['READINGS_COLOUR_ACCENT',['../group__lib__core.html#ggaffb9f17c1276477dc794dfdee6632f40a77abf6903565ca45bb95c959f3f4b641',1,'readings_panels.h']]],
+  ['readings_5fcolour_5ficon_4',['READINGS_COLOUR_ICON',['../group__lib__core.html#ggaffb9f17c1276477dc794dfdee6632f40a2ac43c3124d9338317d8972cf290322a',1,'readings_panels.h']]],
+  ['readings_5fcolour_5fsubtitle_5',['READINGS_COLOUR_SUBTITLE',['../group__lib__core.html#ggaffb9f17c1276477dc794dfdee6632f40a5db004a4825fd0db2c81c4d05a29ada7',1,'readings_panels.h']]],
+  ['readings_5fcolour_5fvalue_6',['READINGS_COLOUR_VALUE',['../group__lib__core.html#ggaffb9f17c1276477dc794dfdee6632f40a029eff74ec9c56e7d72ba2bf205b537d',1,'readings_panels.h']]],
+  ['readings_5fcolours_7',['READINGS_COLOURS',['../group__lib__core.html#ggaffb9f17c1276477dc794dfdee6632f40a8a11ed9b77d62754eeb0d822ac221966',1,'readings_panels.h']]],
+  ['readings_5fheader_5ffield_8',['READINGS_HEADER_FIELD',['../group__lib__core.html#gga109274c39a1e47580b6cba350dbfeca4a99528c1b675d092a00ea238d5d15969b',1,'readings_panels.h']]],
+  ['readings_5fheader_5fname_9',['READINGS_HEADER_NAME',['../group__lib__core.html#gga109274c39a1e47580b6cba350dbfeca4a4c19f96eac8857b0115382a3366da609',1,'readings_panels.h']]],
+  ['readings_5fheader_5foff_10',['READINGS_HEADER_OFF',['../group__lib__core.html#gga109274c39a1e47580b6cba350dbfeca4a820e91f6bbeb3a49c2a148fe640e201c',1,'readings_panels.h']]],
+  ['readings_5fheader_5fown_11',['READINGS_HEADER_OWN',['../group__lib__core.html#gga109274c39a1e47580b6cba350dbfeca4adcbbe773ce131e409c3fc6d1b1bc923c',1,'readings_panels.h']]],
+  ['readings_5fstyle_5fbig_12',['READINGS_STYLE_BIG',['../group__lib__core.html#gga84316354ddad03217cba14673018123fab8bb0f7182557d2a901a7c96bccc7d6a',1,'readings_panels.h']]],
+  ['readings_5fstyle_5frows_13',['READINGS_STYLE_ROWS',['../group__lib__core.html#gga84316354ddad03217cba14673018123fadf0e6f446599fd2cf8f0ac3599a60c18',1,'readings_panels.h']]],
+  ['role_5fday_14',['ROLE_DAY',['../group__lib__core.html#ggacdd79a1a4f81dd6ee5cddcb21149b951a01ba56e04901f02d0afcd73315f6c8eb',1,'role.h']]],
+  ['role_5fnight_15',['ROLE_NIGHT',['../group__lib__core.html#ggacdd79a1a4f81dd6ee5cddcb21149b951ae389e94798afb9fed7f0cbe4e569e0b4',1,'role.h']]],
+  ['role_5fquiet_16',['ROLE_QUIET',['../group__lib__core.html#ggacdd79a1a4f81dd6ee5cddcb21149b951afb5b202311c68c4f734aa40f047b74e0',1,'role.h']]]
 ];

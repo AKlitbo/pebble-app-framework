@@ -74,36 +74,40 @@
   })();
 </script>
 <!-- site-bar head -->
+<link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="../site-bar.css">
 <!-- /site-bar head -->
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
 <nav class="site-bar" aria-label="Docs site">
-  <a class="site-bar-home" href="../index.html">
-    <img src="../logo.svg" alt="" width="22" height="22" />
-    <span>Pebble App Framework</span>
-  </a>
-  <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
-    <option value="main" selected>main</option>
-  </select>
-  <div class="site-bar-links">
-    <a data-section="how" href="../how/index.html">How It Works</a>
-    <a data-section="paf" href="../paf/index.html">CLI</a>
-    <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
-    <a data-section="ts" href="../ts/index.html">Phone API</a>
-    <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
-    <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
-  </div>
-  <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework">
-    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-      <path
-        d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
-      />
-    </svg>
-    <span>GitHub</span>
-  </a>
-  <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
+  <a class="site-bar-home" href="../index.html">Pebble App Framework</a>
+  <span class="site-bar-hatch" aria-hidden="true"></span>
+  <details class="site-bar-sections" open>
+    <summary><span class="site-bar-here">Device API</span><span class="site-bar-fold">Sections</span></summary>
+    <div class="site-bar-links">
+      <a data-section="how" href="../how/index.html">How It Works</a>
+      <a data-section="paf" href="../paf/index.html">CLI</a>
+      <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
+      <a data-section="ts" href="../ts/index.html">Phone API</a>
+      <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
+      <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
+    </div>
+  </details>
+  <script src="../site-bar.js"></script>
+  <div class="site-bar-tools">
+    <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
+      <option value="main" selected>main</option>
+    </select>
+    <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <path
+          d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
+        />
+      </svg>
+      <span>GitHub</span>
+    </a>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
   <svg viewBox="0 0 14 14" aria-hidden="true">
     <rect class="edge" x="0.75" y="0.75" width="12.5" height="12.5" />
     <rect class="theme-toggle-lit" x="3" y="3" width="4" height="8" />
@@ -111,6 +115,7 @@
   <span class="theme-toggle-label">Theme</span>
 </button>
 
+  </div>
 </nav>
 <div id="titlearea">
 <div id="projectname"><a href="index.html">Pebble App Framework: Device API</a></div>
@@ -203,40 +208,48 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('long__text_8h_
 <div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span></div>
 <div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="group__lib__io.html#ga342e9f4df8f2a749f12bfd1dba4a05b3">   29</a></span><span class="preprocessor">#define LONG_TEXT_CAP_MAX 1024</span></div>
 <div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span></div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="group__lib__io.html#ga0f8e59f3f412d280af3f7e20dff33fd1">   38</a></span><span class="keyword">typedef</span> void (*<a class="code hl_typedef" href="group__lib__io.html#ga0f8e59f3f412d280af3f7e20dff33fd1">LongTextReceiver</a>)(<span class="keyword">const</span> <span class="keywordtype">char</span> *text);</div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span></div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno"><a class="line" href="group__lib__io.html#ga9b2a1b8b90fa7cf1728ca359af72042c">   47</a></span><span class="keyword">typedef</span> void (*<a class="code hl_typedef" href="group__lib__io.html#ga9b2a1b8b90fa7cf1728ca359af72042c">LongTextProvider</a>)(<span class="keywordtype">char</span> *out, <span class="keywordtype">size_t</span> size);</div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span></div>
-<div class="foldopen" id="foldopen00054" data-start="{" data-end="};">
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno"><a class="line" href="structLongText.html">   54</a></span><span class="keyword">typedef</span> <span class="keyword">struct</span></div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>{</div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno"><a class="line" href="structLongText.html#a8d99ef64df01d6a26dbda5ef9ea308b3">   56</a></span>    uint32_t <a class="code hl_variable" href="structLongText.html#a8d99ef64df01d6a26dbda5ef9ea308b3">key</a>;               </div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno"><a class="line" href="structLongText.html#a55b8504dbcb0559adbd4e276b0d49111">   57</a></span>    uint16_t <a class="code hl_variable" href="structLongText.html#a55b8504dbcb0559adbd4e276b0d49111">cap</a>;               </div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno"><a class="line" href="structLongText.html#aa86043ffc653ec3868c881a619fbf30a">   58</a></span>    <a class="code hl_typedef" href="group__lib__io.html#ga9b2a1b8b90fa7cf1728ca359af72042c">LongTextProvider</a> <a class="code hl_variable" href="structLongText.html#aa86043ffc653ec3868c881a619fbf30a">provider</a>;  </div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno"><a class="line" href="structLongText.html#a3ebf30e2f834b405a95d18a57ae32f10">   59</a></span>    <a class="code hl_typedef" href="group__lib__io.html#ga0f8e59f3f412d280af3f7e20dff33fd1">LongTextReceiver</a> <a class="code hl_variable" href="structLongText.html#a3ebf30e2f834b405a95d18a57ae32f10">receiver</a>;  </div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>} <a class="code hl_struct" href="structLongText.html">LongText</a>;</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="group__lib__io.html#ga60090379793fde38cbbcf0aeeb7c4ee3">   32</a></span><span class="preprocessor">#define LONG_TEXT_PIECE 255</span></div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span></div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno"><a class="line" href="group__lib__io.html#ga0f8e59f3f412d280af3f7e20dff33fd1">   41</a></span><span class="keyword">typedef</span> void (*<a class="code hl_typedef" href="group__lib__io.html#ga0f8e59f3f412d280af3f7e20dff33fd1">LongTextReceiver</a>)(<span class="keyword">const</span> <span class="keywordtype">char</span> *text);</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span></div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno"><a class="line" href="group__lib__io.html#ga9b2a1b8b90fa7cf1728ca359af72042c">   50</a></span><span class="keyword">typedef</span> void (*<a class="code hl_typedef" href="group__lib__io.html#ga9b2a1b8b90fa7cf1728ca359af72042c">LongTextProvider</a>)(<span class="keywordtype">char</span> *out, <span class="keywordtype">size_t</span> size);</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span></div>
+<div class="foldopen" id="foldopen00057" data-start="{" data-end="};">
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno"><a class="line" href="structLongText.html">   57</a></span><span class="keyword">typedef</span> <span class="keyword">struct</span></div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>{</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno"><a class="line" href="structLongText.html#a8d99ef64df01d6a26dbda5ef9ea308b3">   59</a></span>    uint32_t <a class="code hl_variable" href="structLongText.html#a8d99ef64df01d6a26dbda5ef9ea308b3">key</a>;               </div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno"><a class="line" href="structLongText.html#a55b8504dbcb0559adbd4e276b0d49111">   60</a></span>    uint16_t <a class="code hl_variable" href="structLongText.html#a55b8504dbcb0559adbd4e276b0d49111">cap</a>;               </div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno"><a class="line" href="structLongText.html#aa86043ffc653ec3868c881a619fbf30a">   61</a></span>    <a class="code hl_typedef" href="group__lib__io.html#ga9b2a1b8b90fa7cf1728ca359af72042c">LongTextProvider</a> <a class="code hl_variable" href="structLongText.html#aa86043ffc653ec3868c881a619fbf30a">provider</a>;  </div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno"><a class="line" href="structLongText.html#a3ebf30e2f834b405a95d18a57ae32f10">   62</a></span>    <a class="code hl_typedef" href="group__lib__io.html#ga0f8e59f3f412d280af3f7e20dff33fd1">LongTextReceiver</a> <a class="code hl_variable" href="structLongText.html#a3ebf30e2f834b405a95d18a57ae32f10">receiver</a>;  </div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>} <a class="code hl_struct" href="structLongText.html">LongText</a>;</div>
 </div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span></div>
-<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span><span class="keywordtype">bool</span> <a class="code hl_function" href="group__lib__io.html#ga0cb475e40797328cd99e356a3412e8c5">long_text_set</a>(<a class="code hl_struct" href="structLongText.html">LongText</a> *slot, uint32_t key, uint16_t cap, <a class="code hl_typedef" href="group__lib__io.html#ga9b2a1b8b90fa7cf1728ca359af72042c">LongTextProvider</a> provider,</div>
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>                   <a class="code hl_typedef" href="group__lib__io.html#ga0f8e59f3f412d280af3f7e20dff33fd1">LongTextReceiver</a> receiver, <span class="keywordtype">bool</span> opened);</div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span></div>
-<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span><span class="keywordtype">bool</span> <a class="code hl_function" href="group__lib__io.html#ga8d4c5f00c23e024894270391fb1f75aa">long_text_fits</a>(uint32_t text_bytes, uint32_t reply_bytes, uint32_t outbox_max, uint32_t inbox_room);</div>
-<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span></div>
-<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span><span class="keywordtype">void</span> <a class="code hl_function" href="group__lib__io.html#gafe9a63bc1dca334c9b7e8a191ad638d9">long_text_held</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structLongText.html">LongText</a> *slot, <span class="keywordtype">char</span> *out);</div>
-<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span></div>
-<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span><span class="keywordtype">bool</span> <a class="code hl_function" href="group__lib__io.html#gae41cbb38ef15413be76eead3aa97d4f5">long_text_arrived</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structLongText.html">LongText</a> *slot, <span class="keyword">const</span> <span class="keywordtype">char</span> *text);</div>
-<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span></div>
-<div class="ttc" id="agroup__lib__io_html_ga0cb475e40797328cd99e356a3412e8c5"><div class="ttname"><a href="group__lib__io.html#ga0cb475e40797328cd99e356a3412e8c5">long_text_set</a></div><div class="ttdeci">bool long_text_set(LongText *slot, uint32_t key, uint16_t cap, LongTextProvider provider, LongTextReceiver receiver, bool opened)</div><div class="ttdoc">Sets up the face&#39;s long text setting, replacing one set before.</div><div class="ttdef"><b>Definition</b> long_text.c:13</div></div>
-<div class="ttc" id="agroup__lib__io_html_ga0f8e59f3f412d280af3f7e20dff33fd1"><div class="ttname"><a href="group__lib__io.html#ga0f8e59f3f412d280af3f7e20dff33fd1">LongTextReceiver</a></div><div class="ttdeci">void(*) LongTextReceiver(const char *text)</div><div class="ttdoc">Called with a long text setting the phone sent, for the face to store.</div><div class="ttdef"><b>Definition</b> long_text.h:38</div></div>
-<div class="ttc" id="agroup__lib__io_html_ga8d4c5f00c23e024894270391fb1f75aa"><div class="ttname"><a href="group__lib__io.html#ga8d4c5f00c23e024894270391fb1f75aa">long_text_fits</a></div><div class="ttdeci">bool long_text_fits(uint32_t text_bytes, uint32_t reply_bytes, uint32_t outbox_max, uint32_t inbox_room)</div><div class="ttdoc">Whether the text at its cap fits both buffers: the outbox beside the rest of the settings reply,...</div><div class="ttdef"><b>Definition</b> long_text.c:44</div></div>
-<div class="ttc" id="agroup__lib__io_html_ga9b2a1b8b90fa7cf1728ca359af72042c"><div class="ttname"><a href="group__lib__io.html#ga9b2a1b8b90fa7cf1728ca359af72042c">LongTextProvider</a></div><div class="ttdeci">void(*) LongTextProvider(char *out, size_t size)</div><div class="ttdoc">Called to write the long text setting the face holds, for the settings reply and to tell a save that ...</div><div class="ttdef"><b>Definition</b> long_text.h:47</div></div>
-<div class="ttc" id="agroup__lib__io_html_gae41cbb38ef15413be76eead3aa97d4f5"><div class="ttname"><a href="group__lib__io.html#gae41cbb38ef15413be76eead3aa97d4f5">long_text_arrived</a></div><div class="ttdeci">bool long_text_arrived(const LongText *slot, const char *text)</div><div class="ttdoc">Hands a text that arrived to the receiver when it differs from the one the face holds.</div><div class="ttdef"><b>Definition</b> long_text.c:58</div></div>
-<div class="ttc" id="agroup__lib__io_html_gafe9a63bc1dca334c9b7e8a191ad638d9"><div class="ttname"><a href="group__lib__io.html#gafe9a63bc1dca334c9b7e8a191ad638d9">long_text_held</a></div><div class="ttdeci">void long_text_held(const LongText *slot, char *out)</div><div class="ttdoc">Writes the text the face holds, as its provider writes it, ended inside the cap.</div><div class="ttdef"><b>Definition</b> long_text.c:49</div></div>
-<div class="ttc" id="astructLongText_html"><div class="ttname"><a href="structLongText.html">LongText</a></div><div class="ttdoc">The face&#39;s long text setting: its key, its cap, and the provider and receiver.</div><div class="ttdef"><b>Definition</b> long_text.h:55</div></div>
-<div class="ttc" id="astructLongText_html_a3ebf30e2f834b405a95d18a57ae32f10"><div class="ttname"><a href="structLongText.html#a3ebf30e2f834b405a95d18a57ae32f10">LongText::receiver</a></div><div class="ttdeci">LongTextReceiver receiver</div><div class="ttdoc">Stores a text that arrived.</div><div class="ttdef"><b>Definition</b> long_text.h:59</div></div>
-<div class="ttc" id="astructLongText_html_a55b8504dbcb0559adbd4e276b0d49111"><div class="ttname"><a href="structLongText.html#a55b8504dbcb0559adbd4e276b0d49111">LongText::cap</a></div><div class="ttdeci">uint16_t cap</div><div class="ttdoc">The most bytes the text takes, its end included. 0 means no setting.</div><div class="ttdef"><b>Definition</b> long_text.h:57</div></div>
-<div class="ttc" id="astructLongText_html_a8d99ef64df01d6a26dbda5ef9ea308b3"><div class="ttname"><a href="structLongText.html#a8d99ef64df01d6a26dbda5ef9ea308b3">LongText::key</a></div><div class="ttdeci">uint32_t key</div><div class="ttdoc">The MESSAGE_KEY_* value the text rides on.</div><div class="ttdef"><b>Definition</b> long_text.h:56</div></div>
-<div class="ttc" id="astructLongText_html_aa86043ffc653ec3868c881a619fbf30a"><div class="ttname"><a href="structLongText.html#aa86043ffc653ec3868c881a619fbf30a">LongText::provider</a></div><div class="ttdeci">LongTextProvider provider</div><div class="ttdoc">Writes the text the face holds.</div><div class="ttdef"><b>Definition</b> long_text.h:58</div></div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span></div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span><span class="keywordtype">bool</span> <a class="code hl_function" href="group__lib__io.html#ga0cb475e40797328cd99e356a3412e8c5">long_text_set</a>(<a class="code hl_struct" href="structLongText.html">LongText</a> *slot, uint32_t key, uint16_t cap, <a class="code hl_typedef" href="group__lib__io.html#ga9b2a1b8b90fa7cf1728ca359af72042c">LongTextProvider</a> provider,</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>                   <a class="code hl_typedef" href="group__lib__io.html#ga0f8e59f3f412d280af3f7e20dff33fd1">LongTextReceiver</a> receiver, <span class="keywordtype">bool</span> opened);</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span></div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span><span class="keywordtype">bool</span> <a class="code hl_function" href="group__lib__io.html#ga8d4c5f00c23e024894270391fb1f75aa">long_text_fits</a>(uint32_t text_bytes, uint32_t reply_bytes, uint32_t outbox_max, uint32_t inbox_room);</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span></div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span><span class="keywordtype">bool</span> <a class="code hl_function" href="group__lib__io.html#gaae1355b5a8b3c867d0d96329f76343c7">long_text_take</a>(uint32_t text_bytes, uint32_t *reply_bytes, uint32_t outbox_max, uint32_t *inbox_left);</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span></div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span><span class="keywordtype">void</span> <a class="code hl_function" href="group__lib__io.html#gafe9a63bc1dca334c9b7e8a191ad638d9">long_text_held</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structLongText.html">LongText</a> *slot, <span class="keywordtype">char</span> *out);</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span></div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span><span class="keywordtype">bool</span> <a class="code hl_function" href="group__lib__io.html#gae41cbb38ef15413be76eead3aa97d4f5">long_text_arrived</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structLongText.html">LongText</a> *slot, <span class="keyword">const</span> <span class="keywordtype">char</span> *text);</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span></div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span><span class="keywordtype">size_t</span> <a class="code hl_function" href="group__lib__io.html#gaec48e2f73e62d0f4d95e0662ceff1b0c">long_text_piece</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *text, uint8_t index, <span class="keyword">const</span> <span class="keywordtype">char</span> **start);</div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span></div>
+<div class="ttc" id="agroup__lib__io_html_ga0cb475e40797328cd99e356a3412e8c5"><div class="ttname"><a href="group__lib__io.html#ga0cb475e40797328cd99e356a3412e8c5">long_text_set</a></div><div class="ttdeci">bool long_text_set(LongText *slot, uint32_t key, uint16_t cap, LongTextProvider provider, LongTextReceiver receiver, bool opened)</div><div class="ttdoc">Sets up the face&#39;s long text setting, replacing one set before.</div><div class="ttdef"><b>Definition</b> long_text.c:15</div></div>
+<div class="ttc" id="agroup__lib__io_html_ga0f8e59f3f412d280af3f7e20dff33fd1"><div class="ttname"><a href="group__lib__io.html#ga0f8e59f3f412d280af3f7e20dff33fd1">LongTextReceiver</a></div><div class="ttdeci">void(*) LongTextReceiver(const char *text)</div><div class="ttdoc">Called with a long text setting the phone sent, for the face to store.</div><div class="ttdef"><b>Definition</b> long_text.h:41</div></div>
+<div class="ttc" id="agroup__lib__io_html_ga8d4c5f00c23e024894270391fb1f75aa"><div class="ttname"><a href="group__lib__io.html#ga8d4c5f00c23e024894270391fb1f75aa">long_text_fits</a></div><div class="ttdeci">bool long_text_fits(uint32_t text_bytes, uint32_t reply_bytes, uint32_t outbox_max, uint32_t inbox_room)</div><div class="ttdoc">Whether the text at its cap fits both buffers: the outbox beside the rest of the settings reply,...</div><div class="ttdef"><b>Definition</b> long_text.c:46</div></div>
+<div class="ttc" id="agroup__lib__io_html_ga9b2a1b8b90fa7cf1728ca359af72042c"><div class="ttname"><a href="group__lib__io.html#ga9b2a1b8b90fa7cf1728ca359af72042c">LongTextProvider</a></div><div class="ttdeci">void(*) LongTextProvider(char *out, size_t size)</div><div class="ttdoc">Called to write the long text setting the face holds, for the settings reply and to tell a save that ...</div><div class="ttdef"><b>Definition</b> long_text.h:50</div></div>
+<div class="ttc" id="agroup__lib__io_html_gaae1355b5a8b3c867d0d96329f76343c7"><div class="ttname"><a href="group__lib__io.html#gaae1355b5a8b3c867d0d96329f76343c7">long_text_take</a></div><div class="ttdeci">bool long_text_take(uint32_t text_bytes, uint32_t *reply_bytes, uint32_t outbox_max, uint32_t *inbox_left)</div><div class="ttdoc">Takes one long text on, when it fits beside every text taken before it, and counts its bytes against ...</div><div class="ttdef"><b>Definition</b> long_text.c:51</div></div>
+<div class="ttc" id="agroup__lib__io_html_gae41cbb38ef15413be76eead3aa97d4f5"><div class="ttname"><a href="group__lib__io.html#gae41cbb38ef15413be76eead3aa97d4f5">long_text_arrived</a></div><div class="ttdeci">bool long_text_arrived(const LongText *slot, const char *text)</div><div class="ttdoc">Hands a text that arrived to the receiver when it differs from the one the face holds.</div><div class="ttdef"><b>Definition</b> long_text.c:72</div></div>
+<div class="ttc" id="agroup__lib__io_html_gaec48e2f73e62d0f4d95e0662ceff1b0c"><div class="ttname"><a href="group__lib__io.html#gaec48e2f73e62d0f4d95e0662ceff1b0c">long_text_piece</a></div><div class="ttdeci">size_t long_text_piece(const char *text, uint8_t index, const char **start)</div><div class="ttdoc">One piece of a long text split across persist keys, LONG_TEXT_PIECE bytes each in order.</div><div class="ttdef"><b>Definition</b> long_text.c:93</div></div>
+<div class="ttc" id="agroup__lib__io_html_gafe9a63bc1dca334c9b7e8a191ad638d9"><div class="ttname"><a href="group__lib__io.html#gafe9a63bc1dca334c9b7e8a191ad638d9">long_text_held</a></div><div class="ttdeci">void long_text_held(const LongText *slot, char *out)</div><div class="ttdoc">Writes the text the face holds, as its provider writes it, ended inside the cap.</div><div class="ttdef"><b>Definition</b> long_text.c:63</div></div>
+<div class="ttc" id="astructLongText_html"><div class="ttname"><a href="structLongText.html">LongText</a></div><div class="ttdoc">The face&#39;s long text setting: its key, its cap, and the provider and receiver.</div><div class="ttdef"><b>Definition</b> long_text.h:58</div></div>
+<div class="ttc" id="astructLongText_html_a3ebf30e2f834b405a95d18a57ae32f10"><div class="ttname"><a href="structLongText.html#a3ebf30e2f834b405a95d18a57ae32f10">LongText::receiver</a></div><div class="ttdeci">LongTextReceiver receiver</div><div class="ttdoc">Stores a text that arrived.</div><div class="ttdef"><b>Definition</b> long_text.h:62</div></div>
+<div class="ttc" id="astructLongText_html_a55b8504dbcb0559adbd4e276b0d49111"><div class="ttname"><a href="structLongText.html#a55b8504dbcb0559adbd4e276b0d49111">LongText::cap</a></div><div class="ttdeci">uint16_t cap</div><div class="ttdoc">The most bytes the text takes, its end included. 0 means no setting.</div><div class="ttdef"><b>Definition</b> long_text.h:60</div></div>
+<div class="ttc" id="astructLongText_html_a8d99ef64df01d6a26dbda5ef9ea308b3"><div class="ttname"><a href="structLongText.html#a8d99ef64df01d6a26dbda5ef9ea308b3">LongText::key</a></div><div class="ttdeci">uint32_t key</div><div class="ttdoc">The MESSAGE_KEY_* value the text rides on.</div><div class="ttdef"><b>Definition</b> long_text.h:59</div></div>
+<div class="ttc" id="astructLongText_html_aa86043ffc653ec3868c881a619fbf30a"><div class="ttname"><a href="structLongText.html#aa86043ffc653ec3868c881a619fbf30a">LongText::provider</a></div><div class="ttdeci">LongTextProvider provider</div><div class="ttdoc">Writes the text the face holds.</div><div class="ttdef"><b>Definition</b> long_text.h:61</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

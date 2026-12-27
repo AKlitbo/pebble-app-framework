@@ -74,36 +74,40 @@
   })();
 </script>
 <!-- site-bar head -->
+<link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="../site-bar.css">
 <!-- /site-bar head -->
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
 <nav class="site-bar" aria-label="Docs site">
-  <a class="site-bar-home" href="../index.html">
-    <img src="../logo.svg" alt="" width="22" height="22" />
-    <span>Pebble App Framework</span>
-  </a>
-  <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
-    <option value="main" selected>main</option>
-  </select>
-  <div class="site-bar-links">
-    <a data-section="how" href="../how/index.html">How It Works</a>
-    <a data-section="paf" href="../paf/index.html">CLI</a>
-    <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
-    <a data-section="ts" href="../ts/index.html">Phone API</a>
-    <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
-    <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
-  </div>
-  <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework">
-    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-      <path
-        d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
-      />
-    </svg>
-    <span>GitHub</span>
-  </a>
-  <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
+  <a class="site-bar-home" href="../index.html">Pebble App Framework</a>
+  <span class="site-bar-hatch" aria-hidden="true"></span>
+  <details class="site-bar-sections" open>
+    <summary><span class="site-bar-here">Device API</span><span class="site-bar-fold">Sections</span></summary>
+    <div class="site-bar-links">
+      <a data-section="how" href="../how/index.html">How It Works</a>
+      <a data-section="paf" href="../paf/index.html">CLI</a>
+      <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
+      <a data-section="ts" href="../ts/index.html">Phone API</a>
+      <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
+      <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
+    </div>
+  </details>
+  <script src="../site-bar.js"></script>
+  <div class="site-bar-tools">
+    <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
+      <option value="main" selected>main</option>
+    </select>
+    <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <path
+          d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
+        />
+      </svg>
+      <span>GitHub</span>
+    </a>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
   <svg viewBox="0 0 14 14" aria-hidden="true">
     <rect class="edge" x="0.75" y="0.75" width="12.5" height="12.5" />
     <rect class="theme-toggle-lit" x="3" y="3" width="4" height="8" />
@@ -111,6 +115,7 @@
   <span class="theme-toggle-label">Theme</span>
 </button>
 
+  </div>
 </nav>
 <div id="titlearea">
 <div id="projectname"><a href="index.html">Pebble App Framework: Device API</a></div>
@@ -205,9 +210,11 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('globals_func_t
 <li>tickers()&#160;:&#160;<a class="el" href="time__config_8c.html#aa4bf40dd2ef63cd10ed333016824e1d1">time_config.c</a></li>
 <li>tide_level()&#160;:&#160;<a class="el" href="group__lib__core.html#ga9ca1c1d9a5df71a89fc61da050ca3b8d">tide.c</a>, <a class="el" href="group__lib__core.html#ga9ca1c1d9a5df71a89fc61da050ca3b8d">tide.h</a></li>
 <li>tide_rising()&#160;:&#160;<a class="el" href="group__lib__core.html#ga910d5986818e759ad59e4e50cefdbe8f">tide.c</a>, <a class="el" href="group__lib__core.html#ga910d5986818e759ad59e4e50cefdbe8f">tide.h</a></li>
+<li>tilted_between()&#160;:&#160;<a class="el" href="raise__look_8c.html#a51f88bd819470b63986689b36b9c11a8">raise_look.c</a></li>
 <li>time_config_reconfigure()&#160;:&#160;<a class="el" href="group__lib__core.html#ga23e87de26014fa5fd1b5644213852011">time_config.c</a>, <a class="el" href="group__lib__core.html#ga23e87de26014fa5fd1b5644213852011">time_config.h</a></li>
 <li>time_config_reconfigured()&#160;:&#160;<a class="el" href="group__lib__core.html#ga97a3a19c7df73172fc1ef49f4784a479">time_config.c</a>, <a class="el" href="group__lib__core.html#ga97a3a19c7df73172fc1ef49f4784a479">time_config.h</a></li>
 <li>time_config_same_tickers()&#160;:&#160;<a class="el" href="group__lib__core.html#gafdebf69530ed918eaeb2fb2e00b7e154">time_config.c</a>, <a class="el" href="group__lib__core.html#gafdebf69530ed918eaeb2fb2e00b7e154">time_config.h</a></li>
+<li>time_store_day_at()&#160;:&#160;<a class="el" href="group__lib__stores.html#ga10697ddd7e865ba1ea9ec833e516ac10">time_store.c</a>, <a class="el" href="group__lib__stores.html#ga10697ddd7e865ba1ea9ec833e516ac10">time_store.h</a></li>
 <li>time_store_init()&#160;:&#160;<a class="el" href="group__lib__stores.html#ga000282fef3aa31a69a8038abb49fa576">time_store.c</a>, <a class="el" href="group__lib__stores.html#ga000282fef3aa31a69a8038abb49fa576">time_store.h</a></li>
 <li>time_store_reconfigure()&#160;:&#160;<a class="el" href="group__lib__stores.html#ga9c2eacc43d552852d63185bd4ca16379">time_store.c</a>, <a class="el" href="group__lib__stores.html#ga9c2eacc43d552852d63185bd4ca16379">time_store.h</a></li>
 <li>time_store_subscribe()&#160;:&#160;<a class="el" href="group__lib__stores.html#ga03d7e9b1823247fa9d5a6ead85797571">time_store.c</a>, <a class="el" href="group__lib__stores.html#ga03d7e9b1823247fa9d5a6ead85797571">time_store.h</a></li>
@@ -219,7 +226,6 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('globals_func_t
 <li>timeband_offset()&#160;:&#160;<a class="el" href="group__lib__core.html#gac788ab450b30bbb9e4c0c16e2a96d1de">timeband.c</a>, <a class="el" href="group__lib__core.html#gac788ab450b30bbb9e4c0c16e2a96d1de">timeband.h</a></li>
 <li>timeband_pos()&#160;:&#160;<a class="el" href="group__lib__core.html#ga4d0f6578d1e429d7c77be357109a6989">timeband.c</a>, <a class="el" href="group__lib__core.html#ga4d0f6578d1e429d7c77be357109a6989">timeband.h</a></li>
 <li>timeband_pos_offset()&#160;:&#160;<a class="el" href="group__lib__core.html#ga464dfe5bbece0af2f5539d0616fd7643">timeband.c</a>, <a class="el" href="group__lib__core.html#ga464dfe5bbece0af2f5539d0616fd7643">timeband.h</a></li>
-<li>timeband_rolling()&#160;:&#160;<a class="el" href="group__lib__core.html#ga17975bf89798eeb2baacffec94111b18">timeband.c</a>, <a class="el" href="group__lib__core.html#ga17975bf89798eeb2baacffec94111b18">timeband.h</a></li>
 <li>timeband_window_epoch()&#160;:&#160;<a class="el" href="group__lib__core.html#ga63e7a4d00b37b74522dc6eaab727b6f8">timeband.c</a>, <a class="el" href="group__lib__core.html#ga63e7a4d00b37b74522dc6eaab727b6f8">timeband.h</a></li>
 <li>token_at()&#160;:&#160;<a class="el" href="beats_8c.html#af9f96a0956b8fe8f3c08e08739e8a28d">beats.c</a></li>
 <li>touches()&#160;:&#160;<a class="el" href="paint__area_8c.html#ac10324abc64b2906ba8fb357f028a993">paint_area.c</a></li>

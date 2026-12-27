@@ -35,7 +35,14 @@ var group__lib__dev =
     ] ],
     [ "DevPanel", "structDevPanel.html", [
       [ "panel", "structDevPanel.html#a587563eedf0ff3c5ffb8a86c4af52f0c", null ],
-      [ "size", "structDevPanel.html#a5d5f57f75dd5b642190b1ffe9b4b9dce", null ]
+      [ "size", "structDevPanel.html#a5d5f57f75dd5b642190b1ffe9b4b9dce", null ],
+      [ "skip", "structDevPanel.html#a39b3941a0e7a197b8e0d5b5b8231b1e9", null ]
+    ] ],
+    [ "DevVariant", "structDevVariant.html", [
+      [ "count", "structDevVariant.html#a0ea8cfee130138b764d48db1656d2671", null ],
+      [ "first", "structDevVariant.html#a5776765233846b4b798efd77e863bcd8", null ],
+      [ "hooked", "structDevVariant.html#a113fb16b5ff2e921387366b87b0a9a39", null ],
+      [ "id", "structDevVariant.html#abdfcfc99dd4649fb64940bff9a95dd22", null ]
     ] ],
     [ "DevHourReading", "structDevHourReading.html", [
       [ "bpm", "structDevHourReading.html#a41b83546cbfe7a884d68041dffd78c6c", null ],
@@ -61,6 +68,15 @@ var group__lib__dev =
       [ "hrv_count", "structDevHealth.html#a77d9f433b09099616298934f4799eb79", null ],
       [ "hrv_log", "structDevHealth.html#a6d0745e9d933a41b7cb07a5286b4bfe4", null ],
       [ "seed", "structDevHealth.html#a6e347cb87da7fa0d821215b44f64a7ce", null ]
+    ] ],
+    [ "DevReadingStrip", "structDevReadingStrip.html", [
+      [ "at_minute", "structDevReadingStrip.html#a0ed22e55864f7e013727d91e1ea2f645", null ],
+      [ "count", "structDevReadingStrip.html#afbaea32663da9ee636ecc4c65361ee3a", null ],
+      [ "icon", "structDevReadingStrip.html#a65bbb538e2f1b43f3127efbcf1fd6812", null ],
+      [ "in_days", "structDevReadingStrip.html#ac8ae4538a3bf40ff3bd2544196f80c45", null ],
+      [ "note", "structDevReadingStrip.html#a5f5e49572430c2124260bb67e4cd11c9", null ],
+      [ "slot", "structDevReadingStrip.html#a76791c13d06a6722d7bd46faa5e7d865", null ],
+      [ "tint", "structDevReadingStrip.html#a5f30cf4361683e62624d28f7186e1124", null ]
     ] ],
     [ "DevSystem", "structDevSystem.html", [
       [ "alarm_in_min", "structDevSystem.html#a0d1151f2e0de174370ed2c1dfd5d8ec0", null ],
@@ -88,6 +104,7 @@ var group__lib__dev =
       [ "DEV_WALK_CONFIG", "group__lib__dev.html#ggabd7169bdf3c69ae6ffe751b975f1fadda9c175b36d1c3314bf674499dc4fe7176", null ]
     ] ],
     [ "dev_config_apply_settings", "group__lib__dev.html#gaf30f694e40ab6afd85e1968d4760430a", null ],
+    [ "dev_config_date_pick", "group__lib__dev.html#gad13522365b30059bb224c0179b7687fe", null ],
     [ "dev_config_pick", "group__lib__dev.html#ga0e8ac61910770193b47dd05ef3fc5957", null ],
     [ "dev_config_pin", "group__lib__dev.html#ga44e8f0128ee27bae8fedcbc7d767e60e", null ],
     [ "dev_config_seed", "group__lib__dev.html#gaca1272da503307b016c82d6507b5097d", null ],
@@ -97,6 +114,7 @@ var group__lib__dev =
     [ "dev_seed_stores", "group__lib__dev.html#gadf53283b086362bedf9d7b445e457ea4", null ],
     [ "dev_show_layout", "group__lib__dev.html#ga4e8d69cd43d2406d1ebbc9d2ae56bc58", null ],
     [ "dev_show_panel", "group__lib__dev.html#gad48bb03bf89822c657c3afd02edebe70", null ],
+    [ "dev_show_variant", "group__lib__dev.html#ga8db570cf37220083d4182303700265c3", null ],
     [ "dev_start", "group__lib__dev.html#ga51d93254270b5de85c1a52d484bc4f74", null ],
     [ "dev_stop", "group__lib__dev.html#gabefedd1cbff9a29f82f78f8bf92352f9", null ],
     [ "dev_walk_deinit", "group__lib__dev.html#ga1ff4ca8046b48b20d4d60258901384c1", null ],

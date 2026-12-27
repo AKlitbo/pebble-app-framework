@@ -74,36 +74,40 @@
   })();
 </script>
 <!-- site-bar head -->
+<link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="../site-bar.css">
 <!-- /site-bar head -->
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
 <nav class="site-bar" aria-label="Docs site">
-  <a class="site-bar-home" href="../index.html">
-    <img src="../logo.svg" alt="" width="22" height="22" />
-    <span>Pebble App Framework</span>
-  </a>
-  <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
-    <option value="main" selected>main</option>
-  </select>
-  <div class="site-bar-links">
-    <a data-section="how" href="../how/index.html">How It Works</a>
-    <a data-section="paf" href="../paf/index.html">CLI</a>
-    <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
-    <a data-section="ts" href="../ts/index.html">Phone API</a>
-    <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
-    <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
-  </div>
-  <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework">
-    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-      <path
-        d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
-      />
-    </svg>
-    <span>GitHub</span>
-  </a>
-  <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
+  <a class="site-bar-home" href="../index.html">Pebble App Framework</a>
+  <span class="site-bar-hatch" aria-hidden="true"></span>
+  <details class="site-bar-sections" open>
+    <summary><span class="site-bar-here">Device API</span><span class="site-bar-fold">Sections</span></summary>
+    <div class="site-bar-links">
+      <a data-section="how" href="../how/index.html">How It Works</a>
+      <a data-section="paf" href="../paf/index.html">CLI</a>
+      <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
+      <a data-section="ts" href="../ts/index.html">Phone API</a>
+      <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
+      <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
+    </div>
+  </details>
+  <script src="../site-bar.js"></script>
+  <div class="site-bar-tools">
+    <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
+      <option value="main" selected>main</option>
+    </select>
+    <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <path
+          d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
+        />
+      </svg>
+      <span>GitHub</span>
+    </a>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
   <svg viewBox="0 0 14 14" aria-hidden="true">
     <rect class="edge" x="0.75" y="0.75" width="12.5" height="12.5" />
     <rect class="theme-toggle-lit" x="3" y="3" width="4" height="8" />
@@ -111,6 +115,7 @@
   <span class="theme-toggle-label">Theme</span>
 </button>
 
+  </div>
 </nav>
 <div id="titlearea">
 <div id="projectname"><a href="index.html">Pebble App Framework: Device API</a></div>
@@ -250,13 +255,13 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('quote__store_8
 <div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span></div>
 <div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span><span class="keywordtype">int</span> <a class="code hl_function" href="group__lib__stores.html#gacaa1442832bf7b7fa8e0cb18074dd677">quote_store_age_s</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structQuoteStore.html">QuoteStore</a> *store);</div>
 <div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span></div>
-<div class="ttc" id="agroup__lib__stores_html_ga0dfaafdc7dae1c718244b83f8ad28dd3"><div class="ttname"><a href="group__lib__stores.html#ga0dfaafdc7dae1c718244b83f8ad28dd3">quote_store_on_link</a></div><div class="ttdeci">void quote_store_on_link(QuoteStore *store)</div><div class="ttdoc">The phone link dropped or came back. A return catches the quotes up if they went stale,...</div><div class="ttdef"><b>Definition</b> quote_store.c:172</div></div>
-<div class="ttc" id="agroup__lib__stores_html_ga649354d71f520e9ac47908f73e8ff598"><div class="ttname"><a href="group__lib__stores.html#ga649354d71f520e9ac47908f73e8ff598">quote_store_turn</a></div><div class="ttdeci">void quote_store_turn(QuoteStore *store)</div><div class="ttdoc">The store&#39;s turn on the face&#39;s cadence. Polls when the deadline has come round.</div><div class="ttdef"><b>Definition</b> quote_store.c:167</div></div>
-<div class="ttc" id="agroup__lib__stores_html_ga8c01c1499b88d3295e1d4e3ba64e7157"><div class="ttname"><a href="group__lib__stores.html#ga8c01c1499b88d3295e1d4e3ba64e7157">quote_store_reconfigure</a></div><div class="ttdeci">void quote_store_reconfigure(QuoteStore *store, int poll_min, bool live)</div><div class="ttdoc">Re-apply the rules, as stock_store_reconfigure describes. A store with a release sends it when this s...</div><div class="ttdef"><b>Definition</b> quote_store.c:125</div></div>
-<div class="ttc" id="agroup__lib__stores_html_gaa537c6081398195e79baa524de8d5c75"><div class="ttname"><a href="group__lib__stores.html#gaa537c6081398195e79baa524de8d5c75">quote_store_slot</a></div><div class="ttdeci">const StockSlot * quote_store_slot(const QuoteStore *store, uint8_t index)</div><div class="ttdoc">One slot by index, or NULL when the index is past what is filled.</div><div class="ttdef"><b>Definition</b> quote_store.c:189</div></div>
-<div class="ttc" id="agroup__lib__stores_html_gacaa1442832bf7b7fa8e0cb18074dd677"><div class="ttname"><a href="group__lib__stores.html#gacaa1442832bf7b7fa8e0cb18074dd677">quote_store_age_s</a></div><div class="ttdeci">int quote_store_age_s(const QuoteStore *store)</div><div class="ttdoc">How many seconds since the quotes last turned up.</div><div class="ttdef"><b>Definition</b> quote_store.c:198</div></div>
+<div class="ttc" id="agroup__lib__stores_html_ga0dfaafdc7dae1c718244b83f8ad28dd3"><div class="ttname"><a href="group__lib__stores.html#ga0dfaafdc7dae1c718244b83f8ad28dd3">quote_store_on_link</a></div><div class="ttdeci">void quote_store_on_link(QuoteStore *store)</div><div class="ttdoc">The phone link dropped or came back. A return to a live store asks again whatever the quotes&#39; age.</div><div class="ttdef"><b>Definition</b> quote_store.c:168</div></div>
+<div class="ttc" id="agroup__lib__stores_html_ga649354d71f520e9ac47908f73e8ff598"><div class="ttname"><a href="group__lib__stores.html#ga649354d71f520e9ac47908f73e8ff598">quote_store_turn</a></div><div class="ttdeci">void quote_store_turn(QuoteStore *store)</div><div class="ttdoc">The store&#39;s turn on the face&#39;s cadence. Polls when the deadline has come round.</div><div class="ttdef"><b>Definition</b> quote_store.c:163</div></div>
+<div class="ttc" id="agroup__lib__stores_html_ga8c01c1499b88d3295e1d4e3ba64e7157"><div class="ttname"><a href="group__lib__stores.html#ga8c01c1499b88d3295e1d4e3ba64e7157">quote_store_reconfigure</a></div><div class="ttdeci">void quote_store_reconfigure(QuoteStore *store, int poll_min, bool live)</div><div class="ttdoc">Re-apply the rules, as stock_store_reconfigure describes. The store sends its release when this switc...</div><div class="ttdef"><b>Definition</b> quote_store.c:121</div></div>
+<div class="ttc" id="agroup__lib__stores_html_gaa537c6081398195e79baa524de8d5c75"><div class="ttname"><a href="group__lib__stores.html#gaa537c6081398195e79baa524de8d5c75">quote_store_slot</a></div><div class="ttdeci">const StockSlot * quote_store_slot(const QuoteStore *store, uint8_t index)</div><div class="ttdoc">One slot by index, or NULL when the index is past what is filled.</div><div class="ttdef"><b>Definition</b> quote_store.c:180</div></div>
+<div class="ttc" id="agroup__lib__stores_html_gacaa1442832bf7b7fa8e0cb18074dd677"><div class="ttname"><a href="group__lib__stores.html#gacaa1442832bf7b7fa8e0cb18074dd677">quote_store_age_s</a></div><div class="ttdeci">int quote_store_age_s(const QuoteStore *store)</div><div class="ttdoc">How many seconds since the quotes last turned up.</div><div class="ttdef"><b>Definition</b> quote_store.c:189</div></div>
 <div class="ttc" id="agroup__lib__stores_html_gada43b1823f5880bdeef3e6dc0f5232e2"><div class="ttname"><a href="group__lib__stores.html#gada43b1823f5880bdeef3e6dc0f5232e2">quote_store_init</a></div><div class="ttdeci">void quote_store_init(QuoteStore *store, const QuoteKind *kind, int poll_min, bool live, uint32_t persist_key, bool seeded, const StockStrip *seed)</div><div class="ttdoc">Start a store with its rules, from a seed or from the quotes saved last time.</div><div class="ttdef"><b>Definition</b> quote_store.c:76</div></div>
-<div class="ttc" id="agroup__lib__stores_html_gafad8b8616124093c6825c181935789b0"><div class="ttname"><a href="group__lib__stores.html#gafad8b8616124093c6825c181935789b0">quote_store_take</a></div><div class="ttdeci">void quote_store_take(QuoteStore *store, const uint8_t *buf, uint16_t len)</div><div class="ttdoc">Takes a strip off the channel and keeps it. A strip that does not read clean leaves the last good quo...</div><div class="ttdef"><b>Definition</b> quote_store.c:155</div></div>
+<div class="ttc" id="agroup__lib__stores_html_gafad8b8616124093c6825c181935789b0"><div class="ttname"><a href="group__lib__stores.html#gafad8b8616124093c6825c181935789b0">quote_store_take</a></div><div class="ttdeci">void quote_store_take(QuoteStore *store, const uint8_t *buf, uint16_t len)</div><div class="ttdoc">Takes a strip off the channel and keeps it. A strip that does not read clean leaves the last good quo...</div><div class="ttdef"><b>Definition</b> quote_store.c:151</div></div>
 <div class="ttc" id="astock__wire_8h_html"><div class="ttname"><a href="stock__wire_8h.html">stock_wire.h</a></div><div class="ttdoc">The watchlist as the phone packs it, and the reader that unpacks it.</div></div>
 <div class="ttc" id="astore__fetch_8h_html"><div class="ttname"><a href="store__fetch_8h.html">store_fetch.h</a></div><div class="ttdoc">The fetch timing the polling stores share: the one-shot catch-up, the cadence turn,...</div></div>
 <div class="ttc" id="astructQuoteBlob_html"><div class="ttname"><a href="structQuoteBlob.html">QuoteBlob</a></div><div class="ttdoc">The quotes as they get saved. The tag leads, as store_persist.h needs.</div><div class="ttdef"><b>Definition</b> quote_store.h:42</div></div>
@@ -265,7 +270,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('quote__store_8
 <div class="ttc" id="astructQuoteBlob_html_ac6de9d2b82a95638bbe342f1ab2b1301"><div class="ttname"><a href="structQuoteBlob.html#ac6de9d2b82a95638bbe342f1ab2b1301">QuoteBlob::tag</a></div><div class="ttdeci">uint8_t tag</div><div class="ttdoc">The store&#39;s tag, so a restore can tell this blob from another shape.</div><div class="ttdef"><b>Definition</b> quote_store.h:43</div></div>
 <div class="ttc" id="astructQuoteKind_html"><div class="ttname"><a href="structQuoteKind.html">QuoteKind</a></div><div class="ttdoc">How one store talks to the phone and keeps its quotes. The store holds it as a constant.</div><div class="ttdef"><b>Definition</b> quote_store.h:32</div></div>
 <div class="ttc" id="astructQuoteKind_html_a5b44efc0a3b66f0bd77708aeff55d7b8"><div class="ttname"><a href="structQuoteKind.html#a5b44efc0a3b66f0bd77708aeff55d7b8">QuoteKind::first_ms</a></div><div class="ttdeci">uint32_t first_ms</div><div class="ttdoc">How long after launch the first poll, or the release, goes out.</div><div class="ttdef"><b>Definition</b> quote_store.h:35</div></div>
-<div class="ttc" id="astructQuoteKind_html_a9fe1528d5972a83d35e4675249596fe7"><div class="ttname"><a href="structQuoteKind.html#a9fe1528d5972a83d35e4675249596fe7">QuoteKind::release</a></div><div class="ttdeci">void(*) release(void)</div><div class="ttdoc">Tells the phone the face no longer shows them, or NULL for a store that never does.</div><div class="ttdef"><b>Definition</b> quote_store.h:37</div></div>
+<div class="ttc" id="astructQuoteKind_html_a9fe1528d5972a83d35e4675249596fe7"><div class="ttname"><a href="structQuoteKind.html#a9fe1528d5972a83d35e4675249596fe7">QuoteKind::release</a></div><div class="ttdeci">void(*) release(void)</div><div class="ttdoc">Tells the phone the face no longer shows them.</div><div class="ttdef"><b>Definition</b> quote_store.h:37</div></div>
 <div class="ttc" id="astructQuoteKind_html_acebe5387ee493ef87afc1f4ee23e2574"><div class="ttname"><a href="structQuoteKind.html#acebe5387ee493ef87afc1f4ee23e2574">QuoteKind::request</a></div><div class="ttdeci">void(*) request(void)</div><div class="ttdoc">Asks the phone for the quotes.</div><div class="ttdef"><b>Definition</b> quote_store.h:36</div></div>
 <div class="ttc" id="astructQuoteKind_html_ad8d24e3f743e58a0ab8602496d1adf7c"><div class="ttname"><a href="structQuoteKind.html#ad8d24e3f743e58a0ab8602496d1adf7c">QuoteKind::has_places</a></div><div class="ttdeci">bool has_places</div><div class="ttdoc">True when the phone sends each quote&#39;s places, false for a strip in cents.</div><div class="ttdef"><b>Definition</b> quote_store.h:34</div></div>
 <div class="ttc" id="astructQuoteKind_html_af732d5393657b0a1d638631a88dfe8c1"><div class="ttname"><a href="structQuoteKind.html#af732d5393657b0a1d638631a88dfe8c1">QuoteKind::tag</a></div><div class="ttdeci">uint8_t tag</div><div class="ttdoc">The STORE_TAG_* the saved strip is stamped with.</div><div class="ttdef"><b>Definition</b> quote_store.h:33</div></div>

@@ -1,7 +1,6 @@
 var stock__store_8c =
 [
     [ "STOCK_FIRST_POLL_MS", "stock__store_8c.html#add7b6eb41b69d99664bcf9d324a8019d", null ],
-    [ "STOCK_RELEASE", "stock__store_8c.html#ad7d1f75c307a1dd97127950a4c7755e5", null ],
     [ "cadence_poll", "stock__store_8c.html#ac219f20bf18466869ec6ecc7820e97a6", null ],
     [ "on_stock_strip", "stock__store_8c.html#a611ee6200dc6d16566d4f9039f03ded9", null ],
     [ "stock_store_age_s", "group__lib__stores.html#ga5074e747148193546c869652ea01584d", null ],

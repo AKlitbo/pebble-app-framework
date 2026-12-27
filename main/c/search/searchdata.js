@@ -1,14 +1,14 @@
 var indexSectionsWithContent =
 {
   0: "[abcdefghiklmnopqrstuvwxyz",
-  1: "[bcdefghilmopqrstwz",
+  1: "[cdefghilmopqrstwz",
   2: "abcdefghilmnopqrstuvwz",
   3: "abcdefghilmnopqrstuvwz",
   4: "abcdefghiklmnopqrstuvwxyz",
-  5: "bcefhilmpsuw",
-  6: "bdfghlnorstuvw",
-  7: "bdfghlnorstuvw",
-  8: "abcdefhimpqrstuw",
+  5: "bcefhilmprsuw",
+  6: "bcdfghlmnorstuvw",
+  7: "bcdfghlmnorstuvw",
+  8: "abcdehilmpqrstuw",
   9: "abcdhiopsu",
   10: "ad"
 };

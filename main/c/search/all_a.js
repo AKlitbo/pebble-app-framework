@@ -2,7 +2,7 @@ var searchData=
 [
   ['kept_0',['kept',['../structHrvBurst.html#ad59f10883d3d332aef745fcf2436ddb8',1,'HrvBurst']]],
   ['key_1',['key',['../structLongText.html#a8d99ef64df01d6a26dbda5ef9ea308b3',1,'LongText::key'],['../structSettingsSchema.html#a8ebbf487f15d86af43b9aea6d0316c07',1,'SettingsSchema::key'],['../structDevSetting.html#a35e9170c3b0d38cf2438e4713263bdcc',1,'DevSetting::key']]],
-  ['kind_2',['kind',['../structOutboxJob.html#aa20c6b821810cd0c7e429d39ab384177',1,'OutboxJob::kind'],['../structQuoteStore.html#ad287f2ba03dc6fb5eb737d47f83ec2f0',1,'QuoteStore::kind']]],
+  ['kind_2',['kind',['../structReadingSlot.html#aac7113e237a84e3534347f8191694405',1,'ReadingSlot::kind'],['../structOutboxJob.html#aa20c6b821810cd0c7e429d39ab384177',1,'OutboxJob::kind'],['../structQuoteStore.html#ad287f2ba03dc6fb5eb737d47f83ec2f0',1,'QuoteStore::kind']]],
   ['known_5fbattery_5fdisplay_3',['KNOWN_BATTERY_DISPLAY',['../group__lib__settings.html#ga826e14901547c30cb46f62ebc9582a71',1,'settings_catalog.h']]],
   ['known_5fbluetooth_5ficon_4',['KNOWN_BLUETOOTH_ICON',['../group__lib__settings.html#ga5f8c5ebca9a4cae4d21ee7a6b8280fb8',1,'settings_catalog.h']]],
   ['known_5fbluetooth_5fvibe_5fconnect_5',['KNOWN_BLUETOOTH_VIBE_CONNECT',['../group__lib__settings.html#gae7d8e8aee5d1d672fbb7931627cf170c',1,'settings_catalog.h']]],

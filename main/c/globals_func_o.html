@@ -74,36 +74,40 @@
   })();
 </script>
 <!-- site-bar head -->
+<link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="../site-bar.css">
 <!-- /site-bar head -->
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
 <nav class="site-bar" aria-label="Docs site">
-  <a class="site-bar-home" href="../index.html">
-    <img src="../logo.svg" alt="" width="22" height="22" />
-    <span>Pebble App Framework</span>
-  </a>
-  <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
-    <option value="main" selected>main</option>
-  </select>
-  <div class="site-bar-links">
-    <a data-section="how" href="../how/index.html">How It Works</a>
-    <a data-section="paf" href="../paf/index.html">CLI</a>
-    <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
-    <a data-section="ts" href="../ts/index.html">Phone API</a>
-    <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
-    <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
-  </div>
-  <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework">
-    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-      <path
-        d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
-      />
-    </svg>
-    <span>GitHub</span>
-  </a>
-  <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
+  <a class="site-bar-home" href="../index.html">Pebble App Framework</a>
+  <span class="site-bar-hatch" aria-hidden="true"></span>
+  <details class="site-bar-sections" open>
+    <summary><span class="site-bar-here">Device API</span><span class="site-bar-fold">Sections</span></summary>
+    <div class="site-bar-links">
+      <a data-section="how" href="../how/index.html">How It Works</a>
+      <a data-section="paf" href="../paf/index.html">CLI</a>
+      <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
+      <a data-section="ts" href="../ts/index.html">Phone API</a>
+      <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
+      <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
+    </div>
+  </details>
+  <script src="../site-bar.js"></script>
+  <div class="site-bar-tools">
+    <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
+      <option value="main" selected>main</option>
+    </select>
+    <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <path
+          d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
+        />
+      </svg>
+      <span>GitHub</span>
+    </a>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
   <svg viewBox="0 0 14 14" aria-hidden="true">
     <rect class="edge" x="0.75" y="0.75" width="12.5" height="12.5" />
     <rect class="theme-toggle-lit" x="3" y="3" width="4" height="8" />
@@ -111,6 +115,7 @@
   <span class="theme-toggle-label">Theme</span>
 </button>
 
+  </div>
 </nav>
 <div id="titlearea">
 <div id="projectname"><a href="index.html">Pebble App Framework: Device API</a></div>
@@ -196,13 +201,15 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('globals_func_o
 
 
 <h3 class="doxsection"><a id="index_o" name="index_o"></a>- o -</h3><ul>
-<li>on_accel()&#160;:&#160;<a class="el" href="health__hrv_8c.html#ac4213a7f97913295407406ce98253dc7">health_hrv.c</a></li>
+<li>on_accel()&#160;:&#160;<a class="el" href="health__hrv_8c.html#ac4213a7f97913295407406ce98253dc7">health_hrv.c</a>, <a class="el" href="wake_8c.html#abdd8aa0f3fddd9fc5279ad6551a4cd42">wake.c</a></li>
 <li>on_battery()&#160;:&#160;<a class="el" href="system__store_8c.html#acd10b3aaddfe22573b8e9d242eff655b">system_store.c</a></li>
 <li>on_calendar_strip()&#160;:&#160;<a class="el" href="calendar__store_8c.html#a1ad7346f70a3c6902ddca4acf2a83838">calendar_store.c</a></li>
 <li>on_connection()&#160;:&#160;<a class="el" href="system__store_8c.html#af2f59572470146f43e36b0480130d05b">system_store.c</a></li>
 <li>on_crypto_strip()&#160;:&#160;<a class="el" href="crypto__store_8c.html#a1b528ac0e25050c0612ba883d0b05fbe">crypto_store.c</a></li>
+<li>on_flick()&#160;:&#160;<a class="el" href="wake_8c.html#ac07d3cd10fb2dbb0c6faa5fd02ba0a90">wake.c</a></li>
 <li>on_health_event()&#160;:&#160;<a class="el" href="health__store_8c.html#a9db8db45c6d49c4ea12cd407be92143c">health_store.c</a></li>
 <li>on_link()&#160;:&#160;<a class="el" href="weather__store_8c.html#a5446f3b1dc816160ec26d98e2b69785f">weather_store.c</a></li>
+<li>on_resume()&#160;:&#160;<a class="el" href="wake_8c.html#afc4f947854d0be678f7b01015de54ce5">wake.c</a></li>
 <li>on_stock_strip()&#160;:&#160;<a class="el" href="stock__store_8c.html#a611ee6200dc6d16566d4f9039f03ded9">stock_store.c</a></li>
 <li>on_unit_changed()&#160;:&#160;<a class="el" href="weather__store_8c.html#ab270d4f87c98123387d5599b915429b3">weather_store.c</a></li>
 <li>on_weather()&#160;:&#160;<a class="el" href="weather__store_8c.html#af5f33238881e8b25ccd2445b79ccb95a">weather_store.c</a></li>
@@ -222,6 +229,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('globals_func_o
 <li>outbox_retry_pass()&#160;:&#160;<a class="el" href="group__lib__io.html#ga66fb285ede9868f85fbaa10fe36ebbba">outbox_queue.h</a></li>
 <li>outbox_sent_callback()&#160;:&#160;<a class="el" href="appmessage_8c.html#a0369d40d54958ca96f392694cf507399">appmessage.c</a></li>
 <li>outbox_take_head()&#160;:&#160;<a class="el" href="group__lib__io.html#ga821df0e180a04bb345ca338f3d6829e4">outbox_queue.h</a></li>
+<li>outbox_unwritten()&#160;:&#160;<a class="el" href="group__lib__io.html#ga3cce5694e5e68786ffd45d9cbda6c365">outbox_queue.h</a></li>
 </ul>
 </div><!-- contents -->
 </div><!-- doc-content -->

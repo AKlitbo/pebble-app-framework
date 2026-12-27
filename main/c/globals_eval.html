@@ -74,36 +74,40 @@
   })();
 </script>
 <!-- site-bar head -->
+<link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="../site-bar.css">
 <!-- /site-bar head -->
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
 <nav class="site-bar" aria-label="Docs site">
-  <a class="site-bar-home" href="../index.html">
-    <img src="../logo.svg" alt="" width="22" height="22" />
-    <span>Pebble App Framework</span>
-  </a>
-  <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
-    <option value="main" selected>main</option>
-  </select>
-  <div class="site-bar-links">
-    <a data-section="how" href="../how/index.html">How It Works</a>
-    <a data-section="paf" href="../paf/index.html">CLI</a>
-    <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
-    <a data-section="ts" href="../ts/index.html">Phone API</a>
-    <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
-    <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
-  </div>
-  <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework">
-    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-      <path
-        d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
-      />
-    </svg>
-    <span>GitHub</span>
-  </a>
-  <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
+  <a class="site-bar-home" href="../index.html">Pebble App Framework</a>
+  <span class="site-bar-hatch" aria-hidden="true"></span>
+  <details class="site-bar-sections" open>
+    <summary><span class="site-bar-here">Device API</span><span class="site-bar-fold">Sections</span></summary>
+    <div class="site-bar-links">
+      <a data-section="how" href="../how/index.html">How It Works</a>
+      <a data-section="paf" href="../paf/index.html">CLI</a>
+      <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
+      <a data-section="ts" href="../ts/index.html">Phone API</a>
+      <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
+      <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
+    </div>
+  </details>
+  <script src="../site-bar.js"></script>
+  <div class="site-bar-tools">
+    <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
+      <option value="main" selected>main</option>
+    </select>
+    <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <path
+          d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
+        />
+      </svg>
+      <span>GitHub</span>
+    </a>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
   <svg viewBox="0 0 14 14" aria-hidden="true">
     <rect class="edge" x="0.75" y="0.75" width="12.5" height="12.5" />
     <rect class="theme-toggle-lit" x="3" y="3" width="4" height="8" />
@@ -111,6 +115,7 @@
   <span class="theme-toggle-label">Theme</span>
 </button>
 
+  </div>
 </nav>
 <div id="titlearea">
 <div id="projectname"><a href="index.html">Pebble App Framework: Device API</a></div>
@@ -192,7 +197,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('globals_eval.h
 
 <div class="contents">
 <div class="textblock">Here is a list of all documented enum values with links to the documentation:</div><br/>
-<div class="qindex"><a class="qindex" href="#index_b">B</a><div class="alphasepar"></div><a class="qindex" href="#index_d">D</a><div class="alphasepar"></div><a class="qindex" href="#index_f">F</a><div class="alphasepar"></div><a class="qindex" href="#index_g">G</a><div class="alphasepar"></div><a class="qindex" href="#index_h">H</a><div class="alphasepar"></div><a class="qindex" href="#index_l">L</a><div class="alphasepar"></div><a class="qindex" href="#index_n">N</a><div class="alphasepar"></div><a class="qindex" href="#index_o">O</a><div class="alphasepar"></div><a class="qindex" href="#index_r">R</a><div class="alphasepar"></div><a class="qindex" href="#index_s">S</a><div class="alphasepar"></div><a class="qindex" href="#index_t">T</a><div class="alphasepar"></div><a class="qindex" href="#index_u">U</a><div class="alphasepar"></div><a class="qindex" href="#index_v">V</a><div class="alphasepar"></div><a class="qindex" href="#index_w">W</a></div>
+<div class="qindex"><a class="qindex" href="#index_b">B</a><div class="alphasepar"></div><a class="qindex" href="#index_c">C</a><div class="alphasepar"></div><a class="qindex" href="#index_d">D</a><div class="alphasepar"></div><a class="qindex" href="#index_f">F</a><div class="alphasepar"></div><a class="qindex" href="#index_g">G</a><div class="alphasepar"></div><a class="qindex" href="#index_h">H</a><div class="alphasepar"></div><a class="qindex" href="#index_l">L</a><div class="alphasepar"></div><a class="qindex" href="#index_m">M</a><div class="alphasepar"></div><a class="qindex" href="#index_n">N</a><div class="alphasepar"></div><a class="qindex" href="#index_o">O</a><div class="alphasepar"></div><a class="qindex" href="#index_r">R</a><div class="alphasepar"></div><a class="qindex" href="#index_s">S</a><div class="alphasepar"></div><a class="qindex" href="#index_t">T</a><div class="alphasepar"></div><a class="qindex" href="#index_u">U</a><div class="alphasepar"></div><a class="qindex" href="#index_v">V</a><div class="alphasepar"></div><a class="qindex" href="#index_w">W</a></div>
 
 
 <h3 class="doxsection"><a id="index_b" name="index_b"></a>- b -</h3><ul>
@@ -200,6 +205,13 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('globals_eval.h
 <li>BATTERY_DISPLAY_COUNT&#160;:&#160;<a class="el" href="group__lib__settings.html#ggaaec2354b2ba9c2f927d81fc5daf6d24daa60c922484f7d2a88e9c7d42a8af9fb0">setting_values.h</a></li>
 <li>BATTERY_DISPLAY_ICON&#160;:&#160;<a class="el" href="group__lib__settings.html#ggaaec2354b2ba9c2f927d81fc5daf6d24da932a7cf8db1d4e388d04275565b50357">setting_values.h</a></li>
 <li>BATTERY_DISPLAY_PERCENT&#160;:&#160;<a class="el" href="group__lib__settings.html#ggaaec2354b2ba9c2f927d81fc5daf6d24dadb70a1bb92d4ea05d4d1ddf4b3f230d7">setting_values.h</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_c" name="index_c"></a>- c -</h3><ul>
+<li>CLOCK_STYLE_12H&#160;:&#160;<a class="el" href="group__lib__core.html#ggac0a74990212c4be674e0784dd1df2603a2f4872f512026f6d2ae661852d7fafd6">clock_format.h</a></li>
+<li>CLOCK_STYLE_12H_NO_LEAD&#160;:&#160;<a class="el" href="group__lib__core.html#ggac0a74990212c4be674e0784dd1df2603a392a5865d87ec9b28b1044639616b913">clock_format.h</a></li>
+<li>CLOCK_STYLE_24H&#160;:&#160;<a class="el" href="group__lib__core.html#ggac0a74990212c4be674e0784dd1df2603a13f279c9d55cf4495a7a9c3147164aaf">clock_format.h</a></li>
 </ul>
 
 
@@ -220,22 +232,6 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('globals_eval.h
 <li>FONT_SLOT_LOADED&#160;:&#160;<a class="el" href="group__lib__core.html#ggabd8aa4927cda7d0e7c6d41f16b59773cae0f587a65b22db60cbab2e14657bb54e">font_slots.h</a></li>
 <li>FONT_SLOT_OWNED&#160;:&#160;<a class="el" href="group__lib__core.html#ggabd8aa4927cda7d0e7c6d41f16b59773ca5864de48c2c19f5bd37e2f160930b2ef">font_slots.h</a></li>
 <li>FONT_SLOT_UNOWNED&#160;:&#160;<a class="el" href="group__lib__core.html#ggabd8aa4927cda7d0e7c6d41f16b59773ca6ed032047afedb5d59c723e1eebe67d1">font_slots.h</a></li>
-<li>FRAME_CHUNK_REFUSE&#160;:&#160;<a class="el" href="group__lib__core.html#gga6f6ede7f59233fe54afc1afaf673d27fa879c79f98d8fdbc5d48384acb77a2511">frame_index.h</a></li>
-<li>FRAME_CHUNK_SKIP&#160;:&#160;<a class="el" href="group__lib__core.html#gga6f6ede7f59233fe54afc1afaf673d27fad444d1946f01eeb751373c4d85df2184">frame_index.h</a></li>
-<li>FRAME_CHUNK_START&#160;:&#160;<a class="el" href="group__lib__core.html#gga6f6ede7f59233fe54afc1afaf673d27fa2aafc46baad9e5db429a9ad3162b3236">frame_index.h</a></li>
-<li>FRAME_CHUNK_WRITE&#160;:&#160;<a class="el" href="group__lib__core.html#gga6f6ede7f59233fe54afc1afaf673d27fadb878c4815fe18ec535c1e240c3ab942">frame_index.h</a></li>
-<li>FRAME_SHOW_FALLBACK&#160;:&#160;<a class="el" href="group__lib__core.html#gga5cb80b352ae8b37f792940079974a7d5a25dfeba8306a5af765c9fd5a77623bb3">frame_show.h</a></li>
-<li>FRAME_SHOW_KEEP&#160;:&#160;<a class="el" href="group__lib__core.html#gga5cb80b352ae8b37f792940079974a7d5a05223db770778120291c08c3caaf6cb0">frame_show.h</a></li>
-<li>FRAME_SHOW_WANTED&#160;:&#160;<a class="el" href="group__lib__core.html#gga5cb80b352ae8b37f792940079974a7d5a9a95993b430b77e157fc3831841aea98">frame_show.h</a></li>
-<li>FRAME_SLOT_EMPTY&#160;:&#160;<a class="el" href="group__lib__core.html#gga464c799a59c47d6033e36ac5aa0e2e4caea8748575608aa19256443a1a3976e51">frame_index.h</a></li>
-<li>FRAME_SLOT_VALID&#160;:&#160;<a class="el" href="group__lib__core.html#gga464c799a59c47d6033e36ac5aa0e2e4ca929aca1919525b4a8fb175324c2697f5">frame_index.h</a></li>
-<li>FRAME_SOURCE_CACHE&#160;:&#160;<a class="el" href="group__lib__io.html#gga00690f27b0555ee9b4165ea4e128c32bac48fa72e7b3af6e1c473406732387bba">frame_link.h</a></li>
-<li>FRAME_SOURCE_NONE&#160;:&#160;<a class="el" href="group__lib__io.html#gga00690f27b0555ee9b4165ea4e128c32ba2d8d3f01de86185ab93bba13b0ebb4f3">frame_link.h</a></li>
-<li>FRAME_SOURCE_RESOURCE&#160;:&#160;<a class="el" href="group__lib__io.html#gga00690f27b0555ee9b4165ea4e128c32ba89cf9fb7132a60dc5a71522499bceae9">frame_link.h</a></li>
-<li>FRAME_TAKE_DONE&#160;:&#160;<a class="el" href="group__lib__io.html#gga57b40d2a89dff4b208b119582ec3025ea2436def4ec017a5782c52d915bc63bb2">frame_cache.h</a></li>
-<li>FRAME_TAKE_FAILED&#160;:&#160;<a class="el" href="group__lib__io.html#gga57b40d2a89dff4b208b119582ec3025eadf505eee0d67d6d6ff07514f60f8aff1">frame_cache.h</a></li>
-<li>FRAME_TAKE_MORE&#160;:&#160;<a class="el" href="group__lib__io.html#gga57b40d2a89dff4b208b119582ec3025eadcdc783bf20faf164760697c58d5ba29">frame_cache.h</a></li>
-<li>FRAME_TAKE_SKIPPED&#160;:&#160;<a class="el" href="group__lib__io.html#gga57b40d2a89dff4b208b119582ec3025ea455801d75f5e2e592b441fcc66b8313c">frame_cache.h</a></li>
 </ul>
 
 
@@ -276,6 +272,13 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('globals_eval.h
 </ul>
 
 
+<h3 class="doxsection"><a id="index_m" name="index_m"></a>- m -</h3><ul>
+<li>MOMENT_CLOCK&#160;:&#160;<a class="el" href="group__lib__core.html#ggaa4585d1e070290c497282bd25f5e4b70a0c79aa52995e4bea11aca4b2aa22b39b">moment.h</a></li>
+<li>MOMENT_DATE&#160;:&#160;<a class="el" href="group__lib__core.html#ggaa4585d1e070290c497282bd25f5e4b70a84851846ec9ef41a7c721e014ac71ac0">moment.h</a></li>
+<li>MOMENT_WEEKDAY&#160;:&#160;<a class="el" href="group__lib__core.html#ggaa4585d1e070290c497282bd25f5e4b70a20fd722e3b5cfc45f2ba2389e5c05015">moment.h</a></li>
+</ul>
+
+
 <h3 class="doxsection"><a id="index_n" name="index_n"></a>- n -</h3><ul>
 <li>NIGHT_SCHED_FIXED&#160;:&#160;<a class="el" href="group__lib__core.html#gga90cd678ac8db70a4a741a5ef04cd8793a8c275a9c35ee2c3bb0d2875a56b2b8be">nightsched.h</a></li>
 <li>NIGHT_SCHED_OFF&#160;:&#160;<a class="el" href="group__lib__core.html#gga90cd678ac8db70a4a741a5ef04cd8793a6a8c99fc2f822c3b640066f69ce2d997">nightsched.h</a></li>
@@ -286,11 +289,11 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('globals_eval.h
 <h3 class="doxsection"><a id="index_o" name="index_o"></a>- o -</h3><ul>
 <li>OUTBOX_CALENDAR&#160;:&#160;<a class="el" href="group__lib__io.html#gga247b62ae1a0fa87cef6e3e8b7f738f17a2061a1a93d2450838ff186868e6b3345">outbox_queue.h</a></li>
 <li>OUTBOX_CRYPTO&#160;:&#160;<a class="el" href="group__lib__io.html#gga247b62ae1a0fa87cef6e3e8b7f738f17a451f37dfc9dc5e2d1e57ba5ddbf59c08">outbox_queue.h</a></li>
-<li>OUTBOX_FRAMES&#160;:&#160;<a class="el" href="group__lib__io.html#gga247b62ae1a0fa87cef6e3e8b7f738f17a9891bb012ea027ddba018ec43085f41e">outbox_queue.h</a></li>
 <li>OUTBOX_FRESH&#160;:&#160;<a class="el" href="group__lib__io.html#gga247b62ae1a0fa87cef6e3e8b7f738f17a4abf64336b0b394adc142475e4687010">outbox_queue.h</a></li>
 <li>OUTBOX_MUSIC&#160;:&#160;<a class="el" href="group__lib__io.html#gga247b62ae1a0fa87cef6e3e8b7f738f17a5d61cb24ce9b5121048d838f523ae81f">outbox_queue.h</a></li>
 <li>OUTBOX_NONE&#160;:&#160;<a class="el" href="group__lib__io.html#gga247b62ae1a0fa87cef6e3e8b7f738f17a7d25a430a1d15cc7f34d60d396174dc8">outbox_queue.h</a></li>
 <li>OUTBOX_PHONE&#160;:&#160;<a class="el" href="group__lib__io.html#gga247b62ae1a0fa87cef6e3e8b7f738f17ad6a78861619811337738c08f22a0b1e2">outbox_queue.h</a></li>
+<li>OUTBOX_READINGS&#160;:&#160;<a class="el" href="group__lib__io.html#gga247b62ae1a0fa87cef6e3e8b7f738f17a31c1c24e315d8733e64617dfcb5a72b4">outbox_queue.h</a></li>
 <li>OUTBOX_SETTINGS&#160;:&#160;<a class="el" href="group__lib__io.html#gga247b62ae1a0fa87cef6e3e8b7f738f17a761144dce82352e049fa8cf0c4817b1c">outbox_queue.h</a></li>
 <li>OUTBOX_STOCK&#160;:&#160;<a class="el" href="group__lib__io.html#gga247b62ae1a0fa87cef6e3e8b7f738f17a1f1d2bff0cb91b1bde99a9eef0459e14">outbox_queue.h</a></li>
 <li>OUTBOX_WEATHER&#160;:&#160;<a class="el" href="group__lib__io.html#gga247b62ae1a0fa87cef6e3e8b7f738f17ab990da3519ee9e75a966f64b2a9fde49">outbox_queue.h</a></li>
@@ -298,6 +301,20 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('globals_eval.h
 
 
 <h3 class="doxsection"><a id="index_r" name="index_r"></a>- r -</h3><ul>
+<li>READING_SHOWS_DASH&#160;:&#160;<a class="el" href="group__lib__core.html#gga125d3a9eccde42eee98fdf81c58ef928a95357ec80eccd222e0d1852e552c4ba2">readings_wire.h</a></li>
+<li>READING_SHOWS_MOMENT&#160;:&#160;<a class="el" href="group__lib__core.html#gga125d3a9eccde42eee98fdf81c58ef928a5c464b5c14a9d44870b93d2b01cb40ba">readings_wire.h</a></li>
+<li>READING_SHOWS_VALUE&#160;:&#160;<a class="el" href="group__lib__core.html#gga125d3a9eccde42eee98fdf81c58ef928aacd91530928288554fc133abb7b09eda">readings_wire.h</a></li>
+<li>READINGS_COLOUR_ACCENT&#160;:&#160;<a class="el" href="group__lib__core.html#ggaffb9f17c1276477dc794dfdee6632f40a77abf6903565ca45bb95c959f3f4b641">readings_panels.h</a></li>
+<li>READINGS_COLOUR_ICON&#160;:&#160;<a class="el" href="group__lib__core.html#ggaffb9f17c1276477dc794dfdee6632f40a2ac43c3124d9338317d8972cf290322a">readings_panels.h</a></li>
+<li>READINGS_COLOUR_SUBTITLE&#160;:&#160;<a class="el" href="group__lib__core.html#ggaffb9f17c1276477dc794dfdee6632f40a5db004a4825fd0db2c81c4d05a29ada7">readings_panels.h</a></li>
+<li>READINGS_COLOUR_VALUE&#160;:&#160;<a class="el" href="group__lib__core.html#ggaffb9f17c1276477dc794dfdee6632f40a029eff74ec9c56e7d72ba2bf205b537d">readings_panels.h</a></li>
+<li>READINGS_COLOURS&#160;:&#160;<a class="el" href="group__lib__core.html#ggaffb9f17c1276477dc794dfdee6632f40a8a11ed9b77d62754eeb0d822ac221966">readings_panels.h</a></li>
+<li>READINGS_HEADER_FIELD&#160;:&#160;<a class="el" href="group__lib__core.html#gga109274c39a1e47580b6cba350dbfeca4a99528c1b675d092a00ea238d5d15969b">readings_panels.h</a></li>
+<li>READINGS_HEADER_NAME&#160;:&#160;<a class="el" href="group__lib__core.html#gga109274c39a1e47580b6cba350dbfeca4a4c19f96eac8857b0115382a3366da609">readings_panels.h</a></li>
+<li>READINGS_HEADER_OFF&#160;:&#160;<a class="el" href="group__lib__core.html#gga109274c39a1e47580b6cba350dbfeca4a820e91f6bbeb3a49c2a148fe640e201c">readings_panels.h</a></li>
+<li>READINGS_HEADER_OWN&#160;:&#160;<a class="el" href="group__lib__core.html#gga109274c39a1e47580b6cba350dbfeca4adcbbe773ce131e409c3fc6d1b1bc923c">readings_panels.h</a></li>
+<li>READINGS_STYLE_BIG&#160;:&#160;<a class="el" href="group__lib__core.html#gga84316354ddad03217cba14673018123fab8bb0f7182557d2a901a7c96bccc7d6a">readings_panels.h</a></li>
+<li>READINGS_STYLE_ROWS&#160;:&#160;<a class="el" href="group__lib__core.html#gga84316354ddad03217cba14673018123fadf0e6f446599fd2cf8f0ac3599a60c18">readings_panels.h</a></li>
 <li>ROLE_DAY&#160;:&#160;<a class="el" href="group__lib__core.html#ggacdd79a1a4f81dd6ee5cddcb21149b951a01ba56e04901f02d0afcd73315f6c8eb">role.h</a></li>
 <li>ROLE_NIGHT&#160;:&#160;<a class="el" href="group__lib__core.html#ggacdd79a1a4f81dd6ee5cddcb21149b951ae389e94798afb9fed7f0cbe4e569e0b4">role.h</a></li>
 <li>ROLE_QUIET&#160;:&#160;<a class="el" href="group__lib__core.html#ggacdd79a1a4f81dd6ee5cddcb21149b951afb5b202311c68c4f734aa40f047b74e0">role.h</a></li>
@@ -331,6 +348,16 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('globals_eval.h
 <li>SETTING_THEME&#160;:&#160;<a class="el" href="group__lib__settings.html#gga5b6861430c47031f602e2af972953f53a71f897633057f6efea0f87bd0ffaa5a2">settings.h</a></li>
 <li>SETTING_TIME_FORMAT&#160;:&#160;<a class="el" href="group__lib__settings.html#gga5b6861430c47031f602e2af972953f53aa11a12d9cbe1d2e83e9ebdbb799582cf">settings.h</a></li>
 <li>SETTING_WIND_UNIT&#160;:&#160;<a class="el" href="group__lib__settings.html#gga5b6861430c47031f602e2af972953f53a68913fe599618ea235f9a9caef1a4e5e">settings.h</a></li>
+<li>SETTINGS_MESSAGE_COMMIT&#160;:&#160;<a class="el" href="group__lib__core.html#gga3838bdb6be293c740361e77c78691d3dae3f19fadb52402d60746e6d615ce236b">preview.h</a></li>
+<li>SETTINGS_MESSAGE_END&#160;:&#160;<a class="el" href="group__lib__core.html#gga3838bdb6be293c740361e77c78691d3dad32044a35369040999e8010aad186130">preview.h</a></li>
+<li>SETTINGS_MESSAGE_PLAIN&#160;:&#160;<a class="el" href="group__lib__core.html#gga3838bdb6be293c740361e77c78691d3da6bc199b7517c2da47c0d4c5d610d537e">preview.h</a></li>
+<li>SETTINGS_MESSAGE_PREVIEW&#160;:&#160;<a class="el" href="group__lib__core.html#gga3838bdb6be293c740361e77c78691d3da02db03f638ef7ebabfd4790722deaf94">preview.h</a></li>
+<li>SETTINGS_PREVIEW_APPLY&#160;:&#160;<a class="el" href="group__lib__core.html#ggacb4368894ef3355fca3184deef5267eda058514f558283846408140c56c276be8">preview.h</a></li>
+<li>SETTINGS_PREVIEW_HOLD&#160;:&#160;<a class="el" href="group__lib__core.html#ggacb4368894ef3355fca3184deef5267edadeac064b92c557de9fd6ac29bd4a1d19">preview.h</a></li>
+<li>SETTINGS_PREVIEW_NOTHING&#160;:&#160;<a class="el" href="group__lib__core.html#ggacb4368894ef3355fca3184deef5267edae4b61a85d43fe9c901b53807c38fe755">preview.h</a></li>
+<li>SETTINGS_PREVIEW_REVERT&#160;:&#160;<a class="el" href="group__lib__core.html#ggacb4368894ef3355fca3184deef5267eda46459941ac2bed92a458e027056946fd">preview.h</a></li>
+<li>SETTINGS_PREVIEW_SAVE&#160;:&#160;<a class="el" href="group__lib__core.html#ggacb4368894ef3355fca3184deef5267edaba422484d36d47ef825f1b52d0932958">preview.h</a></li>
+<li>SETTINGS_PREVIEW_SAVE_IF_MOVED&#160;:&#160;<a class="el" href="group__lib__core.html#ggacb4368894ef3355fca3184deef5267edaf8733993120d9065bfac4bbd0cda9e5e">preview.h</a></li>
 <li>STEPS_MODE_COUNT&#160;:&#160;<a class="el" href="group__lib__settings.html#gga6e6066815d52058ba7571050020ca960ab5ce5ab146d3c8bd00eeb2c933937928">setting_values.h</a></li>
 <li>STEPS_MODE_KM&#160;:&#160;<a class="el" href="group__lib__settings.html#gga6e6066815d52058ba7571050020ca960a5bfc8f1e5575d9f15901d28ed9a82edf">setting_values.h</a></li>
 <li>STEPS_MODE_MILES&#160;:&#160;<a class="el" href="group__lib__settings.html#gga6e6066815d52058ba7571050020ca960a062656b30d579c0240fb0328b9b95fbe">setting_values.h</a></li>
@@ -371,6 +398,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('globals_eval.h
 
 
 <h3 class="doxsection"><a id="index_w" name="index_w"></a>- w -</h3><ul>
+<li>WAKE_FLICK&#160;:&#160;<a class="el" href="group__lib__system.html#gga8b599f45c9905b49b9e2cdb189c006b3a46fee6acc638d3bc1faa6ef0068c6e34">wake.h</a></li>
+<li>WAKE_NONE&#160;:&#160;<a class="el" href="group__lib__system.html#gga8b599f45c9905b49b9e2cdb189c006b3a462e74ffe5d8d824613933c6b343eb85">wake.h</a></li>
+<li>WAKE_RAISE&#160;:&#160;<a class="el" href="group__lib__system.html#gga8b599f45c9905b49b9e2cdb189c006b3a39e4b8ca322870bb342174a1505298aa">wake.h</a></li>
 <li>WIND_UNIT_COUNT&#160;:&#160;<a class="el" href="group__lib__core.html#gga81835140b8dd390d395cd5fcf7dee1b1a93a87520ef04d333e59aced98692a2ea">wind.h</a></li>
 <li>WIND_UNIT_KMH&#160;:&#160;<a class="el" href="group__lib__core.html#gga81835140b8dd390d395cd5fcf7dee1b1aa05ca61b7909a966d95caac6d27dc51c">wind.h</a></li>
 <li>WIND_UNIT_KTS&#160;:&#160;<a class="el" href="group__lib__core.html#gga81835140b8dd390d395cd5fcf7dee1b1a60a6d323d0f94b93a78fc02d92b6545d">wind.h</a></li>

@@ -11,38 +11,41 @@
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <script src="../../theme.js"></script>
 <script src="../../versions.js"></script>
+<link rel="stylesheet" href="../../tokens.css">
 <link rel="stylesheet" href="../../site-bar.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
 <link rel="stylesheet" href="../../coverage.css">
 <!-- /site-bar head -->
 </head>
 
   <body>
 <nav class="site-bar" aria-label="Docs site">
-  <a class="site-bar-home" href="../../index.html">
-    <img src="../../logo.svg" alt="" width="22" height="22" />
-    <span>Pebble App Framework</span>
-  </a>
-  <select class="site-bar-version" aria-label="Docs version" data-root="../../" disabled>
-    <option value="main" selected>main</option>
-  </select>
-  <div class="site-bar-links">
-    <a data-section="how" href="../../how/index.html">How It Works</a>
-    <a data-section="paf" href="../../paf/index.html">CLI</a>
-    <a data-section="c" href="../../c/index.html">Device API</a>
-    <a data-section="ts" href="../../ts/index.html">Phone API</a>
-    <a data-section="coverage-c" aria-current="location" href="../../coverage/c/index.html">C Coverage</a>
-    <a data-section="coverage-ts" href="../../coverage/ts/index.html">TS Coverage</a>
-  </div>
-  <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework">
-    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-      <path
-        d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
-      />
-    </svg>
-    <span>GitHub</span>
-  </a>
-  <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
+  <a class="site-bar-home" href="../../index.html">Pebble App Framework</a>
+  <span class="site-bar-hatch" aria-hidden="true"></span>
+  <details class="site-bar-sections" open>
+    <summary><span class="site-bar-here">C Coverage</span><span class="site-bar-fold">Sections</span></summary>
+    <div class="site-bar-links">
+      <a data-section="how" href="../../how/index.html">How It Works</a>
+      <a data-section="paf" href="../../paf/index.html">CLI</a>
+      <a data-section="c" href="../../c/index.html">Device API</a>
+      <a data-section="ts" href="../../ts/index.html">Phone API</a>
+      <a data-section="coverage-c" aria-current="location" href="../../coverage/c/index.html">C Coverage</a>
+      <a data-section="coverage-ts" href="../../coverage/ts/index.html">TS Coverage</a>
+    </div>
+  </details>
+  <script src="../../site-bar.js"></script>
+  <div class="site-bar-tools">
+    <select class="site-bar-version" aria-label="Docs version" data-root="../../" disabled>
+      <option value="main" selected>main</option>
+    </select>
+    <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <path
+          d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
+        />
+      </svg>
+      <span>GitHub</span>
+    </a>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
   <svg viewBox="0 0 14 14" aria-hidden="true">
     <rect class="edge" x="0.75" y="0.75" width="12.5" height="12.5" />
     <rect class="theme-toggle-lit" x="3" y="3" width="4" height="8" />
@@ -50,6 +53,7 @@
   <span class="theme-toggle-label">Theme</span>
 </button>
 
+  </div>
 </nav>
     <div class="Layout-main">
       <div class="Layout-main-centered-lg" style="max-width: 1280px;">
@@ -85,12 +89,12 @@
       <tr>
         <th scope="row">Lines:</th>
         <td class="coverage-high">100.0%</td>
-        <td class="coverage-high">23 / 0 / 23</td>
+        <td class="coverage-high">21 / 0 / 21</td>
       </tr>
       <tr>
         <th scope="row">Functions:</th>
         <td class="coverage-high">100.0%</td>
-        <td class="coverage-high">6 / 0 / 6</td>
+        <td class="coverage-high">5 / 0 / 5</td>
       </tr>
       <tr>
         <th scope="row">Branches:</th>
@@ -115,43 +119,36 @@
     <div role="rowheader" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2 sortable">Blocks</div>
   </div>
   <div class="Box-row Box-row--focus-gray py-2 d-flex">
-    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 col-md-2"><a href="#l60">hrv_motion_cannot_pass (src/c/core/health/hrv_motion.c:60)</a>    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 col-md-2"><a href="#l55">hrv_motion_cannot_pass (src/c/core/health/hrv_motion.c:55)</a>    </div>
     <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="2">called 2 times</div>
     <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
     <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">-%</div>
     <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
   </div>
   <div class="Box-row Box-row--focus-gray py-2 d-flex">
-    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 col-md-2"><a href="#l55">hrv_motion_over (src/c/core/health/hrv_motion.c:55)</a>    </div>
-    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="4">called 4 times</div>
-    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
-    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">-%</div>
-    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
-  </div>
-  <div class="Box-row Box-row--focus-gray py-2 d-flex">
     <div role="gridcell" class="color-fg-muted flex-auto min-width-0 col-md-2"><a href="#l29">hrv_motion_push (src/c/core/health/hrv_motion.c:29)</a>    </div>
-    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="309">called 309 times</div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="267">called 267 times</div>
     <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
     <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">75.0%</div>
     <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
   </div>
   <div class="Box-row Box-row--focus-gray py-2 d-flex">
     <div role="gridcell" class="color-fg-muted flex-auto min-width-0 col-md-2"><a href="#l24">hrv_motion_reset (src/c/core/health/hrv_motion.c:24)</a>    </div>
-    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="8">called 8 times</div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="6">called 6 times</div>
     <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
     <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">-%</div>
     <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
   </div>
   <div class="Box-row Box-row--focus-gray py-2 d-flex">
     <div role="gridcell" class="color-fg-muted flex-auto min-width-0 col-md-2"><a href="#l45">hrv_motion_score (src/c/core/health/hrv_motion.c:45)</a>    </div>
-    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="7">called 7 times</div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="4">called 4 times</div>
     <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
     <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
     <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
   </div>
   <div class="Box-row Box-row--focus-gray py-2 d-flex">
     <div role="gridcell" class="color-fg-muted flex-auto min-width-0 col-md-2"><a href="#l18">moved (src/c/core/health/hrv_motion.c:18)</a>    </div>
-    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="903">called 903 times</div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="783">called 783 times</div>
     <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
     <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">-%</div>
     <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
@@ -165,7 +162,7 @@
   <div class="Box-header d-flex flex-space-between sticky">
     core/health/hrv_motion.c
     <div class="toggle-buttons">
-      <button type="button" class="button_toggle_coveredLine show_coveredLine" value="coveredLine" title="Toggle covered lines">22 covered</button>
+      <button type="button" class="button_toggle_coveredLine show_coveredLine" value="coveredLine" title="Toggle covered lines">20 covered</button>
       <button type="button" class="button_toggle_uncoveredLine show_uncoveredLine" value="uncoveredLine" title="Toggle uncovered lines">0 uncovered</button>
       <button type="button" class="button_toggle_partialCoveredLine show_partialCoveredLine" value="partialCoveredLine" title="Toggle partial covered lines">1 partial covered</button>
       <button type="button" class="button_toggle_excludedLine show_excludedLine" value="excludedLine" title="Toggle excluded lines">0 excluded</button>
@@ -307,7 +304,7 @@
         <td class="lineno"><a id="l18" href="#l18">18</a></td>
         <td class="linebranch">
         </td>
-        <td class="linecount coveredLine show_coveredLine">903</td>
+        <td class="linecount coveredLine show_coveredLine">783</td>
         <td class="src  coveredLine show_coveredLine"><span class="k">static</span><span class="w"> </span><span class="kt">uint32_t</span><span class="w"> </span><span class="nf">moved</span><span class="p">(</span><span class="kt">int16_t</span><span class="w"> </span><span class="n">now</span><span class="p">,</span><span class="w"> </span><span class="kt">int16_t</span><span class="w"> </span><span class="n">before</span><span class="p">)</span></td>
       </tr>
       <tr class="source-line">
@@ -321,14 +318,14 @@
         <td class="lineno"><a id="l20" href="#l20">20</a></td>
         <td class="linebranch">
         </td>
-        <td class="linecount coveredLine show_coveredLine">903</td>
+        <td class="linecount coveredLine show_coveredLine">783</td>
         <td class="src  coveredLine show_coveredLine"><span class="w">    </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">diff</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">int32_t</span><span class="p">)</span><span class="n">now</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="p">(</span><span class="kt">int32_t</span><span class="p">)</span><span class="n">before</span><span class="p">;</span></td>
       </tr>
       <tr class="source-line">
         <td class="lineno"><a id="l21" href="#l21">21</a></td>
         <td class="linebranch">
         </td>
-        <td class="linecount coveredLine show_coveredLine">903</td>
+        <td class="linecount coveredLine show_coveredLine">783</td>
         <td class="src  coveredLine show_coveredLine"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">(</span><span class="kt">uint32_t</span><span class="p">)(</span><span class="n">diff</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="o">-</span><span class="n">diff</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">diff</span><span class="p">);</span></td>
       </tr>
       <tr class="source-line">
@@ -349,7 +346,7 @@
         <td class="lineno"><a id="l24" href="#l24">24</a></td>
         <td class="linebranch">
         </td>
-        <td class="linecount coveredLine show_coveredLine">8</td>
+        <td class="linecount coveredLine show_coveredLine">6</td>
         <td class="src  coveredLine show_coveredLine"><span class="kt">void</span><span class="w"> </span><span class="nf">hrv_motion_reset</span><span class="p">(</span><span class="n">HrvMotion</span><span class="w"> </span><span class="o">*</span><span class="n">motion</span><span class="p">)</span></td>
       </tr>
       <tr class="source-line">
@@ -363,14 +360,14 @@
         <td class="lineno"><a id="l26" href="#l26">26</a></td>
         <td class="linebranch">
         </td>
-        <td class="linecount coveredLine show_coveredLine">8</td>
+        <td class="linecount coveredLine show_coveredLine">6</td>
         <td class="src  coveredLine show_coveredLine"><span class="w">    </span><span class="n">memset</span><span class="p">(</span><span class="n">motion</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="o">*</span><span class="n">motion</span><span class="p">));</span></td>
       </tr>
       <tr class="source-line">
         <td class="lineno"><a id="l27" href="#l27">27</a></td>
         <td class="linebranch">
         </td>
-        <td class="linecount coveredLine show_coveredLine">8</td>
+        <td class="linecount coveredLine show_coveredLine">6</td>
         <td class="src  coveredLine show_coveredLine"><span class="p">}</span></td>
       </tr>
       <tr class="source-line">
@@ -384,7 +381,7 @@
         <td class="lineno"><a id="l29" href="#l29">29</a></td>
         <td class="linebranch">
         </td>
-        <td class="linecount coveredLine show_coveredLine">309</td>
+        <td class="linecount coveredLine show_coveredLine">267</td>
         <td class="src  coveredLine show_coveredLine"><span class="kt">void</span><span class="w"> </span><span class="nf">hrv_motion_push</span><span class="p">(</span><span class="n">HrvMotion</span><span class="w"> </span><span class="o">*</span><span class="n">motion</span><span class="p">,</span><span class="w"> </span><span class="kt">int16_t</span><span class="w"> </span><span class="n">x_mg</span><span class="p">,</span><span class="w"> </span><span class="kt">int16_t</span><span class="w"> </span><span class="n">y_mg</span><span class="p">,</span><span class="w"> </span><span class="kt">int16_t</span><span class="w"> </span><span class="n">z_mg</span><span class="p">)</span></td>
       </tr>
       <tr class="source-line">
@@ -414,14 +411,14 @@
           <details class="linebranchDetails">
             <summary class="linebranchSummary">3/4</summary>
             <div class="linebranchContents">
-              <div class="takenBranch">&check; Branch 2 &rightarrow; 3 taken 301 times.</div>
-              <div class="takenBranch">&check; Branch 2 &rightarrow; 8 taken 8 times.</div>
-              <div class="takenBranch">&check; Branch 3 &rightarrow; 4 taken 301 times.</div>
+              <div class="takenBranch">&check; Branch 2 &rightarrow; 3 taken 261 times.</div>
+              <div class="takenBranch">&check; Branch 2 &rightarrow; 8 taken 6 times.</div>
+              <div class="takenBranch">&check; Branch 3 &rightarrow; 4 taken 261 times.</div>
               <div class="notTakenBranch">&cross; Branch 3 &rightarrow; 8 not taken.</div>
             </div>
           </details>
         </td>
-        <td class="linecount partialCoveredLine show_partialCoveredLine">309</td>
+        <td class="linecount partialCoveredLine show_partialCoveredLine">267</td>
         <td class="src  partialCoveredLine show_partialCoveredLine"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">motion</span><span class="o">-&gt;</span><span class="n">primed</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">motion</span><span class="o">-&gt;</span><span class="n">samples</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">UINT16_MAX</span><span class="p">)</span></td>
       </tr>
       <tr class="source-line">
@@ -435,14 +432,14 @@
         <td class="lineno"><a id="l35" href="#l35">35</a></td>
         <td class="linebranch">
         </td>
-        <td class="linecount coveredLine show_coveredLine">301</td>
+        <td class="linecount coveredLine show_coveredLine">261</td>
         <td class="src  coveredLine show_coveredLine"><span class="w">        </span><span class="n">motion</span><span class="o">-&gt;</span><span class="n">sum</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">moved</span><span class="p">(</span><span class="n">x_mg</span><span class="p">,</span><span class="w"> </span><span class="n">motion</span><span class="o">-&gt;</span><span class="n">last_x</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">moved</span><span class="p">(</span><span class="n">y_mg</span><span class="p">,</span><span class="w"> </span><span class="n">motion</span><span class="o">-&gt;</span><span class="n">last_y</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">moved</span><span class="p">(</span><span class="n">z_mg</span><span class="p">,</span><span class="w"> </span><span class="n">motion</span><span class="o">-&gt;</span><span class="n">last_z</span><span class="p">);</span></td>
       </tr>
       <tr class="source-line">
         <td class="lineno"><a id="l36" href="#l36">36</a></td>
         <td class="linebranch">
         </td>
-        <td class="linecount coveredLine show_coveredLine">301</td>
+        <td class="linecount coveredLine show_coveredLine">261</td>
         <td class="src  coveredLine show_coveredLine"><span class="w">        </span><span class="n">motion</span><span class="o">-&gt;</span><span class="n">samples</span><span class="o">++</span><span class="p">;</span></td>
       </tr>
       <tr class="source-line">
@@ -463,35 +460,35 @@
         <td class="lineno"><a id="l39" href="#l39">39</a></td>
         <td class="linebranch">
         </td>
-        <td class="linecount coveredLine show_coveredLine">309</td>
+        <td class="linecount coveredLine show_coveredLine">267</td>
         <td class="src  coveredLine show_coveredLine"><span class="w">    </span><span class="n">motion</span><span class="o">-&gt;</span><span class="n">last_x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x_mg</span><span class="p">;</span></td>
       </tr>
       <tr class="source-line">
         <td class="lineno"><a id="l40" href="#l40">40</a></td>
         <td class="linebranch">
         </td>
-        <td class="linecount coveredLine show_coveredLine">309</td>
+        <td class="linecount coveredLine show_coveredLine">267</td>
         <td class="src  coveredLine show_coveredLine"><span class="w">    </span><span class="n">motion</span><span class="o">-&gt;</span><span class="n">last_y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">y_mg</span><span class="p">;</span></td>
       </tr>
       <tr class="source-line">
         <td class="lineno"><a id="l41" href="#l41">41</a></td>
         <td class="linebranch">
         </td>
-        <td class="linecount coveredLine show_coveredLine">309</td>
+        <td class="linecount coveredLine show_coveredLine">267</td>
         <td class="src  coveredLine show_coveredLine"><span class="w">    </span><span class="n">motion</span><span class="o">-&gt;</span><span class="n">last_z</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">z_mg</span><span class="p">;</span></td>
       </tr>
       <tr class="source-line">
         <td class="lineno"><a id="l42" href="#l42">42</a></td>
         <td class="linebranch">
         </td>
-        <td class="linecount coveredLine show_coveredLine">309</td>
+        <td class="linecount coveredLine show_coveredLine">267</td>
         <td class="src  coveredLine show_coveredLine"><span class="w">    </span><span class="n">motion</span><span class="o">-&gt;</span><span class="n">primed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span></td>
       </tr>
       <tr class="source-line">
         <td class="lineno"><a id="l43" href="#l43">43</a></td>
         <td class="linebranch">
         </td>
-        <td class="linecount coveredLine show_coveredLine">309</td>
+        <td class="linecount coveredLine show_coveredLine">267</td>
         <td class="src  coveredLine show_coveredLine"><span class="p">}</span></td>
       </tr>
       <tr class="source-line">
@@ -505,7 +502,7 @@
         <td class="lineno"><a id="l45" href="#l45">45</a></td>
         <td class="linebranch">
         </td>
-        <td class="linecount coveredLine show_coveredLine">7</td>
+        <td class="linecount coveredLine show_coveredLine">4</td>
         <td class="src  coveredLine show_coveredLine"><span class="kt">int</span><span class="w"> </span><span class="nf">hrv_motion_score</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">HrvMotion</span><span class="w"> </span><span class="o">*</span><span class="n">motion</span><span class="p">)</span></td>
       </tr>
       <tr class="source-line">
@@ -521,12 +518,12 @@
           <details class="linebranchDetails">
             <summary class="linebranchSummary">2/2</summary>
             <div class="linebranchContents">
-              <div class="takenBranch">&check; Branch 2 &rightarrow; 3 taken 2 times.</div>
-              <div class="takenBranch">&check; Branch 2 &rightarrow; 4 taken 5 times.</div>
+              <div class="takenBranch">&check; Branch 2 &rightarrow; 3 taken 1 time.</div>
+              <div class="takenBranch">&check; Branch 2 &rightarrow; 4 taken 3 times.</div>
             </div>
           </details>
         </td>
-        <td class="linecount coveredLine show_coveredLine">7</td>
+        <td class="linecount coveredLine show_coveredLine">4</td>
         <td class="src  coveredLine show_coveredLine"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">motion</span><span class="o">-&gt;</span><span class="n">samples</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">HRV_MOTION_MIN_SAMPLES</span><span class="p">)</span></td>
       </tr>
       <tr class="source-line">
@@ -540,7 +537,7 @@
         <td class="lineno"><a id="l49" href="#l49">49</a></td>
         <td class="linebranch">
         </td>
-        <td class="linecount coveredLine show_coveredLine">2</td>
+        <td class="linecount coveredLine show_coveredLine">1</td>
         <td class="src  coveredLine show_coveredLine"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span></td>
       </tr>
       <tr class="source-line">
@@ -561,7 +558,7 @@
         <td class="lineno"><a id="l52" href="#l52">52</a></td>
         <td class="linebranch">
         </td>
-        <td class="linecount coveredLine show_coveredLine">5</td>
+        <td class="linecount coveredLine show_coveredLine">3</td>
         <td class="src  coveredLine show_coveredLine"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="p">)(</span><span class="n">motion</span><span class="o">-&gt;</span><span class="n">sum</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">motion</span><span class="o">-&gt;</span><span class="n">samples</span><span class="p">);</span></td>
       </tr>
       <tr class="source-line">
@@ -582,8 +579,8 @@
         <td class="lineno"><a id="l55" href="#l55">55</a></td>
         <td class="linebranch">
         </td>
-        <td class="linecount coveredLine show_coveredLine">4</td>
-        <td class="src  coveredLine show_coveredLine"><span class="kt">bool</span><span class="w"> </span><span class="nf">hrv_motion_over</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">HrvMotion</span><span class="w"> </span><span class="o">*</span><span class="n">motion</span><span class="p">,</span><span class="w"> </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">max_mg</span><span class="p">)</span></td>
+        <td class="linecount coveredLine show_coveredLine">2</td>
+        <td class="src  coveredLine show_coveredLine"><span class="kt">bool</span><span class="w"> </span><span class="nf">hrv_motion_cannot_pass</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">HrvMotion</span><span class="w"> </span><span class="o">*</span><span class="n">motion</span><span class="p">,</span><span class="w"> </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">max_mg</span><span class="p">,</span><span class="w"> </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">max_samples</span><span class="p">)</span></td>
       </tr>
       <tr class="source-line">
         <td class="lineno"><a id="l56" href="#l56">56</a></td>
@@ -596,67 +593,32 @@
         <td class="lineno"><a id="l57" href="#l57">57</a></td>
         <td class="linebranch">
         </td>
-        <td class="linecount coveredLine show_coveredLine">4</td>
-        <td class="src  coveredLine show_coveredLine"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">hrv_motion_score</span><span class="p">(</span><span class="n">motion</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">max_mg</span><span class="p">;</span></td>
+        <td class="linecount"></td>
+        <td class="src "><span class="w">    </span><span class="c1">// the most movement the longest burst can hold and still average at the limit. the sum only</span></td>
       </tr>
       <tr class="source-line">
         <td class="lineno"><a id="l58" href="#l58">58</a></td>
         <td class="linebranch">
         </td>
         <td class="linecount"></td>
-        <td class="src "><span class="p">}</span></td>
-      </tr>
-      <tr class="source-line">
-        <td class="lineno"><a id="l59" href="#l59">59</a></td>
-        <td class="linebranch">
-        </td>
-        <td class="linecount"></td>
-        <td class="src "></td>
-      </tr>
-      <tr class="source-line">
-        <td class="lineno"><a id="l60" href="#l60">60</a></td>
-        <td class="linebranch">
-        </td>
-        <td class="linecount coveredLine show_coveredLine">2</td>
-        <td class="src  coveredLine show_coveredLine"><span class="kt">bool</span><span class="w"> </span><span class="nf">hrv_motion_cannot_pass</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">HrvMotion</span><span class="w"> </span><span class="o">*</span><span class="n">motion</span><span class="p">,</span><span class="w"> </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">max_mg</span><span class="p">,</span><span class="w"> </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">max_samples</span><span class="p">)</span></td>
-      </tr>
-      <tr class="source-line">
-        <td class="lineno"><a id="l61" href="#l61">61</a></td>
-        <td class="linebranch">
-        </td>
-        <td class="linecount"></td>
-        <td class="src "><span class="p">{</span></td>
-      </tr>
-      <tr class="source-line">
-        <td class="lineno"><a id="l62" href="#l62">62</a></td>
-        <td class="linebranch">
-        </td>
-        <td class="linecount"></td>
-        <td class="src "><span class="w">    </span><span class="c1">// the most movement the longest burst can hold and still average at the limit. the sum only</span></td>
-      </tr>
-      <tr class="source-line">
-        <td class="lineno"><a id="l63" href="#l63">63</a></td>
-        <td class="linebranch">
-        </td>
-        <td class="linecount"></td>
         <td class="src "><span class="w">    </span><span class="c1">// grows, so once it is past that the burst is over the limit whatever comes next</span></td>
       </tr>
       <tr class="source-line">
-        <td class="lineno"><a id="l64" href="#l64">64</a></td>
+        <td class="lineno"><a id="l59" href="#l59">59</a></td>
         <td class="linebranch">
         </td>
         <td class="linecount coveredLine show_coveredLine">2</td>
         <td class="src  coveredLine show_coveredLine"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">motion</span><span class="o">-&gt;</span><span class="n">sum</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="p">(</span><span class="kt">uint32_t</span><span class="p">)</span><span class="n">max_mg</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">max_samples</span><span class="p">;</span></td>
       </tr>
       <tr class="source-line">
-        <td class="lineno"><a id="l65" href="#l65">65</a></td>
+        <td class="lineno"><a id="l60" href="#l60">60</a></td>
         <td class="linebranch">
         </td>
         <td class="linecount"></td>
         <td class="src "><span class="p">}</span></td>
       </tr>
       <tr class="source-line">
-        <td class="lineno"><a id="l66" href="#l66">66</a></td>
+        <td class="lineno"><a id="l61" href="#l61">61</a></td>
         <td class="linebranch">
         </td>
         <td class="linecount"></td>
@@ -669,7 +631,7 @@
         <hr class="block-separator"/>
         <footer class="text-center">
           Created using <a href="http://gcovr.com/en/8.6">GCOVR (Version 8.6)</a>
-          at 2026-12-21 22:55:42
+          at 2026-12-27 01:17:40
         </footer>
       </div>
     </div>

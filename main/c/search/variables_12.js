@@ -7,11 +7,12 @@ var searchData=
   ['temp_5fmin_4',['temp_min',['../structWeatherMessage.html#a16a30cff51ac31165840714b5bac5227',1,'WeatherMessage::temp_min'],['../structWeatherState.html#a1317a6f4ed770efe3bdf6352dbe7d1a2',1,'WeatherState::temp_min'],['../structWeatherDayCol.html#a07060351177da6c12bd309d7c76e79ab',1,'WeatherDayCol::temp_min'],['../structWeatherSeed.html#a961fe24ad83d628b251f98ad0e96b32d',1,'WeatherSeed::temp_min']]],
   ['text_5',['text',['../structEngineSlot.html#a8a5ac19edbcc57bc74acebfa446f4180',1,'EngineSlot::text'],['../structRingWord.html#a73d3771dcda96f11431a02ff58932d97',1,'RingWord::text'],['../structDevSetting.html#a5d8e1eead7f62f455af73dbfe6d28603',1,'DevSetting::text']]],
   ['timer_6',['timer',['../structStoreFetch.html#a4850747c6e69fbb4bfbd859aa8ca8d14',1,'StoreFetch']]],
-  ['tint_7',['tint',['../structIconEntry.html#aff9ed05ce2b092a889acb2cfdb5a3149',1,'IconEntry']]],
+  ['tint_7',['tint',['../structReadingIcon.html#ac7829f492f496f2ed68b0b37610b7ca7',1,'ReadingIcon::tint'],['../structIconEntry.html#aff9ed05ce2b092a889acb2cfdb5a3149',1,'IconEntry::tint'],['../structDevReadingStrip.html#a5f30cf4361683e62624d28f7186e1124',1,'DevReadingStrip::tint']]],
   ['tinted_8',['tinted',['../structIconEntry.html#a7b9da71f47b947747679cd8eb52290bb',1,'IconEntry']]],
   ['title_9',['title',['../structCalendarEvent.html#a6fc555791791a4a6738122267e7891fa',1,'CalendarEvent::title'],['../structMusicTrack.html#a583668c50deecc86873ee1e656d27055',1,'MusicTrack::title'],['../structMusicSeed.html#a3af3b5747a6be4137b9539836a1ee61a',1,'MusicSeed::title'],['../structDevEvent.html#af5e1419132bd816da719aa078b5d9b5f',1,'DevEvent::title']]],
   ['to_10',['to',['../structTimeBandSpan.html#a0520d74d4aa34d60477daf1e2845e6e7',1,'TimeBandSpan']]],
   ['today_11',['today',['../structHrvLog.html#a55a17799c1b88a50a3c0ae498d46bbe7',1,'HrvLog']]],
-  ['total_12',['total',['../structFrameTransfer.html#a724b29b8c92c527d3b064db616c5a2ec',1,'FrameTransfer::total'],['../structRingLetter.html#a6a52a6aa6b1ced737eba3eb11fc620cc',1,'RingLetter::total'],['../structFrameChunk.html#ab28d7cf9814d9c4119c5c96720edb7d0',1,'FrameChunk::total']]],
-  ['type_13',['type',['../structSettingField.html#ae67eb62444a3ef84ce77260694c533c1',1,'SettingField::type'],['../structDevSetting.html#a2dd05a5ca53bdb72928c78a4b4427089',1,'DevSetting::type']]]
+  ['total_12',['total',['../structRingLetter.html#a6a52a6aa6b1ced737eba3eb11fc620cc',1,'RingLetter']]],
+  ['trigger_13',['trigger',['../structWakeConfig.html#a2bab66eeb3177dffdc32e2e759ee9fea',1,'WakeConfig']]],
+  ['type_14',['type',['../structSettingField.html#ae67eb62444a3ef84ce77260694c533c1',1,'SettingField::type'],['../structDevSetting.html#a2dd05a5ca53bdb72928c78a4b4427089',1,'DevSetting::type']]]
 ];

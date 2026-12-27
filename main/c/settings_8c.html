@@ -74,36 +74,40 @@
   })();
 </script>
 <!-- site-bar head -->
+<link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="../site-bar.css">
 <!-- /site-bar head -->
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
 <nav class="site-bar" aria-label="Docs site">
-  <a class="site-bar-home" href="../index.html">
-    <img src="../logo.svg" alt="" width="22" height="22" />
-    <span>Pebble App Framework</span>
-  </a>
-  <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
-    <option value="main" selected>main</option>
-  </select>
-  <div class="site-bar-links">
-    <a data-section="how" href="../how/index.html">How It Works</a>
-    <a data-section="paf" href="../paf/index.html">CLI</a>
-    <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
-    <a data-section="ts" href="../ts/index.html">Phone API</a>
-    <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
-    <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
-  </div>
-  <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework">
-    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-      <path
-        d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
-      />
-    </svg>
-    <span>GitHub</span>
-  </a>
-  <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
+  <a class="site-bar-home" href="../index.html">Pebble App Framework</a>
+  <span class="site-bar-hatch" aria-hidden="true"></span>
+  <details class="site-bar-sections" open>
+    <summary><span class="site-bar-here">Device API</span><span class="site-bar-fold">Sections</span></summary>
+    <div class="site-bar-links">
+      <a data-section="how" href="../how/index.html">How It Works</a>
+      <a data-section="paf" href="../paf/index.html">CLI</a>
+      <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
+      <a data-section="ts" href="../ts/index.html">Phone API</a>
+      <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
+      <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
+    </div>
+  </details>
+  <script src="../site-bar.js"></script>
+  <div class="site-bar-tools">
+    <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
+      <option value="main" selected>main</option>
+    </select>
+    <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <path
+          d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
+        />
+      </svg>
+      <span>GitHub</span>
+    </a>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
   <svg viewBox="0 0 14 14" aria-hidden="true">
     <rect class="edge" x="0.75" y="0.75" width="12.5" height="12.5" />
     <rect class="theme-toggle-lit" x="3" y="3" width="4" height="8" />
@@ -111,6 +115,7 @@
   <span class="theme-toggle-label">Theme</span>
 </button>
 
+  </div>
 </nav>
 <div id="titlearea">
 <div id="projectname"><a href="index.html">Pebble App Framework: Device API</a></div>
@@ -201,6 +206,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('settings_8c.ht
 <code>#include &quot;<a class="el" href="plugin__source_8h_source.html">system/settings/plugin_source.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="setting__number_8h_source.html">system/settings/setting_number.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="settings__chain_8h_source.html">system/settings/settings_chain.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="log_8h_source.html">system/log.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="tuple__read_8h_source.html">io/tuple_read.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="cstring__fit_8h_source.html">text/cstring_fit.h</a>&quot;</code><br />
 <code>#include &lt;stdio.h&gt;</code><br />
@@ -242,10 +248,14 @@ Functions</h2></td></tr>
 <tr class="memdesc:a2cf5365c5efd32d58fee43dc10e0cb09"><td class="mdescLeft">&#160;</td><td class="mdescRight">Persist one schema's struct under its key, logging an error when the whole struct did not reach flash.  <br /></td></tr>
 <tr class="memitem:ade6ab9e36147a4fcf04acd1f5264a98b" id="r_ade6ab9e36147a4fcf04acd1f5264a98b"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#ade6ab9e36147a4fcf04acd1f5264a98b">load_schema</a> (const <a class="el" href="structSettingsSchema.html">SettingsSchema</a> *schema)</td></tr>
 <tr class="memdesc:ade6ab9e36147a4fcf04acd1f5264a98b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Load one schema from its key, applying defaults first and re-saving when needed.  <br /></td></tr>
+<tr class="memitem:a1d83b4d0fb1d7fb21172bcf44d50dea1" id="r_a1d83b4d0fb1d7fb21172bcf44d50dea1"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a1d83b4d0fb1d7fb21172bcf44d50dea1">check_panel_keys</a> (const <a class="el" href="structSettingsSchema.html">SettingsSchema</a> *head)</td></tr>
+<tr class="memdesc:a1d83b4d0fb1d7fb21172bcf44d50dea1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Logs a face schema on one of the keys the framework keeps placed Plugin panels on.  <br /></td></tr>
 <tr class="memitem:gabf78fb93dcb30f9c8f17cc2eaa9a934e" id="r_gabf78fb93dcb30f9c8f17cc2eaa9a934e"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group__lib__settings.html#gabf78fb93dcb30f9c8f17cc2eaa9a934e">settings_init</a> (const <a class="el" href="structSettingsSchema.html">SettingsSchema</a> *head)</td></tr>
 <tr class="memdesc:gabf78fb93dcb30f9c8f17cc2eaa9a934e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Load a face's settings from their saved blobs, applying defaults first.  <br /></td></tr>
 <tr class="memitem:ga40b5dc5d02dfa2e8a630782dc5be7263" id="r_ga40b5dc5d02dfa2e8a630782dc5be7263"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="group__lib__settings.html#ga40b5dc5d02dfa2e8a630782dc5be7263">settings_was_fresh</a> (void)</td></tr>
 <tr class="memdesc:ga40b5dc5d02dfa2e8a630782dc5be7263"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether the watch booted with no saved settings, because storage was wiped by a fresh install or an update. Lets the phone know it should push its own config back rather than trust the watch's defaults.  <br /></td></tr>
+<tr class="memitem:gac589f9e6b121355751ac8720e51cf34f" id="r_gac589f9e6b121355751ac8720e51cf34f"><td class="memItemLeft">const char *&#160;</td><td class="memItemRight"><a class="el" href="group__lib__settings.html#gac589f9e6b121355751ac8720e51cf34f">settings_plugin_panels</a> (void)</td></tr>
+<tr class="memdesc:gac589f9e6b121355751ac8720e51cf34f"><td class="mdescLeft">&#160;</td><td class="mdescRight">The <span class="tt">READINGS_PANELS</span> text the settings page saved, which says where each reading of a face with Plugin panels sits. <a class="el" href="group__lib__core.html#ga168ca6938eac5062c57e3ade1e869fde" title="Unpacks the READINGS_PANELS text.">readings_panels_read()</a> unpacks it.  <br /></td></tr>
 <tr class="memitem:gab9d20e3758e874e18f045827a5cd29b3" id="r_gab9d20e3758e874e18f045827a5cd29b3"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group__lib__settings.html#gab9d20e3758e874e18f045827a5cd29b3">settings_save</a> (void)</td></tr>
 <tr class="memdesc:gab9d20e3758e874e18f045827a5cd29b3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Persist the active face's structs under their keys (the whole chain).  <br /></td></tr>
 <tr class="memitem:ga311ba161873a4026937acc17c57525cc" id="r_ga311ba161873a4026937acc17c57525cc"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group__lib__settings.html#ga311ba161873a4026937acc17c57525cc">settings_mark_restored</a> (void)</td></tr>
@@ -304,8 +314,8 @@ static uint8_t *&#160;</td><td class="memItemRight"><b>s_value_by_id</b> [<a cla
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_define" href="group__lib__settings.html#gac06564560a442b796c3ae56c1be2f4a9">SETTINGS_CHAIN_EACH</a>(schema, <a class="code hl_variable" href="#a103a9efc5cd332137f9d11dca75ae011">s_primary</a>, <a class="code hl_define" href="#a94cecdf0ca24c34090b67ae74219410d">SCHEMA_TAIL</a>)</div>
 <div class="ttc" id="agroup__lib__settings_html_gac06564560a442b796c3ae56c1be2f4a9"><div class="ttname"><a href="group__lib__settings.html#gac06564560a442b796c3ae56c1be2f4a9">SETTINGS_CHAIN_EACH</a></div><div class="ttdeci">#define SETTINGS_CHAIN_EACH(schema, head, tail)</div><div class="ttdoc">Walks the face&#39;s schemas and then the framework&#39;s, for a for loop&#39;s header.</div><div class="ttdef"><b>Definition</b> settings_chain.h:58</div></div>
-<div class="ttc" id="asettings_8c_html_a103a9efc5cd332137f9d11dca75ae011"><div class="ttname"><a href="#a103a9efc5cd332137f9d11dca75ae011">s_primary</a></div><div class="ttdeci">static const SettingsSchema * s_primary</div><div class="ttdoc">The face&#39;s first schema, registered by settings_init. The walk goes through its companions and then t...</div><div class="ttdef"><b>Definition</b> settings.c:19</div></div>
-<div class="ttc" id="asettings_8c_html_a94cecdf0ca24c34090b67ae74219410d"><div class="ttname"><a href="#a94cecdf0ca24c34090b67ae74219410d">SCHEMA_TAIL</a></div><div class="ttdeci">#define SCHEMA_TAIL</div><div class="ttdoc">The framework&#39;s schema for the walk, or NULL on a face that keeps no source choice.</div><div class="ttdef"><b>Definition</b> settings.c:58</div></div>
+<div class="ttc" id="asettings_8c_html_a103a9efc5cd332137f9d11dca75ae011"><div class="ttname"><a href="#a103a9efc5cd332137f9d11dca75ae011">s_primary</a></div><div class="ttdeci">static const SettingsSchema * s_primary</div><div class="ttdoc">The face&#39;s first schema, registered by settings_init. The walk goes through its companions and then t...</div><div class="ttdef"><b>Definition</b> settings.c:20</div></div>
+<div class="ttc" id="asettings_8c_html_a94cecdf0ca24c34090b67ae74219410d"><div class="ttname"><a href="#a94cecdf0ca24c34090b67ae74219410d">SCHEMA_TAIL</a></div><div class="ttdeci">#define SCHEMA_TAIL</div><div class="ttdoc">The framework&#39;s schema for the walk, or NULL on a face that keeps no source choice.</div><div class="ttdef"><b>Definition</b> settings.c:59</div></div>
 </div><!-- fragment -->
 <p>Walks the face's schemas and then the framework's, for a <span class="tt">for</span> loop's header. </p>
 
@@ -371,6 +381,40 @@ static uint8_t *&#160;</td><td class="memItemRight"><b>s_value_by_id</b> [<a cla
 
 <p>Index every schema's known fields by id, with where each one's value is kept. </p>
 <p>So a shared read is a direct lookup. Face-only fields (id &gt;= SETTING_COUNT) are skipped. The face reads those off its own struct. The whole chain is indexed, so a shared field may live in any schema (primary or companion) and the value table keeps the typed read pointed at the right blob. </p>
+
+</div>
+</div>
+<a id="a1d83b4d0fb1d7fb21172bcf44d50dea1" name="a1d83b4d0fb1d7fb21172bcf44d50dea1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1d83b4d0fb1d7fb21172bcf44d50dea1">&#9670;&#160;</a></span>check_panel_keys()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void check_panel_keys </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structSettingsSchema.html">SettingsSchema</a> *</td>          <td class="paramname"><span class="paramname"><em>head</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Logs a face schema on one of the keys the framework keeps placed Plugin panels on. </p>
+<p>Every face leaves them free, whether or not it has the panels, so turning them on later cannot land them on the face's own settings. The panels are written past the schema walk, so a clash would have the two overwrite each other on every save, and only a dev build's log says why.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">head</td><td>The face's first schema, or NULL. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>

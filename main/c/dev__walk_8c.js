@@ -18,6 +18,7 @@ var dev__walk_8c =
     [ "s_minute", "dev__walk_8c.html#ab5090bdb6421b46ebdbb010b88a0dae2", null ],
     [ "s_mode", "dev__walk_8c.html#a0dfed1fc4a58a0b8d59b3c8cfc20b767", null ],
     [ "s_rest", "dev__walk_8c.html#a98921b1adb1a49cb0b5a46fd09532248", null ],
+    [ "s_rest_date", "dev__walk_8c.html#a783ee4999c8e87981cea43a7c6276e1a", null ],
     [ "s_rest_picks", "dev__walk_8c.html#a16cc87be5d34ca09cdcd572bac330b36", null ],
     [ "s_shots", "dev__walk_8c.html#ac25bab8a664832452512cea49fba4bab", null ],
     [ "s_step", "dev__walk_8c.html#a4cbf4152740f8faa22cb79da35576c8b", null ],

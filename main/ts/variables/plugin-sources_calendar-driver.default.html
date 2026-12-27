@@ -2,33 +2,37 @@
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <script src="../../theme.js"></script>
 <script src="../../versions.js"></script>
+<link rel="stylesheet" href="../../tokens.css">
 <link rel="stylesheet" href="../../site-bar.css">
 <!-- /site-bar head -->
 </head><body><script>document.documentElement.dataset.theme = localStorage.getItem("tsd-theme") || "os";document.body.style.display="none";setTimeout(() => window.app?app.showPage():document.body.style.removeProperty("display"),500)</script><nav class="site-bar" aria-label="Docs site">
-  <a class="site-bar-home" href="../../index.html">
-    <img src="../../logo.svg" alt="" width="22" height="22" />
-    <span>Pebble App Framework</span>
-  </a>
-  <select class="site-bar-version" aria-label="Docs version" data-root="../../" disabled>
-    <option value="main" selected>main</option>
-  </select>
-  <div class="site-bar-links">
-    <a data-section="how" href="../../how/index.html">How It Works</a>
-    <a data-section="paf" href="../../paf/index.html">CLI</a>
-    <a data-section="c" href="../../c/index.html">Device API</a>
-    <a data-section="ts" aria-current="location" href="../../ts/index.html">Phone API</a>
-    <a data-section="coverage-c" href="../../coverage/c/index.html">C Coverage</a>
-    <a data-section="coverage-ts" href="../../coverage/ts/index.html">TS Coverage</a>
-  </div>
-  <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework">
-    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-      <path
-        d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
-      />
-    </svg>
-    <span>GitHub</span>
-  </a>
-  <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
+  <a class="site-bar-home" href="../../index.html">Pebble App Framework</a>
+  <span class="site-bar-hatch" aria-hidden="true"></span>
+  <details class="site-bar-sections" open>
+    <summary><span class="site-bar-here">Phone API</span><span class="site-bar-fold">Sections</span></summary>
+    <div class="site-bar-links">
+      <a data-section="how" href="../../how/index.html">How It Works</a>
+      <a data-section="paf" href="../../paf/index.html">CLI</a>
+      <a data-section="c" href="../../c/index.html">Device API</a>
+      <a data-section="ts" aria-current="location" href="../../ts/index.html">Phone API</a>
+      <a data-section="coverage-c" href="../../coverage/c/index.html">C Coverage</a>
+      <a data-section="coverage-ts" href="../../coverage/ts/index.html">TS Coverage</a>
+    </div>
+  </details>
+  <script src="../../site-bar.js"></script>
+  <div class="site-bar-tools">
+    <select class="site-bar-version" aria-label="Docs version" data-root="../../" disabled>
+      <option value="main" selected>main</option>
+    </select>
+    <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <path
+          d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
+        />
+      </svg>
+      <span>GitHub</span>
+    </a>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
   <svg viewBox="0 0 14 14" aria-hidden="true">
     <rect class="edge" x="0.75" y="0.75" width="12.5" height="12.5" />
     <rect class="theme-toggle-lit" x="3" y="3" width="4" height="8" />
@@ -36,6 +40,7 @@
   <span class="theme-toggle-label">Theme</span>
 </button>
 
+  </div>
 </nav>
 <header class="tsd-page-toolbar">
 <div class="tsd-toolbar-contents container"><a href="../index.html" class="title">Pebble App Framework: Phone API</a>
@@ -50,29 +55,22 @@
 <li><a href="../modules/plugin-sources_calendar-driver.html">plugin-sources/calendar-driver</a></li>
 <li><a href="" aria-current="page">default</a></li></ul>
 <h1>Variable default</h1></div>
-<div class="tsd-signature"><span class="tsd-kind-variable">default</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-symbol">{</span><br/>    <span class="tsd-kind-property">AGENDA_HOLD_MS</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">createCalendarDriver</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-symbol">(</span><br/>        <span class="tsd-kind-parameter">mapping</span><span class="tsd-signature-symbol">:</span> <a href="../interfaces/plugin-sources_calendar-driver.CalendarMapping.html" class="tsd-signature-type tsd-kind-interface">CalendarMapping</a><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-signature-symbol">)</span> <span class="tsd-signature-symbol">=&gt;</span> <span class="tsd-signature-symbol">(</span><br/>        <span class="tsd-kind-parameter">context</span><span class="tsd-signature-symbol">:</span> <a href="../interfaces/pkjs_feature.FeatureContext.html" class="tsd-signature-type tsd-kind-interface">FeatureContext</a><span class="tsd-signature-symbol">,</span><br/>        <span class="tsd-kind-parameter">controls</span><span class="tsd-signature-symbol">:</span> <a href="../types/plugin-sources_types.CalendarControls.html" class="tsd-signature-type tsd-kind-type-alias">CalendarControls</a><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-signature-symbol">)</span> <span class="tsd-signature-symbol">=&gt;</span> <a href="../interfaces/plugin-sources_types.CalendarDriver.html" class="tsd-signature-type tsd-kind-interface">CalendarDriver</a><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">SOURCE_KEYS</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">;</span><br/><span class="tsd-signature-symbol">}</span></div>
+<div class="tsd-signature"><span class="tsd-kind-variable">default</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-symbol">{</span><br/>    <span class="tsd-kind-property">CALENDAR_PLUGIN_LIMIT</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">createCalendarDriver</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-symbol">(</span><br/>        <span class="tsd-kind-parameter">mapping</span><span class="tsd-signature-symbol">:</span> <a href="../interfaces/plugin-sources_calendar-driver.CalendarMapping.html" class="tsd-signature-type tsd-kind-interface">CalendarMapping</a><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-signature-symbol">)</span> <span class="tsd-signature-symbol">=&gt;</span> <span class="tsd-signature-symbol">(</span><br/>        <span class="tsd-kind-parameter">context</span><span class="tsd-signature-symbol">:</span> <a href="../interfaces/pkjs_feature.FeatureContext.html" class="tsd-signature-type tsd-kind-interface">FeatureContext</a><span class="tsd-signature-symbol">,</span><br/>        <span class="tsd-kind-parameter">controls</span><span class="tsd-signature-symbol">:</span> <a href="../interfaces/plugin-sources_types.ReadingControls.html" class="tsd-signature-type tsd-kind-interface">ReadingControls</a><span class="tsd-signature-symbol">&lt;</span><a href="../interfaces/calendar_ical.CalendarEvent.html" class="tsd-signature-type tsd-kind-interface">CalendarEvent</a><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-signature-symbol">)</span> <span class="tsd-signature-symbol">=&gt;</span> <a href="../interfaces/pkjs_feature.FeatureHooks.html" class="tsd-signature-type tsd-kind-interface">FeatureHooks</a><span class="tsd-signature-symbol">;</span><br/><span class="tsd-signature-symbol">}</span></div>
 <div class="tsd-type-declaration">
 <h4>Type Declaration</h4>
 <ul class="tsd-parameters">
 <li class="tsd-parameter">
-<h5 id="agenda_hold_ms"><span class="tsd-kind-property">AGENDA_HOLD_MS</span><span class="tsd-signature-symbol">: </span><span class="tsd-signature-type">number</span></h5>
-<div class="tsd-comment tsd-typography"><p>How long after ready an iCal round with no link can hold back the empty agenda, in ms.</p>
-<p>A watch that takes the settings ask replies within a second or two. One that turns every ask away
-has used up all nine in about 13 seconds, each a second apart with up to three quick tries, and the
-app says so as the last one fails. This timeout is for the rest, an ask the watch took whose reply
-never came, or sends that each wait out the send queue's 8 second watchdog. A reply that lands
-after it and brings the plugin back clears the agenda for the moment before the plugin fills it
-again. That costs one blink on the watch, where a longer hold leaves a new watch with no agenda
-for longer, and no timeout at all can leave it with none for the whole session.</p>
+<h5 id="calendar_plugin_limit"><span class="tsd-kind-property">CALENDAR_PLUGIN_LIMIT</span><span class="tsd-signature-symbol">: </span><span class="tsd-signature-type">number</span></h5>
+<div class="tsd-comment tsd-typography"><p>How many events the subscription asks the calendar plugin for, three agendas' worth.</p>
+<p>The Pebble app gives the next 10 events unless asked for more. The driver drops each event that has
+ended by the time it sends, and a watch ask resends the last update as of then, so a run of short
+meetings ending before the plugin's next update can leave fewer than the agenda holds. Three times
+the agenda keeps it full through a busy morning without asking for every event in the week.</p>
 </div></li>
 <li class="tsd-parameter">
-<h5 id="createcalendardriver"><span class="tsd-kind-property">createCalendarDriver</span><span class="tsd-signature-symbol">: </span><span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">mapping</span><span class="tsd-signature-symbol">:</span> <a href="../interfaces/plugin-sources_calendar-driver.CalendarMapping.html" class="tsd-signature-type tsd-kind-interface">CalendarMapping</a><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span> <span class="tsd-signature-symbol">=&gt;</span> <span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">context</span><span class="tsd-signature-symbol">:</span> <a href="../interfaces/pkjs_feature.FeatureContext.html" class="tsd-signature-type tsd-kind-interface">FeatureContext</a><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">controls</span><span class="tsd-signature-symbol">:</span> <a href="../types/plugin-sources_types.CalendarControls.html" class="tsd-signature-type tsd-kind-type-alias">CalendarControls</a><span class="tsd-signature-symbol">)</span> <span class="tsd-signature-symbol">=&gt;</span> <a href="../interfaces/plugin-sources_types.CalendarDriver.html" class="tsd-signature-type tsd-kind-interface">CalendarDriver</a></h5></li>
-<li class="tsd-parameter">
-<h5 id="source_keys"><span class="tsd-kind-property">SOURCE_KEYS</span><span class="tsd-signature-symbol">: </span><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span></h5>
-<div class="tsd-comment tsd-typography"><p>The setting that picks between the iCal link and a plugin.</p>
-</div></li></ul></div><aside class="tsd-sources">
+<h5 id="createcalendardriver"><span class="tsd-kind-property">createCalendarDriver</span><span class="tsd-signature-symbol">: </span><span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">mapping</span><span class="tsd-signature-symbol">:</span> <a href="../interfaces/plugin-sources_calendar-driver.CalendarMapping.html" class="tsd-signature-type tsd-kind-interface">CalendarMapping</a><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span> <span class="tsd-signature-symbol">=&gt;</span> <span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">context</span><span class="tsd-signature-symbol">:</span> <a href="../interfaces/pkjs_feature.FeatureContext.html" class="tsd-signature-type tsd-kind-interface">FeatureContext</a><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">controls</span><span class="tsd-signature-symbol">:</span> <a href="../interfaces/plugin-sources_types.ReadingControls.html" class="tsd-signature-type tsd-kind-interface">ReadingControls</a><span class="tsd-signature-symbol">&lt;</span><a href="../interfaces/calendar_ical.CalendarEvent.html" class="tsd-signature-type tsd-kind-interface">CalendarEvent</a><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span> <span class="tsd-signature-symbol">=&gt;</span> <a href="../interfaces/pkjs_feature.FeatureHooks.html" class="tsd-signature-type tsd-kind-interface">FeatureHooks</a></h5></li></ul></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/1f929425359d9b519bee9267e709ea77da9295bf/src/ts/plugin-sources/calendar-driver.ts#L409">plugin-sources/calendar-driver.ts:409</a></li></ul></aside></div>
+<li>Defined in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/4732391b31ccf84f49cb07b689186ecb35f0c7f4/src/ts/plugin-sources/calendar-driver.ts#L146">plugin-sources/calendar-driver.ts:146</a></li></ul></aside></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">

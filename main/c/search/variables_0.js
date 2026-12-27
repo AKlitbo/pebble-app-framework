@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['active_0',['active',['../structFrameTransfer.html#aa5da298bd5a27398e382e122acce9b1a',1,'FrameTransfer::active'],['../structFrameHold.html#a0775f227ddc6f8a8d449a522d21e24e1',1,'FrameHold::active'],['../structHealthConfig.html#a843879d7b5ad5103735e75d662e3781b',1,'HealthConfig::active']]],
+  ['active_0',['active',['../structHealthConfig.html#a843879d7b5ad5103735e75d662e3781b',1,'HealthConfig']]],
   ['active_5fmin_1',['active_min',['../structHealthSeed.html#a8be3ae0a2c011bad8f9bec3c4328b687',1,'HealthSeed::active_min'],['../struct_0fstruct_0e_8s__state.html#a11d0ef78d29da6a774cd888998da275f',1,'[struct].s_state::active_min'],['../struct_0fstruct_0e_8s__fixed.html#acbb3138223564be2d44b7f7cd1abd26f',1,'[struct].s_fixed::active_min']]],
   ['advance_2',['advance',['../structRingLetter.html#a8f556c98ca34bb0a0b68218385fee5c8',1,'RingLetter']]],
   ['affects_5flayout_3',['affects_layout',['../structSettingField.html#ab9b0ae808d778bce54ba249994d87728',1,'SettingField']]],
@@ -11,5 +11,6 @@ var searchData=
   ['artist_8',['artist',['../structMusicTrack.html#a29074906d638e30c2c9d76034e9d2fa4',1,'MusicTrack::artist'],['../structMusicSeed.html#a4723f047d981cabde8f045172453d66b',1,'MusicSeed::artist']]],
   ['asleep_9',['asleep',['../structDevHrvReading.html#a1399eb8035a3bf586ffdc75451a51357',1,'DevHrvReading']]],
   ['at_5fmin_10',['at_min',['../structHrvLog.html#a898e4d69bd130a381d7e5b2a27704d93',1,'HrvLog']]],
-  ['at_5fsec_11',['at_sec',['../structHrvBurst.html#a0b575b957833471898c947e909993977',1,'HrvBurst']]]
+  ['at_5fminute_11',['at_minute',['../structDevReadingStrip.html#a0ed22e55864f7e013727d91e1ea2f645',1,'DevReadingStrip']]],
+  ['at_5fsec_12',['at_sec',['../structHrvBurst.html#a0b575b957833471898c947e909993977',1,'HrvBurst']]]
 ];

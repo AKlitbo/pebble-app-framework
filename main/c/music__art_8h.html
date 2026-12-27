@@ -74,36 +74,40 @@
   })();
 </script>
 <!-- site-bar head -->
+<link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="../site-bar.css">
 <!-- /site-bar head -->
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
 <nav class="site-bar" aria-label="Docs site">
-  <a class="site-bar-home" href="../index.html">
-    <img src="../logo.svg" alt="" width="22" height="22" />
-    <span>Pebble App Framework</span>
-  </a>
-  <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
-    <option value="main" selected>main</option>
-  </select>
-  <div class="site-bar-links">
-    <a data-section="how" href="../how/index.html">How It Works</a>
-    <a data-section="paf" href="../paf/index.html">CLI</a>
-    <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
-    <a data-section="ts" href="../ts/index.html">Phone API</a>
-    <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
-    <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
-  </div>
-  <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework">
-    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-      <path
-        d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
-      />
-    </svg>
-    <span>GitHub</span>
-  </a>
-  <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
+  <a class="site-bar-home" href="../index.html">Pebble App Framework</a>
+  <span class="site-bar-hatch" aria-hidden="true"></span>
+  <details class="site-bar-sections" open>
+    <summary><span class="site-bar-here">Device API</span><span class="site-bar-fold">Sections</span></summary>
+    <div class="site-bar-links">
+      <a data-section="how" href="../how/index.html">How It Works</a>
+      <a data-section="paf" href="../paf/index.html">CLI</a>
+      <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
+      <a data-section="ts" href="../ts/index.html">Phone API</a>
+      <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
+      <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
+    </div>
+  </details>
+  <script src="../site-bar.js"></script>
+  <div class="site-bar-tools">
+    <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
+      <option value="main" selected>main</option>
+    </select>
+    <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <path
+          d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
+        />
+      </svg>
+      <span>GitHub</span>
+    </a>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
   <svg viewBox="0 0 14 14" aria-hidden="true">
     <rect class="edge" x="0.75" y="0.75" width="12.5" height="12.5" />
     <rect class="theme-toggle-lit" x="3" y="3" width="4" height="8" />
@@ -111,6 +115,7 @@
   <span class="theme-toggle-label">Theme</span>
 </button>
 
+  </div>
 </nav>
 <div id="titlearea">
 <div id="projectname"><a href="index.html">Pebble App Framework: Device API</a></div>
@@ -195,36 +200,35 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('music__art_8h.
 </div><!--header-->
 <div class="contents">
 
-<p>Now playing art as the phone packs it, and the reader that checks it.  
+<p>Now playing art as the phone packs it, read with the shared bitmap reader at the art's caps.  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &lt;stdbool.h&gt;</code><br />
 <code>#include &lt;stdint.h&gt;</code><br />
 <code>#include &quot;<a class="el" href="wire__caps_8g_8h_source.html">wire/wire_caps.g.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="wire__bitmap_8h_source.html">wire/wire_bitmap.h</a>&quot;</code><br />
 </div>
 <p><a href="music__art_8h_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
-Data Structures</h2></td></tr>
-<tr class="memitem:MusicArt" id="r_MusicArt"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structMusicArt.html">MusicArt</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Art read off the wire. It points into the bytes it was read from, so it lives only as long as they do.  <a href="structMusicArt.html#details">More...</a><br /></td></tr>
-</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
 Macros</h2></td></tr>
 <tr class="memitem:ga4fb48501601d13737b2a9af40864f780" id="r_ga4fb48501601d13737b2a9af40864f780"><td class="memItemLeft">
-#define&#160;</td><td class="memItemRight"><b>MUSIC_ART_HEADER</b>&#160;&#160;&#160;3</td></tr>
+#define&#160;</td><td class="memItemRight"><b>MUSIC_ART_HEADER</b>&#160;&#160;&#160;<a class="el" href="group__lib__core.html#ga9bdd337c7019b633d602df96e98e01e0">WIRE_BITMAP_HEADER</a></td></tr>
 <tr class="memdesc:ga4fb48501601d13737b2a9af40864f780"><td class="mdescLeft">&#160;</td><td class="mdescRight">The bytes in front of the palette: the width, the height, and how many colours follow. <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
+Typedefs</h2></td></tr>
+<tr class="memitem:gaed43d003324def1dd6a93c83bb5f3e26" id="r_gaed43d003324def1dd6a93c83bb5f3e26"><td class="memItemLeft">
+typedef <a class="el" href="structWireBitmap.html">WireBitmap</a>&#160;</td><td class="memItemRight"><b>MusicArt</b></td></tr>
+<tr class="memdesc:gaed43d003324def1dd6a93c83bb5f3e26"><td class="mdescLeft">&#160;</td><td class="mdescRight">Art read off the wire. It points into the bytes it was read from, so it lives only as long as they do. <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:gae8a9666ccb603e39635bae61e6cd080c" id="r_gae8a9666ccb603e39635bae61e6cd080c"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="group__lib__core.html#gae8a9666ccb603e39635bae61e6cd080c">music_art_read</a> (const uint8_t *buf, uint16_t len, <a class="el" href="structMusicArt.html">MusicArt</a> *out)</td></tr>
+<tr class="memitem:gae8a9666ccb603e39635bae61e6cd080c" id="r_gae8a9666ccb603e39635bae61e6cd080c"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="group__lib__core.html#gae8a9666ccb603e39635bae61e6cd080c">music_art_read</a> (const uint8_t *buf, uint16_t len, <a class="el" href="group__lib__core.html#gaed43d003324def1dd6a93c83bb5f3e26">MusicArt</a> *out)</td></tr>
 <tr class="memdesc:gae8a9666ccb603e39635bae61e6cd080c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads art off the wire.  <br /></td></tr>
-<tr class="memitem:ga8c793bbaf1382342911f99e2397d68c1" id="r_ga8c793bbaf1382342911f99e2397d68c1"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group__lib__core.html#ga8c793bbaf1382342911f99e2397d68c1">music_art_copy_rows</a> (const <a class="el" href="structMusicArt.html">MusicArt</a> *art, uint8_t *dst, uint16_t dst_row_bytes)</td></tr>
-<tr class="memdesc:ga8c793bbaf1382342911f99e2397d68c1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copies the art's rows into a bitmap's own rows.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Now playing art as the phone packs it, and the reader that checks it. </p>
-<p>The phone sends the art as one run of bytes on <span class="tt">MUSIC_ARTWORK</span>: [width][height][colours], then the palette, one GColor8 byte per colour, then the pixels as the watch's own 4-bit palettized bitmap holds them. Two pixels go to a byte with the even x in the high nibble, and each row is padded to <span class="tt">(width + 1) / 2</span> bytes. A width or a height of 0 means no art. The bytes come off a phone, so none of it is trusted, and a run whose length does not match its header is refused whole.</p>
-<p>The packer on the other side is ts/pkjs/wire.ts, and the two have to agree exactly. </p>
+<div class="textblock"><p>Now playing art as the phone packs it, read with the shared bitmap reader at the art's caps. </p>
+<p>The phone sends the art as one run of bytes on <span class="tt">MUSIC_ARTWORK</span>, in the layout <a class="el" href="wire__bitmap_8h.html" title="A bitmap as the phone packs it, and the reader that checks it against caps the caller gives.">wire_bitmap.h</a> sets out. A width or a height of 0 means no art. The packer on the other side is ts/pkjs/wire.ts, and the two have to agree exactly. </p>
 </div></div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">

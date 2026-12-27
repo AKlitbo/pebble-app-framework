@@ -74,36 +74,40 @@
   })();
 </script>
 <!-- site-bar head -->
+<link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="../site-bar.css">
 <!-- /site-bar head -->
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
 <nav class="site-bar" aria-label="Docs site">
-  <a class="site-bar-home" href="../index.html">
-    <img src="../logo.svg" alt="" width="22" height="22" />
-    <span>Pebble App Framework</span>
-  </a>
-  <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
-    <option value="main" selected>main</option>
-  </select>
-  <div class="site-bar-links">
-    <a data-section="how" href="../how/index.html">How It Works</a>
-    <a data-section="paf" href="../paf/index.html">CLI</a>
-    <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
-    <a data-section="ts" href="../ts/index.html">Phone API</a>
-    <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
-    <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
-  </div>
-  <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework">
-    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-      <path
-        d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
-      />
-    </svg>
-    <span>GitHub</span>
-  </a>
-  <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
+  <a class="site-bar-home" href="../index.html">Pebble App Framework</a>
+  <span class="site-bar-hatch" aria-hidden="true"></span>
+  <details class="site-bar-sections" open>
+    <summary><span class="site-bar-here">Device API</span><span class="site-bar-fold">Sections</span></summary>
+    <div class="site-bar-links">
+      <a data-section="how" href="../how/index.html">How It Works</a>
+      <a data-section="paf" href="../paf/index.html">CLI</a>
+      <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
+      <a data-section="ts" href="../ts/index.html">Phone API</a>
+      <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
+      <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
+    </div>
+  </details>
+  <script src="../site-bar.js"></script>
+  <div class="site-bar-tools">
+    <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
+      <option value="main" selected>main</option>
+    </select>
+    <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <path
+          d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
+        />
+      </svg>
+      <span>GitHub</span>
+    </a>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
   <svg viewBox="0 0 14 14" aria-hidden="true">
     <rect class="edge" x="0.75" y="0.75" width="12.5" height="12.5" />
     <rect class="theme-toggle-lit" x="3" y="3" width="4" height="8" />
@@ -111,6 +115,7 @@
   <span class="theme-toggle-label">Theme</span>
 </button>
 
+  </div>
 </nav>
 <div id="titlearea">
 <div id="projectname"><a href="index.html">Pebble App Framework: Device API</a></div>
@@ -224,7 +229,9 @@ Data Structures</h2></td></tr>
 <tr class="memitem:DevRun" id="r_DevRun"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structDevRun.html">DevRun</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A run of rows in a table, such as one agenda's events.  <a href="structDevRun.html#details">More...</a><br /></td></tr>
 <tr class="memitem:DevPanel" id="r_DevPanel"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structDevPanel.html">DevPanel</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One screen of a panel walk.  <a href="structDevPanel.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One panel of a panel walk, shown once in each variant it does not skip.  <a href="structDevPanel.html#details">More...</a><br /></td></tr>
+<tr class="memitem:DevVariant" id="r_DevVariant"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structDevVariant.html">DevVariant</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One way a panel walk shows each of its panels.  <a href="structDevVariant.html#details">More...</a><br /></td></tr>
 <tr class="memitem:DevHourReading" id="r_DevHourReading"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structDevHourReading.html">DevHourReading</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One heart rate reading for the day's chart.  <a href="structDevHourReading.html#details">More...</a><br /></td></tr>
 <tr class="memitem:DevHrvReading" id="r_DevHrvReading"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structDevHrvReading.html">DevHrvReading</a></td></tr>
@@ -233,6 +240,8 @@ Data Structures</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One agenda event, placed against the watch's clock when the stores are seeded.  <a href="structDevEvent.html#details">More...</a><br /></td></tr>
 <tr class="memitem:DevHealth" id="r_DevHealth"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structDevHealth.html">DevHealth</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One health seed, with the day's heart rate and the HRV log the store builds from it.  <a href="structDevHealth.html#details">More...</a><br /></td></tr>
+<tr class="memitem:DevReadingStrip" id="r_DevReadingStrip"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structDevReadingStrip.html">DevReadingStrip</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One complication readings seed: the strip, when each time slot falls against the pinned clock, and each slot's icon.  <a href="structDevReadingStrip.html#details">More...</a><br /></td></tr>
 <tr class="memitem:DevSystem" id="r_DevSystem"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structDevSystem.html">DevSystem</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One system seed, with its next alarm counted from when the stores are seeded.  <a href="structDevSystem.html#details">More...</a><br /></td></tr>
 <tr class="memitem:_5Bstruct_5D_2Es_5Ffixed" id="r__5Bstruct_5D_2Es_5Ffixed"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_0fstruct_0e_8s__fixed.html">[struct].s_fixed</a></td></tr>
@@ -261,6 +270,7 @@ Enumerations</h2></td></tr>
 , <b>DEV_STORE_LOCATION</b>
 , <br />
 &#160;&#160;<b>DEV_STORE_CRYPTO</b>
+, <b>DEV_STORE_READINGS</b>
 , <a class="el" href="#gga72f9ed7498486290682f9f71e83a35c2a48645b2e6a5c3efc51e5ae3956b240c2">DEV_STORE_COUNT</a>
 <br />
  }</td></tr>
@@ -275,6 +285,8 @@ Enumerations</h2></td></tr>
 Functions</h2></td></tr>
 <tr class="memitem:gad48bb03bf89822c657c3afd02edebe70" id="r_gad48bb03bf89822c657c3afd02edebe70"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#gad48bb03bf89822c657c3afd02edebe70">dev_show_panel</a> (int panel, int size)</td></tr>
 <tr class="memdesc:gad48bb03bf89822c657c3afd02edebe70"><td class="mdescLeft">&#160;</td><td class="mdescRight">Shows one panel on its own at one size, for a walk that lists panels. The face defines it, and the dev plugin calls it on each step of the walk, then runs the face's theme hook and rebuilds.  <br /></td></tr>
+<tr class="memitem:ga8db570cf37220083d4182303700265c3" id="r_ga8db570cf37220083d4182303700265c3"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga8db570cf37220083d4182303700265c3">dev_show_variant</a> (int variant, int panel, int size)</td></tr>
+<tr class="memdesc:ga8db570cf37220083d4182303700265c3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Shows the panel just shown in one variant, for a panel walk with a variant that has an id. The face defines it, and the dev plugin calls it on each screen of such a variant, after the variant's settings and dev_show_panel, then seeds the stores, runs the face's theme hook, and rebuilds.  <br /></td></tr>
 <tr class="memitem:ga4e8d69cd43d2406d1ebbc9d2ae56bc58" id="r_ga4e8d69cd43d2406d1ebbc9d2ae56bc58"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga4e8d69cd43d2406d1ebbc9d2ae56bc58">dev_show_layout</a> (const char *layout)</td></tr>
 <tr class="memdesc:ga4e8d69cd43d2406d1ebbc9d2ae56bc58"><td class="mdescLeft">&#160;</td><td class="mdescRight">Shows one whole layout, for a walk with a step that has one. The face defines it, and the dev plugin calls it on each step that has a layout, after the step's settings, then seeds the stores, runs the face's theme hook, and rebuilds. A face whose walks have no layouts leaves it out.  <br /></td></tr>
 <tr class="memitem:gaf30f694e40ab6afd85e1968d4760430a" id="r_gaf30f694e40ab6afd85e1968d4760430a"><td class="memItemLeft"><a id="gaf30f694e40ab6afd85e1968d4760430a" name="gaf30f694e40ab6afd85e1968d4760430a"></a>
@@ -282,6 +294,8 @@ static void&#160;</td><td class="memItemRight"><b>dev_config_apply_settings</b> 
 <tr class="memdesc:gaf30f694e40ab6afd85e1968d4760430a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Does nothing with dev mode off. <br /></td></tr>
 <tr class="memitem:ga0e8ac61910770193b47dd05ef3fc5957" id="r_ga0e8ac61910770193b47dd05ef3fc5957"><td class="memItemLeft">static uint8_t&#160;</td><td class="memItemRight"><a class="el" href="#ga0e8ac61910770193b47dd05ef3fc5957">dev_config_pick</a> (<a class="el" href="#ga72f9ed7498486290682f9f71e83a35c2">DevStore</a> store)</td></tr>
 <tr class="memdesc:ga0e8ac61910770193b47dd05ef3fc5957"><td class="mdescLeft">&#160;</td><td class="mdescRight">Has no seeds with dev mode off.  <br /></td></tr>
+<tr class="memitem:gad13522365b30059bb224c0179b7687fe" id="r_gad13522365b30059bb224c0179b7687fe"><td class="memItemLeft">static uint8_t&#160;</td><td class="memItemRight"><a class="el" href="#gad13522365b30059bb224c0179b7687fe">dev_config_date_pick</a> (void)</td></tr>
+<tr class="memdesc:gad13522365b30059bb224c0179b7687fe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pins no date with dev mode off.  <br /></td></tr>
 <tr class="memitem:ga44e8f0128ee27bae8fedcbc7d767e60e" id="r_ga44e8f0128ee27bae8fedcbc7d767e60e"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#ga44e8f0128ee27bae8fedcbc7d767e60e">dev_config_pin</a> (struct tm *when)</td></tr>
 <tr class="memdesc:ga44e8f0128ee27bae8fedcbc7d767e60e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Leaves the time alone with dev mode off.  <br /></td></tr>
 <tr class="memitem:gaca1272da503307b016c82d6507b5097d" id="r_gaca1272da503307b016c82d6507b5097d"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#gaca1272da503307b016c82d6507b5097d">dev_config_seed</a> (<a class="el" href="#ga72f9ed7498486290682f9f71e83a35c2">DevStore</a> store)</td></tr>
@@ -300,7 +314,7 @@ static void&#160;</td><td class="memItemRight"><b>dev_stop</b> (void)</td></tr>
 <tr class="memitem:ga0fc1db4f8d84b98e40c608c63b2395af" id="r_ga0fc1db4f8d84b98e40c608c63b2395af"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#ga0fc1db4f8d84b98e40c608c63b2395af">dev_force_time</a> (struct tm *when)</td></tr>
 <tr class="memdesc:ga0fc1db4f8d84b98e40c608c63b2395af"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets a time to the pinned clock when dev mode is on, and to the pinned date when the config has one. Both follow the screen on show, so a step of a walk with a clock of its own moves them. A panel that builds its own time, such as a second time zone, calls it so a screenshot shows the same time and day in every panel.  <br /></td></tr>
 <tr class="memitem:gad7d36031f9102cac1d91f9d66079d9ed" id="r_gad7d36031f9102cac1d91f9d66079d9ed"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#gad7d36031f9102cac1d91f9d66079d9ed">dev_walk_seed_stores</a> (int hour, int min)</td></tr>
-<tr class="memdesc:gad7d36031f9102cac1d91f9d66079d9ed"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inits the clock, weather, health, system, and location stores from the default fixture, with <span class="tt">live</span> set to false and a pinned clock, so the face shows fixed data that no live reading can stomp. Weather and location are only filled for a face that declares their keys, and left empty otherwise. The stock and calendar stores start empty with <span class="tt">live</span> false for a face that declares <span class="tt">STOCK_STRIP</span> or <span class="tt">CALENDAR_STRIP</span>, so a settings save cannot start them fetching. The phone battery, now playing, and crypto stores start empty with <span class="tt">live</span> false for a face that declares their keys, since the seeded system store tells them nothing about the link. Call it after <span class="tt"><a class="el" href="group__lib__settings.html#gabf78fb93dcb30f9c8f17cc2eaa9a934e" title="Load a face&#39;s settings from their saved blobs, applying defaults first.">settings_init</a></span>, so the weather seed takes the wearer's temperature unit, in place of those stores' live inits, and before any store init of the face's own, then seed the face's own data after it.  <br /></td></tr>
+<tr class="memdesc:gad7d36031f9102cac1d91f9d66079d9ed"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inits the clock, weather, health, system, and location stores from the default fixture, with <span class="tt">live</span> set to false and a pinned clock, so the face shows fixed data that no live reading can stomp. Weather and location are only filled for a face that declares their keys, and left empty otherwise. The stock and calendar stores start empty with <span class="tt">live</span> false for a face that declares <span class="tt">STOCK_STRIP</span> or <span class="tt">CALENDAR_STRIP</span>, so a settings save cannot start them fetching. The phone battery, now playing, crypto, and complication readings stores start empty with <span class="tt">live</span> false for a face that declares their keys, since the seeded system store tells them nothing about the link. Call it after <span class="tt"><a class="el" href="group__lib__settings.html#gabf78fb93dcb30f9c8f17cc2eaa9a934e" title="Load a face&#39;s settings from their saved blobs, applying defaults first.">settings_init</a></span>, so the weather seed takes the wearer's temperature unit, in place of those stores' live inits, and before any store init of the face's own, then seed the face's own data after it.  <br /></td></tr>
 <tr class="memitem:ga881065800617954a0fd094063774f0d9" id="r_ga881065800617954a0fd094063774f0d9"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga881065800617954a0fd094063774f0d9">dev_walk_init</a> (<a class="el" href="#gabd7169bdf3c69ae6ffe751b975f1fadd">DevWalkMode</a> mode, void(*apply_theme)(void))</td></tr>
 <tr class="memdesc:ga881065800617954a0fd094063774f0d9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Starts the walk. A theme walk forces the first theme and subscribes the accelerometer tap, and a walk the config lays out shows its first screen and subscribes it. Every mode then paints. Call after <span class="tt"><a class="el" href="group__lib__ui.html#ga80e9c91268f57dc6bd9233afc9d7a19f" title="Build the slot layers for a face and paint them once.">engine_init</a></span>.  <br /></td></tr>
 <tr class="memitem:ga1ff4ca8046b48b20d4d60258901384c1" id="r_ga1ff4ca8046b48b20d4d60258901384c1"><td class="memItemLeft"><a id="ga1ff4ca8046b48b20d4d60258901384c1" name="ga1ff4ca8046b48b20d4d60258901384c1"></a>
@@ -309,7 +323,7 @@ void&#160;</td><td class="memItemRight"><b>dev_walk_deinit</b> (void)</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Fixed fixtures and a theme walk for repeatable screenshots. </p>
-<p>It comes with the dev plugin, in src/plugins/dev/c/dev, apart from the runtime. The frame faces share it. It fills the stores with fixed fixtures and steps through the themes on a tap, so a face's screenshots come out the same every time. The weather and location stores are filled only for a face that declares their message keys, and left empty otherwise.</p>
+<p>It comes with the dev plugin, in src/plugins/dev/c/dev, apart from the runtime, and any face that lists the plugin builds with it in a dev build. It fills the stores with fixed fixtures and steps through the themes on a tap, so a face's screenshots come out the same every time. The weather and location stores are filled only for a face that declares their message keys, and left empty otherwise.</p>
 </div><a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Enumeration Type Documentation</h2>
 <a id="ga72f9ed7498486290682f9f71e83a35c2" name="ga72f9ed7498486290682f9f71e83a35c2"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga72f9ed7498486290682f9f71e83a35c2">&#9670;&#160;</a></span>DevStore</h2>
@@ -378,6 +392,34 @@ void&#160;</td><td class="memItemRight"><b>dev_walk_deinit</b> (void)</td></tr>
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="gad13522365b30059bb224c0179b7687fe" name="gad13522365b30059bb224c0179b7687fe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gad13522365b30059bb224c0179b7687fe">&#9670;&#160;</a></span>dev_config_date_pick()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t dev_config_date_pick </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Pins no date with dev mode off. </p>
+<dl class="section return"><dt>Returns</dt><dd>DEV_NONE. </dd></dl>
+
+</div>
+</div>
 <a id="ga0e8ac61910770193b47dd05ef3fc5957" name="ga0e8ac61910770193b47dd05ef3fc5957"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga0e8ac61910770193b47dd05ef3fc5957">&#9670;&#160;</a></span>dev_config_pick()</h2>
 
@@ -656,6 +698,42 @@ void&#160;</td><td class="memItemRight"><b>dev_walk_deinit</b> (void)</td></tr>
 
 </div>
 </div>
+<a id="ga8db570cf37220083d4182303700265c3" name="ga8db570cf37220083d4182303700265c3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga8db570cf37220083d4182303700265c3">&#9670;&#160;</a></span>dev_show_variant()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void dev_show_variant </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>variant</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>panel</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>size</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Shows the panel just shown in one variant, for a panel walk with a variant that has an id. The face defines it, and the dev plugin calls it on each screen of such a variant, after the variant's settings and dev_show_panel, then seeds the stores, runs the face's theme hook, and rebuilds. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">variant</td><td>The variant's id, as the config gives it to the C. </td></tr>
+    <tr><td class="paramname">panel</td><td>The panel dev_show_panel just showed. </td></tr>
+    <tr><td class="paramname">size</td><td>Its size. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="ga51d93254270b5de85c1a52d484bc4f74" name="ga51d93254270b5de85c1a52d484bc4f74"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga51d93254270b5de85c1a52d484bc4f74">&#9670;&#160;</a></span>dev_start()</h2>
 
@@ -738,7 +816,7 @@ void&#160;</td><td class="memItemRight"><b>dev_walk_deinit</b> (void)</td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Inits the clock, weather, health, system, and location stores from the default fixture, with <span class="tt">live</span> set to false and a pinned clock, so the face shows fixed data that no live reading can stomp. Weather and location are only filled for a face that declares their keys, and left empty otherwise. The stock and calendar stores start empty with <span class="tt">live</span> false for a face that declares <span class="tt">STOCK_STRIP</span> or <span class="tt">CALENDAR_STRIP</span>, so a settings save cannot start them fetching. The phone battery, now playing, and crypto stores start empty with <span class="tt">live</span> false for a face that declares their keys, since the seeded system store tells them nothing about the link. Call it after <span class="tt"><a class="el" href="group__lib__settings.html#gabf78fb93dcb30f9c8f17cc2eaa9a934e" title="Load a face&#39;s settings from their saved blobs, applying defaults first.">settings_init</a></span>, so the weather seed takes the wearer's temperature unit, in place of those stores' live inits, and before any store init of the face's own, then seed the face's own data after it. </p>
+<p>Inits the clock, weather, health, system, and location stores from the default fixture, with <span class="tt">live</span> set to false and a pinned clock, so the face shows fixed data that no live reading can stomp. Weather and location are only filled for a face that declares their keys, and left empty otherwise. The stock and calendar stores start empty with <span class="tt">live</span> false for a face that declares <span class="tt">STOCK_STRIP</span> or <span class="tt">CALENDAR_STRIP</span>, so a settings save cannot start them fetching. The phone battery, now playing, crypto, and complication readings stores start empty with <span class="tt">live</span> false for a face that declares their keys, since the seeded system store tells them nothing about the link. Call it after <span class="tt"><a class="el" href="group__lib__settings.html#gabf78fb93dcb30f9c8f17cc2eaa9a934e" title="Load a face&#39;s settings from their saved blobs, applying defaults first.">settings_init</a></span>, so the weather seed takes the wearer's temperature unit, in place of those stores' live inits, and before any store init of the face's own, then seed the face's own data after it. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">hour</td><td>The pinned clock hour (0-23). </td></tr>

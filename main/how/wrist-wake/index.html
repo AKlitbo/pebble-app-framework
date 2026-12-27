@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Wrist Wake · Pebble App Framework</title>
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <script src="../../theme.js"></script>
+    <script src="../../versions.js"></script>
+    <script src="../../diagrams.js" defer></script>
+    <script src="../../side-nav.js" defer></script>
+    <link rel="stylesheet" href="../../tokens.css" />
+    <link rel="stylesheet" href="../../site.css" />
+    <link rel="stylesheet" href="../../site-bar.css" />
+  </head>
+  <body>
+    <nav class="site-bar" aria-label="Docs site">
+  <a class="site-bar-home" href="../../index.html">Pebble App Framework</a>
+  <span class="site-bar-hatch" aria-hidden="true"></span>
+  <details class="site-bar-sections" open>
+    <summary><span class="site-bar-here">How It Works</span><span class="site-bar-fold">Sections</span></summary>
+    <div class="site-bar-links">
+      <a data-section="how" aria-current="location" href="../../how/index.html">How It Works</a>
+      <a data-section="paf" href="../../paf/index.html">CLI</a>
+      <a data-section="c" href="../../c/index.html">Device API</a>
+      <a data-section="ts" href="../../ts/index.html">Phone API</a>
+      <a data-section="coverage-c" href="../../coverage/c/index.html">C Coverage</a>
+      <a data-section="coverage-ts" href="../../coverage/ts/index.html">TS Coverage</a>
+    </div>
+  </details>
+  <script src="../../site-bar.js"></script>
+  <div class="site-bar-tools">
+    <select class="site-bar-version" aria-label="Docs version" data-root="../../" disabled>
+      <option value="main" selected>main</option>
+    </select>
+    <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <path
+          d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
+        />
+      </svg>
+      <span>GitHub</span>
+    </a>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
+  <svg viewBox="0 0 14 14" aria-hidden="true">
+    <rect class="edge" x="0.75" y="0.75" width="12.5" height="12.5" />
+    <rect class="theme-toggle-lit" x="3" y="3" width="4" height="8" />
+  </svg>
+  <span class="theme-toggle-label">Theme</span>
+</button>
+
+  </div>
+</nav>
+
+    <div class="wrap">
+      <div class="page-layout">
+        <details class="side-nav" open>
+<summary>Pages</summary>
+<nav aria-label="How It Works pages">
+<a class="side-nav-index" href="../../how/">How It Works</a>
+<h3>Settings and Messages</h3>
+<ul>
+<li><a href="../../how/life-of-a-setting/">The Life of a Setting</a></li>
+<li><a href="../../how/phone-side/">The Phone Side</a></li>
+<li><a href="../../how/settings-page/">The Settings Page</a></li>
+<li><a href="../../how/own-settings-page/">A Face&#39;s Own Settings Page</a></li>
+<li><a href="../../how/plugin-sources/">Pebble App Plugins</a></li>
+<li><a href="../../how/plugin-apps/">Plugin Apps</a></li>
+<li><a href="../../how/settings-on-the-watch/">Settings on the Watch</a></li>
+<li><a href="../../how/talking-to-the-phone/">Talking to the Phone</a></li>
+<li><a href="../../how/message-formats/">The Message Formats</a></li>
+</ul>
+<h3>Stores</h3>
+<ul>
+<li><a href="../../how/stores/">How the Stores Work</a></li>
+<li><a href="../../how/time-store/">The Time Store</a></li>
+<li><a href="../../how/system-store/">The System Store</a></li>
+<li><a href="../../how/location-store/">The Location Store</a></li>
+<li><a href="../../how/weather-store/">The Weather Store</a></li>
+<li><a href="../../how/weather-readings/">Weather Readings</a></li>
+<li><a href="../../how/fetching-the-weather/">Fetching the Weather</a></li>
+<li><a href="../../how/stock-store/">The Stock Store</a></li>
+<li><a href="../../how/crypto-store/">The Crypto Store</a></li>
+<li><a href="../../how/calendar-store/">The Calendar Store</a></li>
+<li><a href="../../how/health-store/">The Health Store</a></li>
+<li><a href="../../how/phone-and-music-stores/">The Phone and Music Stores</a></li>
+<li><a href="../../how/readings-store/">The Readings Store</a></li>
+</ul>
+<h3>Clock and Sky</h3>
+<ul>
+<li><a href="../../how/moon/">The Moon</a></li>
+<li><a href="../../how/beats/">.beats</a></li>
+<li><a href="../../how/julian-date/">The Julian Date</a></li>
+<li><a href="../../how/sunrise-and-sunset/">Sunrise and Sunset</a></li>
+<li><a href="../../how/tides/">Tides</a></li>
+<li><a href="../../how/time-zones/">Time Zones</a></li>
+<li><a href="../../how/time-bands/">Time Bands and Night Hours</a></li>
+<li><a href="../../how/dates-and-durations/">Dates and Durations</a></li>
+</ul>
+<h3>Drawing</h3>
+<ul>
+<li><a href="../../how/engine/">The Engine</a></li>
+<li><a href="../../how/readouts/">Readouts</a></li>
+<li><a href="../../how/fonts/">Fonts</a></li>
+<li><a href="../../how/ring-words/">Words on a Curve</a></li>
+<li><a href="../../how/icons/">Icons</a></li>
+<li><a href="../../how/layout-strings/">Layout Strings</a></li>
+</ul>
+<h3>Text, Numbers, and Feedback</h3>
+<ul>
+<li><a href="../../how/fitting-text/">Fitting Text</a></li>
+<li><a href="../../how/numbers-and-units/">Numbers and Units</a></li>
+<li><a href="../../how/vibrations/">Vibrations</a></li>
+<li class="current"><a href="../../how/wrist-wake/" aria-current="page">Wrist Wake</a></li>
+</ul>
+<h3>Plugins</h3>
+<ul>
+<li><a href="../../how/icons-plugin/">The Icons Plugin</a></li>
+<li><a href="../../how/frame-plugin/">The Frame Plugin</a></li>
+<li><a href="../../how/thumbnails-plugin/">The Thumbnails Plugin</a></li>
+<li><a href="../../how/dev-plugin/">The Dev Plugin</a></li>
+</ul>
+<h3>CI</h3>
+<ul>
+<li><a href="../../how/ci-builds/">Building in CI</a></li>
+<li><a href="../../how/ci-memory/">Memory Reports</a></li>
+<li><a href="../../how/ci-releases/">Releases</a></li>
+</ul>
+</nav>
+</details>
+        <main class="page">
+          <h1>Wrist Wake</h1>
+          <div class="readme"><p>A face can play something when the wearer flicks their wrist or raises it to read the watch, such as an animation that runs for a second and settles. The wrist wake watches the accelerometer for either and calls the face back. What the face plays, and drawing it, stay with the face.</p>
+<p>It lives in <a href="../../c/wake_8h.html"><code>wake.h</code></a> and <a href="../../c/wake_8c.html"><code>wake.c</code></a> under <code>src/c/pebble/system/wake/</code>. The part that tells a raise from an arm swinging past, which can go wrong unseen, is pure math in <a href="../../c/raise__look_8c.html"><code>raise_look.c</code></a> under <code>src/c/core/motion/</code>, with host specs beside it (see <a href="../../how/#where-the-code-lives">Where the Code Lives</a>).</p>
+<h2 id="setting-it-up">Setting It Up</h2>
+<p>The face starts the wake with the trigger the wearer picked, and passes its focus events on as <a href="#focus">Focus</a> shows:</p>
+<pre class="shiki site" style="background-color:var(--code-background);color:var(--code-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--code-token-keyword)">static</span><span style="color:var(--code-token-keyword)"> void</span><span style="color:var(--code-token-function)"> woke</span><span style="color:var(--code-foreground)">(</span><span style="color:var(--code-token-keyword)">void</span><span style="color:var(--code-foreground)">)</span></span>
+<span class="line"><span style="color:var(--code-foreground)">{</span></span>
+<span class="line"><span style="color:var(--code-token-function)">    play_burst()</span><span style="color:var(--code-foreground)">;</span></span>
+<span class="line"><span style="color:var(--code-foreground)">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--code-token-function)">wake_start</span><span style="color:var(--code-foreground)">(</span><span style="color:var(--code-token-keyword)">&#x26;</span><span style="color:var(--code-foreground)">(WakeConfig){.trigger </span><span style="color:var(--code-token-keyword)">=</span><span style="color:var(--code-foreground)"> WAKE_RAISE</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-foreground)"> .raise_delay </span><span style="color:var(--code-token-keyword)">=</span><span style="color:var(--code-token-constant)"> 1</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-foreground)"> .rest_on_low_battery </span><span style="color:var(--code-token-keyword)">=</span><span style="color:var(--code-token-constant)"> true</span><span style="color:var(--code-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--code-foreground)">                         .woke </span><span style="color:var(--code-token-keyword)">=</span><span style="color:var(--code-foreground)"> woke});</span></span></code></pre>
+<ul>
+<li><strong><code>trigger</code></strong> is <code>WAKE_NONE</code>, <code>WAKE_FLICK</code>, or <code>WAKE_RAISE</code>, saved by the settings page as 0, 1, and 2.</li>
+<li><strong><code>raise_delay</code></strong> is 0 for Short, 1 for Medium, or 2 for Long, which hold a raise for 2, 3, or 5 readings at 10 a second. Anything else takes Medium. <code>RAISE_LOOK_DELAY_COUNT</code> and <code>RAISE_LOOK_DELAY_MEDIUM</code> size and seed its settings row.</li>
+<li><strong><code>rest_on_low_battery</code></strong> rests at <code>WAKE_LOW_BATTERY</code> (20%) or under while off the charger. It reads the <a href="../../how/system-store/">system store</a>, so the face starts that store first with <code>system_store_init</code>.</li>
+<li><strong><code>woke</code></strong> is called on a flick or a raise while the face is on screen.</li>
+</ul>
+<p>Calling <code>wake_start</code> again with the same trigger takes the new delay, flag, and callback in place. Nothing is subscribed again, a raise in progress carries on, and a paused look keeps its timer, so a settings save resets nothing. A new trigger swaps the subscription. <code>wake_stop</code> drops it.</p>
+<p>A dev build watches for nothing, since the <a href="../../how/dev-plugin/">dev plugin</a>&#39;s walk steps on the same tap and shoots still frames.</p>
+<h2 id="the-two-triggers">The Two Triggers</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Trigger</th>
+<th align="left">What It Watches</th>
+<th align="left">What It Costs</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">Flick</td>
+<td align="left">the watch&#39;s tap service</td>
+<td align="left">almost nothing, since the watch&#39;s own motion chip does the work</td>
+</tr>
+<tr>
+<td align="left">Raise</td>
+<td align="left">accelerometer batches of 5 at 10 a second</td>
+<td align="left">the watch wakes twice a second to check them</td>
+</tr>
+</tbody></table>
+<p>A raise counts when the screen faces up and the 12 edge is tilted up between 20° and 60° for the Raise Delay&#39;s readings in a row, so an arm swinging through the window while walking wakes nothing. A reading taken while the watch was buzzing breaks the run, so a notification&#39;s buzz cannot shake the watch into a raise. Once a raise has counted, the watch has to tilt past a wider window, 15° to 70°, for 5 readings in a row before another can count, so a watch held up near either edge gives one wake rather than one per wobble. The tilt is measured against the whole pull the accelerometer feels, so a reading taken mid-swing reads about the same as one held still.</p>
+<p>Sampling starts as already looking. A face that plays its own opening as it comes into view does not get a second one from a watch that was already held up.</p>
+<h2 id="focus">Focus</h2>
+<p>The watch gives an app one focus subscription, and a face usually needs it for its own work, such as ending an animation as a notification covers it. So the face keeps the subscription and passes the events on:</p>
+<pre class="shiki site" style="background-color:var(--code-background);color:var(--code-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--code-token-keyword)">static</span><span style="color:var(--code-token-keyword)"> void</span><span style="color:var(--code-token-function)"> will_focus</span><span style="color:var(--code-foreground)">(</span><span style="color:var(--code-token-keyword)">bool</span><span style="color:var(--code-foreground)"> in_focus)</span></span>
+<span class="line"><span style="color:var(--code-foreground)">{</span></span>
+<span class="line"><span style="color:var(--code-token-keyword)">    if</span><span style="color:var(--code-foreground)"> (</span><span style="color:var(--code-token-keyword)">!</span><span style="color:var(--code-foreground)">in_focus)</span></span>
+<span class="line"><span style="color:var(--code-foreground)">    {</span></span>
+<span class="line"><span style="color:var(--code-token-function)">        wake_focus(</span><span style="color:var(--code-token-constant)">false</span><span style="color:var(--code-token-function)">)</span><span style="color:var(--code-foreground)">;</span></span>
+<span class="line"><span style="color:var(--code-foreground)">    }</span></span>
+<span class="line"><span style="color:var(--code-foreground)">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--code-token-keyword)">static</span><span style="color:var(--code-token-keyword)"> void</span><span style="color:var(--code-token-function)"> did_focus</span><span style="color:var(--code-foreground)">(</span><span style="color:var(--code-token-keyword)">bool</span><span style="color:var(--code-foreground)"> in_focus)</span></span>
+<span class="line"><span style="color:var(--code-foreground)">{</span></span>
+<span class="line"><span style="color:var(--code-token-keyword)">    if</span><span style="color:var(--code-foreground)"> (in_focus)</span></span>
+<span class="line"><span style="color:var(--code-foreground)">    {</span></span>
+<span class="line"><span style="color:var(--code-token-function)">        wake_focus(</span><span style="color:var(--code-token-constant)">true</span><span style="color:var(--code-token-function)">)</span><span style="color:var(--code-foreground)">;</span></span>
+<span class="line"><span style="color:var(--code-foreground)">    }</span></span>
+<span class="line"><span style="color:var(--code-foreground)">}</span></span></code></pre>
+<p>Raise sampling rests while the face is covered, since nothing a raise does could wake it there. The service starts with the face in view, and the flag carries over <code>wake_stop</code> and <code>wake_start</code>, so a face turned on while a notification covers it starts sampling once the face is back.</p>
+<h2 id="resting">Resting</h2>
+<p><code>wake_resting(rest_on_low_battery)</code> says whether the face should rest: during Quiet Time, and on a low battery off the charger when asked. It keeps no state, so a face calls it for every effect it plays, the wake&#39;s own and any others, and they all rest together. It works with no <code>wake_start</code> and in a dev build.</p>
+<p>While resting, a flick wakes nothing. Raise sampling stops, along with its two wakes a second, and looks again every <code>WAKE_PAUSE_MS</code>, a minute.</p>
+<h2 id="heart-rate-variability">Heart Rate Variability</h2>
+<p>The watch gives an app one accelerometer batch subscription, and the <a href="../../how/health-store/">health store</a> takes it for each heart rate variability burst, up to 90 seconds every few minutes. The wake leaves it alone. It does not subscribe while <code>health_store_hrv_measuring()</code> says a burst holds the batches, and it does not unsubscribe during one, so the burst keeps the movement score it judges its reading by. The health store says nothing when a burst ends, so the wake checks every <code>WAKE_CHECK_MS</code>, 5 seconds, for its batches having stopped and subscribes again. A raise during a burst wakes nothing. On a face built without HRV all of this compiles out.</p>
+</div>
+          <nav class="page-steps" aria-label="Previous and next pages">
+<a class="page-step page-step-prev" rel="prev" href="../../how/vibrations/"><span>Previous</span>Vibrations</a>
+<a class="page-step page-step-next" rel="next" href="../../how/icons-plugin/"><span>Next</span>The Icons Plugin</a>
+</nav>
+        </main>
+      </div>
+
+      <footer class="site-foot">
+  <div class="foot-cols">
+    <div class="foot-col">
+      <div class="section-label">Project</div>
+      <a href="../../changelog/"><span>Changelog</span><span>CHANGELOG.md</span></a>
+      <a href="../../notices/"><span>Third-Party Notices</span><span>NOTICES.md</span></a>
+      <a href="https://aklitbo.github.io/pebble-watchface-configuration/" target="_blank" rel="noopener noreferrer"
+        ><span>Settings Site</span><span>pebble-watchface-configuration ↗</span></a
+      >
+    </div>
+    <div class="foot-col">
+      <div class="section-label">Licence Options (Choose One)</div>
+      <a href="../../licences/agpl-3.0-or-later/"><span>GNU Affero GPL</span><span>3.0-or-later</span></a>
+      <a href="../../licences/polyform-noncommercial-1.0.0/"><span>PolyForm Noncommercial</span><span>1.0.0</span></a>
+    </div>
+  </div>
+  <div class="foot-base">
+    <a href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">AKlitbo/pebble-app-framework</a>
+    <span>v7.7.0 · main @ 4732391 · built 2026-12-27</span>
+  </div>
+</footer>
+
+    </div>
+  </body>
+</html>

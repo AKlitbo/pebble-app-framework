@@ -74,36 +74,40 @@
   })();
 </script>
 <!-- site-bar head -->
+<link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="../site-bar.css">
 <!-- /site-bar head -->
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
 <nav class="site-bar" aria-label="Docs site">
-  <a class="site-bar-home" href="../index.html">
-    <img src="../logo.svg" alt="" width="22" height="22" />
-    <span>Pebble App Framework</span>
-  </a>
-  <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
-    <option value="main" selected>main</option>
-  </select>
-  <div class="site-bar-links">
-    <a data-section="how" href="../how/index.html">How It Works</a>
-    <a data-section="paf" href="../paf/index.html">CLI</a>
-    <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
-    <a data-section="ts" href="../ts/index.html">Phone API</a>
-    <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
-    <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
-  </div>
-  <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework">
-    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-      <path
-        d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
-      />
-    </svg>
-    <span>GitHub</span>
-  </a>
-  <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
+  <a class="site-bar-home" href="../index.html">Pebble App Framework</a>
+  <span class="site-bar-hatch" aria-hidden="true"></span>
+  <details class="site-bar-sections" open>
+    <summary><span class="site-bar-here">Device API</span><span class="site-bar-fold">Sections</span></summary>
+    <div class="site-bar-links">
+      <a data-section="how" href="../how/index.html">How It Works</a>
+      <a data-section="paf" href="../paf/index.html">CLI</a>
+      <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
+      <a data-section="ts" href="../ts/index.html">Phone API</a>
+      <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
+      <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
+    </div>
+  </details>
+  <script src="../site-bar.js"></script>
+  <div class="site-bar-tools">
+    <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
+      <option value="main" selected>main</option>
+    </select>
+    <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <path
+          d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
+        />
+      </svg>
+      <span>GitHub</span>
+    </a>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
   <svg viewBox="0 0 14 14" aria-hidden="true">
     <rect class="edge" x="0.75" y="0.75" width="12.5" height="12.5" />
     <rect class="theme-toggle-lit" x="3" y="3" width="4" height="8" />
@@ -111,6 +115,7 @@
   <span class="theme-toggle-label">Theme</span>
 </button>
 
+  </div>
 </nav>
 <div id="titlearea">
 <div id="projectname"><a href="index.html">Pebble App Framework: Device API</a></div>
@@ -225,10 +230,8 @@ Typedefs</h2></td></tr>
 <tr class="memdesc:gad9e878bfeda433149797d8e0547f4c6e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Called with whether the phone says no plugin on it serves now playing, which it sends as WIRE_NO_PLUGIN in place of playing.  <br /></td></tr>
 <tr class="memitem:ga3abd6ef7d9cd8ce0d218fd9e848ea8f7" id="r_ga3abd6ef7d9cd8ce0d218fd9e848ea8f7"><td class="memItemLeft">typedef void(*)&#160;</td><td class="memItemRight"><a class="el" href="group__lib__io.html#ga3abd6ef7d9cd8ce0d218fd9e848ea8f7">MusicArtHandler</a>(const uint8_t *buf, uint16_t len)</td></tr>
 <tr class="memdesc:ga3abd6ef7d9cd8ce0d218fd9e848ea8f7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Called with the album art the phone sent, as raw wire bytes.  <br /></td></tr>
-<tr class="memitem:gad263729dfe7affefef39afe5e8553631" id="r_gad263729dfe7affefef39afe5e8553631"><td class="memItemLeft">typedef void(*)&#160;</td><td class="memItemRight"><a class="el" href="group__lib__io.html#gad263729dfe7affefef39afe5e8553631">FrameDataHandler</a>(const uint8_t *buf, uint16_t len)</td></tr>
-<tr class="memdesc:gad263729dfe7affefef39afe5e8553631"><td class="mdescLeft">&#160;</td><td class="mdescRight">Called with one chunk of a served frame, as the phone packed it.  <br /></td></tr>
-<tr class="memitem:ga10217cef612f0248cc40cc044b1c0785" id="r_ga10217cef612f0248cc40cc044b1c0785"><td class="memItemLeft">typedef uint16_t(*)&#160;</td><td class="memItemRight"><a class="el" href="group__lib__io.html#ga10217cef612f0248cc40cc044b1c0785">FrameRequestWriter</a>(uint8_t *out)</td></tr>
-<tr class="memdesc:ga10217cef612f0248cc40cc044b1c0785"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes a served frame request at the moment it goes out.  <br /></td></tr>
+<tr class="memitem:gaf0c789f90102b932af89ddc0304610f6" id="r_gaf0c789f90102b932af89ddc0304610f6"><td class="memItemLeft">typedef void(*)&#160;</td><td class="memItemRight"><a class="el" href="group__lib__io.html#gaf0c789f90102b932af89ddc0304610f6">ReadingsHandler</a>(const uint8_t *buf, uint16_t len)</td></tr>
+<tr class="memdesc:gaf0c789f90102b932af89ddc0304610f6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Called with a packed readings strip or one reading's icon, as raw wire bytes.  <br /></td></tr>
 <tr class="memitem:gaae586b1981cefa58e0284ec05e167205" id="r_gaae586b1981cefa58e0284ec05e167205"><td class="memItemLeft">typedef void(*)&#160;</td><td class="memItemRight"><a class="el" href="group__lib__io.html#gaae586b1981cefa58e0284ec05e167205">InboxCompleteHandler</a>(void)</td></tr>
 <tr class="memdesc:gaae586b1981cefa58e0284ec05e167205"><td class="mdescLeft">&#160;</td><td class="mdescRight">Called once after every inbox message is fully handled.  <br /></td></tr>
 </table><table class="memberdecls">
@@ -267,16 +270,14 @@ void&#160;</td><td class="memItemRight"><b>appmessage_on_music_no_plugin</b> (<a
 <tr class="memitem:ga4ae46c9fecd1398f3fcf16d666ba2c4f" id="r_ga4ae46c9fecd1398f3fcf16d666ba2c4f"><td class="memItemLeft">
 void&#160;</td><td class="memItemRight"><b>appmessage_on_music_art</b> (<a class="el" href="group__lib__io.html#ga3abd6ef7d9cd8ce0d218fd9e848ea8f7">MusicArtHandler</a> cb)</td></tr>
 <tr class="memdesc:ga4ae46c9fecd1398f3fcf16d666ba2c4f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Album art. Does nothing on a face without the album art key. <br /></td></tr>
-<tr class="memitem:gaadd7c2b11d5f88ee89f4892f2e656c72" id="r_gaadd7c2b11d5f88ee89f4892f2e656c72"><td class="memItemLeft">
-void&#160;</td><td class="memItemRight"><b>appmessage_on_frame_data</b> (<a class="el" href="group__lib__io.html#gad263729dfe7affefef39afe5e8553631">FrameDataHandler</a> cb)</td></tr>
-<tr class="memdesc:gaadd7c2b11d5f88ee89f4892f2e656c72"><td class="mdescLeft">&#160;</td><td class="mdescRight">A served frame chunk. Does nothing on a face without the frame keys. <br /></td></tr>
-<tr class="memitem:gad90f7e20959d8f47aaa1c148ce8bc692" id="r_gad90f7e20959d8f47aaa1c148ce8bc692"><td class="memItemLeft">
-void&#160;</td><td class="memItemRight"><b>appmessage_on_frame_request</b> (<a class="el" href="group__lib__io.html#ga10217cef612f0248cc40cc044b1c0785">FrameRequestWriter</a> cb)</td></tr>
-<tr class="memdesc:gad90f7e20959d8f47aaa1c148ce8bc692"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes the served frame request when it goes. Does nothing on a face without the frame keys. <br /></td></tr>
-<tr class="memitem:ga1754d3362268471534598b62f0670aa9" id="r_ga1754d3362268471534598b62f0670aa9"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group__lib__io.html#ga1754d3362268471534598b62f0670aa9">appmessage_send_frame_request</a> (void)</td></tr>
-<tr class="memdesc:ga1754d3362268471534598b62f0670aa9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Queues a served frame request. The writer appmessage_on_frame_request set runs when the request actually goes, so it says what the watch wants then rather than when it was queued. A request already waiting is kept.  <br /></td></tr>
-<tr class="memitem:gad92225f06288c684038925d182d459f1" id="r_gad92225f06288c684038925d182d459f1"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="group__lib__io.html#gad92225f06288c684038925d182d459f1">appmessage_inbox_size</a> (void)</td></tr>
-<tr class="memdesc:gad92225f06288c684038925d182d459f1"><td class="mdescLeft">&#160;</td><td class="mdescRight">The inbox size appmessage_open settled on, after holding it to what the platform allows.  <br /></td></tr>
+<tr class="memitem:gab9e3dd2b2fb3fc623b342bd2aea47d0c" id="r_gab9e3dd2b2fb3fc623b342bd2aea47d0c"><td class="memItemLeft">
+void&#160;</td><td class="memItemRight"><b>appmessage_on_readings_strip</b> (<a class="el" href="group__lib__io.html#gaf0c789f90102b932af89ddc0304610f6">ReadingsHandler</a> cb)</td></tr>
+<tr class="memdesc:gab9e3dd2b2fb3fc623b342bd2aea47d0c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Packed readings strip. Does nothing on a face without the readings keys. <br /></td></tr>
+<tr class="memitem:gadd7af28906be5ced02827dd0d6b9b345" id="r_gadd7af28906be5ced02827dd0d6b9b345"><td class="memItemLeft">
+void&#160;</td><td class="memItemRight"><b>appmessage_on_readings_icon</b> (<a class="el" href="group__lib__io.html#gaf0c789f90102b932af89ddc0304610f6">ReadingsHandler</a> cb)</td></tr>
+<tr class="memdesc:gadd7af28906be5ced02827dd0d6b9b345"><td class="mdescLeft">&#160;</td><td class="mdescRight">One reading's icon. Does nothing on a face without the reading icon key. <br /></td></tr>
+<tr class="memitem:ga264501de18e2783cc7971893ee5c3707" id="r_ga264501de18e2783cc7971893ee5c3707"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="group__lib__io.html#ga264501de18e2783cc7971893ee5c3707">appmessage_settings_previewing</a> (void)</td></tr>
+<tr class="memdesc:ga264501de18e2783cc7971893ee5c3707"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether a settings preview is on, so a store keeps a reading it holds off flash until it ends.  <br /></td></tr>
 <tr class="memitem:ga678097ce4bd264a3488b7aa2e029d35b" id="r_ga678097ce4bd264a3488b7aa2e029d35b"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group__lib__io.html#ga678097ce4bd264a3488b7aa2e029d35b">appmessage_set_long_text</a> (uint32_t key, uint16_t cap, <a class="el" href="group__lib__io.html#ga9b2a1b8b90fa7cf1728ca359af72042c">LongTextProvider</a> provider, <a class="el" href="group__lib__io.html#ga0f8e59f3f412d280af3f7e20dff33fd1">LongTextReceiver</a> receiver)</td></tr>
 <tr class="memdesc:ga678097ce4bd264a3488b7aa2e029d35b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets up one text setting too long for the settings blob, on a message key of the face's own.  <br /></td></tr>
 <tr class="memitem:ga502ebf1b6d9c87b77f5f708cd7424f86" id="r_ga502ebf1b6d9c87b77f5f708cd7424f86"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group__lib__io.html#ga502ebf1b6d9c87b77f5f708cd7424f86">appmessage_add_inbox_complete</a> (<a class="el" href="group__lib__io.html#gaae586b1981cefa58e0284ec05e167205">InboxCompleteHandler</a> cb)</td></tr>
@@ -288,10 +289,10 @@ void&#160;</td><td class="memItemRight"><b>appmessage_request_weather</b> (void)
 <tr class="memdesc:gaf552756e4da1e1818775bb984bdd36c0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Asks the phone for a fresh weather reading. The weather store calls this on its turn on the shared cadence. On a face that does not declare the weather keys it sends nothing and logs one warning the first time it is called. The weather keys are WEATHER_REQUEST, WEATHER_TEMPERATURE, WEATHER_CONDITIONS, and WEATHER_OK, and a face that declares only some of them fails to build, with each missing one named. <br /></td></tr>
 <tr class="memitem:gac7dbcd76bf92e5bbf684d2c9849b5ebf" id="r_gac7dbcd76bf92e5bbf684d2c9849b5ebf"><td class="memItemLeft">
 void&#160;</td><td class="memItemRight"><b>appmessage_request_stock</b> (void)</td></tr>
-<tr class="memdesc:gac7dbcd76bf92e5bbf684d2c9849b5ebf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Asks the phone for fresh quotes. The stock store calls this on its turn on the shared cadence. On a face whose stocks come from a plugin alone it also tells the phone the face shows them, so it subscribes to the plugin. Does nothing on faces that do not declare the stock keys. <br /></td></tr>
+<tr class="memdesc:gac7dbcd76bf92e5bbf684d2c9849b5ebf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Asks the phone for fresh quotes. The stock store calls this on its turn on the shared cadence. It also tells the phone the face shows them, so it subscribes to the plugin. Goes out as STOCK_REQUEST 1, and does nothing on faces that do not declare the stock keys. <br /></td></tr>
 <tr class="memitem:ga71a8198da675ba8f53d017e5b94bd2c4" id="r_ga71a8198da675ba8f53d017e5b94bd2c4"><td class="memItemLeft">
 void&#160;</td><td class="memItemRight"><b>appmessage_release_stock</b> (void)</td></tr>
-<tr class="memdesc:ga71a8198da675ba8f53d017e5b94bd2c4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tells the phone the face no longer shows stocks, so it ends its plugin subscription and stops waking the watch on every quote. The stock store calls this when a face whose stocks come from a plugin alone starts it not live or switches it off. Goes out as STOCK_REQUEST 0, and does nothing on any other face, where the phone has its own providers to fetch from. <br /></td></tr>
+<tr class="memdesc:ga71a8198da675ba8f53d017e5b94bd2c4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tells the phone the face no longer shows stocks, so it ends its plugin subscription and stops waking the watch on every quote. The stock store calls this when a face starts it not live or switches it off. Goes out as STOCK_REQUEST 0, and does nothing on faces that do not declare the stock keys. <br /></td></tr>
 <tr class="memitem:gac18380f0c5fdc613452b569ef4d88c35" id="r_gac18380f0c5fdc613452b569ef4d88c35"><td class="memItemLeft">
 void&#160;</td><td class="memItemRight"><b>appmessage_request_calendar</b> (void)</td></tr>
 <tr class="memdesc:gac18380f0c5fdc613452b569ef4d88c35"><td class="mdescLeft">&#160;</td><td class="mdescRight">Asks the phone for a fresh agenda. The calendar store calls this on its turn on the shared cadence. Does nothing on faces that do not declare the calendar keys. <br /></td></tr>
@@ -313,6 +314,8 @@ void&#160;</td><td class="memItemRight"><b>appmessage_request_music</b> (void)</
 <tr class="memitem:ga7c1c49ecbcf5bf2f810e31d8ec5c45ed" id="r_ga7c1c49ecbcf5bf2f810e31d8ec5c45ed"><td class="memItemLeft">
 void&#160;</td><td class="memItemRight"><b>appmessage_release_music</b> (void)</td></tr>
 <tr class="memdesc:ga7c1c49ecbcf5bf2f810e31d8ec5c45ed"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tells the phone the face no longer shows what is playing, so it ends its subscription and stops waking the watch on every change of track. The now playing store calls this when a face starts it not live. Goes out as MUSIC_REQUEST 0, and does nothing on a face without the keys. <br /></td></tr>
+<tr class="memitem:ga9fa33249eb89698468cefbf4eed06354" id="r_ga9fa33249eb89698468cefbf4eed06354"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group__lib__io.html#ga9fa33249eb89698468cefbf4eed06354">appmessage_request_readings</a> (uint32_t ask)</td></tr>
+<tr class="memdesc:ga9fa33249eb89698468cefbf4eed06354"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tells the phone which of the Pebble app's complication slots the face shows, so it subscribes to those picks and no others. Every ask has the phone send the strip and the shown slots' icons again. The readings store calls this at launch, when the phone comes back, and when the slots it shows or its icon size change. Goes out as READINGS_REQUEST holding the ask, and does nothing on a face without the readings keys.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>AppMessage transport. Decodes the inbox and notifies the app through per-channel handlers, and queues the outbound weather, stock, calendar, phone battery, now playing, and crypto requests through one outbox. </p>

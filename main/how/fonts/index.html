@@ -9,41 +9,39 @@
     <script src="../../versions.js"></script>
     <script src="../../diagrams.js" defer></script>
     <script src="../../side-nav.js" defer></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap"
-    />
+    <link rel="stylesheet" href="../../tokens.css" />
     <link rel="stylesheet" href="../../site.css" />
     <link rel="stylesheet" href="../../site-bar.css" />
   </head>
   <body>
     <nav class="site-bar" aria-label="Docs site">
-  <a class="site-bar-home" href="../../index.html">
-    <img src="../../logo.svg" alt="" width="22" height="22" />
-    <span>Pebble App Framework</span>
-  </a>
-  <select class="site-bar-version" aria-label="Docs version" data-root="../../" disabled>
-    <option value="main" selected>main</option>
-  </select>
-  <div class="site-bar-links">
-    <a data-section="how" aria-current="location" href="../../how/index.html">How It Works</a>
-    <a data-section="paf" href="../../paf/index.html">CLI</a>
-    <a data-section="c" href="../../c/index.html">Device API</a>
-    <a data-section="ts" href="../../ts/index.html">Phone API</a>
-    <a data-section="coverage-c" href="../../coverage/c/index.html">C Coverage</a>
-    <a data-section="coverage-ts" href="../../coverage/ts/index.html">TS Coverage</a>
-  </div>
-  <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework">
-    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-      <path
-        d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
-      />
-    </svg>
-    <span>GitHub</span>
-  </a>
-  <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
+  <a class="site-bar-home" href="../../index.html">Pebble App Framework</a>
+  <span class="site-bar-hatch" aria-hidden="true"></span>
+  <details class="site-bar-sections" open>
+    <summary><span class="site-bar-here">How It Works</span><span class="site-bar-fold">Sections</span></summary>
+    <div class="site-bar-links">
+      <a data-section="how" aria-current="location" href="../../how/index.html">How It Works</a>
+      <a data-section="paf" href="../../paf/index.html">CLI</a>
+      <a data-section="c" href="../../c/index.html">Device API</a>
+      <a data-section="ts" href="../../ts/index.html">Phone API</a>
+      <a data-section="coverage-c" href="../../coverage/c/index.html">C Coverage</a>
+      <a data-section="coverage-ts" href="../../coverage/ts/index.html">TS Coverage</a>
+    </div>
+  </details>
+  <script src="../../site-bar.js"></script>
+  <div class="site-bar-tools">
+    <select class="site-bar-version" aria-label="Docs version" data-root="../../" disabled>
+      <option value="main" selected>main</option>
+    </select>
+    <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <path
+          d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
+        />
+      </svg>
+      <span>GitHub</span>
+    </a>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
   <svg viewBox="0 0 14 14" aria-hidden="true">
     <rect class="edge" x="0.75" y="0.75" width="12.5" height="12.5" />
     <rect class="theme-toggle-lit" x="3" y="3" width="4" height="8" />
@@ -51,6 +49,7 @@
   <span class="theme-toggle-label">Theme</span>
 </button>
 
+  </div>
 </nav>
 
     <div class="wrap">
@@ -64,6 +63,7 @@
 <li><a href="../../how/life-of-a-setting/">The Life of a Setting</a></li>
 <li><a href="../../how/phone-side/">The Phone Side</a></li>
 <li><a href="../../how/settings-page/">The Settings Page</a></li>
+<li><a href="../../how/own-settings-page/">A Face&#39;s Own Settings Page</a></li>
 <li><a href="../../how/plugin-sources/">Pebble App Plugins</a></li>
 <li><a href="../../how/plugin-apps/">Plugin Apps</a></li>
 <li><a href="../../how/settings-on-the-watch/">Settings on the Watch</a></li>
@@ -84,6 +84,7 @@
 <li><a href="../../how/calendar-store/">The Calendar Store</a></li>
 <li><a href="../../how/health-store/">The Health Store</a></li>
 <li><a href="../../how/phone-and-music-stores/">The Phone and Music Stores</a></li>
+<li><a href="../../how/readings-store/">The Readings Store</a></li>
 </ul>
 <h3>Clock and Sky</h3>
 <ul>
@@ -110,12 +111,12 @@
 <li><a href="../../how/fitting-text/">Fitting Text</a></li>
 <li><a href="../../how/numbers-and-units/">Numbers and Units</a></li>
 <li><a href="../../how/vibrations/">Vibrations</a></li>
+<li><a href="../../how/wrist-wake/">Wrist Wake</a></li>
 </ul>
 <h3>Plugins</h3>
 <ul>
 <li><a href="../../how/icons-plugin/">The Icons Plugin</a></li>
 <li><a href="../../how/frame-plugin/">The Frame Plugin</a></li>
-<li><a href="../../how/served-frames/">Served Frames</a></li>
 <li><a href="../../how/thumbnails-plugin/">The Thumbnails Plugin</a></li>
 <li><a href="../../how/dev-plugin/">The Dev Plugin</a></li>
 </ul>
@@ -129,8 +130,7 @@
 </details>
         <main class="page">
           <h1>Fonts</h1>
-          
-          <div class="readme"><p>The font registry gives every font a face uses a small number, its slot, and hands back the loaded font for that number anywhere in the face. A face loads its fonts once at startup, and from then on its layout tables, its drawing code, and the framework&#39;s own text fitting all ask for a font by slot. It also keeps track of which fonts the face loaded and which belong to the watch, frees each loaded one exactly once on the way out, and falls back to a built-in font rather than crashing when a slot is empty.</p>
+          <div class="readme"><p>The font registry gives every font a face uses a small number, its slot, and hands back the loaded font for that number anywhere in the face. A face loads its fonts once at startup, and from then on its layout tables, its drawing code, and the framework&#39;s own text fitting all ask for a font by slot. The registry also keeps track of which fonts the face loaded and which belong to the watch, frees each loaded one exactly once on the way out, and falls back to a built-in font rather than crashing when a slot is empty.</p>
 <p>It lives in <a href="../../c/fonts_8h.html"><code>fonts.h</code></a> and <a href="../../c/fonts_8c.html"><code>fonts.c</code></a> under <code>src/c/pebble/ui/</code>.</p>
 <h2 id="why-a-number-rather-than-the-font">Why a Number Rather than the Font</h2>
 <p>A loaded font is a <code>GFont</code>, a pointer the watch only hands over once the font is loaded at runtime. A table written in the source cannot hold one, so a face that kept <code>GFont</code>s in its layout would have to build that layout in code at startup.</p>
@@ -149,7 +149,7 @@
 <span class="line"><span style="color:var(--code-foreground)">                   .font_id_fallback </span><span style="color:var(--code-token-keyword)">=</span><span style="color:var(--code-foreground)"> FONT_CLOCK_SMALL</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-foreground)"> .rect_fallback </span><span style="color:var(--code-token-keyword)">=</span><span style="color:var(--code-foreground)"> TIME_RECT_SMALL}</span><span style="color:var(--code-token-punctuation)">,</span></span>
 <span class="line"><span style="color:var(--code-foreground)">};</span></span></code></pre>
 <p><code>font_id_fallback</code> names the smaller font the engine steps down to when the time does not fit, as <a href="../../how/engine/#text-that-fits-its-slot">The Engine</a> covers.</p>
-<p>The face owns the numbering and what each slot means. The registry treats a slot as a plain index into a fixed table of 24, and a face with more fonts than that sets <code>FONT_SLOTS_MAX</code> in its appinfo&#39;s <code>defines</code>, up to 255. A face can check its own count against that cap with a <code>_Static_assert</code>, so going over fails the build. Without one, the registry turns the extra slots away with a log line at runtime, and their text draws in the fallback font.</p>
+<p>The face owns the numbering and what each slot means. The registry treats a slot as a plain index into a fixed table of 24, and a face with more fonts than that sets <code>FONT_SLOTS_MAX</code> in its appinfo&#39;s <code>defines</code>, up to 255. A face can check its own count against that cap with a <code>_Static_assert</code>, so going over fails the build. Without one, the registry turns the extra slots away with a log line at runtime, and their text draws in the fallback font. The framework&#39;s log lines print only in a dev build or one with <code>LIB_LOGS</code> set, as <a href="../../how/dev-plugin/">The Dev Plugin</a> covers under The Framework&#39;s Log Lines.</p>
 <h2 id="loading-at-startup">Loading at Startup</h2>
 <p>A face loads each font once, before the engine builds its screen:</p>
 <pre class="shiki site" style="background-color:var(--code-background);color:var(--code-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--code-token-keyword)">static</span><span style="color:var(--code-token-keyword)"> void</span><span style="color:var(--code-token-function)"> load_fonts</span><span style="color:var(--code-foreground)">(</span><span style="color:var(--code-token-keyword)">void</span><span style="color:var(--code-foreground)">)</span></span>
@@ -169,15 +169,16 @@
 <span class="line"><span style="color:var(--code-foreground)">{</span></span>
 <span class="line"><span style="color:var(--code-token-function)">    fonts_swap(FONT_HEADER</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-token-function)"> header_font_resource(</span><span style="color:var(--code-token-constant)">s_settings</span><span style="color:var(--code-token-punctuation)">.</span><span style="color:var(--code-token-function)">header_font))</span><span style="color:var(--code-foreground)">;</span></span>
 <span class="line"><span style="color:var(--code-foreground)">}</span></span></code></pre>
-<p><code>fonts_swap</code> frees the font the slot held, then loads and registers the new one. The face can call it on every settings save, since it does nothing when the slot already holds that resource from <code>fonts_load</code> or an earlier swap. The first call on an empty slot just loads, so the same call works at startup. A load that fails leaves the slot empty, and the text draws in the fallback font.</p>
+<p><code>fonts_swap</code> loads and registers the new font, then frees the one the slot held. The load comes first because the watch knows the last font it drew only by its address. A new font loaded into the old one&#39;s freed memory would draw with the old font&#39;s glyph positions, with letters missing and noise in their place. The face can call it on every settings save, since it does nothing when the slot already holds that resource from <code>fonts_load</code> or an earlier swap. The first call on an empty slot just loads, so the same call works at startup. A load that fails leaves the slot empty, and the text draws in the fallback font.</p>
 <p><strong>Rebuild Straight After.</strong> Call <code>fonts_swap</code> only where the face rebuilds its layers right after it. A <code>TextLayer</code> keeps the font it was last fitted with, and so does a <code>GFont</code> the face copied out of <code>fonts_get</code> and kept, and after a swap that font may be freed memory. <code>engine_rebuild</code> makes the text layers again, and the face calls it after any settings save anyway (see <a href="../../how/engine/">The Engine</a>). Anything that looks the slot up while drawing gets the new font straight away.</p>
-<p><strong>What It Leaves Loaded.</strong> It never frees a system font. It does not free a font another slot also holds, since that slot still draws with it. When the other slot registered it as a system font, that slot takes over owning it, so it is still freed once on the way out. In either case the old font and the new one sit in the heap together. Otherwise the old font is freed before the new one loads. <code>fonts_unload_all</code> frees whatever is left on the way out, the last font swapped in included.</p>
+<p><strong>What It Leaves Loaded.</strong> It never frees a system font. It does not free a font another slot also holds, since that slot still draws with it. When the other slot registered it as a system font, that slot takes over owning it, so it is still freed once on the way out. The old font and the new one always sit in the heap together for the length of the swap, which costs one small struct, since the letters stay in flash. <code>fonts_unload_all</code> frees whatever is left on the way out, the last font swapped in included.</p>
 <p><strong>Each Write Resets the Record.</strong> The record of which resource a slot holds lasts only until the next write to the slot. <code>fonts_register</code>, <code>fonts_register_system</code>, and <code>fonts_unload_all</code> clear it, and <code>fonts_load</code> replaces it. So a font a face registered by hand is always swapped out, even when it happens to sit at the address a freed font used.</p>
-<p><strong>Plain Registering Never Frees.</strong> <code>fonts_register</code> and <code>fonts_load</code> overwrite a slot without freeing the font in it, so a face that swaps with them keeps its own handle and frees the old font first.</p>
+<p><strong>Plain Registering Never Frees.</strong> <code>fonts_register</code> and <code>fonts_load</code> overwrite a slot without freeing the font in it, so a face that swaps with them keeps its own handle. It loads the new font before it frees the old one, for the same reason <code>fonts_swap</code> does.</p>
+<p><strong>One Swap a Save.</strong> Loading first keeps a swap&#39;s new font out of the old one&#39;s memory, but not a later load. A face that swaps two slots in one save can have the second new font land where the first old one was, before anything draws, and the same garbled letters come back. Swap one slot a save, or draw between swaps.</p>
 <p><strong>What It Costs.</strong> Each slot records the resource its font came from, which is 4 bytes of RAM a slot, 96 with the default 24 slots. A face that calls neither <code>fonts_load</code> nor <code>fonts_swap</code> carries none of it.</p>
 <p>The decisions about owning and freeing live in <a href="../../c/font__slots_8c.html"><code>font_slots.c</code></a> under <code>src/c/core/ui/</code>, with a host spec, and <code>fonts.c</code> hands them the SDK&#39;s load and unload calls.</p>
 <h2 id="what-a-font-costs">What a Font Costs</h2>
-<p><strong>Built-in Fonts.</strong> The watch&#39;s own fonts, Gothic, Bitham, Roboto, and the rest, are part of the firmware. Using one adds nothing to the app and takes nothing from its heap. They come in a fixed set of sizes, though, and none of them is any particular face&#39;s look.</p>
+<p><strong>Built-In Fonts.</strong> The watch&#39;s own fonts, Gothic, Bitham, Roboto, and the rest, are part of the firmware. Using one adds nothing to the app and takes nothing from its heap. They come in a fixed set of sizes, though, and none of them is any particular face&#39;s look.</p>
 <p><strong>Custom Fonts.</strong> A custom font starts as a TrueType file listed in the face&#39;s resources at one pixel size. The SDK turns it into a bitmap font at build time, so every size a face uses is its own resource, and a face that shows a clock at four sizes ships four fonts. Each one takes room in the app&#39;s resources, and loading it takes room on the heap the face shares with its pictures and layers.</p>
 <p><strong>Only the Characters It Names.</strong> A font resource can carry a <code>characterRegex</code> that lists the characters to build, and the SDK leaves every other character out of the font:</p>
 <pre class="shiki site" style="background-color:var(--code-background);color:var(--code-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--code-foreground)">{</span></span>
@@ -202,6 +203,9 @@
       <div class="section-label">Project</div>
       <a href="../../changelog/"><span>Changelog</span><span>CHANGELOG.md</span></a>
       <a href="../../notices/"><span>Third-Party Notices</span><span>NOTICES.md</span></a>
+      <a href="https://aklitbo.github.io/pebble-watchface-configuration/" target="_blank" rel="noopener noreferrer"
+        ><span>Settings Site</span><span>pebble-watchface-configuration ↗</span></a
+      >
     </div>
     <div class="foot-col">
       <div class="section-label">Licence Options (Choose One)</div>
@@ -210,8 +214,8 @@
     </div>
   </div>
   <div class="foot-base">
-    <a href="https://github.com/AKlitbo/pebble-app-framework">AKlitbo/pebble-app-framework</a>
-    <span>Built from main</span>
+    <a href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">AKlitbo/pebble-app-framework</a>
+    <span>v7.7.0 · main @ 4732391 · built 2026-12-27</span>
   </div>
 </footer>
 

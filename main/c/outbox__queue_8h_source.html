@@ -74,36 +74,40 @@
   })();
 </script>
 <!-- site-bar head -->
+<link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="../site-bar.css">
 <!-- /site-bar head -->
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
 <nav class="site-bar" aria-label="Docs site">
-  <a class="site-bar-home" href="../index.html">
-    <img src="../logo.svg" alt="" width="22" height="22" />
-    <span>Pebble App Framework</span>
-  </a>
-  <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
-    <option value="main" selected>main</option>
-  </select>
-  <div class="site-bar-links">
-    <a data-section="how" href="../how/index.html">How It Works</a>
-    <a data-section="paf" href="../paf/index.html">CLI</a>
-    <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
-    <a data-section="ts" href="../ts/index.html">Phone API</a>
-    <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
-    <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
-  </div>
-  <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework">
-    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-      <path
-        d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
-      />
-    </svg>
-    <span>GitHub</span>
-  </a>
-  <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
+  <a class="site-bar-home" href="../index.html">Pebble App Framework</a>
+  <span class="site-bar-hatch" aria-hidden="true"></span>
+  <details class="site-bar-sections" open>
+    <summary><span class="site-bar-here">Device API</span><span class="site-bar-fold">Sections</span></summary>
+    <div class="site-bar-links">
+      <a data-section="how" href="../how/index.html">How It Works</a>
+      <a data-section="paf" href="../paf/index.html">CLI</a>
+      <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
+      <a data-section="ts" href="../ts/index.html">Phone API</a>
+      <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
+      <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
+    </div>
+  </details>
+  <script src="../site-bar.js"></script>
+  <div class="site-bar-tools">
+    <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
+      <option value="main" selected>main</option>
+    </select>
+    <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <path
+          d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
+        />
+      </svg>
+      <span>GitHub</span>
+    </a>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
   <svg viewBox="0 0 14 14" aria-hidden="true">
     <rect class="edge" x="0.75" y="0.75" width="12.5" height="12.5" />
     <rect class="theme-toggle-lit" x="3" y="3" width="4" height="8" />
@@ -111,6 +115,7 @@
   <span class="theme-toggle-label">Theme</span>
 </button>
 
+  </div>
 </nav>
 <div id="titlearea">
 <div id="projectname"><a href="index.html">Pebble App Framework: Device API</a></div>
@@ -204,9 +209,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('outbox__queue_
 <div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span> </div>
 <div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="comment">// a kind is held once at most, so the queue and the failed set never need more slots than there are</span></div>
 <div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="comment">// kinds. the weather, stock, calendar, settings, and fresh reply kinds fit in the 6 every face has,</span></div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="comment">// with one to spare. phone battery, now playing, crypto, and served frames each add a slot, only on a</span></div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="comment">// face that compiles them in, so a face with every kind can have all of them fail at once and keep</span></div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span><span class="comment">// each one for the retry. sizing to the kinds a face has keeps every other face&#39;s outbox the size it was</span></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="comment">// with one to spare. phone battery, now playing, crypto, and readings each add a slot, only on a face</span></div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="comment">// that compiles them in, so a face with every kind can have all of them fail at once and keep each one</span></div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span><span class="comment">// for the retry. sizing to the kinds a face has means no face pays for a slot it never fills</span></div>
 <div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="preprocessor">#if defined(APPMESSAGE_HAS_PHONE)</span></div>
 <div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span><span class="preprocessor">#define OUTBOX_PHONE_SLOTS 1 </span></div>
 <div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span><span class="preprocessor">#else</span></div>
@@ -223,13 +228,13 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('outbox__queue_
 <div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="group__lib__io.html#ga2ae89e5840ceb52b80e66a2f58beb43b">   44</a></span><span class="preprocessor">#define OUTBOX_CRYPTO_SLOTS 0 </span></div>
 <div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span><span class="preprocessor">#endif</span></div>
 <div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span> </div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span><span class="preprocessor">#if defined(APPMESSAGE_HAS_FRAMES)</span></div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span><span class="preprocessor">#define OUTBOX_FRAMES_SLOTS 1 </span></div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span><span class="preprocessor">#if defined(APPMESSAGE_HAS_READINGS)</span></div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span><span class="preprocessor">#define OUTBOX_READINGS_SLOTS 1 </span></div>
 <div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span><span class="preprocessor">#else</span></div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno"><a class="line" href="group__lib__io.html#gac8c184cfe3893001ce0b357073c20ac4">   50</a></span><span class="preprocessor">#define OUTBOX_FRAMES_SLOTS 0 </span></div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno"><a class="line" href="group__lib__io.html#ga3750e442c6dc44c69e82ec03a385c677">   50</a></span><span class="preprocessor">#define OUTBOX_READINGS_SLOTS 0 </span></div>
 <div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span><span class="preprocessor">#endif</span></div>
 <div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span></div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno"><a class="line" href="group__lib__io.html#gacb075235dabec7bf871cfc5698a42526">   54</a></span><span class="preprocessor">#define OUTBOX_QUEUE_MAX (6 + OUTBOX_PHONE_SLOTS + OUTBOX_MUSIC_SLOTS + OUTBOX_CRYPTO_SLOTS + OUTBOX_FRAMES_SLOTS)</span></div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno"><a class="line" href="group__lib__io.html#gacb075235dabec7bf871cfc5698a42526">   54</a></span><span class="preprocessor">#define OUTBOX_QUEUE_MAX (6 + OUTBOX_PHONE_SLOTS + OUTBOX_MUSIC_SLOTS + OUTBOX_CRYPTO_SLOTS + OUTBOX_READINGS_SLOTS)</span></div>
 <div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span></div>
 <div class="foldopen" id="foldopen00059" data-start="{" data-end="};">
 <div class="line"><a id="l00059" name="l00059"></a><span class="lineno"><a class="line" href="group__lib__io.html#ga247b62ae1a0fa87cef6e3e8b7f738f17">   59</a></span><span class="keyword">typedef</span> <span class="keyword">enum</span></div>
@@ -242,8 +247,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('outbox__queue_
 <div class="line"><a id="l00066" name="l00066"></a><span class="lineno"><a class="line" href="group__lib__io.html#gga247b62ae1a0fa87cef6e3e8b7f738f17a2061a1a93d2450838ff186868e6b3345">   66</a></span>    <a class="code hl_enumvalue" href="group__lib__io.html#gga247b62ae1a0fa87cef6e3e8b7f738f17a2061a1a93d2450838ff186868e6b3345">OUTBOX_CALENDAR</a>, </div>
 <div class="line"><a id="l00067" name="l00067"></a><span class="lineno"><a class="line" href="group__lib__io.html#gga247b62ae1a0fa87cef6e3e8b7f738f17ad6a78861619811337738c08f22a0b1e2">   67</a></span>    <a class="code hl_enumvalue" href="group__lib__io.html#gga247b62ae1a0fa87cef6e3e8b7f738f17ad6a78861619811337738c08f22a0b1e2">OUTBOX_PHONE</a>,    </div>
 <div class="line"><a id="l00068" name="l00068"></a><span class="lineno"><a class="line" href="group__lib__io.html#gga247b62ae1a0fa87cef6e3e8b7f738f17a5d61cb24ce9b5121048d838f523ae81f">   68</a></span>    <a class="code hl_enumvalue" href="group__lib__io.html#gga247b62ae1a0fa87cef6e3e8b7f738f17a5d61cb24ce9b5121048d838f523ae81f">OUTBOX_MUSIC</a>,    </div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno"><a class="line" href="group__lib__io.html#gga247b62ae1a0fa87cef6e3e8b7f738f17a9891bb012ea027ddba018ec43085f41e">   69</a></span>    <a class="code hl_enumvalue" href="group__lib__io.html#gga247b62ae1a0fa87cef6e3e8b7f738f17a9891bb012ea027ddba018ec43085f41e">OUTBOX_FRAMES</a>,   </div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno"><a class="line" href="group__lib__io.html#gga247b62ae1a0fa87cef6e3e8b7f738f17a451f37dfc9dc5e2d1e57ba5ddbf59c08">   70</a></span>    <a class="code hl_enumvalue" href="group__lib__io.html#gga247b62ae1a0fa87cef6e3e8b7f738f17a451f37dfc9dc5e2d1e57ba5ddbf59c08">OUTBOX_CRYPTO</a>    </div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno"><a class="line" href="group__lib__io.html#gga247b62ae1a0fa87cef6e3e8b7f738f17a451f37dfc9dc5e2d1e57ba5ddbf59c08">   69</a></span>    <a class="code hl_enumvalue" href="group__lib__io.html#gga247b62ae1a0fa87cef6e3e8b7f738f17a451f37dfc9dc5e2d1e57ba5ddbf59c08">OUTBOX_CRYPTO</a>,   </div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno"><a class="line" href="group__lib__io.html#gga247b62ae1a0fa87cef6e3e8b7f738f17a31c1c24e315d8733e64617dfcb5a72b4">   70</a></span>    <a class="code hl_enumvalue" href="group__lib__io.html#gga247b62ae1a0fa87cef6e3e8b7f738f17a31c1c24e315d8733e64617dfcb5a72b4">OUTBOX_READINGS</a>  </div>
 <div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>} <a class="code hl_enumeration" href="group__lib__io.html#ga247b62ae1a0fa87cef6e3e8b7f738f17">OutboxKind</a>;</div>
 </div>
 <div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span></div>
@@ -326,128 +331,135 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('outbox__queue_
 <div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>}</div>
 </div>
 <div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span></div>
-<div class="foldopen" id="foldopen00206" data-start="{" data-end="}">
-<div class="line"><a id="l00206" name="l00206"></a><span class="lineno"><a class="line" href="group__lib__io.html#ga0a47c1a67c21a2a9d395230901f44f42">  206</a></span><span class="keyword">static</span> <span class="keyword">inline</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="group__lib__io.html#ga0a47c1a67c21a2a9d395230901f44f42">outbox_push_changed</a>(<a class="code hl_struct" href="structOutboxQueue.html">OutboxQueue</a> *outbox, <a class="code hl_enumeration" href="group__lib__io.html#ga247b62ae1a0fa87cef6e3e8b7f738f17">OutboxKind</a> kind, <span class="keywordtype">int</span> retries)</div>
-<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span>{</div>
-<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span>    <span class="keywordflow">return</span> !<a class="code hl_function" href="group__lib__io.html#ga61f141d0e03b5998406b6e8ba6001f37">outbox_queued</a>(outbox, kind) &amp;&amp; !<a class="code hl_function" href="group__lib__io.html#ga3a9da78397613b68ff0e70fd4b993fc4">outbox_holds</a>(outbox-&gt;<a class="code hl_variable" href="structOutboxQueue.html#a92e6621d86ce15a0c8b267ccfbd104ad">failed</a>, outbox-&gt;<a class="code hl_variable" href="structOutboxQueue.html#a8e19a14422d45c421b65bb40f9c1241f">failed_len</a>, kind) &amp;&amp;</div>
-<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span>           <a class="code hl_function" href="group__lib__io.html#gaf73ae5a76593fd065f11695828467c63">outbox_append</a>(outbox, kind, retries);</div>
-<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span>}</div>
+<div class="foldopen" id="foldopen00199" data-start="{" data-end="}">
+<div class="line"><a id="l00199" name="l00199"></a><span class="lineno"><a class="line" href="group__lib__io.html#ga3cce5694e5e68786ffd45d9cbda6c365">  199</a></span><span class="keyword">static</span> <span class="keyword">inline</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="group__lib__io.html#ga3cce5694e5e68786ffd45d9cbda6c365">outbox_unwritten</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structOutboxQueue.html">OutboxQueue</a> *outbox, <a class="code hl_enumeration" href="group__lib__io.html#ga247b62ae1a0fa87cef6e3e8b7f738f17">OutboxKind</a> kind)</div>
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>{</div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="group__lib__io.html#ga61f141d0e03b5998406b6e8ba6001f37">outbox_queued</a>(outbox, kind) || <a class="code hl_function" href="group__lib__io.html#ga3a9da78397613b68ff0e70fd4b993fc4">outbox_holds</a>(outbox-&gt;<a class="code hl_variable" href="structOutboxQueue.html#a92e6621d86ce15a0c8b267ccfbd104ad">failed</a>, outbox-&gt;<a class="code hl_variable" href="structOutboxQueue.html#a8e19a14422d45c421b65bb40f9c1241f">failed_len</a>, kind);</div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span>}</div>
 </div>
-<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span></div>
-<div class="foldopen" id="foldopen00217" data-start="{" data-end="}">
-<div class="line"><a id="l00217" name="l00217"></a><span class="lineno"><a class="line" href="group__lib__io.html#gaa5025f0a1f281cb9b6b3f74c2a7f7481">  217</a></span><span class="keyword">static</span> <span class="keyword">inline</span> <span class="keywordtype">void</span> <a class="code hl_function" href="group__lib__io.html#gaa5025f0a1f281cb9b6b3f74c2a7f7481">outbox_pop_front</a>(<a class="code hl_struct" href="structOutboxQueue.html">OutboxQueue</a> *outbox)</div>
-<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span>{</div>
-<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 1; i &lt; outbox-&gt;<a class="code hl_variable" href="structOutboxQueue.html#ab70b090f98cb6d8312839fab6df2e760">queue_len</a>; i++)</div>
-<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>    {</div>
-<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span>        outbox-&gt;<a class="code hl_variable" href="structOutboxQueue.html#a141b8e118c59b9bc0ca098764a31e621">queue</a>[i - 1] = outbox-&gt;<a class="code hl_variable" href="structOutboxQueue.html#a141b8e118c59b9bc0ca098764a31e621">queue</a>[i];</div>
-<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>    }</div>
-<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span> </div>
-<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span>    <span class="keywordflow">if</span> (outbox-&gt;<a class="code hl_variable" href="structOutboxQueue.html#ab70b090f98cb6d8312839fab6df2e760">queue_len</a> &gt; 0)</div>
-<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>    {</div>
-<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span>        outbox-&gt;<a class="code hl_variable" href="structOutboxQueue.html#ab70b090f98cb6d8312839fab6df2e760">queue_len</a>--;</div>
-<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span>    }</div>
-<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>}</div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span></div>
+<div class="foldopen" id="foldopen00219" data-start="{" data-end="}">
+<div class="line"><a id="l00219" name="l00219"></a><span class="lineno"><a class="line" href="group__lib__io.html#ga0a47c1a67c21a2a9d395230901f44f42">  219</a></span><span class="keyword">static</span> <span class="keyword">inline</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="group__lib__io.html#ga0a47c1a67c21a2a9d395230901f44f42">outbox_push_changed</a>(<a class="code hl_struct" href="structOutboxQueue.html">OutboxQueue</a> *outbox, <a class="code hl_enumeration" href="group__lib__io.html#ga247b62ae1a0fa87cef6e3e8b7f738f17">OutboxKind</a> kind, <span class="keywordtype">int</span> retries)</div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>{</div>
+<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span>    <span class="keywordflow">return</span> !<a class="code hl_function" href="group__lib__io.html#ga3cce5694e5e68786ffd45d9cbda6c365">outbox_unwritten</a>(outbox, kind) &amp;&amp; <a class="code hl_function" href="group__lib__io.html#gaf73ae5a76593fd065f11695828467c63">outbox_append</a>(outbox, kind, retries);</div>
+<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>}</div>
 </div>
-<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span></div>
-<div class="foldopen" id="foldopen00238" data-start="{" data-end="}">
-<div class="line"><a id="l00238" name="l00238"></a><span class="lineno"><a class="line" href="group__lib__io.html#ga821df0e180a04bb345ca338f3d6829e4">  238</a></span><span class="keyword">static</span> <span class="keyword">inline</span> <span class="keywordtype">void</span> <a class="code hl_function" href="group__lib__io.html#ga821df0e180a04bb345ca338f3d6829e4">outbox_take_head</a>(<a class="code hl_struct" href="structOutboxQueue.html">OutboxQueue</a> *outbox)</div>
-<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span>{</div>
-<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>    <span class="keywordflow">if</span> (outbox-&gt;<a class="code hl_variable" href="structOutboxQueue.html#ab70b090f98cb6d8312839fab6df2e760">queue_len</a> == 0)</div>
-<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>    {</div>
-<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span>        <span class="keywordflow">return</span>;  <span class="comment">// outbox_clear leaves the array behind, so an empty queue still has one to read</span></div>
-<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>    }</div>
-<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span> </div>
-<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span>    outbox-&gt;<a class="code hl_variable" href="structOutboxQueue.html#a862c21cc48afbee03d844a6d56a404f0">inflight</a> = outbox-&gt;<a class="code hl_variable" href="structOutboxQueue.html#a141b8e118c59b9bc0ca098764a31e621">queue</a>[0];</div>
-<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>    <a class="code hl_function" href="group__lib__io.html#gaa5025f0a1f281cb9b6b3f74c2a7f7481">outbox_pop_front</a>(outbox);</div>
-<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>}</div>
+<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span></div>
+<div class="foldopen" id="foldopen00229" data-start="{" data-end="}">
+<div class="line"><a id="l00229" name="l00229"></a><span class="lineno"><a class="line" href="group__lib__io.html#gaa5025f0a1f281cb9b6b3f74c2a7f7481">  229</a></span><span class="keyword">static</span> <span class="keyword">inline</span> <span class="keywordtype">void</span> <a class="code hl_function" href="group__lib__io.html#gaa5025f0a1f281cb9b6b3f74c2a7f7481">outbox_pop_front</a>(<a class="code hl_struct" href="structOutboxQueue.html">OutboxQueue</a> *outbox)</div>
+<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>{</div>
+<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 1; i &lt; outbox-&gt;<a class="code hl_variable" href="structOutboxQueue.html#ab70b090f98cb6d8312839fab6df2e760">queue_len</a>; i++)</div>
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>    {</div>
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>        outbox-&gt;<a class="code hl_variable" href="structOutboxQueue.html#a141b8e118c59b9bc0ca098764a31e621">queue</a>[i - 1] = outbox-&gt;<a class="code hl_variable" href="structOutboxQueue.html#a141b8e118c59b9bc0ca098764a31e621">queue</a>[i];</div>
+<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>    }</div>
+<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span> </div>
+<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span>    <span class="keywordflow">if</span> (outbox-&gt;<a class="code hl_variable" href="structOutboxQueue.html#ab70b090f98cb6d8312839fab6df2e760">queue_len</a> &gt; 0)</div>
+<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span>    {</div>
+<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span>        outbox-&gt;<a class="code hl_variable" href="structOutboxQueue.html#ab70b090f98cb6d8312839fab6df2e760">queue_len</a>--;</div>
+<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span>    }</div>
+<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>}</div>
 </div>
-<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span></div>
-<div class="foldopen" id="foldopen00255" data-start="{" data-end="}">
-<div class="line"><a id="l00255" name="l00255"></a><span class="lineno"><a class="line" href="group__lib__io.html#gabf4958a2b2c2b9310e9c3dde7d76e18d">  255</a></span><span class="keyword">static</span> <span class="keyword">inline</span> <a class="code hl_struct" href="structOutboxJob.html">OutboxJob</a> <a class="code hl_function" href="group__lib__io.html#gabf4958a2b2c2b9310e9c3dde7d76e18d">outbox_release</a>(<a class="code hl_struct" href="structOutboxQueue.html">OutboxQueue</a> *outbox)</div>
-<div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span>{</div>
-<div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span>    <a class="code hl_struct" href="structOutboxJob.html">OutboxJob</a> settled = outbox-&gt;<a class="code hl_variable" href="structOutboxQueue.html#a862c21cc48afbee03d844a6d56a404f0">inflight</a>;</div>
-<div class="line"><a id="l00258" name="l00258"></a><span class="lineno">  258</span>    outbox-&gt;<a class="code hl_variable" href="structOutboxQueue.html#a862c21cc48afbee03d844a6d56a404f0">inflight</a>.<a class="code hl_variable" href="structOutboxJob.html#aa20c6b821810cd0c7e429d39ab384177">kind</a> = <a class="code hl_enumvalue" href="group__lib__io.html#gga247b62ae1a0fa87cef6e3e8b7f738f17a7d25a430a1d15cc7f34d60d396174dc8">OUTBOX_NONE</a>;</div>
-<div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span>    <span class="keywordflow">return</span> settled;</div>
-<div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span>}</div>
+<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span></div>
+<div class="foldopen" id="foldopen00250" data-start="{" data-end="}">
+<div class="line"><a id="l00250" name="l00250"></a><span class="lineno"><a class="line" href="group__lib__io.html#ga821df0e180a04bb345ca338f3d6829e4">  250</a></span><span class="keyword">static</span> <span class="keyword">inline</span> <span class="keywordtype">void</span> <a class="code hl_function" href="group__lib__io.html#ga821df0e180a04bb345ca338f3d6829e4">outbox_take_head</a>(<a class="code hl_struct" href="structOutboxQueue.html">OutboxQueue</a> *outbox)</div>
+<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span>{</div>
+<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span>    <span class="keywordflow">if</span> (outbox-&gt;<a class="code hl_variable" href="structOutboxQueue.html#ab70b090f98cb6d8312839fab6df2e760">queue_len</a> == 0)</div>
+<div class="line"><a id="l00253" name="l00253"></a><span class="lineno">  253</span>    {</div>
+<div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span>        <span class="keywordflow">return</span>;  <span class="comment">// outbox_clear leaves the array behind, so an empty queue still has one to read</span></div>
+<div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span>    }</div>
+<div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span> </div>
+<div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span>    outbox-&gt;<a class="code hl_variable" href="structOutboxQueue.html#a862c21cc48afbee03d844a6d56a404f0">inflight</a> = outbox-&gt;<a class="code hl_variable" href="structOutboxQueue.html#a141b8e118c59b9bc0ca098764a31e621">queue</a>[0];</div>
+<div class="line"><a id="l00258" name="l00258"></a><span class="lineno">  258</span>    <a class="code hl_function" href="group__lib__io.html#gaa5025f0a1f281cb9b6b3f74c2a7f7481">outbox_pop_front</a>(outbox);</div>
+<div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span>}</div>
 </div>
-<div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span></div>
-<div class="foldopen" id="foldopen00268" data-start="{" data-end="}">
-<div class="line"><a id="l00268" name="l00268"></a><span class="lineno"><a class="line" href="group__lib__io.html#ga1a93146eec16ce495449829a38274d31">  268</a></span><span class="keyword">static</span> <span class="keyword">inline</span> <span class="keywordtype">void</span> <a class="code hl_function" href="group__lib__io.html#ga1a93146eec16ce495449829a38274d31">outbox_hold_failed</a>(<a class="code hl_struct" href="structOutboxQueue.html">OutboxQueue</a> *outbox, <a class="code hl_struct" href="structOutboxJob.html">OutboxJob</a> job)</div>
-<div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span>{</div>
-<div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span>    <span class="comment">// a failure reported once the slot is already free comes with no job, and holding it would</span></div>
-<div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span>    <span class="comment">// queue a send for nothing ahead of the real requests</span></div>
-<div class="line"><a id="l00272" name="l00272"></a><span class="lineno">  272</span>    <span class="keywordflow">if</span> (job.<a class="code hl_variable" href="structOutboxJob.html#aa20c6b821810cd0c7e429d39ab384177">kind</a> == <a class="code hl_enumvalue" href="group__lib__io.html#gga247b62ae1a0fa87cef6e3e8b7f738f17a7d25a430a1d15cc7f34d60d396174dc8">OUTBOX_NONE</a> || job.<a class="code hl_variable" href="structOutboxJob.html#afc8ab2079aa15d2838ffd546d0e08dbf">retries_left</a> == 0)</div>
-<div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span>    {</div>
-<div class="line"><a id="l00274" name="l00274"></a><span class="lineno">  274</span>        <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span>    }</div>
-<div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span> </div>
-<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span>    <span class="comment">// a send queued behind this one by outbox_push_changed writes the latest when it goes, so holding</span></div>
-<div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span>    <span class="comment">// this older one as well would only send it twice</span></div>
-<div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span>    <span class="keywordflow">if</span> (<a class="code hl_function" href="group__lib__io.html#ga61f141d0e03b5998406b6e8ba6001f37">outbox_queued</a>(outbox, job.<a class="code hl_variable" href="structOutboxJob.html#aa20c6b821810cd0c7e429d39ab384177">kind</a>))</div>
-<div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span>    {</div>
-<div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span>        <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span>    }</div>
-<div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span> </div>
-<div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span>    <span class="keywordflow">if</span> (outbox-&gt;<a class="code hl_variable" href="structOutboxQueue.html#a8e19a14422d45c421b65bb40f9c1241f">failed_len</a> &lt; <a class="code hl_define" href="group__lib__io.html#gacb075235dabec7bf871cfc5698a42526">OUTBOX_QUEUE_MAX</a>)</div>
+<div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span></div>
+<div class="foldopen" id="foldopen00267" data-start="{" data-end="}">
+<div class="line"><a id="l00267" name="l00267"></a><span class="lineno"><a class="line" href="group__lib__io.html#gabf4958a2b2c2b9310e9c3dde7d76e18d">  267</a></span><span class="keyword">static</span> <span class="keyword">inline</span> <a class="code hl_struct" href="structOutboxJob.html">OutboxJob</a> <a class="code hl_function" href="group__lib__io.html#gabf4958a2b2c2b9310e9c3dde7d76e18d">outbox_release</a>(<a class="code hl_struct" href="structOutboxQueue.html">OutboxQueue</a> *outbox)</div>
+<div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span>{</div>
+<div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span>    <a class="code hl_struct" href="structOutboxJob.html">OutboxJob</a> settled = outbox-&gt;<a class="code hl_variable" href="structOutboxQueue.html#a862c21cc48afbee03d844a6d56a404f0">inflight</a>;</div>
+<div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span>    outbox-&gt;<a class="code hl_variable" href="structOutboxQueue.html#a862c21cc48afbee03d844a6d56a404f0">inflight</a>.<a class="code hl_variable" href="structOutboxJob.html#aa20c6b821810cd0c7e429d39ab384177">kind</a> = <a class="code hl_enumvalue" href="group__lib__io.html#gga247b62ae1a0fa87cef6e3e8b7f738f17a7d25a430a1d15cc7f34d60d396174dc8">OUTBOX_NONE</a>;</div>
+<div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span>    <span class="keywordflow">return</span> settled;</div>
+<div class="line"><a id="l00272" name="l00272"></a><span class="lineno">  272</span>}</div>
+</div>
+<div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span></div>
+<div class="foldopen" id="foldopen00280" data-start="{" data-end="}">
+<div class="line"><a id="l00280" name="l00280"></a><span class="lineno"><a class="line" href="group__lib__io.html#ga1a93146eec16ce495449829a38274d31">  280</a></span><span class="keyword">static</span> <span class="keyword">inline</span> <span class="keywordtype">void</span> <a class="code hl_function" href="group__lib__io.html#ga1a93146eec16ce495449829a38274d31">outbox_hold_failed</a>(<a class="code hl_struct" href="structOutboxQueue.html">OutboxQueue</a> *outbox, <a class="code hl_struct" href="structOutboxJob.html">OutboxJob</a> job)</div>
+<div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span>{</div>
+<div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span>    <span class="comment">// a failure reported once the slot is already free comes with no job, and holding it would</span></div>
+<div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span>    <span class="comment">// queue a send for nothing ahead of the real requests</span></div>
+<div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span>    <span class="keywordflow">if</span> (job.<a class="code hl_variable" href="structOutboxJob.html#aa20c6b821810cd0c7e429d39ab384177">kind</a> == <a class="code hl_enumvalue" href="group__lib__io.html#gga247b62ae1a0fa87cef6e3e8b7f738f17a7d25a430a1d15cc7f34d60d396174dc8">OUTBOX_NONE</a> || job.<a class="code hl_variable" href="structOutboxJob.html#afc8ab2079aa15d2838ffd546d0e08dbf">retries_left</a> == 0)</div>
 <div class="line"><a id="l00285" name="l00285"></a><span class="lineno">  285</span>    {</div>
-<div class="line"><a id="l00286" name="l00286"></a><span class="lineno">  286</span>        job.<a class="code hl_variable" href="structOutboxJob.html#afc8ab2079aa15d2838ffd546d0e08dbf">retries_left</a>--;</div>
-<div class="line"><a id="l00287" name="l00287"></a><span class="lineno">  287</span>        outbox-&gt;<a class="code hl_variable" href="structOutboxQueue.html#a92e6621d86ce15a0c8b267ccfbd104ad">failed</a>[outbox-&gt;<a class="code hl_variable" href="structOutboxQueue.html#a8e19a14422d45c421b65bb40f9c1241f">failed_len</a>++] = job;</div>
-<div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span>    }</div>
-<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span>}</div>
+<div class="line"><a id="l00286" name="l00286"></a><span class="lineno">  286</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00287" name="l00287"></a><span class="lineno">  287</span>    }</div>
+<div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span> </div>
+<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span>    <span class="comment">// a send queued behind this one by outbox_push_changed writes the latest when it goes, so holding</span></div>
+<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span>    <span class="comment">// this older one as well would only send it twice</span></div>
+<div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span>    <span class="keywordflow">if</span> (<a class="code hl_function" href="group__lib__io.html#ga61f141d0e03b5998406b6e8ba6001f37">outbox_queued</a>(outbox, job.<a class="code hl_variable" href="structOutboxJob.html#aa20c6b821810cd0c7e429d39ab384177">kind</a>))</div>
+<div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span>    {</div>
+<div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span>    }</div>
+<div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span> </div>
+<div class="line"><a id="l00296" name="l00296"></a><span class="lineno">  296</span>    <span class="keywordflow">if</span> (outbox-&gt;<a class="code hl_variable" href="structOutboxQueue.html#a8e19a14422d45c421b65bb40f9c1241f">failed_len</a> &lt; <a class="code hl_define" href="group__lib__io.html#gacb075235dabec7bf871cfc5698a42526">OUTBOX_QUEUE_MAX</a>)</div>
+<div class="line"><a id="l00297" name="l00297"></a><span class="lineno">  297</span>    {</div>
+<div class="line"><a id="l00298" name="l00298"></a><span class="lineno">  298</span>        job.<a class="code hl_variable" href="structOutboxJob.html#afc8ab2079aa15d2838ffd546d0e08dbf">retries_left</a>--;</div>
+<div class="line"><a id="l00299" name="l00299"></a><span class="lineno">  299</span>        outbox-&gt;<a class="code hl_variable" href="structOutboxQueue.html#a92e6621d86ce15a0c8b267ccfbd104ad">failed</a>[outbox-&gt;<a class="code hl_variable" href="structOutboxQueue.html#a8e19a14422d45c421b65bb40f9c1241f">failed_len</a>++] = job;</div>
+<div class="line"><a id="l00300" name="l00300"></a><span class="lineno">  300</span>    }</div>
+<div class="line"><a id="l00301" name="l00301"></a><span class="lineno">  301</span>}</div>
 </div>
-<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span></div>
-<div class="foldopen" id="foldopen00297" data-start="{" data-end="}">
-<div class="line"><a id="l00297" name="l00297"></a><span class="lineno"><a class="line" href="group__lib__io.html#ga66fb285ede9868f85fbaa10fe36ebbba">  297</a></span><span class="keyword">static</span> <span class="keyword">inline</span> <span class="keywordtype">int</span> <a class="code hl_function" href="group__lib__io.html#ga66fb285ede9868f85fbaa10fe36ebbba">outbox_retry_pass</a>(<a class="code hl_struct" href="structOutboxQueue.html">OutboxQueue</a> *outbox)</div>
-<div class="line"><a id="l00298" name="l00298"></a><span class="lineno">  298</span>{</div>
-<div class="line"><a id="l00299" name="l00299"></a><span class="lineno">  299</span>    <span class="keywordtype">int</span> moved = 0;</div>
-<div class="line"><a id="l00300" name="l00300"></a><span class="lineno">  300</span> </div>
-<div class="line"><a id="l00301" name="l00301"></a><span class="lineno">  301</span>    <span class="keywordflow">while</span> (outbox-&gt;<a class="code hl_variable" href="structOutboxQueue.html#a8e19a14422d45c421b65bb40f9c1241f">failed_len</a> &gt; 0 &amp;&amp; outbox-&gt;<a class="code hl_variable" href="structOutboxQueue.html#ab70b090f98cb6d8312839fab6df2e760">queue_len</a> &lt; <a class="code hl_define" href="group__lib__io.html#gacb075235dabec7bf871cfc5698a42526">OUTBOX_QUEUE_MAX</a>)</div>
-<div class="line"><a id="l00302" name="l00302"></a><span class="lineno">  302</span>    {</div>
-<div class="line"><a id="l00303" name="l00303"></a><span class="lineno">  303</span>        outbox-&gt;<a class="code hl_variable" href="structOutboxQueue.html#a141b8e118c59b9bc0ca098764a31e621">queue</a>[outbox-&gt;<a class="code hl_variable" href="structOutboxQueue.html#ab70b090f98cb6d8312839fab6df2e760">queue_len</a>++] = outbox-&gt;<a class="code hl_variable" href="structOutboxQueue.html#a92e6621d86ce15a0c8b267ccfbd104ad">failed</a>[0];</div>
-<div class="line"><a id="l00304" name="l00304"></a><span class="lineno">  304</span>        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 1; i &lt; outbox-&gt;<a class="code hl_variable" href="structOutboxQueue.html#a8e19a14422d45c421b65bb40f9c1241f">failed_len</a>; i++)</div>
-<div class="line"><a id="l00305" name="l00305"></a><span class="lineno">  305</span>        {</div>
-<div class="line"><a id="l00306" name="l00306"></a><span class="lineno">  306</span>            outbox-&gt;<a class="code hl_variable" href="structOutboxQueue.html#a92e6621d86ce15a0c8b267ccfbd104ad">failed</a>[i - 1] = outbox-&gt;<a class="code hl_variable" href="structOutboxQueue.html#a92e6621d86ce15a0c8b267ccfbd104ad">failed</a>[i];</div>
-<div class="line"><a id="l00307" name="l00307"></a><span class="lineno">  307</span>        }</div>
-<div class="line"><a id="l00308" name="l00308"></a><span class="lineno">  308</span>        outbox-&gt;<a class="code hl_variable" href="structOutboxQueue.html#a8e19a14422d45c421b65bb40f9c1241f">failed_len</a>--;</div>
-<div class="line"><a id="l00309" name="l00309"></a><span class="lineno">  309</span>        moved++;</div>
-<div class="line"><a id="l00310" name="l00310"></a><span class="lineno">  310</span>    }</div>
-<div class="line"><a id="l00311" name="l00311"></a><span class="lineno">  311</span> </div>
-<div class="line"><a id="l00312" name="l00312"></a><span class="lineno">  312</span>    <span class="keywordflow">return</span> moved;</div>
-<div class="line"><a id="l00313" name="l00313"></a><span class="lineno">  313</span>}</div>
+<div class="line"><a id="l00302" name="l00302"></a><span class="lineno">  302</span></div>
+<div class="foldopen" id="foldopen00309" data-start="{" data-end="}">
+<div class="line"><a id="l00309" name="l00309"></a><span class="lineno"><a class="line" href="group__lib__io.html#ga66fb285ede9868f85fbaa10fe36ebbba">  309</a></span><span class="keyword">static</span> <span class="keyword">inline</span> <span class="keywordtype">int</span> <a class="code hl_function" href="group__lib__io.html#ga66fb285ede9868f85fbaa10fe36ebbba">outbox_retry_pass</a>(<a class="code hl_struct" href="structOutboxQueue.html">OutboxQueue</a> *outbox)</div>
+<div class="line"><a id="l00310" name="l00310"></a><span class="lineno">  310</span>{</div>
+<div class="line"><a id="l00311" name="l00311"></a><span class="lineno">  311</span>    <span class="keywordtype">int</span> moved = 0;</div>
+<div class="line"><a id="l00312" name="l00312"></a><span class="lineno">  312</span> </div>
+<div class="line"><a id="l00313" name="l00313"></a><span class="lineno">  313</span>    <span class="keywordflow">while</span> (outbox-&gt;<a class="code hl_variable" href="structOutboxQueue.html#a8e19a14422d45c421b65bb40f9c1241f">failed_len</a> &gt; 0 &amp;&amp; outbox-&gt;<a class="code hl_variable" href="structOutboxQueue.html#ab70b090f98cb6d8312839fab6df2e760">queue_len</a> &lt; <a class="code hl_define" href="group__lib__io.html#gacb075235dabec7bf871cfc5698a42526">OUTBOX_QUEUE_MAX</a>)</div>
+<div class="line"><a id="l00314" name="l00314"></a><span class="lineno">  314</span>    {</div>
+<div class="line"><a id="l00315" name="l00315"></a><span class="lineno">  315</span>        outbox-&gt;<a class="code hl_variable" href="structOutboxQueue.html#a141b8e118c59b9bc0ca098764a31e621">queue</a>[outbox-&gt;<a class="code hl_variable" href="structOutboxQueue.html#ab70b090f98cb6d8312839fab6df2e760">queue_len</a>++] = outbox-&gt;<a class="code hl_variable" href="structOutboxQueue.html#a92e6621d86ce15a0c8b267ccfbd104ad">failed</a>[0];</div>
+<div class="line"><a id="l00316" name="l00316"></a><span class="lineno">  316</span>        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 1; i &lt; outbox-&gt;<a class="code hl_variable" href="structOutboxQueue.html#a8e19a14422d45c421b65bb40f9c1241f">failed_len</a>; i++)</div>
+<div class="line"><a id="l00317" name="l00317"></a><span class="lineno">  317</span>        {</div>
+<div class="line"><a id="l00318" name="l00318"></a><span class="lineno">  318</span>            outbox-&gt;<a class="code hl_variable" href="structOutboxQueue.html#a92e6621d86ce15a0c8b267ccfbd104ad">failed</a>[i - 1] = outbox-&gt;<a class="code hl_variable" href="structOutboxQueue.html#a92e6621d86ce15a0c8b267ccfbd104ad">failed</a>[i];</div>
+<div class="line"><a id="l00319" name="l00319"></a><span class="lineno">  319</span>        }</div>
+<div class="line"><a id="l00320" name="l00320"></a><span class="lineno">  320</span>        outbox-&gt;<a class="code hl_variable" href="structOutboxQueue.html#a8e19a14422d45c421b65bb40f9c1241f">failed_len</a>--;</div>
+<div class="line"><a id="l00321" name="l00321"></a><span class="lineno">  321</span>        moved++;</div>
+<div class="line"><a id="l00322" name="l00322"></a><span class="lineno">  322</span>    }</div>
+<div class="line"><a id="l00323" name="l00323"></a><span class="lineno">  323</span> </div>
+<div class="line"><a id="l00324" name="l00324"></a><span class="lineno">  324</span>    <span class="keywordflow">return</span> moved;</div>
+<div class="line"><a id="l00325" name="l00325"></a><span class="lineno">  325</span>}</div>
 </div>
-<div class="line"><a id="l00314" name="l00314"></a><span class="lineno">  314</span></div>
-<div class="foldopen" id="foldopen00323" data-start="{" data-end="}">
-<div class="line"><a id="l00323" name="l00323"></a><span class="lineno"><a class="line" href="group__lib__io.html#ga7a65d4b95956b231936a0de61759fca9">  323</a></span><span class="keyword">static</span> <span class="keyword">inline</span> <span class="keywordtype">void</span> <a class="code hl_function" href="group__lib__io.html#ga7a65d4b95956b231936a0de61759fca9">outbox_clear</a>(<a class="code hl_struct" href="structOutboxQueue.html">OutboxQueue</a> *outbox)</div>
-<div class="line"><a id="l00324" name="l00324"></a><span class="lineno">  324</span>{</div>
-<div class="line"><a id="l00325" name="l00325"></a><span class="lineno">  325</span>    outbox-&gt;<a class="code hl_variable" href="structOutboxQueue.html#ab70b090f98cb6d8312839fab6df2e760">queue_len</a> = 0;</div>
-<div class="line"><a id="l00326" name="l00326"></a><span class="lineno">  326</span>    outbox-&gt;<a class="code hl_variable" href="structOutboxQueue.html#a8e19a14422d45c421b65bb40f9c1241f">failed_len</a> = 0;</div>
-<div class="line"><a id="l00327" name="l00327"></a><span class="lineno">  327</span>}</div>
+<div class="line"><a id="l00326" name="l00326"></a><span class="lineno">  326</span></div>
+<div class="foldopen" id="foldopen00335" data-start="{" data-end="}">
+<div class="line"><a id="l00335" name="l00335"></a><span class="lineno"><a class="line" href="group__lib__io.html#ga7a65d4b95956b231936a0de61759fca9">  335</a></span><span class="keyword">static</span> <span class="keyword">inline</span> <span class="keywordtype">void</span> <a class="code hl_function" href="group__lib__io.html#ga7a65d4b95956b231936a0de61759fca9">outbox_clear</a>(<a class="code hl_struct" href="structOutboxQueue.html">OutboxQueue</a> *outbox)</div>
+<div class="line"><a id="l00336" name="l00336"></a><span class="lineno">  336</span>{</div>
+<div class="line"><a id="l00337" name="l00337"></a><span class="lineno">  337</span>    outbox-&gt;<a class="code hl_variable" href="structOutboxQueue.html#ab70b090f98cb6d8312839fab6df2e760">queue_len</a> = 0;</div>
+<div class="line"><a id="l00338" name="l00338"></a><span class="lineno">  338</span>    outbox-&gt;<a class="code hl_variable" href="structOutboxQueue.html#a8e19a14422d45c421b65bb40f9c1241f">failed_len</a> = 0;</div>
+<div class="line"><a id="l00339" name="l00339"></a><span class="lineno">  339</span>}</div>
 </div>
-<div class="line"><a id="l00328" name="l00328"></a><span class="lineno">  328</span></div>
+<div class="line"><a id="l00340" name="l00340"></a><span class="lineno">  340</span></div>
 <div class="ttc" id="aappmessage__features_8h_html"><div class="ttname"><a href="appmessage__features_8h.html">appmessage_features.h</a></div><div class="ttdoc">Which of the phone&#39;s optional features a face has, worked out from the message keys it declares....</div></div>
-<div class="ttc" id="agroup__lib__io_html_ga0a47c1a67c21a2a9d395230901f44f42"><div class="ttname"><a href="group__lib__io.html#ga0a47c1a67c21a2a9d395230901f44f42">outbox_push_changed</a></div><div class="ttdeci">static bool outbox_push_changed(OutboxQueue *outbox, OutboxKind kind, int retries)</div><div class="ttdoc">Add a job for a request whose message has changed since it was last written, such as an ask that turn...</div><div class="ttdef"><b>Definition</b> outbox_queue.h:206</div></div>
-<div class="ttc" id="agroup__lib__io_html_ga1a93146eec16ce495449829a38274d31"><div class="ttname"><a href="group__lib__io.html#ga1a93146eec16ce495449829a38274d31">outbox_hold_failed</a></div><div class="ttdeci">static void outbox_hold_failed(OutboxQueue *outbox, OutboxJob job)</div><div class="ttdoc">Hold a nacked job for the next pass, if it still has retries.</div><div class="ttdef"><b>Definition</b> outbox_queue.h:268</div></div>
+<div class="ttc" id="agroup__lib__io_html_ga0a47c1a67c21a2a9d395230901f44f42"><div class="ttname"><a href="group__lib__io.html#ga0a47c1a67c21a2a9d395230901f44f42">outbox_push_changed</a></div><div class="ttdeci">static bool outbox_push_changed(OutboxQueue *outbox, OutboxKind kind, int retries)</div><div class="ttdoc">Add a job for a request whose message has changed since it was last written, such as an ask that turn...</div><div class="ttdef"><b>Definition</b> outbox_queue.h:219</div></div>
+<div class="ttc" id="agroup__lib__io_html_ga1a93146eec16ce495449829a38274d31"><div class="ttname"><a href="group__lib__io.html#ga1a93146eec16ce495449829a38274d31">outbox_hold_failed</a></div><div class="ttdeci">static void outbox_hold_failed(OutboxQueue *outbox, OutboxJob job)</div><div class="ttdoc">Hold a nacked job for the next pass, if it still has retries.</div><div class="ttdef"><b>Definition</b> outbox_queue.h:280</div></div>
 <div class="ttc" id="agroup__lib__io_html_ga219aad77cbe9215d9c3cd1aacd33a457"><div class="ttname"><a href="group__lib__io.html#ga219aad77cbe9215d9c3cd1aacd33a457">outbox_push</a></div><div class="ttdeci">static bool outbox_push(OutboxQueue *outbox, OutboxKind kind, int retries)</div><div class="ttdoc">Add a job to the work queue unless its kind is already pending.</div><div class="ttdef"><b>Definition</b> outbox_queue.h:174</div></div>
 <div class="ttc" id="agroup__lib__io_html_ga247b62ae1a0fa87cef6e3e8b7f738f17"><div class="ttname"><a href="group__lib__io.html#ga247b62ae1a0fa87cef6e3e8b7f738f17">OutboxKind</a></div><div class="ttdeci">OutboxKind</div><div class="ttdoc">What an outbox job sends.</div><div class="ttdef"><b>Definition</b> outbox_queue.h:60</div></div>
 <div class="ttc" id="agroup__lib__io_html_ga2c94fc09107a6527a82ec145fd784a9d"><div class="ttname"><a href="group__lib__io.html#ga2c94fc09107a6527a82ec145fd784a9d">outbox_busy</a></div><div class="ttdeci">static bool outbox_busy(const OutboxQueue *outbox)</div><div class="ttdoc">Whether anything is in flight, which is what says the outbox is busy.</div><div class="ttdef"><b>Definition</b> outbox_queue.h:102</div></div>
 <div class="ttc" id="agroup__lib__io_html_ga3a9da78397613b68ff0e70fd4b993fc4"><div class="ttname"><a href="group__lib__io.html#ga3a9da78397613b68ff0e70fd4b993fc4">outbox_holds</a></div><div class="ttdeci">static bool outbox_holds(const OutboxJob *jobs, int count, OutboxKind kind)</div><div class="ttdoc">Whether a run of jobs has one of this kind in it.</div><div class="ttdef"><b>Definition</b> outbox_queue.h:115</div></div>
+<div class="ttc" id="agroup__lib__io_html_ga3cce5694e5e68786ffd45d9cbda6c365"><div class="ttname"><a href="group__lib__io.html#ga3cce5694e5e68786ffd45d9cbda6c365">outbox_unwritten</a></div><div class="ttdeci">static bool outbox_unwritten(const OutboxQueue *outbox, OutboxKind kind)</div><div class="ttdoc">Whether a job of this kind is still to be written, queued or held after a nack. The one in flight is ...</div><div class="ttdef"><b>Definition</b> outbox_queue.h:199</div></div>
 <div class="ttc" id="agroup__lib__io_html_ga61f141d0e03b5998406b6e8ba6001f37"><div class="ttname"><a href="group__lib__io.html#ga61f141d0e03b5998406b6e8ba6001f37">outbox_queued</a></div><div class="ttdeci">static bool outbox_queued(const OutboxQueue *outbox, OutboxKind kind)</div><div class="ttdoc">Whether this kind is waiting in the work queue, leaving the flight slot and the failed set out.</div><div class="ttdef"><b>Definition</b> outbox_queue.h:186</div></div>
-<div class="ttc" id="agroup__lib__io_html_ga66fb285ede9868f85fbaa10fe36ebbba"><div class="ttname"><a href="group__lib__io.html#ga66fb285ede9868f85fbaa10fe36ebbba">outbox_retry_pass</a></div><div class="ttdeci">static int outbox_retry_pass(OutboxQueue *outbox)</div><div class="ttdoc">Move the whole failed set back into the work queue for another pass.</div><div class="ttdef"><b>Definition</b> outbox_queue.h:297</div></div>
+<div class="ttc" id="agroup__lib__io_html_ga66fb285ede9868f85fbaa10fe36ebbba"><div class="ttname"><a href="group__lib__io.html#ga66fb285ede9868f85fbaa10fe36ebbba">outbox_retry_pass</a></div><div class="ttdeci">static int outbox_retry_pass(OutboxQueue *outbox)</div><div class="ttdoc">Move the whole failed set back into the work queue for another pass.</div><div class="ttdef"><b>Definition</b> outbox_queue.h:309</div></div>
 <div class="ttc" id="agroup__lib__io_html_ga6f6fa750435ac4704bb55298be9b7e27"><div class="ttname"><a href="group__lib__io.html#ga6f6fa750435ac4704bb55298be9b7e27">outbox_pending</a></div><div class="ttdeci">static bool outbox_pending(const OutboxQueue *outbox, OutboxKind kind)</div><div class="ttdoc">Whether this kind is already somewhere in the outbox.</div><div class="ttdef"><b>Definition</b> outbox_queue.h:157</div></div>
-<div class="ttc" id="agroup__lib__io_html_ga7a65d4b95956b231936a0de61759fca9"><div class="ttname"><a href="group__lib__io.html#ga7a65d4b95956b231936a0de61759fca9">outbox_clear</a></div><div class="ttdeci">static void outbox_clear(OutboxQueue *outbox)</div><div class="ttdoc">Forget everything waiting, for a phone that is no longer there.</div><div class="ttdef"><b>Definition</b> outbox_queue.h:323</div></div>
-<div class="ttc" id="agroup__lib__io_html_ga821df0e180a04bb345ca338f3d6829e4"><div class="ttname"><a href="group__lib__io.html#ga821df0e180a04bb345ca338f3d6829e4">outbox_take_head</a></div><div class="ttdeci">static void outbox_take_head(OutboxQueue *outbox)</div><div class="ttdoc">Take the head of the queue as the job now in flight.</div><div class="ttdef"><b>Definition</b> outbox_queue.h:238</div></div>
-<div class="ttc" id="agroup__lib__io_html_gaa5025f0a1f281cb9b6b3f74c2a7f7481"><div class="ttname"><a href="group__lib__io.html#gaa5025f0a1f281cb9b6b3f74c2a7f7481">outbox_pop_front</a></div><div class="ttdeci">static void outbox_pop_front(OutboxQueue *outbox)</div><div class="ttdoc">Drop the front job off the work queue, shifting the rest forward.</div><div class="ttdef"><b>Definition</b> outbox_queue.h:217</div></div>
-<div class="ttc" id="agroup__lib__io_html_gabf4958a2b2c2b9310e9c3dde7d76e18d"><div class="ttname"><a href="group__lib__io.html#gabf4958a2b2c2b9310e9c3dde7d76e18d">outbox_release</a></div><div class="ttdeci">static OutboxJob outbox_release(OutboxQueue *outbox)</div><div class="ttdoc">Mark whatever was in flight as settled, whichever way it went.</div><div class="ttdef"><b>Definition</b> outbox_queue.h:255</div></div>
+<div class="ttc" id="agroup__lib__io_html_ga7a65d4b95956b231936a0de61759fca9"><div class="ttname"><a href="group__lib__io.html#ga7a65d4b95956b231936a0de61759fca9">outbox_clear</a></div><div class="ttdeci">static void outbox_clear(OutboxQueue *outbox)</div><div class="ttdoc">Forget everything waiting, for a phone that is no longer there.</div><div class="ttdef"><b>Definition</b> outbox_queue.h:335</div></div>
+<div class="ttc" id="agroup__lib__io_html_ga821df0e180a04bb345ca338f3d6829e4"><div class="ttname"><a href="group__lib__io.html#ga821df0e180a04bb345ca338f3d6829e4">outbox_take_head</a></div><div class="ttdeci">static void outbox_take_head(OutboxQueue *outbox)</div><div class="ttdoc">Take the head of the queue as the job now in flight.</div><div class="ttdef"><b>Definition</b> outbox_queue.h:250</div></div>
+<div class="ttc" id="agroup__lib__io_html_gaa5025f0a1f281cb9b6b3f74c2a7f7481"><div class="ttname"><a href="group__lib__io.html#gaa5025f0a1f281cb9b6b3f74c2a7f7481">outbox_pop_front</a></div><div class="ttdeci">static void outbox_pop_front(OutboxQueue *outbox)</div><div class="ttdoc">Drop the front job off the work queue, shifting the rest forward.</div><div class="ttdef"><b>Definition</b> outbox_queue.h:229</div></div>
+<div class="ttc" id="agroup__lib__io_html_gabf4958a2b2c2b9310e9c3dde7d76e18d"><div class="ttname"><a href="group__lib__io.html#gabf4958a2b2c2b9310e9c3dde7d76e18d">outbox_release</a></div><div class="ttdeci">static OutboxJob outbox_release(OutboxQueue *outbox)</div><div class="ttdoc">Mark whatever was in flight as settled, whichever way it went.</div><div class="ttdef"><b>Definition</b> outbox_queue.h:267</div></div>
 <div class="ttc" id="agroup__lib__io_html_gacb075235dabec7bf871cfc5698a42526"><div class="ttname"><a href="group__lib__io.html#gacb075235dabec7bf871cfc5698a42526">OUTBOX_QUEUE_MAX</a></div><div class="ttdeci">#define OUTBOX_QUEUE_MAX</div><div class="ttdoc">Most jobs the work queue or the failed set holds at once.</div><div class="ttdef"><b>Definition</b> outbox_queue.h:54</div></div>
 <div class="ttc" id="agroup__lib__io_html_gaf73ae5a76593fd065f11695828467c63"><div class="ttname"><a href="group__lib__io.html#gaf73ae5a76593fd065f11695828467c63">outbox_append</a></div><div class="ttdeci">static bool outbox_append(OutboxQueue *outbox, OutboxKind kind, int retries)</div><div class="ttdoc">Add a job to the back of the work queue, if there is room for it.</div><div class="ttdef"><b>Definition</b> outbox_queue.h:136</div></div>
 <div class="ttc" id="agroup__lib__io_html_gga247b62ae1a0fa87cef6e3e8b7f738f17a1f1d2bff0cb91b1bde99a9eef0459e14"><div class="ttname"><a href="group__lib__io.html#gga247b62ae1a0fa87cef6e3e8b7f738f17a1f1d2bff0cb91b1bde99a9eef0459e14">OUTBOX_STOCK</a></div><div class="ttdeci">@ OUTBOX_STOCK</div><div class="ttdoc">A stock request.</div><div class="ttdef"><b>Definition</b> outbox_queue.h:65</div></div>
 <div class="ttc" id="agroup__lib__io_html_gga247b62ae1a0fa87cef6e3e8b7f738f17a2061a1a93d2450838ff186868e6b3345"><div class="ttname"><a href="group__lib__io.html#gga247b62ae1a0fa87cef6e3e8b7f738f17a2061a1a93d2450838ff186868e6b3345">OUTBOX_CALENDAR</a></div><div class="ttdeci">@ OUTBOX_CALENDAR</div><div class="ttdoc">A calendar request.</div><div class="ttdef"><b>Definition</b> outbox_queue.h:66</div></div>
-<div class="ttc" id="agroup__lib__io_html_gga247b62ae1a0fa87cef6e3e8b7f738f17a451f37dfc9dc5e2d1e57ba5ddbf59c08"><div class="ttname"><a href="group__lib__io.html#gga247b62ae1a0fa87cef6e3e8b7f738f17a451f37dfc9dc5e2d1e57ba5ddbf59c08">OUTBOX_CRYPTO</a></div><div class="ttdeci">@ OUTBOX_CRYPTO</div><div class="ttdoc">A crypto request.</div><div class="ttdef"><b>Definition</b> outbox_queue.h:70</div></div>
+<div class="ttc" id="agroup__lib__io_html_gga247b62ae1a0fa87cef6e3e8b7f738f17a31c1c24e315d8733e64617dfcb5a72b4"><div class="ttname"><a href="group__lib__io.html#gga247b62ae1a0fa87cef6e3e8b7f738f17a31c1c24e315d8733e64617dfcb5a72b4">OUTBOX_READINGS</a></div><div class="ttdeci">@ OUTBOX_READINGS</div><div class="ttdoc">A readings request, carrying the mask of the slots the face shows.</div><div class="ttdef"><b>Definition</b> outbox_queue.h:70</div></div>
+<div class="ttc" id="agroup__lib__io_html_gga247b62ae1a0fa87cef6e3e8b7f738f17a451f37dfc9dc5e2d1e57ba5ddbf59c08"><div class="ttname"><a href="group__lib__io.html#gga247b62ae1a0fa87cef6e3e8b7f738f17a451f37dfc9dc5e2d1e57ba5ddbf59c08">OUTBOX_CRYPTO</a></div><div class="ttdeci">@ OUTBOX_CRYPTO</div><div class="ttdoc">A crypto request.</div><div class="ttdef"><b>Definition</b> outbox_queue.h:69</div></div>
 <div class="ttc" id="agroup__lib__io_html_gga247b62ae1a0fa87cef6e3e8b7f738f17a4abf64336b0b394adc142475e4687010"><div class="ttname"><a href="group__lib__io.html#gga247b62ae1a0fa87cef6e3e8b7f738f17a4abf64336b0b394adc142475e4687010">OUTBOX_FRESH</a></div><div class="ttdeci">@ OUTBOX_FRESH</div><div class="ttdoc">The short settings reply, only whether the watch booted with nothing saved.</div><div class="ttdef"><b>Definition</b> outbox_queue.h:64</div></div>
 <div class="ttc" id="agroup__lib__io_html_gga247b62ae1a0fa87cef6e3e8b7f738f17a5d61cb24ce9b5121048d838f523ae81f"><div class="ttname"><a href="group__lib__io.html#gga247b62ae1a0fa87cef6e3e8b7f738f17a5d61cb24ce9b5121048d838f523ae81f">OUTBOX_MUSIC</a></div><div class="ttdeci">@ OUTBOX_MUSIC</div><div class="ttdoc">A now playing request.</div><div class="ttdef"><b>Definition</b> outbox_queue.h:68</div></div>
 <div class="ttc" id="agroup__lib__io_html_gga247b62ae1a0fa87cef6e3e8b7f738f17a761144dce82352e049fa8cf0c4817b1c"><div class="ttname"><a href="group__lib__io.html#gga247b62ae1a0fa87cef6e3e8b7f738f17a761144dce82352e049fa8cf0c4817b1c">OUTBOX_SETTINGS</a></div><div class="ttdeci">@ OUTBOX_SETTINGS</div><div class="ttdoc">The settings reply.</div><div class="ttdef"><b>Definition</b> outbox_queue.h:63</div></div>
 <div class="ttc" id="agroup__lib__io_html_gga247b62ae1a0fa87cef6e3e8b7f738f17a7d25a430a1d15cc7f34d60d396174dc8"><div class="ttname"><a href="group__lib__io.html#gga247b62ae1a0fa87cef6e3e8b7f738f17a7d25a430a1d15cc7f34d60d396174dc8">OUTBOX_NONE</a></div><div class="ttdeci">@ OUTBOX_NONE</div><div class="ttdoc">The zero value, so a default-initialized job slot reads as nothing rather than a real request.</div><div class="ttdef"><b>Definition</b> outbox_queue.h:61</div></div>
-<div class="ttc" id="agroup__lib__io_html_gga247b62ae1a0fa87cef6e3e8b7f738f17a9891bb012ea027ddba018ec43085f41e"><div class="ttname"><a href="group__lib__io.html#gga247b62ae1a0fa87cef6e3e8b7f738f17a9891bb012ea027ddba018ec43085f41e">OUTBOX_FRAMES</a></div><div class="ttdeci">@ OUTBOX_FRAMES</div><div class="ttdoc">A served frame request.</div><div class="ttdef"><b>Definition</b> outbox_queue.h:69</div></div>
 <div class="ttc" id="agroup__lib__io_html_gga247b62ae1a0fa87cef6e3e8b7f738f17ab990da3519ee9e75a966f64b2a9fde49"><div class="ttname"><a href="group__lib__io.html#gga247b62ae1a0fa87cef6e3e8b7f738f17ab990da3519ee9e75a966f64b2a9fde49">OUTBOX_WEATHER</a></div><div class="ttdeci">@ OUTBOX_WEATHER</div><div class="ttdoc">A weather request.</div><div class="ttdef"><b>Definition</b> outbox_queue.h:62</div></div>
 <div class="ttc" id="agroup__lib__io_html_gga247b62ae1a0fa87cef6e3e8b7f738f17ad6a78861619811337738c08f22a0b1e2"><div class="ttname"><a href="group__lib__io.html#gga247b62ae1a0fa87cef6e3e8b7f738f17ad6a78861619811337738c08f22a0b1e2">OUTBOX_PHONE</a></div><div class="ttdeci">@ OUTBOX_PHONE</div><div class="ttdoc">A phone battery request.</div><div class="ttdef"><b>Definition</b> outbox_queue.h:67</div></div>
 <div class="ttc" id="astructOutboxJob_html"><div class="ttname"><a href="structOutboxJob.html">OutboxJob</a></div><div class="ttdoc">One job waiting to go out, or already in flight.</div><div class="ttdef"><b>Definition</b> outbox_queue.h:77</div></div>

@@ -74,36 +74,40 @@
   })();
 </script>
 <!-- site-bar head -->
+<link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="../site-bar.css">
 <!-- /site-bar head -->
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
 <nav class="site-bar" aria-label="Docs site">
-  <a class="site-bar-home" href="../index.html">
-    <img src="../logo.svg" alt="" width="22" height="22" />
-    <span>Pebble App Framework</span>
-  </a>
-  <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
-    <option value="main" selected>main</option>
-  </select>
-  <div class="site-bar-links">
-    <a data-section="how" href="../how/index.html">How It Works</a>
-    <a data-section="paf" href="../paf/index.html">CLI</a>
-    <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
-    <a data-section="ts" href="../ts/index.html">Phone API</a>
-    <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
-    <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
-  </div>
-  <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework">
-    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-      <path
-        d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
-      />
-    </svg>
-    <span>GitHub</span>
-  </a>
-  <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
+  <a class="site-bar-home" href="../index.html">Pebble App Framework</a>
+  <span class="site-bar-hatch" aria-hidden="true"></span>
+  <details class="site-bar-sections" open>
+    <summary><span class="site-bar-here">Device API</span><span class="site-bar-fold">Sections</span></summary>
+    <div class="site-bar-links">
+      <a data-section="how" href="../how/index.html">How It Works</a>
+      <a data-section="paf" href="../paf/index.html">CLI</a>
+      <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
+      <a data-section="ts" href="../ts/index.html">Phone API</a>
+      <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
+      <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
+    </div>
+  </details>
+  <script src="../site-bar.js"></script>
+  <div class="site-bar-tools">
+    <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
+      <option value="main" selected>main</option>
+    </select>
+    <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <path
+          d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
+        />
+      </svg>
+      <span>GitHub</span>
+    </a>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
   <svg viewBox="0 0 14 14" aria-hidden="true">
     <rect class="edge" x="0.75" y="0.75" width="12.5" height="12.5" />
     <rect class="theme-toggle-lit" x="3" y="3" width="4" height="8" />
@@ -111,6 +115,7 @@
   <span class="theme-toggle-label">Theme</span>
 </button>
 
+  </div>
 </nav>
 <div id="titlearea">
 <div id="projectname"><a href="index.html">Pebble App Framework: Device API</a></div>
@@ -196,6 +201,38 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('globals_defs_r
 
 
 <h3 class="doxsection"><a id="index_r" name="index_r"></a>- r -</h3><ul>
+<li>RAISE_LOOK_DELAY_COUNT&#160;:&#160;<a class="el" href="group__lib__core.html#ga6ba163aa2f7dd7da891fd7ea4bf1795c">raise_look.h</a></li>
+<li>RAISE_LOOK_DELAY_MEDIUM&#160;:&#160;<a class="el" href="group__lib__core.html#ga6178a1efe122920c439879dd1db1ea46">raise_look.h</a></li>
+<li>RAISE_LOOK_LEAVE&#160;:&#160;<a class="el" href="group__lib__core.html#ga9ca0bcbd85dbcb60bdc394d8f5879679">raise_look.h</a></li>
+<li>RAISE_LOOK_LEAVE_MAX_SIN2&#160;:&#160;<a class="el" href="group__lib__core.html#ga68ab786dea04d6b851fd276284b46ce2">raise_look.h</a></li>
+<li>RAISE_LOOK_LEAVE_MIN_SIN2&#160;:&#160;<a class="el" href="group__lib__core.html#ga2059bf07656171f22bebf674b2418f3d">raise_look.h</a></li>
+<li>RAISE_LOOK_MAX_SIN2&#160;:&#160;<a class="el" href="group__lib__core.html#ga788b2734a5236514dee1e1c2eaff5fa4">raise_look.h</a></li>
+<li>RAISE_LOOK_MIN_SIN2&#160;:&#160;<a class="el" href="group__lib__core.html#ga23746e479147e437c09abce8a8507d83">raise_look.h</a></li>
+<li>READINGS_ASK_FRESH&#160;:&#160;<a class="el" href="wire__caps_8g_8h.html#a42908c53ceb6b2d142ee97da212c874e">wire_caps.g.h</a></li>
+<li>READINGS_COMPLICATIONS&#160;:&#160;<a class="el" href="wire__caps_8g_8h.html#a4f48ff971181c87f421c10a5815cbc0f">wire_caps.g.h</a></li>
+<li>READINGS_FACE_SLOTS&#160;:&#160;<a class="el" href="appmessage__features_8h.html#ad0c79f928441b79e183fb8d6b328364b">appmessage_features.h</a></li>
+<li>READINGS_ICON_SIDE_MAX&#160;:&#160;<a class="el" href="wire__caps_8g_8h.html#a9a35d70fdd8fbaf6e85e0f47cc706be7">wire_caps.g.h</a></li>
+<li>READINGS_KEPT_LEN&#160;:&#160;<a class="el" href="wire__caps_8g_8h.html#a2ee4ffdd3ed489b04003273b01450f50">wire_caps.g.h</a></li>
+<li>READINGS_KIND_BOOLEAN&#160;:&#160;<a class="el" href="wire__caps_8g_8h.html#a1a9ded09889fc6b54b838916c36663a8">wire_caps.g.h</a></li>
+<li>READINGS_KIND_EMPTY&#160;:&#160;<a class="el" href="wire__caps_8g_8h.html#a9fdd3270c06aa35ac3e2a9edc7bce560">wire_caps.g.h</a></li>
+<li>READINGS_KIND_NO_PLUGIN&#160;:&#160;<a class="el" href="wire__caps_8g_8h.html#a619be8a7d4cc86392d03e68323b94299">wire_caps.g.h</a></li>
+<li>READINGS_KIND_NUMBER&#160;:&#160;<a class="el" href="wire__caps_8g_8h.html#a3c36d069a45fa8a9f68513dc88f1c929">wire_caps.g.h</a></li>
+<li>READINGS_KIND_TEXT&#160;:&#160;<a class="el" href="wire__caps_8g_8h.html#a140a523d4625900dfb9f19f75289655b">wire_caps.g.h</a></li>
+<li>READINGS_KIND_TIMESTAMP&#160;:&#160;<a class="el" href="wire__caps_8g_8h.html#a781aabdd04e0f82b98bd368ffc1461ff">wire_caps.g.h</a></li>
+<li>READINGS_KIND_UNAVAILABLE&#160;:&#160;<a class="el" href="wire__caps_8g_8h.html#a161460bff6eda2b4d21615c8ea360b07">wire_caps.g.h</a></li>
+<li>READINGS_KIND_WAITING&#160;:&#160;<a class="el" href="wire__caps_8g_8h.html#a09376c2ad56077949cfc768bec73046a">wire_caps.g.h</a></li>
+<li>READINGS_LABEL_LEN&#160;:&#160;<a class="el" href="wire__caps_8g_8h.html#ac3dc5af7278d7e93e7d36202ae31c3d9">wire_caps.g.h</a></li>
+<li>READINGS_NAME_LEN&#160;:&#160;<a class="el" href="wire__caps_8g_8h.html#a61201e94cb60ef797e3b59024ef38aae">wire_caps.g.h</a></li>
+<li>READINGS_NO_GAUGE&#160;:&#160;<a class="el" href="wire__caps_8g_8h.html#a857f3185fe3aa4bf1fe725f13021dc3f">wire_caps.g.h</a></li>
+<li>READINGS_NOTE_BREAK&#160;:&#160;<a class="el" href="wire__caps_8g_8h.html#a30c5fe043d0a3b8f01b768f1daf4ad67">wire_caps.g.h</a></li>
+<li>READINGS_NOTE_LEN&#160;:&#160;<a class="el" href="wire__caps_8g_8h.html#afd7da2661f7a79a951b92ecb9535a006">wire_caps.g.h</a></li>
+<li>READINGS_PANEL_FIELDS_MAX&#160;:&#160;<a class="el" href="group__lib__core.html#ga53783ff3213af28817cb9f97ec5859e2">readings_panels.h</a></li>
+<li>READINGS_PANEL_RECORD&#160;:&#160;<a class="el" href="group__lib__core.html#ga897cc90742145ca180c7b555a306762a">readings_panels.h</a></li>
+<li>READINGS_PANELS_LEN&#160;:&#160;<a class="el" href="wire__caps_8g_8h.html#a4c709727a8dc00a429f3ed7ab6b62570">wire_caps.g.h</a></li>
+<li>READINGS_PANELS_MAX&#160;:&#160;<a class="el" href="wire__caps_8g_8h.html#ab34f3087223ddb6d04a01a1e2ea6a1bb">wire_caps.g.h</a></li>
+<li>READINGS_SLOTS_MAX&#160;:&#160;<a class="el" href="wire__caps_8g_8h.html#ad6753d14f058ba0fa58c068676f7e9d3">wire_caps.g.h</a></li>
+<li>READINGS_UNIT_LEN&#160;:&#160;<a class="el" href="wire__caps_8g_8h.html#a959e65de6b1fe0a47e73ccac238229a3">wire_caps.g.h</a></li>
+<li>READINGS_VALUE_LEN&#160;:&#160;<a class="el" href="wire__caps_8g_8h.html#af4b45d3f872b825c34e3b8fdc9661d8f">wire_caps.g.h</a></li>
 <li>REQUEST_RETRY_DELAY_MS&#160;:&#160;<a class="el" href="appmessage_8c.html#aa5fb091797fee70e44b207aad9233dd7">appmessage.c</a></li>
 <li>REQUEST_RETRY_MAX&#160;:&#160;<a class="el" href="appmessage_8c.html#a74e58c793ca8409dc757bf0059fff54d">appmessage.c</a></li>
 <li>RETRY_PAINTS&#160;:&#160;<a class="el" href="ring__words_8c.html#a1d2df45dffbc54ff2616345a38dcdbb5">ring_words.c</a></li>

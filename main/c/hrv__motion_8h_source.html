@@ -74,36 +74,40 @@
   })();
 </script>
 <!-- site-bar head -->
+<link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="../site-bar.css">
 <!-- /site-bar head -->
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
 <nav class="site-bar" aria-label="Docs site">
-  <a class="site-bar-home" href="../index.html">
-    <img src="../logo.svg" alt="" width="22" height="22" />
-    <span>Pebble App Framework</span>
-  </a>
-  <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
-    <option value="main" selected>main</option>
-  </select>
-  <div class="site-bar-links">
-    <a data-section="how" href="../how/index.html">How It Works</a>
-    <a data-section="paf" href="../paf/index.html">CLI</a>
-    <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
-    <a data-section="ts" href="../ts/index.html">Phone API</a>
-    <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
-    <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
-  </div>
-  <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework">
-    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-      <path
-        d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
-      />
-    </svg>
-    <span>GitHub</span>
-  </a>
-  <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
+  <a class="site-bar-home" href="../index.html">Pebble App Framework</a>
+  <span class="site-bar-hatch" aria-hidden="true"></span>
+  <details class="site-bar-sections" open>
+    <summary><span class="site-bar-here">Device API</span><span class="site-bar-fold">Sections</span></summary>
+    <div class="site-bar-links">
+      <a data-section="how" href="../how/index.html">How It Works</a>
+      <a data-section="paf" href="../paf/index.html">CLI</a>
+      <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
+      <a data-section="ts" href="../ts/index.html">Phone API</a>
+      <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
+      <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
+    </div>
+  </details>
+  <script src="../site-bar.js"></script>
+  <div class="site-bar-tools">
+    <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
+      <option value="main" selected>main</option>
+    </select>
+    <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <path
+          d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
+        />
+      </svg>
+      <span>GitHub</span>
+    </a>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
   <svg viewBox="0 0 14 14" aria-hidden="true">
     <rect class="edge" x="0.75" y="0.75" width="12.5" height="12.5" />
     <rect class="theme-toggle-lit" x="3" y="3" width="4" height="8" />
@@ -111,6 +115,7 @@
   <span class="theme-toggle-label">Theme</span>
 </button>
 
+  </div>
 </nav>
 <div id="titlearea">
 <div id="projectname"><a href="index.html">Pebble App Framework: Device API</a></div>
@@ -221,15 +226,12 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('hrv__motion_8h
 <div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span></div>
 <div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span><span class="keywordtype">int</span> <a class="code hl_function" href="group__lib__core.html#ga7b2736ae74a9625bc123d925774616fb">hrv_motion_score</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structHrvMotion.html">HrvMotion</a> *motion);</div>
 <div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span></div>
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span><span class="keywordtype">bool</span> <a class="code hl_function" href="group__lib__core.html#gae09067019afb5ff7d2af7ffad13e7ab2">hrv_motion_over</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structHrvMotion.html">HrvMotion</a> *motion, uint16_t max_mg);</div>
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span></div>
-<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span><span class="keywordtype">bool</span> <a class="code hl_function" href="group__lib__core.html#ga926738e9460f83ceedca4e1075a3595e">hrv_motion_cannot_pass</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structHrvMotion.html">HrvMotion</a> *motion, uint16_t max_mg, uint32_t max_samples);</div>
-<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span></div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span><span class="keywordtype">bool</span> <a class="code hl_function" href="group__lib__core.html#ga926738e9460f83ceedca4e1075a3595e">hrv_motion_cannot_pass</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structHrvMotion.html">HrvMotion</a> *motion, uint16_t max_mg, uint32_t max_samples);</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span></div>
 <div class="ttc" id="agroup__lib__core_html_ga2d089c1610381c0c18606831554fae28"><div class="ttname"><a href="group__lib__core.html#ga2d089c1610381c0c18606831554fae28">hrv_motion_push</a></div><div class="ttdeci">void hrv_motion_push(HrvMotion *motion, int16_t x_mg, int16_t y_mg, int16_t z_mg)</div><div class="ttdoc">Adds one accelerometer sample.</div><div class="ttdef"><b>Definition</b> hrv_motion.c:29</div></div>
 <div class="ttc" id="agroup__lib__core_html_ga7b2736ae74a9625bc123d925774616fb"><div class="ttname"><a href="group__lib__core.html#ga7b2736ae74a9625bc123d925774616fb">hrv_motion_score</a></div><div class="ttdeci">int hrv_motion_score(const HrvMotion *motion)</div><div class="ttdoc">The average movement per sample so far.</div><div class="ttdef"><b>Definition</b> hrv_motion.c:45</div></div>
 <div class="ttc" id="agroup__lib__core_html_ga90849b5fc07cff2b120dc7dfc1785796"><div class="ttname"><a href="group__lib__core.html#ga90849b5fc07cff2b120dc7dfc1785796">hrv_motion_reset</a></div><div class="ttdeci">void hrv_motion_reset(HrvMotion *motion)</div><div class="ttdoc">Empties the movement, ready for the next burst.</div><div class="ttdef"><b>Definition</b> hrv_motion.c:24</div></div>
-<div class="ttc" id="agroup__lib__core_html_ga926738e9460f83ceedca4e1075a3595e"><div class="ttname"><a href="group__lib__core.html#ga926738e9460f83ceedca4e1075a3595e">hrv_motion_cannot_pass</a></div><div class="ttdeci">bool hrv_motion_cannot_pass(const HrvMotion *motion, uint16_t max_mg, uint32_t max_samples)</div><div class="ttdoc">Whether the burst can no longer finish under a limit, however still the wrist stays.</div><div class="ttdef"><b>Definition</b> hrv_motion.c:60</div></div>
-<div class="ttc" id="agroup__lib__core_html_gae09067019afb5ff7d2af7ffad13e7ab2"><div class="ttname"><a href="group__lib__core.html#gae09067019afb5ff7d2af7ffad13e7ab2">hrv_motion_over</a></div><div class="ttdeci">bool hrv_motion_over(const HrvMotion *motion, uint16_t max_mg)</div><div class="ttdoc">Whether the wrist has moved more than a limit through the burst so far.</div><div class="ttdef"><b>Definition</b> hrv_motion.c:55</div></div>
+<div class="ttc" id="agroup__lib__core_html_ga926738e9460f83ceedca4e1075a3595e"><div class="ttname"><a href="group__lib__core.html#ga926738e9460f83ceedca4e1075a3595e">hrv_motion_cannot_pass</a></div><div class="ttdeci">bool hrv_motion_cannot_pass(const HrvMotion *motion, uint16_t max_mg, uint32_t max_samples)</div><div class="ttdoc">Whether the burst can no longer finish under a limit, however still the wrist stays.</div><div class="ttdef"><b>Definition</b> hrv_motion.c:55</div></div>
 <div class="ttc" id="astructHrvMotion_html"><div class="ttname"><a href="structHrvMotion.html">HrvMotion</a></div><div class="ttdoc">The movement seen over one burst. Start it with hrv_motion_reset.</div><div class="ttdef"><b>Definition</b> hrv_motion.h:33</div></div>
 <div class="ttc" id="astructHrvMotion_html_a41c7172c7306a847903028be8a6c1fea"><div class="ttname"><a href="structHrvMotion.html#a41c7172c7306a847903028be8a6c1fea">HrvMotion::last_x</a></div><div class="ttdeci">int16_t last_x</div><div class="ttdoc">The sample before on the x axis, in milli-g.</div><div class="ttdef"><b>Definition</b> hrv_motion.h:34</div></div>
 <div class="ttc" id="astructHrvMotion_html_a6e5f5c3c8c361ee8cf0f65cdc3d19be3"><div class="ttname"><a href="structHrvMotion.html#a6e5f5c3c8c361ee8cf0f65cdc3d19be3">HrvMotion::last_y</a></div><div class="ttdeci">int16_t last_y</div><div class="ttdoc">The sample before on the y axis, in milli-g.</div><div class="ttdef"><b>Definition</b> hrv_motion.h:35</div></div>

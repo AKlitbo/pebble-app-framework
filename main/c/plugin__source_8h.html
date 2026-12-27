@@ -74,36 +74,40 @@
   })();
 </script>
 <!-- site-bar head -->
+<link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="../site-bar.css">
 <!-- /site-bar head -->
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
 <nav class="site-bar" aria-label="Docs site">
-  <a class="site-bar-home" href="../index.html">
-    <img src="../logo.svg" alt="" width="22" height="22" />
-    <span>Pebble App Framework</span>
-  </a>
-  <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
-    <option value="main" selected>main</option>
-  </select>
-  <div class="site-bar-links">
-    <a data-section="how" href="../how/index.html">How It Works</a>
-    <a data-section="paf" href="../paf/index.html">CLI</a>
-    <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
-    <a data-section="ts" href="../ts/index.html">Phone API</a>
-    <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
-    <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
-  </div>
-  <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework">
-    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-      <path
-        d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
-      />
-    </svg>
-    <span>GitHub</span>
-  </a>
-  <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
+  <a class="site-bar-home" href="../index.html">Pebble App Framework</a>
+  <span class="site-bar-hatch" aria-hidden="true"></span>
+  <details class="site-bar-sections" open>
+    <summary><span class="site-bar-here">Device API</span><span class="site-bar-fold">Sections</span></summary>
+    <div class="site-bar-links">
+      <a data-section="how" href="../how/index.html">How It Works</a>
+      <a data-section="paf" href="../paf/index.html">CLI</a>
+      <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
+      <a data-section="ts" href="../ts/index.html">Phone API</a>
+      <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
+      <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
+    </div>
+  </details>
+  <script src="../site-bar.js"></script>
+  <div class="site-bar-tools">
+    <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
+      <option value="main" selected>main</option>
+    </select>
+    <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <path
+          d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
+        />
+      </svg>
+      <span>GitHub</span>
+    </a>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
   <svg viewBox="0 0 14 14" aria-hidden="true">
     <rect class="edge" x="0.75" y="0.75" width="12.5" height="12.5" />
     <rect class="theme-toggle-lit" x="3" y="3" width="4" height="8" />
@@ -111,6 +115,7 @@
   <span class="theme-toggle-label">Theme</span>
 </button>
 
+  </div>
 </nav>
 <div id="titlearea">
 <div id="projectname"><a href="index.html">Pebble App Framework: Device API</a></div>
@@ -195,9 +200,10 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('plugin__source
 </div><!--header-->
 <div class="contents">
 
-<p>The struct the framework keeps the weather, calendar, and stock source choices in, for a face built with a plugin define, and the checks that decide which of them it keeps.  
+<p>The struct the framework keeps its own settings in: the weather source choice, for a face built with PLUGIN_WEATHER, and where each reading sits, for a face with Plugin panels. And the checks that decide which it keeps.  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &quot;<a class="el" href="settings_8h_source.html">system/settings/settings.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="wire__caps_8g_8h_source.html">wire/wire_caps.g.h</a>&quot;</code><br />
 <code>#include &lt;stddef.h&gt;</code><br />
 </div>
 <p><a href="plugin__source_8h_source.html">Go to the source code of this file.</a></p>
@@ -212,46 +218,40 @@ Macros</h2></td></tr>
 <tr class="memitem:ga7519f9e335dac1caa4af7e098ba595df" id="r_ga7519f9e335dac1caa4af7e098ba595df"><td class="memItemLeft">
 #define&#160;</td><td class="memItemRight"><b>PLUGIN_SOURCE_KEEPS_WEATHER</b>&#160;&#160;&#160;0</td></tr>
 <tr class="memdesc:ga7519f9e335dac1caa4af7e098ba595df"><td class="mdescLeft">&#160;</td><td class="mdescRight">1 when the watch keeps the weather source choice, for a face with PLUGIN_WEATHER and WEATHER_PROVIDER <br /></td></tr>
-<tr class="memitem:ga54d7afa30c1599cabdaefe00ebe5e667" id="r_ga54d7afa30c1599cabdaefe00ebe5e667"><td class="memItemLeft">
-#define&#160;</td><td class="memItemRight"><b>PLUGIN_SOURCE_KEEPS_CALENDAR</b>&#160;&#160;&#160;0</td></tr>
-<tr class="memdesc:ga54d7afa30c1599cabdaefe00ebe5e667"><td class="mdescLeft">&#160;</td><td class="mdescRight">1 when the watch keeps the calendar source choice, for a face with PLUGIN_CALENDAR and CALENDAR_SOURCE <br /></td></tr>
-<tr class="memitem:ga4527c503f4a0ba228febe0f9985ad28f" id="r_ga4527c503f4a0ba228febe0f9985ad28f"><td class="memItemLeft">
-#define&#160;</td><td class="memItemRight"><b>PLUGIN_SOURCE_KEEPS_STOCK</b>&#160;&#160;&#160;0</td></tr>
-<tr class="memdesc:ga4527c503f4a0ba228febe0f9985ad28f"><td class="mdescLeft">&#160;</td><td class="mdescRight">1 when the watch keeps the stock source choice, for a face with PLUGIN_STOCKS and STOCK_PROVIDER <br /></td></tr>
+<tr class="memitem:gad0b3a96e42bf252d88539d92ab38a2cc" id="r_gad0b3a96e42bf252d88539d92ab38a2cc"><td class="memItemLeft">
+#define&#160;</td><td class="memItemRight"><b>PLUGIN_SOURCE_KEEPS_PANELS</b>&#160;&#160;&#160;0</td></tr>
+<tr class="memdesc:gad0b3a96e42bf252d88539d92ab38a2cc"><td class="mdescLeft">&#160;</td><td class="mdescRight">1 when the watch keeps where each reading sits, for a face with Plugin panels <br /></td></tr>
 <tr class="memitem:ga256177eefe8ca85558ab1950faeb5d0b" id="r_ga256177eefe8ca85558ab1950faeb5d0b"><td class="memItemLeft">
-#define&#160;</td><td class="memItemRight"><b>PLUGIN_SOURCE_KEEPS_ANY</b>&#160;&#160;&#160;(<a class="el" href="group__lib__settings.html#ga7519f9e335dac1caa4af7e098ba595df">PLUGIN_SOURCE_KEEPS_WEATHER</a> || <a class="el" href="group__lib__settings.html#ga54d7afa30c1599cabdaefe00ebe5e667">PLUGIN_SOURCE_KEEPS_CALENDAR</a> || <a class="el" href="group__lib__settings.html#ga4527c503f4a0ba228febe0f9985ad28f">PLUGIN_SOURCE_KEEPS_STOCK</a>)</td></tr>
-<tr class="memdesc:ga256177eefe8ca85558ab1950faeb5d0b"><td class="mdescLeft">&#160;</td><td class="mdescRight">The watch keeps at least one source choice, so the framework's schema joins the chain. <br /></td></tr>
+#define&#160;</td><td class="memItemRight"><b>PLUGIN_SOURCE_KEEPS_ANY</b>&#160;&#160;&#160;(<a class="el" href="group__lib__settings.html#ga7519f9e335dac1caa4af7e098ba595df">PLUGIN_SOURCE_KEEPS_WEATHER</a> || <a class="el" href="group__lib__settings.html#gad0b3a96e42bf252d88539d92ab38a2cc">PLUGIN_SOURCE_KEEPS_PANELS</a>)</td></tr>
+<tr class="memdesc:ga256177eefe8ca85558ab1950faeb5d0b"><td class="mdescLeft">&#160;</td><td class="mdescRight">The watch keeps a source choice or the panels' places, so the framework's schema joins the chain. <br /></td></tr>
 <tr class="memitem:ga990cbb3116efef955c98d6f789302b35" id="r_ga990cbb3116efef955c98d6f789302b35"><td class="memItemLeft">
 #define&#160;</td><td class="memItemRight"><b>PLUGIN_SOURCE_WEATHER_LEN</b>&#160;&#160;&#160;12</td></tr>
 <tr class="memdesc:ga990cbb3116efef955c98d6f789302b35"><td class="mdescLeft">&#160;</td><td class="mdescRight">The size of the weather source buffer. <span class="tt">weatherapi</span> is the longest value the settings page saves, and its 10 characters plus its end leave one byte spare. <br /></td></tr>
-<tr class="memitem:gab2dda1ab7a5b7a83f3f2923e285d2306" id="r_gab2dda1ab7a5b7a83f3f2923e285d2306"><td class="memItemLeft">
-#define&#160;</td><td class="memItemRight"><b>PLUGIN_SOURCE_CALENDAR_LEN</b>&#160;&#160;&#160;8</td></tr>
-<tr class="memdesc:gab2dda1ab7a5b7a83f3f2923e285d2306"><td class="mdescLeft">&#160;</td><td class="mdescRight">The size of the calendar source buffer. <span class="tt">plugin</span> is the longest value the settings page saves, and its 6 characters plus its end leave one byte spare. <br /></td></tr>
-<tr class="memitem:gab7b533cd87d097621a76ce43e2fa7b82" id="r_gab7b533cd87d097621a76ce43e2fa7b82"><td class="memItemLeft">
-#define&#160;</td><td class="memItemRight"><b>PLUGIN_SOURCE_STOCK_LEN</b>&#160;&#160;&#160;14</td></tr>
-<tr class="memdesc:gab7b533cd87d097621a76ce43e2fa7b82"><td class="mdescLeft">&#160;</td><td class="mdescRight">The size of the stock source buffer. <span class="tt">alphavantage</span> is the longest value the settings page saves, and its 12 characters plus its end leave one byte spare. <br /></td></tr>
+<tr class="memitem:ga6ea710cb69b355d32c65d430ae8a105f" id="r_ga6ea710cb69b355d32c65d430ae8a105f"><td class="memItemLeft">
+#define&#160;</td><td class="memItemRight"><b>PLUGIN_SOURCE_RESERVED_LEN</b>&#160;&#160;&#160;22</td></tr>
+<tr class="memdesc:ga6ea710cb69b355d32c65d430ae8a105f"><td class="mdescLeft">&#160;</td><td class="mdescRight">The bytes after the weather source, which the watch keeps and never reads. They put the panels at byte 35, where a version 2 blob ends. <br /></td></tr>
+<tr class="memitem:ga315c6012dfe9698b144f02ce35afdfdd" id="r_ga315c6012dfe9698b144f02ce35afdfdd"><td class="memItemLeft">
+#define&#160;</td><td class="memItemRight"><b>PLUGIN_SOURCE_PANELS_LEN</b>&#160;&#160;&#160;<a class="el" href="wire__caps_8g_8h.html#a4c709727a8dc00a429f3ed7ab6b62570">READINGS_PANELS_LEN</a></td></tr>
+<tr class="memdesc:ga315c6012dfe9698b144f02ce35afdfdd"><td class="mdescLeft">&#160;</td><td class="mdescRight">The size of the <span class="tt">READINGS_PANELS</span> buffer, which READINGS_PANELS_LEN in <a class="el" href="wire__caps_8g_8h.html" title="Strip caps and marker values shared by the phone and the watch.">wire_caps.g.h</a> sets from the phone's cap table. <br /></td></tr>
 <tr class="memitem:ga2443bbd036bbbdda30abfa06a473bdd0" id="r_ga2443bbd036bbbdda30abfa06a473bdd0"><td class="memItemLeft">
-#define&#160;</td><td class="memItemRight"><b>PLUGIN_SOURCE_VERSION</b>&#160;&#160;&#160;2</td></tr>
+#define&#160;</td><td class="memItemRight"><b>PLUGIN_SOURCE_VERSION</b>&#160;&#160;&#160;3</td></tr>
 <tr class="memdesc:ga2443bbd036bbbdda30abfa06a473bdd0"><td class="mdescLeft">&#160;</td><td class="mdescRight">The schema's version, raised by one with each appended field. <br /></td></tr>
 <tr class="memitem:gaf0cade985b8b365b66441618bc5085a0" id="r_gaf0cade985b8b365b66441618bc5085a0"><td class="memItemLeft">
 #define&#160;</td><td class="memItemRight"><b>PLUGIN_SOURCE_FIRST_SIZE</b>&#160;&#160;&#160;21</td></tr>
 <tr class="memdesc:gaf0cade985b8b365b66441618bc5085a0"><td class="mdescLeft">&#160;</td><td class="mdescRight">The struct's size in its first release, which never changes. <br /></td></tr>
 <tr class="memitem:gadefc10b23da283a35b2957a7e6e6082c" id="r_gadefc10b23da283a35b2957a7e6e6082c"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="group__lib__settings.html#gadefc10b23da283a35b2957a7e6e6082c">PLUGIN_SOURCE_WEATHER_FIELD</a></td></tr>
 <tr class="memdesc:gadefc10b23da283a35b2957a7e6e6082c"><td class="mdescLeft">&#160;</td><td class="mdescRight">The field the framework keeps the weather source in, with a comma after it, or nothing when the watch keeps no weather choice.  <br /></td></tr>
-<tr class="memitem:gaed0d9a6d4a3165af7fd1c790795ca7fb" id="r_gaed0d9a6d4a3165af7fd1c790795ca7fb"><td class="memItemLeft">
-#define&#160;</td><td class="memItemRight"><b>PLUGIN_SOURCE_CALENDAR_FIELD</b></td></tr>
-<tr class="memdesc:gaed0d9a6d4a3165af7fd1c790795ca7fb"><td class="mdescLeft">&#160;</td><td class="mdescRight">The field the framework keeps the calendar source in, with a comma after it, or nothing when the watch keeps no calendar choice. It works as the weather one does. <br /></td></tr>
-<tr class="memitem:ga107f6bcaca5337f26612fb0e0848e169" id="r_ga107f6bcaca5337f26612fb0e0848e169"><td class="memItemLeft">
-#define&#160;</td><td class="memItemRight"><b>PLUGIN_SOURCE_STOCK_FIELD</b></td></tr>
-<tr class="memdesc:ga107f6bcaca5337f26612fb0e0848e169"><td class="mdescLeft">&#160;</td><td class="mdescRight">The field the framework keeps the stock source in, with a comma after it, or nothing when the watch keeps no stock choice. It works as the weather one does. <br /></td></tr>
+<tr class="memitem:gafa1540d62535ef8adac11e12d1212602" id="r_gafa1540d62535ef8adac11e12d1212602"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="group__lib__settings.html#gafa1540d62535ef8adac11e12d1212602">PLUGIN_SOURCE_PANELS_FIELD</a></td></tr>
+<tr class="memdesc:gafa1540d62535ef8adac11e12d1212602"><td class="mdescLeft">&#160;</td><td class="mdescRight">The field the framework keeps <span class="tt">READINGS_PANELS</span> in, with a comma after it, or nothing on a face without Plugin panels.  <br /></td></tr>
 <tr class="memitem:ga172fb13323b731d043aefa0d66a751ce" id="r_ga172fb13323b731d043aefa0d66a751ce"><td class="memItemLeft">
-#define&#160;</td><td class="memItemRight"><b>PLUGIN_SOURCE_FIELDS</b>&#160;&#160;&#160;<a class="el" href="group__lib__settings.html#gadefc10b23da283a35b2957a7e6e6082c">PLUGIN_SOURCE_WEATHER_FIELD</a> <a class="el" href="group__lib__settings.html#gaed0d9a6d4a3165af7fd1c790795ca7fb">PLUGIN_SOURCE_CALENDAR_FIELD</a> <a class="el" href="group__lib__settings.html#ga107f6bcaca5337f26612fb0e0848e169">PLUGIN_SOURCE_STOCK_FIELD</a></td></tr>
+#define&#160;</td><td class="memItemRight"><b>PLUGIN_SOURCE_FIELDS</b>&#160;&#160;&#160;<a class="el" href="group__lib__settings.html#gadefc10b23da283a35b2957a7e6e6082c">PLUGIN_SOURCE_WEATHER_FIELD</a> <a class="el" href="group__lib__settings.html#gafa1540d62535ef8adac11e12d1212602">PLUGIN_SOURCE_PANELS_FIELD</a></td></tr>
 <tr class="memdesc:ga172fb13323b731d043aefa0d66a751ce"><td class="mdescLeft">&#160;</td><td class="mdescRight">The framework schema's whole field table, for inside its braces. <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>The struct the framework keeps the weather, calendar, and stock source choices in, for a face built with a plugin define, and the checks that decide which of them it keeps. </p>
-<p>The watch never reads the choice. It stores what the settings page saves and sends it back when the phone asks for the watch's settings, so a wearer who picked the Pebble app's plugin still has it after the Pebble app is reinstalled. <a class="el" href="settings_8c.html" title="The persist API implementation.">settings.c</a> builds its schema from PLUGIN_SOURCE_FIELDS and walks it after the face's own, on SETTINGS_PLUGIN_SOURCE_KEY, so the face writes no field of its own for it. A save skips the write while flash already holds the choices.</p>
-<p>A kind keeps its choice when its define is on and the face declares its select key. The build refuses the select key beside a plugin only providers list, so a plugin only kind keeps nothing. The build also writes each kept kind's default as PLUGIN_SOURCE_WEATHER_DEFAULT, PLUGIN_SOURCE_CALENDAR_DEFAULT, or PLUGIN_SOURCE_STOCK_DEFAULT, from the face's providers list, so the watch's default is always the settings page's. The build stops when the face's own picker does not offer it, or when the page opens on another source. </p>
+<div class="textblock"><p>The struct the framework keeps its own settings in: the weather source choice, for a face built with PLUGIN_WEATHER, and where each reading sits, for a face with Plugin panels. And the checks that decide which it keeps. </p>
+<p>The watch never reads the weather choice. It stores what the settings page saves and sends it back when the phone asks for the watch's settings, so a wearer who picked the Pebble app's plugin still has it after the Pebble app is reinstalled. <a class="el" href="settings_8c.html" title="The persist API implementation.">settings.c</a> builds its schema from PLUGIN_SOURCE_FIELDS and walks it after the face's own, on SETTINGS_PLUGIN_SOURCE_KEY, so the face writes no field of its own for it. Every save writes it, as it writes every schema.</p>
+<p>A face with Plugin panels keeps <span class="tt">READINGS_PANELS</span> here too, which the face reads with <a class="el" href="group__lib__settings.html#gac589f9e6b121355751ac8720e51cf34f" title="The READINGS_PANELS text the settings page saved, which says where each reading of a face with Plugin...">settings_plugin_panels()</a> to know which slot each of its readings sits in.</p>
+<p>The weather keeps its choice when PLUGIN_WEATHER is on and the face declares WEATHER_PROVIDER. The build refuses the select key beside a plugin only providers list, so a plugin only weather keeps nothing. The build also writes the default as PLUGIN_SOURCE_WEATHER_DEFAULT, from the face's providers list, so the watch's default is always the settings page's. The build stops when the face's own picker does not offer it, or when the page opens on another source. </p>
 </div></div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">

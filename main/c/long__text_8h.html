@@ -74,36 +74,40 @@
   })();
 </script>
 <!-- site-bar head -->
+<link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="../site-bar.css">
 <!-- /site-bar head -->
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
 <nav class="site-bar" aria-label="Docs site">
-  <a class="site-bar-home" href="../index.html">
-    <img src="../logo.svg" alt="" width="22" height="22" />
-    <span>Pebble App Framework</span>
-  </a>
-  <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
-    <option value="main" selected>main</option>
-  </select>
-  <div class="site-bar-links">
-    <a data-section="how" href="../how/index.html">How It Works</a>
-    <a data-section="paf" href="../paf/index.html">CLI</a>
-    <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
-    <a data-section="ts" href="../ts/index.html">Phone API</a>
-    <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
-    <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
-  </div>
-  <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework">
-    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-      <path
-        d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
-      />
-    </svg>
-    <span>GitHub</span>
-  </a>
-  <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
+  <a class="site-bar-home" href="../index.html">Pebble App Framework</a>
+  <span class="site-bar-hatch" aria-hidden="true"></span>
+  <details class="site-bar-sections" open>
+    <summary><span class="site-bar-here">Device API</span><span class="site-bar-fold">Sections</span></summary>
+    <div class="site-bar-links">
+      <a data-section="how" href="../how/index.html">How It Works</a>
+      <a data-section="paf" href="../paf/index.html">CLI</a>
+      <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
+      <a data-section="ts" href="../ts/index.html">Phone API</a>
+      <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
+      <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
+    </div>
+  </details>
+  <script src="../site-bar.js"></script>
+  <div class="site-bar-tools">
+    <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
+      <option value="main" selected>main</option>
+    </select>
+    <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <path
+          d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
+        />
+      </svg>
+      <span>GitHub</span>
+    </a>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
   <svg viewBox="0 0 14 14" aria-hidden="true">
     <rect class="edge" x="0.75" y="0.75" width="12.5" height="12.5" />
     <rect class="theme-toggle-lit" x="3" y="3" width="4" height="8" />
@@ -111,6 +115,7 @@
   <span class="theme-toggle-label">Theme</span>
 </button>
 
+  </div>
 </nav>
 <div id="titlearea">
 <div id="projectname"><a href="index.html">Pebble App Framework: Device API</a></div>
@@ -213,6 +218,9 @@ Macros</h2></td></tr>
 <tr class="memitem:ga342e9f4df8f2a749f12bfd1dba4a05b3" id="r_ga342e9f4df8f2a749f12bfd1dba4a05b3"><td class="memItemLeft">
 #define&#160;</td><td class="memItemRight"><b>LONG_TEXT_CAP_MAX</b>&#160;&#160;&#160;1024</td></tr>
 <tr class="memdesc:ga342e9f4df8f2a749f12bfd1dba4a05b3"><td class="mdescLeft">&#160;</td><td class="mdescRight">The most bytes a long text can take, its end included. Its buffer sits on the stack for one send or compare. <br /></td></tr>
+<tr class="memitem:ga60090379793fde38cbbcf0aeeb7c4ee3" id="r_ga60090379793fde38cbbcf0aeeb7c4ee3"><td class="memItemLeft">
+#define&#160;</td><td class="memItemRight"><b>LONG_TEXT_PIECE</b>&#160;&#160;&#160;255</td></tr>
+<tr class="memdesc:ga60090379793fde38cbbcf0aeeb7c4ee3"><td class="mdescLeft">&#160;</td><td class="mdescRight">The most text one persist key holds when a long text is split across keys, which leaves its end a byte. <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
 Typedefs</h2></td></tr>
@@ -227,10 +235,14 @@ Functions</h2></td></tr>
 <tr class="memdesc:ga0cb475e40797328cd99e356a3412e8c5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets up the face's long text setting, replacing one set before.  <br /></td></tr>
 <tr class="memitem:ga8d4c5f00c23e024894270391fb1f75aa" id="r_ga8d4c5f00c23e024894270391fb1f75aa"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="group__lib__io.html#ga8d4c5f00c23e024894270391fb1f75aa">long_text_fits</a> (uint32_t text_bytes, uint32_t reply_bytes, uint32_t outbox_max, uint32_t inbox_room)</td></tr>
 <tr class="memdesc:ga8d4c5f00c23e024894270391fb1f75aa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether the text at its cap fits both buffers: the outbox beside the rest of the settings reply, and the inbox on its own.  <br /></td></tr>
+<tr class="memitem:gaae1355b5a8b3c867d0d96329f76343c7" id="r_gaae1355b5a8b3c867d0d96329f76343c7"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="group__lib__io.html#gaae1355b5a8b3c867d0d96329f76343c7">long_text_take</a> (uint32_t text_bytes, uint32_t *reply_bytes, uint32_t outbox_max, uint32_t *inbox_left)</td></tr>
+<tr class="memdesc:gaae1355b5a8b3c867d0d96329f76343c7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Takes one long text on, when it fits beside every text taken before it, and counts its bytes against both buffers.  <br /></td></tr>
 <tr class="memitem:gafe9a63bc1dca334c9b7e8a191ad638d9" id="r_gafe9a63bc1dca334c9b7e8a191ad638d9"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group__lib__io.html#gafe9a63bc1dca334c9b7e8a191ad638d9">long_text_held</a> (const <a class="el" href="structLongText.html">LongText</a> *slot, char *out)</td></tr>
 <tr class="memdesc:gafe9a63bc1dca334c9b7e8a191ad638d9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes the text the face holds, as its provider writes it, ended inside the cap.  <br /></td></tr>
 <tr class="memitem:gae41cbb38ef15413be76eead3aa97d4f5" id="r_gae41cbb38ef15413be76eead3aa97d4f5"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="group__lib__io.html#gae41cbb38ef15413be76eead3aa97d4f5">long_text_arrived</a> (const <a class="el" href="structLongText.html">LongText</a> *slot, const char *text)</td></tr>
 <tr class="memdesc:gae41cbb38ef15413be76eead3aa97d4f5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Hands a text that arrived to the receiver when it differs from the one the face holds.  <br /></td></tr>
+<tr class="memitem:gaec48e2f73e62d0f4d95e0662ceff1b0c" id="r_gaec48e2f73e62d0f4d95e0662ceff1b0c"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="group__lib__io.html#gaec48e2f73e62d0f4d95e0662ceff1b0c">long_text_piece</a> (const char *text, uint8_t index, const char **start)</td></tr>
+<tr class="memdesc:gaec48e2f73e62d0f4d95e0662ceff1b0c"><td class="mdescLeft">&#160;</td><td class="mdescRight">One piece of a long text split across persist keys, LONG_TEXT_PIECE bytes each in order.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>One text setting too long for the settings blob, which rides its own message key and the face's own storage. </p>

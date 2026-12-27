@@ -74,36 +74,40 @@
   })();
 </script>
 <!-- site-bar head -->
+<link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="../site-bar.css">
 <!-- /site-bar head -->
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
 <nav class="site-bar" aria-label="Docs site">
-  <a class="site-bar-home" href="../index.html">
-    <img src="../logo.svg" alt="" width="22" height="22" />
-    <span>Pebble App Framework</span>
-  </a>
-  <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
-    <option value="main" selected>main</option>
-  </select>
-  <div class="site-bar-links">
-    <a data-section="how" href="../how/index.html">How It Works</a>
-    <a data-section="paf" href="../paf/index.html">CLI</a>
-    <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
-    <a data-section="ts" href="../ts/index.html">Phone API</a>
-    <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
-    <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
-  </div>
-  <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework">
-    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-      <path
-        d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
-      />
-    </svg>
-    <span>GitHub</span>
-  </a>
-  <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
+  <a class="site-bar-home" href="../index.html">Pebble App Framework</a>
+  <span class="site-bar-hatch" aria-hidden="true"></span>
+  <details class="site-bar-sections" open>
+    <summary><span class="site-bar-here">Device API</span><span class="site-bar-fold">Sections</span></summary>
+    <div class="site-bar-links">
+      <a data-section="how" href="../how/index.html">How It Works</a>
+      <a data-section="paf" href="../paf/index.html">CLI</a>
+      <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
+      <a data-section="ts" href="../ts/index.html">Phone API</a>
+      <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
+      <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
+    </div>
+  </details>
+  <script src="../site-bar.js"></script>
+  <div class="site-bar-tools">
+    <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
+      <option value="main" selected>main</option>
+    </select>
+    <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <path
+          d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
+        />
+      </svg>
+      <span>GitHub</span>
+    </a>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
   <svg viewBox="0 0 14 14" aria-hidden="true">
     <rect class="edge" x="0.75" y="0.75" width="12.5" height="12.5" />
     <rect class="theme-toggle-lit" x="3" y="3" width="4" height="8" />
@@ -111,6 +115,7 @@
   <span class="theme-toggle-label">Theme</span>
 </button>
 
+  </div>
 </nav>
 <div id="titlearea">
 <div id="projectname"><a href="index.html">Pebble App Framework: Device API</a></div>
@@ -205,10 +210,14 @@ Files</h2></td></tr>
 <tr class="memdesc:beats_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pure swatch .beats math, host-testable off-device. <br /></td></tr>
 <tr class="memitem:beats_2Eh" id="r_beats_2Eh"><td class="memItemLeft"><a href="beats_8h_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="beats_8h.html">beats.h</a></td></tr>
 <tr class="memdesc:beats_8h"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pure swatch .beats math, operates on ms since Biel Mean Time (UTC+1) midnight. Also holds the token a date format uses to ask for a .beats reading. <br /></td></tr>
+<tr class="memitem:clock_5Fformat_2Ec" id="r_clock_5Fformat_2Ec"><td class="memItemLeft"><span class="icondoc"><div class="doc-icon"></div></span>&#160;</td><td class="memItemRight"><a class="el" href="clock__format_8c.html">clock_format.c</a></td></tr>
+<tr class="memdesc:clock__format_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes an hour and minute in the wearer's clock style, host-testable off-device. <br /></td></tr>
+<tr class="memitem:clock_5Fformat_2Eh" id="r_clock_5Fformat_2Eh"><td class="memItemLeft"><a href="clock__format_8h_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="clock__format_8h.html">clock_format.h</a></td></tr>
+<tr class="memdesc:clock__format_8h"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes an hour and minute the way the wearer's clock does, in 24-hour, 12-hour, or 12-hour with no leading zero. <br /></td></tr>
 <tr class="memitem:date_2Ec" id="r_date_2Ec"><td class="memItemLeft"><span class="icondoc"><div class="doc-icon"></div></span>&#160;</td><td class="memItemRight"><a class="el" href="date_8c.html">date.c</a></td></tr>
 <tr class="memdesc:date_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pure calendar math, host-testable off-device. <br /></td></tr>
 <tr class="memitem:date_2Eh" id="r_date_2Eh"><td class="memItemLeft"><a href="date_8h_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="date_8h.html">date.h</a></td></tr>
-<tr class="memdesc:date_8h"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pure calendar math you can test off the watch. Week numbers, day counts, and month shapes worked out from plain numbers, so it needs no Pebble services and no struct tm. <br /></td></tr>
+<tr class="memdesc:date_8h"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pure calendar math you can test off the watch. Week numbers, day counts, and month shapes worked out from plain numbers, so it needs no Pebble services and no struct tm. It also reads which comes first in a date format, the day or the month. <br /></td></tr>
 <tr class="memitem:duration_2Ec" id="r_duration_2Ec"><td class="memItemLeft"><span class="icondoc"><div class="doc-icon"></div></span>&#160;</td><td class="memItemRight"><a class="el" href="duration_8c.html">duration.c</a></td></tr>
 <tr class="memdesc:duration_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">A minute count turned into a short human duration. <br /></td></tr>
 <tr class="memitem:duration_2Eh" id="r_duration_2Eh"><td class="memItemLeft"><a href="duration_8h_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="duration_8h.html">duration.h</a></td></tr>
@@ -217,6 +226,10 @@ Files</h2></td></tr>
 <tr class="memdesc:hour__latch_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">The hourly buzz latch, host-testable off-device. <br /></td></tr>
 <tr class="memitem:hour_5Flatch_2Eh" id="r_hour_5Flatch_2Eh"><td class="memItemLeft"><a href="hour__latch_8h_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="hour__latch_8h.html">hour_latch.h</a></td></tr>
 <tr class="memdesc:hour__latch_8h"><td class="mdescLeft">&#160;</td><td class="mdescRight">Decides when an hourly buzz fires, so it fires once for each real hour. <br /></td></tr>
+<tr class="memitem:moment_2Ec" id="r_moment_2Ec"><td class="memItemLeft"><span class="icondoc"><div class="doc-icon"></div></span>&#160;</td><td class="memItemRight"><a class="el" href="moment_8c.html">moment.c</a></td></tr>
+<tr class="memdesc:moment_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Picks how to show a moment against now, host-testable off-device. <br /></td></tr>
+<tr class="memitem:moment_2Eh" id="r_moment_2Eh"><td class="memItemLeft"><a href="moment_8h_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="moment_8h.html">moment.h</a></td></tr>
+<tr class="memdesc:moment_8h"><td class="mdescLeft">&#160;</td><td class="mdescRight">Picks how to show a moment, such as a sunset or the next event, against now. A clock time when it is under a day away, a weekday within the week, and a date past that. <br /></td></tr>
 <tr class="memitem:moon_2Ec" id="r_moon_2Ec"><td class="memItemLeft"><span class="icondoc"><div class="doc-icon"></div></span>&#160;</td><td class="memItemRight"><a class="el" href="moon_8c.html">moon.c</a></td></tr>
 <tr class="memdesc:moon_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pure moon-phase math, host-testable off-device. <br /></td></tr>
 <tr class="memitem:moon_2Eh" id="r_moon_2Eh"><td class="memItemLeft"><a href="moon_8h_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="moon_8h.html">moon.h</a></td></tr>

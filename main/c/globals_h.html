@@ -74,36 +74,40 @@
   })();
 </script>
 <!-- site-bar head -->
+<link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="../site-bar.css">
 <!-- /site-bar head -->
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
 <nav class="site-bar" aria-label="Docs site">
-  <a class="site-bar-home" href="../index.html">
-    <img src="../logo.svg" alt="" width="22" height="22" />
-    <span>Pebble App Framework</span>
-  </a>
-  <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
-    <option value="main" selected>main</option>
-  </select>
-  <div class="site-bar-links">
-    <a data-section="how" href="../how/index.html">How It Works</a>
-    <a data-section="paf" href="../paf/index.html">CLI</a>
-    <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
-    <a data-section="ts" href="../ts/index.html">Phone API</a>
-    <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
-    <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
-  </div>
-  <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework">
-    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-      <path
-        d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
-      />
-    </svg>
-    <span>GitHub</span>
-  </a>
-  <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
+  <a class="site-bar-home" href="../index.html">Pebble App Framework</a>
+  <span class="site-bar-hatch" aria-hidden="true"></span>
+  <details class="site-bar-sections" open>
+    <summary><span class="site-bar-here">Device API</span><span class="site-bar-fold">Sections</span></summary>
+    <div class="site-bar-links">
+      <a data-section="how" href="../how/index.html">How It Works</a>
+      <a data-section="paf" href="../paf/index.html">CLI</a>
+      <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
+      <a data-section="ts" href="../ts/index.html">Phone API</a>
+      <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
+      <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
+    </div>
+  </details>
+  <script src="../site-bar.js"></script>
+  <div class="site-bar-tools">
+    <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
+      <option value="main" selected>main</option>
+    </select>
+    <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <path
+          d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
+        />
+      </svg>
+      <span>GitHub</span>
+    </a>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
   <svg viewBox="0 0 14 14" aria-hidden="true">
     <rect class="edge" x="0.75" y="0.75" width="12.5" height="12.5" />
     <rect class="theme-toggle-lit" x="3" y="3" width="4" height="8" />
@@ -111,6 +115,7 @@
   <span class="theme-toggle-label">Theme</span>
 </button>
 
+  </div>
 </nav>
 <div id="titlearea">
 <div id="projectname"><a href="index.html">Pebble App Framework: Device API</a></div>
@@ -198,7 +203,6 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('globals_h.html
 <h3 class="doxsection"><a id="index_h" name="index_h"></a>- h -</h3><ul>
 <li>has_digit()&#160;:&#160;<a class="el" href="coords_8c.html#ac1e67c56d6798c13c193444920f5b4dd">coords.c</a></li>
 <li>have_all()&#160;:&#160;<a class="el" href="solar_8c.html#a854b4a35a11cda25892a46e24e0b8e0c">solar.c</a></li>
-<li>health_hour_start()&#160;:&#160;<a class="el" href="group__lib__stores.html#ga0ea9c8677cce316fa3d469d08faafc52">health_store.c</a>, <a class="el" href="group__lib__stores.html#ga0ea9c8677cce316fa3d469d08faafc52">health_store_parts.h</a></li>
 <li>HEALTH_HR_DAY&#160;:&#160;<a class="el" href="group__lib__stores.html#ga5f959c79f659728bb1df249db66cefaf">health_store.h</a></li>
 <li>HEALTH_HR_HISTORY&#160;:&#160;<a class="el" href="group__lib__stores.html#gaf58a7b0cae4bb710b1c4834cd90df0ba">health_store.h</a></li>
 <li>HEALTH_HR_SENSOR&#160;:&#160;<a class="el" href="group__lib__stores.html#ga0736746982e40115c0c7a4185694247d">health_store.h</a></li>
@@ -234,7 +238,6 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('globals_h.html
 <li>health_store_calories()&#160;:&#160;<a class="el" href="group__lib__stores.html#gabe7efc42c8679e55ecb7804fb17895ec">health_store.c</a>, <a class="el" href="group__lib__stores.html#gabe7efc42c8679e55ecb7804fb17895ec">health_store.h</a></li>
 <li>health_store_deinit()&#160;:&#160;<a class="el" href="group__lib__stores.html#ga0e1f4e480b7ae883e73cc7270bbf7ffc">health_store.c</a>, <a class="el" href="group__lib__stores.html#ga0e1f4e480b7ae883e73cc7270bbf7ffc">health_store.h</a></li>
 <li>health_store_distance_m()&#160;:&#160;<a class="el" href="group__lib__stores.html#ga82d8e5fff446bf3a7e20228c8cb49df9">health_store.c</a>, <a class="el" href="group__lib__stores.html#ga82d8e5fff446bf3a7e20228c8cb49df9">health_store.h</a></li>
-<li>health_store_has_hr()&#160;:&#160;<a class="el" href="group__lib__stores.html#ga562ecf251588c9e48d0397eda3f69325">health_store.c</a>, <a class="el" href="group__lib__stores.html#ga562ecf251588c9e48d0397eda3f69325">health_store.h</a></li>
 <li>health_store_hr()&#160;:&#160;<a class="el" href="group__lib__stores.html#gaebe919776f17167171641aeae6310796">health_store.c</a>, <a class="el" href="group__lib__stores.html#gaebe919776f17167171641aeae6310796">health_store.h</a></li>
 <li>health_store_hr_day()&#160;:&#160;<a class="el" href="group__lib__stores.html#gaa83227ebe779ce764a7ce57df3311f77">health_hr_day.c</a>, <a class="el" href="group__lib__stores.html#gaa83227ebe779ce764a7ce57df3311f77">health_store.h</a></li>
 <li>health_store_hr_history()&#160;:&#160;<a class="el" href="group__lib__stores.html#gab42f7ec6f1b3c4b0403d76027e1a856e">health_hr_history.c</a>, <a class="el" href="group__lib__stores.html#gab42f7ec6f1b3c4b0403d76027e1a856e">health_store.h</a></li>
@@ -262,6 +265,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('globals_h.html
 <li>HealthPart&#160;:&#160;<a class="el" href="group__lib__stores.html#ga23f35f535d443dacbf52ac58dde0b22c">health_store.h</a></li>
 <li>HealthSeed&#160;:&#160;<a class="el" href="group__lib__stores.html#gae837bb856deb22a451dd505b6c72e844">health_store.h</a></li>
 <li>HealthShown&#160;:&#160;<a class="el" href="group__lib__stores.html#gab0d3ba0dbed5acd44b6976a4bbe3b1f2">health_store.h</a></li>
+<li>hex_digit()&#160;:&#160;<a class="el" href="readings__panels_8c.html#a1d49b906867cb4ffd16d0345b4ab8d10">readings_panels.c</a></li>
 <li>hold_drop()&#160;:&#160;<a class="el" href="health__hrv_8c.html#a049a8ab3d3768f47b07b5fbaa51b6c1e">health_hrv.c</a></li>
 <li>hold_start()&#160;:&#160;<a class="el" href="health__hrv_8c.html#a42875a5f566a2b6a83f9d1919c327b8e">health_hrv.c</a></li>
 <li>HOUR_LATCH_EMPTY&#160;:&#160;<a class="el" href="group__lib__core.html#ga9462df08933e714a6f14495ba12c19e4">hour_latch.h</a></li>
@@ -292,6 +296,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('globals_h.html
 <li>HRV_HOLD_MAX_SEC&#160;:&#160;<a class="el" href="group__lib__core.html#ga5cce8c8e009bc553503dee841fa01bc3">hrv_run.h</a></li>
 <li>hrv_hold_over()&#160;:&#160;<a class="el" href="group__lib__core.html#ga10fae5233f760fb6787caa3e0876836c">hrv_run.c</a>, <a class="el" href="group__lib__core.html#ga10fae5233f760fb6787caa3e0876836c">hrv_run.h</a></li>
 <li>HRV_HOLD_PERIOD_SEC&#160;:&#160;<a class="el" href="group__lib__core.html#gae821813667772afcba017bb0a1765c89">hrv_run.h</a></li>
+<li>hrv_holding()&#160;:&#160;<a class="el" href="wake_8c.html#ad82fef54945eb190634352c8f1396c5e">wake.c</a></li>
 <li>HRV_JUMP_PCT&#160;:&#160;<a class="el" href="group__lib__core.html#gaefbe63307314a051f668d64f02af5d87">hrv_run.h</a></li>
 <li>hrv_log_add()&#160;:&#160;<a class="el" href="group__lib__core.html#gae0bb96d786cefdddabe9708b30b409c5">hrv_log.c</a>, <a class="el" href="group__lib__core.html#gae0bb96d786cefdddabe9708b30b409c5">hrv_log.h</a></li>
 <li>HRV_LOG_ASLEEP&#160;:&#160;<a class="el" href="group__lib__core.html#ga63f3ed0e45cc4da29578aad101c2c414">hrv_log.h</a></li>
@@ -314,7 +319,6 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('globals_h.html
 <li>hrv_log_today()&#160;:&#160;<a class="el" href="group__lib__core.html#ga2361e1061a377a432e5ef300f78e6b4c">hrv_log.c</a>, <a class="el" href="group__lib__core.html#ga2361e1061a377a432e5ef300f78e6b4c">hrv_log.h</a></li>
 <li>hrv_motion_cannot_pass()&#160;:&#160;<a class="el" href="group__lib__core.html#ga926738e9460f83ceedca4e1075a3595e">hrv_motion.c</a>, <a class="el" href="group__lib__core.html#ga926738e9460f83ceedca4e1075a3595e">hrv_motion.h</a></li>
 <li>HRV_MOTION_MIN_SAMPLES&#160;:&#160;<a class="el" href="group__lib__core.html#ga1a2153b6e909b367d89943775c4c76e4">hrv_motion.h</a></li>
-<li>hrv_motion_over()&#160;:&#160;<a class="el" href="group__lib__core.html#gae09067019afb5ff7d2af7ffad13e7ab2">hrv_motion.c</a>, <a class="el" href="group__lib__core.html#gae09067019afb5ff7d2af7ffad13e7ab2">hrv_motion.h</a></li>
 <li>hrv_motion_push()&#160;:&#160;<a class="el" href="group__lib__core.html#ga2d089c1610381c0c18606831554fae28">hrv_motion.c</a>, <a class="el" href="group__lib__core.html#ga2d089c1610381c0c18606831554fae28">hrv_motion.h</a></li>
 <li>hrv_motion_reset()&#160;:&#160;<a class="el" href="group__lib__core.html#ga90849b5fc07cff2b120dc7dfc1785796">hrv_motion.c</a>, <a class="el" href="group__lib__core.html#ga90849b5fc07cff2b120dc7dfc1785796">hrv_motion.h</a></li>
 <li>hrv_motion_score()&#160;:&#160;<a class="el" href="group__lib__core.html#ga7b2736ae74a9625bc123d925774616fb">hrv_motion.c</a>, <a class="el" href="group__lib__core.html#ga7b2736ae74a9625bc123d925774616fb">hrv_motion.h</a></li>

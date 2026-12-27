@@ -74,36 +74,40 @@
   })();
 </script>
 <!-- site-bar head -->
+<link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="../site-bar.css">
 <!-- /site-bar head -->
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
 <nav class="site-bar" aria-label="Docs site">
-  <a class="site-bar-home" href="../index.html">
-    <img src="../logo.svg" alt="" width="22" height="22" />
-    <span>Pebble App Framework</span>
-  </a>
-  <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
-    <option value="main" selected>main</option>
-  </select>
-  <div class="site-bar-links">
-    <a data-section="how" href="../how/index.html">How It Works</a>
-    <a data-section="paf" href="../paf/index.html">CLI</a>
-    <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
-    <a data-section="ts" href="../ts/index.html">Phone API</a>
-    <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
-    <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
-  </div>
-  <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework">
-    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-      <path
-        d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
-      />
-    </svg>
-    <span>GitHub</span>
-  </a>
-  <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
+  <a class="site-bar-home" href="../index.html">Pebble App Framework</a>
+  <span class="site-bar-hatch" aria-hidden="true"></span>
+  <details class="site-bar-sections" open>
+    <summary><span class="site-bar-here">Device API</span><span class="site-bar-fold">Sections</span></summary>
+    <div class="site-bar-links">
+      <a data-section="how" href="../how/index.html">How It Works</a>
+      <a data-section="paf" href="../paf/index.html">CLI</a>
+      <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
+      <a data-section="ts" href="../ts/index.html">Phone API</a>
+      <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
+      <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
+    </div>
+  </details>
+  <script src="../site-bar.js"></script>
+  <div class="site-bar-tools">
+    <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
+      <option value="main" selected>main</option>
+    </select>
+    <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <path
+          d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
+        />
+      </svg>
+      <span>GitHub</span>
+    </a>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
   <svg viewBox="0 0 14 14" aria-hidden="true">
     <rect class="edge" x="0.75" y="0.75" width="12.5" height="12.5" />
     <rect class="theme-toggle-lit" x="3" y="3" width="4" height="8" />
@@ -111,6 +115,7 @@
   <span class="theme-toggle-label">Theme</span>
 </button>
 
+  </div>
 </nav>
 <div id="titlearea">
 <div id="projectname"><a href="index.html">Pebble App Framework: Device API</a></div>
@@ -223,10 +228,53 @@ Functions</h2></td></tr>
 <tr class="memdesc:gaef88f0efc2274de9f1984658aea37f9b"><td class="mdescLeft">&#160;</td><td class="mdescRight">How many days a month has, with February getting its leap day.  <br /></td></tr>
 <tr class="memitem:ga0b126160626de63678618d54227455ad" id="r_ga0b126160626de63678618d54227455ad"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="group__lib__core.html#ga0b126160626de63678618d54227455ad">date_first_wday</a> (int wday, int mday)</td></tr>
 <tr class="memdesc:ga0b126160626de63678618d54227455ad"><td class="mdescLeft">&#160;</td><td class="mdescRight">The weekday the 1st of the month lands on, walked back from today's weekday.  <br /></td></tr>
+<tr class="memitem:a38da5b4149acfcc08db3b5d476aef08e" id="r_a38da5b4149acfcc08db3b5d476aef08e"><td class="memItemLeft">static long&#160;</td><td class="memItemRight"><a class="el" href="#a38da5b4149acfcc08db3b5d476aef08e">days_before_year</a> (int year)</td></tr>
+<tr class="memdesc:a38da5b4149acfcc08db3b5d476aef08e"><td class="mdescLeft">&#160;</td><td class="mdescRight">How many days come before January 1st of a year, counted from a fixed start long ago.  <br /></td></tr>
+<tr class="memitem:gae9adb897098ef8db9dd81af486e8d1b2" id="r_gae9adb897098ef8db9dd81af486e8d1b2"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="group__lib__core.html#gae9adb897098ef8db9dd81af486e8d1b2">date_days_between</a> (int year_from, int yday_from, int year_to, int yday_to)</td></tr>
+<tr class="memdesc:gae9adb897098ef8db9dd81af486e8d1b2"><td class="mdescLeft">&#160;</td><td class="mdescRight">How many days it is from one date to another, counting leap years, so a gap across New Year comes out right.  <br /></td></tr>
+<tr class="memitem:a3e0fa6934d332db5da59b104239f5d6e" id="r_a3e0fa6934d332db5da59b104239f5d6e"><td class="memItemLeft">static int&#160;</td><td class="memItemRight"><a class="el" href="#a3e0fa6934d332db5da59b104239f5d6e">field_at</a> (const char *format, const char *fields)</td></tr>
+<tr class="memdesc:a3e0fa6934d332db5da59b104239f5d6e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Where the first of a set of strftime fields sits in a format.  <br /></td></tr>
+<tr class="memitem:ga279977b474ba4fb4f1441ee81f4d7eaa" id="r_ga279977b474ba4fb4f1441ee81f4d7eaa"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="group__lib__core.html#ga279977b474ba4fb4f1441ee81f4d7eaa">date_format_day_first</a> (const char *format)</td></tr>
+<tr class="memdesc:ga279977b474ba4fb4f1441ee81f4d7eaa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether a strftime date format puts the day before the month.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Pure calendar math, host-testable off-device. </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="a38da5b4149acfcc08db3b5d476aef08e" name="a38da5b4149acfcc08db3b5d476aef08e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a38da5b4149acfcc08db3b5d476aef08e">&#9670;&#160;</a></span>days_before_year()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">long days_before_year </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>year</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>How many days come before January 1st of a year, counted from a fixed start long ago. </p>
+<p>Only the difference between two of these means anything.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">year</td><td>The full year (2026, not 126). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The days before the year starts. </dd></dl>
+
+</div>
+</div>
 <a id="a1a6b972504fbe2691560543745c1f5ce" name="a1a6b972504fbe2691560543745c1f5ce"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a1a6b972504fbe2691560543745c1f5ce">&#9670;&#160;</a></span>dec31_wday()</h2>
 
@@ -258,6 +306,46 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The weekday, 0 Sunday to 6 Saturday. </dd></dl>
+
+</div>
+</div>
+<a id="a3e0fa6934d332db5da59b104239f5d6e" name="a3e0fa6934d332db5da59b104239f5d6e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3e0fa6934d332db5da59b104239f5d6e">&#9670;&#160;</a></span>field_at()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int field_at </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>format</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>fields</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Where the first of a set of strftime fields sits in a format. </p>
+<p>It looks by hand, since the firmware does not export strstr and linking it costs over 1 KB. A doubled percent is a plain percent sign, so it is stepped over.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">format</td><td>The date format. </td></tr>
+    <tr><td class="paramname">fields</td><td>The field letters to look for, such as "de". </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The position of the first match, or -1 when none is there. </dd></dl>
 
 </div>
 </div>

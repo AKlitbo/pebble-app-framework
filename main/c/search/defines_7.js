@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['icon_5fcache_5fmax_0',['ICON_CACHE_MAX',['../icon__cache_8c.html#a25fec78ed8dc40aafa0ee6173a93e661',1,'icon_cache.c']]],
-  ['inbox_5fcomplete_5fmax_1',['INBOX_COMPLETE_MAX',['../appmessage_8c.html#ac83cbad686c149f4be2c8eeac589ca97',1,'appmessage.c']]]
+  ['lib_5flog_0',['LIB_LOG',['../log_8h.html#a984779ffdd3e10daa7f4af0b2d40c8f4',1,'log.h']]],
+  ['long_5ftext_5fslots_1',['LONG_TEXT_SLOTS',['../appmessage_8c.html#a607bc5e3a81b20d34dfbfb01427b83b5',1,'appmessage.c']]]
 ];

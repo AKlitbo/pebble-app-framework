@@ -20,6 +20,8 @@ var dir_24e1901d938447468b1b02606c23c789 =
     [ "phone_store.h", "phone__store_8h.html", "phone__store_8h" ],
     [ "quote_store.c", "quote__store_8c.html", "quote__store_8c" ],
     [ "quote_store.h", "quote__store_8h.html", "quote__store_8h" ],
+    [ "readings_store.c", "readings__store_8c.html", "readings__store_8c" ],
+    [ "readings_store.h", "readings__store_8h.html", "readings__store_8h" ],
     [ "stock_store.c", "stock__store_8c.html", "stock__store_8c" ],
     [ "stock_store.h", "stock__store_8h.html", "stock__store_8h" ],
     [ "store_cadence.c", "store__cadence_8c.html", "store__cadence_8c" ],

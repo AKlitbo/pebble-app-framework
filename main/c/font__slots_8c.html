@@ -74,36 +74,40 @@
   })();
 </script>
 <!-- site-bar head -->
+<link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="../site-bar.css">
 <!-- /site-bar head -->
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
 <nav class="site-bar" aria-label="Docs site">
-  <a class="site-bar-home" href="../index.html">
-    <img src="../logo.svg" alt="" width="22" height="22" />
-    <span>Pebble App Framework</span>
-  </a>
-  <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
-    <option value="main" selected>main</option>
-  </select>
-  <div class="site-bar-links">
-    <a data-section="how" href="../how/index.html">How It Works</a>
-    <a data-section="paf" href="../paf/index.html">CLI</a>
-    <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
-    <a data-section="ts" href="../ts/index.html">Phone API</a>
-    <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
-    <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
-  </div>
-  <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework">
-    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-      <path
-        d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
-      />
-    </svg>
-    <span>GitHub</span>
-  </a>
-  <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
+  <a class="site-bar-home" href="../index.html">Pebble App Framework</a>
+  <span class="site-bar-hatch" aria-hidden="true"></span>
+  <details class="site-bar-sections" open>
+    <summary><span class="site-bar-here">Device API</span><span class="site-bar-fold">Sections</span></summary>
+    <div class="site-bar-links">
+      <a data-section="how" href="../how/index.html">How It Works</a>
+      <a data-section="paf" href="../paf/index.html">CLI</a>
+      <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
+      <a data-section="ts" href="../ts/index.html">Phone API</a>
+      <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
+      <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
+    </div>
+  </details>
+  <script src="../site-bar.js"></script>
+  <div class="site-bar-tools">
+    <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
+      <option value="main" selected>main</option>
+    </select>
+    <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <path
+          d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
+        />
+      </svg>
+      <span>GitHub</span>
+    </a>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
   <svg viewBox="0 0 14 14" aria-hidden="true">
     <rect class="edge" x="0.75" y="0.75" width="12.5" height="12.5" />
     <rect class="theme-toggle-lit" x="3" y="3" width="4" height="8" />
@@ -111,6 +115,7 @@
   <span class="theme-toggle-label">Theme</span>
 </button>
 
+  </div>
 </nav>
 <div id="titlearea">
 <div id="projectname"><a href="index.html">Pebble App Framework: Device API</a></div>
@@ -206,6 +211,8 @@ Functions</h2></td></tr>
 <tr class="memdesc:aaba2760c52c953a22311190466860124"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether a slot id is inside the tables.  <br /></td></tr>
 <tr class="memitem:gae543e3b227da62b3b310c4c08d6190da" id="r_gae543e3b227da62b3b310c4c08d6190da"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group__lib__core.html#gae543e3b227da62b3b310c4c08d6190da">font_slots_put</a> (const <a class="el" href="structFontSlots.html">FontSlots</a> *slots, int id, void *handle, bool owned)</td></tr>
 <tr class="memdesc:gae543e3b227da62b3b310c4c08d6190da"><td class="mdescLeft">&#160;</td><td class="mdescRight">Puts a font in a slot, overwriting whatever it held without freeing it.  <br /></td></tr>
+<tr class="memitem:a7b934562bbf80d7f857049153c8dd9ba" id="r_a7b934562bbf80d7f857049153c8dd9ba"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#a7b934562bbf80d7f857049153c8dd9ba">put_loaded</a> (const <a class="el" href="structFontSlots.html">FontSlots</a> *slots, uint32_t *resources, int id, uint32_t resource, void *handle)</td></tr>
+<tr class="memdesc:a7b934562bbf80d7f857049153c8dd9ba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes a font that was just loaded into a slot, or empties the slot when the load failed.  <br /></td></tr>
 <tr class="memitem:gada066b8fbc1e5c66d9251183dddc6d33" id="r_gada066b8fbc1e5c66d9251183dddc6d33"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="group__lib__core.html#gada066b8fbc1e5c66d9251183dddc6d33">font_slots_load</a> (const <a class="el" href="structFontSlots.html">FontSlots</a> *slots, uint32_t *resources, int id, uint32_t resource, <a class="el" href="group__lib__core.html#ga7c9edfdde131dda8d1f2cfcd8d5414c6">FontSlotLoad</a> load)</td></tr>
 <tr class="memdesc:gada066b8fbc1e5c66d9251183dddc6d33"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loads a font into a slot and records the resource it came from.  <br /></td></tr>
 <tr class="memitem:aed7f12130741ae328292a038e272f9ff" id="r_aed7f12130741ae328292a038e272f9ff"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#aed7f12130741ae328292a038e272f9ff">let_go</a> (const <a class="el" href="structFontSlots.html">FontSlots</a> *slots, int id, <a class="el" href="group__lib__core.html#ga82fc7dd46c44db9ab4043cc891631c8f">FontSlotUnload</a> unload)</td></tr>
@@ -260,6 +267,63 @@ Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a id="a7b934562bbf80d7f857049153c8dd9ba" name="a7b934562bbf80d7f857049153c8dd9ba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7b934562bbf80d7f857049153c8dd9ba">&#9670;&#160;</a></span>put_loaded()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool put_loaded </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structFontSlots.html">FontSlots</a> *</td>          <td class="paramname"><span class="paramname"><em>slots</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t *</td>          <td class="paramname"><span class="paramname"><em>resources</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>id</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>resource</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>handle</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Writes a font that was just loaded into a slot, or empties the slot when the load failed. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">slots</td><td>The registry's tables. </td></tr>
+    <tr><td class="paramname">resources</td><td>One resource id a slot. </td></tr>
+    <tr><td class="paramname">id</td><td>The slot. </td></tr>
+    <tr><td class="paramname">resource</td><td>The resource the font was loaded from. </td></tr>
+    <tr><td class="paramname">handle</td><td>The loaded font, or NULL when the load failed. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>true when there is a font to write. </dd></dl>
 
 </div>
 </div>

@@ -18,38 +18,41 @@
 <link rel="icon" href="../../../../../favicon.svg" type="image/svg+xml">
 <script src="../../../../../theme.js"></script>
 <script src="../../../../../versions.js"></script>
+<link rel="stylesheet" href="../../../../../tokens.css">
 <link rel="stylesheet" href="../../../../../site-bar.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
 <link rel="stylesheet" href="../../../../../coverage.css">
 <!-- /site-bar head -->
 </head>
     
 <body>
 <nav class="site-bar" aria-label="Docs site">
-  <a class="site-bar-home" href="../../../../../index.html">
-    <img src="../../../../../logo.svg" alt="" width="22" height="22" />
-    <span>Pebble App Framework</span>
-  </a>
-  <select class="site-bar-version" aria-label="Docs version" data-root="../../../../../" disabled>
-    <option value="main" selected>main</option>
-  </select>
-  <div class="site-bar-links">
-    <a data-section="how" href="../../../../../how/index.html">How It Works</a>
-    <a data-section="paf" href="../../../../../paf/index.html">CLI</a>
-    <a data-section="c" href="../../../../../c/index.html">Device API</a>
-    <a data-section="ts" href="../../../../../ts/index.html">Phone API</a>
-    <a data-section="coverage-c" href="../../../../../coverage/c/index.html">C Coverage</a>
-    <a data-section="coverage-ts" aria-current="location" href="../../../../../coverage/ts/index.html">TS Coverage</a>
-  </div>
-  <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework">
-    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-      <path
-        d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
-      />
-    </svg>
-    <span>GitHub</span>
-  </a>
-  <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
+  <a class="site-bar-home" href="../../../../../index.html">Pebble App Framework</a>
+  <span class="site-bar-hatch" aria-hidden="true"></span>
+  <details class="site-bar-sections" open>
+    <summary><span class="site-bar-here">TS Coverage</span><span class="site-bar-fold">Sections</span></summary>
+    <div class="site-bar-links">
+      <a data-section="how" href="../../../../../how/index.html">How It Works</a>
+      <a data-section="paf" href="../../../../../paf/index.html">CLI</a>
+      <a data-section="c" href="../../../../../c/index.html">Device API</a>
+      <a data-section="ts" href="../../../../../ts/index.html">Phone API</a>
+      <a data-section="coverage-c" href="../../../../../coverage/c/index.html">C Coverage</a>
+      <a data-section="coverage-ts" aria-current="location" href="../../../../../coverage/ts/index.html">TS Coverage</a>
+    </div>
+  </details>
+  <script src="../../../../../site-bar.js"></script>
+  <div class="site-bar-tools">
+    <select class="site-bar-version" aria-label="Docs version" data-root="../../../../../" disabled>
+      <option value="main" selected>main</option>
+    </select>
+    <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <path
+          d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
+        />
+      </svg>
+      <span>GitHub</span>
+    </a>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
   <svg viewBox="0 0 14 14" aria-hidden="true">
     <rect class="edge" x="0.75" y="0.75" width="12.5" height="12.5" />
     <rect class="theme-toggle-lit" x="3" y="3" width="4" height="8" />
@@ -57,6 +60,7 @@
   <span class="theme-toggle-label">Theme</span>
 </button>
 
+  </div>
 </nav>
 <div class='wrapper'>
     <div class='pad1'>
@@ -518,7 +522,75 @@
 <a name='L412'></a><a href='#L412'>412</a>
 <a name='L413'></a><a href='#L413'>413</a>
 <a name='L414'></a><a href='#L414'>414</a>
-<a name='L415'></a><a href='#L415'>415</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L415'></a><a href='#L415'>415</a>
+<a name='L416'></a><a href='#L416'>416</a>
+<a name='L417'></a><a href='#L417'>417</a>
+<a name='L418'></a><a href='#L418'>418</a>
+<a name='L419'></a><a href='#L419'>419</a>
+<a name='L420'></a><a href='#L420'>420</a>
+<a name='L421'></a><a href='#L421'>421</a>
+<a name='L422'></a><a href='#L422'>422</a>
+<a name='L423'></a><a href='#L423'>423</a>
+<a name='L424'></a><a href='#L424'>424</a>
+<a name='L425'></a><a href='#L425'>425</a>
+<a name='L426'></a><a href='#L426'>426</a>
+<a name='L427'></a><a href='#L427'>427</a>
+<a name='L428'></a><a href='#L428'>428</a>
+<a name='L429'></a><a href='#L429'>429</a>
+<a name='L430'></a><a href='#L430'>430</a>
+<a name='L431'></a><a href='#L431'>431</a>
+<a name='L432'></a><a href='#L432'>432</a>
+<a name='L433'></a><a href='#L433'>433</a>
+<a name='L434'></a><a href='#L434'>434</a>
+<a name='L435'></a><a href='#L435'>435</a>
+<a name='L436'></a><a href='#L436'>436</a>
+<a name='L437'></a><a href='#L437'>437</a>
+<a name='L438'></a><a href='#L438'>438</a>
+<a name='L439'></a><a href='#L439'>439</a>
+<a name='L440'></a><a href='#L440'>440</a>
+<a name='L441'></a><a href='#L441'>441</a>
+<a name='L442'></a><a href='#L442'>442</a>
+<a name='L443'></a><a href='#L443'>443</a>
+<a name='L444'></a><a href='#L444'>444</a>
+<a name='L445'></a><a href='#L445'>445</a>
+<a name='L446'></a><a href='#L446'>446</a>
+<a name='L447'></a><a href='#L447'>447</a>
+<a name='L448'></a><a href='#L448'>448</a>
+<a name='L449'></a><a href='#L449'>449</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -947,6 +1019,7 @@ import type { CalendarEvent } from '../calendar/ical';
 import type { StockQuote } from '../stock/util';
 import type { WeatherResult } from '../weather/util';
 import type { FeatureContext, FeatureHooks } from '../pkjs/feature';
+import type { ReadingsControls } from './readings';
 &nbsp;
 /** The words of a `shortText` or a `longText`. The plugin guide sizes a `shortText` at about 7 characters. */
 export interface TextShape {
@@ -1003,10 +1076,10 @@ export interface SeriesShape {
 }
 &nbsp;
 /**
- * A colour bitmap in the watch's own 4-bit palettized layout, with both parts in base64. The pixels
- * go two to a byte with the even x in the high nibble, and each row is padded to a whole byte. The
- * palette is up to 16 GColor8 bytes. A plugin sends one only to a subscription that asks for images
- * with `iconPixelSize`, at about that size.
+ * A bitmap in the watch's own 4-bit colour-table layout, with both parts in base64. The pixels go two
+ * to a byte with the even x in the high nibble, and each row is padded to a whole byte. The palette
+ * is up to 16 GColor8 bytes. A plugin sends one only to a subscription that asks for images with
+ * `iconPixelSize`, at about that size.
  */
 export interface ImageShape {
   pixels?: string;
@@ -1015,14 +1088,22 @@ export interface ImageShape {
   height?: number;
 }
 &nbsp;
+/**
+ * A glyph in the same layout as `ImageShape`, meant as one ink on a see-through ground that a face
+ * tints to its own colours. The Pebble app does not hold a plugin to two palette entries, so a face
+ * tints every entry that is not see-through rather than swapping two. A property that also has a
+ * colour version offers it as an `image` beside this. A plugin sends one only to a subscription that
+ * asks for images with `iconPixelSize`.
+ */
+export type IconShape = ImageShape;
+&nbsp;
 /** The names of the shapes the readers know, the way an update and a manifest spell them. */
-export type ShapeName = 'shortText' | 'longText' | 'numericValue' | 'timestamp' | 'boolean' | 'series' | 'image';
+export type ShapeName = 'shortText' | 'longText' | 'numericValue' | 'timestamp' | 'boolean' | 'series' | 'image' | 'icon';
 &nbsp;
 /**
  * One property of an instance, offered in any of its shapes.
  *
  * A plugin sends the shapes it has, so a temperature can come as text and as a number side by side.
- * The `icon` shape is left out, since nothing here asks for one.
  */
 export interface SourceProperty {
   shortText?: TextShape;
@@ -1032,6 +1113,7 @@ export interface SourceProperty {
   boolean?: BooleanShape;
   series?: SeriesShape;
   image?: ImageShape;
+  icon?: IconShape;
 }
 &nbsp;
 /** A size in pixels, which a subscription asks a plugin's images at. */
@@ -1065,6 +1147,24 @@ export interface SourceDeclaration {
   category?: string;
   items?: string[];
   properties?: Record&lt;string, string[] | undefined&gt;;
+  /** Whether the source can answer with more than one instance, such as several weather places. */
+  supportsMultiple?: boolean;
+  /**
+   * The permissions a caller has to have been granted before it may read the source, such as `Calendar`.
+   * A manifest can write each one as its name or as an object, and `Pebble.enumeratePlugins()` lists
+   * them as objects, so `permissionNames` reads either.
+   */
+  callerPermissions?: (string | SourcePermission)[];
+}
+&nbsp;
+/** One permission as the Pebble app lists it, with its name and the parts a manifest can add. */
+export interface SourcePermission {
+  name?: string;
+  parameters?: Record&lt;string, string[]&gt;;
+  /** The uuid of the plugin that defines it, for a permission that is not one of the Pebble app's own. */
+  plugin?: string;
+  reason?: string;
+  required?: boolean;
 }
 &nbsp;
 /** One installed plugin, as `Pebble.enumeratePlugins()` lists it. */
@@ -1111,6 +1211,13 @@ export interface SubscriptionOptions {
    * next 10 calendar events. A Pebble app from before 2.0.0 reads no limit and leaves it alone.
    */
   limit?: number;
+  /**
+   * The one plugin to read the source from, by its uuid, lowercase and dashed. Left out, the Pebble app
+   * picks the wearer's preferred plugin for the item. The Pebble app only takes it as a preference and
+   * answers from another plugin when this one is gone, so with it set the unit goes to no plugin when
+   * the list lacks it, and ends a subscription another plugin answers.
+   */
+  plugin?: string;
   /** Gets each update the plugin sends. */
   onUpdate(envelope: SourceEnvelope): void;
   /** Gets each error, and `noPlugin` on every start that finds nothing serving the item, but once across the retries after it. */
@@ -1121,6 +1228,13 @@ export interface SubscriptionOptions {
    * than a window, for a source nothing on the watch waits on.
    */
   quickRetry?: boolean;
+  /**
+   * Whether the unit saves its state for the settings page, under `pluginSource:&lt;category&gt;/&lt;item&gt;`. On
+   * unless set to false. A unit that is not the kind's own, such as a reading a Complication slot
+   * shows, keeps its state in memory instead, so it never writes over the state the kind's own
+   * settings page reads.
+   */
+  saveState?: boolean;
 }
 &nbsp;
 /** One feature's live subscription, as subscription.ts builds it. */
@@ -1148,7 +1262,7 @@ export interface SourceSubscription {
   /** Whether a subscription is running that the phone has not ended. */
   live(): boolean;
   /**
-   * The installed plugins, an empty list when the phone has none or no plugin calls at all, or null
+   * The installed plugins, an empty list when the phone has none or has no plugin calls, or null
    * when its list call throws or answers with something that is not a list. Unreadable is not empty,
    * since the phone may still route a subscription to a plugin it would not list.
    */
@@ -1204,21 +1318,6 @@ export interface WeatherControls extends FetchControls&lt;WeatherResult&gt; {
   savePending(): boolean;
 }
 &nbsp;
-/** What the calendar feature hands its plugin driver. */
-export type CalendarControls = FetchControls&lt;CalendarEvent[]&gt;;
-&nbsp;
-/** What the stock feature hands its plugin driver, beside the fetch controls. */
-export interface StockControls extends FetchControls&lt;StockQuote[]&gt; {
-  /** Every stock setting whose change is worth a refetch after a save, the feature's `STOCK_KEYS`. */
-  settingKeys: string[];
-  /**
-   * Lets go of the strip and the stamps kept for the provider's old settings, and drops a round still
-   * out, as a save that changed them does on a face without plugins. The forced refetch after it then
-   * goes past the quota gate.
-   */
-  forgetFetched(): void;
-}
-&nbsp;
 /**
  * What the weather feature gets from a face built with `PLUGIN_WEATHER`.
  *
@@ -1237,27 +1336,19 @@ export interface WeatherPlugins {
   driver(context: FeatureContext, controls: WeatherControls): FeatureHooks | null;
 }
 &nbsp;
-/** The calendar's plugin mode, as its driver hands it back. */
-export interface CalendarDriver {
-  /** The hooks the feature hands the app. */
-  hooks: FeatureHooks;
-  /** Whether an iCal round with no link sends nothing rather than an empty agenda, for now. */
-  holdsEmptyAgenda(): boolean;
-}
-&nbsp;
 /**
  * What the calendar feature gets from a face built with `PLUGIN_CALENDAR`. It is null in
  * plugin-sources/index for a face built without the define, as weather's is.
  */
 export interface CalendarPlugins {
   /**
-   * Runs the calendar in plugin mode beside the feature's own iCal rounds.
+   * Reads the calendar events from a calendar plugin.
    *
    * @param context What the app shared with the feature.
-   * @param controls The feature's send and iCal rounds.
-   * @return The hooks and the agenda hold.
+   * @param controls The feature's send, which takes the events the agenda shows.
+   * @return The hooks the feature hands the app.
    */
-  driver(context: FeatureContext, controls: CalendarControls): CalendarDriver;
+  driver(context: FeatureContext, controls: ReadingControls&lt;CalendarEvent[]&gt;): FeatureHooks;
 }
 &nbsp;
 /**
@@ -1266,13 +1357,28 @@ export interface CalendarPlugins {
  */
 export interface StockPlugins {
   /**
-   * Runs the stocks in plugin mode beside the feature's own provider rounds.
+   * Reads stock quotes from a stock plugin.
    *
    * @param context What the app shared with the feature.
-   * @param controls The feature's send and provider rounds.
+   * @param controls The feature's send, which takes the quotes in the plugin's order.
    * @return The hooks the feature hands the app.
    */
-  driver(context: FeatureContext, controls: StockControls): FeatureHooks;
+  driver(context: FeatureContext, controls: ReadingControls&lt;StockQuote[]&gt;): FeatureHooks;
+}
+&nbsp;
+/**
+ * What the readings feature gets from a face built with `PLUGIN_READINGS`. It is null in
+ * plugin-sources/index for a face built without the define.
+ */
+export interface ReadingsPlugins {
+  /**
+   * Follows the wearer's complication picks and reads the plugins behind them.
+   *
+   * @param context What the app shared with the feature.
+   * @param controls How the feature sends the strip and the icons, and the face's fonts and icon size.
+   * @return The hooks the feature hands the app.
+   */
+  driver(context: FeatureContext, controls: ReadingsControls): FeatureHooks;
 }
 &nbsp;
 /**
@@ -1307,7 +1413,7 @@ export interface PhonePlugins {
 }
 &nbsp;
 /**
- * Now playing art, checked and ready to pack. The pixels are the watch's own 4-bit palettized bitmap,
+ * Now playing art, checked and ready to pack. The pixels are the watch's own 4-bit colour-table bitmap,
  * two to a byte with the even x in the high nibble and each row padded to a whole byte, and the
  * palette holds one GColor8 byte for each colour.
  */
@@ -1353,7 +1459,7 @@ export interface MusicPlugins {
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-21T22:54:26.303Z
+                at 2026-12-27T01:16:19.780Z
             </div>
         <script src="../../../prettify.js"></script>
         <script>

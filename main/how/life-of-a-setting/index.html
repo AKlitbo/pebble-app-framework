@@ -9,41 +9,39 @@
     <script src="../../versions.js"></script>
     <script src="../../diagrams.js" defer></script>
     <script src="../../side-nav.js" defer></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap"
-    />
+    <link rel="stylesheet" href="../../tokens.css" />
     <link rel="stylesheet" href="../../site.css" />
     <link rel="stylesheet" href="../../site-bar.css" />
   </head>
   <body>
     <nav class="site-bar" aria-label="Docs site">
-  <a class="site-bar-home" href="../../index.html">
-    <img src="../../logo.svg" alt="" width="22" height="22" />
-    <span>Pebble App Framework</span>
-  </a>
-  <select class="site-bar-version" aria-label="Docs version" data-root="../../" disabled>
-    <option value="main" selected>main</option>
-  </select>
-  <div class="site-bar-links">
-    <a data-section="how" aria-current="location" href="../../how/index.html">How It Works</a>
-    <a data-section="paf" href="../../paf/index.html">CLI</a>
-    <a data-section="c" href="../../c/index.html">Device API</a>
-    <a data-section="ts" href="../../ts/index.html">Phone API</a>
-    <a data-section="coverage-c" href="../../coverage/c/index.html">C Coverage</a>
-    <a data-section="coverage-ts" href="../../coverage/ts/index.html">TS Coverage</a>
-  </div>
-  <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework">
-    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-      <path
-        d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
-      />
-    </svg>
-    <span>GitHub</span>
-  </a>
-  <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
+  <a class="site-bar-home" href="../../index.html">Pebble App Framework</a>
+  <span class="site-bar-hatch" aria-hidden="true"></span>
+  <details class="site-bar-sections" open>
+    <summary><span class="site-bar-here">How It Works</span><span class="site-bar-fold">Sections</span></summary>
+    <div class="site-bar-links">
+      <a data-section="how" aria-current="location" href="../../how/index.html">How It Works</a>
+      <a data-section="paf" href="../../paf/index.html">CLI</a>
+      <a data-section="c" href="../../c/index.html">Device API</a>
+      <a data-section="ts" href="../../ts/index.html">Phone API</a>
+      <a data-section="coverage-c" href="../../coverage/c/index.html">C Coverage</a>
+      <a data-section="coverage-ts" href="../../coverage/ts/index.html">TS Coverage</a>
+    </div>
+  </details>
+  <script src="../../site-bar.js"></script>
+  <div class="site-bar-tools">
+    <select class="site-bar-version" aria-label="Docs version" data-root="../../" disabled>
+      <option value="main" selected>main</option>
+    </select>
+    <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <path
+          d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
+        />
+      </svg>
+      <span>GitHub</span>
+    </a>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
   <svg viewBox="0 0 14 14" aria-hidden="true">
     <rect class="edge" x="0.75" y="0.75" width="12.5" height="12.5" />
     <rect class="theme-toggle-lit" x="3" y="3" width="4" height="8" />
@@ -51,6 +49,7 @@
   <span class="theme-toggle-label">Theme</span>
 </button>
 
+  </div>
 </nav>
 
     <div class="wrap">
@@ -64,6 +63,7 @@
 <li class="current"><a href="../../how/life-of-a-setting/" aria-current="page">The Life of a Setting</a></li>
 <li><a href="../../how/phone-side/">The Phone Side</a></li>
 <li><a href="../../how/settings-page/">The Settings Page</a></li>
+<li><a href="../../how/own-settings-page/">A Face&#39;s Own Settings Page</a></li>
 <li><a href="../../how/plugin-sources/">Pebble App Plugins</a></li>
 <li><a href="../../how/plugin-apps/">Plugin Apps</a></li>
 <li><a href="../../how/settings-on-the-watch/">Settings on the Watch</a></li>
@@ -84,6 +84,7 @@
 <li><a href="../../how/calendar-store/">The Calendar Store</a></li>
 <li><a href="../../how/health-store/">The Health Store</a></li>
 <li><a href="../../how/phone-and-music-stores/">The Phone and Music Stores</a></li>
+<li><a href="../../how/readings-store/">The Readings Store</a></li>
 </ul>
 <h3>Clock and Sky</h3>
 <ul>
@@ -110,12 +111,12 @@
 <li><a href="../../how/fitting-text/">Fitting Text</a></li>
 <li><a href="../../how/numbers-and-units/">Numbers and Units</a></li>
 <li><a href="../../how/vibrations/">Vibrations</a></li>
+<li><a href="../../how/wrist-wake/">Wrist Wake</a></li>
 </ul>
 <h3>Plugins</h3>
 <ul>
 <li><a href="../../how/icons-plugin/">The Icons Plugin</a></li>
 <li><a href="../../how/frame-plugin/">The Frame Plugin</a></li>
-<li><a href="../../how/served-frames/">Served Frames</a></li>
 <li><a href="../../how/thumbnails-plugin/">The Thumbnails Plugin</a></li>
 <li><a href="../../how/dev-plugin/">The Dev Plugin</a></li>
 </ul>
@@ -129,7 +130,6 @@
 </details>
         <main class="page">
           <h1>The Life of a Setting</h1>
-          
           <div class="readme"><p>This page follows one setting from the settings page to the watch redrawing. Along the way the framework handles the parts a face would otherwise write for itself: one queue for every message to the watch, a check on every value as it lands, a single flash write per save, and the settings put back after a reinstall. The example is a face&#39;s theme, a choice of nine, but every setting takes the same road.</p>
 <p>It starts on the settings page, which is built with Clay and shown in the phone app&#39;s web view. From there it goes to the phone code, the face&#39;s PebbleKit JS running inside the Pebble app, and then to the watch, which keeps every setting in one block of flash and redraws from it.</p>
 <pre class="mermaid">sequenceDiagram
@@ -138,15 +138,15 @@
   participant Phone as Phone Code
   participant Watch
   participant Face
-  Wearer-&gt;&gt;Page: picks a frame, presses Save
+  Wearer-&gt;&gt;Page: picks a theme, presses Save
   Page-&gt;&gt;Phone: webviewclosed, with the page&#39;s values
   Phone-&gt;&gt;Phone: saves them as clay-settings
   Phone-&gt;&gt;Watch: one AppMessage, through the send queue
   Watch-&gt;&gt;Watch: settings_apply_inbox, then settings_save
   Watch-&gt;&gt;Face: on_settings_changed
-  Face-&gt;&gt;Face: loads the new frame and rebuilds the screen</pre>
+  Face-&gt;&gt;Face: loads the new theme and rebuilds the screen</pre>
 <h2 id="on-the-settings-page">On the Settings Page</h2>
-<p>The face builds its page with <code>buildConfig</code> from <a href="https://github.com/AKlitbo/pebble-app-framework/blob/1f929425359d9b519bee9267e709ea77da9295bf/src/ts/pkjs/config-builder.ts"><code>config-builder.ts</code></a>. It hands over what it needs, such as the list of themes, and <code>buildConfig</code> lays out the standard sections in a fixed order, ending with a <strong>Save &amp; Apply to Watch</strong> button. The theme becomes a select:</p>
+<p>The face builds its page with <code>buildConfig</code> from <a href="https://github.com/AKlitbo/pebble-app-framework/blob/4732391b31ccf84f49cb07b689186ecb35f0c7f4/src/ts/pkjs/config-builder.ts" target="_blank" rel="noopener noreferrer"><code>config-builder.ts</code></a>. It hands over what it needs, such as the list of themes, and <code>buildConfig</code> lays out the standard sections in a fixed order, ending with a <strong>Save &amp; Apply to Watch</strong> button. The theme becomes a select:</p>
 <pre class="shiki site" style="background-color:var(--code-background);color:var(--code-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--code-foreground)">{</span></span>
 <span class="line"><span style="color:var(--code-token-string-expression)">  'type'</span><span style="color:var(--code-foreground)">: </span><span style="color:var(--code-token-string-expression)">'select'</span><span style="color:var(--code-token-punctuation)">,</span></span>
 <span class="line"><span style="color:var(--code-token-string-expression)">  'messageKey'</span><span style="color:var(--code-foreground)">: </span><span style="color:var(--code-token-string-expression)">'APPEARANCE_THEME'</span><span style="color:var(--code-token-punctuation)">,</span></span>
@@ -227,7 +227,7 @@
     Watch--&gt;&gt;Phone: every setting the watch holds
     Phone-&gt;&gt;Phone: saves them as clay-settings
   end</pre>
-<p>When the phone has none, it copies each value the watch sends for a row on the face&#39;s page, and then each feature&#39;s <code>seeded</code> hook runs on those settings before they are saved. A hook can set a value the page has no row for, such as the calendar&#39;s plugin choice, whose select only appears when the page opens. It can also take out a value that no longer makes sense on this phone, such as a weather provider that needs an API key the phone does not hold, since the key never reaches the watch. Everything a hook sets is saved with the rest. A hook that throws is skipped, and the settings are still saved. <a href="../../how/plugin-sources/#keeping-the-choice-through-a-reset">Keeping the Choice through a Reset</a> covers the hooks the plugin sources supply.</p>
+<p>When the phone has none, it copies each value the watch sends for a row on the face&#39;s page, and then each feature&#39;s <code>seeded</code> hook runs on those settings before they are saved. A hook can set a value the page has no row for. It can also take out a value that no longer makes sense on this phone, such as a weather provider that needs an API key the phone does not hold, since the key never reaches the watch. Everything a hook sets is saved with the rest. A hook that throws is skipped, and the settings are still saved. <a href="../../how/plugin-sources/#keeping-the-choice-through-a-reset">Keeping the Choice through a Reset</a> covers the hooks the plugin sources supply.</p>
 <p>The phone keeps the settings for good. Until the restore lands, the watch saves nothing to flash, which <a href="../../how/settings-on-the-watch/#the-fresh-state">Settings on the Watch</a> explains. A restore also skips the unit conversion, since the reading on the watch was fetched in the restored unit already.</p>
 </div>
           <nav class="page-steps" aria-label="Previous and next pages">
@@ -243,6 +243,9 @@
       <div class="section-label">Project</div>
       <a href="../../changelog/"><span>Changelog</span><span>CHANGELOG.md</span></a>
       <a href="../../notices/"><span>Third-Party Notices</span><span>NOTICES.md</span></a>
+      <a href="https://aklitbo.github.io/pebble-watchface-configuration/" target="_blank" rel="noopener noreferrer"
+        ><span>Settings Site</span><span>pebble-watchface-configuration ↗</span></a
+      >
     </div>
     <div class="foot-col">
       <div class="section-label">Licence Options (Choose One)</div>
@@ -251,8 +254,8 @@
     </div>
   </div>
   <div class="foot-base">
-    <a href="https://github.com/AKlitbo/pebble-app-framework">AKlitbo/pebble-app-framework</a>
-    <span>Built from main</span>
+    <a href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">AKlitbo/pebble-app-framework</a>
+    <span>v7.7.0 · main @ 4732391 · built 2026-12-27</span>
   </div>
 </footer>
 

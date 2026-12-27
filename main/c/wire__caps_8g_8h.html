@@ -74,36 +74,40 @@
   })();
 </script>
 <!-- site-bar head -->
+<link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="../site-bar.css">
 <!-- /site-bar head -->
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
 <nav class="site-bar" aria-label="Docs site">
-  <a class="site-bar-home" href="../index.html">
-    <img src="../logo.svg" alt="" width="22" height="22" />
-    <span>Pebble App Framework</span>
-  </a>
-  <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
-    <option value="main" selected>main</option>
-  </select>
-  <div class="site-bar-links">
-    <a data-section="how" href="../how/index.html">How It Works</a>
-    <a data-section="paf" href="../paf/index.html">CLI</a>
-    <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
-    <a data-section="ts" href="../ts/index.html">Phone API</a>
-    <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
-    <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
-  </div>
-  <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework">
-    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-      <path
-        d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
-      />
-    </svg>
-    <span>GitHub</span>
-  </a>
-  <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
+  <a class="site-bar-home" href="../index.html">Pebble App Framework</a>
+  <span class="site-bar-hatch" aria-hidden="true"></span>
+  <details class="site-bar-sections" open>
+    <summary><span class="site-bar-here">Device API</span><span class="site-bar-fold">Sections</span></summary>
+    <div class="site-bar-links">
+      <a data-section="how" href="../how/index.html">How It Works</a>
+      <a data-section="paf" href="../paf/index.html">CLI</a>
+      <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
+      <a data-section="ts" href="../ts/index.html">Phone API</a>
+      <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
+      <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
+    </div>
+  </details>
+  <script src="../site-bar.js"></script>
+  <div class="site-bar-tools">
+    <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
+      <option value="main" selected>main</option>
+    </select>
+    <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <path
+          d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
+        />
+      </svg>
+      <span>GitHub</span>
+    </a>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
   <svg viewBox="0 0 14 14" aria-hidden="true">
     <rect class="edge" x="0.75" y="0.75" width="12.5" height="12.5" />
     <rect class="theme-toggle-lit" x="3" y="3" width="4" height="8" />
@@ -111,6 +115,7 @@
   <span class="theme-toggle-label">Theme</span>
 </button>
 
+  </div>
 </nav>
 <div id="titlearea">
 <div id="projectname"><a href="index.html">Pebble App Framework: Device API</a></div>
@@ -229,6 +234,72 @@ Macros</h2></td></tr>
 <tr class="memitem:a129140ea732c92dc4f1fb958c0bd6487" id="r_a129140ea732c92dc4f1fb958c0bd6487"><td class="memItemLeft"><a id="a129140ea732c92dc4f1fb958c0bd6487" name="a129140ea732c92dc4f1fb958c0bd6487"></a>
 #define&#160;</td><td class="memItemRight"><b>MUSIC_ART_COLOURS_MAX</b>&#160;&#160;&#160;16</td></tr>
 <tr class="memdesc:a129140ea732c92dc4f1fb958c0bd6487"><td class="mdescLeft">&#160;</td><td class="mdescRight">How many colours now playing art's palette can hold. <br /></td></tr>
+<tr class="memitem:ad6753d14f058ba0fa58c068676f7e9d3" id="r_ad6753d14f058ba0fa58c068676f7e9d3"><td class="memItemLeft"><a id="ad6753d14f058ba0fa58c068676f7e9d3" name="ad6753d14f058ba0fa58c068676f7e9d3"></a>
+#define&#160;</td><td class="memItemRight"><b>READINGS_SLOTS_MAX</b>&#160;&#160;&#160;16</td></tr>
+<tr class="memdesc:ad6753d14f058ba0fa58c068676f7e9d3"><td class="mdescLeft">&#160;</td><td class="mdescRight">How many plugin readings the readings strip carries, which a face's complications and Plugin panel fields share. <br /></td></tr>
+<tr class="memitem:a4f48ff971181c87f421c10a5815cbc0f" id="r_a4f48ff971181c87f421c10a5815cbc0f"><td class="memItemLeft"><a id="a4f48ff971181c87f421c10a5815cbc0f" name="a4f48ff971181c87f421c10a5815cbc0f"></a>
+#define&#160;</td><td class="memItemRight"><b>READINGS_COMPLICATIONS</b>&#160;&#160;&#160;5</td></tr>
+<tr class="memdesc:a4f48ff971181c87f421c10a5815cbc0f"><td class="mdescLeft">&#160;</td><td class="mdescRight">How many complications the Pebble app keeps, the slots of a face without Plugin panels. <br /></td></tr>
+<tr class="memitem:ab34f3087223ddb6d04a01a1e2ea6a1bb" id="r_ab34f3087223ddb6d04a01a1e2ea6a1bb"><td class="memItemLeft"><a id="ab34f3087223ddb6d04a01a1e2ea6a1bb" name="ab34f3087223ddb6d04a01a1e2ea6a1bb"></a>
+#define&#160;</td><td class="memItemRight"><b>READINGS_PANELS_MAX</b>&#160;&#160;&#160;16</td></tr>
+<tr class="memdesc:ab34f3087223ddb6d04a01a1e2ea6a1bb"><td class="mdescLeft">&#160;</td><td class="mdescRight">How many Plugin panels a face can place, one watch number each. <br /></td></tr>
+<tr class="memitem:a4c709727a8dc00a429f3ed7ab6b62570" id="r_a4c709727a8dc00a429f3ed7ab6b62570"><td class="memItemLeft"><a id="a4c709727a8dc00a429f3ed7ab6b62570" name="a4c709727a8dc00a429f3ed7ab6b62570"></a>
+#define&#160;</td><td class="memItemRight"><b>READINGS_PANELS_LEN</b>&#160;&#160;&#160;193</td></tr>
+<tr class="memdesc:a4c709727a8dc00a429f3ed7ab6b62570"><td class="mdescLeft">&#160;</td><td class="mdescRight">The READINGS_PANELS text, 192 characters plus its terminator. <br /></td></tr>
+<tr class="memitem:a2ee4ffdd3ed489b04003273b01450f50" id="r_a2ee4ffdd3ed489b04003273b01450f50"><td class="memItemLeft"><a id="a2ee4ffdd3ed489b04003273b01450f50" name="a2ee4ffdd3ed489b04003273b01450f50"></a>
+#define&#160;</td><td class="memItemRight"><b>READINGS_KEPT_LEN</b>&#160;&#160;&#160;1024</td></tr>
+<tr class="memdesc:a2ee4ffdd3ed489b04003273b01450f50"><td class="mdescLeft">&#160;</td><td class="mdescRight">The text the watch keeps its placed Plugin panels in, 1023 UTF-8 bytes plus its terminator. <br /></td></tr>
+<tr class="memitem:a61201e94cb60ef797e3b59024ef38aae" id="r_a61201e94cb60ef797e3b59024ef38aae"><td class="memItemLeft"><a id="a61201e94cb60ef797e3b59024ef38aae" name="a61201e94cb60ef797e3b59024ef38aae"></a>
+#define&#160;</td><td class="memItemRight"><b>READINGS_NAME_LEN</b>&#160;&#160;&#160;17</td></tr>
+<tr class="memdesc:a61201e94cb60ef797e3b59024ef38aae"><td class="mdescLeft">&#160;</td><td class="mdescRight">A reading's instance name, 16 UTF-8 bytes plus its terminator. <br /></td></tr>
+<tr class="memitem:ac3dc5af7278d7e93e7d36202ae31c3d9" id="r_ac3dc5af7278d7e93e7d36202ae31c3d9"><td class="memItemLeft"><a id="ac3dc5af7278d7e93e7d36202ae31c3d9" name="ac3dc5af7278d7e93e7d36202ae31c3d9"></a>
+#define&#160;</td><td class="memItemRight"><b>READINGS_LABEL_LEN</b>&#160;&#160;&#160;17</td></tr>
+<tr class="memdesc:ac3dc5af7278d7e93e7d36202ae31c3d9"><td class="mdescLeft">&#160;</td><td class="mdescRight">A reading's label, 16 UTF-8 bytes plus its terminator. <br /></td></tr>
+<tr class="memitem:af4b45d3f872b825c34e3b8fdc9661d8f" id="r_af4b45d3f872b825c34e3b8fdc9661d8f"><td class="memItemLeft"><a id="af4b45d3f872b825c34e3b8fdc9661d8f" name="af4b45d3f872b825c34e3b8fdc9661d8f"></a>
+#define&#160;</td><td class="memItemRight"><b>READINGS_VALUE_LEN</b>&#160;&#160;&#160;17</td></tr>
+<tr class="memdesc:af4b45d3f872b825c34e3b8fdc9661d8f"><td class="mdescLeft">&#160;</td><td class="mdescRight">A reading's value, 16 UTF-8 bytes plus its terminator. <br /></td></tr>
+<tr class="memitem:a959e65de6b1fe0a47e73ccac238229a3" id="r_a959e65de6b1fe0a47e73ccac238229a3"><td class="memItemLeft"><a id="a959e65de6b1fe0a47e73ccac238229a3" name="a959e65de6b1fe0a47e73ccac238229a3"></a>
+#define&#160;</td><td class="memItemRight"><b>READINGS_UNIT_LEN</b>&#160;&#160;&#160;11</td></tr>
+<tr class="memdesc:a959e65de6b1fe0a47e73ccac238229a3"><td class="mdescLeft">&#160;</td><td class="mdescRight">A reading's unit, 10 UTF-8 bytes plus its terminator. <br /></td></tr>
+<tr class="memitem:afd7da2661f7a79a951b92ecb9535a006" id="r_afd7da2661f7a79a951b92ecb9535a006"><td class="memItemLeft"><a id="afd7da2661f7a79a951b92ecb9535a006" name="afd7da2661f7a79a951b92ecb9535a006"></a>
+#define&#160;</td><td class="memItemRight"><b>READINGS_NOTE_LEN</b>&#160;&#160;&#160;21</td></tr>
+<tr class="memdesc:afd7da2661f7a79a951b92ecb9535a006"><td class="mdescLeft">&#160;</td><td class="mdescRight">A reading's note, 20 UTF-8 bytes plus its terminator. <br /></td></tr>
+<tr class="memitem:a30c5fe043d0a3b8f01b768f1daf4ad67" id="r_a30c5fe043d0a3b8f01b768f1daf4ad67"><td class="memItemLeft"><a id="a30c5fe043d0a3b8f01b768f1daf4ad67" name="a30c5fe043d0a3b8f01b768f1daf4ad67"></a>
+#define&#160;</td><td class="memItemRight"><b>READINGS_NOTE_BREAK</b>&#160;&#160;&#160;124</td></tr>
+<tr class="memdesc:a30c5fe043d0a3b8f01b768f1daf4ad67"><td class="mdescLeft">&#160;</td><td class="mdescRight">The character between a note's two parts, the OF line and its word. <br /></td></tr>
+<tr class="memitem:a9a35d70fdd8fbaf6e85e0f47cc706be7" id="r_a9a35d70fdd8fbaf6e85e0f47cc706be7"><td class="memItemLeft"><a id="a9a35d70fdd8fbaf6e85e0f47cc706be7" name="a9a35d70fdd8fbaf6e85e0f47cc706be7"></a>
+#define&#160;</td><td class="memItemRight"><b>READINGS_ICON_SIDE_MAX</b>&#160;&#160;&#160;32</td></tr>
+<tr class="memdesc:a9a35d70fdd8fbaf6e85e0f47cc706be7"><td class="mdescLeft">&#160;</td><td class="mdescRight">How wide or tall a reading's icon can be, in pixels. <br /></td></tr>
+<tr class="memitem:a42908c53ceb6b2d142ee97da212c874e" id="r_a42908c53ceb6b2d142ee97da212c874e"><td class="memItemLeft"><a id="a42908c53ceb6b2d142ee97da212c874e" name="a42908c53ceb6b2d142ee97da212c874e"></a>
+#define&#160;</td><td class="memItemRight"><b>READINGS_ASK_FRESH</b>&#160;&#160;&#160;0x800000</td></tr>
+<tr class="memdesc:a42908c53ceb6b2d142ee97da212c874e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set in the readings ask when the watch may be missing what the phone sent, so it all goes again. <br /></td></tr>
+<tr class="memitem:a857f3185fe3aa4bf1fe725f13021dc3f" id="r_a857f3185fe3aa4bf1fe725f13021dc3f"><td class="memItemLeft"><a id="a857f3185fe3aa4bf1fe725f13021dc3f" name="a857f3185fe3aa4bf1fe725f13021dc3f"></a>
+#define&#160;</td><td class="memItemRight"><b>READINGS_NO_GAUGE</b>&#160;&#160;&#160;255</td></tr>
+<tr class="memdesc:a857f3185fe3aa4bf1fe725f13021dc3f"><td class="mdescLeft">&#160;</td><td class="mdescRight">A reading with no range, so the watch draws no bar. <br /></td></tr>
+<tr class="memitem:a9fdd3270c06aa35ac3e2a9edc7bce560" id="r_a9fdd3270c06aa35ac3e2a9edc7bce560"><td class="memItemLeft"><a id="a9fdd3270c06aa35ac3e2a9edc7bce560" name="a9fdd3270c06aa35ac3e2a9edc7bce560"></a>
+#define&#160;</td><td class="memItemRight"><b>READINGS_KIND_EMPTY</b>&#160;&#160;&#160;0</td></tr>
+<tr class="memdesc:a9fdd3270c06aa35ac3e2a9edc7bce560"><td class="mdescLeft">&#160;</td><td class="mdescRight">A slot with no pick in it. <br /></td></tr>
+<tr class="memitem:a140a523d4625900dfb9f19f75289655b" id="r_a140a523d4625900dfb9f19f75289655b"><td class="memItemLeft"><a id="a140a523d4625900dfb9f19f75289655b" name="a140a523d4625900dfb9f19f75289655b"></a>
+#define&#160;</td><td class="memItemRight"><b>READINGS_KIND_TEXT</b>&#160;&#160;&#160;1</td></tr>
+<tr class="memdesc:a140a523d4625900dfb9f19f75289655b"><td class="mdescLeft">&#160;</td><td class="mdescRight">A reading shown as its text. <br /></td></tr>
+<tr class="memitem:a3c36d069a45fa8a9f68513dc88f1c929" id="r_a3c36d069a45fa8a9f68513dc88f1c929"><td class="memItemLeft"><a id="a3c36d069a45fa8a9f68513dc88f1c929" name="a3c36d069a45fa8a9f68513dc88f1c929"></a>
+#define&#160;</td><td class="memItemRight"><b>READINGS_KIND_NUMBER</b>&#160;&#160;&#160;2</td></tr>
+<tr class="memdesc:a3c36d069a45fa8a9f68513dc88f1c929"><td class="mdescLeft">&#160;</td><td class="mdescRight">A number, with its unit and a gauge when it has a range. <br /></td></tr>
+<tr class="memitem:a781aabdd04e0f82b98bd368ffc1461ff" id="r_a781aabdd04e0f82b98bd368ffc1461ff"><td class="memItemLeft"><a id="a781aabdd04e0f82b98bd368ffc1461ff" name="a781aabdd04e0f82b98bd368ffc1461ff"></a>
+#define&#160;</td><td class="memItemRight"><b>READINGS_KIND_TIMESTAMP</b>&#160;&#160;&#160;3</td></tr>
+<tr class="memdesc:a781aabdd04e0f82b98bd368ffc1461ff"><td class="mdescLeft">&#160;</td><td class="mdescRight">A moment, which the watch writes from its epoch. <br /></td></tr>
+<tr class="memitem:a1a9ded09889fc6b54b838916c36663a8" id="r_a1a9ded09889fc6b54b838916c36663a8"><td class="memItemLeft"><a id="a1a9ded09889fc6b54b838916c36663a8" name="a1a9ded09889fc6b54b838916c36663a8"></a>
+#define&#160;</td><td class="memItemRight"><b>READINGS_KIND_BOOLEAN</b>&#160;&#160;&#160;4</td></tr>
+<tr class="memdesc:a1a9ded09889fc6b54b838916c36663a8"><td class="mdescLeft">&#160;</td><td class="mdescRight">A yes or no reading, sent as ON or OFF. <br /></td></tr>
+<tr class="memitem:a09376c2ad56077949cfc768bec73046a" id="r_a09376c2ad56077949cfc768bec73046a"><td class="memItemLeft"><a id="a09376c2ad56077949cfc768bec73046a" name="a09376c2ad56077949cfc768bec73046a"></a>
+#define&#160;</td><td class="memItemRight"><b>READINGS_KIND_WAITING</b>&#160;&#160;&#160;5</td></tr>
+<tr class="memdesc:a09376c2ad56077949cfc768bec73046a"><td class="mdescLeft">&#160;</td><td class="mdescRight">A pick waiting on a permission. <br /></td></tr>
+<tr class="memitem:a619be8a7d4cc86392d03e68323b94299" id="r_a619be8a7d4cc86392d03e68323b94299"><td class="memItemLeft"><a id="a619be8a7d4cc86392d03e68323b94299" name="a619be8a7d4cc86392d03e68323b94299"></a>
+#define&#160;</td><td class="memItemRight"><b>READINGS_KIND_NO_PLUGIN</b>&#160;&#160;&#160;6</td></tr>
+<tr class="memdesc:a619be8a7d4cc86392d03e68323b94299"><td class="mdescLeft">&#160;</td><td class="mdescRight">A pick no plugin on the phone can read. <br /></td></tr>
+<tr class="memitem:a161460bff6eda2b4d21615c8ea360b07" id="r_a161460bff6eda2b4d21615c8ea360b07"><td class="memItemLeft"><a id="a161460bff6eda2b4d21615c8ea360b07" name="a161460bff6eda2b4d21615c8ea360b07"></a>
+#define&#160;</td><td class="memItemRight"><b>READINGS_KIND_UNAVAILABLE</b>&#160;&#160;&#160;7</td></tr>
+<tr class="memdesc:a161460bff6eda2b4d21615c8ea360b07"><td class="mdescLeft">&#160;</td><td class="mdescRight">A pick nothing can serve or the face can draw. <br /></td></tr>
 <tr class="memitem:a605dd03e235d86fb34bc9fae7d950149" id="r_a605dd03e235d86fb34bc9fae7d950149"><td class="memItemLeft"><a id="a605dd03e235d86fb34bc9fae7d950149" name="a605dd03e235d86fb34bc9fae7d950149"></a>
 #define&#160;</td><td class="memItemRight"><b>PHONE_NO_LEVEL</b>&#160;&#160;&#160;(-1)</td></tr>
 <tr class="memdesc:a605dd03e235d86fb34bc9fae7d950149"><td class="mdescLeft">&#160;</td><td class="mdescRight">The phone's battery level for no reading. <br /></td></tr>
@@ -250,42 +321,6 @@ Macros</h2></td></tr>
 <tr class="memitem:af3f7cd976bebfe18d94f7bd7ba7f0c6c" id="r_af3f7cd976bebfe18d94f7bd7ba7f0c6c"><td class="memItemLeft"><a id="af3f7cd976bebfe18d94f7bd7ba7f0c6c" name="af3f7cd976bebfe18d94f7bd7ba7f0c6c"></a>
 #define&#160;</td><td class="memItemRight"><b>SETTINGS_REQUEST_FRESH</b>&#160;&#160;&#160;2</td></tr>
 <tr class="memdesc:af3f7cd976bebfe18d94f7bd7ba7f0c6c"><td class="mdescLeft">&#160;</td><td class="mdescRight">A settings request for only whether the watch booted empty. <br /></td></tr>
-<tr class="memitem:af65aa38269c2d1a8507adcbd839d586a" id="r_af65aa38269c2d1a8507adcbd839d586a"><td class="memItemLeft"><a id="af65aa38269c2d1a8507adcbd839d586a" name="af65aa38269c2d1a8507adcbd839d586a"></a>
-#define&#160;</td><td class="memItemRight"><b>FRAME_WIRE_VERSION</b>&#160;&#160;&#160;1</td></tr>
-<tr class="memdesc:af65aa38269c2d1a8507adcbd839d586a"><td class="mdescLeft">&#160;</td><td class="mdescRight">The version both served frame messages open with. <br /></td></tr>
-<tr class="memitem:afc6f65c71ca0d1e019070c4b1ee3ba9c" id="r_afc6f65c71ca0d1e019070c4b1ee3ba9c"><td class="memItemLeft"><a id="afc6f65c71ca0d1e019070c4b1ee3ba9c" name="afc6f65c71ca0d1e019070c4b1ee3ba9c"></a>
-#define&#160;</td><td class="memItemRight"><b>FRAME_WIRE_UNIT</b>&#160;&#160;&#160;256</td></tr>
-<tr class="memdesc:afc6f65c71ca0d1e019070c4b1ee3ba9c"><td class="mdescLeft">&#160;</td><td class="mdescRight">A served frame chunk starts on a multiple of this, the most one persist value holds. <br /></td></tr>
-<tr class="memitem:ab99bb470d572f730b69d879f8f84183a" id="r_ab99bb470d572f730b69d879f8f84183a"><td class="memItemLeft"><a id="ab99bb470d572f730b69d879f8f84183a" name="ab99bb470d572f730b69d879f8f84183a"></a>
-#define&#160;</td><td class="memItemRight"><b>FRAME_WIRE_MAX_WANT</b>&#160;&#160;&#160;3</td></tr>
-<tr class="memdesc:ab99bb470d572f730b69d879f8f84183a"><td class="mdescLeft">&#160;</td><td class="mdescRight">How many frames one request asks for. <br /></td></tr>
-<tr class="memitem:a54b39627d9d75954609331790949fec7" id="r_a54b39627d9d75954609331790949fec7"><td class="memItemLeft"><a id="a54b39627d9d75954609331790949fec7" name="a54b39627d9d75954609331790949fec7"></a>
-#define&#160;</td><td class="memItemRight"><b>FRAME_WIRE_SLOT_UNITS</b>&#160;&#160;&#160;32</td></tr>
-<tr class="memdesc:a54b39627d9d75954609331790949fec7"><td class="mdescLeft">&#160;</td><td class="mdescRight">How many chunk units one kept frame can take. <br /></td></tr>
-<tr class="memitem:ad17a404660cf3b7f1c503601658b57d1" id="r_ad17a404660cf3b7f1c503601658b57d1"><td class="memItemLeft"><a id="ad17a404660cf3b7f1c503601658b57d1" name="ad17a404660cf3b7f1c503601658b57d1"></a>
-#define&#160;</td><td class="memItemRight"><b>FRAME_WIRE_NOT_AVAILABLE</b>&#160;&#160;&#160;1</td></tr>
-<tr class="memdesc:ad17a404660cf3b7f1c503601658b57d1"><td class="mdescLeft">&#160;</td><td class="mdescRight">The flag on a chunk for a frame the phone does not have. <br /></td></tr>
-<tr class="memitem:a8e2a690acd19ad6deedd0ca672dfd97b" id="r_a8e2a690acd19ad6deedd0ca672dfd97b"><td class="memItemLeft"><a id="a8e2a690acd19ad6deedd0ca672dfd97b" name="a8e2a690acd19ad6deedd0ca672dfd97b"></a>
-#define&#160;</td><td class="memItemRight"><b>FRAME_PLATFORM_APLITE</b>&#160;&#160;&#160;0</td></tr>
-<tr class="memdesc:a8e2a690acd19ad6deedd0ca672dfd97b"><td class="mdescLeft">&#160;</td><td class="mdescRight">The code a request carries from aplite. <br /></td></tr>
-<tr class="memitem:a59b3d4bcdcb8d7f6b496683be653c59b" id="r_a59b3d4bcdcb8d7f6b496683be653c59b"><td class="memItemLeft"><a id="a59b3d4bcdcb8d7f6b496683be653c59b" name="a59b3d4bcdcb8d7f6b496683be653c59b"></a>
-#define&#160;</td><td class="memItemRight"><b>FRAME_PLATFORM_BASALT</b>&#160;&#160;&#160;1</td></tr>
-<tr class="memdesc:a59b3d4bcdcb8d7f6b496683be653c59b"><td class="mdescLeft">&#160;</td><td class="mdescRight">The code a request carries from basalt. <br /></td></tr>
-<tr class="memitem:a8fce69bb4d33d65664ea08a76fcaad8c" id="r_a8fce69bb4d33d65664ea08a76fcaad8c"><td class="memItemLeft"><a id="a8fce69bb4d33d65664ea08a76fcaad8c" name="a8fce69bb4d33d65664ea08a76fcaad8c"></a>
-#define&#160;</td><td class="memItemRight"><b>FRAME_PLATFORM_CHALK</b>&#160;&#160;&#160;2</td></tr>
-<tr class="memdesc:a8fce69bb4d33d65664ea08a76fcaad8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">The code a request carries from chalk. <br /></td></tr>
-<tr class="memitem:a50e024300e0c0acb16bc50a0d01fe051" id="r_a50e024300e0c0acb16bc50a0d01fe051"><td class="memItemLeft"><a id="a50e024300e0c0acb16bc50a0d01fe051" name="a50e024300e0c0acb16bc50a0d01fe051"></a>
-#define&#160;</td><td class="memItemRight"><b>FRAME_PLATFORM_DIORITE</b>&#160;&#160;&#160;3</td></tr>
-<tr class="memdesc:a50e024300e0c0acb16bc50a0d01fe051"><td class="mdescLeft">&#160;</td><td class="mdescRight">The code a request carries from diorite. <br /></td></tr>
-<tr class="memitem:ad789f0807d7e2a3dae3b970b1f267091" id="r_ad789f0807d7e2a3dae3b970b1f267091"><td class="memItemLeft"><a id="ad789f0807d7e2a3dae3b970b1f267091" name="ad789f0807d7e2a3dae3b970b1f267091"></a>
-#define&#160;</td><td class="memItemRight"><b>FRAME_PLATFORM_EMERY</b>&#160;&#160;&#160;4</td></tr>
-<tr class="memdesc:ad789f0807d7e2a3dae3b970b1f267091"><td class="mdescLeft">&#160;</td><td class="mdescRight">The code a request carries from emery. <br /></td></tr>
-<tr class="memitem:a005790cbe085daee6b9b8ef11e4df433" id="r_a005790cbe085daee6b9b8ef11e4df433"><td class="memItemLeft"><a id="a005790cbe085daee6b9b8ef11e4df433" name="a005790cbe085daee6b9b8ef11e4df433"></a>
-#define&#160;</td><td class="memItemRight"><b>FRAME_PLATFORM_FLINT</b>&#160;&#160;&#160;5</td></tr>
-<tr class="memdesc:a005790cbe085daee6b9b8ef11e4df433"><td class="mdescLeft">&#160;</td><td class="mdescRight">The code a request carries from flint. <br /></td></tr>
-<tr class="memitem:a3cbc4b44520afa37e41f6aef338a062f" id="r_a3cbc4b44520afa37e41f6aef338a062f"><td class="memItemLeft"><a id="a3cbc4b44520afa37e41f6aef338a062f" name="a3cbc4b44520afa37e41f6aef338a062f"></a>
-#define&#160;</td><td class="memItemRight"><b>FRAME_PLATFORM_GABBRO</b>&#160;&#160;&#160;6</td></tr>
-<tr class="memdesc:a3cbc4b44520afa37e41f6aef338a062f"><td class="mdescLeft">&#160;</td><td class="mdescRight">The code a request carries from gabbro. <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Strip caps and marker values shared by the phone and the watch. </p>

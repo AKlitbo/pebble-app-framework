@@ -74,36 +74,40 @@
   })();
 </script>
 <!-- site-bar head -->
+<link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="../site-bar.css">
 <!-- /site-bar head -->
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
 <nav class="site-bar" aria-label="Docs site">
-  <a class="site-bar-home" href="../index.html">
-    <img src="../logo.svg" alt="" width="22" height="22" />
-    <span>Pebble App Framework</span>
-  </a>
-  <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
-    <option value="main" selected>main</option>
-  </select>
-  <div class="site-bar-links">
-    <a data-section="how" href="../how/index.html">How It Works</a>
-    <a data-section="paf" href="../paf/index.html">CLI</a>
-    <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
-    <a data-section="ts" href="../ts/index.html">Phone API</a>
-    <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
-    <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
-  </div>
-  <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework">
-    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-      <path
-        d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
-      />
-    </svg>
-    <span>GitHub</span>
-  </a>
-  <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
+  <a class="site-bar-home" href="../index.html">Pebble App Framework</a>
+  <span class="site-bar-hatch" aria-hidden="true"></span>
+  <details class="site-bar-sections" open>
+    <summary><span class="site-bar-here">Device API</span><span class="site-bar-fold">Sections</span></summary>
+    <div class="site-bar-links">
+      <a data-section="how" href="../how/index.html">How It Works</a>
+      <a data-section="paf" href="../paf/index.html">CLI</a>
+      <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
+      <a data-section="ts" href="../ts/index.html">Phone API</a>
+      <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
+      <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
+    </div>
+  </details>
+  <script src="../site-bar.js"></script>
+  <div class="site-bar-tools">
+    <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
+      <option value="main" selected>main</option>
+    </select>
+    <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <path
+          d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
+        />
+      </svg>
+      <span>GitHub</span>
+    </a>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
   <svg viewBox="0 0 14 14" aria-hidden="true">
     <rect class="edge" x="0.75" y="0.75" width="12.5" height="12.5" />
     <rect class="theme-toggle-lit" x="3" y="3" width="4" height="8" />
@@ -111,6 +115,7 @@
   <span class="theme-toggle-label">Theme</span>
 </button>
 
+  </div>
 </nav>
 <div id="titlearea">
 <div id="projectname"><a href="index.html">Pebble App Framework: Device API</a></div>
@@ -197,12 +202,12 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('functions_vars
 
 <h3 class="doxsection"><a id="index_p" name="index_p"></a>- p -</h3><ul>
 <li>pad&#160;:&#160;<a class="el" href="structHrvSaved.html#a5e1ed03113c7b90fb66b52e22318925d">HrvSaved</a></li>
-<li>palette&#160;:&#160;<a class="el" href="structMusicArt.html#a1fbfc7823dfa2bab6bb54bdd3642e705">MusicArt</a></li>
-<li>panel&#160;:&#160;<a class="el" href="structDevPanel.html#a587563eedf0ff3c5ffb8a86c4af52f0c">DevPanel</a></li>
-<li>payload&#160;:&#160;<a class="el" href="structFrameChunk.html#ad937a0f79bc13b8d93740c4e929829c5">FrameChunk</a></li>
+<li>palette&#160;:&#160;<a class="el" href="structWireBitmap.html#a0b67a64d95e3812fca054178d82ceaae">WireBitmap</a></li>
+<li>panel&#160;:&#160;<a class="el" href="structDevPanel.html#a587563eedf0ff3c5ffb8a86c4af52f0c">DevPanel</a>, <a class="el" href="structReadingsPanels.html#a7f5227e355b3fbd5ffed91ef0d5feba1">ReadingsPanels</a></li>
+<li>panels&#160;:&#160;<a class="el" href="structPluginSourceSettings.html#a25410934b2bda68a9694ac3e27af02bc">PluginSourceSettings</a></li>
 <li>persist_key&#160;:&#160;<a class="el" href="structCalendarConfig.html#a28bab0644bbdd2302aea9e28f11b1dc8">CalendarConfig</a>, <a class="el" href="structCryptoConfig.html#ad140680a513998f7ffef537a61c9bcae">CryptoConfig</a>, <a class="el" href="structHealthConfig.html#a162f07256f08bd8dada6c12f6178cce0">HealthConfig</a>, <a class="el" href="structLocationConfig.html#a4ba08972332cc0893b16546ee64ff001">LocationConfig</a>, <a class="el" href="structQuoteStore.html#a9372791399c027b62fc4fb4bc522d71e">QuoteStore</a>, <a class="el" href="structStockConfig.html#a35aea9539901a173b4dc1343054dff80">StockConfig</a>, <a class="el" href="structWeatherConfig.html#aea465941bd98b1490454738c7af6088e">WeatherConfig</a></li>
 <li>pinned&#160;:&#160;<a class="el" href="structStorePoll.html#aba76cc6762ace5d4c5ceddfa7b919de1">StorePoll</a></li>
-<li>pixels&#160;:&#160;<a class="el" href="structMusicArt.html#a8c3a1a6dbd621b0dca06a72648ec5d92">MusicArt</a></li>
+<li>pixels&#160;:&#160;<a class="el" href="structWireBitmap.html#a8d8a6680cc1289e5e0b7dcd7a6a3a45d">WireBitmap</a></li>
 <li>place&#160;:&#160;<a class="el" href="structRingWord.html#a083a3d359c0049ace7a619682f2cd0c4">RingWord</a></li>
 <li>places&#160;:&#160;<a class="el" href="structStockSlot.html#a5efe60dbcf74e464ad264db7460a0c74">StockSlot</a></li>
 <li>playing&#160;:&#160;<a class="el" href="structMusicSeed.html#a1ea9e553344167fdd6541de050a2400c">MusicSeed</a>, <a class="el" href="structMusicTrack.html#aac9bdcbbd4c48e417f15e08049eb211d">MusicTrack</a></li>
@@ -211,6 +216,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('functions_vars
 <li>poll_min&#160;:&#160;<a class="el" href="structCalendarConfig.html#acb8009a48a79bd45de23069a2a9160f8">CalendarConfig</a>, <a class="el" href="structCryptoConfig.html#a75d66831593dab83e87277ec2c1cf447">CryptoConfig</a>, <a class="el" href="structStockConfig.html#a26c88d84596dd4347fe66f69a84fc698">StockConfig</a>, <a class="el" href="structStorePoll.html#a8ddb0db53f8ee2769ef42460bbd94303">StorePoll</a>, <a class="el" href="structWeatherConfig.html#ae74aa3985257e1cabb55468fb482cba4">WeatherConfig</a></li>
 <li>precip_chance&#160;:&#160;<a class="el" href="structWeatherMessage.html#a196b4cbc8502c9c6e24d1040d4ff8ce2">WeatherMessage</a>, <a class="el" href="structWeatherSeed.html#a87dffebd1350edddd8bff9f6488f6437">WeatherSeed</a>, <a class="el" href="structWeatherState.html#a27ceeb5c3bd3ae1d840b53f10f8ad709">WeatherState</a></li>
 <li>pressure&#160;:&#160;<a class="el" href="structWeatherMessage.html#ae9d770ab1a1756f491395ca35cf2014e">WeatherMessage</a>, <a class="el" href="structWeatherSeed.html#a90ff9b074f7922ebde4f03d1acb34902">WeatherSeed</a>, <a class="el" href="structWeatherState.html#a10a0c1b94135d6c9d6ed2e49102e6e0e">WeatherState</a></li>
+<li>previewing&#160;:&#160;<a class="el" href="structSettingsPreview.html#abe456270c58e872ee136e87fa03caf55">SettingsPreview</a></li>
 <li>price_cents&#160;:&#160;<a class="el" href="structStockSlot.html#a5256275b025aa00f48cc430f0fb775be">StockSlot</a></li>
 <li>primed&#160;:&#160;<a class="el" href="structHrvMotion.html#ad8bc1316b2adb8e66b7c078b6911737f">HrvMotion</a></li>
 <li>provider&#160;:&#160;<a class="el" href="structLongText.html#aa86043ffc653ec3868c881a619fbf30a">LongText</a></li>

@@ -178,6 +178,70 @@
     </member>
   </compound>
   <compound kind="file">
+    <name>clock_format.c</name>
+    <path>src/c/core/clock/</path>
+    <filename>clock__format_8c.html</filename>
+    <includes id="clock__format_8h" name="clock_format.h" local="yes" import="no" module="no" objc="no">clock/clock_format.h</includes>
+    <member kind="function">
+      <type>const char *</type>
+      <name>clock_meridiem</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga23e71e72d9f1a52c2f002412f617ccc4</anchor>
+      <arglist>(int hour24, ClockStyle style)</arglist>
+    </member>
+    <member kind="function">
+      <type>const char *</type>
+      <name>clock_format_hm</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga1a64056f265b6640e8765e699feea236</anchor>
+      <arglist>(char *out, size_t n, int hour24, int minute, ClockStyle style)</arglist>
+    </member>
+  </compound>
+  <compound kind="file">
+    <name>clock_format.h</name>
+    <path>src/c/core/clock/</path>
+    <filename>clock__format_8h.html</filename>
+    <member kind="enumeration">
+      <type></type>
+      <name>ClockStyle</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gac0a74990212c4be674e0784dd1df2603</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>CLOCK_STYLE_24H</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ggac0a74990212c4be674e0784dd1df2603a13f279c9d55cf4495a7a9c3147164aaf</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>CLOCK_STYLE_12H</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ggac0a74990212c4be674e0784dd1df2603a2f4872f512026f6d2ae661852d7fafd6</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>CLOCK_STYLE_12H_NO_LEAD</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ggac0a74990212c4be674e0784dd1df2603a392a5865d87ec9b28b1044639616b913</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="function">
+      <type>const char *</type>
+      <name>clock_meridiem</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga23e71e72d9f1a52c2f002412f617ccc4</anchor>
+      <arglist>(int hour24, ClockStyle style)</arglist>
+    </member>
+    <member kind="function">
+      <type>const char *</type>
+      <name>clock_format_hm</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga1a64056f265b6640e8765e699feea236</anchor>
+      <arglist>(char *out, size_t n, int hour24, int minute, ClockStyle style)</arglist>
+    </member>
+  </compound>
+  <compound kind="file">
     <name>date.c</name>
     <path>src/c/core/clock/</path>
     <filename>date_8c.html</filename>
@@ -259,6 +323,34 @@
       <anchor>ga0b126160626de63678618d54227455ad</anchor>
       <arglist>(int wday, int mday)</arglist>
     </member>
+    <member kind="function" static="yes">
+      <type>static long</type>
+      <name>days_before_year</name>
+      <anchorfile>date_8c.html</anchorfile>
+      <anchor>a38da5b4149acfcc08db3b5d476aef08e</anchor>
+      <arglist>(int year)</arglist>
+    </member>
+    <member kind="function">
+      <type>int</type>
+      <name>date_days_between</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gae9adb897098ef8db9dd81af486e8d1b2</anchor>
+      <arglist>(int year_from, int yday_from, int year_to, int yday_to)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static int</type>
+      <name>field_at</name>
+      <anchorfile>date_8c.html</anchorfile>
+      <anchor>a3e0fa6934d332db5da59b104239f5d6e</anchor>
+      <arglist>(const char *format, const char *fields)</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>date_format_day_first</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga279977b474ba4fb4f1441ee81f4d7eaa</anchor>
+      <arglist>(const char *format)</arglist>
+    </member>
   </compound>
   <compound kind="file">
     <name>date.h</name>
@@ -319,6 +411,20 @@
       <anchorfile>group__lib__core.html</anchorfile>
       <anchor>ga0b126160626de63678618d54227455ad</anchor>
       <arglist>(int wday, int mday)</arglist>
+    </member>
+    <member kind="function">
+      <type>int</type>
+      <name>date_days_between</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gae9adb897098ef8db9dd81af486e8d1b2</anchor>
+      <arglist>(int year_from, int yday_from, int year_to, int yday_to)</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>date_format_day_first</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga279977b474ba4fb4f1441ee81f4d7eaa</anchor>
+      <arglist>(const char *format)</arglist>
     </member>
   </compound>
   <compound kind="file">
@@ -419,6 +525,65 @@
       <anchorfile>group__lib__core.html</anchorfile>
       <anchor>ga3cbf613cf79116cd37b00238914036f8</anchor>
       <arglist>(HourLatch *latch, time_t start)</arglist>
+    </member>
+  </compound>
+  <compound kind="file">
+    <name>moment.c</name>
+    <path>src/c/core/clock/</path>
+    <filename>moment_8c.html</filename>
+    <includes id="moment_8h" name="moment.h" local="yes" import="no" module="no" objc="no">clock/moment.h</includes>
+    <includes id="date_8h" name="date.h" local="yes" import="no" module="no" objc="no">clock/date.h</includes>
+    <member kind="define">
+      <type>#define</type>
+      <name>MINUTES_A_DAY</name>
+      <anchorfile>moment_8c.html</anchorfile>
+      <anchor>a62d83c937a1a446d905649300924527f</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="function">
+      <type>MomentKind</type>
+      <name>moment_kind</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga4a45fb855811614de74272326bfb5283</anchor>
+      <arglist>(MomentParts at, MomentParts now)</arglist>
+    </member>
+  </compound>
+  <compound kind="file">
+    <name>moment.h</name>
+    <path>src/c/core/clock/</path>
+    <filename>moment_8h.html</filename>
+    <class kind="struct">MomentParts</class>
+    <member kind="enumeration">
+      <type></type>
+      <name>MomentKind</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gaa4585d1e070290c497282bd25f5e4b70</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>MOMENT_CLOCK</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ggaa4585d1e070290c497282bd25f5e4b70a0c79aa52995e4bea11aca4b2aa22b39b</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>MOMENT_WEEKDAY</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ggaa4585d1e070290c497282bd25f5e4b70a20fd722e3b5cfc45f2ba2389e5c05015</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>MOMENT_DATE</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ggaa4585d1e070290c497282bd25f5e4b70a84851846ec9ef41a7c721e014ac71ac0</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="function">
+      <type>MomentKind</type>
+      <name>moment_kind</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga4a45fb855811614de74272326bfb5283</anchor>
+      <arglist>(MomentParts at, MomentParts now)</arglist>
     </member>
   </compound>
   <compound kind="file">
@@ -982,13 +1147,6 @@
     </member>
     <member kind="function">
       <type>TimeBand</type>
-      <name>timeband_rolling</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>ga17975bf89798eeb2baacffec94111b18</anchor>
-      <arglist>(int now_min, int span_min, int lead_min)</arglist>
-    </member>
-    <member kind="function">
-      <type>TimeBand</type>
       <name>timeband_from_hour</name>
       <anchorfile>group__lib__core.html</anchorfile>
       <anchor>ga1e2241cf9d353b6c48f57c9e49dbcbe9</anchor>
@@ -1056,13 +1214,6 @@
       <anchorfile>group__lib__core.html</anchorfile>
       <anchor>ga2e4ca30c1616284c941596b66bcc6158</anchor>
       <arglist>(void)</arglist>
-    </member>
-    <member kind="function">
-      <type>TimeBand</type>
-      <name>timeband_rolling</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>ga17975bf89798eeb2baacffec94111b18</anchor>
-      <arglist>(int now_min, int span_min, int lead_min)</arglist>
     </member>
     <member kind="function">
       <type>TimeBand</type>
@@ -1963,13 +2114,6 @@
     </member>
     <member kind="function">
       <type>bool</type>
-      <name>hrv_motion_over</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>gae09067019afb5ff7d2af7ffad13e7ab2</anchor>
-      <arglist>(const HrvMotion *motion, uint16_t max_mg)</arglist>
-    </member>
-    <member kind="function">
-      <type>bool</type>
       <name>hrv_motion_cannot_pass</name>
       <anchorfile>group__lib__core.html</anchorfile>
       <anchor>ga926738e9460f83ceedca4e1075a3595e</anchor>
@@ -2015,13 +2159,6 @@
       <anchorfile>group__lib__core.html</anchorfile>
       <anchor>ga7b2736ae74a9625bc123d925774616fb</anchor>
       <arglist>(const HrvMotion *motion)</arglist>
-    </member>
-    <member kind="function">
-      <type>bool</type>
-      <name>hrv_motion_over</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>gae09067019afb5ff7d2af7ffad13e7ab2</anchor>
-      <arglist>(const HrvMotion *motion, uint16_t max_mg)</arglist>
     </member>
     <member kind="function">
       <type>bool</type>
@@ -2384,281 +2521,6 @@
     </member>
   </compound>
   <compound kind="file">
-    <name>frame_index.c</name>
-    <path>src/c/core/io/</path>
-    <filename>frame__index_8c.html</filename>
-    <includes id="frame__index_8h" name="frame_index.h" local="yes" import="no" module="no" objc="no">io/frame_index.h</includes>
-    <member kind="function" static="yes">
-      <type>static uint16_t</type>
-      <name>read_u16</name>
-      <anchorfile>frame__index_8c.html</anchorfile>
-      <anchor>a078024bba18611ac0489010b88f04a70</anchor>
-      <arglist>(const uint8_t *at)</arglist>
-    </member>
-    <member kind="function" static="yes">
-      <type>static uint32_t</type>
-      <name>read_u32</name>
-      <anchorfile>frame__index_8c.html</anchorfile>
-      <anchor>a4643bb9db6f94c67af421409df57da5e</anchor>
-      <arglist>(const uint8_t *at)</arglist>
-    </member>
-    <member kind="function" static="yes">
-      <type>static void</type>
-      <name>write_u16</name>
-      <anchorfile>frame__index_8c.html</anchorfile>
-      <anchor>ab2a124c3274a3741442beb3267619f99</anchor>
-      <arglist>(uint8_t *at, uint16_t value)</arglist>
-    </member>
-    <member kind="function" static="yes">
-      <type>static void</type>
-      <name>write_u32</name>
-      <anchorfile>frame__index_8c.html</anchorfile>
-      <anchor>acc994bb12d33af5c270f75475a616bba</anchor>
-      <arglist>(uint8_t *at, uint32_t value)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>frame_index_reset</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>ga8cc03cd423b7c62c1e495c81278db30d</anchor>
-      <arglist>(FrameIndex *index)</arglist>
-    </member>
-    <member kind="function">
-      <type>bool</type>
-      <name>frame_index_read</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>ga8031f0504903488217c4636f8fa8b247</anchor>
-      <arglist>(FrameIndex *index, const uint8_t *data, int length)</arglist>
-    </member>
-    <member kind="function">
-      <type>int</type>
-      <name>frame_index_write</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>ga51d1976ac4d22bfb32ba696320168255</anchor>
-      <arglist>(const FrameIndex *index, uint8_t *out)</arglist>
-    </member>
-    <member kind="function">
-      <type>int</type>
-      <name>frame_index_find</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>ga66cdad0a0a2885a4b0cf08d6154018c2</anchor>
-      <arglist>(const FrameIndex *index, FrameKey key)</arglist>
-    </member>
-    <member kind="function" static="yes">
-      <type>static bool</type>
-      <name>is_needed</name>
-      <anchorfile>frame__index_8c.html</anchorfile>
-      <anchor>ae37ef88fbd0ae0fba93b0e429d9ec126</anchor>
-      <arglist>(uint32_t hash, const FrameKey *needed, int needed_count)</arglist>
-    </member>
-    <member kind="function">
-      <type>int</type>
-      <name>frame_index_pick</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>gab36e676ab7d8ebe398156c0ded2d0f5d</anchor>
-      <arglist>(const FrameIndex *index, const FrameKey *needed, int needed_count)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>frame_index_begin</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>gafcc155da1db9d0842cc22a1e2cae0fa6</anchor>
-      <arglist>(FrameIndex *index, int slot, FrameKey key, uint16_t len)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>frame_index_commit</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>ga0b6b83f7a05c2f2713bce6c83b435cfa</anchor>
-      <arglist>(FrameIndex *index, int slot)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>frame_index_clear</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>ga67868e871cf49a2f1b1e7f928af27a6c</anchor>
-      <arglist>(FrameIndex *index, int slot)</arglist>
-    </member>
-    <member kind="function">
-      <type>int</type>
-      <name>frame_index_chunks</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>gaf526f494d31b82e3ec19203922e3283b</anchor>
-      <arglist>(uint16_t len)</arglist>
-    </member>
-    <member kind="function">
-      <type>FrameChunkStep</type>
-      <name>frame_transfer_step</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>gadd5da40da8edb87bb17a89c4023b8614</anchor>
-      <arglist>(const FrameTransfer *transfer, const FrameChunk *chunk)</arglist>
-    </member>
-  </compound>
-  <compound kind="file">
-    <name>frame_index.h</name>
-    <path>src/c/core/io/</path>
-    <filename>frame__index_8h.html</filename>
-    <includes id="frame__wire_8h" name="frame_wire.h" local="yes" import="no" module="no" objc="no">wire/frame_wire.h</includes>
-    <class kind="struct">FrameSlot</class>
-    <class kind="struct">FrameIndex</class>
-    <class kind="struct">FrameTransfer</class>
-    <member kind="define">
-      <type>#define</type>
-      <name>FRAME_CACHE_SLOTS</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>gaa944e1c9b9af25aabda4b5048bc3c10f</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>FRAME_CACHE_CHUNKS</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>ga9b5ad2fadd9bb566516b54f4e7d1d940</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>FRAME_MAX_BYTES</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>gafd2ea83cf5a641afe6c9945230172fd6</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>FRAME_INDEX_VERSION</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>ga10c376b69bbae1a1e48bd092ac41dce9</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>FRAME_INDEX_BYTES</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>ga6da28efa8cb35fca74e71097f663b46c</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="enumeration">
-      <type></type>
-      <name>FrameSlotState</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>ga464c799a59c47d6033e36ac5aa0e2e4c</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="enumvalue">
-      <name>FRAME_SLOT_EMPTY</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>gga464c799a59c47d6033e36ac5aa0e2e4caea8748575608aa19256443a1a3976e51</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="enumvalue">
-      <name>FRAME_SLOT_VALID</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>gga464c799a59c47d6033e36ac5aa0e2e4ca929aca1919525b4a8fb175324c2697f5</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="enumeration">
-      <type></type>
-      <name>FrameChunkStep</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>ga6f6ede7f59233fe54afc1afaf673d27f</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="enumvalue">
-      <name>FRAME_CHUNK_START</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>gga6f6ede7f59233fe54afc1afaf673d27fa2aafc46baad9e5db429a9ad3162b3236</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="enumvalue">
-      <name>FRAME_CHUNK_WRITE</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>gga6f6ede7f59233fe54afc1afaf673d27fadb878c4815fe18ec535c1e240c3ab942</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="enumvalue">
-      <name>FRAME_CHUNK_SKIP</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>gga6f6ede7f59233fe54afc1afaf673d27fad444d1946f01eeb751373c4d85df2184</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="enumvalue">
-      <name>FRAME_CHUNK_REFUSE</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>gga6f6ede7f59233fe54afc1afaf673d27fa879c79f98d8fdbc5d48384acb77a2511</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>frame_index_reset</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>ga8cc03cd423b7c62c1e495c81278db30d</anchor>
-      <arglist>(FrameIndex *index)</arglist>
-    </member>
-    <member kind="function">
-      <type>bool</type>
-      <name>frame_index_read</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>ga8031f0504903488217c4636f8fa8b247</anchor>
-      <arglist>(FrameIndex *index, const uint8_t *data, int length)</arglist>
-    </member>
-    <member kind="function">
-      <type>int</type>
-      <name>frame_index_write</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>ga51d1976ac4d22bfb32ba696320168255</anchor>
-      <arglist>(const FrameIndex *index, uint8_t *out)</arglist>
-    </member>
-    <member kind="function">
-      <type>int</type>
-      <name>frame_index_find</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>ga66cdad0a0a2885a4b0cf08d6154018c2</anchor>
-      <arglist>(const FrameIndex *index, FrameKey key)</arglist>
-    </member>
-    <member kind="function">
-      <type>int</type>
-      <name>frame_index_pick</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>gab36e676ab7d8ebe398156c0ded2d0f5d</anchor>
-      <arglist>(const FrameIndex *index, const FrameKey *needed, int needed_count)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>frame_index_begin</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>gafcc155da1db9d0842cc22a1e2cae0fa6</anchor>
-      <arglist>(FrameIndex *index, int slot, FrameKey key, uint16_t len)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>frame_index_commit</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>ga0b6b83f7a05c2f2713bce6c83b435cfa</anchor>
-      <arglist>(FrameIndex *index, int slot)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>frame_index_clear</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>ga67868e871cf49a2f1b1e7f928af27a6c</anchor>
-      <arglist>(FrameIndex *index, int slot)</arglist>
-    </member>
-    <member kind="function">
-      <type>int</type>
-      <name>frame_index_chunks</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>gaf526f494d31b82e3ec19203922e3283b</anchor>
-      <arglist>(uint16_t len)</arglist>
-    </member>
-    <member kind="function">
-      <type>FrameChunkStep</type>
-      <name>frame_transfer_step</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>gadd5da40da8edb87bb17a89c4023b8614</anchor>
-      <arglist>(const FrameTransfer *transfer, const FrameChunk *chunk)</arglist>
-    </member>
-  </compound>
-  <compound kind="file">
     <name>link_change.h</name>
     <path>src/c/core/io/</path>
     <filename>link__change_8h.html</filename>
@@ -2900,6 +2762,123 @@
     </member>
   </compound>
   <compound kind="file">
+    <name>raise_look.c</name>
+    <path>src/c/core/motion/</path>
+    <filename>raise__look_8c.html</filename>
+    <includes id="raise__look_8h" name="raise_look.h" local="yes" import="no" module="no" objc="no">motion/raise_look.h</includes>
+    <member kind="function" static="yes">
+      <type>static bool</type>
+      <name>tilted_between</name>
+      <anchorfile>raise__look_8c.html</anchorfile>
+      <anchor>a51f88bd819470b63986689b36b9c11a8</anchor>
+      <arglist>(int32_t x, int32_t y, int32_t z, int32_t min_sin2, int32_t max_sin2)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>raise_look_reset</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gabe26f41c80eaf6bf8dde456e1551f244</anchor>
+      <arglist>(RaiseLook *look)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>raise_look_set_delay</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gad571560799af6a77fbb0010c549ae550</anchor>
+      <arglist>(RaiseLook *look, uint8_t delay)</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>raise_look_take</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gacf70ea68167f818483973ec794b6b131</anchor>
+      <arglist>(RaiseLook *look, int32_t x, int32_t y, int32_t z, bool vibrated)</arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static const uint8_t</type>
+      <name>s_holds</name>
+      <anchorfile>raise__look_8c.html</anchorfile>
+      <anchor>a1e1e3753ea1b6512be211f22b8263f66</anchor>
+      <arglist>[RAISE_LOOK_DELAY_COUNT]</arglist>
+    </member>
+  </compound>
+  <compound kind="file">
+    <name>raise_look.h</name>
+    <path>src/c/core/motion/</path>
+    <filename>raise__look_8h.html</filename>
+    <class kind="struct">RaiseLook</class>
+    <member kind="define">
+      <type>#define</type>
+      <name>RAISE_LOOK_MIN_SIN2</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga23746e479147e437c09abce8a8507d83</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>RAISE_LOOK_MAX_SIN2</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga788b2734a5236514dee1e1c2eaff5fa4</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>RAISE_LOOK_LEAVE_MIN_SIN2</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga2059bf07656171f22bebf674b2418f3d</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>RAISE_LOOK_LEAVE_MAX_SIN2</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga68ab786dea04d6b851fd276284b46ce2</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>RAISE_LOOK_LEAVE</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga9ca0bcbd85dbcb60bdc394d8f5879679</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>RAISE_LOOK_DELAY_COUNT</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga6ba163aa2f7dd7da891fd7ea4bf1795c</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>RAISE_LOOK_DELAY_MEDIUM</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga6178a1efe122920c439879dd1db1ea46</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>raise_look_reset</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gabe26f41c80eaf6bf8dde456e1551f244</anchor>
+      <arglist>(RaiseLook *look)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>raise_look_set_delay</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gad571560799af6a77fbb0010c549ae550</anchor>
+      <arglist>(RaiseLook *look, uint8_t delay)</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>raise_look_take</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gacf70ea68167f818483973ec794b6b131</anchor>
+      <arglist>(RaiseLook *look, int32_t x, int32_t y, int32_t z, bool vibrated)</arglist>
+    </member>
+  </compound>
+  <compound kind="file">
     <name>role.c</name>
     <path>src/c/core/role/</path>
     <filename>role_8c.html</filename>
@@ -2950,10 +2929,139 @@
     </member>
   </compound>
   <compound kind="file">
+    <name>preview.h</name>
+    <path>src/c/core/settings/</path>
+    <filename>preview_8h.html</filename>
+    <class kind="struct">SettingsPreview</class>
+    <member kind="define">
+      <type>#define</type>
+      <name>SETTINGS_PREVIEW_TIMEOUT_S</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga763c7af21693df2410f188c828b6f1ef</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumeration">
+      <type></type>
+      <name>SettingsMessageKind</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga3838bdb6be293c740361e77c78691d3d</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>SETTINGS_MESSAGE_PLAIN</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gga3838bdb6be293c740361e77c78691d3da6bc199b7517c2da47c0d4c5d610d537e</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>SETTINGS_MESSAGE_COMMIT</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gga3838bdb6be293c740361e77c78691d3dae3f19fadb52402d60746e6d615ce236b</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>SETTINGS_MESSAGE_PREVIEW</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gga3838bdb6be293c740361e77c78691d3da02db03f638ef7ebabfd4790722deaf94</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>SETTINGS_MESSAGE_END</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gga3838bdb6be293c740361e77c78691d3dad32044a35369040999e8010aad186130</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumeration">
+      <type></type>
+      <name>SettingsPreviewAction</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gacb4368894ef3355fca3184deef5267ed</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>SETTINGS_PREVIEW_SAVE_IF_MOVED</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ggacb4368894ef3355fca3184deef5267edaf8733993120d9065bfac4bbd0cda9e5e</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>SETTINGS_PREVIEW_SAVE</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ggacb4368894ef3355fca3184deef5267edaba422484d36d47ef825f1b52d0932958</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>SETTINGS_PREVIEW_APPLY</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ggacb4368894ef3355fca3184deef5267eda058514f558283846408140c56c276be8</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>SETTINGS_PREVIEW_HOLD</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ggacb4368894ef3355fca3184deef5267edadeac064b92c557de9fd6ac29bd4a1d19</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>SETTINGS_PREVIEW_REVERT</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ggacb4368894ef3355fca3184deef5267eda46459941ac2bed92a458e027056946fd</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>SETTINGS_PREVIEW_NOTHING</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ggacb4368894ef3355fca3184deef5267edae4b61a85d43fe9c901b53807c38fe755</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static SettingsMessageKind</type>
+      <name>settings_preview_kind</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga7cba1638d53fdcbacf6bcc9591c4f9b7</anchor>
+      <arglist>(bool preview_sent, int32_t preview_value, bool fresh_sent)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static SettingsPreviewAction</type>
+      <name>settings_preview_take</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga65b98d0881a07bade330f3d44b43f028</anchor>
+      <arglist>(SettingsPreview *preview, SettingsMessageKind kind, time_t now)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static bool</type>
+      <name>settings_preview_expired</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gaf58bfa742e6e2513261f422a206f85e3</anchor>
+      <arglist>(const SettingsPreview *preview, time_t now)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static SettingsPreviewAction</type>
+      <name>settings_preview_timeout</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gab5be3bb82bf67d505131ad5370978344</anchor>
+      <arglist>(SettingsPreview *preview, time_t now)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static bool</type>
+      <name>settings_preview_holds_readings</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga4cc690a6c2ccb6f7854f6127c1794b29</anchor>
+      <arglist>(const SettingsPreview *preview)</arglist>
+    </member>
+  </compound>
+  <compound kind="file">
     <name>cstring_fit.c</name>
     <path>src/c/core/text/</path>
     <filename>cstring__fit_8c.html</filename>
     <includes id="cstring__fit_8h" name="cstring_fit.h" local="yes" import="no" module="no" objc="no">text/cstring_fit.h</includes>
+    <member kind="function">
+      <type>void</type>
+      <name>cstring_fit_whole</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga15cc96da8c311ff0c15ef54d77fc0540</anchor>
+      <arglist>(char *dst, const char *src, size_t size)</arglist>
+    </member>
     <member kind="function">
       <type>void</type>
       <name>copy_bounded</name>
@@ -3000,6 +3108,13 @@
       <anchorfile>group__lib__core.html</anchorfile>
       <anchor>ga2d2900400e9b136d9d176de8838c52a4</anchor>
       <arglist>(char *dst, uint8_t cap, const uint8_t *src, uint8_t len)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>cstring_fit_whole</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga15cc96da8c311ff0c15ef54d77fc0540</anchor>
+      <arglist>(char *dst, const char *src, size_t size)</arglist>
     </member>
     <member kind="function">
       <type>bool</type>
@@ -3170,6 +3285,13 @@
       <anchor>gae543e3b227da62b3b310c4c08d6190da</anchor>
       <arglist>(const FontSlots *slots, int id, void *handle, bool owned)</arglist>
     </member>
+    <member kind="function" static="yes">
+      <type>static bool</type>
+      <name>put_loaded</name>
+      <anchorfile>font__slots_8c.html</anchorfile>
+      <anchor>a7b934562bbf80d7f857049153c8dd9ba</anchor>
+      <arglist>(const FontSlots *slots, uint32_t *resources, int id, uint32_t resource, void *handle)</arglist>
+    </member>
     <member kind="function">
       <type>bool</type>
       <name>font_slots_load</name>
@@ -3270,72 +3392,6 @@
       <anchorfile>group__lib__core.html</anchorfile>
       <anchor>ga46e2dae0d43b28c2a98befa1aa8cb299</anchor>
       <arglist>(const FontSlots *slots, FontSlotUnload unload)</arglist>
-    </member>
-  </compound>
-  <compound kind="file">
-    <name>frame_show.c</name>
-    <path>src/c/core/ui/</path>
-    <filename>frame__show_8c.html</filename>
-    <includes id="frame__show_8h" name="frame_show.h" local="yes" import="no" module="no" objc="no">ui/frame_show.h</includes>
-    <member kind="function">
-      <type>FrameShowStep</type>
-      <name>frame_show_decide</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>gabaaa183ec69891d036f0ac1f8eaf3dd9</anchor>
-      <arglist>(FrameHold *hold, uint16_t wanted, bool available, bool showing, bool phone_there)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>frame_show_hold_over</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>ga75ce50fd71b81cccce9a5a5a4ca1b560</anchor>
-      <arglist>(FrameHold *hold)</arglist>
-    </member>
-  </compound>
-  <compound kind="file">
-    <name>frame_show.h</name>
-    <path>src/c/core/ui/</path>
-    <filename>frame__show_8h.html</filename>
-    <class kind="struct">FrameHold</class>
-    <class kind="struct">FrameShowStep</class>
-    <member kind="enumeration">
-      <type></type>
-      <name>FrameShow</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>ga5cb80b352ae8b37f792940079974a7d5</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="enumvalue">
-      <name>FRAME_SHOW_WANTED</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>gga5cb80b352ae8b37f792940079974a7d5a9a95993b430b77e157fc3831841aea98</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="enumvalue">
-      <name>FRAME_SHOW_KEEP</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>gga5cb80b352ae8b37f792940079974a7d5a05223db770778120291c08c3caaf6cb0</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="enumvalue">
-      <name>FRAME_SHOW_FALLBACK</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>gga5cb80b352ae8b37f792940079974a7d5a25dfeba8306a5af765c9fd5a77623bb3</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="function">
-      <type>FrameShowStep</type>
-      <name>frame_show_decide</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>gabaaa183ec69891d036f0ac1f8eaf3dd9</anchor>
-      <arglist>(FrameHold *hold, uint16_t wanted, bool available, bool showing, bool phone_there)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>frame_show_hold_over</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>ga75ce50fd71b81cccce9a5a5a4ca1b560</anchor>
-      <arglist>(FrameHold *hold)</arglist>
     </member>
   </compound>
   <compound kind="file">
@@ -4362,153 +4418,6 @@
     </member>
   </compound>
   <compound kind="file">
-    <name>frame_wire.c</name>
-    <path>src/c/core/wire/</path>
-    <filename>frame__wire_8c.html</filename>
-    <includes id="frame__wire_8h" name="frame_wire.h" local="yes" import="no" module="no" objc="no">frame_wire.h</includes>
-    <member kind="function" static="yes">
-      <type>static uint16_t</type>
-      <name>read_u16</name>
-      <anchorfile>frame__wire_8c.html</anchorfile>
-      <anchor>a078024bba18611ac0489010b88f04a70</anchor>
-      <arglist>(const uint8_t *at)</arglist>
-    </member>
-    <member kind="function" static="yes">
-      <type>static uint32_t</type>
-      <name>read_u32</name>
-      <anchorfile>frame__wire_8c.html</anchorfile>
-      <anchor>a4643bb9db6f94c67af421409df57da5e</anchor>
-      <arglist>(const uint8_t *at)</arglist>
-    </member>
-    <member kind="function" static="yes">
-      <type>static uint8_t *</type>
-      <name>write_key</name>
-      <anchorfile>frame__wire_8c.html</anchorfile>
-      <anchor>a9d8eb0bd352575fea032c0ddc32a1c25</anchor>
-      <arglist>(uint8_t *at, FrameKey key)</arglist>
-    </member>
-    <member kind="function">
-      <type>uint32_t</type>
-      <name>frame_wire_fnv1a</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>ga8f89872a7124b4a50bebfbc0c98bc9d0</anchor>
-      <arglist>(uint32_t hash, const uint8_t *data, size_t length)</arglist>
-    </member>
-    <member kind="function">
-      <type>uint8_t</type>
-      <name>frame_wire_budget</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>ga1f9ecedba15241118f2d3501d7588d97</anchor>
-      <arglist>(uint32_t inbox_size)</arglist>
-    </member>
-    <member kind="function">
-      <type>bool</type>
-      <name>frame_wire_read_chunk</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>ga8cc682f0c7d65a2607383177cb183826</anchor>
-      <arglist>(const uint8_t *data, uint16_t length, uint16_t max_total, FrameChunk *out)</arglist>
-    </member>
-    <member kind="function">
-      <type>uint16_t</type>
-      <name>frame_wire_write_request</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>gab4eb980b49c04c4481e28449a8f8c9c5</anchor>
-      <arglist>(uint8_t *out, uint8_t budget, uint8_t platform, const FrameKey *want, int want_count)</arglist>
-    </member>
-  </compound>
-  <compound kind="file">
-    <name>frame_wire.h</name>
-    <path>src/c/core/wire/</path>
-    <filename>frame__wire_8h.html</filename>
-    <includes id="wire__caps_8g_8h" name="wire_caps.g.h" local="yes" import="no" module="no" objc="no">wire/wire_caps.g.h</includes>
-    <class kind="struct">FrameKey</class>
-    <class kind="struct">FrameChunk</class>
-    <member kind="define">
-      <type>#define</type>
-      <name>FRAME_WIRE_HEADER</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>gaf44641c2f1dcf5afb7009253c847b91b</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>FRAME_WIRE_REQUEST_HEADER</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>gae074dfaa1dd8dd08b0c54607ea8a2dfa</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>FRAME_WIRE_REQUEST_MAX</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>ga96388c39a1046b180595d3b506ddc2ad</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>FRAME_WIRE_FRAME_MAX</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>gaadf15b149c70f560686999daa51461aa</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>FRAME_WIRE_BUDGET_CAP</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>gab7fd72ce9ee77760da8a5f42d85f6c0d</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>FRAME_WIRE_INBOX_OVERHEAD</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>ga056a36fe82f3613a1b22c4d3af2eccb4</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>FRAME_WIRE_FNV_START</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>gae9a18ac08387b9994a1cc1b8762a9ff2</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>FRAME_PLATFORM_UNKNOWN</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>ga45d710b01cf1360153f2865260766560</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="function">
-      <type>uint32_t</type>
-      <name>frame_wire_fnv1a</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>ga8f89872a7124b4a50bebfbc0c98bc9d0</anchor>
-      <arglist>(uint32_t hash, const uint8_t *data, size_t length)</arglist>
-    </member>
-    <member kind="function">
-      <type>uint8_t</type>
-      <name>frame_wire_budget</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>ga1f9ecedba15241118f2d3501d7588d97</anchor>
-      <arglist>(uint32_t inbox_size)</arglist>
-    </member>
-    <member kind="function">
-      <type>bool</type>
-      <name>frame_wire_read_chunk</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>ga8cc682f0c7d65a2607383177cb183826</anchor>
-      <arglist>(const uint8_t *data, uint16_t length, uint16_t max_total, FrameChunk *out)</arglist>
-    </member>
-    <member kind="function">
-      <type>uint16_t</type>
-      <name>frame_wire_write_request</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>gab4eb980b49c04c4481e28449a8f8c9c5</anchor>
-      <arglist>(uint8_t *out, uint8_t budget, uint8_t platform, const FrameKey *want, int want_count)</arglist>
-    </member>
-  </compound>
-  <compound kind="file">
     <name>music_art.c</name>
     <path>src/c/core/wire/</path>
     <filename>music__art_8c.html</filename>
@@ -4520,25 +4429,25 @@
       <anchor>gae8a9666ccb603e39635bae61e6cd080c</anchor>
       <arglist>(const uint8_t *buf, uint16_t len, MusicArt *out)</arglist>
     </member>
-    <member kind="function">
-      <type>void</type>
-      <name>music_art_copy_rows</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>ga8c793bbaf1382342911f99e2397d68c1</anchor>
-      <arglist>(const MusicArt *art, uint8_t *dst, uint16_t dst_row_bytes)</arglist>
-    </member>
   </compound>
   <compound kind="file">
     <name>music_art.h</name>
     <path>src/c/core/wire/</path>
     <filename>music__art_8h.html</filename>
     <includes id="wire__caps_8g_8h" name="wire_caps.g.h" local="yes" import="no" module="no" objc="no">wire/wire_caps.g.h</includes>
-    <class kind="struct">MusicArt</class>
+    <includes id="wire__bitmap_8h" name="wire_bitmap.h" local="yes" import="no" module="no" objc="no">wire/wire_bitmap.h</includes>
     <member kind="define">
       <type>#define</type>
       <name>MUSIC_ART_HEADER</name>
       <anchorfile>group__lib__core.html</anchorfile>
       <anchor>ga4fb48501601d13737b2a9af40864f780</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="typedef">
+      <type>WireBitmap</type>
+      <name>MusicArt</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gaed43d003324def1dd6a93c83bb5f3e26</anchor>
       <arglist></arglist>
     </member>
     <member kind="function">
@@ -4547,13 +4456,6 @@
       <anchorfile>group__lib__core.html</anchorfile>
       <anchor>gae8a9666ccb603e39635bae61e6cd080c</anchor>
       <arglist>(const uint8_t *buf, uint16_t len, MusicArt *out)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>music_art_copy_rows</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>ga8c793bbaf1382342911f99e2397d68c1</anchor>
-      <arglist>(const MusicArt *art, uint8_t *dst, uint16_t dst_row_bytes)</arglist>
     </member>
   </compound>
   <compound kind="file">
@@ -4609,6 +4511,296 @@
       <anchorfile>group__lib__core.html</anchorfile>
       <anchor>ga77ee9672eb59f523d0871ebda12fd0a3</anchor>
       <arglist>(int32_t sent)</arglist>
+    </member>
+  </compound>
+  <compound kind="file">
+    <name>readings_panels.c</name>
+    <path>src/c/core/wire/</path>
+    <filename>readings__panels_8c.html</filename>
+    <includes id="readings__panels_8h" name="readings_panels.h" local="yes" import="no" module="no" objc="no">wire/readings_panels.h</includes>
+    <member kind="function" static="yes">
+      <type>static int</type>
+      <name>hex_digit</name>
+      <anchorfile>readings__panels_8c.html</anchorfile>
+      <anchor>a1d49b906867cb4ffd16d0345b4ab8d10</anchor>
+      <arglist>(char c)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static void</type>
+      <name>read_panel</name>
+      <anchorfile>readings__panels_8c.html</anchorfile>
+      <anchor>ab9175e020fc1d0b64d351df28e0c5210</anchor>
+      <arglist>(const char *record, ReadingsPanelPlace *out)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>readings_panels_read</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga168ca6938eac5062c57e3ade1e869fde</anchor>
+      <arglist>(const char *text, ReadingsPanels *out)</arglist>
+    </member>
+    <member kind="function">
+      <type>uint16_t</type>
+      <name>readings_panel_mask</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gabae505acaa5c9367d65b0fe4500213b5</anchor>
+      <arglist>(const ReadingsPanelPlace *panel)</arglist>
+    </member>
+  </compound>
+  <compound kind="file">
+    <name>readings_panels.h</name>
+    <path>src/c/core/wire/</path>
+    <filename>readings__panels_8h.html</filename>
+    <includes id="wire__caps_8g_8h" name="wire_caps.g.h" local="yes" import="no" module="no" objc="no">wire/wire_caps.g.h</includes>
+    <class kind="struct">ReadingsPanelPlace</class>
+    <class kind="struct">ReadingsPanels</class>
+    <member kind="define">
+      <type>#define</type>
+      <name>READINGS_PANEL_FIELDS_MAX</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga53783ff3213af28817cb9f97ec5859e2</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>READINGS_PANEL_RECORD</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga897cc90742145ca180c7b555a306762a</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumeration">
+      <type></type>
+      <name>ReadingsPanelColour</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gaffb9f17c1276477dc794dfdee6632f40</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>READINGS_COLOUR_ACCENT</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ggaffb9f17c1276477dc794dfdee6632f40a77abf6903565ca45bb95c959f3f4b641</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>READINGS_COLOUR_VALUE</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ggaffb9f17c1276477dc794dfdee6632f40a029eff74ec9c56e7d72ba2bf205b537d</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>READINGS_COLOUR_ICON</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ggaffb9f17c1276477dc794dfdee6632f40a2ac43c3124d9338317d8972cf290322a</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>READINGS_COLOUR_SUBTITLE</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ggaffb9f17c1276477dc794dfdee6632f40a5db004a4825fd0db2c81c4d05a29ada7</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>READINGS_COLOURS</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ggaffb9f17c1276477dc794dfdee6632f40a8a11ed9b77d62754eeb0d822ac221966</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumeration">
+      <type></type>
+      <name>ReadingsPanelStyle</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga84316354ddad03217cba14673018123f</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>READINGS_STYLE_BIG</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gga84316354ddad03217cba14673018123fab8bb0f7182557d2a901a7c96bccc7d6a</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>READINGS_STYLE_ROWS</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gga84316354ddad03217cba14673018123fadf0e6f446599fd2cf8f0ac3599a60c18</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumeration">
+      <type></type>
+      <name>ReadingsPanelHeader</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga109274c39a1e47580b6cba350dbfeca4</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>READINGS_HEADER_NAME</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gga109274c39a1e47580b6cba350dbfeca4a4c19f96eac8857b0115382a3366da609</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>READINGS_HEADER_FIELD</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gga109274c39a1e47580b6cba350dbfeca4a99528c1b675d092a00ea238d5d15969b</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>READINGS_HEADER_OWN</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gga109274c39a1e47580b6cba350dbfeca4adcbbe773ce131e409c3fc6d1b1bc923c</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>READINGS_HEADER_OFF</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gga109274c39a1e47580b6cba350dbfeca4a820e91f6bbeb3a49c2a148fe640e201c</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>readings_panels_read</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga168ca6938eac5062c57e3ade1e869fde</anchor>
+      <arglist>(const char *text, ReadingsPanels *out)</arglist>
+    </member>
+    <member kind="function">
+      <type>uint16_t</type>
+      <name>readings_panel_mask</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gabae505acaa5c9367d65b0fe4500213b5</anchor>
+      <arglist>(const ReadingsPanelPlace *panel)</arglist>
+    </member>
+  </compound>
+  <compound kind="file">
+    <name>readings_wire.c</name>
+    <path>src/c/core/wire/</path>
+    <filename>readings__wire_8c.html</filename>
+    <includes id="readings__wire_8h" name="readings_wire.h" local="yes" import="no" module="no" objc="no">wire/readings_wire.h</includes>
+    <includes id="bytes__le_8h" name="bytes_le.h" local="yes" import="no" module="no" objc="no">io/bytes_le.h</includes>
+    <includes id="cstring__fit_8h" name="cstring_fit.h" local="yes" import="no" module="no" objc="no">text/cstring_fit.h</includes>
+    <member kind="define">
+      <type>#define</type>
+      <name>SLOT_FIXED</name>
+      <anchorfile>readings__wire_8c.html</anchorfile>
+      <anchor>a474b9d8aadd0e993cb3e57a2b85640cd</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>ICON_HEADER</name>
+      <anchorfile>readings__wire_8c.html</anchorfile>
+      <anchor>ab3cb98408b841082f215d869848e92a3</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static bool</type>
+      <name>read_text</name>
+      <anchorfile>readings__wire_8c.html</anchorfile>
+      <anchor>abff5570dc8f40792713b3d16e42c461d</anchor>
+      <arglist>(const uint8_t *buf, uint16_t len, uint16_t *offset, char *dst, uint8_t dst_size)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static bool</type>
+      <name>read_slot</name>
+      <anchorfile>readings__wire_8c.html</anchorfile>
+      <anchor>afdea903a803b42da5c97bb58ac55dd2e</anchor>
+      <arglist>(const uint8_t *buf, uint16_t len, uint16_t *offset, ReadingSlot *slot, char *note)</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>readings_wire_decode</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga89f399afb228db4b4321ccdc70e084ee</anchor>
+      <arglist>(const uint8_t *buf, uint16_t len, ReadingSlot *slots, uint8_t cap, uint8_t *count, char(*notes)[READINGS_NOTE_LEN])</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static uint32_t</type>
+      <name>ask_side</name>
+      <anchorfile>readings__wire_8c.html</anchorfile>
+      <anchor>a5728a454b6f35eb5f282fa34da05aa5b</anchor>
+      <arglist>(int side)</arglist>
+    </member>
+    <member kind="function">
+      <type>uint32_t</type>
+      <name>readings_wire_ask</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga14e5f1b3af7716b2ad01c64d9bcd199e</anchor>
+      <arglist>(uint16_t mask, int icon_w, int icon_h, bool fresh)</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>readings_icon_read</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga5b5f8086825616f154c40df4d49eb79c</anchor>
+      <arglist>(const uint8_t *buf, uint16_t len, ReadingIcon *out)</arglist>
+    </member>
+    <member kind="function">
+      <type>ReadingShows</type>
+      <name>readings_slot_shows</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga0834e2b268c3e18f403506b7e54a55cd</anchor>
+      <arglist>(const ReadingSlot *slot, bool *with_unit)</arglist>
+    </member>
+  </compound>
+  <compound kind="file">
+    <name>readings_wire.h</name>
+    <path>src/c/core/wire/</path>
+    <filename>readings__wire_8h.html</filename>
+    <includes id="wire__caps_8g_8h" name="wire_caps.g.h" local="yes" import="no" module="no" objc="no">wire/wire_caps.g.h</includes>
+    <includes id="wire__bitmap_8h" name="wire_bitmap.h" local="yes" import="no" module="no" objc="no">wire/wire_bitmap.h</includes>
+    <class kind="struct">ReadingSlot</class>
+    <class kind="struct">ReadingIcon</class>
+    <member kind="enumeration">
+      <type></type>
+      <name>ReadingShows</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga125d3a9eccde42eee98fdf81c58ef928</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>READING_SHOWS_DASH</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gga125d3a9eccde42eee98fdf81c58ef928a95357ec80eccd222e0d1852e552c4ba2</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>READING_SHOWS_VALUE</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gga125d3a9eccde42eee98fdf81c58ef928aacd91530928288554fc133abb7b09eda</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>READING_SHOWS_MOMENT</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gga125d3a9eccde42eee98fdf81c58ef928a5c464b5c14a9d44870b93d2b01cb40ba</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>readings_wire_decode</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga89f399afb228db4b4321ccdc70e084ee</anchor>
+      <arglist>(const uint8_t *buf, uint16_t len, ReadingSlot *slots, uint8_t cap, uint8_t *count, char(*notes)[READINGS_NOTE_LEN])</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>readings_icon_read</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga5b5f8086825616f154c40df4d49eb79c</anchor>
+      <arglist>(const uint8_t *buf, uint16_t len, ReadingIcon *out)</arglist>
+    </member>
+    <member kind="function">
+      <type>uint32_t</type>
+      <name>readings_wire_ask</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga14e5f1b3af7716b2ad01c64d9bcd199e</anchor>
+      <arglist>(uint16_t mask, int icon_w, int icon_h, bool fresh)</arglist>
+    </member>
+    <member kind="function">
+      <type>ReadingShows</type>
+      <name>readings_slot_shows</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga0834e2b268c3e18f403506b7e54a55cd</anchor>
+      <arglist>(const ReadingSlot *slot, bool *with_unit)</arglist>
     </member>
   </compound>
   <compound kind="file">
@@ -4694,6 +4886,60 @@
     </member>
   </compound>
   <compound kind="file">
+    <name>wire_bitmap.c</name>
+    <path>src/c/core/wire/</path>
+    <filename>wire__bitmap_8c.html</filename>
+    <includes id="wire__bitmap_8h" name="wire_bitmap.h" local="yes" import="no" module="no" objc="no">wire/wire_bitmap.h</includes>
+    <member kind="function">
+      <type>bool</type>
+      <name>wire_bitmap_read</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga5ce9663a213d9001cfdfc7d3e8451e2a</anchor>
+      <arglist>(const uint8_t *buf, uint16_t len, uint8_t side_max, uint8_t colours_max, WireBitmap *out)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>wire_bitmap_copy_rows</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga79d184da18f4032106b6d8720d14a7a6</anchor>
+      <arglist>(const WireBitmap *bitmap, uint8_t *dst, uint16_t dst_row_bytes)</arglist>
+    </member>
+  </compound>
+  <compound kind="file">
+    <name>wire_bitmap.h</name>
+    <path>src/c/core/wire/</path>
+    <filename>wire__bitmap_8h.html</filename>
+    <class kind="struct">WireBitmap</class>
+    <member kind="define">
+      <type>#define</type>
+      <name>WIRE_BITMAP_HEADER</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga9bdd337c7019b633d602df96e98e01e0</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>WIRE_BITMAP_PALETTE_SIZE</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gac9eb8c2da6ccb08d28f4fed55abdb4cd</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>wire_bitmap_read</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga5ce9663a213d9001cfdfc7d3e8451e2a</anchor>
+      <arglist>(const uint8_t *buf, uint16_t len, uint8_t side_max, uint8_t colours_max, WireBitmap *out)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>wire_bitmap_copy_rows</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga79d184da18f4032106b6d8720d14a7a6</anchor>
+      <arglist>(const WireBitmap *bitmap, uint8_t *dst, uint16_t dst_row_bytes)</arglist>
+    </member>
+  </compound>
+  <compound kind="file">
     <name>wire_caps.g.h</name>
     <path>src/c/core/wire/</path>
     <filename>wire__caps_8g_8h.html</filename>
@@ -4762,6 +5008,160 @@
     </member>
     <member kind="define">
       <type>#define</type>
+      <name>READINGS_SLOTS_MAX</name>
+      <anchorfile>wire__caps_8g_8h.html</anchorfile>
+      <anchor>ad6753d14f058ba0fa58c068676f7e9d3</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>READINGS_COMPLICATIONS</name>
+      <anchorfile>wire__caps_8g_8h.html</anchorfile>
+      <anchor>a4f48ff971181c87f421c10a5815cbc0f</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>READINGS_PANELS_MAX</name>
+      <anchorfile>wire__caps_8g_8h.html</anchorfile>
+      <anchor>ab34f3087223ddb6d04a01a1e2ea6a1bb</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>READINGS_PANELS_LEN</name>
+      <anchorfile>wire__caps_8g_8h.html</anchorfile>
+      <anchor>a4c709727a8dc00a429f3ed7ab6b62570</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>READINGS_KEPT_LEN</name>
+      <anchorfile>wire__caps_8g_8h.html</anchorfile>
+      <anchor>a2ee4ffdd3ed489b04003273b01450f50</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>READINGS_NAME_LEN</name>
+      <anchorfile>wire__caps_8g_8h.html</anchorfile>
+      <anchor>a61201e94cb60ef797e3b59024ef38aae</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>READINGS_LABEL_LEN</name>
+      <anchorfile>wire__caps_8g_8h.html</anchorfile>
+      <anchor>ac3dc5af7278d7e93e7d36202ae31c3d9</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>READINGS_VALUE_LEN</name>
+      <anchorfile>wire__caps_8g_8h.html</anchorfile>
+      <anchor>af4b45d3f872b825c34e3b8fdc9661d8f</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>READINGS_UNIT_LEN</name>
+      <anchorfile>wire__caps_8g_8h.html</anchorfile>
+      <anchor>a959e65de6b1fe0a47e73ccac238229a3</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>READINGS_NOTE_LEN</name>
+      <anchorfile>wire__caps_8g_8h.html</anchorfile>
+      <anchor>afd7da2661f7a79a951b92ecb9535a006</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>READINGS_NOTE_BREAK</name>
+      <anchorfile>wire__caps_8g_8h.html</anchorfile>
+      <anchor>a30c5fe043d0a3b8f01b768f1daf4ad67</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>READINGS_ICON_SIDE_MAX</name>
+      <anchorfile>wire__caps_8g_8h.html</anchorfile>
+      <anchor>a9a35d70fdd8fbaf6e85e0f47cc706be7</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>READINGS_ASK_FRESH</name>
+      <anchorfile>wire__caps_8g_8h.html</anchorfile>
+      <anchor>a42908c53ceb6b2d142ee97da212c874e</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>READINGS_NO_GAUGE</name>
+      <anchorfile>wire__caps_8g_8h.html</anchorfile>
+      <anchor>a857f3185fe3aa4bf1fe725f13021dc3f</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>READINGS_KIND_EMPTY</name>
+      <anchorfile>wire__caps_8g_8h.html</anchorfile>
+      <anchor>a9fdd3270c06aa35ac3e2a9edc7bce560</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>READINGS_KIND_TEXT</name>
+      <anchorfile>wire__caps_8g_8h.html</anchorfile>
+      <anchor>a140a523d4625900dfb9f19f75289655b</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>READINGS_KIND_NUMBER</name>
+      <anchorfile>wire__caps_8g_8h.html</anchorfile>
+      <anchor>a3c36d069a45fa8a9f68513dc88f1c929</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>READINGS_KIND_TIMESTAMP</name>
+      <anchorfile>wire__caps_8g_8h.html</anchorfile>
+      <anchor>a781aabdd04e0f82b98bd368ffc1461ff</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>READINGS_KIND_BOOLEAN</name>
+      <anchorfile>wire__caps_8g_8h.html</anchorfile>
+      <anchor>a1a9ded09889fc6b54b838916c36663a8</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>READINGS_KIND_WAITING</name>
+      <anchorfile>wire__caps_8g_8h.html</anchorfile>
+      <anchor>a09376c2ad56077949cfc768bec73046a</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>READINGS_KIND_NO_PLUGIN</name>
+      <anchorfile>wire__caps_8g_8h.html</anchorfile>
+      <anchor>a619be8a7d4cc86392d03e68323b94299</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>READINGS_KIND_UNAVAILABLE</name>
+      <anchorfile>wire__caps_8g_8h.html</anchorfile>
+      <anchor>a161460bff6eda2b4d21615c8ea360b07</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
       <name>PHONE_NO_LEVEL</name>
       <anchorfile>wire__caps_8g_8h.html</anchorfile>
       <anchor>a605dd03e235d86fb34bc9fae7d950149</anchor>
@@ -4809,90 +5209,6 @@
       <anchor>af3f7cd976bebfe18d94f7bd7ba7f0c6c</anchor>
       <arglist></arglist>
     </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>FRAME_WIRE_VERSION</name>
-      <anchorfile>wire__caps_8g_8h.html</anchorfile>
-      <anchor>af65aa38269c2d1a8507adcbd839d586a</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>FRAME_WIRE_UNIT</name>
-      <anchorfile>wire__caps_8g_8h.html</anchorfile>
-      <anchor>afc6f65c71ca0d1e019070c4b1ee3ba9c</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>FRAME_WIRE_MAX_WANT</name>
-      <anchorfile>wire__caps_8g_8h.html</anchorfile>
-      <anchor>ab99bb470d572f730b69d879f8f84183a</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>FRAME_WIRE_SLOT_UNITS</name>
-      <anchorfile>wire__caps_8g_8h.html</anchorfile>
-      <anchor>a54b39627d9d75954609331790949fec7</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>FRAME_WIRE_NOT_AVAILABLE</name>
-      <anchorfile>wire__caps_8g_8h.html</anchorfile>
-      <anchor>ad17a404660cf3b7f1c503601658b57d1</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>FRAME_PLATFORM_APLITE</name>
-      <anchorfile>wire__caps_8g_8h.html</anchorfile>
-      <anchor>a8e2a690acd19ad6deedd0ca672dfd97b</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>FRAME_PLATFORM_BASALT</name>
-      <anchorfile>wire__caps_8g_8h.html</anchorfile>
-      <anchor>a59b3d4bcdcb8d7f6b496683be653c59b</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>FRAME_PLATFORM_CHALK</name>
-      <anchorfile>wire__caps_8g_8h.html</anchorfile>
-      <anchor>a8fce69bb4d33d65664ea08a76fcaad8c</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>FRAME_PLATFORM_DIORITE</name>
-      <anchorfile>wire__caps_8g_8h.html</anchorfile>
-      <anchor>a50e024300e0c0acb16bc50a0d01fe051</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>FRAME_PLATFORM_EMERY</name>
-      <anchorfile>wire__caps_8g_8h.html</anchorfile>
-      <anchor>ad789f0807d7e2a3dae3b970b1f267091</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>FRAME_PLATFORM_FLINT</name>
-      <anchorfile>wire__caps_8g_8h.html</anchorfile>
-      <anchor>a005790cbe085daee6b9b8ef11e4df433</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>FRAME_PLATFORM_GABBRO</name>
-      <anchorfile>wire__caps_8g_8h.html</anchorfile>
-      <anchor>a3cbc4b44520afa37e41f6aef338a062f</anchor>
-      <arglist></arglist>
-    </member>
   </compound>
   <compound kind="file">
     <name>wire_read.h</name>
@@ -4931,11 +5247,18 @@
     <includes id="outbox__queue_8h" name="outbox_queue.h" local="yes" import="no" module="no" objc="no">io/outbox_queue.h</includes>
     <includes id="tuple__read_8h" name="tuple_read.h" local="yes" import="no" module="no" objc="no">io/tuple_read.h</includes>
     <includes id="scale_8h" name="scale.h" local="yes" import="no" module="no" objc="no">math/scale.h</includes>
-    <includes id="frame__wire_8h" name="frame_wire.h" local="yes" import="no" module="no" objc="no">wire/frame_wire.h</includes>
     <includes id="phone__level_8h" name="phone_level.h" local="yes" import="no" module="no" objc="no">wire/phone_level.h</includes>
+    <includes id="log_8h" name="log.h" local="yes" import="no" module="no" objc="no">system/log.h</includes>
     <includes id="settings_8h" name="settings.h" local="yes" import="no" module="no" objc="no">system/settings/settings.h</includes>
     <includes id="wire__caps_8g_8h" name="wire_caps.g.h" local="yes" import="no" module="no" objc="no">wire/wire_caps.g.h</includes>
     <class kind="struct">[struct].s_handlers</class>
+    <member kind="define">
+      <type>#define</type>
+      <name>LONG_TEXT_SLOTS</name>
+      <anchorfile>appmessage_8c.html</anchorfile>
+      <anchor>a607bc5e3a81b20d34dfbfb01427b83b5</anchor>
+      <arglist></arglist>
+    </member>
     <member kind="define">
       <type>#define</type>
       <name>INBOX_COMPLETE_MAX</name>
@@ -5036,24 +5359,17 @@
     </member>
     <member kind="function">
       <type>void</type>
-      <name>appmessage_on_frame_data</name>
+      <name>appmessage_on_readings_strip</name>
       <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>gaadd7c2b11d5f88ee89f4892f2e656c72</anchor>
-      <arglist>(FrameDataHandler cb)</arglist>
+      <anchor>gab9e3dd2b2fb3fc623b342bd2aea47d0c</anchor>
+      <arglist>(ReadingsHandler cb)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
-      <name>appmessage_on_frame_request</name>
+      <name>appmessage_on_readings_icon</name>
       <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>gad90f7e20959d8f47aaa1c148ce8bc692</anchor>
-      <arglist>(FrameRequestWriter cb)</arglist>
-    </member>
-    <member kind="function">
-      <type>uint32_t</type>
-      <name>appmessage_inbox_size</name>
-      <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>gad92225f06288c684038925d182d459f1</anchor>
-      <arglist>(void)</arglist>
+      <anchor>gadd7af28906be5ced02827dd0d6b9b345</anchor>
+      <arglist>(ReadingsHandler cb)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -5099,17 +5415,17 @@
     </member>
     <member kind="function" static="yes">
       <type>static void</type>
+      <name>enqueue_changed</name>
+      <anchorfile>appmessage_8c.html</anchorfile>
+      <anchor>a7f7526b9f4174ab6b33098e167798af3</anchor>
+      <arglist>(OutboxKind kind, bool changed)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static void</type>
       <name>enqueue_shown</name>
       <anchorfile>appmessage_8c.html</anchorfile>
       <anchor>a0634e145e1fa9873a56bbc18a35e01f8</anchor>
       <arglist>(OutboxKind kind, bool *shown, bool wanted)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>appmessage_send_frame_request</name>
-      <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>ga1754d3362268471534598b62f0670aa9</anchor>
-      <arglist>(void)</arglist>
     </member>
     <member kind="function" static="yes">
       <type>static void</type>
@@ -5188,6 +5504,27 @@
       <anchor>ga7c1c49ecbcf5bf2f810e31d8ec5c45ed</anchor>
       <arglist>(void)</arglist>
     </member>
+    <member kind="function">
+      <type>void</type>
+      <name>appmessage_request_readings</name>
+      <anchorfile>group__lib__io.html</anchorfile>
+      <anchor>ga9fa33249eb89698468cefbf4eed06354</anchor>
+      <arglist>(uint32_t ask)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static void</type>
+      <name>settings_moved</name>
+      <anchorfile>appmessage_8c.html</anchorfile>
+      <anchor>a9c36aa246f322e39c27102ab89952c51</anchor>
+      <arglist>(bool layout_changed, uint8_t unit_before, bool restoring)</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>appmessage_settings_previewing</name>
+      <anchorfile>group__lib__io.html</anchorfile>
+      <anchor>ga264501de18e2783cc7971893ee5c3707</anchor>
+      <arglist>(void)</arglist>
+    </member>
     <member kind="function" static="yes">
       <type>static void</type>
       <name>inbox_received_callback</name>
@@ -5238,6 +5575,13 @@
       <arglist></arglist>
     </member>
     <member kind="variable" static="yes">
+      <type>static LongText</type>
+      <name>s_kept_text</name>
+      <anchorfile>appmessage_8c.html</anchorfile>
+      <anchor>a0e4cc8d7bda8e9ed7e338dc1a417a639</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
       <type>static bool</type>
       <name>s_opened</name>
       <anchorfile>appmessage_8c.html</anchorfile>
@@ -5245,11 +5589,11 @@
       <arglist></arglist>
     </member>
     <member kind="variable" static="yes">
-      <type>static uint32_t</type>
-      <name>s_inbox_size</name>
+      <type>static LongText *const</type>
+      <name>s_long_texts</name>
       <anchorfile>appmessage_8c.html</anchorfile>
-      <anchor>a4d30d3a0469bc1868ff835d7ec6b140e</anchor>
-      <arglist></arglist>
+      <anchor>a8be7735512c9970eeb554a284f1fa188</anchor>
+      <arglist>[]</arglist>
     </member>
     <member kind="variable" static="yes">
       <type>static CallbackListFn</type>
@@ -5379,17 +5723,10 @@
     </member>
     <member kind="typedef">
       <type>void(*)</type>
-      <name>FrameDataHandler</name>
+      <name>ReadingsHandler</name>
       <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>gad263729dfe7affefef39afe5e8553631</anchor>
+      <anchor>gaf0c789f90102b932af89ddc0304610f6</anchor>
       <arglist>(const uint8_t *buf, uint16_t len)</arglist>
-    </member>
-    <member kind="typedef">
-      <type>uint16_t(*)</type>
-      <name>FrameRequestWriter</name>
-      <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>ga10217cef612f0248cc40cc044b1c0785</anchor>
-      <arglist>(uint8_t *out)</arglist>
     </member>
     <member kind="typedef">
       <type>void(*)</type>
@@ -5477,30 +5814,23 @@
     </member>
     <member kind="function">
       <type>void</type>
-      <name>appmessage_on_frame_data</name>
+      <name>appmessage_on_readings_strip</name>
       <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>gaadd7c2b11d5f88ee89f4892f2e656c72</anchor>
-      <arglist>(FrameDataHandler cb)</arglist>
+      <anchor>gab9e3dd2b2fb3fc623b342bd2aea47d0c</anchor>
+      <arglist>(ReadingsHandler cb)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
-      <name>appmessage_on_frame_request</name>
+      <name>appmessage_on_readings_icon</name>
       <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>gad90f7e20959d8f47aaa1c148ce8bc692</anchor>
-      <arglist>(FrameRequestWriter cb)</arglist>
+      <anchor>gadd7af28906be5ced02827dd0d6b9b345</anchor>
+      <arglist>(ReadingsHandler cb)</arglist>
     </member>
     <member kind="function">
-      <type>void</type>
-      <name>appmessage_send_frame_request</name>
+      <type>bool</type>
+      <name>appmessage_settings_previewing</name>
       <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>ga1754d3362268471534598b62f0670aa9</anchor>
-      <arglist>(void)</arglist>
-    </member>
-    <member kind="function">
-      <type>uint32_t</type>
-      <name>appmessage_inbox_size</name>
-      <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>gad92225f06288c684038925d182d459f1</anchor>
+      <anchor>ga264501de18e2783cc7971893ee5c3707</anchor>
       <arglist>(void)</arglist>
     </member>
     <member kind="function">
@@ -5594,11 +5924,19 @@
       <anchor>ga7c1c49ecbcf5bf2f810e31d8ec5c45ed</anchor>
       <arglist>(void)</arglist>
     </member>
+    <member kind="function">
+      <type>void</type>
+      <name>appmessage_request_readings</name>
+      <anchorfile>group__lib__io.html</anchorfile>
+      <anchor>ga9fa33249eb89698468cefbf4eed06354</anchor>
+      <arglist>(uint32_t ask)</arglist>
+    </member>
   </compound>
   <compound kind="file">
     <name>appmessage_features.h</name>
     <path>src/c/pebble/io/appmessage/</path>
     <filename>appmessage__features_8h.html</filename>
+    <includes id="wire__caps_8g_8h" name="wire_caps.g.h" local="yes" import="no" module="no" objc="no">wire/wire_caps.g.h</includes>
     <includes id="plugin__source_8h" name="plugin_source.h" local="yes" import="no" module="no" objc="no">system/settings/plugin_source.h</includes>
     <member kind="define">
       <type>#define</type>
@@ -5614,233 +5952,12 @@
       <anchor>ac8ca4974136fb295f05597a68462a938</anchor>
       <arglist></arglist>
     </member>
-  </compound>
-  <compound kind="file">
-    <name>frame_cache.c</name>
-    <path>src/c/pebble/io/</path>
-    <filename>frame__cache_8c.html</filename>
-    <includes id="frame__cache_8h" name="frame_cache.h" local="yes" import="no" module="no" objc="no">io/frame_cache.h</includes>
-    <includes id="appmessage__features_8h" name="appmessage_features.h" local="yes" import="no" module="no" objc="no">io/appmessage/appmessage_features.h</includes>
-    <includes id="frame__log_8h" name="frame_log.h" local="yes" import="no" module="no" objc="no">io/frame_log.h</includes>
-  </compound>
-  <compound kind="file">
-    <name>frame_cache.h</name>
-    <path>src/c/pebble/io/</path>
-    <filename>frame__cache_8h.html</filename>
-    <includes id="frame__index_8h" name="frame_index.h" local="yes" import="no" module="no" objc="no">io/frame_index.h</includes>
     <member kind="define">
       <type>#define</type>
-      <name>FRAME_CACHE_MIN_PERSIST</name>
-      <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>gaf358b775d5f1acaf628c9456d4fdacbc</anchor>
+      <name>READINGS_FACE_SLOTS</name>
+      <anchorfile>appmessage__features_8h.html</anchorfile>
+      <anchor>ad0c79f928441b79e183fb8d6b328364b</anchor>
       <arglist></arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>FRAME_CACHE_KEY_SPAN</name>
-      <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>gaf584fafa83423c68b4052a905013e883</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="enumeration">
-      <type></type>
-      <name>FrameTake</name>
-      <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>ga57b40d2a89dff4b208b119582ec3025e</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="enumvalue">
-      <name>FRAME_TAKE_MORE</name>
-      <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>gga57b40d2a89dff4b208b119582ec3025eadcdc783bf20faf164760697c58d5ba29</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="enumvalue">
-      <name>FRAME_TAKE_DONE</name>
-      <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>gga57b40d2a89dff4b208b119582ec3025ea2436def4ec017a5782c52d915bc63bb2</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="enumvalue">
-      <name>FRAME_TAKE_SKIPPED</name>
-      <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>gga57b40d2a89dff4b208b119582ec3025ea455801d75f5e2e592b441fcc66b8313c</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="enumvalue">
-      <name>FRAME_TAKE_FAILED</name>
-      <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>gga57b40d2a89dff4b208b119582ec3025eadf505eee0d67d6d6ff07514f60f8aff1</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>frame_cache_init</name>
-      <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>gac28999af5ac3c8b1cae3397b788d570b</anchor>
-      <arglist>(uint32_t index_key, uint32_t chunk_base)</arglist>
-    </member>
-    <member kind="function">
-      <type>bool</type>
-      <name>frame_cache_enabled</name>
-      <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>ga482c93cb90338b9ad4479b63214b5c97</anchor>
-      <arglist>(void)</arglist>
-    </member>
-    <member kind="function">
-      <type>bool</type>
-      <name>frame_cache_has</name>
-      <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>gac45f851211df6cbcc5d0f1c58fa2cbeb</anchor>
-      <arglist>(FrameKey key)</arglist>
-    </member>
-    <member kind="function">
-      <type>uint8_t *</type>
-      <name>frame_cache_read</name>
-      <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>gae135e47cb4b75b569f4e2a592185d7b2</anchor>
-      <arglist>(FrameKey key, uint16_t *length_out)</arglist>
-    </member>
-    <member kind="function">
-      <type>FrameTake</type>
-      <name>frame_cache_take</name>
-      <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>gaeab6944b14a0a87d1ba51bdd76f9aab9</anchor>
-      <arglist>(const FrameChunk *chunk, const FrameKey *needed, int needed_count)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>frame_cache_abort</name>
-      <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>ga196247d5450aba027e7086b0628c9d0e</anchor>
-      <arglist>(void)</arglist>
-    </member>
-  </compound>
-  <compound kind="file">
-    <name>frame_link.c</name>
-    <path>src/c/pebble/io/</path>
-    <filename>frame__link_8c.html</filename>
-    <includes id="frame__link_8h" name="frame_link.h" local="yes" import="no" module="no" objc="no">io/frame_link.h</includes>
-    <includes id="appmessage_8h" name="appmessage.h" local="yes" import="no" module="no" objc="no">io/appmessage/appmessage.h</includes>
-    <includes id="appmessage__features_8h" name="appmessage_features.h" local="yes" import="no" module="no" objc="no">io/appmessage/appmessage_features.h</includes>
-    <includes id="frame__cache_8h" name="frame_cache.h" local="yes" import="no" module="no" objc="no">io/frame_cache.h</includes>
-    <includes id="frame__log_8h" name="frame_log.h" local="yes" import="no" module="no" objc="no">io/frame_log.h</includes>
-    <includes id="system__store_8h" name="system_store.h" local="yes" import="no" module="no" objc="no">io/stores/system_store.h</includes>
-  </compound>
-  <compound kind="file">
-    <name>frame_link.h</name>
-    <path>src/c/pebble/io/</path>
-    <filename>frame__link_8h.html</filename>
-    <includes id="frame__show_8h" name="frame_show.h" local="yes" import="no" module="no" objc="no">ui/frame_show.h</includes>
-    <includes id="frame__wire_8h" name="frame_wire.h" local="yes" import="no" module="no" objc="no">wire/frame_wire.h</includes>
-    <class kind="struct">BundledFrame</class>
-    <class kind="struct">FrameLinkConfig</class>
-    <member kind="define">
-      <type>#define</type>
-      <name>FRAME_LINK_NEEDS_MAX</name>
-      <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>ga3371db15ddb8f3b7598893ea124f1d5c</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>FRAME_LINK_HOLD_MS</name>
-      <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>gadc7609101ebf1423642bea1090f14c89</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="typedef">
-      <type>int(*)</type>
-      <name>FrameNeedsFn</name>
-      <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>gab56c233d511f479538acae01572fa962</anchor>
-      <arglist>(uint16_t *out)</arglist>
-    </member>
-    <member kind="enumeration">
-      <type></type>
-      <name>FrameSource</name>
-      <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>ga00690f27b0555ee9b4165ea4e128c32b</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="enumvalue">
-      <name>FRAME_SOURCE_NONE</name>
-      <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>gga00690f27b0555ee9b4165ea4e128c32ba2d8d3f01de86185ab93bba13b0ebb4f3</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="enumvalue">
-      <name>FRAME_SOURCE_RESOURCE</name>
-      <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>gga00690f27b0555ee9b4165ea4e128c32ba89cf9fb7132a60dc5a71522499bceae9</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="enumvalue">
-      <name>FRAME_SOURCE_CACHE</name>
-      <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>gga00690f27b0555ee9b4165ea4e128c32bac48fa72e7b3af6e1c473406732387bba</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>frame_link_open</name>
-      <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>ga46d6d25fa256ce114bc2dfe9e8275e71</anchor>
-      <arglist>(const FrameLinkConfig *config)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>frame_link_sync</name>
-      <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>gad945756ce29b119a880ecb42483d55f8</anchor>
-      <arglist>(void)</arglist>
-    </member>
-    <member kind="function">
-      <type>FrameSource</type>
-      <name>frame_link_source</name>
-      <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>ga8db5bab39a5214e968ea124b2b1bcced</anchor>
-      <arglist>(uint16_t id)</arglist>
-    </member>
-    <member kind="function">
-      <type>GBitmap *</type>
-      <name>frame_link_load</name>
-      <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>ga4c7808ef0b7ee32151bed8e96d7f00b6</anchor>
-      <arglist>(uint16_t id)</arglist>
-    </member>
-    <member kind="function">
-      <type>FrameShow</type>
-      <name>frame_link_pick</name>
-      <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>ga4236b167c4b6b9844f23961273136b41</anchor>
-      <arglist>(uint16_t id, bool showing)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>frame_link_end_hold</name>
-      <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>gad0a0d5c677a501fea98a5401a214c899</anchor>
-      <arglist>(void)</arglist>
-    </member>
-  </compound>
-  <compound kind="file">
-    <name>frame_log.h</name>
-    <path>src/c/pebble/io/</path>
-    <filename>frame__log_8h.html</filename>
-    <member kind="define">
-      <type>#define</type>
-      <name>FRAME_LOG_ON</name>
-      <anchorfile>frame__log_8h.html</anchorfile>
-      <anchor>a93a88851c719b146a189f216a40a73f8</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>FRAME_LOG</name>
-      <anchorfile>frame__log_8h.html</anchorfile>
-      <anchor>aabf7d4ef5f5e11135c0744ed883ea90d</anchor>
-      <arglist>(...)</arglist>
     </member>
   </compound>
   <compound kind="file">
@@ -5848,6 +5965,7 @@
     <path>src/c/pebble/io/</path>
     <filename>long__text_8c.html</filename>
     <includes id="long__text_8h" name="long_text.h" local="yes" import="no" module="no" objc="no">io/long_text.h</includes>
+    <includes id="log_8h" name="log.h" local="yes" import="no" module="no" objc="no">system/log.h</includes>
     <member kind="function">
       <type>bool</type>
       <name>long_text_set</name>
@@ -5863,6 +5981,13 @@
       <arglist>(uint32_t text_bytes, uint32_t reply_bytes, uint32_t outbox_max, uint32_t inbox_room)</arglist>
     </member>
     <member kind="function">
+      <type>bool</type>
+      <name>long_text_take</name>
+      <anchorfile>group__lib__io.html</anchorfile>
+      <anchor>gaae1355b5a8b3c867d0d96329f76343c7</anchor>
+      <arglist>(uint32_t text_bytes, uint32_t *reply_bytes, uint32_t outbox_max, uint32_t *inbox_left)</arglist>
+    </member>
+    <member kind="function">
       <type>void</type>
       <name>long_text_held</name>
       <anchorfile>group__lib__io.html</anchorfile>
@@ -5876,6 +6001,13 @@
       <anchor>gae41cbb38ef15413be76eead3aa97d4f5</anchor>
       <arglist>(const LongText *slot, const char *text)</arglist>
     </member>
+    <member kind="function">
+      <type>size_t</type>
+      <name>long_text_piece</name>
+      <anchorfile>group__lib__io.html</anchorfile>
+      <anchor>gaec48e2f73e62d0f4d95e0662ceff1b0c</anchor>
+      <arglist>(const char *text, uint8_t index, const char **start)</arglist>
+    </member>
   </compound>
   <compound kind="file">
     <name>long_text.h</name>
@@ -5887,6 +6019,13 @@
       <name>LONG_TEXT_CAP_MAX</name>
       <anchorfile>group__lib__io.html</anchorfile>
       <anchor>ga342e9f4df8f2a749f12bfd1dba4a05b3</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>LONG_TEXT_PIECE</name>
+      <anchorfile>group__lib__io.html</anchorfile>
+      <anchor>ga60090379793fde38cbbcf0aeeb7c4ee3</anchor>
       <arglist></arglist>
     </member>
     <member kind="typedef">
@@ -5918,6 +6057,13 @@
       <arglist>(uint32_t text_bytes, uint32_t reply_bytes, uint32_t outbox_max, uint32_t inbox_room)</arglist>
     </member>
     <member kind="function">
+      <type>bool</type>
+      <name>long_text_take</name>
+      <anchorfile>group__lib__io.html</anchorfile>
+      <anchor>gaae1355b5a8b3c867d0d96329f76343c7</anchor>
+      <arglist>(uint32_t text_bytes, uint32_t *reply_bytes, uint32_t outbox_max, uint32_t *inbox_left)</arglist>
+    </member>
+    <member kind="function">
       <type>void</type>
       <name>long_text_held</name>
       <anchorfile>group__lib__io.html</anchorfile>
@@ -5930,6 +6076,13 @@
       <anchorfile>group__lib__io.html</anchorfile>
       <anchor>gae41cbb38ef15413be76eead3aa97d4f5</anchor>
       <arglist>(const LongText *slot, const char *text)</arglist>
+    </member>
+    <member kind="function">
+      <type>size_t</type>
+      <name>long_text_piece</name>
+      <anchorfile>group__lib__io.html</anchorfile>
+      <anchor>gaec48e2f73e62d0f4d95e0662ceff1b0c</anchor>
+      <arglist>(const char *text, uint8_t index, const char **start)</arglist>
     </member>
   </compound>
   <compound kind="file">
@@ -5962,9 +6115,9 @@
     </member>
     <member kind="define">
       <type>#define</type>
-      <name>OUTBOX_FRAMES_SLOTS</name>
+      <name>OUTBOX_READINGS_SLOTS</name>
       <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>gac8c184cfe3893001ce0b357073c20ac4</anchor>
+      <anchor>ga3750e442c6dc44c69e82ec03a385c677</anchor>
       <arglist></arglist>
     </member>
     <member kind="define">
@@ -6030,15 +6183,15 @@
       <arglist></arglist>
     </member>
     <member kind="enumvalue">
-      <name>OUTBOX_FRAMES</name>
-      <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>gga247b62ae1a0fa87cef6e3e8b7f738f17a9891bb012ea027ddba018ec43085f41e</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="enumvalue">
       <name>OUTBOX_CRYPTO</name>
       <anchorfile>group__lib__io.html</anchorfile>
       <anchor>gga247b62ae1a0fa87cef6e3e8b7f738f17a451f37dfc9dc5e2d1e57ba5ddbf59c08</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>OUTBOX_READINGS</name>
+      <anchorfile>group__lib__io.html</anchorfile>
+      <anchor>gga247b62ae1a0fa87cef6e3e8b7f738f17a31c1c24e315d8733e64617dfcb5a72b4</anchor>
       <arglist></arglist>
     </member>
     <member kind="function" static="yes">
@@ -6081,6 +6234,13 @@
       <name>outbox_queued</name>
       <anchorfile>group__lib__io.html</anchorfile>
       <anchor>ga61f141d0e03b5998406b6e8ba6001f37</anchor>
+      <arglist>(const OutboxQueue *outbox, OutboxKind kind)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static bool</type>
+      <name>outbox_unwritten</name>
+      <anchorfile>group__lib__io.html</anchorfile>
+      <anchor>ga3cce5694e5e68786ffd45d9cbda6c365</anchor>
       <arglist>(const OutboxQueue *outbox, OutboxKind kind)</arglist>
     </member>
     <member kind="function" static="yes">
@@ -6131,6 +6291,48 @@
       <anchorfile>group__lib__io.html</anchorfile>
       <anchor>ga7a65d4b95956b231936a0de61759fca9</anchor>
       <arglist>(OutboxQueue *outbox)</arglist>
+    </member>
+  </compound>
+  <compound kind="file">
+    <name>readings_kept.c</name>
+    <path>src/c/pebble/io/</path>
+    <filename>readings__kept_8c.html</filename>
+    <includes id="readings__kept_8h" name="readings_kept.h" local="yes" import="no" module="no" objc="no">io/readings_kept.h</includes>
+    <includes id="long__text_8h" name="long_text.h" local="yes" import="no" module="no" objc="no">io/long_text.h</includes>
+    <includes id="log_8h" name="log.h" local="yes" import="no" module="no" objc="no">system/log.h</includes>
+    <includes id="settings_8h" name="settings.h" local="yes" import="no" module="no" objc="no">system/settings/settings.h</includes>
+    <member kind="function">
+      <type>void</type>
+      <name>readings_kept_write</name>
+      <anchorfile>group__lib__io.html</anchorfile>
+      <anchor>ga172d5742b284c2171c60196e1d950913</anchor>
+      <arglist>(char *out, size_t size)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>readings_kept_store</name>
+      <anchorfile>group__lib__io.html</anchorfile>
+      <anchor>ga68667765b0c93de46f14769cc5999a44</anchor>
+      <arglist>(const char *text)</arglist>
+    </member>
+  </compound>
+  <compound kind="file">
+    <name>readings_kept.h</name>
+    <path>src/c/pebble/io/</path>
+    <filename>readings__kept_8h.html</filename>
+    <member kind="function">
+      <type>void</type>
+      <name>readings_kept_write</name>
+      <anchorfile>group__lib__io.html</anchorfile>
+      <anchor>ga172d5742b284c2171c60196e1d950913</anchor>
+      <arglist>(char *out, size_t size)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>readings_kept_store</name>
+      <anchorfile>group__lib__io.html</anchorfile>
+      <anchor>ga68667765b0c93de46f14769cc5999a44</anchor>
+      <arglist>(const char *text)</arglist>
     </member>
   </compound>
   <compound kind="file">
@@ -7416,13 +7618,6 @@
       <arglist>(int records)</arglist>
     </member>
     <member kind="function">
-      <type>time_t</type>
-      <name>health_hour_start</name>
-      <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>ga0ea9c8677cce316fa3d469d08faafc52</anchor>
-      <arglist>(const struct tm *today, int hour)</arglist>
-    </member>
-    <member kind="function">
       <type>bool</type>
       <name>health_walk_minute_log</name>
       <anchorfile>group__lib__stores.html</anchorfile>
@@ -7519,13 +7714,6 @@
       <anchorfile>group__lib__stores.html</anchorfile>
       <anchor>gadb98993f8a5d2ea3ac0b99effab8b393</anchor>
       <arglist>(HealthConfig cfg, const HealthSeed *seed)</arglist>
-    </member>
-    <member kind="function">
-      <type>bool</type>
-      <name>health_store_has_hr</name>
-      <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>ga562ecf251588c9e48d0397eda3f69325</anchor>
-      <arglist>(void)</arglist>
     </member>
     <member kind="function">
       <type>int</type>
@@ -7912,13 +8100,6 @@
       <arglist>(void)</arglist>
     </member>
     <member kind="function">
-      <type>bool</type>
-      <name>health_store_has_hr</name>
-      <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>ga562ecf251588c9e48d0397eda3f69325</anchor>
-      <arglist>(void)</arglist>
-    </member>
-    <member kind="function">
       <type>int</type>
       <name>health_store_steps</name>
       <anchorfile>group__lib__stores.html</anchorfile>
@@ -8042,6 +8223,7 @@
     <name>health_store_parts.h</name>
     <path>src/c/pebble/io/stores/</path>
     <filename>health__store__parts_8h.html</filename>
+    <includes id="time__store_8h" name="time_store.h" local="yes" import="no" module="no" objc="no">io/stores/time_store.h</includes>
     <member kind="typedef">
       <type>void(*)</type>
       <name>MinuteRecordFn</name>
@@ -8055,13 +8237,6 @@
       <anchorfile>group__lib__stores.html</anchorfile>
       <anchor>ga91ad7f45647093a68eb19f67e6605c26</anchor>
       <arglist>(void)</arglist>
-    </member>
-    <member kind="function">
-      <type>time_t</type>
-      <name>health_hour_start</name>
-      <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>ga0ea9c8677cce316fa3d469d08faafc52</anchor>
-      <arglist>(const struct tm *today, int hour)</arglist>
     </member>
     <member kind="function">
       <type>bool</type>
@@ -8225,6 +8400,7 @@
     <includes id="store__fetch_8h" name="store_fetch.h" local="yes" import="no" module="no" objc="no">io/stores/store_fetch.h</includes>
     <includes id="system__store_8h" name="system_store.h" local="yes" import="no" module="no" objc="no">io/stores/system_store.h</includes>
     <includes id="music__art_8h" name="music_art.h" local="yes" import="no" module="no" objc="no">wire/music_art.h</includes>
+    <includes id="wire__gbitmap_8h" name="wire_gbitmap.h" local="yes" import="no" module="no" objc="no">ui/wire_gbitmap.h</includes>
     <includes id="music__track_8h" name="music_track.h" local="yes" import="no" module="no" objc="no">wire/music_track.h</includes>
     <member kind="function">
       <type>void</type>
@@ -8572,6 +8748,124 @@
     </member>
   </compound>
   <compound kind="file">
+    <name>readings_store.c</name>
+    <path>src/c/pebble/io/stores/</path>
+    <filename>readings__store_8c.html</filename>
+    <includes id="readings__store_8h" name="readings_store.h" local="yes" import="no" module="no" objc="no">io/stores/readings_store.h</includes>
+    <includes id="appmessage_8h" name="appmessage.h" local="yes" import="no" module="no" objc="no">io/appmessage/appmessage.h</includes>
+    <includes id="appmessage__features_8h" name="appmessage_features.h" local="yes" import="no" module="no" objc="no">io/appmessage/appmessage_features.h</includes>
+    <includes id="store__fetch_8h" name="store_fetch.h" local="yes" import="no" module="no" objc="no">io/stores/store_fetch.h</includes>
+    <includes id="system__store_8h" name="system_store.h" local="yes" import="no" module="no" objc="no">io/stores/system_store.h</includes>
+    <includes id="wire__gbitmap_8h" name="wire_gbitmap.h" local="yes" import="no" module="no" objc="no">ui/wire_gbitmap.h</includes>
+    <member kind="function">
+      <type>void</type>
+      <name>readings_store_subscribe</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>ga34e220c929a032474c6e1ec7051400c2</anchor>
+      <arglist>(void(*cb)(void))</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>readings_store_init</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>ga21215ff1d7d68406df0778640c7bcafc</anchor>
+      <arglist>(ReadingsConfig cfg, const ReadingsSeed *seed)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>readings_store_reconfigure</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>ga20eab6edb37f68bf0347ff773ad27f8d</anchor>
+      <arglist>(ReadingsConfig cfg)</arglist>
+    </member>
+    <member kind="function">
+      <type>const ReadingSlot *</type>
+      <name>readings_store_slot</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>gaa591c2c15cfcc4b3830973532fd80eac</anchor>
+      <arglist>(uint8_t index)</arglist>
+    </member>
+    <member kind="function">
+      <type>const char *</type>
+      <name>readings_slot_note</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>ga3b301afe75b5baadeebe28e78457e932</anchor>
+      <arglist>(uint8_t index)</arglist>
+    </member>
+    <member kind="function">
+      <type>const GBitmap *</type>
+      <name>readings_store_icon</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>gab4e3c59a1ea9ff8d189307b8f38be322</anchor>
+      <arglist>(uint8_t index, bool *tint)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>readings_store_deinit</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>ga55da60c3bb93d24df04d27dcd4f0578e</anchor>
+      <arglist>(void)</arglist>
+    </member>
+  </compound>
+  <compound kind="file">
+    <name>readings_store.h</name>
+    <path>src/c/pebble/io/stores/</path>
+    <filename>readings__store_8h.html</filename>
+    <includes id="appmessage__features_8h" name="appmessage_features.h" local="yes" import="no" module="no" objc="no">io/appmessage/appmessage_features.h</includes>
+    <includes id="readings__wire_8h" name="readings_wire.h" local="yes" import="no" module="no" objc="no">wire/readings_wire.h</includes>
+    <class kind="struct">ReadingsConfig</class>
+    <class kind="struct">ReadingsSeed</class>
+    <member kind="function">
+      <type>void</type>
+      <name>readings_store_init</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>ga21215ff1d7d68406df0778640c7bcafc</anchor>
+      <arglist>(ReadingsConfig cfg, const ReadingsSeed *seed)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>readings_store_reconfigure</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>ga20eab6edb37f68bf0347ff773ad27f8d</anchor>
+      <arglist>(ReadingsConfig cfg)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>readings_store_subscribe</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>ga34e220c929a032474c6e1ec7051400c2</anchor>
+      <arglist>(void(*cb)(void))</arglist>
+    </member>
+    <member kind="function">
+      <type>const ReadingSlot *</type>
+      <name>readings_store_slot</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>gaa591c2c15cfcc4b3830973532fd80eac</anchor>
+      <arglist>(uint8_t index)</arglist>
+    </member>
+    <member kind="function">
+      <type>const char *</type>
+      <name>readings_slot_note</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>ga3b301afe75b5baadeebe28e78457e932</anchor>
+      <arglist>(uint8_t index)</arglist>
+    </member>
+    <member kind="function">
+      <type>const GBitmap *</type>
+      <name>readings_store_icon</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>gab4e3c59a1ea9ff8d189307b8f38be322</anchor>
+      <arglist>(uint8_t index, bool *tint)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>readings_store_deinit</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>ga55da60c3bb93d24df04d27dcd4f0578e</anchor>
+      <arglist>(void)</arglist>
+    </member>
+  </compound>
+  <compound kind="file">
     <name>stock_store.c</name>
     <path>src/c/pebble/io/stores/</path>
     <filename>stock__store_8c.html</filename>
@@ -8587,13 +8881,6 @@
       <name>STOCK_FIRST_POLL_MS</name>
       <anchorfile>stock__store_8c.html</anchorfile>
       <anchor>add7b6eb41b69d99664bcf9d324a8019d</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>STOCK_RELEASE</name>
-      <anchorfile>stock__store_8c.html</anchorfile>
-      <anchor>ad7d1f75c307a1dd97127950a4c7755e5</anchor>
       <arglist></arglist>
     </member>
     <member kind="function" static="yes">
@@ -8723,6 +9010,7 @@
     <filename>store__cadence_8c.html</filename>
     <includes id="store__cadence_8h" name="store_cadence.h" local="yes" import="no" module="no" objc="no">io/stores/store_cadence.h</includes>
     <includes id="callback__list_8h" name="callback_list.h" local="yes" import="no" module="no" objc="no">io/callback_list.h</includes>
+    <includes id="log_8h" name="log.h" local="yes" import="no" module="no" objc="no">system/log.h</includes>
     <member kind="function">
       <type>void</type>
       <name>store_cadence_register</name>
@@ -9348,9 +9636,9 @@
     </member>
     <member kind="define">
       <type>#define</type>
-      <name>SYSTEM_STORE_LISTENS_FRAMES</name>
+      <name>SYSTEM_STORE_LISTENS_READINGS</name>
       <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>ga145898829a0bbaa0b3b4bcfee29bfe7b</anchor>
+      <anchor>gae5a51447fc9d3f012e2e4c740996ff30</anchor>
       <arglist></arglist>
     </member>
     <member kind="define">
@@ -9494,6 +9782,13 @@
       <anchor>gadc9650a7506ac75294df48a7a8deadcd</anchor>
       <arglist>(void)</arglist>
     </member>
+    <member kind="function">
+      <type>time_t</type>
+      <name>time_store_day_at</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>ga10697ddd7e865ba1ea9ec833e516ac10</anchor>
+      <arglist>(const struct tm *day, int hour, int minute)</arglist>
+    </member>
     <member kind="variable" static="yes">
       <type>static struct tm</type>
       <name>s_tm</name>
@@ -9562,6 +9857,13 @@
       <anchorfile>group__lib__stores.html</anchorfile>
       <anchor>gadc9650a7506ac75294df48a7a8deadcd</anchor>
       <arglist>(void)</arglist>
+    </member>
+    <member kind="function">
+      <type>time_t</type>
+      <name>time_store_day_at</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>ga10697ddd7e865ba1ea9ec833e516ac10</anchor>
+      <arglist>(const struct tm *day, int hour, int minute)</arglist>
     </member>
   </compound>
   <compound kind="file">
@@ -10117,10 +10419,23 @@
     </member>
   </compound>
   <compound kind="file">
+    <name>log.h</name>
+    <path>src/c/pebble/system/</path>
+    <filename>log_8h.html</filename>
+    <member kind="define">
+      <type>#define</type>
+      <name>LIB_LOG</name>
+      <anchorfile>log_8h.html</anchorfile>
+      <anchor>a984779ffdd3e10daa7f4af0b2d40c8f4</anchor>
+      <arglist>(level,...)</arglist>
+    </member>
+  </compound>
+  <compound kind="file">
     <name>plugin_source.h</name>
     <path>src/c/pebble/system/settings/</path>
     <filename>plugin__source_8h.html</filename>
     <includes id="settings_8h" name="settings.h" local="yes" import="no" module="no" objc="no">system/settings/settings.h</includes>
+    <includes id="wire__caps_8g_8h" name="wire_caps.g.h" local="yes" import="no" module="no" objc="no">wire/wire_caps.g.h</includes>
     <class kind="struct">PluginSourceSettings</class>
     <member kind="define">
       <type>#define</type>
@@ -10131,16 +10446,9 @@
     </member>
     <member kind="define">
       <type>#define</type>
-      <name>PLUGIN_SOURCE_KEEPS_CALENDAR</name>
+      <name>PLUGIN_SOURCE_KEEPS_PANELS</name>
       <anchorfile>group__lib__settings.html</anchorfile>
-      <anchor>ga54d7afa30c1599cabdaefe00ebe5e667</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>PLUGIN_SOURCE_KEEPS_STOCK</name>
-      <anchorfile>group__lib__settings.html</anchorfile>
-      <anchor>ga4527c503f4a0ba228febe0f9985ad28f</anchor>
+      <anchor>gad0b3a96e42bf252d88539d92ab38a2cc</anchor>
       <arglist></arglist>
     </member>
     <member kind="define">
@@ -10159,16 +10467,16 @@
     </member>
     <member kind="define">
       <type>#define</type>
-      <name>PLUGIN_SOURCE_CALENDAR_LEN</name>
+      <name>PLUGIN_SOURCE_RESERVED_LEN</name>
       <anchorfile>group__lib__settings.html</anchorfile>
-      <anchor>gab2dda1ab7a5b7a83f3f2923e285d2306</anchor>
+      <anchor>ga6ea710cb69b355d32c65d430ae8a105f</anchor>
       <arglist></arglist>
     </member>
     <member kind="define">
       <type>#define</type>
-      <name>PLUGIN_SOURCE_STOCK_LEN</name>
+      <name>PLUGIN_SOURCE_PANELS_LEN</name>
       <anchorfile>group__lib__settings.html</anchorfile>
-      <anchor>gab7b533cd87d097621a76ce43e2fa7b82</anchor>
+      <anchor>ga315c6012dfe9698b144f02ce35afdfdd</anchor>
       <arglist></arglist>
     </member>
     <member kind="define">
@@ -10194,16 +10502,9 @@
     </member>
     <member kind="define">
       <type>#define</type>
-      <name>PLUGIN_SOURCE_CALENDAR_FIELD</name>
+      <name>PLUGIN_SOURCE_PANELS_FIELD</name>
       <anchorfile>group__lib__settings.html</anchorfile>
-      <anchor>gaed0d9a6d4a3165af7fd1c790795ca7fb</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>PLUGIN_SOURCE_STOCK_FIELD</name>
-      <anchorfile>group__lib__settings.html</anchorfile>
-      <anchor>ga107f6bcaca5337f26612fb0e0848e169</anchor>
+      <anchor>gafa1540d62535ef8adac11e12d1212602</anchor>
       <arglist></arglist>
     </member>
     <member kind="define">
@@ -10415,6 +10716,7 @@
     <includes id="plugin__source_8h" name="plugin_source.h" local="yes" import="no" module="no" objc="no">system/settings/plugin_source.h</includes>
     <includes id="setting__number_8h" name="setting_number.h" local="yes" import="no" module="no" objc="no">system/settings/setting_number.h</includes>
     <includes id="settings__chain_8h" name="settings_chain.h" local="yes" import="no" module="no" objc="no">system/settings/settings_chain.h</includes>
+    <includes id="log_8h" name="log.h" local="yes" import="no" module="no" objc="no">system/log.h</includes>
     <includes id="tuple__read_8h" name="tuple_read.h" local="yes" import="no" module="no" objc="no">io/tuple_read.h</includes>
     <includes id="cstring__fit_8h" name="cstring_fit.h" local="yes" import="no" module="no" objc="no">text/cstring_fit.h</includes>
     <member kind="define">
@@ -10522,6 +10824,13 @@
       <anchor>ade6ab9e36147a4fcf04acd1f5264a98b</anchor>
       <arglist>(const SettingsSchema *schema)</arglist>
     </member>
+    <member kind="function" static="yes">
+      <type>static void</type>
+      <name>check_panel_keys</name>
+      <anchorfile>settings_8c.html</anchorfile>
+      <anchor>a1d83b4d0fb1d7fb21172bcf44d50dea1</anchor>
+      <arglist>(const SettingsSchema *head)</arglist>
+    </member>
     <member kind="function">
       <type>void</type>
       <name>settings_init</name>
@@ -10534,6 +10843,13 @@
       <name>settings_was_fresh</name>
       <anchorfile>group__lib__settings.html</anchorfile>
       <anchor>ga40b5dc5d02dfa2e8a630782dc5be7263</anchor>
+      <arglist>(void)</arglist>
+    </member>
+    <member kind="function">
+      <type>const char *</type>
+      <name>settings_plugin_panels</name>
+      <anchorfile>group__lib__settings.html</anchorfile>
+      <anchor>gac589f9e6b121355751ac8720e51cf34f</anchor>
       <arglist>(void)</arglist>
     </member>
     <member kind="function">
@@ -10661,6 +10977,20 @@
       <name>SETTINGS_PLUGIN_SOURCE_KEY</name>
       <anchorfile>group__lib__settings.html</anchorfile>
       <anchor>ga23404e19f790c5308f720b0237438e4f</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>SETTINGS_PANELS_FIRST_KEY</name>
+      <anchorfile>group__lib__settings.html</anchorfile>
+      <anchor>ga88d1fd1a0e30e6f2a563434935f386bd</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>SETTINGS_PANELS_KEY_COUNT</name>
+      <anchorfile>group__lib__settings.html</anchorfile>
+      <anchor>ga60a3929e4db4ffc379eacc864a60c8fb</anchor>
       <arglist></arglist>
     </member>
     <member kind="define">
@@ -10867,6 +11197,13 @@
       <anchorfile>group__lib__settings.html</anchorfile>
       <anchor>gabf78fb93dcb30f9c8f17cc2eaa9a934e</anchor>
       <arglist>(const SettingsSchema *schema)</arglist>
+    </member>
+    <member kind="function">
+      <type>const char *</type>
+      <name>settings_plugin_panels</name>
+      <anchorfile>group__lib__settings.html</anchorfile>
+      <anchor>gac589f9e6b121355751ac8720e51cf34f</anchor>
+      <arglist>(void)</arglist>
     </member>
     <member kind="function">
       <type>bool</type>
@@ -11424,6 +11761,235 @@
     </member>
   </compound>
   <compound kind="file">
+    <name>wake.c</name>
+    <path>src/c/pebble/system/wake/</path>
+    <filename>wake_8c.html</filename>
+    <includes id="wake_8h" name="wake.h" local="yes" import="no" module="no" objc="no">system/wake/wake.h</includes>
+    <includes id="health__store_8h" name="health_store.h" local="yes" import="no" module="no" objc="no">io/stores/health_store.h</includes>
+    <includes id="system__store_8h" name="system_store.h" local="yes" import="no" module="no" objc="no">io/stores/system_store.h</includes>
+    <includes id="raise__look_8h" name="raise_look.h" local="yes" import="no" module="no" objc="no">motion/raise_look.h</includes>
+    <member kind="function">
+      <type>bool</type>
+      <name>wake_resting</name>
+      <anchorfile>group__lib__system.html</anchorfile>
+      <anchor>ga7a8dcab20fc651efa62ffea81784017a</anchor>
+      <arglist>(bool rest_on_low_battery)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static void</type>
+      <name>listen</name>
+      <anchorfile>wake_8c.html</anchorfile>
+      <anchor>a37d31a7f5e73d76994de35b658e4f04c</anchor>
+      <arglist>(bool on)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static bool</type>
+      <name>resting</name>
+      <anchorfile>wake_8c.html</anchorfile>
+      <anchor>ab4b8afdda74d902565f978884a837590</anchor>
+      <arglist>(void)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static bool</type>
+      <name>hrv_holding</name>
+      <anchorfile>wake_8c.html</anchorfile>
+      <anchor>ad82fef54945eb190634352c8f1396c5e</anchor>
+      <arglist>(void)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static void</type>
+      <name>wake_face</name>
+      <anchorfile>wake_8c.html</anchorfile>
+      <anchor>a03825f9f3162a9703ddd23a07f3e5ded</anchor>
+      <arglist>(void)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static void</type>
+      <name>on_resume</name>
+      <anchorfile>wake_8c.html</anchorfile>
+      <anchor>afc4f947854d0be678f7b01015de54ce5</anchor>
+      <arglist>(void *data)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static void</type>
+      <name>on_accel</name>
+      <anchorfile>wake_8c.html</anchorfile>
+      <anchor>abdd8aa0f3fddd9fc5279ad6551a4cd42</anchor>
+      <arglist>(AccelData *data, uint32_t count)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static void</type>
+      <name>subscribe</name>
+      <anchorfile>wake_8c.html</anchorfile>
+      <anchor>a696bfa4bbc47b1e14e6aea9aa1318cad</anchor>
+      <arglist>(void)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static void</type>
+      <name>on_flick</name>
+      <anchorfile>wake_8c.html</anchorfile>
+      <anchor>ac07d3cd10fb2dbb0c6faa5fd02ba0a90</anchor>
+      <arglist>(AccelAxisType axis, int32_t direction)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static void</type>
+      <name>begin_raise</name>
+      <anchorfile>wake_8c.html</anchorfile>
+      <anchor>a95649f8aefea6f5b2146ffc0e16dc814</anchor>
+      <arglist>(void)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>wake_stop</name>
+      <anchorfile>group__lib__system.html</anchorfile>
+      <anchor>ga778a748da733d11605087739ebfcc7d2</anchor>
+      <arglist>(void)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>wake_start</name>
+      <anchorfile>group__lib__system.html</anchorfile>
+      <anchor>ga02aca13dea1ccae6521bee2cd676bdf4</anchor>
+      <arglist>(const WakeConfig *config)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>wake_focus</name>
+      <anchorfile>group__lib__system.html</anchorfile>
+      <anchor>gaa128f95376bae556739ffea005246118</anchor>
+      <arglist>(bool in_view)</arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static WakeConfig</type>
+      <name>s_config</name>
+      <anchorfile>wake_8c.html</anchorfile>
+      <anchor>acc148f07b6ad26f3830eafd05cbc8392</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static bool</type>
+      <name>s_started</name>
+      <anchorfile>wake_8c.html</anchorfile>
+      <anchor>ac1a2a666632a732eeb2dbfa5711cef33</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static bool</type>
+      <name>s_in_view</name>
+      <anchorfile>wake_8c.html</anchorfile>
+      <anchor>a5bc6b2709c07d9bafa9046edfce48319</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static bool</type>
+      <name>s_listening</name>
+      <anchorfile>wake_8c.html</anchorfile>
+      <anchor>ac5e655dc46c3ca32e95ba70de6b4235f</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static RaiseLook</type>
+      <name>s_look</name>
+      <anchorfile>wake_8c.html</anchorfile>
+      <anchor>a92ae7782d9825f011ece7abf48588f3f</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static AppTimer *</type>
+      <name>s_resume</name>
+      <anchorfile>wake_8c.html</anchorfile>
+      <anchor>ac671a69ff65e0d450bd255e13afed7ea</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="file">
+    <name>wake.h</name>
+    <path>src/c/pebble/system/wake/</path>
+    <filename>wake_8h.html</filename>
+    <class kind="struct">WakeConfig</class>
+    <member kind="define">
+      <type>#define</type>
+      <name>WAKE_SAMPLES</name>
+      <anchorfile>group__lib__system.html</anchorfile>
+      <anchor>gab1e5f92e47f4d132f0092f5dc3d5e93b</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>WAKE_LOW_BATTERY</name>
+      <anchorfile>group__lib__system.html</anchorfile>
+      <anchor>ga20a4fd350020ce860dc59ce4face0185</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>WAKE_PAUSE_MS</name>
+      <anchorfile>group__lib__system.html</anchorfile>
+      <anchor>ga923a7b0b09b47b156fe80bb78ecbb7bb</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>WAKE_CHECK_MS</name>
+      <anchorfile>group__lib__system.html</anchorfile>
+      <anchor>ga4177c69d7fd4c0f03dbe05733cbf574c</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumeration">
+      <type></type>
+      <name>WakeTrigger</name>
+      <anchorfile>group__lib__system.html</anchorfile>
+      <anchor>ga8b599f45c9905b49b9e2cdb189c006b3</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>WAKE_NONE</name>
+      <anchorfile>group__lib__system.html</anchorfile>
+      <anchor>gga8b599f45c9905b49b9e2cdb189c006b3a462e74ffe5d8d824613933c6b343eb85</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>WAKE_FLICK</name>
+      <anchorfile>group__lib__system.html</anchorfile>
+      <anchor>gga8b599f45c9905b49b9e2cdb189c006b3a46fee6acc638d3bc1faa6ef0068c6e34</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>WAKE_RAISE</name>
+      <anchorfile>group__lib__system.html</anchorfile>
+      <anchor>gga8b599f45c9905b49b9e2cdb189c006b3a39e4b8ca322870bb342174a1505298aa</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>wake_start</name>
+      <anchorfile>group__lib__system.html</anchorfile>
+      <anchor>ga02aca13dea1ccae6521bee2cd676bdf4</anchor>
+      <arglist>(const WakeConfig *config)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>wake_stop</name>
+      <anchorfile>group__lib__system.html</anchorfile>
+      <anchor>ga778a748da733d11605087739ebfcc7d2</anchor>
+      <arglist>(void)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>wake_focus</name>
+      <anchorfile>group__lib__system.html</anchorfile>
+      <anchor>gaa128f95376bae556739ffea005246118</anchor>
+      <arglist>(bool in_view)</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>wake_resting</name>
+      <anchorfile>group__lib__system.html</anchorfile>
+      <anchor>ga7a8dcab20fc651efa62ffea81784017a</anchor>
+      <arglist>(bool rest_on_low_battery)</arglist>
+    </member>
+  </compound>
+  <compound kind="file">
     <name>engine.c</name>
     <path>src/c/pebble/ui/engine/</path>
     <filename>engine_8c.html</filename>
@@ -11780,6 +12346,7 @@
     <filename>fonts_8c.html</filename>
     <includes id="fonts_8h" name="fonts.h" local="yes" import="no" module="no" objc="no">ui/fonts.h</includes>
     <includes id="font__slots_8h" name="font_slots.h" local="yes" import="no" module="no" objc="no">ui/font_slots.h</includes>
+    <includes id="log_8h" name="log.h" local="yes" import="no" module="no" objc="no">system/log.h</includes>
     <member kind="function" static="yes">
       <type>static void *</type>
       <name>load_font</name>
@@ -11965,8 +12532,29 @@
       <type>static GBitmap *</type>
       <name>load_packed</name>
       <anchorfile>icon__cache_8c.html</anchorfile>
-      <anchor>a32eefcee2acfc95d12d224bbafa8f564</anchor>
-      <arglist>(uint32_t res)</arglist>
+      <anchor>a2934bbf73d3fc29ad4abc66c8ab0dc6f</anchor>
+      <arglist>(uint32_t res, bool *no_room)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static GBitmap *</type>
+      <name>load_icon</name>
+      <anchorfile>icon__cache_8c.html</anchorfile>
+      <anchor>aeeb8ab5406e622f1fae42501226eab36</anchor>
+      <arglist>(uint32_t res, bool *no_room)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static uint8_t</type>
+      <name>coldest</name>
+      <anchorfile>icon__cache_8c.html</anchorfile>
+      <anchor>a326db277ceed74cbd4f3349faa7f7669</anchor>
+      <arglist>(void)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static void</type>
+      <name>drop_entry</name>
+      <anchorfile>icon__cache_8c.html</anchorfile>
+      <anchor>a8598f6d8d65180e911480a8114d681ff</anchor>
+      <arglist>(uint8_t index)</arglist>
     </member>
     <member kind="function" static="yes">
       <type>static IconEntry *</type>
@@ -12039,20 +12627,6 @@
     <class kind="struct">IconMargins</class>
     <member kind="define">
       <type>#define</type>
-      <name>ICON_AUTOTRIM</name>
-      <anchorfile>group__lib__ui.html</anchorfile>
-      <anchor>ga0218b6d868d6c02e798e1f43e04a8d28</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>ICON_TRIM_LOG</name>
-      <anchorfile>group__lib__ui.html</anchorfile>
-      <anchor>gacd235799baa707d5f8b99169732c0625</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
       <name>ICON_IN_PACK</name>
       <anchorfile>group__lib__ui.html</anchorfile>
       <anchor>ga0d203af7c19ae9fa9a8a3722f2605988</anchor>
@@ -12114,16 +12688,49 @@
     <filename>readouts_8c.html</filename>
     <includes id="readouts_8h" name="readouts.h" local="yes" import="no" module="no" objc="no">ui/readouts.h</includes>
     <includes id="beats_8h" name="beats.h" local="yes" import="no" module="no" objc="no">clock/beats.h</includes>
+    <includes id="clock__format_8h" name="clock_format.h" local="yes" import="no" module="no" objc="no">clock/clock_format.h</includes>
+    <includes id="date_8h" name="date.h" local="yes" import="no" module="no" objc="no">clock/date.h</includes>
+    <includes id="moment_8h" name="moment.h" local="yes" import="no" module="no" objc="no">clock/moment.h</includes>
     <includes id="time__store_8h" name="time_store.h" local="yes" import="no" module="no" objc="no">io/stores/time_store.h</includes>
     <includes id="health__store_8h" name="health_store.h" local="yes" import="no" module="no" objc="no">io/stores/health_store.h</includes>
     <includes id="weather__store_8h" name="weather_store.h" local="yes" import="no" module="no" objc="no">io/stores/weather_store.h</includes>
     <includes id="location__store_8h" name="location_store.h" local="yes" import="no" module="no" objc="no">io/stores/location_store.h</includes>
     <includes id="phone__store_8h" name="phone_store.h" local="yes" import="no" module="no" objc="no">io/stores/phone_store.h</includes>
+    <includes id="readings__store_8h" name="readings_store.h" local="yes" import="no" module="no" objc="no">io/stores/readings_store.h</includes>
     <includes id="settings_8h" name="settings.h" local="yes" import="no" module="no" objc="no">system/settings/settings.h</includes>
     <includes id="setting__values_8h" name="setting_values.h" local="yes" import="no" module="no" objc="no">system/settings/setting_values.h</includes>
     <includes id="units_8h" name="units.h" local="yes" import="no" module="no" objc="no">system/units/units.h</includes>
+    <includes id="cstring__fit_8h" name="cstring_fit.h" local="yes" import="no" module="no" objc="no">text/cstring_fit.h</includes>
     <includes id="text__case_8h" name="text_case.h" local="yes" import="no" module="no" objc="no">text/text_case.h</includes>
     <includes id="wx__label_8h" name="wx_label.h" local="yes" import="no" module="no" objc="no">weather/wx_label.h</includes>
+    <member kind="function">
+      <type>ClockStyle</type>
+      <name>readout_clock_style</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>gab5f1a09dd549eed8ea0973e29360a7f3</anchor>
+      <arglist>(void)</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>readout_date_day_first</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>ga03a6ae4fb3a993db28104efdaef51836</anchor>
+      <arglist>(void)</arglist>
+    </member>
+    <member kind="function">
+      <type>const char *</type>
+      <name>readout_moment</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>ga44e8f31126a1a23f0d32d6f111a060d4</anchor>
+      <arglist>(char *out, size_t n, time_t at)</arglist>
+    </member>
+    <member kind="function">
+      <type>const char *</type>
+      <name>readout_reading</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>ga28c3a3d0f49949d2d6a526bcbfba46ad</anchor>
+      <arglist>(char *out, size_t n, uint8_t index)</arglist>
+    </member>
     <member kind="function">
       <type>void</type>
       <name>readout_time</name>
@@ -12157,13 +12764,6 @@
       <name>readout_hr</name>
       <anchorfile>group__lib__ui.html</anchorfile>
       <anchor>gab74d674a3402d0c3ccb145f54ee4d5dc</anchor>
-      <arglist>(char *out, size_t n)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>readout_hrv</name>
-      <anchorfile>group__lib__ui.html</anchorfile>
-      <anchor>ga3323a26d3294679e221801278ed1b808</anchor>
       <arglist>(char *out, size_t n)</arglist>
     </member>
     <member kind="function">
@@ -12213,6 +12813,7 @@
     <name>readouts.h</name>
     <path>src/c/pebble/ui/</path>
     <filename>readouts_8h.html</filename>
+    <includes id="clock__format_8h" name="clock_format.h" local="yes" import="no" module="no" objc="no">clock/clock_format.h</includes>
     <member kind="function">
       <type>void</type>
       <name>readout_time</name>
@@ -12242,17 +12843,38 @@
       <arglist>(void)</arglist>
     </member>
     <member kind="function">
+      <type>ClockStyle</type>
+      <name>readout_clock_style</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>gab5f1a09dd549eed8ea0973e29360a7f3</anchor>
+      <arglist>(void)</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>readout_date_day_first</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>ga03a6ae4fb3a993db28104efdaef51836</anchor>
+      <arglist>(void)</arglist>
+    </member>
+    <member kind="function">
+      <type>const char *</type>
+      <name>readout_moment</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>ga44e8f31126a1a23f0d32d6f111a060d4</anchor>
+      <arglist>(char *out, size_t n, time_t at)</arglist>
+    </member>
+    <member kind="function">
+      <type>const char *</type>
+      <name>readout_reading</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>ga28c3a3d0f49949d2d6a526bcbfba46ad</anchor>
+      <arglist>(char *out, size_t n, uint8_t index)</arglist>
+    </member>
+    <member kind="function">
       <type>void</type>
       <name>readout_hr</name>
       <anchorfile>group__lib__ui.html</anchorfile>
       <anchor>gab74d674a3402d0c3ccb145f54ee4d5dc</anchor>
-      <arglist>(char *out, size_t n)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>readout_hrv</name>
-      <anchorfile>group__lib__ui.html</anchorfile>
-      <anchor>ga3323a26d3294679e221801278ed1b808</anchor>
       <arglist>(char *out, size_t n)</arglist>
     </member>
     <member kind="function">
@@ -12492,6 +13114,32 @@
     </member>
   </compound>
   <compound kind="file">
+    <name>wire_gbitmap.c</name>
+    <path>src/c/pebble/ui/</path>
+    <filename>wire__gbitmap_8c.html</filename>
+    <includes id="wire__gbitmap_8h" name="wire_gbitmap.h" local="yes" import="no" module="no" objc="no">ui/wire_gbitmap.h</includes>
+    <member kind="function">
+      <type>GBitmap *</type>
+      <name>wire_gbitmap_create</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>ga827cc717754ad0e16f848348f5ac9c06</anchor>
+      <arglist>(const WireBitmap *bitmap)</arglist>
+    </member>
+  </compound>
+  <compound kind="file">
+    <name>wire_gbitmap.h</name>
+    <path>src/c/pebble/ui/</path>
+    <filename>wire__gbitmap_8h.html</filename>
+    <includes id="wire__bitmap_8h" name="wire_bitmap.h" local="yes" import="no" module="no" objc="no">wire/wire_bitmap.h</includes>
+    <member kind="function">
+      <type>GBitmap *</type>
+      <name>wire_gbitmap_create</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>ga827cc717754ad0e16f848348f5ac9c06</anchor>
+      <arglist>(const WireBitmap *bitmap)</arglist>
+    </member>
+  </compound>
+  <compound kind="file">
     <name>zone.c</name>
     <path>src/c/pebble/ui/</path>
     <filename>zone_8c.html</filename>
@@ -12552,16 +13200,19 @@
     <includes id="hrv__log_8h" name="hrv_log.h" local="yes" import="no" module="no" objc="no">health/hrv_log.h</includes>
     <includes id="health__store_8h" name="health_store.h" local="yes" import="no" module="no" objc="no">io/stores/health_store.h</includes>
     <includes id="system__store_8h" name="system_store.h" local="yes" import="no" module="no" objc="no">io/stores/system_store.h</includes>
+    <includes id="readings__store_8h" name="readings_store.h" local="yes" import="no" module="no" objc="no">io/stores/readings_store.h</includes>
     <class kind="struct">DevSetting</class>
     <class kind="struct">DevStep</class>
     <class kind="struct">DevReadings</class>
     <class kind="struct">DevDate</class>
     <class kind="struct">DevRun</class>
     <class kind="struct">DevPanel</class>
+    <class kind="struct">DevVariant</class>
     <class kind="struct">DevHourReading</class>
     <class kind="struct">DevHrvReading</class>
     <class kind="struct">DevEvent</class>
     <class kind="struct">DevHealth</class>
+    <class kind="struct">DevReadingStrip</class>
     <class kind="struct">DevSystem</class>
     <member kind="define">
       <type>#define</type>
@@ -12611,6 +13262,13 @@
     </member>
     <member kind="function">
       <type>void</type>
+      <name>dev_show_variant</name>
+      <anchorfile>group__lib__dev.html</anchorfile>
+      <anchor>ga8db570cf37220083d4182303700265c3</anchor>
+      <arglist>(int variant, int panel, int size)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
       <name>dev_show_layout</name>
       <anchorfile>group__lib__dev.html</anchorfile>
       <anchor>ga4e8d69cd43d2406d1ebbc9d2ae56bc58</anchor>
@@ -12629,6 +13287,13 @@
       <anchorfile>group__lib__dev.html</anchorfile>
       <anchor>ga0e8ac61910770193b47dd05ef3fc5957</anchor>
       <arglist>(DevStore store)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static uint8_t</type>
+      <name>dev_config_date_pick</name>
+      <anchorfile>group__lib__dev.html</anchorfile>
+      <anchor>gad13522365b30059bb224c0179b7687fe</anchor>
+      <arglist>(void)</arglist>
     </member>
     <member kind="function" static="yes">
       <type>static void</type>
@@ -12709,6 +13374,7 @@
     <includes id="calendar__store_8h" name="calendar_store.h" local="yes" import="no" module="no" objc="no">io/stores/calendar_store.h</includes>
     <includes id="phone__store_8h" name="phone_store.h" local="yes" import="no" module="no" objc="no">io/stores/phone_store.h</includes>
     <includes id="music__store_8h" name="music_store.h" local="yes" import="no" module="no" objc="no">io/stores/music_store.h</includes>
+    <includes id="readings__store_8h" name="readings_store.h" local="yes" import="no" module="no" objc="no">io/stores/readings_store.h</includes>
     <includes id="appmessage__features_8h" name="appmessage_features.h" local="yes" import="no" module="no" objc="no">io/appmessage/appmessage_features.h</includes>
     <includes id="settings_8h" name="settings.h" local="yes" import="no" module="no" objc="no">system/settings/settings.h</includes>
     <includes id="engine_8h" name="engine.h" local="yes" import="no" module="no" objc="no">ui/engine/engine.h</includes>
@@ -12860,6 +13526,13 @@
       <anchorfile>dev__walk_8c.html</anchorfile>
       <anchor>a16cc87be5d34ca09cdcd572bac330b36</anchor>
       <arglist>[ARRAY_LENGTH(s_rest)]</arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static uint8_t</type>
+      <name>s_rest_date</name>
+      <anchorfile>dev__walk_8c.html</anchorfile>
+      <anchor>a783ee4999c8e87981cea43a7c6276e1a</anchor>
+      <arglist></arglist>
     </member>
   </compound>
   <compound kind="file">
@@ -13140,24 +13813,6 @@
       <name>hr_last_min</name>
       <anchorfile>struct_0fstruct_0e_8s__window.html</anchorfile>
       <anchor>a9b95b17d3bad6b5c13592bb635aab58f</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="struct">
-    <name>BundledFrame</name>
-    <filename>structBundledFrame.html</filename>
-    <member kind="variable">
-      <type>uint16_t</type>
-      <name>id</name>
-      <anchorfile>structBundledFrame.html</anchorfile>
-      <anchor>a23ce74c14a816d8593298f01f10406f4</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>uint16_t</type>
-      <name>resource</name>
-      <anchorfile>structBundledFrame.html</anchorfile>
-      <anchor>a5bee2f5582b04636f7c3fd97b01d542d</anchor>
       <arglist></arglist>
     </member>
   </compound>
@@ -13538,6 +14193,13 @@
       <anchor>a5d5f57f75dd5b642190b1ffe9b4b9dce</anchor>
       <arglist></arglist>
     </member>
+    <member kind="variable">
+      <type>uint16_t</type>
+      <name>skip</name>
+      <anchorfile>structDevPanel.html</anchorfile>
+      <anchor>a39b3941a0e7a197b8e0d5b5b8231b1e9</anchor>
+      <arglist></arglist>
+    </member>
   </compound>
   <compound kind="struct">
     <name>DevReadings</name>
@@ -13562,6 +14224,59 @@
       <anchorfile>structDevReadings.html</anchorfile>
       <anchor>a19f191fe002fcf42d8a7847493b44b12</anchor>
       <arglist>[DEV_STORE_COUNT]</arglist>
+    </member>
+  </compound>
+  <compound kind="struct">
+    <name>DevReadingStrip</name>
+    <filename>structDevReadingStrip.html</filename>
+    <member kind="variable">
+      <type>uint8_t</type>
+      <name>count</name>
+      <anchorfile>structDevReadingStrip.html</anchorfile>
+      <anchor>afbaea32663da9ee636ecc4c65361ee3a</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>ReadingSlot</type>
+      <name>slot</name>
+      <anchorfile>structDevReadingStrip.html</anchorfile>
+      <anchor>a76791c13d06a6722d7bd46faa5e7d865</anchor>
+      <arglist>[READINGS_FACE_SLOTS]</arglist>
+    </member>
+    <member kind="variable">
+      <type>int16_t</type>
+      <name>at_minute</name>
+      <anchorfile>structDevReadingStrip.html</anchorfile>
+      <anchor>a0ed22e55864f7e013727d91e1ea2f645</anchor>
+      <arglist>[READINGS_FACE_SLOTS]</arglist>
+    </member>
+    <member kind="variable">
+      <type>int16_t</type>
+      <name>in_days</name>
+      <anchorfile>structDevReadingStrip.html</anchorfile>
+      <anchor>ac8ae4538a3bf40ff3bd2544196f80c45</anchor>
+      <arglist>[READINGS_FACE_SLOTS]</arglist>
+    </member>
+    <member kind="variable">
+      <type>uint32_t</type>
+      <name>icon</name>
+      <anchorfile>structDevReadingStrip.html</anchorfile>
+      <anchor>a65bbb538e2f1b43f3127efbcf1fd6812</anchor>
+      <arglist>[READINGS_FACE_SLOTS]</arglist>
+    </member>
+    <member kind="variable">
+      <type>uint16_t</type>
+      <name>tint</name>
+      <anchorfile>structDevReadingStrip.html</anchorfile>
+      <anchor>a5f30cf4361683e62624d28f7186e1124</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>char</type>
+      <name>note</name>
+      <anchorfile>structDevReadingStrip.html</anchorfile>
+      <anchor>a5f5e49572430c2124260bb67e4cd11c9</anchor>
+      <arglist>[READINGS_FACE_SLOTS][READINGS_NOTE_LEN]</arglist>
     </member>
   </compound>
   <compound kind="struct">
@@ -13718,6 +14433,38 @@
     </member>
   </compound>
   <compound kind="struct">
+    <name>DevVariant</name>
+    <filename>structDevVariant.html</filename>
+    <member kind="variable">
+      <type>uint16_t</type>
+      <name>first</name>
+      <anchorfile>structDevVariant.html</anchorfile>
+      <anchor>a5776765233846b4b798efd77e863bcd8</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>uint16_t</type>
+      <name>count</name>
+      <anchorfile>structDevVariant.html</anchorfile>
+      <anchor>a0ea8cfee130138b764d48db1656d2671</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>int</type>
+      <name>id</name>
+      <anchorfile>structDevVariant.html</anchorfile>
+      <anchor>abdfcfc99dd4649fb64940bff9a95dd22</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>bool</type>
+      <name>hooked</name>
+      <anchorfile>structDevVariant.html</anchorfile>
+      <anchor>a113fb16b5ff2e921387366b87b0a9a39</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="struct">
     <name>EngineSlot</name>
     <filename>structEngineSlot.html</filename>
     <member kind="variable">
@@ -13785,290 +14532,6 @@
       <name>count</name>
       <anchorfile>structFontSlots.html</anchorfile>
       <anchor>ac8b4c11c8402208fa0c24b6f25e9c29a</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="struct">
-    <name>FrameChunk</name>
-    <filename>structFrameChunk.html</filename>
-    <member kind="variable">
-      <type>uint8_t</type>
-      <name>flags</name>
-      <anchorfile>structFrameChunk.html</anchorfile>
-      <anchor>ac4cbc4d056a232aa3534879f10a812f6</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>uint16_t</type>
-      <name>id</name>
-      <anchorfile>structFrameChunk.html</anchorfile>
-      <anchor>a4145039efcacd29976b3f57e7bd08a94</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>uint32_t</type>
-      <name>hash</name>
-      <anchorfile>structFrameChunk.html</anchorfile>
-      <anchor>a6a6b690985bddb67d5917fb7192a24fb</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>uint16_t</type>
-      <name>total</name>
-      <anchorfile>structFrameChunk.html</anchorfile>
-      <anchor>ab28d7cf9814d9c4119c5c96720edb7d0</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>uint16_t</type>
-      <name>offset</name>
-      <anchorfile>structFrameChunk.html</anchorfile>
-      <anchor>aaedc37571c03bbfc8dc8f899b06096a9</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>const uint8_t *</type>
-      <name>payload</name>
-      <anchorfile>structFrameChunk.html</anchorfile>
-      <anchor>ad937a0f79bc13b8d93740c4e929829c5</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>uint16_t</type>
-      <name>length</name>
-      <anchorfile>structFrameChunk.html</anchorfile>
-      <anchor>a7db60d22768a4b691e6a174bb9e13b2d</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="struct">
-    <name>FrameHold</name>
-    <filename>structFrameHold.html</filename>
-    <member kind="variable">
-      <type>bool</type>
-      <name>active</name>
-      <anchorfile>structFrameHold.html</anchorfile>
-      <anchor>a0775f227ddc6f8a8d449a522d21e24e1</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>bool</type>
-      <name>over</name>
-      <anchorfile>structFrameHold.html</anchorfile>
-      <anchor>a43e21085c4dfaa8d4102d7b5ba37ec28</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>uint16_t</type>
-      <name>id</name>
-      <anchorfile>structFrameHold.html</anchorfile>
-      <anchor>ab4956df1d291480eebfffa4b1bbb818d</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="struct">
-    <name>FrameIndex</name>
-    <filename>structFrameIndex.html</filename>
-    <member kind="variable">
-      <type>uint16_t</type>
-      <name>seq</name>
-      <anchorfile>structFrameIndex.html</anchorfile>
-      <anchor>aff87ec0e092fac10a9a103266517e03e</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>FrameSlot</type>
-      <name>slots</name>
-      <anchorfile>structFrameIndex.html</anchorfile>
-      <anchor>a871c63480da10ea8a24035fa74078cc6</anchor>
-      <arglist>[FRAME_CACHE_SLOTS]</arglist>
-    </member>
-  </compound>
-  <compound kind="struct">
-    <name>FrameKey</name>
-    <filename>structFrameKey.html</filename>
-    <member kind="variable">
-      <type>uint16_t</type>
-      <name>id</name>
-      <anchorfile>structFrameKey.html</anchorfile>
-      <anchor>a671ac2899d58ae4e8c4130fb44bbb152</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>uint32_t</type>
-      <name>hash</name>
-      <anchorfile>structFrameKey.html</anchorfile>
-      <anchor>abebd0a9eee5be159e350bb1aba6a3d31</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="struct">
-    <name>FrameLinkConfig</name>
-    <filename>structFrameLinkConfig.html</filename>
-    <member kind="variable">
-      <type>const uint32_t *</type>
-      <name>hashes</name>
-      <anchorfile>structFrameLinkConfig.html</anchorfile>
-      <anchor>ac88a3aba5101345486e4b0d2370a1afe</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>uint16_t</type>
-      <name>count</name>
-      <anchorfile>structFrameLinkConfig.html</anchorfile>
-      <anchor>a90f20b8b2d46e11128072900e042a302</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>const BundledFrame *</type>
-      <name>bundled</name>
-      <anchorfile>structFrameLinkConfig.html</anchorfile>
-      <anchor>abdb2d081c683dc925a51b88d7e02e7fc</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>uint8_t</type>
-      <name>bundled_count</name>
-      <anchorfile>structFrameLinkConfig.html</anchorfile>
-      <anchor>a3c3bcdd390aabc6ef5782bdd3f30fa44</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>uint32_t</type>
-      <name>index_key</name>
-      <anchorfile>structFrameLinkConfig.html</anchorfile>
-      <anchor>a966304901fa5d06ab435e863136bf26d</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>uint32_t</type>
-      <name>chunk_base</name>
-      <anchorfile>structFrameLinkConfig.html</anchorfile>
-      <anchor>a2bd73ab3c557f8c7b5f26962bb5bb0f0</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>FrameNeedsFn</type>
-      <name>needs</name>
-      <anchorfile>structFrameLinkConfig.html</anchorfile>
-      <anchor>a83999707d33bbd9823a701bf19149680</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>void(*)</type>
-      <name>changed</name>
-      <anchorfile>structFrameLinkConfig.html</anchorfile>
-      <anchor>a48e609a2fe3d0601287c27788c9b9bd5</anchor>
-      <arglist>(void)</arglist>
-    </member>
-  </compound>
-  <compound kind="struct">
-    <name>FrameShowStep</name>
-    <filename>structFrameShowStep.html</filename>
-    <member kind="variable">
-      <type>FrameShow</type>
-      <name>show</name>
-      <anchorfile>structFrameShowStep.html</anchorfile>
-      <anchor>a71c7a27e27308200f1664b866ea7cf6d</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>bool</type>
-      <name>start</name>
-      <anchorfile>structFrameShowStep.html</anchorfile>
-      <anchor>a4218764f706dcfdf53b43bc90a8715c0</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>bool</type>
-      <name>stop</name>
-      <anchorfile>structFrameShowStep.html</anchorfile>
-      <anchor>a6bbff3bc97c0e68f6459a279f58e7320</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="struct">
-    <name>FrameSlot</name>
-    <filename>structFrameSlot.html</filename>
-    <member kind="variable">
-      <type>uint16_t</type>
-      <name>id</name>
-      <anchorfile>structFrameSlot.html</anchorfile>
-      <anchor>a0d73740d51bd8ebd95c290c2ef8bc6ce</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>uint16_t</type>
-      <name>len</name>
-      <anchorfile>structFrameSlot.html</anchorfile>
-      <anchor>a3c68953fd8b51de8c02120a764f5a1a5</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>uint32_t</type>
-      <name>hash</name>
-      <anchorfile>structFrameSlot.html</anchorfile>
-      <anchor>a30bab23e1057154713dec721b0821cf0</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>uint16_t</type>
-      <name>seq</name>
-      <anchorfile>structFrameSlot.html</anchorfile>
-      <anchor>aa99cbfd562ec674c970d76931b9466a7</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>uint8_t</type>
-      <name>state</name>
-      <anchorfile>structFrameSlot.html</anchorfile>
-      <anchor>a9cf38693f6b4189cb27889cb5fd4a690</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="struct">
-    <name>FrameTransfer</name>
-    <filename>structFrameTransfer.html</filename>
-    <member kind="variable">
-      <type>bool</type>
-      <name>active</name>
-      <anchorfile>structFrameTransfer.html</anchorfile>
-      <anchor>aa5da298bd5a27398e382e122acce9b1a</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>int8_t</type>
-      <name>slot</name>
-      <anchorfile>structFrameTransfer.html</anchorfile>
-      <anchor>a45c717960929357b4810cfe58f796b76</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>uint16_t</type>
-      <name>id</name>
-      <anchorfile>structFrameTransfer.html</anchorfile>
-      <anchor>a48cc41bc3e22cae4eb1ae8a3661a848c</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>uint32_t</type>
-      <name>hash</name>
-      <anchorfile>structFrameTransfer.html</anchorfile>
-      <anchor>afbfcb7219be92ee4f9da81f07b22ad6c</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>uint16_t</type>
-      <name>total</name>
-      <anchorfile>structFrameTransfer.html</anchorfile>
-      <anchor>a724b29b8c92c527d3b064db616c5a2ec</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>uint16_t</type>
-      <name>next</name>
-      <anchorfile>structFrameTransfer.html</anchorfile>
-      <anchor>a59bcee05dbcc27cf1d11c7dd9fdf5d74</anchor>
       <arglist></arglist>
     </member>
   </compound>
@@ -14849,48 +15312,34 @@
     </member>
   </compound>
   <compound kind="struct">
-    <name>MusicArt</name>
-    <filename>structMusicArt.html</filename>
+    <name>MomentParts</name>
+    <filename>structMomentParts.html</filename>
     <member kind="variable">
-      <type>uint8_t</type>
-      <name>width</name>
-      <anchorfile>structMusicArt.html</anchorfile>
-      <anchor>a7989477c3ddaf45f2d4dff57b21f1dda</anchor>
+      <type>int</type>
+      <name>year</name>
+      <anchorfile>structMomentParts.html</anchorfile>
+      <anchor>ab36b9740732d22d8c38d77defb5c787c</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
-      <type>uint8_t</type>
-      <name>height</name>
-      <anchorfile>structMusicArt.html</anchorfile>
-      <anchor>ab8b474ef20a9e57f30e36a63e58fae9c</anchor>
+      <type>int</type>
+      <name>yday</name>
+      <anchorfile>structMomentParts.html</anchorfile>
+      <anchor>aa65d95e13b498fd7377c41858199d947</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
-      <type>uint8_t</type>
-      <name>colours</name>
-      <anchorfile>structMusicArt.html</anchorfile>
-      <anchor>aac21bd644af45e30cb42b8b98441e6d7</anchor>
+      <type>int</type>
+      <name>hour</name>
+      <anchorfile>structMomentParts.html</anchorfile>
+      <anchor>a1a20d6d06052e8332b6f7c53ed3eba8b</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
-      <type>const uint8_t *</type>
-      <name>palette</name>
-      <anchorfile>structMusicArt.html</anchorfile>
-      <anchor>a1fbfc7823dfa2bab6bb54bdd3642e705</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>const uint8_t *</type>
-      <name>pixels</name>
-      <anchorfile>structMusicArt.html</anchorfile>
-      <anchor>a8c3a1a6dbd621b0dca06a72648ec5d92</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>uint16_t</type>
-      <name>row_bytes</name>
-      <anchorfile>structMusicArt.html</anchorfile>
-      <anchor>afcaf1424fb91baea23748f9e36fc0c30</anchor>
+      <type>int</type>
+      <name>minute</name>
+      <anchorfile>structMomentParts.html</anchorfile>
+      <anchor>a6ce3f0393f4441aa0e11b44cdc7868bf</anchor>
       <arglist></arglist>
     </member>
   </compound>
@@ -15116,18 +15565,18 @@
       <arglist>[PLUGIN_SOURCE_WEATHER_LEN]</arglist>
     </member>
     <member kind="variable">
-      <type>char</type>
-      <name>calendar</name>
+      <type>uint8_t</type>
+      <name>reserved</name>
       <anchorfile>structPluginSourceSettings.html</anchorfile>
-      <anchor>a75f039697f416740c7eac0c5653862da</anchor>
-      <arglist>[PLUGIN_SOURCE_CALENDAR_LEN]</arglist>
+      <anchor>aa6826154ab3ccfac7ea46ace9d8dbafe</anchor>
+      <arglist>[PLUGIN_SOURCE_RESERVED_LEN]</arglist>
     </member>
     <member kind="variable">
       <type>char</type>
-      <name>stock</name>
+      <name>panels</name>
       <anchorfile>structPluginSourceSettings.html</anchorfile>
-      <anchor>a2ac1d5d394b4124b63283d1d1c6186ca</anchor>
-      <arglist>[PLUGIN_SOURCE_STOCK_LEN]</arglist>
+      <anchor>a25410934b2bda68a9694ac3e27af02bc</anchor>
+      <arglist>[PLUGIN_SOURCE_PANELS_LEN]</arglist>
     </member>
   </compound>
   <compound kind="struct">
@@ -15238,6 +15687,251 @@
       <anchorfile>structQuoteStore.html</anchorfile>
       <anchor>a2b852b7752050433275ae12ad2c2edaf</anchor>
       <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="struct">
+    <name>RaiseLook</name>
+    <filename>structRaiseLook.html</filename>
+    <member kind="variable">
+      <type>bool</type>
+      <name>looking</name>
+      <anchorfile>structRaiseLook.html</anchorfile>
+      <anchor>afcccdd46d13e506b7c8bd0f57e341720</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>uint8_t</type>
+      <name>held</name>
+      <anchorfile>structRaiseLook.html</anchorfile>
+      <anchor>ab6620b480d1fa3f91a1855bd694491d4</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>uint8_t</type>
+      <name>hold</name>
+      <anchorfile>structRaiseLook.html</anchorfile>
+      <anchor>a0ccbc97a0c4bb6f70fb5571f74105ff4</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="struct">
+    <name>ReadingIcon</name>
+    <filename>structReadingIcon.html</filename>
+    <member kind="variable">
+      <type>uint8_t</type>
+      <name>slot</name>
+      <anchorfile>structReadingIcon.html</anchorfile>
+      <anchor>a916ce8bd60aa10e5082985bfdf0c7b74</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>bool</type>
+      <name>tint</name>
+      <anchorfile>structReadingIcon.html</anchorfile>
+      <anchor>ac7829f492f496f2ed68b0b37610b7ca7</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>bool</type>
+      <name>clear</name>
+      <anchorfile>structReadingIcon.html</anchorfile>
+      <anchor>aaafac859e3c996f7a58ea2474dbcabc4</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>WireBitmap</type>
+      <name>bitmap</name>
+      <anchorfile>structReadingIcon.html</anchorfile>
+      <anchor>a65959ebccd56a66c9d7a60fd6bd58a60</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="struct">
+    <name>ReadingsConfig</name>
+    <filename>structReadingsConfig.html</filename>
+    <member kind="variable">
+      <type>bool</type>
+      <name>live</name>
+      <anchorfile>structReadingsConfig.html</anchorfile>
+      <anchor>a2919229e03cae7253e28c0793aa04fd1</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>uint16_t</type>
+      <name>mask</name>
+      <anchorfile>structReadingsConfig.html</anchorfile>
+      <anchor>ac7cafb8d6590c7426df5b3649f9ed22b</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>GSize</type>
+      <name>icon_size</name>
+      <anchorfile>structReadingsConfig.html</anchorfile>
+      <anchor>ac75040cef46638bb6178186655df5622</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>uint16_t</type>
+      <name>iconless</name>
+      <anchorfile>structReadingsConfig.html</anchorfile>
+      <anchor>a2756cb47cb6a2ea1fd6a9c9a449ad1aa</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="struct">
+    <name>ReadingSlot</name>
+    <filename>structReadingSlot.html</filename>
+    <member kind="variable">
+      <type>int32_t</type>
+      <name>epoch</name>
+      <anchorfile>structReadingSlot.html</anchorfile>
+      <anchor>a0e7c032000ed2bc0f2c4796ee1c48bd6</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>uint8_t</type>
+      <name>kind</name>
+      <anchorfile>structReadingSlot.html</anchorfile>
+      <anchor>aac7113e237a84e3534347f8191694405</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>uint8_t</type>
+      <name>gauge</name>
+      <anchorfile>structReadingSlot.html</anchorfile>
+      <anchor>a3d9bb8e0d5d30d2bcb5ec547025f74e5</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>char</type>
+      <name>name</name>
+      <anchorfile>structReadingSlot.html</anchorfile>
+      <anchor>a731e9ba7e717b0e5adf1f52389726fbc</anchor>
+      <arglist>[READINGS_NAME_LEN]</arglist>
+    </member>
+    <member kind="variable">
+      <type>char</type>
+      <name>label</name>
+      <anchorfile>structReadingSlot.html</anchorfile>
+      <anchor>aff59c83aa3fbea5705e35ca138730b15</anchor>
+      <arglist>[READINGS_LABEL_LEN]</arglist>
+    </member>
+    <member kind="variable">
+      <type>char</type>
+      <name>value</name>
+      <anchorfile>structReadingSlot.html</anchorfile>
+      <anchor>acfce265beeece5fecf5ae356cc727ffe</anchor>
+      <arglist>[READINGS_VALUE_LEN]</arglist>
+    </member>
+    <member kind="variable">
+      <type>char</type>
+      <name>unit</name>
+      <anchorfile>structReadingSlot.html</anchorfile>
+      <anchor>a671ef6690d31e30d6102bb6cb71224a2</anchor>
+      <arglist>[READINGS_UNIT_LEN]</arglist>
+    </member>
+  </compound>
+  <compound kind="struct">
+    <name>ReadingsPanelPlace</name>
+    <filename>structReadingsPanelPlace.html</filename>
+    <member kind="variable">
+      <type>uint8_t</type>
+      <name>fields</name>
+      <anchorfile>structReadingsPanelPlace.html</anchorfile>
+      <anchor>a223327dc3aec667e19d12221134648e0</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>uint8_t</type>
+      <name>complication</name>
+      <anchorfile>structReadingsPanelPlace.html</anchorfile>
+      <anchor>ab22a6bbcf664345a95d545e99573153b</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>uint8_t</type>
+      <name>first_slot</name>
+      <anchorfile>structReadingsPanelPlace.html</anchorfile>
+      <anchor>af85639c25a7b1011782c11b703b0934b</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>uint8_t</type>
+      <name>style</name>
+      <anchorfile>structReadingsPanelPlace.html</anchorfile>
+      <anchor>ad9adeb0bcb3d7a94c04e875b5fbb3dbd</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>uint8_t</type>
+      <name>header</name>
+      <anchorfile>structReadingsPanelPlace.html</anchorfile>
+      <anchor>ab4193f7333868e9e983908b2d30718c8</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>uint8_t</type>
+      <name>colours</name>
+      <anchorfile>structReadingsPanelPlace.html</anchorfile>
+      <anchor>a9a24b67d819c6c7e5ff987dd7c37e7c2</anchor>
+      <arglist>[READINGS_COLOURS]</arglist>
+    </member>
+    <member kind="variable">
+      <type>bool</type>
+      <name>bordered</name>
+      <anchorfile>structReadingsPanelPlace.html</anchorfile>
+      <anchor>a8afcf683e479e993b41f11070a905863</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="struct">
+    <name>ReadingsPanels</name>
+    <filename>structReadingsPanels.html</filename>
+    <member kind="variable">
+      <type>ReadingsPanelPlace</type>
+      <name>panel</name>
+      <anchorfile>structReadingsPanels.html</anchorfile>
+      <anchor>a7f5227e355b3fbd5ffed91ef0d5feba1</anchor>
+      <arglist>[READINGS_PANELS_MAX]</arglist>
+    </member>
+  </compound>
+  <compound kind="struct">
+    <name>ReadingsSeed</name>
+    <filename>structReadingsSeed.html</filename>
+    <member kind="variable">
+      <type>const ReadingSlot *</type>
+      <name>slots</name>
+      <anchorfile>structReadingsSeed.html</anchorfile>
+      <anchor>ae415d6a2b43050bd667697ee09375ed7</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>uint8_t</type>
+      <name>count</name>
+      <anchorfile>structReadingsSeed.html</anchorfile>
+      <anchor>ad36d5788f1ee3fd6456ea5b1e63df9e0</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>uint32_t</type>
+      <name>icon_resource</name>
+      <anchorfile>structReadingsSeed.html</anchorfile>
+      <anchor>af1e0b3569eb0cbd24f3738b1f740607e</anchor>
+      <arglist>[READINGS_FACE_SLOTS]</arglist>
+    </member>
+    <member kind="variable">
+      <type>uint16_t</type>
+      <name>icon_tint</name>
+      <anchorfile>structReadingsSeed.html</anchorfile>
+      <anchor>a350f4fe6068069e5fe7f873e6b6a460d</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>const char(*</type>
+      <name>notes</name>
+      <anchorfile>structReadingsSeed.html</anchorfile>
+      <anchor>abc3324132a9700891ec91d49c8a89448</anchor>
+      <arglist>)[READINGS_NOTE_LEN]</arglist>
     </member>
   </compound>
   <compound kind="struct">
@@ -15524,6 +16218,24 @@
       <name>weather_changed</name>
       <anchorfile>structSettingsInbound.html</anchorfile>
       <anchor>a843cd791d2de3b7dc02479ba114cf969</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="struct">
+    <name>SettingsPreview</name>
+    <filename>structSettingsPreview.html</filename>
+    <member kind="variable">
+      <type>bool</type>
+      <name>previewing</name>
+      <anchorfile>structSettingsPreview.html</anchorfile>
+      <anchor>abe456270c58e872ee136e87fa03caf55</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>time_t</type>
+      <name>last</name>
+      <anchorfile>structSettingsPreview.html</anchorfile>
+      <anchor>a8ce55453f39d51f371c0d87e1f26d3ca</anchor>
       <arglist></arglist>
     </member>
   </compound>
@@ -15881,6 +16593,38 @@
       <anchorfile>structTimeConfig.html</anchorfile>
       <anchor>ab302b6ad83ef9a9f1a26f0bcab293e16</anchor>
       <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="struct">
+    <name>WakeConfig</name>
+    <filename>structWakeConfig.html</filename>
+    <member kind="variable">
+      <type>WakeTrigger</type>
+      <name>trigger</name>
+      <anchorfile>structWakeConfig.html</anchorfile>
+      <anchor>a2bab66eeb3177dffdc32e2e759ee9fea</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>uint8_t</type>
+      <name>raise_delay</name>
+      <anchorfile>structWakeConfig.html</anchorfile>
+      <anchor>a2e270386322c5572cf0d449f05188ed5</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>bool</type>
+      <name>rest_on_low_battery</name>
+      <anchorfile>structWakeConfig.html</anchorfile>
+      <anchor>aff99bd63a4ea03fdef7361aff80f4c5e</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>void(*)</type>
+      <name>woke</name>
+      <anchorfile>structWakeConfig.html</anchorfile>
+      <anchor>a97de51a6f8b94a59f4f57d895f65723b</anchor>
+      <arglist>(void)</arglist>
     </member>
   </compound>
   <compound kind="struct">
@@ -16487,6 +17231,52 @@
     </member>
   </compound>
   <compound kind="struct">
+    <name>WireBitmap</name>
+    <filename>structWireBitmap.html</filename>
+    <member kind="variable">
+      <type>uint8_t</type>
+      <name>width</name>
+      <anchorfile>structWireBitmap.html</anchorfile>
+      <anchor>a70cd83939ec2657b22622773803e908b</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>uint8_t</type>
+      <name>height</name>
+      <anchorfile>structWireBitmap.html</anchorfile>
+      <anchor>a657c80b35a3c25600459681d5ec20f76</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>uint8_t</type>
+      <name>colours</name>
+      <anchorfile>structWireBitmap.html</anchorfile>
+      <anchor>a3659d84f6820daba98a37a4b94fd558a</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>const uint8_t *</type>
+      <name>palette</name>
+      <anchorfile>structWireBitmap.html</anchorfile>
+      <anchor>a0b67a64d95e3812fca054178d82ceaae</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>const uint8_t *</type>
+      <name>pixels</name>
+      <anchorfile>structWireBitmap.html</anchorfile>
+      <anchor>a8d8a6680cc1289e5e0b7dcd7a6a3a45d</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>uint16_t</type>
+      <name>row_bytes</name>
+      <anchorfile>structWireBitmap.html</anchorfile>
+      <anchor>a52a4a05b1ea2b81e97b58df3791a71a8</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="struct">
     <name>Zone</name>
     <filename>structZone.html</filename>
     <member kind="variable">
@@ -16568,12 +17358,16 @@
     <file path="src/c/core/clock/">astro.h</file>
     <file path="src/c/core/clock/">beats.c</file>
     <file path="src/c/core/clock/">beats.h</file>
+    <file path="src/c/core/clock/">clock_format.c</file>
+    <file path="src/c/core/clock/">clock_format.h</file>
     <file path="src/c/core/clock/">date.c</file>
     <file path="src/c/core/clock/">date.h</file>
     <file path="src/c/core/clock/">duration.c</file>
     <file path="src/c/core/clock/">duration.h</file>
     <file path="src/c/core/clock/">hour_latch.c</file>
     <file path="src/c/core/clock/">hour_latch.h</file>
+    <file path="src/c/core/clock/">moment.c</file>
+    <file path="src/c/core/clock/">moment.h</file>
     <file path="src/c/core/clock/">moon.c</file>
     <file path="src/c/core/clock/">moon.h</file>
     <file path="src/c/core/clock/">nightsched.c</file>
@@ -16614,7 +17408,6 @@
     <file path="src/c/core/io/">bytes_le.h</file>
     <file path="src/c/core/io/">callback_list.c</file>
     <file path="src/c/core/io/">callback_list.h</file>
-    <file path="src/c/core/io/">frame_index.h</file>
     <file path="src/c/core/io/">link_change.h</file>
     <file path="src/c/core/io/">store_live.h</file>
     <file path="src/c/core/layout/">layout_string.c</file>
@@ -16625,8 +17418,11 @@
     <file path="src/c/core/math/">scale.h</file>
     <file path="src/c/core/math/">series.c</file>
     <file path="src/c/core/math/">series.h</file>
+    <file path="src/c/core/motion/">raise_look.c</file>
+    <file path="src/c/core/motion/">raise_look.h</file>
     <file path="src/c/core/role/">role.c</file>
     <file path="src/c/core/role/">role.h</file>
+    <file path="src/c/core/settings/">preview.h</file>
     <file path="src/c/core/text/">cstring_fit.c</file>
     <file path="src/c/core/text/">cstring_fit.h</file>
     <file path="src/c/core/text/">number_format.c</file>
@@ -16635,7 +17431,6 @@
     <file path="src/c/core/text/">text_case.h</file>
     <file path="src/c/core/ui/">font_slots.c</file>
     <file path="src/c/core/ui/">font_slots.h</file>
-    <file path="src/c/core/ui/">frame_show.h</file>
     <file path="src/c/core/ui/">icon_pack.c</file>
     <file path="src/c/core/ui/">icon_pack.h</file>
     <file path="src/c/core/ui/">paint_area.c</file>
@@ -16663,19 +17458,25 @@
     <file path="src/c/core/wire/">calendar_wire.h</file>
     <file path="src/c/core/wire/">coords.c</file>
     <file path="src/c/core/wire/">coords.h</file>
-    <file path="src/c/core/wire/">frame_wire.h</file>
     <file path="src/c/core/wire/">music_art.c</file>
     <file path="src/c/core/wire/">music_art.h</file>
     <file path="src/c/core/wire/">music_track.c</file>
     <file path="src/c/core/wire/">music_track.h</file>
     <file path="src/c/core/wire/">phone_level.h</file>
+    <file path="src/c/core/wire/">readings_panels.c</file>
+    <file path="src/c/core/wire/">readings_panels.h</file>
+    <file path="src/c/core/wire/">readings_wire.c</file>
+    <file path="src/c/core/wire/">readings_wire.h</file>
     <file path="src/c/core/wire/">stock_wire.c</file>
     <file path="src/c/core/wire/">stock_wire.h</file>
     <file path="src/c/core/wire/">weather_wire.c</file>
     <file path="src/c/core/wire/">weather_wire.h</file>
+    <file path="src/c/core/wire/">wire_bitmap.c</file>
+    <file path="src/c/core/wire/">wire_bitmap.h</file>
     <file path="src/c/core/wire/">wire_caps.g.h</file>
     <file path="src/c/core/wire/">wire_read.h</file>
     <class kind="struct">HourLatch</class>
+    <class kind="struct">MomentParts</class>
     <class kind="struct">TimeConfig</class>
     <class kind="struct">TimeBand</class>
     <class kind="struct">TimeBandSpan</class>
@@ -16687,13 +17488,10 @@
     <class kind="struct">HrvMotion</class>
     <class kind="struct">HrvRun</class>
     <class kind="struct">CallbackList</class>
-    <class kind="struct">FrameSlot</class>
-    <class kind="struct">FrameIndex</class>
-    <class kind="struct">FrameTransfer</class>
     <class kind="struct">LinkState</class>
+    <class kind="struct">RaiseLook</class>
+    <class kind="struct">SettingsPreview</class>
     <class kind="struct">FontSlots</class>
-    <class kind="struct">FrameHold</class>
-    <class kind="struct">FrameShowStep</class>
     <class kind="struct">PackedIcon</class>
     <class kind="struct">PaintArea</class>
     <class kind="struct">RingPoint</class>
@@ -16704,16 +17502,18 @@
     <class kind="struct">WeatherClock</class>
     <class kind="struct">CalendarEvent</class>
     <class kind="struct">CalendarStrip</class>
-    <class kind="struct">FrameKey</class>
-    <class kind="struct">FrameChunk</class>
-    <class kind="struct">MusicArt</class>
     <class kind="struct">MusicTrack</class>
+    <class kind="struct">ReadingsPanelPlace</class>
+    <class kind="struct">ReadingsPanels</class>
+    <class kind="struct">ReadingSlot</class>
+    <class kind="struct">ReadingIcon</class>
     <class kind="struct">StockSlot</class>
     <class kind="struct">StockStrip</class>
     <class kind="struct">WeatherHourCol</class>
     <class kind="struct">WeatherDayCol</class>
     <class kind="struct">WeatherHourly</class>
     <class kind="struct">WeatherDaily</class>
+    <class kind="struct">WireBitmap</class>
     <member kind="define">
       <type>#define</type>
       <name>HOUR_LATCH_EMPTY</name>
@@ -17010,44 +17810,65 @@
     </member>
     <member kind="define">
       <type>#define</type>
-      <name>FRAME_CACHE_SLOTS</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>gaa944e1c9b9af25aabda4b5048bc3c10f</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>FRAME_CACHE_CHUNKS</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>ga9b5ad2fadd9bb566516b54f4e7d1d940</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>FRAME_MAX_BYTES</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>gafd2ea83cf5a641afe6c9945230172fd6</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>FRAME_INDEX_VERSION</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>ga10c376b69bbae1a1e48bd092ac41dce9</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>FRAME_INDEX_BYTES</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>ga6da28efa8cb35fca74e71097f663b46c</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
       <name>LAYOUT_INT_MAX</name>
       <anchorfile>group__lib__core.html</anchorfile>
       <anchor>ga19726e59e3c59c41210823d2d3dac836</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>RAISE_LOOK_MIN_SIN2</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga23746e479147e437c09abce8a8507d83</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>RAISE_LOOK_MAX_SIN2</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga788b2734a5236514dee1e1c2eaff5fa4</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>RAISE_LOOK_LEAVE_MIN_SIN2</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga2059bf07656171f22bebf674b2418f3d</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>RAISE_LOOK_LEAVE_MAX_SIN2</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga68ab786dea04d6b851fd276284b46ce2</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>RAISE_LOOK_LEAVE</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga9ca0bcbd85dbcb60bdc394d8f5879679</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>RAISE_LOOK_DELAY_COUNT</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga6ba163aa2f7dd7da891fd7ea4bf1795c</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>RAISE_LOOK_DELAY_MEDIUM</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga6178a1efe122920c439879dd1db1ea46</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>SETTINGS_PREVIEW_TIMEOUT_S</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga763c7af21693df2410f188c828b6f1ef</anchor>
       <arglist></arglist>
     </member>
     <member kind="define">
@@ -17178,65 +17999,37 @@
     </member>
     <member kind="define">
       <type>#define</type>
-      <name>FRAME_WIRE_HEADER</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>gaf44641c2f1dcf5afb7009253c847b91b</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>FRAME_WIRE_REQUEST_HEADER</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>gae074dfaa1dd8dd08b0c54607ea8a2dfa</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>FRAME_WIRE_REQUEST_MAX</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>ga96388c39a1046b180595d3b506ddc2ad</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>FRAME_WIRE_FRAME_MAX</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>gaadf15b149c70f560686999daa51461aa</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>FRAME_WIRE_BUDGET_CAP</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>gab7fd72ce9ee77760da8a5f42d85f6c0d</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>FRAME_WIRE_INBOX_OVERHEAD</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>ga056a36fe82f3613a1b22c4d3af2eccb4</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>FRAME_WIRE_FNV_START</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>gae9a18ac08387b9994a1cc1b8762a9ff2</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>FRAME_PLATFORM_UNKNOWN</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>ga45d710b01cf1360153f2865260766560</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
       <name>MUSIC_ART_HEADER</name>
       <anchorfile>group__lib__core.html</anchorfile>
       <anchor>ga4fb48501601d13737b2a9af40864f780</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>READINGS_PANEL_FIELDS_MAX</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga53783ff3213af28817cb9f97ec5859e2</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>READINGS_PANEL_RECORD</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga897cc90742145ca180c7b555a306762a</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>WIRE_BITMAP_HEADER</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga9bdd337c7019b633d602df96e98e01e0</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>WIRE_BITMAP_PALETTE_SIZE</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gac9eb8c2da6ccb08d28f4fed55abdb4cd</anchor>
       <arglist></arglist>
     </member>
     <member kind="typedef">
@@ -17259,6 +18052,63 @@
       <anchorfile>group__lib__core.html</anchorfile>
       <anchor>ga82fc7dd46c44db9ab4043cc891631c8f</anchor>
       <arglist>(void *handle)</arglist>
+    </member>
+    <member kind="typedef">
+      <type>WireBitmap</type>
+      <name>MusicArt</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gaed43d003324def1dd6a93c83bb5f3e26</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumeration">
+      <type></type>
+      <name>ClockStyle</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gac0a74990212c4be674e0784dd1df2603</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>CLOCK_STYLE_24H</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ggac0a74990212c4be674e0784dd1df2603a13f279c9d55cf4495a7a9c3147164aaf</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>CLOCK_STYLE_12H</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ggac0a74990212c4be674e0784dd1df2603a2f4872f512026f6d2ae661852d7fafd6</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>CLOCK_STYLE_12H_NO_LEAD</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ggac0a74990212c4be674e0784dd1df2603a392a5865d87ec9b28b1044639616b913</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumeration">
+      <type></type>
+      <name>MomentKind</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gaa4585d1e070290c497282bd25f5e4b70</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>MOMENT_CLOCK</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ggaa4585d1e070290c497282bd25f5e4b70a0c79aa52995e4bea11aca4b2aa22b39b</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>MOMENT_WEEKDAY</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ggaa4585d1e070290c497282bd25f5e4b70a20fd722e3b5cfc45f2ba2389e5c05015</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>MOMENT_DATE</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ggaa4585d1e070290c497282bd25f5e4b70a84851846ec9ef41a7c721e014ac71ac0</anchor>
+      <arglist></arglist>
     </member>
     <member kind="enumeration">
       <type></type>
@@ -17417,56 +18267,6 @@
     </member>
     <member kind="enumeration">
       <type></type>
-      <name>FrameSlotState</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>ga464c799a59c47d6033e36ac5aa0e2e4c</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="enumvalue">
-      <name>FRAME_SLOT_EMPTY</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>gga464c799a59c47d6033e36ac5aa0e2e4caea8748575608aa19256443a1a3976e51</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="enumvalue">
-      <name>FRAME_SLOT_VALID</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>gga464c799a59c47d6033e36ac5aa0e2e4ca929aca1919525b4a8fb175324c2697f5</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="enumeration">
-      <type></type>
-      <name>FrameChunkStep</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>ga6f6ede7f59233fe54afc1afaf673d27f</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="enumvalue">
-      <name>FRAME_CHUNK_START</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>gga6f6ede7f59233fe54afc1afaf673d27fa2aafc46baad9e5db429a9ad3162b3236</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="enumvalue">
-      <name>FRAME_CHUNK_WRITE</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>gga6f6ede7f59233fe54afc1afaf673d27fadb878c4815fe18ec535c1e240c3ab942</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="enumvalue">
-      <name>FRAME_CHUNK_SKIP</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>gga6f6ede7f59233fe54afc1afaf673d27fad444d1946f01eeb751373c4d85df2184</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="enumvalue">
-      <name>FRAME_CHUNK_REFUSE</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>gga6f6ede7f59233fe54afc1afaf673d27fa879c79f98d8fdbc5d48384acb77a2511</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="enumeration">
-      <type></type>
       <name>LinkChange</name>
       <anchorfile>group__lib__core.html</anchorfile>
       <anchor>gae74178abed5fae945e1364010e009448</anchor>
@@ -17517,6 +18317,80 @@
     </member>
     <member kind="enumeration">
       <type></type>
+      <name>SettingsMessageKind</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga3838bdb6be293c740361e77c78691d3d</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>SETTINGS_MESSAGE_PLAIN</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gga3838bdb6be293c740361e77c78691d3da6bc199b7517c2da47c0d4c5d610d537e</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>SETTINGS_MESSAGE_COMMIT</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gga3838bdb6be293c740361e77c78691d3dae3f19fadb52402d60746e6d615ce236b</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>SETTINGS_MESSAGE_PREVIEW</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gga3838bdb6be293c740361e77c78691d3da02db03f638ef7ebabfd4790722deaf94</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>SETTINGS_MESSAGE_END</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gga3838bdb6be293c740361e77c78691d3dad32044a35369040999e8010aad186130</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumeration">
+      <type></type>
+      <name>SettingsPreviewAction</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gacb4368894ef3355fca3184deef5267ed</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>SETTINGS_PREVIEW_SAVE_IF_MOVED</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ggacb4368894ef3355fca3184deef5267edaf8733993120d9065bfac4bbd0cda9e5e</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>SETTINGS_PREVIEW_SAVE</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ggacb4368894ef3355fca3184deef5267edaba422484d36d47ef825f1b52d0932958</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>SETTINGS_PREVIEW_APPLY</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ggacb4368894ef3355fca3184deef5267eda058514f558283846408140c56c276be8</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>SETTINGS_PREVIEW_HOLD</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ggacb4368894ef3355fca3184deef5267edadeac064b92c557de9fd6ac29bd4a1d19</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>SETTINGS_PREVIEW_REVERT</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ggacb4368894ef3355fca3184deef5267eda46459941ac2bed92a458e027056946fd</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>SETTINGS_PREVIEW_NOTHING</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ggacb4368894ef3355fca3184deef5267edae4b61a85d43fe9c901b53807c38fe755</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumeration">
+      <type></type>
       <name>FontSlotState</name>
       <anchorfile>group__lib__core.html</anchorfile>
       <anchor>gabd8aa4927cda7d0e7c6d41f16b59773c</anchor>
@@ -17538,31 +18412,6 @@
       <name>FONT_SLOT_LOADED</name>
       <anchorfile>group__lib__core.html</anchorfile>
       <anchor>ggabd8aa4927cda7d0e7c6d41f16b59773cae0f587a65b22db60cbab2e14657bb54e</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="enumeration">
-      <type></type>
-      <name>FrameShow</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>ga5cb80b352ae8b37f792940079974a7d5</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="enumvalue">
-      <name>FRAME_SHOW_WANTED</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>gga5cb80b352ae8b37f792940079974a7d5a9a95993b430b77e157fc3831841aea98</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="enumvalue">
-      <name>FRAME_SHOW_KEEP</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>gga5cb80b352ae8b37f792940079974a7d5a05223db770778120291c08c3caaf6cb0</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="enumvalue">
-      <name>FRAME_SHOW_FALLBACK</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>gga5cb80b352ae8b37f792940079974a7d5a25dfeba8306a5af765c9fd5a77623bb3</anchor>
       <arglist></arglist>
     </member>
     <member kind="enumeration">
@@ -17736,6 +18585,118 @@
       <anchor>gga9421de4c15783a83fa65e156b89c355fabc721de38ea50fb8b77d72c75fac52ec</anchor>
       <arglist></arglist>
     </member>
+    <member kind="enumeration">
+      <type></type>
+      <name>ReadingsPanelColour</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gaffb9f17c1276477dc794dfdee6632f40</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>READINGS_COLOUR_ACCENT</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ggaffb9f17c1276477dc794dfdee6632f40a77abf6903565ca45bb95c959f3f4b641</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>READINGS_COLOUR_VALUE</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ggaffb9f17c1276477dc794dfdee6632f40a029eff74ec9c56e7d72ba2bf205b537d</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>READINGS_COLOUR_ICON</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ggaffb9f17c1276477dc794dfdee6632f40a2ac43c3124d9338317d8972cf290322a</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>READINGS_COLOUR_SUBTITLE</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ggaffb9f17c1276477dc794dfdee6632f40a5db004a4825fd0db2c81c4d05a29ada7</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>READINGS_COLOURS</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ggaffb9f17c1276477dc794dfdee6632f40a8a11ed9b77d62754eeb0d822ac221966</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumeration">
+      <type></type>
+      <name>ReadingsPanelStyle</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga84316354ddad03217cba14673018123f</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>READINGS_STYLE_BIG</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gga84316354ddad03217cba14673018123fab8bb0f7182557d2a901a7c96bccc7d6a</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>READINGS_STYLE_ROWS</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gga84316354ddad03217cba14673018123fadf0e6f446599fd2cf8f0ac3599a60c18</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumeration">
+      <type></type>
+      <name>ReadingsPanelHeader</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga109274c39a1e47580b6cba350dbfeca4</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>READINGS_HEADER_NAME</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gga109274c39a1e47580b6cba350dbfeca4a4c19f96eac8857b0115382a3366da609</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>READINGS_HEADER_FIELD</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gga109274c39a1e47580b6cba350dbfeca4a99528c1b675d092a00ea238d5d15969b</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>READINGS_HEADER_OWN</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gga109274c39a1e47580b6cba350dbfeca4adcbbe773ce131e409c3fc6d1b1bc923c</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>READINGS_HEADER_OFF</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gga109274c39a1e47580b6cba350dbfeca4a820e91f6bbeb3a49c2a148fe640e201c</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumeration">
+      <type></type>
+      <name>ReadingShows</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga125d3a9eccde42eee98fdf81c58ef928</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>READING_SHOWS_DASH</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gga125d3a9eccde42eee98fdf81c58ef928a95357ec80eccd222e0d1852e552c4ba2</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>READING_SHOWS_VALUE</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gga125d3a9eccde42eee98fdf81c58ef928aacd91530928288554fc133abb7b09eda</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>READING_SHOWS_MOMENT</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gga125d3a9eccde42eee98fdf81c58ef928a5c464b5c14a9d44870b93d2b01cb40ba</anchor>
+      <arglist></arglist>
+    </member>
     <member kind="function">
       <type>int32_t</type>
       <name>astro_jd_centi</name>
@@ -17777,6 +18738,20 @@
       <anchorfile>group__lib__core.html</anchorfile>
       <anchor>ga2fdfec41ce1bb098586cf3d82c921cd5</anchor>
       <arglist>(char *text, int beats)</arglist>
+    </member>
+    <member kind="function">
+      <type>const char *</type>
+      <name>clock_meridiem</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga23e71e72d9f1a52c2f002412f617ccc4</anchor>
+      <arglist>(int hour24, ClockStyle style)</arglist>
+    </member>
+    <member kind="function">
+      <type>const char *</type>
+      <name>clock_format_hm</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga1a64056f265b6640e8765e699feea236</anchor>
+      <arglist>(char *out, size_t n, int hour24, int minute, ClockStyle style)</arglist>
     </member>
     <member kind="function">
       <type>int</type>
@@ -17835,6 +18810,20 @@
       <arglist>(int wday, int mday)</arglist>
     </member>
     <member kind="function">
+      <type>int</type>
+      <name>date_days_between</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gae9adb897098ef8db9dd81af486e8d1b2</anchor>
+      <arglist>(int year_from, int yday_from, int year_to, int yday_to)</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>date_format_day_first</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga279977b474ba4fb4f1441ee81f4d7eaa</anchor>
+      <arglist>(const char *format)</arglist>
+    </member>
+    <member kind="function">
       <type>void</type>
       <name>duration_hm</name>
       <anchorfile>group__lib__core.html</anchorfile>
@@ -17868,6 +18857,13 @@
       <anchorfile>group__lib__core.html</anchorfile>
       <anchor>ga3cbf613cf79116cd37b00238914036f8</anchor>
       <arglist>(HourLatch *latch, time_t start)</arglist>
+    </member>
+    <member kind="function">
+      <type>MomentKind</type>
+      <name>moment_kind</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga4a45fb855811614de74272326bfb5283</anchor>
+      <arglist>(MomentParts at, MomentParts now)</arglist>
     </member>
     <member kind="function">
       <type>int32_t</type>
@@ -18022,13 +19018,6 @@
       <anchorfile>group__lib__core.html</anchorfile>
       <anchor>ga2e4ca30c1616284c941596b66bcc6158</anchor>
       <arglist>(void)</arglist>
-    </member>
-    <member kind="function">
-      <type>TimeBand</type>
-      <name>timeband_rolling</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>ga17975bf89798eeb2baacffec94111b18</anchor>
-      <arglist>(int now_min, int span_min, int lead_min)</arglist>
     </member>
     <member kind="function">
       <type>TimeBand</type>
@@ -18298,13 +19287,6 @@
     </member>
     <member kind="function">
       <type>bool</type>
-      <name>hrv_motion_over</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>gae09067019afb5ff7d2af7ffad13e7ab2</anchor>
-      <arglist>(const HrvMotion *motion, uint16_t max_mg)</arglist>
-    </member>
-    <member kind="function">
-      <type>bool</type>
       <name>hrv_motion_cannot_pass</name>
       <anchorfile>group__lib__core.html</anchorfile>
       <anchor>ga926738e9460f83ceedca4e1075a3595e</anchor>
@@ -18415,76 +19397,6 @@
       <anchor>ga6b4dbe785f6d28d845b326a152444ddd</anchor>
       <arglist>(const CallbackList *list)</arglist>
     </member>
-    <member kind="function">
-      <type>void</type>
-      <name>frame_index_reset</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>ga8cc03cd423b7c62c1e495c81278db30d</anchor>
-      <arglist>(FrameIndex *index)</arglist>
-    </member>
-    <member kind="function">
-      <type>bool</type>
-      <name>frame_index_read</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>ga8031f0504903488217c4636f8fa8b247</anchor>
-      <arglist>(FrameIndex *index, const uint8_t *data, int length)</arglist>
-    </member>
-    <member kind="function">
-      <type>int</type>
-      <name>frame_index_write</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>ga51d1976ac4d22bfb32ba696320168255</anchor>
-      <arglist>(const FrameIndex *index, uint8_t *out)</arglist>
-    </member>
-    <member kind="function">
-      <type>int</type>
-      <name>frame_index_find</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>ga66cdad0a0a2885a4b0cf08d6154018c2</anchor>
-      <arglist>(const FrameIndex *index, FrameKey key)</arglist>
-    </member>
-    <member kind="function">
-      <type>int</type>
-      <name>frame_index_pick</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>gab36e676ab7d8ebe398156c0ded2d0f5d</anchor>
-      <arglist>(const FrameIndex *index, const FrameKey *needed, int needed_count)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>frame_index_begin</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>gafcc155da1db9d0842cc22a1e2cae0fa6</anchor>
-      <arglist>(FrameIndex *index, int slot, FrameKey key, uint16_t len)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>frame_index_commit</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>ga0b6b83f7a05c2f2713bce6c83b435cfa</anchor>
-      <arglist>(FrameIndex *index, int slot)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>frame_index_clear</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>ga67868e871cf49a2f1b1e7f928af27a6c</anchor>
-      <arglist>(FrameIndex *index, int slot)</arglist>
-    </member>
-    <member kind="function">
-      <type>int</type>
-      <name>frame_index_chunks</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>gaf526f494d31b82e3ec19203922e3283b</anchor>
-      <arglist>(uint16_t len)</arglist>
-    </member>
-    <member kind="function">
-      <type>FrameChunkStep</type>
-      <name>frame_transfer_step</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>gadd5da40da8edb87bb17a89c4023b8614</anchor>
-      <arglist>(const FrameTransfer *transfer, const FrameChunk *chunk)</arglist>
-    </member>
     <member kind="function" static="yes">
       <type>static LinkChange</type>
       <name>link_change_read</name>
@@ -18570,11 +19482,67 @@
       <arglist>(const uint16_t *values, int count)</arglist>
     </member>
     <member kind="function">
+      <type>void</type>
+      <name>raise_look_reset</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gabe26f41c80eaf6bf8dde456e1551f244</anchor>
+      <arglist>(RaiseLook *look)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>raise_look_set_delay</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gad571560799af6a77fbb0010c549ae550</anchor>
+      <arglist>(RaiseLook *look, uint8_t delay)</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>raise_look_take</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gacf70ea68167f818483973ec794b6b131</anchor>
+      <arglist>(RaiseLook *look, int32_t x, int32_t y, int32_t z, bool vibrated)</arglist>
+    </member>
+    <member kind="function">
       <type>Role</type>
       <name>role_pick</name>
       <anchorfile>group__lib__core.html</anchorfile>
       <anchor>ga402c61aef6b17ca699ea0d42ebe1f1c8</anchor>
       <arglist>(bool quiet_on, bool quiet_set, bool night_on, bool night_set)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static SettingsMessageKind</type>
+      <name>settings_preview_kind</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga7cba1638d53fdcbacf6bcc9591c4f9b7</anchor>
+      <arglist>(bool preview_sent, int32_t preview_value, bool fresh_sent)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static SettingsPreviewAction</type>
+      <name>settings_preview_take</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga65b98d0881a07bade330f3d44b43f028</anchor>
+      <arglist>(SettingsPreview *preview, SettingsMessageKind kind, time_t now)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static bool</type>
+      <name>settings_preview_expired</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gaf58bfa742e6e2513261f422a206f85e3</anchor>
+      <arglist>(const SettingsPreview *preview, time_t now)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static SettingsPreviewAction</type>
+      <name>settings_preview_timeout</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gab5be3bb82bf67d505131ad5370978344</anchor>
+      <arglist>(SettingsPreview *preview, time_t now)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static bool</type>
+      <name>settings_preview_holds_readings</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga4cc690a6c2ccb6f7854f6127c1794b29</anchor>
+      <arglist>(const SettingsPreview *preview)</arglist>
     </member>
     <member kind="function" static="yes">
       <type>static void</type>
@@ -18596,6 +19564,13 @@
       <anchorfile>group__lib__core.html</anchorfile>
       <anchor>ga2d2900400e9b136d9d176de8838c52a4</anchor>
       <arglist>(char *dst, uint8_t cap, const uint8_t *src, uint8_t len)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>cstring_fit_whole</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga15cc96da8c311ff0c15ef54d77fc0540</anchor>
+      <arglist>(char *dst, const char *src, size_t size)</arglist>
     </member>
     <member kind="function">
       <type>bool</type>
@@ -18680,20 +19655,6 @@
       <anchorfile>group__lib__core.html</anchorfile>
       <anchor>ga46e2dae0d43b28c2a98befa1aa8cb299</anchor>
       <arglist>(const FontSlots *slots, FontSlotUnload unload)</arglist>
-    </member>
-    <member kind="function">
-      <type>FrameShowStep</type>
-      <name>frame_show_decide</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>gabaaa183ec69891d036f0ac1f8eaf3dd9</anchor>
-      <arglist>(FrameHold *hold, uint16_t wanted, bool available, bool showing, bool phone_there)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>frame_show_hold_over</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>ga75ce50fd71b81cccce9a5a5a4ca1b560</anchor>
-      <arglist>(FrameHold *hold)</arglist>
     </member>
     <member kind="function">
       <type>bool</type>
@@ -18885,46 +19846,11 @@
       <arglist>(const char *lat, const char *lon)</arglist>
     </member>
     <member kind="function">
-      <type>uint32_t</type>
-      <name>frame_wire_fnv1a</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>ga8f89872a7124b4a50bebfbc0c98bc9d0</anchor>
-      <arglist>(uint32_t hash, const uint8_t *data, size_t length)</arglist>
-    </member>
-    <member kind="function">
-      <type>uint8_t</type>
-      <name>frame_wire_budget</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>ga1f9ecedba15241118f2d3501d7588d97</anchor>
-      <arglist>(uint32_t inbox_size)</arglist>
-    </member>
-    <member kind="function">
-      <type>bool</type>
-      <name>frame_wire_read_chunk</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>ga8cc682f0c7d65a2607383177cb183826</anchor>
-      <arglist>(const uint8_t *data, uint16_t length, uint16_t max_total, FrameChunk *out)</arglist>
-    </member>
-    <member kind="function">
-      <type>uint16_t</type>
-      <name>frame_wire_write_request</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>gab4eb980b49c04c4481e28449a8f8c9c5</anchor>
-      <arglist>(uint8_t *out, uint8_t budget, uint8_t platform, const FrameKey *want, int want_count)</arglist>
-    </member>
-    <member kind="function">
       <type>bool</type>
       <name>music_art_read</name>
       <anchorfile>group__lib__core.html</anchorfile>
       <anchor>gae8a9666ccb603e39635bae61e6cd080c</anchor>
       <arglist>(const uint8_t *buf, uint16_t len, MusicArt *out)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>music_art_copy_rows</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>ga8c793bbaf1382342911f99e2397d68c1</anchor>
-      <arglist>(const MusicArt *art, uint8_t *dst, uint16_t dst_row_bytes)</arglist>
     </member>
     <member kind="function">
       <type>bool</type>
@@ -18948,6 +19874,48 @@
       <arglist>(int32_t sent)</arglist>
     </member>
     <member kind="function">
+      <type>void</type>
+      <name>readings_panels_read</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga168ca6938eac5062c57e3ade1e869fde</anchor>
+      <arglist>(const char *text, ReadingsPanels *out)</arglist>
+    </member>
+    <member kind="function">
+      <type>uint16_t</type>
+      <name>readings_panel_mask</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gabae505acaa5c9367d65b0fe4500213b5</anchor>
+      <arglist>(const ReadingsPanelPlace *panel)</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>readings_wire_decode</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga89f399afb228db4b4321ccdc70e084ee</anchor>
+      <arglist>(const uint8_t *buf, uint16_t len, ReadingSlot *slots, uint8_t cap, uint8_t *count, char(*notes)[READINGS_NOTE_LEN])</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>readings_icon_read</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga5b5f8086825616f154c40df4d49eb79c</anchor>
+      <arglist>(const uint8_t *buf, uint16_t len, ReadingIcon *out)</arglist>
+    </member>
+    <member kind="function">
+      <type>uint32_t</type>
+      <name>readings_wire_ask</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga14e5f1b3af7716b2ad01c64d9bcd199e</anchor>
+      <arglist>(uint16_t mask, int icon_w, int icon_h, bool fresh)</arglist>
+    </member>
+    <member kind="function">
+      <type>ReadingShows</type>
+      <name>readings_slot_shows</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga0834e2b268c3e18f403506b7e54a55cd</anchor>
+      <arglist>(const ReadingSlot *slot, bool *with_unit)</arglist>
+    </member>
+    <member kind="function">
       <type>bool</type>
       <name>stock_wire_decode</name>
       <anchorfile>group__lib__core.html</anchorfile>
@@ -18967,6 +19935,20 @@
       <anchorfile>group__lib__core.html</anchorfile>
       <anchor>gac4fcf3a860dea22cf18924b3c4783405</anchor>
       <arglist>(const uint8_t *buf, uint16_t len, WeatherDaily *out)</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>wire_bitmap_read</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga5ce9663a213d9001cfdfc7d3e8451e2a</anchor>
+      <arglist>(const uint8_t *buf, uint16_t len, uint8_t side_max, uint8_t colours_max, WireBitmap *out)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>wire_bitmap_copy_rows</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga79d184da18f4032106b6d8720d14a7a6</anchor>
+      <arglist>(const WireBitmap *bitmap, uint8_t *dst, uint16_t dst_row_bytes)</arglist>
     </member>
     <member kind="function" static="yes">
       <type>static int32_t</type>
@@ -18997,53 +19979,29 @@
     <file path="src/c/pebble/io/appmessage/">appmessage.c</file>
     <file path="src/c/pebble/io/appmessage/">appmessage.h</file>
     <file path="src/c/pebble/io/appmessage/">appmessage_features.h</file>
-    <file path="src/c/pebble/io/">frame_cache.h</file>
-    <file path="src/c/pebble/io/">frame_link.h</file>
-    <file path="src/c/pebble/io/">frame_log.h</file>
     <file path="src/c/pebble/io/">long_text.c</file>
     <file path="src/c/pebble/io/">long_text.h</file>
     <file path="src/c/pebble/io/">outbox_queue.h</file>
+    <file path="src/c/pebble/io/">readings_kept.c</file>
+    <file path="src/c/pebble/io/">readings_kept.h</file>
     <file path="src/c/pebble/io/">tuple_read.c</file>
     <file path="src/c/pebble/io/">tuple_read.h</file>
-    <class kind="struct">BundledFrame</class>
-    <class kind="struct">FrameLinkConfig</class>
     <class kind="struct">LongText</class>
     <class kind="struct">OutboxJob</class>
     <class kind="struct">OutboxQueue</class>
     <class kind="struct">[struct].s_handlers</class>
     <member kind="define">
       <type>#define</type>
-      <name>FRAME_CACHE_MIN_PERSIST</name>
-      <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>gaf358b775d5f1acaf628c9456d4fdacbc</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>FRAME_CACHE_KEY_SPAN</name>
-      <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>gaf584fafa83423c68b4052a905013e883</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>FRAME_LINK_NEEDS_MAX</name>
-      <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>ga3371db15ddb8f3b7598893ea124f1d5c</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>FRAME_LINK_HOLD_MS</name>
-      <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>gadc7609101ebf1423642bea1090f14c89</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
       <name>LONG_TEXT_CAP_MAX</name>
       <anchorfile>group__lib__io.html</anchorfile>
       <anchor>ga342e9f4df8f2a749f12bfd1dba4a05b3</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>LONG_TEXT_PIECE</name>
+      <anchorfile>group__lib__io.html</anchorfile>
+      <anchor>ga60090379793fde38cbbcf0aeeb7c4ee3</anchor>
       <arglist></arglist>
     </member>
     <member kind="define">
@@ -19069,9 +20027,9 @@
     </member>
     <member kind="define">
       <type>#define</type>
-      <name>OUTBOX_FRAMES_SLOTS</name>
+      <name>OUTBOX_READINGS_SLOTS</name>
       <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>gac8c184cfe3893001ce0b357073c20ac4</anchor>
+      <anchor>ga3750e442c6dc44c69e82ec03a385c677</anchor>
       <arglist></arglist>
     </member>
     <member kind="define">
@@ -19153,17 +20111,10 @@
     </member>
     <member kind="typedef">
       <type>void(*)</type>
-      <name>FrameDataHandler</name>
+      <name>ReadingsHandler</name>
       <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>gad263729dfe7affefef39afe5e8553631</anchor>
+      <anchor>gaf0c789f90102b932af89ddc0304610f6</anchor>
       <arglist>(const uint8_t *buf, uint16_t len)</arglist>
-    </member>
-    <member kind="typedef">
-      <type>uint16_t(*)</type>
-      <name>FrameRequestWriter</name>
-      <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>ga10217cef612f0248cc40cc044b1c0785</anchor>
-      <arglist>(uint8_t *out)</arglist>
     </member>
     <member kind="typedef">
       <type>void(*)</type>
@@ -19171,13 +20122,6 @@
       <anchorfile>group__lib__io.html</anchorfile>
       <anchor>gaae586b1981cefa58e0284ec05e167205</anchor>
       <arglist>(void)</arglist>
-    </member>
-    <member kind="typedef">
-      <type>int(*)</type>
-      <name>FrameNeedsFn</name>
-      <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>gab56c233d511f479538acae01572fa962</anchor>
-      <arglist>(uint16_t *out)</arglist>
     </member>
     <member kind="typedef">
       <type>void(*)</type>
@@ -19192,62 +20136,6 @@
       <anchorfile>group__lib__io.html</anchorfile>
       <anchor>ga9b2a1b8b90fa7cf1728ca359af72042c</anchor>
       <arglist>(char *out, size_t size)</arglist>
-    </member>
-    <member kind="enumeration">
-      <type></type>
-      <name>FrameTake</name>
-      <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>ga57b40d2a89dff4b208b119582ec3025e</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="enumvalue">
-      <name>FRAME_TAKE_MORE</name>
-      <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>gga57b40d2a89dff4b208b119582ec3025eadcdc783bf20faf164760697c58d5ba29</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="enumvalue">
-      <name>FRAME_TAKE_DONE</name>
-      <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>gga57b40d2a89dff4b208b119582ec3025ea2436def4ec017a5782c52d915bc63bb2</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="enumvalue">
-      <name>FRAME_TAKE_SKIPPED</name>
-      <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>gga57b40d2a89dff4b208b119582ec3025ea455801d75f5e2e592b441fcc66b8313c</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="enumvalue">
-      <name>FRAME_TAKE_FAILED</name>
-      <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>gga57b40d2a89dff4b208b119582ec3025eadf505eee0d67d6d6ff07514f60f8aff1</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="enumeration">
-      <type></type>
-      <name>FrameSource</name>
-      <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>ga00690f27b0555ee9b4165ea4e128c32b</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="enumvalue">
-      <name>FRAME_SOURCE_NONE</name>
-      <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>gga00690f27b0555ee9b4165ea4e128c32ba2d8d3f01de86185ab93bba13b0ebb4f3</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="enumvalue">
-      <name>FRAME_SOURCE_RESOURCE</name>
-      <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>gga00690f27b0555ee9b4165ea4e128c32ba89cf9fb7132a60dc5a71522499bceae9</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="enumvalue">
-      <name>FRAME_SOURCE_CACHE</name>
-      <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>gga00690f27b0555ee9b4165ea4e128c32bac48fa72e7b3af6e1c473406732387bba</anchor>
-      <arglist></arglist>
     </member>
     <member kind="enumeration">
       <type></type>
@@ -19305,15 +20193,15 @@
       <arglist></arglist>
     </member>
     <member kind="enumvalue">
-      <name>OUTBOX_FRAMES</name>
-      <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>gga247b62ae1a0fa87cef6e3e8b7f738f17a9891bb012ea027ddba018ec43085f41e</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="enumvalue">
       <name>OUTBOX_CRYPTO</name>
       <anchorfile>group__lib__io.html</anchorfile>
       <anchor>gga247b62ae1a0fa87cef6e3e8b7f738f17a451f37dfc9dc5e2d1e57ba5ddbf59c08</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>OUTBOX_READINGS</name>
+      <anchorfile>group__lib__io.html</anchorfile>
+      <anchor>gga247b62ae1a0fa87cef6e3e8b7f738f17a31c1c24e315d8733e64617dfcb5a72b4</anchor>
       <arglist></arglist>
     </member>
     <member kind="function">
@@ -19395,30 +20283,23 @@
     </member>
     <member kind="function">
       <type>void</type>
-      <name>appmessage_on_frame_data</name>
+      <name>appmessage_on_readings_strip</name>
       <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>gaadd7c2b11d5f88ee89f4892f2e656c72</anchor>
-      <arglist>(FrameDataHandler cb)</arglist>
+      <anchor>gab9e3dd2b2fb3fc623b342bd2aea47d0c</anchor>
+      <arglist>(ReadingsHandler cb)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
-      <name>appmessage_on_frame_request</name>
+      <name>appmessage_on_readings_icon</name>
       <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>gad90f7e20959d8f47aaa1c148ce8bc692</anchor>
-      <arglist>(FrameRequestWriter cb)</arglist>
+      <anchor>gadd7af28906be5ced02827dd0d6b9b345</anchor>
+      <arglist>(ReadingsHandler cb)</arglist>
     </member>
     <member kind="function">
-      <type>void</type>
-      <name>appmessage_send_frame_request</name>
+      <type>bool</type>
+      <name>appmessage_settings_previewing</name>
       <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>ga1754d3362268471534598b62f0670aa9</anchor>
-      <arglist>(void)</arglist>
-    </member>
-    <member kind="function">
-      <type>uint32_t</type>
-      <name>appmessage_inbox_size</name>
-      <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>gad92225f06288c684038925d182d459f1</anchor>
+      <anchor>ga264501de18e2783cc7971893ee5c3707</anchor>
       <arglist>(void)</arglist>
     </member>
     <member kind="function">
@@ -19514,87 +20395,10 @@
     </member>
     <member kind="function">
       <type>void</type>
-      <name>frame_cache_init</name>
+      <name>appmessage_request_readings</name>
       <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>gac28999af5ac3c8b1cae3397b788d570b</anchor>
-      <arglist>(uint32_t index_key, uint32_t chunk_base)</arglist>
-    </member>
-    <member kind="function">
-      <type>bool</type>
-      <name>frame_cache_enabled</name>
-      <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>ga482c93cb90338b9ad4479b63214b5c97</anchor>
-      <arglist>(void)</arglist>
-    </member>
-    <member kind="function">
-      <type>bool</type>
-      <name>frame_cache_has</name>
-      <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>gac45f851211df6cbcc5d0f1c58fa2cbeb</anchor>
-      <arglist>(FrameKey key)</arglist>
-    </member>
-    <member kind="function">
-      <type>uint8_t *</type>
-      <name>frame_cache_read</name>
-      <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>gae135e47cb4b75b569f4e2a592185d7b2</anchor>
-      <arglist>(FrameKey key, uint16_t *length_out)</arglist>
-    </member>
-    <member kind="function">
-      <type>FrameTake</type>
-      <name>frame_cache_take</name>
-      <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>gaeab6944b14a0a87d1ba51bdd76f9aab9</anchor>
-      <arglist>(const FrameChunk *chunk, const FrameKey *needed, int needed_count)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>frame_cache_abort</name>
-      <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>ga196247d5450aba027e7086b0628c9d0e</anchor>
-      <arglist>(void)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>frame_link_open</name>
-      <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>ga46d6d25fa256ce114bc2dfe9e8275e71</anchor>
-      <arglist>(const FrameLinkConfig *config)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>frame_link_sync</name>
-      <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>gad945756ce29b119a880ecb42483d55f8</anchor>
-      <arglist>(void)</arglist>
-    </member>
-    <member kind="function">
-      <type>FrameSource</type>
-      <name>frame_link_source</name>
-      <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>ga8db5bab39a5214e968ea124b2b1bcced</anchor>
-      <arglist>(uint16_t id)</arglist>
-    </member>
-    <member kind="function">
-      <type>GBitmap *</type>
-      <name>frame_link_load</name>
-      <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>ga4c7808ef0b7ee32151bed8e96d7f00b6</anchor>
-      <arglist>(uint16_t id)</arglist>
-    </member>
-    <member kind="function">
-      <type>FrameShow</type>
-      <name>frame_link_pick</name>
-      <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>ga4236b167c4b6b9844f23961273136b41</anchor>
-      <arglist>(uint16_t id, bool showing)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>frame_link_end_hold</name>
-      <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>gad0a0d5c677a501fea98a5401a214c899</anchor>
-      <arglist>(void)</arglist>
+      <anchor>ga9fa33249eb89698468cefbf4eed06354</anchor>
+      <arglist>(uint32_t ask)</arglist>
     </member>
     <member kind="function">
       <type>bool</type>
@@ -19611,6 +20415,13 @@
       <arglist>(uint32_t text_bytes, uint32_t reply_bytes, uint32_t outbox_max, uint32_t inbox_room)</arglist>
     </member>
     <member kind="function">
+      <type>bool</type>
+      <name>long_text_take</name>
+      <anchorfile>group__lib__io.html</anchorfile>
+      <anchor>gaae1355b5a8b3c867d0d96329f76343c7</anchor>
+      <arglist>(uint32_t text_bytes, uint32_t *reply_bytes, uint32_t outbox_max, uint32_t *inbox_left)</arglist>
+    </member>
+    <member kind="function">
       <type>void</type>
       <name>long_text_held</name>
       <anchorfile>group__lib__io.html</anchorfile>
@@ -19623,6 +20434,13 @@
       <anchorfile>group__lib__io.html</anchorfile>
       <anchor>gae41cbb38ef15413be76eead3aa97d4f5</anchor>
       <arglist>(const LongText *slot, const char *text)</arglist>
+    </member>
+    <member kind="function">
+      <type>size_t</type>
+      <name>long_text_piece</name>
+      <anchorfile>group__lib__io.html</anchorfile>
+      <anchor>gaec48e2f73e62d0f4d95e0662ceff1b0c</anchor>
+      <arglist>(const char *text, uint8_t index, const char **start)</arglist>
     </member>
     <member kind="function" static="yes">
       <type>static bool</type>
@@ -19664,6 +20482,13 @@
       <name>outbox_queued</name>
       <anchorfile>group__lib__io.html</anchorfile>
       <anchor>ga61f141d0e03b5998406b6e8ba6001f37</anchor>
+      <arglist>(const OutboxQueue *outbox, OutboxKind kind)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static bool</type>
+      <name>outbox_unwritten</name>
+      <anchorfile>group__lib__io.html</anchorfile>
+      <anchor>ga3cce5694e5e68786ffd45d9cbda6c365</anchor>
       <arglist>(const OutboxQueue *outbox, OutboxKind kind)</arglist>
     </member>
     <member kind="function" static="yes">
@@ -19716,6 +20541,20 @@
       <arglist>(OutboxQueue *outbox)</arglist>
     </member>
     <member kind="function">
+      <type>void</type>
+      <name>readings_kept_write</name>
+      <anchorfile>group__lib__io.html</anchorfile>
+      <anchor>ga172d5742b284c2171c60196e1d950913</anchor>
+      <arglist>(char *out, size_t size)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>readings_kept_store</name>
+      <anchorfile>group__lib__io.html</anchorfile>
+      <anchor>ga68667765b0c93de46f14769cc5999a44</anchor>
+      <arglist>(const char *text)</arglist>
+    </member>
+    <member kind="function">
       <type>int32_t</type>
       <name>tuple_int_or</name>
       <anchorfile>group__lib__io.html</anchorfile>
@@ -19761,6 +20600,8 @@
     <file path="src/c/pebble/io/stores/">phone_store.h</file>
     <file path="src/c/pebble/io/stores/">quote_store.c</file>
     <file path="src/c/pebble/io/stores/">quote_store.h</file>
+    <file path="src/c/pebble/io/stores/">readings_store.c</file>
+    <file path="src/c/pebble/io/stores/">readings_store.h</file>
     <file path="src/c/pebble/io/stores/">stock_store.c</file>
     <file path="src/c/pebble/io/stores/">stock_store.h</file>
     <file path="src/c/pebble/io/stores/">store_cadence.c</file>
@@ -19795,6 +20636,8 @@
     <class kind="struct">QuoteKind</class>
     <class kind="struct">QuoteBlob</class>
     <class kind="struct">QuoteStore</class>
+    <class kind="struct">ReadingsConfig</class>
+    <class kind="struct">ReadingsSeed</class>
     <class kind="struct">StockConfig</class>
     <class kind="struct">StockSeed</class>
     <class kind="struct">StoreFetch</class>
@@ -19899,9 +20742,9 @@
     </member>
     <member kind="define">
       <type>#define</type>
-      <name>SYSTEM_STORE_LISTENS_FRAMES</name>
+      <name>SYSTEM_STORE_LISTENS_READINGS</name>
       <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>ga145898829a0bbaa0b3b4bcfee29bfe7b</anchor>
+      <anchor>gae5a51447fc9d3f012e2e4c740996ff30</anchor>
       <arglist></arglist>
     </member>
     <member kind="define">
@@ -20264,13 +21107,6 @@
       <arglist>(void)</arglist>
     </member>
     <member kind="function">
-      <type>bool</type>
-      <name>health_store_has_hr</name>
-      <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>ga562ecf251588c9e48d0397eda3f69325</anchor>
-      <arglist>(void)</arglist>
-    </member>
-    <member kind="function">
       <type>int</type>
       <name>health_store_steps</name>
       <anchorfile>group__lib__stores.html</anchorfile>
@@ -20374,13 +21210,6 @@
       <anchorfile>group__lib__stores.html</anchorfile>
       <anchor>ga91ad7f45647093a68eb19f67e6605c26</anchor>
       <arglist>(void)</arglist>
-    </member>
-    <member kind="function">
-      <type>time_t</type>
-      <name>health_hour_start</name>
-      <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>ga0ea9c8677cce316fa3d469d08faafc52</anchor>
-      <arglist>(const struct tm *today, int hour)</arglist>
     </member>
     <member kind="function">
       <type>bool</type>
@@ -20570,6 +21399,55 @@
       <anchorfile>group__lib__stores.html</anchorfile>
       <anchor>gacaa1442832bf7b7fa8e0cb18074dd677</anchor>
       <arglist>(const QuoteStore *store)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>readings_store_init</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>ga21215ff1d7d68406df0778640c7bcafc</anchor>
+      <arglist>(ReadingsConfig cfg, const ReadingsSeed *seed)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>readings_store_reconfigure</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>ga20eab6edb37f68bf0347ff773ad27f8d</anchor>
+      <arglist>(ReadingsConfig cfg)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>readings_store_subscribe</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>ga34e220c929a032474c6e1ec7051400c2</anchor>
+      <arglist>(void(*cb)(void))</arglist>
+    </member>
+    <member kind="function">
+      <type>const ReadingSlot *</type>
+      <name>readings_store_slot</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>gaa591c2c15cfcc4b3830973532fd80eac</anchor>
+      <arglist>(uint8_t index)</arglist>
+    </member>
+    <member kind="function">
+      <type>const char *</type>
+      <name>readings_slot_note</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>ga3b301afe75b5baadeebe28e78457e932</anchor>
+      <arglist>(uint8_t index)</arglist>
+    </member>
+    <member kind="function">
+      <type>const GBitmap *</type>
+      <name>readings_store_icon</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>gab4e3c59a1ea9ff8d189307b8f38be322</anchor>
+      <arglist>(uint8_t index, bool *tint)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>readings_store_deinit</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>ga55da60c3bb93d24df04d27dcd4f0578e</anchor>
+      <arglist>(void)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -20845,6 +21723,13 @@
       <arglist>(void)</arglist>
     </member>
     <member kind="function">
+      <type>time_t</type>
+      <name>time_store_day_at</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>ga10697ddd7e865ba1ea9ec833e516ac10</anchor>
+      <arglist>(const struct tm *day, int hour, int minute)</arglist>
+    </member>
+    <member kind="function">
       <type>void</type>
       <name>weather_store_init</name>
       <anchorfile>group__lib__stores.html</anchorfile>
@@ -21086,16 +21971,9 @@
     </member>
     <member kind="define">
       <type>#define</type>
-      <name>PLUGIN_SOURCE_KEEPS_CALENDAR</name>
+      <name>PLUGIN_SOURCE_KEEPS_PANELS</name>
       <anchorfile>group__lib__settings.html</anchorfile>
-      <anchor>ga54d7afa30c1599cabdaefe00ebe5e667</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>PLUGIN_SOURCE_KEEPS_STOCK</name>
-      <anchorfile>group__lib__settings.html</anchorfile>
-      <anchor>ga4527c503f4a0ba228febe0f9985ad28f</anchor>
+      <anchor>gad0b3a96e42bf252d88539d92ab38a2cc</anchor>
       <arglist></arglist>
     </member>
     <member kind="define">
@@ -21114,16 +21992,16 @@
     </member>
     <member kind="define">
       <type>#define</type>
-      <name>PLUGIN_SOURCE_CALENDAR_LEN</name>
+      <name>PLUGIN_SOURCE_RESERVED_LEN</name>
       <anchorfile>group__lib__settings.html</anchorfile>
-      <anchor>gab2dda1ab7a5b7a83f3f2923e285d2306</anchor>
+      <anchor>ga6ea710cb69b355d32c65d430ae8a105f</anchor>
       <arglist></arglist>
     </member>
     <member kind="define">
       <type>#define</type>
-      <name>PLUGIN_SOURCE_STOCK_LEN</name>
+      <name>PLUGIN_SOURCE_PANELS_LEN</name>
       <anchorfile>group__lib__settings.html</anchorfile>
-      <anchor>gab7b533cd87d097621a76ce43e2fa7b82</anchor>
+      <anchor>ga315c6012dfe9698b144f02ce35afdfdd</anchor>
       <arglist></arglist>
     </member>
     <member kind="define">
@@ -21149,16 +22027,9 @@
     </member>
     <member kind="define">
       <type>#define</type>
-      <name>PLUGIN_SOURCE_CALENDAR_FIELD</name>
+      <name>PLUGIN_SOURCE_PANELS_FIELD</name>
       <anchorfile>group__lib__settings.html</anchorfile>
-      <anchor>gaed0d9a6d4a3165af7fd1c790795ca7fb</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>PLUGIN_SOURCE_STOCK_FIELD</name>
-      <anchorfile>group__lib__settings.html</anchorfile>
-      <anchor>ga107f6bcaca5337f26612fb0e0848e169</anchor>
+      <anchor>gafa1540d62535ef8adac11e12d1212602</anchor>
       <arglist></arglist>
     </member>
     <member kind="define">
@@ -21180,6 +22051,20 @@
       <name>SETTINGS_PLUGIN_SOURCE_KEY</name>
       <anchorfile>group__lib__settings.html</anchorfile>
       <anchor>ga23404e19f790c5308f720b0237438e4f</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>SETTINGS_PANELS_FIRST_KEY</name>
+      <anchorfile>group__lib__settings.html</anchorfile>
+      <anchor>ga88d1fd1a0e30e6f2a563434935f386bd</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>SETTINGS_PANELS_KEY_COUNT</name>
+      <anchorfile>group__lib__settings.html</anchorfile>
+      <anchor>ga60a3929e4db4ffc379eacc864a60c8fb</anchor>
       <arglist></arglist>
     </member>
     <member kind="define">
@@ -21744,6 +22629,13 @@
       <arglist>(const SettingsSchema *schema)</arglist>
     </member>
     <member kind="function">
+      <type>const char *</type>
+      <name>settings_plugin_panels</name>
+      <anchorfile>group__lib__settings.html</anchorfile>
+      <anchor>gac589f9e6b121355751ac8720e51cf34f</anchor>
+      <arglist>(void)</arglist>
+    </member>
+    <member kind="function">
       <type>bool</type>
       <name>settings_was_fresh</name>
       <anchorfile>group__lib__settings.html</anchorfile>
@@ -21846,10 +22738,42 @@
     <name>lib_system</name>
     <title>System Bits</title>
     <filename>group__lib__system.html</filename>
+    <file path="src/c/pebble/system/">log.h</file>
     <file path="src/c/pebble/system/units/">units.c</file>
     <file path="src/c/pebble/system/units/">units.h</file>
     <file path="src/c/pebble/system/vibe/">vibe.c</file>
     <file path="src/c/pebble/system/vibe/">vibe.h</file>
+    <file path="src/c/pebble/system/wake/">wake.c</file>
+    <file path="src/c/pebble/system/wake/">wake.h</file>
+    <class kind="struct">WakeConfig</class>
+    <member kind="define">
+      <type>#define</type>
+      <name>WAKE_SAMPLES</name>
+      <anchorfile>group__lib__system.html</anchorfile>
+      <anchor>gab1e5f92e47f4d132f0092f5dc3d5e93b</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>WAKE_LOW_BATTERY</name>
+      <anchorfile>group__lib__system.html</anchorfile>
+      <anchor>ga20a4fd350020ce860dc59ce4face0185</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>WAKE_PAUSE_MS</name>
+      <anchorfile>group__lib__system.html</anchorfile>
+      <anchor>ga923a7b0b09b47b156fe80bb78ecbb7bb</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>WAKE_CHECK_MS</name>
+      <anchorfile>group__lib__system.html</anchorfile>
+      <anchor>ga4177c69d7fd4c0f03dbe05733cbf574c</anchor>
+      <arglist></arglist>
+    </member>
     <member kind="enumeration">
       <type></type>
       <name>VibePulse</name>
@@ -21873,6 +22797,31 @@
       <name>VibePulseDouble</name>
       <anchorfile>group__lib__system.html</anchorfile>
       <anchor>ggabbe12c91a0e3541c91618e6765204e19ae2653abdfc98405084bd8d0da715af1c</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumeration">
+      <type></type>
+      <name>WakeTrigger</name>
+      <anchorfile>group__lib__system.html</anchorfile>
+      <anchor>ga8b599f45c9905b49b9e2cdb189c006b3</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>WAKE_NONE</name>
+      <anchorfile>group__lib__system.html</anchorfile>
+      <anchor>gga8b599f45c9905b49b9e2cdb189c006b3a462e74ffe5d8d824613933c6b343eb85</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>WAKE_FLICK</name>
+      <anchorfile>group__lib__system.html</anchorfile>
+      <anchor>gga8b599f45c9905b49b9e2cdb189c006b3a46fee6acc638d3bc1faa6ef0068c6e34</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>WAKE_RAISE</name>
+      <anchorfile>group__lib__system.html</anchorfile>
+      <anchor>gga8b599f45c9905b49b9e2cdb189c006b3a39e4b8ca322870bb342174a1505298aa</anchor>
       <arglist></arglist>
     </member>
     <member kind="function">
@@ -21952,6 +22901,34 @@
       <anchor>ga7d39417dac99e4859ff926a73df9e8bd</anchor>
       <arglist>(void)</arglist>
     </member>
+    <member kind="function">
+      <type>void</type>
+      <name>wake_start</name>
+      <anchorfile>group__lib__system.html</anchorfile>
+      <anchor>ga02aca13dea1ccae6521bee2cd676bdf4</anchor>
+      <arglist>(const WakeConfig *config)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>wake_stop</name>
+      <anchorfile>group__lib__system.html</anchorfile>
+      <anchor>ga778a748da733d11605087739ebfcc7d2</anchor>
+      <arglist>(void)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>wake_focus</name>
+      <anchorfile>group__lib__system.html</anchorfile>
+      <anchor>gaa128f95376bae556739ffea005246118</anchor>
+      <arglist>(bool in_view)</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>wake_resting</name>
+      <anchorfile>group__lib__system.html</anchorfile>
+      <anchor>ga7a8dcab20fc651efa62ffea81784017a</anchor>
+      <arglist>(bool rest_on_low_battery)</arglist>
+    </member>
   </compound>
   <compound kind="group">
     <name>lib_ui</name>
@@ -21970,6 +22947,8 @@
     <file path="src/c/pebble/ui/weather/">icons.c</file>
     <file path="src/c/pebble/ui/weather/">icons.h</file>
     <file path="src/c/pebble/ui/weather/">icons_table.g.h</file>
+    <file path="src/c/pebble/ui/">wire_gbitmap.c</file>
+    <file path="src/c/pebble/ui/">wire_gbitmap.h</file>
     <file path="src/c/pebble/ui/">zone.c</file>
     <file path="src/c/pebble/ui/">zone.h</file>
     <class kind="struct">EngineSlot</class>
@@ -21989,20 +22968,6 @@
       <name>FONT_SLOTS_MAX</name>
       <anchorfile>group__lib__ui.html</anchorfile>
       <anchor>ga4ca1872518ba74eea31ab554588e7398</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>ICON_AUTOTRIM</name>
-      <anchorfile>group__lib__ui.html</anchorfile>
-      <anchor>ga0218b6d868d6c02e798e1f43e04a8d28</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>ICON_TRIM_LOG</name>
-      <anchorfile>group__lib__ui.html</anchorfile>
-      <anchor>gacd235799baa707d5f8b99169732c0625</anchor>
       <arglist></arglist>
     </member>
     <member kind="define">
@@ -22195,17 +23160,38 @@
       <arglist>(void)</arglist>
     </member>
     <member kind="function">
+      <type>ClockStyle</type>
+      <name>readout_clock_style</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>gab5f1a09dd549eed8ea0973e29360a7f3</anchor>
+      <arglist>(void)</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>readout_date_day_first</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>ga03a6ae4fb3a993db28104efdaef51836</anchor>
+      <arglist>(void)</arglist>
+    </member>
+    <member kind="function">
+      <type>const char *</type>
+      <name>readout_moment</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>ga44e8f31126a1a23f0d32d6f111a060d4</anchor>
+      <arglist>(char *out, size_t n, time_t at)</arglist>
+    </member>
+    <member kind="function">
+      <type>const char *</type>
+      <name>readout_reading</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>ga28c3a3d0f49949d2d6a526bcbfba46ad</anchor>
+      <arglist>(char *out, size_t n, uint8_t index)</arglist>
+    </member>
+    <member kind="function">
       <type>void</type>
       <name>readout_hr</name>
       <anchorfile>group__lib__ui.html</anchorfile>
       <anchor>gab74d674a3402d0c3ccb145f54ee4d5dc</anchor>
-      <arglist>(char *out, size_t n)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>readout_hrv</name>
-      <anchorfile>group__lib__ui.html</anchorfile>
-      <anchor>ga3323a26d3294679e221801278ed1b808</anchor>
       <arglist>(char *out, size_t n)</arglist>
     </member>
     <member kind="function">
@@ -22279,6 +23265,13 @@
       <arglist>(const char *condition)</arglist>
     </member>
     <member kind="function">
+      <type>GBitmap *</type>
+      <name>wire_gbitmap_create</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>ga827cc717754ad0e16f848348f5ac9c06</anchor>
+      <arglist>(const WireBitmap *bitmap)</arglist>
+    </member>
+    <member kind="function">
       <type>TextLayer *</type>
       <name>zone_make_layer</name>
       <anchorfile>group__lib__ui.html</anchorfile>
@@ -22314,10 +23307,12 @@
     <class kind="struct">DevDate</class>
     <class kind="struct">DevRun</class>
     <class kind="struct">DevPanel</class>
+    <class kind="struct">DevVariant</class>
     <class kind="struct">DevHourReading</class>
     <class kind="struct">DevHrvReading</class>
     <class kind="struct">DevEvent</class>
     <class kind="struct">DevHealth</class>
+    <class kind="struct">DevReadingStrip</class>
     <class kind="struct">DevSystem</class>
     <class kind="struct">[struct].s_fixed</class>
     <member kind="define">
@@ -22393,6 +23388,13 @@
     </member>
     <member kind="function">
       <type>void</type>
+      <name>dev_show_variant</name>
+      <anchorfile>group__lib__dev.html</anchorfile>
+      <anchor>ga8db570cf37220083d4182303700265c3</anchor>
+      <arglist>(int variant, int panel, int size)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
       <name>dev_show_layout</name>
       <anchorfile>group__lib__dev.html</anchorfile>
       <anchor>ga4e8d69cd43d2406d1ebbc9d2ae56bc58</anchor>
@@ -22411,6 +23413,13 @@
       <anchorfile>group__lib__dev.html</anchorfile>
       <anchor>ga0e8ac61910770193b47dd05ef3fc5957</anchor>
       <arglist>(DevStore store)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static uint8_t</type>
+      <name>dev_config_date_pick</name>
+      <anchorfile>group__lib__dev.html</anchorfile>
+      <anchor>gad13522365b30059bb224c0179b7687fe</anchor>
+      <arglist>(void)</arglist>
     </member>
     <member kind="function" static="yes">
       <type>static void</type>

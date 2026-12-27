@@ -74,36 +74,40 @@
   })();
 </script>
 <!-- site-bar head -->
+<link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="../site-bar.css">
 <!-- /site-bar head -->
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
 <nav class="site-bar" aria-label="Docs site">
-  <a class="site-bar-home" href="../index.html">
-    <img src="../logo.svg" alt="" width="22" height="22" />
-    <span>Pebble App Framework</span>
-  </a>
-  <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
-    <option value="main" selected>main</option>
-  </select>
-  <div class="site-bar-links">
-    <a data-section="how" href="../how/index.html">How It Works</a>
-    <a data-section="paf" href="../paf/index.html">CLI</a>
-    <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
-    <a data-section="ts" href="../ts/index.html">Phone API</a>
-    <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
-    <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
-  </div>
-  <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework">
-    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-      <path
-        d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
-      />
-    </svg>
-    <span>GitHub</span>
-  </a>
-  <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
+  <a class="site-bar-home" href="../index.html">Pebble App Framework</a>
+  <span class="site-bar-hatch" aria-hidden="true"></span>
+  <details class="site-bar-sections" open>
+    <summary><span class="site-bar-here">Device API</span><span class="site-bar-fold">Sections</span></summary>
+    <div class="site-bar-links">
+      <a data-section="how" href="../how/index.html">How It Works</a>
+      <a data-section="paf" href="../paf/index.html">CLI</a>
+      <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
+      <a data-section="ts" href="../ts/index.html">Phone API</a>
+      <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
+      <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
+    </div>
+  </details>
+  <script src="../site-bar.js"></script>
+  <div class="site-bar-tools">
+    <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
+      <option value="main" selected>main</option>
+    </select>
+    <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <path
+          d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
+        />
+      </svg>
+      <span>GitHub</span>
+    </a>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
   <svg viewBox="0 0 14 14" aria-hidden="true">
     <rect class="edge" x="0.75" y="0.75" width="12.5" height="12.5" />
     <rect class="theme-toggle-lit" x="3" y="3" width="4" height="8" />
@@ -111,6 +115,7 @@
   <span class="theme-toggle-label">Theme</span>
 </button>
 
+  </div>
 </nav>
 <div id="titlearea">
 <div id="projectname"><a href="index.html">Pebble App Framework: Device API</a></div>
@@ -239,7 +244,11 @@ Files</h2></td></tr>
 <tr class="memitem:src_2Fc_2Fpebble_2Fio_2Fstores_2Fquote_5Fstore_2Ec" id="r_src_2Fc_2Fpebble_2Fio_2Fstores_2Fquote_5Fstore_2Ec"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="quote__store_8c.html">src/c/pebble/io/stores/quote_store.c</a></td></tr>
 <tr class="memdesc:quote__store_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">The strip of quotes the stock and crypto stores share, in one copy both link against. <br /></td></tr>
 <tr class="memitem:src_2Fc_2Fpebble_2Fio_2Fstores_2Fquote_5Fstore_2Eh" id="r_src_2Fc_2Fpebble_2Fio_2Fstores_2Fquote_5Fstore_2Eh"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="quote__store_8h.html">src/c/pebble/io/stores/quote_store.h</a></td></tr>
-<tr class="memdesc:quote__store_8h"><td class="mdescLeft">&#160;</td><td class="mdescRight">The strip of quotes the stock and crypto stores share. It holds the quotes, saves and restores them, polls the phone on its turn on the face's cadence, and for a store fed only by a plugin, tells the phone when the face stops showing them. <br /></td></tr>
+<tr class="memdesc:quote__store_8h"><td class="mdescLeft">&#160;</td><td class="mdescRight">The strip of quotes the stock and crypto stores share. It holds the quotes, saves and restores them, polls the phone on its turn on the face's cadence, and tells the phone when the face stops showing them, since only a plugin feeds either. <br /></td></tr>
+<tr class="memitem:src_2Fc_2Fpebble_2Fio_2Fstores_2Freadings_5Fstore_2Ec" id="r_src_2Fc_2Fpebble_2Fio_2Fstores_2Freadings_5Fstore_2Ec"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="readings__store_8c.html">src/c/pebble/io/stores/readings_store.c</a></td></tr>
+<tr class="memdesc:readings__store_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">The active readings store: holds the complication readings and their icons, owns the appmessage readings channels, and asks the phone at launch, when the link comes back, and when the slots the face shows change. <br /></td></tr>
+<tr class="memitem:src_2Fc_2Fpebble_2Fio_2Fstores_2Freadings_5Fstore_2Eh" id="r_src_2Fc_2Fpebble_2Fio_2Fstores_2Freadings_5Fstore_2Eh"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="readings__store_8h.html">src/c/pebble/io/stores/readings_store.h</a></td></tr>
+<tr class="memdesc:readings__store_8h"><td class="mdescLeft">&#160;</td><td class="mdescRight">Active readings store: the plugin readings a face shows, one in each slot, and an icon for each when the face shows icons. <br /></td></tr>
 <tr class="memitem:src_2Fc_2Fpebble_2Fio_2Fstores_2Fstock_5Fstore_2Ec" id="r_src_2Fc_2Fpebble_2Fio_2Fstores_2Fstock_5Fstore_2Ec"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="stock__store_8c.html">src/c/pebble/io/stores/stock_store.c</a></td></tr>
 <tr class="memdesc:stock__store_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">The active stock store: owns the appmessage stock channel and hands everything else to the strip of quotes in <a class="el" href="quote__store_8h.html" title="The strip of quotes the stock and crypto stores share. It holds the quotes, saves and restores them,...">quote_store.h</a>, which asks the phone for more whenever its turn on the face's cadence finds a poll due. <br /></td></tr>
 <tr class="memitem:src_2Fc_2Fpebble_2Fio_2Fstores_2Fstock_5Fstore_2Eh" id="r_src_2Fc_2Fpebble_2Fio_2Fstores_2Fstock_5Fstore_2Eh"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="stock__store_8h.html">src/c/pebble/io/stores/stock_store.h</a></td></tr>
@@ -311,6 +320,10 @@ Data Structures</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The quotes as they get saved. The tag leads, as <a class="el" href="store__persist_8h.html" title="Shared persist save and restore helpers for the stores.">store_persist.h</a> needs.  <a href="structQuoteBlob.html#details">More...</a><br /></td></tr>
 <tr class="memitem:QuoteStore" id="r_QuoteStore"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structQuoteStore.html">QuoteStore</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One store's quotes and everything it needs to keep them fresh. Zeroed is a store not started.  <a href="structQuoteStore.html#details">More...</a><br /></td></tr>
+<tr class="memitem:ReadingsConfig" id="r_ReadingsConfig"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structReadingsConfig.html">ReadingsConfig</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The rules a face hands the store.  <a href="structReadingsConfig.html#details">More...</a><br /></td></tr>
+<tr class="memitem:ReadingsSeed" id="r_ReadingsSeed"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structReadingsSeed.html">ReadingsSeed</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Optional prefill, or pinned state when live = false.  <a href="structReadingsSeed.html#details">More...</a><br /></td></tr>
 <tr class="memitem:StockConfig" id="r_StockConfig"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structStockConfig.html">StockConfig</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The rules a face hands the store, built from its own settings so the store names no SETTING_*.  <a href="structStockConfig.html#details">More...</a><br /></td></tr>
 <tr class="memitem:StockSeed" id="r_StockSeed"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structStockSeed.html">StockSeed</a></td></tr>
@@ -369,9 +382,9 @@ Macros</h2></td></tr>
 <tr class="memitem:gaebc438db30ac5119e40e68f6c9c1379f" id="r_gaebc438db30ac5119e40e68f6c9c1379f"><td class="memItemLeft"><a id="gaebc438db30ac5119e40e68f6c9c1379f" name="gaebc438db30ac5119e40e68f6c9c1379f"></a>
 #define&#160;</td><td class="memItemRight"><b>SYSTEM_STORE_LISTENS_CRYPTO</b>&#160;&#160;&#160;0</td></tr>
 <tr class="memdesc:gaebc438db30ac5119e40e68f6c9c1379f"><td class="mdescLeft">&#160;</td><td class="mdescRight">the face does not declare CRYPTO_REQUEST <br /></td></tr>
-<tr class="memitem:ga145898829a0bbaa0b3b4bcfee29bfe7b" id="r_ga145898829a0bbaa0b3b4bcfee29bfe7b"><td class="memItemLeft"><a id="ga145898829a0bbaa0b3b4bcfee29bfe7b" name="ga145898829a0bbaa0b3b4bcfee29bfe7b"></a>
-#define&#160;</td><td class="memItemRight"><b>SYSTEM_STORE_LISTENS_FRAMES</b>&#160;&#160;&#160;0</td></tr>
-<tr class="memdesc:ga145898829a0bbaa0b3b4bcfee29bfe7b"><td class="mdescLeft">&#160;</td><td class="mdescRight">the face does not declare FRAME_REQUEST <br /></td></tr>
+<tr class="memitem:gae5a51447fc9d3f012e2e4c740996ff30" id="r_gae5a51447fc9d3f012e2e4c740996ff30"><td class="memItemLeft"><a id="gae5a51447fc9d3f012e2e4c740996ff30" name="gae5a51447fc9d3f012e2e4c740996ff30"></a>
+#define&#160;</td><td class="memItemRight"><b>SYSTEM_STORE_LISTENS_READINGS</b>&#160;&#160;&#160;0</td></tr>
+<tr class="memdesc:gae5a51447fc9d3f012e2e4c740996ff30"><td class="mdescLeft">&#160;</td><td class="mdescRight">the face does not declare READINGS_REQUEST <br /></td></tr>
 <tr class="memitem:ga3b630fdde16d8d25ef3e24c50021837d" id="r_ga3b630fdde16d8d25ef3e24c50021837d"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ga3b630fdde16d8d25ef3e24c50021837d">SYSTEM_STORE_LINK_LISTENER_COUNT</a></td></tr>
 <tr class="memdesc:ga3b630fdde16d8d25ef3e24c50021837d"><td class="mdescLeft">&#160;</td><td class="mdescRight">How many stores this face has that listen for the link.  <br /></td></tr>
 <tr class="memitem:ga6289cea1d412d1482a2e5f5dff987a58" id="r_ga6289cea1d412d1482a2e5f5dff987a58"><td class="memItemLeft"><a id="ga6289cea1d412d1482a2e5f5dff987a58" name="ga6289cea1d412d1482a2e5f5dff987a58"></a>
@@ -502,8 +515,6 @@ int&#160;</td><td class="memItemRight"><b>health_store_step_hours</b> (void)</td
 <tr class="memitem:gaebe919776f17167171641aeae6310796" id="r_gaebe919776f17167171641aeae6310796"><td class="memItemLeft"><a id="gaebe919776f17167171641aeae6310796" name="gaebe919776f17167171641aeae6310796"></a>
 int&#160;</td><td class="memItemRight"><b>health_store_hr</b> (void)</td></tr>
 <tr class="memdesc:gaebe919776f17167171641aeae6310796"><td class="mdescLeft">&#160;</td><td class="mdescRight">The heart rate in beats per minute, or -1 if we have not got one yet. <br /></td></tr>
-<tr class="memitem:ga562ecf251588c9e48d0397eda3f69325" id="r_ga562ecf251588c9e48d0397eda3f69325"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ga562ecf251588c9e48d0397eda3f69325">health_store_has_hr</a> (void)</td></tr>
-<tr class="memdesc:ga562ecf251588c9e48d0397eda3f69325"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether this watch can give a heart rate at all, for a face that leaves its heart rate slot out rather than showing dashes forever.  <br /></td></tr>
 <tr class="memitem:ga38cd6bed400162ebab1a2284484c4445" id="r_ga38cd6bed400162ebab1a2284484c4445"><td class="memItemLeft"><a id="ga38cd6bed400162ebab1a2284484c4445" name="ga38cd6bed400162ebab1a2284484c4445"></a>
 int&#160;</td><td class="memItemRight"><b>health_store_steps</b> (void)</td></tr>
 <tr class="memdesc:ga38cd6bed400162ebab1a2284484c4445"><td class="mdescLeft">&#160;</td><td class="mdescRight">The steps taken so far today, or -1 if we have not got one yet. <br /></td></tr>
@@ -540,8 +551,6 @@ int&#160;</td><td class="memItemRight"><b>health_store_distance_m</b> (void)</td
 <tr class="memitem:ga91ad7f45647093a68eb19f67e6605c26" id="r_ga91ad7f45647093a68eb19f67e6605c26"><td class="memItemLeft"><a id="ga91ad7f45647093a68eb19f67e6605c26" name="ga91ad7f45647093a68eb19f67e6605c26"></a>
 void&#160;</td><td class="memItemRight"><b>health_store_redraw</b> (void)</td></tr>
 <tr class="memdesc:ga91ad7f45647093a68eb19f67e6605c26"><td class="mdescLeft">&#160;</td><td class="mdescRight">Asks the face to redraw, for a part whose own timer changed what it holds. <br /></td></tr>
-<tr class="memitem:ga0ea9c8677cce316fa3d469d08faafc52" id="r_ga0ea9c8677cce316fa3d469d08faafc52"><td class="memItemLeft">time_t&#160;</td><td class="memItemRight"><a class="el" href="#ga0ea9c8677cce316fa3d469d08faafc52">health_hour_start</a> (const struct tm *today, int hour)</td></tr>
-<tr class="memdesc:ga0ea9c8677cce316fa3d469d08faafc52"><td class="mdescLeft">&#160;</td><td class="mdescRight">When a local hour of today starts.  <br /></td></tr>
 <tr class="memitem:gab3d46e137f1e65f3e36baf89f1557b87" id="r_gab3d46e137f1e65f3e36baf89f1557b87"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#gab3d46e137f1e65f3e36baf89f1557b87">health_metric_available</a> (HealthMetric metric, time_t start, time_t end)</td></tr>
 <tr class="memdesc:gab3d46e137f1e65f3e36baf89f1557b87"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether the watch actually has a reading for a metric over a time span.  <br /></td></tr>
 <tr class="memitem:gac028dda967096a1c36f3deff186a846c" id="r_gac028dda967096a1c36f3deff186a846c"><td class="memItemLeft">HealthMinuteData *&#160;</td><td class="memItemRight"><a class="el" href="#gac028dda967096a1c36f3deff186a846c">health_scratch_take</a> (int records)</td></tr>
@@ -576,7 +585,7 @@ bool&#160;</td><td class="memItemRight"><b>music_store_playing</b> (void)</td></
 <tr class="memitem:gad7118955d71e3c934fd9d7f87114ae5f" id="r_gad7118955d71e3c934fd9d7f87114ae5f"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#gad7118955d71e3c934fd9d7f87114ae5f">music_store_has_track</a> (void)</td></tr>
 <tr class="memdesc:gad7118955d71e3c934fd9d7f87114ae5f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether there is a track to show, paused or playing.  <br /></td></tr>
 <tr class="memitem:ga034835a1c256e58325d4ea40da4ce6fa" id="r_ga034835a1c256e58325d4ea40da4ce6fa"><td class="memItemLeft">const GBitmap *&#160;</td><td class="memItemRight"><a class="el" href="#ga034835a1c256e58325d4ea40da4ce6fa">music_store_artwork</a> (void)</td></tr>
-<tr class="memdesc:ga034835a1c256e58325d4ea40da4ce6fa"><td class="mdescLeft">&#160;</td><td class="mdescRight">The track's album art, as a 4-bit palettized bitmap.  <br /></td></tr>
+<tr class="memdesc:ga034835a1c256e58325d4ea40da4ce6fa"><td class="mdescLeft">&#160;</td><td class="mdescRight">The track's album art, as a 4-bit colour-table bitmap.  <br /></td></tr>
 <tr class="memitem:ga4ece2fb25928441a71f85738d46847e2" id="r_ga4ece2fb25928441a71f85738d46847e2"><td class="memItemLeft"><a id="ga4ece2fb25928441a71f85738d46847e2" name="ga4ece2fb25928441a71f85738d46847e2"></a>
 void&#160;</td><td class="memItemRight"><b>music_store_deinit</b> (void)</td></tr>
 <tr class="memdesc:ga4ece2fb25928441a71f85738d46847e2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Frees the album art the store holds. Call it from the face's deinit. <br /></td></tr>
@@ -594,17 +603,32 @@ void&#160;</td><td class="memItemRight"><b>phone_store_subscribe</b> (void(*cb)(
 <tr class="memitem:gada43b1823f5880bdeef3e6dc0f5232e2" id="r_gada43b1823f5880bdeef3e6dc0f5232e2"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#gada43b1823f5880bdeef3e6dc0f5232e2">quote_store_init</a> (<a class="el" href="structQuoteStore.html">QuoteStore</a> *store, const <a class="el" href="structQuoteKind.html">QuoteKind</a> *kind, int poll_min, bool live, uint32_t persist_key, bool seeded, const <a class="el" href="structStockStrip.html">StockStrip</a> *seed)</td></tr>
 <tr class="memdesc:gada43b1823f5880bdeef3e6dc0f5232e2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Start a store with its rules, from a seed or from the quotes saved last time.  <br /></td></tr>
 <tr class="memitem:ga8c01c1499b88d3295e1d4e3ba64e7157" id="r_ga8c01c1499b88d3295e1d4e3ba64e7157"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga8c01c1499b88d3295e1d4e3ba64e7157">quote_store_reconfigure</a> (<a class="el" href="structQuoteStore.html">QuoteStore</a> *store, int poll_min, bool live)</td></tr>
-<tr class="memdesc:ga8c01c1499b88d3295e1d4e3ba64e7157"><td class="mdescLeft">&#160;</td><td class="mdescRight">Re-apply the rules, as stock_store_reconfigure describes. A store with a release sends it when this switches the store off, and asks again when it switches it back on. An ask or a release still waiting from its launch is kept, even with polling off, since the phone subscribes on that ask and drops its subscription on that release.  <br /></td></tr>
+<tr class="memdesc:ga8c01c1499b88d3295e1d4e3ba64e7157"><td class="mdescLeft">&#160;</td><td class="mdescRight">Re-apply the rules, as stock_store_reconfigure describes. The store sends its release when this switches the store off, and asks again when it switches it back on. An ask or a release still waiting from its launch is kept, even with polling off, since the phone subscribes on that ask and drops its subscription on that release.  <br /></td></tr>
 <tr class="memitem:gafad8b8616124093c6825c181935789b0" id="r_gafad8b8616124093c6825c181935789b0"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#gafad8b8616124093c6825c181935789b0">quote_store_take</a> (<a class="el" href="structQuoteStore.html">QuoteStore</a> *store, const uint8_t *buf, uint16_t len)</td></tr>
 <tr class="memdesc:gafad8b8616124093c6825c181935789b0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Takes a strip off the channel and keeps it. A strip that does not read clean leaves the last good quotes where they are, so a bad one can never blank the list.  <br /></td></tr>
 <tr class="memitem:ga649354d71f520e9ac47908f73e8ff598" id="r_ga649354d71f520e9ac47908f73e8ff598"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga649354d71f520e9ac47908f73e8ff598">quote_store_turn</a> (<a class="el" href="structQuoteStore.html">QuoteStore</a> *store)</td></tr>
 <tr class="memdesc:ga649354d71f520e9ac47908f73e8ff598"><td class="mdescLeft">&#160;</td><td class="mdescRight">The store's turn on the face's cadence. Polls when the deadline has come round.  <br /></td></tr>
 <tr class="memitem:ga0dfaafdc7dae1c718244b83f8ad28dd3" id="r_ga0dfaafdc7dae1c718244b83f8ad28dd3"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga0dfaafdc7dae1c718244b83f8ad28dd3">quote_store_on_link</a> (<a class="el" href="structQuoteStore.html">QuoteStore</a> *store)</td></tr>
-<tr class="memdesc:ga0dfaafdc7dae1c718244b83f8ad28dd3"><td class="mdescLeft">&#160;</td><td class="mdescRight">The phone link dropped or came back. A return catches the quotes up if they went stale, or for a live store with a release, asks again whatever their age.  <br /></td></tr>
+<tr class="memdesc:ga0dfaafdc7dae1c718244b83f8ad28dd3"><td class="mdescLeft">&#160;</td><td class="mdescRight">The phone link dropped or came back. A return to a live store asks again whatever the quotes' age.  <br /></td></tr>
 <tr class="memitem:gaa537c6081398195e79baa524de8d5c75" id="r_gaa537c6081398195e79baa524de8d5c75"><td class="memItemLeft">const <a class="el" href="structStockSlot.html">StockSlot</a> *&#160;</td><td class="memItemRight"><a class="el" href="#gaa537c6081398195e79baa524de8d5c75">quote_store_slot</a> (const <a class="el" href="structQuoteStore.html">QuoteStore</a> *store, uint8_t index)</td></tr>
 <tr class="memdesc:gaa537c6081398195e79baa524de8d5c75"><td class="mdescLeft">&#160;</td><td class="mdescRight">One slot by index, or NULL when the index is past what is filled.  <br /></td></tr>
 <tr class="memitem:gacaa1442832bf7b7fa8e0cb18074dd677" id="r_gacaa1442832bf7b7fa8e0cb18074dd677"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#gacaa1442832bf7b7fa8e0cb18074dd677">quote_store_age_s</a> (const <a class="el" href="structQuoteStore.html">QuoteStore</a> *store)</td></tr>
 <tr class="memdesc:gacaa1442832bf7b7fa8e0cb18074dd677"><td class="mdescLeft">&#160;</td><td class="mdescRight">How many seconds since the quotes last turned up.  <br /></td></tr>
+<tr class="memitem:ga21215ff1d7d68406df0778640c7bcafc" id="r_ga21215ff1d7d68406df0778640c7bcafc"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga21215ff1d7d68406df0778640c7bcafc">readings_store_init</a> (<a class="el" href="structReadingsConfig.html">ReadingsConfig</a> cfg, const <a class="el" href="structReadingsSeed.html">ReadingsSeed</a> *seed)</td></tr>
+<tr class="memdesc:ga21215ff1d7d68406df0778640c7bcafc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Start the store with its rules. Pass seed = NULL for normal use.  <br /></td></tr>
+<tr class="memitem:ga20eab6edb37f68bf0347ff773ad27f8d" id="r_ga20eab6edb37f68bf0347ff773ad27f8d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga20eab6edb37f68bf0347ff773ad27f8d">readings_store_reconfigure</a> (<a class="el" href="structReadingsConfig.html">ReadingsConfig</a> cfg)</td></tr>
+<tr class="memdesc:ga20eab6edb37f68bf0347ff773ad27f8d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Re-apply the rules after a settings save, such as a layout that shows other slots.  <br /></td></tr>
+<tr class="memitem:ga34e220c929a032474c6e1ec7051400c2" id="r_ga34e220c929a032474c6e1ec7051400c2"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga34e220c929a032474c6e1ec7051400c2">readings_store_subscribe</a> (void(*cb)(void))</td></tr>
+<tr class="memdesc:ga34e220c929a032474c6e1ec7051400c2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Hand it the function to call when a reading or an icon changes (the screen redraw).  <br /></td></tr>
+<tr class="memitem:gaa591c2c15cfcc4b3830973532fd80eac" id="r_gaa591c2c15cfcc4b3830973532fd80eac"><td class="memItemLeft">const <a class="el" href="structReadingSlot.html">ReadingSlot</a> *&#160;</td><td class="memItemRight"><a class="el" href="#gaa591c2c15cfcc4b3830973532fd80eac">readings_store_slot</a> (uint8_t index)</td></tr>
+<tr class="memdesc:gaa591c2c15cfcc4b3830973532fd80eac"><td class="mdescLeft">&#160;</td><td class="mdescRight">One slot's reading.  <br /></td></tr>
+<tr class="memitem:ga3b301afe75b5baadeebe28e78457e932" id="r_ga3b301afe75b5baadeebe28e78457e932"><td class="memItemLeft">const char *&#160;</td><td class="memItemRight"><a class="el" href="#ga3b301afe75b5baadeebe28e78457e932">readings_slot_note</a> (uint8_t index)</td></tr>
+<tr class="memdesc:ga3b301afe75b5baadeebe28e78457e932"><td class="mdescLeft">&#160;</td><td class="mdescRight">One slot's note: the goal caption a Plugin panel draws under its number.  <br /></td></tr>
+<tr class="memitem:gab4e3c59a1ea9ff8d189307b8f38be322" id="r_gab4e3c59a1ea9ff8d189307b8f38be322"><td class="memItemLeft">const GBitmap *&#160;</td><td class="memItemRight"><a class="el" href="#gab4e3c59a1ea9ff8d189307b8f38be322">readings_store_icon</a> (uint8_t index, bool *tint)</td></tr>
+<tr class="memdesc:gab4e3c59a1ea9ff8d189307b8f38be322"><td class="mdescLeft">&#160;</td><td class="mdescRight">One slot's icon.  <br /></td></tr>
+<tr class="memitem:ga55da60c3bb93d24df04d27dcd4f0578e" id="r_ga55da60c3bb93d24df04d27dcd4f0578e"><td class="memItemLeft"><a id="ga55da60c3bb93d24df04d27dcd4f0578e" name="ga55da60c3bb93d24df04d27dcd4f0578e"></a>
+void&#160;</td><td class="memItemRight"><b>readings_store_deinit</b> (void)</td></tr>
+<tr class="memdesc:ga55da60c3bb93d24df04d27dcd4f0578e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Frees the readings and icons the store holds. Call it from the face's deinit. <br /></td></tr>
 <tr class="memitem:gaec0631f8c075d9a6c76e2f6f386f3970" id="r_gaec0631f8c075d9a6c76e2f6f386f3970"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#gaec0631f8c075d9a6c76e2f6f386f3970">stock_store_init</a> (<a class="el" href="structStockConfig.html">StockConfig</a> cfg, const <a class="el" href="structStockSeed.html">StockSeed</a> *seed)</td></tr>
 <tr class="memdesc:gaec0631f8c075d9a6c76e2f6f386f3970"><td class="mdescLeft">&#160;</td><td class="mdescRight">Start the store with its rules. Pass seed = NULL for normal use.  <br /></td></tr>
 <tr class="memitem:gaf5880da69fee6e18843b989032e67836" id="r_gaf5880da69fee6e18843b989032e67836"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#gaf5880da69fee6e18843b989032e67836">stock_store_reconfigure</a> (<a class="el" href="structStockConfig.html">StockConfig</a> cfg)</td></tr>
@@ -694,6 +718,8 @@ void&#160;</td><td class="memItemRight"><b>time_store_subscribe</b> (void(*cb)(v
 <tr class="memitem:gadc9650a7506ac75294df48a7a8deadcd" id="r_gadc9650a7506ac75294df48a7a8deadcd"><td class="memItemLeft"><a id="gadc9650a7506ac75294df48a7a8deadcd" name="gadc9650a7506ac75294df48a7a8deadcd"></a>
 const struct tm *&#160;</td><td class="memItemRight"><b>time_store_tm</b> (void)</td></tr>
 <tr class="memdesc:gadc9650a7506ac75294df48a7a8deadcd"><td class="mdescLeft">&#160;</td><td class="mdescRight">The time we hold right now. <br /></td></tr>
+<tr class="memitem:ga10697ddd7e865ba1ea9ec833e516ac10" id="r_ga10697ddd7e865ba1ea9ec833e516ac10"><td class="memItemLeft">time_t&#160;</td><td class="memItemRight"><a class="el" href="#ga10697ddd7e865ba1ea9ec833e516ac10">time_store_day_at</a> (const struct tm *day, int hour, int minute)</td></tr>
+<tr class="memdesc:ga10697ddd7e865ba1ea9ec833e516ac10"><td class="mdescLeft">&#160;</td><td class="mdescRight">When a local time of a given day falls, as an epoch.  <br /></td></tr>
 <tr class="memitem:ga49a92d34f22c2bb81f54084b02215709" id="r_ga49a92d34f22c2bb81f54084b02215709"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga49a92d34f22c2bb81f54084b02215709">weather_store_init</a> (<a class="el" href="structWeatherConfig.html">WeatherConfig</a> cfg, const <a class="el" href="structWeatherSeed.html">WeatherSeed</a> *seed)</td></tr>
 <tr class="memdesc:ga49a92d34f22c2bb81f54084b02215709"><td class="mdescLeft">&#160;</td><td class="mdescRight">Start the store with its rules. Pass seed = NULL for normal use.  <br /></td></tr>
 <tr class="memitem:ga2af1e0b42fd91db04b7bf0e358f80a85" id="r_ga2af1e0b42fd91db04b7bf0e358f80a85"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga2af1e0b42fd91db04b7bf0e358f80a85">weather_store_reconfigure</a> (<a class="el" href="structWeatherConfig.html">WeatherConfig</a> cfg)</td></tr>
@@ -876,12 +902,12 @@ Store tags</h2></td></tr>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line">(<a class="code hl_define" href="#ga81426744fd8e4b25e4b1e746e01a86cd">SYSTEM_STORE_LISTENS_PHONE</a> + <a class="code hl_define" href="#gafb83e889fc10f054eb75c665b53d6de1">SYSTEM_STORE_LISTENS_MUSIC</a> + <a class="code hl_define" href="#gace98b5387157ba1fff930f53eb50f64a">SYSTEM_STORE_LISTENS_WEATHER</a> +            \</div>
 <div class="line"> <a class="code hl_define" href="#ga672425a165fced37d075b3139367469f">SYSTEM_STORE_LISTENS_STOCK</a> + <a class="code hl_define" href="#ga5bc539bc0d11cc025e1a2af0b1c950b1">SYSTEM_STORE_LISTENS_CALENDAR</a> + <a class="code hl_define" href="#gaebc438db30ac5119e40e68f6c9c1379f">SYSTEM_STORE_LISTENS_CRYPTO</a> +           \</div>
-<div class="line"> <a class="code hl_define" href="#ga145898829a0bbaa0b3b4bcfee29bfe7b">SYSTEM_STORE_LISTENS_FRAMES</a>)</div>
-<div class="ttc" id="agroup__lib__stores_html_ga145898829a0bbaa0b3b4bcfee29bfe7b"><div class="ttname"><a href="#ga145898829a0bbaa0b3b4bcfee29bfe7b">SYSTEM_STORE_LISTENS_FRAMES</a></div><div class="ttdeci">#define SYSTEM_STORE_LISTENS_FRAMES</div><div class="ttdoc">the face does not declare FRAME_REQUEST</div><div class="ttdef"><b>Definition</b> system_store.h:60</div></div>
+<div class="line"> <a class="code hl_define" href="#gae5a51447fc9d3f012e2e4c740996ff30">SYSTEM_STORE_LISTENS_READINGS</a>)</div>
 <div class="ttc" id="agroup__lib__stores_html_ga5bc539bc0d11cc025e1a2af0b1c950b1"><div class="ttname"><a href="#ga5bc539bc0d11cc025e1a2af0b1c950b1">SYSTEM_STORE_LISTENS_CALENDAR</a></div><div class="ttdeci">#define SYSTEM_STORE_LISTENS_CALENDAR</div><div class="ttdoc">the face does not declare CALENDAR_REQUEST</div><div class="ttdef"><b>Definition</b> system_store.h:50</div></div>
 <div class="ttc" id="agroup__lib__stores_html_ga672425a165fced37d075b3139367469f"><div class="ttname"><a href="#ga672425a165fced37d075b3139367469f">SYSTEM_STORE_LISTENS_STOCK</a></div><div class="ttdeci">#define SYSTEM_STORE_LISTENS_STOCK</div><div class="ttdoc">the face does not declare STOCK_REQUEST</div><div class="ttdef"><b>Definition</b> system_store.h:45</div></div>
 <div class="ttc" id="agroup__lib__stores_html_ga81426744fd8e4b25e4b1e746e01a86cd"><div class="ttname"><a href="#ga81426744fd8e4b25e4b1e746e01a86cd">SYSTEM_STORE_LISTENS_PHONE</a></div><div class="ttdeci">#define SYSTEM_STORE_LISTENS_PHONE</div><div class="ttdoc">the face does not declare PHONE_REQUEST</div><div class="ttdef"><b>Definition</b> system_store.h:30</div></div>
 <div class="ttc" id="agroup__lib__stores_html_gace98b5387157ba1fff930f53eb50f64a"><div class="ttname"><a href="#gace98b5387157ba1fff930f53eb50f64a">SYSTEM_STORE_LISTENS_WEATHER</a></div><div class="ttdeci">#define SYSTEM_STORE_LISTENS_WEATHER</div><div class="ttdoc">the face declares WEATHER_REQUEST, so that store listens</div><div class="ttdef"><b>Definition</b> system_store.h:38</div></div>
+<div class="ttc" id="agroup__lib__stores_html_gae5a51447fc9d3f012e2e4c740996ff30"><div class="ttname"><a href="#gae5a51447fc9d3f012e2e4c740996ff30">SYSTEM_STORE_LISTENS_READINGS</a></div><div class="ttdeci">#define SYSTEM_STORE_LISTENS_READINGS</div><div class="ttdoc">the face does not declare READINGS_REQUEST</div><div class="ttdef"><b>Definition</b> system_store.h:60</div></div>
 <div class="ttc" id="agroup__lib__stores_html_gaebc438db30ac5119e40e68f6c9c1379f"><div class="ttname"><a href="#gaebc438db30ac5119e40e68f6c9c1379f">SYSTEM_STORE_LISTENS_CRYPTO</a></div><div class="ttdeci">#define SYSTEM_STORE_LISTENS_CRYPTO</div><div class="ttdoc">the face does not declare CRYPTO_REQUEST</div><div class="ttdef"><b>Definition</b> system_store.h:55</div></div>
 <div class="ttc" id="agroup__lib__stores_html_gafb83e889fc10f054eb75c665b53d6de1"><div class="ttname"><a href="#gafb83e889fc10f054eb75c665b53d6de1">SYSTEM_STORE_LISTENS_MUSIC</a></div><div class="ttdeci">#define SYSTEM_STORE_LISTENS_MUSIC</div><div class="ttdoc">the face does not declare MUSIC_REQUEST</div><div class="ttdef"><b>Definition</b> system_store.h:35</div></div>
 </div><!-- fragment -->
@@ -910,7 +936,7 @@ Store tags</h2></td></tr>
 <div class="line">.dew_point = <a class="code hl_define" href="wire__caps_8g_8h.html#ad0b45ae6054fd351cb661c9732c85f49">WEATHER_NO_TEMP</a>,                                \</div>
 <div class="line">.forecast_hourly = NULL, .forecast_daily = NULL })</div>
 <div class="ttc" id="astructWeatherSeed_html"><div class="ttname"><a href="structWeatherSeed.html">WeatherSeed</a></div><div class="ttdoc">Optional prefill: shown until the first real reading lands, or pinned when live = false.</div><div class="ttdef"><b>Definition</b> weather_store.h:36</div></div>
-<div class="ttc" id="awire__caps_8g_8h_html_ad0b45ae6054fd351cb661c9732c85f49"><div class="ttname"><a href="wire__caps_8g_8h.html#ad0b45ae6054fd351cb661c9732c85f49">WEATHER_NO_TEMP</a></div><div class="ttdeci">#define WEATHER_NO_TEMP</div><div class="ttdoc">A column with no reading, so the watch draws a placeholder.</div><div class="ttdef"><b>Definition</b> wire_caps.g.h:36</div></div>
+<div class="ttc" id="awire__caps_8g_8h_html_ad0b45ae6054fd351cb661c9732c85f49"><div class="ttname"><a href="wire__caps_8g_8h.html#ad0b45ae6054fd351cb661c9732c85f49">WEATHER_NO_TEMP</a></div><div class="ttdeci">#define WEATHER_NO_TEMP</div><div class="ttdoc">A column with no reading, so the watch draws a placeholder.</div><div class="ttdef"><b>Definition</b> wire_caps.g.h:59</div></div>
 </div><!-- fragment --><p>A <a class="el" href="structWeatherSeed.html" title="Optional prefill: shown until the first real reading lands, or pinned when live = false.">WeatherSeed</a> with every optional reading already set to its no-data value. Spread it and override only what you have, so a partial seed still reads as "--" instead of a bogus 0. Copy it from a named static const, which the linker drops with the dev code in a release build. Written straight into a local, it leaves an unnamed copy in .data that every build keeps. </p><div class="fragment"><div class="line"><span class="keyword">static</span> <span class="keyword">const</span> <a class="code hl_struct" href="structWeatherSeed.html">WeatherSeed</a> s_empty = <a class="code hl_define" href="#gae0d84f2727ec304e5376009e5f7dcd18">WEATHER_SEED_EMPTY</a>;</div>
 <div class="line"><a class="code hl_struct" href="structWeatherSeed.html">WeatherSeed</a> seed = s_empty;</div>
 <div class="line">seed.<a class="code hl_variable" href="structWeatherSeed.html#a800405640fdfe30f5f50c13c2ff784c6">temp</a> = 23;</div>
@@ -1242,38 +1268,6 @@ Store tags</h2></td></tr>
 
 </div>
 </div>
-<a id="ga0ea9c8677cce316fa3d469d08faafc52" name="ga0ea9c8677cce316fa3d469d08faafc52"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga0ea9c8677cce316fa3d469d08faafc52">&#9670;&#160;</a></span>health_hour_start()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">time_t health_hour_start </td>
-          <td>(</td>
-          <td class="paramtype">const struct tm *</td>          <td class="paramname"><span class="paramname"><em>today</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>hour</em></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>When a local hour of today starts. </p>
-<p>Counted on the wall clock rather than as hours since midnight, because on the days the clocks change the two part ways by an hour. An hour past the end of the day rolls onto the next midnight, and the hour a spring change skips starts where the one after it does.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">today</td><td>Today's local time, broken apart. </td></tr>
-    <tr><td class="paramname">hour</td><td>The hour of the day, 0 to 24. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>The epoch the hour starts at. </dd></dl>
-
-</div>
-</div>
 <a id="gab389960f3a525c0eaf80a93a62171c5f" name="gab389960f3a525c0eaf80a93a62171c5f"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#gab389960f3a525c0eaf80a93a62171c5f">&#9670;&#160;</a></span>health_hrv_live()</h2>
 
@@ -1539,28 +1533,6 @@ Store tags</h2></td></tr>
 
 <p>Stops what the store asked of the watch. Call from the face's deinit. </p>
 <p>The watch keeps an app's request for heart rate variability going for an hour after the app closes, so a face with HRV that leaves this out has the sensor sampling for that hour whenever the wearer opens an app from it. Without HRV it does nothing. </p>
-
-</div>
-</div>
-<a id="ga562ecf251588c9e48d0397eda3f69325" name="ga562ecf251588c9e48d0397eda3f69325"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga562ecf251588c9e48d0397eda3f69325">&#9670;&#160;</a></span>health_store_has_hr()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">bool health_store_has_hr </td>
-          <td>(</td>
-          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Whether this watch can give a heart rate at all, for a face that leaves its heart rate slot out rather than showing dashes forever. </p>
-<p>It answers HEALTH_HR_SENSOR, which goes by the platform, since the health service cannot say whether a sensor is there (see HEALTH_HR_SENSOR). A watch off the wrist, one that has not taken its first reading yet, and one with heart rate turned off in Health all answer true, since the sensor is there and the slot fills once it reads.</p>
-<p>The answer never changes on a given watch, so a face can ask once, such as when it lays out its screen. It works before the store is started and in a seeded build alike.</p>
-<dl class="section return"><dt>Returns</dt><dd>true when the watch has a heart rate sensor. </dd></dl>
 
 </div>
 </div>
@@ -1994,7 +1966,7 @@ Store tags</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Walks the watch's minute log over today's hours and hands each good record, with the hour it falls in, to the <span class="tt">each</span> callback. </p>
-<p>The records come into a buffer borrowed from the heap, so the hours go STEP_CATCHUP_HOURS (six) at a time to keep that buffer a few KB. Each read blocks on a scan of the watch's whole minute log, and costs the same whatever window it asks for, so a batch that size takes a day in four reads. Each hour is the wall clock's own, so on a clock change day a record lands in the hour the chart labels.</p>
+<p>The hours go STEP_CATCHUP_HOURS at a time into a buffer borrowed from the heap, and <a class="el" href="health__store_8c.html" title="The active health store: reads the watch&#39;s health service and holds the numbers. It owns the service ...">health_store.c</a> says how big that buffer is and why. A walk of fewer hours than a batch borrows only room for those, so the read at each new hour takes about 1.4 KB. Each hour is the wall clock's own, so on a clock change day a record lands in the hour the chart labels.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">local</td><td>Today's local time, broken apart. </td></tr>
@@ -2055,7 +2027,7 @@ Store tags</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>The track's album art, as a 4-bit palettized bitmap. </p>
+<p>The track's album art, as a 4-bit colour-table bitmap. </p>
 <p>The store owns it. It stays valid until the store calls the face back with a change, so a face reads it again on every redraw rather than keeping it.</p>
 <dl class="section return"><dt>Returns</dt><dd>The art, or NULL for none, such as a track with no art, an iPhone, the phone away, or a face built without the album art key. </dd></dl>
 
@@ -2200,7 +2172,7 @@ Store tags</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Whether the phone said no plugin on it serves the battery. </p>
-<p>It holds from the phone's word until a level arrives or the phone drops. The phone sends it while plugins are off in the Pebble app, while the Pebble app is from before plugins, or while it lists no Phone plugin.</p>
+<p>It holds from the phone's word until a level arrives or the phone drops. The phone sends it while the Pebble app lists no Phone plugin, as with that plugin disabled.</p>
 <dl class="section return"><dt>Returns</dt><dd>True while the phone reports no plugin. False with a level, with no reading yet, with the phone away, or on a face built without the phone keys. </dd></dl>
 
 </div>
@@ -2307,7 +2279,7 @@ Store tags</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>The phone link dropped or came back. A return catches the quotes up if they went stale, or for a live store with a release, asks again whatever their age. </p>
+<p>The phone link dropped or came back. A return to a live store asks again whatever the quotes' age. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">store</td><td>The store's state. </td></tr>
@@ -2341,7 +2313,7 @@ Store tags</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Re-apply the rules, as stock_store_reconfigure describes. A store with a release sends it when this switches the store off, and asks again when it switches it back on. An ask or a release still waiting from its launch is kept, even with polling off, since the phone subscribes on that ask and drops its subscription on that release. </p>
+<p>Re-apply the rules, as stock_store_reconfigure describes. The store sends its release when this switches the store off, and asks again when it switches it back on. An ask or a release still waiting from its launch is kept, even with polling off, since the phone subscribes on that ask and drops its subscription on that release. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">store</td><td>The store's state. </td></tr>
@@ -2439,6 +2411,174 @@ Store tags</h2></td></tr>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">store</td><td>The store's state. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga3b301afe75b5baadeebe28e78457e932" name="ga3b301afe75b5baadeebe28e78457e932"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga3b301afe75b5baadeebe28e78457e932">&#9670;&#160;</a></span>readings_slot_note()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char * readings_slot_note </td>
+          <td>(</td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>index</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>One slot's note: the goal caption a Plugin panel draws under its number. </p>
+<p>The note holds two parts either side of READINGS_NOTE_BREAK, the OF line and its word, such as <span class="tt">OF 10'000|GOAL</span>, so a panel can draw them as two lines, join them with a space, or leave the word out. Only a face with Plugin panels keeps notes.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">index</td><td>The slot, 0 for the first. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The note, empty for none, a slot outside the mask, or a face without Plugin panels. The store owns it, and it changes with the next strip. </dd></dl>
+
+</div>
+</div>
+<a id="gab4e3c59a1ea9ff8d189307b8f38be322" name="gab4e3c59a1ea9ff8d189307b8f38be322"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gab4e3c59a1ea9ff8d189307b8f38be322">&#9670;&#160;</a></span>readings_store_icon()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const GBitmap * readings_store_icon </td>
+          <td>(</td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>index</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool *</td>          <td class="paramname"><span class="paramname"><em>tint</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>One slot's icon. </p>
+<p>The store owns it. It stays valid until the store calls the face back with a change, so a face reads it again on every redraw rather than keeping it.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir"></td><td class="paramname">index</td><td>The slot, 0 for the first. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">tint</td><td>Set true for an icon to tint to the panel, false for a colour image to draw as it is. Left alone when there is no icon. May be NULL. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The icon, or NULL for none, a slot outside the mask, or a face built without READINGS_ICON. </dd></dl>
+
+</div>
+</div>
+<a id="ga21215ff1d7d68406df0778640c7bcafc" name="ga21215ff1d7d68406df0778640c7bcafc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga21215ff1d7d68406df0778640c7bcafc">&#9670;&#160;</a></span>readings_store_init()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void readings_store_init </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structReadingsConfig.html">ReadingsConfig</a></td>          <td class="paramname"><span class="paramname"><em>cfg</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structReadingsSeed.html">ReadingsSeed</a> *</td>          <td class="paramname"><span class="paramname"><em>seed</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Start the store with its rules. Pass seed = NULL for normal use. </p>
+<p>A live store asks the phone shortly after launch, and listens for the phone link through the system store, so the face starts that one live too. A store that is not live, or shows no slots, tells the phone the face shows none, so a subscription from an earlier layout ends.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">cfg</td><td>The rules. </td></tr>
+    <tr><td class="paramname">seed</td><td>Optional prefill, or NULL. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga20eab6edb37f68bf0347ff773ad27f8d" name="ga20eab6edb37f68bf0347ff773ad27f8d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga20eab6edb37f68bf0347ff773ad27f8d">&#9670;&#160;</a></span>readings_store_reconfigure()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void readings_store_reconfigure </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structReadingsConfig.html">ReadingsConfig</a></td>          <td class="paramname"><span class="paramname"><em>cfg</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Re-apply the rules after a settings save, such as a layout that shows other slots. </p>
+<p>A new mask or icon size goes to the phone, which sends only what changed, such as the readings and icons of the slots that came into the mask, or the icons at the new size. Slots that leave the mask lose their readings and icons, and a mask of 0 clears every reading. Switching <span class="tt">live</span> off here acts as a mask of 0. A store its init started with <span class="tt">live</span> false stays seeded whatever this passes, and a store whose init never ran ignores it.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">cfg</td><td>The new rules. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gaa591c2c15cfcc4b3830973532fd80eac" name="gaa591c2c15cfcc4b3830973532fd80eac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaa591c2c15cfcc4b3830973532fd80eac">&#9670;&#160;</a></span>readings_store_slot()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structReadingSlot.html">ReadingSlot</a> * readings_store_slot </td>
+          <td>(</td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>index</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>One slot's reading. </p>
+<p><a class="el" href="group__lib__core.html#ga0834e2b268c3e18f403506b7e54a55cd" title="Picks what a slot shows as its value, and whether its unit goes beside it.">readings_slot_shows()</a> says what to draw for it, and <a class="el" href="group__lib__ui.html#ga28c3a3d0f49949d2d6a526bcbfba46ad" title="Writes one complication slot&#39;s reading, and says what goes beside it.">readout_reading()</a> writes it.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">index</td><td>The slot, 0 for the first. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The reading, or NULL for a slot outside the mask or past what the phone sent. </dd></dl>
+
+</div>
+</div>
+<a id="ga34e220c929a032474c6e1ec7051400c2" name="ga34e220c929a032474c6e1ec7051400c2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga34e220c929a032474c6e1ec7051400c2">&#9670;&#160;</a></span>readings_store_subscribe()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void readings_store_subscribe </td>
+          <td>(</td>
+          <td class="paramtype">void(*</td>          <td class="paramname"><span class="paramname"><em>cb&#160;</em></span>)(void)</td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Hand it the function to call when a reading or an icon changes (the screen redraw). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">cb</td><td>The function, or NULL for none. </td></tr>
   </table>
   </dd>
 </dl>
@@ -3386,6 +3526,44 @@ Store tags</h2></td></tr>
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a id="ga10697ddd7e865ba1ea9ec833e516ac10" name="ga10697ddd7e865ba1ea9ec833e516ac10"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga10697ddd7e865ba1ea9ec833e516ac10">&#9670;&#160;</a></span>time_store_day_at()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">time_t time_store_day_at </td>
+          <td>(</td>
+          <td class="paramtype">const struct tm *</td>          <td class="paramname"><span class="paramname"><em>day</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>hour</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>minute</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>When a local time of a given day falls, as an epoch. </p>
+<p>Counted on the wall clock rather than as minutes since midnight, because on the days the clocks change the two part ways by an hour. An hour past the end of the day rolls onto the next midnight, and a time a spring change skips lands where the one after it does.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">day</td><td>The day, broken apart in local time. Only its date is read. </td></tr>
+    <tr><td class="paramname">hour</td><td>The hour of the day, 0 to 24. </td></tr>
+    <tr><td class="paramname">minute</td><td>The minute of the hour. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The epoch the time falls at. </dd></dl>
 
 </div>
 </div>

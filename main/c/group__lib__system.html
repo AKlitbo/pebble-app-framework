@@ -74,36 +74,40 @@
   })();
 </script>
 <!-- site-bar head -->
+<link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="../site-bar.css">
 <!-- /site-bar head -->
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
 <nav class="site-bar" aria-label="Docs site">
-  <a class="site-bar-home" href="../index.html">
-    <img src="../logo.svg" alt="" width="22" height="22" />
-    <span>Pebble App Framework</span>
-  </a>
-  <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
-    <option value="main" selected>main</option>
-  </select>
-  <div class="site-bar-links">
-    <a data-section="how" href="../how/index.html">How It Works</a>
-    <a data-section="paf" href="../paf/index.html">CLI</a>
-    <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
-    <a data-section="ts" href="../ts/index.html">Phone API</a>
-    <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
-    <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
-  </div>
-  <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework">
-    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-      <path
-        d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
-      />
-    </svg>
-    <span>GitHub</span>
-  </a>
-  <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
+  <a class="site-bar-home" href="../index.html">Pebble App Framework</a>
+  <span class="site-bar-hatch" aria-hidden="true"></span>
+  <details class="site-bar-sections" open>
+    <summary><span class="site-bar-here">Device API</span><span class="site-bar-fold">Sections</span></summary>
+    <div class="site-bar-links">
+      <a data-section="how" href="../how/index.html">How It Works</a>
+      <a data-section="paf" href="../paf/index.html">CLI</a>
+      <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
+      <a data-section="ts" href="../ts/index.html">Phone API</a>
+      <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
+      <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
+    </div>
+  </details>
+  <script src="../site-bar.js"></script>
+  <div class="site-bar-tools">
+    <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
+      <option value="main" selected>main</option>
+    </select>
+    <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <path
+          d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
+        />
+      </svg>
+      <span>GitHub</span>
+    </a>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
   <svg viewBox="0 0 14 14" aria-hidden="true">
     <rect class="edge" x="0.75" y="0.75" width="12.5" height="12.5" />
     <rect class="theme-toggle-lit" x="3" y="3" width="4" height="8" />
@@ -111,6 +115,7 @@
   <span class="theme-toggle-label">Theme</span>
 </button>
 
+  </div>
 </nav>
 <div id="titlearea">
 <div id="projectname"><a href="index.html">Pebble App Framework: Device API</a></div>
@@ -200,6 +205,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('group__lib__sy
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-files" class="groupheader"><a id="files" name="files"></a>
 Files</h2></td></tr>
+<tr class="memitem:src_2Fc_2Fpebble_2Fsystem_2Flog_2Eh" id="r_src_2Fc_2Fpebble_2Fsystem_2Flog_2Eh"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="log_8h.html">src/c/pebble/system/log.h</a></td></tr>
+<tr class="memdesc:log_8h"><td class="mdescLeft">&#160;</td><td class="mdescRight">The framework's own log lines, which only a dev build or a build with LIB_LOGS set prints. <br /></td></tr>
 <tr class="memitem:src_2Fc_2Fpebble_2Fsystem_2Funits_2Funits_2Ec" id="r_src_2Fc_2Fpebble_2Fsystem_2Funits_2Funits_2Ec"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="units_8c.html">src/c/pebble/system/units/units.c</a></td></tr>
 <tr class="memdesc:units_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">The SDK-facing units facade. Reads the clock for .beats and forwards the rest to the pure lib cores, <span class="tt">clock/beats</span> and <span class="tt">units/distance</span>. <br /></td></tr>
 <tr class="memitem:src_2Fc_2Fpebble_2Fsystem_2Funits_2Funits_2Eh" id="r_src_2Fc_2Fpebble_2Fsystem_2Funits_2Funits_2Eh"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="units_8h.html">src/c/pebble/system/units/units.h</a></td></tr>
@@ -208,6 +215,30 @@ Files</h2></td></tr>
 <tr class="memdesc:vibe_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">The haptic feedback wrapper implementation. <br /></td></tr>
 <tr class="memitem:src_2Fc_2Fpebble_2Fsystem_2Fvibe_2Fvibe_2Eh" id="r_src_2Fc_2Fpebble_2Fsystem_2Fvibe_2Fvibe_2Eh"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="vibe_8h.html">src/c/pebble/system/vibe/vibe.h</a></td></tr>
 <tr class="memdesc:vibe_8h"><td class="mdescLeft">&#160;</td><td class="mdescRight">The haptic feedback wrapper. <br /></td></tr>
+<tr class="memitem:src_2Fc_2Fpebble_2Fsystem_2Fwake_2Fwake_2Ec" id="r_src_2Fc_2Fpebble_2Fsystem_2Fwake_2Fwake_2Ec"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="wake_8c.html">src/c/pebble/system/wake/wake.c</a></td></tr>
+<tr class="memdesc:wake_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Wakes a face on a flick of the wrist or a raise to look, and calls it back. <br /></td></tr>
+<tr class="memitem:src_2Fc_2Fpebble_2Fsystem_2Fwake_2Fwake_2Eh" id="r_src_2Fc_2Fpebble_2Fsystem_2Fwake_2Fwake_2Eh"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="wake_8h.html">src/c/pebble/system/wake/wake.h</a></td></tr>
+<tr class="memdesc:wake_8h"><td class="mdescLeft">&#160;</td><td class="mdescRight">Wakes a face on a flick of the wrist or a raise to look, and calls it back. <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Data Structures</h2></td></tr>
+<tr class="memitem:WakeConfig" id="r_WakeConfig"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structWakeConfig.html">WakeConfig</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">How the face wants waking.  <a href="structWakeConfig.html#details">More...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
+Macros</h2></td></tr>
+<tr class="memitem:gab1e5f92e47f4d132f0092f5dc3d5e93b" id="r_gab1e5f92e47f4d132f0092f5dc3d5e93b"><td class="memItemLeft"><a id="gab1e5f92e47f4d132f0092f5dc3d5e93b" name="gab1e5f92e47f4d132f0092f5dc3d5e93b"></a>
+#define&#160;</td><td class="memItemRight"><b>WAKE_SAMPLES</b>&#160;&#160;&#160;5</td></tr>
+<tr class="memdesc:gab1e5f92e47f4d132f0092f5dc3d5e93b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Samples in each accelerometer batch at 10 a second, so the watch wakes twice a second to check. <br /></td></tr>
+<tr class="memitem:ga20a4fd350020ce860dc59ce4face0185" id="r_ga20a4fd350020ce860dc59ce4face0185"><td class="memItemLeft"><a id="ga20a4fd350020ce860dc59ce4face0185" name="ga20a4fd350020ce860dc59ce4face0185"></a>
+#define&#160;</td><td class="memItemRight"><b>WAKE_LOW_BATTERY</b>&#160;&#160;&#160;20</td></tr>
+<tr class="memdesc:ga20a4fd350020ce860dc59ce4face0185"><td class="mdescLeft">&#160;</td><td class="mdescRight">The battery level at or under which a face that asks to rest on a low battery rests, off the charger. <br /></td></tr>
+<tr class="memitem:ga923a7b0b09b47b156fe80bb78ecbb7bb" id="r_ga923a7b0b09b47b156fe80bb78ecbb7bb"><td class="memItemLeft"><a id="ga923a7b0b09b47b156fe80bb78ecbb7bb" name="ga923a7b0b09b47b156fe80bb78ecbb7bb"></a>
+#define&#160;</td><td class="memItemRight"><b>WAKE_PAUSE_MS</b>&#160;&#160;&#160;60000</td></tr>
+<tr class="memdesc:ga923a7b0b09b47b156fe80bb78ecbb7bb"><td class="mdescLeft">&#160;</td><td class="mdescRight">How long sampling waits before looking again once Quiet Time or a low battery paused it. <br /></td></tr>
+<tr class="memitem:ga4177c69d7fd4c0f03dbe05733cbf574c" id="r_ga4177c69d7fd4c0f03dbe05733cbf574c"><td class="memItemLeft"><a id="ga4177c69d7fd4c0f03dbe05733cbf574c" name="ga4177c69d7fd4c0f03dbe05733cbf574c"></a>
+#define&#160;</td><td class="memItemRight"><b>WAKE_CHECK_MS</b>&#160;&#160;&#160;5000</td></tr>
+<tr class="memdesc:ga4177c69d7fd4c0f03dbe05733cbf574c"><td class="mdescLeft">&#160;</td><td class="mdescRight">How often to check that an HRV burst has not taken the accelerometer batches away. <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
 Enumerations</h2></td></tr>
@@ -216,6 +247,12 @@ Enumerations</h2></td></tr>
 , <a class="el" href="#ggabbe12c91a0e3541c91618e6765204e19ae2653abdfc98405084bd8d0da715af1c">VibePulseDouble</a>
  }</td></tr>
 <tr class="memdesc:gabbe12c91a0e3541c91618e6765204e19"><td class="mdescLeft">&#160;</td><td class="mdescRight">Defines the available haptic pulse patterns.  <a href="#gabbe12c91a0e3541c91618e6765204e19">More...</a><br /></td></tr>
+<tr class="memitem:ga8b599f45c9905b49b9e2cdb189c006b3" id="r_ga8b599f45c9905b49b9e2cdb189c006b3"><td class="memItemLeft">enum &#160;</td><td class="memItemRight"><a class="el" href="#ga8b599f45c9905b49b9e2cdb189c006b3">WakeTrigger</a> { <a class="el" href="#gga8b599f45c9905b49b9e2cdb189c006b3a462e74ffe5d8d824613933c6b343eb85">WAKE_NONE</a> = 0
+, <a class="el" href="#gga8b599f45c9905b49b9e2cdb189c006b3a46fee6acc638d3bc1faa6ef0068c6e34">WAKE_FLICK</a> = 1
+, <a class="el" href="#gga8b599f45c9905b49b9e2cdb189c006b3a39e4b8ca322870bb342174a1505298aa">WAKE_RAISE</a> = 2
+, <b>WAKE_TRIGGER_COUNT</b>
+ }</td></tr>
+<tr class="memdesc:ga8b599f45c9905b49b9e2cdb189c006b3"><td class="mdescLeft">&#160;</td><td class="mdescRight">What wakes the face. The values are the ones a settings page saves.  <a href="#ga8b599f45c9905b49b9e2cdb189c006b3">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
@@ -241,6 +278,15 @@ Functions</h2></td></tr>
 <tr class="memdesc:ga984f91ed1f50b63098f92155a219cc56"><td class="mdescLeft">&#160;</td><td class="mdescRight">Buzz once at the top of each hour. A face calls this from its time callback on every tick, and it buzzes on the first tick of each hour's minute 0.  <br /></td></tr>
 <tr class="memitem:ga7d39417dac99e4859ff926a73df9e8bd" id="r_ga7d39417dac99e4859ff926a73df9e8bd"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga7d39417dac99e4859ff926a73df9e8bd">vibe_goal</a> (void)</td></tr>
 <tr class="memdesc:ga7d39417dac99e4859ff926a73df9e8bd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Buzz the first time each day a movement goal is met. A face calls this once at startup, after both health_store_init and time_store_init, and from its health store callback on every reading.  <br /></td></tr>
+<tr class="memitem:ga02aca13dea1ccae6521bee2cd676bdf4" id="r_ga02aca13dea1ccae6521bee2cd676bdf4"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga02aca13dea1ccae6521bee2cd676bdf4">wake_start</a> (const <a class="el" href="structWakeConfig.html">WakeConfig</a> *config)</td></tr>
+<tr class="memdesc:ga02aca13dea1ccae6521bee2cd676bdf4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Starts watching for a wake, or updates what is being watched.  <br /></td></tr>
+<tr class="memitem:ga778a748da733d11605087739ebfcc7d2" id="r_ga778a748da733d11605087739ebfcc7d2"><td class="memItemLeft"><a id="ga778a748da733d11605087739ebfcc7d2" name="ga778a748da733d11605087739ebfcc7d2"></a>
+void&#160;</td><td class="memItemRight"><b>wake_stop</b> (void)</td></tr>
+<tr class="memdesc:ga778a748da733d11605087739ebfcc7d2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stops watching, drops the subscription, and cancels any pause. <br /></td></tr>
+<tr class="memitem:gaa128f95376bae556739ffea005246118" id="r_gaa128f95376bae556739ffea005246118"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#gaa128f95376bae556739ffea005246118">wake_focus</a> (bool in_view)</td></tr>
+<tr class="memdesc:gaa128f95376bae556739ffea005246118"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tells the service whether the face is the one on screen.  <br /></td></tr>
+<tr class="memitem:ga7a8dcab20fc651efa62ffea81784017a" id="r_ga7a8dcab20fc651efa62ffea81784017a"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ga7a8dcab20fc651efa62ffea81784017a">wake_resting</a> (bool rest_on_low_battery)</td></tr>
+<tr class="memdesc:ga7a8dcab20fc651efa62ffea81784017a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether the watch wants the face left still right now.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Bluetooth buzzing and the watch's own unit settings. </p>
@@ -265,6 +311,30 @@ Functions</h2></td></tr>
 <tr><td class="fieldname"><a id="ggabbe12c91a0e3541c91618e6765204e19a362ca2d17606221941dfa679ddb9ecbe" name="ggabbe12c91a0e3541c91618e6765204e19a362ca2d17606221941dfa679ddb9ecbe"></a>VibePulseLong&#160;</td><td class="fielddoc"><p>A single long pulse. </p>
 </td></tr>
 <tr><td class="fieldname"><a id="ggabbe12c91a0e3541c91618e6765204e19ae2653abdfc98405084bd8d0da715af1c" name="ggabbe12c91a0e3541c91618e6765204e19ae2653abdfc98405084bd8d0da715af1c"></a>VibePulseDouble&#160;</td><td class="fielddoc"><p>Two short pulses. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga8b599f45c9905b49b9e2cdb189c006b3" name="ga8b599f45c9905b49b9e2cdb189c006b3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga8b599f45c9905b49b9e2cdb189c006b3">&#9670;&#160;</a></span>WakeTrigger</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="#ga8b599f45c9905b49b9e2cdb189c006b3">WakeTrigger</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>What wakes the face. The values are the ones a settings page saves. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga8b599f45c9905b49b9e2cdb189c006b3a462e74ffe5d8d824613933c6b343eb85" name="gga8b599f45c9905b49b9e2cdb189c006b3a462e74ffe5d8d824613933c6b343eb85"></a>WAKE_NONE&#160;</td><td class="fielddoc"><p>nothing besides the face coming into view, which the face handles itself </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga8b599f45c9905b49b9e2cdb189c006b3a46fee6acc638d3bc1faa6ef0068c6e34" name="gga8b599f45c9905b49b9e2cdb189c006b3a46fee6acc638d3bc1faa6ef0068c6e34"></a>WAKE_FLICK&#160;</td><td class="fielddoc"><p>a flick of the wrist, from the tap service, which costs almost nothing </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga8b599f45c9905b49b9e2cdb189c006b3a39e4b8ca322870bb342174a1505298aa" name="gga8b599f45c9905b49b9e2cdb189c006b3a39e4b8ca322870bb342174a1505298aa"></a>WAKE_RAISE&#160;</td><td class="fielddoc"><p>raising the wrist to read the watch, which samples twice a second </p>
 </td></tr>
 </table>
 
@@ -576,6 +646,86 @@ Functions</h2></td></tr>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">pulse</td><td>The pulse pattern to fire. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gaa128f95376bae556739ffea005246118" name="gaa128f95376bae556739ffea005246118"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaa128f95376bae556739ffea005246118">&#9670;&#160;</a></span>wake_focus()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void wake_focus </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>in_view</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Tells the service whether the face is the one on screen. </p>
+<p>The face keeps its own app focus subscription and passes its events on: false from will_focus false as a notification is about to cover it, and true from did_focus true once it is back. Raise sampling rests while the face is covered. The face starts in view, the flag outlives wake_stop and wake_start, and this works while stopped, so a face turned on under a notification starts sampling only once it is back in view. True while already sampling does nothing.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">in_view</td><td>True once the face is on screen, false as something covers it. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga7a8dcab20fc651efa62ffea81784017a" name="ga7a8dcab20fc651efa62ffea81784017a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga7a8dcab20fc651efa62ffea81784017a">&#9670;&#160;</a></span>wake_resting()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool wake_resting </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>rest_on_low_battery</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Whether the watch wants the face left still right now. </p>
+<p>It keeps no state of its own, so it works with no wake_start and in a dev build, and a face uses it for every effect it plays, so they all agree on when to rest. A low battery rest reads the system store, so it needs system_store_init to have run.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">rest_on_low_battery</td><td>True to rest at WAKE_LOW_BATTERY or under while off the charger. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>True during Quiet Time, and on a low battery off the charger when asked to rest on one. </dd></dl>
+
+</div>
+</div>
+<a id="ga02aca13dea1ccae6521bee2cd676bdf4" name="ga02aca13dea1ccae6521bee2cd676bdf4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga02aca13dea1ccae6521bee2cd676bdf4">&#9670;&#160;</a></span>wake_start()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void wake_start </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structWakeConfig.html">WakeConfig</a> *</td>          <td class="paramname"><span class="paramname"><em>config</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Starts watching for a wake, or updates what is being watched. </p>
+<p>A new trigger swaps the subscription. The same trigger updates the Raise Delay, the low battery flag, and the callback in place, with no new subscription, no restart of a raise in progress, and the pause timers left alone, so a settings save does not reset anything. A raise starts as already looking, so a watch held up as sampling starts plays nothing.</p>
+<p>A low battery rest reads the system store, so rest_on_low_battery needs system_store_init to have run.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">config</td><td>How the face wants waking. It is copied, so it only has to last for the call. </td></tr>
   </table>
   </dd>
 </dl>

@@ -74,36 +74,40 @@
   })();
 </script>
 <!-- site-bar head -->
+<link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="../site-bar.css">
 <!-- /site-bar head -->
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
 <nav class="site-bar" aria-label="Docs site">
-  <a class="site-bar-home" href="../index.html">
-    <img src="../logo.svg" alt="" width="22" height="22" />
-    <span>Pebble App Framework</span>
-  </a>
-  <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
-    <option value="main" selected>main</option>
-  </select>
-  <div class="site-bar-links">
-    <a data-section="how" href="../how/index.html">How It Works</a>
-    <a data-section="paf" href="../paf/index.html">CLI</a>
-    <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
-    <a data-section="ts" href="../ts/index.html">Phone API</a>
-    <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
-    <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
-  </div>
-  <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework">
-    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-      <path
-        d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
-      />
-    </svg>
-    <span>GitHub</span>
-  </a>
-  <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
+  <a class="site-bar-home" href="../index.html">Pebble App Framework</a>
+  <span class="site-bar-hatch" aria-hidden="true"></span>
+  <details class="site-bar-sections" open>
+    <summary><span class="site-bar-here">Device API</span><span class="site-bar-fold">Sections</span></summary>
+    <div class="site-bar-links">
+      <a data-section="how" href="../how/index.html">How It Works</a>
+      <a data-section="paf" href="../paf/index.html">CLI</a>
+      <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
+      <a data-section="ts" href="../ts/index.html">Phone API</a>
+      <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
+      <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
+    </div>
+  </details>
+  <script src="../site-bar.js"></script>
+  <div class="site-bar-tools">
+    <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
+      <option value="main" selected>main</option>
+    </select>
+    <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <path
+          d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
+        />
+      </svg>
+      <span>GitHub</span>
+    </a>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
   <svg viewBox="0 0 14 14" aria-hidden="true">
     <rect class="edge" x="0.75" y="0.75" width="12.5" height="12.5" />
     <rect class="theme-toggle-lit" x="3" y="3" width="4" height="8" />
@@ -111,6 +115,7 @@
   <span class="theme-toggle-label">Theme</span>
 </button>
 
+  </div>
 </nav>
 <div id="titlearea">
 <div id="projectname"><a href="index.html">Pebble App Framework: Device API</a></div>
@@ -229,6 +234,13 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('globals_func_s
 <li>settings_enum_count()&#160;:&#160;<a class="el" href="group__lib__settings.html#ga7f6e82a36168e1d570748a8c18d0a30b">settings.c</a>, <a class="el" href="group__lib__settings.html#ga7f6e82a36168e1d570748a8c18d0a30b">settings.h</a></li>
 <li>settings_init()&#160;:&#160;<a class="el" href="group__lib__settings.html#gabf78fb93dcb30f9c8f17cc2eaa9a934e">settings.c</a>, <a class="el" href="group__lib__settings.html#gabf78fb93dcb30f9c8f17cc2eaa9a934e">settings.h</a></li>
 <li>settings_mark_restored()&#160;:&#160;<a class="el" href="group__lib__settings.html#ga311ba161873a4026937acc17c57525cc">settings.c</a>, <a class="el" href="group__lib__settings.html#ga311ba161873a4026937acc17c57525cc">settings.h</a></li>
+<li>settings_moved()&#160;:&#160;<a class="el" href="appmessage_8c.html#a9c36aa246f322e39c27102ab89952c51">appmessage.c</a></li>
+<li>settings_plugin_panels()&#160;:&#160;<a class="el" href="group__lib__settings.html#gac589f9e6b121355751ac8720e51cf34f">settings.c</a>, <a class="el" href="group__lib__settings.html#gac589f9e6b121355751ac8720e51cf34f">settings.h</a></li>
+<li>settings_preview_expired()&#160;:&#160;<a class="el" href="group__lib__core.html#gaf58bfa742e6e2513261f422a206f85e3">preview.h</a></li>
+<li>settings_preview_holds_readings()&#160;:&#160;<a class="el" href="group__lib__core.html#ga4cc690a6c2ccb6f7854f6127c1794b29">preview.h</a></li>
+<li>settings_preview_kind()&#160;:&#160;<a class="el" href="group__lib__core.html#ga7cba1638d53fdcbacf6bcc9591c4f9b7">preview.h</a></li>
+<li>settings_preview_take()&#160;:&#160;<a class="el" href="group__lib__core.html#ga65b98d0881a07bade330f3d44b43f028">preview.h</a></li>
+<li>settings_preview_timeout()&#160;:&#160;<a class="el" href="group__lib__core.html#gab5be3bb82bf67d505131ad5370978344">preview.h</a></li>
 <li>settings_reply_size()&#160;:&#160;<a class="el" href="appmessage_8c.html#abb7f7e97f2dd93df0449b3f9bdc9c96a">appmessage.c</a></li>
 <li>settings_save()&#160;:&#160;<a class="el" href="group__lib__settings.html#gab9d20e3758e874e18f045827a5cd29b3">settings.c</a>, <a class="el" href="group__lib__settings.html#gab9d20e3758e874e18f045827a5cd29b3">settings.h</a></li>
 <li>settings_serialize()&#160;:&#160;<a class="el" href="group__lib__settings.html#ga8a25e0c1aea6e4cb033cefa62a590458">settings.c</a>, <a class="el" href="group__lib__settings.html#ga8a25e0c1aea6e4cb033cefa62a590458">settings.h</a></li>
@@ -288,6 +300,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('globals_func_s
 <li>store_save()&#160;:&#160;<a class="el" href="group__lib__stores.html#ga814b2c13673684e3684ff4ed7beec6eb">store_persist.h</a></li>
 <li>store_save_changed()&#160;:&#160;<a class="el" href="group__lib__stores.html#ga26072e6c901d3d7455c93261276e6922">store_persist.c</a>, <a class="el" href="group__lib__stores.html#ga26072e6c901d3d7455c93261276e6922">store_persist.h</a></li>
 <li>store_sum()&#160;:&#160;<a class="el" href="group__lib__stores.html#ga51f7004ec5d8471cdf108a9ee46bb77b">store_sum.c</a>, <a class="el" href="group__lib__stores.html#ga51f7004ec5d8471cdf108a9ee46bb77b">store_sum.h</a></li>
+<li>subscribe()&#160;:&#160;<a class="el" href="wake_8c.html#a696bfa4bbc47b1e14e6aea9aa1318cad">wake.c</a></li>
 <li>system_store_battery()&#160;:&#160;<a class="el" href="group__lib__stores.html#ga0a7b3e80e633a5f021929a1f3751260f">system_store.c</a>, <a class="el" href="group__lib__stores.html#ga0a7b3e80e633a5f021929a1f3751260f">system_store.h</a></li>
 <li>system_store_bluetooth()&#160;:&#160;<a class="el" href="group__lib__stores.html#ga2ebbd6eb46dfd92742b55a346d164961">system_store.c</a>, <a class="el" href="group__lib__stores.html#ga2ebbd6eb46dfd92742b55a346d164961">system_store.h</a></li>
 <li>system_store_charging()&#160;:&#160;<a class="el" href="group__lib__stores.html#ga93e1005fb36a193016d69e406ef58f16">system_store.c</a>, <a class="el" href="group__lib__stores.html#ga93e1005fb36a193016d69e406ef58f16">system_store.h</a></li>

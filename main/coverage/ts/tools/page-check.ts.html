@@ -18,38 +18,41 @@
 <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
 <script src="../../../theme.js"></script>
 <script src="../../../versions.js"></script>
+<link rel="stylesheet" href="../../../tokens.css">
 <link rel="stylesheet" href="../../../site-bar.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
 <link rel="stylesheet" href="../../../coverage.css">
 <!-- /site-bar head -->
 </head>
     
 <body>
 <nav class="site-bar" aria-label="Docs site">
-  <a class="site-bar-home" href="../../../index.html">
-    <img src="../../../logo.svg" alt="" width="22" height="22" />
-    <span>Pebble App Framework</span>
-  </a>
-  <select class="site-bar-version" aria-label="Docs version" data-root="../../../" disabled>
-    <option value="main" selected>main</option>
-  </select>
-  <div class="site-bar-links">
-    <a data-section="how" href="../../../how/index.html">How It Works</a>
-    <a data-section="paf" href="../../../paf/index.html">CLI</a>
-    <a data-section="c" href="../../../c/index.html">Device API</a>
-    <a data-section="ts" href="../../../ts/index.html">Phone API</a>
-    <a data-section="coverage-c" href="../../../coverage/c/index.html">C Coverage</a>
-    <a data-section="coverage-ts" aria-current="location" href="../../../coverage/ts/index.html">TS Coverage</a>
-  </div>
-  <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework">
-    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-      <path
-        d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
-      />
-    </svg>
-    <span>GitHub</span>
-  </a>
-  <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
+  <a class="site-bar-home" href="../../../index.html">Pebble App Framework</a>
+  <span class="site-bar-hatch" aria-hidden="true"></span>
+  <details class="site-bar-sections" open>
+    <summary><span class="site-bar-here">TS Coverage</span><span class="site-bar-fold">Sections</span></summary>
+    <div class="site-bar-links">
+      <a data-section="how" href="../../../how/index.html">How It Works</a>
+      <a data-section="paf" href="../../../paf/index.html">CLI</a>
+      <a data-section="c" href="../../../c/index.html">Device API</a>
+      <a data-section="ts" href="../../../ts/index.html">Phone API</a>
+      <a data-section="coverage-c" href="../../../coverage/c/index.html">C Coverage</a>
+      <a data-section="coverage-ts" aria-current="location" href="../../../coverage/ts/index.html">TS Coverage</a>
+    </div>
+  </details>
+  <script src="../../../site-bar.js"></script>
+  <div class="site-bar-tools">
+    <select class="site-bar-version" aria-label="Docs version" data-root="../../../" disabled>
+      <option value="main" selected>main</option>
+    </select>
+    <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <path
+          d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
+        />
+      </svg>
+      <span>GitHub</span>
+    </a>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
   <svg viewBox="0 0 14 14" aria-hidden="true">
     <rect class="edge" x="0.75" y="0.75" width="12.5" height="12.5" />
     <rect class="theme-toggle-lit" x="3" y="3" width="4" height="8" />
@@ -57,6 +60,7 @@
   <span class="theme-toggle-label">Theme</span>
 </button>
 
+  </div>
 </nav>
 <div class='wrapper'>
     <div class='pad1'>
@@ -64,9 +68,9 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">40.99% </span>
+                <span class="strong">40.58% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>239/583</span>
+                <span class='fraction'>235/579</span>
             </div>
         
             
@@ -85,9 +89,9 @@
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">41.5% </span>
+                <span class="strong">41.06% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>220/530</span>
+                <span class='fraction'>216/526</span>
             </div>
         
             
@@ -2534,204 +2538,7 @@
 <a name='L2428'></a><a href='#L2428'>2428</a>
 <a name='L2429'></a><a href='#L2429'>2429</a>
 <a name='L2430'></a><a href='#L2430'>2430</a>
-<a name='L2431'></a><a href='#L2431'>2431</a>
-<a name='L2432'></a><a href='#L2432'>2432</a>
-<a name='L2433'></a><a href='#L2433'>2433</a>
-<a name='L2434'></a><a href='#L2434'>2434</a>
-<a name='L2435'></a><a href='#L2435'>2435</a>
-<a name='L2436'></a><a href='#L2436'>2436</a>
-<a name='L2437'></a><a href='#L2437'>2437</a>
-<a name='L2438'></a><a href='#L2438'>2438</a>
-<a name='L2439'></a><a href='#L2439'>2439</a>
-<a name='L2440'></a><a href='#L2440'>2440</a>
-<a name='L2441'></a><a href='#L2441'>2441</a>
-<a name='L2442'></a><a href='#L2442'>2442</a>
-<a name='L2443'></a><a href='#L2443'>2443</a>
-<a name='L2444'></a><a href='#L2444'>2444</a>
-<a name='L2445'></a><a href='#L2445'>2445</a>
-<a name='L2446'></a><a href='#L2446'>2446</a>
-<a name='L2447'></a><a href='#L2447'>2447</a>
-<a name='L2448'></a><a href='#L2448'>2448</a>
-<a name='L2449'></a><a href='#L2449'>2449</a>
-<a name='L2450'></a><a href='#L2450'>2450</a>
-<a name='L2451'></a><a href='#L2451'>2451</a>
-<a name='L2452'></a><a href='#L2452'>2452</a>
-<a name='L2453'></a><a href='#L2453'>2453</a>
-<a name='L2454'></a><a href='#L2454'>2454</a>
-<a name='L2455'></a><a href='#L2455'>2455</a>
-<a name='L2456'></a><a href='#L2456'>2456</a>
-<a name='L2457'></a><a href='#L2457'>2457</a>
-<a name='L2458'></a><a href='#L2458'>2458</a>
-<a name='L2459'></a><a href='#L2459'>2459</a>
-<a name='L2460'></a><a href='#L2460'>2460</a>
-<a name='L2461'></a><a href='#L2461'>2461</a>
-<a name='L2462'></a><a href='#L2462'>2462</a>
-<a name='L2463'></a><a href='#L2463'>2463</a>
-<a name='L2464'></a><a href='#L2464'>2464</a>
-<a name='L2465'></a><a href='#L2465'>2465</a>
-<a name='L2466'></a><a href='#L2466'>2466</a>
-<a name='L2467'></a><a href='#L2467'>2467</a>
-<a name='L2468'></a><a href='#L2468'>2468</a>
-<a name='L2469'></a><a href='#L2469'>2469</a>
-<a name='L2470'></a><a href='#L2470'>2470</a>
-<a name='L2471'></a><a href='#L2471'>2471</a>
-<a name='L2472'></a><a href='#L2472'>2472</a>
-<a name='L2473'></a><a href='#L2473'>2473</a>
-<a name='L2474'></a><a href='#L2474'>2474</a>
-<a name='L2475'></a><a href='#L2475'>2475</a>
-<a name='L2476'></a><a href='#L2476'>2476</a>
-<a name='L2477'></a><a href='#L2477'>2477</a>
-<a name='L2478'></a><a href='#L2478'>2478</a>
-<a name='L2479'></a><a href='#L2479'>2479</a>
-<a name='L2480'></a><a href='#L2480'>2480</a>
-<a name='L2481'></a><a href='#L2481'>2481</a>
-<a name='L2482'></a><a href='#L2482'>2482</a>
-<a name='L2483'></a><a href='#L2483'>2483</a>
-<a name='L2484'></a><a href='#L2484'>2484</a>
-<a name='L2485'></a><a href='#L2485'>2485</a>
-<a name='L2486'></a><a href='#L2486'>2486</a>
-<a name='L2487'></a><a href='#L2487'>2487</a>
-<a name='L2488'></a><a href='#L2488'>2488</a>
-<a name='L2489'></a><a href='#L2489'>2489</a>
-<a name='L2490'></a><a href='#L2490'>2490</a>
-<a name='L2491'></a><a href='#L2491'>2491</a>
-<a name='L2492'></a><a href='#L2492'>2492</a>
-<a name='L2493'></a><a href='#L2493'>2493</a>
-<a name='L2494'></a><a href='#L2494'>2494</a>
-<a name='L2495'></a><a href='#L2495'>2495</a>
-<a name='L2496'></a><a href='#L2496'>2496</a>
-<a name='L2497'></a><a href='#L2497'>2497</a>
-<a name='L2498'></a><a href='#L2498'>2498</a>
-<a name='L2499'></a><a href='#L2499'>2499</a>
-<a name='L2500'></a><a href='#L2500'>2500</a>
-<a name='L2501'></a><a href='#L2501'>2501</a>
-<a name='L2502'></a><a href='#L2502'>2502</a>
-<a name='L2503'></a><a href='#L2503'>2503</a>
-<a name='L2504'></a><a href='#L2504'>2504</a>
-<a name='L2505'></a><a href='#L2505'>2505</a>
-<a name='L2506'></a><a href='#L2506'>2506</a>
-<a name='L2507'></a><a href='#L2507'>2507</a>
-<a name='L2508'></a><a href='#L2508'>2508</a>
-<a name='L2509'></a><a href='#L2509'>2509</a>
-<a name='L2510'></a><a href='#L2510'>2510</a>
-<a name='L2511'></a><a href='#L2511'>2511</a>
-<a name='L2512'></a><a href='#L2512'>2512</a>
-<a name='L2513'></a><a href='#L2513'>2513</a>
-<a name='L2514'></a><a href='#L2514'>2514</a>
-<a name='L2515'></a><a href='#L2515'>2515</a>
-<a name='L2516'></a><a href='#L2516'>2516</a>
-<a name='L2517'></a><a href='#L2517'>2517</a>
-<a name='L2518'></a><a href='#L2518'>2518</a>
-<a name='L2519'></a><a href='#L2519'>2519</a>
-<a name='L2520'></a><a href='#L2520'>2520</a>
-<a name='L2521'></a><a href='#L2521'>2521</a>
-<a name='L2522'></a><a href='#L2522'>2522</a>
-<a name='L2523'></a><a href='#L2523'>2523</a>
-<a name='L2524'></a><a href='#L2524'>2524</a>
-<a name='L2525'></a><a href='#L2525'>2525</a>
-<a name='L2526'></a><a href='#L2526'>2526</a>
-<a name='L2527'></a><a href='#L2527'>2527</a>
-<a name='L2528'></a><a href='#L2528'>2528</a>
-<a name='L2529'></a><a href='#L2529'>2529</a>
-<a name='L2530'></a><a href='#L2530'>2530</a>
-<a name='L2531'></a><a href='#L2531'>2531</a>
-<a name='L2532'></a><a href='#L2532'>2532</a>
-<a name='L2533'></a><a href='#L2533'>2533</a>
-<a name='L2534'></a><a href='#L2534'>2534</a>
-<a name='L2535'></a><a href='#L2535'>2535</a>
-<a name='L2536'></a><a href='#L2536'>2536</a>
-<a name='L2537'></a><a href='#L2537'>2537</a>
-<a name='L2538'></a><a href='#L2538'>2538</a>
-<a name='L2539'></a><a href='#L2539'>2539</a>
-<a name='L2540'></a><a href='#L2540'>2540</a>
-<a name='L2541'></a><a href='#L2541'>2541</a>
-<a name='L2542'></a><a href='#L2542'>2542</a>
-<a name='L2543'></a><a href='#L2543'>2543</a>
-<a name='L2544'></a><a href='#L2544'>2544</a>
-<a name='L2545'></a><a href='#L2545'>2545</a>
-<a name='L2546'></a><a href='#L2546'>2546</a>
-<a name='L2547'></a><a href='#L2547'>2547</a>
-<a name='L2548'></a><a href='#L2548'>2548</a>
-<a name='L2549'></a><a href='#L2549'>2549</a>
-<a name='L2550'></a><a href='#L2550'>2550</a>
-<a name='L2551'></a><a href='#L2551'>2551</a>
-<a name='L2552'></a><a href='#L2552'>2552</a>
-<a name='L2553'></a><a href='#L2553'>2553</a>
-<a name='L2554'></a><a href='#L2554'>2554</a>
-<a name='L2555'></a><a href='#L2555'>2555</a>
-<a name='L2556'></a><a href='#L2556'>2556</a>
-<a name='L2557'></a><a href='#L2557'>2557</a>
-<a name='L2558'></a><a href='#L2558'>2558</a>
-<a name='L2559'></a><a href='#L2559'>2559</a>
-<a name='L2560'></a><a href='#L2560'>2560</a>
-<a name='L2561'></a><a href='#L2561'>2561</a>
-<a name='L2562'></a><a href='#L2562'>2562</a>
-<a name='L2563'></a><a href='#L2563'>2563</a>
-<a name='L2564'></a><a href='#L2564'>2564</a>
-<a name='L2565'></a><a href='#L2565'>2565</a>
-<a name='L2566'></a><a href='#L2566'>2566</a>
-<a name='L2567'></a><a href='#L2567'>2567</a>
-<a name='L2568'></a><a href='#L2568'>2568</a>
-<a name='L2569'></a><a href='#L2569'>2569</a>
-<a name='L2570'></a><a href='#L2570'>2570</a>
-<a name='L2571'></a><a href='#L2571'>2571</a>
-<a name='L2572'></a><a href='#L2572'>2572</a>
-<a name='L2573'></a><a href='#L2573'>2573</a>
-<a name='L2574'></a><a href='#L2574'>2574</a>
-<a name='L2575'></a><a href='#L2575'>2575</a>
-<a name='L2576'></a><a href='#L2576'>2576</a>
-<a name='L2577'></a><a href='#L2577'>2577</a>
-<a name='L2578'></a><a href='#L2578'>2578</a>
-<a name='L2579'></a><a href='#L2579'>2579</a>
-<a name='L2580'></a><a href='#L2580'>2580</a>
-<a name='L2581'></a><a href='#L2581'>2581</a>
-<a name='L2582'></a><a href='#L2582'>2582</a>
-<a name='L2583'></a><a href='#L2583'>2583</a>
-<a name='L2584'></a><a href='#L2584'>2584</a>
-<a name='L2585'></a><a href='#L2585'>2585</a>
-<a name='L2586'></a><a href='#L2586'>2586</a>
-<a name='L2587'></a><a href='#L2587'>2587</a>
-<a name='L2588'></a><a href='#L2588'>2588</a>
-<a name='L2589'></a><a href='#L2589'>2589</a>
-<a name='L2590'></a><a href='#L2590'>2590</a>
-<a name='L2591'></a><a href='#L2591'>2591</a>
-<a name='L2592'></a><a href='#L2592'>2592</a>
-<a name='L2593'></a><a href='#L2593'>2593</a>
-<a name='L2594'></a><a href='#L2594'>2594</a>
-<a name='L2595'></a><a href='#L2595'>2595</a>
-<a name='L2596'></a><a href='#L2596'>2596</a>
-<a name='L2597'></a><a href='#L2597'>2597</a>
-<a name='L2598'></a><a href='#L2598'>2598</a>
-<a name='L2599'></a><a href='#L2599'>2599</a>
-<a name='L2600'></a><a href='#L2600'>2600</a>
-<a name='L2601'></a><a href='#L2601'>2601</a>
-<a name='L2602'></a><a href='#L2602'>2602</a>
-<a name='L2603'></a><a href='#L2603'>2603</a>
-<a name='L2604'></a><a href='#L2604'>2604</a>
-<a name='L2605'></a><a href='#L2605'>2605</a>
-<a name='L2606'></a><a href='#L2606'>2606</a>
-<a name='L2607'></a><a href='#L2607'>2607</a>
-<a name='L2608'></a><a href='#L2608'>2608</a>
-<a name='L2609'></a><a href='#L2609'>2609</a>
-<a name='L2610'></a><a href='#L2610'>2610</a>
-<a name='L2611'></a><a href='#L2611'>2611</a>
-<a name='L2612'></a><a href='#L2612'>2612</a>
-<a name='L2613'></a><a href='#L2613'>2613</a>
-<a name='L2614'></a><a href='#L2614'>2614</a>
-<a name='L2615'></a><a href='#L2615'>2615</a>
-<a name='L2616'></a><a href='#L2616'>2616</a>
-<a name='L2617'></a><a href='#L2617'>2617</a>
-<a name='L2618'></a><a href='#L2618'>2618</a>
-<a name='L2619'></a><a href='#L2619'>2619</a>
-<a name='L2620'></a><a href='#L2620'>2620</a>
-<a name='L2621'></a><a href='#L2621'>2621</a>
-<a name='L2622'></a><a href='#L2622'>2622</a>
-<a name='L2623'></a><a href='#L2623'>2623</a>
-<a name='L2624'></a><a href='#L2624'>2624</a>
-<a name='L2625'></a><a href='#L2625'>2625</a>
-<a name='L2626'></a><a href='#L2626'>2626</a>
-<a name='L2627'></a><a href='#L2627'>2627</a>
-<a name='L2628'></a><a href='#L2628'>2628</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L2431'></a><a href='#L2431'>2431</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -2981,11 +2788,6 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">1x</span>
@@ -3053,13 +2855,6 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -3075,6 +2870,11 @@
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -3663,100 +3463,6 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">5x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -4066,102 +3772,6 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">4x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -4187,10 +3797,10 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">65x</span>
+<span class="cline-any cline-yes">57x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">65x</span>
+<span class="cline-any cline-yes">57x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">1x</span>
@@ -4647,7 +4257,7 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">65x</span>
+<span class="cline-any cline-yes">57x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -5536,7 +5146,7 @@ export interface Scenario {
   /** CSS selectors some element on the page has to match, checked after the changes. */
   present?: string[];
   /**
-   * Whether the settings page gets `Pebble.openUrl`, as the Pebble app hands it while plugins are on.
+   * Whether the settings page gets `Pebble.openUrl`, as the Pebble app hands it.
    * The check's stand-in records each address it is asked to open and opens nothing.
    */
   openUrl?: boolean;
@@ -5577,7 +5187,7 @@ const UNIT_MARKED = ['WEATHER_TEMPERATURE_UNIT'];
 const WEATHER_MARKED = ['WEATHER_API_KEY', ...UNIT_MARKED, ...LOCATION_MARKED];
 &nbsp;
 // rows the weather hook never hides, which every weather scenario on the fixture face expects on the page
-const ALWAYS_SHOWN = ['WEATHER_PROVIDER', 'CALENDAR_ICS_URL', 'CALENDAR_POLL'];
+const ALWAYS_SHOWN = ['WEATHER_PROVIDER', 'CALENDAR_POLL'];
 &nbsp;
 // what shows while Open-Meteo is picked on the fixture face, every row but the key row
 const OPEN_METEO_ROWS = { visible: [...ALWAYS_SHOWN, ...UNIT_MARKED, ...LOCATION_MARKED], hidden: ['WEATHER_API_KEY'] };
@@ -5592,9 +5202,9 @@ const LEAD_LINE = 'Choose where your watch pulls its weather data. Open-Meteo wo
 const BUILDER_ORDER = ['LOCATION_USE_GPS', 'WEATHER_TEMPERATURE_UNIT', 'WEATHER_PROVIDER', 'WEATHER_API_KEY'];
 const SELECT_FIRST = ['WEATHER_PROVIDER', 'WEATHER_API_KEY', 'WEATHER_TEMPERATURE_UNIT', 'LOCATION_USE_GPS'];
 &nbsp;
-// the page and the save on a phone with no plugin to offer, which plugins off and an older Pebble app
-// both are. with no plugin choice only the key row hides, for Open-Meteo, so the sections keep the
-// order the face gave them
+// the page and the save on a phone with no plugin to offer, as with every plugin disabled. with no
+// plugin choice only the key row hides, for Open-Meteo, so the sections keep the order the face gave
+// them
 const NO_PLUGIN_PAGE = {
   load: {
     ...OPEN_METEO_ROWS,
@@ -5608,11 +5218,6 @@ const NO_PLUGIN_PAGE = {
 // options found by their value, which show whether a provider select is on the page and what it offers
 const DATA_SOURCE_OPTION = 'option[value="openmeteo"]';
 const OWM_OPTION = 'option[value="owm"]';
-const FINNHUB_OPTION = 'option[value="finnhub"]';
-const ICAL_OPTION = 'option[value="ical"]';
-&nbsp;
-// the stock fixture's lead line, which carries no mark and stays whatever the providers list says
-const STOCK_LEAD = 'Pick where your quotes come from.';
 &nbsp;
 // the one-source fixture's line shown only for Open-Meteo, which no option on its select offers
 const OPEN_METEO_LINE = 'Open-Meteo needs no key, so this face asks for none.';
@@ -5629,12 +5234,12 @@ export const DOLLAR_NOT_STANDARD_TEXT = 'Rain$\'Check $$SETTINGS$$ sends weather
 export const PERMISSION_TEXT = 'This face needs Location to read the Pebble app\'s weather. Allow it for this face in the Pebble app.';
 export const SOURCE_TEXT = 'Your watch shows the weather for the first location in the Pebble app\'s weather settings.';
 export const COORDS_TEXT = 'The coordinates show only from a weather plugin that serves them.';
-export const PLUGINS_OFF_TEXT = 'The Pebble app is not offering this source right now. Turn on plugins in the Pebble app under Settings, Plugins, or update the Pebble app.';
+export const PLUGINS_OFF_TEXT = "The Pebble app is not offering this source right now. Update the Pebble app, or if the plugin that serves it is disabled, open it from the plugins in the Pebble app's Apps list and tap Enable.";
 &nbsp;
 // the supported plugins panel's own words, from ts/plugin-sources/panel.ts, copied for the same
 // reason and checked by the same spec
 export const PANEL_TITLE = 'Plugins This Face Supports';
-export const PANEL_OFF_TEXT = 'The Pebble app is not offering any plugins right now. Turn on plugins in the Pebble app under Settings, Plugins, or update the Pebble app.';
+export const PANEL_OFF_TEXT = 'The Pebble app is not offering any plugins right now. Update the Pebble app, or open its plugins from its Apps list and tap Enable on the ones this face needs.';
 export const BUILT_IN_TAG = 'Built Into the Pebble App';
 export const INSTALLED_TAG = 'Installed';
 export const OFF_TAG = 'Off';
@@ -5673,28 +5278,21 @@ export const FACE_CODE_MARK = 'body[data-face-page-code="after"]';
 &nbsp;
 // the calendar feature's own words for its rows, from CALENDAR_TEXTS in ts/plugin-sources/calendar.ts,
 // copied for the same reason and checked by the same spec
-export const CALENDAR_NOT_STANDARD_TEXT = 'Odd Calendar sends events this face cannot read. Pick another calendar plugin under Preferred Sources in the Pebble app, or use an iCal link here.';
+export const CALENDAR_NOT_STANDARD_TEXT = 'Odd Calendar sends events this face cannot read. Pick another calendar plugin under Preferred Sources in the Pebble app.';
 export const CALENDAR_PERMISSION_TEXT = 'This face needs Calendar to read the Pebble app\'s events. Allow it for this face in the Pebble app.';
 export const CALENDAR_EMPTY_TEXT = 'If events are missing, the Pebble app may need permission to read your phone\'s calendars, or those calendars may be switched off in the Pebble app\'s calendar settings.';
 export const CALENDAR_SOURCE_TEXT = 'Your watch shows the events from the calendars on your phone, the ones switched on in the Pebble app\'s calendar settings.';
 &nbsp;
-// the fixture's calendar section, laid out as a face with calendar controls of its own builds it.
-// its lead line has no mark and stays above the select. the iCal sentence, the link, and the refresh
-// interval are marked, and hide while the events come from a plugin
+// the fixture's calendar section, laid out as a face with calendar controls of its own builds it. its
+// lead line is marked as the row the calendar's notes go under, and the refresh interval stays showing
 const CALENDAR_LEAD = 'Add a Calendar panel to your layout to see your next events.';
-const ICAL_LINE = 'Paste your private iCal link below.';
-const CALENDAR_MARKED = ['CALENDAR_ICS_URL', 'CALENDAR_POLL'];
-&nbsp;
-// where the calendar hook puts its select, under the section's heading and lead line and above the
-// rows it hides
-const SELECT_PLACE = { textsAbove: [{ text: CALENDAR_LEAD, key: 'CALENDAR_SOURCE' }], textsBelow: [{ text: ICAL_LINE, key: 'CALENDAR_SOURCE' }], order: ['CALENDAR_SOURCE', 'CALENDAR_ICS_URL', 'CALENDAR_POLL'] };
 &nbsp;
 // the now playing and phone battery notes, from MUSIC_TEXTS in ts/plugin-sources/music.ts and
 // PHONE_TEXTS in ts/plugin-sources/phone.ts, copied for the same reason and checked by the same spec
-export const MUSIC_NO_PLUGIN_TEXT = 'Now playing needs a music plugin. The Pebble app has one built in on Android. Turn on plugins in the Pebble app under Settings, Plugins, or update the Pebble app.';
+export const MUSIC_NO_PLUGIN_TEXT = "Now playing needs a music plugin. The Pebble app has one built in on Android. Update the Pebble app, or if its Music plugin is disabled, open it from the plugins in the Pebble app's Apps list and tap Enable.";
 export const MUSIC_PERMISSION_TEXT = 'This face needs Music to show what your phone is playing. Allow it for this face in the Pebble app.';
 export const MUSIC_NOT_STANDARD_TEXT = 'Odd Music sends music this face cannot read. Pick another music plugin under Preferred Sources in the Pebble app.';
-export const PHONE_NO_PLUGIN_TEXT = 'Phone battery comes from the Phone plugin built into the Pebble app. Turn on plugins in the Pebble app under Settings, Plugins, or update the Pebble app.';
+export const PHONE_NO_PLUGIN_TEXT = "Phone battery comes from the Phone plugin built into the Pebble app. Update the Pebble app, or if the Phone plugin is disabled, open it from the plugins in the Pebble app's Apps list and tap Enable.";
 &nbsp;
 // the stock notes, from STOCK_TEXTS in ts/plugin-sources/stocks.ts, copied for the same reason and
 // checked by the same spec
@@ -5708,6 +5306,11 @@ const PANEL_STOCKS = { label: 'Stocks', plugins: [{ name: 'Stocks', tag: 'v1.0.4
 // checked by the same spec
 export const CRYPTO_SOURCE_TEXT = 'Your watch shows the first 4 crypto pairs your plugin sends, the ones set up in that plugin\'s own settings in the Pebble app.';
 export const CRYPTO_NO_PLUGIN_TEXT = 'This face needs a crypto plugin, and the Pebble app has none built in. Get one from the Pebble app store, such as those listed under Plugins This Face Supports, then pick it under Preferred Sources in the Pebble app.';
+&nbsp;
+// the readings notes, from READINGS_TEXTS in ts/plugin-sources/readings.ts, copied for the same reason
+// and checked by the same spec
+export const READINGS_SOURCE_TEXT = 'Your watch shows the readings picked under Settings, Plugins, Complications in the Pebble app.';
+export const READINGS_NO_PLUGIN_TEXT = "Complications come from the Preferences plugin built into the Pebble app. Update the Pebble app, or if Preferences is disabled, open it from the plugins in the Pebble app's Apps list and tap Enable.";
 &nbsp;
 // the panel's crypto plugins on a phone that lists none, and on one that lists the crypto fixture plugin
 const PANEL_CRYPTO_NONE = { label: 'Crypto', plugins: [{ name: 'Stocks + Crypto', tag: 'v1.0.1', listing: STOCKS_CRYPTO_LISTING }] };
@@ -5872,14 +5475,6 @@ export const SCENARIOS: Scenario[] = [
     ...NO_PLUGIN_PAGE,
   },
   {
-    // a Pebble app from before plugins has no plugin calls at all, and the page opens as it does with
-    // plugins off
-    name: 'older-app',
-    defines: { PLUGIN_WEATHER: 1 },
-    plugins: 'older-app.json',
-    ...NO_PLUGIN_PAGE,
-  },
-  {
     name: 'saved-plugin-plugins-off',
     defines: { PLUGIN_WEATHER: 1 },
     plugins: 'plugins-off.json',
@@ -5999,7 +5594,7 @@ export const SCENARIOS: Scenario[] = [
     plugins: 'built-in.json',
     openUrl: true,
     load: {
-      visible: ['CALENDAR_ICS_URL'],
+      visible: ['CALENDAR_POLL'],
       hidden: WEATHER_MARKED,
       textsHidden: [LEAD_LINE, 'Location Settings'],
       notesVisible: [SOURCE_TEXT],
@@ -6041,27 +5636,22 @@ export const SCENARIOS: Scenario[] = [
     panel: { kinds: [PANEL_WEATHER_OFF], off: false },
   },
   {
-    // the fixture's own calendar section, laid out as a face with calendar controls of its own builds
-    // it. the calendar hook adds its select under the heading and the unmarked lead line. a fresh
-    // install opens on the plugin, which hides the iCal sentence, the link, and the refresh interval
-    // under it
+    // the calendar comes from the plugin alone, so the page offers no choice for it. the face's own
+    // lead line is the row its notes go under, the refresh interval stays, the page says where the
+    // events come from, a plugin serves them so no other note shows, and the panel lists the calendar
+    // plugins
     name: 'built-in-calendar',
     defines: { PLUGIN_CALENDAR: 1 },
     plugins: 'built-in.json',
     load: {
-      ...SELECT_PLACE,
-      visible: ['CALENDAR_SOURCE'],
-      hidden: CALENDAR_MARKED,
+      visible: ['CALENDAR_POLL'],
       textsVisible: [CALENDAR_LEAD],
-      textsHidden: [ICAL_LINE],
+      notesVisible: [CALENDAR_SOURCE_TEXT],
       unbadged: [CALENDAR_SOURCE_TEXT],
-      options: [{ key: 'CALENDAR_SOURCE', has: ['ical', 'plugin'] }, { key: 'WEATHER_PROVIDER', lacks: ['plugin'] }],
+      notesHidden: [PLUGINS_OFF_TEXT],
+      options: [{ key: 'WEATHER_PROVIDER', lacks: ['plugin'] }],
     },
-    changes: [
-      { key: 'CALENDAR_SOURCE', value: 'ical', visible: CALENDAR_MARKED, textsVisible: [CALENDAR_LEAD, ICAL_LINE], notesHidden: [CALENDAR_SOURCE_TEXT] },
-      { key: 'CALENDAR_SOURCE', value: 'plugin', hidden: CALENDAR_MARKED, notesVisible: [CALENDAR_SOURCE_TEXT] },
-    ],
-    save: { CALENDAR_SOURCE: 'plugin' },
+    panel: { kinds: [PANEL_CALENDAR], off: false },
   },
   {
     // a calendar plugin whose manifest names its readings its own way, so the face cannot read it
@@ -6071,12 +5661,7 @@ export const SCENARIOS: Scenario[] = [
     load: {
       notesVisible: [CALENDAR_NOT_STANDARD_TEXT],
       badged: [CALENDAR_NOT_STANDARD_TEXT],
-      options: [{ key: 'CALENDAR_SOURCE', has: ['ical', 'plugin'] }],
     },
-    changes: [
-      { key: 'CALENDAR_SOURCE', value: 'ical', notesHidden: [CALENDAR_NOT_STANDARD_TEXT] },
-      { key: 'CALENDAR_SOURCE', value: 'plugin', notesVisible: [CALENDAR_NOT_STANDARD_TEXT], badged: [CALENDAR_NOT_STANDARD_TEXT] },
-    ],
   },
   {
     // the calendar has no status line on the watch, so the page is the only place a denied permission shows
@@ -6087,10 +5672,6 @@ export const SCENARIOS: Scenario[] = [
       notesVisible: [CALENDAR_PERMISSION_TEXT],
       badged: [CALENDAR_PERMISSION_TEXT],
     },
-    changes: [
-      { key: 'CALENDAR_SOURCE', value: 'ical', notesHidden: [CALENDAR_PERMISSION_TEXT] },
-      { key: 'CALENDAR_SOURCE', value: 'plugin', notesVisible: [CALENDAR_PERMISSION_TEXT], badged: [CALENDAR_PERMISSION_TEXT] },
-    ],
   },
   {
     // an empty week and a missing permission look the same from the phone, so the empty update gets
@@ -6101,120 +5682,48 @@ export const SCENARIOS: Scenario[] = [
     load: {
       unbadged: [CALENDAR_EMPTY_TEXT, CALENDAR_SOURCE_TEXT],
     },
-    changes: [
-      { key: 'CALENDAR_SOURCE', value: 'ical', notesHidden: [CALENDAR_EMPTY_TEXT] },
-      { key: 'CALENDAR_SOURCE', value: 'plugin', unbadged: [CALENDAR_EMPTY_TEXT, CALENDAR_SOURCE_TEXT] },
-    ],
   },
   {
-    // with plugins off the select would offer iCal Link alone, so it is dropped and the iCal rows show
-    // as they do on a face without the define
+    // with plugins off the panel's own line says to turn them on, once, and the page says nothing on
+    // where the events come from while nothing serves them
     name: 'calendar-plugins-off',
     defines: { PLUGIN_CALENDAR: 1 },
     plugins: 'plugins-off.json',
     load: {
-      visible: CALENDAR_MARKED,
-      hidden: ['CALENDAR_SOURCE'],
-      textsVisible: [CALENDAR_LEAD, ICAL_LINE],
-      notesHidden: [CALENDAR_SOURCE_TEXT],
-    },
-    saveNot: { CALENDAR_SOURCE: ['plugin', 'ical'] },
-  },
-  {
-    // the saved plugin keeps its option, labelled as plugins off, so the select stays, the page opens
-    // on it, and a save keeps it rather than dropping to iCal and clearing the agenda
-    name: 'calendar-saved-plugin-plugins-off',
-    defines: { PLUGIN_CALENDAR: 1 },
-    plugins: 'plugins-off.json',
-    settings: 'calendar-plugin-picked.json',
-    load: {
-      ...SELECT_PLACE,
-      visible: ['CALENDAR_SOURCE'],
-      hidden: CALENDAR_MARKED,
+      visible: ['CALENDAR_POLL'],
       textsVisible: [CALENDAR_LEAD],
-      textsHidden: [ICAL_LINE],
-      notesVisible: [PLUGINS_OFF_TEXT, CALENDAR_SOURCE_TEXT],
-      badged: [PLUGINS_OFF_TEXT],
-      options: [{ key: 'CALENDAR_SOURCE', has: ['ical', 'plugin'] }],
+      notesHidden: [CALENDAR_SOURCE_TEXT, PLUGINS_OFF_TEXT],
     },
-    changes: [
-      { key: 'CALENDAR_SOURCE', value: 'ical', visible: CALENDAR_MARKED, textsVisible: [ICAL_LINE], notesHidden: [PLUGINS_OFF_TEXT] },
-      { key: 'CALENDAR_SOURCE', value: 'plugin', hidden: CALENDAR_MARKED, notesVisible: [PLUGINS_OFF_TEXT] },
-    ],
-    save: { CALENDAR_SOURCE: 'plugin' },
+    panel: { kinds: [PANEL_CALENDAR_OFF], off: true },
   },
   {
-    // a phone whose plugin list cannot be read may still route to a plugin, so a saved plugin keeps
-    // the plain choice, with no plugins off note
+    // a phone whose plugin list cannot be read may still route to a plugin, so the page says where the
+    // events come from, with no plugins off note
     name: 'calendar-unreadable',
     defines: { PLUGIN_CALENDAR: 1 },
     plugins: 'unreadable.json',
-    settings: 'calendar-plugin-picked.json',
     load: {
-      visible: ['CALENDAR_SOURCE'],
-      hidden: CALENDAR_MARKED,
       notesVisible: [CALENDAR_SOURCE_TEXT],
       notesHidden: [PLUGINS_OFF_TEXT],
-      options: [{ key: 'CALENDAR_SOURCE', has: ['ical', 'plugin'] }],
     },
-    save: { CALENDAR_SOURCE: 'plugin' },
   },
   {
     // both kinds on, so the weather and calendar hooks fold one page between them and neither undoes
-    // the other's rows. a fresh install opens both on the plugin
+    // the other's rows. a fresh install opens the weather on the plugin
     name: 'built-in-weather-and-calendar',
     defines: { PLUGIN_WEATHER: 1, PLUGIN_CALENDAR: 1 },
     plugins: 'built-in.json',
     load: {
-      ...SELECT_PLACE,
-      visible: ['WEATHER_PROVIDER', 'CALENDAR_SOURCE'],
-      hidden: [...WEATHER_MARKED, ...CALENDAR_MARKED],
+      visible: ['WEATHER_PROVIDER', 'CALENDAR_POLL'],
+      hidden: WEATHER_MARKED,
       notesVisible: [SOURCE_TEXT, CALENDAR_SOURCE_TEXT],
-      options: [{ key: 'WEATHER_PROVIDER', has: ['openmeteo', 'plugin'] }, { key: 'CALENDAR_SOURCE', has: ['ical', 'plugin'] }],
+      options: [{ key: 'WEATHER_PROVIDER', has: ['openmeteo', 'plugin'] }],
     },
     changes: [
-      { key: 'WEATHER_PROVIDER', value: 'openmeteo', visible: LOCATION_MARKED, hidden: ['WEATHER_API_KEY', ...CALENDAR_MARKED], notesVisible: [CALENDAR_SOURCE_TEXT], notesHidden: [SOURCE_TEXT] },
-      { key: 'CALENDAR_SOURCE', value: 'ical', visible: [...LOCATION_MARKED, ...CALENDAR_MARKED], notesHidden: [SOURCE_TEXT, CALENDAR_SOURCE_TEXT] },
+      { key: 'WEATHER_PROVIDER', value: 'openmeteo', visible: LOCATION_MARKED, hidden: ['WEATHER_API_KEY'], notesVisible: [CALENDAR_SOURCE_TEXT], notesHidden: [SOURCE_TEXT] },
     ],
     pluginKinds: { weather: 'served', calendar: 'served' },
-    save: { WEATHER_PROVIDER: 'openmeteo', CALENDAR_SOURCE: 'ical' },
-  },
-  {
-    // a face listing the plugin alone for the calendar runs its events from it whatever is saved, and
-    // offers no choice on the page. the iCal sentence, the link, and the refresh interval are gone,
-    // and the face's unmarked lead line stays. the page says where the events come from, and a
-    // plugin serves them, so no other note shows
-    name: 'plugin-only-calendar',
-    face: 'plugin-calendar-face',
-    defines: { PLUGIN_CALENDAR: 1 },
-    providers: { calendar: ['plugin'] },
-    plugins: 'built-in.json',
-    load: {
-      visible: ['WEATHER_PROVIDER'],
-      hidden: CALENDAR_MARKED,
-      textsVisible: [CALENDAR_LEAD],
-      textsHidden: [ICAL_LINE],
-      notesVisible: [CALENDAR_SOURCE_TEXT],
-      unbadged: [CALENDAR_SOURCE_TEXT],
-      notesHidden: [PLUGINS_OFF_TEXT],
-    },
-    absent: [ICAL_OPTION],
-    panel: { kinds: [PANEL_CALENDAR], off: false },
-  },
-  {
-    // the same face with plugins off, where the panel's own line says to turn them on, once, and the
-    // page says nothing on where the events come from while nothing serves them
-    name: 'plugin-only-calendar-plugins-off',
-    face: 'plugin-calendar-face',
-    defines: { PLUGIN_CALENDAR: 1 },
-    providers: { calendar: ['plugin'] },
-    plugins: 'plugins-off.json',
-    load: {
-      hidden: CALENDAR_MARKED,
-      notesHidden: [CALENDAR_SOURCE_TEXT, PLUGINS_OFF_TEXT],
-    },
-    absent: [ICAL_OPTION],
-    panel: { kinds: [PANEL_CALENDAR_OFF], off: true },
+    save: { WEATHER_PROVIDER: 'openmeteo' },
   },
   {
     // a face listing two weather providers and no plugin. the Data Source select offers those two,
@@ -6391,133 +5900,17 @@ export const SCENARIOS: Scenario[] = [
     panel: { kinds: [PANEL_WEATHER_OFF], off: true },
   },
   {
-    // a face of its own stock section listing Yahoo alone. the select goes, with one provider left,
-    // and so does the key row, since Yahoo needs no key. the tickers stay
-    name: 'one-provider-stocks',
-    face: 'stock-face',
-    defines: {},
-    providers: { stocks: ['yahoo'] },
-    plugins: null,
-    load: {
-      visible: ['STOCK_SYMBOLS'],
-      hidden: ['STOCK_PROVIDER', 'STOCK_API_KEY'],
-      textsVisible: [STOCK_LEAD],
-    },
-    absent: [FINNHUB_OPTION],
-  },
-  {
-    // the same face listing Finnhub alone. the select goes, and the face's own condition on its key
-    // row is settled against Finnhub, which needs a key, so the row shows
-    name: 'one-keyed-provider-stocks',
-    face: 'stock-face',
-    defines: {},
-    providers: { stocks: ['finnhub'] },
-    plugins: null,
-    load: {
-      visible: ['STOCK_API_KEY', 'STOCK_SYMBOLS'],
-      hidden: ['STOCK_PROVIDER'],
-    },
-  },
-  {
-    // the same face listing Yahoo and Alpha Vantage. the select offers the two, Yahoo first as the
-    // default, and the face's key row shows only once Alpha Vantage is picked
-    name: 'narrowed-stocks',
-    face: 'stock-face',
-    defines: {},
-    providers: { stocks: ['yahoo', 'alphavantage'] },
-    plugins: null,
-    load: {
-      visible: ['STOCK_PROVIDER', 'STOCK_SYMBOLS'],
-      hidden: ['STOCK_API_KEY'],
-      options: [{ key: 'STOCK_PROVIDER', has: ['yahoo', 'alphavantage'], lacks: ['finnhub', 'twelvedata'] }],
-    },
-    changes: [
-      { key: 'STOCK_PROVIDER', value: 'alphavantage', visible: ['STOCK_API_KEY'] },
-    ],
-    save: { STOCK_PROVIDER: 'alphavantage' },
-  },
-  {
-    // a returning wearer on Twelve Data whose phone also keeps a Finnhub key. each switch shows that
-    // provider's own key, a provider with none shows a blank row, a key typed for it stays with it,
-    // and the save carries every provider's key beside the settings
-    name: 'stock-key-per-provider',
-    face: 'stock-face',
-    defines: {},
-    plugins: null,
-    settings: 'stock-keys-saved.json',
-    providerKeys: 'stock-keys-held.json',
-    load: {
-      visible: ['STOCK_API_KEY'],
-      values: { STOCK_API_KEY: 'TD-SAVED' },
-    },
-    changes: [
-      { key: 'STOCK_PROVIDER', value: 'finnhub', values: { STOCK_API_KEY: 'FH-HELD' } },
-      { key: 'STOCK_PROVIDER', value: 'alphavantage', values: { STOCK_API_KEY: '' } },
-      { key: 'STOCK_API_KEY', value: 'AV-TYPED', values: { STOCK_API_KEY: 'AV-TYPED' } },
-      { key: 'STOCK_PROVIDER', value: 'yahoo', hidden: ['STOCK_API_KEY'] },
-      { key: 'STOCK_PROVIDER', value: 'twelvedata', visible: ['STOCK_API_KEY'], values: { STOCK_API_KEY: 'TD-SAVED' } },
-    ],
-    save: {
-      STOCK_PROVIDER: 'twelvedata',
-      STOCK_API_KEY: 'TD-SAVED',
-      PF_PROVIDER_KEYS: encodeURIComponent('{"STOCK_PROVIDER":{"keys":{"twelvedata":"TD-SAVED","finnhub":"FH-HELD","alphavantage":"AV-TYPED"},"spare":""}}'),
-    },
-  },
-  {
-    // the stock fixture built with PLUGIN_STOCKS on a phone with a stock plugin. a fresh install opens
-    // on the plugin. its own section carries no marks, so the plugin hides nothing of its own and adds
-    // the note on where the quotes come from under the select
-    name: 'stock-plugin-choice',
-    face: 'stock-face',
-    defines: { PLUGIN_STOCKS: 1 },
-    plugins: 'stock.json',
-    load: {
-      visible: ['STOCK_PROVIDER', 'STOCK_SYMBOLS'],
-      options: [{ key: 'STOCK_PROVIDER', has: ['finnhub', 'yahoo', 'twelvedata', 'alphavantage', 'plugin'] }],
-      notesVisible: [STOCK_SOURCE_TEXT],
-      unbadged: [STOCK_SOURCE_TEXT],
-    },
-    changes: [
-      { key: 'STOCK_PROVIDER', value: 'finnhub', notesHidden: [STOCK_SOURCE_TEXT] },
-      { key: 'STOCK_PROVIDER', value: 'plugin', notesVisible: [STOCK_SOURCE_TEXT], unbadged: [STOCK_SOURCE_TEXT] },
-    ],
-    panel: { kinds: [PANEL_STOCKS], off: false },
-    save: { STOCK_PROVIDER: 'plugin' },
-  },
-  {
-    // the same face with the plugin saved on a phone whose plugins are on but hold no stock plugin,
-    // which is the usual state, since the Pebble app has none of its own. the choice is kept, and the
-    // note says where to get a stock plugin rather than to turn plugins on
-    name: 'stock-plugin-saved-none-installed',
-    face: 'stock-face',
-    defines: { PLUGIN_STOCKS: 1 },
-    plugins: 'phone-only.json',
-    settings: 'stock-plugin-picked.json',
-    load: {
-      options: [{ key: 'STOCK_PROVIDER', has: ['plugin'] }],
-      notesVisible: [STOCK_NO_PLUGIN_TEXT],
-      badged: [STOCK_NO_PLUGIN_TEXT],
-      notesHidden: [PLUGINS_OFF_TEXT],
-    },
-    panel: { kinds: [{ label: 'Stocks', plugins: [{ name: 'Stocks', tag: 'v1.0.4', listing: PEBBLE_STOCKS_LISTING }, { name: 'Stocks + Crypto', tag: 'v1.0.1', listing: STOCKS_CRYPTO_LISTING }] }], off: false },
-    pluginKinds: { stocks: 'missing' },
-  },
-  {
-    // a face whose quotes come from a plugin alone. the Data Source, the key, and the tickers come
-    // off the page, and the note on where the quotes come from stays in the Stock Preferences card,
-    // in the place the select held
+    // a face showing stocks on a phone with a stock plugin. the note on where the quotes come from
+    // lands in the Stock Preferences card, after the line the face marked for it
     name: 'plugin-only-stocks',
     face: 'plugin-stock-face',
     defines: { PLUGIN_STOCKS: 1 },
-    providers: { stocks: ['plugin'] },
     plugins: 'stock.json',
     load: {
-      hidden: ['STOCK_API_KEY', 'STOCK_SYMBOLS'],
       textsVisible: ['Stock Preferences'],
       notesVisible: [STOCK_SOURCE_TEXT],
       notesHidden: [STOCK_NO_PLUGIN_TEXT],
     },
-    absent: [FINNHUB_OPTION],
     panel: { kinds: [PANEL_STOCKS], off: false },
   },
   {
@@ -6525,7 +5918,6 @@ export const SCENARIOS: Scenario[] = [
     name: 'plugin-only-stocks-none-installed',
     face: 'plugin-stock-face',
     defines: { PLUGIN_STOCKS: 1 },
-    providers: { stocks: ['plugin'] },
     plugins: 'phone-only.json',
     load: {
       textsVisible: ['Stock Preferences'],
@@ -6632,13 +6024,12 @@ export const SCENARIOS: Scenario[] = [
     panel: { kinds: [PANEL_WEATHER, PANEL_CALENDAR], off: false },
   },
   {
-    // with plugins off the calendar select drops to its one option, and the panel still lists both
-    // kinds, opening on the line to turn plugins on, with the built-in plugins marked off. with no
-    // openUrl the store plugin is plain text
+    // with plugins off the panel still lists both kinds, opening on the line to turn plugins on, with
+    // the built-in plugins marked off. with no openUrl the store plugin is plain text
     name: 'panel-plugins-off',
     defines: { PLUGIN_WEATHER: 1, PLUGIN_CALENDAR: 1 },
     plugins: 'plugins-off.json',
-    load: { hidden: ['CALENDAR_SOURCE'] },
+    load: {},
     panel: { kinds: [PANEL_WEATHER_OFF, PANEL_CALENDAR_OFF], off: true },
   },
   {
@@ -6746,6 +6137,28 @@ export const SCENARIOS: Scenario[] = [
     panel: { kinds: [PANEL_CRYPTO_NONE], off: false },
     pluginKinds: { crypto: 'missing' },
     pluginSuggestions: { crypto: { name: 'Stocks + Crypto', listing: STOCKS_CRYPTO_LISTING } },
+  },
+  {
+    // a face showing complication readings on a Pebble app with its Preferences plugin. the source note
+    // shows, and there is no supported plugins panel, since the picks are made in the Pebble app
+    name: 'readings-served',
+    face: 'readings-face',
+    defines: { PLUGIN_READINGS: 1 },
+    plugins: 'preferences.json',
+    load: { notesVisible: [READINGS_SOURCE_TEXT], notesHidden: [READINGS_NO_PLUGIN_TEXT] },
+    absent: [PANEL_SELECTOR],
+    pluginKinds: { readings: 'served' },
+  },
+  {
+    // the same face with every plugin disabled, which lists none. the note says to update the Pebble
+    // app or enable Preferences, with its warning badge, since no panel stands in for it
+    name: 'readings-plugins-off',
+    face: 'readings-face',
+    defines: { PLUGIN_READINGS: 1 },
+    plugins: 'plugins-off.json',
+    load: { notesVisible: [READINGS_NO_PLUGIN_TEXT], badged: [READINGS_NO_PLUGIN_TEXT], notesHidden: [READINGS_SOURCE_TEXT] },
+    absent: [PANEL_SELECTOR],
+    pluginKinds: { readings: 'off' },
   },
 ];
 &nbsp;
@@ -7992,7 +7405,7 @@ async function <span class="fstat-no" title="function not covered" >main(): Prom
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-21T22:54:26.303Z
+                at 2026-12-27T01:16:19.780Z
             </div>
         <script src="../prettify.js"></script>
         <script>
