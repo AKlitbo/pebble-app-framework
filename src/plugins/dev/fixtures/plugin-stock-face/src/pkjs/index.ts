@@ -6,9 +6,9 @@
  */
 import app from '../../../../../../ts/pkjs/app';
 import stocks from '../../../../../../ts/stock/feature';
-import clayConfig from './config';
+import settingsConfig from './config';
 
 app.startPebbleApp({
-  clayConfig,
+  settingsConfig,
   features: [stocks],
 });

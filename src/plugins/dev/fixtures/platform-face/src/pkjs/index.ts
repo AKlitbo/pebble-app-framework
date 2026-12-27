@@ -26,7 +26,7 @@ function themes(): FeatureHooks {
 }
 
 app.startPebbleApp({
-  clayConfig: [
+  settingsConfig: [
     {
       type: 'select',
       messageKey: 'CLOCK_WEEK_START',

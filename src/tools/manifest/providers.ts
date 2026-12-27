@@ -265,7 +265,7 @@ function checkSelectKey(kind: ProviderKind, list: string[], face: string, declar
   // plugin only kind has no choice to keep. the build adds the select key only beside a list that is
   // not plugin only, so this one is a key the face lists itself
   if (plugin?.selectKey && providerMode(list) === 'plugin' && declared.has(plugin.selectKey)) {
-    throw new ToolError(`${face}'s appinfo lists providers.${kind} as ["plugin"] and still declares ${plugin.selectKey}. A plugin only kind keeps no choice on the watch, so take ${plugin.selectKey} out of messageKeys and build with --clean`);
+    throw new ToolError(`${face}'s appinfo lists providers.${kind} as ["plugin"] and still declares ${plugin.selectKey}. A plugin only kind keeps no choice on the watch, so take ${plugin.selectKey} out of messageKeys`);
   }
 }
 
@@ -370,6 +370,29 @@ export function checkProviderKeys(providers: ProviderLists, messageKeys: unknown
     if (list) {
       checkKindKeys(kind, list, face, declared);
     }
+  }
+}
+
+/**
+ * Refuses a face's own settings page beside a weather provider that takes an API key.
+ *
+ * A Clay page keeps each provider's key and swaps them as the select moves, and a face's own page
+ * keeps none, so a switch there would send one provider's key to the next. A face with no weather
+ * list offers every provider, the keyed ones too, so it is refused the same way.
+ *
+ * @param providers The face's checked providers list, from readProviders.
+ * @param messageKeys The message keys the manifest carries, a list or a map.
+ * @param face The face the appinfo belongs to, which a refusal names.
+ */
+export function checkOwnPageProviders(providers: ProviderLists, messageKeys: unknown, face: string): void {
+  if (!keyNames(messageKeys).has(FEATURE_KEYS.weather)) {
+    return;
+  }
+
+  const keyed = providersOffered('weather', providers.weather).filter((provider) => provider.needsKey).map((provider) => provider.name);
+
+  if (keyed.length > 0) {
+    throw new ToolError(`${face}'s appinfo names a settingsPage, and its weather offers ${sentenceList(keyed)}, which ${keyed.length === 1 ? 'takes' : 'take'} an API key. A face's own settings page keeps no key for each provider, so list only providers that need none in providers.weather, such as ["plugin", "openmeteo"]`);
   }
 }
 

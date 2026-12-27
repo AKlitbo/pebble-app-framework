@@ -15,13 +15,13 @@ On the phone, the face sets `PLUGIN_READINGS` in its appinfo's `defines` and lis
 ```
 
 ```ts
-startPebbleApp({ clayConfig, features: [readings] });
+startPebbleApp({ settingsConfig, features: [readings] });
 ```
 
 The define brings `READINGS_STRIP` and `READINGS_REQUEST`, which the build adds to the face's message keys, and the build refuses the readings keys without it. `readings` on its own sends text only. A face that draws icons, or whose fonts hold other than printable ASCII, lists `readings.with` instead:
 
 ```ts
-startPebbleApp({ clayConfig, features: [readings.with({
+startPebbleApp({ settingsConfig, features: [readings.with({
   iconSize: { w: 14, h: 14 },
   labelChars: "[A-Z0-9 /.'+:-]",
   valueChars: '[ -~°]',
@@ -59,7 +59,7 @@ readings_store_subscribe(redraw);
 A face can let the wearer build their own panels, each showing up to three fields of one instance of any installed plugin's source, such as a home plugin's garage door, or following one of the Pebble app's complications. The wearer builds them in the face's layout builder, keeps them in a library they can import and export as JSON, and places them at any size the face draws.
 
 ```ts
-startPebbleApp({ clayConfig, features: [readings.with({ iconSize: { w: 14, h: 14 }, pluginPanels: true })] });
+startPebbleApp({ settingsConfig, features: [readings.with({ iconSize: { w: 14, h: 14 }, pluginPanels: true })] });
 ```
 
 `pluginPanels` brings `READINGS_PANELS`, `READINGS_PANELS_KEPT`, and `READINGS_PANEL_LIBRARY`, and the settings pair, since the panels only come back to the phone in the settings reply. The face puts `pluginPanelRows()` from [`plugin-panels.ts`](../../src/ts/readings/plugin-panels.ts) on its page, and its builder uses the other parts there, as [Building Plugin Panels](settings-page.md#building-plugin-panels) covers.

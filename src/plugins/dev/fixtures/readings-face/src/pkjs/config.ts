@@ -7,7 +7,7 @@
 import { heading } from '../../../../../../ts/pkjs/config-rows';
 import type { ClayConfigItem } from '../../../../../../ts/clay/types';
 
-const clayConfig: ClayConfigItem[] = [
+const settingsConfig: ClayConfigItem[] = [
   heading('Page Check Readings'),
   {
     type: 'section',
@@ -26,4 +26,4 @@ const clayConfig: ClayConfigItem[] = [
   },
 ];
 
-export default clayConfig;
+export default settingsConfig;

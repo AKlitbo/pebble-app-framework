@@ -9,7 +9,7 @@ import { locationSection } from '../../../../../../ts/pkjs/config-builder';
 import { heading, select } from '../../../../../../ts/pkjs/config-rows';
 import type { ClayConfigItem } from '../../../../../../ts/clay/types';
 
-const clayConfig: ClayConfigItem[] = [
+const settingsConfig: ClayConfigItem[] = [
   heading('Page Check Core'),
   locationSection({ location: {} }) as ClayConfigItem,
   {
@@ -47,4 +47,4 @@ const clayConfig: ClayConfigItem[] = [
   },
 ];
 
-export default clayConfig;
+export default settingsConfig;

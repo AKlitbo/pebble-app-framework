@@ -23,6 +23,11 @@
  *            require only the providers the face lists for it, so the code of the rest stays out
  *            of the bundle. A face whose own code reaches past the plugin-sources or the
  *            face-providers index is refused first.
+ *   own page a face that names settingsPage in its appinfo has its own settings page app bundled,
+ *            gzipped, and split into base64 chunks by own-page.ts, with the pictures it asks for
+ *            split the same way. own-page/index.js is written again to carry them, and the loader
+ *            page config.html, which the manifest names as configPage, goes into each target's
+ *            sandbox. A face on Clay keeps tsc's null own-page/index.js and gets no config.html.
  *
  * The SDK's bundler starts at the face's entry and follows require from there, so an emitted file
  * nothing requires is left out of the bundle. The entries step relies on that. tsc emits
@@ -53,6 +58,8 @@ import type { ProviderKind, ProviderLists } from '../manifest/providers.ts';
 import { ENGINE, WORKSPACE } from '../shared/paths.ts';
 import { ToolError, exitCodeOf, reportFailure } from '../shared/tool-error.ts';
 import { isMainScript } from '../shared/entry.ts';
+import { buildOwnPage, describeOwnPage, writeLoaderPage, writeOwnPageEntry } from './own-page.ts';
+import type { OwnPageBuild, OwnPageReport } from './own-page.ts';
 
 const requireHost = createRequire(import.meta.url);
 
@@ -75,6 +82,7 @@ export interface FacePaths {
   pluginSources: string; // targets/<target>/emit/<framework folder>/ts/plugin-sources
   faceProviders: string; // targets/<target>/emit/<framework folder>/ts/face-providers
   appName: string;   // targets/<target>/emit/<framework folder>/ts/app-name
+  ownPage: string;   // targets/<target>/emit/<framework folder>/ts/own-page
   tsconfig: string;  // targets/<target>/tsconfig.pkjs.json (generated)
   skipDir: string;   // <sourceFace>/src/pkjs/clay/builder
 }
@@ -130,6 +138,7 @@ export function facePaths(target: string, sourceFace: string = target, place: Fa
     pluginSources: path.join(emit, ...engineRel.split('/'), 'ts', 'plugin-sources'),
     faceProviders: path.join(emit, ...engineRel.split('/'), 'ts', 'face-providers'),
     appName: path.join(emit, ...engineRel.split('/'), 'ts', 'app-name'),
+    ownPage: path.join(emit, ...engineRel.split('/'), 'ts', 'own-page'),
     tsconfig: path.join(sandbox, 'tsconfig.pkjs.json'),
     skipDir: path.join(faceSrc, 'clay', 'builder'),
   };
@@ -527,6 +536,8 @@ export interface GeneratedEntries {
   plugins: string[];
   /** Each list the phone bundle carries, as the build log names it, such as `weather plugin and openmeteo`. */
   providers: string[];
+  /** What the face's own settings page put in the phone code, or null for a face on Clay. */
+  ownPage: OwnPageReport | null;
 }
 
 /**
@@ -535,25 +546,26 @@ export interface GeneratedEntries {
  * tsc compiles every face's ts/ the same way, so a file that has to differ from face to face is
  * written over its compiled copy here. That is plugin-sources/index.js, which requires only the
  * plugin kinds the face's defines turn on, face-providers/index.js, which carries the providers the
- * face lists, the providers/index.js of each kind it lists, which requires their code alone, and
- * app-name/index.js, which carries the face's display name. Each has a writer of its own, and this
- * runs them in turn. It runs after the compile, and before the emit tree goes into a face's other
- * targets.
+ * face lists, the providers/index.js of each kind it lists, which requires their code alone,
+ * app-name/index.js, which carries the face's display name, and own-page/index.js, which carries a
+ * face's own settings page. Each has a writer of its own, and this runs them in turn. It runs after the
+ * compile, and before the emit tree goes into a face's other targets.
  *
  * @param p The paths for the target that compiled.
  * @param defines The face's defines, from readDefines.
  * @param providers The face's checked providers list, from readProviders. Left out, the face lists none.
  * @param appName The appinfo's displayName. Left out, the page heading falls back to its plain one.
+ * @param ownPage The face's own settings page, from buildOwnPage. Left out, the face opens its Clay page.
  * @return What was written, for the build's one line.
  */
-export function writeGeneratedEntries(p: FacePaths, defines: Defines, providers: ProviderLists = {}, appName: string | null = null): GeneratedEntries {
+export function writeGeneratedEntries(p: FacePaths, defines: Defines, providers: ProviderLists = {}, appName: string | null = null, ownPage: OwnPageBuild | null = null): GeneratedEntries {
   const plugins = writePluginSourcesEntry(p, pluginKindsOn(defines));
   const offered = writeFaceProvidersEntry(p, providers);
 
   writeProviderTables(p, providers);
   writeAppNameEntry(p, appName);
 
-  return { plugins, providers: offered };
+  return { plugins, providers: offered, ownPage: writeOwnPageEntry(p.ownPage, ownPage) };
 }
 
 /** What building a face's pkjs did, for the one line printed after it. */
@@ -567,25 +579,37 @@ export interface FaceBuild extends GeneratedEntries {
  *
  * Every step that changes the tree runs before the copy, so each target gets the same files. The
  * tree keeps the source's shape and each sandbox sits at the same depth, so they come out the same
- * byte for byte.
+ * byte for byte. Each target's sandbox gets the own page's loader, config.html, beside its emit/, or
+ * loses one an earlier build left when the face is on Clay.
  *
  * @param first The paths for the target that compiled.
  * @param rest The paths for every other target the face declares.
  * @param defines The face's defines, from readDefines.
  * @param providers The face's checked providers list, from readProviders. Left out, the face lists none.
  * @param appName The appinfo's displayName. Left out, the page heading falls back to its plain one.
+ * @param ownPage The face's own settings page, from buildOwnPage, or null for a face on Clay, whose
+ *   loader page an earlier build left is taken away. Left out, as clay-preview fills its emit, the
+ *   emitted page is the Clay one and each sandbox's loader page stays as the last build left it.
  * @return The generated components copied, and what writeGeneratedEntries wrote.
  */
-export function fillEmit(first: FacePaths, rest: FacePaths[], defines: Defines, providers: ProviderLists = {}, appName: string | null = null): Omit<FaceBuild, 'targets'> {
+export function fillEmit(first: FacePaths, rest: FacePaths[], defines: Defines, providers: ProviderLists = {}, appName: string | null = null, ownPage?: OwnPageBuild | null): Omit<FaceBuild, 'targets'> {
   const generated = copyGenerated(first);
 
   refuseDirectPluginImports(first);
 
-  const entries = writeGeneratedEntries(first, defines, providers, appName);
+  const entries = writeGeneratedEntries(first, defines, providers, appName, ownPage ?? null);
+
+  if (ownPage !== undefined) {
+    writeLoaderPage(first.sandbox, ownPage);
+  }
 
   for (const p of rest) {
     cleanEmit(p);
     fs.cpSync(first.emit, p.emit, { recursive: true });
+
+    if (ownPage !== undefined) {
+      writeLoaderPage(p.sandbox, ownPage);
+    }
   }
 
   return { generated, ...entries };
@@ -595,14 +619,15 @@ export function fillEmit(first: FacePaths, rest: FacePaths[], defines: Defines, 
  * Builds emit/ for every target a face declares.
  *
  * The first target compiles, and every other one gets a copy of its emit/. Only the compiling target
- * gets a tsconfig written.
+ * gets a tsconfig written. A face with its own settings page has it bundled after the compile, which
+ * esbuild does with its async API, so this settles once every target is filled in.
  *
  * @param face The face whose targets to build.
- * @param info The face's targets, defines, and providers, as paf build already read them. Left out, they are read here.
- * @return The targets built, the generated components copied, and the plugin kinds and providers
- *   built with.
+ * @param info The face's targets, defines, providers, and own page, as paf build already read them. Left out, they are read here.
+ * @return The targets built, the generated components copied, the plugin kinds and providers built
+ *   with, and what the face's own page put in the phone code.
  */
-export function buildFace(face: string, info: FaceBuildInfo = readFaceBuildInfo(face)): FaceBuild {
+export async function buildFace(face: string, info: FaceBuildInfo = readFaceBuildInfo(face)): Promise<FaceBuild> {
   const { targets, defines, providers } = info;
   const [first, ...rest] = targets.map((target) => facePaths(target, face));
 
@@ -610,16 +635,22 @@ export function buildFace(face: string, info: FaceBuildInfo = readFaceBuildInfo(
   writeTsconfig(face, first);
   compile(first);
 
-  return { targets, ...fillEmit(first, rest, defines, providers, info.appName ?? null) };
+  // the page is bundled after the compile so a refusal there leaves the same half-built emit/ a
+  // compile error does, and before the copy so every target carries it
+  const ownPage = info.settingsPage ? await buildOwnPage(info.settingsPage, face) : null;
+
+  return { targets, ...fillEmit(first, rest, defines, providers, info.appName ?? null, ownPage) };
 }
 
 /**
  * The one line that says what a face's pkjs build did.
  *
+ * A face with its own settings page gets a second line, from describeOwnPage, with the page's size.
+ *
  * @param face The face that was built.
  * @param built What buildFace returned for it.
  * @return The line, naming the targets, the plugin kinds, the providers the phone carries, the
- *   components copied.
+ *   components copied, and the own page's line after it for a face with one.
  */
 export function describeBuild(face: string, built: FaceBuild): string {
   const where = path.relative(ROOT, facePaths(built.targets[0], face).emitPkjs).split(path.sep).join('/');
@@ -627,10 +658,12 @@ export function describeBuild(face: string, built: FaceBuild): string {
   const plugins = built.plugins.length > 0 ? `with plugin ${built.plugins.join(', ')}` : 'without plugins';
   const offering = built.providers.length > 0 ? `, offering ${built.providers.join(', ')},` : '';
 
-  return `built emit/ for ${built.targets.join(', ')} ${plugins}${offering} and copied ${built.generated.length} generated components into ${where}/`;
+  const line = `built emit/ for ${built.targets.join(', ')} ${plugins}${offering} and copied ${built.generated.length} generated components into ${where}/`;
+
+  return built.ownPage ? `${line}\n${describeOwnPage(face, built.ownPage)}` : line;
 }
 
-function main(): void {
+async function main(): Promise<void> {
   try {
     const face = process.argv[2];
 
@@ -638,12 +671,14 @@ function main(): void {
       throw new ToolError('usage: node paf/tools/pkjs/build-pkjs.ts <face>, which paf build runs before every build');
     }
 
-    console.log(describeBuild(face, buildFace(face)));
+    console.log(describeBuild(face, await buildFace(face)));
   } catch (error) {
     reportFailure(error);
   }
 }
 
 if (isMainScript(import.meta)) {
-  main();
+  // a face's own settings page bundles through esbuild's async API, so the run ends on a promise, and
+  // main reports its own failure
+  void main();
 }

@@ -2,11 +2,11 @@
 
 The framework builds a face's settings page from a short description of what the face shows. `buildConfig` lays out the standard sections in a fixed order, from the theme picker to the stock tickers, and a face with a layout of its own builds the page from the same sections and a few row helpers. Beside the plain controls it gives every face a location search for weather and second clocks, a hidden store for a component's scratch state, and a generator that bundles a face's own editor, such as a drag and drop grid, into one Clay component file. The page is built with Clay and runs in the phone app's web view.
 
-The sections are in [`config-builder.ts`](../../src/ts/pkjs/config-builder.ts) and the row helpers in [`config-rows.ts`](../../src/ts/pkjs/config-rows.ts). The components are under `src/ts/clay/`, in [`location-component.ts`](../../src/ts/clay/location-component.ts) and [`hidden-store-component.ts`](../../src/ts/clay/hidden-store-component.ts), with the shared types in [`types.ts`](../../src/ts/clay/types.ts). The generator is [`generate-components.ts`](../../src/tools/clay-components/generate-components.ts) and its check is [`check-components.ts`](../../src/tools/clay-components/check-components.ts). [The Life of a Setting](life-of-a-setting.md), [The Phone Side](phone-side.md), and [Settings on the Watch](settings-on-the-watch.md) cover what happens once the wearer presses Save.
+The sections are in [`config-builder.ts`](../../src/ts/pkjs/config-builder.ts) and the row helpers in [`config-rows.ts`](../../src/ts/pkjs/config-rows.ts). The components are under `src/ts/clay/`, in [`location-component.ts`](../../src/ts/clay/location-component.ts) and [`hidden-store-component.ts`](../../src/ts/clay/hidden-store-component.ts), with the shared types in [`types.ts`](../../src/ts/clay/types.ts). The generator is [`generate-components.ts`](../../src/tools/clay-components/generate-components.ts) and its check is [`check-components.ts`](../../src/tools/clay-components/check-components.ts). [The Life of a Setting](life-of-a-setting.md), [The Phone Side](phone-side.md), and [Settings on the Watch](settings-on-the-watch.md) cover what happens once the wearer presses Save. [A Face's Own Settings Page](own-settings-page.md) covers a face that brings its own app in place of Clay.
 
 ## Building the Page from Sections
 
-A face describes its page and `buildConfig` returns the Clay config array, which the face hands to `startPebbleApp` as `clayConfig`:
+A face describes its page and `buildConfig` returns the Clay config array, which the face hands to `startPebbleApp` as `settingsConfig`:
 
 ```ts
 import buildConfig from '../../paf/ts/pkjs/config-builder';
@@ -156,7 +156,7 @@ A Clay component is an object that Clay turns into one kind of row, with the par
 
 ```ts
 app.startPebbleApp({
-  clayConfig,
+  settingsConfig,
   components: [gridEditor],
   features: [weather],
 });

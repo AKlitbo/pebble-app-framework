@@ -22,6 +22,9 @@
  * real provider files, and follow the requires of a real compiled tree, since one import of a
  * provider outside its table would bring it back into every face with nothing to say so.
  *
+ * A face with its own settings page has its chunks and its loader page written before the copy, so a
+ * face's other targets carry them too, and a face back on Clay loses a loader page an earlier build left.
+ *
  * A face no unit holds, such as the dev plugin's page check fixture, gives its own root, folder, and
  * sandbox, which is how the compiled tree above is made. The last spec pins that a sandbox at
  * targets/<target> climbs back with ../.. as every real face's does.
@@ -33,6 +36,7 @@ import path from 'node:path';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, test, expect } from 'vitest';
 import { appNameSource, bundledProviders, cleanEmit, compile, faceProvidersSource, facePaths, fillEmit, findGenerated, pluginIndexSource, providerTableSource, refuseDirectPluginImports, requires, writeGeneratedEntries, writeTsconfig } from './build-pkjs';
 import type { FacePaths, TableKind } from './build-pkjs';
+import type { OwnPageBuild } from './own-page';
 import { PLUGIN_KINDS, pluginKindsOn } from '../manifest/plugin-kinds';
 import * as pluginEntry from '../../ts/plugin-sources/index';
 import { PROVIDERS } from '../manifest/providers';
@@ -54,6 +58,7 @@ const FIXTURE_PATHS: FacePaths = {
   pluginSources: path.join(FIXTURE, 'targets', 'face', 'emit', 'ts', 'plugin-sources'),
   faceProviders: path.join(FIXTURE, 'targets', 'face', 'emit', 'ts', 'face-providers'),
   appName: path.join(FIXTURE, 'targets', 'face', 'emit', 'ts', 'app-name'),
+  ownPage: path.join(FIXTURE, 'targets', 'face', 'emit', 'ts', 'own-page'),
   tsconfig: path.join(FIXTURE, 'targets', 'face', 'tsconfig.pkjs.json'),
   skipDir: path.join(FIXTURE_SRC, 'clay', 'builder'),
 };
@@ -137,6 +142,7 @@ describe('the entries step', () => {
       pluginSources: path.join(emit, 'paf', 'ts', 'plugin-sources'),
       faceProviders: path.join(emit, 'paf', 'ts', 'face-providers'),
       appName: path.join(emit, 'paf', 'ts', 'app-name'),
+      ownPage: path.join(emit, 'paf', 'ts', 'own-page'),
     };
   }
 
@@ -373,6 +379,43 @@ describe('the entries step', () => {
       const result = [first, second].map((paths) => [...kindsReached(paths), providersFolder(paths)]);
 
       expect(result).toEqual([[true, false, { 'index.js': 'written', 'narrow.js': 'other' }], [true, false, { 'index.js': 'written', 'narrow.js': 'other' }]]);
+    });
+
+    /** A face's other targets need the page's chunks and the loader too, or their settings page opens on a missing file. */
+    test('gives every target the own page\'s chunks and its loader page', () => {
+      const first = compiledTarget('face');
+      const second = targetPaths('face-app');
+      const ownPage: OwnPageBuild = { chunks: { page: ['AAAA'], assets: {} }, gzipped: 3, assetBytes: 0, loader: '<!doctype html>' };
+
+      fillEmit(first, [second], {}, {}, null, ownPage);
+
+      const result = [first, second].map((paths) => [fs.readFileSync(path.join(paths.ownPage, 'index.js'), 'utf8').includes('"AAAA"'), fs.readFileSync(path.join(paths.sandbox, 'config.html'), 'utf8')]);
+
+      expect(result).toEqual([[true, '<!doctype html>'], [true, '<!doctype html>']]);
+    });
+
+    /** clay-preview fills the same sandbox with no page of its own, and taking the loader away there would leave the next pebble build naming a missing configPage. */
+    test('leaves the loader page alone when the build says nothing of a page', () => {
+      const first = compiledTarget('face');
+
+      fs.writeFileSync(path.join(first.sandbox, 'config.html'), '<!doctype html>');
+      fillEmit(first, [], {});
+
+      const result = fs.existsSync(path.join(first.sandbox, 'config.html'));
+
+      expect(result).toBe(true);
+    });
+
+    /** A face moved back to Clay would otherwise keep a loader page beside a manifest that no longer names it. */
+    test('takes away a loader page an earlier build left for a face now on Clay', () => {
+      const first = compiledTarget('face');
+
+      fs.writeFileSync(path.join(first.sandbox, 'config.html'), '<!doctype html>');
+      fillEmit(first, [], {}, {}, null, null);
+
+      const result = fs.existsSync(path.join(first.sandbox, 'config.html'));
+
+      expect(result).toBe(false);
     });
   });
 });

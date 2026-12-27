@@ -29,6 +29,11 @@ import { createSettingsAsk } from './settings-ask';
 import { getConfig, readValue } from './settings-store';
 import { addProviderKeys, fileSavedRows, forgetOwners, hasKeyRows, keysForOpen, loadProviderKeys, mergeProviderKeys, recordOwners, saveProviderKeys, takePageKeys } from './provider-keys';
 import { WIRE_CAPS } from './wire';
+import { createSettingsHost, isHostRequest } from './settings-host';
+import type { HostOpened, SettingsHost } from './settings-host';
+import { searchPlaces } from './place-search';
+import { request } from './request';
+import { ownPage } from '../own-page';
 import { faceProviders } from '../face-providers';
 import { keepPluginTexts } from './plugin-texts';
 import type { Feature, FeatureHooks, ProviderLists } from './feature';
@@ -38,7 +43,7 @@ import type { ClayConfigItem } from '../clay/types';
 
 /** The options a face hands startPebbleApp. */
 export interface StartOptions {
-  clayConfig: ClayConfigItem[];
+  settingsConfig: ClayConfigItem[];
   components?: unknown[];
   /**
    * The face's own code for its settings page, which runs after the framework's. Write it as a
@@ -57,6 +62,9 @@ export interface StartOptions {
 
 // how long after the config page closes a changed setting waits to refetch
 export const SETTINGS_REFETCH_DELAY_MS = 250;
+
+/** The page an older Pebble app opens for a face with its own settings page, since it has no bridge for one. */
+export const OLD_APP_PAGE = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Settings</title></head><body style="font-family:sans-serif;padding:24px"><p>Update the Pebble app to change these settings.</p></body></html>';
 
 /**
  * Walks the Clay config items and builds a map from each item's message key to its
@@ -229,23 +237,23 @@ export interface BuiltPage {
 export function prepareSettingsPage(clay: InstanceType<ClayConstructor>, options: StartOptions, features: FeatureHooks[], built: BuiltPage): void {
   runFeatureHooks(features, 'configOpened', (feature) => feature.configOpened?.());
 
-  const clayConfig = options.clayConfig;
+  const settingsConfig = options.settingsConfig;
 
   // a face whose features bring no page hook, and whose page has no API key row to keep a key per
   // provider in, opens the page Clay was built with, untouched
-  if (!features.some((feature) => typeof feature.page === 'function') && !hasKeyRows(clayConfig)) {
+  if (!features.some((feature) => typeof feature.page === 'function') && !hasKeyRows(settingsConfig)) {
     return;
   }
 
   const brought = features.reduce((all: unknown[], feature) => all.concat(Array.isArray(feature.components) ? feature.components : []), []);
 
   try {
-    const folded = settledPage(foldFeatures(clayConfig, features));
+    const folded = settledPage(foldFeatures(settingsConfig, features));
 
     // each key row opens with the key the phone holds for every provider of its select. the saved
     // row is filed under the provider it belongs to first, and a saved key with no entry of its own
     // is filed under the provider saved beside it
-    addProviderKeys(folded, keysForOpen(loadProviderKeys(localStorage), getConfig(), collectDefaults(clayConfig), folded));
+    addProviderKeys(folded, keysForOpen(loadProviderKeys(localStorage), getConfig(), collectDefaults(settingsConfig), folded));
 
     fitComponents(clay, brought, folded);
 
@@ -373,12 +381,12 @@ function timezoneFieldsIn(items: ClayConfigItem[], messageKeys: any): Array<{ na
  *
  * @param dict The settings dict Clay built from a save.
  * @param messageKeys The face's message_keys map.
- * @param clayConfig The face's settings page, which marks the timezone fields.
+ * @param settingsConfig The face's settings page, which marks the timezone fields.
  * @param nowMs The time to read each zone's offset at.
  * @return The same dict, with each timezone field rewritten.
  */
-export function retimeSettings(dict: AppMessageDict, messageKeys: any, clayConfig: ClayConfigItem[], nowMs: number): AppMessageDict {
-  timezoneFieldsIn(clayConfig, messageKeys).forEach((field) => {
+export function retimeSettings(dict: AppMessageDict, messageKeys: any, settingsConfig: ClayConfigItem[], nowMs: number): AppMessageDict {
+  timezoneFieldsIn(settingsConfig, messageKeys).forEach((field) => {
     if (typeof dict[field.key] !== 'string') {
       return;
     }
@@ -437,12 +445,12 @@ function sliderPrecisions(items: ClayConfigItem[], into: Record<string, number> 
  * renamed or dropped has no key, and Clay would send it under one called `undefined0`.
  *
  * @param config The settings as Clay stored them.
- * @param clayConfig The face's settings page, which holds each slider's step.
+ * @param settingsConfig The face's settings page, which holds each slider's step.
  * @param messageKeys The face's message_keys map.
  * @return The settings wrapped the way the settings page returns them.
  */
-export function wrapStoredConfig(config: Record<string, any>, clayConfig: ClayConfigItem[], messageKeys: any): Record<string, any> {
-  const precisions = sliderPrecisions(clayConfig);
+export function wrapStoredConfig(config: Record<string, any>, settingsConfig: ClayConfigItem[], messageKeys: any): Record<string, any> {
+  const precisions = sliderPrecisions(settingsConfig);
   const wrapped: Record<string, any> = {};
 
   Object.keys(config).forEach((name) => {
@@ -551,13 +559,13 @@ export function seedValue(type: string, value: any): any {
  *
  * @param messageKeys The face's message_keys map.
  * @param payload The watch's AppMessage payload to seed from.
- * @param clayConfig The face's settings page, which says what each key holds.
+ * @param settingsConfig The face's settings page, which says what each key holds.
  * @param features The started features, whose seeded hooks run before the save. Left out, none run.
  */
-export function seedConfigFromWatch(messageKeys: any, payload: any, clayConfig: ClayConfigItem[], features: FeatureHooks[] = []): void {
+export function seedConfigFromWatch(messageKeys: any, payload: any, settingsConfig: ClayConfigItem[], features: FeatureHooks[] = []): void {
   const config = getConfig();
-  const types = itemTypes(clayConfig);
-  const precisions = sliderPrecisions(clayConfig);
+  const types = itemTypes(settingsConfig);
+  const precisions = sliderPrecisions(settingsConfig);
 
   Object.keys(types).forEach((name) => {
     const messageKey = keyIdFor(messageKeys, name);
@@ -584,7 +592,7 @@ export function seedConfigFromWatch(messageKeys: any, payload: any, clayConfig: 
   // shows its prompt to choose the city again, which is the only way the zone comes back.
   // a place the phone already saved is kept, since it still has its zone and writing over it would
   // lose the zone
-  timezoneFieldsIn(clayConfig, messageKeys).forEach((field) => {
+  timezoneFieldsIn(settingsConfig, messageKeys).forEach((field) => {
     if (config[field.name]) {
       return;
     }
@@ -736,7 +744,7 @@ export function createClay(options: StartOptions): InstanceType<ClayConstructor>
   // sends the saved settings itself so every send goes through the one queue
   checkCustomClay(options.customClay);
 
-  const page = settledPage(options.clayConfig);
+  const page = settledPage(options.settingsConfig);
   const clay = new Clay(page, pageCustomFn(page, options.customClay), { autoHandleEvents: false });
 
   // the framework's rules for the whole page go ahead of the face's components, so a face's component
@@ -780,6 +788,30 @@ function settledPage(page: unknown[]): ClayConfigItem[] {
 
   settleIntro(copy);
   return copy;
+}
+
+/**
+ * The page a face's own settings page opens with, the one a Clay page would be built from on this open.
+ *
+ * It is the face's page folded through each feature's page hook, with its intro settled, as
+ * prepareSettingsPage builds it for Clay.
+ * No Clay components are involved, since the face's own app draws every row. A fold that throws
+ * opens the page Clay was built with, as a Clay page does, since a page with no rows from the
+ * features is better than none. The settings host answers open with it, and the build's page probe
+ * reads a face's choices and defaults from it.
+ *
+ * @param options What the face handed startPebbleApp, as faceStart narrowed it.
+ * @param features The started features, the providers' own hooks last.
+ * @param built The page and the custom function Clay was built with.
+ * @return The page.
+ */
+export function ownSettingsPage(options: StartOptions, features: FeatureHooks[], built: BuiltPage): ClayConfigItem[] {
+  try {
+    return settledPage(foldFeatures(options.settingsConfig, features));
+  } catch (error) {
+    console.log('the features\' settings page threw, so the page opens without their rows: ' + error);
+    return built.config as ClayConfigItem[];
+  }
 }
 
 /** What a face's providers list makes of what the face hands startPebbleApp. */
@@ -842,11 +874,11 @@ export function faceStart(options: StartOptions, providers: FaceProviders | null
 
   // a previews function comes off the page before anything reads it, so no page built from it, and
   // no Clay, ever holds one. a face with none keeps its own options
-  const taken = takePreviewLoaders(options.clayConfig);
-  const own = taken.page === options.clayConfig ? options : { ...options, clayConfig: taken.page };
+  const taken = takePreviewLoaders(options.settingsConfig);
+  const own = taken.page === options.settingsConfig ? options : { ...options, settingsConfig: taken.page };
   const start = providers
     ? providers.start(own, collectDefaults)
-    : { options: own, defaults: collectDefaults(own.clayConfig), providers: null, hooks: [], seedSettled: () => false, launchSettled: () => false, fallbackPage: (config: unknown[]) => config };
+    : { options: own, defaults: collectDefaults(own.settingsConfig), providers: null, hooks: [], seedSettled: () => false, launchSettled: () => false, fallbackPage: (config: unknown[]) => config };
   const fallback = start.fallbackPage;
 
   // the fallback is a page the phone opens too, so its intro is settled once its rows are final
@@ -874,30 +906,30 @@ function startPebbleApp(faceOptions: StartOptions): void {
   // that lists none gets its own options back
   const start = faceStart(faceOptions);
   const options = start.options;
-  const clayConfig = options.clayConfig;
+  const settingsConfig = options.settingsConfig;
   const clay = createClay(options);
 
   // the page and the custom function Clay was built with, for a fold that cannot open. the face's
   // page goes in rather than Clay's copy, since Clay's has lost the intro's mark. a face that lists
   // providers falls back to that page with the providers' open pass run on it
-  const built: BuiltPage = { config: start.fallbackPage(clayConfig), customFn: clay.customFn };
+  const built: BuiltPage = { config: start.fallbackPage(settingsConfig), customFn: clay.customFn };
 
   // the defaults declared in config.ts, with the provider defaults the face's list sets
   const DEFAULTS = start.defaults;
 
   // whether the page has an API key row beside its provider select, so the phone keeps a key for each provider
-  const keyRows = hasKeyRows(clayConfig);
+  const keyRows = hasKeyRows(settingsConfig);
 
   // a key row saved with no owner on record is the provider's saved beside it, or the default's. it is
   // recorded now, so a later launch whose list moves the default moves the row from it
-  const owners = keyRows ? recordOwners(loadProviderKeys(localStorage), getConfig(), DEFAULTS, clayConfig) : null;
+  const owners = keyRows ? recordOwners(loadProviderKeys(localStorage), getConfig(), DEFAULTS, settingsConfig) : null;
 
   if (owners) {
     saveProviderKeys(localStorage, owners);
   }
 
   // the face's timezone fields, empty for a face that declares none
-  const timezoneFields = timezoneFieldsIn(clayConfig, messageKeys);
+  const timezoneFields = timezoneFieldsIn(settingsConfig, messageKeys);
 
   // the last string pushed for each timezone field, so a refresh only sends one whose offset moved
   let lastTimezoneValues: Record<string, string> = {};
@@ -970,7 +1002,7 @@ function startPebbleApp(faceOptions: StartOptions): void {
    * the unit the reading on the watch was fetched in and a save can be the wearer switching it.
    */
   function pageSettings(json: string, restore: boolean): AppMessageDict {
-    const dict = retimeSettings(clay.getSettings(json), messageKeys, clayConfig, Date.now());
+    const dict = retimeSettings(clay.getSettings(json), messageKeys, settingsConfig, Date.now());
 
     // getSettings has saved the new settings, so each feature reads them as they now stand
     eachFeature('settingsOut', (feature) => feature.settingsOut?.(dict));
@@ -985,9 +1017,10 @@ function startPebbleApp(faceOptions: StartOptions): void {
   /**
    * Sends a save or a restore from the settings page, and once the watch has it, records each
    * timezone field it carried. The next background push then leaves a zone the watch already holds
-   * alone rather than sending it again.
+   * alone rather than sending it again. onOk and onFail hear how the send settled, for a face's own
+   * settings page, which tries a commit again until the watch takes it.
    */
-  function sendPageSettings(json: string, restore: boolean): void {
+  function sendPageSettings(json: string, restore: boolean, onOk?: () => void, onFail?: () => void): void {
     const dict = pageSettings(json, restore);
 
     queueSend(dict, () => {
@@ -998,14 +1031,22 @@ function startPebbleApp(faceOptions: StartOptions): void {
           lastTimezoneValues[field.name] = value;
         }
       });
-    });
+
+      onOk?.();
+    }, onFail);
   }
 
   // one AppMessage may be in flight at a time, so every send is serialized through this queue
   const queueSend = createSendQueue((dict, onOk, onFail) => Pebble.sendAppMessage(dict, onOk, onFail));
 
-  // the launch ask for the watch's settings, which goes again only while the watch turns it away
-  const settingsAsk = createSettingsAsk(queueSend);
+  // the launch ask for the watch's settings, which goes again only while the watch turns it away. when
+  // it turns every ask away, saves a face's own page never committed go without the reply, and if the
+  // watch turns that away too, its next message tries them again
+  const settingsAsk = createSettingsAsk(queueSend, () => {
+    if (ownHost && ownHost.uncommitted()) {
+      ownHost.replay();
+    }
+  });
 
   // the features this face opted into, each started once with what the app shares. a face that
   // lists none never imports their code, so it stays out of that face's bundle. the providers' own
@@ -1040,6 +1081,119 @@ function startPebbleApp(faceOptions: StartOptions): void {
   let refreshTimer: ReturnType<typeof setInterval> | null = null;
   let refreshTick = 0;
 
+  /**
+   * Builds what a face's own settings page opens with: the page a Clay page would be built from this
+   * time, folded through the features and with each key row's keys filled in, the saved settings
+   * wrapped the way a Clay page hands them back, the defaults, and the watch's platform. A fold that
+   * throws opens the face's own page, as a Clay page does, since a page with no rows from the features
+   * is better than none.
+   */
+  function ownPageOpened(): HostOpened {
+    const page = ownSettingsPage(options, features, built);
+    const watch = typeof Pebble.getActiveWatchInfo === 'function' ? Pebble.getActiveWatchInfo() : null;
+
+    return {
+      page,
+      values: wrapStoredConfig(getConfig(), settingsConfig, messageKeys),
+      defaults: DEFAULTS,
+      platform: watch && typeof watch.platform === 'string' ? watch.platform : '',
+    };
+  }
+
+  /**
+   * Keeps a face's own settings page's values over the saved settings, the way a Clay save keeps
+   * them. Each value can come bare or wrapped as `{ value }`. The saved settings are merged first,
+   * since the page can send only the keys it holds, and Clay's getSettings writes over everything.
+   *
+   * The build refuses a face's own page beside a weather provider that takes an API key, so no key row
+   * reaches here and nothing files a key under its provider.
+   */
+  function ownPageStore(sent: Record<string, unknown>): AppMessageDict {
+    const merged: Record<string, any> = Object.assign({}, getConfig());
+
+    Object.keys(sent).forEach((name) => {
+      const value: any = sent[name];
+
+      merged[name] = value && typeof value === 'object' && !Array.isArray(value) && 'value' in value ? value.value : value;
+    });
+
+    return pageSettings(JSON.stringify(wrapStoredConfig(merged, settingsConfig, messageKeys)), false);
+  }
+
+  /**
+   * Sends the saved settings as a save from a face's own settings page, the way a Clay page's close
+   * sends them, then runs each feature's configSaved. While the page is still open each feature's
+   * configOpened runs again straight after, so the next commit in the same visit is compared against
+   * what this one saved rather than refetching for it a second time.
+   *
+   * The host asks for the hooks only on the first commit for a change. A commit going again, or one for
+   * saves an earlier run kept, finds no snapshot to compare against, since the features already ran
+   * their hooks or started on those settings, so each would refetch as if everything had moved.
+   */
+  function ownPageCommit(done: (ok: boolean) => void, hooks: boolean): void {
+    sendPageSettings(JSON.stringify(wrapStoredConfig(getConfig(), settingsConfig, messageKeys)), false, () => done(true), () => done(false));
+    start.launchSettled();
+
+    if (!hooks) {
+      return;
+    }
+
+    eachFeature('configSaved', (feature) => feature.configSaved?.());
+
+    if (pageOpen) {
+      eachFeature('configOpened', (feature) => feature.configOpened?.());
+    }
+  }
+
+  /** Hands a message from the page to the features, the first that answers taking it, and null when none does. */
+  function askFeatures(message: unknown): Promise<unknown> {
+    for (const feature of features) {
+      let answer: unknown;
+
+      try {
+        answer = feature.configMessage?.(message);
+      } catch (error) {
+        console.error('settings page message: a feature threw', error);
+        answer = undefined;
+      }
+
+      if (answer !== undefined) {
+        return Promise.resolve(answer);
+      }
+    }
+
+    return Promise.resolve(null);
+  }
+
+  // a face that names settingsPage gets the host in place of the Clay page. the build writes its app
+  // into own-page, and a face on Clay finds null there
+  const ownHost: SettingsHost | null = ownPage
+    ? createSettingsHost({
+      chunks: ownPage,
+      storage: localStorage,
+      visitOpened: () => {
+        pageOpen = true;
+        eachFeature('configOpened', (feature) => feature.configOpened?.());
+      },
+      visitClosed: () => {
+        pageOpen = false;
+      },
+      // the zones the watch dropped with the preview go again, since the push only sends a zone that moved
+      previewEnded: () => {
+        lastTimezoneValues = {};
+        pushTimezones();
+      },
+      open: ownPageOpened,
+      awaitingSettings: () => hasSettingsKeys && Object.keys(getConfig()).length === 0,
+      askSettings: () => settingsAsk.start({ [messageKeys.SETTINGS_REQUEST]: WIRE_CAPS.SETTINGS_REQUEST_FULL }),
+      store: ownPageStore,
+      commit: ownPageCommit,
+      send: (dict, done) => queueSend(dict, done, done),
+      previewKey: hasSettingsKeys ? messageKeys.SETTINGS_PREVIEW : undefined,
+      searchPlace: (text, timeZone) => searchPlaces(text, timeZone, request, Date.now()),
+    })
+    : null;
+
   /** Runs on the refresh timer. Pushes any timezone that moved, and lets each feature refresh. */
   function backgroundRefresh() {
     refreshTick++;
@@ -1068,6 +1222,11 @@ function startPebbleApp(faceOptions: StartOptions): void {
     pushTimezones();
     eachFeature('ready', (feature) => feature.ready?.());
 
+    // a face with no settings keys gets no settings reply, so saves an earlier run never committed go now
+    if (ownHost && !hasSettingsKeys && ownHost.uncommitted()) {
+      ownHost.replay();
+    }
+
     // the timer dies when the JS is suspended so re-arm it fresh on every ready
     if (refreshTimer) {
       clearInterval(refreshTimer);
@@ -1080,8 +1239,15 @@ function startPebbleApp(faceOptions: StartOptions): void {
   Pebble.addEventListener('appmessage', (event) => {
     // the phone app keys the message by name, so it gets its numbers before anything reads it
     const payload: Record<string, number | string> = payloadByKeyId(messageKeys, event.payload || {});
+    const settingsReply = hasSettingsKeys && messageKeys.SETTINGS_REQUEST in payload;
 
     eachFeature('message', (feature) => feature.message?.(payload));
+
+    // a message shows the watch is listening, so a commit it turned away goes again. the settings reply
+    // sends any commit waiting itself, so it is left to that
+    if (ownHost && !settingsReply) {
+      ownHost.retryFailed();
+    }
 
     unanswered.forEach((name) => {
       if (messageKeys[name] in payload && warnedRequests.indexOf(name) === -1) {
@@ -1100,10 +1266,10 @@ function startPebbleApp(faceOptions: StartOptions): void {
         saveProviderKeys(localStorage, forgetOwners(loadProviderKeys(localStorage)));
       }
 
-      seedConfigFromWatch(messageKeys, from, clayConfig, features);
+      seedConfigFromWatch(messageKeys, from, settingsConfig, features);
 
       if (keyRows) {
-        saveProviderKeys(localStorage, fileSavedRows(loadProviderKeys(localStorage), getConfig(), DEFAULTS, clayConfig));
+        saveProviderKeys(localStorage, fileSavedRows(loadProviderKeys(localStorage), getConfig(), DEFAULTS, settingsConfig));
       }
 
       // the watch sent back a value the face's providers list no longer allows, such as a provider
@@ -1111,13 +1277,13 @@ function startPebbleApp(faceOptions: StartOptions): void {
       // it hears the settled settings the way a restore sends them, or the two would disagree until
       // the next save
       if (start.seedSettled()) {
-        sendPageSettings(JSON.stringify(wrapStoredConfig(getConfig(), clayConfig, messageKeys)), true);
+        sendPageSettings(JSON.stringify(wrapStoredConfig(getConfig(), settingsConfig, messageKeys)), true);
       }
     };
 
     // the watch's reply to our SETTINGS_REQUEST carries the request key back as its marker, so a
     // face is recognized whichever settings it declares
-    if (hasSettingsKeys && messageKeys.SETTINGS_REQUEST in payload) {
+    if (settingsReply) {
       // a repeat of the reply is dropped. with an empty phone, the first reply seeds the phone from the
       // watch, and a second would find the phone has settings and restore them to the watch
       // that restore sends the watch its own values and writes flash for nothing
@@ -1135,7 +1301,10 @@ function startPebbleApp(faceOptions: StartOptions): void {
         // restore the watch from our saved config using the same dict a Save would send. it carries
         // whatever the settle at launch changed, so that has nothing left to send
         start.launchSettled();
-        sendPageSettings(JSON.stringify(wrapStoredConfig(config, clayConfig, messageKeys)), true);
+        sendPageSettings(JSON.stringify(wrapStoredConfig(config, settingsConfig, messageKeys)), true);
+
+        // the restore stands in for a commit a face's own page still owed
+        ownHost?.restored();
       } else if (!phoneHasConfig) {
         // nothing saved on the phone yet so recover it from the watch instead. the features
         // fetched on ready with the defaults, so each one whose settings the seed moved refetches,
@@ -1157,18 +1326,34 @@ function startPebbleApp(faceOptions: StartOptions): void {
         // them, or it would keep the dropped provider until the next save
         // the reply proves the face is listening, so a zones push the watch turned away on ready
         // goes again. the settled restore carries every zone already, so it goes alone then
-        if (start.launchSettled()) {
-          sendPageSettings(JSON.stringify(wrapStoredConfig(config, clayConfig, messageKeys)), true);
+        // a face's own page with saves the watch has not had as a commit, from a run stopped before it
+        // committed or from this one, sends the saved settings as that commit now. it carries the
+        // settled settings and every zone too
+        if (ownHost && ownHost.uncommitted()) {
+          start.launchSettled();
+          ownHost.replay();
+        } else if (start.launchSettled()) {
+          sendPageSettings(JSON.stringify(wrapStoredConfig(config, settingsConfig, messageKeys)), true);
         } else {
           pushTimezones();
         }
       }
+
+      // an open that waited on these settings after a reinstall answers now
+      ownHost?.settingsArrived();
     }
   });
 
   // the page's settings are saved once it closes, so each feature captures the values it cares
   // about here while the old ones are still in place, and then the features change the page
+  // a face with its own page never gets this event from a current Pebble app, which opens the loader
+  // straight from the pbw. an older app still fires it, and that app has no bridge for the page
   Pebble.addEventListener('showConfiguration', () => {
+    if (ownHost) {
+      Pebble.openURL('data:text/html;charset=utf-8,' + encodeURIComponent(OLD_APP_PAGE));
+      return;
+    }
+
     pageOpen = true;
     prepareSettingsPage(clay, options, features, built);
 
@@ -1178,35 +1363,34 @@ function startPebbleApp(faceOptions: StartOptions): void {
 
   // the open settings page can ask the phone code something, such as to read one plugin while the
   // wearer looks at it. the first feature that answers takes the message, and the page waits for the
-  // promise it gets back. a page asking something no feature answers gets null, so its promise settles
+  // promise it gets back. a page asking something no feature answers gets null, so its promise settles.
+  // a face's own page asks the host for the host's own methods, and anything else goes to the features
+  // the same way
   Pebble.addEventListener('configmessage', (event) => {
     if (!event || typeof event.respond !== 'function') {
       return;
     }
 
     const respond = event.respond.bind(event);
-    let answer: unknown;
 
-    for (const feature of features) {
-      try {
-        answer = feature.configMessage?.(event.data);
-      } catch (error) {
-        console.error('settings page message: a feature threw', error);
-        answer = undefined;
-      }
-
-      if (answer !== undefined) {
-        break;
-      }
+    if (ownHost && isHostRequest(event.data)) {
+      ownHost.answer(event.data, respond);
+      return;
     }
 
-    Promise.resolve(answer).then((reply) => respond(reply === undefined ? null : reply), (error: unknown) => {
+    askFeatures(event.data).then((reply) => respond(reply === undefined ? null : reply), (error: unknown) => {
       console.error('settings page message: an answer failed', error);
       respond(null);
     });
   });
 
   Pebble.addEventListener('webviewclosed', (event) => {
+    // a face's own page saves as it goes, so its close only ends the visit
+    if (ownHost) {
+      ownHost.closed();
+      return;
+    }
+
     pageOpen = false;
 
     if (!event || !event.response) {
@@ -1233,7 +1417,7 @@ function startPebbleApp(faceOptions: StartOptions): void {
     // the keys the page sent go over the ones held, and the saved key row files the picked provider's.
     // a face with no key row keeps nothing, so its saves write nothing here
     if (keyRows) {
-      saveProviderKeys(localStorage, fileSavedRows(mergeProviderKeys(loadProviderKeys(localStorage), taken.keys), getConfig(), DEFAULTS, clayConfig));
+      saveProviderKeys(localStorage, fileSavedRows(mergeProviderKeys(loadProviderKeys(localStorage), taken.keys), getConfig(), DEFAULTS, settingsConfig));
     }
 
     // the save carries every setting, the ones the settle at launch changed included, so the settings

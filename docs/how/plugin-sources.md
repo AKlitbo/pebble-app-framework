@@ -16,7 +16,7 @@ A face turns plugins on one kind of data at a time, in its appinfo's `defines`. 
 ```
 
 ```ts
-app.startPebbleApp({ clayConfig, features: [weather, calendar] });
+app.startPebbleApp({ settingsConfig, features: [weather, calendar] });
 ```
 
 | Define | What It Reads | Keys It Brings | Select Key | Permission |
@@ -151,7 +151,7 @@ The panel's headings are in [`directory.ts`](../../src/ts/plugin-sources/directo
 
 ```ts
 startPebbleApp({
-  clayConfig,
+  settingsConfig,
   features: [weather],
   pluginTexts: {
     weather: { permissionDenied: "My Face needs Location to read the Pebble app's weather. Allow it in the Pebble app." },
@@ -278,7 +278,7 @@ A face with no settings of its own passes an empty page, and takes its weather f
 ```
 
 ```ts
-app.startPebbleApp({ clayConfig: [], features: [weather] });
+app.startPebbleApp({ settingsConfig: [], features: [weather] });
 ```
 
 The define and the weather feature bring the four weather keys, so it lists no message keys of its own. Its page holds only the weather's notes and the supported plugins panel. It has no unit setting, so it shows the weather in the plugin's unit, and keeps nothing on the watch for a reset, since it has no choice to keep.

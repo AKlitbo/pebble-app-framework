@@ -14,7 +14,7 @@ const builderSections = [
   weatherSection({ weather: {} }),
 ].filter((section): section is ClayConfigItem => section !== null);
 
-const clayConfig: ClayConfigItem[] = [
+const settingsConfig: ClayConfigItem[] = [
   heading('Page Check'),
   ...builderSections,
   {
@@ -23,4 +23,4 @@ const clayConfig: ClayConfigItem[] = [
   },
 ];
 
-export default clayConfig;
+export default settingsConfig;

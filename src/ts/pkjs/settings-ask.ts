@@ -35,9 +35,11 @@ export interface SettingsAsk {
  * never doubles the asks that follow.
  *
  * @param queueSend The queue every send goes through.
+ * @param gaveUp Called when the watch has turned away every ask of a run, so saves waiting on the
+ * reply can go without it.
  * @return The ask, ready to start on ready.
  */
-export function createSettingsAsk(queueSend: QueueSendFn): SettingsAsk {
+export function createSettingsAsk(queueSend: QueueSendFn, gaveUp?: () => void): SettingsAsk {
   // bumped on every start, so a callback from an earlier run does nothing
   let run = 0;
   let replied = false;
@@ -58,6 +60,7 @@ export function createSettingsAsk(queueSend: QueueSendFn): SettingsAsk {
 
       if (asksLeft === 0) {
         console.log('settings: the watch turned away every ask for its settings');
+        gaveUp?.();
         return;
       }
 

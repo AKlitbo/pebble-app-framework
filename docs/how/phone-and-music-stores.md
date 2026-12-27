@@ -16,7 +16,7 @@ On the phone, the face sets `PLUGIN_PHONE` or `PLUGIN_MUSIC` in its appinfo's `d
 ```
 
 ```ts
-startPebbleApp({ clayConfig, features: [phone, music] });
+startPebbleApp({ settingsConfig, features: [phone, music] });
 ```
 
 Each define brings the keys its store needs, `PHONE_BATTERY` and `PHONE_REQUEST` for the battery, and `MUSIC_TITLE`, `MUSIC_ARTIST`, `MUSIC_PLAYING`, and `MUSIC_REQUEST` for now playing, and the build adds them to the face's message keys. A sandbox whose keys change that way builds clean on its own. The build refuses any of those keys without the define, since only the plugin fills them.
@@ -59,7 +59,7 @@ The phone sends the whole percent only when it changes, so a Wi-Fi switch with t
 A face that shows the track's art starts the phone feature with the largest size its panel draws, and adds a `music_store_deinit()` to its own deinit:
 
 ```ts
-startPebbleApp({ clayConfig, features: [music.withArtwork({ w: 40, h: 40 })] });
+startPebbleApp({ settingsConfig, features: [music.withArtwork({ w: 40, h: 40 })] });
 ```
 
 ```c

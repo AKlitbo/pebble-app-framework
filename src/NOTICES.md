@@ -13,3 +13,11 @@ The iCal reader, for a plugin app that reads an iCal feed. A face ships none of 
 The MPL covers ical.js and nothing else here. Section 1.10 of that licence says a file carrying none of its code is not a modification of it, so the rest of the framework stays under its own terms. A plugin app's `plugin.js` is a bundle that carries ical.js unchanged beside the plugin's own code, which is distributing ical.js in executable form. Section 3.2 asks that its source be available and its licence named, which the source above and this notice do. The MPL 2.0 is also compatible with the AGPL through its secondary licence provision.
 
 Refer to the source above for the full terms.
+
+## fflate
+
+The inflate a face's own settings page falls back on, in a web view too old to unzip the page itself. A face on its Clay page ships none of it.
+
+- **Source:** <https://github.com/101arrowz/fflate>
+- **Licence:** MIT. The full text ships in the package at `node_modules/fflate/LICENSE`
+- **What a Face with Its Own Settings Page Ships:** fflate's `gunzipSync` and the code it reaches, bundled unchanged into the loader script inside the pbw's `config.html`. The script opens with fflate's whole licence as a comment, read from the installed package as the face builds, so the copyright and permission notice travel with the code

@@ -8,7 +8,7 @@ import { heading } from '../../../../../../ts/pkjs/config-rows';
 import { pluginPanelRows } from '../../../../../../ts/readings/plugin-panels';
 import type { ClayConfigItem } from '../../../../../../ts/clay/types';
 
-const clayConfig: ClayConfigItem[] = [
+const settingsConfig: ClayConfigItem[] = [
   heading('Page Check Panels'),
   {
     type: 'section',
@@ -28,4 +28,4 @@ const clayConfig: ClayConfigItem[] = [
   },
 ];
 
-export default clayConfig;
+export default settingsConfig;

@@ -408,7 +408,7 @@ export function faceProvidersFor(written: WrittenProviders): FaceProviders {
   }
 
   function start(options: StartOptions, collect: (items: ClayConfigItem[]) => Record<string, unknown>): Omit<FaceStart, 'previewLoaders'> {
-    const own = options.clayConfig;
+    const own = options.settingsConfig;
     const narrowed = narrow(own);
     const defaults = collect(narrowed);
 
@@ -442,7 +442,7 @@ export function faceProvidersFor(written: WrittenProviders): FaceProviders {
     };
 
     return {
-      options: { ...options, clayConfig: narrowed },
+      options: { ...options, settingsConfig: narrowed },
       defaults,
       providers: lists,
       hooks: [hooks],

@@ -10,7 +10,7 @@ The face imports `weather` from `ts/weather/feature` and lists it when it starts
 
 ```ts
 app.startPebbleApp({
-  clayConfig,
+  settingsConfig,
   features: [weather],
 });
 ```

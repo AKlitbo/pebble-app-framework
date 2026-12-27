@@ -222,7 +222,7 @@ describe('choiceCounts', () => {
 
 /** A page as the checks see it, on emery, opened as the face handed it over. */
 function pageOf(config: unknown[], extra: Partial<CheckedPage> = {}): CheckedPage {
-  return { platform: 'emery', given: { clayConfig: config }, clay: { config }, features: [], start: { hooks: [] }, ...extra };
+  return { platform: 'emery', given: { settingsConfig: config }, clay: { config }, features: [], start: { hooks: [] }, ...extra };
 }
 
 /** An appinfo declaring the given keys, with no text defines unless some are given. */
@@ -421,7 +421,7 @@ describe('checkPage', () => {
 
     const call = () => check([page], appinfoOf(['CLOCK_DATE_FORMAT']));
 
-    expect(call).toThrow("my-face's settings page has a control on APPEARANCE_THEME, which its appinfo does not declare. Clay would send it under the key undefined0, which breaks every settings save. Add APPEARANCE_THEME to messageKeys and build with --clean, or take the control off the page");
+    expect(call).toThrow("my-face's settings page has a control on APPEARANCE_THEME, which its appinfo does not declare. Clay would send it under the key undefined0, which breaks every settings save. Add APPEARANCE_THEME to messageKeys, or take the control off the page");
   });
 
   /** A slot of an indexed key rides on the key's own id plus its index, so the key declared with its size covers it. */
@@ -740,7 +740,7 @@ describe('captureStart', () => {
    */
   test('hands back what the face passed to startPebbleApp', () => {
     const { host } = recordingHost();
-    const passed: StartOptions = { clayConfig: [{ type: 'heading', defaultValue: 'Page' }], components: ['layout'], customClay: 'reset' };
+    const passed: StartOptions = { settingsConfig: [{ type: 'heading', defaultValue: 'Page' }], components: ['layout'], customClay: 'reset' };
 
     const result = captureStart(host, () => host.startPebbleApp(passed));
 
@@ -751,7 +751,7 @@ describe('captureStart', () => {
   test('keeps the real startPebbleApp from running', () => {
     const { host, realCalls } = recordingHost();
 
-    captureStart(host, () => host.startPebbleApp({ clayConfig: [] }));
+    captureStart(host, () => host.startPebbleApp({ settingsConfig: [] }));
 
     expect(realCalls).toHaveLength(0);
   });
@@ -812,7 +812,7 @@ describe('startFacts', () => {
     fs.writeFileSync(path.join(appDir, 'app.js'), [
       'exports.default = { startPebbleApp() {} };',
       'exports.faceStart = (options) => ({ options, defaults: {}, providers: null, hooks: [], fallbackPage: (config) => config });',
-      "exports.createClay = (options) => ({ config: options.clayConfig || [], customFn: null, generateUrl: () => '' });",
+      "exports.createClay = (options) => ({ config: options.settingsConfig || [], customFn: null, generateUrl: () => '' });",
       'exports.prepareSettingsPage = () => {};',
       'exports.SETTINGS_REFETCH_DELAY_MS = 0;',
       '',
@@ -827,7 +827,7 @@ describe('startFacts', () => {
 
   /** A feature passed on a round watch alone still ships in the one pbw, so its keys have to be in it. */
   test('reads the features on every platform the face builds for', () => {
-    const paths = fakeSandbox(`${feature('rect', ['RECT_KEY'])}${feature('round', ['ROUND_KEY'])}app.startPebbleApp({ clayConfig: [], features: Pebble.platform === 'gabbro' ? [round] : [rect] });`);
+    const paths = fakeSandbox(`${feature('rect', ['RECT_KEY'])}${feature('round', ['ROUND_KEY'])}app.startPebbleApp({ settingsConfig: [], features: Pebble.platform === 'gabbro' ? [round] : [rect] });`);
 
     const result = startFacts(paths, 'face', [], ['emery', 'gabbro']);
 
@@ -836,7 +836,7 @@ describe('startFacts', () => {
 
   /** The phone runs the features of every call, so a second call's feature needs its keys too. */
   test('reads the features of every startPebbleApp call', () => {
-    const paths = fakeSandbox(`${feature('first', ['FIRST_KEY'])}${feature('second', ['SECOND_KEY'])}app.startPebbleApp({ clayConfig: [], features: [first] });\napp.startPebbleApp({ clayConfig: [], features: [second] });`);
+    const paths = fakeSandbox(`${feature('first', ['FIRST_KEY'])}${feature('second', ['SECOND_KEY'])}app.startPebbleApp({ settingsConfig: [], features: [first] });\napp.startPebbleApp({ settingsConfig: [], features: [second] });`);
 
     const result = startFacts(paths, 'face', [], ['emery']);
 
@@ -848,7 +848,7 @@ describe('startFacts', () => {
    * second feature would never show and its keys would be left out.
    */
   test('reads again with the keys it found until nothing new turns up', () => {
-    const paths = fakeSandbox(`${feature('base', ['BASE_KEY'])}${feature('extra', ['EXTRA_KEY'])}app.startPebbleApp({ clayConfig: [], features: keys.BASE_KEY === undefined ? [base] : [base, extra] });`);
+    const paths = fakeSandbox(`${feature('base', ['BASE_KEY'])}${feature('extra', ['EXTRA_KEY'])}app.startPebbleApp({ settingsConfig: [], features: keys.BASE_KEY === undefined ? [base] : [base, extra] });`);
 
     const result = startFacts(paths, 'face', ['SETTINGS_REQUEST'], ['emery']);
 
@@ -857,7 +857,7 @@ describe('startFacts', () => {
 
   /** A face whose features change with every key it is given would never settle, and the build cannot say what it ships. */
   test('refuses features that bring new keys on every read', () => {
-    const paths = fakeSandbox(`const count = Object.keys(keys).length;\nconst grow = () => ({});\ngrow.messageKeys = ['KEY_' + count];\napp.startPebbleApp({ clayConfig: [], features: [grow] });`);
+    const paths = fakeSandbox(`const count = Object.keys(keys).length;\nconst grow = () => ({});\ngrow.messageKeys = ['KEY_' + count];\napp.startPebbleApp({ settingsConfig: [], features: [grow] });`);
 
     const call = () => startFacts(paths, 'face', [], ['emery']);
 
@@ -878,7 +878,7 @@ describe('startFacts', () => {
    * so the build adds none, and the watch never sends the request the feature waits for.
    */
   test('refuses a feature that answers a request the keys do not carry, as the build loads the page', () => {
-    const paths = fakeSandbox("const wrapped = () => ({ requests: ['WEATHER_REQUEST'] });\napp.startPebbleApp({ clayConfig: [], features: [wrapped] });");
+    const paths = fakeSandbox("const wrapped = () => ({ requests: ['WEATHER_REQUEST'] });\napp.startPebbleApp({ settingsConfig: [], features: [wrapped] });");
 
     const call = () => loadAsPreview(paths, { SETTINGS_REQUEST: 10000 }, { face: 'my-face', checks: true, keysWhole: true });
 
@@ -887,7 +887,7 @@ describe('startFacts', () => {
 
   /** clay-preview and page-check open a page the build would refuse, so the refusal is the build's alone. */
   test('opens the same page without the build\'s checks', () => {
-    const paths = fakeSandbox("const wrapped = () => ({ requests: ['WEATHER_REQUEST'] });\napp.startPebbleApp({ clayConfig: [], features: [wrapped] });");
+    const paths = fakeSandbox("const wrapped = () => ({ requests: ['WEATHER_REQUEST'] });\napp.startPebbleApp({ settingsConfig: [], features: [wrapped] });");
 
     const result = loadAsPreview(paths, {}, { face: 'my-face', keysWhole: true });
 
@@ -897,7 +897,7 @@ describe('startFacts', () => {
   /** A face that starts later, in a callback, would build with none of its features' keys and no settings page, and nothing would say why. */
   test('warns when the face\'s code never calls startPebbleApp as it loads', () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
-    const paths = fakeSandbox('setTimeout(() => app.startPebbleApp({ clayConfig: [] }), 0);');
+    const paths = fakeSandbox('setTimeout(() => app.startPebbleApp({ settingsConfig: [] }), 0);');
 
     startFacts(paths, 'my-face', [], ['emery']);
 
@@ -911,7 +911,7 @@ describe('startFacts', () => {
    * end by itself.
    */
   test('holds a timer the face starts as it loads, so node still ends', () => {
-    const paths = fakeSandbox("setInterval(() => { process.stdout.write('tick'); }, 1);\nsetTimeout(() => { process.stdout.write('tock'); }, 1);\napp.startPebbleApp({ clayConfig: [], features: [] });");
+    const paths = fakeSandbox("setInterval(() => { process.stdout.write('tick'); }, 1);\nsetTimeout(() => { process.stdout.write('tock'); }, 1);\napp.startPebbleApp({ settingsConfig: [], features: [] });");
     const loader = pathToFileURL(path.join(import.meta.dirname, 'settings-page.ts')).href;
     const script = `import { startFacts } from ${JSON.stringify(loader)};\nconst result = startFacts(${JSON.stringify(paths)}, 'face', [], ['emery']);\nprocess.stdout.write(JSON.stringify(result));`;
 

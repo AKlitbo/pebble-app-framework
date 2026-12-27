@@ -9,7 +9,7 @@
 import app from '../../../../../../ts/pkjs/app';
 
 app.startPebbleApp({
-  clayConfig: [
+  settingsConfig: [
     { type: 'heading', defaultValue: 'Page Check Picker' },
     {
       type: 'section',

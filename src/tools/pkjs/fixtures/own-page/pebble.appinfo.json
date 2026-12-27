@@ -1,0 +1,8 @@
+{
+  "displayName": "Own Page",
+  "settingsPage": {
+    "entry": "src/settings/page.ts",
+    "assets": { "thumbs": "resources/thumbs", "round": "resources/round" },
+    "plugins": "page-plugins.ts"
+  }
+}

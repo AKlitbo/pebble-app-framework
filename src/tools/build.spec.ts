@@ -40,7 +40,7 @@ const PREPARED = {
 } as unknown as PreparedFace;
 
 /** The phone step's answer for the one target. */
-const BUILT = { targets: ['gridlock-face'], generated: [], icaljs: false, plugins: [], providers: [] };
+const BUILT = { targets: ['gridlock-face'], generated: [], icaljs: false, plugins: [], providers: [], ownPage: null };
 
 /** Steps that do nothing and pass, with the given ones in their place. */
 function stepsWith(given: Partial<BuildSteps> = {}): BuildSteps {

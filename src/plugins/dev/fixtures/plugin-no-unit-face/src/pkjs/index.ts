@@ -7,9 +7,9 @@
  */
 import app from '../../../../../../ts/pkjs/app';
 import weather from '../../../../../../ts/weather/feature';
-import clayConfig from '../../../no-unit-face/src/pkjs/config';
+import settingsConfig from '../../../no-unit-face/src/pkjs/config';
 
 app.startPebbleApp({
-  clayConfig,
+  settingsConfig,
   features: [weather],
 });

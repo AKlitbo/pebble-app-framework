@@ -6,7 +6,8 @@
  * sandbox with the keys those features need added, loads the settings page from that code, checks it
  * against the appinfo, and writes what the watch needs from it into each sandbox's
  * page/settings_page.h, then runs pebble build in each sandbox. The face project is one face, or a
- * family with its faces beside its core/.
+ * family with its faces beside its core/. A face that names its own settingsPage has the app built
+ * into its phone code and the loader page, config.html, written into each sandbox by the phone build.
  *
  * A plugin app has no watch code, no phone build, and no settings page header. Its sandbox gets its
  * script bundled into plugin.js, and pebble build runs on that.
@@ -25,7 +26,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { PLUGIN_CONFIG_PAGE, PLUGIN_SCRIPT, forgetBuiltKeys, prepareFace, readAppinfo, recordBuiltKeys, writeSandboxes, type PreparedFace, type WrittenSandboxes } from './manifest/build-manifests.ts';
+import { CONFIG_PAGE, PLUGIN_SCRIPT, forgetBuiltKeys, prepareFace, readAppinfo, recordBuiltKeys, writeSandboxes, type PreparedFace, type WrittenSandboxes } from './manifest/build-manifests.ts';
 import { NO_START, type FaceStartFacts } from './manifest/feature-keys.ts';
 import { buildFace, describeBuild, type FaceBuild } from './pkjs/build-pkjs.ts';
 import { bundlePlugin } from './pkjs/build-plugin.ts';
@@ -155,8 +156,8 @@ export type SandboxHooks = {
 export type BuildSteps = {
   /** Reads the face's appinfo once and checks everything that needs no features, with dev mode on when asked. */
   prepare: (face: string, dev: boolean) => PreparedFace;
-  /** Compiles the phone code into each sandbox's emit/. */
-  phone: (face: string, prepared: PreparedFace) => FaceBuild;
+  /** Compiles the phone code into each sandbox's emit/, with a face's own settings page and its loader. */
+  phone: (face: string, prepared: PreparedFace) => FaceBuild | Promise<FaceBuild>;
   /** Reads which features the first target's compiled code passes startPebbleApp, without starting them. */
   start: (face: string, prepared: PreparedFace) => FaceStartFacts;
   /** Writes every target's sandbox and gives back each one's absolute path, with the appinfo as it checked it. */
@@ -183,13 +184,13 @@ export type BuildSteps = {
  */
 async function bundleIntoSandboxes(face: string, sandboxes: string[]): Promise<void> {
   // the page is the same for every sandbox, so it is built once
-  const page = readAppinfo(face).configPage === PLUGIN_CONFIG_PAGE ? renderPluginPage(await readPluginPage(faceDir(face), face), face) : null;
+  const page = readAppinfo(face).configPage === CONFIG_PAGE ? renderPluginPage(await readPluginPage(faceDir(face), face), face) : null;
 
   for (const sandbox of sandboxes) {
     await bundlePlugin(faceDir(face), path.join(sandbox, PLUGIN_SCRIPT), face);
 
     if (page !== null) {
-      fs.writeFileSync(path.join(sandbox, PLUGIN_CONFIG_PAGE), page);
+      fs.writeFileSync(path.join(sandbox, CONFIG_PAGE), page);
     }
   }
 }
@@ -257,7 +258,7 @@ export async function buildOne(face: string, options: BuildOptions, steps: Build
     // would let the next face build of the target skip the clean its keys need
     written.paths.forEach(steps.forget);
     await (steps.plugin ?? bundleIntoSandboxes)(face, written.paths);
-    console.log(`${face} is a plugin app, so it builds ${PLUGIN_SCRIPT}, and ${PLUGIN_CONFIG_PAGE} when it has a settings page, with no phone build`);
+    console.log(`${face} is a plugin app, so it builds ${PLUGIN_SCRIPT}, and ${CONFIG_PAGE} when it has a settings page, with no phone build`);
     buildSandboxes(face, written.paths, clean, forward, steps.run);
     return;
   }
@@ -265,7 +266,7 @@ export async function buildOne(face: string, options: BuildOptions, steps: Build
   // the phone code is compiled before every build, since the .ts is the source of truth and the
   // Pebble bundler reads only emit/. a face usually builds one target, the face itself, but can
   // declare several, such as a watchface and a watchapp from one source
-  const built = steps.phone(face, prepared);
+  const built = await steps.phone(face, prepared);
 
   console.log(describeBuild(face, built));
 

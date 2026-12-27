@@ -7,10 +7,10 @@
  */
 import app from '../../../../../../ts/pkjs/app';
 import crypto from '../../../../../../ts/crypto/feature';
-import clayConfig from './config';
+import settingsConfig from './config';
 
 app.startPebbleApp({
-  clayConfig,
+  settingsConfig,
   features: [crypto],
   pluginTexts: { crypto: { suggested: 'stocks-crypto' } },
 });

@@ -9,7 +9,7 @@
  */
 import app from '../../../../../../ts/pkjs/app';
 import weather from '../../../../../../ts/weather/feature';
-import clayConfig from '../../../face/src/pkjs/config';
+import settingsConfig from '../../../face/src/pkjs/config';
 
 /** The bits of the Clay page this reaches. */
 interface ClayPage {
@@ -34,7 +34,7 @@ function customClay(this: ClayPage): void {
 }
 
 app.startPebbleApp({
-  clayConfig,
+  settingsConfig,
   customClay,
   features: [weather],
 });

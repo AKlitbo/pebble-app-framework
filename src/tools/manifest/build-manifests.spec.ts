@@ -10,14 +10,15 @@
  * against a literal copy of the manifest it builds today, and it is where the checks against the
  * message keys run, on the keys the build adds as well as the face's own. A plugin app's manifest is
  * pinned the same way, since the Pebble app reads its permissions and plugin block exactly as written,
- * and checkPluginApp is what keeps a plugin app from building as a broken watchface. main()'s file I/O
- * is glue, left to the build.
+ * and checkPluginApp is what keeps a plugin app from building as a broken watchface. readSettingsPage
+ * refuses a face's own page block before the phone build compiles anything, naming the field. main()'s
+ * file I/O is glue, left to the build.
  */
 
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, test, expect } from 'vitest';
-import { buildMedia, buildManifest, buildPluginManifest, checkAppinfo, checkPluginApp, checkPluginKeys, checkRetiredKeys, displayNameOf, faceBuildInfo, fillWscript, findTargetClash, keysChanged, prepareAppinfo, readDefines, recordBuiltKeys, resolveTargets } from './build-manifests';
+import { buildMedia, buildManifest, buildPluginManifest, checkAppinfo, checkPluginApp, checkPluginKeys, checkRetiredKeys, displayNameOf, faceBuildInfo, fillWscript, findTargetClash, keysChanged, prepareAppinfo, readDefines, readSettingsPage, recordBuiltKeys, resolveTargets } from './build-manifests';
 import { fillAppinfo } from './feature-keys';
 import type { SharedAppinfo } from './build-manifests';
 import { tempDir } from '../../ts/testing/temp-dir.ts';
@@ -381,6 +382,33 @@ describe('checkAppinfo', () => {
     expect(call).toThrow("gridlock's appinfo declares only part of weather. Add WEATHER_REQUEST, WEATHER_TEMPERATURE, and WEATHER_CONDITIONS to messageKeys");
   });
 
+  /**
+   * A face's own settings page keeps no API key for each provider, so a switch on it would send one
+   * provider's key to the next. A face with no weather list offers the keyed providers too.
+   */
+  test.each([
+    ['a keyed provider in its list', { weather: ['openmeteo', 'owm'] }, 'its weather offers owm, which takes'],
+    ['no weather list', undefined, 'its weather offers owm and weatherapi, which take'],
+  ])('refuses a settingsPage beside %s', (_name, providers, words) => {
+    const config = faceConfig(providers ? { providers } : {});
+    // the page's own fields are read against the disk, which this face has none of
+    const prep = prepareAppinfo(config, 'gridlock');
+
+    const call = () => checkAppinfo({ ...config, settingsPage: { entry: 'src/settings/page.ts' } }, 'gridlock', undefined, false, prep);
+
+    expect(call).toThrow(`gridlock's appinfo names a settingsPage, and ${words} an API key`);
+  });
+
+  /** A face's own page with weather that needs no key is the supported setup, so it has to build. */
+  test('builds a settingsPage beside weather providers that need no key', () => {
+    const config = faceConfig({ providers: { weather: ['openmeteo'] } });
+    const prep = prepareAppinfo(config, 'gridlock');
+
+    const call = () => checkAppinfo({ ...config, settingsPage: { entry: 'src/settings/page.ts' } }, 'gridlock', undefined, false, prep);
+
+    expect(call).not.toThrow();
+  });
+
   /** The harness file is committed, so a build that does not ask for dev mode has to build each target with it off. */
   test('leaves dev mode off when the build does not ask for it', () => {
     const unit = tempDir('check-appinfo-');
@@ -569,6 +597,37 @@ describe('faceBuildInfo', () => {
   });
 });
 
+describe('readSettingsPage', () => {
+  const FACE_DIR = path.join(import.meta.dirname, '..', 'pkjs', 'fixtures', 'own-page');
+
+  /** The build writes configPage for a face with its own page, so one the face names as well would point the Pebble app somewhere else. */
+  test('refuses a face that names configPage beside settingsPage', () => {
+    const appinfo = { settingsPage: { entry: 'src/settings/page.ts' }, configPage: 'https://example.com/settings' };
+
+    const result = () => readSettingsPage(appinfo, 'my-face', FACE_DIR);
+
+    expect(result).toThrow('my-face\'s appinfo names both settingsPage and configPage');
+  });
+
+  /** A missing entry would only show as an esbuild error deep in the phone build, after the compile, rather than naming the field. */
+  test('refuses an entry that names no file, naming the field', () => {
+    const appinfo = { settingsPage: { entry: 'src/settings/missing.tsx' } };
+
+    const result = () => readSettingsPage(appinfo, 'my-face', FACE_DIR);
+
+    expect(result).toThrow('my-face\'s appinfo settingsPage.entry names src/settings/missing.tsx, which is not a file');
+  });
+
+  /** A slash in an asset key would serve names the page cannot split back into a prefix and a file. */
+  test('refuses an asset prefix with a slash in it', () => {
+    const appinfo = { settingsPage: { entry: 'src/settings/page.ts', assets: { 'thumbs/big': 'resources/thumbs' } } };
+
+    const result = () => readSettingsPage(appinfo, 'my-face', FACE_DIR);
+
+    expect(result).toThrow(/names "thumbs\/big", which has to be one plain name with no slash/);
+  });
+});
+
 describe('checkRetiredKeys', () => {
   /**
    * The framework reads none of the stock settings keys, so a face still declaring them would ship a
@@ -722,6 +781,15 @@ describe('plugin apps', () => {
     const result = () => checkPluginApp(config, 'calendar-ical');
 
     expect(result).toThrow(/names its settings page "settings\.html", but the build writes it as config\.html/);
+  });
+
+  /** A plugin app's page is its Clay config, so a face's own page block on one would never build and only mislead. */
+  test('refuses a face\'s own settings page on a plugin app', () => {
+    const config = pluginConfig({ settingsPage: { entry: 'src/settings/page.ts' } });
+
+    const result = () => checkPluginApp(config, 'calendar-ical');
+
+    expect(result).toThrow(/calendar-ical is a plugin app, whose settings page is the Clay config in src\/config\/index\.ts, so its appinfo cannot set settingsPage/);
   });
 
   /**

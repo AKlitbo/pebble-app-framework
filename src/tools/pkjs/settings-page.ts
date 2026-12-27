@@ -77,7 +77,7 @@ export type PageFeatureContext = {
  */
 export type StartOptions = {
   /** The face's settings page. */
-  clayConfig: ClayConfigItem[];
+  settingsConfig: ClayConfigItem[];
   /** The face's own Clay components, beside the location component every face gets. */
   components?: unknown[];
   /** The code the face runs inside its settings page. */
@@ -126,6 +126,7 @@ type AppModule = {
   createClay: (options: StartOptions) => ClayPage;
   faceStart: (options: StartOptions) => FaceStart;
   prepareSettingsPage: (clay: ClayPage, options: StartOptions, features: unknown[], built: { config: unknown[]; customFn: unknown }) => void;
+  ownSettingsPage: (options: StartOptions, features: unknown[], built: { config: unknown[]; customFn: unknown }) => unknown[];
   SETTINGS_REFETCH_DELAY_MS: number;
 };
 
@@ -225,7 +226,7 @@ export type CheckedPage = {
   /** The platform the page was opened from. */
   platform: string;
   /** What the face handed startPebbleApp, before its providers list narrowed it. */
-  given: { clayConfig: unknown[] };
+  given: { settingsConfig: unknown[] };
   /** The page that opens. */
   clay: { config: unknown[] };
   /** What each feature handed back as it started. */
@@ -661,6 +662,19 @@ function hostPlatform(): string {
   return typeof pebble?.platform === 'string' ? pebble.platform : PEBBLE_PLATFORMS[0];
 }
 
+/** Whether the build wrote a face's own settings page into its emitted phone code. */
+function hasOwnPage(paths: FacePaths): boolean {
+  const entry = path.join(path.dirname(paths.pluginSources), 'own-page', 'index.js');
+
+  if (!fs.existsSync(entry)) {
+    return false;
+  }
+
+  delete requireHost.cache[requireHost.resolve(entry)];
+
+  return (requireHost(entry) as { ownPage?: unknown }).ownPage != null;
+}
+
 /** Loads the page once the map holds the features' keys, as loadSettingsPage describes. */
 function loadPage(paths: FacePaths, entry: string, messageKeys: Record<string, number>, withFeatures: boolean, face: string, checks: boolean): LoadedPage | null {
   // required per load so each pass picks up the freshly compiled emit/ tree. at module scope it
@@ -679,7 +693,7 @@ function loadPage(paths: FacePaths, entry: string, messageKeys: Record<string, n
 
   const start = app.faceStart(given);
   const clay = app.createClay(start.options);
-  const built = { config: start.fallbackPage(start.options.clayConfig), customFn: clay.customFn };
+  const built = { config: start.fallbackPage(start.options.settingsConfig), customFn: clay.customFn };
 
   // the features start as startPebbleApp starts them. nothing here calls ready, so none of them
   // fetches, and a send would go nowhere anyway
@@ -698,8 +712,13 @@ function loadPage(paths: FacePaths, entry: string, messageKeys: Record<string, n
   }
 
   // the phone runs this on every open, page hooks or none, since it also gives each API key row the
-  // key held for every provider
-  app.prepareSettingsPage(clay, start.options, [...features, ...start.hooks], built);
+  // key held for every provider. a face with its own settings page opens the folded page with no Clay
+  // components behind it, so its rows are read from that page rather than Clay's fallback
+  if (hasOwnPage(paths)) {
+    clay.config = app.ownSettingsPage(start.options, [...features, ...start.hooks], built);
+  } else {
+    app.prepareSettingsPage(clay, start.options, [...features, ...start.hooks], built);
+  }
 
   return {
     given,
@@ -1041,7 +1060,7 @@ function checkDeclared(face: string, controls: PageControl[], declared: Set<stri
   const stray = controls.find((control) => !declared.has(control.key));
 
   if (stray) {
-    throw new ToolError(`${face}'s settings page has a control on ${stray.messageKey}, which its appinfo does not declare. Clay would send it under the key undefined0, which breaks every settings save. Add ${stray.key} to messageKeys and build with --clean, or take the control off the page`);
+    throw new ToolError(`${face}'s settings page has a control on ${stray.messageKey}, which its appinfo does not declare. Clay would send it under the key undefined0, which breaks every settings save. Add ${stray.key} to messageKeys, or take the control off the page`);
   }
 }
 
@@ -1297,7 +1316,7 @@ function checkPluginDefaults(face: string, pages: CheckedPage[], reads: Map<stri
     const source = `The build takes it from the first custom provider in providers.${row.kind}, or ${kind.pageDefault} with no list`;
 
     pages.forEach((page) => {
-      readControls(page.given.clayConfig, page.platform).forEach((control) => {
+      readControls(page.given.settingsConfig, page.platform).forEach((control) => {
         if (control.messageKey !== kind.selectKey || !CHOICE_TYPES.includes(control.type)) {
           return;
         }

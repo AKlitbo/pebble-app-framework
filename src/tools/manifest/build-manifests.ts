@@ -39,6 +39,10 @@
  * The manifest also lists the sites and phone features the face uses, as usesPermissions. permissions.ts
  * works them out from the face's message keys, its providers list, and its capabilities.
  *
+ * A face can name its own settings page app in a settingsPage block, which readSettingsPage checks
+ * before the phone build. Its manifest then names config.html as configPage, the loader the phone build
+ * writes into each sandbox, and the SDK carries that file into the pbw.
+ *
  * A plugin app is a face whose appinfo sets "projectType": "plugin". It is a Pebble app plugin with no
  * watch code, so its appinfo holds the SDK's plugin block and its own usesPermissions rather than
  * message keys, resources, or defines, and both go into the manifest as written. Its sandbox gets the
@@ -49,7 +53,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { appinfoPath, faceRelative, familyCoreFor, familyNameFor, listFaceNames } from '../shared/faces.ts';
+import { appinfoPath, faceDir, faceRelative, familyCoreFor, familyNameFor, listFaceNames } from '../shared/faces.ts';
 import { writeIfChanged } from '../shared/files.ts';
 import { isObject } from '../shared/values.ts';
 import { ENGINE, ENGINE_REL, WORKSPACE } from '../shared/paths.ts';
@@ -63,7 +67,7 @@ import { NO_START, fillAppinfo, type FaceStartFacts } from './feature-keys.ts';
 import { keyNames } from './message-keys.ts';
 import { checkOwnPermissions, permissionWarnings, permissionsFor, readOwn } from './permissions.ts';
 import { PLUGIN_KINDS, pluginKindsOn } from './plugin-kinds.ts';
-import { checkProviderKeys, checkSelectKeys, pluginSourceDefaults, providerWarnings, readProviders, sentenceList } from './providers.ts';
+import { checkOwnPageProviders, checkProviderKeys, checkSelectKeys, pluginSourceDefaults, providerWarnings, readProviders, sentenceList } from './providers.ts';
 import type { Permission } from './permissions.ts';
 import type { ProviderLists } from './providers.ts';
 
@@ -85,8 +89,15 @@ const NATIVE_PROJECT_TYPE = 'native';
 /** The script name the build writes a plugin app's code to, which the SDK reads from the plugin block. */
 export const PLUGIN_SCRIPT = 'plugin.js';
 
-/** The settings page the build writes into a plugin app's pbw, and the only `configPage` a plugin app can name. */
-export const PLUGIN_CONFIG_PAGE = 'config.html';
+/**
+ * The settings page file the build writes into a sandbox, which the SDK carries into the pbw. A plugin
+ * app's Clay page and the loader of a face's own settings page both go here, and it is the only
+ * `configPage` a plugin app can name.
+ */
+export const CONFIG_PAGE = 'config.html';
+
+/** The same file under the name the plugin app build and the dev plugin know it by. */
+export const PLUGIN_CONFIG_PAGE = CONFIG_PAGE;
 
 /**
  * The appinfo fields only a face with watch code uses. A plugin app refuses each one, since the SDK
@@ -146,6 +157,7 @@ export type SharedAppinfo = {
   textDefines?: unknown;
   usesPermissions?: unknown;
   providers?: unknown;
+  settingsPage?: unknown;
 };
 
 /**
@@ -390,6 +402,9 @@ export function buildMedia(config: SharedAppinfo, target: Target): MediaEntry[] 
 /**
  * Builds one target's whole package.json manifest from the shared config and the root package.
  *
+ * A face that names `settingsPage` gets `configPage` set to config.html, the loader its phone build
+ * writes into each sandbox. readSettingsPage has already refused one that names `configPage` itself.
+ *
  * @param config The shared appinfo fields.
  * @param rootPkg The author and version to copy in from the root package.json.
  * @param target The build target this manifest is for.
@@ -418,6 +433,9 @@ export function buildManifest(config: SharedAppinfo, rootPkg: RootPkg, target: T
       resources: { media: buildMedia(config, target) },
       // left out when there are none, so a face with no phone-side fetches gets no empty list
       ...(permissions.length > 0 ? { usesPermissions: permissions } : {}),
+      // a face with its own settings page opens the loader the phone build writes beside this file,
+      // and the Pebble app then never fires showConfiguration for it
+      ...(config.settingsPage !== undefined ? { configPage: CONFIG_PAGE } : {}),
     },
     // outside the pebble block, which the SDK reads. left out when there are none, so a face that
     // sets none gets a manifest with no defines key
@@ -443,7 +461,8 @@ export function isPluginApp(config: { projectType?: unknown }): boolean {
  * needs a name, which its sandbox is named after, and the SDK's plugin block, whose own shape the SDK
  * and the Pebble app check. The build writes the plugin's script as plugin.js and its settings page as
  * config.html, so a plugin block naming another script, or a settings page by another name, is refused
- * rather than built into a pbw missing it. Its permissions are checked the way a face's own are.
+ * rather than built into a pbw missing it. A face's own settings page is refused too, since a plugin
+ * app's page is its Clay config. Its permissions are checked the way a face's own are.
  *
  * @param config The face's appinfo.
  * @param face The face the appinfo belongs to, which a refusal names.
@@ -468,8 +487,12 @@ export function checkPluginApp(config: Appinfo, face: string): void {
     throw new ToolError(`${face}'s plugin block names its script ${JSON.stringify(config.plugin.script)}, but the build writes it as ${PLUGIN_SCRIPT}. Take script out of the plugin block`);
   }
 
-  if (config.configPage !== undefined && config.configPage !== PLUGIN_CONFIG_PAGE) {
-    throw new ToolError(`${face}'s appinfo names its settings page ${JSON.stringify(config.configPage)}, but the build writes it as ${PLUGIN_CONFIG_PAGE}. Set configPage to "${PLUGIN_CONFIG_PAGE}", or take it out for a plugin app with no settings page`);
+  if (config.configPage !== undefined && config.configPage !== CONFIG_PAGE) {
+    throw new ToolError(`${face}'s appinfo names its settings page ${JSON.stringify(config.configPage)}, but the build writes it as ${CONFIG_PAGE}. Set configPage to "${CONFIG_PAGE}", or take it out for a plugin app with no settings page`);
+  }
+
+  if (config.settingsPage !== undefined) {
+    throw new ToolError(`${face} is a plugin app, whose settings page is the Clay config in src/config/index.ts, so its appinfo cannot set settingsPage. Take it out, and set "configPage": "${CONFIG_PAGE}" for a page`);
   }
 
   readOwn(config.usesPermissions, face);
@@ -622,12 +645,14 @@ export function prepareAppinfo(config: Appinfo, face: string, unit: string = ROO
  * Reads and checks everything in a face's appinfo that every one of its targets shares.
  *
  * It stops on anything prepareAppinfo stops on, and on a key group declared in part or without the
- * keys it is read beside, a providers list the keys cannot back, or a usesPermissions entry the face
- * cannot build with. Every target gets the same answer, so it runs once per face. The checks against
- * the message keys need the keys the face's features bring, so the build runs them after the phone
- * build. A refusal at that point leaves each target's freshly compiled emit/ and its tsconfig.pkjs.json
- * behind, beside whatever package.json, wscript, and page/settings_page.h an earlier build wrote. The
- * header's fingerprint no longer matches the new emit/, so a pebble build run there by hand stops.
+ * keys it is read beside, a providers list the keys cannot back, a face's own settings page beside a
+ * weather provider that takes an API key, or a usesPermissions
+ * entry the face cannot build with. Every target gets the same answer, so it runs once per face. The
+ * checks against the message keys need the keys the face's features bring, so the build runs them
+ * after the phone build. A refusal at that point leaves each target's freshly compiled emit/ and its
+ * tsconfig.pkjs.json behind, beside whatever package.json, wscript, and page/settings_page.h an
+ * earlier build wrote. The header's fingerprint no longer matches the new emit/, so a pebble build run
+ * there by hand stops.
  *
  * @param config The face's appinfo, with the keys and the fields fillAppinfo fills in.
  * @param face The face the appinfo belongs to, which a refusal or a warning names.
@@ -643,6 +668,10 @@ export function checkAppinfo(config: Appinfo, face: string, unit: string = ROOT,
   }
 
   checkMessageKeys(config.messageKeys, face, prep.defines, prep.providers);
+
+  if (config.settingsPage !== undefined) {
+    checkOwnPageProviders(prep.providers, config.messageKeys, face);
+  }
 
   const permissions = permissionsFor(config.messageKeys, config.usesPermissions, face, prep.defines, prep.providers, config.capabilities);
   const textDefines = pluginSourceDefaults(prep.defines, prep.providers);
@@ -747,6 +776,8 @@ export interface FaceBuildInfo {
   providers: ProviderLists;
   /** The appinfo's displayName, which the settings page heading shows, or null for one with none. */
   appName?: string | null;
+  /** The face's own settings page, from readSettingsPage, or null for a face on its Clay page. */
+  settingsPage?: SettingsPage | null;
 }
 
 /**
@@ -760,10 +791,11 @@ export interface FaceBuildInfo {
  *
  * @param appinfo The face's appinfo.
  * @param face The face the appinfo belongs to, which a refusal names.
+ * @param dir The face's folder, which a settingsPage's paths are read from. Left out, it is looked up by name.
  * @return The target names, in the order the face declares them, the defines, the checked providers,
- *   and the display name.
+ *   the display name, and the face's own settings page.
  */
-export function faceBuildInfo(appinfo: Appinfo, face: string): FaceBuildInfo {
+export function faceBuildInfo(appinfo: Appinfo, face: string, dir: string | null = null): FaceBuildInfo {
   // resolveTargets tells a plugin app from a face and refuses an appinfo that is neither, so it runs first
   const targets = resolveTargets(appinfo, face).map((target) => target.name);
 
@@ -778,6 +810,8 @@ export function faceBuildInfo(appinfo: Appinfo, face: string): FaceBuildInfo {
     defines,
     providers: readProviders(appinfo, face, defines),
     appName: displayNameOf(appinfo),
+    // the face's folder is only looked up for a face that names a page, so a spec's made-up face never needs one
+    ...(appinfo.settingsPage === undefined ? {} : { settingsPage: readSettingsPage(appinfo, face, dir ?? faceDir(face)) }),
   };
 }
 
@@ -791,6 +825,118 @@ export function displayNameOf(appinfo: { displayName?: unknown }): string | null
   const name = typeof appinfo.displayName === 'string' ? appinfo.displayName.trim() : '';
 
   return name || null;
+}
+
+/** A folder of pictures, or one picture, that a face's own settings page asks for by name. */
+export interface PageAsset {
+  /**
+   * For a folder, the prefix each file's name is served under, as in thumbs for thumbs/clock.png, or
+   * null for bare file names. For a single file, the whole name it is served under.
+   */
+  name: string | null;
+  /** The folder's or the file's absolute path. */
+  path: string;
+  /** True for a folder, false for a single file. */
+  folder: boolean;
+}
+
+/** A face's own settings page, as its appinfo's settingsPage names it, with every path made absolute. */
+export interface SettingsPage {
+  /** The app's entry file, which the phone build bundles. */
+  entry: string;
+  /** The folders and single files of pictures the page asks for by name, in the order the appinfo lists them. */
+  assets: PageAsset[];
+  /** A module whose default export is a list of esbuild plugins the bundle uses, or null for none. */
+  plugins: string | null;
+  /** A tsconfig the bundle reads its JSX settings from, or null to use the one nearest the entry. */
+  tsconfig: string | null;
+}
+
+/** What an asset key can be, one name with no slash, so a served name splits back into prefix and file. */
+const ASSET_PREFIX = /^[A-Za-z0-9][A-Za-z0-9._-]*$/;
+
+/** A path in settingsPage made absolute, refused when it is not a string or names nothing on disk. */
+function pagePath(value: unknown, field: string, dir: string, face: string, kind: 'file' | 'folder'): string {
+  if (typeof value !== 'string' || !value) {
+    throw new ToolError(`${face}'s appinfo settingsPage.${field} has to be a path relative to the face's folder, such as ${kind === 'file' ? '"src/settings/page.tsx"' : '"resources/thumbnails"'}`);
+  }
+
+  const full = path.resolve(dir, value);
+  const found = fs.existsSync(full) ? fs.statSync(full) : null;
+
+  if (!found || (kind === 'file' ? !found.isFile() : !found.isDirectory())) {
+    throw new ToolError(`${face}'s appinfo settingsPage.${field} names ${value}, which is not a ${kind} in ${face}'s folder. Fix the path, which is read from the folder holding pebble.appinfo.json`);
+  }
+
+  return full;
+}
+
+/**
+ * The pictures settingsPage.assets names. A single folder is served under bare file names. In a map,
+ * a key naming a folder is the prefix its files are served under, and a key naming one file is the
+ * whole name that file is served under.
+ */
+function pageAssets(value: unknown, dir: string, face: string): PageAsset[] {
+  if (value === undefined) {
+    return [];
+  }
+
+  if (typeof value === 'string') {
+    return [{ name: null, path: pagePath(value, 'assets', dir, face, 'folder'), folder: true }];
+  }
+
+  if (!isObject(value) || Array.isArray(value)) {
+    throw new ToolError(`${face}'s appinfo settingsPage.assets has to be a folder, or a map of a name to a folder or a file such as { "thumbs": "resources/thumbnails" }`);
+  }
+
+  return Object.entries(value).map(([name, where]) => {
+    if (!ASSET_PREFIX.test(name)) {
+      throw new ToolError(`${face}'s appinfo settingsPage.assets names ${JSON.stringify(name)}, which has to be one plain name with no slash, such as thumbs or face.png`);
+    }
+
+    const full = typeof where === 'string' && where ? path.resolve(dir, where) : '';
+    const folder = full !== '' && fs.existsSync(full) && fs.statSync(full).isDirectory();
+
+    // a folder is checked as one, and anything else as the file it has to be, so a path naming nothing says so
+    return { name, path: folder ? full : pagePath(where, `assets.${name}`, dir, face, 'file'), folder };
+  });
+}
+
+/**
+ * A face's own settings page, read from its appinfo's settingsPage and checked against the disk.
+ *
+ * The block names the app's entry, and can name the pictures the page asks for, a module of
+ * esbuild plugins, and the tsconfig the bundle takes its JSX settings from. Every path is read from the
+ * face's folder. A path that names nothing, an asset name with a slash in it, or a face that names
+ * `configPage` as well is refused here, before the phone build compiles anything. The build writes
+ * configPage itself for a face with its own page, so one the face names would only fight it.
+ *
+ * @param appinfo The face's appinfo.
+ * @param face The face the appinfo belongs to, which a refusal names.
+ * @param dir The face's folder.
+ * @return The page with its paths made absolute, or null for a face that names none.
+ */
+export function readSettingsPage(appinfo: { settingsPage?: unknown; configPage?: unknown }, face: string, dir: string): SettingsPage | null {
+  const page = appinfo.settingsPage;
+
+  if (page === undefined) {
+    return null;
+  }
+
+  if (appinfo.configPage !== undefined) {
+    throw new ToolError(`${face}'s appinfo names both settingsPage and configPage. The build writes configPage itself for a face with its own settings page, so take configPage out`);
+  }
+
+  if (!isObject(page) || Array.isArray(page)) {
+    throw new ToolError(`${face}'s appinfo settingsPage has to be a block such as { "entry": "src/settings/page.tsx" }`);
+  }
+
+  return {
+    entry: pagePath(page.entry, 'entry', dir, face, 'file'),
+    assets: pageAssets(page.assets, dir, face),
+    plugins: page.plugins === undefined ? null : pagePath(page.plugins, 'plugins', dir, face, 'file'),
+    tsconfig: page.tsconfig === undefined ? null : pagePath(page.tsconfig, 'tsconfig', dir, face, 'file'),
+  };
 }
 
 /**

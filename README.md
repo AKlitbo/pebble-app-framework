@@ -15,6 +15,7 @@ A face builds in only the parts it uses. The phone gathers the weather, stock qu
 - Steps, heart rate, and heart rate variability from the watch's health service, with daily goals and a buzz when one is met.
 - Sunrise and sunset, the moon, tides, time zones, and time bands, worked out on the watch with no phone.
 - A Clay settings page with a key for each provider, rows that show and hide with other settings, and a face's own components.
+- A face's own settings page app in place of Clay, served from the phone code, with each change shown on the watch as it is made.
 - Generators and checks for a face's settings page, icons, and frames.
 - GitHub Actions for a face repo's CI, memory report, and releases.
 

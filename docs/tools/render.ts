@@ -69,6 +69,7 @@ export const HOW_GROUPS: readonly PageGroup[] = [
       { file: 'docs/how/life-of-a-setting.md', folder: 'how/life-of-a-setting/', title: 'The Life of a Setting' },
       { file: 'docs/how/phone-side.md', folder: 'how/phone-side/', title: 'The Phone Side' },
       { file: 'docs/how/settings-page.md', folder: 'how/settings-page/', title: 'The Settings Page' },
+      { file: 'docs/how/own-settings-page.md', folder: 'how/own-settings-page/', title: "A Face's Own Settings Page" },
       { file: 'docs/how/plugin-sources.md', folder: 'how/plugin-sources/', title: 'Pebble App Plugins' },
       { file: 'docs/how/plugin-apps.md', folder: 'how/plugin-apps/', title: 'Plugin Apps' },
       { file: 'docs/how/settings-on-the-watch.md', folder: 'how/settings-on-the-watch/', title: 'Settings on the Watch' },

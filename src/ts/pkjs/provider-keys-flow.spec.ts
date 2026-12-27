@@ -86,12 +86,12 @@ function phoneWith(initial: Record<string, string>) {
 
 /** One launch of the phone code, as startPebbleApp sets it up, with the open and close it runs. */
 function launch(written: WrittenProviders | null = null, page: ClayConfigItem[] = weatherPage()) {
-  const start = faceStart({ clayConfig: page } as StartOptions, written ? faceProvidersFor(written) : null);
+  const start = faceStart({ settingsConfig: page } as StartOptions, written ? faceProvidersFor(written) : null);
   const clay = createClay(start.options);
-  const built = { config: start.fallbackPage(start.options.clayConfig), customFn: clay.customFn };
+  const built = { config: start.fallbackPage(start.options.settingsConfig), customFn: clay.customFn };
 
   // the launch's own lines, which record whose a saved key row is when nothing says
-  const owners = hasKeyRows(start.options.clayConfig) ? recordOwners(loadProviderKeys(localStorage), getConfig(), start.defaults, start.options.clayConfig) : null;
+  const owners = hasKeyRows(start.options.settingsConfig) ? recordOwners(loadProviderKeys(localStorage), getConfig(), start.defaults, start.options.settingsConfig) : null;
 
   if (owners) {
     saveProviderKeys(localStorage, owners);
@@ -110,15 +110,15 @@ function launch(written: WrittenProviders | null = null, page: ClayConfigItem[] 
 
       clay.getSettings(taken.response);
 
-      if (hasKeyRows(start.options.clayConfig)) {
-        saveProviderKeys(localStorage, fileSavedRows(mergeProviderKeys(loadProviderKeys(localStorage), taken.keys), getConfig(), start.defaults, start.options.clayConfig));
+      if (hasKeyRows(start.options.settingsConfig)) {
+        saveProviderKeys(localStorage, fileSavedRows(mergeProviderKeys(loadProviderKeys(localStorage), taken.keys), getConfig(), start.defaults, start.options.settingsConfig));
       }
     },
     // the restore's own lines, with the watch's reply keyed by number
     seed(payload: Record<string, unknown>) {
       saveProviderKeys(localStorage, forgetOwners(loadProviderKeys(localStorage)));
-      seedConfigFromWatch(MESSAGE_KEYS, payload, start.options.clayConfig, [...start.hooks]);
-      saveProviderKeys(localStorage, fileSavedRows(loadProviderKeys(localStorage), getConfig(), start.defaults, start.options.clayConfig));
+      seedConfigFromWatch(MESSAGE_KEYS, payload, start.options.settingsConfig, [...start.hooks]);
+      saveProviderKeys(localStorage, fileSavedRows(loadProviderKeys(localStorage), getConfig(), start.defaults, start.options.settingsConfig));
     },
   };
 }

@@ -2,7 +2,7 @@
 
 The settings code keeps every setting a face offers in flash on the watch, and takes care of everything around that: the defaults on a first launch, reading an older version's saved settings after an update, repairing a damaged value before the face draws it, taking new values from the phone, and sending the watch's copy back so the settings page opens filled in. A face describes its settings once, as a table, and never writes load, save, or message code for a single setting.
 
-It lives in [`settings.h`](../../src/c/pebble/system/settings/settings.h) and [`settings.c`](../../src/c/pebble/system/settings/settings.c) under `src/c/pebble/system/settings/`, with the shared settings in [`settings_catalog.h`](../../src/c/pebble/system/settings/settings_catalog.h) and their named values in [`setting_values.h`](../../src/c/pebble/system/settings/setting_values.h). [The Life of a Setting](life-of-a-setting.md) follows one setting from the page to the screen. This page stays on the watch and goes into the machinery underneath.
+It lives in [`settings.h`](../../src/c/pebble/system/settings/settings.h) and [`settings.c`](../../src/c/pebble/system/settings/settings.c) under `src/c/pebble/system/settings/`, with the shared settings in [`settings_catalog.h`](../../src/c/pebble/system/settings/settings_catalog.h) and their named values in [`setting_values.h`](../../src/c/pebble/system/settings/setting_values.h). [The Life of a Setting](life-of-a-setting.md) follows one setting from the page to the screen. This page stays on the watch and goes into the machinery underneath. A face with its own settings page can show each change on the watch before it is saved, which [Live Preview](own-settings-page.md#live-preview) covers.
 
 ## Describing the Settings
 

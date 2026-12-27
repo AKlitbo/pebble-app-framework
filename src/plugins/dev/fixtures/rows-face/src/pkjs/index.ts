@@ -12,7 +12,7 @@ import type { ClayConfigItem } from '../../../../../../ts/clay/types';
 const checkboxes = { type: 'checkboxgroup', messageKey: 'ROW_SOME', label: 'Some', defaultValue: [true, false], options: ['First', 'Second'] } as unknown as ClayConfigItem;
 
 app.startPebbleApp({
-  clayConfig: [
+  settingsConfig: [
     { type: 'heading', defaultValue: 'Page Check Rows' },
     {
       type: 'section',

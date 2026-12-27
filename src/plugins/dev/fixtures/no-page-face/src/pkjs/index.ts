@@ -9,6 +9,6 @@ import app from '../../../../../../ts/pkjs/app';
 import weather from '../../../../../../ts/weather/feature';
 
 app.startPebbleApp({
-  clayConfig: [],
+  settingsConfig: [],
   features: [weather],
 });

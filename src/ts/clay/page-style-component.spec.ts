@@ -127,8 +127,8 @@ function baseSheet(dom: JSDOM): Element {
  * two heads the Android app makes would change nothing here. Moving the base sheet behind the
  * component styles gives the cascade the same order, by where they sit and by when they were added.
  */
-function buildPage(order: 'usual' | 'android', withRule = true, clayConfig: ClayConfigItem[] = ROWS): JSDOM {
-  const clay = createClay({ clayConfig });
+function buildPage(order: 'usual' | 'android', withRule = true, settingsConfig: ClayConfigItem[] = ROWS): JSDOM {
+  const clay = createClay({ settingsConfig });
 
   if (!withRule) {
     delete clay.components[pageStyleComponent.name];
@@ -180,7 +180,7 @@ describe('the page style', () => {
    * row the Android app pads again, or pad a row Clay no longer pads, with nothing else noticing.
    */
   test('matches every row rule Clay\'s own components carry', () => {
-    const clay = createClay({ clayConfig: ROWS });
+    const clay = createClay({ settingsConfig: ROWS });
     const clayRules: Record<string, string> = {};
 
     Object.keys(clay.components).filter((name) => name !== pageStyleComponent.name).forEach((name) => {

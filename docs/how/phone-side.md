@@ -10,13 +10,13 @@ A face's entry point hands `startPebbleApp` its settings page and the features i
 
 ```ts
 app.startPebbleApp({
-  clayConfig,
+  settingsConfig,
   components: [slotEditor],
   features: [weather, stocks],
 });
 ```
 
-**`clayConfig`.** The settings page, normally built with `buildConfig`. Besides building the page from it, the app reads each setting's default, which fields are second clocks, and each slider's precision.
+**`settingsConfig`.** The settings page, normally built with `buildConfig`. Besides building the page from it, the app reads each setting's default, which fields are second clocks, and each slider's precision.
 
 **`components`.** Any Clay components of the face's own, such as a layout editor. The app registers them before it builds the page, and it registers the location search that the weather location and second clocks use for every face.
 
