@@ -17,6 +17,16 @@ interface PebbleWebviewClosedEvent {
   response?: string;
 }
 
+/**
+ * The event the 'configmessage' listener receives: a message the open settings page sent with
+ * `Pebble.sendMessage('pkjs', message)`, carried as `data`, and the answer back to it. The Pebble app
+ * waits up to 30 seconds for the answer.
+ */
+interface PebbleConfigMessageEvent {
+  data?: unknown;
+  respond?(reply: unknown): void;
+}
+
 /** The PebbleKit JS bridge object the app sends messages and listens through. */
 interface PebbleBridge {
   sendAppMessage(dict: AppMessageDict, onSuccess?: () => void, onError?: () => void): void;
@@ -24,6 +34,7 @@ interface PebbleBridge {
   addEventListener(type: 'ready' | 'showConfiguration', handler: () => void): void;
   addEventListener(type: 'appmessage', handler: (event: PebbleAppMessageEvent) => void): void;
   addEventListener(type: 'webviewclosed', handler: (event: PebbleWebviewClosedEvent) => void): void;
+  addEventListener(type: 'configmessage', handler: (event: PebbleConfigMessageEvent) => void): void;
 
   // the plugin calls are only on a phone that has them, so both are optional. they are typed
   // unknown because this file imports nothing, and plugin-sources/subscription.ts checks what comes back
@@ -31,6 +42,11 @@ interface PebbleBridge {
   enumeratePlugins?(): unknown;
   /** Subscribes to one category and item, and hands back a handle carrying unsubscribe. */
   subscribeToSource?(request: unknown): unknown;
+  /**
+   * Asks whether the face may use a permission right now: `granted`, `prompt` when the wearer has to
+   * allow it first, or `denied`. It does not count as an ask. Left out on a Pebble app without it.
+   */
+  permissions?: { query(permission: string): Promise<string> };
 
   /** The watch the phone is talking to, read for its platform, such as emery. */
   getActiveWatchInfo?(): { platform?: string } | null;

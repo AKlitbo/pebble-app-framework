@@ -70,7 +70,7 @@ export interface SeriesShape {
 }
 
 /**
- * A bitmap in the watch's own 4-bit palettized layout, with both parts in base64. The pixels go two
+ * A bitmap in the watch's own 4-bit colour-table layout, with both parts in base64. The pixels go two
  * to a byte with the even x in the high nibble, and each row is padded to a whole byte. The palette
  * is up to 16 GColor8 bytes. A plugin sends one only to a subscription that asks for images with
  * `iconPixelSize`, at about that size.
@@ -143,8 +143,22 @@ export interface SourceDeclaration {
   properties?: Record<string, string[] | undefined>;
   /** Whether the source can answer with more than one instance, such as several weather places. */
   supportsMultiple?: boolean;
-  /** The permissions a caller has to have been granted before it may read the source, such as `Calendar`. */
-  callerPermissions?: string[];
+  /**
+   * The permissions a caller has to have been granted before it may read the source, such as `Calendar`.
+   * A manifest can write each one as its name or as an object, and `Pebble.enumeratePlugins()` lists
+   * them as objects, so `permissionNames` reads either.
+   */
+  callerPermissions?: (string | SourcePermission)[];
+}
+
+/** One permission as the Pebble app lists it, with its name and the parts a manifest can add. */
+export interface SourcePermission {
+  name?: string;
+  parameters?: Record<string, string[]>;
+  /** The uuid of the plugin that defines it, for a permission that is not one of the Pebble app's own. */
+  plugin?: string;
+  reason?: string;
+  required?: boolean;
 }
 
 /** One installed plugin, as `Pebble.enumeratePlugins()` lists it. */
@@ -191,6 +205,13 @@ export interface SubscriptionOptions {
    * next 10 calendar events. A Pebble app from before 2.0.0 reads no limit and leaves it alone.
    */
   limit?: number;
+  /**
+   * The one plugin to read the source from, by its uuid, lowercase and dashed. Left out, the Pebble app
+   * picks the wearer's preferred plugin for the item. The Pebble app only takes it as a preference and
+   * answers from another plugin when this one is gone, so with it set the unit goes to no plugin when
+   * the list lacks it, and ends a subscription another plugin answers.
+   */
+  plugin?: string;
   /** Gets each update the plugin sends. */
   onUpdate(envelope: SourceEnvelope): void;
   /** Gets each error, and `noPlugin` on every start that finds nothing serving the item, but once across the retries after it. */
@@ -386,7 +407,7 @@ export interface PhonePlugins {
 }
 
 /**
- * Now playing art, checked and ready to pack. The pixels are the watch's own 4-bit palettized bitmap,
+ * Now playing art, checked and ready to pack. The pixels are the watch's own 4-bit colour-table bitmap,
  * two to a byte with the even x in the high nibble and each row padded to a whole byte, and the
  * palette holds one GColor8 byte for each colour.
  */

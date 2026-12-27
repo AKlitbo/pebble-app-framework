@@ -177,6 +177,68 @@ void test_held_is_ended_inside_the_cap(void)
     TEST_ASSERT_EQUAL_STRING("aaaaa", result);
 }
 
+/**
+ * @brief A second text that fits the inbox alone is refused when the first already took the room.
+ *
+ * A save carries the face's long text and the kept Plugin panels together. Checking each against the
+ * whole inbox would let both through, and the inbox would then drop every save.
+ */
+void test_take_refuses_a_second_text_the_first_left_no_room_for(void)
+{
+    uint32_t reply = 100;
+    uint32_t inbox_left = 1500;
+    bool first = long_text_take(1000, &reply, 4000, &inbox_left);
+
+    bool result = long_text_take(1000, &reply, 4000, &inbox_left);
+
+    TEST_ASSERT_TRUE(first);
+    TEST_ASSERT_FALSE(result);
+    TEST_ASSERT_EQUAL_UINT32(500, inbox_left);
+}
+
+/**
+ * @brief A text at the framework's cap splits into five pieces that join back to it.
+ *
+ * The watch keeps its placed Plugin panels split across five keys. A split that dropped or doubled a
+ * byte at a piece's edge would hand the phone a broken panel list after a reinstall.
+ */
+void test_a_text_at_the_cap_splits_into_five_pieces_that_join_back(void)
+{
+    char text[LONG_TEXT_CAP_MAX];
+    for (size_t i = 0; i < sizeof(text) - 1; i++)
+    {
+        text[i] = (char)('a' + i % 26);
+    }
+    text[sizeof(text) - 1] = '\0';
+    char joined[LONG_TEXT_CAP_MAX] = "";
+    uint8_t pieces = 0;
+
+    for (uint8_t index = 0; index < 8; index++)
+    {
+        const char *start;
+        size_t len = long_text_piece(text, index, &start);
+        if (len == 0)
+        {
+            break;
+        }
+        strncat(joined, start, len);
+        pieces++;
+    }
+
+    TEST_ASSERT_EQUAL_UINT8(5, pieces);
+    TEST_ASSERT_EQUAL_STRING(text, joined);
+}
+
+/** @brief An empty text has no pieces, so a save that places no panels leaves every key empty. */
+void test_an_empty_text_has_no_pieces(void)
+{
+    const char *start;
+
+    size_t result = long_text_piece("", 0, &start);
+
+    TEST_ASSERT_EQUAL_size_t(0, result);
+}
+
 int main(void)
 {
     UNITY_BEGIN();
@@ -191,5 +253,8 @@ int main(void)
     RUN_TEST(test_a_longer_text_whose_kept_part_matches_is_left_alone);
     RUN_TEST(test_an_empty_slot_takes_no_text);
     RUN_TEST(test_held_is_ended_inside_the_cap);
+    RUN_TEST(test_take_refuses_a_second_text_the_first_left_no_room_for);
+    RUN_TEST(test_a_text_at_the_cap_splits_into_five_pieces_that_join_back);
+    RUN_TEST(test_an_empty_text_has_no_pieces);
     return UNITY_END();
 }

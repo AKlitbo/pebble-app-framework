@@ -6,7 +6,7 @@ The watch's readers live under `src/c/core/wire/`, in [`weather_wire.c`](../../s
 
 ## What Every Format Shares
 
-**A Count Comes First.** Each list opens with one byte saying how many entries follow. The watch pins it to the room it has, 8 forecast columns, 4 quotes, 6 events, or 5 readings, so a count of 200 can never walk the reader off the end of an array. The phone cuts its lists to the same sizes, so only a damaged message ever needs the pin.
+**A Count Comes First.** Each list opens with one byte saying how many entries follow. The watch pins it to the room it has, 8 forecast columns, 4 quotes, 6 events, or 5 readings, or 16 on a face with Plugin panels, so a count of 200 can never walk the reader off the end of an array. The phone cuts its lists to the same sizes, so only a damaged message ever needs the pin.
 
 **Numbers Are Little-Endian.** The low byte comes first. The reader builds each number a byte at a time with shifts rather than casting the pointer to a wider type, so it reads the same whatever the alignment of the bytes, and a list that starts at an odd address inside a message is no problem. Temperatures, price changes, and times are signed, and the readers keep the sign, so a temperature of -3 never reads as 65533.
 
@@ -127,7 +127,7 @@ It is read the same way as the watchlist: a check before each event's fixed 10 b
 
 ## The Readings Strip
 
-The readings strip carries up to 5 plugin readings, one for each of the Pebble app's complication slots, in slot order. A slot keeps its place even when the watch does not show it, so the third reading is always the third slot, and a slot outside the watch's mask goes as empty. Each reading is already text by the time it is packed, except a moment, which goes as its time so the watch can write it:
+The readings strip carries up to 16 plugin readings in slot order. A face without Plugin panels has five, one for each of the Pebble app's complications, and the phone always sends all five. A face with them shares 16, and the phone sends up to the last slot the watch shows. A slot keeps its place even when the watch does not show it, so the third reading is always the third slot, and a slot outside the watch's mask goes as empty. Each reading is already text by the time it is packed, except a moment, which goes as its time so the watch can write it:
 
 | Bytes | Holds |
 | :-- | :-- |
@@ -135,22 +135,31 @@ The readings strip carries up to 5 plugin readings, one for each of the Pebble a
 | 1 per reading | its kind: empty, text, number, moment, yes or no, waiting on a permission, unreadable with no plugin on the phone to read it, or unavailable |
 | 1 per reading | the gauge, 0 to 100 along the reading's range, or 255 for a reading with no range |
 | 4 per reading | the moment, in seconds since 1970, signed, or 0 |
-| 1 and the length | the instance's name, such as a weather place, up to 10 bytes |
+| 1 and the length | the instance's name, such as a weather place, or a Plugin panel's header text, up to 16 bytes |
 | 1 and the length | the label, the property's name made readable, up to 16 bytes |
 | 1 and the length | the value, up to 16 bytes |
 | 1 and the length | the unit beside a number, such as BPM, up to 10 bytes |
+| 1 and the length | the caption a Plugin panel draws under a number, its two parts either side of a `|`, such as `OF 10'000|GOAL`, up to 20 bytes, and empty on any other slot |
 
-It is read the same way as the watchlist, into a copy the caller only gets when every reading read cleanly. A kind the watch does not know reads as unavailable, so a newer phone's reading draws as one the face cannot show rather than in some other kind's layout, and a gauge past 100 reads as 100.
+The watch walks the whole run once before it writes anything, then writes each reading straight into the store's slots, so a message that stops partway leaves every slot as it was, and no copy of the strip sits on the stack. A strip longer than the face's slots is cut to them. A face without Plugin panels keeps no captions and steps past each one, so every face reads the same layout. A kind the watch does not know reads as unavailable, so a newer phone's reading draws as one the face cannot show rather than in some other kind's layout, and a gauge past 100 reads as 100.
 
 **Text in the Face's Own Characters.** The readings' texts are UTF-8, where every other strip is ASCII, so a `°` or an accented letter reaches a face whose fonts can draw it. The phone fits each text to the characters the face says its fonts hold, and cuts it to its field's bytes on a character boundary, so the watch never gets half a character.
 
 **A Moment Stays a Moment.** The next event's start goes as its time, not as "14:30", so the watch writes it at draw time against its own clock and its own 12 or 24-hour setting, and it turns into a weekday on its own once the event is more than a day away.
 
-**The Watch's Ask.** `READINGS_REQUEST` goes the other way as one number: the mask of the slots the watch shows in its low byte, the width it draws an icon at in the next, the height in the one after, and a top byte of 0. `readings_wire_ask` in `readings_wire.h` packs it, and `readReadingsAsk` in `ts/pkjs/wire.ts` reads it back, with a side past 32 read as no size.
+**The Watch's Ask.** `READINGS_REQUEST` goes the other way as one number: the mask of the slots the watch shows in its low 16 bits, the width it draws an icon at in the next 7 bits, `READINGS_ASK_FRESH` in bit 23, and the height in the top byte. A side is at most 32, so it never reaches bit 23 and the top bit never sets. The watch sets `READINGS_ASK_FRESH` when it may be missing what the phone sent, such as after a launch, and the phone then sends the strip and every icon again. An ask that takes the place of a fresh one still waiting in the outbox keeps the flag. Without it the phone sends only what changed and forgets the slots that left the mask. `readings_wire_ask` in `readings_wire.h` packs it, and `readReadingsAsk` in `ts/pkjs/wire.ts` reads it back, with a side past 32 read as no size.
+
+**Where Each Reading Sits.** On a face with Plugin panels, the settings page saves `READINGS_PANELS`, a text of 16 records of twelve characters, one for each watch number from `MOD_PLUGIN_1`. A record holds `1` to `3` for that many plugin fields or `a` to `e` to follow complication 1 to 5, the first field's slot as a hex digit, the style (`B` or `R`, in lower case for a panel drawn without its border), the header (`N`, `F`, `O`, or `-`), and four colours as two hex digits of a GColor8 each, in the order accent, value, icon, and subtitle, with `00` for a colour that keeps the theme. Twelve `-` mark a free number. `packReadingsPanels` in `ts/pkjs/wire.ts` packs it and `readings_panels_read` in `core/wire/readings_panels.h` reads it, and a record that does not read clean, or one running past slot 15, reads as free. A text of any other length than 192 characters reads as nothing placed, so a setting saved with a shorter record is never read as these.
+
+**The Kept Panels.** The settings page also saves `READINGS_PANELS_KEPT`, the placed panels the watch keeps for a restore, one record a line of up to 1023 bytes in all. A plugin panel is `<watch number - 1 as a hex digit>|<uuid in 22 base64url characters>|<category/item>|<instanceId>|<fields joined by />|<own header text>`, and a complication panel is `<number>|c<complication>|<own header text>`. Either ends with `|<gauges>` when a field's bar is other than the plugin's with no word: one entry a field joined by `/`, empty for the plugin's bar, `g`, `l`, or `t` alone for the plugin's bar with GOAL, LIMIT, or LEFT, `o` for off, and the goal with its letter, such as `10000g`. Trailing empty entries are left off, and a record without the part reads as the plugin's bars. A `\`, a `|`, or a line break inside a text goes as `\\`, `\|`, or `\n`. The panels the watch's own layouts place come first, so a full text drops spare-layout panels before any the watch shows. `packKeptPanels` and `readKeptPanels` in `ts/readings/panel-records.ts` write and read it, and the watch splits it across persist keys 240 to 244 and joins it back for the settings reply.
+
+**The Editor's Read.** The settings page asks the phone code to read one plugin with `Pebble.sendMessage('pkjs', { readPlugin: uuid })`, and the readings feature answers with `{ plugin, name, sources }`, where `sources` holds each source's instances by `category/item`, each as `{ id, name, values }` with its values as text. A page with no bridge, or a plugin that does not answer in 3 seconds, gets what the phone already had.
+
+**Shared Panels.** Exported panels are JSON: `{ "format": "pebble-plugin-panels", "version": 1, "panels": [...] }`, each panel with its `name`, `size`, `style`, `header`, `ownText`, `colours` (`accent`, `value`, `icon`, and `sub`, each `"theme"` or a Pebble colour's hex), an optional `border` (`false` for none, and drawn when left out), an optional `gauges`, one `{ "mode", "goal", "word" }` a field with `mode` of `off`, `plugin`, or `goal` (the plugin's bars when left out), and either `"complication": n` or `from` with its `plugin` (`uuid` and `name`), `source`, `instance` (`id` and `label`), and `fields`. An import takes up to 32 panels and 32 KB, refuses a newer version whole, and checks each panel on its own. A panel with one `colour` in place of `colours` reads that colour as its accent, value, and icon, with `sub` on the theme.
 
 ## Bitmaps
 
-Album art and a reading's icon go over in one layout, the watch's own 4-bit palettized bitmap:
+Album art and a reading's icon go over in one layout, the watch's own 4-bit colour-table bitmap:
 
 | Bytes | Holds |
 | :-- | :-- |

@@ -883,6 +883,37 @@ describe('startPebbleApp weather', () => {
   });
 
   /**
+   * The open settings page asks the phone code to read a plugin, and its promise only settles on an
+   * answer, so the first feature that answers has to answer it, waited for when it is a promise. The
+   * Pebble app carries the page's message as the event's data, so a handler reading any other field
+   * hands every feature nothing and the editor's list never fills on a real phone.
+   */
+  test('answers a settings page message from the first feature that answers it', async () => {
+    const replies: unknown[] = [];
+    const quiet: Feature = () => ({ configMessage: () => undefined });
+    const reader: Feature = () => ({ configMessage: (message) => Promise.resolve({ read: message }) });
+
+    start([quiet, reader]);
+
+    fire('configmessage', { data: 'home', respond: (reply: unknown) => replies.push(reply) });
+    await vi.advanceTimersByTimeAsync(0);
+
+    expect(replies).toEqual([{ read: 'home' }]);
+  });
+
+  /** A message no feature answers still has to settle the page's promise, or the editor waits the Pebble app's whole 30 seconds. */
+  test('answers null to a settings page message no feature answers', async () => {
+    const replies: unknown[] = [];
+
+    start([]);
+
+    fire('configmessage', { data: 'home', respond: (reply: unknown) => replies.push(reply) });
+    await vi.advanceTimersByTimeAsync(0);
+
+    expect(replies).toEqual([null]);
+  });
+
+  /**
    * The watch re-asks every 3s until its first reading lands, and those asks must not each start a
    * provider fetch. Dropping them is only safe if the fetch already running still answers.
    */
@@ -954,7 +985,7 @@ describe('startPebbleApp weather', () => {
   });
 
   /**
-   * A face shows its own text when there is no fix, such as Radar Array's NO LOCK. The formatter
+   * A face shows its own text when there is no fix, such as NO LOCK. The formatter
    * has to run on a failed result too, or the watch would keep showing the last good fix.
    */
   test('runs the coordinate formatter on a failed fetch', () => {

@@ -1,7 +1,11 @@
 /**
  * @file readings_store.h
- * @brief Active readings store: the Pebble app's complication readings, up to five, one for each slot
- * the wearer filled in the Pebble app, and an icon for each when the face shows icons.
+ * @brief Active readings store: the plugin readings a face shows, one in each slot, and an icon for
+ * each when the face shows icons.
+ *
+ * A face without Plugin panels keeps READINGS_COMPLICATIONS slots, one for each complication the
+ * wearer filled in the Pebble app, in order. A face with them keeps READINGS_SLOTS_MAX, which the
+ * complications its Plugin panels follow and their plugin fields share as `READINGS_PANELS` sets out.
  *
  * The face says which slots it shows as a mask, bit 0 for the first, and the phone subscribes to those
  * picks and no others. A slot outside the mask reads as nothing here, so a late reply for slots the
@@ -20,6 +24,7 @@
 #pragma once
 #include <pebble.h>
 
+#include "io/appmessage/appmessage_features.h"
 #include "wire/readings_wire.h"
 
 /**
@@ -33,7 +38,7 @@
 typedef struct
 {
     bool    live; ///< True takes the phone's readings and asks for them. False just keeps the seed for screenshots
-    uint8_t mask; ///< The slots the face shows, bit 0 for the first. 0 shows none and asks the phone for none
+    uint16_t mask; ///< The slots the face shows, bit 0 for the first. 0 shows none and asks the phone for none
     GSize icon_size; ///< The size the face draws an icon at, each side up to READINGS_ICON_SIDE_MAX. Left 0 by 0, the phone sends the size its phone code gives
 } ReadingsConfig;
 
@@ -42,9 +47,11 @@ typedef struct
  */
 typedef struct
 {
-    const ReadingsStrip *strip;                 ///< The readings to show, or NULL for none
-    uint32_t icon_resource[READINGS_SLOTS_MAX]; ///< A resource id for each slot's icon, or 0 for none. Needs READINGS_ICON
-    uint8_t  icon_tint;                         ///< One bit per slot, set for an icon to tint rather than a colour image
+    const ReadingSlot *slots;                    ///< The readings to show, in slot order, or NULL for none
+    uint8_t  count;                              ///< How many slots hold one, up to READINGS_FACE_SLOTS
+    uint32_t icon_resource[READINGS_FACE_SLOTS]; ///< A resource id for each slot's icon, or 0 for none. Needs READINGS_ICON
+    uint16_t icon_tint;                          ///< One bit per slot, set for an icon to tint rather than a colour image
+    const char (*notes)[READINGS_NOTE_LEN];      ///< Each slot's note, as many as count, or NULL for none. Kept only on a face with Plugin panels
 } ReadingsSeed;
 
 /**
@@ -62,8 +69,9 @@ void readings_store_init(ReadingsConfig cfg, const ReadingsSeed *seed);
 /**
  * @brief Re-apply the rules after a settings save, such as a layout that shows other slots.
  *
- * A new mask or icon size goes to the phone, which sends the readings again, the icons at the new size. Slots that leave the mask lose their
- * icons, and a mask of 0 clears every reading. Switching `live` off here acts as a mask of 0. A store
+ * A new mask or icon size goes to the phone, which sends only what changed, such as the readings and
+ * icons of the slots that came into the mask, or the icons at the new size. Slots that leave the mask
+ * lose their readings and icons, and a mask of 0 clears every reading. Switching `live` off here acts as a mask of 0. A store
  * its init started with `live` false stays seeded whatever this passes, and a store whose init never
  * ran ignores it.
  *
@@ -87,6 +95,19 @@ void readings_store_subscribe(void (*cb)(void));
  * @return The reading, or NULL for a slot outside the mask or past what the phone sent.
  */
 const ReadingSlot *readings_store_slot(uint8_t index);
+
+/**
+ * @brief One slot's note: the goal caption a Plugin panel draws under its number.
+ *
+ * The note holds two parts either side of READINGS_NOTE_BREAK, the OF line and its word, such as
+ * `OF 10'000|GOAL`, so a panel can draw them as two lines, join them with a space, or leave the word
+ * out. Only a face with Plugin panels keeps notes.
+ *
+ * @param index The slot, 0 for the first.
+ * @return The note, empty for none, a slot outside the mask, or a face without Plugin panels. The
+ *   store owns it, and it changes with the next strip.
+ */
+const char *readings_slot_note(uint8_t index);
 
 /**
  * @brief One slot's icon.

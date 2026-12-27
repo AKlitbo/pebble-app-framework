@@ -37,6 +37,7 @@ A feature is a function the app calls once, at start, with what every feature sh
 | `page` | the settings page is about to open, after `configOpened`, with its own copy of the page so far, and hands back the page to open |
 | `components` | not a hook but a list, the Clay components the `page` rows are drawn with, which the app registers only for a page that holds those rows |
 | `seeded` | the phone is filling its saved settings from the watch's reply, with those settings before they are saved and a way to read each value as the watch sent it |
+| `configMessage` | the open settings page sent a message with `Pebble.sendMessage('pkjs', message)`, and the first feature to answer something other than undefined answers the page |
 
 Every hook is optional. A feature also lists the watch's request keys it answers, such as `WEATHER_REQUEST`. When the watch sends a request no listed feature answers, the app logs one warning naming the key, which is how a face that declares a feature's keys but forgot to list the feature finds out.
 

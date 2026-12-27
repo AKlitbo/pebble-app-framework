@@ -111,12 +111,14 @@ export type ReadingSlotSeed = {
   inDays: number;
   icon: string | null;
   tint: boolean;
+  /** The goal caption under a Plugin panel's number, its two parts joined by the note's break, or empty. */
+  note: string;
 };
 
 /** The fields each kind takes beside `kind`, which are the ones the phone sends for it. */
 const READING_FIELDS: Record<ReadingKindName, readonly string[]> = {
-  number: ['value', 'unit', 'gauge', 'name', 'label', 'icon', 'tint'],
-  text: ['value', 'name', 'label', 'icon', 'tint'],
+  number: ['value', 'unit', 'gauge', 'note', 'name', 'label', 'icon', 'tint'],
+  text: ['value', 'note', 'name', 'label', 'icon', 'tint'],
   yesNo: ['value', 'name', 'label', 'icon', 'tint'],
   time: ['at', 'inDays', 'name', 'label', 'icon', 'tint'],
   empty: [],
@@ -548,7 +550,8 @@ function readCalendar(value: unknown, where: Where): EventSeed[] {
 }
 
 /**
- * The complication slots, in slot order, each `{ "kind": "number", "label": "BATTERY", "value": "74", "unit": "%" }`.
+ * The reading slots, in slot order, each `{ "kind": "number", "label": "BATTERY", "value": "74", "unit": "%" }`.
+ * A face without Plugin panels takes one for each complication, and checkStoresFit holds it to that.
  *
  * Each kind takes only the fields the phone sends for it, so a seed never shows a state no wearer sees.
  * A time slot takes `at` as `HH:MM` and `inDays`, and the watch places it against the pinned clock.
@@ -597,8 +600,30 @@ function readReadings(value: unknown, where: Where): ReadingSlotSeed[] {
       inDays: 'inDays' in slot ? wholeNumber(slot.inDays, -30, 30, where, `${at}.inDays`) : 0,
       icon: 'icon' in slot ? text(slot.icon, 64, where, `${at}.icon`) : null,
       tint: 'tint' in slot ? flag(slot.tint, where, `${at}.tint`) : false,
+      note: 'note' in slot ? readNote(slot.note, where, `${at}.note`) : '',
     };
   });
+}
+
+/**
+ * A slot's goal caption, written as its two lines, such as ["OF 10'000", "GOAL"], or one line with no
+ * word. It goes to the watch with the note's break between the two, as the phone sends it.
+ */
+function readNote(value: unknown, where: Where, field: string): string {
+  const lines = list(value, 2, where, field).map((line, index) => text(line, WIRE_CAPS.READINGS_NOTE_MAX, where, `${field}[${index}]`));
+  const breakChar = String.fromCharCode(WIRE_CAPS.READINGS_NOTE_BREAK);
+
+  if (lines.length === 0 || lines.some((line) => line === '' || line.includes(breakChar))) {
+    throw new ToolError(`${sets(where, field, value)}. A note takes one or two lines of text, such as ["OF 10'000", "GOAL"], none of them empty or holding ${breakChar}`);
+  }
+
+  const note = lines.join(breakChar);
+
+  if (Buffer.byteLength(note, 'utf8') > WIRE_CAPS.READINGS_NOTE_MAX) {
+    throw new ToolError(`${sets(where, field, value)}, which with its break is longer than the ${WIRE_CAPS.READINGS_NOTE_MAX} bytes the watch keeps`);
+  }
+
+  return note;
 }
 
 /**
@@ -725,6 +750,19 @@ export function checkStoresFit(stores: DevStores, keys: string[], defines: Recor
 
   if (health && (health.hrvLog !== null || health.hrvMs !== null) && !defines.HEALTH_HRV) {
     throw new ToolError(`paf.dev.config.json seeds ${face}'s HRV, but ${face} does not set HEALTH_HRV in its appinfo's defines, so it builds without HRV`);
+  }
+
+  // a face without Plugin panels keeps a slot for each complication and no more, so a longer seed would
+  // not fit the C arrays it goes into
+  const slots = keys.includes('READINGS_PANELS') ? WIRE_CAPS.READINGS_SLOTS_MAX : WIRE_CAPS.READINGS_COMPLICATIONS;
+
+  if (stores.readings && stores.readings.length > slots) {
+    throw new ToolError(`paf.dev.config.json seeds ${stores.readings.length} of ${face}'s readings, but ${face} keeps ${slots} reading slots. A face keeps ${WIRE_CAPS.READINGS_SLOTS_MAX} once it has Plugin panels`);
+  }
+
+  // only a face with Plugin panels keeps notes, so a note seeded on any other face would never show
+  if ((stores.readings || []).some((slot) => slot.note !== '') && !keys.includes('READINGS_PANELS')) {
+    throw new ToolError(`paf.dev.config.json gives ${face}'s readings a note, but ${face} has no Plugin panels, so it keeps no notes. Start the feature as readings.with({ pluginPanels: true })`);
   }
 
   // an icon the build could not load would quietly leave the shot without it

@@ -6,7 +6,7 @@ The phone code lives under `src/ts/plugin-sources/`, and the rest of the phone c
 
 ## Turning It On
 
-A face turns plugins on one kind of data at a time, in its appinfo's `defines`. For the weather it lists the `weather` feature in `startPebbleApp` as it would without plugins. Stocks, the calendar, now playing, the phone's battery, crypto, and the complication readings have no feature without plugins, so a face lists `stocks` from `ts/stock/feature`, `calendar` from `ts/calendar/feature`, `music` from `ts/music/feature`, `phone` from `ts/phone/feature`, `crypto` from `ts/crypto/feature`, and `readings` from `ts/readings/feature` for those six:
+A face turns plugins on one kind of data at a time, in its appinfo's `defines`. For the weather it lists the `weather` feature in `startPebbleApp` as it would without plugins. Stocks, the calendar, now playing, the phone's battery, crypto, and the complication readings have no feature without plugins, so a face lists `stocks` from `ts/stock/feature`, `calendar` from `ts/calendar/feature`, `music` from `ts/music/feature`, `phone` from `ts/phone/feature`, `crypto` from `ts/crypto/feature`, and `readings` from `ts/readings/feature`:
 
 ```json
 "defines": {
@@ -27,7 +27,7 @@ app.startPebbleApp({ clayConfig, features: [weather, calendar] });
 | `PLUGIN_MUSIC` | `music/track` | `MUSIC_TITLE`, `MUSIC_ARTIST`, `MUSIC_PLAYING`, `MUSIC_REQUEST`, and `MUSIC_ARTWORK` with `music.withArtwork` | none | `ReadMusic` |
 | `PLUGIN_PHONE` | `phone/phone_state` | `PHONE_BATTERY`, `PHONE_REQUEST` | none | none |
 | `PLUGIN_CRYPTO` | `finance/crypto` | `CRYPTO_STRIP`, `CRYPTO_REQUEST` | none | none |
-| `PLUGIN_READINGS` | `preferences/complications`, then each picked source | `READINGS_STRIP`, `READINGS_REQUEST`, and `READINGS_ICON` with `readings.with` | none | none, each picked source asks for its own |
+| `PLUGIN_READINGS` | `preferences/complications`, then each picked source | `READINGS_STRIP`, `READINGS_REQUEST`, `READINGS_ICON` with `readings.with({ iconSize })`, and `READINGS_PANELS`, `READINGS_PANELS_KEPT`, and `READINGS_PANEL_LIBRARY` with `readings.with({ pluginPanels: true })` | none | none, since each picked source asks for its own |
 
 Each define decides its own kind and nothing else. It puts that kind's plugin code in the phone bundle, adds that kind's choice and notes to the settings page, and adds its permission to the manifest, as [What the Phone Lets It Reach](phone-side.md#what-the-phone-lets-it-reach) covers. A define set to `0` is off, the same as one left out. The defines also reach the watch C as `-DPLUGIN_WEATHER=1` and so on. There the weather define keeps the wearer's choice on the watch, as [Keeping the Choice through a Reset](#keeping-the-choice-through-a-reset) covers, and `PLUGIN_WEATHER` on a face with no unit key drops the unit letter, as [Units from the Plugin](#units-from-the-plugin) covers.
 
@@ -88,7 +88,9 @@ A phone with no plugin calls at all, such as the build's page probe, reads the s
 
 **Stocks.** A stock plugin serves one instance per ticker, and the strip shows the first four in the plugin's order. Only a plugin serves stocks, so they run the way crypto does, subscribing only while the watch shows them. A ticker the plugin has no price for keeps its slot with the plugin's status word, or `NO DATA`. An update with no tickers clears the strip only when it is the first since the phone subscribed or since an error cleared it, since an offline phone answers with none, and a watch ask resends the last update sent to the watch. An error while an update is kept leaves the watch its quotes. [The Stock Store](stock-store.md#from-the-plugin-to-the-strip) covers the reading.
 
-**Complication Readings.** The wearer picks up to five readings, from any plugin, under Settings, Plugins, Complications in the Pebble app, and the built-in Preferences plugin serves the picks as `preferences/complications`. The phone subscribes to each picked source while the watch shows its slot, as [The Readings Store](readings-store.md#the-phone-side) covers.
+**Complication Readings.** The wearer picks up to five readings, from any plugin, under Settings, Plugins, Complications in the Pebble app, and the built-in Preferences plugin serves the picks as `preferences/complications`. The phone subscribes to each picked source while the watch shows its slot, as [The Readings Store](readings-store.md#the-phone-side) covers. A face with Plugin panels also reads any field of any installed plugin the wearer builds a panel from, each from the one plugin it names, as [Plugin Panels](readings-store.md#plugin-panels) covers.
+
+**Reading from One Named Plugin.** `createSourceSubscription` takes a `plugin` option, the uuid of the one plugin to read from. The Pebble app only takes it as a preference and answers from another plugin serving the item when that one is gone or not yet registered, so with it set the subscription goes to no plugin when the plugin list lacks it, and ends a subscription another plugin answers and goes idle. The quick retry and the slow tick bring it back once the named plugin answers. The uuid goes lowercase, since the Pebble app compares uuids as text.
 
 **Crypto.** A crypto plugin, such as Stocks + Crypto, serves one instance per pair under `finance/crypto`, with the same properties as its stocks, so the phone reads it with the stocks' own mapping. The strip shows the first four pairs in the plugin's order, each with the decimal places its price needs. Only a plugin serves crypto, so it runs the way now playing and the phone's battery do, subscribing only while the watch shows it. [The Crypto Store](crypto-store.md) covers it.
 

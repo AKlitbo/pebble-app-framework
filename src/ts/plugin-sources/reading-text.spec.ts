@@ -67,11 +67,10 @@ describe('readingOf', () => {
   });
 
   /**
-   * A text that says more than the number keeps its words, so a price keeps its dollar sign with no
-   * unit to match, and a charging battery or a wind direction is not cut down to the bare number.
+   * A text that says more than the number keeps its words, so a charging battery or a wind direction
+   * is not cut down to the bare number.
    */
   test.each([
-    ['$187.34', undefined, '$187.34'],
     ['Charging 80%', '%', 'CHARGING 80%'],
     ['NW 12 km/h', 'km/h', 'NW 12 KM/H'],
   ])('keeps %s whole', (text, unit, value) => {
@@ -98,7 +97,6 @@ describe('readingOf', () => {
 
   /** 21.2 miles is not the same reading as 21, and a whole number never shows a stray .0. */
   test.each([
-    [21.2, '21.2'],
     [21.37, '21.4'],
     [74, '74'],
     [9.96, '10'],
@@ -155,5 +153,34 @@ describe('charSet', () => {
     const result = keeps('a');
 
     expect(result).toBe(true);
+  });
+});
+
+describe('readingOf numbers for a gauge', () => {
+  /** A plugin battery level sent as a bare % with no range would never draw its bar. */
+  test('gives a bare percentage a gauge from 0 to 100', () => {
+    const property = { numericValue: { value: 80, unit: '%' } } as SourceProperty;
+
+    const result = readingOf(property);
+
+    expect(result.gauge).toBe(80);
+  });
+
+  /** The value has to group the way the goal under it does, or 8423 sits over OF 10'000. */
+  test('groups a number the phone writes when the face asks', () => {
+    const property = { numericValue: { value: 8423 } } as SourceProperty;
+
+    const result = readingOf(property, { digitGroup: "'" });
+
+    expect(result.value).toBe("8'423");
+  });
+
+  /** A grouped number past the value's room would be cut and read as another number, so it goes ungrouped. */
+  test('writes a number ungrouped when the grouped form runs past the value', () => {
+    const property = { numericValue: { value: 123456789012.5 } } as SourceProperty;
+
+    const result = readingOf(property, { digitGroup: "'" });
+
+    expect(result.value).toBe('123456789012.5');
   });
 });

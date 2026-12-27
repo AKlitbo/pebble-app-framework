@@ -161,4 +161,14 @@ describe('checkStoresFit', () => {
 
     expect(call).toThrow('the icon ICON_PHONE, which is not a bitmap in gridlock');
   });
+
+  /** A face without Plugin panels keeps five slots, so a sixth seeded slot would overrun the C arrays it goes into. */
+  test('refuses more readings than a face without Plugin panels keeps', () => {
+    const six = Array.from({ length: 6 }, () => ({ kind: 'number', value: '74' }));
+    const stores = readStores({ readings: six }, CLOCK, FILE, '');
+
+    const call = () => checkStoresFit(stores, ['READINGS_STRIP', 'READINGS_REQUEST'], {}, 'my-face', []);
+
+    expect(call).toThrow('keeps 5 reading slots');
+  });
 });

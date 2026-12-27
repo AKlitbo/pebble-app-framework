@@ -46,6 +46,18 @@ bool long_text_fits(uint32_t text_bytes, uint32_t reply_bytes, uint32_t outbox_m
     return reply_bytes + text_bytes <= outbox_max && text_bytes <= inbox_room;
 }
 
+bool long_text_take(uint32_t text_bytes, uint32_t *reply_bytes, uint32_t outbox_max, uint32_t *inbox_left)
+{
+    if (!long_text_fits(text_bytes, *reply_bytes, outbox_max, *inbox_left))
+    {
+        return false;
+    }
+
+    *reply_bytes += text_bytes;
+    *inbox_left -= text_bytes;
+    return true;
+}
+
 void long_text_held(const LongText *slot, char *out)
 {
     // the last byte is set after the provider runs, so a provider that fills the buffer to the brim
@@ -74,4 +86,19 @@ bool long_text_arrived(const LongText *slot, const char *text)
 
     slot->receiver(text);
     return true;
+}
+
+size_t long_text_piece(const char *text, uint8_t index, const char **start)
+{
+    size_t len = strlen(text);
+    size_t from = (size_t)index * LONG_TEXT_PIECE;
+
+    *start = text + (from < len ? from : len);
+    if (from >= len)
+    {
+        return 0;
+    }
+
+    size_t left = len - from;
+    return left < LONG_TEXT_PIECE ? left : LONG_TEXT_PIECE;
 }

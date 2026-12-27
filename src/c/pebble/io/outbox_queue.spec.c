@@ -296,6 +296,28 @@ void test_a_nack_with_a_newer_send_queued_is_not_held(void)
     TEST_ASSERT_EQUAL_INT(1, outbox.queue_len);
 }
 
+/**
+ * @brief A send held after a nack still writes its message when it goes again, so it counts as
+ * unwritten like a queued one, and the one in flight does not.
+ *
+ * The readings ask keeps the fresh flag of an ask still to be written. Missing a held one, its retry
+ * would go out plain, and a watch that holds nothing would never get the icons the phone thinks it has.
+ */
+void test_a_held_send_is_unwritten_and_the_one_in_flight_is_not(void)
+{
+    outbox_push(&outbox, OUTBOX_STOCK, RETRIES);
+    outbox_take_head(&outbox);
+    outbox_hold_failed(&outbox, outbox_release(&outbox));
+    outbox_push(&outbox, OUTBOX_WEATHER, RETRIES);
+    outbox_take_head(&outbox);
+
+    bool held = outbox_unwritten(&outbox, OUTBOX_STOCK);
+    bool flying = outbox_unwritten(&outbox, OUTBOX_WEATHER);
+
+    TEST_ASSERT_TRUE(held);
+    TEST_ASSERT_FALSE(flying);
+}
+
 int main(void)
 {
     UNITY_BEGIN();
@@ -319,6 +341,7 @@ int main(void)
     RUN_TEST(test_a_changed_answer_queues_behind_the_same_kind_in_flight);
     RUN_TEST(test_a_changed_answer_adds_nothing_beside_a_queued_send);
     RUN_TEST(test_a_nack_with_a_newer_send_queued_is_not_held);
+    RUN_TEST(test_a_held_send_is_unwritten_and_the_one_in_flight_is_not);
 
     return UNITY_END();
 }

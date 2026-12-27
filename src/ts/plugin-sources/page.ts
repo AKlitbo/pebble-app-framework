@@ -23,7 +23,7 @@
  */
 
 import { declaresStandard, servesItem } from './standard';
-import { escapeHtml, shownName, uuidKey } from './escape';
+import { escapeHtml, pageJson, shownName, uuidKey } from './escape';
 import { addPluginsPanel, PANEL_TITLE, PANEL_TYPE } from './panel';
 import { KNOWN_PLUGINS, storeListing } from './directory';
 import type { PluginPanelTexts } from './panel';
@@ -134,13 +134,9 @@ function readSuggestions(value: unknown): Record<string, SuggestedPlugin> {
   }
 }
 
-/**
- * The suggestions as JSON with `<`, `>`, `&`, and the dollar sign written as JSON escapes. Clay pastes
- * the page into a script block with a plain string replace, so a `</script>` would end the block and a
- * dollar sign could read as a replace pattern. JSON.parse turns the escapes back.
- */
+/** The suggestions as JSON escaped for the page, as `pageJson` writes it. */
 function writeSuggestions(suggestions: Record<string, SuggestedPlugin>): string {
-  return JSON.stringify(suggestions).replace(/[<>&$]/g, (char) => '\\u' + char.charCodeAt(0).toString(16).padStart(4, '0'));
+  return pageJson(suggestions);
 }
 
 /**

@@ -44,3 +44,19 @@ export function shownName(plugin: PluginSummary): string {
 }
 
 export default { escapeHtml, shownName, uuidKey, NAME_LIMIT };
+
+/**
+ * Writes a value as JSON with `<`, `>`, `&`, and the dollar sign as JSON escapes, for text that goes
+ * into the settings page. Clay pastes the page into a script block with a plain string replace, so a
+ * `</script>` a plugin sent would end the block and a dollar sign could read as a replace pattern.
+ * The line and paragraph separators go as escapes too, since an Android web view before Chrome 66
+ * reads either one raw in a script as the end of a line, which breaks the page. JSON.parse turns the
+ * escapes back.
+ *
+ * @param value The value.
+ * @return The escaped JSON.
+ */
+export function pageJson(value: unknown): string {
+  return JSON.stringify(value).replace(/[<>&$\u2028\u2029]/g, (char) => '\\u' + char.charCodeAt(0).toString(16).padStart(4, '0'));
+}
+

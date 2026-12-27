@@ -11,14 +11,16 @@
  */
 
 import { describe, test, expect, beforeEach, afterEach, vi } from 'vitest';
-import { createReadingsDriver, HOLD_MS } from './readings';
+import { cappedCopy, createReadingsDriver, HOLD_MS, READ_PLUGIN_MS } from './readings';
 import type { ReadingIcon, ReadingsControls } from './readings';
 import { wantedKey } from './wanted';
 import { withFakePebble } from '../testing/pebble';
 import type { FakePebble, FakeSourceSubscription } from '../testing/pebble';
 import type { FeatureContext, FeatureHooks } from '../pkjs/feature';
 import type { PackableReading } from '../pkjs/wire';
-import { WIRE_CAPS } from '../pkjs/wire';
+import wire, { WIRE_CAPS } from '../pkjs/wire';
+import type { PanelPlace } from '../pkjs/wire';
+import { loadCopy } from './plugin-copy';
 
 const REQUEST_KEY = 10;
 const PREFERENCES = { uuid: 'prefs', name: 'Preferences', sources: [{ category: 'preferences', items: ['complications'] }], actions: [] };
@@ -80,6 +82,7 @@ function controls(withIcons = false): ReadingsControls {
     },
     sendIcon: (slot: number, icon: ReadingIcon | null) => log.push(`icon ${slot} ${icon ? 'set' : 'clear'}`),
     dropIcon: (slot) => log.push(`drop ${slot}`),
+    forgetStrip: () => log.push('forget strip'),
     forget: () => log.push('forget'),
     iconSize: withIcons ? { w: 14, h: 14 } : undefined,
     labelChars: '[ -~]',
@@ -231,8 +234,8 @@ describe('readings driver', () => {
     expect(lastStrip()[0].value).toBe('21');
   });
 
-  /** The watch holds nothing after a launch, so every ask has to bring the strip and each icon again, the strip first. */
-  test('resends the strip and then each icon on every ask', () => {
+  /** The watch holds nothing after a launch, so a fresh ask has to bring the strip and each icon again, the strip first. */
+  test('resends the strip and then each icon on a fresh ask', () => {
     const hooks = driver(true);
 
     hooks.message?.({ [REQUEST_KEY]: 0b1 });
@@ -240,7 +243,7 @@ describe('readings driver', () => {
     live('phone')?.push(phoneUpdate(74));
     log = [];
 
-    hooks.message?.({ [REQUEST_KEY]: 0b1 });
+    hooks.message?.({ [REQUEST_KEY]: 0b1 + WIRE_CAPS.READINGS_ASK_FRESH });
 
     expect(log).toEqual(['forget', 'strip', 'icon 0 set', 'drop 1', 'drop 2', 'drop 3', 'drop 4']);
   });
@@ -252,7 +255,7 @@ describe('readings driver', () => {
   test("asks a source for icons at the watch's size, held to the face's largest", () => {
     const hooks = driver(true);
 
-    hooks.message?.({ [REQUEST_KEY]: 0b1 + 10 * 0x100 + 20 * 0x10000 });
+    hooks.message?.({ [REQUEST_KEY]: 0b1 + 10 * 0x10000 + 20 * 0x1000000 });
     live('preferences')?.push(picksUpdate([['0', 'phone', 'phone_state', 0, 'battery_level']]));
 
     expect(live('phone')?.request.iconPixelSize).toEqual({ w: 10, h: 14 });
@@ -262,11 +265,11 @@ describe('readings driver', () => {
   test("starts a source again when the watch's icon size changes", () => {
     const hooks = driver(true);
 
-    hooks.message?.({ [REQUEST_KEY]: 0b1 + 14 * 0x100 + 14 * 0x10000 });
+    hooks.message?.({ [REQUEST_KEY]: 0b1 + 14 * 0x10000 + 14 * 0x1000000 });
     live('preferences')?.push(picksUpdate([['0', 'phone', 'phone_state', 0, 'battery_level']]));
     const first = live('phone');
 
-    hooks.message?.({ [REQUEST_KEY]: 0b1 + 10 * 0x100 + 10 * 0x10000 });
+    hooks.message?.({ [REQUEST_KEY]: 0b1 + 10 * 0x10000 + 10 * 0x1000000 });
 
     expect(first?.ended).toBe(true);
     expect(live('phone')?.request.iconPixelSize).toEqual({ w: 10, h: 10 });
@@ -279,10 +282,10 @@ describe('readings driver', () => {
   test('keeps the icon the watch holds while a source answers at a smaller size', () => {
     const hooks = driver(true);
 
-    hooks.message?.({ [REQUEST_KEY]: 0b1 + 14 * 0x100 + 14 * 0x10000 });
+    hooks.message?.({ [REQUEST_KEY]: 0b1 + 14 * 0x10000 + 14 * 0x1000000 });
     live('preferences')?.push(picksUpdate([['0', 'phone', 'phone_state', 0, 'battery_level']]));
     live('phone')?.push(phoneUpdate(74));
-    hooks.message?.({ [REQUEST_KEY]: 0b1 + 1 * 0x100 + 1 * 0x10000 });
+    hooks.message?.({ [REQUEST_KEY]: 0b1 + 1 * 0x10000 + 1 * 0x1000000 });
     log = [];
 
     vi.advanceTimersByTime(HOLD_MS);
@@ -293,7 +296,7 @@ describe('readings driver', () => {
 
   /** A restart of the phone code that forgot the size sent the face's largest icons to a watch drawing smaller ones. */
   test("keeps the watch's icon size across a restart of the phone code", () => {
-    driver(true).message?.({ [REQUEST_KEY]: 0b1 + 10 * 0x100 + 10 * 0x10000 });
+    driver(true).message?.({ [REQUEST_KEY]: 0b1 + 10 * 0x10000 + 10 * 0x1000000 });
     pebble.restore();
     pebble = withFakePebble();
     pebble.plugins = [PREFERENCES, WEATHER, PHONE];
@@ -367,3 +370,665 @@ describe('readings driver', () => {
     expect(localStorage.getItem('pluginSource:weather/location')).toBeNull();
   });
 });
+
+describe('readings driver with Plugin panels', () => {
+  const HOME_UUID = '0b5c1d2e-3f40-4a5b-8c6d-7e8f9a0b1c2d';
+  const HOME = { uuid: HOME_UUID, name: 'Home', sources: [{ category: 'home', items: ['entity'] }], actions: [] };
+  const CALENDAR_UUID = '1c6d2e3f-4051-4b6c-9d7e-8f9a0b1c2d3e';
+  const CALENDAR = { uuid: CALENDAR_UUID, name: 'Calendar', sources: [{ category: 'calendar', items: ['event'], callerPermissions: ['Calendar'] }], actions: [] };
+  const LIBRARY_KEY = 30;
+
+  /** A plugin panel record for READINGS_PANELS. */
+  function plugin(fields: number, firstSlot: number, header: PanelPlace['header'] = 'name'): PanelPlace {
+    return { fields, complication: 0, firstSlot, style: 'rows', header, colours: { accent: 0, value: 0, icon: 0, sub: 0 } };
+  }
+
+  /** A record for a panel following complication n. */
+  function follows(complication: number, firstSlot: number): PanelPlace {
+    return { fields: 1, complication, firstSlot, style: 'big', header: 'name', colours: { accent: 0, value: 0, icon: 0, sub: 0 } };
+  }
+
+  /** A library panel of home entity fields, at its watch number. */
+  function homePanel(number: number, instance: string, fields: string[], extra: Record<string, unknown> = {}) {
+    return { name: 'Home', size: '2x2', style: 'rows', header: 'name', ownText: '', colours: { accent: 'theme', value: 'theme', icon: 'theme', sub: 'theme' }, number, from: { plugin: { uuid: HOME_UUID, name: 'Home' }, source: 'home/entity', instance: { id: instance, label: '' }, fields }, ...extra };
+  }
+
+  /** Saves the panels and their library the way the page saves them. */
+  function savePanels(places: (PanelPlace | null)[], library: unknown[]): Record<string, unknown> {
+    const config = { READINGS_PANELS: wire.packReadingsPanels(places), READINGS_PANEL_LIBRARY: JSON.stringify({ panels: library }) };
+
+    localStorage.setItem('clay-settings', JSON.stringify(config));
+
+    return config;
+  }
+
+  /** A home update holding the entities given, in that order. */
+  function homeUpdate(entities: [string, string, string][], uuid = HOME_UUID) {
+    return {
+      pluginUuid: uuid,
+      instances: entities.map(([id, name, state]) => ({ instanceId: id, properties: { name: { shortText: { text: name } }, state: { shortText: { text: state } }, battery: { numericValue: { value: 80, unit: '%' } } } })),
+    };
+  }
+
+  /** A driver for a face with Plugin panels. */
+  function panelDriver(): FeatureHooks {
+    return createReadingsDriver({ messageKeys: { READINGS_REQUEST: REQUEST_KEY, READINGS_PANEL_LIBRARY: LIBRARY_KEY } } as unknown as FeatureContext, { ...controls(), pluginPanels: true });
+  }
+
+  beforeEach(() => {
+    pebble.plugins = [PREFERENCES, WEATHER, PHONE, HOME, CALENDAR];
+  });
+
+  /** A panel following complication 2 has to show that pick in the slot the page gave it, or it shows another panel's reading. */
+  test('writes a complication into the slot its panel reads', () => {
+    savePanels([follows(2, 6)], []);
+    const hooks = panelDriver();
+
+    hooks.message?.({ [REQUEST_KEY]: 1 << 6 });
+    live('preferences')?.push(picksUpdate([['1', 'weather', 'location', 0, 'temperature']]));
+    live('weather')?.push(weatherUpdate(18));
+
+    const result = lastStrip()[6];
+
+    expect(result.value).toBe('18');
+  });
+
+  /**
+   * The picks stayed after their subscription stopped, so a complication panel shown again subscribed
+   * at once to a pick the wearer may have changed, which can ask for a permission they no longer need.
+   */
+  test('waits for the picks again before reading a complication shown again', () => {
+    savePanels([follows(2, 6)], []);
+    const hooks = panelDriver();
+
+    hooks.message?.({ [REQUEST_KEY]: 1 << 6 });
+    live('preferences')?.push(picksUpdate([['1', 'weather', 'location', 0, 'temperature']]));
+    hooks.message?.({ [REQUEST_KEY]: 0 });
+
+    hooks.message?.({ [REQUEST_KEY]: 1 << 6 });
+
+    expect(live('weather')).toBeUndefined();
+  });
+
+  /**
+   * A restart of the phone code kept the last session's picks, so a complication panel subscribed at once
+   * to a pick the wearer may have changed while the code slept.
+   */
+  test('waits for the picks again after the phone code restarts', () => {
+    savePanels([follows(2, 6)], []);
+    const hooks = panelDriver();
+
+    hooks.message?.({ [REQUEST_KEY]: 1 << 6 });
+    live('preferences')?.push(picksUpdate([['1', 'weather', 'location', 0, 'temperature']]));
+
+    hooks.ready?.();
+
+    expect(live('weather')).toBeUndefined();
+  });
+
+  /** A home plugin reorders its entities as they change, and the garage door has to stay the garage door. */
+  test('finds a field by its instance id after the plugin reorders its list', () => {
+    savePanels([plugin(1, 0)], [homePanel(1, 'binary_sensor.garage_door', ['state'])]);
+    const hooks = panelDriver();
+
+    hooks.message?.({ [REQUEST_KEY]: 0b1 });
+    live('home')?.push(homeUpdate([['light.porch', 'Porch', 'ON'], ['binary_sensor.garage_door', 'Garage Door', 'OPEN']]));
+
+    const result = lastStrip()[0];
+
+    expect(result.value).toBe('OPEN');
+  });
+
+  /** A panel saved by position reads that position, the second instance for #1, rather than the first. */
+  test('reads a #1 panel from the second instance', () => {
+    savePanels([plugin(1, 0)], [homePanel(1, '#1', ['state'])]);
+    const hooks = panelDriver();
+
+    hooks.message?.({ [REQUEST_KEY]: 0b1 });
+    live('home')?.push(homeUpdate([['', 'Porch', 'ON'], ['', 'Garage Door', 'OPEN']]));
+
+    const result = lastStrip()[0];
+
+    expect(result.value).toBe('OPEN');
+  });
+
+  /**
+   * The caption was fitted to the value font's characters, which on a face whose big numbers hold only
+   * digits cut OF and the word away. The watch draws captions in the system font, which holds them all.
+   */
+  test('writes the whole caption on a face whose value font holds only digits', () => {
+    savePanels([plugin(1, 0)], [homePanel(1, 'a', ['battery'], { gauges: [{ mode: 'goal', goal: 10000, word: 'goal' }] })]);
+    const hooks = createReadingsDriver({ messageKeys: { READINGS_REQUEST: REQUEST_KEY, READINGS_PANEL_LIBRARY: LIBRARY_KEY } } as unknown as FeatureContext, { ...controls(), valueChars: "[0-9.']", digitGroup: "'", pluginPanels: true });
+
+    hooks.message?.({ [REQUEST_KEY]: 0b1 });
+    live('home')?.push(homeUpdate([['a', 'Porch', 'ON']]));
+
+    const result = lastStrip()[0].note;
+
+    expect(result).toBe("OF 10'000%|GOAL");
+  });
+
+  /**
+   * A face's label set can hold no %, and fitting the caption with it would put OF 90 LEFT under a
+   * battery whose goal is 90%.
+   */
+  test('keeps a percentage goal\'s % in the caption on a face whose label set has none', () => {
+    savePanels([plugin(1, 0)], [homePanel(1, 'a', ['battery'], { gauges: [{ mode: 'goal', goal: 90, word: 'left' }] })]);
+    const hooks = createReadingsDriver({ messageKeys: { READINGS_REQUEST: REQUEST_KEY, READINGS_PANEL_LIBRARY: LIBRARY_KEY } } as unknown as FeatureContext, { ...controls(), labelChars: "[A-Z0-9 /.'+:-]", pluginPanels: true });
+
+    hooks.message?.({ [REQUEST_KEY]: 0b1 });
+    live('home')?.push(homeUpdate([['a', 'Porch', 'ON']]));
+
+    const result = lastStrip()[0].note;
+
+    expect(result).toBe('OF 90%|LEFT');
+  });
+
+  /** The built-in calendar sends ten events unless asked for more, so a panel on the fifteenth would show a dash for good. */
+  test('asks for every instance a panel could name', () => {
+    savePanels([plugin(1, 0)], [homePanel(1, '14', ['state'])]);
+    const hooks = panelDriver();
+
+    hooks.message?.({ [REQUEST_KEY]: 0b1 });
+
+    expect(live('home')?.request.limit).toBe(200);
+  });
+
+  /** Own header text rides the first field's name, which the panel draws its header from. */
+  test('writes the own header text into the first field\'s name', () => {
+    savePanels([plugin(2, 0, 'own')], [homePanel(1, 'binary_sensor.garage_door', ['state', 'battery'], { header: 'own', ownText: 'GARAGE' })]);
+    const hooks = panelDriver();
+
+    hooks.message?.({ [REQUEST_KEY]: 0b11 });
+    live('home')?.push(homeUpdate([['binary_sensor.garage_door', 'Garage Door', 'OPEN']]));
+
+    const result = lastStrip().map((slot) => slot.name);
+
+    expect(result).toEqual(['GARAGE', 'GARAGE DOOR']);
+  });
+
+  /**
+   * A panel behind a permission the wearer has not given got blank slots, with no header text and no
+   * field names, so the watch drew the face's own fallback header over rows of bare dashes.
+   */
+  test('keeps the header text and field names on a panel waiting on a permission', () => {
+    savePanels([plugin(2, 0, 'own')], [homePanel(1, 'a', ['state', 'battery'], { header: 'own', ownText: 'Garage' })]);
+    const hooks = panelDriver();
+
+    hooks.message?.({ [REQUEST_KEY]: 0b11 });
+    live('home')?.fail({ code: 'PERMISSION_DENIED', message: 'Home' });
+
+    const result = lastStrip().map((slot) => [slot.kind, slot.name, slot.label]);
+
+    expect(result).toEqual([
+      [WIRE_CAPS.READINGS_KIND_WAITING, 'GARAGE', 'STATE'],
+      [WIRE_CAPS.READINGS_KIND_WAITING, '', 'BATTERY'],
+    ]);
+  });
+
+  /**
+   * Every field on one plugin's source costs one subscription, not one each, so the plugin runs once,
+   * and the subscription names its plugin, so a second plugin serving the same source never answers it.
+   */
+  test('shares one subscription between every field on a plugin\'s source, named with its plugin', () => {
+    savePanels([plugin(2, 0), plugin(1, 2)], [homePanel(1, 'a', ['state', 'battery']), homePanel(2, 'b', ['state'])]);
+    const hooks = panelDriver();
+
+    hooks.message?.({ [REQUEST_KEY]: 0b111 });
+
+    const result = pebble.live().filter((subscription) => subscription.request.category === 'home');
+
+    expect(result).toHaveLength(1);
+    expect(result[0].request.plugin).toBe(HOME_UUID);
+  });
+
+  /** A face showing only plugin fields would otherwise subscribe to the complications and hold every strip for the wait. */
+  test('reads no complications and sends without the wait when no shown panel follows one', () => {
+    savePanels([plugin(1, 0)], [homePanel(1, 'a', ['state'])]);
+    const hooks = panelDriver();
+
+    hooks.message?.({ [REQUEST_KEY]: 0b1 });
+
+    live('home')?.push(homeUpdate([['a', 'Porch', 'ON']]));
+
+    expect(live('preferences')).toBeUndefined();
+    expect(lastStrip()[0].value).toBe('ON');
+  });
+
+  /** A disabled Preferences plugin stops the complications, and only those, so a home panel keeps reading. */
+  test('keeps the plugin fields reading while nothing serves the complications', () => {
+    pebble.plugins = [WEATHER, HOME];
+    savePanels([follows(1, 0), plugin(1, 1)], [homePanel(2, 'a', ['state'])]);
+    const hooks = panelDriver();
+
+    hooks.message?.({ [REQUEST_KEY]: 0b11 });
+
+    live('home')?.push(homeUpdate([['a', 'Porch', 'ON']]));
+
+    expect(lastStrip().map((slot) => slot.kind)).toEqual([WIRE_CAPS.READINGS_KIND_NO_PLUGIN, WIRE_CAPS.READINGS_KIND_TEXT]);
+  });
+
+  /** The picks carry only the five complications, so an update to them must leave a plugin field's slot as it was. */
+  test('leaves the plugin fields alone when the complications change', () => {
+    savePanels([follows(1, 0), plugin(1, 1)], [homePanel(2, 'a', ['state'])]);
+    const hooks = panelDriver();
+
+    hooks.message?.({ [REQUEST_KEY]: 0b11 });
+    live('preferences')?.push(picksUpdate([['0', 'weather', 'location', 0, 'temperature']]));
+    live('home')?.push(homeUpdate([['a', 'Porch', 'ON']]));
+    live('weather')?.push(weatherUpdate(18));
+
+    live('preferences')?.push(picksUpdate([['1', 'weather', 'location', 0, 'temperature']]));
+
+    expect(lastStrip()[1].value).toBe('ON');
+  });
+
+  /** At 48 panels the library would not fit the watch's inbox, and a save carrying it would be dropped whole. */
+  test('takes the library out of what goes to the watch', () => {
+    const dict = { [LIBRARY_KEY]: '{"panels":[]}', 5: 1 };
+
+    panelDriver().settingsOut?.(dict);
+
+    expect(dict).toEqual({ 5: 1 });
+  });
+
+  /**
+   * The restored settings are saved after the seeded hook runs, so a driver reading the old saved
+   * settings would leave every panel on the slots from before the reinstall.
+   */
+  test('reads the panels a restore brings from what seeded is given', () => {
+    const hooks = panelDriver();
+
+    hooks.message?.({ [REQUEST_KEY]: 0b1 });
+    const restored = savePanels([plugin(1, 0)], [homePanel(1, 'a', ['state'])]);
+
+    localStorage.removeItem('clay-settings');
+
+    hooks.seeded?.(restored, () => undefined);
+
+    expect(live('home')).toBeDefined();
+  });
+
+  /** An unchanged mask brings no ask, so a reused slot would keep the old panel's reading until some later strip. */
+  test('sends a reused slot blank at once after a save', () => {
+    savePanels([plugin(1, 0)], [homePanel(1, 'a', ['state'])]);
+    const hooks = panelDriver();
+
+    hooks.message?.({ [REQUEST_KEY]: 0b1 });
+    live('home')?.push(homeUpdate([['a', 'Porch', 'ON'], ['b', 'Garage', 'OPEN']]));
+    savePanels([plugin(1, 0)], [homePanel(1, 'b', ['battery'])]);
+    const before = strips.length;
+
+    hooks.configSaved?.();
+
+    expect(strips.length).toBe(before + 1);
+    expect(lastStrip()[0].kind).toBe(WIRE_CAPS.READINGS_KIND_EMPTY);
+  });
+
+  /** The editor lists what a plugin answers, so a read has to hand back its instances, end its subscription, and keep them in the copy. */
+  test('answers the editor with a plugin\'s instances, ends the read, and keeps the copy', async () => {
+    const hooks = panelDriver();
+    const reply = hooks.configMessage?.({ readPlugin: HOME_UUID }) as Promise<unknown>;
+
+    await vi.advanceTimersByTimeAsync(0);
+    live('home')?.push(homeUpdate([['a', 'Porch', 'ON']]));
+
+    const result = await reply;
+
+    expect(result).toEqual({ plugin: HOME_UUID, name: 'Home', sources: { 'home/entity': [{ id: 'a', name: 'Porch', values: { name: 'Porch', state: 'ON', battery: '80 %' }, kinds: { battery: 'percent' } }] } });
+    expect(live('home')).toBeUndefined();
+    expect(loadCopy(localStorage)[HOME_UUID].sources['home/entity']).toHaveLength(1);
+  });
+
+  /**
+   * A plugin slower than the wait gave the editor an empty list and wrote it over the copy, so every
+   * entity the wearer had seen for it vanished from the pick list until it answered again.
+   */
+  test('keeps the copy when a later read gets no answer in time', async () => {
+    const hooks = panelDriver();
+    const first = hooks.configMessage?.({ readPlugin: HOME_UUID }) as Promise<unknown>;
+
+    await vi.advanceTimersByTimeAsync(0);
+    live('home')?.push(homeUpdate([['a', 'Porch', 'ON']]));
+    await first;
+    const second = hooks.configMessage?.({ readPlugin: HOME_UUID }) as Promise<unknown>;
+
+    await vi.advanceTimersByTimeAsync(READ_PLUGIN_MS);
+    await second;
+
+    const result = loadCopy(localStorage)[HOME_UUID].sources['home/entity'];
+
+    expect(result).toHaveLength(1);
+  });
+
+  /** A permission check that never answers left the Pebble app waiting its full 30 seconds for a reply the page had given up on. */
+  test('answers the editor inside the wait when a permission check never answers', async () => {
+    (Pebble as unknown as { permissions: unknown }).permissions = { query: () => new Promise(() => undefined) };
+    const hooks = panelDriver();
+    const reply = hooks.configMessage?.({ readPlugin: CALENDAR_UUID }) as Promise<unknown>;
+
+    await vi.advanceTimersByTimeAsync(READ_PLUGIN_MS);
+
+    await expect(reply).resolves.toEqual({ plugin: CALENDAR_UUID, name: 'Calendar', sources: {} });
+  });
+
+  /** A placed panel that had not answered yet handed the read an empty list, which wiped the copy the editor lists from. */
+  test('keeps the copy when a placed panel has not answered yet', async () => {
+    const hooks = panelDriver();
+    const first = hooks.configMessage?.({ readPlugin: HOME_UUID }) as Promise<unknown>;
+
+    await vi.advanceTimersByTimeAsync(0);
+    live('home')?.push(homeUpdate([['a', 'Porch', 'ON']]));
+    await first;
+    savePanels([plugin(1, 0)], [homePanel(1, 'a', ['state'])]);
+    hooks.configSaved?.();
+    hooks.message?.({ [REQUEST_KEY]: 0b1 });
+    await hooks.configMessage?.({ readPlugin: HOME_UUID });
+
+    const result = loadCopy(localStorage)[HOME_UUID].sources['home/entity'];
+
+    expect(result).toHaveLength(1);
+  });
+
+  /** A guarded source is left unread, so the wearer is never asked for a permission they only looked at. */
+  test('leaves a source behind a permission unread', async () => {
+    (Pebble as unknown as { permissions: unknown }).permissions = { query: async () => 'prompt' };
+    const hooks = panelDriver();
+
+    const result = await hooks.configMessage?.({ readPlugin: CALENDAR_UUID });
+
+    expect(result).toEqual({ plugin: CALENDAR_UUID, name: 'Calendar', sources: {} });
+    expect(live('calendar')).toBeUndefined();
+  });
+
+  /**
+   * The Pebble app lists a source's permissions as objects, and asking about the object asked about
+   * "[object Object]", which is never granted, so the editor never listed a guarded source's instances.
+   */
+  test('asks about a permission listed as an object by its name', async () => {
+    const asked: string[] = [];
+
+    (Pebble as unknown as { permissions: unknown }).permissions = {
+      query: async (permission: string) => {
+        asked.push(permission);
+
+        return 'granted';
+      },
+    };
+    pebble.plugins = [PREFERENCES, WEATHER, PHONE, HOME, { ...CALENDAR, sources: [{ category: 'calendar', items: ['event'], callerPermissions: [{ name: 'Calendar', reason: 'To show your next event' }] }] }];
+    const hooks = panelDriver();
+
+    const reply = hooks.configMessage?.({ readPlugin: CALENDAR_UUID }) as Promise<unknown>;
+
+    await vi.advanceTimersByTimeAsync(READ_PLUGIN_MS);
+    await reply;
+
+    expect(asked).toEqual(['Calendar']);
+  });
+
+  /** A permission with no name was dropped, so the source read as needing nothing and the read could have the Pebble app ask the wearer. */
+  test('leaves a source unread when one of its permissions has no name', async () => {
+    (Pebble as unknown as { permissions: unknown }).permissions = { query: async () => 'granted' };
+    pebble.plugins = [PREFERENCES, WEATHER, PHONE, HOME, { ...CALENDAR, sources: [{ category: 'calendar', items: ['event'], callerPermissions: [{ reason: 'To show your next event' }] }] }];
+    const hooks = panelDriver();
+
+    const result = await hooks.configMessage?.({ readPlugin: CALENDAR_UUID });
+
+    expect(result).toEqual({ plugin: CALENDAR_UUID, name: 'Calendar', sources: {} });
+  });
+
+  /** A damaged library entry is read at start, and a throw there would stop every feature on the face, weather included. */
+  test('starts with a damaged library entry without throwing', () => {
+    savePanels([plugin(1, 0)], [{ size: '2x2', number: 1, from: { source: 'home/entity' } }]);
+
+    const call = () => panelDriver().message?.({ [REQUEST_KEY]: 0b1 });
+
+    expect(call).not.toThrow();
+  });
+
+  /**
+   * A library entry whose own header text is not text, from a damaged save, made every strip build
+   * throw, so every panel on the face stayed on dashes.
+   */
+  test('still sends the strip with an own header text that is not text', () => {
+    savePanels([plugin(1, 0, 'own')], [homePanel(1, 'a', ['state'], { header: 'own', ownText: 5 })]);
+    const hooks = panelDriver();
+
+    hooks.message?.({ [REQUEST_KEY]: 0b1 });
+    live('home')?.push(homeUpdate([['a', 'Porch', 'ON']]));
+
+    const result = lastStrip();
+
+    expect(result).toHaveLength(1);
+  });
+
+  /** A reinstalled Pebble app has no page rows saved, so panels the seed leaves out come from what the watch sent back. */
+  test('takes the panels a restore leaves out of the seed from what the watch sent', () => {
+    const hooks = panelDriver();
+
+    hooks.message?.({ [REQUEST_KEY]: 0b1 });
+    const kept = 'x';
+    const echoed: Record<string, string> = { READINGS_PANELS: wire.packReadingsPanels([plugin(1, 0)]), READINGS_PANELS_KEPT: kept };
+    const config: Record<string, unknown> = { READINGS_PANEL_LIBRARY: JSON.stringify({ panels: [homePanel(1, 'a', ['state'])] }) };
+
+    hooks.seeded?.(config, (name) => echoed[name]);
+
+    expect(config.READINGS_PANELS).toBe(echoed.READINGS_PANELS);
+    expect(live('home')).toBeDefined();
+  });
+
+  /** A placed panel reads only its own fields, and taking that as the whole copy would drop the fields the editor listed. */
+  test('keeps the fields an earlier read listed when a placed panel sends fewer', async () => {
+    const hooks = panelDriver();
+    const reply = hooks.configMessage?.({ readPlugin: HOME_UUID }) as Promise<unknown>;
+
+    await vi.advanceTimersByTimeAsync(0);
+    live('home')?.push(homeUpdate([['a', 'Porch', 'ON']]));
+    await reply;
+    savePanels([plugin(1, 0)], [homePanel(1, 'a', ['state'])]);
+    hooks.configSaved?.();
+    hooks.message?.({ [REQUEST_KEY]: 0b1 });
+
+    live('home')?.push({ pluginUuid: HOME_UUID, instances: [{ instanceId: 'a', properties: { state: { shortText: { text: 'OFF' } } } }] });
+
+    expect(loadCopy(localStorage)[HOME_UUID].sources['home/entity'][0].values).toEqual({ name: 'Porch', state: 'OFF', battery: '80 %' });
+  });
+
+  /** An editor read beside a placed panel would wake the plugin a second time for what the panel already has. */
+  test('answers an editor read from a placed panel\'s own subscription', async () => {
+    savePanels([plugin(1, 0)], [homePanel(1, 'a', ['state'])]);
+    const hooks = panelDriver();
+
+    hooks.message?.({ [REQUEST_KEY]: 0b1 });
+    live('home')?.push(homeUpdate([['a', 'Porch', 'ON']]));
+    const before = pebble.subscriptions.length;
+
+    await hooks.configMessage?.({ readPlugin: HOME_UUID });
+
+    expect(pebble.subscriptions.length).toBe(before);
+    expect(live('home')).toBeDefined();
+  });
+
+  /** The catalogue as the page hook writes it. */
+  function catalogueOf(hooks: FeatureHooks) {
+    const page = [{ type: 'pluginPanelCatalogue', defaultValue: '' }];
+
+    return JSON.parse(String((hooks.page?.(page) || []).find((item) => item.type === 'pluginPanelCatalogue')?.defaultValue));
+  }
+
+  /**
+   * The picks were only read while a shown panel followed a complication, so a wearer who had picked
+   * complications in the Pebble app saw all five as Not picked until they placed one.
+   */
+  test('reads the picks for the page when no panel follows a complication', async () => {
+    const hooks = panelDriver();
+
+    hooks.message?.({ [REQUEST_KEY]: 0 });
+    const reply = hooks.configMessage?.({ readPicks: true }) as Promise<{ complications: { value: string }[] }>;
+
+    live('preferences')?.push(picksUpdate([['0', 'weather', 'location', 0, 'pressure']]));
+
+    const result = (await reply).complications.map((entry) => entry.value);
+
+    expect(result).toEqual(['Weather: Pressure', '', '', '', '']);
+  });
+
+  /**
+   * A complication panel set to show its instance's name draws a weather place on the watch, and the page
+   * had no way to know it, so its picture drew another header.
+   */
+  test('names the instance a complication reads for the page', () => {
+    savePanels([follows(1, 0)], []);
+    const hooks = panelDriver();
+
+    hooks.message?.({ [REQUEST_KEY]: 0b1 });
+    live('preferences')?.push(picksUpdate([['0', 'weather', 'location', 0, 'temperature']]));
+    live('weather')?.push(weatherUpdate(18));
+
+    const result = catalogueOf(hooks).complications[0].name;
+
+    expect(result).toBe('PLACE 0');
+  });
+
+  /** A picks read left running would keep the Preferences plugin awake after the page had its answer. */
+  test('ends its own picks subscription once the page has the picks', async () => {
+    const hooks = panelDriver();
+
+    hooks.message?.({ [REQUEST_KEY]: 0 });
+    const reply = hooks.configMessage?.({ readPicks: true }) as Promise<unknown>;
+
+    live('preferences')?.push(picksUpdate([['0', 'weather', 'location', 0, 'pressure']]));
+    await reply;
+
+    const result = live('preferences');
+
+    expect(result).toBeUndefined();
+  });
+
+  /** A second picks subscription beside the running one would wake the Preferences plugin twice for one answer. */
+  test('waits on the running picks rather than opening a second subscription', async () => {
+    savePanels([follows(1, 6)], []);
+    const hooks = panelDriver();
+
+    hooks.message?.({ [REQUEST_KEY]: 1 << 6 });
+    const reply = hooks.configMessage?.({ readPicks: true }) as Promise<{ complications: { value: string }[] }>;
+    const opened = pebble.live().filter((subscription) => subscription.request.category === 'preferences').length;
+
+    live('preferences')?.push(picksUpdate([['0', 'weather', 'location', 0, 'pressure']]));
+
+    const result = (await reply).complications[0].value;
+
+    expect(opened).toBe(1);
+    expect(result).toBe('Weather: Pressure');
+  });
+
+  /** The phone code restarts whenever the phone likes, and the page opened after one has to still name the picks. */
+  test('keeps the picks it read for a page opened after the phone code restarts', async () => {
+    const first = panelDriver();
+
+    first.message?.({ [REQUEST_KEY]: 0 });
+    const reply = first.configMessage?.({ readPicks: true }) as Promise<unknown>;
+
+    live('preferences')?.push(picksUpdate([['1', 'phone', 'phone_state', 0, 'battery_level']]));
+    await reply;
+
+    const result = catalogueOf(panelDriver()).complications.map((entry: { value: string }) => entry.value);
+
+    expect(result).toEqual(['', 'Phone: Battery Level', '', '', '']);
+  });
+
+  /** A weather complication's instance is a place, so a header naming it read BUCKEYE over a pressure. */
+  test('names a complication by its field rather than its instance', () => {
+    const hooks = driver();
+
+    hooks.message?.({ [REQUEST_KEY]: 0b1 });
+    live('preferences')?.push(picksUpdate([['0', 'weather', 'location', 0, 'temperature']]));
+    live('weather')?.push(weatherUpdate(21));
+
+    const result = lastStrip()[0].name;
+
+    expect(result).toBe('TEMPERATURE');
+  });
+
+  /** The editor lists from the catalogue the page opens with, so a page without it offers the wearer nothing to pick. */
+  test('writes the plugins, the copy, and the complications into the catalogue row', () => {
+    const hooks = panelDriver();
+
+    hooks.message?.({ [REQUEST_KEY]: 0 });
+    const page = [{ type: 'section', items: [{ type: 'pluginPanelCatalogue', defaultValue: '' }] }];
+    const built = hooks.page?.(page) || [];
+    const section = built.find((item) => item.type === 'section');
+
+    const result = JSON.parse(String(section?.items?.find((item) => item.type === 'pluginPanelCatalogue')?.defaultValue));
+
+    expect(result.plugins.map((listed: { name: string }) => listed.name)).toContain('Home');
+    expect(result.complications).toHaveLength(5);
+    expect(result.copy).toEqual({});
+  });
+
+  /** A plugin's entity named with a closing script tag would cut Clay's page script short, or run script the plugin sent. */
+  test('escapes plugin text in the catalogue', () => {
+    pebble.plugins = [PREFERENCES, { ...HOME, name: '</script><b>$&' }];
+    const hooks = panelDriver();
+    const page = [{ type: 'pluginPanelCatalogue', defaultValue: '' }];
+
+    const result = String((hooks.page?.(page) || []).find((item) => item.type === 'pluginPanelCatalogue')?.defaultValue);
+
+    expect(result).not.toMatch(/[<>&$]/);
+    expect(JSON.parse(result).plugins.find((listed: { uuid: string }) => listed.uuid === HOME_UUID).name).toBe('</script><b>$&');
+  });
+
+  /**
+   * The copy's cap counted characters before the page escapes them, so text full of angle brackets,
+   * each written as six characters, rode the page at several times the cap.
+   */
+  test('measures the copy as the page escapes it', () => {
+    const instances = Array.from({ length: 20 }, (_unused, index) => ({ id: `e${index}`, name: '', values: { state: '<'.repeat(1000) } }));
+
+    const result = cappedCopy({ [HOME_UUID]: { name: 'Home', sources: { 'home/entity': instances } } })[HOME_UUID].sources;
+
+    expect(result['home/entity']).toBeUndefined();
+  });
+
+  /** A plugin's own name rode the page uncut, so one plugin could make the settings page too big to open. */
+  test('cuts a long plugin name in the catalogue', () => {
+    pebble.plugins = [PREFERENCES, { ...HOME, name: 'H'.repeat(5000) }];
+    const hooks = panelDriver();
+    const page = [{ type: 'pluginPanelCatalogue', defaultValue: '' }];
+
+    const result = JSON.parse(String((hooks.page?.(page) || []).find((item) => item.type === 'pluginPanelCatalogue')?.defaultValue)).plugins.find((listed: { uuid: string }) => listed.uuid === HOME_UUID).name;
+
+    expect(result).toHaveLength(32);
+  });
+
+  /**
+   * Every plugin's declarations rode the page uncapped, so a plugin declaring thousands of sources made
+   * the page too big to open. Only that plugin is cut to its name, and a small one after it still lists.
+   */
+  test('leaves a plugin\'s sources off the page past the declarations cap', () => {
+    const huge = Array.from({ length: 2000 }, (_unused, index) => ({ category: `c${index}`, items: ['item_with_a_long_name'], properties: { state: ['shortText'] } }));
+
+    pebble.plugins = [PREFERENCES, { ...HOME, sources: huge }, CALENDAR];
+    const hooks = panelDriver();
+    const page = [{ type: 'pluginPanelCatalogue', defaultValue: '' }];
+
+    const result = JSON.parse(String((hooks.page?.(page) || []).find((item) => item.type === 'pluginPanelCatalogue')?.defaultValue)).plugins.map((listed: { sources: unknown[] }) => listed.sources.length);
+
+    expect(result).toEqual([1, 0, 1]);
+  });
+
+  /** A Clay page past about 1 MB fails to open, so a big copy is cut to what the page can carry. */
+  test('cuts a big copy down before it goes into the page', () => {
+    const instances = Array.from({ length: 60 }, (_unused, index) => ({ id: `e${index}`, name: `Entity ${index}`, values: Object.fromEntries(Array.from({ length: 100 }, (_v, at) => [`field_${at}`, 'ON'])) }));
+
+    localStorage.setItem('readings:pluginCopy', JSON.stringify({ [HOME_UUID]: { name: 'Home', sources: { 'home/entity': instances, 'home/area': instances } } }));
+    const hooks = panelDriver();
+    const page = [{ type: 'pluginPanelCatalogue', defaultValue: '' }];
+
+    const result = JSON.parse(String((hooks.page?.(page) || []).find((item) => item.type === 'pluginPanelCatalogue')?.defaultValue)).copy;
+
+    expect(JSON.stringify(result).length).toBeLessThan(64 * 1024 + 1024);
+    expect(result[HOME_UUID].sources['home/entity'].length).toBeLessThanOrEqual(20);
+  });
+});
+

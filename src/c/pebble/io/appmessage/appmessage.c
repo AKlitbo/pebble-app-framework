@@ -10,6 +10,9 @@
 #include "io/appmessage/appmessage_features.h"
 
 #include "io/callback_list.h"
+#if defined(APPMESSAGE_HAS_READINGS_PANELS)
+#include "io/readings_kept.h"
+#endif
 #include "io/outbox_queue.h"
 #include "io/tuple_read.h"
 #include "math/scale.h"
@@ -57,7 +60,14 @@ static struct
 } s_handlers;
 
 static LongText s_long_text; ///< The face's text setting too long for the settings blob, zeroed for none
+static LongText s_kept_text; ///< The framework's own long text, the placed Plugin panels, zeroed on a face without them
 static bool     s_opened;    ///< Whether appmessage_open has run, after which the outbox size is fixed
+
+/// Both long texts, the face's first, so the reply, a save, and the open treat them alike
+static LongText *const s_long_texts[] = {&s_long_text, &s_kept_text};
+
+/// How many long texts there are room for
+#define LONG_TEXT_SLOTS (sizeof(s_long_texts) / sizeof(s_long_texts[0]))
 
 /// Room for the work that waits for a whole inbound message, one entry per store that wants it
 #define INBOX_COMPLETE_MAX 4
@@ -469,6 +479,13 @@ void appmessage_release_music(void)
 void appmessage_request_readings(uint32_t ask)
 {
 #if defined(APPMESSAGE_HAS_READINGS)
+    // an ask still to be written goes out holding this one, so a fresh flag it carried is kept. the
+    // phone would otherwise never hear that the watch is missing what it sent
+    if (outbox_unwritten(&s_outbox, OUTBOX_READINGS))
+    {
+        ask |= s_readings_ask & (uint32_t)READINGS_ASK_FRESH;
+    }
+
     bool changed = s_readings_ask != ask;
 
     s_readings_ask = ask;
@@ -523,14 +540,18 @@ static bool write_settings(DictionaryIterator *iter)
     // can push its own config back instead of letting these defaults seed over it
     written = dict_write_uint8(iter, MESSAGE_KEY_SETTINGS_FRESH, settings_was_fresh() ? 1 : 0) == DICT_OK && written;
 
-    // the long text rides its own key, since the face keeps it outside the settings table. the
-    // provider writes it into a stack buffer that lives only for this send, since dict_write_cstring
-    // copies it into the outbox. long_text_set holds the cap to LONG_TEXT_CAP_MAX
-    if (s_long_text.cap)
+    // each long text rides its own key, since it is kept outside the settings table. the provider
+    // writes it into a stack buffer that lives only for this send, since dict_write_cstring copies it
+    // into the outbox. long_text_set holds the cap to LONG_TEXT_CAP_MAX
+    for (size_t index = 0; index < LONG_TEXT_SLOTS; index++)
     {
-        char held[s_long_text.cap];
-        long_text_held(&s_long_text, held);
-        written = dict_write_cstring(iter, s_long_text.key, held) == DICT_OK && written;
+        const LongText *slot = s_long_texts[index];
+        if (slot->cap)
+        {
+            char held[slot->cap];
+            long_text_held(slot, held);
+            written = dict_write_cstring(iter, slot->key, held) == DICT_OK && written;
+        }
     }
 
     return written;
@@ -644,15 +665,21 @@ static void inbox_received_callback(DictionaryIterator *iterator, void *context)
 #else
     bool long_text_held = false;
 #endif
-    if (s_long_text.cap && !long_text_held)
+    for (size_t index = 0; index < LONG_TEXT_SLOTS && !long_text_held; index++)
     {
-        Tuple *long_text_t = dict_find(iterator, s_long_text.key);
-        // the face writes this text straight to flash, so an unended one would carry whatever
+        const LongText *slot = s_long_texts[index];
+        if (!slot->cap)
+        {
+            continue;
+        }
+
+        Tuple *long_text_t = dict_find(iterator, slot->key);
+        // the receiver writes this text straight to flash, so an unended one would carry whatever
         // followed it in the inbox all the way there
         const char *text = long_text_t ? tuple_str_or(long_text_t, NULL) : NULL;
-        if (text)
+        if (text && long_text_arrived(slot, text))
         {
-            long_text_changed = long_text_arrived(&s_long_text, text);
+            long_text_changed = true;
         }
     }
 
@@ -967,22 +994,38 @@ void appmessage_open(uint32_t inbox_size)
         outbox_size = request_size;
     }
 
-    // a long text the outbox cannot hold beside the rest of the reply would send every reply empty,
-    // and one the inbox cannot hold would drop every save, so one that misses either is left out
-    if (s_long_text.cap)
-    {
-        uint32_t text_bytes = dict_calc_buffer_size(1, (uint32_t)s_long_text.cap) - dict_calc_buffer_size(0);
-        if (long_text_fits(text_bytes, outbox_size, outbox_max, inbox_size - dict_calc_buffer_size(0)))
-        {
-#if defined(APPMESSAGE_HAS_SETTINGS)
-            outbox_size += text_bytes;
+#if defined(APPMESSAGE_HAS_READINGS_PANELS)
+    // the placed Plugin panels ride the framework's own long text, so a face's own long text, such as a
+    // packed list of colours, keeps its slot
+    (void)long_text_set(&s_kept_text, MESSAGE_KEY_READINGS_PANELS_KEPT, READINGS_KEPT_LEN, readings_kept_write,
+                        readings_kept_store, false);
 #endif
+
+    // a long text the outbox cannot hold beside the rest of the reply would send every reply empty,
+    // and one the inbox cannot hold beside the texts before it would drop every save, since a save
+    // carries them all at once. one that misses either is left out
+    uint32_t inbox_left = inbox_size - dict_calc_buffer_size(0);
+    for (size_t index = 0; index < LONG_TEXT_SLOTS; index++)
+    {
+        LongText *slot = s_long_texts[index];
+        if (!slot->cap)
+        {
+            continue;
         }
-        else
+
+        uint32_t text_bytes = dict_calc_buffer_size(1, (uint32_t)slot->cap) - dict_calc_buffer_size(0);
+#if defined(APPMESSAGE_HAS_SETTINGS)
+        uint32_t *reply = &outbox_size;
+#else
+        // with no settings reply the text never goes out, so the outbox stays as it is
+        uint32_t reply_only = outbox_size;
+        uint32_t *reply = &reply_only;
+#endif
+        if (!long_text_take(text_bytes, reply, outbox_max, &inbox_left))
         {
             APP_LOG(APP_LOG_LEVEL_ERROR, "long text cap %d does not fit outbox %d or inbox %d, so it is left out",
-                    (int)s_long_text.cap, (int)outbox_max, (int)inbox_size);
-            s_long_text = (LongText){0};
+                    (int)slot->cap, (int)outbox_max, (int)inbox_size);
+            *slot = (LongText){0};
         }
     }
 

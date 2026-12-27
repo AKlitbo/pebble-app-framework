@@ -364,20 +364,21 @@ static void seed_calendar(uint8_t which)
  *
  * A reading's time is written against the time store, which a dev build pins, so a slot placed on the
  * pinned day reads the same on every run. The table is const, so the strip is copied before its times
- * go in. The mask takes all five slots, since a seeded store ignores the face's reconfigure and a panel
- * reads only its own slot.
+ * go in. The mask takes every slot the face keeps, since a seeded store ignores the face's reconfigure
+ * and a panel reads only its own slot.
  *
  * @param which The seed, by its place in the config's readings seeds.
  */
 static void seed_readings(uint8_t which)
 {
-    static ReadingsStrip s_strip;
+    static ReadingSlot s_slots[READINGS_FACE_SLOTS];
     const DevReadingStrip *seed = &s_dev_reading_strips[which];
-    ReadingsSeed readings = {.strip = &s_strip, .icon_tint = seed->tint};
+    uint8_t count = seed->count < READINGS_FACE_SLOTS ? seed->count : READINGS_FACE_SLOTS;
+    ReadingsSeed readings = {.slots = s_slots, .count = count, .icon_tint = seed->tint, .notes = seed->note};
 
-    s_strip = seed->strip;
+    memcpy(s_slots, seed->slot, sizeof(s_slots));
 
-    for (uint8_t index = 0; index < READINGS_SLOTS_MAX; index++)
+    for (uint8_t index = 0; index < count; index++)
     {
         int minute = seed->at_minute[index];
 
@@ -388,13 +389,13 @@ static void seed_readings(uint8_t which)
             // seconds to the time itself would put it an hour out across a change of the clocks
             time_t noon = time_store_day_at(time_store_tm(), 12, 0) + seed->in_days[index] * SECONDS_PER_DAY;
             struct tm day = *localtime(&noon);
-            s_strip.slot[index].epoch = (int32_t)time_store_day_at(&day, minute / 60, minute % 60);
+            s_slots[index].epoch = (int32_t)time_store_day_at(&day, minute / 60, minute % 60);
         }
 
         readings.icon_resource[index] = seed->icon[index];
     }
 
-    readings_store_init((ReadingsConfig){.live = false, .mask = (1u << READINGS_SLOTS_MAX) - 1u}, &readings);
+    readings_store_init((ReadingsConfig){.live = false, .mask = (uint16_t)((1u << READINGS_FACE_SLOTS) - 1u)}, &readings);
 }
 #endif
 

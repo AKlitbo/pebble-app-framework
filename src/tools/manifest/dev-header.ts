@@ -24,7 +24,6 @@ import path from 'node:path';
 import { writeIfChanged } from '../shared/files.ts';
 import { ToolError } from '../shared/tool-error.ts';
 import { STORE_NAMES, checkStoresFit, type DevStores, type EventSeed, type HealthSeed, type ReadingKindName, type ReadingSlotSeed, type StockSeed, type SystemSeed, type WeatherSeed } from './dev-seeds.ts';
-import { WIRE_CAPS } from '../../ts/pkjs/wire.ts';
 import { clockText } from './dev-fields.ts';
 import { checkSettingKeys, dictSize, type DevValue } from './dev-settings.ts';
 import { panelSteps, stepsOn, type DevEach, type PanelStep } from './dev-walks.ts';
@@ -398,8 +397,11 @@ const READING_KIND_CONSTANTS: Record<ReadingKindName, string> = {
  * the pinned clock and each slot's icon beside it.
  */
 function readingsLines(seeds: ReadingSlotSeed[][]): string[] {
+  // each list runs only as far as the seed's own slots, since the C arrays are as long as the face's
+  // slots and a face without Plugin panels keeps five. a seed with none still writes one entry, as an
+  // empty initializer list is not C
   const all = <T>(slots: ReadingSlotSeed[], pick: (slot: ReadingSlotSeed) => T, none: T): T[] =>
-    Array.from({ length: WIRE_CAPS.READINGS_SLOTS_MAX }, (_unused, index) => (index < slots.length ? pick(slots[index]) : none));
+    (slots.length > 0 ? slots.map(pick) : [none]);
 
   const strips = seeds.flatMap((slots) => {
     // a left-out gauge is no gauge, since 0 would draw an empty bar
@@ -408,13 +410,15 @@ function readingsLines(seeds: ReadingSlotSeed[][]): string[] {
 
     return [
       '    {',
-      `        .strip = { .count = ${slots.length}, .slot = {`,
+      `        .count = ${slots.length},`,
+      '        .slot = {',
       ...rows,
-      '        } },',
+      '        },',
       `        .at_minute = { ${all(slots, (slot) => slot.atMinute ?? -1, -1).join(', ')} },`,
       `        .in_days = { ${all(slots, (slot) => slot.inDays, 0).join(', ')} },`,
       `        .icon = { ${all(slots, (slot) => (slot.icon === null ? '0' : `RESOURCE_ID_${slot.icon}`), '0').join(', ')} },`,
       `        .tint = ${tint},`,
+      `        .note = { ${all(slots, (slot) => cString(slot.note), '""').join(', ')} },`,
       '    },',
     ];
   });

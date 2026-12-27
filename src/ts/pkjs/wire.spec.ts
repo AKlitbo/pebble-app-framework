@@ -8,6 +8,7 @@
 
 import { describe, test, expect } from 'vitest';
 import wire, { WIRE_CAPS } from './wire';
+import type { PanelPlace } from './wire';
 
 describe('packForecastHourly', () => {
   /** The header is [count][baseHour][stepHours] and each column [code][tempLow][tempHigh], so a swapped byte reads the wrong hour or temp on the watch. */
@@ -384,14 +385,28 @@ describe('packReadingsStrip', () => {
       13, ...'BATTERY LEVEL'.split('').map((c) => c.charCodeAt(0)),
       2, ...'74'.split('').map((c) => c.charCodeAt(0)),
       1, '%'.charCodeAt(0),
+      0,
     ]);
   });
 
-  /** A reading with no range must ship the marker, or the watch draws a bar for a temperature. */
-  test('packs a reading with no range as no gauge', () => {
-    const result = wire.packReadingsStrip([{ ...BATTERY, gauge: null }]);
+  /**
+   * The note goes after the unit with its own length byte, matching the watch spec's GOAL_THEN_DOOR.
+   * A slot without one still sends a zero length, or the watch reads the next slot's kind from a note.
+   */
+  test('packs each slot\'s note after its unit, an empty one as its length byte alone', () => {
+    const steps = { ...BATTERY, name: '', label: 'STEPS', value: '8423', unit: '', gauge: 84, note: "OF 10'000|GOAL" };
+    const door = { ...BATTERY, kind: WIRE_CAPS.READINGS_KIND_TEXT, name: '', label: 'DOOR', value: 'OPEN', unit: '', gauge: null };
+    const text = (value: string) => value.split('').map((c) => c.charCodeAt(0));
 
-    expect(result?.[2]).toBe(WIRE_CAPS.READINGS_NO_GAUGE);
+    const result = wire.packReadingsStrip([steps, door]);
+
+    expect(result).toEqual([
+      2,
+      WIRE_CAPS.READINGS_KIND_NUMBER, 84, 0, 0, 0, 0,
+      0, 5, ...text('STEPS'), 4, ...text('8423'), 0, 14, ...text("OF 10'000|GOAL"),
+      WIRE_CAPS.READINGS_KIND_TEXT, WIRE_CAPS.READINGS_NO_GAUGE, 0, 0, 0, 0,
+      0, 4, ...text('DOOR'), 4, ...text('OPEN'), 0, 0,
+    ]);
   });
 
   /** The next event's start goes as its epoch, little-endian, so the watch can write it as a time. */
@@ -405,7 +420,7 @@ describe('packReadingsStrip', () => {
   test('packs a degree sign in the unit as its UTF-8 bytes', () => {
     const result = wire.packReadingsStrip([{ ...BATTERY, name: '', label: '', value: '21', unit: '°C' }]);
 
-    expect(result?.slice(-4)).toEqual([3, 0xc2, 0xb0, 0x43]);
+    expect(result?.slice(-5, -1)).toEqual([3, 0xc2, 0xb0, 0x43]);
   });
 
   /** A label longer than the watch's field is cut to it, so the watch never cuts mid-walk. */
@@ -420,12 +435,10 @@ describe('packReadingsStrip', () => {
    * follows and the message never outgrows the inbox a face sized for five slots.
    */
   test('keeps no more slots than the strip carries', () => {
-    const oneSlot = (wire.packReadingsStrip([BATTERY]) as number[]).length - 1;
-
     const result = wire.packReadingsStrip(new Array(WIRE_CAPS.READINGS_SLOTS_MAX + 2).fill(BATTERY));
 
-    expect(result?.[0]).toBe(WIRE_CAPS.READINGS_SLOTS_MAX);
-    expect(result).toHaveLength(1 + WIRE_CAPS.READINGS_SLOTS_MAX * oneSlot);
+    expect(result?.[0]).toBe(16);
+    expect(result).toHaveLength(513);
   });
 });
 
@@ -455,11 +468,101 @@ describe('packReadingIcon', () => {
 });
 
 describe('readReadingsAsk', () => {
-  /** The watch packs the mask, the width, then the height, the same number its spec pins, so a slip reads a height as a width. */
-  test('reads the mask, then the width, then the height', () => {
-    const result = wire.readReadingsAsk(0x00130e03);
+  /**
+   * The watch packs sixteen slots, the width, then the height, the same number its spec pins. A slip
+   * reads a height as a width, and a mask cut to eight bits leaves a panel in slot 15 never asked for.
+   */
+  test('reads sixteen slots, then the width, then the height', () => {
+    const result = wire.readReadingsAsk(0x130e8003);
 
-    expect(result).toEqual({ mask: 0x03, width: 14, height: 19 });
+    expect(result).toEqual({ mask: 0x8003, width: 14, height: 19, fresh: false });
+  });
+
+  /**
+   * The watch sets the width's top bit when it may be missing what the phone sent, the same number its
+   * spec pins. Read as part of the width, a fresh ask would read as no icon size, and a missed flag
+   * leaves a launched watch without its icons.
+   */
+  test('reads the fresh flag apart from the width', () => {
+    const result = wire.readReadingsAsk(0x138e8003);
+
+    expect(result).toEqual({ mask: 0x8003, width: 14, height: 19, fresh: true });
+  });
+
+  /** The phone keeps the ask across a restart of its code by packing it, so the pack has to write the layout the watch sends. */
+  test('packs an ask in the layout the watch sends', () => {
+    const result = wire.packReadingsAsk({ mask: 0x8003, width: 14, height: 19, fresh: false });
+
+    expect(result).toBe(0x130e8003);
+  });
+});
+
+describe('packReadingsPanels', () => {
+  /** The watch reads these records at fixed offsets, the same text its spec pins, so a slip reads one panel's slot as another's. */
+  test('packs a plugin panel, a complication panel, and free numbers in the layout the watch reads', () => {
+    const plugin = { fields: 3, complication: 0, firstSlot: 10, style: 'rows', header: 'own', colours: { accent: 0x3c, value: 0xff, icon: 0xc3, sub: 0 } } as const;
+    const follows = { fields: 1, complication: 5, firstSlot: 4, style: 'big', header: 'field', colours: { accent: 0, value: 0, icon: 0, sub: 0 } } as const;
+
+    const result = wire.packReadingsPanels([plugin, follows]);
+
+    expect(result).toBe(`3ARO3CFFC300e4BF00000000${'-'.repeat(12 * 14)}`);
+  });
+
+  /**
+   * A borderless panel packs its style in lower case, the same text the watch's spec reads as borderless,
+   * so the wearer's border choice reaches the watch without a character of its own.
+   */
+  test('packs a borderless panel with its style in lower case', () => {
+    const panel = { fields: 2, complication: 0, firstSlot: 10, style: 'big', header: 'name', colours: { accent: 0, value: 0, icon: 0, sub: 0 }, border: false } as const;
+
+    const result = wire.packReadingsPanels([panel]);
+
+    expect(result.slice(0, 12)).toBe('2AbN00000000');
+  });
+
+  /**
+   * A damaged library entry whose style is a name every object inherits, such as constructor, packs as
+   * free. Matching it would throw on a borderless one and stop every panel record reaching the watch.
+   */
+  test('packs a panel whose style is an inherited name as free', () => {
+    const panel = { fields: 1, complication: 0, firstSlot: 0, style: 'constructor', header: 'name', colours: { accent: 0, value: 0, icon: 0, sub: 0 }, border: false } as unknown as PanelPlace;
+
+    const result = wire.packReadingsPanels([panel]);
+
+    expect(result.slice(0, 12)).toBe('-'.repeat(12));
+  });
+
+  /** A panel whose fields would run past the last slot packs as free, so the watch never reads a slot that is not there. */
+  test('packs a panel running past the last slot as free', () => {
+    const panel = { fields: 2, complication: 0, firstSlot: 15, style: 'big', header: 'name', colours: { accent: 0, value: 0, icon: 0, sub: 0 } } as const;
+
+    const result = wire.packReadingsPanels([panel]);
+
+    expect(result.slice(0, 12)).toBe('-'.repeat(12));
+  });
+});
+
+describe('readReadingsPanels', () => {
+  /** The phone fills each slot from these records, so a colour read from the wrong place would paint another channel. */
+  test('reads each of a panel\'s four colours back from its record', () => {
+    const text = `3ARO3CFFC300${'-'.repeat(12 * 15)}`;
+
+    const result = wire.readReadingsPanels(text)[0];
+
+    expect(result?.colours).toEqual({ accent: 0x3c, value: 0xff, icon: 0xc3, sub: 0 });
+  });
+
+  /**
+   * A setting saved with six character records is half as long. Read as twelve character records, two
+   * neighbouring panels would read as one with colours made of their characters, and every later panel
+   * would land on the wrong watch number.
+   */
+  test('reads a text of the six character records as nothing placed', () => {
+    const text = `a0BF00a1BF00${'------'.repeat(14)}`;
+
+    const result = wire.readReadingsPanels(text).filter((place) => place !== null);
+
+    expect(result).toEqual([]);
   });
 });
 

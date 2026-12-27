@@ -29,12 +29,19 @@
 #define MUSIC_ART_SIDE_MAX 100 ///< How wide or tall now playing art can be, in pixels
 #define MUSIC_ART_COLOURS_MAX 16 ///< How many colours now playing art's palette can hold
 
-#define READINGS_SLOTS_MAX 5 ///< How many plugin readings the readings strip carries
-#define READINGS_NAME_LEN 11 ///< A reading's instance name, 10 UTF-8 bytes plus its terminator
+#define READINGS_SLOTS_MAX 16 ///< How many plugin readings the readings strip carries, which a face's complications and Plugin panel fields share
+#define READINGS_COMPLICATIONS 5 ///< How many complications the Pebble app keeps, the slots of a face without Plugin panels
+#define READINGS_PANELS_MAX 16 ///< How many Plugin panels a face can place, one watch number each
+#define READINGS_PANELS_LEN 193 ///< The READINGS_PANELS text, 192 characters plus its terminator
+#define READINGS_KEPT_LEN 1024 ///< The text the watch keeps its placed Plugin panels in, 1023 UTF-8 bytes plus its terminator
+#define READINGS_NAME_LEN 17 ///< A reading's instance name, 16 UTF-8 bytes plus its terminator
 #define READINGS_LABEL_LEN 17 ///< A reading's label, 16 UTF-8 bytes plus its terminator
 #define READINGS_VALUE_LEN 17 ///< A reading's value, 16 UTF-8 bytes plus its terminator
 #define READINGS_UNIT_LEN 11 ///< A reading's unit, 10 UTF-8 bytes plus its terminator
+#define READINGS_NOTE_LEN 21 ///< A reading's note, 20 UTF-8 bytes plus its terminator
+#define READINGS_NOTE_BREAK 124 ///< The character between a note's two parts, the OF line and its word
 #define READINGS_ICON_SIDE_MAX 32 ///< How wide or tall a reading's icon can be, in pixels
+#define READINGS_ASK_FRESH 0x800000 ///< Set in the readings ask when the watch may be missing what the phone sent, so it all goes again
 #define READINGS_NO_GAUGE 255 ///< A reading with no range, so the watch draws no bar
 #define READINGS_KIND_EMPTY 0 ///< A slot with no pick in it
 #define READINGS_KIND_TEXT 1 ///< A reading shown as its text

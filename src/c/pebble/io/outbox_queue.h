@@ -189,6 +189,19 @@ static inline bool outbox_queued(const OutboxQueue *outbox, OutboxKind kind)
 }
 
 /**
+ * @brief Whether a job of this kind is still to be written, queued or held after a nack. The one in
+ * flight is already written, so it is left out.
+ *
+ * @param outbox The outbox to read.
+ * @param kind The job kind to look for.
+ * @return True when a send of that kind will still write its message when it goes.
+ */
+static inline bool outbox_unwritten(const OutboxQueue *outbox, OutboxKind kind)
+{
+    return outbox_queued(outbox, kind) || outbox_holds(outbox->failed, outbox->failed_len, kind);
+}
+
+/**
  * @brief Add a job for a request whose message has changed since it was last written, such as an
  * ask that turned into a release.
  *
@@ -205,8 +218,7 @@ static inline bool outbox_queued(const OutboxQueue *outbox, OutboxKind kind)
  */
 static inline bool outbox_push_changed(OutboxQueue *outbox, OutboxKind kind, int retries)
 {
-    return !outbox_queued(outbox, kind) && !outbox_holds(outbox->failed, outbox->failed_len, kind) &&
-           outbox_append(outbox, kind, retries);
+    return !outbox_unwritten(outbox, kind) && outbox_append(outbox, kind, retries);
 }
 
 /**

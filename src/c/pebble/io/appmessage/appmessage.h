@@ -197,8 +197,11 @@ void appmessage_add_inbox_complete(InboxCompleteHandler cb);
  * The inbox is the face's to size, because the biggest message in is the settings page's save and
  * Clay sends every message key in it, including ones the watch never reads. Add up the longest
  * value each key on the settings page can hold plus 7 bytes of header per key, and leave some room
- * over. A message bigger than the inbox is dropped whole and logged with its reason, so a settings
- * save that never lands is the sign the number is too small.
+ * over. A long text setting, and the kept Plugin panels on a face with them, ride the same save, so
+ * count each at its full cap too. The check this runs at open weighs each long text against the
+ * inbox on its own and not the rest of the save beside it, so it cannot catch an inbox sized for the
+ * long texts alone. A message bigger than the inbox is dropped whole and logged with its reason, so a
+ * settings save that never lands is the sign the number is too small.
  *
  * @param inbox_size The inbox buffer in bytes. Anything over the platform maximum opens at the
  *   maximum.

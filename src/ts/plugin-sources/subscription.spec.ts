@@ -756,3 +756,49 @@ describe('state', () => {
     expect(subscription.state()).toEqual({ pluginUuid: null, lastError: null, lastEmpty: false });
   });
 });
+
+describe('a named plugin', () => {
+  // a second plugin serving the same item, which the Pebble app answers from when the named one is gone
+  const OTHER_WEATHER = { uuid: 'other-uuid', name: 'Other Weather', sources: [{ category: 'weather', items: ['location'] }], actions: [] };
+
+  /** A panel on a removed plugin would be answered by another plugin serving the item, under the wearer's pick. */
+  test('goes to no plugin on start when the list lacks the named plugin', () => {
+    pebble.plugins = [OTHER_WEATHER];
+    const { subscription, errors } = weatherSubscription({ plugin: 'WEATHER-UUID' });
+
+    subscription.start();
+
+    expect(errors.map((error) => error.code)).toEqual([NO_PLUGIN]);
+    expect(pebble.live()).toHaveLength(0);
+  });
+
+  /** The Pebble app takes the named plugin as a preference, so the request has to carry it lowercase, as it compares uuids. */
+  test('passes the named plugin lowercase', () => {
+    const { subscription } = weatherSubscription({ plugin: 'WEATHER-UUID' });
+
+    const result = requestFrom(subscription);
+
+    expect(result.plugin).toBe('weather-uuid');
+  });
+
+  /**
+   * A named plugin that is not yet registered when the phone code starts is answered by another plugin.
+   * Taking that update would show the wrong plugin's reading under the pick, and keep it there.
+   */
+  test('ends and goes idle as no plugin when another plugin answers, then reads it once listed', () => {
+    vi.useFakeTimers();
+    const { subscription, updates, errors } = weatherSubscription({ plugin: 'weather-uuid' });
+
+    subscription.start();
+    pebble.live()[0].push({ ...UPDATE, pluginUuid: 'other-uuid' });
+    const afterOther = { updates: updates.length, live: pebble.live().length, errors: errors.map((error) => error.code) };
+
+    vi.advanceTimersByTime(QUICK_RETRY_MS);
+    pebble.live()[0].push(UPDATE);
+
+    expect(afterOther).toEqual({ updates: 0, live: 0, errors: [NO_PLUGIN] });
+    expect(updates).toHaveLength(1);
+    vi.useRealTimers();
+  });
+});
+

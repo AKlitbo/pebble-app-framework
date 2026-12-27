@@ -110,8 +110,8 @@ describe('renderDevHeader', () => {
     const result = renderDevHeader(switches({ stores: { readings: [{ kind: 'time', label: 'STARTS AT', at: '18:40', inDays: 1 }] } }), facts);
 
     expect(result).toContain('{ .epoch = 0, .kind = READINGS_KIND_TIMESTAMP, .gauge = READINGS_NO_GAUGE, .name = "", .label = "STARTS AT", .value = "", .unit = "" },');
-    expect(result).toContain('.at_minute = { 1120, -1, -1, -1, -1 },');
-    expect(result).toContain('.in_days = { 1, 0, 0, 0, 0 },');
+    expect(result).toContain('.at_minute = { 1120 },');
+    expect(result).toContain('.in_days = { 1 },');
   });
 
   /** A panel walk's ids are the face's C names, so the header has to include where they come from. */

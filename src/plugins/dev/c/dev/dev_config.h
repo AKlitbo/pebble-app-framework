@@ -147,11 +147,13 @@ typedef struct
  */
 typedef struct
 {
-    ReadingsStrip strip;                   ///< The slots, a time slot's epoch filled in as it is seeded
-    int16_t at_minute[READINGS_SLOTS_MAX]; ///< A time slot's minute of the day, or -1 for a slot that is not a time
-    int16_t in_days[READINGS_SLOTS_MAX];   ///< The days after the pinned day a time slot falls on, before it when below 0
-    uint32_t icon[READINGS_SLOTS_MAX];     ///< Each slot's icon resource, or 0 for none
-    uint8_t tint;                          ///< One bit a slot, set for an icon to tint
+    uint8_t count;                          ///< How many slots the seed fills, up to READINGS_FACE_SLOTS
+    ReadingSlot slot[READINGS_FACE_SLOTS];  ///< The slots, a time slot's epoch filled in as it is seeded
+    int16_t at_minute[READINGS_FACE_SLOTS]; ///< A time slot's minute of the day, or -1 for a slot that is not a time
+    int16_t in_days[READINGS_FACE_SLOTS];   ///< The days after the pinned day a time slot falls on, before it when below 0
+    uint32_t icon[READINGS_FACE_SLOTS];     ///< Each slot's icon resource, or 0 for none
+    uint16_t tint;                          ///< One bit a slot, set for an icon to tint
+    char note[READINGS_FACE_SLOTS][READINGS_NOTE_LEN]; ///< Each slot's goal caption, empty for none. Kept only on a face with Plugin panels
 } DevReadingStrip;
 
 /** @brief One system seed, with its next alarm counted from when the stores are seeded. */

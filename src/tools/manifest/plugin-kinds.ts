@@ -114,7 +114,7 @@ export const PLUGIN_KINDS: readonly PluginKind[] = [
     file: 'readings',
     exportName: 'readingsPlugins',
     keys: ['READINGS_STRIP', 'READINGS_REQUEST'],
-    optionalKeys: ['READINGS_ICON'],
+    optionalKeys: ['READINGS_ICON', 'READINGS_PANELS', 'READINGS_PANELS_KEPT', 'READINGS_PANEL_LIBRARY'],
     pluginOnly: true,
   },
 ];

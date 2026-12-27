@@ -4,13 +4,14 @@
  *
  * The driver's following of the picks is pinned in plugin-sources/readings.spec.ts. What is worth
  * pinning here is what the feature adds around it: a strip that never lands has every icon go again,
- * an unchanged icon is not sent on every update, the icon form of the feature brings its key, an icon
+ * an unchanged icon is not sent on every update or on an ask from a layout change, a fresh ask and a
+ * slot shown again bring their icons back, the icon form of the feature brings its key, an icon
  * size past the watch's cap is held to it, and a face that asked for icons with no key for them gets
  * none rather than a throw. The picks and the plugins come through the fake Pebble.
  */
 
 import { describe, test, expect, beforeEach, afterEach, vi } from 'vitest';
-import readings from './feature';
+import readings, { isDigitGroup } from './feature';
 import { HOLD_MS, RESEND_MS } from '../plugin-sources/readings';
 import { withFakePebble } from '../testing/pebble';
 import type { FakePebble, FakeSourceSubscription } from '../testing/pebble';
@@ -34,6 +35,12 @@ const BATTERY_PICK = {
       property: { shortText: { text: 'battery_level' } },
     },
   }],
+};
+
+// the battery picked in the first two slots
+const TWO_BATTERY_PICKS = {
+  pluginUuid: 'prefs',
+  instances: ['0', '1'].map((slot) => ({ ...BATTERY_PICK.instances[0], instanceId: slot })),
 };
 
 /** The phone's battery with its icon to tint, as a fresh object each time, the way each update arrives. */
@@ -71,6 +78,11 @@ function live(category: string): FakeSourceSubscription | undefined {
 /** How many icon messages went out. */
 function iconSends(): number {
   return sends.filter((dict) => 'READINGS_ICON' in dict).length;
+}
+
+/** How many strip messages went out. */
+function stripSends(): number {
+  return sends.filter((dict) => 'READINGS_STRIP' in dict).length;
 }
 
 /** Starts a face showing the first slot with the battery picked and answered. */
@@ -131,6 +143,56 @@ describe('readings feature', () => {
     expect(sends.filter((dict) => 'READINGS_STRIP' in dict).length - before).toBe(1);
   });
 
+  /**
+   * Adding a panel while the wearer edits the layout has the watch ask with its new mask, and it keeps
+   * the icons of the slots still shown. Sending every icon again on each ask woke the watch with
+   * bitmaps it already held, up to 2.5 times a second.
+   */
+  test('sends only the icon of a slot a plain ask adds', () => {
+    const hooks = startFace(readings.with({ iconSize: { w: 14, h: 14 } }));
+
+    hooks.message?.({ READINGS_REQUEST: 0b1 } as unknown as Record<string, number>);
+    live('preferences')?.push(TWO_BATTERY_PICKS);
+    live('phone')?.push(battery(74));
+    const before = iconSends();
+
+    hooks.message?.({ READINGS_REQUEST: 0b11 } as unknown as Record<string, number>);
+
+    expect(iconSends() - before).toBe(1);
+  });
+
+  /** A watch that launched holds nothing, so its fresh ask has to bring every icon again, even ones that have not changed. */
+  test('sends every icon again on a fresh ask', () => {
+    const hooks = startFace(readings.with({ iconSize: { w: 14, h: 14 } }));
+
+    hooks.message?.({ READINGS_REQUEST: 0b11 } as unknown as Record<string, number>);
+    live('preferences')?.push(TWO_BATTERY_PICKS);
+    live('phone')?.push(battery(74));
+    const before = iconSends();
+
+    hooks.message?.({ READINGS_REQUEST: 0b11 + WIRE_CAPS.READINGS_ASK_FRESH } as unknown as Record<string, number>);
+
+    expect(iconSends() - before).toBe(2);
+  });
+
+  /**
+   * The watch lets a slot's reading and icon go when the slot leaves the mask. A slot shown again with
+   * the same reading must still get both, or its panel sits on a dash until the reading moves.
+   */
+  test('sends the strip and the icon again for a slot shown again', () => {
+    const hooks = showBattery(readings.with({ iconSize: { w: 14, h: 14 } }));
+
+    hooks.message?.({ READINGS_REQUEST: 0 } as unknown as Record<string, number>);
+    const strips = stripSends();
+    const icons = iconSends();
+
+    hooks.message?.({ READINGS_REQUEST: 0b1 } as unknown as Record<string, number>);
+    live('preferences')?.push(BATTERY_PICK);
+    live('phone')?.push(battery(74));
+
+    expect([stripSends() - strips, iconSends() - icons]).toEqual([1, 1]);
+  });
+
   /** An icon read afresh but drawing the same must not wake the watch on every update. */
   test('sends an unchanged icon once', () => {
     showBattery(readings.with({ iconSize: { w: 14, h: 14 } }));
@@ -140,11 +202,17 @@ describe('readings feature', () => {
     expect(iconSends()).toBe(1);
   });
 
-  /** The icon form has to bring its key, or the build leaves it out and no icon ever lands. */
-  test('brings READINGS_ICON with an icon size', () => {
-    const result = readings.with({ iconSize: { w: 14, h: 14 } }).messageKeys;
+  /**
+   * Each option has to bring its keys, or the build leaves them out: no icon ever lands without
+   * READINGS_ICON, and Plugin panels ride their own keys and only come back in the settings reply.
+   */
+  test.each([
+    [{ iconSize: { w: 14, h: 14 } }, ['READINGS_ICON']],
+    [{ pluginPanels: true }, ['READINGS_PANELS', 'READINGS_PANELS_KEPT', 'READINGS_PANEL_LIBRARY', 'SETTINGS_REQUEST', 'SETTINGS_FRESH']],
+  ])('brings the keys %o needs', (options, keys) => {
+    const result = readings.with(options).messageKeys;
 
-    expect(result).toEqual(['READINGS_ICON']);
+    expect(result).toEqual(keys);
   });
 
   /** Asked at a size past the cap, a plugin would answer at it and the watch would refuse every icon. */
@@ -163,5 +231,17 @@ describe('readings feature', () => {
     showBattery(readings.with({ iconSize: { w: 14, h: 14 } }), keys);
 
     expect(iconSends()).toBe(0);
+  });
+});
+
+describe('isDigitGroup', () => {
+  /**
+   * A group of |, the caption's break, would split OF 10|000|GOAL at the first one, and a % inside a
+   * number reads as a percentage, while the apostrophe a face groups by has to pass.
+   */
+  test.each([['|', false], ['%', false], ["'", true]])('reads %s as a group: %s', (group, expected) => {
+    const result = isDigitGroup(group);
+
+    expect(result).toBe(expected);
   });
 });

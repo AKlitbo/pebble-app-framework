@@ -114,6 +114,22 @@ export function servesItem(plugins: PluginSummary[], category: string, item: str
 }
 
 /**
+ * Whether one named plugin in the list serves an item. The Pebble app compares uuids as text in their
+ * lowercase dashed form, so the match here does too, whatever case the list or the caller wrote.
+ *
+ * @param plugins The plugin list.
+ * @param uuid The plugin's uuid.
+ * @param category The source's category.
+ * @param item The source's item.
+ * @return True when that plugin is listed and declares the item.
+ */
+export function pluginServesItem(plugins: PluginSummary[], uuid: string, category: string, item: string): boolean {
+  const wanted = uuid.toLowerCase();
+
+  return Array.isArray(plugins) && plugins.some((plugin) => typeof plugin?.uuid === 'string' && plugin.uuid.toLowerCase() === wanted && declarationsFor(plugin, category, item).length > 0);
+}
+
+/**
  * The readings each complication pick carries, which the Pebble app's own Preferences plugin sends
  * for `preferences/complications`.
  */
@@ -124,4 +140,4 @@ export const PICKS_STANDARD: StandardReadings = {
   property: ['shortText'],
 };
 
-export default { PICKS_STANDARD, declaresStandard, servesItem, WEATHER_STANDARD, CALENDAR_STANDARD, STOCK_STANDARD, PHONE_STANDARD, MUSIC_STANDARD };
+export default { PICKS_STANDARD, declaresStandard, servesItem, pluginServesItem, WEATHER_STANDARD, CALENDAR_STANDARD, STOCK_STANDARD, PHONE_STANDARD, MUSIC_STANDARD };

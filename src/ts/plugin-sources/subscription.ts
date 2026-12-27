@@ -13,7 +13,7 @@
  * phone that misbehaves cannot take the refresh timer or another feature down with it.
  */
 
-import { servesItem } from './standard';
+import { pluginServesItem, servesItem } from './standard';
 import type { PluginSummary, SourceEnvelope, SourceError, SourceState, SourceSubscription, SubscriptionOptions } from './types';
 
 /** The code a subscription reports itself when no installed plugin serves its item. */
@@ -43,8 +43,9 @@ export const QUICK_RETRY_MS = 2 * 60 * 1000;
 /**
  * How long the quick retry runs, in milliseconds, before it stops and leaves the slow tick to carry
  * on. The quick retry is there to catch a plugin the wearer is setting up right now. With the
- * plugin disabled it would otherwise wake PebbleKit JS every two minutes for the whole session. A start, a save while the plugin is picked, and opening the
- * settings page each give it the full time again. Its own retries do not.
+ * plugin disabled it would otherwise wake PebbleKit JS every two minutes for the whole session. A
+ * start, a save while the plugin is picked, and opening the settings page each give it the full time
+ * again. Its own retries do not.
  *
  * The window is counted in retries, 15 of them, and a retry is only spent while the unit sits idle.
  * So a subscription that goes live and ends hours later, such as when the wearer disables the plugin,
@@ -194,6 +195,7 @@ export function createSourceSubscription(options: SubscriptionOptions): SourceSu
 
   // a unit with the quick retry off only retries when asked, by the slow tick or a retrySoon
   const quickRetryOn = options.quickRetry !== false;
+  const named = typeof options.plugin === 'string' && options.plugin !== '' ? options.plugin.toLowerCase() : null;
   const storageKey = `pluginSource:${category}/${item}`;
 
   // a unit that is not the kind's own keeps its state in memory, away from the key its page reads
@@ -369,6 +371,16 @@ export function createSourceSubscription(options: SubscriptionOptions): SourceSu
     const instances = Array.isArray(envelope.instances) ? envelope.instances : [];
     const change: Partial<SourceState> = { lastError: null, lastEmpty: instances.length === 0 };
 
+    // the Pebble app answers from another plugin when the named one is gone or not yet registered, and
+    // that plugin's reading would show under the wearer's pick. so the unit ends and goes idle as no
+    // plugin, and the quick retry and the slow tick bring it back once the named plugin answers
+    if (named && typeof envelope.pluginUuid === 'string' && envelope.pluginUuid.toLowerCase() !== named) {
+      end();
+      noPlugin(`${envelope.pluginUuid} answered in place of ${named}`);
+      followQuickRetry();
+      return;
+    }
+
     // an update with no uuid says nothing about who answered, so the saved one stays
     if (typeof envelope.pluginUuid === 'string') {
       change.pluginUuid = envelope.pluginUuid;
@@ -435,6 +447,12 @@ export function createSourceSubscription(options: SubscriptionOptions): SourceSu
       return;
     }
 
+    // a named plugin the list lacks would be answered by another plugin, so it stops here as no plugin
+    if (named && list && !pluginServesItem(list, named, category, item)) {
+      noPlugin(`${named} does not serve ${category}/${item}`);
+      return;
+    }
+
     // host is the global Pebble, and an absent one stops here before the name below is read
     if (!host || typeof Pebble.subscribeToSource !== 'function') {
       noPlugin('the phone has no subscribe call');
@@ -457,6 +475,7 @@ export function createSourceSubscription(options: SubscriptionOptions): SourceSu
         properties,
         ...(options.iconPixelSize ? { iconPixelSize: { w: options.iconPixelSize.w, h: options.iconPixelSize.h } } : {}),
         ...(options.limit !== undefined ? { limit: options.limit } : {}),
+        ...(named ? { plugin: named } : {}),
         onData: (envelope: unknown) => {
           if (mine === generation) {
             received(envelope);

@@ -118,6 +118,21 @@ typedef struct SettingsSchema
 #define SETTINGS_PLUGIN_SOURCE_KEY 249
 
 /**
+ * @brief The first of the persist keys the framework keeps a face's placed Plugin panels on, so a face
+ * leaves them free.
+ *
+ * The panels ride one text of up to READINGS_KEPT_LEN bytes, split across SETTINGS_PANELS_KEY_COUNT
+ * keys from this one up. Only a face with Plugin panels writes them. Every face leaves them free anyway,
+ * for its settings and its stores, since turning the panels on in a later release would otherwise land
+ * them on top of whatever the face kept there. settings_init catches a settings schema on one but
+ * cannot see a store's key.
+ */
+#define SETTINGS_PANELS_FIRST_KEY 240
+
+/// How many persist keys the placed Plugin panels take, from SETTINGS_PANELS_FIRST_KEY up
+#define SETTINGS_PANELS_KEY_COUNT 5
+
+/**
  * @brief The size of a settings struct, and a build that stops when the struct is too big to save.
  * SETTINGS_BLOB uses it for a schema's `blob_size`.
  *
@@ -217,11 +232,24 @@ typedef struct
  * SETTINGS_REQUEST and SETTINGS_FRESH to such a face's keys. Call it before appmessage_open, which
  * sizes the outbox from the settings reply. Called after, every settings reply goes out empty and a
  * reinstall restores nothing. A face schema on SETTINGS_PLUGIN_SOURCE_KEY is logged as an error and
- * the framework's schema is left out. A face field on a select key the framework keeps is logged too.
+ * the framework's schema is left out. A face field on a key the framework keeps is logged too, and so
+ * is a face schema on one of the keys from SETTINGS_PANELS_FIRST_KEY, which every face leaves free.
+ *
+ * A face with Plugin panels keeps `READINGS_PANELS` in the framework's schema the same way, which
+ * settings_plugin_panels() reads back.
  *
  * @param schema The head schema defining the face's settings, or NULL for a face with none.
  */
 void settings_init(const SettingsSchema *schema);
+
+/**
+ * @brief The `READINGS_PANELS` text the settings page saved, which says where each reading of a face
+ * with Plugin panels sits. readings_panels_read() unpacks it.
+ *
+ * @return The text, or "" on a face without Plugin panels, before settings_init, or when a face
+ *   schema holds the framework's key.
+ */
+const char *settings_plugin_panels(void);
 
 /**
  * @brief Whether the watch booted with no saved settings, because storage was wiped by a fresh

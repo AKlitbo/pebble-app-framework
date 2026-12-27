@@ -32,7 +32,7 @@ static const SettingField *s_by_id[SETTING_COUNT];
 static uint8_t *s_value_by_id[SETTING_COUNT];
 
 #if PLUGIN_SOURCE_KEEPS_ANY
-/// The weather, calendar, and stock source choices, kept for the phone and never read on the watch
+/// The weather source choice, kept for the phone and never read on the watch, and the panels' places
 static PluginSourceSettings s_plugin_source;
 
 /// The fields of the framework's own schema, one for each kind whose choice the watch keeps
@@ -397,14 +397,38 @@ static void take_plugin_source(const SettingsSchema *head)
 #if PLUGIN_SOURCE_KEEPS_WEATHER
     check_doubled(head, &MESSAGE_KEY_WEATHER_PROVIDER, "WEATHER_PROVIDER");
 #endif
+#if PLUGIN_SOURCE_KEEPS_PANELS
+    check_doubled(head, &MESSAGE_KEY_READINGS_PANELS, "READINGS_PANELS");
+#endif
 }
 #endif
+
+/**
+ * @brief Logs a face schema on one of the keys the framework keeps placed Plugin panels on.
+ *
+ * Every face leaves them free, whether or not it has the panels, so turning them on later cannot
+ * land them on the face's own settings. The panels are written past the schema walk, so a clash
+ * would have the two overwrite each other on every save, and only the log says why.
+ *
+ * @param head The face's first schema, or NULL.
+ */
+static void check_panel_keys(const SettingsSchema *head)
+{
+    for (uint32_t key = SETTINGS_PANELS_FIRST_KEY; key < SETTINGS_PANELS_FIRST_KEY + SETTINGS_PANELS_KEY_COUNT; key++)
+    {
+        if (settings_chain_has_key(head, key))
+        {
+            APP_LOG(APP_LOG_LEVEL_ERROR, "settings: key %d is the framework's, move it", (int)key);
+        }
+    }
+}
 
 void settings_init(const SettingsSchema *head)
 {
 #if PLUGIN_SOURCE_KEEPS_ANY
     take_plugin_source(head);
 #endif
+    check_panel_keys(head);
 
     s_primary = head;
     build_index();
@@ -437,6 +461,15 @@ void settings_init(const SettingsSchema *head)
 bool settings_was_fresh(void)
 {
     return s_was_fresh;
+}
+
+const char *settings_plugin_panels(void)
+{
+#if PLUGIN_SOURCE_KEEPS_PANELS
+    return s_tail ? s_plugin_source.panels : "";
+#else
+    return "";
+#endif
 }
 
 void settings_save(void)

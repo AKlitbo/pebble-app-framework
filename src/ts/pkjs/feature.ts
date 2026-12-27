@@ -101,6 +101,18 @@ export interface FeatureHooks {
    *   as, and a toggle as 0 or 1. The plugin source fields are text, so a hook compares them as text.
    */
   seeded?(config: Record<string, unknown>, echoed: (name: string) => unknown): void;
+  /**
+   * Answers a message the open settings page sent, such as a request to read one plugin while the
+   * wearer looks at it in the page.
+   *
+   * The page sends with `Pebble.sendMessage('pkjs', message)` and gets the answer back as its promise.
+   * The first feature whose hook answers something other than undefined answers the page, and the app
+   * waits for a promise it hands back. A throw skips this hook alone.
+   *
+   * @param message What the page sent.
+   * @return The answer, a promise of one, or undefined for a message this feature does not answer.
+   */
+  configMessage?(message: unknown): unknown;
 }
 
 /** A feature. The app starts it once with its context, and it returns the hooks the app calls. */

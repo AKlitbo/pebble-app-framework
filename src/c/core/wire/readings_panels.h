@@ -1,0 +1,112 @@
+/**
+ * @file readings_panels.h
+ * @brief Where each placed Plugin panel of a face reads from: the `READINGS_PANELS` text the settings
+ * page saves, and the reader that unpacks it.
+ *
+ * A face with Plugin panels shares its READINGS_SLOTS_MAX slots between the fields of the panels its
+ * layouts place, and the settings page hands each field its slot. A panel either shows fields of a
+ * plugin, or follows one of the Pebble app's complications, which gives it one field. The text says
+ * which slots each panel reads and how it draws, so the watch keeps no text of its own for a panel.
+ * The packer on the other side is `packReadingsPanels` in ts/pkjs/wire.ts, and the two have to agree
+ * exactly.
+ *
+ * Layout: READINGS_PANELS_MAX records of twelve characters, one for each watch number, MOD_PLUGIN_1 first.
+ * - What it shows: `1` to `3` for that many plugin fields, or `a` to `e` to follow complication 1 to 5,
+ *   which is one field.
+ * - The first field's slot as a hex digit. The other fields follow it in order.
+ * - The style, `B` big or `R` rows, in lower case for a panel drawn without its border.
+ * - The header, `N` the instance's name, `F` the first field's label, `O` the wearer's own text, or `-`
+ *   for none.
+ * - Four colours, each two hex digits of a GColor8 in the order accent, value, icon, and subtitle, with
+ *   `00` for a channel that keeps the face's theme.
+ *
+ * A record starting `-` is a free number. Anything that does not read clean reads as free, so a damaged
+ * setting draws empty panels rather than another panel's readings. A text of any length other than
+ * READINGS_PANELS_LEN - 1 reads as nothing placed, so a setting saved with a shorter record is never
+ * read as records of this length.
+ *
+ * @ingroup lib_core
+ */
+#pragma once
+
+#include <stdbool.h>
+#include <stdint.h>
+
+#include "wire/wire_caps.g.h"
+
+/**
+ * @addtogroup lib_core
+ * @{
+ */
+
+/// The most fields one Plugin panel shows
+#define READINGS_PANEL_FIELDS_MAX 3
+
+/// The characters in one Plugin panel's record
+#define READINGS_PANEL_RECORD 12
+
+/** @brief The four colours a Plugin panel can set, in the order its record carries them. */
+typedef enum
+{
+    READINGS_COLOUR_ACCENT,    ///< The header block, border, and bar
+    READINGS_COLOUR_VALUE,     ///< The reading
+    READINGS_COLOUR_ICON,      ///< The icon
+    READINGS_COLOUR_SUBTITLE,  ///< The caption line
+    READINGS_COLOURS,          ///< How many there are
+} ReadingsPanelColour;
+
+/** @brief How a Plugin panel lays its fields out. */
+typedef enum
+{
+    READINGS_STYLE_BIG,   ///< The first field large, the rest small under it
+    READINGS_STYLE_ROWS,  ///< One row for each field
+} ReadingsPanelStyle;
+
+/** @brief What a Plugin panel's header shows. */
+typedef enum
+{
+    READINGS_HEADER_NAME,   ///< The instance's name, which the phone writes into the first field's name
+    READINGS_HEADER_FIELD,  ///< The first field's label
+    READINGS_HEADER_OWN,    ///< The wearer's own text, which the phone writes into the first field's name
+    READINGS_HEADER_OFF,    ///< No header
+} ReadingsPanelHeader;
+
+/** @brief Where one placed Plugin panel reads from, and how it draws. */
+typedef struct
+{
+    uint8_t fields;        ///< How many fields it shows, 1 to READINGS_PANEL_FIELDS_MAX, or 0 for a free number
+    uint8_t complication;  ///< The complication it follows, 1 to READINGS_COMPLICATIONS, or 0 for a plugin panel
+    uint8_t first_slot;    ///< The slot of its first field. The rest follow it in order
+    uint8_t style;         ///< One of ReadingsPanelStyle
+    uint8_t header;        ///< One of ReadingsPanelHeader
+    uint8_t colours[READINGS_COLOURS]; ///< Each colour as a GColor8's argb, by ReadingsPanelColour, or 0 for the theme's
+    bool bordered;         ///< Whether it draws its border, which the wearer sets on each panel
+} ReadingsPanelPlace;
+
+/** @brief The whole `READINGS_PANELS` setting, unpacked. */
+typedef struct
+{
+    ReadingsPanelPlace panel[READINGS_PANELS_MAX]; ///< One for each watch number, MOD_PLUGIN_1 first
+} ReadingsPanels;
+
+/**
+ * @brief Unpacks the `READINGS_PANELS` text.
+ *
+ * A record that does not read clean, or a panel whose fields would run past the last slot, reads as a
+ * free number. A text that is not exactly READINGS_PANELS_LEN - 1 characters long reads as nothing
+ * placed.
+ *
+ * @param text The text as the settings page saved it, or NULL for none.
+ * @param[out] out Receives every record.
+ */
+void readings_panels_read(const char *text, ReadingsPanels *out);
+
+/**
+ * @brief The slots one Plugin panel reads, as a mask.
+ *
+ * @param panel The panel.
+ * @return One bit for each of its fields' slots, bit 0 for slot 0, or 0 for a free number.
+ */
+uint16_t readings_panel_mask(const ReadingsPanelPlace *panel);
+
+/** @} */

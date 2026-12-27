@@ -20,6 +20,11 @@
  *
  * Every text is fitted to the characters the face says its fonts hold. A number's own digits are not,
  * since dropping a point would change the reading rather than hide a letter.
+ *
+ * A property is a number whenever its numericValue reads, whatever kind its value goes to the watch
+ * as, so the number rides beside the text for a Plugin panel's gauge choice to use. A number with a
+ * unit of % and no range counts as 0 to 100 for its gauge, so a battery level sent as a bare % still
+ * gets its bar, while the order above still decides its text.
  */
 
 import { flag, numeric, textShape, timestamp } from '../plugin-shapes/shapes';
@@ -28,8 +33,11 @@ import type { CharTest, PackableReading } from '../pkjs/wire';
 import wire, { WIRE_CAPS } from '../pkjs/wire';
 import type { SourceProperty } from './types';
 
-/** What `readingOf` gives a slot. The name and the label come from the pick, so they are left out. */
-export type ReadingText = Omit<PackableReading, 'name' | 'label'>;
+/**
+ * What `readingOf` gives a slot. The name and the label come from the pick, so they are left out. The
+ * plugin's number rides beside it, with its unit and range, whenever the property has one.
+ */
+export type ReadingText = Omit<PackableReading, 'name' | 'label'> & { number?: NumericReading };
 
 /** How a face's fonts shape the text of a reading. */
 export interface ReadingTextOptions {
@@ -37,6 +45,12 @@ export interface ReadingTextOptions {
   valueChars?: CharTest;
   /** Whether text is uppercased before it is fitted. On unless a face turns it off. */
   uppercase?: boolean;
+  /**
+   * The character a number's digits are grouped by, in threes from four digits on, such as `'` for
+   * 8'423. Left out or empty, no grouping. Only a number the phone writes is grouped, not a plugin's
+   * own text.
+   */
+  digitGroup?: string;
 }
 
 // a number this large or more cannot fit the value, and toFixed would write it in exponent form
@@ -48,6 +62,16 @@ const ONLY_A_NUMBER = /^[-+\u2212]?[\d.,\s]*\d[\d.,\s]*$/;
 
 // the digits after a number's last point or comma, which is how much detail the text shows
 const SHOWN_TAIL = /[.,](\d+)$/;
+
+/**
+ * The UTF-8 bytes a text takes, which is how the watch's fields count.
+ *
+ * @param text The text to measure.
+ * @return Its length in UTF-8 bytes.
+ */
+export function byteLength(text: string): number {
+  return encodeURIComponent(text).replace(/%[0-9A-F]{2}/g, 'x').length;
+}
 
 /** Printable ASCII, the set a face gets when it names none or names one that does not compile. */
 function printableAscii(char: string): boolean {
@@ -116,16 +140,56 @@ function numberText(value: number): string | undefined {
   return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
 }
 
-/** Whether a number came with a range a gauge can be drawn against. */
-function hasRange(number: NumericReading): boolean {
+/**
+ * Groups a written number's whole part in threes from four digits on, such as 8423 as 8'423. The sign
+ * and the decimal part stay as they are.
+ *
+ * @param text The number as `numberText` writes it.
+ * @param group The grouping character, or empty for none.
+ * @return The grouped text.
+ */
+export function groupDigits(text: string, group: string): string {
+  const parts = /^(-?)(\d+)(\.\d+)?$/.exec(text);
+
+  if (!group || !parts || parts[2].length < 4) {
+    return text;
+  }
+
+  return parts[1] + parts[2].replace(/\B(?=(\d{3})+$)/g, group) + (parts[3] || '');
+}
+
+/**
+ * Whether a number came with a range a gauge can be drawn against.
+ *
+ * @param number The number as read off a property.
+ * @return True when it has a min and a max above it.
+ */
+export function hasRange(number: NumericReading): boolean {
   return number.min !== undefined && number.max !== undefined && number.max > number.min;
 }
 
 /**
- * How far along its range a number is, from 0 to 100. A number outside its range reads as an empty or
- * a full bar rather than none.
+ * Whether a number is a bare percentage: a unit of % and no range of its own, which counts as 0 to 100.
+ *
+ * @param number The number as read off a property.
+ * @return True for a % with no range.
  */
-function gaugeOf(number: NumericReading): number | null {
+export function isBarePercent(number: NumericReading): boolean {
+  return !hasRange(number) && (number.unit || '').trim() === '%';
+}
+
+/**
+ * How far along its range a number is, from 0 to 100. A number outside its range reads as an empty or
+ * a full bar rather than none. A bare percentage is along 0 to 100.
+ *
+ * @param number The number.
+ * @return The gauge, or null for a number with no range.
+ */
+export function gaugeOf(number: NumericReading): number | null {
+  if (isBarePercent(number)) {
+    return Math.min(100, Math.max(0, Math.round(number.value)));
+  }
+
   if (!hasRange(number)) {
     return null;
   }
@@ -140,17 +204,23 @@ function unavailable(): ReadingText {
   return { kind: WIRE_CAPS.READINGS_KIND_UNAVAILABLE, value: '', unit: '', gauge: null, epoch: 0 };
 }
 
-/** A slot holding a number, with its unit fitted and its gauge when it has a range. */
-function numberSlot(number: NumericReading, keeps: CharTest, uppercase: boolean): ReadingText {
+/**
+ * A slot holding a number, with its unit fitted and its gauge when it has a range. The digits are
+ * grouped when the face asks and the grouped number fits the value and the face's fonts, and go
+ * ungrouped otherwise, since a cut number would read as another one.
+ */
+function numberSlot(number: NumericReading, keeps: CharTest, uppercase: boolean, group: string): ReadingText {
   const value = numberText(number.value);
 
   if (value === undefined) {
     return unavailable();
   }
 
+  const grouped = group && keeps(group) ? groupDigits(value, group) : value;
+
   return {
     kind: WIRE_CAPS.READINGS_KIND_NUMBER,
-    value,
+    value: byteLength(grouped) <= WIRE_CAPS.READINGS_VALUE_MAX ? grouped : value,
     unit: fitReadingText(number.unit ?? '', keeps, WIRE_CAPS.READINGS_UNIT_MAX, uppercase),
     gauge: gaugeOf(number),
     epoch: 0,
@@ -163,14 +233,14 @@ function numberSlot(number: NumericReading, keeps: CharTest, uppercase: boolean)
  * text with words in it, such as Charging 80% or NW 12 km/h, stays whole, since the words are part of
  * the reading.
  */
-function textSlot(text: string, number: NumericReading | undefined, keeps: CharTest, uppercase: boolean): ReadingText {
+function textSlot(text: string, number: NumericReading | undefined, keeps: CharTest, uppercase: boolean, group: string): ReadingText {
   const whole = text.trim();
   const unit = number?.unit?.trim();
 
   const shown = number && unit && whole.endsWith(unit) ? whole.slice(0, whole.length - unit.length).trim() : '';
 
   if (number && ONLY_A_NUMBER.test(shown)) {
-    const slot = numberSlot(number, keeps, uppercase);
+    const slot = numberSlot(number, keeps, uppercase, group);
 
     // a text showing more digits after its point than the number keeps goes as the plugin wrote it,
     // so 187,34 € keeps its cents and 0.00001234 BTC never reads 0. a thousands group such as 1,234
@@ -209,6 +279,7 @@ function textSlot(text: string, number: NumericReading | undefined, keeps: CharT
 export function readingOf(property: SourceProperty | undefined, options: ReadingTextOptions = {}): ReadingText {
   const keeps = options.valueChars ?? printableAscii;
   const uppercase = options.uppercase !== false;
+  const group = options.digitGroup || '';
 
   const epoch = timestamp(property);
 
@@ -217,19 +288,20 @@ export function readingOf(property: SourceProperty | undefined, options: Reading
   }
 
   const number = numeric(property);
+  const withNumber = (slot: ReadingText): ReadingText => (number ? { ...slot, number } : slot);
 
   if (number && hasRange(number)) {
-    return numberSlot(number, keeps, uppercase);
+    return withNumber(numberSlot(number, keeps, uppercase, group));
   }
 
   const short = textShape(property, 'shortText');
 
   if (short !== undefined) {
-    return textSlot(short, number, keeps, uppercase);
+    return withNumber(textSlot(short, number, keeps, uppercase, group));
   }
 
   if (number) {
-    return numberSlot(number, keeps, uppercase);
+    return withNumber(numberSlot(number, keeps, uppercase, group));
   }
 
   const yes = flag(property);
@@ -240,7 +312,7 @@ export function readingOf(property: SourceProperty | undefined, options: Reading
 
   const long = textShape(property, 'longText');
 
-  return long !== undefined ? textSlot(long, undefined, keeps, uppercase) : unavailable();
+  return long !== undefined ? textSlot(long, undefined, keeps, uppercase, group) : unavailable();
 }
 
-export default { readingOf, charSet, fitReadingText };
+export default { readingOf, charSet, fitReadingText, gaugeOf, hasRange, isBarePercent, groupDigits };

@@ -28,6 +28,9 @@
 /// The most bytes a long text can take, its end included. Its buffer sits on the stack for one send or compare
 #define LONG_TEXT_CAP_MAX 1024
 
+/// The most text one persist key holds when a long text is split across keys, which leaves its end a byte
+#define LONG_TEXT_PIECE 255
+
 /**
  * @brief Called with a long text setting the phone sent, for the face to store.
  *
@@ -96,6 +99,21 @@ bool long_text_set(LongText *slot, uint32_t key, uint16_t cap, LongTextProvider 
 bool long_text_fits(uint32_t text_bytes, uint32_t reply_bytes, uint32_t outbox_max, uint32_t inbox_room);
 
 /**
+ * @brief Takes one long text on, when it fits beside every text taken before it, and counts its bytes
+ * against both buffers.
+ *
+ * A save from the settings page carries every long text at once, so each text has to fit the inbox
+ * beside the ones before it, not on its own, or two that each fit alone would have every save dropped.
+ *
+ * @param text_bytes What the text takes in a message at its cap, its header included.
+ * @param[in,out] reply_bytes What the settings reply takes so far, grown by the text when it is taken.
+ * @param outbox_max The most the outbox can open at.
+ * @param[in,out] inbox_left What the inbox holds past what is taken so far, shrunk by the text when it is taken.
+ * @return True when the text was taken.
+ */
+bool long_text_take(uint32_t text_bytes, uint32_t *reply_bytes, uint32_t outbox_max, uint32_t *inbox_left);
+
+/**
  * @brief Writes the text the face holds, as its provider writes it, ended inside the cap.
  *
  * @param slot The setting, which has to hold one.
@@ -115,5 +133,19 @@ void long_text_held(const LongText *slot, char *out);
  * @return True when it went to the receiver, so the save changed something.
  */
 bool long_text_arrived(const LongText *slot, const char *text);
+
+/**
+ * @brief One piece of a long text split across persist keys, LONG_TEXT_PIECE bytes each in order.
+ *
+ * Writing each piece to its own key and reading them back in order gives the text back, so the pieces
+ * a key holds never need a length of their own. A text of up to LONG_TEXT_CAP_MAX - 1 bytes takes
+ * five pieces at most.
+ *
+ * @param text The whole text, ended.
+ * @param index Which piece, 0 for the first.
+ * @param[out] start Receives where the piece starts inside @p text.
+ * @return How many bytes the piece holds, or 0 for a piece past the text's end.
+ */
+size_t long_text_piece(const char *text, uint8_t index, const char **start);
 
 /** @} */

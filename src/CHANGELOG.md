@@ -11,9 +11,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 #### Added
 
 - Added the `icon` shape, `IconShape`, to the plugin types in `ts/plugin-sources/types.ts`, and an `icon()` reader beside `image()` in `ts/plugin-shapes/shapes.ts`, for a glyph meant to be tinted.
-- Added `supportsMultiple` and `callerPermissions` to `SourceDeclaration`, as the Pebble app's manifest spells them.
+- Added `supportsMultiple` and `callerPermissions` to `SourceDeclaration`, as the Pebble app's manifest spells them. A permission is its name or an object, as the Pebble app lists them, and `permissionNames` in `ts/readings/plugin-panels.ts` reads the names from either.
 - Added the readings message formats: `packReadingsStrip`, `packReadingIcon`, and `readReadingsAsk` in `ts/pkjs/wire.ts`, the `READINGS_` caps and kinds in `WIRE_CAPS` and `wire_caps.g.h`, and `readings_wire_decode`, `readings_icon_read`, `readings_slot_shows`, and `readings_wire_ask` in `wire/readings_wire.h`. A reading's kind says when it waits on a permission or no plugin on the phone can read it. Its texts go as UTF-8, so a character such as `°` reaches a face whose fonts can draw it. `docs/how/message-formats.md` sets out the layouts.
 - Added the complication readings, which show the readings the wearer picks under Settings, Plugins, Complications in the Pebble app. Set `PLUGIN_READINGS` in the appinfo's defines and list `readings` from `ts/readings/feature`, or `readings.with({ iconSize, labelChars, valueChars, uppercase })` for icons and the face's own character sets. On the watch, start `readings_store_init` with the mask of the slots the face shows and the size it draws an icon at, and write a slot with `readout_reading`. `docs/how/readings-store.md` covers it.
+- Added Plugin panels, which the wearer builds in a layout builder from any field of any installed plugin, or from a complication, up to 16 readings a face, and keeps in a library they can import and export as JSON. Pass `readings.with({ pluginPanels: true })`, put `pluginPanelRows()` on the page, and build the builder from the parts in `ts/readings/plugin-panels.ts`, where `panelReading` gives the slots a panel takes for the builder's readings count. On the watch, read each panel's slots with `settings_plugin_panels()` and `readings_panels_read`. `docs/how/readings-store.md` and `docs/how/settings-page.md` cover the parts.
 - Added `wire_bitmap_read` in `wire/wire_bitmap.h`, which reads a bitmap in the album art layout against caps the caller passes in, and `wire_gbitmap_create` in `ui/wire_gbitmap.h`, which builds the GBitmap. Now playing art reads through both.
 - Added `readout_moment`, which writes a moment such as a sunset or the next event as a clock time when it is under a day away, a weekday within the week, and a day and month past that. `readout_clock_style` and `readout_date_day_first` give the Time Format and Date Format settings to a face's own drawing code. The choice is `moment_kind` in `clock/moment.h`, beside `clock_format_hm` in `clock/clock_format.h` and `date_days_between` and `date_format_day_first` in `clock/date.h`. `docs/how/readouts.md` covers the rules.
 
@@ -21,6 +22,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - The framework now needs Pebble app 2.0.0 or later. A phone with no plugin calls reads as one with every plugin disabled, so a plugin choice restored there stays and the face shows No Plugin.
 - `toolchain.json` now records pebble-tool 5.1.3, which `setup-pebble` installs. Run `uv tool install --force pebble-tool==5.1.3` to match it locally.
+- **Breaking:** Persist keys 240 to 244 now belong to the framework, which keeps a face's placed Plugin panels there. Move any settings or store a face keeps on them.
 
 #### Removed
 
@@ -41,7 +43,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 #### Added
 
-- **Dev Plugin:** Added `stores.readings` to `paf.dev.config.json`, which seeds the complication readings slot by slot, each with a kind such as `number`, `time`, or `waiting` and the fields that kind takes, and an icon from the face's resources. A time slot is placed against the pinned clock, so it reads the same on every run.
+- **Dev Plugin:** Added `stores.readings` to `paf.dev.config.json`, which seeds the complication readings slot by slot, each with a kind such as `number`, `time`, or `waiting` and the fields that kind takes, an icon from the face's resources, and a Plugin panel's goal caption. A time slot is placed against the pinned clock, so it reads the same on every run.
 
 #### Removed
 

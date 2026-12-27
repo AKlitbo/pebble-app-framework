@@ -1,0 +1,198 @@
+/**
+ * The phone's copy of what each plugin last served: its name, and for each of its sources the
+ * instances it sent with their names and values as text.
+ *
+ * The settings page cannot read a source itself, and `enumeratePlugins` lists what a plugin declares
+ * rather than what it holds, so the Plugin panel editor lists instances and values from this copy. The
+ * placed panels' own subscriptions keep it fresh, and a read the editor asks for over the config page
+ * bridge fills in the rest. It lives in localStorage, so it outlasts a restart of the phone code.
+ */
+
+import type { SourceEnvelope } from './types';
+import { instancesOf, propertiesOf, textShape } from '../plugin-shapes/shapes';
+import { hasRange, isBarePercent, readingOf } from './reading-text';
+import type { ReadingText } from './reading-text';
+
+/** The key the copy is saved under. */
+export const PLUGIN_COPY_KEY = 'readings:pluginCopy';
+
+/** The most instances kept for one source, which is about as many as a wearer scrolls through. */
+export const COPY_INSTANCES_MAX = 60;
+
+/** The most characters a value is kept at, which is more than a slot shows. */
+const COPY_VALUE_MAX = 24;
+
+/**
+ * What kind of number a property is, which decides the gauge choices the editor offers: a number with
+ * a range, a bare percentage that counts as 0 to 100, or a plain number with neither.
+ */
+export type NumberKind = 'number' | 'range' | 'percent';
+
+/** One instance as the copy keeps it. */
+export interface CopiedInstance {
+  /** Its `instanceId`, or `#n` for its position when it has none. */
+  id: string;
+  /** Its `name` property, or empty. */
+  name: string;
+  /** Each property it sent, as the text a slot would show, unit included. */
+  values: Record<string, string>;
+  /**
+   * Each property that is a number, and what kind. A property missing here was read and is not a
+   * number. A saved copy can have none at all.
+   */
+  kinds?: Record<string, NumberKind>;
+}
+
+/**
+ * What kind of number a reading is, from the same reading the driver draws, so the editor never offers
+ * a choice the watch cannot draw.
+ *
+ * @param reading The reading from `readingOf`.
+ * @return The kind, or undefined for a reading that is not a number.
+ */
+export function numberKind(reading: ReadingText): NumberKind | undefined {
+  if (!reading.number) {
+    return undefined;
+  }
+
+  if (hasRange(reading.number)) {
+    return 'range';
+  }
+
+  return isBarePercent(reading.number) ? 'percent' : 'number';
+}
+
+/** What the copy keeps for one plugin. */
+export interface CopiedPlugin {
+  /** The plugin's name as last listed. */
+  name: string;
+  /** Each source it served, by `category/item`. */
+  sources: Record<string, CopiedInstance[]>;
+}
+
+/** The whole copy, by plugin uuid, lowercase. */
+export type PluginCopy = Record<string, CopiedPlugin>;
+
+/** The storage the copy lives in, which a spec hands in. */
+export interface CopyStorage {
+  getItem(key: string): string | null;
+  setItem(key: string, value: string): void;
+}
+
+/** The phone's localStorage, or null where there is none. */
+function phoneStorage(): CopyStorage | null {
+  return typeof localStorage === 'undefined' ? null : localStorage;
+}
+
+/**
+ * Reads the copy, falling back to empty for anything that does not look like one.
+ *
+ * @param storage Where it lives, normally localStorage.
+ * @return The copy.
+ */
+export function loadCopy(storage: CopyStorage | null = phoneStorage()): PluginCopy {
+  try {
+    const parsed: unknown = storage ? JSON.parse(storage.getItem(PLUGIN_COPY_KEY) || '{}') : {};
+
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+      return {};
+    }
+
+    // each plugin's entry is kept only when it has the shape the copy writes, so a damaged one cannot
+    // throw where the page is built
+    const copy: PluginCopy = {};
+
+    for (const [uuid, plugin] of Object.entries(parsed as Record<string, unknown>)) {
+      const entry = plugin as Partial<CopiedPlugin> | null;
+
+      if (entry && typeof entry === 'object' && entry.sources && typeof entry.sources === 'object' && !Array.isArray(entry.sources)) {
+        copy[uuid] = entry as CopiedPlugin;
+      }
+    }
+
+    return copy;
+  } catch (error) {
+    return {};
+  }
+}
+
+/**
+ * Turns an update into the instances the copy keeps, each value as the text a slot would show.
+ *
+ * @param envelope The update.
+ * @return Up to COPY_INSTANCES_MAX instances.
+ */
+export function copiedInstances(envelope: SourceEnvelope | null): CopiedInstance[] {
+  return instancesOf(envelope).slice(0, COPY_INSTANCES_MAX).map((instance, position) => {
+    const properties = propertiesOf(instance) || {};
+    const values: Record<string, string> = {};
+    const kinds: Record<string, NumberKind> = {};
+
+    for (const property of Object.keys(properties)) {
+      const reading = readingOf(properties[property], { uppercase: false });
+      const text = [reading.value, reading.unit].filter((part) => part !== '').join(' ');
+      const kind = numberKind(reading);
+
+      if (text !== '') {
+        values[property] = text.slice(0, COPY_VALUE_MAX);
+      }
+
+      if (kind) {
+        kinds[property] = kind;
+      }
+    }
+
+    const id = typeof instance.instanceId === 'string' && instance.instanceId !== '' ? instance.instanceId : `#${position}`;
+
+    return { id, name: textShape(properties.name, 'shortText') || '', values, kinds };
+  });
+}
+
+/**
+ * Keeps one source's latest instances for a plugin, and the plugin's name.
+ *
+ * @param uuid The plugin's uuid.
+ * @param name Its name, or empty to keep the one saved.
+ * @param source The source, as `category/item`.
+ * @param instances What it sent.
+ * @param storage Where the copy lives, normally localStorage.
+ */
+export function saveCopy(uuid: string, name: string, source: string, instances: CopiedInstance[], storage: CopyStorage | null = phoneStorage()): void {
+  if (!storage || !uuid) {
+    return;
+  }
+
+  const copy = loadCopy(storage);
+  const key = uuid.toLowerCase();
+  const plugin = copy[key] || { name: '', sources: {} };
+
+  // a placed panel's subscription asks for only the fields it shows, and a plugin may send only those,
+  // so each instance keeps the values it had and takes the new ones over them, rather than losing the
+  // fields the editor listed from a full read
+  const before = new Map((plugin.sources[source] || []).map((instance) => [instance.id, instance]));
+
+  plugin.name = name || plugin.name;
+  plugin.sources[source] = instances.map((instance) => {
+    const old = before.get(instance.id);
+
+    if (!old) {
+      return instance;
+    }
+
+    // a property the new update sent decides its own kind, and one it left out keeps the old one
+    const sent = new Set(Object.keys(instance.values));
+    const kept = Object.fromEntries(Object.entries(old.kinds || {}).filter(([property]) => !sent.has(property)));
+
+    return { id: instance.id, name: instance.name || old.name, values: { ...old.values, ...instance.values }, kinds: { ...kept, ...(instance.kinds || {}) } };
+  });
+  copy[key] = plugin;
+
+  try {
+    storage.setItem(PLUGIN_COPY_KEY, JSON.stringify(copy));
+  } catch (error) {
+    // a full storage costs only the copy, which the next read in the editor fills again
+    console.log('Readings: no room to keep the plugin copy');
+  }
+}
+
+export default { loadCopy, saveCopy, copiedInstances, numberKind, PLUGIN_COPY_KEY, COPY_INSTANCES_MAX };

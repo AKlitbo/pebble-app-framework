@@ -14,7 +14,9 @@
  * shows what the phone is playing. APPMESSAGE_HAS_MUSIC_ART is defined when it shows album art too.
  * APPMESSAGE_HAS_CRYPTO is defined when it shows crypto pairs. APPMESSAGE_HAS_READINGS is defined when
  * it shows the Pebble app's complication readings, and APPMESSAGE_HAS_READINGS_ICON when it shows their
- * icons too. APPMESSAGE_HAS_STOCKS is defined when it shows stock quotes.
+ * icons too. APPMESSAGE_HAS_READINGS_PANELS is defined when the wearer can build Plugin panels, and
+ * READINGS_FACE_SLOTS is how many reading slots the face keeps. APPMESSAGE_HAS_STOCKS is defined when it
+ * shows stock quotes.
  *
  * A face that declares part of a set stops the build here, with each missing key named. The manifest
  * build refuses the same sets before it writes any sandbox, naming the face, so these are what still
@@ -26,6 +28,8 @@
  * @ingroup lib_io
  */
 #pragma once
+
+#include "wire/wire_caps.g.h"
 
 // a face has the settings reply when it declares both settings keys. the phone asks for the
 // watch's settings with SETTINGS_REQUEST, and the watch answers with SETTINGS_FRESH to say it booted
@@ -207,6 +211,23 @@
 #define APPMESSAGE_HAS_READINGS_ICON 1 ///< the face declares the icon key beside the readings keys
 #elif defined(HAS_MESSAGE_KEY_READINGS_ICON)
 #error "reading icons need READINGS_STRIP and READINGS_REQUEST in messageKeys beside READINGS_ICON"
+#endif
+
+// a face lets the wearer build Plugin panels when it declares READINGS_PANELS, which says where each
+// reading sits, and READINGS_PANELS_KEPT, which keeps the placed panels on the watch so a reinstalled
+// Pebble app gets them back. the panels draw from the readings strip, so they need its keys too
+#if defined(APPMESSAGE_HAS_READINGS) && defined(HAS_MESSAGE_KEY_READINGS_PANELS) && defined(HAS_MESSAGE_KEY_READINGS_PANELS_KEPT)
+#define APPMESSAGE_HAS_READINGS_PANELS 1 ///< the face declares both panel keys beside the readings keys
+#elif defined(HAS_MESSAGE_KEY_READINGS_PANELS) || defined(HAS_MESSAGE_KEY_READINGS_PANELS_KEPT)
+#error "Plugin panels need READINGS_STRIP, READINGS_REQUEST, READINGS_PANELS, and READINGS_PANELS_KEPT in messageKeys"
+#endif
+
+// a face with Plugin panels shares every slot the strip carries between its complications and its
+// panels' fields. any other face keeps one slot for each complication, so it pays for no more
+#if defined(APPMESSAGE_HAS_READINGS_PANELS)
+#define READINGS_FACE_SLOTS READINGS_SLOTS_MAX ///< how many reading slots the face keeps
+#else
+#define READINGS_FACE_SLOTS READINGS_COMPLICATIONS ///< how many reading slots the face keeps
 #endif
 
 // a face shows stock quotes when it declares both stock keys. the watch asks with one and reads the

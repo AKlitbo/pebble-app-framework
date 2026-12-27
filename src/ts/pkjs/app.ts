@@ -1176,6 +1176,36 @@ function startPebbleApp(faceOptions: StartOptions): void {
     Pebble.openURL(settingsPageUrl(clay, start.previewLoaders));
   });
 
+  // the open settings page can ask the phone code something, such as to read one plugin while the
+  // wearer looks at it. the first feature that answers takes the message, and the page waits for the
+  // promise it gets back. a page asking something no feature answers gets null, so its promise settles
+  Pebble.addEventListener('configmessage', (event) => {
+    if (!event || typeof event.respond !== 'function') {
+      return;
+    }
+
+    const respond = event.respond.bind(event);
+    let answer: unknown;
+
+    for (const feature of features) {
+      try {
+        answer = feature.configMessage?.(event.data);
+      } catch (error) {
+        console.error('settings page message: a feature threw', error);
+        answer = undefined;
+      }
+
+      if (answer !== undefined) {
+        break;
+      }
+    }
+
+    Promise.resolve(answer).then((reply) => respond(reply === undefined ? null : reply), (error: unknown) => {
+      console.error('settings page message: an answer failed', error);
+      respond(null);
+    });
+  });
+
   Pebble.addEventListener('webviewclosed', (event) => {
     pageOpen = false;
 

@@ -160,7 +160,7 @@ The file can hold the rest of a face's screenshot setup, so a face needs no dev 
 | `crypto` | a list of quotes, each `{ "symbol": "SHIB", "price": 0.00001234, "change": -1.5 }`, the same as `stocks` |
 | `calendar` | a list of events, each `{ "title": "Dentist", "location": "Downtown", "inMinutes": 60, "minutes": 30 }`, or `{ "title": "Birthday", "allDay": true, "inDays": 3 }` |
 | `location` | `lat`, `lon`, as the text the face's phone code formats |
-| `readings` | a list of up to five complication slots in slot order, each with a `kind` and the fields that kind takes, as below |
+| `readings` | a list of reading slots in slot order, up to the face's slot count, five without Plugin panels and 16 with them, each with a `kind` and the fields that kind takes, as below |
 
 A temperature goes in the unit the settings hold, since the watch draws a seed as written. `sunrise` and `sunset` are `HH:MM`. `cond` is a condition from the shared list, such as `PCLDY`, with `_NIGHT` after it for the night glyph. `hourly` is `{ "from": 9, "every": 2, "columns": [["CLEAR", 21], ["RAIN_NIGHT", 18]] }`, the first column's hour, the hours between columns, and a sky and a temperature for each. `daily` is `{ "from": "sat", "columns": [["CLEAR", 31, 18]] }`, the first column's weekday and a sky, a high, and a low for each. `hrHistory` is up to 60 readings a minute apart, the last on the pinned clock, and `stepHourly` up to 24 hourly step counts from midnight. `hrDay` is a list of the readings in each hour from midnight. `alarmIn` is the minutes until the next alarm. A stock quote goes in cents. A crypto quote takes the decimal places the phone would give its price, 2 for a dollar or more and up to 8 below that, so a coin worth a fraction of a cent keeps its digits on the watch. The weather, phone, music, stock, calendar, location, crypto, and readings stores need their keys on the face, and the HRV fields need `HEALTH_HRV` in its defines. A watch with no heart rate sensor, such as gabbro, shows no HRV whatever the seed holds.
 
@@ -170,8 +170,8 @@ A temperature goes in the unit the settings hold, since the watch draws a seed a
 
 | Kind | Fields |
 | :-- | :-- |
-| `number` | `value`, `unit`, `gauge` from 0 to 100, `name`, `label`, `icon`, `tint` |
-| `text` | `value`, `name`, `label`, `icon`, `tint` |
+| `number` | `value`, `unit`, `gauge` from 0 to 100, `note`, `name`, `label`, `icon`, `tint` |
+| `text` | `value`, `note`, `name`, `label`, `icon`, `tint` |
 | `yesNo` | `value`, `ON` or `OFF`, `name`, `label`, `icon`, `tint` |
 | `time` | `at` as `HH:MM`, `inDays`, `name`, `label`, `icon`, `tint` |
 | `empty`, `waiting`, `noPlugin`, `unavailable` | nothing but `kind` |
@@ -184,7 +184,7 @@ A temperature goes in the unit the settings hold, since the watch draws a seed a
 ]
 ```
 
-The text goes to the watch as written, since a seed stands for what the phone sends once it has fitted the text to the face's fonts, and each field has to fit its bytes on the watch. A left-out `gauge` is no gauge. `icon` names a bitmap in the face's resources that every platform builds, without `RESOURCE_ID_`, and needs `READINGS_ICON` on the face, from `readings.with({ iconSize })`. A slot left out of the list is empty. The store takes all five slots whatever the face's own mask, since a seeded store keeps its seed through a settings save.
+The text goes to the watch as written, since a seed stands for what the phone sends once it has fitted the text to the face's fonts, and each field has to fit its bytes on the watch. A left-out `gauge` is no gauge. `note` is a Plugin panel's goal caption as its one or two lines, such as `["OF 10'000", "GOAL"]`, and needs Plugin panels on the face, since only they keep captions. `icon` names a bitmap in the face's resources that every platform builds, without `RESOURCE_ID_`, and needs `READINGS_ICON` on the face, from `readings.with({ iconSize })`. A slot left out of the list is empty, and the build refuses a list longer than the face's slots. The store takes every slot the face keeps whatever the face's own mask, since a seeded store keeps its seed through a settings save. A dev config lays out Plugin panels by setting `READINGS_PANELS` in its settings, as the settings page saves it, beside the slots it seeds.
 
 **Times against the Pinned Clock.** A `time` slot falls at `at` on the day `inDays` after the pinned one, or before it below 0. The watch writes a reading's time against the time store, which a dev build pins, so the slot reads the same on every run: a clock time under 24 hours from the pinned clock, a weekday up to six days away, and a date past that. With the clock pinned at 10:10, `{ "at": "06:40", "inDays": 1 }` is under a day away and reads `6:40`. The names of the weekday and the date follow the real day unless the file pins `date` too.
 

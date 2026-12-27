@@ -4,11 +4,14 @@
  * The wearer picks up to five readings under Settings, Plugins, Complications in the Pebble app, from
  * any plugin there. The feature follows those picks, subscribes to the plugins behind them, and sends
  * the watch `READINGS_STRIP`, the five slots with their text, and each slot's icon as `READINGS_ICON`.
- * The watch asks with `READINGS_REQUEST`, holding the mask of the slots it shows.
+ * The watch asks with `READINGS_REQUEST`, holding the mask of the slots it shows and whether it may be
+ * missing what the phone sent, which has everything go again.
  *
  * A face turns it on with `PLUGIN_READINGS` in its appinfo's defines and lists the feature in
  * startPebbleApp. The plain feature draws text only. `readings.with(options)` takes the icon size the
- * face draws at, which adds `READINGS_ICON`, and the characters its fonts hold. All of the plugin code
+ * face draws at, which adds `READINGS_ICON`, and the characters its fonts hold. `pluginPanels: true`
+ * lets the wearer build Plugin panels, each showing fields of any installed plugin or following one of
+ * the complications, which gives the face READINGS_SLOTS_MAX slots and adds the panels' keys. All of the plugin code
  * lives behind plugin-sources/index, so a face built without the define reads null there and carries
  * none of it. Listed without the define, the feature logs why and does nothing.
  */
@@ -35,6 +38,18 @@ export interface ReadingsOptions {
   valueChars?: string;
   /** Whether text is uppercased before it is fitted to the fonts. On unless set to false. */
   uppercase?: boolean;
+  /**
+   * The character a number's digits are grouped by, in threes from four digits on, such as `'` for
+   * 8'423 over OF 10'000. One character that is not a digit, a point, a comma, a sign, a %, or `|`. Left
+   * out, no grouping.
+   */
+  digitGroup?: string;
+  /**
+   * Whether the wearer can build Plugin panels in the face's layout builder. The face then keeps
+   * every slot the strip carries, shared by its panels' fields, and its page needs `pluginPanelRows()`.
+   * Left out, the face shows the five complications in order.
+   */
+  pluginPanels?: boolean;
 }
 
 /** The readings feature, plus the form of it that takes the face's fonts and icon size. */
@@ -54,6 +69,13 @@ export interface ReadingsFeature extends Feature {
 
 /** The message key icons ride, which the icon form of the feature carries so paf build adds it. */
 export const READINGS_ICON_KEYS = ['READINGS_ICON'];
+
+/**
+ * The keys Plugin panels ride: where each reading sits, the placed panels the watch keeps, and the
+ * library the page saves. The panels only come back to the phone in the settings reply, so the
+ * settings pair comes with them.
+ */
+export const READINGS_PANEL_KEYS = ['READINGS_PANELS', 'READINGS_PANELS_KEPT', 'READINGS_PANEL_LIBRARY', 'SETTINGS_REQUEST', 'SETTINGS_FRESH'];
 
 /** Whether two icons draw the same, since a slot's icon is read afresh on every update. */
 function sameIcon(a: ReadingIcon, b: ReadingIcon): boolean {
@@ -83,7 +105,9 @@ function startReadings(context: FeatureContext, options: ReadingsOptions): Featu
   }
 
   // one sender a slot, so a slot whose icon is unchanged sends no bitmap while another's changes
-  const iconSenders: ArtSender<ReadingIcon>[] = iconKey === undefined ? [] : Array.from({ length: WIRE_CAPS.READINGS_SLOTS_MAX }, (_unused, slot) =>
+  // a face with Plugin panels shares every slot the strip carries, so it needs a sender for each
+  const slotCount = options.pluginPanels ? WIRE_CAPS.READINGS_SLOTS_MAX : WIRE_CAPS.READINGS_COMPLICATIONS;
+  const iconSenders: ArtSender<ReadingIcon>[] = iconKey === undefined ? [] : Array.from({ length: slotCount }, (_unused, slot) =>
     createArtSender<ReadingIcon>(queueSend, iconKey, {
       pack: (icon) => wire.packReadingIcon(slot, icon ? icon.bitmap : null, icon ? icon.tint : false),
       label: `Readings icon ${slot + 1}`,
@@ -116,6 +140,7 @@ function startReadings(context: FeatureContext, options: ReadingsOptions): Featu
     },
     sendIcon: (slot, icon) => iconSenders[slot]?.push(icon),
     dropIcon: (slot) => iconSenders[slot]?.forget(),
+    forgetStrip: () => stripSender.forget(),
     forget: () => {
       stripSender.forget();
       forgetIcons();
@@ -124,7 +149,22 @@ function startReadings(context: FeatureContext, options: ReadingsOptions): Featu
     labelChars: options.labelChars,
     valueChars: options.valueChars,
     uppercase: options.uppercase !== false,
+    digitGroup: options.digitGroup || '',
+    pluginPanels: options.pluginPanels === true,
   });
+}
+
+/**
+ * Whether a grouping character can group a number: one character, and none a number or its caption
+ * already uses. A grouped 1.234 or 1,234 would read as another number, a sign or a % inside one would
+ * read as arithmetic, and the caption's break character would split OF 10'000 GOAL in the wrong place.
+ *
+ * @param group The character, as the face gave it.
+ * @return True for a character that groups.
+ */
+export function isDigitGroup(group: unknown): group is string {
+  return typeof group === 'string' && [...group].length === 1 && !/[\d.,+%\-\u2212]/.test(group) &&
+    group !== String.fromCharCode(WIRE_CAPS.READINGS_NOTE_BREAK);
 }
 
 /**
@@ -145,10 +185,17 @@ readings.with = (options) => {
     console.warn(`Readings: with takes the icon size as { w, h }, each a number of pixels from 1 up, such as { w: 14, h: 14 }, and was given ${JSON.stringify(given.iconSize)}, so the face gets no icons`);
   }
 
-  const feature: Feature = (context) => startReadings(context, { ...given, iconSize: iconSize || undefined });
+  const digitGroup = given.digitGroup === undefined || given.digitGroup === '' || isDigitGroup(given.digitGroup) ? given.digitGroup : undefined;
 
-  if (iconSize) {
-    feature.messageKeys = READINGS_ICON_KEYS;
+  if (given.digitGroup !== digitGroup) {
+    console.warn(`Readings: with takes digitGroup as one character that is not a digit, a point, or a comma, such as "'", and was given ${JSON.stringify(given.digitGroup)}, so numbers go ungrouped`);
+  }
+
+  const feature: Feature = (context) => startReadings(context, { ...given, iconSize: iconSize || undefined, digitGroup });
+  const keys = [...(iconSize ? READINGS_ICON_KEYS : []), ...(given.pluginPanels === true ? READINGS_PANEL_KEYS : [])];
+
+  if (keys.length > 0) {
+    feature.messageKeys = keys;
   }
 
   return feature;

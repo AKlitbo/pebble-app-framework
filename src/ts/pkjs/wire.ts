@@ -45,18 +45,46 @@ export const WIRE_CAPS = {
   MUSIC_ART_SIDE_MAX: 100,
   /** How many colours now playing art's palette can hold, which is all a 4-bit pixel can name. */
   MUSIC_ART_COLOURS_MAX: 16,
-  /** How many plugin readings the readings strip can carry, one for each of the Pebble app's complication slots. */
-  READINGS_SLOTS_MAX: 5,
-  /** How long a reading's instance name can be, in UTF-8 bytes, such as a weather place. */
-  READINGS_NAME_MAX: 10,
+  /**
+   * How many plugin readings the readings strip can carry: the complications a face's Plugin panels
+   * follow and the plugin fields they show share them, so a face shows at most this many readings.
+   */
+  READINGS_SLOTS_MAX: 16,
+  /** How many complications the Pebble app keeps: the slots of a face without Plugin panels, and the complications a Plugin panel can follow. */
+  READINGS_COMPLICATIONS: 5,
+  /** How many Plugin panels a face can place, one watch number each. Each takes at least one reading. */
+  READINGS_PANELS_MAX: 16,
+  /**
+   * How long the `READINGS_PANELS` text is: twelve characters for each Plugin panel's watch number. It can
+   * only grow in a later release, since the watch keeps it on key 249 and a blob longer than the
+   * struct it then reads into is refused, which resets the wearer's saved choices once.
+   */
+  READINGS_PANELS_TEXT_MAX: 192,
+  /** How long the text the watch keeps its placed Plugin panels in can be, in UTF-8 bytes. */
+  READINGS_KEPT_MAX: 1023,
+  /** How long a reading's instance name can be, in UTF-8 bytes, such as a weather place or a Plugin panel's own header text. */
+  READINGS_NAME_MAX: 16,
   /** How long a reading's label can be, in UTF-8 bytes, its property's name made readable. */
   READINGS_LABEL_MAX: 16,
   /** How long a reading's value can be, in UTF-8 bytes, room for a weather condition such as PARTLY CLOUDY. */
   READINGS_VALUE_MAX: 16,
   /** How long a reading's unit can be, in UTF-8 bytes, room for one such as L/100KM. */
   READINGS_UNIT_MAX: 10,
+  /**
+   * How long a reading's note can be, in UTF-8 bytes with its break: the goal caption a Plugin panel
+   * draws under a number, room for `OF 999'999'999`, the break, and `LIMIT`.
+   */
+  READINGS_NOTE_MAX: 20,
+  /** The character a note's two parts sit either side of, `|`, so the watch can draw them as two lines or drop the word. */
+  READINGS_NOTE_BREAK: 124,
   /** How wide or tall a reading's icon can be, in pixels. A face asks for its own size up to this. */
   READINGS_ICON_SIDE_MAX: 32,
+  /**
+   * Set in the watch's readings ask when it may be missing readings or icons the phone already sent,
+   * such as after a launch, so the phone sends everything again. It is the top bit of the width's byte,
+   * which a side of at most `READINGS_ICON_SIDE_MAX` never reaches.
+   */
+  READINGS_ASK_FRESH: 0x800000,
   /** A reading with no range ships this in place of its gauge, so the watch draws no bar. */
   READINGS_NO_GAUGE: 255,
   /** A slot with no pick in it. */
@@ -531,7 +559,7 @@ export interface PackableArt {
  * Lays out a bitmap for the watch, or the marker for none.
  *
  * The layout is [width][height][colours] then the palette, one GColor8 byte per colour, then the
- * pixels as the watch's own 4-bit palettized bitmap holds them, two to a byte with the even x in the
+ * pixels as the watch's own 4-bit colour-table bitmap holds them, two to a byte with the even x in the
  * high nibble and each row padded to a whole byte. None goes as a width and height of 0, rather than
  * an empty array, since a bridge can drop a tuple with nothing in it. The bitmap was checked when it
  * was read, so this only lays it out.
@@ -570,18 +598,24 @@ export interface PackableReading {
   gauge: number | null;
   /** The moment, in epoch seconds, for a timestamp. 0 otherwise. */
   epoch: number;
+  /**
+   * The goal caption a Plugin panel draws under a number, its two parts either side of
+   * `READINGS_NOTE_BREAK`, such as `OF 10'000|GOAL`. Left out or empty for none.
+   */
+  note?: string;
 }
 
 /**
  * Packs the plugin readings into the wire bytes the watch decodes.
  *
  * Layout: [count] then per slot, in slot order, [kind][gauge][epoch int32 LE] then the name, the
- * label, the value, and the unit, each a length byte and its UTF-8. A reading with no range ships
- * `READINGS_NO_GAUGE`, and any other gauge is held to 0 to 100. Each text is cut to its field's bytes
- * on a character boundary. The texts go as they come, apart from control characters, so a `°` the
- * face can draw reaches it. The caller fits all four to the face's fonts first, the value and unit
- * through `readingOf` and the name and label through `fitReadingText`, since anything left unfitted
- * goes as it is.
+ * label, the value, the unit, and the note, each a length byte and its UTF-8. A reading with no range
+ * ships `READINGS_NO_GAUGE`, and any other gauge is held to 0 to 100. Each text is cut to its field's
+ * bytes on a character boundary. The texts go as they come, apart from control characters, so a `°`
+ * the face can draw reaches it. The caller fits them to the face's fonts first, the value and unit
+ * through `readingOf`, the name and label through `fitReadingText`, and the note through
+ * `fieldGauge`, since anything left unfitted goes as it is. Every slot carries the note's length byte,
+ * so one layout serves every face, and a face without Plugin panels steps past it.
  *
  * @param slots The readings in slot order, or null when there are none to send.
  * @return The packed wire bytes, or null when there is nothing to send.
@@ -604,6 +638,7 @@ function packReadingsStrip(slots: PackableReading[] | null | undefined): number[
     pushUtf8(bytes, String((slot && slot.label) || ''), WIRE_CAPS.READINGS_LABEL_MAX);
     pushUtf8(bytes, String((slot && slot.value) || ''), WIRE_CAPS.READINGS_VALUE_MAX);
     pushUtf8(bytes, String((slot && slot.unit) || ''), WIRE_CAPS.READINGS_UNIT_MAX);
+    pushUtf8(bytes, String((slot && slot.note) || ''), WIRE_CAPS.READINGS_NOTE_MAX);
   }
 
   return bytes;
@@ -635,14 +670,16 @@ export interface ReadingsAsk {
   mask: number;
   width: number;
   height: number;
+  /** True when the watch may be missing what the phone sent, so everything goes again. */
+  fresh: boolean;
 }
 
 /**
  * Reads the watch's `READINGS_REQUEST`, which `readings_wire_ask` packs on the watch.
  *
- * Layout: the mask in bits 0 to 7, the icon's width in bits 8 to 15, and its height in bits 16 to 23.
- * Bits past `READINGS_SLOTS_MAX` in the mask are dropped, and so is a side past
- * `READINGS_ICON_SIDE_MAX`, which reads as 0, the same as a size the watch did not say.
+ * Layout: the mask in bits 0 to 15, the icon's width in bits 16 to 22, `READINGS_ASK_FRESH` in bit 23,
+ * and the icon's height in bits 24 to 31. Bits past `READINGS_SLOTS_MAX` in the mask are dropped, and so
+ * is a side past `READINGS_ICON_SIDE_MAX`, which reads as 0, the same as a size the watch did not say.
  *
  * @param ask The ask's value off the message.
  * @return The ask, or null for a value that is not a whole number from 0 up.
@@ -654,13 +691,150 @@ function readReadingsAsk(ask: unknown): ReadingsAsk | null {
     return null;
   }
 
-  const side = (shift: number) => {
-    const value = Math.floor(packed / 2 ** shift) % 256;
+  // division rather than shifts, since the height sits in the top byte and a shift would read the
+  // value as a signed 32 bit number
+  const byte = (shift: number) => Math.floor(packed / 2 ** shift) % 256;
+  const fits = (side: number) => (side <= WIRE_CAPS.READINGS_ICON_SIDE_MAX ? side : 0);
+  const slots = 2 ** WIRE_CAPS.READINGS_SLOTS_MAX;
 
-    return value <= WIRE_CAPS.READINGS_ICON_SIDE_MAX ? value : 0;
+  return {
+    mask: packed % 65536 % slots,
+    // the width's byte shares its top bit with the fresh flag
+    width: fits(byte(16) % 128),
+    height: fits(byte(24)),
+    fresh: Math.floor(packed / WIRE_CAPS.READINGS_ASK_FRESH) % 2 === 1,
   };
+}
 
-  return { mask: packed % 256 & ((1 << WIRE_CAPS.READINGS_SLOTS_MAX) - 1), width: side(8), height: side(16) };
+/**
+ * Packs an ask back into the number `readReadingsAsk` reads, in the watch's layout, so a kept ask
+ * reads back the same.
+ *
+ * @param ask The ask.
+ * @return The packed ask.
+ */
+function packReadingsAsk(ask: ReadingsAsk): number {
+  const fresh = ask.fresh ? WIRE_CAPS.READINGS_ASK_FRESH : 0;
+
+  return (ask.mask % 65536) + (ask.width % 128) * 2 ** 16 + fresh + (ask.height % 256) * 2 ** 24;
+}
+
+/** Where one placed Plugin panel reads from and how it draws, for `packReadingsPanels`. */
+export interface PanelPlace {
+  /** How many fields it shows, 1 to 3. A panel following a complication shows 1. */
+  fields: number;
+  /** The complication it follows, 1 to `READINGS_COMPLICATIONS`, or 0 for a panel showing plugin fields. */
+  complication: number;
+  /** The slot of its first field. The rest follow it. */
+  firstSlot: number;
+  /** Big draws the first field large, Rows one row for each. */
+  style: 'big' | 'rows';
+  /** What its header shows. */
+  header: 'name' | 'field' | 'own' | 'off';
+  /** Its four colours, each a GColor8's argb byte, or 0 for a colour that keeps the face's theme. */
+  colours: PanelColourBytes;
+  /** Whether it draws its border. Left out reads as drawn. */
+  border?: boolean;
+}
+
+/** A Plugin panel's four colours as bytes, in the order its record carries them. */
+export interface PanelColourBytes {
+  /** The header block, border, and bar. */
+  accent: number;
+  /** The reading. */
+  value: number;
+  /** The icon. */
+  icon: number;
+  /** The caption line. */
+  sub: number;
+}
+
+/** The colour channels, in the order a record carries them and `readings_panels.h` reads them. */
+export const PANEL_COLOUR_CHANNELS = ['accent', 'value', 'icon', 'sub'] as const;
+
+/** The characters in one Plugin panel's record. */
+const PANEL_RECORD = 12;
+
+/** The characters a style and a header ride as, in the order `readings_panels.h` reads them. */
+const PANEL_STYLE_CODES = { big: 'B', rows: 'R' } as const;
+const PANEL_HEADER_CODES = { name: 'N', field: 'F', own: 'O', off: '-' } as const;
+
+/**
+ * Packs where each placed Plugin panel reads from, as the `READINGS_PANELS` text that
+ * `readings_panels_read` reads on the watch.
+ *
+ * Layout: `READINGS_PANELS_MAX` records of twelve characters, one for each watch number: `1` to `3` for
+ * that many plugin fields or `a` to `e` to follow complication 1 to 5, the first slot as a hex digit,
+ * the style in lower case for a panel drawn without its border, the header, and the four colours as two
+ * hex digits each, accent, value, icon, and subtitle, or twelve `-` for a free number. A record past
+ * the array given, or one whose fields would run past the last slot, packs as free, so the watch never
+ * reads slots that are not there.
+ *
+ * @param panels One for each watch number, MOD_PLUGIN_1 first, null for a free one.
+ * @return The text, `READINGS_PANELS_TEXT_MAX` characters long.
+ */
+export function packReadingsPanels(panels: readonly (PanelPlace | null)[]): string {
+  const hex = (value: number, digits: number) => value.toString(16).toUpperCase().padStart(digits, '0');
+  let text = '';
+
+  for (let index = 0; index < WIRE_CAPS.READINGS_PANELS_MAX; index++) {
+    const place = panels[index];
+    const follows = place !== null && place !== undefined && Number.isInteger(place.complication) && place.complication >= 1 && place.complication <= WIRE_CAPS.READINGS_COMPLICATIONS;
+    const fields = follows ? 1 : place?.fields;
+    const fits = place && (follows || place.complication === 0) && Number.isInteger(fields) && fields !== undefined && fields >= 1 && fields <= 3 &&
+      Number.isInteger(place.firstSlot) && place.firstSlot >= 0 && place.firstSlot + fields <= WIRE_CAPS.READINGS_SLOTS_MAX &&
+      // own keys only, since `in` would also take a name every object inherits, such as constructor
+      Object.prototype.hasOwnProperty.call(PANEL_STYLE_CODES, place.style) && Object.prototype.hasOwnProperty.call(PANEL_HEADER_CODES, place.header);
+    const what = follows ? String.fromCharCode(0x60 + place.complication) : String(fields);
+
+    // the style's case carries the border, so it costs no character of its own
+    const style = fits && place.border === false ? PANEL_STYLE_CODES[place.style].toLowerCase() : fits ? PANEL_STYLE_CODES[place.style] : '';
+
+    const colours = fits ? PANEL_COLOUR_CHANNELS.map((channel) => hex((place.colours?.[channel] || 0) & 0xff, 2)).join('') : '';
+
+    text += fits ? `${what}${hex(place.firstSlot, 1)}${style}${PANEL_HEADER_CODES[place.header]}${colours}` : '-'.repeat(PANEL_RECORD);
+  }
+
+  return text;
+}
+
+/**
+ * Reads the `READINGS_PANELS` text back, as `readings_panels_read` reads it on the watch, so the phone
+ * fills each slot the watch draws from. A text of any length other than `READINGS_PANELS_TEXT_MAX`
+ * reads as nothing placed, since a setting saved with a shorter record would read as records of this
+ * length with every panel on the wrong watch number.
+ *
+ * @param text The text as the settings page saved it, or anything else for none.
+ * @return One entry for each watch number, MOD_PLUGIN_1 first, null for a free one or one that does
+ *   not read clean.
+ */
+export function readReadingsPanels(text: unknown): (PanelPlace | null)[] {
+  const source = typeof text === 'string' && text.length === WIRE_CAPS.READINGS_PANELS_TEXT_MAX ? text : '';
+  const styles: Record<string, PanelPlace['style']> = { B: 'big', R: 'rows', b: 'big', r: 'rows' };
+  const headers: Record<string, PanelPlace['header']> = { N: 'name', F: 'field', O: 'own', '-': 'off' };
+  const places: (PanelPlace | null)[] = [];
+
+  for (let index = 0; index < WIRE_CAPS.READINGS_PANELS_MAX; index++) {
+    const record = source.slice(index * PANEL_RECORD, (index + 1) * PANEL_RECORD);
+    const what = record[0] || '';
+    const follows = what >= 'a' && what < String.fromCharCode(0x61 + WIRE_CAPS.READINGS_COMPLICATIONS);
+    const fields = follows ? 1 : Number(what);
+    const first = parseInt(record[1] || '', 16);
+    const colourText = record.slice(4, PANEL_RECORD);
+    const style = styles[record[2] || ''];
+    const header = headers[record[3] || ''];
+    const fits = record.length === PANEL_RECORD && /^[0-9A-Fa-f]$/.test(record[1]) && /^[0-9A-Fa-f]{8}$/.test(colourText) &&
+      Number.isInteger(fields) && fields >= 1 && fields <= 3 && first + fields <= WIRE_CAPS.READINGS_SLOTS_MAX && style && header;
+
+    const border = record[2] === 'B' || record[2] === 'R';
+
+    const byteAt = (at: number) => parseInt(colourText.slice(at * 2, at * 2 + 2), 16);
+    const colours = { accent: byteAt(0), value: byteAt(1), icon: byteAt(2), sub: byteAt(3) };
+
+    places.push(fits ? { fields, complication: follows ? what.charCodeAt(0) - 0x60 : 0, firstSlot: first, style, header, colours, border } : null);
+  }
+
+  return places;
 }
 
 export default {
@@ -673,6 +847,9 @@ export default {
   packReadingsStrip,
   packReadingIcon,
   readReadingsAsk,
+  packReadingsAsk,
+  packReadingsPanels,
+  readReadingsPanels,
   toAscii,
   fitText,
   STOCK_SLOTS_MAX,

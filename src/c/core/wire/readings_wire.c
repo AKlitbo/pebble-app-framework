@@ -16,7 +16,7 @@
 #define ICON_HEADER 2
 
 /**
- * @brief Reads one length-prefixed text into a field, taking what fits.
+ * @brief Reads one length-prefixed text into a field, taking what fits, or only steps past it.
  *
  * It steps past the whole wire text however long it was, or a long one would leave the walk pointing
  * into the middle of itself and the next field reads as noise.
@@ -24,7 +24,7 @@
  * @param buf The raw wire bytes.
  * @param len How many bytes there are.
  * @param[in,out] offset Where the length byte sits, moved past the text.
- * @param[out] dst The field.
+ * @param[out] dst The field, or NULL to step past the text and keep nothing.
  * @param dst_size The field's size, terminator included.
  * @return False when the length byte or the text runs past the message.
  */
@@ -43,40 +43,36 @@ static bool read_text(const uint8_t *buf, uint16_t len, uint16_t *offset, char *
         return false;
     }
 
-    copy_bounded(dst, dst_size, buf + *offset, text_len);
+    if (dst)
+    {
+        copy_bounded(dst, dst_size, buf + *offset, text_len);
+    }
     *offset += text_len;
     return true;
 }
 
-bool readings_wire_decode(const uint8_t *buf, uint16_t len, ReadingsStrip *out)
+/**
+ * @brief Walks one slot off the wire, writing it into @p slot when given one.
+ *
+ * @param buf The raw wire bytes.
+ * @param len How many bytes there are.
+ * @param[in,out] offset Where the slot starts, moved past it.
+ * @param[out] slot The slot to write, or NULL to check the bytes and keep nothing.
+ * @param[out] note The slot's note, READINGS_NOTE_LEN bytes, or NULL to step past it.
+ * @return False when the slot runs past the message.
+ */
+static bool read_slot(const uint8_t *buf, uint16_t len, uint16_t *offset, ReadingSlot *slot, char *note)
 {
-    if (!buf || !out || len < 1)
+    if (*offset + SLOT_FIXED > len)
     {
         return false;
     }
 
-    uint8_t count = buf[0];
-    if (count > READINGS_SLOTS_MAX)
+    if (slot)
     {
-        // the phone's word for how many, pinned to how many there is room for
-        count = READINGS_SLOTS_MAX;
-    }
-
-    ReadingsStrip built = {0};
-    uint16_t offset = 1;
-
-    for (uint8_t index = 0; index < count; index++)
-    {
-        if (offset + SLOT_FIXED > len)
-        {
-            return false; // malformed, the caller keeps the old strip
-        }
-
-        ReadingSlot *slot = &built.slot[index];
-        slot->kind = buf[offset];
-        slot->gauge = buf[offset + 1];
-        slot->epoch = read_i32_le(buf + offset + 2);
-        offset += SLOT_FIXED;
+        slot->kind = buf[*offset];
+        slot->gauge = buf[*offset + 1];
+        slot->epoch = read_i32_le(buf + *offset + 2);
 
         // a kind from a newer phone draws as unreadable rather than as some other kind's layout
         if (slot->kind > READINGS_KIND_UNAVAILABLE)
@@ -88,20 +84,50 @@ bool readings_wire_decode(const uint8_t *buf, uint16_t len, ReadingsStrip *out)
         {
             slot->gauge = 100;
         }
+    }
+    *offset += SLOT_FIXED;
 
-        if (!read_text(buf, len, &offset, slot->name, READINGS_NAME_LEN) ||
-            !read_text(buf, len, &offset, slot->label, READINGS_LABEL_LEN) ||
-            !read_text(buf, len, &offset, slot->value, READINGS_VALUE_LEN) ||
-            !read_text(buf, len, &offset, slot->unit, READINGS_UNIT_LEN))
+    return read_text(buf, len, offset, slot ? slot->name : NULL, READINGS_NAME_LEN) &&
+           read_text(buf, len, offset, slot ? slot->label : NULL, READINGS_LABEL_LEN) &&
+           read_text(buf, len, offset, slot ? slot->value : NULL, READINGS_VALUE_LEN) &&
+           read_text(buf, len, offset, slot ? slot->unit : NULL, READINGS_UNIT_LEN) &&
+           read_text(buf, len, offset, note, READINGS_NOTE_LEN);
+}
+
+bool readings_wire_decode(const uint8_t *buf, uint16_t len, ReadingSlot *slots, uint8_t cap, uint8_t *count,
+                          char (*notes)[READINGS_NOTE_LEN])
+{
+    if (!buf || !slots || !count || len < 1)
+    {
+        return false;
+    }
+
+    // the phone's word for how many, pinned to how many the caller has room for
+    uint8_t taken = buf[0] < cap ? buf[0] : cap;
+
+    // the first walk only checks, so a message that stops partway leaves every slot as it was
+    uint16_t offset = 1;
+    for (uint8_t index = 0; index < taken; index++)
+    {
+        if (!read_slot(buf, len, &offset, NULL, NULL))
         {
-            return false;
+            return false; // malformed, so the caller keeps the old strip
         }
-
-        built.count++;
     }
 
     // only now, once the whole run has read clean
-    *out = built;
+    offset = 1;
+    for (uint8_t index = 0; index < taken; index++)
+    {
+        slots[index] = (ReadingSlot){0};
+        if (notes)
+        {
+            notes[index][0] = '\0';
+        }
+        (void)read_slot(buf, len, &offset, &slots[index], notes ? notes[index] : NULL);
+    }
+
+    *count = taken;
     return true;
 }
 
@@ -121,11 +147,12 @@ static uint32_t ask_side(int side)
     return (uint32_t)(side > READINGS_ICON_SIDE_MAX ? READINGS_ICON_SIDE_MAX : side);
 }
 
-uint32_t readings_wire_ask(uint8_t mask, int icon_w, int icon_h)
+uint32_t readings_wire_ask(uint16_t mask, int icon_w, int icon_h, bool fresh)
 {
-    uint32_t slots = mask & ((1u << READINGS_SLOTS_MAX) - 1u);
+    uint32_t slots = (uint32_t)mask & ((1u << READINGS_SLOTS_MAX) - 1u);
+    uint32_t flag = fresh ? (uint32_t)READINGS_ASK_FRESH : 0u;
 
-    return slots | (ask_side(icon_w) << 8) | (ask_side(icon_h) << 16);
+    return slots | (ask_side(icon_w) << 16) | flag | (ask_side(icon_h) << 24);
 }
 
 bool readings_icon_read(const uint8_t *buf, uint16_t len, ReadingIcon *out)
