@@ -18,7 +18,7 @@ On the phone, the face sets `PLUGIN_STOCKS` in its appinfo's `defines` and lists
 app.startPebbleApp({ clayConfig, features: [stocks] });
 ```
 
-The define brings `STOCK_STRIP` and `STOCK_REQUEST`, and the build adds them to the face's message keys. A new key needs a `--clean` build. The build refuses either key without the define, since only the plugin fills them, and the watch build stops on one without the other. The quotes come only from a plugin, so the feature carries no provider code, and its `providers` list, if the face gives one, can only be `["plugin"]`. The build refuses `STOCK_PROVIDER`, `STOCK_API_KEY`, `STOCK_SYMBOLS`, and `STOCK_PAID_PLAN`, since the framework reads none of them.
+The define brings `STOCK_STRIP` and `STOCK_REQUEST`, and the build adds them to the face's message keys. A sandbox whose keys change builds clean on its own. The build refuses either key without the define, since only the plugin fills them, and the watch build stops on one without the other. The quotes come only from a plugin, so the feature carries no provider code, and its `providers` list, if the face gives one, can only be `["plugin"]`. The build refuses `STOCK_PROVIDER`, `STOCK_API_KEY`, `STOCK_SYMBOLS`, and `STOCK_PAID_PLAN`, since the framework reads none of them.
 
 On the watch, the face starts the store and subscribes its redraw:
 
@@ -67,7 +67,7 @@ A stock plugin serves one instance per ticker under `finance/stock`. The mapping
 
 **The Plugin's Tickers.** The strip takes the first four tickers in the plugin's order. The first update with no tickers since the phone subscribed, or since an error cleared the strip, sends a strip with a count of zero. An update with no tickers after one with quotes sends nothing, since Pebble's Stocks drops every ticker it could not fetch and an offline phone answers with none, so the watch keeps its last quotes. The cost is that a wearer who takes every ticker out of the plugin keeps the old quotes on the watch until the phone code next starts. Either way the settings page shows a note saying the phone may have been offline, or the plugin may have no tickers set up.
 
-**Labels Go over as Plain ASCII.** The phone flattens each label to the characters the watch fonts carry, as [The Message Formats](message-formats.md#text-on-the-way-over) covers, and cuts it to 11 characters.
+**Labels Go Over as Plain ASCII.** The phone flattens each label to the characters the watch fonts carry, as [The Message Formats](message-formats.md#text-on-the-way-over) covers, and cuts it to 11 characters.
 
 **A Bad Strip Changes Nothing.** `stock_wire_decode` refuses the whole of a message cut short, and the store keeps the strip it had, so it never shows half a watchlist.
 

@@ -11,10 +11,10 @@
 import { defineConfig } from 'vitest/config';
 import { icaljsBundle } from './src/tools/shared/paths.ts';
 
-// where the watch's ical.js actually lives. src/ts/calendar/icaljs.d.ts describes it but the source
-// tree has no such file. the build copies ical.js's prebuilt ES5 CommonJS bundle into emit/ beside
-// the compiled calendar code, so the specs aim at that same bundle and run what the watch runs.
-// the lookup is the one the build uses, so the specs and the build can never find different copies
+// where ical.js actually lives. src/ts/calendar/icaljs.d.ts describes it but the source tree has no
+// such file. a plugin app's bundle maps ./icaljs to ical.js's prebuilt ES5 CommonJS file, so the
+// specs aim at that same file and run what the plugin runs. the lookup is the one the plugin build
+// uses, so the specs and the build can never find different copies
 const ICALJS = icaljsBundle();
 
 if (!ICALJS) {

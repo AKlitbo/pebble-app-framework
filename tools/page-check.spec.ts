@@ -311,7 +311,7 @@ describe('the words the scenarios look for', () => {
       SOURCE_TEXT: WEATHER_TEXTS.source,
       PLUGINS_OFF_TEXT: PAGE_PLUGINS_OFF_TEXT,
       COORDS_TEXT: WEATHER_COORDS_TEXT,
-      CALENDAR_NOT_STANDARD_TEXT: CALENDAR_TEXTS.notStandard?.('Odd Calendar'),
+      CALENDAR_NOT_STANDARD_TEXT: CALENDAR_TEXTS.notStandardNoSelect?.('Odd Calendar'),
       CALENDAR_PERMISSION_TEXT: CALENDAR_TEXTS.permissionDenied,
       CALENDAR_EMPTY_TEXT: CALENDAR_TEXTS.empty,
       CALENDAR_SOURCE_TEXT: CALENDAR_TEXTS.source,

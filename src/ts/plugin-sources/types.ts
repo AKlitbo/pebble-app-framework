@@ -291,9 +291,6 @@ export interface WeatherControls extends FetchControls<WeatherResult> {
   savePending(): boolean;
 }
 
-/** What the calendar feature hands its plugin driver. */
-export type CalendarControls = FetchControls<CalendarEvent[]>;
-
 /**
  * What the weather feature gets from a face built with `PLUGIN_WEATHER`.
  *
@@ -312,27 +309,19 @@ export interface WeatherPlugins {
   driver(context: FeatureContext, controls: WeatherControls): FeatureHooks | null;
 }
 
-/** The calendar's plugin mode, as its driver hands it back. */
-export interface CalendarDriver {
-  /** The hooks the feature hands the app. */
-  hooks: FeatureHooks;
-  /** Whether an iCal round with no link sends nothing rather than an empty agenda, for now. */
-  holdsEmptyAgenda(): boolean;
-}
-
 /**
  * What the calendar feature gets from a face built with `PLUGIN_CALENDAR`. It is null in
  * plugin-sources/index for a face built without the define, as weather's is.
  */
 export interface CalendarPlugins {
   /**
-   * Runs the calendar in plugin mode beside the feature's own iCal rounds.
+   * Reads the calendar events from a calendar plugin.
    *
    * @param context What the app shared with the feature.
-   * @param controls The feature's send and iCal rounds.
-   * @return The hooks and the agenda hold.
+   * @param controls The feature's send, which takes the events the agenda shows.
+   * @return The hooks the feature hands the app.
    */
-  driver(context: FeatureContext, controls: CalendarControls): CalendarDriver;
+  driver(context: FeatureContext, controls: ReadingControls<CalendarEvent[]>): FeatureHooks;
 }
 
 /**

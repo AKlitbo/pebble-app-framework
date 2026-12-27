@@ -43,7 +43,6 @@ interface Purpose {
 
 const WEATHER_PURPOSE: Purpose = { reason: 'To get the weather', phrase: 'get the weather' };
 const PICKER_PURPOSE: Purpose = { reason: 'To search for places in settings', phrase: 'search for places' };
-const ICAL_PURPOSE: Purpose = { reason: 'To fetch your iCal calendar link', phrase: 'fetch your iCal calendar link' };
 
 // the reasons for the phone features the keys and defines bring
 const LOCATION_REASON = 'To show the weather where you are';
@@ -127,11 +126,6 @@ export function readOwn(declared: unknown, face: string): Permission[] {
   return declared;
 }
 
-/** The refusal for calendar hosts beside the face's own Internet entry opening every site. */
-function hostsOpenedWide(face: string): string {
-  return `${face}'s appinfo lists providers.calendarHosts while its own usesPermissions opens Internet to any site, so the hosts would do nothing. Take the bare Internet out of usesPermissions, or take calendarHosts out`;
-}
-
 /** True for an entry of the face's own that opens every site, as permissionsFor reads one: a bare Internet, or an Internet whose only parameter is an empty domains list. */
 function opensEverySite(entry: Permission): boolean {
   if (typeof entry === 'string') {
@@ -172,20 +166,14 @@ export function reachesSite(declared: Permission[], site: string): boolean {
 /**
  * Refuses the face's own usesPermissions entries the build cannot use, from the appinfo alone.
  *
- * Each entry has to read the way the Pebble app expects, and calendar hosts beside an entry of the
- * face's own that opens every site would do nothing. Neither needs the keys the features bring, so the
- * build checks them before the phone build. permissionsFor checks both again on the whole list.
+ * Each entry has to read the way the Pebble app expects. That needs none of the keys the features
+ * bring, so the build checks it before the phone build. permissionsFor checks it again.
  *
  * @param declared The face's own usesPermissions from its appinfo, if it has any.
  * @param face The face the appinfo belongs to, which a refusal names.
- * @param providers The face's providers list, from readProviders.
  */
-export function checkOwnPermissions(declared: unknown, face: string, providers: ProviderLists): void {
-  const own = readOwn(declared, face);
-
-  if (providers.calendarHosts && own.some(opensEverySite)) {
-    throw new ToolError(hostsOpenedWide(face));
-  }
+export function checkOwnPermissions(declared: unknown, face: string): void {
+  readOwn(declared, face);
 }
 
 /** True for a parameters object the phone can read, each name mapped to a list of text. */
@@ -255,18 +243,14 @@ function siteEntries(groups: { purpose: Purpose; sites: string[] }[], claimed: S
  * face's providers list names fewer, and none when the weather comes from a plugin alone. Stocks come
  * from a plugin alone and ask for no site. A face with the location or time zone picker asks for Open-Meteo, which the
  * picker searches from inside the settings page. The location picker is left out of that when the
- * weather comes from a plugin alone, since the page then drops it with the other location rows. A
- * calendar offering its iCal link asks for the hosts the face lists in `calendarHosts`, in the face's
- * own order, or for the whole web without them, since a feed can sit on any site. A calendar from a
- * plugin alone asks for no site. A face built with `PLUGIN_CALENDAR` also asks for the calendar,
- * which the calendar plugins need, and one built with `PLUGIN_MUSIC` asks for `ReadMusic`, which the
+ * weather comes from a plugin alone, since the page then drops it with the other location rows. The
+ * calendar comes from a plugin alone and asks for no site. A face built with `PLUGIN_CALENDAR` asks
+ * for the calendar, which the calendar plugins need, and one built with `PLUGIN_MUSIC` asks for `ReadMusic`, which the
  * Pebble app's music plugin needs. A face whose capabilities list `health` asks for `Health`.
  *
  * Every entry it writes has a reason and `required: false`, and each feature's sites get an Internet
  * entry of their own, so the store listing says what each site is for and the phone asks about one
- * only when the face first uses it. A site goes in one entry. The whole web for an iCal link sits
- * beside the per-site entries rather than in place of them, so the listing still says what each named
- * site is for.
+ * only when the face first uses it. A site goes in one entry.
  *
  * The face's own entries join these. One with a reason or `required` goes in as written, and takes
  * the place of a generated entry for the same name or site. A bare name joins the list once. A bare
@@ -292,11 +276,9 @@ export function permissionsFor(messageKeys: unknown, declared: unknown, face: st
   // the site itself. a time zone picker stays on the page whatever the weather comes from
   const noLocationSearch = providerMode(providers.weather) === 'plugin';
   const picker = [...keys].some((key) => isPickerKey(key) && !(noLocationSearch && key === 'LOCATION_NAME'));
-  const ical = keys.has(FEATURE_KEYS.calendar) && providersOffered('calendar', providers.calendar).some((provider) => provider.anySite);
   const groups = [
     { purpose: WEATHER_PURPOSE, sites: weather ? narrowed(WEATHER_DOMAINS, 'weather', providers.weather) : [] },
     { purpose: PICKER_PURPOSE, sites: picker ? PICKER_DOMAINS : [] },
-    { purpose: ICAL_PURPOSE, sites: ical ? providers.calendarHosts ?? [] : [] },
   ];
   const generated: { name: string; reason: string; required: boolean }[] = [];
 
@@ -306,7 +288,6 @@ export function permissionsFor(messageKeys: unknown, declared: unknown, face: st
     generated.push({ name: 'Location', reason: LOCATION_REASON, required: false });
   }
 
-  // CALENDAR_SOURCE needs no check here, since the build adds it beside PLUGIN_CALENDAR when the face keeps a choice
   const kindsOn = pluginKindsOn(defines).map((kind) => kind.define);
 
   if (kindsOn.includes('PLUGIN_CALENDAR')) {
@@ -371,22 +352,14 @@ export function permissionsFor(messageKeys: unknown, declared: unknown, face: st
     }
   }
 
-  // with hosts listed the calendar opens no site itself, so any site here came from the face's own
-  // entries, which would leave the hosts doing nothing
-  if (providers.calendarHosts && (ownAnySite || claimedAnySite)) {
-    throw new ToolError(hostsOpenedWide(face));
-  }
-
   const generatedNames = generated.map((entry) => entry.name);
   const ownNames = names.filter((name, index) => names.indexOf(name) === index && !generatedNames.includes(name) && !claimedNames.has(name));
   const generatedSites = groups.flatMap((group) => group.sites);
   const plainSites = ownSites.filter((site, index) => ownSites.indexOf(site) === index && !generatedSites.includes(site) && !claimedSites.has(site));
   const anySite: Permission[] = [];
 
-  // the face's own marked entry for any site is in kept already, and stands for the iCal link's too
-  if (!claimedAnySite && ical && providers.calendarHosts === undefined) {
-    anySite.push({ name: 'Internet', reason: ICAL_PURPOSE.reason, required: false });
-  } else if (!claimedAnySite && ownAnySite) {
+  // the face's own marked entry for any site is in kept already
+  if (!claimedAnySite && ownAnySite) {
     anySite.push('Internet');
   }
 

@@ -1,9 +1,9 @@
 /**
  * Pebble app plugin calendar events, turned into the list the iCal reader returns.
  *
- * A calendar plugin serves one instance per event. Its update becomes the same `CalendarEvent` list
- * an iCal feed gives, run through the same window, so the agenda reads the same from either source.
- * The two differ only in what says where an event is from. A plugin event carries the calendar the
+ * A calendar plugin serves one instance per event. Its update becomes the `CalendarEvent` list the
+ * iCal reader also returns, run through the same window, so a plugin app reading a feed and a calendar
+ * plugin give the agenda the same shape. The two differ only in what says where an event is from. A plugin event carries the calendar the
  * plugin names and never a `uid`, since a plugin's instance id is only its place in the list, and an
  * iCal event carries its feed's `uid` and never a calendar. The mapping is plain logic that takes "now"
  * as an argument and never reads the clock.
@@ -14,8 +14,8 @@
  * second of the day in UTC. So every all-day time is rounded to the nearest local midnight, which
  * lands both shapes, and a plugin already sending local midnight, on the right days.
  *
- * The Calendar Source select the calendar page hook adds, and the hook's wording, live here too, so
- * a face built without `PLUGIN_CALENDAR` carries none of them.
+ * The calendar page hook's wording lives here too, so a face built without `PLUGIN_CALENDAR` carries
+ * none of it.
  */
 
 import { horizonFor, upcomingWindow } from '../calendar/window';
@@ -28,7 +28,6 @@ import { PLUGINS_OFF_TEXT } from './page';
 import type { PluginSourceTexts } from './page';
 import { createCalendarDriver } from './calendar-driver';
 import type { CalendarPlugins, SourceEnvelope, SourceProperty } from './types';
-import type { ClayConfigItem } from '../clay/types';
 
 /**
  * The properties the calendar subscription asks for, all the mapping reads apart from `description`.
@@ -160,31 +159,8 @@ export function eventsFromUpdate(envelope: SourceEnvelope | null | undefined, no
   return upcomingWindow(events, nowSeconds, horizonFor(nowSeconds, offsetAt));
 }
 
-/** The value the Calendar Source select saves for the iCal link, the choice every calendar face has. */
-export const ICAL_VALUE = 'ical';
-
-/**
- * The Calendar Source select the page hook adds to the section holding the iCal link.
- *
- * A face's own page has no such row, since without plugins it would offer "iCal Link" alone. The
- * page hook adds Preferred Source beside it when a plugin serves the events, and drops the select
- * again when nothing does.
- */
-export const CALENDAR_SOURCE_SELECT: ClayConfigItem = {
-  type: 'select',
-  messageKey: 'CALENDAR_SOURCE',
-  label: 'Calendar Source',
-  defaultValue: ICAL_VALUE,
-  options: [{ label: 'iCal Link', value: ICAL_VALUE }],
-  pluginSource: { category: 'calendar', item: 'event' },
-};
-
-/**
- * The calendar page hook's rows, which show only while the plugin is picked. On a face whose
- * providers list is the plugin alone they always show, and the one for no plugin joins them.
- */
+/** The calendar page hook's rows. */
 export const CALENDAR_TEXTS: PluginSourceTexts = {
-  notStandard: (pluginName) => `${pluginName} sends events this face cannot read. Pick another calendar plugin under Preferred Sources in the Pebble app, or use an iCal link here.`,
   notStandardNoSelect: (pluginName) => `${pluginName} sends events this face cannot read. Pick another calendar plugin under Preferred Sources in the Pebble app.`,
   permissionDenied: 'This face needs Calendar to read the Pebble app\'s events. Allow it for this face in the Pebble app.',
   empty: 'If events are missing, the Pebble app may need permission to read your phone\'s calendars, or those calendars may be switched off in the Pebble app\'s calendar settings.',
@@ -199,7 +175,7 @@ export const CALENDAR_TEXTS: PluginSourceTexts = {
  */
 export const calendarPlugins: CalendarPlugins = {
   // marked pure so a plugin app that only reads events leaves the face's driver out of its bundle
-  driver: /* @__PURE__ */ createCalendarDriver({ fromUpdate: eventsFromUpdate, properties: CALENDAR_PROPERTIES, texts: CALENDAR_TEXTS, select: CALENDAR_SOURCE_SELECT }),
+  driver: /* @__PURE__ */ createCalendarDriver({ fromUpdate: eventsFromUpdate, properties: CALENDAR_PROPERTIES, texts: CALENDAR_TEXTS }),
 };
 
-export default { eventsFromUpdate, CALENDAR_PROPERTIES, CALENDAR_PROPERTIES_WITH_DESCRIPTION, CALENDAR_TEXTS, CALENDAR_SOURCE_SELECT, ICAL_VALUE };
+export default { eventsFromUpdate, CALENDAR_PROPERTIES, CALENDAR_PROPERTIES_WITH_DESCRIPTION, CALENDAR_TEXTS };

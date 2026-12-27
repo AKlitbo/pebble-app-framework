@@ -18,7 +18,7 @@
  * null index, and that a face reaching past that index is refused the same way.
  *
  * It writes each listed kind's table of providers again as well, which is what keeps the code of a
- * provider the face left out, and ical.js, off the phone. The specs run a written table against the
+ * provider the face left out off the phone. No face reaches the iCal reader, so ical.js never ships. The specs run a written table against the
  * real provider files, and follow the requires of a real compiled tree, since one import of a
  * provider outside its table would bring it back into every face with nothing to say so.
  *
@@ -38,7 +38,6 @@ import * as pluginEntry from '../../ts/plugin-sources/index';
 import { PROVIDERS } from '../manifest/providers';
 import type { ProviderLists } from '../manifest/providers';
 import * as providersEntry from '../../ts/face-providers/index';
-import * as calendarTable from '../../ts/calendar/providers/index';
 import * as weatherTable from '../../ts/weather/providers/index';
 import { ENGINE } from '../shared/paths';
 
@@ -52,7 +51,6 @@ const FIXTURE_PATHS: FacePaths = {
   sandbox: path.join(FIXTURE, 'targets', 'face'),
   emit: path.join(FIXTURE, 'targets', 'face', 'emit'),
   emitPkjs: path.join(FIXTURE, 'targets', 'face', 'emit', 'face', 'src', 'pkjs'),
-  icaljsTo: path.join(FIXTURE, 'targets', 'face', 'emit', 'ts', 'calendar', 'icaljs.js'),
   pluginSources: path.join(FIXTURE, 'targets', 'face', 'emit', 'ts', 'plugin-sources'),
   faceProviders: path.join(FIXTURE, 'targets', 'face', 'emit', 'ts', 'face-providers'),
   appName: path.join(FIXTURE, 'targets', 'face', 'emit', 'ts', 'app-name'),
@@ -136,7 +134,6 @@ describe('the entries step', () => {
       sandbox: path.join(root, 'targets', target),
       emit,
       emitPkjs: path.join(emit, 'face', 'src', 'pkjs'),
-      icaljsTo: path.join(emit, 'paf', 'ts', 'calendar', 'icaljs.js'),
       pluginSources: path.join(emit, 'paf', 'ts', 'plugin-sources'),
       faceProviders: path.join(emit, 'paf', 'ts', 'face-providers'),
       appName: path.join(emit, 'paf', 'ts', 'app-name'),
@@ -219,9 +216,8 @@ describe('the entries step', () => {
      */
     test.each([
       ['no providers', {}],
-      ['calendar hosts only', { calendarHosts: ['google.com'] }],
       ['now playing and phone battery', { music: ['plugin'], phone: ['plugin'] }],
-      ['a calendar holding its iCal link', { calendar: ['plugin', 'ical'] }],
+      ['a plugin only calendar', { calendar: ['plugin'] }],
     ])('leaves only tsc\'s index in face-providers/ with %s', (_name, providers) => {
       const paths = compiledTarget('face');
 
@@ -235,11 +231,10 @@ describe('the entries step', () => {
     /** A list that never reached the phone would leave the page offering every provider while the manifest lists a few. */
     test.each([
       ['weather', { weather: ['openmeteo'] }],
-      ['a plugin only calendar', { calendar: ['plugin'] }],
     ])('writes the index and keeps narrow.js for %s', (_name, providers) => {
       const paths = compiledTarget('face');
 
-      writeGeneratedEntries(paths, { PLUGIN_CALENDAR: 1 }, providers);
+      writeGeneratedEntries(paths, {}, providers);
 
       const result = providersFolder(paths);
 
@@ -309,7 +304,6 @@ describe('the entries step', () => {
       expect(exports.faceProviders).toEqual({
         lists: {
           weather: { offered: ['plugin', 'owm'], needsKey: true },
-          calendar: { offered: ['plugin'], needsKey: false },
         },
       });
     });
@@ -394,7 +388,6 @@ describe('providerTableSource', () => {
   /** Each kind's folder under ts/ and its real table, which every face with no list builds with. */
   const TABLES: Record<TableKind, { folder: string; real: Record<string, unknown> }> = {
     weather: { folder: 'weather/providers', real: weatherTable },
-    calendar: { folder: 'calendar/providers', real: calendarTable },
   };
 
   // runs a written table as it stands on the phone, against the source files its requires name
@@ -487,23 +480,20 @@ describe('the providers a compiled face reaches', () => {
   const DEFINES = { PLUGIN_WEATHER: 1, PLUGIN_STOCKS: 1, PLUGIN_CALENDAR: 1 };
 
   /**
-   * A provider the face left out shipped anyway, ical.js and its MPL licence with it. What the plugin
-   * reads the week with has to stay, or a plugin only calendar fails on the phone. tsc emits the calendar
-   * reader for every face, so its file being there says nothing, and a face that requires it without
-   * ical.js beside it fails on the phone. Stocks come from a plugin alone, so no face ships a stock
-   * provider, whatever it lists.
+   * A provider the face left out shipped anyway. What the plugin reads the week with has to stay, or the
+   * calendar fails on the phone. The calendar and stocks come from a plugin alone, so no face reaches the
+   * iCal reader, which would need ical.js beside it, or ships a stock provider, whatever it lists.
    */
-  test.each<[string, ProviderLists, string[], boolean]>([
-    ['a face on plugins alone', { weather: ['plugin'], stocks: ['plugin'], calendar: ['plugin'] }, ['calendar/window.js'], false],
-    ['a face listing some of each', { weather: ['plugin', 'openmeteo'], stocks: ['plugin'], calendar: ['plugin', 'ical'] }, [WEATHER[0], 'calendar/window.js', 'calendar/ical.js'], true],
-    ['a face with no lists', {}, [...WEATHER, 'calendar/window.js', 'calendar/ical.js'], true],
-  ])('ships only the listed providers for %s', (_name, providers, expected, icaljs) => {
-    const built = fillEmit(paths, [], DEFINES, providers);
+  test.each<[string, ProviderLists, string[]]>([
+    ['a face on plugins alone', { weather: ['plugin'], stocks: ['plugin'], calendar: ['plugin'] }, ['calendar/window.js']],
+    ['a face listing some of each', { weather: ['plugin', 'openmeteo'], stocks: ['plugin'], calendar: ['plugin'] }, [WEATHER[0], 'calendar/window.js']],
+    ['a face with no lists', {}, [...WEATHER, 'calendar/window.js']],
+  ])('ships only the listed providers for %s', (_name, providers, expected) => {
+    fillEmit(paths, [], DEFINES, providers);
 
     const result = reached([...WEATHER, ...STOCKS, 'calendar/window.js', 'calendar/ical.js']);
 
     expect(result).toEqual(expected);
-    expect([built.icaljs, fs.existsSync(paths.icaljsTo)]).toEqual([icaljs, icaljs]);
   });
 
   /** OpenWeatherMap borrows readings from Open-Meteo, so a face listing it alone still needs both files. */

@@ -1,17 +1,16 @@
 /**
  * Tells a face's Clay builders which Data Sources the wearer has on the Pebble app plugin, so a
- * builder can warn about a weather or calendar panel the phone has no plugin for.
+ * builder can warn about a weather panel the phone has no plugin for.
  *
  * Clay hands a builder component nothing but its own row, so a builder cannot read the source
  * selects itself. The app runs this as part of the page's custom function on every page holding the
  * plugin kinds row, ahead of the face's own customClay, and Clay runs it with the page as `this`. Once
- * the page is built it reads `WEATHER_PROVIDER` and `CALENDAR_SOURCE`, and hands
- * the answer to every row whose element carries a `_pfPluginSources` hook, which the builder piece
- * `ts/shared/plugin-warnings` hangs there. It hands it over again whenever one of the selects
- * changes. A kind with no select on the page counts as picked, since a face whose providers list is
- * the plugin alone gets no select and its panels always read the plugin. A select that drops while
- * the face is on a source of its own takes its kind out of the plugin kinds row, so a kind counted as
- * picked that way warns about nothing. A page with no hooked row is left as it is.
+ * the page is built it reads `WEATHER_PROVIDER`, and hands the answer to every row whose element
+ * carries a `_pfPluginSources` hook, which the builder piece `ts/shared/plugin-warnings` hangs there.
+ * It hands it over again whenever the select changes. A kind with no select on the page counts as
+ * picked, since a face whose providers list is the plugin alone gets no select and its panels always
+ * read the plugin. A select that drops while the face is on a source of its own takes its kind out of
+ * the plugin kinds row, so a kind counted as picked that way warns about nothing. A page with no hooked row is left as it is.
  *
  * Clay serializes this and runs it again inside the config webview, so it reaches nothing outside
  * itself: no imports and no module-scope constants. The select keys and the `plugin` value are
@@ -56,7 +55,7 @@ export default function builderPluginSources(this: ClayPage): void {
     }
 
     // each kind's source select, by the kind's name in the providers list
-    const selects: Record<string, string> = { weather: 'WEATHER_PROVIDER', calendar: 'CALENDAR_SOURCE' };
+    const selects: Record<string, string> = { weather: 'WEATHER_PROVIDER' };
     const kinds = Object.keys(selects);
 
     const push = (): void => {

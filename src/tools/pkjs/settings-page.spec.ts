@@ -33,6 +33,7 @@ import { afterAll, beforeAll, describe, expect, test, vi } from 'vitest';
 import { cleanEmit, compile, facePaths, fillEmit, writeTsconfig, type FacePaths, type FacePlace } from './build-pkjs.ts';
 import { ENGINE } from '../shared/paths.ts';
 import { pluginSourceDefaults } from '../manifest/providers.ts';
+import { NO_START, fillAppinfo } from '../manifest/feature-keys.ts';
 import { tempDir } from '../../ts/testing/temp-dir.ts';
 import { stubModuleLoad } from '../../ts/testing/module-load.ts';
 import { PAGE_KEYS_FIELD } from '../../ts/pkjs/provider-keys.ts';
@@ -935,10 +936,22 @@ describe('loading a face page', () => {
     return paths;
   }
 
-  /** A fixture's message keys, as the build stands them in. */
-  function keysOf(name: string): Record<string, number> {
-    return messageKeysFrom(path.join(FIXTURES, name, 'pebble.appinfo.json'));
+  /**
+   * A fixture's message keys, as the build stands them in, with the keys the defines it is built with
+   * bring, as fillAppinfo adds them.
+   */
+  function keysOf(name: string, defines: Record<string, number> = {}): Record<string, number> {
+    const appinfo = path.join(FIXTURES, name, 'pebble.appinfo.json');
+
+    if (Object.keys(defines).length === 0) {
+      return messageKeysFrom(appinfo);
+    }
+
+    return messageKeysOf(fillAppinfo(JSON.parse(fs.readFileSync(appinfo, 'utf8')), name, NO_START, defines, {}));
   }
+
+  // the defines the plain face is built with
+  const FACE_DEFINES = { PLUGIN_WEATHER: 1, PLUGIN_CALENDAR: 1 };
 
   let face: FacePaths;
   let noPage: FacePaths;
@@ -948,10 +961,10 @@ describe('loading a face page', () => {
 
   beforeAll(() => {
     fs.rmSync(OUT_DIR, { recursive: true, force: true });
-    face = buildFixture('face', { PLUGIN_WEATHER: 1, PLUGIN_CALENDAR: 1 });
+    face = buildFixture('face', FACE_DEFINES);
     noPage = buildFixture('no-page-face', {});
     platforms = buildFixture('platform-face', {});
-    facePages = loadOnPlatforms(face, keysOf('face'), ['emery'], 'face');
+    facePages = loadOnPlatforms(face, keysOf('face', FACE_DEFINES), ['emery'], 'face');
   }, 120_000);
 
   afterAll(() => {
@@ -992,7 +1005,7 @@ describe('loading a face page', () => {
     const names = ['Pebble', 'localStorage', 'window', 'navigator'];
     const before = names.map((name) => Object.getOwnPropertyDescriptor(host, name));
 
-    const first = pageFacts(loadOnPlatforms(face, keysOf('face'), ['emery'], 'face')).counts;
+    const first = pageFacts(loadOnPlatforms(face, keysOf('face', FACE_DEFINES), ['emery'], 'face')).counts;
     const second = pageFacts(loadOnPlatforms(noPage, keysOf('no-page-face'), ['emery'], 'no-page-face')).counts;
     const result = names.map((name) => Object.getOwnPropertyDescriptor(host, name));
 
@@ -1018,7 +1031,7 @@ describe('loading a face page', () => {
    */
   test('passes the fixture faces, framework rows and all, through the page checks', () => {
     const fixtures: Array<[string, ReturnType<typeof loadOnPlatforms>, Record<string, number>]> = [
-      ['face', facePages, { PLUGIN_WEATHER: 1, PLUGIN_CALENDAR: 1 }],
+      ['face', facePages, FACE_DEFINES],
       ['no-page-face', loadOnPlatforms(noPage, keysOf('no-page-face'), ['emery'], 'no-page-face'), {}],
       ['platform-face', loadOnPlatforms(platforms, keysOf('platform-face'), ['emery', 'gabbro'], 'platform-face'), {}],
     ];
@@ -1033,12 +1046,12 @@ describe('loading a face page', () => {
   });
 
   /**
-   * A face that leaves the weather and calendar keys to the features has to load the same page as one
-   * that lists them. Without them the weather feature starts on nothing and its page hook never runs.
+   * A face that leaves the weather keys to the weather feature has to load the same page as one that
+   * lists them. Without them the weather feature starts on nothing and its page hook never runs.
    */
   test('adds the keys the features need before they start, as clay-preview loads the page', () => {
-    const brought = ['WEATHER_REQUEST', 'WEATHER_TEMPERATURE', 'WEATHER_CONDITIONS', 'WEATHER_OK', 'CALENDAR_REQUEST', 'CALENDAR_STRIP'];
-    const keys = messageKeysOf({ messageKeys: Object.keys(keysOf('face')).filter((key) => !brought.includes(key)) });
+    const brought = ['WEATHER_REQUEST', 'WEATHER_TEMPERATURE', 'WEATHER_CONDITIONS', 'WEATHER_OK'];
+    const keys = messageKeysOf({ messageKeys: Object.keys(keysOf('face', FACE_DEFINES)).filter((key) => !brought.includes(key)) });
 
     const loaded = loadAsPreview(face, keys, { face: 'face' });
 
@@ -1048,11 +1061,11 @@ describe('loading a face page', () => {
 
   /** The build adds the keys the features carry, so a start read that missed one would build a face without it. */
   test('reads the keys the features need and that the face starts', () => {
-    const appinfo = JSON.parse(fs.readFileSync(path.join(FIXTURES, 'face', 'pebble.appinfo.json'), 'utf8'));
+    const keys = Object.keys(keysOf('face', FACE_DEFINES));
 
-    const result = startFacts(face, 'face', appinfo.messageKeys, ['emery']);
+    const result = startFacts(face, 'face', keys, ['emery']);
 
-    expect(result).toEqual({ started: true, featureKeys: ['WEATHER_REQUEST', 'WEATHER_TEMPERATURE', 'WEATHER_CONDITIONS', 'WEATHER_OK', 'CALENDAR_REQUEST', 'CALENDAR_STRIP'] });
+    expect(result).toEqual({ started: true, featureKeys: ['WEATHER_REQUEST', 'WEATHER_TEMPERATURE', 'WEATHER_CONDITIONS', 'WEATHER_OK'] });
   });
 
   /** A face with no phone code adds no feature keys and no settings page capability, rather than stopping the build. */

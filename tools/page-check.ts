@@ -217,7 +217,7 @@ const UNIT_MARKED = ['WEATHER_TEMPERATURE_UNIT'];
 const WEATHER_MARKED = ['WEATHER_API_KEY', ...UNIT_MARKED, ...LOCATION_MARKED];
 
 // rows the weather hook never hides, which every weather scenario on the fixture face expects on the page
-const ALWAYS_SHOWN = ['WEATHER_PROVIDER', 'CALENDAR_ICS_URL', 'CALENDAR_POLL'];
+const ALWAYS_SHOWN = ['WEATHER_PROVIDER', 'CALENDAR_POLL'];
 
 // what shows while Open-Meteo is picked on the fixture face, every row but the key row
 const OPEN_METEO_ROWS = { visible: [...ALWAYS_SHOWN, ...UNIT_MARKED, ...LOCATION_MARKED], hidden: ['WEATHER_API_KEY'] };
@@ -248,7 +248,6 @@ const NO_PLUGIN_PAGE = {
 // options found by their value, which show whether a provider select is on the page and what it offers
 const DATA_SOURCE_OPTION = 'option[value="openmeteo"]';
 const OWM_OPTION = 'option[value="owm"]';
-const ICAL_OPTION = 'option[value="ical"]';
 
 // the one-source fixture's line shown only for Open-Meteo, which no option on its select offers
 const OPEN_METEO_LINE = 'Open-Meteo needs no key, so this face asks for none.';
@@ -309,21 +308,14 @@ export const FACE_CODE_MARK = 'body[data-face-page-code="after"]';
 
 // the calendar feature's own words for its rows, from CALENDAR_TEXTS in ts/plugin-sources/calendar.ts,
 // copied for the same reason and checked by the same spec
-export const CALENDAR_NOT_STANDARD_TEXT = 'Odd Calendar sends events this face cannot read. Pick another calendar plugin under Preferred Sources in the Pebble app, or use an iCal link here.';
+export const CALENDAR_NOT_STANDARD_TEXT = 'Odd Calendar sends events this face cannot read. Pick another calendar plugin under Preferred Sources in the Pebble app.';
 export const CALENDAR_PERMISSION_TEXT = 'This face needs Calendar to read the Pebble app\'s events. Allow it for this face in the Pebble app.';
 export const CALENDAR_EMPTY_TEXT = 'If events are missing, the Pebble app may need permission to read your phone\'s calendars, or those calendars may be switched off in the Pebble app\'s calendar settings.';
 export const CALENDAR_SOURCE_TEXT = 'Your watch shows the events from the calendars on your phone, the ones switched on in the Pebble app\'s calendar settings.';
 
-// the fixture's calendar section, laid out as a face with calendar controls of its own builds it.
-// its lead line has no mark and stays above the select. the iCal sentence, the link, and the refresh
-// interval are marked, and hide while the events come from a plugin
+// the fixture's calendar section, laid out as a face with calendar controls of its own builds it. its
+// lead line is marked as the row the calendar's notes go under, and the refresh interval stays showing
 const CALENDAR_LEAD = 'Add a Calendar panel to your layout to see your next events.';
-const ICAL_LINE = 'Paste your private iCal link below.';
-const CALENDAR_MARKED = ['CALENDAR_ICS_URL', 'CALENDAR_POLL'];
-
-// where the calendar hook puts its select, under the section's heading and lead line and above the
-// rows it hides
-const SELECT_PLACE = { textsAbove: [{ text: CALENDAR_LEAD, key: 'CALENDAR_SOURCE' }], textsBelow: [{ text: ICAL_LINE, key: 'CALENDAR_SOURCE' }], order: ['CALENDAR_SOURCE', 'CALENDAR_ICS_URL', 'CALENDAR_POLL'] };
 
 // the now playing and phone battery notes, from MUSIC_TEXTS in ts/plugin-sources/music.ts and
 // PHONE_TEXTS in ts/plugin-sources/phone.ts, copied for the same reason and checked by the same spec
@@ -640,7 +632,7 @@ export const SCENARIOS: Scenario[] = [
     plugins: 'built-in.json',
     openUrl: true,
     load: {
-      visible: ['CALENDAR_ICS_URL'],
+      visible: ['CALENDAR_POLL'],
       hidden: WEATHER_MARKED,
       textsHidden: [LEAD_LINE, 'Location Settings'],
       notesVisible: [SOURCE_TEXT],
@@ -682,27 +674,22 @@ export const SCENARIOS: Scenario[] = [
     panel: { kinds: [PANEL_WEATHER_OFF], off: false },
   },
   {
-    // the fixture's own calendar section, laid out as a face with calendar controls of its own builds
-    // it. the calendar hook adds its select under the heading and the unmarked lead line. a fresh
-    // install opens on the plugin, which hides the iCal sentence, the link, and the refresh interval
-    // under it
+    // the calendar comes from the plugin alone, so the page offers no choice for it. the face's own
+    // lead line is the row its notes go under, the refresh interval stays, the page says where the
+    // events come from, a plugin serves them so no other note shows, and the panel lists the calendar
+    // plugins
     name: 'built-in-calendar',
     defines: { PLUGIN_CALENDAR: 1 },
     plugins: 'built-in.json',
     load: {
-      ...SELECT_PLACE,
-      visible: ['CALENDAR_SOURCE'],
-      hidden: CALENDAR_MARKED,
+      visible: ['CALENDAR_POLL'],
       textsVisible: [CALENDAR_LEAD],
-      textsHidden: [ICAL_LINE],
+      notesVisible: [CALENDAR_SOURCE_TEXT],
       unbadged: [CALENDAR_SOURCE_TEXT],
-      options: [{ key: 'CALENDAR_SOURCE', has: ['ical', 'plugin'] }, { key: 'WEATHER_PROVIDER', lacks: ['plugin'] }],
+      notesHidden: [PLUGINS_OFF_TEXT],
+      options: [{ key: 'WEATHER_PROVIDER', lacks: ['plugin'] }],
     },
-    changes: [
-      { key: 'CALENDAR_SOURCE', value: 'ical', visible: CALENDAR_MARKED, textsVisible: [CALENDAR_LEAD, ICAL_LINE], notesHidden: [CALENDAR_SOURCE_TEXT] },
-      { key: 'CALENDAR_SOURCE', value: 'plugin', hidden: CALENDAR_MARKED, notesVisible: [CALENDAR_SOURCE_TEXT] },
-    ],
-    save: { CALENDAR_SOURCE: 'plugin' },
+    panel: { kinds: [PANEL_CALENDAR], off: false },
   },
   {
     // a calendar plugin whose manifest names its readings its own way, so the face cannot read it
@@ -712,12 +699,7 @@ export const SCENARIOS: Scenario[] = [
     load: {
       notesVisible: [CALENDAR_NOT_STANDARD_TEXT],
       badged: [CALENDAR_NOT_STANDARD_TEXT],
-      options: [{ key: 'CALENDAR_SOURCE', has: ['ical', 'plugin'] }],
     },
-    changes: [
-      { key: 'CALENDAR_SOURCE', value: 'ical', notesHidden: [CALENDAR_NOT_STANDARD_TEXT] },
-      { key: 'CALENDAR_SOURCE', value: 'plugin', notesVisible: [CALENDAR_NOT_STANDARD_TEXT], badged: [CALENDAR_NOT_STANDARD_TEXT] },
-    ],
   },
   {
     // the calendar has no status line on the watch, so the page is the only place a denied permission shows
@@ -728,10 +710,6 @@ export const SCENARIOS: Scenario[] = [
       notesVisible: [CALENDAR_PERMISSION_TEXT],
       badged: [CALENDAR_PERMISSION_TEXT],
     },
-    changes: [
-      { key: 'CALENDAR_SOURCE', value: 'ical', notesHidden: [CALENDAR_PERMISSION_TEXT] },
-      { key: 'CALENDAR_SOURCE', value: 'plugin', notesVisible: [CALENDAR_PERMISSION_TEXT], badged: [CALENDAR_PERMISSION_TEXT] },
-    ],
   },
   {
     // an empty week and a missing permission look the same from the phone, so the empty update gets
@@ -742,120 +720,48 @@ export const SCENARIOS: Scenario[] = [
     load: {
       unbadged: [CALENDAR_EMPTY_TEXT, CALENDAR_SOURCE_TEXT],
     },
-    changes: [
-      { key: 'CALENDAR_SOURCE', value: 'ical', notesHidden: [CALENDAR_EMPTY_TEXT] },
-      { key: 'CALENDAR_SOURCE', value: 'plugin', unbadged: [CALENDAR_EMPTY_TEXT, CALENDAR_SOURCE_TEXT] },
-    ],
   },
   {
-    // with plugins off the select would offer iCal Link alone, so it is dropped and the iCal rows show
-    // as they do on a face without the define
+    // with plugins off the panel's own line says to turn them on, once, and the page says nothing on
+    // where the events come from while nothing serves them
     name: 'calendar-plugins-off',
     defines: { PLUGIN_CALENDAR: 1 },
     plugins: 'plugins-off.json',
     load: {
-      visible: CALENDAR_MARKED,
-      hidden: ['CALENDAR_SOURCE'],
-      textsVisible: [CALENDAR_LEAD, ICAL_LINE],
-      notesHidden: [CALENDAR_SOURCE_TEXT],
-    },
-    saveNot: { CALENDAR_SOURCE: ['plugin', 'ical'] },
-  },
-  {
-    // the saved plugin keeps its option, labelled as plugins off, so the select stays, the page opens
-    // on it, and a save keeps it rather than dropping to iCal and clearing the agenda
-    name: 'calendar-saved-plugin-plugins-off',
-    defines: { PLUGIN_CALENDAR: 1 },
-    plugins: 'plugins-off.json',
-    settings: 'calendar-plugin-picked.json',
-    load: {
-      ...SELECT_PLACE,
-      visible: ['CALENDAR_SOURCE'],
-      hidden: CALENDAR_MARKED,
+      visible: ['CALENDAR_POLL'],
       textsVisible: [CALENDAR_LEAD],
-      textsHidden: [ICAL_LINE],
-      notesVisible: [PLUGINS_OFF_TEXT, CALENDAR_SOURCE_TEXT],
-      badged: [PLUGINS_OFF_TEXT],
-      options: [{ key: 'CALENDAR_SOURCE', has: ['ical', 'plugin'] }],
+      notesHidden: [CALENDAR_SOURCE_TEXT, PLUGINS_OFF_TEXT],
     },
-    changes: [
-      { key: 'CALENDAR_SOURCE', value: 'ical', visible: CALENDAR_MARKED, textsVisible: [ICAL_LINE], notesHidden: [PLUGINS_OFF_TEXT] },
-      { key: 'CALENDAR_SOURCE', value: 'plugin', hidden: CALENDAR_MARKED, notesVisible: [PLUGINS_OFF_TEXT] },
-    ],
-    save: { CALENDAR_SOURCE: 'plugin' },
+    panel: { kinds: [PANEL_CALENDAR_OFF], off: true },
   },
   {
-    // a phone whose plugin list cannot be read may still route to a plugin, so a saved plugin keeps
-    // the plain choice, with no plugins off note
+    // a phone whose plugin list cannot be read may still route to a plugin, so the page says where the
+    // events come from, with no plugins off note
     name: 'calendar-unreadable',
     defines: { PLUGIN_CALENDAR: 1 },
     plugins: 'unreadable.json',
-    settings: 'calendar-plugin-picked.json',
     load: {
-      visible: ['CALENDAR_SOURCE'],
-      hidden: CALENDAR_MARKED,
       notesVisible: [CALENDAR_SOURCE_TEXT],
       notesHidden: [PLUGINS_OFF_TEXT],
-      options: [{ key: 'CALENDAR_SOURCE', has: ['ical', 'plugin'] }],
     },
-    save: { CALENDAR_SOURCE: 'plugin' },
   },
   {
     // both kinds on, so the weather and calendar hooks fold one page between them and neither undoes
-    // the other's rows. a fresh install opens both on the plugin
+    // the other's rows. a fresh install opens the weather on the plugin
     name: 'built-in-weather-and-calendar',
     defines: { PLUGIN_WEATHER: 1, PLUGIN_CALENDAR: 1 },
     plugins: 'built-in.json',
     load: {
-      ...SELECT_PLACE,
-      visible: ['WEATHER_PROVIDER', 'CALENDAR_SOURCE'],
-      hidden: [...WEATHER_MARKED, ...CALENDAR_MARKED],
+      visible: ['WEATHER_PROVIDER', 'CALENDAR_POLL'],
+      hidden: WEATHER_MARKED,
       notesVisible: [SOURCE_TEXT, CALENDAR_SOURCE_TEXT],
-      options: [{ key: 'WEATHER_PROVIDER', has: ['openmeteo', 'plugin'] }, { key: 'CALENDAR_SOURCE', has: ['ical', 'plugin'] }],
+      options: [{ key: 'WEATHER_PROVIDER', has: ['openmeteo', 'plugin'] }],
     },
     changes: [
-      { key: 'WEATHER_PROVIDER', value: 'openmeteo', visible: LOCATION_MARKED, hidden: ['WEATHER_API_KEY', ...CALENDAR_MARKED], notesVisible: [CALENDAR_SOURCE_TEXT], notesHidden: [SOURCE_TEXT] },
-      { key: 'CALENDAR_SOURCE', value: 'ical', visible: [...LOCATION_MARKED, ...CALENDAR_MARKED], notesHidden: [SOURCE_TEXT, CALENDAR_SOURCE_TEXT] },
+      { key: 'WEATHER_PROVIDER', value: 'openmeteo', visible: LOCATION_MARKED, hidden: ['WEATHER_API_KEY'], notesVisible: [CALENDAR_SOURCE_TEXT], notesHidden: [SOURCE_TEXT] },
     ],
     pluginKinds: { weather: 'served', calendar: 'served' },
-    save: { WEATHER_PROVIDER: 'openmeteo', CALENDAR_SOURCE: 'ical' },
-  },
-  {
-    // a face listing the plugin alone for the calendar runs its events from it whatever is saved, and
-    // offers no choice on the page. the iCal sentence, the link, and the refresh interval are gone,
-    // and the face's unmarked lead line stays. the page says where the events come from, and a
-    // plugin serves them, so no other note shows
-    name: 'plugin-only-calendar',
-    face: 'plugin-calendar-face',
-    defines: { PLUGIN_CALENDAR: 1 },
-    providers: { calendar: ['plugin'] },
-    plugins: 'built-in.json',
-    load: {
-      visible: ['WEATHER_PROVIDER'],
-      hidden: CALENDAR_MARKED,
-      textsVisible: [CALENDAR_LEAD],
-      textsHidden: [ICAL_LINE],
-      notesVisible: [CALENDAR_SOURCE_TEXT],
-      unbadged: [CALENDAR_SOURCE_TEXT],
-      notesHidden: [PLUGINS_OFF_TEXT],
-    },
-    absent: [ICAL_OPTION],
-    panel: { kinds: [PANEL_CALENDAR], off: false },
-  },
-  {
-    // the same face with plugins off, where the panel's own line says to turn them on, once, and the
-    // page says nothing on where the events come from while nothing serves them
-    name: 'plugin-only-calendar-plugins-off',
-    face: 'plugin-calendar-face',
-    defines: { PLUGIN_CALENDAR: 1 },
-    providers: { calendar: ['plugin'] },
-    plugins: 'plugins-off.json',
-    load: {
-      hidden: CALENDAR_MARKED,
-      notesHidden: [CALENDAR_SOURCE_TEXT, PLUGINS_OFF_TEXT],
-    },
-    absent: [ICAL_OPTION],
-    panel: { kinds: [PANEL_CALENDAR_OFF], off: true },
+    save: { WEATHER_PROVIDER: 'openmeteo' },
   },
   {
     // a face listing two weather providers and no plugin. the Data Source select offers those two,
@@ -1158,13 +1064,12 @@ export const SCENARIOS: Scenario[] = [
     panel: { kinds: [PANEL_WEATHER, PANEL_CALENDAR], off: false },
   },
   {
-    // with plugins off the calendar select drops to its one option, and the panel still lists both
-    // kinds, opening on the line to turn plugins on, with the built-in plugins marked off. with no
-    // openUrl the store plugin is plain text
+    // with plugins off the panel still lists both kinds, opening on the line to turn plugins on, with
+    // the built-in plugins marked off. with no openUrl the store plugin is plain text
     name: 'panel-plugins-off',
     defines: { PLUGIN_WEATHER: 1, PLUGIN_CALENDAR: 1 },
     plugins: 'plugins-off.json',
-    load: { hidden: ['CALENDAR_SOURCE'] },
+    load: {},
     panel: { kinds: [PANEL_WEATHER_OFF, PANEL_CALENDAR_OFF], off: true },
   },
   {

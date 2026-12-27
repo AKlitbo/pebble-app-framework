@@ -11,13 +11,13 @@ sequenceDiagram
   participant Phone as Phone Code
   participant Watch
   participant Face
-  Wearer->>Page: picks a frame, presses Save
+  Wearer->>Page: picks a theme, presses Save
   Page->>Phone: webviewclosed, with the page's values
   Phone->>Phone: saves them as clay-settings
   Phone->>Watch: one AppMessage, through the send queue
   Watch->>Watch: settings_apply_inbox, then settings_save
   Watch->>Face: on_settings_changed
-  Face->>Face: loads the new frame and rebuilds the screen
+  Face->>Face: loads the new theme and rebuilds the screen
 ```
 
 ## On the Settings Page
@@ -117,6 +117,6 @@ sequenceDiagram
   end
 ```
 
-When the phone has none, it copies each value the watch sends for a row on the face's page, and then each feature's `seeded` hook runs on those settings before they are saved. A hook can set a value the page has no row for, such as the calendar's plugin choice, whose select only appears when the page opens. It can also take out a value that no longer makes sense on this phone, such as a weather provider that needs an API key the phone does not hold, since the key never reaches the watch. Everything a hook sets is saved with the rest. A hook that throws is skipped, and the settings are still saved. [Keeping the Choice through a Reset](plugin-sources.md#keeping-the-choice-through-a-reset) covers the hooks the plugin sources supply.
+When the phone has none, it copies each value the watch sends for a row on the face's page, and then each feature's `seeded` hook runs on those settings before they are saved. A hook can set a value the page has no row for. It can also take out a value that no longer makes sense on this phone, such as a weather provider that needs an API key the phone does not hold, since the key never reaches the watch. Everything a hook sets is saved with the rest. A hook that throws is skipped, and the settings are still saved. [Keeping the Choice through a Reset](plugin-sources.md#keeping-the-choice-through-a-reset) covers the hooks the plugin sources supply.
 
 The phone keeps the settings for good. Until the restore lands, the watch saves nothing to flash, which [Settings on the Watch](settings-on-the-watch.md#the-fresh-state) explains. A restore also skips the unit conversion, since the reading on the watch was fetched in the restored unit already.

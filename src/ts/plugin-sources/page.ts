@@ -273,14 +273,6 @@ export interface PluginTextOverrides {
   panel?: PluginPanelTexts;
 }
 
-/** A select a feature adds because the face's page has none, and where it goes. */
-export interface PluginSourceInsert {
-  /** The select itself, carrying its `pluginSource` mark. */
-  select: ClayConfigItem;
-  /** The messageKey of the row whose section the select joins, such as `CALENDAR_ICS_URL`. */
-  anchorKey: string;
-}
-
 /** What a feature's page hook hands pluginSourcePage. */
 export interface PluginSourceInputs {
   /**
@@ -313,8 +305,6 @@ export interface PluginSourceInputs {
   texts: PluginSourceTexts;
   /** A line to join on to whichever source line wins, the feature's or the face's, such as a note on coordinates. */
   sourceExtra?: string;
-  /** The select to add when the face's page has none, as the calendar does. */
-  insert?: PluginSourceInsert;
   /** The select's saved value. A saved plugin choice keeps its option while no plugin serves the item. */
   saved?: unknown;
   /**
@@ -430,33 +420,11 @@ function putSelectFirst(page: ClayConfigItem[], select: ClayConfigItem, selectKe
 }
 
 /**
- * Whether a row opens its section, so an added select goes below it. That is a heading, or a text
+ * Whether a row opens its section, so the select goes below it. That is a heading, or a text
  * row with no mark, since a marked text row belongs with the rows it hides along with.
  */
 function isLeading(item: ClayConfigItem): boolean {
   return item.type === 'heading' || (item.type === 'text' && item.pluginSourceHides === undefined);
-}
-
-/** Puts the feature's select in the section holding its anchor row, below that section's leading rows. */
-function insertSelect(page: ClayConfigItem[], insert: PluginSourceInsert, selectKey: string): void {
-  // a page that already has the select keeps its own, rather than showing two
-  if (allItems(page).some((item) => item.messageKey === selectKey)) {
-    return;
-  }
-
-  const section = listHolding(page, (item) => item.messageKey === insert.anchorKey);
-
-  if (!section) {
-    return;
-  }
-
-  let at = 0;
-
-  while (at < section.length && isLeading(section[at])) {
-    at++;
-  }
-
-  section.splice(at, 0, { ...insert.select });
 }
 
 /**
@@ -778,10 +746,6 @@ export function pluginSourcePage(page: ClayConfigItem[], given: PluginSourceInpu
   if (selectKey === undefined) {
     placeNotes(page, inputs);
     return page;
-  }
-
-  if (inputs.insert) {
-    insertSelect(page, inputs.insert, selectKey);
   }
 
   let select = findSelect(page, inputs);

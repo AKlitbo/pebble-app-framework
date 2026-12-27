@@ -142,24 +142,6 @@ describe('createSettingsAsk', () => {
     expect(sends).toHaveLength(SETTINGS_ASK_RETRIES + 1);
   });
 
-  /** A refusal that comes after the reply, from a lost ack, must not tell anything waiting that no reply is coming. */
-  test('says nothing about a missing reply once the watch has replied', () => {
-    const unanswered = vi.fn();
-    const { sends, queueSend } = recordingQueue();
-    const ask = createSettingsAsk(queueSend, unanswered);
-
-    ask.start(ASK);
-
-    for (let round = 0; round < SETTINGS_ASK_RETRIES; round++) {
-      refuseNewest(sends);
-    }
-
-    ask.answered();
-    sends[sends.length - 1].fail();
-
-    expect(unanswered).not.toHaveBeenCalled();
-  });
-
   /**
    * A second ready is a new session for the watch too, and a reply counted as a repeat would leave a
    * reset watch unrestored.

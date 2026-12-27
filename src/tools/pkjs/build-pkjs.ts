@@ -23,12 +23,9 @@
  *            require only the providers the face lists for it, so the code of the rest stays out
  *            of the bundle. A face whose own code reaches past the plugin-sources or the
  *            face-providers index is refused first.
- *   vendor   ical.js ships from node_modules rather than the source tree, so it lands the
- *            way the Clay components do, and only for a face whose code still requires the calendar
- *            reader once the entries are written.
  *
  * The SDK's bundler starts at the face's entry and follows require from there, so an emitted file
- * nothing requires is left out of the bundle. The vendor and entries steps rely on that. tsc emits
+ * nothing requires is left out of the bundle. The entries step relies on that. tsc emits
  * all of the framework's ts/ for every face, and only what the face's entry reaches ships.
  *
  * emit/ is written straight into the target's waf staging sandbox (targets/<target>/) so the
@@ -51,9 +48,9 @@ import { readFaceBuildInfo, type FaceBuildInfo } from '../manifest/build-manifes
 import type { Defines } from '../manifest/build-manifests.ts';
 import { PLUGIN_KINDS, pluginKindsOn } from '../manifest/plugin-kinds.ts';
 import type { PluginKind } from '../manifest/plugin-kinds.ts';
-import { providerMode, providersOffered } from '../manifest/providers.ts';
+import { providersOffered } from '../manifest/providers.ts';
 import type { ProviderKind, ProviderLists } from '../manifest/providers.ts';
-import { ENGINE, WORKSPACE, icaljsBundle } from '../shared/paths.ts';
+import { ENGINE, WORKSPACE } from '../shared/paths.ts';
 import { ToolError, exitCodeOf, reportFailure } from '../shared/tool-error.ts';
 import { isMainScript } from '../shared/entry.ts';
 
@@ -75,7 +72,6 @@ export interface FacePaths {
   sandbox: string;   // targets/<target>
   emit: string;      // targets/<target>/emit
   emitPkjs: string;  // targets/<target>/emit/<sourceFace>/src/pkjs
-  icaljsTo: string;  // targets/<target>/emit/<framework folder>/ts/calendar/icaljs.js
   pluginSources: string; // targets/<target>/emit/<framework folder>/ts/plugin-sources
   faceProviders: string; // targets/<target>/emit/<framework folder>/ts/face-providers
   appName: string;   // targets/<target>/emit/<framework folder>/ts/app-name
@@ -131,7 +127,6 @@ export function facePaths(target: string, sourceFace: string = target, place: Fa
     sandbox,
     emit,
     emitPkjs: path.join(emit, ...rel.split('/'), 'src', 'pkjs'),
-    icaljsTo: path.join(emit, ...engineRel.split('/'), 'ts', 'calendar', 'icaljs.js'),
     pluginSources: path.join(emit, ...engineRel.split('/'), 'ts', 'plugin-sources'),
     faceProviders: path.join(emit, ...engineRel.split('/'), 'ts', 'face-providers'),
     appName: path.join(emit, ...engineRel.split('/'), 'ts', 'app-name'),
@@ -296,39 +291,6 @@ export function requires(from: string, to: string): boolean {
 }
 
 /**
- * Copies ical.js's prebuilt ES5 CommonJS file in beside the compiled calendar code, for a face whose
- * code requires the calendar reader.
- *
- * A face that never requires it gets no copy, which covers one that lists its calendar without `ical`.
- * tsc emits the calendar code for it all the same, since it compiles every face alike. A face that does need the library and finds it
- * missing throws rather than letting the build carry on, because the require that reaches for it
- * would otherwise fail on the phone, where nobody is watching a build log.
- *
- * @param p The paths for the target being built, including where ical.js should land.
- * @return True when the face needed ical.js and it was copied, false when the face does not use it.
- */
-export function copyIcalJs(p: FacePaths): boolean {
-  if (!requires(path.join(p.emitPkjs, 'index.js'), path.join(path.dirname(p.icaljsTo), 'ical.js'))) {
-    return false;
-  }
-
-  // the package is ESM behind an `exports` map and the SDK bundles with webpack 1, which reads
-  // neither, so asking for it by name would resolve its ESM build and break. the package ships a
-  // prebuilt ES5 CommonJS file for exactly this, and it lands where the framework's
-  // ts/calendar/icaljs.d.ts says it does. keeping it a file of its own is also what MPL 2.0 asks of
-  // a larger work
-  const from = icaljsBundle();
-
-  if (!from || !fs.existsSync(from)) {
-    throw new ToolError('ical.js is missing from node_modules, run npm install');
-  }
-
-  fs.mkdirSync(path.dirname(p.icaljsTo), { recursive: true });
-  fs.copyFileSync(from, p.icaljsTo);
-  return true;
-}
-
-/**
  * Refuses a face whose own code requires a file in a generated entry's folder, plugin-sources/ or
  * face-providers/, other than its index.
  *
@@ -417,10 +379,8 @@ export interface BundledList {
 /**
  * The lists in a face's providers that change something on the phone, each as the bundle carries it.
  *
- * Every weather list narrows its picker. A calendar list changes the phone only as
- * `["plugin"]`, since a calendar list holding `ical` gets what it needs from the plugin source page.
- * The stock, music, phone, crypto, and readings lists and `calendarHosts` only change the build's checks and the permissions,
- * so none of them reach the bundle.
+ * Every weather list narrows its picker. The stock, calendar, music, phone, crypto, and readings
+ * lists only change the build's checks and the permissions, so none of them reach the bundle.
  *
  * @param providers The face's checked providers list, from readProviders.
  * @return The lists, by kind, each in the order the face wrote it. Empty for a face that lists none.
@@ -428,10 +388,10 @@ export interface BundledList {
 export function bundledProviders(providers: ProviderLists): Partial<Record<ProviderKind, BundledList>> {
   const bundled: Partial<Record<ProviderKind, BundledList>> = {};
 
-  for (const kind of ['weather', 'calendar'] as const) {
+  for (const kind of ['weather'] as const) {
     const list = providers[kind];
 
-    if (!list || (kind === 'calendar' && providerMode(list) !== 'plugin')) {
+    if (!list) {
       continue;
     }
 
@@ -508,7 +468,6 @@ export function appNameSource(name: string | null): string {
 /** The kinds whose code sits behind a table of providers, with the table's folder under ts/ and the file each provider's row requires. */
 const PROVIDER_TABLES = {
   weather: { folder: 'weather/providers', file: (name: string) => `./${name}` },
-  calendar: { folder: 'calendar/providers', file: (name: string) => `../${name}` },
 };
 
 /** A kind with a table of providers. */
@@ -579,8 +538,8 @@ export interface GeneratedEntries {
  * plugin kinds the face's defines turn on, face-providers/index.js, which carries the providers the
  * face lists, the providers/index.js of each kind it lists, which requires their code alone, and
  * app-name/index.js, which carries the face's display name. Each has a writer of its own, and this
- * runs them in turn. It runs after the compile, and before ical.js is copied and the emit tree goes
- * into a face's other targets.
+ * runs them in turn. It runs after the compile, and before the emit tree goes into a face's other
+ * targets.
  *
  * @param p The paths for the target that compiled.
  * @param defines The face's defines, from readDefines.
@@ -602,7 +561,6 @@ export function writeGeneratedEntries(p: FacePaths, defines: Defines, providers:
 export interface FaceBuild extends GeneratedEntries {
   targets: string[];
   generated: string[];
-  icaljs: boolean;
 }
 
 /**
@@ -617,24 +575,21 @@ export interface FaceBuild extends GeneratedEntries {
  * @param defines The face's defines, from readDefines.
  * @param providers The face's checked providers list, from readProviders. Left out, the face lists none.
  * @param appName The appinfo's displayName. Left out, the page heading falls back to its plain one.
- * @return The generated components copied, whether ical.js went in, and what writeGeneratedEntries wrote.
+ * @return The generated components copied, and what writeGeneratedEntries wrote.
  */
 export function fillEmit(first: FacePaths, rest: FacePaths[], defines: Defines, providers: ProviderLists = {}, appName: string | null = null): Omit<FaceBuild, 'targets'> {
   const generated = copyGenerated(first);
 
   refuseDirectPluginImports(first);
 
-  // the entries go first, since a face that lists its calendar without ical no longer requires the
-  // reader once its table is written, and ical.js is copied only for a face that does
   const entries = writeGeneratedEntries(first, defines, providers, appName);
-  const icaljs = copyIcalJs(first);
 
   for (const p of rest) {
     cleanEmit(p);
     fs.cpSync(first.emit, p.emit, { recursive: true });
   }
 
-  return { generated, icaljs, ...entries };
+  return { generated, ...entries };
 }
 
 /**
@@ -645,8 +600,8 @@ export function fillEmit(first: FacePaths, rest: FacePaths[], defines: Defines, 
  *
  * @param face The face whose targets to build.
  * @param info The face's targets, defines, and providers, as paf build already read them. Left out, they are read here.
- * @return The targets built, the generated components copied, whether ical.js went in, and the
- *   plugin kinds and providers built with.
+ * @return The targets built, the generated components copied, and the plugin kinds and providers
+ *   built with.
  */
 export function buildFace(face: string, info: FaceBuildInfo = readFaceBuildInfo(face)): FaceBuild {
   const { targets, defines, providers } = info;
@@ -665,7 +620,7 @@ export function buildFace(face: string, info: FaceBuildInfo = readFaceBuildInfo(
  * @param face The face that was built.
  * @param built What buildFace returned for it.
  * @return The line, naming the targets, the plugin kinds, the providers the phone carries, the
- *   components copied, and whether ical.js went in.
+ *   components copied.
  */
 export function describeBuild(face: string, built: FaceBuild): string {
   const where = path.relative(ROOT, facePaths(built.targets[0], face).emitPkjs).split(path.sep).join('/');
@@ -673,7 +628,7 @@ export function describeBuild(face: string, built: FaceBuild): string {
   const plugins = built.plugins.length > 0 ? `with plugin ${built.plugins.join(', ')}` : 'without plugins';
   const offering = built.providers.length > 0 ? `, offering ${built.providers.join(', ')},` : '';
 
-  return `built emit/ for ${built.targets.join(', ')} ${plugins}${offering} and copied ${built.generated.length} generated components into ${where}/${built.icaljs ? ', plus ical.js' : ''}`;
+  return `built emit/ for ${built.targets.join(', ')} ${plugins}${offering} and copied ${built.generated.length} generated components into ${where}/`;
 }
 
 function main(): void {

@@ -4,8 +4,8 @@
  *
  * The warning is the wearer's one chance to hear a panel will sit empty before saving. Worth pinning
  * are the rules a reader cannot check by eye: a panel that only reads a plugin warns whatever else is
- * picked, a weather or calendar panel only warns while its source is the plugin, a served
- * kind and a face with no plugin kinds never warn, and plugins off folds every kind into one warning.
+ * picked, a weather panel only warns while its source is the plugin, a served kind and a face
+ * with no plugin kinds never warn, and plugins off folds every kind into one warning.
  * The kinds with a choice and the kinds with words are written out here, so they are checked against
  * the build's own tables, and the box reads the framework's plugin kinds row and redraws on the hook
  * the page code calls.
@@ -66,15 +66,19 @@ describe('pluginWarnings', () => {
   });
 
   /**
-   * Stocks come only from a plugin, so a stock panel warns with no select picked for it. Counting
-   * stocks as a kind with a choice kept every stock panel quiet while the watch showed NO PLUGIN.
+   * Stocks and the calendar come only from a plugin, so their panels warn with no select picked for
+   * them. Counting either as a kind with a choice kept its panels quiet while the watch showed NO PLUGIN
+   * or an empty agenda.
    */
-  test('warns about a stock panel when the phone has no stock plugin, with no choice picked for it', () => {
-    const states = { stocks: 'missing', weather: 'served' } as const;
+  test.each([
+    ['stocks', ['Weather', 'Stock', 'Watchlist', 'Stock'], ['Stock', 'Watchlist']],
+    ['calendar', ['Weather', 'Agenda'], ['Agenda']],
+  ] as const)('warns about a %s panel when the phone has no plugin for it, with no choice picked', (kind, placed, panels) => {
+    const states = { [kind]: 'missing', weather: 'served' } as const;
 
-    const result = pluginWarnings(['Weather', 'Stock', 'Watchlist', 'Stock'], PANEL_KINDS, states, { weather: true });
+    const result = pluginWarnings([...placed], PANEL_KINDS, states, { weather: true });
 
-    expect(result).toEqual([{ state: 'missing', kind: 'stocks', panels: ['Stock', 'Watchlist'] }]);
+    expect(result).toEqual([{ state: 'missing', kind, panels: [...panels] }]);
   });
 
   /** Each missing kind needs its own plugin, so each gets its own warning, in the same order every time. */

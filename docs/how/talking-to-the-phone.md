@@ -153,9 +153,8 @@ The build reads which features the face's compiled phone code passes `startPebbl
 **What a Face Deletes.** A face that lists the keys the build adds can delete them from `messageKeys`, and builds with `--clean` once:
 
 * `WEATHER_REQUEST`, `WEATHER_TEMPERATURE`, `WEATHER_CONDITIONS`, and `WEATHER_OK` when it passes `weather` or sets `PLUGIN_WEATHER`.
-* `STOCK_REQUEST` and `STOCK_STRIP` when it passes `stocks`, and `CALENDAR_REQUEST` and `CALENDAR_STRIP` when it passes `calendar`. A face that passes either with one of the two keys gets both.
-* `STOCK_STRIP` and `STOCK_REQUEST` for `PLUGIN_STOCKS`, and `CALENDAR_STRIP` for `PLUGIN_CALENDAR`.
-* `WEATHER_PROVIDER` or `CALENDAR_SOURCE` for the weather and calendar defines unless the kind's list is plugin only, with `SETTINGS_REQUEST` and `SETTINGS_FRESH` beside any of them.
+* `STOCK_STRIP` and `STOCK_REQUEST` for `PLUGIN_STOCKS`, and `CALENDAR_STRIP` and `CALENDAR_REQUEST` for `PLUGIN_CALENDAR`.
+* `WEATHER_PROVIDER` for `PLUGIN_WEATHER` unless the weather list is plugin only, with `SETTINGS_REQUEST` and `SETTINGS_FRESH` beside it.
 * The music keys for `PLUGIN_MUSIC`, the phone keys for `PLUGIN_PHONE`, `CRYPTO_STRIP` and `CRYPTO_REQUEST` for `PLUGIN_CRYPTO`, and `READINGS_STRIP` and `READINGS_REQUEST` for `PLUGIN_READINGS`, with `READINGS_ICON` from `readings.with`.
 * `"sdkVersion": "3"`, `"enableMultiJS": true`, and `location` and `configurable` from `capabilities`.
 

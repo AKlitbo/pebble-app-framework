@@ -18,10 +18,10 @@ const WEATHER_KEYS = ['WEATHER_REQUEST', 'WEATHER_TEMPERATURE', 'WEATHER_CONDITI
 
 describe('featureKeys', () => {
   /** A feature that lost its keys would build a face with the feature passed and nothing for the watch to ask with or read. */
-  test('reads the keys the framework features carry, in the order the face passes them', () => {
+  test('reads the keys the framework features carry', () => {
     const result = featureKeys([calendar, weather, stocks, music]);
 
-    expect(result).toEqual(['CALENDAR_REQUEST', 'CALENDAR_STRIP', ...WEATHER_KEYS]);
+    expect(result).toEqual(WEATHER_KEYS);
   });
 
   /** A face that shows coordinates passes the withCoords form, which has to bring the same keys as the plain one. */
@@ -57,24 +57,21 @@ describe('pluginDefineKeys', () => {
   test('leaves the select key out for a plugin only list', () => {
     const result = pluginDefineKeys({ PLUGIN_WEATHER: 1, PLUGIN_CALENDAR: 1 }, { weather: ['plugin'], calendar: ['plugin'] });
 
-    expect(result).toEqual([...WEATHER_KEYS, 'CALENDAR_STRIP']);
-  });
-
-  /** With no list the page has the select, so the choice is kept under its key and sent back in the settings reply. */
-  test('brings the calendar strip, its select key, and the settings pair with no list', () => {
-    const result = pluginDefineKeys({ PLUGIN_CALENDAR: 1 }, {});
-
-    expect(result).toEqual(['CALENDAR_STRIP', 'CALENDAR_SOURCE', 'SETTINGS_REQUEST', 'SETTINGS_FRESH']);
+    expect(result).toEqual([...WEATHER_KEYS, 'CALENDAR_STRIP', 'CALENDAR_REQUEST']);
   });
 
   /**
-   * The stock feature sends the plugin's strip and answers the watch's ask, so the define needs both
-   * keys whatever the face passes. The quotes come only from a plugin, so no select key comes with them.
+   * The calendar and stock features each send the plugin's strip and answer the watch's ask, so each
+   * define needs both keys whatever the face passes. Both come only from a plugin, so no select key
+   * comes with them.
    */
-  test('brings the stock strip and the ask, and no select key', () => {
-    const result = pluginDefineKeys({ PLUGIN_STOCKS: 1 }, {});
+  test.each([
+    ['PLUGIN_CALENDAR', ['CALENDAR_STRIP', 'CALENDAR_REQUEST']],
+    ['PLUGIN_STOCKS', ['STOCK_STRIP', 'STOCK_REQUEST']],
+  ])('brings %s\'s strip and ask, and no select key', (define, keys) => {
+    const result = pluginDefineKeys({ [define]: 1 }, {});
 
-    expect(result).toEqual(['STOCK_STRIP', 'STOCK_REQUEST']);
+    expect(result).toEqual(keys);
   });
 
   /** The music and phone stores ask and read with every one of their keys. A define at 0 is off, so it brings nothing that would turn its watch code on. */

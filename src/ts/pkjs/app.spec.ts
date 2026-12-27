@@ -34,10 +34,9 @@ import kindsComponent from '../plugin-sources/kinds-component';
 import { pluginSourcePage } from '../plugin-sources/page';
 import { WEATHER_STANDARD } from '../plugin-sources/standard';
 import { pluginTexts } from './plugin-texts';
-import { SETTINGS_ASK_RETRIES, SETTINGS_ASK_RETRY_MS } from './settings-ask';
+import { SETTINGS_ASK_RETRY_MS } from './settings-ask';
 import { SEND_RETRIES, SEND_RETRY_MS } from './send-queue';
 import { WIRE_CAPS } from './wire';
-import calendar from '../calendar/feature';
 import weather, { GPS_WATCHDOG_MS } from '../weather/feature';
 import type { Feature, FeatureHooks } from './feature';
 import type { ClayConfigItem } from '../clay/types';
@@ -45,21 +44,6 @@ import { installFakeXhr } from '../testing/xhr';
 import { stubModuleLoad } from '../testing/module-load';
 import { withFakePebble } from '../testing/pebble';
 import type { FakePebble } from '../testing/pebble';
-
-// the plugin code a face built with PLUGIN_CALENDAR finds, which a spec turns off to stand for a face
-// built without it. the build writes null into the index then, which is what the getter hands back
-const pluginCode = vi.hoisted(() => ({ off: false }));
-
-vi.mock('../plugin-sources/index', async (importOriginal) => {
-  const real = await importOriginal<typeof import('../plugin-sources/index')>();
-
-  return {
-    ...real,
-    get calendarPlugins() {
-      return pluginCode.off ? null : real.calendarPlugins;
-    },
-  };
-});
 
 // the providers the build writes into the bundle, which a spec sets to stand for a face that lists
 // some. a face that lists none keeps tsc's own index, which is null
@@ -400,7 +384,7 @@ describe('seedConfigFromWatch', () => {
     };
     const fine: FeatureHooks = {
       seeded: (config) => {
-        config.CALENDAR_SOURCE = 'plugin';
+        config.WEATHER_PROVIDER = 'plugin';
       },
     };
 
@@ -408,7 +392,7 @@ describe('seedConfigFromWatch', () => {
 
     const result = JSON.parse(localStorage.getItem('clay-settings'));
 
-    expect(result).toEqual({ CLOCK_DATE_FORMAT: '%Y.%m.%d', CALENDAR_SOURCE: 'plugin' });
+    expect(result).toEqual({ CLOCK_DATE_FORMAT: '%Y.%m.%d', WEATHER_PROVIDER: 'plugin' });
   });
 });
 
@@ -1142,247 +1126,6 @@ describe('startPebbleApp weather', () => {
   });
 });
 
-describe('startPebbleApp calendar', () => {
-  // the keys a face declares for the agenda, and its weather keys. these specs start no weather
-  // feature, so no weather goes out whatever the face declares
-  const stripKeys = {
-    SETTINGS_REQUEST: 'SETTINGS_REQUEST',
-    SETTINGS_FRESH: 'SETTINGS_FRESH',
-    WEATHER_REQUEST: 'WEATHER_REQUEST',
-    WEATHER_TEMPERATURE: 'WEATHER_TEMPERATURE',
-    WEATHER_CONDITIONS: 'WEATHER_CONDITIONS',
-    WEATHER_OK: 'WEATHER_OK',
-    CALENDAR_STRIP: 'CALENDAR_STRIP',
-    CALENDAR_REQUEST: 'CALENDAR_REQUEST',
-  };
-
-  class FakeClay {
-    registerComponent() {}
-    getSettings() {
-      return {};
-    }
-    generateUrl() {
-      return '';
-    }
-  }
-
-  // stands in for the two modules startPebbleApp requires lazily
-  function fakeModule(id: string): unknown {
-    if (id === 'message_keys') {
-      return stripKeys;
-    }
-
-    if (id === '@rebble/clay/src/js/index') {
-      return FakeClay;
-    }
-
-    return undefined;
-  }
-
-  let pebble: FakePebble;
-  let restoreLoad: () => void;
-  let sent: ReturnType<typeof installFakeXhr>;
-
-  const FEED_URL = 'https://example.com/calendar.ics';
-  const OTHER_FEED_URL = 'https://example.com/other.ics';
-
-  // saves the settings the app reads when it starts, then starts it with the calendar feature
-  function start(settings: Record<string, unknown>) {
-    localStorage.setItem('clay-settings', JSON.stringify(settings));
-    app.startPebbleApp({ clayConfig: [], features: [calendar] });
-  }
-
-  // every value sent to the watch under one key, in the order it went
-  function sendsOf(key: string) {
-    return pebble.sendAppMessage.mock.calls.filter(([dict]) => key in dict).map(([dict]) => dict[key]);
-  }
-
-  // the request the calendar fetch opened for the feed
-  function feedRequest() {
-    return sent.find((request) => request.url.startsWith(FEED_URL)) as (typeof sent)[number];
-  }
-
-  beforeEach(() => {
-    vi.useFakeTimers();
-    // a fixed Wednesday noon in New York, so the market gates and the calendar window give the
-    // same answer whenever and wherever the suite runs
-    vi.setSystemTime(Date.UTC(2026, 6, 1, 16, 0));
-    localStorage.clear();
-    sent = installFakeXhr();
-    pebble = withFakePebble();
-    restoreLoad = stubModuleLoad(fakeModule);
-  });
-
-  afterEach(() => {
-    pluginCode.off = false;
-    restoreLoad();
-    pebble.restore();
-    vi.useRealTimers();
-  });
-
-  /** Deleting every upcoming event has to clear the watch, or the deleted events stay on the agenda for good. */
-  test('sends an empty agenda when the feed has nothing coming up', () => {
-    start({ CALENDAR_ICS_URL: FEED_URL });
-    pebble.fire('ready');
-
-    feedRequest().respond(200, 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nEND:VCALENDAR\r\n');
-
-    expect(sendsOf('CALENDAR_STRIP')).toEqual([[0]]);
-  });
-
-  /** An error page says nothing about the calendar, and reading it as empty would wipe a real agenda off the watch. */
-  test('keeps the agenda when the feed does not read as iCal', () => {
-    start({ CALENDAR_ICS_URL: FEED_URL });
-    pebble.fire('ready');
-
-    feedRequest().respond(200, '<html>sign in</html>');
-
-    expect(sendsOf('CALENDAR_STRIP')).toEqual([]);
-  });
-
-  /**
-   * A URL change starts a fetch while the old feed's download is still out, and the two can answer
-   * in any order. Sending whichever answers last put the old feed's agenda over the new one until
-   * the next refresh.
-   */
-  test('drops a feed answer that lands after a newer fetch started', () => {
-    // a day out from the faked now, so the event sits inside the agenda's window
-    const stamp = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';
-    const withEvent = 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nDTSTART:' + stamp +
-      '\r\nSUMMARY:Dentist\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n';
-
-    start({ CALENDAR_ICS_URL: FEED_URL });
-    pebble.fire('ready');
-    pebble.fire('showConfiguration');
-    localStorage.setItem('clay-settings', JSON.stringify({ CALENDAR_ICS_URL: OTHER_FEED_URL }));
-    pebble.fire('webviewclosed', { response: '{}' });
-    vi.advanceTimersByTime(SETTINGS_REFETCH_DELAY_MS);
-    const older = feedRequest();
-    const newer = sent.find((request) => request.url.startsWith(OTHER_FEED_URL)) as (typeof sent)[number];
-
-    newer.respond(200, withEvent);
-    older.respond(200, 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nEND:VCALENDAR\r\n');
-
-    const result = sendsOf('CALENDAR_STRIP');
-
-    expect(result).toHaveLength(1);
-    expect(result[0]).not.toEqual([0]);
-  });
-
-  /**
-   * A download of the old feed still out when the wearer saved a new URL answered in the moment
-   * before the refetch, and pushed the old agenda to the watch. When the new feed's download then
-   * failed, it stayed there, on the watch and in its flash, until the next poll answered.
-   */
-  test('drops the old feed answering in the moment before the refetch for a new one', () => {
-    // a day out from the faked now, so the event sits inside the agenda's window
-    const stamp = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';
-    const withEvent = 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nDTSTART:' + stamp +
-      '\r\nSUMMARY:Dentist\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n';
-
-    start({ CALENDAR_ICS_URL: FEED_URL });
-    pebble.fire('ready');
-    pebble.fire('showConfiguration');
-    localStorage.setItem('clay-settings', JSON.stringify({ CALENDAR_ICS_URL: OTHER_FEED_URL }));
-    pebble.fire('webviewclosed', { response: '{}' });
-
-    feedRequest().respond(200, withEvent);
-    vi.advanceTimersByTime(SETTINGS_REFETCH_DELAY_MS);
-
-    const result = sendsOf('CALENDAR_STRIP');
-
-    expect(result).toEqual([]);
-  });
-
-  /**
-   * The watch asks as the phone comes up, so every launch downloaded and parsed the whole feed twice.
-   * The download already out answers the ask.
-   */
-  test('starts no second download for a watch ask while one is out', () => {
-    start({ CALENDAR_ICS_URL: FEED_URL });
-    pebble.fire('ready');
-    pebble.fire('appmessage', { payload: { CALENDAR_REQUEST: 1 } });
-
-    feedRequest().respond(200, 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nEND:VCALENDAR\r\n');
-
-    const downloads = sent.filter((request) => request.url.startsWith(FEED_URL));
-
-    expect(downloads).toHaveLength(1);
-    expect(sendsOf('CALENDAR_STRIP')).toEqual([[0]]);
-  });
-
-  /**
-   * The refresh is left to the watch's asks, with a download on a slow tick only once the watch has
-   * gone quiet. A refresh tied only to the phone's own 5 minute tick would download the whole feed
-   * however slowly the wearer set the watch to refresh.
-   */
-  test('leaves the refresh to the watch until it stops asking', () => {
-    start({ CALENDAR_ICS_URL: FEED_URL });
-    pebble.fire('ready');
-    feedRequest().respond(200, 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nEND:VCALENDAR\r\n');
-
-    // the phone's refresh ticks every 5 minutes and every sixth one is slow
-    vi.advanceTimersByTime(30 * 60 * 1000);
-    const afterHalfHour = sent.filter((request) => request.url.startsWith(FEED_URL)).length;
-
-    vi.advanceTimersByTime(30 * 60 * 1000);
-    const afterHour = sent.filter((request) => request.url.startsWith(FEED_URL)).length;
-
-    expect(afterHalfHour).toBe(1);
-    expect(afterHour).toBe(2);
-  });
-
-  /** Clearing the feed while a download is out must not leave every later refresh doing nothing. */
-  test('keeps refreshing after the feed is cleared mid download', () => {
-    start({ CALENDAR_ICS_URL: FEED_URL });
-    pebble.fire('ready');
-    pebble.fire('showConfiguration');
-    localStorage.setItem('clay-settings', JSON.stringify({}));
-    pebble.fire('webviewclosed', { response: '{}' });
-    vi.advanceTimersByTime(SETTINGS_REFETCH_DELAY_MS);
-    feedRequest().respond(200, 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nEND:VCALENDAR\r\n');
-    localStorage.setItem('clay-settings', JSON.stringify({ CALENDAR_ICS_URL: OTHER_FEED_URL }));
-
-    pebble.fire('appmessage', { payload: { CALENDAR_REQUEST: 1 } });
-
-    const result = sent.filter((request) => request.url.startsWith(OTHER_FEED_URL));
-
-    expect(result).toHaveLength(1);
-  });
-
-  /** An iCloud Subscribe link starts webcal://, which the phone cannot fetch, so the agenda never filled. */
-  test('fetches a webcal link over https', () => {
-    start({ CALENDAR_ICS_URL: 'webcal://example.com/calendar.ics' });
-
-    pebble.fire('ready');
-
-    const result = sent.map((request) => request.url);
-
-    expect(result.some((url) => url.startsWith(FEED_URL))).toBe(true);
-  });
-
-  /** Removing the feed has to clear the watch too, or the old agenda outlives the setting that made it. */
-  test('sends an empty agenda when no feed is set on a face built without PLUGIN_CALENDAR', () => {
-    pluginCode.off = true;
-    start({});
-
-    pebble.fire('ready');
-
-    expect(sendsOf('CALENDAR_STRIP')).toEqual([[0]]);
-  });
-
-  /** With the define, a wearer who saved an empty link still has to see the agenda clear, as on any other face. */
-  test('sends an empty agenda when the saved feed is empty on a face built with PLUGIN_CALENDAR', () => {
-    pebble.plugins = [{ uuid: 'calendar-uuid', name: 'Calendar', sources: [{ category: 'calendar', items: ['event'] }] }];
-    start({ CALENDAR_SOURCE: 'ical', CALENDAR_ICS_URL: '' });
-
-    pebble.fire('ready');
-
-    expect(sendsOf('CALENDAR_STRIP')).toEqual([[0]]);
-  });
-
-});
-
 describe('startPebbleApp settings restore', () => {
   // a face that declares SETTINGS_FRESH, which is what turns the seed into the two-way restore.
   // no weather or strip key, so a ready starts no fetch and the only sends are the restore's
@@ -1629,19 +1372,6 @@ describe('startPebbleApp settings restore', () => {
     expect(result).toEqual([WIRE_CAPS.SETTINGS_REQUEST_FRESH]);
   });
 
-  /** A feature holding something back until the watch's settings land would otherwise wait for the rest of the session. */
-  test('tells each feature once the watch has turned away every ask', () => {
-    const unanswered = vi.fn();
-
-    pebble.answer = 'nack';
-    app.startPebbleApp({ clayConfig: [], features: [() => ({ settingsUnanswered: unanswered })] });
-    pebble.fire('ready');
-
-    vi.advanceTimersByTime((SETTINGS_ASK_RETRIES + 1) * (SETTINGS_ASK_RETRY_MS + SEND_RETRY_MS * SEND_RETRIES));
-
-    expect(unanswered).toHaveBeenCalledTimes(1);
-  });
-
   /**
    * The first reply from a fresh watch seeds an empty phone with the watch's defaults, and a second
    * would send those same defaults straight back to the watch, a message and a flash write that
@@ -1721,18 +1451,18 @@ describe('startPebbleApp settings restore', () => {
    * on the defaults rather than on the watch.
    */
   test('runs the started features\' seeded hooks on the watch\'s reply', () => {
-    keys = { ...numberedKeys, CALENDAR_SOURCE: 10009 };
+    keys = { ...numberedKeys, WEATHER_PROVIDER: 10009 };
     const feature = () => ({
       seeded: (config: Record<string, unknown>, echoed: (name: string) => unknown) => {
-        config.CALENDAR_SOURCE = echoed('CALENDAR_SOURCE');
+        config.WEATHER_PROVIDER = echoed('WEATHER_PROVIDER');
       },
     });
 
     app.startPebbleApp({ clayConfig: [{ type: 'select', messageKey: 'CLOCK_DATE_FORMAT' }], features: [feature] });
     pebble.fire('ready');
-    pebble.fire('appmessage', { payload: { SETTINGS_REQUEST: 1, SETTINGS_FRESH: 0, CLOCK_DATE_FORMAT: '%Y-%m-%d', CALENDAR_SOURCE: 'plugin' } });
+    pebble.fire('appmessage', { payload: { SETTINGS_REQUEST: 1, SETTINGS_FRESH: 0, CLOCK_DATE_FORMAT: '%Y-%m-%d', WEATHER_PROVIDER: 'plugin' } });
 
-    const result = stored('CALENDAR_SOURCE');
+    const result = stored('WEATHER_PROVIDER');
 
     expect(result).toBe('plugin');
     expect(stored('CLOCK_DATE_FORMAT')).toBe('%Y-%m-%d');
@@ -2079,7 +1809,7 @@ describe('startPebbleApp settings page hooks', () => {
    * would change.
    */
   test('leaves the page and the custom function Clay was built with when no feature has a page hook', () => {
-    openSettings(buildConfig({ location: {}, calendar: {} }), [() => ({})]);
+    openSettings(buildConfig({ location: {} }), [() => ({})]);
 
     const result = PageClay.built[0];
 
@@ -2151,14 +1881,13 @@ describe('startPebbleApp settings page hooks', () => {
 
     /**
      * Runs the text Clay writes for a custom function on a stand-in page holding a builder that hooked
-     * the plugin sources, a weather select on the plugin, and a calendar select on a source of its own,
-     * and gives back what the builder heard.
+     * the plugin sources and a weather select on the plugin, and gives back what the builder heard.
      */
     function heardOnPage(customFn: unknown): unknown[] {
       const heard: unknown[] = [];
       const element = { _pfPluginSources: (picked: unknown) => heard.push(picked) };
       const builderRow = { $element: [element], get: () => '', on: () => {} };
-      const selects: Record<string, string> = { WEATHER_PROVIDER: 'plugin', CALENDAR_SOURCE: 'ical' };
+      const selects: Record<string, string> = { WEATHER_PROVIDER: 'plugin' };
       const selectRows = Object.keys(selects).map((key) => ({ key, $element: [{}], get: () => selects[key], on: () => {} }));
       let afterBuild: (() => void) | null = null;
       const page = {
@@ -2185,7 +1914,7 @@ describe('startPebbleApp settings page hooks', () => {
 
       const result = heardOnPage(PageClay.opened[0].customFn);
 
-      expect(result).toEqual([{ weather: true, calendar: false }]);
+      expect(result).toEqual([{ weather: true }]);
     });
   });
 

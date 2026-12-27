@@ -2,16 +2,14 @@
  * The providers a face offers for each kind of data, from the `providers` list in its appinfo.
  *
  * A face lists them beside its defines, as in `"providers": { "weather": ["plugin", "openmeteo"],
- * "calendar": ["plugin"] }`. The names are the values the provider selects save, with `ical` for the
- * calendar's link and `plugin` for the Pebble app's Preferred Source. A calendar offering its link can
- * add `calendarHosts`, the hosts its feeds come from. The manifest build narrows `usesPermissions` to
- * the sites the listed providers call, and a kind left out keeps every provider it has.
+ * "calendar": ["plugin"] }`. The names are the values the provider selects save, with `plugin` for the
+ * Pebble app's Preferred Source. The manifest build narrows `usesPermissions` to the sites the listed
+ * providers call, and a kind left out keeps every provider it has.
  *
  * This file holds the table of every provider with the sites it calls, reads and checks the list, and
  * works out each kind's mode. The face names providers and never sites, so the table is the only place
  * that knows which sites a provider reaches.
  */
-import net from 'node:net';
 import { ToolError } from '../shared/tool-error.ts';
 import { keyNames } from './message-keys.ts';
 import { PLUGIN_KINDS, pluginKindsOn } from './plugin-kinds.ts';
@@ -28,8 +26,6 @@ export interface Provider {
   name: string;
   /** Every site it calls, each covering its subdomains on the phone. */
   sites: readonly string[];
-  /** True for a provider that reaches whatever site the wearer gives it, such as an iCal link. */
-  anySite?: boolean;
   /** True when it fetches nothing without an API key from the wearer. */
   needsKey: boolean;
   /** The plugin kind behind it, for `plugin`, whose define puts the plugin code in. */
@@ -60,7 +56,6 @@ export const PROVIDERS: readonly Provider[] = [
   { kind: 'weather', name: 'weatherapi', sites: ['weatherapi.com', 'open-meteo.com'], needsKey: true },
   pluginRow('weather', 'PLUGIN_WEATHER'),
   pluginRow('stocks', 'PLUGIN_STOCKS'),
-  { kind: 'calendar', name: 'ical', sites: [], anySite: true, needsKey: false },
   pluginRow('calendar', 'PLUGIN_CALENDAR'),
   pluginRow('music', 'PLUGIN_MUSIC'),
   pluginRow('phone', 'PLUGIN_PHONE'),
@@ -82,22 +77,17 @@ const KIND_WORDS: Record<ProviderKind, string> = {
   readings: 'complication readings',
 };
 
-/** The key in the providers list that holds the calendar's hosts rather than a kind's providers. */
-const HOSTS_KEY = 'calendarHosts';
-
 /**
- * The message key that says a face has a kind at all. Stocks, now playing, phone battery, crypto,
- * and the readings have none here, since their define already needs every key they use.
+ * The message key that says a face has a kind at all. Stocks, the calendar, now playing, phone
+ * battery, crypto, and the readings have none here, since their define already needs every key they use.
  */
-export const FEATURE_KEYS: Readonly<Record<'weather' | 'calendar', string>> = {
+export const FEATURE_KEYS: Readonly<Record<'weather', string>> = {
   weather: 'WEATHER_REQUEST',
-  calendar: 'CALENDAR_STRIP',
 };
 
 /** The feature that brings each kind's feature key, as a face imports it, for the line that says to pass it. */
 const KIND_FEATURES: Readonly<Record<keyof typeof FEATURE_KEYS, string>> = {
   weather: 'weather from ts/weather/feature',
-  calendar: 'calendar from ts/calendar/feature',
 };
 
 /** True for a kind with a feature key, which is every kind but the plugin only ones. */
@@ -106,7 +96,7 @@ function hasFeatureKey(kind: ProviderKind): kind is keyof typeof FEATURE_KEYS {
 }
 
 /** A face's checked providers list. A kind it leaves out is missing. */
-export type ProviderLists = Partial<Record<ProviderKind | 'calendarHosts', string[]>>;
+export type ProviderLists = Partial<Record<ProviderKind, string[]>>;
 
 /**
  * What a kind's list makes of it.
@@ -193,15 +183,13 @@ export function providersOffered(kind: ProviderKind, list: readonly string[] | u
   return rowsFor(kind).filter((provider) => list === undefined || list.includes(provider.name));
 }
 
-/** A list of text, each entry once. Empty is refused unless the caller checks that itself. */
-function readList(value: unknown, face: string, key: string, allowEmpty: boolean): string[] {
+/** A list of text, each entry once. Empty is refused. */
+function readList(value: unknown, face: string, key: string): string[] {
   if (!Array.isArray(value) || !value.every((entry) => typeof entry === 'string')) {
-    const example = key === HOSTS_KEY ? '["google.com"]' : '["openmeteo"]';
-
-    throw new ToolError(`${face}'s appinfo providers.${key} has to be a list of names as text, as in ${example}`);
+    throw new ToolError(`${face}'s appinfo providers.${key} has to be a list of names as text, as in ["openmeteo"]`);
   }
 
-  if (value.length === 0 && !allowEmpty) {
+  if (value.length === 0) {
     throw new ToolError(`${face}'s appinfo providers.${key} is empty. List at least one provider, or leave ${key} out`);
   }
 
@@ -292,44 +280,11 @@ function checkSelectKey(kind: ProviderKind, list: string[], face: string, declar
   }
 }
 
-// a host name in lowercase with at least one dot, each label letters, digits, and inner hyphens
-const HOST_NAME = /^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/;
-
-/** Refuses calendar hosts that mean nothing for the face's calendar, or that the phone cannot match. */
-function checkHosts(hosts: string[], calendar: string[] | undefined, face: string): void {
-  // the hosts only say where an iCal link can reach, so they need the link on offer
-  if (calendar !== undefined && !calendar.includes('ical')) {
-    throw new ToolError(`${face}'s appinfo lists providers.${HOSTS_KEY}, but providers.calendar does not offer ical, so no iCal link would use them. Add "ical" to the calendar list, or take ${HOSTS_KEY} out`);
-  }
-
-  if (hosts.length === 0) {
-    throw new ToolError(`${face}'s appinfo providers.${HOSTS_KEY} is empty, which would let an iCal link reach no site at all. List the hosts its feeds come from, such as google.com, or leave ${HOSTS_KEY} out to let a link reach any site`);
-  }
-
-  for (const host of hosts) {
-    // the phone matches a feed's host by name, so an address never matches. an IPv6 one can come
-    // in its brackets, as a link writes it. the lowercase form is tested, so a host such as
-    // Example.123 is refused as an address straight away rather than told to be lowercase first
-    if (net.isIP(host.replace(/^\[(.*)\]$/, '$1')) !== 0 || (HOST_NAME.test(host.toLowerCase()) && /\.[0-9]+$/.test(host))) {
-      throw new ToolError(`${face}'s appinfo providers.${HOSTS_KEY} holds ${host}, which is an IP address. The phone matches host names only, so list the feed's host name instead`);
-    }
-
-    if (host !== host.toLowerCase() && HOST_NAME.test(host.toLowerCase())) {
-      throw new ToolError(`${face}'s appinfo providers.${HOSTS_KEY} holds ${host}. Write it in lowercase, as ${host.toLowerCase()}, since the phone matches hosts in lowercase`);
-    }
-
-    if (!HOST_NAME.test(host)) {
-      throw new ToolError(`${face}'s appinfo providers.${HOSTS_KEY} holds ${host}, which is not a bare host name. Write the host alone in lowercase, with no scheme, path, port, or wildcard. A host covers its subdomains, so google.com takes in calendar.google.com`);
-    }
-  }
-}
-
 /**
  * Reads and checks the `providers` list in a face's appinfo.
  *
- * The build stops on a list that does not read, a kind or a name the table does not have, a list and a
- * plugin define that disagree, and calendar hosts that are empty, mean nothing for the face's calendar,
- * or are not bare host names. The phone build reads the list before the build knows every message key
+ * The build stops on a list that does not read, a kind or a name the table does not have, and a list
+ * and a plugin define that disagree. The phone build reads the list before the build knows every message key
  * the face's features bring, so the checks against the keys wait for checkProviderKeys.
  *
  * @param config The face's appinfo, read for providers.
@@ -348,15 +303,21 @@ export function readProviders(config: { providers?: unknown; messageKeys?: unkno
     throw new ToolError(`${face}'s appinfo providers has to be a map of kind to a list of providers, as in "providers": { "weather": ["openmeteo"] }`);
   }
 
-  const known: string[] = [...PROVIDER_KINDS, HOSTS_KEY];
+  const known: string[] = [...PROVIDER_KINDS];
   const lists: ProviderLists = {};
 
   for (const [key, value] of Object.entries(raw)) {
+    // calendarHosts names the hosts for a face's own iCal link, and the calendar comes only from a
+    // plugin, so the refusal says what to do instead
+    if (key === 'calendarHosts') {
+      throw new ToolError(`${face}'s appinfo lists providers.calendarHosts, the hosts for an iCal link, but the calendar comes only from a Pebble app plugin, such as Calendar Enhanced + iCal for a feed. Take calendarHosts out of providers`);
+    }
+
     if (!known.includes(key)) {
       throw new ToolError(`${face}'s appinfo providers names ${key}, which is not a kind it knows. The kinds are ${sentenceList(known)}`);
     }
 
-    lists[key as keyof ProviderLists] = readList(value, face, key, key === HOSTS_KEY);
+    lists[key as keyof ProviderLists] = readList(value, face, key);
   }
 
   const kindsOn = pluginKindsOn(defines);
@@ -367,10 +328,6 @@ export function readProviders(config: { providers?: unknown; messageKeys?: unkno
     if (list) {
       checkKind(kind, list, face, kindsOn);
     }
-  }
-
-  if (lists.calendarHosts) {
-    checkHosts(lists.calendarHosts, lists.calendar, face);
   }
 
   return lists;
@@ -402,10 +359,10 @@ export function checkSelectKeys(providers: ProviderLists, messageKeys: unknown, 
 /**
  * Refuses a providers list the face's message keys cannot back.
  *
- * A list for a kind the face has no feature key for offers providers for nothing, and so do calendar
- * hosts without `CALENDAR_STRIP`. A plugin only list keeps no choice on the watch, so the kind's
- * select key beside it is refused. The keys are the whole list the build writes, the face's own and
- * the ones its features and defines bring, so a face that passes a kind's feature passes the first two.
+ * A list for a kind the face has no feature key for offers providers for nothing. A plugin only list
+ * keeps no choice on the watch, so the kind's select key beside it is refused. The keys are the whole
+ * list the build writes, the face's own and the ones its features and defines bring, so a face that
+ * passes a kind's feature passes the first.
  *
  * @param providers The face's checked providers list, from readProviders.
  * @param messageKeys The message keys the manifest carries, a list or a map.
@@ -420,10 +377,6 @@ export function checkProviderKeys(providers: ProviderLists, messageKeys: unknown
     if (list) {
       checkKindKeys(kind, list, face, declared);
     }
-  }
-
-  if (providers.calendarHosts && !declared.has('CALENDAR_STRIP')) {
-    throw new ToolError(`${face}'s appinfo lists providers.${HOSTS_KEY} without the CALENDAR_STRIP message key, so the face has no calendar to fetch from them. Pass ${KIND_FEATURES.calendar} in startPebbleApp's features, which brings the key, or take providers.${HOSTS_KEY} out`);
   }
 }
 

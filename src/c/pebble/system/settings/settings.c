@@ -397,9 +397,6 @@ static void take_plugin_source(const SettingsSchema *head)
 #if PLUGIN_SOURCE_KEEPS_WEATHER
     check_doubled(head, &MESSAGE_KEY_WEATHER_PROVIDER, "WEATHER_PROVIDER");
 #endif
-#if PLUGIN_SOURCE_KEEPS_CALENDAR
-    check_doubled(head, &MESSAGE_KEY_CALENDAR_SOURCE, "CALENDAR_SOURCE");
-#endif
 }
 #endif
 

@@ -1,28 +1,24 @@
 /**
  * @file plugin_source.spec.c
- * @brief Host tests for the framework's plugin source schema, built with every kind on and their
- * defaults at the longest the watch keeps.
+ * @brief Host tests for the framework's plugin source schema, built with the weather choice kept and
+ * its default at the longest the watch keeps.
  *
  * settings.c builds its field table from PLUGIN_SOURCE_FIELDS, so this file builds the same one. What
- * is worth pinning is that a default at the limit still builds and is kept whole, that each kind's
- * field rides its own key, and that a saved blob of either size the watch has kept reads with the
- * wearer's picks. The defaults that have to stop the build sit in tests/c/spec/stops/.
+ * is worth pinning is that a default at the limit still builds and is kept whole, that the field rides
+ * the weather's own key, and that a saved blob of either size the watch has kept reads with the
+ * wearer's pick. The defaults that have to stop the build sit in tests/c/spec/stops/.
  */
 #include "unity.h"
 
 #include <stdint.h>
 
-/// stand-ins for the SDK's message keys, which the field table names by address
+/// a stand-in for the SDK's message key, which the field table names by address
 uint32_t MESSAGE_KEY_WEATHER_PROVIDER = 10;
-uint32_t MESSAGE_KEY_CALENDAR_SOURCE = 11;
 
 #define PLUGIN_WEATHER 1
 #define HAS_MESSAGE_KEY_WEATHER_PROVIDER 1
-#define PLUGIN_CALENDAR 1
-#define HAS_MESSAGE_KEY_CALENDAR_SOURCE 1
-// 11 and 7 characters, the most each buffer keeps with its end
+// 11 characters, the most the buffer keeps with its end
 #define PLUGIN_SOURCE_WEATHER_DEFAULT "weatherabcd"
-#define PLUGIN_SOURCE_CALENDAR_DEFAULT "calenda"
 
 #include "system/settings/plugin_source.h"
 #include "text/cstring_fit.h"
@@ -34,7 +30,11 @@ void tearDown(void) {}
 
 static const SettingField s_fields[] = { PLUGIN_SOURCE_FIELDS };
 
-/** Gives every field its default the way settings.c does before a read, with the rest of the blob cleared. */
+/**
+ * @brief Gives every field its default the way settings.c does before a read, with the rest of the
+ * blob cleared.
+ * @param settings The settings to fill.
+ */
 static void apply_defaults(PluginSourceSettings *settings)
 {
     memset(settings, 0, sizeof(*settings));
@@ -46,8 +46,13 @@ static void apply_defaults(PluginSourceSettings *settings)
 }
 
 /**
- * Reads a saved blob over the defaults the way settings.c does. A size under the first release's or
- * over the struct is refused, and a shorter blob leaves the bytes past its end on their defaults.
+ * @brief Reads a saved blob over the defaults the way settings.c does. A size under the first
+ * release's or over the struct is refused, and a shorter blob leaves the bytes past its end on their
+ * defaults.
+ * @param settings The settings to read into, already on their defaults.
+ * @param saved The saved bytes.
+ * @param size How many bytes were saved.
+ * @return False for a size settings.c would refuse.
  */
 static bool read_saved(PluginSourceSettings *settings, const uint8_t *saved, size_t size)
 {
@@ -70,32 +75,21 @@ void test_weather_default_at_the_limit_is_kept_whole(void)
     TEST_ASSERT_EQUAL_STRING("weatherabcd", settings.weather);
 }
 
-/** @brief A 7 character calendar default is kept whole too. */
-void test_calendar_default_at_the_limit_is_kept_whole(void)
-{
-    PluginSourceSettings settings = {0};
-
-    cstring_fit((char *)&settings + s_fields[1].offset, s_fields[1].default_str, s_fields[1].size);
-
-    TEST_ASSERT_EQUAL_STRING("calenda", settings.calendar);
-}
-
-/** @brief Each kind's field rides its own select key, or a save of one source would land in another's buffer. */
-void test_each_field_rides_its_own_key(void)
+/** @brief The one field rides the weather's select key, or a save of the weather source would land nowhere. */
+void test_the_field_rides_the_weather_key(void)
 {
     size_t result = sizeof(s_fields) / sizeof(s_fields[0]);
 
-    TEST_ASSERT_EQUAL_size_t(2, result);
+    TEST_ASSERT_EQUAL_size_t(1, result);
     TEST_ASSERT_EQUAL_PTR(&MESSAGE_KEY_WEATHER_PROVIDER, s_fields[0].message_key);
-    TEST_ASSERT_EQUAL_PTR(&MESSAGE_KEY_CALENDAR_SOURCE, s_fields[1].message_key);
-    TEST_ASSERT_EQUAL_UINT16(13, s_fields[1].offset);
+    TEST_ASSERT_EQUAL_UINT16(1, s_fields[0].offset);
 }
 
 /**
- * @brief A 21 byte version 1 blob reads with the wearer's weather and calendar picks.
+ * @brief A 21 byte version 1 blob, holding a calendar pick after the weather, reads with the weather pick.
  *
- * The watch keeps the blob through a face update. Turning that save away would drop the picks and
- * mark the watch fresh, which loses them in the reinstall the copy on the watch is there for.
+ * The watch keeps the blob through a face update. Turning that save away would drop the pick and
+ * mark the watch fresh, which loses it in the reinstall the copy on the watch is there for.
  */
 void test_version_1_blob_keeps_the_weather_choice(void)
 {
@@ -111,11 +105,11 @@ void test_version_1_blob_keeps_the_weather_choice(void)
     TEST_ASSERT_TRUE(result);
     TEST_ASSERT_EQUAL_UINT8(1, settings.version);
     TEST_ASSERT_EQUAL_STRING("plugin", settings.weather);
-    TEST_ASSERT_EQUAL_STRING("plugin", settings.calendar);
 }
 
 /**
- * @brief A 35 byte version 2 blob, holding a stock pick in its last bytes, reads with the weather pick.
+ * @brief A 35 byte version 2 blob, holding calendar and stock picks after the weather, reads with the
+ * weather pick.
  *
  * A struct shorter than the saved blob would turn the save away, reset the weather choice, and mark
  * the watch fresh on every face that keeps one.
@@ -134,15 +128,13 @@ void test_version_2_blob_keeps_the_weather_choice(void)
 
     TEST_ASSERT_TRUE(result);
     TEST_ASSERT_EQUAL_STRING("openmeteo", settings.weather);
-    TEST_ASSERT_EQUAL_STRING("ical", settings.calendar);
 }
 
 int main(void)
 {
     UNITY_BEGIN();
     RUN_TEST(test_weather_default_at_the_limit_is_kept_whole);
-    RUN_TEST(test_calendar_default_at_the_limit_is_kept_whole);
-    RUN_TEST(test_each_field_rides_its_own_key);
+    RUN_TEST(test_the_field_rides_the_weather_key);
     RUN_TEST(test_version_1_blob_keeps_the_weather_choice);
     RUN_TEST(test_version_2_blob_keeps_the_weather_choice);
     return UNITY_END();

@@ -12,7 +12,7 @@
 
 import { describe, test, expect, beforeEach, afterEach, vi } from 'vitest';
 import { faceProvidersFor } from './narrow';
-import { calendarSection, locationSection, weatherSection } from '../pkjs/config-builder';
+import { locationSection, weatherSection } from '../pkjs/config-builder';
 import { heading, select } from '../pkjs/config-rows';
 import { collectDefaults } from '../pkjs/app';
 import { settingsSnapshot } from '../pkjs/settings-store';
@@ -23,13 +23,12 @@ import type { SettlePages, WrittenProviders } from './narrow';
 // the builder's weather lead line, which sits right above the Data Source select
 const LEAD_LINE = 'Choose where your watch pulls its weather data. Open-Meteo works right out of the box with no setup required.';
 
-/** A page built the way a face with the builder's weather, location, and calendar sections builds it. */
+/** A page built the way a face with the builder's weather and location sections builds it. */
 function builderPage(): ClayConfigItem[] {
   return [
     heading('Face'),
     locationSection({ location: {} }) as ClayConfigItem,
     weatherSection({ weather: {}, temperature: {} }) as ClayConfigItem,
-    calendarSection({ calendar: {} }) as ClayConfigItem,
     { type: 'submit', defaultValue: 'Save' },
   ];
 }
@@ -257,15 +256,6 @@ describe('narrow with the plugin alone', () => {
     expect(result).toEqual([{ type: 'text', defaultValue: 'Weather comes from the Pebble app.', pluginSourceRows: 'weather' }]);
   });
 
-  /** The calendar comes from the plugin alone, so an iCal link left on the page asks for something nothing fetches. */
-  test('puts the anchor in the iCal link\'s place and takes its lead line off', () => {
-    const providers = faceProvidersFor(written({ calendar: ['plugin'] }));
-
-    const result = providers.narrow(builderPage()).find((item) => item.items?.some((row) => row.pluginSourceRows === 'calendar'));
-
-    expect(result?.items).toEqual([heading('Calendar Preferences'), { type: 'text', pluginSourceRows: 'calendar' }]);
-  });
-
   /** A face's own condition on the weather picker would hide its row for good once the picker is gone. */
   test('settles a condition on the picker against the plugin', () => {
     const page: ClayConfigItem[] = [
@@ -285,17 +275,8 @@ describe('narrow with the plugin alone', () => {
 
 describe('narrow on the face\'s own page', () => {
   /** A kind the face leaves out keeps every provider it has. */
-  test('leaves a kind the face does not list exactly as it was', () => {
-    const providers = faceProvidersFor(written({ calendar: ['plugin'] }));
-
-    const result = providers.narrow(builderPage()).slice(0, 3);
-
-    expect(result).toEqual(builderPage().slice(0, 3));
-  });
-
-  /** A calendar offering its iCal link gets what it needs from the plugin source page, so a list holding the link changes nothing here. */
-  test('leaves the calendar alone for a list holding the iCal link', () => {
-    const providers = faceProvidersFor(written({ calendar: ['plugin', 'ical'] }));
+  test('leaves the weather exactly as it was for a face that lists none', () => {
+    const providers = faceProvidersFor(written({}));
 
     const result = providers.narrow(builderPage());
 
@@ -318,7 +299,7 @@ describe('defaults', () => {
   test('fills nothing for a plugin only kind', () => {
     const defaults: Record<string, unknown> = {};
 
-    faceProvidersFor(written({ weather: ['plugin'], calendar: ['plugin'] })).defaults(defaults, []);
+    faceProvidersFor(written({ weather: ['plugin'] })).defaults(defaults, []);
 
     expect(defaults).toEqual({});
   });
@@ -341,7 +322,7 @@ describe('settle', () => {
     const defaults = collectDefaults(narrowed);
 
     providers.defaults(defaults, narrowed);
-    return { own, ownDefaults: collectDefaults(own), narrowed, defaults };
+    return { own, narrowed, defaults };
   }
 
   /** A saved provider the page no longer offers shows a blank select and fetches from a site the manifest dropped. */
@@ -425,14 +406,13 @@ describe('settle', () => {
   });
 
   /**
-   * A face that moved its weather and calendar to the plugin alone kept the old provider, key,
-   * location, and link saved. The first save from the page dropped them all, which read as changed
-   * settings and forced a refetch.
+   * A face that moved its weather to the plugin alone kept the old provider, key, and location saved.
+   * The first save from the page dropped them all, which read as changed settings and forced a refetch.
    */
   test('deletes the saved values of a plugin only kind\'s custom rows, so the first save changes no setting', () => {
-    const providers = faceProvidersFor(written({ weather: ['plugin'], calendar: ['plugin'] }));
+    const providers = faceProvidersFor(written({ weather: ['plugin'] }));
     const pages = pagesFor(providers, builderPage());
-    const settings: Record<string, unknown> = { WEATHER_PROVIDER: 'owm', WEATHER_API_KEY: 'abc', WEATHER_TEMPERATURE_UNIT: 1, LOCATION_USE_GPS: true, LOCATION_NAME: 'Paris', CALENDAR_ICS_URL: 'https://example.com/a.ics' };
+    const settings: Record<string, unknown> = { WEATHER_PROVIDER: 'owm', WEATHER_API_KEY: 'abc', WEATHER_TEMPERATURE_UNIT: 1, LOCATION_USE_GPS: true, LOCATION_NAME: 'Paris' };
     const onPage = new Set(rowsOf(pages.narrowed).map((item) => item.messageKey));
 
     const changed = providers.settle(settings, pages);
@@ -516,7 +496,7 @@ describe('page', () => {
 
   /** The anchor shows as an empty row once the plugin source page has put its notes after it. */
   test('takes off the anchors the first pass left, and keeps a face\'s own marked row', () => {
-    const providers = faceProvidersFor(written({ weather: ['plugin'], calendar: ['plugin'] }));
+    const providers = faceProvidersFor(written({ weather: ['plugin'] }));
     const page = providers.narrow(builderPage());
 
     page.push({ type: 'text', defaultValue: 'Now playing comes from the Pebble app.', pluginSourceRows: 'music' });

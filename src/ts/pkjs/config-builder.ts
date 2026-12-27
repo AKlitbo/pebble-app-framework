@@ -73,9 +73,6 @@ export interface ConfigBuilderOptions {
    * reads it through KNOWN_WIND_UNIT. */
   wind?: unknown;
   battery?: { label?: string; description?: string };
-  /** The calendar feed: the private iCal link. description replaces the lead line, and items adds a
-   * face's own controls under it, such as reminders its watch buzzes for. */
-  calendar?: { description?: string; items?: ClayConfigItem[] };
   layoutSections?: ClayConfigItem[];
 }
 
@@ -564,48 +561,6 @@ export function weatherSection(options: ConfigBuilderOptions): ClayConfigItem | 
 }
 
 /**
- * The Calendar section: the private iCal link the phone fetches events from.
- *
- * @param options The per-section description, read for calendar.
- * @return The section, or null for a face that shows no calendar.
- */
-export function calendarSection(options: ConfigBuilderOptions): ClayConfigItem | null {
-  if (!options.calendar) {
-    return null;
-  }
-
-  return {
-    'type': 'section',
-    'items': [
-      {
-        'type': 'heading',
-        'defaultValue': 'Calendar Preferences',
-      },
-      // the lead line and the link only mean something for an iCal link, so both hide while the
-      // events come from a Pebble app plugin. the source select a face built with plugin sources
-      // adds goes under the heading, above them
-      {
-        'type': 'text',
-        'defaultValue': options.calendar.description || 'Paste your private iCal link below to show your upcoming events.',
-        'pluginSourceHides': 'CALENDAR_SOURCE',
-      },
-      {
-        'type': 'input',
-        'messageKey': 'CALENDAR_ICS_URL',
-        'label': 'iCal URL',
-        'pluginSourceHides': 'CALENDAR_SOURCE',
-        'description': 'Paste any calendar\'s private iCal (.ics) address. Google Calendar: Settings and sharing, Integrate calendar, "Secret address in iCal format". Apple iCloud: share a calendar as Public. Outlook: publish the calendar. Treat the link like a password: anyone with it can read your calendar.',
-        'attributes': {
-          'placeholder': 'https://.../calendar.ics',
-          'maxlength': 512,
-        },
-      },
-      ...(options.calendar.items || []),
-    ],
-  };
-}
-
-/**
  * The lead line under the page heading: the face's own intro, or the default.
  *
  * A face that passes introWithoutWeather gets it in place of the intro on a page with no Weather
@@ -654,14 +609,12 @@ function headingText(options: ConfigBuilderOptions): string {
  * face that needs its own sections in between calls the builders it wants and lays them out itself.
  *
  * Some rows carry plugin source marks on every face. The `WEATHER_PROVIDER` select carries a
- * `pluginSource` mark. The weather's API key and unit rows, the Location Settings heading and its three
- * rows, the iCal lead line, and the iCal link carry `pluginSourceHides`, naming `WEATHER_PROVIDER` or
- * `CALENDAR_SOURCE`.
- * The weather lead line carries `pluginSourceLead`, naming `WEATHER_PROVIDER`, since it stays above the
- * select while a plugin is picked and only goes on a page with no select.
- * Clay ignores both, so the page is unchanged on a face without plugin sources. On a face built with
- * them, the weather and calendar features turn the marks into the Preferred Source option and hide
- * those rows while it is picked.
+ * `pluginSource` mark. The weather's API key and unit rows, and the Location Settings heading and its
+ * three rows, carry `pluginSourceHides`, naming `WEATHER_PROVIDER`. The weather lead line carries
+ * `pluginSourceLead`, naming `WEATHER_PROVIDER`, since it stays above the select while a plugin is
+ * picked and only goes on a page with no select. Clay ignores both, so the page is unchanged on a face
+ * without plugin sources. On a face built with them, the weather feature turns the marks into the
+ * Preferred Source option and hides those rows while it is picked.
  *
  * Top-level fields:
  *   heading, intro        page title and lead paragraph (both optional). The default title is
@@ -693,7 +646,6 @@ function headingText(options: ConfigBuilderOptions): string {
  *   weather     {}                               marker, adds the provider picker to the Weather section
  *   temperature {}                               marker, adds the unit dropdown to the Weather section
  *   wind        {}                               marker, adds the wind speed unit to the Weather section
- *   calendar    { description?, items? }         the iCal link, then a face's own calendar controls
  *
  * @param options The per-section description to build the page from.
  * @return The assembled Clay config array, ready to hand to Clay.
@@ -718,7 +670,7 @@ function buildConfig(options: ConfigBuilderOptions): ClayConfigItem[] {
   // the sources that need setting up come ahead of Health, whose defaults work untouched. Location
   // sits straight under Weather, so picking a weather plugin folds it away just below the select
   // that hides it
-  [weatherSection(options), locationSection(options), calendarSection(options), healthSection(options)].forEach((section) => {
+  [weatherSection(options), locationSection(options), healthSection(options)].forEach((section) => {
     if (section) {
       config.push(section);
     }

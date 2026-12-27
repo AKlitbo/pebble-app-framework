@@ -17,30 +17,27 @@ import { PLUGIN_KINDS } from './plugin-kinds';
 import { WEATHER_DOMAINS } from './permissions';
 import { WEATHER_PROVIDERS } from '../../ts/weather/weather';
 import { KEYED_WEATHER_PROVIDERS } from '../../ts/plugin-sources/weather-driver';
-import buildConfig, { weatherSection } from '../../ts/pkjs/config-builder';
-import { CALENDAR_SOURCE_SELECT, CALENDAR_TEXTS } from '../../ts/plugin-sources/calendar';
-import { pluginSourcePage } from '../../ts/plugin-sources/page';
-import { CALENDAR_STANDARD } from '../../ts/plugin-sources/standard';
+import { weatherSection } from '../../ts/pkjs/config-builder';
 import { faceProvidersFor } from '../../ts/face-providers/narrow';
 import { allItems } from '../../ts/clay/rows';
 import type { ClayConfigItem } from '../../ts/clay/types';
 
 const TS = path.join(import.meta.dirname, '..', '..', 'ts');
 
-// the header holding the buffers the watch keeps each source choice in
+// the header holding the buffer the watch keeps the weather source choice in
 const PLUGIN_SOURCE_H = path.join(import.meta.dirname, '..', '..', 'c', 'pebble', 'system', 'settings', 'plugin_source.h');
 
-// every key a face with weather, the calendar, and both select keys declares
-const ALL_KEYS = ['WEATHER_REQUEST', 'WEATHER_TEMPERATURE', 'WEATHER_CONDITIONS', 'WEATHER_OK', 'WEATHER_PROVIDER', 'CALENDAR_STRIP', 'CALENDAR_SOURCE'];
+// every key a face with weather, the calendar, and the weather's select key declares
+const ALL_KEYS = ['WEATHER_REQUEST', 'WEATHER_TEMPERATURE', 'WEATHER_CONDITIONS', 'WEATHER_OK', 'WEATHER_PROVIDER', 'CALENDAR_STRIP', 'CALENDAR_REQUEST'];
 
 /** An appinfo with every feature key and the given providers. */
 function appinfo(providers: unknown, messageKeys: string[] = ALL_KEYS): { providers: unknown; messageKeys: string[] } {
   return { providers, messageKeys };
 }
 
-/** The keys a face with no select keys declares, for the plugin only lists. */
+/** The keys a face with no select key declares, for the plugin only lists. */
 function withoutSelects(): string[] {
-  return ALL_KEYS.filter((key) => key !== 'WEATHER_PROVIDER' && key !== 'CALENDAR_SOURCE');
+  return ALL_KEYS.filter((key) => key !== 'WEATHER_PROVIDER');
 }
 
 /** The table's sites for one kind, each once. */
@@ -87,27 +84,6 @@ function narrowedWeatherDefault(list: string[]): unknown {
   return allItems(narrowed).find((item) => item.messageKey === 'WEATHER_PROVIDER')?.defaultValue;
 }
 
-/**
- * The default the calendar's Calendar Source select shows once the page has opened, on a phone with a
- * calendar plugin. The page hook puts the select in, so it is read off the page the hook gives back.
- */
-function openedCalendarDefault(list: string[] | undefined): unknown {
-  const page = list ? faceProvidersFor({ calendar: { offered: list, needsKey: false } }).narrow(buildConfig({ calendar: {} })) : buildConfig({ calendar: {} });
-  const opened = pluginSourcePage(page, {
-    selectKey: 'CALENDAR_SOURCE',
-    category: 'calendar',
-    item: 'event',
-    plugins: [{ uuid: 'calendar-uuid', name: 'Calendar', sources: [{ category: 'calendar', items: ['event'], properties: { name: ['shortText'], starts_at: ['timestamp'] } }] }],
-    messageKeys: { CALENDAR_SOURCE: 1, CALENDAR_ICS_URL: 2 },
-    state: { pluginUuid: null, lastError: null, lastEmpty: false },
-    standard: CALENDAR_STANDARD,
-    texts: CALENDAR_TEXTS,
-    insert: { select: CALENDAR_SOURCE_SELECT, anchorKey: 'CALENDAR_ICS_URL' },
-  });
-
-  return allItems(opened).find((item) => item.messageKey === 'CALENDAR_SOURCE')?.defaultValue;
-}
-
 /** The options a select in a section offers, by its message key. */
 function optionsOf(section: ClayConfigItem | null, key: string): { label: string; value: string }[] {
   const select = section?.items?.find((item) => item.messageKey === key);
@@ -118,11 +94,11 @@ function optionsOf(section: ClayConfigItem | null, key: string): { label: string
 describe('readProviders', () => {
   /** A face's lists come back as written, so the permissions narrow to exactly what it named. */
   test('gives back the lists a face writes', () => {
-    const config = appinfo({ weather: ['plugin', 'openmeteo'], stocks: ['plugin'], calendar: ['ical'], calendarHosts: ['google.com'] });
+    const config = appinfo({ weather: ['plugin', 'openmeteo'], stocks: ['plugin'], calendar: ['plugin'] });
 
-    const result = readProviders(config, 'my-face', { PLUGIN_WEATHER: 1, PLUGIN_STOCKS: 1 });
+    const result = readProviders(config, 'my-face', { PLUGIN_WEATHER: 1, PLUGIN_STOCKS: 1, PLUGIN_CALENDAR: 1 });
 
-    expect(result).toEqual({ weather: ['plugin', 'openmeteo'], stocks: ['plugin'], calendar: ['ical'], calendarHosts: ['google.com'] });
+    expect(result).toEqual({ weather: ['plugin', 'openmeteo'], stocks: ['plugin'], calendar: ['plugin'] });
   });
 
   /** A list written without its map around it would be read key by key into nonsense. */
@@ -136,7 +112,7 @@ describe('readProviders', () => {
   test('refuses a kind it does not know, such as stock', () => {
     const call = () => readProviders(appinfo({ stock: ['plugin'] }), 'my-face', {});
 
-    expect(call).toThrow("my-face's appinfo providers names stock, which is not a kind it knows. The kinds are weather, stocks, calendar, music, phone, crypto, readings, and calendarHosts");
+    expect(call).toThrow("my-face's appinfo providers names stock, which is not a kind it knows. The kinds are weather, stocks, calendar, music, phone, crypto, and readings");
   });
 
   /** A list that does not read as names leaves the build guessing what the face meant to offer. */
@@ -158,13 +134,14 @@ describe('readProviders', () => {
     expect(call).toThrow("my-face's appinfo providers.weather names openweather, which is not a weather provider. The weather providers are openmeteo, owm, weatherapi, and plugin");
   });
 
-  /** Stocks, now playing, and phone battery come only from a plugin, so any other name is one the phone has no code for. */
+  /** Stocks, the calendar, now playing, and phone battery come only from a plugin, so any other name is one the phone has no code for. */
   test.each([
     ['stocks', 'yahoo', 'stocks'],
+    ['calendar', 'ical', 'the calendar'],
     ['music', 'spotify', 'now playing'],
     ['phone', 'spotify', 'phone battery'],
   ])('refuses anything but plugin for %s', (kind, name, words) => {
-    const call = () => readProviders(appinfo({ [kind]: ['plugin', name] }), 'my-face', { PLUGIN_STOCKS: 1, PLUGIN_MUSIC: 1, PLUGIN_PHONE: 1 });
+    const call = () => readProviders(appinfo({ [kind]: ['plugin', name] }), 'my-face', { PLUGIN_STOCKS: 1, PLUGIN_CALENDAR: 1, PLUGIN_MUSIC: 1, PLUGIN_PHONE: 1 });
 
     expect(call).toThrow(`my-face's appinfo providers.${kind} names ${name}, but ${words} comes only from a plugin, so its list can only be ["plugin"]`);
   });
@@ -192,9 +169,9 @@ describe('readProviders', () => {
 
   /** A define whose list never offers the plugin ships the plugin code with nothing on the page to pick it. */
   test('refuses a define on with a list lacking plugin', () => {
-    const call = () => readProviders(appinfo({ calendar: ['ical'] }), 'my-face', { PLUGIN_CALENDAR: 1 });
+    const call = () => readProviders(appinfo({ weather: ['openmeteo'] }), 'my-face', { PLUGIN_WEATHER: 1 });
 
-    expect(call).toThrow("my-face's appinfo defines PLUGIN_CALENDAR, but providers.calendar does not list plugin");
+    expect(call).toThrow("my-face's appinfo defines PLUGIN_WEATHER, but providers.weather does not list plugin");
   });
 
   /** A plugin only face without its select keys is the shape the refusal asks for, so it has to build. */
@@ -206,53 +183,11 @@ describe('readProviders', () => {
     expect(result).toEqual({ weather: ['plugin'], calendar: ['plugin'] });
   });
 
-  /** Hosts only say where an iCal link reaches, so beside a calendar that offers no link they mean nothing. */
-  test('refuses calendarHosts beside a calendar list without ical', () => {
-    const config = appinfo({ calendar: ['plugin'], calendarHosts: ['google.com'] }, withoutSelects());
+  /** A face that listed hosts for its own iCal link has to hear that the link is gone and what to do instead, not that calendarHosts is an unknown kind. */
+  test('refuses calendarHosts, naming the plugin app for an iCal feed', () => {
+    const call = () => readProviders(appinfo({ calendarHosts: ['google.com'] }), 'my-face', {});
 
-    const call = () => readProviders(config, 'my-face', { PLUGIN_CALENDAR: 1 });
-
-    expect(call).toThrow("my-face's appinfo lists providers.calendarHosts, but providers.calendar does not offer ical");
-  });
-
-  /** With no calendar list the face offers its iCal link, so the hosts are what narrow it. */
-  test('takes calendarHosts beside no calendar list', () => {
-    const config = appinfo({ calendarHosts: ['google.com', 'icloud.com'] });
-
-    const result = readProviders(config, 'my-face', {});
-
-    expect(result).toEqual({ calendarHosts: ['google.com', 'icloud.com'] });
-  });
-
-  /** A face meaning any site that wrote [] would ship a calendar that could reach nothing. */
-  test.each([
-    ['beside a list holding ical', { calendar: ['plugin', 'ical'], calendarHosts: [] }, { PLUGIN_CALENDAR: 1 }],
-    ['beside no calendar list', { calendarHosts: [] }, {}],
-  ])('refuses an empty calendarHosts %s', (_name, providers, defines) => {
-    const call = () => readProviders(appinfo(providers), 'my-face', defines);
-
-    expect(call).toThrow("my-face's appinfo providers.calendarHosts is empty, which would let an iCal link reach no site at all. List the hosts its feeds come from, such as google.com, or leave calendarHosts out to let a link reach any site");
-  });
-
-  /** The phone matches a bare host name, so anything else lists a host no feed ever matches. */
-  test.each([['https://calendar.google.com'], ['calendar.google.com/'], ['*.google.com'], ['localhost'], ['calendar.google.com:443']])('refuses %s as a calendar host', (host) => {
-    const call = () => readProviders(appinfo({ calendarHosts: [host] }), 'my-face', {});
-
-    expect(call).toThrow(`my-face's appinfo providers.calendarHosts holds ${host}, which is not a bare host name`);
-  });
-
-  /** The phone matches hosts by name, so a feed on an address could never be let through. */
-  test.each([['192.168.1.10'], ['2001:db8::1'], ['[2001:db8::1]'], ['Example.123']])('refuses the IP address %s as a calendar host', (host) => {
-    const call = () => readProviders(appinfo({ calendarHosts: [host] }), 'my-face', {});
-
-    expect(call).toThrow(`my-face's appinfo providers.calendarHosts holds ${host}, which is an IP address. The phone matches host names only`);
-  });
-
-  /** A host written with capitals would be refused as not a host name, which leaves the face developer hunting for what is wrong with it. */
-  test('tells an uppercase host to be written in lowercase', () => {
-    const call = () => readProviders(appinfo({ calendarHosts: ['Google.com'] }), 'my-face', {});
-
-    expect(call).toThrow("my-face's appinfo providers.calendarHosts holds Google.com. Write it in lowercase, as google.com");
+    expect(call).toThrow("my-face's appinfo lists providers.calendarHosts, the hosts for an iCal link, but the calendar comes only from a Pebble app plugin, such as Calendar Enhanced + iCal for a feed. Take calendarHosts out of providers");
   });
 });
 
@@ -263,8 +198,6 @@ describe('checkProviderKeys', () => {
    */
   test.each([
     ['weather', { weather: ['openmeteo'] }, 'WEATHER_REQUEST', 'weather from ts/weather/feature'],
-    ['calendar', { calendar: ['ical'] }, 'CALENDAR_STRIP', 'calendar from ts/calendar/feature'],
-    ['calendarHosts', { calendarHosts: ['google.com'] }, 'CALENDAR_STRIP', 'calendar from ts/calendar/feature'],
   ])('refuses %s without its feature key', (kind, providers, key, feature) => {
     const keys = ALL_KEYS.filter((declared) => declared !== key);
     const lists = readProviders(appinfo(providers, keys), 'my-face', {});
@@ -278,7 +211,6 @@ describe('checkProviderKeys', () => {
   /** A plugin only face that keeps its select key logs the reset-field error at every launch. */
   test.each([
     ['weather', 'PLUGIN_WEATHER', 'WEATHER_PROVIDER'],
-    ['calendar', 'PLUGIN_CALENDAR', 'CALENDAR_SOURCE'],
   ])('refuses a plugin only %s list beside its select key', (kind, define, key) => {
     const lists = readProviders(appinfo({ [kind]: ['plugin'] }), 'my-face', { [define]: 1 });
 
@@ -289,7 +221,7 @@ describe('checkProviderKeys', () => {
 
   /** A face whose keys back every list it gives builds. */
   test('passes every kind with its keys', () => {
-    const lists = readProviders(appinfo({ weather: ['plugin', 'openmeteo'], stocks: ['plugin'], calendar: ['plugin', 'ical'], calendarHosts: ['google.com'] }), 'my-face', { PLUGIN_WEATHER: 1, PLUGIN_STOCKS: 1, PLUGIN_CALENDAR: 1 });
+    const lists = readProviders(appinfo({ weather: ['plugin', 'openmeteo'], stocks: ['plugin'], calendar: ['plugin'] }), 'my-face', { PLUGIN_WEATHER: 1, PLUGIN_STOCKS: 1, PLUGIN_CALENDAR: 1 });
 
     const call = () => checkProviderKeys(lists, ALL_KEYS, 'my-face');
 
@@ -343,14 +275,14 @@ describe('PROVIDERS', () => {
    * A narrowed face is held to its providers' own sites. OWM takes its UV, dew point, and forecast
    * from Open-Meteo, so an OWM row without open-meteo.com loses those readings with plugins on.
    */
-  test.each(PROVIDERS.filter((provider) => !provider.plugin && !provider.anySite).map((provider) => [provider.kind, provider.name, provider.sites]))('covers every host %s provider %s calls', (kind, name, sites) => {
+  test.each(PROVIDERS.filter((provider) => !provider.plugin).map((provider) => [provider.kind, provider.name, provider.sites]))('covers every host %s provider %s calls', (kind, name, sites) => {
     const result = hostsReachedBy(kind, name).filter((host) => !sites.some((site) => covers(site, host)));
 
     expect(result).toEqual([]);
   });
 
   /** A site its provider never calls shows on the install prompt of every face that lists it. */
-  test.each(PROVIDERS.filter((provider) => !provider.plugin && !provider.anySite).map((provider) => [provider.kind, provider.name, provider.sites]))('names only sites %s provider %s calls', (kind, name, sites) => {
+  test.each(PROVIDERS.filter((provider) => !provider.plugin).map((provider) => [provider.kind, provider.name, provider.sites]))('names only sites %s provider %s calls', (kind, name, sites) => {
     const hosts = hostsReachedBy(kind, name);
 
     const result = sites.filter((site) => !hosts.some((host) => covers(site, host)));
@@ -404,7 +336,7 @@ describe('pluginSourceDefaults', () => {
   test('gives a face with no list the defaults the framework page shows', () => {
     const result = pluginSourceDefaults({ PLUGIN_WEATHER: 1, PLUGIN_CALENDAR: 1, PLUGIN_STOCKS: 0 }, {});
 
-    expect(result).toEqual({ PLUGIN_SOURCE_WEATHER_DEFAULT: 'openmeteo', PLUGIN_SOURCE_CALENDAR_DEFAULT: 'ical' });
+    expect(result).toEqual({ PLUGIN_SOURCE_WEATHER_DEFAULT: 'openmeteo' });
     expect(weatherSection({ weather: {} })?.items?.find((item) => item.messageKey === 'WEATHER_PROVIDER')?.defaultValue).toBe('openmeteo');
   });
 
@@ -419,32 +351,20 @@ describe('pluginSourceDefaults', () => {
     expect(result).toBe(narrowedWeatherDefault(list));
   });
 
-  /** The calendar's select arrives with the page hook, so the watch's default has to match the select the opened page shows. */
-  test.each([
-    [undefined],
-    [['plugin', 'ical']],
-    [['ical', 'plugin']],
-  ])('gives a calendar list of %j the default the opened page shows', (list) => {
-    const result = pluginSourceDefaults({ PLUGIN_CALENDAR: 1 }, list ? { calendar: list } : {}).PLUGIN_SOURCE_CALENDAR_DEFAULT;
-
-    expect(result).toBe(openedCalendarDefault(list));
-  });
-
   /** A plugin only kind and one with no select keep no choice on the watch, so a default for either would ask the C for a field that is not there. */
   test('gives a plugin only kind, and one with no select, no default', () => {
-    const result = pluginSourceDefaults({ PLUGIN_WEATHER: 1, PLUGIN_CALENDAR: 1, PLUGIN_STOCKS: 1, PLUGIN_MUSIC: 1 }, { weather: ['plugin'], calendar: ['plugin', 'ical'], stocks: ['plugin'] });
+    const result = pluginSourceDefaults({ PLUGIN_WEATHER: 1, PLUGIN_CALENDAR: 1, PLUGIN_STOCKS: 1, PLUGIN_MUSIC: 1 }, { weather: ['plugin'], calendar: ['plugin'], stocks: ['plugin'] });
 
     // strict, since a key set to undefined still counts as one when the manifest decides whether to write the list
-    expect(result).toStrictEqual({ PLUGIN_SOURCE_CALENDAR_DEFAULT: 'ical' });
+    expect(result).toStrictEqual({});
   });
 
   /**
-   * The watch keeps each choice in a fixed buffer, so a provider name that does not fit is kept cut
+   * The watch keeps the choice in a fixed buffer, so a provider name that does not fit is kept cut
    * short. The phone then reads it back after a reinstall as a provider no page offers.
    */
   test.each([
     ['weather', 'PLUGIN_SOURCE_WEATHER_LEN'],
-    ['calendar', 'PLUGIN_SOURCE_CALENDAR_LEN'],
   ])('fits every %s value the page saves in the buffer the watch keeps it in', (kind, buffer) => {
     const size = watchBuffer(buffer);
 

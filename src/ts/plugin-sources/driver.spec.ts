@@ -14,8 +14,8 @@ describe('pluginOnly', () => {
   /** A mixed list read as the plugin alone would take away the custom provider the face offers. */
   test.each([
     ['the plugin alone', ['plugin'], true],
-    ['the plugin and a custom provider', ['plugin', 'ical'], false],
-    ['a custom provider alone', ['ical'], false],
+    ['the plugin and a custom provider', ['plugin', 'openmeteo'], false],
+    ['a custom provider alone', ['openmeteo'], false],
     ['an empty list', [], false],
     ['no list', undefined, false],
   ])('reads %s', (_label, listed, expected) => {

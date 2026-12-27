@@ -1,8 +1,8 @@
 # The Calendar Store
 
-The calendar store puts the wearer's next six events on the watch, each with its start, its end, whether it runs all day, a title, and a place. It reads any calendar that hands out a private iCal link, which covers Google, iCloud, and Outlook, with no account to sign into. The phone downloads the feed and does the hard part: repeating events, moved and cancelled meetings, and time zones. The watch keeps the result, saves it to flash, and asks for a fresh one on a schedule. A face starts the store, hands it a redraw function, and reads the events back.
+The calendar store puts the wearer's next six events on the watch, each with its start, its end, whether it runs all day, a title, and a place. The events come from a Pebble app plugin serving `calendar/event`, such as the Pebble app's own calendar, which reads the calendars on the phone, or Calendar Enhanced + iCal for an iCal feed. The watch keeps the agenda, saves it to flash, and asks for it again on a schedule. A face starts the store, hands it a redraw function, and reads the events back.
 
-The watch side lives in [`calendar_store.h`](../../src/c/pebble/io/stores/calendar_store.h) and [`calendar_store.c`](../../src/c/pebble/io/stores/calendar_store.c), and the strip is unpacked by [`calendar_wire.c`](../../src/c/core/wire/calendar_wire.c). The phone side is [`ical.ts`](../../src/ts/calendar/ical.ts) and [`feature.ts`](../../src/ts/calendar/feature.ts) under `src/ts/calendar/`. The polling deadlines, the tag byte on the saved copy, and the save that skips an unchanged agenda are shared with the other stores and covered in [How the Stores Work](stores.md).
+The watch side lives in [`calendar_store.h`](../../src/c/pebble/io/stores/calendar_store.h) and [`calendar_store.c`](../../src/c/pebble/io/stores/calendar_store.c), and the strip is unpacked by [`calendar_wire.c`](../../src/c/core/wire/calendar_wire.c). The phone side is [`feature.ts`](../../src/ts/calendar/feature.ts) under `src/ts/calendar/`, with the plugin mapping in [`calendar.ts`](../../src/ts/plugin-sources/calendar.ts) and its driver in [`calendar-driver.ts`](../../src/ts/plugin-sources/calendar-driver.ts), both under `src/ts/plugin-sources/`. The polling deadlines, the tag byte on the saved copy, and the save that skips an unchanged agenda are shared with the other stores and covered in [How the Stores Work](stores.md).
 
 ## Setting It Up
 
@@ -15,66 +15,21 @@ calendar_store_subscribe(redraw);
 
 `live`, `poll_min`, and `persist_key` mean the same as for every store, as [How the Stores Work](stores.md#the-shape-every-store-takes) covers, and a `CalendarSeed` pins a fixed agenda for screenshots. A store started with `live` false keeps that agenda, even one the face started live before.
 
-On the phone, the face lists `calendar` in the `features` it passes to `startPebbleApp` (see [The Phone Side](phone-side.md#features)), which brings the `CALENDAR_STRIP` and `CALENDAR_REQUEST` message keys, and declares `CALENDAR_ICS_URL` for the link. The settings page's calendar section has one field for the link, with directions for finding it in Google, iCloud, and Outlook. Anyone holding that link can read the calendar, and the page tells the wearer to treat it like a password.
+On the phone, the face sets `PLUGIN_CALENDAR` in its appinfo's defines and lists `calendar` in the `features` it passes to `startPebbleApp` (see [The Phone Side](phone-side.md#features)). The define brings the `CALENDAR_STRIP` and `CALENDAR_REQUEST` message keys, and the build refuses either one without it, as [Pebble App Plugins](plugin-sources.md) covers. Listed without the define, the feature logs why and does nothing. The plugin needs the `Calendar` permission, which the manifest lists for a face with the define. A face marks the row the calendar's notes go under with `pluginSourceRows: 'calendar'`, as [The Settings Page](settings-page.md) covers.
 
-## Downloading the Feed
+## From the Plugin
 
-**Links as the Wearer Pastes Them.** A Subscribe link from iCloud starts `webcal://`, which every calendar app reads as `https://` and the phone's request does not know at all. The phone rewrites it before fetching.
-
-**Past Any Cache.** Each download adds a query parameter that changes every time, so no cache between the phone and the calendar can hand back a copy from before the wearer's last edit. The cost is a feed served from a signed link, such as an S3 presigned URL, which refuses a changed query. The links calendars hand out are not signed.
-
-**A Bad Download Changes Nothing.** What comes back decides what the watch hears:
-
-```mermaid
-flowchart TD
-  fetch["download the feed"] --> failed{"did the download fail?"}
-  failed -- yes --> keep["send nothing, so the watch keeps its agenda"]
-  failed -- no --> ical{"does it read as iCal?"}
-  ical -- no --> keep
-  ical -- yes --> any{"anything coming up?"}
-  any -- yes --> send["send the soonest six"]
-  any -- no --> clear["send an empty agenda, which clears the watch"]
-```
-
-An error page or a body cut off partway is not a calendar, and says nothing about what is on. Treating it as an empty one would wipe the wearer's agenda every time the network had a bad moment. A feed that reads clean with nothing in it is a real answer, and an empty agenda is how the watch hears that every event was deleted. With no link set at all, the phone sends an empty agenda too, so one left from a removed feed does not stay behind.
-
-A download gives up after 15 seconds. When the wearer changes the link, the phone fetches the new feed straight after the save, and an answer still out for the old link is dropped when it lands, so an old feed can never overwrite a new one. [The Phone Side](phone-side.md#after-a-save) covers that rule for every feature.
-
-## Which Hosts Feeds Come From
-
-The calendar asks for any site, since the wearer's feed can sit anywhere. A face can list the hosts its wearers' feeds come from as `calendarHosts` in its appinfo's `providers`, and the calendar asks for those alone, as [What the Phone Lets It Reach](phone-side.md#what-the-phone-lets-it-reach) covers. On a Pebble app with plugins, a feed on a host the face did not list costs the wearer one failed fetch and a notification from the Pebble app, and loads once the wearer allows it. On a Pebble app from before plugins, nothing is held to the list.
-
-Each host covers its subdomains. These are the hosts the common services hand out links on:
-
-| Service | Where the Feed Comes From | Host to List | Checked |
-| :-- | :-- | :-- | :-- |
-| Google Calendar, secret address | `https://calendar.google.com/calendar/ical/<id>/private-<token>/basic.ics`, or the older `https://www.google.com/calendar/ical/<id>/private-<token>/basic.ics` | `google.com` | yes |
-| iCloud, public calendar | `webcal://p<NN>-caldav.icloud.com/published/2/<token>`, with the number varying per account | `icloud.com` | yes |
-| Outlook.com, published calendar | `https://outlook.live.com/owa/calendar/<id>/<id>/calendar.ics` | `outlook.live.com` | yes |
-| Microsoft 365, published calendar | `https://outlook.office365.com/owa/calendar/<id>/<id>/calendar.ics` | `outlook.office365.com` | yes |
-| Proton Calendar, share link | `https://calendar.proton.me/api/calendar/v1/url/<id>/calendar.ics` | `calendar.proton.me` | partly |
-| Fastmail, public calendar | believed to be `https://user.fm/calendar/v1-<token>/<name>.ics` | `user.fm` | no |
-| Yahoo Calendar, ICS share link | somewhere under `calendar.yahoo.com` | `yahoo.com` | no |
-
-Google takes `google.com` rather than `calendar.google.com`, since a wearer who saved their secret address years ago can still hold the `www.google.com` form, and the phone checks the host that link names. A face can list whichever hosts its wearers use.
-
-## From a Pebble App Plugin
-
-A face built with `PLUGIN_CALENDAR` can also read the events in the phone's own calendars, through the Pebble app's calendar plugin, as [Pebble App Plugins](plugin-sources.md) covers. The settings page gains a **Calendar Source** select, with **iCal Link** and **Pebble App: Preferred Source**, or with a `providers` list of `["plugin"]` the calendar reads from the plugin alone. The saved `CALENDAR_SOURCE` picks the mode, and a face declares that key even though its own page has no such row. With `plugin` saved, or no source and no iCal link saved while a plugin serves the events, the phone subscribes to `calendar/event` and runs no iCal round. The mapping is in [`calendar.ts`](../../src/ts/plugin-sources/calendar.ts) and the mode in [`calendar-driver.ts`](../../src/ts/plugin-sources/calendar-driver.ts), both under `src/ts/plugin-sources/`. The plugin needs the `Calendar` permission, which the manifest lists for a face with the define.
+The phone subscribes to `calendar/event` whenever its code runs.
 
 **The Same Week.** A calendar plugin serves one instance per event. The phone reads its title and place, preferring the long text, and its start, end, and all-day flag. It also keeps the `description` an update carries, cleaned as `plainDescription` cleans a feed's, though the subscription asks for `CALENDAR_PROPERTIES`, which leaves it out, so the built-in sends none to a face. An event with no start is left off. A timed event with no end, or one that ends at or before its start, gets an hour, as an iCal event does. The events then go through the same window and sort as an iCal feed's, in [`window.ts`](../../src/ts/calendar/window.ts), so the agenda reads the same from either source.
 
 **All-Day Events.** The watch reads an all-day time as the phone's local midnight, as the iCal reader sends it. The Pebble app's plugin sends UTC midnight instead, and Android and iOS disagree on the end. So the phone rounds every all-day start and end to the nearest local midnight, which puts each event on the day it means for a phone from UTC-12 to UTC+12. An all-day event whose end is missing, or rounds to its start, gets one day. Further east, as in New Zealand's summer, an all-day event reads a day late, since nothing in the plugin's data tells the two days apart.
 
-**What Reaches the Watch.** The plugin sends on every change, and the phone sends each update as it comes, cut to the soonest six. An update with no events sends an empty agenda, since that is how the watch hears every event was deleted, and the settings page then shows a note saying the Pebble app may need permission to read the phone's calendars, or that those calendars may be switched off in its calendar settings. An error sends nothing, since the watch has no status line for the calendar, so the watch keeps its agenda and the settings page explains. A watch ask resends the last update as of now, so an event that ended since is left off. The Pebble app gives the next 10 events unless asked for more, so the subscription asks for 18, three times the agenda, as `CALENDAR_PLUGIN_LIMIT`. That keeps the agenda full when several short events end before the plugin's next update. A Pebble app from before 2.0.0 reads no limit and sends what it always did.
-
-**The Agenda Hold after a Reset.** On a fresh install of the Pebble app, the face's phone code starts before the watch's settings reply lands, while the phone holds no settings at all. An iCal round then has no link, and its empty agenda would clear the watch, only for the restore to bring back the plugin a moment later. So while the phone holds no settings, the settings request is still out, and a plugin could answer, an iCal round with no link sends nothing. A phone whose plugin list serves the events already reads a source never saved as the plugin and runs no iCal round, so in practice the hold is for a phone whose list cannot be read. The hold lifts when the restore lands, when the watch turns every settings request away, or after 15 seconds, and the held round then runs once, so a watch on iCal with no link still learns its agenda is empty. A face with no `SETTINGS_REQUEST` key never holds. [The Life of a Setting](life-of-a-setting.md#after-a-reinstall) covers the restore.
-
-**The Link Is Not Kept.** The watch keeps the plugin choice through a reset, as [Keeping a Plugin Source](settings-on-the-watch.md#keeping-a-plugin-source) covers, but it keeps no copy of the iCal link. A wearer on an iCal link pastes it again after a reset.
+**Updates and Asks.** The plugin sends on every change, and the phone sends each update as it comes, cut to the soonest six. An update with no events sends an empty agenda, since that is how the watch hears every event was deleted, and the settings page then shows a note saying the Pebble app may need permission to read the phone's calendars, or that those calendars may be switched off in its calendar settings. An error sends nothing, since the watch has no status line for the calendar, so the watch keeps its agenda and the settings page explains. A watch ask resends the last update as of now, so an event that ended since is left off. The Pebble app gives the next 10 events unless asked for more, so the subscription asks for 18, three times the agenda, as `CALENDAR_PLUGIN_LIMIT`. That keeps the agenda full when several short events end before the plugin's next update.
 
 ## Which Events Make the Strip
 
-[ical.js](https://github.com/kewisch/ical.js) reads the feed and handles the iCal rules. The framework chooses what the watch shows. A face that lists its calendar as `["plugin"]` ships neither ical.js nor the reader around it, as [The Phone Side](phone-side.md#what-the-phone-lets-it-reach) covers.
+The phone puts plugin events through the same window and sort an iCal feed's go through, so the agenda reads the same whichever plugin serves it. A plugin app that reads an iCal feed itself, such as Calendar Enhanced + iCal, does so with `parseIcal` in `ts/calendar/ical.ts`, where [ical.js](https://github.com/kewisch/ical.js) reads the feed and handles the iCal rules. The rules below that name a feed are that reader's.
 
 **The Window.** An event makes the list when it has not finished yet and it starts before the end of the sixth day after today, on the phone's clock. That is today and the next six days, so a two-letter weekday code never appears twice in the list. The last day runs to its midnight rather than to six days from the moment of the fetch, so an evening event on it is not dropped while a morning one is kept. A meeting already under way still counts, since it is judged by its end. `horizonFor` in `ts/calendar/window.ts` gives the window's last second. A plugin that lets the wearer pick how far ahead to look passes `{ days }`, today counted, so `{ days: 1 }` is today alone. `parseIcal(text, now, days)` takes the same count, so a rule's walk stops at the same day and a weekly event past the week still shows. A value that is not a whole number from 1 up gives the week, a count past 366 holds 366, and the face's own agenda always reads the week.
 
@@ -94,9 +49,9 @@ A face built with `PLUGIN_CALENDAR` can also read the events in the phone's own 
 
 ## Notes and Marks
 
-`parseIcal(text, now, days, options)` reads more than the agenda needs when asked, for a plugin that serves a feed's events on. The watch never sees any of it. With no options the events carry only what the agenda reads, so the face's own iCal round, which keeps its last download to resend, holds no notes or marks.
+`parseIcal(text, now, days, options)` reads more than the agenda needs when asked, for a plugin that serves a feed's events on. The watch never sees any of it. With no options the events carry only what the agenda reads.
 
-**Notes.** With `{ descriptions: true }` each event carries its `DESCRIPTION` as `description`, cleaned close to the way the Pebble app's built-in Calendar plugin cleans a phone calendar's. Each HTML tag is taken out with nothing in its place, so a `<br>` joins the lines either side of it, and the line breaks the text already has stay. A text longer than 300 characters is cut to 299 with `…` on the end. `plainDescription` in `ts/calendar/description.ts` does the cleaning, and differs from the built-in's in three places. It trims the ends. It takes out only tags that start with a letter, a `<` then a letter or a `/` and a letter, up to the next `>`, so a note such as `budget < 5k, target > 10k` keeps its words, and an HTML comment or a `<!DOCTYPE>` stays as written. And it counts and cuts by whole characters, so an emoji is never cut in half.
+**Notes.** With `{ descriptions: true }` each event carries its `DESCRIPTION` as `description`, which `plainDescription` in `ts/calendar/description.ts` cleans close to the way the Pebble app's built-in Calendar plugin cleans a phone calendar's. It takes each HTML tag out with nothing in its place, so a `<br>` joins the lines either side of it, and keeps the line breaks the text already has. It cuts a text longer than 300 characters to 299 with `…` on the end. Unlike the built-in, it trims the ends. It takes out only tags that start with a letter, a `<` then a letter or a `/` and a letter, up to the next `>`, so a note such as `budget < 5k, target > 10k` keeps its words, and an HTML comment or a `<!DOCTYPE>` stays as written. And it counts and cuts by whole characters, so an emoji is never cut in half.
 
 **More Events.** The reader keeps the soonest 64, more than any watchface shows. A plugin serving a longer list passes `{ maxEvents }`, a whole number from 1 up, and a count past `SOURCE_LIMIT_MAX`, 200, the most a plugin can be asked for, keeps 200. With a count given, the walk of each repeating event gathers up to 200 occurrences before the soonest are kept, so an occurrence moved later in the week never takes the place of a sooner one. A count that is not a whole number from 1 up keeps 64.
 
@@ -110,7 +65,7 @@ A face built with `PLUGIN_CALENDAR` can also read the events in the phone's own 
 
 **A Bad Strip Changes Nothing.** A count above six is pinned to six, and a message that runs short is refused whole, so the store keeps the agenda it had rather than half of a new one.
 
-**When the Phone Sends.** The phone sends an agenda when its code starts, whenever the watch asks, and when the link changes. A watch ask within a minute of a good download resends that agenda rather than downloading the feed again. Its slow refresh fills in when the watch has not asked, as [The Phone Side](phone-side.md#the-background-refresh) covers.
+**When the Phone Sends.** Each plugin update and each watch ask sends an agenda, as [From the Plugin](#from-the-plugin) covers. The phone's slow refresh only brings back a subscription the phone ended, as [The Phone Side](phone-side.md#the-background-refresh) covers.
 
 ## On the Watch
 

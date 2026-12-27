@@ -37,10 +37,8 @@ const LOCATION = { name: 'Location', reason: 'To show the weather where you are'
 const CALENDAR = { name: 'Calendar', reason: "To show events from your phone's calendars", required: false };
 const READ_MUSIC = { name: 'ReadMusic', reason: "To show what's playing on your phone", required: false };
 const HEALTH = { name: 'Health', reason: 'To show your Pebble Health readings', required: false };
-const ICAL_ANY_SITE = { name: 'Internet', reason: 'To fetch your iCal calendar link', required: false };
 const WEATHER_REASON = 'To get the weather';
 const PICKER_REASON = 'To search for places in settings';
-const ICAL_REASON = 'To fetch your iCal calendar link';
 
 /** A generated Internet entry for these sites. */
 function sitesEntry(domains: string[], reason: string) {
@@ -71,32 +69,29 @@ describe('permissionsFor', () => {
    * without a reason shows on the store listing as a bare line.
    */
   test('marks every generated entry optional with a reason', () => {
-    const keys = ['WEATHER_REQUEST', 'STOCK_STRIP', 'CALENDAR_STRIP', 'CALENDAR_SOURCE', 'CLOCK_TIMEZONE_1', 'MUSIC_REQUEST'];
+    const keys = ['WEATHER_REQUEST', 'STOCK_STRIP', 'CALENDAR_STRIP', 'CLOCK_TIMEZONE_1', 'MUSIC_REQUEST'];
 
     const result = permissionsFor(keys, undefined, 'face', { PLUGIN_CALENDAR: 1, PLUGIN_MUSIC: 1 }, {}, ['health']).filter((entry) => typeof entry === 'string' || entry.required !== false || !entry.reason);
 
     expect(result).toEqual([]);
   });
 
-  /**
-   * A calendar feed can be on any site, so a list of sites would block every feed the wearer pastes
-   * in. The per-site entries stay beside it, so the listing still says what each named site is for.
-   */
-  test('puts the whole web for a calendar beside the per-site entries', () => {
-    const keys = ['WEATHER_REQUEST', 'CALENDAR_STRIP'];
+  /** The calendar comes from a plugin, so a calendar face asking for the whole web would put "Connect to any website" on its install prompt for nothing. */
+  test('asks a calendar face for no site', () => {
+    const keys = ['WEATHER_REQUEST', 'CALENDAR_STRIP', 'CALENDAR_REQUEST'];
 
     const result = permissionsFor(keys, undefined, 'face');
 
-    expect(result).toEqual([LOCATION, sitesEntry(WEATHER_DOMAINS, WEATHER_REASON), ICAL_ANY_SITE]);
+    expect(result).toEqual([LOCATION, sitesEntry(WEATHER_DOMAINS, WEATHER_REASON)]);
   });
 
-  /** A key declared as an array, such as CALENDAR_STRIP[2], is the same key and still switches the feature on. */
+  /** A key declared as an array, such as WEATHER_REQUEST[2], is the same key and still switches the feature on. */
   test('reads a key with an array suffix as the key itself', () => {
-    const keys = ['CALENDAR_STRIP[2]'];
+    const keys = ['WEATHER_REQUEST[2]'];
 
     const result = permissionsFor(keys, undefined, 'face');
 
-    expect(result).toEqual([ICAL_ANY_SITE]);
+    expect(result).toEqual([LOCATION, sitesEntry(WEATHER_DOMAINS, WEATHER_REASON)]);
   });
 
   /**
@@ -119,15 +114,6 @@ describe('permissionsFor', () => {
     const result = permissionsFor(keys, undefined, 'face');
 
     expect(result).toEqual([LOCATION, sitesEntry(['open-meteo.com', 'openweathermap.org', 'weatherapi.com'], 'To get the weather and search for places')]);
-  });
-
-  /** The picker's entry says what Open-Meteo is for, which the calendar's any site does not. */
-  test('keeps the picker\'s entry beside a calendar face\'s any site', () => {
-    const keys = ['CALENDAR_STRIP', 'CLOCK_TIMEZONE_1'];
-
-    const result = permissionsFor(keys, undefined, 'face');
-
-    expect(result).toEqual([sitesEntry(['open-meteo.com'], PICKER_REASON), ICAL_ANY_SITE]);
   });
 
   /** A face with no phone-side fetches gets an empty list, which the manifest then leaves out. */
@@ -210,25 +196,6 @@ describe('permissionsFor', () => {
     expect(result).toEqual([LOCATION, sitesEntry(WEATHER_DOMAINS, WEATHER_REASON), 'Internet']);
   });
 
-  /** Two entries for any site would put the same question to the wearer twice, so the calendar's stands for the face's bare one. */
-  test('writes one any site entry for a calendar face with a bare Internet of its own', () => {
-    const keys = ['CALENDAR_STRIP'];
-
-    const result = permissionsFor(keys, ['Internet'], 'face');
-
-    expect(result).toEqual([ICAL_ANY_SITE]);
-  });
-
-  /** The face's own site is a different purpose from the calendar's feeds, so it keeps its own entry beside any site. */
-  test('keeps a face\'s own sites beside a calendar face\'s any site', () => {
-    const keys = ['CALENDAR_STRIP'];
-    const own = [{ name: 'Internet', parameters: { domains: ['example.com'] } }];
-
-    const result = permissionsFor(keys, own, 'face');
-
-    expect(result).toEqual([ICAL_ANY_SITE, { name: 'Internet', parameters: { domains: ['example.com'] } }]);
-  });
-
   /** Location written as an object is the same permission, and listing it twice puts it on the install prompt twice. */
   test('does not add a name the list already has, whichever way it is written', () => {
     const keys = ['WEATHER_REQUEST'];
@@ -258,15 +225,6 @@ describe('permissionsFor', () => {
     const result = permissionsFor(['WEATHER_REQUEST'], own, 'face');
 
     expect(result).toEqual([sitesEntry(WEATHER_DOMAINS, WEATHER_REASON), own[0]]);
-  });
-
-  /** A marked any site of the face's own already reaches every feed, so the calendar's beside it would ask the same question twice. */
-  test('lets a face\'s own marked any site stand for the calendar\'s', () => {
-    const own = [{ name: 'Internet', reason: 'To reach your feeds', required: false }];
-
-    const result = permissionsFor(['CALENDAR_STRIP'], own, 'face');
-
-    expect(result).toEqual([own[0]]);
   });
 
   /** An empty name is no permission the phone knows, and an entry with none cannot be read at all, so either would ship and ask for nothing. */
@@ -325,54 +283,6 @@ describe('permissionsFor with a providers list', () => {
     expect(result).toEqual([]);
   });
 
-  /** The iCal link beside the plugin can still sit on any site, so the mixed calendar keeps the whole web. */
-  test('asks a calendar offering the plugin and iCal for Calendar and any site', () => {
-    const keys = ['CALENDAR_STRIP', 'CALENDAR_SOURCE'];
-
-    const result = permissionsFor(keys, undefined, 'face', { PLUGIN_CALENDAR: 1 }, { calendar: ['plugin', 'ical'] });
-
-    expect(result).toEqual([CALENDAR, ICAL_ANY_SITE]);
-  });
-
-  /** With its hosts listed the calendar asks for those alone, which is what takes "any website" off the install page. */
-  test.each([
-    ['beside a mixed calendar list', { calendar: ['plugin', 'ical'], calendarHosts: ['google.com', 'icloud.com'] }, { PLUGIN_CALENDAR: 1 }, [CALENDAR]],
-    ['with no calendar list', { calendarHosts: ['google.com', 'icloud.com'] }, {}, []],
-  ])('asks for the calendar hosts in place of any site %s', (_name, providers, defines, named) => {
-    const keys = ['CALENDAR_STRIP', 'CALENDAR_SOURCE'];
-
-    const result = permissionsFor(keys, undefined, 'face', defines, providers);
-
-    expect(result).toEqual([...named, sitesEntry(['google.com', 'icloud.com'], ICAL_REASON)]);
-  });
-
-  /**
-   * A host the time zone picker already lists stays in the picker's entry, and that entry's reason
-   * names the calendar too, so the wearer reads each site once with everything it is for. The rest
-   * follow in the face's own order.
-   */
-  test('puts each calendar host in one entry, and names the calendar on a shared one', () => {
-    const keys = ['CALENDAR_STRIP', 'CLOCK_TIMEZONE_1'];
-    const providers = { calendarHosts: ['icloud.com', 'open-meteo.com', 'google.com'] };
-
-    const result = permissionsFor(keys, undefined, 'face', {}, providers);
-
-    expect(result).toEqual([
-      sitesEntry(['open-meteo.com'], 'To search for places and fetch your iCal calendar link'),
-      sitesEntry(['icloud.com', 'google.com'], ICAL_REASON),
-    ]);
-  });
-
-  /** A site serving three features names all three in one sentence, which is what the wearer reads on its one line. */
-  test('names every purpose of a site three features share', () => {
-    const keys = ['WEATHER_REQUEST', 'CALENDAR_STRIP', 'LOCATION_NAME'];
-    const providers = { weather: ['openmeteo'], calendarHosts: ['open-meteo.com'] };
-
-    const result = permissionsFor(keys, undefined, 'face', {}, providers);
-
-    expect(result).toEqual([LOCATION, sitesEntry(['open-meteo.com'], 'To get the weather, search for places, and fetch your iCal calendar link')]);
-  });
-
   /**
    * A face whose kinds all come from plugins reaches no site, so an Internet entry would only add a prompt the
    * wearer never needed. A plugin only calendar face still showing "Connect to any website" is the bug this
@@ -414,17 +324,6 @@ describe('permissionsFor with a providers list', () => {
     const result = permissionsFor(keys, undefined, 'face', { PLUGIN_WEATHER: 1, PLUGIN_CALENDAR: 1 }, providers);
 
     expect(result).toEqual([LOCATION, CALENDAR, sitesEntry(['open-meteo.com'], WEATHER_REASON)]);
-  });
-
-  /** A face that opens every site itself would get nothing from its hosts, so it has to pick one or the other. */
-  test.each([
-    ['a bare Internet', ['Internet']],
-    ['an Internet with no sites', [{ name: 'Internet', parameters: { domains: [] } }]],
-    ['a marked Internet with no sites', [{ name: 'Internet', reason: 'To reach your feeds', required: false }]],
-  ])('refuses calendarHosts beside %s of the face\'s own', (_name, own) => {
-    const call = () => permissionsFor(['CALENDAR_STRIP'], own, 'my-face', {}, { calendarHosts: ['google.com'] });
-
-    expect(call).toThrow("my-face's appinfo lists providers.calendarHosts while its own usesPermissions opens Internet to any site");
   });
 });
 

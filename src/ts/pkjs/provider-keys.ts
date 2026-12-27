@@ -3,7 +3,7 @@
  * the settings page never hands one provider's key to another.
  *
  * The page has one key row per kind, and that row's message key, such as `WEATHER_API_KEY`, carries the
- * picked provider's key to the phone code and the watch exactly as before. The keys for every
+ * picked provider's key to the phone code and the watch. The keys for every
  * provider are kept on the phone under `PROVIDER_KEYS_STORE` in localStorage, beside Clay's own
  * settings rather than inside them, so a face declares no message key for them. Clay rewrites its
  * settings blob whole on every save and a settings restore from the watch writes it too, and either

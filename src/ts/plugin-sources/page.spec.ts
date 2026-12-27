@@ -59,19 +59,9 @@ const CALENDAR_PLUGIN: PluginSummary = {
   sources: [{ category: 'calendar', items: ['event'], properties: { name: ['shortText', 'longText'], starts_at: ['timestamp'], ends_at: ['timestamp'] } }],
 };
 
-const KEYS = { WEATHER_PROVIDER: 10, CALENDAR_SOURCE: 11, CALENDAR_ICS_URL: 12 };
+const KEYS = { WEATHER_PROVIDER: 10 };
 
 const NOTHING_SAVED: SourceState = { pluginUuid: null, lastError: null, lastEmpty: false };
-
-// the calendar select the calendar feature adds, with iCal as its one choice
-const CALENDAR_SELECT: ClayConfigItem = {
-  type: 'select',
-  messageKey: 'CALENDAR_SOURCE',
-  label: 'Calendar Source',
-  defaultValue: 'ical',
-  options: [{ label: 'iCal Link', value: 'ical' }],
-  pluginSource: { category: 'calendar', item: 'event' },
-};
 
 /** What the weather page hook would hand the page, with a plugin on the phone and nothing saved yet. */
 function weatherInputs(overrides: Partial<PluginSourceInputs> = {}): PluginSourceInputs {
@@ -91,10 +81,9 @@ function weatherInputs(overrides: Partial<PluginSourceInputs> = {}): PluginSourc
   };
 }
 
-/** What the calendar page hook would hand the page, with a plugin on the phone and nothing saved yet. */
+/** What the calendar page hook would hand the page, with no select and a plugin on the phone and nothing saved yet. */
 function calendarInputs(overrides: Partial<PluginSourceInputs> = {}): PluginSourceInputs {
   return {
-    selectKey: 'CALENDAR_SOURCE',
     category: 'calendar',
     item: 'event',
     plugins: [CALENDAR_PLUGIN],
@@ -106,7 +95,6 @@ function calendarInputs(overrides: Partial<PluginSourceInputs> = {}): PluginSour
       permissionDenied: 'Allow the calendar for this face in the Pebble app.',
       empty: 'If events are missing, the Pebble app may need to read your calendars.',
     },
-    insert: { select: CALENDAR_SELECT, anchorKey: 'CALENDAR_ICS_URL' },
     ...overrides,
   };
 }
@@ -153,8 +141,8 @@ function warningsOn(page: ClayConfigItem[]): ClayConfigItem[] {
 // a weather face's page, with the provider select and the location rows the builder marks
 const weatherPage = () => buildConfig({ location: {}, weather: {}, temperature: {} });
 
-// a calendar face's page, with the builder's calendar section
-const calendarPage = () => buildConfig({ calendar: {} });
+// a calendar face's page, with the row its notes go under marked for the calendar
+const calendarPage = (): ClayConfigItem[] => [{ type: 'section', items: [{ type: 'heading', defaultValue: 'Calendar', pluginSourceRows: 'calendar' }] }];
 
 // a weather select carrying words of its own about the providers, as a face's own select can
 const DESCRIBED = 'Open-Meteo needs no key.';
@@ -219,42 +207,6 @@ function corePage(options = ALL_PROVIDERS, keyRow: ClayConfigItem = KEY_ROW): Cl
   ];
 }
 
-describe('pluginSourcePage inserting the calendar select', () => {
-  /** The lead line hides with the link, so a select below it would sit under a row that vanished. */
-  test('puts the select under the heading of the builder\'s calendar section, above the marked lead line', () => {
-    const result = pluginSourcePage(calendarPage(), calendarInputs());
-
-    expect(sectionOf(result, 'CALENDAR_ICS_URL')).toEqual(['heading', 'CALENDAR_SOURCE', 'text', 'CALENDAR_ICS_URL']);
-  });
-
-  /** A face's own section keeps its unmarked lead line on top, since that line still applies to a plugin. */
-  test('puts the select below a face\'s own unmarked lead line', () => {
-    const page: ClayConfigItem[] = [{
-      type: 'section',
-      items: [
-        { type: 'heading', defaultValue: 'Calendar' },
-        { type: 'text', defaultValue: 'Add a Calendar panel to your layout.' },
-        { type: 'text', defaultValue: 'Paste your private iCal link below.', pluginSourceHides: 'CALENDAR_SOURCE' },
-        { type: 'input', messageKey: 'CALENDAR_ICS_URL', pluginSourceHides: 'CALENDAR_SOURCE' },
-        { type: 'select', messageKey: 'CALENDAR_REFRESH', pluginSourceHides: 'CALENDAR_SOURCE', options: [{ label: '15 min', value: 15 }] },
-      ],
-    }];
-
-    const result = pluginSourcePage(page, calendarInputs());
-
-    expect(sectionOf(result, 'CALENDAR_ICS_URL')).toEqual(['heading', 'text', 'CALENDAR_SOURCE', 'text', 'CALENDAR_ICS_URL', 'CALENDAR_REFRESH']);
-  });
-
-  /** A face that placed the select itself would otherwise show two, and Clay would save one over the other. */
-  test('adds no second select when the page already has one', () => {
-    const page = [{ ...CALENDAR_SELECT }, ...pluginSourcePage(calendarPage(), calendarInputs({ plugins: [] }))];
-
-    const result = pluginSourcePage(page, calendarInputs());
-
-    expect(allRows(result).filter((row) => row.messageKey === 'CALENDAR_SOURCE')).toHaveLength(1);
-  });
-});
-
 describe('pluginSourcePage the plugin choice', () => {
   /** The phone routes to the wearer's preferred plugin, so a second plugin must not add a second entry. */
   test('adds the Preferred Source option once however many plugins serve the item', () => {
@@ -281,23 +233,12 @@ describe('pluginSourcePage the plugin choice', () => {
   test('drops a select whose key the face does not declare, warns, and leaves its rows showing', () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
 
-    const result = pluginSourcePage(calendarPage(), calendarInputs({ messageKeys: { CALENDAR_ICS_URL: 12 } }));
+    const result = pluginSourcePage(weatherPage(), weatherInputs({ messageKeys: {} }));
 
-    expect(rowByKey(result, 'CALENDAR_SOURCE')).toBeUndefined();
-    expect(rowByKey(result, 'CALENDAR_ICS_URL')?.visibleWhen).toBeUndefined();
-    expect(warn).toHaveBeenCalledWith(expect.stringContaining('CALENDAR_SOURCE'));
+    expect(rowByKey(result, 'WEATHER_PROVIDER')).toBeUndefined();
+    expect(rowByKey(result, 'WEATHER_API_KEY')?.visibleWhen).toBeUndefined();
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining('WEATHER_PROVIDER'));
     warn.mockRestore();
-  });
-
-  /**
-   * With plugins off the calendar select would hold "iCal Link" alone. Dropping it without its
-   * conditions would hide the link for good, since a condition on a missing control reads as false.
-   */
-  test('drops a select left with one option and keeps the rows marked for it showing', () => {
-    const result = pluginSourcePage(calendarPage(), calendarInputs({ plugins: [] }));
-
-    expect(rowByKey(result, 'CALENDAR_SOURCE')).toBeUndefined();
-    expect(allRows(result).filter((row) => row.visibleWhen !== undefined || row.pluginSourceHides !== undefined)).toEqual([]);
   });
 
   /**
@@ -383,21 +324,13 @@ describe('pluginSourcePage the marked rows', () => {
 
   /** A face's own condition on a missing select would read as false and hide its row for good. */
   test('takes a condition on a missing select off a row and keeps its others', () => {
-    const page = withVisibleWhen(calendarPage(), 'CALENDAR_ICS_URL', [{ key: 'CALENDAR_SOURCE', in: ['ical'] }, { key: 'CALENDAR_ON', in: [true] }]);
+    const page = withVisibleWhen(buildConfig({ location: {} }), 'LOCATION_NAME', [{ key: 'WEATHER_PROVIDER', in: ['openmeteo'] }, { key: 'WEATHER_ON', in: [true] }]);
 
-    const result = pluginSourcePage(page, calendarInputs({ plugins: [] }));
+    const result = pluginSourcePage(page, weatherInputs());
 
-    expect(rowByKey(result, 'CALENDAR_ICS_URL')?.visibleWhen).toEqual([{ key: 'CALENDAR_ON', in: [true] }]);
+    expect(rowByKey(result, 'LOCATION_NAME')?.visibleWhen).toEqual([{ key: 'WEATHER_ON', in: [true] }]);
   });
 
-  /** The weather page runs before the calendar select is on the page, and must not strip the calendar's marks first. */
-  test('leaves another select\'s marks for that select\'s own page', () => {
-    const page = buildConfig({ weather: {}, calendar: {} });
-
-    const result = pluginSourcePage(pluginSourcePage(page, weatherInputs()), calendarInputs());
-
-    expect(rowByKey(result, 'CALENDAR_ICS_URL')?.visibleWhen).toEqual([{ key: 'CALENDAR_SOURCE', in: ['ical'] }]);
-  });
 });
 
 describe('pluginSourcePage finding the select by its key', () => {
@@ -456,7 +389,7 @@ describe('pluginSourcePage settling conditions on a dropped select', () => {
   test('takes off every condition on a select dropped for want of its key', () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
 
-    const result = pluginSourcePage(corePage(), weatherInputs({ messageKeys: { CALENDAR_SOURCE: 11 } }));
+    const result = pluginSourcePage(corePage(), weatherInputs({ messageKeys: { OTHER_KEY: 11 } }));
 
     expect(rowByKey(result, 'WEATHER_API_KEY')?.visibleWhen).toBeUndefined();
     warn.mockRestore();
@@ -526,12 +459,6 @@ describe('pluginSourcePage a saved plugin choice with plugins off', () => {
     expect(sectionOf(result, 'WEATHER_PROVIDER')).toEqual(['heading', 'text', 'WEATHER_PROVIDER', 'pluginNote', 'WEATHER_API_KEY', 'WEATHER_TEMPERATURE_UNIT']);
   });
 
-  /** A calendar select dropped to its one iCal option would save iCal, and the next round with no link would clear the agenda. */
-  test('keeps the calendar select that would otherwise drop to its one option', () => {
-    const result = pluginSourcePage(calendarPage(), calendarInputs({ plugins: [], saved: PLUGIN_VALUE }));
-
-    expect(rowByKey(result, 'CALENDAR_SOURCE')?.options?.map((option) => option.value)).toEqual(['ical', PLUGIN_VALUE]);
-  });
 });
 
 describe('pluginSourcePage moving the rows the select hides', () => {
@@ -692,15 +619,13 @@ describe('pluginSourcePage the warning rows', () => {
   test('adds the permission row after a PERMISSION_DENIED and the softer row after an empty update', () => {
     const state = { ...NOTHING_SAVED, lastError: 'PERMISSION_DENIED', lastEmpty: true };
 
-    const result = pluginSourcePage(calendarPage(), calendarInputs({ state }));
+    const result = faceRows(pluginSourcePage(calendarPage(), calendarInputs({ state })))[0].items;
 
-    const warnings = warningsOn(result);
-
-    expect(warnings).toEqual([
-      { type: 'pluginNote', tone: 'warning', defaultValue: 'Allow the calendar for this face in the Pebble app.', visibleWhen: { key: 'CALENDAR_SOURCE', in: [PLUGIN_VALUE] } },
-      { type: 'pluginNote', tone: 'info', defaultValue: 'If events are missing, the Pebble app may need to read your calendars.', visibleWhen: { key: 'CALENDAR_SOURCE', in: [PLUGIN_VALUE] } },
+    expect(result).toEqual([
+      { type: 'heading', defaultValue: 'Calendar', pluginSourceRows: 'calendar' },
+      { type: 'pluginNote', tone: 'warning', defaultValue: 'Allow the calendar for this face in the Pebble app.' },
+      { type: 'pluginNote', tone: 'info', defaultValue: 'If events are missing, the Pebble app may need to read your calendars.' },
     ]);
-    expect(sectionOf(result, 'CALENDAR_SOURCE').slice(0, 4)).toEqual(['heading', 'CALENDAR_SOURCE', 'pluginNote', 'pluginNote']);
   });
 
   /** Weather brings no empty text, so an empty update must not borrow a row meant for the calendar. */
@@ -748,7 +673,7 @@ describe('pluginSourcePage the face\'s own wording', () => {
     keepPluginTexts({ weather: { permissionDenied: 'Allow Location for this watchface in the Pebble app.' } });
     const state = { ...NOTHING_SAVED, lastError: 'PERMISSION_DENIED' };
 
-    const result = warningsOn(pluginSourcePage(calendarPage(), calendarInputs({ state }))).map((row) => row.defaultValue);
+    const result = notesOn(pluginSourcePage(calendarPage(), calendarInputs({ state })));
 
     expect(result).toEqual(['Allow the calendar for this face in the Pebble app.']);
   });
@@ -822,14 +747,10 @@ describe('pluginSourcePage the supported plugins panel', () => {
     return allRows(page).filter((row) => row.type === 'pluginPanel').map((row) => (row.panel?.kinds || []).map((kind) => kind.label));
   }
 
-  /**
-   * With plugins off the calendar select drops to its one option, which is when the wearer most
-   * needs to hear that turning plugins on brings the choice.
-   */
-  test('keeps the panel when plugins are off and the select is dropped', () => {
+  /** With plugins off a kind only a plugin fills is when the wearer most needs to hear that turning plugins on brings it. */
+  test('keeps the panel for a plugin only kind when plugins are off', () => {
     const result = pluginSourcePage(calendarPage(), calendarInputs({ plugins: [], panel: true }));
 
-    expect(rowByKey(result, 'CALENDAR_SOURCE')).toBeUndefined();
     expect(panelsOn(result)).toEqual([['Calendar']]);
   });
 
@@ -844,7 +765,7 @@ describe('pluginSourcePage the supported plugins panel', () => {
 
   /** A face with weather and the calendar folds both hooks into one page, and two panels would say much the same twice. */
   test('lists both kinds in one panel when both hooks run', () => {
-    const page = buildConfig({ location: {}, weather: {}, calendar: {} });
+    const page = [...buildConfig({ location: {}, weather: {} }), ...calendarPage()];
     const plugins = [WEATHER_PLUGIN, CALENDAR_PLUGIN];
 
     const result = pluginSourcePage(pluginSourcePage(page, weatherInputs({ plugins, panel: true })), calendarInputs({ plugins, panel: true }));
@@ -940,7 +861,7 @@ describe('pluginSourcePage with no select', () => {
   test('stacks a second kind\'s notes after the first kind\'s, above the panel', () => {
     const page: ClayConfigItem[] = [{ type: 'submit', defaultValue: 'Save' }];
     const weather = pluginSourcePage(page, weatherInputs({ selectKey: undefined, plugins: [CALENDAR_PLUGIN], texts: { noPlugin: 'No weather plugin.' }, panel: true }));
-    const calendar = calendarInputs({ selectKey: undefined, insert: undefined, plugins: [WEATHER_PLUGIN], texts: { noPlugin: 'No calendar plugin.' }, panel: true });
+    const calendar = calendarInputs({ plugins: [WEATHER_PLUGIN], texts: { noPlugin: 'No calendar plugin.' }, panel: true });
 
     const result = faceRows(pluginSourcePage(weather, calendar));
 
@@ -1071,12 +992,12 @@ describe('pluginSourcePage the plugin kinds store', () => {
   });
 
   /**
-   * With plugins off the calendar select drops to its one iCal option, and the face goes on reading its
-   * iCal link. A builder reads a kind the store names with no select as plugin only, so the calendar
-   * left in the store warned that the agenda needed plugins turned on while it was reading the link.
+   * A weather select can be off the page, such as one narrowed to a single provider, while the face
+   * reads its own provider. A builder reads a kind the store names with no select as plugin only, so the
+   * weather left in the store warned that it needed plugins turned on while it read its own provider.
    */
   test('leaves out a kind whose select drops while the face is on its own source', () => {
-    const page = pluginSourcePage(calendarPage(), calendarInputs({ plugins: [], saved: 'ical' }));
+    const page = pluginSourcePage(buildConfig({ location: {} }), weatherInputs({ plugins: [], saved: 'openmeteo' }));
 
     const result = JSON.parse(String(page[0].defaultValue));
 
@@ -1085,7 +1006,7 @@ describe('pluginSourcePage the plugin kinds store', () => {
 
   /** A face whose calendar is the plugin alone has no select at all, and its builder has to hear that plugins are off. */
   test('keeps a plugin only kind with no select', () => {
-    const page = pluginSourcePage(calendarPage(), calendarInputs({ selectKey: undefined, insert: undefined, plugins: [] }));
+    const page = pluginSourcePage(calendarPage(), calendarInputs({ plugins: [] }));
 
     const result = JSON.parse(String(page[0].defaultValue));
 
@@ -1094,11 +1015,11 @@ describe('pluginSourcePage the plugin kinds store', () => {
 
   /** A kind whose select stays keeps its state, since the builder reads that select to know whether the plugin is picked. */
   test('keeps a kind whose select stays on the page', () => {
-    const page = pluginSourcePage(calendarPage(), calendarInputs({ plugins: [], saved: PLUGIN_VALUE }));
+    const page = pluginSourcePage(weatherPage(), weatherInputs({ plugins: [], saved: PLUGIN_VALUE }));
 
     const result = JSON.parse(String(page[0].defaultValue));
 
-    expect(result).toEqual({ calendar: 'off' });
+    expect(result).toEqual({ weather: 'off' });
   });
 
   /** A face's builder matches its panels against the kind's name in the providers list, not the category the phone subscribes to. */

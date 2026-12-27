@@ -6,10 +6,10 @@
  * one file, which the SDK copies into the pbw as it is, so esbuild bundles everything the plugin
  * reaches into the sandbox's plugin.js, the framework code and ical.js included.
  *
- * The framework's iCal reader imports ical.js as `./icaljs`, which in a face is a prebuilt file the
- * pkjs build copies in beside it. Here the bundle maps that import to the same prebuilt file. Its
- * MPL licence header opens with a plain comment, which esbuild leaves out of a bundle, so the header is
- * marked as a licence comment as the file is read, and stays at the top of ical.js inside plugin.js.
+ * The framework's iCal reader imports ical.js as `./icaljs`, and the bundle maps that import to the
+ * package's prebuilt ES5 CommonJS file. Its MPL licence header opens with a plain comment, which
+ * esbuild leaves out of a bundle, so the header is marked as a licence comment as the file is read,
+ * and stays at the top of ical.js inside plugin.js.
  *
  * The bundle is an IIFE for ES2017. The plugin runtime runs async functions, which a plugin's source
  * handler is, but has no module loader. It is not minified, so the plugin's own code and ical.js's

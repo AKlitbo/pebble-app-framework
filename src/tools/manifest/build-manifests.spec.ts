@@ -442,7 +442,6 @@ describe('prepareAppinfo', () => {
    */
   test.each([
     ['a usesPermissions that is not a list', { usesPermissions: 'Internet' }, "gridlock's appinfo usesPermissions has to be a list"],
-    ['calendar hosts beside a bare Internet', { providers: { calendar: ['ical'], calendarHosts: ['google.com'] }, usesPermissions: ['Internet'] }, "gridlock's appinfo lists providers.calendarHosts while its own usesPermissions opens Internet to any site"],
     ['a part of the settings pair', { messageKeys: ['SETTINGS_REQUEST'] }, "gridlock's appinfo declares only part of the settings reply"],
     ['a part of the coordinates', { messageKeys: ['LOCATION_LATITUDE'] }, "gridlock's appinfo declares only part of coordinates"],
     ['a part of the weather extras', { messageKeys: ['WEATHER_SUNRISE'] }, "gridlock's appinfo declares only part of the weather extras"],
@@ -575,10 +574,20 @@ describe('checkRetiredKeys', () => {
    * The framework reads none of the stock settings keys, so a face still declaring them would ship a
    * Data Source and a key box that do nothing, and a watch waiting on quotes no fetch sends.
    */
-  test.each(['STOCK_PROVIDER', 'STOCK_API_KEY', 'STOCK_SYMBOLS', 'STOCK_PAID_PLAN'])('refuses %s, naming the plugin app and the define', (key) => {
-    const call = () => checkRetiredKeys(['STOCK_STRIP', 'STOCK_REQUEST', key], 'gridlock');
+  test('refuses a stock settings key, naming the plugin app and the define', () => {
+    const call = () => checkRetiredKeys(['STOCK_STRIP', 'STOCK_REQUEST', 'STOCK_API_KEY'], 'gridlock');
 
-    expect(call).toThrow(`gridlock's appinfo declares ${key}, which the framework does not read. Stocks come only from a Pebble app plugin, such as Stocks + Crypto. Take the keys out of messageKeys, add "PLUGIN_STOCKS": 1 to its defines, and build with --clean`);
+    expect(call).toThrow('gridlock\'s appinfo declares STOCK_API_KEY, which the framework does not read. Stocks come only from a Pebble app plugin, such as Stocks + Crypto. Take the keys out of messageKeys and add "PLUGIN_STOCKS": 1 to its defines');
+  });
+
+  /**
+   * The framework reads neither calendar settings key, so a face still declaring them would ship an iCal
+   * link box and a source that do nothing, and an agenda waiting on a feed no fetch reads.
+   */
+  test('refuses a calendar settings key, naming the calendar plugins and the define', () => {
+    const call = () => checkRetiredKeys(['CALENDAR_STRIP', 'CALENDAR_REQUEST', 'CALENDAR_ICS_URL'], 'gridlock');
+
+    expect(call).toThrow('gridlock\'s appinfo declares CALENDAR_ICS_URL, which the framework does not read. The calendar comes only from a Pebble app plugin, such as the Pebble app\'s own calendar, or Calendar Enhanced + iCal for an iCal feed. Take the keys out of messageKeys and add "PLUGIN_CALENDAR": 1 to its defines');
   });
 
   /** The stock strip and the ask are what a face reading a stock plugin declares, so they have to pass. */
@@ -600,6 +609,13 @@ describe('checkPluginKeys for the kinds only a plugin fills', () => {
     expect(call).toThrow("gridlock's appinfo declares MUSIC_TITLE, MUSIC_ARTIST, MUSIC_PLAYING, MUSIC_REQUEST without PLUGIN_MUSIC, and only that plugin fills them. Add \"PLUGIN_MUSIC\": 1 to its defines, or take the keys out of messageKeys");
   });
 
+  /** The calendar comes only from a plugin, so its keys without the define would leave the watch asking for an agenda nothing sends. */
+  test('refuses the calendar keys without PLUGIN_CALENDAR', () => {
+    const call = () => checkPluginKeys({}, ['CALENDAR_STRIP', 'CALENDAR_REQUEST'], 'gridlock');
+
+    expect(call).toThrow(/declares CALENDAR_STRIP, CALENDAR_REQUEST without PLUGIN_CALENDAR/);
+  });
+
   /** A define switched off with a 0 is off, so its keys left behind are refused the same way. */
   test('refuses the phone keys with PLUGIN_PHONE at 0', () => {
     const call = () => checkPluginKeys({ PLUGIN_PHONE: 0 }, phoneKeys, 'gridlock');
@@ -616,7 +632,7 @@ describe('checkPluginKeys for the kinds only a plugin fills', () => {
 
   /** The weather keys work without plugins, so they are never refused for a missing PLUGIN_WEATHER. */
   test('passes the weather keys without PLUGIN_WEATHER', () => {
-    const call = () => checkPluginKeys({}, ['WEATHER_REQUEST', 'WEATHER_TEMPERATURE', 'WEATHER_CONDITIONS', 'WEATHER_OK', 'CALENDAR_STRIP'], 'gridlock');
+    const call = () => checkPluginKeys({}, ['WEATHER_REQUEST', 'WEATHER_TEMPERATURE', 'WEATHER_CONDITIONS', 'WEATHER_OK'], 'gridlock');
 
     expect(call).not.toThrow();
   });

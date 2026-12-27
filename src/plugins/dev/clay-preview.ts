@@ -243,9 +243,8 @@ function htmlFromDataUrl(url: string): string {
  * Fills the compiled emit/ the way the build does before the bundler reads it.
  *
  * That is the committed components, the entry files written from the face's defines and providers,
- * which decide whether its plugin code is there and what its settings page offers, and ical.js for a
- * face whose calendar offers its iCal link. fillEmit runs them in the build's own order, with no other targets
- * to copy into.
+ * which decide whether its plugin code is there and what its settings page offers. fillEmit runs
+ * them in the build's own order, with no other targets to copy into.
  *
  * @param paths The paths for the face's sandbox.
  * @param defines The face's defines, from its appinfo.
@@ -524,9 +523,8 @@ function main(): void {
     installHost(args, plugins);
     writeTsconfig(args.face, paths);
     compile(paths);
-    // the face's start-up loads every feature it passes, the calendar one reads ical.js, the face's
-    // defines decide which plugin code its features find and whether they start at all, and its
-    // providers decide what its page offers
+    // the face's start-up loads every feature it passes, the face's defines decide which plugin code
+    // its features find and whether they start at all, and its providers decide what its page offers
     fillPreviewEmit(paths, defines, providers, appName);
     build(args, paths, messageKeys, defines);
   } catch (error) {

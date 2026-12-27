@@ -8,9 +8,8 @@
  * faceProvidersFor here. A face that lists none never reaches this file, so everything the app does
  * only for a face with a list lives here rather than in app.ts.
  *
- * The rows are found by their message keys, `WEATHER_PROVIDER` and `WEATHER_API_KEY` for weather,
- * and `CALENDAR_ICS_URL` for the calendar. The
- * features read the saved provider by those keys whatever row wrote it, so a face's own sections are
+ * The rows are found by their message keys, `WEATHER_PROVIDER` and `WEATHER_API_KEY`. The weather
+ * feature reads the saved provider by those keys whatever row wrote it, so a face's own sections are
  * narrowed the same way as the config builder's, with no mark for the face to add.
  *
  * Each kind's list puts it in one of three modes. A list of custom providers, such as
@@ -40,7 +39,7 @@ import type { FeatureHooks, ProviderLists } from '../pkjs/feature';
 const PLUGIN = 'plugin';
 
 /** The kinds of data whose list can reach the phone. */
-export type ProviderKind = 'weather' | 'calendar';
+export type ProviderKind = 'weather';
 
 /** One kind's list as the build writes it into the phone bundle. */
 export interface WrittenList {
@@ -50,22 +49,16 @@ export interface WrittenList {
   needsKey: boolean;
 }
 
-/**
- * The lists the build writes, by kind. A weather list always reaches the phone. A calendar
- * list reaches it only as `['plugin']`, since a calendar offering its iCal link gets what it needs from
- * the plugin source page alone.
- */
+/** The lists the build writes, by kind. Only a weather list reaches the phone. */
 export type WrittenProviders = Partial<Record<ProviderKind, WrittenList>>;
 
 /**
- * The pages settle works from, all from one launch. The face's own page and its defaults say what
- * the face used before its list, and the narrowed page and its defaults say what it uses now.
+ * The pages settle works from, all from one launch. The face's own page says what the face used
+ * before its list, and the narrowed page and its defaults say what it uses now.
  */
 export interface SettlePages {
   /** The face's own settings page, before the first pass. */
   own: ClayConfigItem[];
-  /** The defaults the face's own page declares, by message key. */
-  ownDefaults: Record<string, unknown>;
   /** The page after the first pass. */
   narrowed: ClayConfigItem[];
   /** The defaults the features get, from the narrowed page with the provider defaults filled in. */
@@ -136,7 +129,6 @@ interface KindRows {
 
 const KIND_ROWS: Record<ProviderKind, KindRows> = {
   weather: { picker: 'WEATHER_PROVIDER', keyRow: 'WEATHER_API_KEY', customRows: ['WEATHER_API_KEY'], prefix: 'WEATHER_' },
-  calendar: { picker: 'CALENDAR_SOURCE', customRows: ['CALENDAR_ICS_URL'], prefix: 'CALENDAR_' },
 };
 
 /** A value compared the way the features pick a provider, as lowercase text. */
@@ -227,8 +219,8 @@ function narrowCustom(page: ClayConfigItem[], kind: ProviderKind, list: WrittenL
 /**
  * Takes a plugin only kind's picker and custom rows off the page, and leaves an anchor for its notes.
  *
- * The anchor takes the picker's place, or failing that the first custom row's, such as the calendar's
- * iCal link. With neither on the page it goes at the end of the section holding the kind's other rows,
+ * The anchor takes the picker's place, or failing that the first custom row's, such as the API key
+ * row. With neither on the page it goes at the end of the section holding the kind's other rows,
  * and with none of those either, the notes go at the foot of the page. A face that marks a row for the
  * kind's notes itself keeps that row as the anchor.
  *
@@ -271,11 +263,10 @@ function takePluginOnly(page: ClayConfigItem[], kind: ProviderKind): void {
  * @return The lists, the start, the two passes over the page, the defaults, and the settle.
  */
 export function faceProvidersFor(written: WrittenProviders): FaceProviders {
-  // a calendar list holding the iCal link changes nothing here, so only a plugin only one counts
   const kinds = (Object.keys(KIND_ROWS) as ProviderKind[]).filter((kind) => {
     const list = written[kind];
 
-    return list !== undefined && list.offered.length > 0 && (kind !== 'calendar' || pluginOnly(list));
+    return list !== undefined && list.offered.length > 0;
   });
   const listOf = (kind: ProviderKind) => written[kind] as WrittenList;
   const customKinds = kinds.filter((kind) => !pluginOnly(listOf(kind)));
@@ -316,7 +307,7 @@ export function faceProvidersFor(written: WrittenProviders): FaceProviders {
 
     // the first save from the page drops the value of a row that is not there, and a feature would
     // read that as a changed setting and fetch again for nothing. that covers a plugin only kind's
-    // picker, key, location, and link rows, and a key row no listed provider needs
+    // picker, key, and location rows, and a key row no listed provider needs
     keysOf(pages.own).forEach((key) => {
       if (!kept.has(key) && saved[key] !== undefined) {
         delete saved[key];
@@ -423,7 +414,7 @@ export function faceProvidersFor(written: WrittenProviders): FaceProviders {
 
     fillDefaults(defaults, narrowed);
 
-    const pages: SettlePages = { own, ownDefaults: collect(own), narrowed, defaults };
+    const pages: SettlePages = { own, narrowed, defaults };
     const saved = getConfig();
 
     // only a change is written. a phone with no saved settings has nothing to change, so clay-settings

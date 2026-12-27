@@ -4,9 +4,9 @@
  *
  * The framework records where each plugin kind stands as the page opens, in the row with the
  * `pf-plugin-kinds` class. A face that reads no plugin has no such row, so this shows nothing there.
- * A now playing, phone battery, or crypto panel only ever reads a plugin. A weather, stock, or
- * calendar panel only reads one while its Data Source is the Pebble app plugin. The framework's
- * `builderPluginSources` page code reads those selects and hands the answer to every builder that made
+ * A stock, calendar, now playing, phone battery, or crypto panel only ever reads a plugin. A weather
+ * panel only reads one while its Data Source is the Pebble app plugin. The framework's
+ * `builderPluginSources` page code reads that select and hands the answer to every builder that made
  * one of these, through the `_pfPluginSources` hook on the builder's own element.
  *
  * The face says which kind each of its panels reads. Everything else, the wording included, is the
@@ -77,7 +77,7 @@ export type WarningPiece = string | SuggestedPlugin;
  * The kinds a wearer picks a source for, so their panels only read a plugin while it is picked. They
  * are the kinds with a source select in the build's plugin kinds table, and a spec checks the two agree.
  */
-export const CHOSEN_KINDS: readonly PluginKind[] = ['weather', 'calendar'];
+export const CHOSEN_KINDS: readonly PluginKind[] = ['weather'];
 
 /**
  * The order missing warnings show in, and what each kind needs, for the warning's words. Every kind
@@ -368,8 +368,8 @@ export interface PluginWarningsView {
  * keeps it current. The box stays empty and hidden while every placed panel can fill.
  *
  * It also hangs `_pfPluginSources` on the root, so the framework's page code finds the builder and
- * hands it the sources the wearer picked. Until that first lands, no weather, stock, or calendar
- * panel is named, the same as when none of them is picked.
+ * hands it the sources the wearer picked. Until that first lands, no weather panel is named, the same
+ * as when it is not picked.
  *
  * @param env The builder's element, where the box goes, and the kind each panel reads.
  * @return The handle to redraw it with.

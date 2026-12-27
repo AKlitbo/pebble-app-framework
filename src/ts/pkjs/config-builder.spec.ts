@@ -469,20 +469,9 @@ describe('buildConfig goals', () => {
   });
 });
 
-describe('buildConfig calendar', () => {
-  /** This is the key the phone's calendar feature reads, so a face asking for the section has to get it. */
-  test('publishes the key the calendar feature reads', () => {
-    const config = buildConfig({ calendar: {} });
-
-    const result = collectMessageKeys(config);
-
-    expect(result).toEqual(expect.arrayContaining(['CALENDAR_ICS_URL']));
-  });
-});
-
 describe('buildConfig plugin source marks', () => {
   // a face with every section the marks reach
-  const fullPage = () => buildConfig({ location: {}, weather: {}, temperature: {}, calendar: {} });
+  const fullPage = () => buildConfig({ location: {}, weather: {}, temperature: {} });
 
   /** The weather page hook only finds the select a plugin choice joins by this mark, so without it no face offers the plugin. */
   test('marks the weather provider select as the one the weather plugin joins', () => {
@@ -510,13 +499,6 @@ describe('buildConfig plugin source marks', () => {
     const result = allRows(fullPage()).filter((row) => row.pluginSourceLead === 'WEATHER_PROVIDER');
 
     expect(result.map((row) => [row.defaultValue, row.pluginSourceHides])).toEqual([['Choose where your watch pulls its weather data. Open-Meteo works right out of the box with no setup required.', undefined]]);
-  });
-
-  /** The lead line and the link only mean something for an iCal link, so both have to hide with it. */
-  test('marks the iCal lead line and the iCal link', () => {
-    const result = allRows(fullPage()).filter((row) => row.pluginSourceHides === 'CALENDAR_SOURCE');
-
-    expect(result.map((row) => row.messageKey ?? row.type)).toEqual(['text', 'CALENDAR_ICS_URL']);
   });
 
   /**

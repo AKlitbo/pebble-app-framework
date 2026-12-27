@@ -247,21 +247,28 @@ export function checkPluginKeys(defines: Defines, messageKeys: unknown, face: st
 interface RetiredKeys {
   /** The keys. */
   keys: readonly string[];
-  /** The source, as a refusal names it, such as `Stocks`. */
-  source: string;
-  /** A plugin app that serves it. */
-  plugin: string;
+  /** Where the source comes from, as the refusal's sentence, naming a plugin app that serves it. */
+  comesFrom: string;
   /** The define a face builds with to read the plugin. */
   define: string;
 }
 
 /**
- * The settings keys a face's own fetching read, by source. The framework takes each of these sources
+ * The settings keys for a face's own fetching, by source. The framework takes each of these sources
  * from a plugin alone and reads none of the keys, so the build refuses them rather than ship rows the
  * phone ignores and a watch that waits on a fetch nothing runs.
  */
 export const RETIRED_KEYS: readonly RetiredKeys[] = [
-  { keys: ['STOCK_PROVIDER', 'STOCK_API_KEY', 'STOCK_SYMBOLS', 'STOCK_PAID_PLAN'], source: 'Stocks', plugin: 'Stocks + Crypto', define: 'PLUGIN_STOCKS' },
+  {
+    keys: ['STOCK_PROVIDER', 'STOCK_API_KEY', 'STOCK_SYMBOLS', 'STOCK_PAID_PLAN'],
+    comesFrom: 'Stocks come only from a Pebble app plugin, such as Stocks + Crypto',
+    define: 'PLUGIN_STOCKS',
+  },
+  {
+    keys: ['CALENDAR_ICS_URL', 'CALENDAR_SOURCE'],
+    comesFrom: "The calendar comes only from a Pebble app plugin, such as the Pebble app's own calendar, or Calendar Enhanced + iCal for an iCal feed",
+    define: 'PLUGIN_CALENDAR',
+  },
 ];
 
 /**
@@ -278,7 +285,7 @@ export function checkRetiredKeys(messageKeys: unknown, face: string): void {
     const stray = retired.keys.filter((key) => declared.has(key));
 
     if (stray.length > 0) {
-      throw new ToolError(`${face}'s appinfo declares ${sentenceList(stray)}, which the framework does not read. ${retired.source} come only from a Pebble app plugin, such as ${retired.plugin}. Take the keys out of messageKeys, add "${retired.define}": 1 to its defines, and build with --clean`);
+      throw new ToolError(`${face}'s appinfo declares ${sentenceList(stray)}, which the framework does not read. ${retired.comesFrom}. Take the keys out of messageKeys and add "${retired.define}": 1 to its defines`);
     }
   }
 }
@@ -600,7 +607,7 @@ export function prepareAppinfo(config: Appinfo, face: string, unit: string = ROO
     return { ...info, devDefines: {}, devSwitches: null };
   }
 
-  checkOwnPermissions(config.usesPermissions, face, info.providers);
+  checkOwnPermissions(config.usesPermissions, face);
   checkKeyGroups(config.messageKeys, face, true);
   checkRetiredKeys(config.messageKeys, face);
   checkSelectKeys(info.providers, config.messageKeys, face);

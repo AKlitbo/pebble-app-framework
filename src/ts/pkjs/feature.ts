@@ -42,8 +42,6 @@ export interface FeatureHooks {
   requests?: string[];
   /** PebbleKit JS is ready, and the settings request has gone out. */
   ready?(): void;
-  /** The watch turned away every settings request since the last ready, so no settings reply comes until the next ready asks again. */
-  settingsUnanswered?(): void;
   /**
    * A message arrived from the watch. Each key the face declares can be read by its number, whichever
    * way the phone keyed it.

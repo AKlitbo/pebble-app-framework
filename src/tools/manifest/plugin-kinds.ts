@@ -57,13 +57,11 @@ export interface PluginKind {
 /**
  * Every kind, in the order the phone build writes them.
  *
- * Weather needs the keys the weather feature will not run without, and the calendar needs its strip.
- * Each also has its select, `WEATHER_PROVIDER` for the weather and `CALENDAR_SOURCE` for the calendar,
- * which the plugin choice joins. Its page default is the one `buildConfig` gives the weather's Data
- * Source and the one the calendar's page hook gives its Calendar Source. Stocks, now playing, the
- * phone's battery, crypto, and the complication readings need every key their store on the watch reads
- * and asks with, and since only their plugins fill those keys, the build refuses the keys without the
- * define as well.
+ * Weather needs the keys the weather feature will not run without, and has its select,
+ * `WEATHER_PROVIDER`, which the plugin choice joins. Its page default is the one `buildConfig` gives the
+ * weather's Data Source. Stocks, the calendar, now playing, the phone's battery, crypto, and the
+ * complication readings need every key their store on the watch reads and asks with, and since only
+ * their plugins fill those keys, the build refuses the keys without the define as well.
  */
 export const PLUGIN_KINDS: readonly PluginKind[] = [
   {
@@ -86,10 +84,8 @@ export const PLUGIN_KINDS: readonly PluginKind[] = [
     define: 'PLUGIN_CALENDAR',
     file: 'calendar',
     exportName: 'calendarPlugins',
-    keys: ['CALENDAR_STRIP'],
-    selectKey: 'CALENDAR_SOURCE',
-    pageDefault: 'ical',
-    defaultDefine: 'PLUGIN_SOURCE_CALENDAR_DEFAULT',
+    keys: ['CALENDAR_STRIP', 'CALENDAR_REQUEST'],
+    pluginOnly: true,
   },
   {
     define: 'PLUGIN_MUSIC',

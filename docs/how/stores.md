@@ -12,7 +12,7 @@ The stores live under `src/c/pebble/io/stores/`:
 | [Weather](weather-store.md) | the latest weather and the forecast strips | the phone |
 | [Stocks](stock-store.md) | a watchlist | the phone, from a Pebble app plugin |
 | [Crypto](crypto-store.md) | a list of crypto pairs | the phone, from a Pebble app plugin |
-| [Calendar](calendar-store.md) | the next few events | the phone |
+| [Calendar](calendar-store.md) | the next few events | the phone, from a Pebble app plugin |
 | [Health](health-store.md) | heart rate, steps, sleep, and activity | the watch's health service |
 | [Phone](phone-and-music-stores.md) | the phone's own battery | the phone, from a Pebble app plugin |
 | [Music](phone-and-music-stores.md#what-is-playing) | what the phone is playing | the phone, from a Pebble app plugin |

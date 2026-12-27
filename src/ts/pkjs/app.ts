@@ -1004,11 +1004,8 @@ function startPebbleApp(faceOptions: StartOptions): void {
   // one AppMessage may be in flight at a time, so every send is serialized through this queue
   const queueSend = createSendQueue((dict, onOk, onFail) => Pebble.sendAppMessage(dict, onOk, onFail));
 
-  // the launch ask for the watch's settings, which goes again only while the watch turns it away.
-  // once the last ask is turned away too, each feature hears that no settings reply is coming
-  const settingsAsk = createSettingsAsk(queueSend, () => {
-    eachFeature('settingsUnanswered', (feature) => feature.settingsUnanswered?.());
-  });
+  // the launch ask for the watch's settings, which goes again only while the watch turns it away
+  const settingsAsk = createSettingsAsk(queueSend);
 
   // the features this face opted into, each started once with what the app shares. a face that
   // lists none never imports their code, so it stays out of that face's bundle. the providers' own

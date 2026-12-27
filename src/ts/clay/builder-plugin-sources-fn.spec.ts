@@ -4,9 +4,10 @@
  *
  * A builder cannot read the source selects itself, so this is the only way its warnings hear that a
  * weather panel's source is the plugin. Worth pinning are that every hooked builder hears the picked
- * sources once the page is built and again on each change, that a kind with no select on the page reads
- * as picked, which warns only for a kind the plugin source page left in the kinds row, that the select keys and the plugin value written out here match the build's, and
- * that the hook it calls is the one the warnings piece hangs. The test drives a stand-in page.
+ * sources once the page is built and again on each change, that a kind with no select on the page
+ * reads as picked, which warns only for a kind the plugin source page left in the kinds row, that the
+ * select keys and the plugin value written out here match the build's, and that the hook it calls is
+ * the one the warnings piece hangs. The test drives a stand-in page.
  */
 
 import { describe, test, expect, beforeEach } from 'vitest';
@@ -16,8 +17,7 @@ import type { PickedKinds, PluginKind, PluginSourcesHost } from './builder/ts/sh
 import { pluginSourcePage, PLUGIN_KINDS_TYPE, PLUGIN_VALUE } from '../plugin-sources/page';
 import type { PluginSourceInputs } from '../plugin-sources/page';
 import { PLUGIN_KINDS_CLASS } from '../plugin-sources/kinds-component';
-import { CALENDAR_SOURCE_SELECT, CALENDAR_TEXTS } from '../plugin-sources/calendar';
-import { CALENDAR_STANDARD, WEATHER_STANDARD } from '../plugin-sources/standard';
+import { WEATHER_STANDARD } from '../plugin-sources/standard';
 import buildConfig from '../pkjs/config-builder';
 import type { ClayConfigItem } from './types';
 import { PROVIDERS } from '../../tools/manifest/providers.ts';
@@ -119,15 +119,15 @@ beforeEach(() => {
 });
 
 describe('builder plugin sources page code', () => {
-  /** A builder that never hears the sources treats every weather and calendar panel as fetched, so it never warns. */
+  /** A builder that never hears the sources treats every weather panel as fetched, so it never warns. */
   test('hands every hooked builder the picked sources once the page is built', () => {
     const first = builder();
     const second = builder();
 
-    makePage({ LAYOUT: first.row, OPS: second.row, WEATHER_PROVIDER: select(PLUGIN_VALUE), CALENDAR_SOURCE: select('ical') });
+    makePage({ LAYOUT: first.row, OPS: second.row, WEATHER_PROVIDER: select(PLUGIN_VALUE) });
     const result = [first.heard, second.heard];
 
-    expect(result).toEqual([[{ weather: true, calendar: false }], [{ weather: true, calendar: false }]]);
+    expect(result).toEqual([[{ weather: true }], [{ weather: true }]]);
   });
 
   /** The wearer switches the source while looking at the builder, and the warning has to follow at once. */
@@ -135,11 +135,11 @@ describe('builder plugin sources page code', () => {
     const hooked = builder();
     const weather = select('openmeteo');
 
-    makePage({ LAYOUT: hooked.row, WEATHER_PROVIDER: weather, CALENDAR_SOURCE: select('ical') });
+    makePage({ LAYOUT: hooked.row, WEATHER_PROVIDER: weather });
     weather.pick(PLUGIN_VALUE);
     const result = hooked.heard[hooked.heard.length - 1];
 
-    expect(result).toEqual({ weather: true, calendar: false });
+    expect(result).toEqual({ weather: true });
   });
 
   /**
@@ -153,7 +153,7 @@ describe('builder plugin sources page code', () => {
     makePage({ LAYOUT: hooked.row });
     const result = hooked.heard;
 
-    expect(result).toEqual([{ weather: true, calendar: true }]);
+    expect(result).toEqual([{ weather: true }]);
   });
 
   /**
@@ -170,25 +170,24 @@ describe('builder plugin sources page code', () => {
   });
 
   /**
-   * With plugins off the calendar select drops to its one iCal option, and the face goes on reading its
-   * iCal link. The builder warned that the agenda needed plugins turned on while the agenda was filling
-   * from the link.
+   * A weather select can be off the page while the face reads its own provider, such as one narrowed
+   * to a single provider. The builder warned that the weather needed plugins turned on while the
+   * weather was filling from the face's own provider.
    */
   test('stays quiet for a face whose only select dropped while on its own source', () => {
     const inputs: PluginSourceInputs = {
-      selectKey: 'CALENDAR_SOURCE',
-      category: 'calendar',
-      item: 'event',
+      selectKey: 'WEATHER_PROVIDER',
+      category: 'weather',
+      item: 'location',
       plugins: [],
-      messageKeys: { CALENDAR_SOURCE: 1, CALENDAR_ICS_URL: 2 },
+      messageKeys: { WEATHER_PROVIDER: 1 },
       state: NO_STATE,
-      standard: CALENDAR_STANDARD,
-      texts: CALENDAR_TEXTS,
-      insert: { select: CALENDAR_SOURCE_SELECT, anchorKey: 'CALENDAR_ICS_URL' },
-      saved: 'ical',
+      standard: WEATHER_STANDARD,
+      texts: {},
+      saved: 'openmeteo',
     };
 
-    const result = warningsUnder(buildConfig({ calendar: {} }), inputs, { Agenda: 'calendar' });
+    const result = warningsUnder(buildConfig({ location: {} }), inputs, { Temp: 'weather' });
 
     expect(result).toEqual([]);
   });
