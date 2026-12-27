@@ -20,6 +20,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 #### Changed
 
 - The framework now needs Pebble app 2.0.0 or later. A phone with no plugin calls reads as one with every plugin disabled, so a plugin choice restored there stays and the face shows No Plugin.
+- `toolchain.json` now records pebble-tool 5.1.3, which `setup-pebble` installs. Run `uv tool install --force pebble-tool==5.1.3` to match it locally.
 
 #### Removed
 

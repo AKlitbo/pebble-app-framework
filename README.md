@@ -5,7 +5,7 @@ The shared framework for Pebble watchfaces, watchapps, and Pebble app plugins: t
 A face builds in only the parts it uses. The phone gathers the weather, stock quotes, and calendars and sends them to the watch in small packed messages, and the watch keeps each reading through a restart. [paf](https://github.com/AKlitbo/pebble-app-framework-cli) gives each face or family its own copy at a pinned version. The [docs site](https://aklitbo.github.io/pebble-app-framework/) holds the guides, the C and TypeScript reference, and the changelog.
 
 > [!NOTE]
-> Built and tested with Pebble SDK 4.44 and pebble-tool 5.1.2, for emery and gabbro. SDK 4.44 is the oldest it supports. SDK 4.42.0 is where a pbw starts carrying the `usesPermissions` list the Pebble app checks, and 4.44 is the first of those `pebble sdk install` offers. A PebbleOS feature the SDK lacks, such as the newer vibe patterns, is not available to a face. A face built with another SDK may behave differently.
+> Built and tested with Pebble SDK 4.44 and pebble-tool 5.1.3, for emery and gabbro. SDK 4.44 is the oldest it supports. SDK 4.42.0 is where a pbw starts carrying the `usesPermissions` list the Pebble app checks, and 4.44 is the first of those `pebble sdk install` offers. A PebbleOS feature the SDK lacks, such as the newer vibe patterns, is not available to a face. A face built with another SDK may behave differently.
 
 ## Features
 
