@@ -1,9 +1,8 @@
 /**
- * The stock providers the phone can fetch from, by the name the Data Source select saves.
+ * The stock providers a plugin app can fetch from, by the name its provider setting saves.
  *
- * The phone build writes its own copy of this file for a face whose appinfo lists its stock providers,
- * the way it does for the weather's. ts/weather/providers/index.ts covers how, and why the table is
- * the only way to a provider.
+ * A face takes its quotes from a Pebble app plugin and never fetches, so its phone bundle carries none
+ * of these. The table is the only way to a provider, as ts/weather/providers/index.ts covers.
  */
 
 import finnhub from './finnhub';
@@ -17,5 +16,5 @@ export interface StockProvider {
   fetch: (opts: StockOpts, request: RequestFn, done: DoneFn) => void;
 }
 
-/** Each provider by its name. Empty on a face that takes its stocks from a plugin alone, which never fetches. */
+/** Each provider by its name. */
 export const providers: Record<string, StockProvider> = { finnhub, alphavantage, yahoo, twelvedata };

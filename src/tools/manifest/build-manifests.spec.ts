@@ -17,7 +17,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, test, expect } from 'vitest';
-import { buildMedia, buildManifest, buildPluginManifest, checkAppinfo, checkPluginApp, checkPluginKeys, displayNameOf, faceBuildInfo, fillWscript, findTargetClash, keysChanged, prepareAppinfo, readDefines, recordBuiltKeys, resolveTargets } from './build-manifests';
+import { buildMedia, buildManifest, buildPluginManifest, checkAppinfo, checkPluginApp, checkPluginKeys, checkRetiredKeys, displayNameOf, faceBuildInfo, fillWscript, findTargetClash, keysChanged, prepareAppinfo, readDefines, recordBuiltKeys, resolveTargets } from './build-manifests';
 import { fillAppinfo } from './feature-keys';
 import type { SharedAppinfo } from './build-manifests';
 import { tempDir } from '../../ts/testing/temp-dir.ts';
@@ -316,9 +316,9 @@ describe('checkAppinfo', () => {
   // the four keys weather needs, which the key group check refuses in part
   const WEATHER_KEYS = ['WEATHER_REQUEST', 'WEATHER_TEMPERATURE', 'WEATHER_CONDITIONS', 'WEATHER_OK'];
 
-  // a face with weather, stocks, and the time zone picker, which every kind's narrowing touches
+  // a face with weather and the time zone picker, which the weather's narrowing touches
   function faceConfig(extra: Partial<SharedAppinfo> = {}): SharedAppinfo & { name: string } {
-    return { ...makeConfig(), name: 'gridlock', messageKeys: [...WEATHER_KEYS, 'WEATHER_PROVIDER', 'STOCK_STRIP', 'CLOCK_TIMEZONE_1'], ...extra };
+    return { ...makeConfig(), name: 'gridlock', messageKeys: [...WEATHER_KEYS, 'WEATHER_PROVIDER', 'CLOCK_TIMEZONE_1'], ...extra };
   }
 
   /**
@@ -327,17 +327,17 @@ describe('checkAppinfo', () => {
    * whole.
    */
   test('builds a face without providers the manifest its keys alone give', () => {
-    const config = faceConfig({ messageKeys: [...WEATHER_KEYS, 'WEATHER_PROVIDER', 'STOCK_STRIP'] });
+    const config = faceConfig({ messageKeys: [...WEATHER_KEYS, 'WEATHER_PROVIDER'] });
     const checked = checkAppinfo(config, 'gridlock');
 
     const result = JSON.stringify(buildManifest(config, { author: 'x', version: '1.0.0' }, { name: 'gridlock', watchface: true }, checked.defines, checked.permissions, checked.textDefines));
 
-    expect(result).toBe('{"name":"gridlock","author":"x","version":"1.0.0","private":true,"pebble":{"displayName":"Test","uuid":"uuid-1","sdkVersion":"3","enableMultiJS":true,"targetPlatforms":["emery"],"watchapp":{"watchface":true},"capabilities":["health"],"messageKeys":["WEATHER_REQUEST","WEATHER_TEMPERATURE","WEATHER_CONDITIONS","WEATHER_OK","WEATHER_PROVIDER","STOCK_STRIP"],"resources":{"media":[{"type":"bitmap","name":"ICON_ONE","file":"one.png"},{"type":"bitmap","name":"ICON_TWO","file":"two.png"}]},"usesPermissions":[{"name":"Location","reason":"To show the weather where you are","required":false},{"name":"Health","reason":"To show your Pebble Health readings","required":false},{"name":"Internet","parameters":{"domains":["open-meteo.com","openweathermap.org","weatherapi.com"]},"reason":"To get the weather","required":false},{"name":"Internet","parameters":{"domains":["alphavantage.co","finnhub.io","twelvedata.com","yahoo.com"]},"reason":"To get your stock quotes","required":false}]}}');
+    expect(result).toBe('{"name":"gridlock","author":"x","version":"1.0.0","private":true,"pebble":{"displayName":"Test","uuid":"uuid-1","sdkVersion":"3","enableMultiJS":true,"targetPlatforms":["emery"],"watchapp":{"watchface":true},"capabilities":["health"],"messageKeys":["WEATHER_REQUEST","WEATHER_TEMPERATURE","WEATHER_CONDITIONS","WEATHER_OK","WEATHER_PROVIDER"],"resources":{"media":[{"type":"bitmap","name":"ICON_ONE","file":"one.png"},{"type":"bitmap","name":"ICON_TWO","file":"two.png"}]},"usesPermissions":[{"name":"Location","reason":"To show the weather where you are","required":false},{"name":"Health","reason":"To show your Pebble Health readings","required":false},{"name":"Internet","parameters":{"domains":["open-meteo.com","openweathermap.org","weatherapi.com"]},"reason":"To get the weather","required":false}]}}');
   });
 
   /** The SDK copies only the pebble block, so providers has to stay out of the manifest the way defines does. */
   test('narrows the permissions to a face\'s providers and keeps the list out of the manifest', () => {
-    const config = faceConfig({ providers: { weather: ['openmeteo'], stocks: ['yahoo'] } });
+    const config = faceConfig({ providers: { weather: ['openmeteo'] } });
     const checked = checkAppinfo(config, 'gridlock');
 
     const result = buildManifest(config, { author: 'x', version: '1.0.0' }, { name: 'gridlock', watchface: true }, checked.defines, checked.permissions);
@@ -346,18 +346,17 @@ describe('checkAppinfo', () => {
       { name: 'Location', reason: 'To show the weather where you are', required: false },
       { name: 'Health', reason: 'To show your Pebble Health readings', required: false },
       { name: 'Internet', parameters: { domains: ['open-meteo.com'] }, reason: 'To get the weather and search for places', required: false },
-      { name: 'Internet', parameters: { domains: ['yahoo.com'] }, reason: 'To get your stock quotes', required: false },
     ]);
     expect(JSON.stringify(result)).not.toContain('providers');
   });
 
   /** A keyed first provider builds, and the face developer hears about the No API Key it starts on. */
   test('carries the warnings for a keyed first provider', () => {
-    const config = faceConfig({ providers: { stocks: ['finnhub', 'yahoo'] } });
+    const config = faceConfig({ providers: { weather: ['owm', 'openmeteo'] } });
 
     const result = checkAppinfo(config, 'gridlock').warnings;
 
-    expect(result).toEqual([expect.stringContaining("gridlock's appinfo providers.stocks lists finnhub as its first custom provider")]);
+    expect(result).toEqual([expect.stringContaining("gridlock's appinfo providers.weather lists owm as its first custom provider")]);
   });
 
   /** The permissions warning reaches the build log through the same list as the providers ones. */
@@ -563,9 +562,28 @@ describe('faceBuildInfo', () => {
    * lists the extras and leaves the weather keys to the feature would be refused before it compiled.
    */
   test('reads no message key, so the extras pass without the weather keys', () => {
-    const config = { ...makeConfig(), name: 'gridlock', messageKeys: ['WEATHER_SUNRISE'], providers: { stocks: ['yahoo'] } };
+    const config = { ...makeConfig(), name: 'gridlock', messageKeys: ['WEATHER_SUNRISE'], providers: { weather: ['openmeteo'] } };
 
     const call = () => faceBuildInfo(config, 'gridlock');
+
+    expect(call).not.toThrow();
+  });
+});
+
+describe('checkRetiredKeys', () => {
+  /**
+   * The framework reads none of the stock settings keys, so a face still declaring them would ship a
+   * Data Source and a key box that do nothing, and a watch waiting on quotes no fetch sends.
+   */
+  test.each(['STOCK_PROVIDER', 'STOCK_API_KEY', 'STOCK_SYMBOLS', 'STOCK_PAID_PLAN'])('refuses %s, naming the plugin app and the define', (key) => {
+    const call = () => checkRetiredKeys(['STOCK_STRIP', 'STOCK_REQUEST', key], 'gridlock');
+
+    expect(call).toThrow(`gridlock's appinfo declares ${key}, which the framework does not read. Stocks come only from a Pebble app plugin, such as Stocks + Crypto. Take the keys out of messageKeys, add "PLUGIN_STOCKS": 1 to its defines, and build with --clean`);
+  });
+
+  /** The stock strip and the ask are what a face reading a stock plugin declares, so they have to pass. */
+  test('passes the keys a face reading a stock plugin declares', () => {
+    const call = () => checkRetiredKeys(['STOCK_STRIP', 'STOCK_REQUEST'], 'gridlock');
 
     expect(call).not.toThrow();
   });

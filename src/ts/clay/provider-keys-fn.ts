@@ -1,7 +1,7 @@
 /**
  * Keeps an API key per provider on the settings page, so switching the Data Source swaps the key.
  *
- * A face's page has one API key row per kind, such as `STOCK_API_KEY` under `STOCK_PROVIDER`. The
+ * A face's page has one API key row per kind, such as `WEATHER_API_KEY` under `WEATHER_PROVIDER`. The
  * phone writes the key it holds for each provider onto that row as `providerKeys` each time the page
  * opens, with a spare key that belongs to no provider yet. When the wearer changes the select, this
  * keeps what the row held as the old provider's key and puts the new provider's key in the row. A
@@ -9,7 +9,7 @@
  * key, so the save still carries the key of the provider picked, and the features read it as before.
  *
  * A key is never filed under a provider the row hides for, read off the row's plain visibleWhen
- * conditions on the select as the page's show and hide reads them, such as Yahoo or Open-Meteo, nor under the plugin
+ * conditions on the select as the page's show and hide reads them, such as Open-Meteo, nor under the plugin
  * choice or a blank select. A key on the row there becomes the spare instead. A blank select shows the
  * spare on the row, so a save that touches nothing keeps it. The phone files a saved row by the same
  * rules, in provider-keys.ts.
@@ -124,7 +124,7 @@ export default function providerKeys(this: ClayPage): void {
   // the key the row shows for a value of the select. a provider that needs a key and has none takes
   // the spare. a blank select shows its owner's key, and with no owner the spare without handing it
   // out, so a save that touches nothing writes back what the row held. that spare can be a key left
-  // under a provider taking none, such as Yahoo, and the save then sends it to the watch under the
+  // under a provider taking none, such as Open-Meteo, and the save then sends it to the watch under the
   // blank select. a blank select fetches with nobody's key anyway, and the wearer can empty the row to
   // clear it, which costs less than a key row that opens blank and wipes a working key on a save that
   // touched nothing

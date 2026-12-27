@@ -10,7 +10,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, test } from 'vitest';
-import { PICKER_DOMAINS, STOCK_DOMAINS, WEATHER_DOMAINS, permissionWarnings, permissionsFor } from './permissions';
+import { PICKER_DOMAINS, WEATHER_DOMAINS, permissionWarnings, permissionsFor } from './permissions';
 import type { Permission } from './permissions';
 
 const TS = path.join(import.meta.dirname, '..', '..', 'ts');
@@ -39,7 +39,6 @@ const READ_MUSIC = { name: 'ReadMusic', reason: "To show what's playing on your 
 const HEALTH = { name: 'Health', reason: 'To show your Pebble Health readings', required: false };
 const ICAL_ANY_SITE = { name: 'Internet', reason: 'To fetch your iCal calendar link', required: false };
 const WEATHER_REASON = 'To get the weather';
-const STOCK_REASON = 'To get your stock quotes';
 const PICKER_REASON = 'To search for places in settings';
 const ICAL_REASON = 'To fetch your iCal calendar link';
 
@@ -84,20 +83,20 @@ describe('permissionsFor', () => {
    * in. The per-site entries stay beside it, so the listing still says what each named site is for.
    */
   test('puts the whole web for a calendar beside the per-site entries', () => {
-    const keys = ['WEATHER_REQUEST', 'STOCK_STRIP', 'CALENDAR_STRIP'];
+    const keys = ['WEATHER_REQUEST', 'CALENDAR_STRIP'];
 
     const result = permissionsFor(keys, undefined, 'face');
 
-    expect(result).toEqual([LOCATION, sitesEntry(WEATHER_DOMAINS, WEATHER_REASON), sitesEntry(STOCK_DOMAINS, STOCK_REASON), ICAL_ANY_SITE]);
+    expect(result).toEqual([LOCATION, sitesEntry(WEATHER_DOMAINS, WEATHER_REASON), ICAL_ANY_SITE]);
   });
 
-  /** A key declared as an array, such as STOCK_STRIP[2], is the same key and still switches the feature on. */
+  /** A key declared as an array, such as CALENDAR_STRIP[2], is the same key and still switches the feature on. */
   test('reads a key with an array suffix as the key itself', () => {
-    const keys = ['STOCK_STRIP[2]'];
+    const keys = ['CALENDAR_STRIP[2]'];
 
     const result = permissionsFor(keys, undefined, 'face');
 
-    expect(result).toEqual([sitesEntry(STOCK_DOMAINS, STOCK_REASON)]);
+    expect(result).toEqual([ICAL_ANY_SITE]);
   });
 
   /**
@@ -202,13 +201,13 @@ describe('permissionsFor', () => {
     expect(result).toEqual([LOCATION, sitesEntry(WEATHER_DOMAINS, WEATHER_REASON), { name: 'Internet', parameters: { domains: ['example.com', 'tides.example.org'] } }]);
   });
 
-  /** A bare Internet of the face's own still opens every site, and the stock sites keep their entry so the listing says what they are for. */
+  /** A bare Internet of the face's own still opens every site, and the weather sites keep their entry so the listing says what they are for. */
   test('keeps the per-site entries beside a bare Internet of the face\'s own', () => {
-    const keys = ['STOCK_STRIP'];
+    const keys = ['WEATHER_REQUEST'];
 
     const result = permissionsFor(keys, ['Internet'], 'face');
 
-    expect(result).toEqual([sitesEntry(STOCK_DOMAINS, STOCK_REASON), 'Internet']);
+    expect(result).toEqual([LOCATION, sitesEntry(WEATHER_DOMAINS, WEATHER_REASON), 'Internet']);
   });
 
   /** Two entries for any site would put the same question to the wearer twice, so the calendar's stands for the face's bare one. */
@@ -242,11 +241,11 @@ describe('permissionsFor', () => {
 
   /** A face marking one of the providers' sites required has to win, or the site sits in two entries with two answers to required. */
   test('lets a face\'s own marked site take the place of the generated one', () => {
-    const own = [{ name: 'Internet', parameters: { domains: ['yahoo.com'] }, reason: 'To get quotes from Yahoo', required: true }];
+    const own = [{ name: 'Internet', parameters: { domains: ['openweathermap.org'] }, reason: 'To get the weather from OpenWeatherMap', required: true }];
 
-    const result = permissionsFor(['STOCK_STRIP'], own, 'face', {}, { stocks: ['yahoo', 'finnhub'] });
+    const result = permissionsFor(['WEATHER_REQUEST'], own, 'face', {}, { weather: ['owm'] });
 
-    expect(result).toEqual([sitesEntry(['finnhub.io'], STOCK_REASON), own[0]]);
+    expect(result).toEqual([LOCATION, sitesEntry(['open-meteo.com'], WEATHER_REASON), own[0]]);
   });
 
   /**
@@ -319,18 +318,11 @@ describe('permissionsFor with a providers list', () => {
     expect(result).toEqual([LOCATION, sitesEntry(['open-meteo.com', 'openweathermap.org'], WEATHER_REASON)]);
   });
 
-  /** A stock plugin fetches its own quotes, so a plugin only stock face still asking for the stock sites is the bug this catches. */
-  test('asks a plugin only stock face for no Internet', () => {
+  /** A stock plugin fetches its own quotes, so a stock face still asking for the stock sites is the bug this catches. */
+  test('asks a stock face for no Internet', () => {
     const result = permissionsFor(['STOCK_STRIP', 'STOCK_REQUEST'], undefined, 'face', { PLUGIN_STOCKS: 1 }, { stocks: ['plugin'] });
 
     expect(result).toEqual([]);
-  });
-
-  /** A mixed stock list still fetches from the providers it lists when the wearer picks one, so their sites stay. */
-  test('asks a mixed stock face for the sites of the providers it lists alone', () => {
-    const result = permissionsFor(['STOCK_STRIP', 'STOCK_REQUEST'], undefined, 'face', { PLUGIN_STOCKS: 1 }, { stocks: ['plugin', 'finnhub'] });
-
-    expect(result).toEqual([sitesEntry(['finnhub.io'], STOCK_REASON)]);
   });
 
   /** The iCal link beside the plugin can still sit on any site, so the mixed calendar keeps the whole web. */
@@ -355,19 +347,18 @@ describe('permissionsFor with a providers list', () => {
   });
 
   /**
-   * A host the stocks already list stays in the stock entry, and that entry's reason names the calendar
-   * too, so the wearer reads each site once with everything it is for. The rest follow in the face's
-   * own order.
+   * A host the time zone picker already lists stays in the picker's entry, and that entry's reason
+   * names the calendar too, so the wearer reads each site once with everything it is for. The rest
+   * follow in the face's own order.
    */
   test('puts each calendar host in one entry, and names the calendar on a shared one', () => {
-    const keys = ['STOCK_STRIP', 'CALENDAR_STRIP', 'CLOCK_TIMEZONE_1'];
-    const providers = { stocks: ['yahoo'], calendarHosts: ['icloud.com', 'yahoo.com', 'google.com'] };
+    const keys = ['CALENDAR_STRIP', 'CLOCK_TIMEZONE_1'];
+    const providers = { calendarHosts: ['icloud.com', 'open-meteo.com', 'google.com'] };
 
     const result = permissionsFor(keys, undefined, 'face', {}, providers);
 
     expect(result).toEqual([
-      sitesEntry(['yahoo.com'], 'To get your stock quotes and fetch your iCal calendar link'),
-      sitesEntry(['open-meteo.com'], PICKER_REASON),
+      sitesEntry(['open-meteo.com'], 'To search for places and fetch your iCal calendar link'),
       sitesEntry(['icloud.com', 'google.com'], ICAL_REASON),
     ]);
   });
@@ -415,14 +406,14 @@ describe('permissionsFor with a providers list', () => {
     expect(result).toEqual([LOCATION, sitesEntry(['open-meteo.com'], PICKER_REASON)]);
   });
 
-  /** Each kind narrows on its own, so one face mixing its weather, taking its calendar from a plugin, and offering Yahoo asks for each kind's own part. */
-  test('asks the mixed face with a plugin only calendar for Location, Calendar, and two sites', () => {
-    const keys = ['WEATHER_REQUEST', 'WEATHER_PROVIDER', 'STOCK_STRIP', 'CALENDAR_STRIP'];
-    const providers = { weather: ['plugin', 'openmeteo'], calendar: ['plugin'], stocks: ['yahoo'] };
+  /** Each kind narrows on its own, so one face mixing its weather and taking its calendar from a plugin asks for each kind's own part. */
+  test('asks the mixed face with a plugin only calendar for Location, Calendar, and one site', () => {
+    const keys = ['WEATHER_REQUEST', 'WEATHER_PROVIDER', 'CALENDAR_STRIP'];
+    const providers = { weather: ['plugin', 'openmeteo'], calendar: ['plugin'] };
 
     const result = permissionsFor(keys, undefined, 'face', { PLUGIN_WEATHER: 1, PLUGIN_CALENDAR: 1 }, providers);
 
-    expect(result).toEqual([LOCATION, CALENDAR, sitesEntry(['open-meteo.com'], WEATHER_REASON), sitesEntry(['yahoo.com'], STOCK_REASON)]);
+    expect(result).toEqual([LOCATION, CALENDAR, sitesEntry(['open-meteo.com'], WEATHER_REASON)]);
   });
 
   /** A face that opens every site itself would get nothing from its hosts, so it has to pick one or the other. */
@@ -461,7 +452,6 @@ describe('the site lists', () => {
   /** A provider moved to a new host that the list does not cover fails every fetch to it once the wearer has plugins on. */
   test.each([
     ['weather', WEATHER_DOMAINS],
-    ['stock', STOCK_DOMAINS],
   ])('cover every host a %s provider calls', (folder, domains) => {
     const result = hostsCalledIn(folder).filter((host) => !covers(domains, host));
 

@@ -37,14 +37,11 @@ import { pluginTexts } from './plugin-texts';
 import { SETTINGS_ASK_RETRIES, SETTINGS_ASK_RETRY_MS } from './settings-ask';
 import { SEND_RETRIES, SEND_RETRY_MS } from './send-queue';
 import { WIRE_CAPS } from './wire';
-import stocks from '../stock/feature';
-import { keyPrint } from '../stock/ledger';
 import calendar from '../calendar/feature';
 import weather, { GPS_WATCHDOG_MS } from '../weather/feature';
 import type { Feature, FeatureHooks } from './feature';
 import type { ClayConfigItem } from '../clay/types';
 import { installFakeXhr } from '../testing/xhr';
-import type { FakeXhr } from '../testing/xhr';
 import { stubModuleLoad } from '../testing/module-load';
 import { withFakePebble } from '../testing/pebble';
 import type { FakePebble } from '../testing/pebble';
@@ -179,8 +176,7 @@ describe('app imports', () => {
 
   /**
    * A face that lists weather alone carries narrow.ts, so a runtime import of the stock or weather code
-   * from it would put that feature's code in a face that never asked for it. The build hands the stock
-   * cache over only for a face with a stock list.
+   * from it would put that feature's code in a face that never asked for it.
    */
   test('reaches no stock or weather code from the face provider passes', () => {
     const narrowFile = path.join(import.meta.dirname, '..', 'face-providers', 'narrow.ts');
@@ -1146,8 +1142,8 @@ describe('startPebbleApp weather', () => {
   });
 });
 
-describe('startPebbleApp stock and calendar', () => {
-  // the keys Gridlock declares for the two strips, and its weather keys. these specs start no weather
+describe('startPebbleApp calendar', () => {
+  // the keys a face declares for the agenda, and its weather keys. these specs start no weather
   // feature, so no weather goes out whatever the face declares
   const stripKeys = {
     SETTINGS_REQUEST: 'SETTINGS_REQUEST',
@@ -1156,14 +1152,9 @@ describe('startPebbleApp stock and calendar', () => {
     WEATHER_TEMPERATURE: 'WEATHER_TEMPERATURE',
     WEATHER_CONDITIONS: 'WEATHER_CONDITIONS',
     WEATHER_OK: 'WEATHER_OK',
-    STOCK_STRIP: 'STOCK_STRIP',
-    STOCK_REQUEST: 'STOCK_REQUEST',
     CALENDAR_STRIP: 'CALENDAR_STRIP',
     CALENDAR_REQUEST: 'CALENDAR_REQUEST',
   };
-
-  // a strip the phone kept from an earlier round, holding one good AAPL quote
-  const SAVED_STRIP = [1, 1, 16, 39, 0, 0, 0, 0, 4, 65, 65, 80, 76];
 
   class FakeClay {
     registerComponent() {}
@@ -1195,14 +1186,10 @@ describe('startPebbleApp stock and calendar', () => {
   const FEED_URL = 'https://example.com/calendar.ics';
   const OTHER_FEED_URL = 'https://example.com/other.ics';
 
-  // saves the settings and the stock cache the app reads when it starts, then starts it with the
-  // features a face like Gridlock opts into. a saved strip came from a fetch, so it carries a stamp
-  function start(settings: Record<string, unknown>, savedStrip: number[] | null = null, features = [stocks, calendar]) {
-    const lastFetchMs = savedStrip ? Date.now() - 60000 : 0;
-
+  // saves the settings the app reads when it starts, then starts it with the calendar feature
+  function start(settings: Record<string, unknown>) {
     localStorage.setItem('clay-settings', JSON.stringify(settings));
-    localStorage.setItem('stock-cache', JSON.stringify({ lastAsOf: '', lastFetchMs, strip: savedStrip }));
-    app.startPebbleApp({ clayConfig: [], features });
+    app.startPebbleApp({ clayConfig: [], features: [calendar] });
   }
 
   // every value sent to the watch under one key, in the order it went
@@ -1231,192 +1218,6 @@ describe('startPebbleApp stock and calendar', () => {
     restoreLoad();
     pebble.restore();
     vi.useRealTimers();
-  });
-
-  /**
-   * Clearing every symbol has to clear the watch. Pushing the strip kept for a shut quota gate
-   * instead brings the removed watchlist back on every launch.
-   */
-  test('sends an empty watchlist rather than the saved one when no symbols are set', () => {
-    start({}, SAVED_STRIP);
-
-    pebble.fire('ready');
-
-    expect(sendsOf('STOCK_STRIP')).toEqual([[0]]);
-    expect(JSON.parse(localStorage.getItem('stock-cache') as string).strip).toBeNull();
-  });
-
-  /**
-   * A symbol change whose forced fetch failed left the old strip kept. The next request the quota
-   * gate held sent the removed tickers back over the error strip, where they stayed till the gate
-   * opened, which for Alpha Vantage is tomorrow.
-   */
-  test('does not bring back the old tickers after a failed fetch for new ones', () => {
-    // a Wednesday morning in New York, when Alpha Vantage's gate is shut on anything unforced
-    vi.setSystemTime(Date.UTC(2026, 6, 1, 15, 0));
-    start({ STOCK_PROVIDER: 'alphavantage', STOCK_SYMBOLS: 'AAPL' }, SAVED_STRIP, [stocks]);
-    pebble.fire('ready');
-    pebble.fire('showConfiguration');
-    localStorage.setItem('clay-settings', JSON.stringify({ STOCK_PROVIDER: 'alphavantage', STOCK_SYMBOLS: 'TSLA' }));
-    pebble.fire('webviewclosed', { response: '{}' });
-    vi.advanceTimersByTime(SETTINGS_REFETCH_DELAY_MS);
-    sent.forEach((request) => request.respond(500, ''));
-
-    pebble.fire('appmessage', { payload: { STOCK_REQUEST: 1 } });
-
-    const result = sendsOf('STOCK_STRIP');
-
-    expect(result[0]).toEqual(SAVED_STRIP);
-    expect(result[result.length - 1]).not.toEqual(SAVED_STRIP);
-  });
-
-  /**
-   * A fetch the network ate says nothing about the quotes. Sending its strip put NET ERROR in every
-   * slot over the last good quotes, and the watch kept it through a relaunch.
-   */
-  test('keeps the last good strip on the watch when the provider never answered', () => {
-    // Yahoo needs no key, so the fetch really goes out. a provider missing its key answers at once
-    start({ STOCK_PROVIDER: 'yahoo', STOCK_SYMBOLS: 'AAPL' }, SAVED_STRIP, [stocks]);
-    pebble.fire('ready');
-
-    sent.forEach((request) => request.fail());
-
-    const result = sendsOf('STOCK_STRIP');
-
-    expect(result[result.length - 1]).toEqual(SAVED_STRIP);
-  });
-
-  /** A face that lists stocks without the strip key has nowhere to put one, and a send under an undefined key tied up the outbox. */
-  test('sends nothing for a face without the strip key', () => {
-    stripKeys.STOCK_STRIP = undefined as unknown as string;
-    start({ STOCK_SYMBOLS: 'AAPL' }, SAVED_STRIP, [stocks]);
-
-    pebble.fire('ready');
-
-    const result = pebble.sendAppMessage.mock.calls.filter(([dict]) => 'undefined' in dict);
-
-    stripKeys.STOCK_STRIP = 'STOCK_STRIP';
-    expect(result).toEqual([]);
-  });
-
-  /**
-   * A mistyped ticker answers NO SYMBOL and still spends a call. The time of that call stayed in
-   * memory only, so every restart of the phone's JS forgot it and let another call through.
-   */
-  test('keeps the time of a call spent on an answer with nothing good across a restart', () => {
-    start({ STOCK_PROVIDER: 'twelvedata', STOCK_API_KEY: 'k', STOCK_SYMBOLS: 'APPL' }, null, [stocks]);
-    pebble.fire('ready');
-
-    sent.forEach((request) => request.respond(200, JSON.stringify({ status: 'error', code: 404, message: 'symbol not found' })));
-
-    const result = JSON.parse(localStorage.getItem('stock-cache') as string).lastFetchMs;
-
-    expect(result).toBeGreaterThan(0);
-  });
-
-  /**
-   * The provider lookup ignores case but the quota gate compared the name exactly, so a select
-   * saving TwelveData got the right provider with no gate on it at all.
-   */
-  test('gates a provider saved with capitals the same as one saved in lowercase', () => {
-    start({ STOCK_PROVIDER: 'TwelveData', STOCK_API_KEY: 'k', STOCK_SYMBOLS: 'AAPL' }, null, [stocks]);
-    pebble.fire('ready');
-    sent.forEach((request) => request.respond(200, JSON.stringify({ symbol: 'AAPL', close: '150', change: '1', percent_change: '0.5', datetime: '2026-07-01' })));
-    const before = sent.length;
-
-    pebble.fire('appmessage', { payload: { STOCK_REQUEST: 1 } });
-
-    expect(sent.length).toBe(before);
-  });
-
-  /**
-   * A round still out for the old symbols when the wearer saved new ones answered in the moment
-   * before the refetch, and put the old list back on the phone as the strip to keep.
-   */
-  test('drops a late answer for the symbols the wearer just replaced', () => {
-    start({ STOCK_PROVIDER: 'yahoo', STOCK_SYMBOLS: 'AAPL' }, null, [stocks]);
-    pebble.fire('ready');
-    const oldRequest = sent[sent.length - 1];
-
-    pebble.fire('showConfiguration');
-    localStorage.setItem('clay-settings', JSON.stringify({ STOCK_PROVIDER: 'yahoo', STOCK_SYMBOLS: 'TSLA' }));
-    pebble.fire('webviewclosed', { response: '{}' });
-
-    oldRequest.respond(200, JSON.stringify({ chart: { result: [{ meta: { symbol: 'AAPL', regularMarketPrice: 261.74, chartPreviousClose: 260.5, regularMarketTime: 1719849600 } }], error: null } }));
-
-    const result = JSON.parse(localStorage.getItem('stock-cache') as string).strip;
-
-    expect(result).toBeNull();
-  });
-
-  /**
-   * The cache records whose quotes it holds. A strip saved with no provider would read as belonging
-   * to whatever provider loads it next, so a provider changed at launch would keep the old quotes.
-   */
-  test('saves the provider it fetched with beside the strip', () => {
-    start({ STOCK_PROVIDER: 'Yahoo', STOCK_SYMBOLS: 'AAPL' }, null, [stocks]);
-    pebble.fire('ready');
-
-    sent.forEach((request) => request.respond(200, JSON.stringify({ chart: { result: [{ meta: { symbol: 'AAPL', regularMarketPrice: 261.74, chartPreviousClose: 260.5, regularMarketTime: 1719849600 } }], error: null } })));
-
-    const result = JSON.parse(localStorage.getItem('stock-cache') as string).provider;
-
-    expect(result).toBe('yahoo');
-  });
-
-  /**
-   * A provider change on the page forgets the old strip. Saving that empty cache under the old
-   * provider would let the next launch read the new provider's first quotes as the old one's.
-   */
-  test('saves the new provider when a provider change forgets the strip', () => {
-    start({ STOCK_PROVIDER: 'yahoo', STOCK_SYMBOLS: 'AAPL' }, SAVED_STRIP, [stocks]);
-    pebble.fire('ready');
-    pebble.fire('showConfiguration');
-    localStorage.setItem('clay-settings', JSON.stringify({ STOCK_PROVIDER: 'finnhub', STOCK_API_KEY: 'k', STOCK_SYMBOLS: 'AAPL' }));
-
-    pebble.fire('webviewclosed', { response: '{}' });
-
-    const result = JSON.parse(localStorage.getItem('stock-cache') as string);
-
-    expect(result).toEqual({ lastAsOf: '', lastFetchMs: 0, strip: null, provider: 'finnhub', retryAtMs: 0, backoffMs: 0, quotes: [] });
-  });
-
-  /**
-   * A provider that changed while nothing ran found the old provider's strip and pushed it to the
-   * watch while its own gate was shut, as Alpha Vantage's is on a weekday morning.
-   */
-  test('pushes no strip saved under another provider while the gate is shut', () => {
-    vi.setSystemTime(Date.UTC(2026, 6, 1, 15, 0));
-    localStorage.setItem('clay-settings', JSON.stringify({ STOCK_PROVIDER: 'alphavantage', STOCK_API_KEY: 'k', STOCK_SYMBOLS: 'AAPL' }));
-    localStorage.setItem('stock-cache', JSON.stringify({ lastAsOf: '2026-07-01', lastFetchMs: Date.now() - 60000, strip: SAVED_STRIP, provider: 'finnhub' }));
-    app.startPebbleApp({ clayConfig: [], features: [stocks] });
-
-    pebble.fire('ready');
-
-    const result = sendsOf('STOCK_STRIP');
-
-    expect(result).not.toContainEqual(SAVED_STRIP);
-  });
-
-  /**
-   * A settings restore from the watch can move the provider after the cache was loaded, with no save
-   * from the page to say so. The next round kept the old provider's stamps and pushed its strip.
-   */
-  test('drops a cache saved under another provider at the next round after a seed moves the provider', () => {
-    vi.setSystemTime(Date.UTC(2026, 6, 1, 15, 0));
-    localStorage.setItem('clay-settings', JSON.stringify({ STOCK_PROVIDER: 'yahoo', STOCK_SYMBOLS: 'AAPL' }));
-    localStorage.setItem('stock-cache', JSON.stringify({ lastAsOf: '2026-07-01', lastFetchMs: Date.now() - 60000, strip: SAVED_STRIP, provider: 'yahoo' }));
-    app.startPebbleApp({ clayConfig: [], features: [stocks] });
-    pebble.fire('ready');
-    localStorage.setItem('clay-settings', JSON.stringify({ STOCK_PROVIDER: 'alphavantage', STOCK_API_KEY: 'k', STOCK_SYMBOLS: 'AAPL' }));
-    pebble.sendAppMessage.mockClear();
-
-    pebble.fire('appmessage', { payload: { STOCK_REQUEST: 1 } });
-
-    const result = JSON.parse(localStorage.getItem('stock-cache') as string);
-
-    expect(result).toEqual({ lastAsOf: '', lastFetchMs: 0, strip: null, provider: 'alphavantage', retryAtMs: 0, backoffMs: 0, quotes: [] });
-    expect(sendsOf('STOCK_STRIP')).not.toContainEqual(SAVED_STRIP);
   });
 
   /** Deleting every upcoming event has to clear the watch, or the deleted events stay on the agenda for good. */
@@ -1580,518 +1381,6 @@ describe('startPebbleApp stock and calendar', () => {
     expect(sendsOf('CALENDAR_STRIP')).toEqual([[0]]);
   });
 
-  /** A Yahoo answer for the ticker in a request's URL, at a price. */
-  function yahooReply(url: string, price: number): string {
-    const symbol = decodeURIComponent(url.split('/chart/')[1].split('?')[0]);
-
-    return JSON.stringify({ chart: { result: [{ meta: { symbol, regularMarketPrice: price, chartPreviousClose: price } }], error: null } });
-  }
-
-  /** A round with one ticker refused for a rate limit put RATE LIMIT in the kept strip, which every held ask then pushed again. */
-  test('keeps the last good price in a slot refused for a rate limit', () => {
-    start({ STOCK_PROVIDER: 'yahoo', STOCK_SYMBOLS: 'AAPL,MSFT' }, null, [stocks]);
-    pebble.fire('ready');
-    sent.forEach((request) => request.respond(200, yahooReply(request.url, 100)));
-    const before = JSON.parse(localStorage.getItem('stock-cache') as string).strip;
-    const firstRound = sent.length;
-
-    vi.advanceTimersByTime(60 * 1000);
-    pebble.fire('appmessage', { payload: { STOCK_REQUEST: 1 } });
-    sent.slice(firstRound).forEach((request) => (request.url.includes('AAPL') ? request.respond(429, '') : request.respond(200, yahooReply(request.url, 100))));
-
-    const result = JSON.parse(localStorage.getItem('stock-cache') as string).strip;
-
-    expect(result).toEqual(before);
-  });
-
-  /** A routine round and two saves inside one clock minute sent 12 Twelve Data calls against the free key's 8. */
-  test('holds a Twelve Data save that would pass 8 calls in a minute until the next minute', () => {
-    const reply = (url: string) => JSON.stringify({ symbol: new URL(url).searchParams.get('symbol'), close: '150', change: '1', percent_change: '0.5', datetime: '2026-07-01' });
-    const save = (symbols: string) => {
-      pebble.fire('showConfiguration');
-      localStorage.setItem('clay-settings', JSON.stringify({ STOCK_PROVIDER: 'twelvedata', STOCK_API_KEY: 'k', STOCK_SYMBOLS: symbols }));
-      pebble.fire('webviewclosed', { response: '{}' });
-      vi.advanceTimersByTime(1000);
-      sent.forEach((request) => request.respond(200, reply(request.url)));
-    };
-
-    start({ STOCK_PROVIDER: 'twelvedata', STOCK_API_KEY: 'k', STOCK_SYMBOLS: 'A,B,C,D' }, null, [stocks]);
-    pebble.fire('ready');
-    sent.forEach((request) => request.respond(200, reply(request.url)));
-    const counts = [sent.length];
-
-    save('A,B,C,E');
-    counts.push(sent.length);
-    save('A,B,C,F');
-    counts.push(sent.length);
-    vi.advanceTimersByTime(60 * 1000);
-    counts.push(sent.length);
-
-    const result = counts;
-
-    expect(result).toEqual([4, 8, 8, 12]);
-  });
-
-  /** A wearer paying for Twelve Data was held to the free key's 8 calls a minute, so a save went out a minute late. */
-  test('lets a Twelve Data save past 8 calls a minute on a paid plan', () => {
-    const reply = (url: string) => JSON.stringify({ symbol: new URL(url).searchParams.get('symbol'), close: '150', change: '1', percent_change: '0.5', datetime: '2026-07-01' });
-    const settings = { STOCK_PROVIDER: 'twelvedata', STOCK_API_KEY: 'k', STOCK_PAID_PLAN: true };
-
-    start({ ...settings, STOCK_SYMBOLS: 'A,B,C,D' }, null, [stocks]);
-    pebble.fire('ready');
-    sent.forEach((request) => request.respond(200, reply(request.url)));
-    ['A,B,C,E', 'A,B,C,F'].forEach((symbols) => {
-      pebble.fire('showConfiguration');
-      localStorage.setItem('clay-settings', JSON.stringify({ ...settings, STOCK_SYMBOLS: symbols }));
-      pebble.fire('webviewclosed', { response: '{}' });
-      vi.advanceTimersByTime(1000);
-      sent.forEach((request) => request.respond(200, reply(request.url)));
-    });
-
-    const result = sent.length;
-
-    expect(result).toBe(12);
-  });
-
-  /** An Alpha Vantage answer for the ticker in a request's URL, from one trading day. */
-  function avReply(url: string, day: string): string {
-    const symbol = new URL(url).searchParams.get('symbol');
-
-    return JSON.stringify({ 'Global Quote': { '01. symbol': symbol, '05. price': '100', '09. change': '1', '10. change percent': '1%', '07. latest trading day': day } });
-  }
-
-  /** A paid Alpha Vantage key reused the session's first quotes on every poll, so the prices froze until the close. */
-  test('fetches every ticker on every Alpha Vantage poll on a paid plan', () => {
-    start({ STOCK_PROVIDER: 'alphavantage', STOCK_API_KEY: 'k', STOCK_PAID_PLAN: true, STOCK_SYMBOLS: 'A,B' }, null, [stocks]);
-    pebble.fire('ready');
-    sent.forEach((request) => request.respond(200, avReply(request.url, '2026-07-01')));
-    const first = sent.length;
-
-    vi.advanceTimersByTime(60 * 1000);
-    pebble.fire('appmessage', { payload: { STOCK_REQUEST: 1 } });
-
-    const result = [first, sent.length];
-
-    expect(result).toEqual([2, 4]);
-  });
-
-  /**
-   * The key the held quotes came with started unknown on every launch, so the first save of a session
-   * asked Alpha Vantage for every ticker, four calls where adding one ticker needed one.
-   */
-  test('asks Alpha Vantage only for the added ticker on the first save after a launch', () => {
-    const held = ['A', 'B', 'C'].map((symbol) => ({ symbol, price: 1, change: 0, changePercent: 0, asOf: '2026-06-30', ok: true }));
-
-    localStorage.setItem('clay-settings', JSON.stringify({ STOCK_PROVIDER: 'alphavantage', STOCK_API_KEY: 'k', STOCK_SYMBOLS: 'A,B,C' }));
-    localStorage.setItem('stock-cache', JSON.stringify({ lastAsOf: '2026-06-30', lastFetchMs: Date.now() - 60000, strip: null, provider: 'alphavantage', quotes: held }));
-    app.startPebbleApp({ clayConfig: [], features: [stocks] });
-    pebble.fire('ready');
-
-    pebble.fire('showConfiguration');
-    localStorage.setItem('clay-settings', JSON.stringify({ STOCK_PROVIDER: 'alphavantage', STOCK_API_KEY: 'k', STOCK_SYMBOLS: 'A,B,C,D' }));
-    pebble.fire('webviewclosed', { response: '{}' });
-    vi.advanceTimersByTime(1000);
-
-    const result = sent.map((request) => new URL(request.url).searchParams.get('symbol'));
-
-    expect(result).toEqual(['D']);
-  });
-
-  /**
-   * A burst refusal in the evening, before the close was out, retried every ticker, since yesterday's
-   * quotes the round had just fetched were not current. Two retries spent 12 calls for one try.
-   */
-  test('retries only the ticker Alpha Vantage refused for its burst limit', () => {
-    vi.setSystemTime(Date.UTC(2026, 6, 1, 22, 30));
-    start({ STOCK_PROVIDER: 'alphavantage', STOCK_API_KEY: 'k', STOCK_SYMBOLS: 'A,B' }, null, [stocks]);
-    pebble.fire('ready');
-    sent[0].respond(200, avReply(sent[0].url, '2026-06-30'));
-    vi.advanceTimersByTime(1100);
-    sent[1].respond(200, JSON.stringify({ Information: 'Please consider spreading out your free API requests more sparingly (1 request per second).' }));
-
-    vi.advanceTimersByTime(6000);
-
-    const result = sent.map((request) => new URL(request.url).searchParams.get('symbol'));
-
-    expect(result).toEqual(['A', 'B', 'B']);
-  });
-
-  /** Answers every Alpha Vantage request still out, one at a time as the spacing lets each go, all from one trading day. */
-  function answerAlphaVantage(day: string) {
-    const answered = new Set<unknown>();
-
-    for (let step = 0; step < 40; step++) {
-      sent.filter((request) => !answered.has(request)).forEach((request) => {
-        answered.add(request);
-        request.respond(200, avReply(request.url, day));
-      });
-      vi.advanceTimersByTime(1100);
-    }
-  }
-
-  /**
-   * Saves in an evening before the close was out each asked for every ticker, since none held today's
-   * close, and six of them spent 28 of the free key's 25 calls. Spaced past the reuse window, each still
-   * asks for all four, and the ledger stops them at 25, the last save asking for the one that fits.
-   */
-  test('holds a free Alpha Vantage key to 25 calls a day through many evening saves', () => {
-    vi.setSystemTime(Date.UTC(2026, 6, 1, 20, 5));
-    start({ STOCK_PROVIDER: 'alphavantage', STOCK_API_KEY: 'k', STOCK_SYMBOLS: 'A,B,C,D' }, null, [stocks]);
-    pebble.fire('ready');
-    answerAlphaVantage('2026-06-30');
-
-    ['E', 'F', 'G', 'H', 'I', 'J'].forEach((fourth) => {
-      vi.advanceTimersByTime(21 * 60 * 1000);
-      pebble.fire('showConfiguration');
-      localStorage.setItem('clay-settings', JSON.stringify({ STOCK_PROVIDER: 'alphavantage', STOCK_API_KEY: 'k', STOCK_SYMBOLS: `A,B,C,${fourth}` }));
-      pebble.fire('webviewclosed', { response: '{}' });
-      vi.advanceTimersByTime(300);
-      answerAlphaVantage('2026-06-30');
-    });
-
-    const result = sent.length;
-
-    expect(result).toBe(25);
-  });
-
-  /** A routine try is held at 20 calls in a day, so the wearer's saves still have calls left after a busy day of tries. */
-  test('holds a routine Alpha Vantage try at 20 calls a day and lets a save through', () => {
-    vi.setSystemTime(Date.UTC(2026, 6, 1, 22, 30));
-    const earlier = Array.from({ length: 20 }, (_unused, index) => Date.now() - (index + 1) * 60 * 60 * 1000);
-
-    localStorage.setItem('clay-settings', JSON.stringify({ STOCK_PROVIDER: 'alphavantage', STOCK_API_KEY: 'k', STOCK_SYMBOLS: 'A,B,C,D' }));
-    localStorage.setItem('stock-cache', JSON.stringify({ lastAsOf: '2026-06-30', lastFetchMs: Date.now() - 3 * 60 * 60 * 1000, strip: null, provider: 'alphavantage' }));
-    localStorage.setItem('stock-ledger', JSON.stringify({ alphavantage: { [keyPrint('k')]: earlier } }));
-    app.startPebbleApp({ clayConfig: [], features: [stocks] });
-    pebble.fire('ready');
-    const routine = sent.length;
-
-    pebble.fire('showConfiguration');
-    localStorage.setItem('clay-settings', JSON.stringify({ STOCK_PROVIDER: 'alphavantage', STOCK_API_KEY: 'k', STOCK_SYMBOLS: 'A,B,C,E' }));
-    pebble.fire('webviewclosed', { response: '{}' });
-    vi.advanceTimersByTime(300);
-    answerAlphaVantage('2026-07-01');
-
-    const result = [routine, sent.length];
-
-    expect(result).toEqual([0, 4]);
-  });
-
-  /** A call whose send threw never left the phone and spent nothing, so counting it took a call of the free key's day. */
-  test('takes the stamp back off for a call that never left the phone', () => {
-    sent = installFakeXhr(() => {
-      throw new Error('blocked');
-    });
-    localStorage.setItem('clay-settings', JSON.stringify({ STOCK_PROVIDER: 'alphavantage', STOCK_API_KEY: 'k', STOCK_SYMBOLS: 'IBM' }));
-    app.startPebbleApp({ clayConfig: [], features: [stocks] });
-
-    pebble.fire('ready');
-
-    const result = JSON.parse(localStorage.getItem('stock-ledger') as string).alphavantage[keyPrint('k')] ?? [];
-
-    expect(result).toEqual([]);
-  });
-
-  /**
-   * An XHR error also fires for an answer lost after Alpha Vantage counted the call, and a timeout can
-   * land after it did too. Both took the stamp back, so lost answers let a free key past its 25 a day.
-   */
-  test.each([
-    ['an XHR error', (request: FakeXhr) => request.fail()],
-    ['a timeout', (request: FakeXhr) => request.timeOut()],
-  ])('keeps the stamp for a call that ends in %s', (_label, end) => {
-    localStorage.setItem('clay-settings', JSON.stringify({ STOCK_PROVIDER: 'alphavantage', STOCK_API_KEY: 'k', STOCK_SYMBOLS: 'IBM' }));
-    app.startPebbleApp({ clayConfig: [], features: [stocks] });
-    pebble.fire('ready');
-
-    end(sent[0]);
-
-    const result = JSON.parse(localStorage.getItem('stock-ledger') as string).alphavantage[keyPrint('k')];
-
-    expect(result).toEqual([Date.now()]);
-  });
-
-  /**
-   * A lost round moves the fetch time, and Twelve Data's floor with the market shut is three hours, so
-   * a phone back online could read NET ERROR long after its backoff ended. The backoff's wait has to
-   * decide the next try alone.
-   */
-  test('fetches Twelve Data again once the backoff ends after the phone comes back online', () => {
-    // Saturday 2026-07-04 16:00 UTC, with the market shut
-    vi.setSystemTime(Date.UTC(2026, 6, 4, 16, 0));
-    localStorage.setItem('clay-settings', JSON.stringify({ STOCK_PROVIDER: 'twelvedata', STOCK_API_KEY: 'k', STOCK_SYMBOLS: 'IBM' }));
-    app.startPebbleApp({ clayConfig: [], features: [stocks] });
-    const startMs = Date.now();
-    const seen = new Set<FakeXhr>();
-    const answerNew = (answer: (request: FakeXhr) => void) => sent.filter((request) => !seen.has(request)).forEach((request) => {
-      seen.add(request);
-      answer(request);
-    });
-    const reply = JSON.stringify({ symbol: 'IBM', close: '150', change: '1', percent_change: '0.5', datetime: '2026-07-03' });
-
-    // offline for the first 30 minutes, asked every 5, then back online
-    pebble.fire('ready');
-    answerNew((request) => request.fail());
-
-    for (let ask = 1; ask <= 12; ask++) {
-      vi.advanceTimersByTime(5 * 60 * 1000);
-      pebble.fire('appmessage', { payload: { STOCK_REQUEST: 1 } });
-      answerNew((request) => (ask <= 6 ? request.fail() : request.respond(200, reply)));
-    }
-
-    const result = JSON.parse(localStorage.getItem('stock-ledger') as string).twelvedata[keyPrint('k')].map((ms: number) => (ms - startMs) / 60000);
-
-    // lost at 0 and 15, then fetched at 45 when the 30 minute wait ends, not three hours on
-    expect(result).toEqual([0, 15, 45]);
-  });
-
-  /**
-   * A call lost to the network keeps its stamp, and with no wait after it every ask spent another, so
-   * a phone offline a few hours filled a free key's day. It backs off as a timed out call does, 15
-   * minutes and then 30, while the wearer still reads NET ERROR.
-   */
-  test('spends one call a wait, not one an ask, on a phone that is offline', () => {
-    vi.setSystemTime(Date.UTC(2026, 6, 1, 22, 0));
-    localStorage.setItem('clay-settings', JSON.stringify({ STOCK_PROVIDER: 'alphavantage', STOCK_API_KEY: 'k', STOCK_SYMBOLS: 'IBM' }));
-    app.startPebbleApp({ clayConfig: [], features: [stocks] });
-    const startMs = Date.now();
-    const failed = new Set<FakeXhr>();
-    // every call fails as an offline phone's does
-    const failNew = () => sent.filter((request) => !failed.has(request)).forEach((request) => {
-      failed.add(request);
-      request.fail();
-    });
-
-    pebble.fire('ready');
-    failNew();
-
-    // the watch asks every 5 minutes for an hour
-    for (let ask = 1; ask < 12; ask++) {
-      vi.advanceTimersByTime(5 * 60 * 1000);
-      pebble.fire('appmessage', { payload: { STOCK_REQUEST: 1 } });
-      failNew();
-    }
-
-    const result = JSON.parse(localStorage.getItem('stock-ledger') as string).alphavantage[keyPrint('k')].map((ms: number) => (ms - startMs) / 60000);
-
-    expect(result).toEqual([0, 15, 45]);
-  });
-
-  /**
-   * Each try after a lost round stamped one call a ticker, so a watchlist of four on a free Alpha
-   * Vantage key spent its whole day in an eight hour outage and read a day late once the phone was
-   * back. After a round that left a backoff, the first ticker goes alone, and its loss ends the try.
-   */
-  test('asks for one ticker a try while a phone with four tickers is offline', () => {
-    // Saturday 2026-07-04 16:00 UTC, with the market shut
-    vi.setSystemTime(Date.UTC(2026, 6, 4, 16, 0));
-    localStorage.setItem('clay-settings', JSON.stringify({ STOCK_PROVIDER: 'twelvedata', STOCK_API_KEY: 'k', STOCK_SYMBOLS: 'IBM,AAPL,MSFT,TSLA' }));
-    app.startPebbleApp({ clayConfig: [], features: [stocks] });
-    const startMs = Date.now();
-    const failed = new Set<FakeXhr>();
-    const failNew = () => sent.filter((request) => !failed.has(request)).forEach((request) => {
-      failed.add(request);
-      request.fail();
-    });
-
-    pebble.fire('ready');
-    failNew();
-
-    for (let ask = 1; ask < 12; ask++) {
-      vi.advanceTimersByTime(5 * 60 * 1000);
-      pebble.fire('appmessage', { payload: { STOCK_REQUEST: 1 } });
-      failNew();
-    }
-
-    const result = JSON.parse(localStorage.getItem('stock-ledger') as string).twelvedata[keyPrint('k')].map((ms: number) => (ms - startMs) / 60000);
-
-    // the first round asks for all four, then each try asks for the first alone
-    expect(result).toEqual([0, 0, 0, 0, 15, 45]);
-  });
-
-  /** A first ticker answered after an outage has to bring the rest in the same round, or they wait out a floor of up to three hours. */
-  test('asks for the other tickers once the first is answered after an outage', () => {
-    vi.setSystemTime(Date.UTC(2026, 6, 4, 16, 0));
-    localStorage.setItem('clay-settings', JSON.stringify({ STOCK_PROVIDER: 'twelvedata', STOCK_API_KEY: 'k', STOCK_SYMBOLS: 'IBM,AAPL,MSFT,TSLA' }));
-    app.startPebbleApp({ clayConfig: [], features: [stocks] });
-    const startMs = Date.now();
-    const seen = new Set<FakeXhr>();
-    const reply = JSON.stringify({ symbol: 'IBM', close: '150', change: '1', percent_change: '0.5', datetime: '2026-07-03' });
-    // an answer can send the next call, so keep answering until nothing new is out
-    const answerAll = (answer: (request: FakeXhr) => void) => {
-      let fresh = sent.filter((request) => !seen.has(request));
-
-      while (fresh.length) {
-        fresh.forEach((request) => {
-          seen.add(request);
-          answer(request);
-        });
-        fresh = sent.filter((request) => !seen.has(request));
-      }
-    };
-
-    pebble.fire('ready');
-    answerAll((request) => request.fail());
-
-    // offline until the try at 15 minutes, then back online for the try at 45
-    for (let ask = 1; ask <= 9; ask++) {
-      vi.advanceTimersByTime(5 * 60 * 1000);
-      pebble.fire('appmessage', { payload: { STOCK_REQUEST: 1 } });
-      answerAll((request) => (ask <= 3 ? request.fail() : request.respond(200, reply)));
-    }
-
-    const result = JSON.parse(localStorage.getItem('stock-ledger') as string).twelvedata[keyPrint('k')].map((ms: number) => (ms - startMs) / 60000);
-
-    expect(result).toEqual([0, 0, 0, 0, 15, 45, 45, 45, 45]);
-  });
-
-  /**
-   * A first Alpha Vantage round that timed out counted as a fetch, and with no close held the gate then
-   * waited for a weekday evening, so a Friday night install showed TIMEOUT until Monday.
-   */
-  test('waits 15 minutes after an Alpha Vantage round that timed out, not until the evening', () => {
-    vi.setSystemTime(Date.UTC(2026, 6, 4, 2, 30));
-    localStorage.setItem('clay-settings', JSON.stringify({ STOCK_PROVIDER: 'alphavantage', STOCK_API_KEY: 'k', STOCK_SYMBOLS: 'IBM' }));
-    app.startPebbleApp({ clayConfig: [], features: [stocks] });
-    pebble.fire('ready');
-    sent[0].timeOut();
-
-    const result = JSON.parse(localStorage.getItem('stock-cache') as string).retryAtMs;
-
-    expect(result).toBe(Date.now() + 15 * 60 * 1000);
-  });
-
-  /**
-   * A routine Twelve Data round with room for only some tickers armed a retry that the 15 minute floor
-   * then held, so the ticker left out waited three hours on a Saturday.
-   */
-  test('keeps the retry the ledger sets as the wait the gate holds to, past the floor', () => {
-    vi.setSystemTime(Date.UTC(2026, 6, 4, 16, 0, 10));
-    const reply = (url: string) => JSON.stringify({ symbol: new URL(url).searchParams.get('symbol'), close: '150', change: '1', percent_change: '0.5', datetime: '2026-07-03' });
-
-    localStorage.setItem('clay-settings', JSON.stringify({ STOCK_PROVIDER: 'twelvedata', STOCK_API_KEY: 'k', STOCK_SYMBOLS: 'A,B,C' }));
-    localStorage.setItem('stock-ledger', JSON.stringify({ twelvedata: { [keyPrint('k')]: Array.from({ length: 6 }, () => Date.now() - 5000) } }));
-    app.startPebbleApp({ clayConfig: [], features: [stocks] });
-    pebble.fire('ready');
-    sent.forEach((request) => request.respond(200, reply(request.url)));
-    const first = sent.length;
-
-    vi.advanceTimersByTime(60 * 1000);
-    sent.slice(first).forEach((request) => request.respond(200, reply(request.url)));
-
-    const result = sent.map((request) => new URL(request.url).searchParams.get('symbol'));
-
-    expect(result).toEqual(['A', 'B', 'C']);
-  });
-
-  /**
-   * Stamps from a clock that ran ahead were clamped in memory only, so each launch clamped them again to
-   * its own later now, and a day's count lasted the skew plus a day.
-   */
-  test('saves the clamp on stamps from a clock that ran ahead', () => {
-    const ahead = Array.from({ length: 3 }, () => Date.now() + 72 * 60 * 60 * 1000);
-
-    localStorage.setItem('clay-settings', JSON.stringify({ STOCK_PROVIDER: 'alphavantage', STOCK_API_KEY: 'k', STOCK_SYMBOLS: 'IBM' }));
-    localStorage.setItem('stock-cache', JSON.stringify({ lastAsOf: '2026-07-01', lastFetchMs: Date.now() - 60000, strip: null, provider: 'alphavantage' }));
-    localStorage.setItem('stock-ledger', JSON.stringify({ alphavantage: { [keyPrint('k')]: ahead } }));
-    app.startPebbleApp({ clayConfig: [], features: [stocks] });
-    pebble.fire('ready');
-    pebble.fire('showConfiguration');
-    localStorage.setItem('clay-settings', JSON.stringify({ STOCK_PROVIDER: 'alphavantage', STOCK_API_KEY: 'k', STOCK_SYMBOLS: 'MSFT' }));
-    pebble.fire('webviewclosed', { response: '{}' });
-    vi.advanceTimersByTime(300);
-
-    const result = JSON.parse(localStorage.getItem('stock-ledger') as string).alphavantage[keyPrint('k')].every((ms: number) => ms <= Date.now());
-
-    expect(result).toBe(true);
-  });
-
-  /**
-   * A wait the old key's ledger set stayed after the wearer pasted a fresh key, so with a blip on the
-   * save's fetch the new key, with all 25 calls free, was not tried for 21 hours.
-   */
-  test('drops a wait from the old key when the wearer saves a new one', () => {
-    localStorage.setItem('clay-settings', JSON.stringify({ STOCK_PROVIDER: 'alphavantage', STOCK_API_KEY: 'old', STOCK_SYMBOLS: 'IBM' }));
-    localStorage.setItem('stock-cache', JSON.stringify({ lastAsOf: '', lastFetchMs: Date.now() - 60000, strip: null, provider: 'alphavantage', retryAtMs: Date.now() + 21 * 60 * 60 * 1000 }));
-    app.startPebbleApp({ clayConfig: [], features: [stocks] });
-    pebble.fire('showConfiguration');
-    localStorage.setItem('clay-settings', JSON.stringify({ STOCK_PROVIDER: 'alphavantage', STOCK_API_KEY: 'new', STOCK_SYMBOLS: 'IBM' }));
-
-    pebble.fire('webviewclosed', { response: '{}' });
-
-    const result = JSON.parse(localStorage.getItem('stock-cache') as string).retryAtMs;
-
-    expect(result).toBe(0);
-  });
-
-  /**
-   * A part round whose calls never left the phone took their stamps back off, but the wait worked out
-   * before the round stood, so the left out tickers waited 21 hours for room that was already free.
-   */
-  test('works the ledger wait out again after a part round that never left the phone', () => {
-    vi.setSystemTime(Date.UTC(2026, 6, 1, 22, 0));
-    const earlier = Array.from({ length: 18 }, (_unused, index) => Date.now() - (index + 1) * 10 * 60 * 1000);
-
-    localStorage.setItem('clay-settings', JSON.stringify({ STOCK_PROVIDER: 'alphavantage', STOCK_API_KEY: 'k', STOCK_SYMBOLS: 'A,B,C,D' }));
-    localStorage.setItem('stock-cache', JSON.stringify({ lastAsOf: '2026-06-30', lastFetchMs: Date.now() - 3 * 60 * 60 * 1000, strip: null, provider: 'alphavantage' }));
-    localStorage.setItem('stock-ledger', JSON.stringify({ alphavantage: { [keyPrint('k')]: earlier } }));
-    sent = installFakeXhr(() => {
-      throw new Error('blocked');
-    });
-    app.startPebbleApp({ clayConfig: [], features: [stocks] });
-    pebble.fire('ready');
-    vi.advanceTimersByTime(1100);
-
-    const result = JSON.parse(localStorage.getItem('stock-cache') as string).retryAtMs;
-
-    expect(result).toBe(0);
-  });
-
-  /** An answer the provider code gives with no request, such as NO API KEY, sent nothing, and counting it took the day's room. */
-  test('stamps nothing for a fetch that never sends a request', () => {
-    localStorage.setItem('clay-settings', JSON.stringify({ STOCK_PROVIDER: 'alphavantage', STOCK_API_KEY: '', STOCK_SYMBOLS: 'IBM' }));
-    app.startPebbleApp({ clayConfig: [], features: [stocks] });
-
-    pebble.fire('ready');
-
-    const result = localStorage.getItem('stock-ledger');
-
-    expect(result).not.toContain(String(Date.now()));
-  });
-
-  /** A relaunch while an Alpha Vantage call was out forgot when it went, and the next call followed it 300 ms later and was refused. */
-  test('keeps the Alpha Vantage gap from a call sent before a relaunch', () => {
-    localStorage.setItem('clay-settings', JSON.stringify({ STOCK_PROVIDER: 'alphavantage', STOCK_API_KEY: 'k', STOCK_SYMBOLS: 'IBM' }));
-    localStorage.setItem('stock-ledger', JSON.stringify({ alphavantage: { [keyPrint('k')]: [Date.now() - 300] } }));
-    app.startPebbleApp({ clayConfig: [], features: [stocks] });
-    pebble.fire('ready');
-    const before = sent.length;
-
-    vi.advanceTimersByTime(800);
-
-    const result = [before, sent.length];
-
-    expect(result).toEqual([0, 1]);
-  });
-
-  /**
-   * A wait that had passed stayed saved, so a launch killed partway through a round left it for the
-   * next launch, which spent Alpha Vantage's calls again with nothing counting them.
-   */
-  test('lets a passed wait go and stamps the call in the ledger as it goes out', () => {
-    localStorage.setItem('clay-settings', JSON.stringify({ STOCK_PROVIDER: 'alphavantage', STOCK_API_KEY: 'k', STOCK_SYMBOLS: 'IBM' }));
-    localStorage.setItem('stock-cache', JSON.stringify({ lastAsOf: '', lastFetchMs: Date.now() - 60000, strip: null, provider: 'alphavantage', retryAtMs: Date.now() - 1000 }));
-    app.startPebbleApp({ clayConfig: [], features: [stocks] });
-
-    pebble.fire('ready');
-
-    const cache = JSON.parse(localStorage.getItem('stock-cache') as string);
-    const ledger = JSON.parse(localStorage.getItem('stock-ledger') as string);
-
-    const result = [cache.retryAtMs, ledger.alphavantage[keyPrint('k')]];
-
-    expect(result).toEqual([0, [Date.now()]]);
-  });
 });
 
 describe('startPebbleApp settings restore', () => {
@@ -2272,22 +1561,22 @@ describe('startPebbleApp settings restore', () => {
    * the watch gets the picked provider's key alone, under the key row's own message key.
    */
   test('keeps the key of every provider on the phone and sends the watch the picked one alone', () => {
-    keys = { CLOCK_DATE_FORMAT: 'CLOCK_DATE_FORMAT', STOCK_PROVIDER: 'STOCK_PROVIDER', STOCK_API_KEY: 'STOCK_API_KEY' };
-    const stockRows: ClayConfigItem[] = [
-      { type: 'select', messageKey: 'STOCK_PROVIDER', defaultValue: 'finnhub', options: [{ label: 'Finnhub', value: 'finnhub' }, { label: 'Twelve Data', value: 'twelvedata' }] },
-      { type: 'input', messageKey: 'STOCK_API_KEY' },
+    keys = { CLOCK_DATE_FORMAT: 'CLOCK_DATE_FORMAT', WEATHER_PROVIDER: 'WEATHER_PROVIDER', WEATHER_API_KEY: 'WEATHER_API_KEY' };
+    const weatherRows: ClayConfigItem[] = [
+      { type: 'select', messageKey: 'WEATHER_PROVIDER', defaultValue: 'owm', options: [{ label: 'OpenWeatherMap', value: 'owm' }, { label: 'WeatherAPI', value: 'weatherapi' }] },
+      { type: 'input', messageKey: 'WEATHER_API_KEY' },
     ];
 
-    app.startPebbleApp({ clayConfig: stockRows });
+    app.startPebbleApp({ clayConfig: weatherRows });
     pebble.fire('ready');
-    const pageKeys = encodeURIComponent(JSON.stringify({ STOCK_PROVIDER: { keys: { finnhub: 'fh-key', twelvedata: 'td-key' }, spare: '' } }));
-    const response = { CLOCK_DATE_FORMAT: { value: '%d.%m.%Y' }, STOCK_PROVIDER: { value: 'twelvedata' }, STOCK_API_KEY: { value: 'td-key' }, PF_PROVIDER_KEYS: { value: pageKeys } };
+    const pageKeys = encodeURIComponent(JSON.stringify({ WEATHER_PROVIDER: { keys: { owm: 'owm-key', weatherapi: 'wa-key' }, spare: '' } }));
+    const response = { CLOCK_DATE_FORMAT: { value: '%d.%m.%Y' }, WEATHER_PROVIDER: { value: 'weatherapi' }, WEATHER_API_KEY: { value: 'wa-key' }, PF_PROVIDER_KEYS: { value: pageKeys } };
 
     pebble.fire('webviewclosed', { response: encodeURIComponent(JSON.stringify(response)) });
     const result = restoreSends();
 
-    expect(result).toEqual([{ CLOCK_DATE_FORMAT: '%d.%m.%Y', STOCK_PROVIDER: 'twelvedata', STOCK_API_KEY: 'td-key' }]);
-    expect(JSON.parse(localStorage.getItem('pf-provider-keys') as string).STOCK_PROVIDER.keys).toEqual({ finnhub: 'fh-key', twelvedata: 'td-key' });
+    expect(result).toEqual([{ CLOCK_DATE_FORMAT: '%d.%m.%Y', WEATHER_PROVIDER: 'weatherapi', WEATHER_API_KEY: 'wa-key' }]);
+    expect(JSON.parse(localStorage.getItem('pf-provider-keys') as string).WEATHER_PROVIDER.keys).toEqual({ owm: 'owm-key', weatherapi: 'wa-key' });
   });
 
   /** A face with no API key row keeps no keys, so a save writes nothing for them. */
@@ -2451,7 +1740,7 @@ describe('startPebbleApp settings restore', () => {
 
   /**
    * A seed landing while the page is open replaced the snapshot the page opened on and then cleared
-   * it, so closing the page counted every setting as changed and stocks spent its quota on a forced
+   * it, so closing the page counted every setting as changed and the weather spent a forced
    * fetch. The page's own close is left to compare its settings.
    */
   test('leaves the hooks to a settings page that is open', () => {
@@ -2487,7 +1776,7 @@ describe('startPebbleApp settings restore', () => {
   });
   /**
    * One feature that throws in its ready hook stopped every feature after it and the refresh timer,
-   * so stocks and the calendar never loaded and nothing refreshed for the rest of the session.
+   * so the weather and the calendar never loaded and nothing refreshed for the rest of the session.
    */
   test('runs the other features when one throws', () => {
     const later = vi.fn();
@@ -2862,14 +2151,14 @@ describe('startPebbleApp settings page hooks', () => {
 
     /**
      * Runs the text Clay writes for a custom function on a stand-in page holding a builder that hooked
-     * the plugin sources, a weather select on the plugin, and stock and calendar selects on providers of
-     * their own, and gives back what the builder heard.
+     * the plugin sources, a weather select on the plugin, and a calendar select on a source of its own,
+     * and gives back what the builder heard.
      */
     function heardOnPage(customFn: unknown): unknown[] {
       const heard: unknown[] = [];
       const element = { _pfPluginSources: (picked: unknown) => heard.push(picked) };
       const builderRow = { $element: [element], get: () => '', on: () => {} };
-      const selects: Record<string, string> = { WEATHER_PROVIDER: 'plugin', STOCK_PROVIDER: 'finnhub', CALENDAR_SOURCE: 'ical' };
+      const selects: Record<string, string> = { WEATHER_PROVIDER: 'plugin', CALENDAR_SOURCE: 'ical' };
       const selectRows = Object.keys(selects).map((key) => ({ key, $element: [{}], get: () => selects[key], on: () => {} }));
       let afterBuild: (() => void) | null = null;
       const page = {
@@ -2896,7 +2185,7 @@ describe('startPebbleApp settings page hooks', () => {
 
       const result = heardOnPage(PageClay.opened[0].customFn);
 
-      expect(result).toEqual([{ weather: true, stocks: false, calendar: false }]);
+      expect(result).toEqual([{ weather: true, calendar: false }]);
     });
   });
 
@@ -3521,14 +2810,13 @@ describe('startPebbleApp face providers', () => {
    * An open that cannot add the features' rows falls back to the page Clay was built with. On a face
    * with providers that page still held a one-provider dropdown and the empty row the notes hang off.
    */
-  test('falls back to a page with the providers\' pass run on it', () => {
-    providerCode.current = faceProvidersFor({ weather: { offered: ['plugin'], needsKey: false }, stocks: { offered: ['yahoo'], needsKey: false } });
-    const clayConfig: ClayConfigItem[] = [
-      ...ownPage(),
-      select('STOCK_PROVIDER', 'Stocks', [{ label: 'Finnhub', value: 'finnhub' }, { label: 'Yahoo', value: 'yahoo' }], 'finnhub'),
-    ];
+  test.each([
+    ['a one-provider dropdown', ['openmeteo']],
+    ['the empty row the notes hang off', ['plugin']],
+  ])('falls back to a page with the providers\' pass run on it, leaving no %s', (_name, offered) => {
+    providerCode.current = faceProvidersFor({ weather: { offered, needsKey: false } });
 
-    app.startPebbleApp({ clayConfig, features: [() => ({ page: (config) => [...config, { type: 'layoutBuilder', messageKey: 'NEW' }] })] });
+    app.startPebbleApp({ clayConfig: ownPage(), features: [() => ({ page: (config) => [...config, { type: 'layoutBuilder', messageKey: 'NEW' }] })] });
     pebble.fire('showConfiguration');
 
     expect(ProviderClay.opened[0]).toEqual([]);

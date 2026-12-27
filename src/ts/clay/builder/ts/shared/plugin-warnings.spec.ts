@@ -4,7 +4,7 @@
  *
  * The warning is the wearer's one chance to hear a panel will sit empty before saving. Worth pinning
  * are the rules a reader cannot check by eye: a panel that only reads a plugin warns whatever else is
- * picked, a weather, stock, or calendar panel only warns while its source is the plugin, a served
+ * picked, a weather or calendar panel only warns while its source is the plugin, a served
  * kind and a face with no plugin kinds never warn, and plugins off folds every kind into one warning.
  * The kinds with a choice and the kinds with words are written out here, so they are checked against
  * the build's own tables, and the box reads the framework's plugin kinds row and redraws on the hook
@@ -65,11 +65,14 @@ describe('pluginWarnings', () => {
     expect(result).toEqual([]);
   });
 
-  /** A stock source left on the plugin with no stock plugin installed shows NO PLUGIN on the watch. */
-  test('warns about a stock panel set to the plugin when the phone has none', () => {
+  /**
+   * Stocks come only from a plugin, so a stock panel warns with no select picked for it. Counting
+   * stocks as a kind with a choice kept every stock panel quiet while the watch showed NO PLUGIN.
+   */
+  test('warns about a stock panel when the phone has no stock plugin, with no choice picked for it', () => {
     const states = { stocks: 'missing', weather: 'served' } as const;
 
-    const result = pluginWarnings(['Weather', 'Stock', 'Watchlist', 'Stock'], PANEL_KINDS, states, { stocks: true, weather: true });
+    const result = pluginWarnings(['Weather', 'Stock', 'Watchlist', 'Stock'], PANEL_KINDS, states, { weather: true });
 
     expect(result).toEqual([{ state: 'missing', kind: 'stocks', panels: ['Stock', 'Watchlist'] }]);
   });
@@ -95,9 +98,9 @@ describe('pluginWarnings', () => {
 
   /** A plugin suggested for a kind whose panels are not warned about would point the wearer at something the face is not short of. */
   test('suggests only the plugins of the kinds it warns about', () => {
-    const states = { stocks: 'missing', phone: 'missing' } as const;
+    const states = { weather: 'missing', phone: 'missing' } as const;
 
-    const result = pluginWarnings(['Phone Battery', 'Stock'], PANEL_KINDS, states, { stocks: false }, { stocks: STOCKS_CRYPTO });
+    const result = pluginWarnings(['Phone Battery', 'Weather'], PANEL_KINDS, states, { weather: false }, { weather: WEATHER_ENHANCED });
 
     expect(result).toEqual([{ state: 'missing', kind: 'phone', panels: ['Phone Battery'] }]);
   });
@@ -203,20 +206,20 @@ describe('createPluginWarnings', () => {
 
   /** The page code finds a builder by this hook, so a builder that never hung it would never hear the sources. */
   test('redraws when the page code hands the picked sources to the hook', () => {
-    const { root, view } = mountBuilder('{"stocks":"missing"}');
+    const { root, view } = mountBuilder('{"weather":"missing"}');
 
-    view.update(['Stock']);
-    root._pfPluginSources({ stocks: true });
+    view.update(['Weather']);
+    root._pfPluginSources({ weather: true });
     const result = shown();
 
-    expect(result).toEqual(['Stock needs a stock plugin in the Pebble app, and your phone has none yet.']);
+    expect(result).toEqual(['Weather needs a weather plugin in the Pebble app, and your phone has none yet.']);
   });
 
-  /** Until the page code says otherwise, a stock panel's source is not known to be the plugin, so it is not named. */
+  /** Until the page code says otherwise, a weather panel's source is not known to be the plugin, so it is not named. */
   test('names no chosen kind before the picked sources arrive', () => {
-    const { view } = mountBuilder('{"stocks":"missing","music":"missing"}');
+    const { view } = mountBuilder('{"weather":"missing","music":"missing"}');
 
-    view.update(['Stock', 'Now Playing']);
+    view.update(['Weather', 'Now Playing']);
     const result = shown();
 
     expect(result).toEqual(['Now Playing needs a music plugin in the Pebble app, and your phone has none yet.']);

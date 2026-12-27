@@ -248,12 +248,6 @@ export interface PluginSourceTexts {
    */
   noPlugin?: string;
   /**
-   * The option's label while the plugin is the saved choice and the phone lists plugins but none
-   * serving the kind, for a kind the Pebble app has no plugin of its own for. Left out, the option
-   * reads as Plugins Off.
-   */
-  notInstalledLabel?: string;
-  /**
    * The store plugin a layout builder's warning for the kind suggests, by its `storeSlug` in
    * known-plugins.json, such as `stocks-crypto`. The warning ends by naming it, linked to its listing.
    * Left out, the warning names no plugin.
@@ -604,17 +598,14 @@ function placeChoice(page: ClayConfigItem[], select: ClayConfigItem, inputs: Plu
   const offersPlugin = listed === null || servesItem(listed, inputs.category, inputs.item);
   const options = select.options || [];
 
-  // a phone that lists other plugins has them on, so a kind the Pebble app has no plugin of its own
-  // for is missing one rather than switched off. such a kind offers its choice even with none saved,
-  // labelled as missing, so a wearer learns a plugin can feed it and the note says where to get one
+  // a phone that lists other plugins has them on, so a kind with a line of its own for no plugin says
+  // that under the select rather than how to enable plugins
   const pluginsOn = listed !== null && listed.length > 0;
-  const missingOffered = pluginsOn && !offersPlugin && Boolean(inputs.texts.notInstalledLabel);
-  const keptOff = listed !== null && !offersPlugin && (inputs.saved === PLUGIN_VALUE || missingOffered);
-  const keptLabel = pluginsOn && inputs.texts.notInstalledLabel ? inputs.texts.notInstalledLabel : PLUGINS_OFF_LABEL;
+  const keptOff = listed !== null && !offersPlugin && inputs.saved === PLUGIN_VALUE;
   const keptText = pluginsOn && inputs.texts.noPlugin ? inputs.texts.noPlugin : PLUGINS_OFF_TEXT;
 
   if ((offersPlugin || keptOff) && !options.some((option) => option.value === PLUGIN_VALUE)) {
-    select.options = [...options, { label: offersPlugin ? PLUGIN_LABEL : keptLabel, value: PLUGIN_VALUE }];
+    select.options = [...options, { label: offersPlugin ? PLUGIN_LABEL : PLUGINS_OFF_LABEL, value: PLUGIN_VALUE }];
   }
 
   // the face's own conditions on a select dropped with one option are settled against the value the
@@ -735,9 +726,7 @@ function placeNotes(page: ClayConfigItem[], inputs: PluginSourceInputs): void {
  * 3. It adds the Preferred Source option when a plugin on the phone serves the item, and opens the
  *    select on it when the feature says the choice was never saved. When none does
  *    and the plugin is the saved choice, the option stays as Preferred Source (Plugins Off), so a save
- *    keeps the choice and the plugin answers again once the wearer enables it. A kind with
- *    a `notInstalledLabel` takes that label instead while the phone lists other plugins, and offers
- *    the option then even with nothing saved, so a wearer learns a plugin can feed it.
+ *    keeps the choice and the plugin answers again once the wearer enables it.
  *    A plugin list the phone will not give offers the option as usual.
  * 4. It drops a select left with one option, which is no choice at all.
  * 5. With no select left on the page, it takes the select's marks off every row, drops the lead line

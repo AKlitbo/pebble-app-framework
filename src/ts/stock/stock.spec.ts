@@ -2,9 +2,9 @@
  * Specs for the stock provider dispatcher.
  *
  * fetchQuote routes the configured provider name to its module and falls back to
- * finnhub for anything unknown. The provider names are a wire contract with
- * config.ts (the STOCK_PROVIDER select values), so a drift between the two
- * silently routes the user to the wrong source.
+ * finnhub for anything unknown. The provider names are a contract with the
+ * provider setting a plugin app saves, so a drift between the two silently
+ * routes the wearer to the wrong source.
  *
  * Each provider is identified by the distinct endpoint it requests, so the real
  * dispatch path is exercised end to end rather than mocked.

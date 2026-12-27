@@ -63,7 +63,7 @@ import { NO_START, fillAppinfo, type FaceStartFacts } from './feature-keys.ts';
 import { keyNames } from './message-keys.ts';
 import { checkOwnPermissions, permissionWarnings, permissionsFor, readOwn } from './permissions.ts';
 import { PLUGIN_KINDS, pluginKindsOn } from './plugin-kinds.ts';
-import { checkProviderKeys, checkSelectKeys, pluginSourceDefaults, providerWarnings, readProviders } from './providers.ts';
+import { checkProviderKeys, checkSelectKeys, pluginSourceDefaults, providerWarnings, readProviders, sentenceList } from './providers.ts';
 import type { Permission } from './permissions.ts';
 import type { ProviderLists } from './providers.ts';
 
@@ -243,12 +243,53 @@ export function checkPluginKeys(defines: Defines, messageKeys: unknown, face: st
   }
 }
 
+/** Settings keys for a source only a Pebble app plugin serves, which the framework reads none of. */
+interface RetiredKeys {
+  /** The keys. */
+  keys: readonly string[];
+  /** The source, as a refusal names it, such as `Stocks`. */
+  source: string;
+  /** A plugin app that serves it. */
+  plugin: string;
+  /** The define a face builds with to read the plugin. */
+  define: string;
+}
+
+/**
+ * The settings keys a face's own fetching read, by source. The framework takes each of these sources
+ * from a plugin alone and reads none of the keys, so the build refuses them rather than ship rows the
+ * phone ignores and a watch that waits on a fetch nothing runs.
+ */
+export const RETIRED_KEYS: readonly RetiredKeys[] = [
+  { keys: ['STOCK_PROVIDER', 'STOCK_API_KEY', 'STOCK_SYMBOLS', 'STOCK_PAID_PLAN'], source: 'Stocks', plugin: 'Stocks + Crypto', define: 'PLUGIN_STOCKS' },
+];
+
+/**
+ * Refuses the settings keys of a source only a Pebble app plugin serves, naming the plugin app and the
+ * define to build with instead.
+ *
+ * @param messageKeys The face's own message keys, or the ones the manifest carries.
+ * @param face The face the appinfo belongs to, which the refusal names.
+ */
+export function checkRetiredKeys(messageKeys: unknown, face: string): void {
+  const declared = keyNames(messageKeys);
+
+  for (const retired of RETIRED_KEYS) {
+    const stray = retired.keys.filter((key) => declared.has(key));
+
+    if (stray.length > 0) {
+      throw new ToolError(`${face}'s appinfo declares ${sentenceList(stray)}, which the framework does not read. ${retired.source} come only from a Pebble app plugin, such as ${retired.plugin}. Take the keys out of messageKeys, add "${retired.define}": 1 to its defines, and build with --clean`);
+    }
+  }
+}
+
 /**
  * Runs every check against the message keys the manifest carries, the face's own and the ones
  * fillAppinfo added.
  *
- * It refuses a key group declared in part or without the keys it is read beside, a providers list the
- * keys cannot back, and the keys only a plugin fills without its define. checkAppinfo runs it for the
+ * It refuses a key group declared in part or without the keys it is read beside, the settings keys of
+ * a source only a plugin serves, a providers list the keys cannot back, and the keys only a plugin
+ * fills without its define. checkAppinfo runs it for the
  * build, and the dev plugin's page check runs it for each scenario, so both refuse the same faces.
  *
  * @param messageKeys The message keys the manifest carries.
@@ -258,6 +299,7 @@ export function checkPluginKeys(defines: Defines, messageKeys: unknown, face: st
  */
 export function checkMessageKeys(messageKeys: unknown, face: string, defines: Defines, providers: ProviderLists): void {
   checkKeyGroups(messageKeys, face);
+  checkRetiredKeys(messageKeys, face);
   checkProviderKeys(providers, messageKeys, face);
   checkPluginKeys(defines, messageKeys, face);
 }
@@ -560,6 +602,7 @@ export function prepareAppinfo(config: Appinfo, face: string, unit: string = ROO
 
   checkOwnPermissions(config.usesPermissions, face, info.providers);
   checkKeyGroups(config.messageKeys, face, true);
+  checkRetiredKeys(config.messageKeys, face);
   checkSelectKeys(info.providers, config.messageKeys, face);
   checkPluginKeys(info.defines, config.messageKeys, face);
 

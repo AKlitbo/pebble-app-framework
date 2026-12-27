@@ -1,14 +1,14 @@
 /**
  * @file quote_store.h
  * @brief The strip of quotes the stock and crypto stores share. It holds the quotes, saves and
- * restores them, polls the phone on its turn on the face's cadence, and for a store fed only by a
- * plugin, tells the phone when the face stops showing them.
+ * restores them, polls the phone on its turn on the face's cadence, and tells the phone when the face
+ * stops showing them, since only a plugin feeds either.
  *
  * Each store keeps one QuoteStore and a QuoteKind saying how it talks to the phone. The appmessage
  * channel, the cadence, and the link listener each take a plain function with no context, so the
  * store wires those to small functions of its own that hand its QuoteStore on to the calls here.
  *
- * A store with a release asks with a 1 when it starts live and sends a 0 when it starts not live or
+ * The store asks with a 1 when it starts live and sends a 0 when it starts not live or
  * a reconfigure switches it off, so the phone subscribes to the plugin only while the face shows
  * the quotes. Its first poll is the ask, which goes out shortly after a live start even with polling
  * off, and it asks again every time the phone comes back while it is live, so an ask lost on the way
@@ -34,7 +34,7 @@ typedef struct
     bool     has_places;       ///< True when the phone sends each quote's places, false for a strip in cents
     uint32_t first_ms;         ///< How long after launch the first poll, or the release, goes out
     void (*request)(void);     ///< Asks the phone for the quotes
-    void (*release)(void);     ///< Tells the phone the face no longer shows them, or NULL for a store that never does
+    void (*release)(void);     ///< Tells the phone the face no longer shows them
 } QuoteKind;
 
 /** @brief The quotes as they get saved. The tag leads, as store_persist.h needs. */
@@ -75,7 +75,7 @@ void quote_store_init(QuoteStore *store, const QuoteKind *kind, int poll_min, bo
                       bool seeded, const StockStrip *seed);
 
 /**
- * @brief Re-apply the rules, as stock_store_reconfigure describes. A store with a release sends it when
+ * @brief Re-apply the rules, as stock_store_reconfigure describes. The store sends its release when
  * this switches the store off, and asks again when it switches it back on. An ask or a release still
  * waiting from its launch is kept, even with polling off, since the phone subscribes on that ask and
  * drops its subscription on that release.
@@ -104,8 +104,8 @@ void quote_store_take(QuoteStore *store, const uint8_t *buf, uint16_t len);
 void quote_store_turn(QuoteStore *store);
 
 /**
- * @brief The phone link dropped or came back. A return catches the quotes up if they went stale, or
- * for a live store with a release, asks again whatever their age.
+ * @brief The phone link dropped or came back. A return to a live store asks again whatever the
+ * quotes' age.
  *
  * @param store The store's state.
  */

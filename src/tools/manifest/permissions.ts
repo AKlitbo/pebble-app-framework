@@ -24,7 +24,6 @@ export type Permission = string | { name: string; parameters?: Record<string, st
 // each domain covers its subdomains on the phone, so open-meteo.com takes in api.open-meteo.com
 // OpenWeatherMap and WeatherAPI borrow the readings they lack from Open-Meteo, so every weather face lists it
 export const WEATHER_DOMAINS = ['open-meteo.com', 'openweathermap.org', 'weatherapi.com'];
-export const STOCK_DOMAINS = ['alphavantage.co', 'finnhub.io', 'twelvedata.com', 'yahoo.com'];
 
 /**
  * The sites the settings page itself reaches. The location and time zone pickers search Open-Meteo
@@ -43,7 +42,6 @@ interface Purpose {
 }
 
 const WEATHER_PURPOSE: Purpose = { reason: 'To get the weather', phrase: 'get the weather' };
-const STOCK_PURPOSE: Purpose = { reason: 'To get your stock quotes', phrase: 'get your stock quotes' };
 const PICKER_PURPOSE: Purpose = { reason: 'To search for places in settings', phrase: 'search for places' };
 const ICAL_PURPOSE: Purpose = { reason: 'To fetch your iCal calendar link', phrase: 'fetch your iCal calendar link' };
 
@@ -254,8 +252,8 @@ function siteEntries(groups: { purpose: Purpose; sites: string[] }[], claimed: S
  * face lists itself.
  *
  * Weather asks for location and the sites of the providers it offers, which is every one unless the
- * face's providers list names fewer, and none when the weather comes from a plugin alone. Stocks ask
- * for theirs the same way. A face with the location or time zone picker asks for Open-Meteo, which the
+ * face's providers list names fewer, and none when the weather comes from a plugin alone. Stocks come
+ * from a plugin alone and ask for no site. A face with the location or time zone picker asks for Open-Meteo, which the
  * picker searches from inside the settings page. The location picker is left out of that when the
  * weather comes from a plugin alone, since the page then drops it with the other location rows. A
  * calendar offering its iCal link asks for the hosts the face lists in `calendarHosts`, in the face's
@@ -297,7 +295,6 @@ export function permissionsFor(messageKeys: unknown, declared: unknown, face: st
   const ical = keys.has(FEATURE_KEYS.calendar) && providersOffered('calendar', providers.calendar).some((provider) => provider.anySite);
   const groups = [
     { purpose: WEATHER_PURPOSE, sites: weather ? narrowed(WEATHER_DOMAINS, 'weather', providers.weather) : [] },
-    { purpose: STOCK_PURPOSE, sites: keys.has(FEATURE_KEYS.stocks) ? narrowed(STOCK_DOMAINS, 'stocks', providers.stocks) : [] },
     { purpose: PICKER_PURPOSE, sites: picker ? PICKER_DOMAINS : [] },
     { purpose: ICAL_PURPOSE, sites: ical ? providers.calendarHosts ?? [] : [] },
   ];

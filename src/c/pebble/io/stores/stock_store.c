@@ -23,22 +23,13 @@
  */
 #define STOCK_FIRST_POLL_MS 700
 
-// a face whose stocks come from a plugin alone tells the phone when it stops showing them, so the
-// phone drops its subscription. a face with its own providers sends a 1 on every ask and never
-// sends the release
-#if defined(APPMESSAGE_STOCK_PLUGIN_ONLY)
-#define STOCK_RELEASE appmessage_release_stock ///< the release, for plugin only stocks
-#else
-#define STOCK_RELEASE NULL ///< no release, for a face that fetches with its own providers
-#endif
-
 /** @brief How the stock store talks to the phone. The strip is in cents, so it carries no places. */
 static const QuoteKind STOCK_KIND = {
     .tag = STORE_TAG_STOCK,
     .has_places = false,
     .first_ms = STOCK_FIRST_POLL_MS,
     .request = appmessage_request_stock,
-    .release = STOCK_RELEASE,
+    .release = appmessage_release_stock,
 };
 
 static QuoteStore s_store; ///< The quotes and the polling, in the shape the crypto store shares
@@ -64,8 +55,8 @@ static void cadence_poll(void)
     quote_store_turn(&s_store);
 }
 
-#if defined(HAS_MESSAGE_KEY_STOCK_REQUEST)
-/** @brief The phone link really dropped or came back. A return catches the quotes up if it went stale. */
+#if defined(APPMESSAGE_HAS_STOCKS)
+/** @brief The phone link really dropped or came back. A return to a live store asks again. */
 static void on_link(void)
 {
     quote_store_on_link(&s_store);
@@ -89,7 +80,7 @@ void stock_store_init(StockConfig cfg, const StockSeed *seed)
     {
         // a face that turns polling on later through reconfigure still gets the reply to its poll
         appmessage_on_stock_strip(on_stock_strip);
-#if defined(HAS_MESSAGE_KEY_STOCK_REQUEST)
+#if defined(APPMESSAGE_HAS_STOCKS)
         // the link list is only built for a face with a request key, and a face without this one
         // has nothing to ask the phone for anyway
         system_store_add_link_listener(on_link);
@@ -98,7 +89,7 @@ void stock_store_init(StockConfig cfg, const StockSeed *seed)
     else
     {
         appmessage_on_stock_strip(NULL);
-#if defined(HAS_MESSAGE_KEY_STOCK_REQUEST)
+#if defined(APPMESSAGE_HAS_STOCKS)
         system_store_remove_link_listener(on_link);
 #endif
     }

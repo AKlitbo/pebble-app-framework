@@ -9,9 +9,6 @@ import { providers } from './providers/index';
 import { pickProvider, STOCK_FALLBACK } from '../pkjs/providers';
 import type { RequestFn, DoneFn, StockOpts } from './util';
 
-/** The data sources a settings page can offer, which are the ones fetchQuote has a provider for. */
-export const STOCK_PROVIDERS = Object.keys(providers);
-
 /**
  * Looks up a quote for one symbol using the configured provider.
  *

@@ -100,7 +100,7 @@ flowchart TD
   held -- "5 s after the queue empties" --> queued
 ```
 
-**One of Each Kind.** The queue only adds a request when the same kind is not already in flight, queued, or held after a failure. A store whose poll comes round again while its last request is still waiting keeps the one already there, so a fast cadence or a flapping connection can never stack up copies. The asks and releases for the phone's battery, now playing, crypto, and plugin only stocks carry 1 or 0, and the readings ask carries the mask of the slots the face shows, each read when the message is written. One that changes while the same kind is in flight queues one more behind it, through `outbox_push_changed`, so the phone always hears the latest answer. The queue has room for one more job than there are kinds, so it never fills.
+**One of Each Kind.** The queue only adds a request when the same kind is not already in flight, queued, or held after a failure. A store whose poll comes round again while its last request is still waiting keeps the one already there, so a fast cadence or a flapping connection can never stack up copies. The asks and releases for the phone's battery, now playing, crypto, and stocks carry 1 or 0, and the readings ask carries the mask of the slots the face shows, each read when the message is written. One that changes while the same kind is in flight queues one more behind it, through `outbox_push_changed`, so the phone always hears the latest answer. The queue has room for one more job than there are kinds, so it never fills.
 
 **Retries Wait for the Phone to Wake.** A nack usually means the phone's PebbleKit JS was asleep or busy, and the send it turned away is often what woke it. A retry a moment later would hit the same sleeping code. So a failed job waits with the others that failed until the queue has drained, and then the whole set goes back in after 5 seconds. Each job gets its first send and three retries, so a request turned away by a phone that is starting up keeps trying for at least fifteen seconds before the queue gives up on it. The phone's own queue retries after 250 ms instead, for the reason on [The Phone Side](phone-side.md#the-send-queue).
 
@@ -155,7 +155,7 @@ The build reads which features the face's compiled phone code passes `startPebbl
 * `WEATHER_REQUEST`, `WEATHER_TEMPERATURE`, `WEATHER_CONDITIONS`, and `WEATHER_OK` when it passes `weather` or sets `PLUGIN_WEATHER`.
 * `STOCK_REQUEST` and `STOCK_STRIP` when it passes `stocks`, and `CALENDAR_REQUEST` and `CALENDAR_STRIP` when it passes `calendar`. A face that passes either with one of the two keys gets both.
 * `STOCK_STRIP` and `STOCK_REQUEST` for `PLUGIN_STOCKS`, and `CALENDAR_STRIP` for `PLUGIN_CALENDAR`.
-* `WEATHER_PROVIDER`, `STOCK_PROVIDER`, or `CALENDAR_SOURCE` for the weather, stock, and calendar defines unless the kind's list is plugin only, with `SETTINGS_REQUEST` and `SETTINGS_FRESH` beside any of them.
+* `WEATHER_PROVIDER` or `CALENDAR_SOURCE` for the weather and calendar defines unless the kind's list is plugin only, with `SETTINGS_REQUEST` and `SETTINGS_FRESH` beside any of them.
 * The music keys for `PLUGIN_MUSIC`, the phone keys for `PLUGIN_PHONE`, `CRYPTO_STRIP` and `CRYPTO_REQUEST` for `PLUGIN_CRYPTO`, and `READINGS_STRIP` and `READINGS_REQUEST` for `PLUGIN_READINGS`, with `READINGS_ICON` from `readings.with`.
 * `"sdkVersion": "3"`, `"enableMultiJS": true`, and `location` and `configurable` from `capabilities`.
 

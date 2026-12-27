@@ -400,9 +400,6 @@ static void take_plugin_source(const SettingsSchema *head)
 #if PLUGIN_SOURCE_KEEPS_CALENDAR
     check_doubled(head, &MESSAGE_KEY_CALENDAR_SOURCE, "CALENDAR_SOURCE");
 #endif
-#if PLUGIN_SOURCE_KEEPS_STOCK
-    check_doubled(head, &MESSAGE_KEY_STOCK_PROVIDER, "STOCK_PROVIDER");
-#endif
 }
 #endif
 

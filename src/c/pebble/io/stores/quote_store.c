@@ -79,7 +79,7 @@ void quote_store_init(QuoteStore *store, const QuoteKind *kind, int poll_min, bo
     store->kind = kind;
     store->fetch.poll.live = false; // only a live store goes live, see store_fetch_start below
     // a store started not live never polls, so the one thing it can send is its release
-    store->fetch.request = live || !kind->release ? kind->request : kind->release;
+    store->fetch.request = live ? kind->request : kind->release;
     store->fetch.first_ms = kind->first_ms;
     store->persist_key = persist_key;
     store->blob.strip.count = 0;
@@ -112,14 +112,10 @@ void quote_store_init(QuoteStore *store, const QuoteKind *kind, int poll_min, bo
     // coming. poll_min 0 disables polling, matching reconfigure
     store_fetch_start(&store->fetch, poll_min, live, time(NULL));
 
-    // a store with a release always sends one thing after launch. a live one asks, even with polling
-    // off, since the phone subscribes on that ask. one that is not live releases, since the phone keeps
-    // a subscription across its restarts, and one made for an earlier layout would wake the watch on
-    // every quote
-    if (kind->release)
-    {
-        store_fetch_arm(&store->fetch);
-    }
+    // the store always sends one thing after launch. a live one asks, even with polling off, since the
+    // phone subscribes on that ask. one that is not live releases, since the phone keeps a subscription
+    // across its restarts, and one made for an earlier layout would wake the watch on every quote
+    store_fetch_arm(&store->fetch);
 }
 
 void quote_store_reconfigure(QuoteStore *store, int poll_min, bool live)
@@ -131,13 +127,13 @@ void quote_store_reconfigure(QuoteStore *store, int poll_min, bool live)
     // waits for its deadline. an empty answer, such as a cleared list, is still an answer
     store_fetch_reconfigure(&store->fetch, poll_min, live, time(NULL), store->blob.last_sync == 0);
 
-    if (!store->kind || !store->kind->release)
+    if (!store->kind)
     {
         return;
     }
 
-    // a reconfigure with polling off cancels the armed fetch, which for a store with a release is the
-    // ask or the release its launch sends. a settings push in the first second of a launch would then
+    // a reconfigure with polling off cancels the armed fetch, which is the ask or the release its
+    // launch sends. a settings push in the first second of a launch would then
     // leave the phone unsubscribed until the link next drops and returns, or still subscribed for a
     // layout that is gone, so one that was waiting is armed again. it costs nothing more than the one
     // the launch was already sending, and a store with nothing waiting arms none, so a settings save
@@ -171,19 +167,14 @@ void quote_store_turn(QuoteStore *store)
 
 void quote_store_on_link(QuoteStore *store)
 {
-    // a store with a release asks on every return while live, as the phone store does. its ask is what
-    // the phone subscribes on, and with polling off a lost first ask would otherwise never go again.
-    // the phone only resends the quotes it holds, so the ask costs no provider call
-    if (store->kind && store->kind->release && store->fetch.poll.live)
+    // the store asks on every return while live, as the phone store does. its ask is what the phone
+    // subscribes on, and with polling off a lost first ask would otherwise never go again. the phone
+    // only resends the quotes it holds, so the ask costs no provider call. a store that is not live
+    // has nothing to catch up
+    if (store->kind && store->fetch.poll.live && system_store_bluetooth())
     {
-        if (system_store_bluetooth())
-        {
-            store->kind->request();
-        }
-        return;
+        store->kind->request();
     }
-
-    store_fetch_on_link(&store->fetch, quote_store_age_s(store));
 }
 
 const StockSlot *quote_store_slot(const QuoteStore *store, uint8_t index)

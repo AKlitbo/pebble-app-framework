@@ -154,4 +154,17 @@ export function stockErrorStatus(code: string | null | undefined): string | unde
   return typeof code === 'string' && Object.prototype.hasOwnProperty.call(ERROR_STATUSES, code) ? ERROR_STATUSES[code] : undefined;
 }
 
-export default { stocksFromUpdate, stockErrorStatus, STOCK_PROPERTIES };
+/**
+ * The strip a subscription error leaves, one status quote for a code with words of its own. Stocks
+ * and crypto both clear their panel to it.
+ *
+ * @param code The error code.
+ * @return The strip, or undefined for a code with no words, which leaves the driver's own reading.
+ */
+export function quoteErrorStrip(code: string): StockQuote[] | undefined {
+  const status = stockErrorStatus(code);
+
+  return status === undefined ? undefined : [stockUtil.status(status)];
+}
+
+export default { stocksFromUpdate, stockErrorStatus, quoteErrorStrip, STOCK_PROPERTIES };

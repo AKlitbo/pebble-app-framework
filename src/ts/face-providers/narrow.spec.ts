@@ -12,25 +12,23 @@
 
 import { describe, test, expect, beforeEach, afterEach, vi } from 'vitest';
 import { faceProvidersFor } from './narrow';
-import { calendarSection, locationSection, stocksSection, weatherSection } from '../pkjs/config-builder';
+import { calendarSection, locationSection, weatherSection } from '../pkjs/config-builder';
 import { heading, select } from '../pkjs/config-rows';
 import { collectDefaults } from '../pkjs/app';
 import { settingsSnapshot } from '../pkjs/settings-store';
 import { WEATHER_KEYS } from '../weather/feature';
 import type { ClayConfigItem } from '../clay/types';
 import type { SettlePages, WrittenProviders } from './narrow';
-import stockCache from '../stock/cache';
 
 // the builder's weather lead line, which sits right above the Data Source select
 const LEAD_LINE = 'Choose where your watch pulls its weather data. Open-Meteo works right out of the box with no setup required.';
 
-/** A page built the way a face with the builder's weather, location, stock, and calendar sections builds it. */
+/** A page built the way a face with the builder's weather, location, and calendar sections builds it. */
 function builderPage(): ClayConfigItem[] {
   return [
     heading('Face'),
     locationSection({ location: {} }) as ClayConfigItem,
     weatherSection({ weather: {}, temperature: {} }) as ClayConfigItem,
-    stocksSection({ stocks: {} }) as ClayConfigItem,
     calendarSection({ calendar: {} }) as ClayConfigItem,
     { type: 'submit', defaultValue: 'Save' },
   ];
@@ -51,25 +49,25 @@ function cardsOf(page: ClayConfigItem[]): string[] {
   return rowsOf(page).filter((item) => item.type === 'section').map((item) => String((item.items || []).find((row) => row.type === 'heading')?.defaultValue));
 }
 
-/** A stock section laid out the way a face builds its own, with a key row shown only for the keyed providers. */
-function ownStockPage(): ClayConfigItem[] {
+/** A weather section laid out the way a face builds its own, with a key row shown only for the keyed providers. */
+function ownWeatherPage(): ClayConfigItem[] {
   return [
     {
       type: 'section',
       items: [
-        heading('Stocks'),
-        select('STOCK_PROVIDER', 'Data Source', [
-          { label: 'Finnhub', value: 'finnhub' },
-          { label: 'Yahoo', value: 'yahoo' },
-          { label: 'Alpha Vantage', value: 'alphavantage' },
-        ], 'finnhub'),
+        heading('Weather'),
+        select('WEATHER_PROVIDER', 'Data Source', [
+          { label: 'OpenWeatherMap', value: 'owm' },
+          { label: 'Open-Meteo', value: 'openmeteo' },
+          { label: 'WeatherAPI', value: 'weatherapi' },
+        ], 'owm'),
         {
           type: 'input',
-          messageKey: 'STOCK_API_KEY',
+          messageKey: 'WEATHER_API_KEY',
           label: 'API Key',
-          visibleWhen: { key: 'STOCK_PROVIDER', in: ['finnhub', 'alphavantage'] },
+          visibleWhen: { key: 'WEATHER_PROVIDER', in: ['owm', 'weatherapi'] },
         },
-        { type: 'input', messageKey: 'STOCK_SYMBOLS', label: 'Tickers' },
+        { type: 'input', messageKey: 'FACE_NOTE', label: 'Note' },
       ],
     },
   ];
@@ -97,7 +95,7 @@ function textsOf(page: ClayConfigItem[]): string[] {
 
 /** The lists a face writes, with needsKey worked out the way the build does. */
 function written(lists: Record<string, string[]>): WrittenProviders {
-  const keyed = ['owm', 'weatherapi', 'finnhub', 'twelvedata', 'alphavantage'];
+  const keyed = ['owm', 'weatherapi'];
   const out: WrittenProviders = {};
 
   Object.keys(lists).forEach((kind) => {
@@ -173,8 +171,6 @@ describe('narrow with custom providers', () => {
   test.each([
     ['weather', ['openmeteo'], 'WEATHER_API_KEY', false],
     ['weather', ['openmeteo', 'owm'], 'WEATHER_API_KEY', true],
-    ['stocks', ['yahoo'], 'STOCK_API_KEY', false],
-    ['stocks', ['yahoo', 'finnhub'], 'STOCK_API_KEY', true],
   ])('with %s %j keeps the key row: %s %s', (kind, list, key, expected) => {
     const providers = faceProvidersFor(written({ [kind]: list }));
 
@@ -183,16 +179,16 @@ describe('narrow with custom providers', () => {
     expect(result).toBe(expected);
   });
 
-  /** A face's own stock section, found by its key with no mark, has to narrow the way the builder's does. */
-  test('narrows a face\'s own stock section with a key row of its own', () => {
-    const providers = faceProvidersFor(written({ stocks: ['yahoo'] }));
+  /** A face's own weather section, found by its key with no mark, has to narrow the way the builder's does. */
+  test('narrows a face\'s own weather section with a key row of its own', () => {
+    const providers = faceProvidersFor(written({ weather: ['openmeteo'] }));
 
-    const result = providers.narrow(ownStockPage());
+    const result = providers.narrow(ownWeatherPage());
 
-    expect(optionsOf(result, 'STOCK_PROVIDER')).toEqual(['yahoo']);
-    expect(rowWithKey(result, 'STOCK_PROVIDER')?.defaultValue).toBe('yahoo');
-    expect(rowWithKey(result, 'STOCK_API_KEY')).toBeUndefined();
-    expect(rowWithKey(result, 'STOCK_SYMBOLS')).toBeDefined();
+    expect(optionsOf(result, 'WEATHER_PROVIDER')).toEqual(['openmeteo']);
+    expect(rowWithKey(result, 'WEATHER_PROVIDER')?.defaultValue).toBe('openmeteo');
+    expect(rowWithKey(result, 'WEATHER_API_KEY')).toBeUndefined();
+    expect(rowWithKey(result, 'FACE_NOTE')).toBeDefined();
   });
 });
 
@@ -290,7 +286,7 @@ describe('narrow with the plugin alone', () => {
 describe('narrow on the face\'s own page', () => {
   /** A kind the face leaves out keeps every provider it has. */
   test('leaves a kind the face does not list exactly as it was', () => {
-    const providers = faceProvidersFor(written({ stocks: ['yahoo'] }));
+    const providers = faceProvidersFor(written({ calendar: ['plugin'] }));
 
     const result = providers.narrow(builderPage()).slice(0, 3);
 
@@ -313,9 +309,9 @@ describe('defaults', () => {
   test('fills the first listed custom provider for a page with no picker', () => {
     const defaults: Record<string, unknown> = {};
 
-    faceProvidersFor(written({ weather: ['plugin', 'weatherapi'], stocks: ['yahoo'] })).defaults(defaults, []);
+    faceProvidersFor(written({ weather: ['plugin', 'weatherapi'] })).defaults(defaults, []);
 
-    expect(defaults).toEqual({ WEATHER_PROVIDER: 'weatherapi', STOCK_PROVIDER: 'yahoo' });
+    expect(defaults).toEqual({ WEATHER_PROVIDER: 'weatherapi' });
   });
 
   /** A plugin only kind reads no saved provider, so a default for it would only reach a select that is not there. */
@@ -329,12 +325,12 @@ describe('defaults', () => {
 
   /** A row with no options keeps its own default, and one the list leaves out would fetch from a site the manifest dropped. */
   test('replaces a default the list leaves out on a row with no options', () => {
-    const page: ClayConfigItem[] = [{ type: 'input', messageKey: 'STOCK_PROVIDER', defaultValue: 'finnhub' }];
-    const defaults: Record<string, unknown> = { STOCK_PROVIDER: 'finnhub' };
+    const page: ClayConfigItem[] = [{ type: 'input', messageKey: 'WEATHER_PROVIDER', defaultValue: 'owm' }];
+    const defaults: Record<string, unknown> = { WEATHER_PROVIDER: 'owm' };
 
-    faceProvidersFor(written({ stocks: ['yahoo'] })).defaults(defaults, page);
+    faceProvidersFor(written({ weather: ['openmeteo'] })).defaults(defaults, page);
 
-    expect(defaults).toEqual({ STOCK_PROVIDER: 'yahoo' });
+    expect(defaults).toEqual({ WEATHER_PROVIDER: 'openmeteo' });
   });
 });
 
@@ -347,14 +343,6 @@ describe('settle', () => {
     providers.defaults(defaults, narrowed);
     return { own, ownDefaults: collectDefaults(own), narrowed, defaults };
   }
-
-  /** The stock cache as the phone holds it now. */
-  function storedCache(): Record<string, unknown> | null {
-    return JSON.parse(localStorage.getItem('stock-cache') as string);
-  }
-
-  // a cache written before the provider was recorded, holding one strip
-  const UNTAGGED = { lastAsOf: '2026-07-01', lastFetchMs: 1, strip: [1] };
 
   /** A saved provider the page no longer offers shows a blank select and fetches from a site the manifest dropped. */
   test('rewrites a saved owm to the default on a face offering only openmeteo', () => {
@@ -383,20 +371,20 @@ describe('settle', () => {
   });
 
   /**
-   * A face whose options save capitalized values, such as `Yahoo`, would open on no option at all if
+   * A face whose options save capitalized values, such as `OpenMeteo`, would open on no option at all if
    * the settle wrote the list's lowercase spelling, since Clay matches a saved value to an option exactly.
    */
   test('settles to the picker\'s own spelling of the provider', () => {
-    const providers = faceProvidersFor(written({ stocks: ['yahoo'] }));
-    const own = [select('STOCK_PROVIDER', 'Data Source', [{ label: 'Finnhub', value: 'Finnhub' }, { label: 'Yahoo', value: 'Yahoo' }], 'Finnhub')];
-    const settings: Record<string, unknown> = { STOCK_PROVIDER: 'Finnhub' };
+    const providers = faceProvidersFor(written({ weather: ['openmeteo'] }));
+    const own = [select('WEATHER_PROVIDER', 'Data Source', [{ label: 'OpenWeatherMap', value: 'OWM' }, { label: 'Open-Meteo', value: 'OpenMeteo' }], 'OWM')];
+    const settings: Record<string, unknown> = { WEATHER_PROVIDER: 'OWM' };
     const pages = pagesFor(providers, own);
 
     providers.settle(settings, pages);
 
-    expect(settings.STOCK_PROVIDER).toBe('Yahoo');
-    expect(rowsOf(pages.narrowed)[0].defaultValue).toBe('Yahoo');
-    expect(pages.defaults.STOCK_PROVIDER).toBe('Yahoo');
+    expect(settings.WEATHER_PROVIDER).toBe('OpenMeteo');
+    expect(rowsOf(pages.narrowed)[0].defaultValue).toBe('OpenMeteo');
+    expect(pages.defaults.WEATHER_PROVIDER).toBe('OpenMeteo');
   });
 
   /**
@@ -457,60 +445,13 @@ describe('settle', () => {
 
   /** A phone whose settings are already fine must not be written, or every launch costs a write. */
   test('leaves a listed value and a missing value alone', () => {
-    const providers = faceProvidersFor(written({ weather: ['openmeteo'], stocks: ['yahoo', 'finnhub'] }));
-    const settings: Record<string, unknown> = { STOCK_PROVIDER: 'Finnhub', STOCK_API_KEY: 'k' };
+    const providers = faceProvidersFor(written({ weather: ['openmeteo', 'owm'] }));
+    const settings: Record<string, unknown> = { WEATHER_PROVIDER: 'OWM', WEATHER_API_KEY: 'k' };
 
     const result = providers.settle(settings, pagesFor(providers, builderPage()));
 
     expect(result).toBe(false);
-    expect(settings).toEqual({ STOCK_PROVIDER: 'Finnhub', STOCK_API_KEY: 'k' });
-  });
-
-  /** A cache the face's own provider wrote holds its quota stamps, and emptying it would spend a call on every launch. */
-  test.each([
-    ['a saved provider', builderPage(), { STOCK_PROVIDER: 'yahoo' }, ['yahoo', 'finnhub']],
-    ['a picker default', builderPage(), {}, ['finnhub', 'yahoo']],
-    ['a text row', [{ type: 'input', messageKey: 'STOCK_PROVIDER', defaultValue: 'yahoo' }], {}, ['yahoo']],
-    ['a row with no options saved', [{ type: 'input', messageKey: 'STOCK_PROVIDER', defaultValue: 'yahoo' }], { STOCK_PROVIDER: 'yahoo' }, ['yahoo']],
-  ] as Array<[string, ClayConfigItem[], Record<string, unknown>, string[]]>)('keeps the stock cache of a face whose provider stays, from %s', (_name, own, saved, list) => {
-    localStorage.setItem('stock-cache', JSON.stringify(UNTAGGED));
-    const providers = faceProvidersFor(written({ stocks: list }), stockCache);
-
-    providers.settle({ ...saved }, pagesFor(providers, own));
-
-    expect(storedCache()).toEqual(UNTAGGED);
-  });
-
-  /**
-   * A wearer who never opened settings was on the picker's own default. Moving that face to Alpha
-   * Vantage kept Finnhub's strip until tomorrow, since nothing saved said the provider had moved. A
-   * second launch must keep what Alpha Vantage has fetched since.
-   */
-  test('empties the stock cache once when the list moves the default', () => {
-    localStorage.setItem('stock-cache', JSON.stringify(UNTAGGED));
-    const providers = faceProvidersFor(written({ stocks: ['alphavantage'] }), stockCache);
-    const pages = pagesFor(providers, builderPage());
-
-    providers.settle({}, pages);
-    const first = storedCache();
-
-    localStorage.setItem('stock-cache', JSON.stringify({ ...UNTAGGED, provider: 'alphavantage' }));
-    providers.settle({}, pages);
-
-    const result = storedCache();
-
-    expect(first).toEqual({ lastAsOf: '', lastFetchMs: 0, strip: null, provider: 'alphavantage' });
-    expect(result).toEqual({ ...UNTAGGED, provider: 'alphavantage' });
-  });
-
-  /** A rewritten stock provider must not inherit the old one's stamps, or its gate holds on the old close until tomorrow. */
-  test('empties the stock cache when it rewrites the saved provider', () => {
-    localStorage.setItem('stock-cache', JSON.stringify(UNTAGGED));
-    const providers = faceProvidersFor(written({ stocks: ['yahoo'] }), stockCache);
-
-    providers.settle({ STOCK_PROVIDER: 'Finnhub' }, pagesFor(providers, builderPage()));
-
-    expect(storedCache()).toEqual({ lastAsOf: '', lastFetchMs: 0, strip: null, provider: 'yahoo' });
+    expect(settings).toEqual({ WEATHER_PROVIDER: 'OWM', WEATHER_API_KEY: 'k' });
   });
 });
 
@@ -531,30 +472,28 @@ describe('page', () => {
 
   /**
    * A face's key row shown for the keyed providers named a picker that is gone, and a condition on a
-   * missing control hides its row for good, so a face on Finnhub alone lost its key row.
+   * missing control hides its row for good, so a face on OpenWeatherMap alone lost its key row.
    */
   test('settles a condition on the dropped picker against the one value left', () => {
-    const providers = faceProvidersFor(written({ stocks: ['finnhub'] }));
-    const page = ownStockPage();
+    const providers = faceProvidersFor(written({ weather: ['owm'] }));
+    const page = ownWeatherPage();
 
-    (page[0].items as ClayConfigItem[]).push({ type: 'text', defaultValue: 'Yahoo needs no key.', visibleWhen: { key: 'STOCK_PROVIDER', in: ['yahoo'] } });
+    (page[0].items as ClayConfigItem[]).push({ type: 'text', defaultValue: 'Open-Meteo needs no key.', visibleWhen: { key: 'WEATHER_PROVIDER', in: ['openmeteo'] } });
 
     const result = providers.page(providers.narrow(page));
 
-    expect(rowWithKey(result, 'STOCK_API_KEY')?.visibleWhen).toBeUndefined();
-    expect(rowsOf(result).find((item) => item.defaultValue === 'Yahoo needs no key.')?.visibleWhen).toEqual({ key: 'STOCK_PROVIDER', in: ['yahoo'] });
+    expect(rowWithKey(result, 'WEATHER_API_KEY')?.visibleWhen).toBeUndefined();
+    expect(rowsOf(result).find((item) => item.defaultValue === 'Open-Meteo needs no key.')?.visibleWhen).toEqual({ key: 'WEATHER_PROVIDER', in: ['openmeteo'] });
   });
 
   /** The builder's key rows show only for a keyed provider, so a face listing one keyed provider alone would lose the key box it has to fill in. */
   test('shows the builder\'s key rows for a face listing one keyed provider alone', () => {
-    const providers = faceProvidersFor(written({ weather: ['owm'], stocks: ['finnhub'] }));
+    const providers = faceProvidersFor(written({ weather: ['owm'] }));
 
     const result = providers.page(providers.narrow(builderPage()));
 
     expect(rowWithKey(result, 'WEATHER_API_KEY')).toBeDefined();
     expect(rowWithKey(result, 'WEATHER_API_KEY')?.visibleWhen).toBeUndefined();
-    expect(rowWithKey(result, 'STOCK_API_KEY')).toBeDefined();
-    expect(rowWithKey(result, 'STOCK_API_KEY')?.visibleWhen).toBeUndefined();
   });
 
   /** A Weather card whose one other row was the picker would stand empty under its heading once the picker goes. */

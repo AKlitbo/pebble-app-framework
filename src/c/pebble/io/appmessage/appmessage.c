@@ -196,7 +196,7 @@ void appmessage_add_inbox_complete(InboxCompleteHandler cb)
 
 static OutboxQueue s_outbox;    ///< What is queued, what nacked, and what is in flight
 
-// whether the face shows the phone's battery, what is playing, crypto, and plugin only stocks. the
+// whether the face shows the phone's battery, what is playing, crypto, and stocks. the
 // request carries it as 1 or 0, read when the request is written rather than when it is queued, so a
 // change while the request waits in the queue goes out in it. a change while the request is in flight
 // queues one more behind it through outbox_push_changed, so the last message the phone gets always
@@ -210,7 +210,7 @@ static bool s_music_shown = true; ///< MUSIC_REQUEST says 1 while true and 0 onc
 #if defined(APPMESSAGE_HAS_CRYPTO)
 static bool s_crypto_shown = true; ///< CRYPTO_REQUEST says 1 while true and 0 once the face released it
 #endif
-#if defined(APPMESSAGE_STOCK_PLUGIN_ONLY)
+#if defined(APPMESSAGE_HAS_STOCKS)
 static bool s_stock_shown = true; ///< STOCK_REQUEST says 1 while true and 0 once the face released it
 #endif
 #if defined(APPMESSAGE_HAS_READINGS)
@@ -248,13 +248,9 @@ static bool send_job(OutboxKind kind)
             dict_write_uint8(iter, MESSAGE_KEY_WEATHER_REQUEST, 1);
             break;
 #endif
-#if defined(HAS_MESSAGE_KEY_STOCK_REQUEST)
+#if defined(APPMESSAGE_HAS_STOCKS)
         case OUTBOX_STOCK:
-#if defined(APPMESSAGE_STOCK_PLUGIN_ONLY)
             dict_write_uint8(iter, MESSAGE_KEY_STOCK_REQUEST, s_stock_shown ? 1 : 0);
-#else
-            dict_write_uint8(iter, MESSAGE_KEY_STOCK_REQUEST, 1);
-#endif
             break;
 #endif
 #if defined(HAS_MESSAGE_KEY_CALENDAR_REQUEST)
@@ -463,16 +459,14 @@ void appmessage_request_weather(void)
 
 void appmessage_request_stock(void)
 {
-#if defined(APPMESSAGE_STOCK_PLUGIN_ONLY)
+#if defined(APPMESSAGE_HAS_STOCKS)
     enqueue_shown(OUTBOX_STOCK, &s_stock_shown, true);
-#elif defined(HAS_MESSAGE_KEY_STOCK_REQUEST)
-    enqueue(OUTBOX_STOCK, REQUEST_RETRY_MAX);
 #endif
 }
 
 void appmessage_release_stock(void)
 {
-#if defined(APPMESSAGE_STOCK_PLUGIN_ONLY)
+#if defined(APPMESSAGE_HAS_STOCKS)
     enqueue_shown(OUTBOX_STOCK, &s_stock_shown, false);
 #endif
 }

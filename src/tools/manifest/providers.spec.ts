@@ -14,11 +14,10 @@ import path from 'node:path';
 import { describe, expect, test } from 'vitest';
 import { PROVIDERS, checkProviderKeys, pluginSourceDefaults, providerWarnings, readProviders } from './providers';
 import { PLUGIN_KINDS } from './plugin-kinds';
-import { STOCK_DOMAINS, WEATHER_DOMAINS } from './permissions';
+import { WEATHER_DOMAINS } from './permissions';
 import { WEATHER_PROVIDERS } from '../../ts/weather/weather';
 import { KEYED_WEATHER_PROVIDERS } from '../../ts/plugin-sources/weather-driver';
-import { STOCK_PROVIDERS } from '../../ts/stock/stock';
-import buildConfig, { stocksSection, weatherSection } from '../../ts/pkjs/config-builder';
+import buildConfig, { weatherSection } from '../../ts/pkjs/config-builder';
 import { CALENDAR_SOURCE_SELECT, CALENDAR_TEXTS } from '../../ts/plugin-sources/calendar';
 import { pluginSourcePage } from '../../ts/plugin-sources/page';
 import { CALENDAR_STANDARD } from '../../ts/plugin-sources/standard';
@@ -31,8 +30,8 @@ const TS = path.join(import.meta.dirname, '..', '..', 'ts');
 // the header holding the buffers the watch keeps each source choice in
 const PLUGIN_SOURCE_H = path.join(import.meta.dirname, '..', '..', 'c', 'pebble', 'system', 'settings', 'plugin_source.h');
 
-// every key a face with weather, stocks, the calendar, and both select keys declares
-const ALL_KEYS = ['WEATHER_REQUEST', 'WEATHER_TEMPERATURE', 'WEATHER_CONDITIONS', 'WEATHER_OK', 'WEATHER_PROVIDER', 'STOCK_STRIP', 'CALENDAR_STRIP', 'CALENDAR_SOURCE'];
+// every key a face with weather, the calendar, and both select keys declares
+const ALL_KEYS = ['WEATHER_REQUEST', 'WEATHER_TEMPERATURE', 'WEATHER_CONDITIONS', 'WEATHER_OK', 'WEATHER_PROVIDER', 'CALENDAR_STRIP', 'CALENDAR_SOURCE'];
 
 /** An appinfo with every feature key and the given providers. */
 function appinfo(providers: unknown, messageKeys: string[] = ALL_KEYS): { providers: unknown; messageKeys: string[] } {
@@ -119,11 +118,11 @@ function optionsOf(section: ClayConfigItem | null, key: string): { label: string
 describe('readProviders', () => {
   /** A face's lists come back as written, so the permissions narrow to exactly what it named. */
   test('gives back the lists a face writes', () => {
-    const config = appinfo({ weather: ['plugin', 'openmeteo'], stocks: ['yahoo'], calendar: ['ical'], calendarHosts: ['google.com'] });
+    const config = appinfo({ weather: ['plugin', 'openmeteo'], stocks: ['plugin'], calendar: ['ical'], calendarHosts: ['google.com'] });
 
-    const result = readProviders(config, 'my-face', { PLUGIN_WEATHER: 1 });
+    const result = readProviders(config, 'my-face', { PLUGIN_WEATHER: 1, PLUGIN_STOCKS: 1 });
 
-    expect(result).toEqual({ weather: ['plugin', 'openmeteo'], stocks: ['yahoo'], calendar: ['ical'], calendarHosts: ['google.com'] });
+    expect(result).toEqual({ weather: ['plugin', 'openmeteo'], stocks: ['plugin'], calendar: ['ical'], calendarHosts: ['google.com'] });
   });
 
   /** A list written without its map around it would be read key by key into nonsense. */
@@ -135,7 +134,7 @@ describe('readProviders', () => {
 
   /** A typo such as stock would leave the face on every stock provider with no word about why. */
   test('refuses a kind it does not know, such as stock', () => {
-    const call = () => readProviders(appinfo({ stock: ['yahoo'] }), 'my-face', {});
+    const call = () => readProviders(appinfo({ stock: ['plugin'] }), 'my-face', {});
 
     expect(call).toThrow("my-face's appinfo providers names stock, which is not a kind it knows. The kinds are weather, stocks, calendar, music, phone, crypto, readings, and calendarHosts");
   });
@@ -159,31 +158,32 @@ describe('readProviders', () => {
     expect(call).toThrow("my-face's appinfo providers.weather names openweather, which is not a weather provider. The weather providers are openmeteo, owm, weatherapi, and plugin");
   });
 
-  /** Now playing and phone battery come only from a plugin, so any other name is one the phone has no code for. */
+  /** Stocks, now playing, and phone battery come only from a plugin, so any other name is one the phone has no code for. */
   test.each([
-    ['music', 'now playing'],
-    ['phone', 'phone battery'],
-  ])('refuses anything but plugin for %s', (kind, words) => {
-    const call = () => readProviders(appinfo({ [kind]: ['plugin', 'spotify'] }), 'my-face', { PLUGIN_MUSIC: 1, PLUGIN_PHONE: 1 });
+    ['stocks', 'yahoo', 'stocks'],
+    ['music', 'spotify', 'now playing'],
+    ['phone', 'spotify', 'phone battery'],
+  ])('refuses anything but plugin for %s', (kind, name, words) => {
+    const call = () => readProviders(appinfo({ [kind]: ['plugin', name] }), 'my-face', { PLUGIN_STOCKS: 1, PLUGIN_MUSIC: 1, PLUGIN_PHONE: 1 });
 
-    expect(call).toThrow(`my-face's appinfo providers.${kind} names spotify, but ${words} comes only from a plugin, so its list can only be ["plugin"]`);
+    expect(call).toThrow(`my-face's appinfo providers.${kind} names ${name}, but ${words} comes only from a plugin, so its list can only be ["plugin"]`);
   });
 
   /**
-   * The phone build reads the list before the build knows the keys the features bring, so a stocks list
-   * on a face that leaves STOCK_STRIP to the stocks feature has to pass here.
+   * The phone build reads the list before the build knows the keys the features bring, so a weather list
+   * on a face that leaves WEATHER_REQUEST to the weather feature has to pass here.
    */
   test('reads a list without looking at the message keys', () => {
-    const result = readProviders(appinfo({ stocks: ['yahoo'] }, []), 'my-face', {});
+    const result = readProviders(appinfo({ weather: ['openmeteo'] }, []), 'my-face', {});
 
-    expect(result).toEqual({ stocks: ['yahoo'] });
+    expect(result).toEqual({ weather: ['openmeteo'] });
   });
 
   /** A face whose page offers the plugin while its bundle has no plugin code is the bug this catches. */
   test.each([
     ['weather list without the define', { weather: ['plugin', 'openmeteo'] }, {}, 'providers.weather without PLUGIN_WEATHER'],
     ['weather list with the define at 0', { weather: ['plugin', 'openmeteo'] }, { PLUGIN_WEATHER: 0 }, 'providers.weather without PLUGIN_WEATHER'],
-    ['stock list without the define', { stocks: ['plugin', 'yahoo'] }, {}, 'providers.stocks without PLUGIN_STOCKS'],
+    ['stock list without the define', { stocks: ['plugin'] }, {}, 'providers.stocks without PLUGIN_STOCKS'],
   ])('refuses plugin in a %s', (_name, providers, defines, message) => {
     const call = () => readProviders(appinfo(providers), 'my-face', defines);
 
@@ -263,7 +263,6 @@ describe('checkProviderKeys', () => {
    */
   test.each([
     ['weather', { weather: ['openmeteo'] }, 'WEATHER_REQUEST', 'weather from ts/weather/feature'],
-    ['stocks', { stocks: ['yahoo'] }, 'STOCK_STRIP', 'stocks from ts/stock/feature'],
     ['calendar', { calendar: ['ical'] }, 'CALENDAR_STRIP', 'calendar from ts/calendar/feature'],
     ['calendarHosts', { calendarHosts: ['google.com'] }, 'CALENDAR_STRIP', 'calendar from ts/calendar/feature'],
   ])('refuses %s without its feature key', (kind, providers, key, feature) => {
@@ -290,7 +289,7 @@ describe('checkProviderKeys', () => {
 
   /** A face whose keys back every list it gives builds. */
   test('passes every kind with its keys', () => {
-    const lists = readProviders(appinfo({ weather: ['plugin', 'openmeteo'], stocks: ['yahoo'], calendar: ['plugin', 'ical'], calendarHosts: ['google.com'] }), 'my-face', { PLUGIN_WEATHER: 1, PLUGIN_CALENDAR: 1 });
+    const lists = readProviders(appinfo({ weather: ['plugin', 'openmeteo'], stocks: ['plugin'], calendar: ['plugin', 'ical'], calendarHosts: ['google.com'] }), 'my-face', { PLUGIN_WEATHER: 1, PLUGIN_STOCKS: 1, PLUGIN_CALENDAR: 1 });
 
     const call = () => checkProviderKeys(lists, ALL_KEYS, 'my-face');
 
@@ -308,7 +307,7 @@ describe('providerWarnings', () => {
 
   /** The plugin is never the default, so a keyless provider after it starts a fresh install on working weather. */
   test('says nothing when the first custom provider needs no key', () => {
-    const result = providerWarnings({ weather: ['plugin', 'openmeteo'], stocks: ['yahoo', 'finnhub'] }, 'my-face');
+    const result = providerWarnings({ weather: ['plugin', 'openmeteo'] }, 'my-face');
 
     expect(result).toEqual([]);
   });
@@ -318,7 +317,6 @@ describe('PROVIDERS', () => {
   /** A face listing every provider has to get today's bytes, which holds only while the table's sites are exactly the framework's lists. */
   test.each([
     ['weather', WEATHER_DOMAINS],
-    ['stocks', STOCK_DOMAINS],
   ])('lists exactly the %s sites the permissions know', (kind, domains) => {
     const result = tableSites(kind).sort();
 
@@ -328,7 +326,6 @@ describe('PROVIDERS', () => {
   /** A provider added to the phone code and not here could never be listed, and one here and not there fetches nothing. */
   test.each([
     ['weather', WEATHER_PROVIDERS],
-    ['stocks', STOCK_PROVIDERS],
   ])('names the %s providers the phone code has', (kind, names) => {
     const result = PROVIDERS.filter((provider) => provider.kind === kind && !provider.plugin).map((provider) => provider.name).sort();
 
@@ -347,16 +344,14 @@ describe('PROVIDERS', () => {
    * from Open-Meteo, so an OWM row without open-meteo.com loses those readings with plugins on.
    */
   test.each(PROVIDERS.filter((provider) => !provider.plugin && !provider.anySite).map((provider) => [provider.kind, provider.name, provider.sites]))('covers every host %s provider %s calls', (kind, name, sites) => {
-    const folder = kind === 'stocks' ? 'stock' : kind;
-
-    const result = hostsReachedBy(folder, name).filter((host) => !sites.some((site) => covers(site, host)));
+    const result = hostsReachedBy(kind, name).filter((host) => !sites.some((site) => covers(site, host)));
 
     expect(result).toEqual([]);
   });
 
   /** A site its provider never calls shows on the install prompt of every face that lists it. */
   test.each(PROVIDERS.filter((provider) => !provider.plugin && !provider.anySite).map((provider) => [provider.kind, provider.name, provider.sites]))('names only sites %s provider %s calls', (kind, name, sites) => {
-    const hosts = hostsReachedBy(kind === 'stocks' ? 'stock' : kind, name);
+    const hosts = hostsReachedBy(kind, name);
 
     const result = sites.filter((site) => !hosts.some((host) => covers(site, host)));
 
@@ -377,7 +372,6 @@ describe('PROVIDERS', () => {
   /** A wrong key flag would drop the API key row from a face whose provider needs it, once the page narrows. */
   test.each([
     ['weather', optionsOf(weatherSection({ weather: {} }), 'WEATHER_PROVIDER')],
-    ['stocks', optionsOf(stocksSection({ stocks: {} }), 'STOCK_PROVIDER')],
   ])('marks a %s provider keyless only when the builder says No Key', (kind, options) => {
     const result = options.map((option) => [option.value, PROVIDERS.find((provider) => provider.kind === kind && provider.name === option.value)?.needsKey]);
 
@@ -391,7 +385,6 @@ describe('PROVIDERS', () => {
    */
   test.each([
     ['weather', weatherSection({ weather: {} }), 'WEATHER_API_KEY'],
-    ['stocks', stocksSection({ stocks: {} }), 'STOCK_API_KEY'],
   ])('hides the builder\'s %s key row for the providers the table says need no key', (kind, section, key) => {
     const row = section?.items?.find((item) => item.messageKey === key);
 
@@ -446,28 +439,12 @@ describe('pluginSourceDefaults', () => {
   });
 
   /**
-   * The stocks' Data Source opens on Finnhub with no list, and on the first custom provider listed
-   * with one, so a watch that never got a save has to send back the same.
-   */
-  test.each([
-    [undefined, 'finnhub'],
-    [['plugin', 'yahoo'], 'yahoo'],
-    [['twelvedata', 'plugin'], 'twelvedata'],
-  ])('gives a stock list of %j the default the page shows', (list, expected) => {
-    const result = pluginSourceDefaults({ PLUGIN_STOCKS: 1 }, list ? { stocks: list } : {}).PLUGIN_SOURCE_STOCK_DEFAULT;
-
-    expect(result).toBe(expected);
-    expect(stocksSection({ stocks: {} })?.items?.find((item) => item.messageKey === 'STOCK_PROVIDER')?.defaultValue).toBe('finnhub');
-  });
-
-  /**
    * The watch keeps each choice in a fixed buffer, so a provider name that does not fit is kept cut
    * short. The phone then reads it back after a reinstall as a provider no page offers.
    */
   test.each([
     ['weather', 'PLUGIN_SOURCE_WEATHER_LEN'],
     ['calendar', 'PLUGIN_SOURCE_CALENDAR_LEN'],
-    ['stocks', 'PLUGIN_SOURCE_STOCK_LEN'],
   ])('fits every %s value the page saves in the buffer the watch keeps it in', (kind, buffer) => {
     const size = watchBuffer(buffer);
 

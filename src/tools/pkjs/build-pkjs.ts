@@ -417,9 +417,9 @@ export interface BundledList {
 /**
  * The lists in a face's providers that change something on the phone, each as the bundle carries it.
  *
- * Every weather or stock list narrows its picker. A calendar list changes the phone only as
+ * Every weather list narrows its picker. A calendar list changes the phone only as
  * `["plugin"]`, since a calendar list holding `ical` gets what it needs from the plugin source page.
- * The music and phone lists and `calendarHosts` only change the build's checks and the permissions,
+ * The stock, music, phone, crypto, and readings lists and `calendarHosts` only change the build's checks and the permissions,
  * so none of them reach the bundle.
  *
  * @param providers The face's checked providers list, from readProviders.
@@ -428,7 +428,7 @@ export interface BundledList {
 export function bundledProviders(providers: ProviderLists): Partial<Record<ProviderKind, BundledList>> {
   const bundled: Partial<Record<ProviderKind, BundledList>> = {};
 
-  for (const kind of ['weather', 'stocks', 'calendar'] as const) {
+  for (const kind of ['weather', 'calendar'] as const) {
     const list = providers[kind];
 
     if (!list || (kind === 'calendar' && providerMode(list) !== 'plugin')) {
@@ -445,8 +445,7 @@ export function bundledProviders(providers: ProviderLists): Partial<Record<Provi
  * The face-providers/index.js a face with providers builds with.
  *
  * It reads the same as tsc's output for index.ts, so app.ts's import of it works unchanged, and hands
- * the face's lists to narrow.js, which is what makes them do something on the phone. A face with a
- * stock list hands over the stock cache too.
+ * the face's lists to narrow.js, which is what makes them do something on the phone.
  *
  * @param bundled The lists, from bundledProviders. At least one kind.
  * @return The file's text.
@@ -454,16 +453,12 @@ export function bundledProviders(providers: ProviderLists): Partial<Record<Provi
 export function faceProvidersSource(bundled: Partial<Record<ProviderKind, BundledList>>): string {
   const kinds = Object.entries(bundled).map(([kind, list]) => `  ${JSON.stringify(kind)}: ${JSON.stringify(list)}`);
 
-  // the settle empties the stock cache when the stock provider moves, so only a face with a stock
-  // list gets the cache handed over, and a face without one never carries its code
-  const close = bundled.stocks ? "}, require('../stock/cache'));" : '});';
-
   return [
     "'use strict';",
     "Object.defineProperty(exports, '__esModule', { value: true });",
     "exports.faceProviders = require('./narrow').faceProvidersFor({",
     kinds.join(',\n'),
-    close,
+    '});',
   ].join('\n') + '\n';
 }
 
@@ -513,7 +508,6 @@ export function appNameSource(name: string | null): string {
 /** The kinds whose code sits behind a table of providers, with the table's folder under ts/ and the file each provider's row requires. */
 const PROVIDER_TABLES = {
   weather: { folder: 'weather/providers', file: (name: string) => `./${name}` },
-  stocks: { folder: 'stock/providers', file: (name: string) => `./${name}` },
   calendar: { folder: 'calendar/providers', file: (name: string) => `../${name}` },
 };
 

@@ -19,32 +19,32 @@ import type { WrittenProviders } from '../face-providers/narrow';
 import type { ClayConfigItem } from '../clay/types';
 import type { StartOptions } from './app';
 
-const MESSAGE_KEYS: Record<string, number> = { STOCK_PROVIDER: 1, STOCK_API_KEY: 2, STOCK_SYMBOLS: 3 };
+const MESSAGE_KEYS: Record<string, number> = { WEATHER_PROVIDER: 1, WEATHER_API_KEY: 2, FACE_NOTE: 3 };
 
-/** The stock providers the select offers unless a spec gives its own. */
+/** The weather providers the select offers unless a spec gives its own. */
 const PROVIDERS: ClayConfigItem['options'] = [
-  { label: 'Finnhub', value: 'finnhub' },
-  { label: 'Yahoo', value: 'yahoo' },
-  { label: 'Twelve Data', value: 'twelvedata' },
-  { label: 'Alpha Vantage', value: 'alphavantage' },
+  { label: 'OpenWeatherMap', value: 'owm' },
+  { label: 'Open-Meteo', value: 'openmeteo' },
+  { label: 'WeatherAPI', value: 'weatherapi' },
+  { label: 'Tomorrow.io', value: 'tomorrow' },
 ];
 
-/** A stock section the way the builder lays one out, its key row hiding for Yahoo, with the select's options and default given or the usual ones. */
-function stockPage(options: unknown = PROVIDERS, defaultValue: string | null = 'finnhub'): ClayConfigItem[] {
+/** A weather section the way the builder lays one out, its key row hiding for Open-Meteo, with the select's options and default given or the usual ones. */
+function weatherPage(options: unknown = PROVIDERS, defaultValue: string | null = 'owm'): ClayConfigItem[] {
   return [
     {
       type: 'section',
       items: [
-        { type: 'heading', defaultValue: 'Stocks' },
+        { type: 'heading', defaultValue: 'Weather' },
         {
           type: 'select',
-          messageKey: 'STOCK_PROVIDER',
+          messageKey: 'WEATHER_PROVIDER',
           label: 'Data Source',
           defaultValue: defaultValue ?? undefined,
           options: options as ClayConfigItem['options'],
         },
-        { type: 'input', messageKey: 'STOCK_API_KEY', label: 'API Key', visibleWhen: { key: 'STOCK_PROVIDER', notIn: ['yahoo'] } },
-        { type: 'input', messageKey: 'STOCK_SYMBOLS', label: 'Tickers', defaultValue: 'AAPL' },
+        { type: 'input', messageKey: 'WEATHER_API_KEY', label: 'API Key', visibleWhen: { key: 'WEATHER_PROVIDER', notIn: ['openmeteo'] } },
+        { type: 'input', messageKey: 'FACE_NOTE', label: 'Note', defaultValue: 'Home' },
       ],
     },
     { type: 'submit', defaultValue: 'Save' },
@@ -85,7 +85,7 @@ function phoneWith(initial: Record<string, string>) {
 }
 
 /** One launch of the phone code, as startPebbleApp sets it up, with the open and close it runs. */
-function launch(written: WrittenProviders | null = null, page: ClayConfigItem[] = stockPage()) {
+function launch(written: WrittenProviders | null = null, page: ClayConfigItem[] = weatherPage()) {
   const start = faceStart({ clayConfig: page } as StartOptions, written ? faceProvidersFor(written) : null);
   const clay = createClay(start.options);
   const built = { config: start.fallbackPage(start.options.clayConfig), customFn: clay.customFn };
@@ -171,111 +171,107 @@ afterEach(() => {
 
 describe('a key for each provider on a real Clay page', () => {
   /**
-   * The bug this exists for. One key row served every provider, so Finnhub and Twelve Data got the
-   * Alpha Vantage key and the watch showed INVALID KEY.
+   * The bug this exists for. One key row served every provider, so OpenWeatherMap and WeatherAPI got the
+   * Tomorrow.io key and the watch showed INVALID KEY.
    */
   test('brings each provider\'s key back after a save and a reopen', () => {
-    const phone = phoneWith({ 'clay-settings': JSON.stringify({ STOCK_PROVIDER: 'finnhub', STOCK_API_KEY: 'FH-KEY' }) });
+    const phone = phoneWith({ 'clay-settings': JSON.stringify({ WEATHER_PROVIDER: 'owm', WEATHER_API_KEY: 'OWM-KEY' }) });
     const app = launch();
     const page = app.open();
 
-    page.pick('twelvedata');
+    page.pick('weatherapi');
     page.type('TD-KEY');
     app.close(page.save());
 
     const again = app.open();
-    const onTwelveData = again.keyRow().value;
+    const onWeatherApi = again.keyRow().value;
 
-    again.pick('finnhub');
+    again.pick('owm');
 
-    const result = [onTwelveData, again.keyRow().value, phone.settings().STOCK_API_KEY];
+    const result = [onWeatherApi, again.keyRow().value, phone.settings().WEATHER_API_KEY];
 
-    expect(result).toEqual(['TD-KEY', 'FH-KEY', 'TD-KEY']);
+    expect(result).toEqual(['TD-KEY', 'OWM-KEY', 'TD-KEY']);
   });
 
   /**
-   * A face update whose list dropped Finnhub moved the saved provider to Twelve Data with Finnhub's
-   * key still on the row, so Twelve Data was asked with Finnhub's key and the wearer's own Twelve
-   * Data key was written over on the next save.
+   * A face update whose list dropped OpenWeatherMap moved the saved provider to WeatherAPI with OpenWeatherMap's
+   * key still on the row, so WeatherAPI was asked with OpenWeatherMap's key and the wearer's own
+   * WeatherAPI key was written over on the next save.
    */
   test('gives the new provider its own key when a list drops the one picked', () => {
     const phone = phoneWith({
-      'clay-settings': JSON.stringify({ STOCK_PROVIDER: 'finnhub', STOCK_API_KEY: 'FH-KEY' }),
-      'pf-provider-keys': JSON.stringify({ STOCK_PROVIDER: { keys: { finnhub: 'FH-KEY', twelvedata: 'TD-KEY' }, spare: '', owner: 'finnhub' } }),
+      'clay-settings': JSON.stringify({ WEATHER_PROVIDER: 'owm', WEATHER_API_KEY: 'OWM-KEY' }),
+      'pf-provider-keys': JSON.stringify({ WEATHER_PROVIDER: { keys: { owm: 'OWM-KEY', weatherapi: 'TD-KEY' }, spare: '', owner: 'owm' } }),
     });
-    const app = launch({ stocks: { offered: ['twelvedata', 'alphavantage'], needsKey: true } });
-    const settled = phone.settings().STOCK_API_KEY;
+    const app = launch({ weather: { offered: ['weatherapi', 'tomorrow'], needsKey: true } });
+    const settled = phone.settings().WEATHER_API_KEY;
 
     const page = app.open();
     const opened = page.keyRow().value;
 
     app.close(page.save());
 
-    const result = [settled, opened, phone.keys().STOCK_PROVIDER.keys];
+    const result = [settled, opened, phone.keys().WEATHER_PROVIDER.keys];
 
-    expect(result).toEqual(['TD-KEY', 'TD-KEY', { finnhub: 'FH-KEY', twelvedata: 'TD-KEY' }]);
+    expect(result).toEqual(['TD-KEY', 'TD-KEY', { owm: 'OWM-KEY', weatherapi: 'TD-KEY' }]);
   });
 
-  /** The same update on a phone that kept one key, which has to stay Finnhub's rather than become Twelve Data's. */
+  /** The same update on a phone that kept one key, which has to stay OpenWeatherMap's rather than become WeatherAPI's. */
   test('keeps a single saved key with its provider when a list drops it', () => {
-    const phone = phoneWith({ 'clay-settings': JSON.stringify({ STOCK_PROVIDER: 'finnhub', STOCK_API_KEY: 'FH-KEY' }) });
-    const app = launch({ stocks: { offered: ['twelvedata', 'alphavantage'], needsKey: true } });
+    const phone = phoneWith({ 'clay-settings': JSON.stringify({ WEATHER_PROVIDER: 'owm', WEATHER_API_KEY: 'OWM-KEY' }) });
+    const app = launch({ weather: { offered: ['weatherapi', 'tomorrow'], needsKey: true } });
 
     const page = app.open();
     const opened = page.keyRow().value;
 
     app.close(page.save());
 
-    const result = [opened, phone.keys().STOCK_PROVIDER.keys];
+    const result = [opened, phone.keys().WEATHER_PROVIDER.keys];
 
-    expect(result).toEqual(['', { finnhub: 'FH-KEY', twelvedata: '' }]);
+    expect(result).toEqual(['', { owm: 'OWM-KEY', weatherapi: '' }]);
   });
 
   /**
-   * A wearer on Yahoo with a key left on the hidden row lost it, since it was filed under Yahoo, which
+   * A wearer on Open-Meteo with a key left on the hidden row lost it, since it was filed under Open-Meteo, which
    * never takes one. It goes to the first provider picked that needs a key and has none.
    */
   test('hands a key saved under a keyless provider to the first keyed provider picked', () => {
-    const phone = phoneWith({ 'clay-settings': JSON.stringify({ STOCK_PROVIDER: 'yahoo', STOCK_API_KEY: 'LEFTOVER' }) });
+    const phone = phoneWith({ 'clay-settings': JSON.stringify({ WEATHER_PROVIDER: 'openmeteo', WEATHER_API_KEY: 'LEFTOVER' }) });
     const app = launch();
     const page = app.open();
 
-    page.pick('finnhub');
-    const onFinnhub = page.keyRow().value;
+    page.pick('owm');
+    const onOpenWeatherMap = page.keyRow().value;
 
     app.close(page.save());
 
-    const result = [onFinnhub, phone.keys().STOCK_PROVIDER];
+    const result = [onOpenWeatherMap, phone.keys().WEATHER_PROVIDER];
 
-    expect(result).toEqual(['LEFTOVER', { keys: { finnhub: 'LEFTOVER' }, spare: '', owner: 'finnhub' }]);
+    expect(result).toEqual(['LEFTOVER', { keys: { owm: 'LEFTOVER' }, spare: '', owner: 'owm' }]);
   });
 
-  /** A list that takes the key row away left its keys on the phone for good, with nothing on the page to clear them. The weather keys are another kind's and have to stay. */
+  /** A list that takes the key row away left its keys on the phone for good, with nothing on the page to clear them. */
   test('lets go of the keys when a list takes the key row away', () => {
     const phone = phoneWith({
-      'clay-settings': JSON.stringify({ STOCK_PROVIDER: 'finnhub', STOCK_API_KEY: 'FH-KEY' }),
-      'pf-provider-keys': JSON.stringify({ STOCK_PROVIDER: { keys: { finnhub: 'FH-KEY' }, spare: '', owner: 'finnhub' }, WEATHER_PROVIDER: { keys: { owm: 'OWM-KEY' }, spare: '' } }),
+      'clay-settings': JSON.stringify({ WEATHER_PROVIDER: 'owm', WEATHER_API_KEY: 'OWM-KEY' }),
+      'pf-provider-keys': JSON.stringify({ WEATHER_PROVIDER: { keys: { owm: 'OWM-KEY' }, spare: '', owner: 'owm' } }),
     });
 
-    launch({ stocks: { offered: ['yahoo'], needsKey: false } }, [
-      { type: 'select', messageKey: 'WEATHER_PROVIDER', defaultValue: 'owm', options: [{ label: 'OpenWeatherMap', value: 'owm' }] },
-      { type: 'input', messageKey: 'WEATHER_API_KEY' },
-      ...stockPage(),
-    ]);
+    launch({ weather: { offered: ['openmeteo'], needsKey: false } });
 
     const result = phone.keys();
 
-    expect(result).toEqual({ STOCK_PROVIDER: { keys: {}, spare: '' }, WEATHER_PROVIDER: { keys: { owm: 'OWM-KEY' }, spare: '' } });
+    expect(result).toEqual({ WEATHER_PROVIDER: { keys: {}, spare: '' } });
   });
 
   /**
-   * A saved provider the select does not offer, such as `Finnhub` against `finnhub`, opens on a blank
+   * A saved provider the select does not offer, such as `OWM` against `owm`, opens on a blank
    * select with the key row showing. The row opened blank and a save that touched nothing wrote a blank
-   * key, so stocks lost their key. It keeps the key, files it under the provider it was saved with
+   * key, so the weather lost its key. It keeps the key, files it under the provider it was saved with
    * rather than a blank name, and brings it back when that provider is picked.
    */
   test('keeps the key on a blank select through a save that touches nothing', () => {
-    const phone = phoneWith({ 'clay-settings': JSON.stringify({ STOCK_PROVIDER: 'Finnhub', STOCK_API_KEY: 'CAP-KEY' }) });
+    const phone = phoneWith({ 'clay-settings': JSON.stringify({ WEATHER_PROVIDER: 'OWM', WEATHER_API_KEY: 'CAP-KEY' }) });
     const app = launch();
     const page = app.open();
     const opened = [page.select().value, page.keyRow().value];
@@ -284,59 +280,59 @@ describe('a key for each provider on a real Clay page', () => {
 
     const again = app.open();
 
-    again.pick('finnhub');
+    again.pick('owm');
 
-    const result = [opened, phone.settings().STOCK_API_KEY, phone.keys().STOCK_PROVIDER.keys, again.keyRow().value];
+    const result = [opened, phone.settings().WEATHER_API_KEY, phone.keys().WEATHER_PROVIDER.keys, again.keyRow().value];
 
-    expect(result).toEqual([['', 'CAP-KEY'], 'CAP-KEY', { finnhub: 'CAP-KEY' }, 'CAP-KEY']);
+    expect(result).toEqual([['', 'CAP-KEY'], 'CAP-KEY', { owm: 'CAP-KEY' }, 'CAP-KEY']);
   });
 
   /**
-   * A page that offered Finnhub alone had no select, so its save left the provider out. A list that
-   * then put Twelve Data first moved the face with Finnhub's key still on the row, and Twelve Data was
+   * A page that offered OpenWeatherMap alone had no select, so its save left the provider out. A list that
+   * then put WeatherAPI first moved the face with OpenWeatherMap's key still on the row, and WeatherAPI was
    * asked with it until the next save.
    */
   test('moves the key row with the default when a page with no select saved none', () => {
     const phone = phoneWith({});
-    const before = launch({ stocks: { offered: ['finnhub'], needsKey: true } });
+    const before = launch({ weather: { offered: ['owm'], needsKey: true } });
     const page = before.open();
 
     page.typeAt(0, 'FH-ONLY');
     before.close(page.save());
 
-    const after = launch({ stocks: { offered: ['twelvedata'], needsKey: true } });
-    const settled = phone.settings().STOCK_API_KEY;
+    const after = launch({ weather: { offered: ['weatherapi'], needsKey: true } });
+    const settled = phone.settings().WEATHER_API_KEY;
     const opened = after.open().keyRow().value;
 
-    const result = [settled, opened, phone.keys().STOCK_PROVIDER.keys];
+    const result = [settled, opened, phone.keys().WEATHER_PROVIDER.keys];
 
-    expect(result).toEqual([undefined, '', { finnhub: 'FH-ONLY' }]);
+    expect(result).toEqual([undefined, '', { owm: 'FH-ONLY' }]);
   });
 
   /** A restore from the watch sends the key row and its provider together, so the watch's provider owns the row whatever the phone recorded before. */
   test('files a restored key under the provider the watch sent', () => {
-    const phone = phoneWith({ 'pf-provider-keys': JSON.stringify({ STOCK_PROVIDER: { keys: { alphavantage: 'AV-OWN' }, spare: '', owner: 'alphavantage' } }) });
-    const app = launch({ stocks: { offered: ['twelvedata', 'alphavantage'], needsKey: true } });
+    const phone = phoneWith({ 'pf-provider-keys': JSON.stringify({ WEATHER_PROVIDER: { keys: { tomorrow: 'AV-OWN' }, spare: '', owner: 'tomorrow' } }) });
+    const app = launch({ weather: { offered: ['weatherapi', 'tomorrow'], needsKey: true } });
 
-    app.seed({ [MESSAGE_KEYS.STOCK_PROVIDER]: 'finnhub', [MESSAGE_KEYS.STOCK_API_KEY]: 'FH-WATCH' });
+    app.seed({ [MESSAGE_KEYS.WEATHER_PROVIDER]: 'owm', [MESSAGE_KEYS.WEATHER_API_KEY]: 'FH-WATCH' });
 
-    const result = phone.keys().STOCK_PROVIDER.keys;
+    const result = phone.keys().WEATHER_PROVIDER.keys;
 
-    expect(result).toEqual({ alphavantage: 'AV-OWN', finnhub: 'FH-WATCH' });
+    expect(result).toEqual({ tomorrow: 'AV-OWN', owm: 'FH-WATCH' });
   });
 
   /**
    * A select that no longer offers the saved provider opens blank. The owner's key went to the spare,
-   * and the first provider picked was handed it, so Twelve Data was asked with Alpha Vantage's key.
+   * and the first provider picked was handed it, so WeatherAPI was asked with Tomorrow.io's key.
    */
   test.each([
-    ['a provider the select dropped', { STOCK_PROVIDER: 'alphavantage', STOCK_API_KEY: 'AV' }, { keys: { alphavantage: 'AV' }, spare: '', owner: 'alphavantage' }, [{ label: 'Finnhub', value: 'finnhub' }, { label: 'Yahoo', value: 'yahoo' }, { label: 'Twelve Data', value: 'twelvedata' }]],
-    ['a provider saved in another case', { STOCK_PROVIDER: 'Finnhub', STOCK_API_KEY: 'CAP' }, { keys: { finnhub: 'CAP' }, spare: '', owner: 'Finnhub' }, PROVIDERS],
+    ['a provider the select dropped', { WEATHER_PROVIDER: 'tomorrow', WEATHER_API_KEY: 'TM' }, { keys: { tomorrow: 'TM' }, spare: '', owner: 'tomorrow' }, [{ label: 'OpenWeatherMap', value: 'owm' }, { label: 'Open-Meteo', value: 'openmeteo' }, { label: 'WeatherAPI', value: 'weatherapi' }]],
+    ['a provider saved in another case', { WEATHER_PROVIDER: 'OWM', WEATHER_API_KEY: 'CAP' }, { keys: { owm: 'CAP' }, spare: '', owner: 'OWM' }, PROVIDERS],
   ])('keeps the owner\'s key from the next provider picked on %s', (_label, settings, held, options) => {
-    phoneWith({ 'clay-settings': JSON.stringify(settings), 'pf-provider-keys': JSON.stringify({ STOCK_PROVIDER: held }) });
-    const page = launch(null, stockPage(options)).open();
+    phoneWith({ 'clay-settings': JSON.stringify(settings), 'pf-provider-keys': JSON.stringify({ WEATHER_PROVIDER: held }) });
+    const page = launch(null, weatherPage(options)).open();
 
-    page.pick('twelvedata');
+    page.pick('weatherapi');
 
     const result = page.keyRow().value;
 
@@ -346,8 +342,8 @@ describe('a key for each provider on a real Clay page', () => {
   /** On a blank select the row is the spare, so emptying it and saving has to clear the key rather than bring it back on the next open. */
   test('clears the kept key when the row on a blank select is emptied', () => {
     const phone = phoneWith({});
-    const options = [{ label: 'Pick One', value: '' }, { label: 'Finnhub', value: 'finnhub' }, { label: 'Yahoo', value: 'yahoo' }];
-    const app = launch(null, stockPage(options, null));
+    const options = [{ label: 'Pick One', value: '' }, { label: 'OpenWeatherMap', value: 'owm' }, { label: 'Open-Meteo', value: 'openmeteo' }];
+    const app = launch(null, weatherPage(options, null));
     const typed = app.open();
 
     typed.type('TYPED');
@@ -361,62 +357,62 @@ describe('a key for each provider on a real Clay page', () => {
     const again = app.open();
     const opened = again.keyRow().value;
 
-    again.pick('finnhub');
+    again.pick('owm');
 
-    const result = [opened, again.keyRow().value, phone.keys().STOCK_PROVIDER.spare];
+    const result = [opened, again.keyRow().value, phone.keys().WEATHER_PROVIDER.spare];
 
     expect(result).toEqual(['', '', '']);
   });
 
   /** Clay draws an option whose value is a list as a group. Read as one blank option, the picked provider's key went to the spare and on to the next provider picked. */
   test('reads a provider select with option groups', () => {
-    phoneWith({ 'clay-settings': JSON.stringify({ STOCK_PROVIDER: 'finnhub', STOCK_API_KEY: 'FH' }), 'pf-provider-keys': JSON.stringify({ STOCK_PROVIDER: { keys: { finnhub: 'FH' }, spare: '', owner: 'finnhub' } }) });
-    const grouped = [{ label: 'Free', value: [{ label: 'Finnhub', value: 'finnhub' }, { label: 'Yahoo', value: 'yahoo' }] }, { label: 'Paid', value: [{ label: 'Twelve Data', value: 'twelvedata' }] }];
-    const page = launch(null, stockPage(grouped)).open();
+    phoneWith({ 'clay-settings': JSON.stringify({ WEATHER_PROVIDER: 'owm', WEATHER_API_KEY: 'OWM' }), 'pf-provider-keys': JSON.stringify({ WEATHER_PROVIDER: { keys: { owm: 'OWM' }, spare: '', owner: 'owm' } }) });
+    const grouped = [{ label: 'Free', value: [{ label: 'OpenWeatherMap', value: 'owm' }, { label: 'Open-Meteo', value: 'openmeteo' }] }, { label: 'Paid', value: [{ label: 'WeatherAPI', value: 'weatherapi' }] }];
+    const page = launch(null, weatherPage(grouped)).open();
     const opened = page.keyRow().value;
 
-    page.pick('twelvedata');
+    page.pick('weatherapi');
 
     const result = [opened, page.keyRow().value];
 
-    expect(result).toEqual(['FH', '']);
+    expect(result).toEqual(['OWM', '']);
   });
 
   /**
    * A phone that kept one key on a page with no select recorded no owner, so a list that later moved
-   * the default had nothing to move the row from, and Twelve Data was asked with the Finnhub key.
+   * the default had nothing to move the row from, and WeatherAPI was asked with the OpenWeatherMap key.
    */
   test('moves a key saved with no owner when a later list moves the default', () => {
-    const phone = phoneWith({ 'clay-settings': JSON.stringify({ STOCK_API_KEY: 'FH-LEGACY', STOCK_SYMBOLS: 'AAPL' }) });
+    const phone = phoneWith({ 'clay-settings': JSON.stringify({ WEATHER_API_KEY: 'OWM-LEGACY', FACE_NOTE: 'Home' }) });
 
-    launch({ stocks: { offered: ['finnhub'], needsKey: true } });
-    launch({ stocks: { offered: ['twelvedata', 'alphavantage'], needsKey: true } });
+    launch({ weather: { offered: ['owm'], needsKey: true } });
+    launch({ weather: { offered: ['weatherapi', 'tomorrow'], needsKey: true } });
 
-    const result = [phone.settings().STOCK_API_KEY, phone.keys().STOCK_PROVIDER.keys];
+    const result = [phone.settings().WEATHER_API_KEY, phone.keys().WEATHER_PROVIDER.keys];
 
-    expect(result).toEqual([undefined, { finnhub: 'FH-LEGACY' }]);
+    expect(result).toEqual([undefined, { owm: 'OWM-LEGACY' }]);
   });
 
-  /** A default that moved to Yahoo and back to Finnhub left the row blank for good, with Finnhub's key still held. */
+  /** A default that moved to Open-Meteo and back to OpenWeatherMap left the row blank for good, with OpenWeatherMap's key still held. */
   test('gives the row its key back when the default returns to a provider that takes one', () => {
     const phone = phoneWith({});
-    const first = launch({ stocks: { offered: ['finnhub'], needsKey: true } });
+    const first = launch({ weather: { offered: ['owm'], needsKey: true } });
     const page = first.open();
 
     page.typeAt(0, 'FH-ONLY');
     first.close(page.save());
-    launch({ stocks: { offered: ['yahoo', 'twelvedata'], needsKey: true } });
-    launch({ stocks: { offered: ['finnhub'], needsKey: true } });
+    launch({ weather: { offered: ['openmeteo', 'weatherapi'], needsKey: true } });
+    launch({ weather: { offered: ['owm'], needsKey: true } });
 
-    const result = phone.settings().STOCK_API_KEY;
+    const result = phone.settings().WEATHER_API_KEY;
 
     expect(result).toBe('FH-ONLY');
   });
 
   /** A page with a key row and no select files nothing, so the key saved there has to win over an older held one when the select comes back. */
   test('opens on the key saved by a page with no select', () => {
-    phoneWith({ 'clay-settings': JSON.stringify({ STOCK_PROVIDER: 'yahoo', STOCK_API_KEY: '' }), 'pf-provider-keys': JSON.stringify({ STOCK_PROVIDER: { keys: { finnhub: 'OLD-FH' }, spare: '', owner: '' } }) });
-    const keyOnly = launch(null, [{ type: 'section', items: [{ type: 'input', messageKey: 'STOCK_API_KEY', label: 'API Key' }] }, { type: 'submit', defaultValue: 'Save' }]);
+    phoneWith({ 'clay-settings': JSON.stringify({ WEATHER_PROVIDER: 'openmeteo', WEATHER_API_KEY: '' }), 'pf-provider-keys': JSON.stringify({ WEATHER_PROVIDER: { keys: { owm: 'OLD-OWM' }, spare: '', owner: '' } }) });
+    const keyOnly = launch(null, [{ type: 'section', items: [{ type: 'input', messageKey: 'WEATHER_API_KEY', label: 'API Key' }] }, { type: 'submit', defaultValue: 'Save' }]);
     const page = keyOnly.open();
 
     page.type('NEW-FH');
@@ -428,20 +424,20 @@ describe('a key for each provider on a real Clay page', () => {
   });
 
   /**
-   * A default that moved to Yahoo left a blank owner, and each later launch moved the row again,
+   * A default that moved to Open-Meteo left a blank owner, and each later launch moved the row again,
    * rewriting the settings and sending the watch a restore it did not need.
    */
   test('writes nothing on a second launch with nothing changed', () => {
     const phone = phoneWith({});
-    const first = launch({ stocks: { offered: ['finnhub'], needsKey: true } });
+    const first = launch({ weather: { offered: ['owm'], needsKey: true } });
     const page = first.open();
 
     page.typeAt(0, 'FH-ONLY');
     first.close(page.save());
-    launch({ stocks: { offered: ['yahoo', 'twelvedata'], needsKey: true } });
+    launch({ weather: { offered: ['openmeteo', 'weatherapi'], needsKey: true } });
     phone.writes.length = 0;
 
-    launch({ stocks: { offered: ['yahoo', 'twelvedata'], needsKey: true } });
+    launch({ weather: { offered: ['openmeteo', 'weatherapi'], needsKey: true } });
 
     const result = phone.writes;
 

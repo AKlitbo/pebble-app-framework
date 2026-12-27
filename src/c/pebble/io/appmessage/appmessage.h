@@ -250,17 +250,16 @@ void appmessage_request_weather(void);
 
 /**
  * @brief Asks the phone for fresh quotes. The stock store calls this on its turn on the
- * shared cadence. On a face whose stocks come from a plugin alone it also tells the phone the face
- * shows them, so it subscribes to the plugin.
- * Does nothing on faces that do not declare the stock keys.
+ * shared cadence. It also tells the phone the face shows them, so it subscribes to the plugin.
+ * Goes out as STOCK_REQUEST 1, and does nothing on faces that do not declare the stock keys.
  */
 void appmessage_request_stock(void);
 
 /**
  * @brief Tells the phone the face no longer shows stocks, so it ends its plugin subscription and stops
- * waking the watch on every quote. The stock store calls this when a face whose stocks come from a
- * plugin alone starts it not live or switches it off. Goes out as STOCK_REQUEST 0, and does nothing on
- * any other face, where the phone has its own providers to fetch from.
+ * waking the watch on every quote. The stock store calls this when a face starts it not live or
+ * switches it off. Goes out as STOCK_REQUEST 0, and does nothing on faces that do not declare the
+ * stock keys.
  */
 void appmessage_release_stock(void);
 

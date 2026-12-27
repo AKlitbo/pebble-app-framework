@@ -10,7 +10,7 @@ The stores live under `src/c/pebble/io/stores/`:
 | [System](system-store.md) | the battery, the phone connection, and the next alarm | the watch's battery and connection services |
 | [Location](location-store.md) | the phone's last location fix | the phone, alongside the weather |
 | [Weather](weather-store.md) | the latest weather and the forecast strips | the phone |
-| [Stocks](stock-store.md) | a watchlist | the phone |
+| [Stocks](stock-store.md) | a watchlist | the phone, from a Pebble app plugin |
 | [Crypto](crypto-store.md) | a list of crypto pairs | the phone, from a Pebble app plugin |
 | [Calendar](calendar-store.md) | the next few events | the phone |
 | [Health](health-store.md) | heart rate, steps, sleep, and activity | the watch's health service |
@@ -107,7 +107,7 @@ The epoch is counted in UTC, so the deadlines fall on UTC's hours. In a time zon
 
 **A Face's Own Polling Store.** A polling store of the face's own calls `store_poll_start` from its init and `store_poll_set` from its reconfigure. `store_poll_start` is where `live` is decided, so a store it starts with `live` false stays off whatever a later `store_poll_set` asks. A `StorePoll` has to start zeroed, as a static one does, or go through `store_poll_start` first. The pin only covers asking. A store that also takes pushes or listens for the link registers its handler and its listener only when its init starts it live. An init that starts it with `live` false clears the handler and removes the listener with `system_store_remove_link_listener`, so a store started live and then seeded takes no push over its seed.
 
-**After a Lost Connection.** The phone's PebbleKit JS may be closed the whole time the phone is away, so a reading can go stale while the watch waits. Each polling store catches itself up when the phone comes back. Its init adds it as a link listener on the [system store](system-store.md#the-phone-connection), and on a return it asks for its reading only when there is none, or the reading is at least the store's own interval old. So bluetooth dropping in and out never fetches faster than the normal polling, which matters most for a stock provider with a daily limit. The face writes nothing for it.
+**After a Lost Connection.** The phone's PebbleKit JS may be closed the whole time the phone is away, so a reading can go stale while the watch waits. Each polling store catches itself up when the phone comes back. Its init adds it as a link listener on the [system store](system-store.md#the-phone-connection). On a return the weather and calendar stores ask for their reading only when there is none, or the reading is at least the store's own interval old, so bluetooth dropping in and out never fetches faster than the normal polling. The stock and crypto stores ask on every return while live, since their ask is what the phone subscribes on, and the phone only resends the quotes it holds, so the ask costs no provider call. The face writes nothing for it.
 
 `store_poll_reconnect` in `store_poll.h` decides, on the interval the store holds now, so a settings save that changes the interval moves the check with it. A store that is not live never asks, so a seeded store keeps its fixture, and a store whose polling is off stays quiet. The catch-up leaves the deadline where it was. `store_poll_reconnect_due` holds the age check alone, so a face's own polling store can use the same rule.
 

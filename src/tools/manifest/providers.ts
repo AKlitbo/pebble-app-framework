@@ -2,7 +2,7 @@
  * The providers a face offers for each kind of data, from the `providers` list in its appinfo.
  *
  * A face lists them beside its defines, as in `"providers": { "weather": ["plugin", "openmeteo"],
- * "stocks": ["yahoo"] }`. The names are the values the provider selects save, with `ical` for the
+ * "calendar": ["plugin"] }`. The names are the values the provider selects save, with `ical` for the
  * calendar's link and `plugin` for the Pebble app's Preferred Source. A calendar offering its link can
  * add `calendarHosts`, the hosts its feeds come from. The manifest build narrows `usesPermissions` to
  * the sites the listed providers call, and a kind left out keeps every provider it has.
@@ -59,10 +59,6 @@ export const PROVIDERS: readonly Provider[] = [
   { kind: 'weather', name: 'owm', sites: ['openweathermap.org', 'open-meteo.com'], needsKey: true },
   { kind: 'weather', name: 'weatherapi', sites: ['weatherapi.com', 'open-meteo.com'], needsKey: true },
   pluginRow('weather', 'PLUGIN_WEATHER'),
-  { kind: 'stocks', name: 'alphavantage', sites: ['alphavantage.co'], needsKey: true },
-  { kind: 'stocks', name: 'finnhub', sites: ['finnhub.io'], needsKey: true },
-  { kind: 'stocks', name: 'twelvedata', sites: ['twelvedata.com'], needsKey: true },
-  { kind: 'stocks', name: 'yahoo', sites: ['yahoo.com'], needsKey: false },
   pluginRow('stocks', 'PLUGIN_STOCKS'),
   { kind: 'calendar', name: 'ical', sites: [], anySite: true, needsKey: false },
   pluginRow('calendar', 'PLUGIN_CALENDAR'),
@@ -90,19 +86,17 @@ const KIND_WORDS: Record<ProviderKind, string> = {
 const HOSTS_KEY = 'calendarHosts';
 
 /**
- * The message key that says a face has a kind at all. Now playing, phone battery, and crypto have
- * none here, since their define already needs every key they use.
+ * The message key that says a face has a kind at all. Stocks, now playing, phone battery, crypto,
+ * and the readings have none here, since their define already needs every key they use.
  */
-export const FEATURE_KEYS: Readonly<Record<'weather' | 'stocks' | 'calendar', string>> = {
+export const FEATURE_KEYS: Readonly<Record<'weather' | 'calendar', string>> = {
   weather: 'WEATHER_REQUEST',
-  stocks: 'STOCK_STRIP',
   calendar: 'CALENDAR_STRIP',
 };
 
 /** The feature that brings each kind's feature key, as a face imports it, for the line that says to pass it. */
 const KIND_FEATURES: Readonly<Record<keyof typeof FEATURE_KEYS, string>> = {
   weather: 'weather from ts/weather/feature',
-  stocks: 'stocks from ts/stock/feature',
   calendar: 'calendar from ts/calendar/feature',
 };
 

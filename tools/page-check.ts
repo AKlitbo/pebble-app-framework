@@ -248,11 +248,7 @@ const NO_PLUGIN_PAGE = {
 // options found by their value, which show whether a provider select is on the page and what it offers
 const DATA_SOURCE_OPTION = 'option[value="openmeteo"]';
 const OWM_OPTION = 'option[value="owm"]';
-const FINNHUB_OPTION = 'option[value="finnhub"]';
 const ICAL_OPTION = 'option[value="ical"]';
-
-// the stock fixture's lead line, which carries no mark and stays whatever the providers list says
-const STOCK_LEAD = 'Pick where your quotes come from.';
 
 // the one-source fixture's line shown only for Open-Meteo, which no option on its select offers
 const OPEN_METEO_LINE = 'Open-Meteo needs no key, so this face asks for none.';
@@ -1036,133 +1032,18 @@ export const SCENARIOS: Scenario[] = [
     panel: { kinds: [PANEL_WEATHER_OFF], off: true },
   },
   {
-    // a face of its own stock section listing Yahoo alone. the select goes, with one provider left,
-    // and so does the key row, since Yahoo needs no key. the tickers stay
-    name: 'one-provider-stocks',
-    face: 'stock-face',
-    defines: {},
-    providers: { stocks: ['yahoo'] },
-    plugins: null,
-    load: {
-      visible: ['STOCK_SYMBOLS'],
-      hidden: ['STOCK_PROVIDER', 'STOCK_API_KEY'],
-      textsVisible: [STOCK_LEAD],
-    },
-    absent: [FINNHUB_OPTION],
-  },
-  {
-    // the same face listing Finnhub alone. the select goes, and the face's own condition on its key
-    // row is settled against Finnhub, which needs a key, so the row shows
-    name: 'one-keyed-provider-stocks',
-    face: 'stock-face',
-    defines: {},
-    providers: { stocks: ['finnhub'] },
-    plugins: null,
-    load: {
-      visible: ['STOCK_API_KEY', 'STOCK_SYMBOLS'],
-      hidden: ['STOCK_PROVIDER'],
-    },
-  },
-  {
-    // the same face listing Yahoo and Alpha Vantage. the select offers the two, Yahoo first as the
-    // default, and the face's key row shows only once Alpha Vantage is picked
-    name: 'narrowed-stocks',
-    face: 'stock-face',
-    defines: {},
-    providers: { stocks: ['yahoo', 'alphavantage'] },
-    plugins: null,
-    load: {
-      visible: ['STOCK_PROVIDER', 'STOCK_SYMBOLS'],
-      hidden: ['STOCK_API_KEY'],
-      options: [{ key: 'STOCK_PROVIDER', has: ['yahoo', 'alphavantage'], lacks: ['finnhub', 'twelvedata'] }],
-    },
-    changes: [
-      { key: 'STOCK_PROVIDER', value: 'alphavantage', visible: ['STOCK_API_KEY'] },
-    ],
-    save: { STOCK_PROVIDER: 'alphavantage' },
-  },
-  {
-    // a returning wearer on Twelve Data whose phone also keeps a Finnhub key. each switch shows that
-    // provider's own key, a provider with none shows a blank row, a key typed for it stays with it,
-    // and the save carries every provider's key beside the settings
-    name: 'stock-key-per-provider',
-    face: 'stock-face',
-    defines: {},
-    plugins: null,
-    settings: 'stock-keys-saved.json',
-    providerKeys: 'stock-keys-held.json',
-    load: {
-      visible: ['STOCK_API_KEY'],
-      values: { STOCK_API_KEY: 'TD-SAVED' },
-    },
-    changes: [
-      { key: 'STOCK_PROVIDER', value: 'finnhub', values: { STOCK_API_KEY: 'FH-HELD' } },
-      { key: 'STOCK_PROVIDER', value: 'alphavantage', values: { STOCK_API_KEY: '' } },
-      { key: 'STOCK_API_KEY', value: 'AV-TYPED', values: { STOCK_API_KEY: 'AV-TYPED' } },
-      { key: 'STOCK_PROVIDER', value: 'yahoo', hidden: ['STOCK_API_KEY'] },
-      { key: 'STOCK_PROVIDER', value: 'twelvedata', visible: ['STOCK_API_KEY'], values: { STOCK_API_KEY: 'TD-SAVED' } },
-    ],
-    save: {
-      STOCK_PROVIDER: 'twelvedata',
-      STOCK_API_KEY: 'TD-SAVED',
-      PF_PROVIDER_KEYS: encodeURIComponent('{"STOCK_PROVIDER":{"keys":{"twelvedata":"TD-SAVED","finnhub":"FH-HELD","alphavantage":"AV-TYPED"},"spare":""}}'),
-    },
-  },
-  {
-    // the stock fixture built with PLUGIN_STOCKS on a phone with a stock plugin. a fresh install opens
-    // on the plugin. its own section carries no marks, so the plugin hides nothing of its own and adds
-    // the note on where the quotes come from under the select
-    name: 'stock-plugin-choice',
-    face: 'stock-face',
-    defines: { PLUGIN_STOCKS: 1 },
-    plugins: 'stock.json',
-    load: {
-      visible: ['STOCK_PROVIDER', 'STOCK_SYMBOLS'],
-      options: [{ key: 'STOCK_PROVIDER', has: ['finnhub', 'yahoo', 'twelvedata', 'alphavantage', 'plugin'] }],
-      notesVisible: [STOCK_SOURCE_TEXT],
-      unbadged: [STOCK_SOURCE_TEXT],
-    },
-    changes: [
-      { key: 'STOCK_PROVIDER', value: 'finnhub', notesHidden: [STOCK_SOURCE_TEXT] },
-      { key: 'STOCK_PROVIDER', value: 'plugin', notesVisible: [STOCK_SOURCE_TEXT], unbadged: [STOCK_SOURCE_TEXT] },
-    ],
-    panel: { kinds: [PANEL_STOCKS], off: false },
-    save: { STOCK_PROVIDER: 'plugin' },
-  },
-  {
-    // the same face with the plugin saved on a phone whose plugins are on but hold no stock plugin,
-    // which is the usual state, since the Pebble app has none of its own. the choice is kept, and the
-    // note says where to get a stock plugin rather than to turn plugins on
-    name: 'stock-plugin-saved-none-installed',
-    face: 'stock-face',
-    defines: { PLUGIN_STOCKS: 1 },
-    plugins: 'phone-only.json',
-    settings: 'stock-plugin-picked.json',
-    load: {
-      options: [{ key: 'STOCK_PROVIDER', has: ['plugin'] }],
-      notesVisible: [STOCK_NO_PLUGIN_TEXT],
-      badged: [STOCK_NO_PLUGIN_TEXT],
-      notesHidden: [PLUGINS_OFF_TEXT],
-    },
-    panel: { kinds: [{ label: 'Stocks', plugins: [{ name: 'Stocks', tag: 'v1.0.4', listing: PEBBLE_STOCKS_LISTING }, { name: 'Stocks + Crypto', tag: 'v1.0.1', listing: STOCKS_CRYPTO_LISTING }] }], off: false },
-    pluginKinds: { stocks: 'missing' },
-  },
-  {
-    // a face whose quotes come from a plugin alone. the Data Source, the key, and the tickers come
-    // off the page, and the note on where the quotes come from stays in the Stock Preferences card,
-    // in the place the select held
+    // a face showing stocks on a phone with a stock plugin. the note on where the quotes come from
+    // lands in the Stock Preferences card, after the line the face marked for it
     name: 'plugin-only-stocks',
     face: 'plugin-stock-face',
     defines: { PLUGIN_STOCKS: 1 },
     providers: { stocks: ['plugin'] },
     plugins: 'stock.json',
     load: {
-      hidden: ['STOCK_API_KEY', 'STOCK_SYMBOLS'],
       textsVisible: ['Stock Preferences'],
       notesVisible: [STOCK_SOURCE_TEXT],
       notesHidden: [STOCK_NO_PLUGIN_TEXT],
     },
-    absent: [FINNHUB_OPTION],
     panel: { kinds: [PANEL_STOCKS], off: false },
   },
   {

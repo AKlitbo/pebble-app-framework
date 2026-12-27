@@ -10,27 +10,14 @@
  * The page hook's wording lives here too, so a face built without `PLUGIN_CRYPTO` carries none of it.
  */
 
-import stockUtil from '../stock/util';
 import type { StockQuote } from '../stock/util';
 import wire from '../pkjs/wire';
 import type { PluginSourceTexts } from './page';
-import { STOCK_PROPERTIES, stockErrorStatus, stocksFromUpdate } from './quotes';
+import { quoteErrorStrip, STOCK_PROPERTIES, stocksFromUpdate } from './quotes';
 import { createReadingDriver } from './reading-driver';
 import { STOCK_STANDARD } from './standard';
 import { NO_PLUGIN } from './subscription';
 import type { CryptoPlugins } from './types';
-
-/**
- * The strip a subscription error leaves, one status quote for a code with words of its own.
- *
- * @param code The error code.
- * @return The strip, or undefined for a code with no words, which leaves the driver's own reading.
- */
-export function cryptoErrorStrip(code: string): StockQuote[] | undefined {
-  const status = stockErrorStatus(code);
-
-  return status === undefined ? undefined : [stockUtil.status(status)];
-}
 
 /** The crypto page hook's notes. */
 export const CRYPTO_TEXTS: PluginSourceTexts = {
@@ -56,11 +43,11 @@ export const cryptoPlugins: CryptoPlugins = {
     // no empty reading, so an ask before the first update sends nothing. a count of zero would replace
     // the pairs the watch restored and save the blank strip over them, which an offline phone or a slow
     // plugin would do on every launch
-    noPlugin: cryptoErrorStrip(NO_PLUGIN),
-    errorReading: cryptoErrorStrip,
+    noPlugin: quoteErrorStrip(NO_PLUGIN),
+    errorReading: quoteErrorStrip,
     standard: STOCK_STANDARD,
     texts: CRYPTO_TEXTS,
   }),
 };
 
-export default { cryptoErrorStrip, CRYPTO_TEXTS };
+export default { CRYPTO_TEXTS };

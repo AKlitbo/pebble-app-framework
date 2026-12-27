@@ -21,7 +21,7 @@ describe('featureKeys', () => {
   test('reads the keys the framework features carry, in the order the face passes them', () => {
     const result = featureKeys([calendar, weather, stocks, music]);
 
-    expect(result).toEqual(['CALENDAR_REQUEST', 'CALENDAR_STRIP', ...WEATHER_KEYS, 'STOCK_REQUEST', 'STOCK_STRIP']);
+    expect(result).toEqual(['CALENDAR_REQUEST', 'CALENDAR_STRIP', ...WEATHER_KEYS]);
   });
 
   /** A face that shows coordinates passes the withCoords form, which has to bring the same keys as the plain one. */
@@ -68,14 +68,13 @@ describe('pluginDefineKeys', () => {
   });
 
   /**
-   * The stock driver sends the plugin's strip and answers the watch's ask, so the define needs both
-   * keys whatever the face passes. With no list the page has the Data Source, so its pick is kept
-   * under its key and goes back to the phone in the settings reply.
+   * The stock feature sends the plugin's strip and answers the watch's ask, so the define needs both
+   * keys whatever the face passes. The quotes come only from a plugin, so no select key comes with them.
    */
-  test('brings the stock strip, the ask, the select key, and the settings pair with no list', () => {
+  test('brings the stock strip and the ask, and no select key', () => {
     const result = pluginDefineKeys({ PLUGIN_STOCKS: 1 }, {});
 
-    expect(result).toEqual(['STOCK_STRIP', 'STOCK_REQUEST', 'STOCK_PROVIDER', 'SETTINGS_REQUEST', 'SETTINGS_FRESH']);
+    expect(result).toEqual(['STOCK_STRIP', 'STOCK_REQUEST']);
   });
 
   /** The music and phone stores ask and read with every one of their keys. A define at 0 is off, so it brings nothing that would turn its watch code on. */

@@ -10,7 +10,6 @@ A face builds in only the parts it uses. The phone fetches the weather, stock qu
 ## Features
 
 - Weather from OpenWeatherMap, WeatherAPI, or Open-Meteo, with forecasts.
-- Stock quotes from Yahoo, Finnhub, Twelve Data, or Alpha Vantage, held inside each provider's free plan unless the wearer has a paid one.
 - Calendars from iCal links, kept as one agenda for the week.
 - Readings from Pebble app plugins: the weather, stocks, crypto pairs, the phone's calendars, now playing, the phone's battery, and the complications the wearer picks in the Pebble app. The [Supported Plugins](docs/how/plugin-sources.md#supported-plugins) table lists the plugins a face can read from.
 - Plugin apps, Pebble app plugins with no watch code that serve data to any face, including the weather from Open-Meteo, OpenWeatherMap, or WeatherAPI.com with each provider's calls counted against its plan.

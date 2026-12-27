@@ -77,7 +77,7 @@ export type WarningPiece = string | SuggestedPlugin;
  * The kinds a wearer picks a source for, so their panels only read a plugin while it is picked. They
  * are the kinds with a source select in the build's plugin kinds table, and a spec checks the two agree.
  */
-export const CHOSEN_KINDS: readonly PluginKind[] = ['weather', 'stocks', 'calendar'];
+export const CHOSEN_KINDS: readonly PluginKind[] = ['weather', 'calendar'];
 
 /**
  * The order missing warnings show in, and what each kind needs, for the warning's words. Every kind

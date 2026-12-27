@@ -12,7 +12,6 @@ import path from 'node:path';
 import { describe, test, expect, vi } from 'vitest';
 import buildConfig from './config-builder';
 import type { ClayConfigItem } from '../clay/types';
-import { STOCK_PROVIDERS } from '../stock/stock';
 
 /** Collects every messageKey the config publishes, at any depth, so a nested item is not missed. */
 function collectMessageKeys(config: ClayConfigItem[]): string[] {
@@ -236,7 +235,6 @@ describe('buildConfig API key rows', () => {
    */
   test.each([
     ['WEATHER_API_KEY', 'WEATHER_PROVIDER', buildConfig({ weather: {} })],
-    ['STOCK_API_KEY', 'STOCK_PROVIDER', buildConfig({ stocks: {} })],
   ])('hides %s only for values its own %s offers', (keyRow, picker, config) => {
     const condition = findItemByKey(config, keyRow)?.visibleWhen as { key: string; notIn: string[] };
     const offered = (findItemByKey(config, picker)?.options as { value: string }[]).map((option) => option.value);
@@ -471,35 +469,14 @@ describe('buildConfig goals', () => {
   });
 });
 
-describe('buildConfig stocks and calendar', () => {
-  /** These are the keys the phone's stock and calendar features read, so a face asking for the sections has to get them. */
-  test('publishes the keys the stock and calendar features read', () => {
-    const config = buildConfig({ stocks: {}, calendar: {} });
+describe('buildConfig calendar', () => {
+  /** This is the key the phone's calendar feature reads, so a face asking for the section has to get it. */
+  test('publishes the key the calendar feature reads', () => {
+    const config = buildConfig({ calendar: {} });
 
     const result = collectMessageKeys(config);
 
-    expect(result).toEqual(expect.arrayContaining(['STOCK_PROVIDER', 'STOCK_API_KEY', 'STOCK_SYMBOLS', 'CALENDAR_ICS_URL']));
-  });
-
-  /** A face's own controls, such as a refresh interval its watch reads, belong in the same section. */
-  test('adds a face\'s own controls under the tickers', () => {
-    const config = buildConfig({ stocks: { items: [{ type: 'select', messageKey: 'STOCK_POLL' }] } });
-
-    const result = findItemByKey(config, 'STOCK_POLL');
-
-    expect(result).toBeDefined();
-  });
-
-  /**
-   * A data source the phone has no provider for fetches nothing, and the watchlist stays empty. A
-   * provider with no option can never be picked.
-   */
-  test('offers the data sources the stock feature has a provider for', () => {
-    const config = buildConfig({ stocks: {} });
-
-    const result = (findItemByKey(config, 'STOCK_PROVIDER')?.options as { value: string }[]).map((option) => option.value).sort();
-
-    expect(result).toEqual([...STOCK_PROVIDERS].sort());
+    expect(result).toEqual(expect.arrayContaining(['CALENDAR_ICS_URL']));
   });
 });
 
@@ -554,11 +531,3 @@ describe('buildConfig plugin source marks', () => {
   });
 });
 
-describe('the Paid Plan toggle', () => {
-  /** A face that does not declare STOCK_PAID_PLAN would put a key the phone cannot map into every settings save. */
-  test('stays off the page unless the face asks for it', () => {
-    const result = [buildConfig({ stocks: {} }), buildConfig({ stocks: { paidPlan: true } })].map((config) => Boolean(findItemByKey(config, 'STOCK_PAID_PLAN')));
-
-    expect(result).toEqual([false, true]);
-  });
-});

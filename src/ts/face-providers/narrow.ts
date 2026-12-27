@@ -3,13 +3,13 @@
  * line with them.
  *
  * A face lists the providers it offers for each kind of data, such as
- * `"providers": { "weather": ["plugin", "openmeteo"], "stocks": ["yahoo"] }`. The phone build writes
+ * `"providers": { "weather": ["plugin", "openmeteo"] }`. The phone build writes
  * the lists that change something on the phone into this folder's index, which hands them to
  * faceProvidersFor here. A face that lists none never reaches this file, so everything the app does
  * only for a face with a list lives here rather than in app.ts.
  *
  * The rows are found by their message keys, `WEATHER_PROVIDER` and `WEATHER_API_KEY` for weather,
- * `STOCK_PROVIDER` and `STOCK_API_KEY` for stocks, and `CALENDAR_ICS_URL` for the calendar. The
+ * and `CALENDAR_ICS_URL` for the calendar. The
  * features read the saved provider by those keys whatever row wrote it, so a face's own sections are
  * narrowed the same way as the config builder's, with no mark for the face to add.
  *
@@ -31,18 +31,16 @@
 import { allItems, dropRow, dropRows, findRow, settleConditions } from '../clay/rows';
 import { copyPage } from '../clay/copy-page';
 import { getConfig, readText, readValue } from '../pkjs/settings-store';
-import { STOCK_FALLBACK } from '../pkjs/providers';
 import { KEYED_SELECTS, dropSelectKeys, loadProviderKeys, moveKeyRow, rowTakesKey, saveProviderKeys } from '../pkjs/provider-keys';
 import type { ClayConfigItem } from '../clay/types';
 import type { FaceStart, StartOptions } from '../pkjs/app';
 import type { FeatureHooks, ProviderLists } from '../pkjs/feature';
-import type { CacheStorage } from '../stock/cache';
 
 /** The value a provider list and a picker hold for the Pebble app plugin. */
 const PLUGIN = 'plugin';
 
 /** The kinds of data whose list can reach the phone. */
-export type ProviderKind = 'weather' | 'stocks' | 'calendar';
+export type ProviderKind = 'weather' | 'calendar';
 
 /** One kind's list as the build writes it into the phone bundle. */
 export interface WrittenList {
@@ -53,20 +51,11 @@ export interface WrittenList {
 }
 
 /**
- * The lists the build writes, by kind. A weather or stock list always reaches the phone. A calendar
+ * The lists the build writes, by kind. A weather list always reaches the phone. A calendar
  * list reaches it only as `['plugin']`, since a calendar offering its iCal link gets what it needs from
  * the plugin source page alone.
  */
 export type WrittenProviders = Partial<Record<ProviderKind, WrittenList>>;
-
-/**
- * The part of the stock cache the settle uses. The build hands it over only for a face with a stock
- * list, so a face without stocks never carries the cache's code.
- */
-export interface StockCacheForget {
-  /** Empties the stock cache unless it was saved under the provider given. */
-  forget(storage: CacheStorage, provider: string): void;
-}
 
 /**
  * The pages settle works from, all from one launch. The face's own page and its defaults say what
@@ -115,8 +104,7 @@ export interface FaceProviders {
   defaults(defaults: Record<string, unknown>, narrowed: ClayConfigItem[]): void;
   /**
    * Brings the saved settings in line with the narrowed page. It rewrites a saved provider the page
-   * cannot offer to the default, deletes the saved value of every row the first pass took off, and
-   * empties the stock cache when the stock provider the face really uses moves.
+   * cannot offer to the default, and deletes the saved value of every row the first pass took off.
    *
    * @param saved The saved settings, by name. Changed in place.
    * @param pages The face's own page and the narrowed one, with their defaults.
@@ -148,7 +136,6 @@ interface KindRows {
 
 const KIND_ROWS: Record<ProviderKind, KindRows> = {
   weather: { picker: 'WEATHER_PROVIDER', keyRow: 'WEATHER_API_KEY', customRows: ['WEATHER_API_KEY'], prefix: 'WEATHER_' },
-  stocks: { picker: 'STOCK_PROVIDER', keyRow: 'STOCK_API_KEY', customRows: ['STOCK_API_KEY'], prefix: 'STOCK_' },
   calendar: { picker: 'CALENDAR_SOURCE', customRows: ['CALENDAR_ICS_URL'], prefix: 'CALENDAR_' },
 };
 
@@ -170,7 +157,7 @@ function customOf(list: WrittenList): string[] {
 /**
  * The listed custom providers a page can offer, in the face's order, each as the value it saves. A
  * picker offers the ones it has an option for, matched without regard to case as the features match
- * them, and each keeps the picker's own spelling, so a face whose option saves `Yahoo` opens on that
+ * them, and each keeps the picker's own spelling, so a face whose option saves `OpenMeteo` opens on that
  * option. A page whose key row has no options, or no row at all, can save any of them, and a picker
  * that offers none of them leaves them all, since the default has to be one the list names.
  */
@@ -281,10 +268,9 @@ function takePluginOnly(page: ClayConfigItem[], kind: ProviderKind): void {
  * What the app does with the providers a face lists, from the lists the build writes.
  *
  * @param written Each kind's list, as the build writes it into the phone bundle.
- * @param stockCache The stock cache's forget, which the build hands over for a face with a stock list.
  * @return The lists, the start, the two passes over the page, the defaults, and the settle.
  */
-export function faceProvidersFor(written: WrittenProviders, stockCache?: StockCacheForget): FaceProviders {
+export function faceProvidersFor(written: WrittenProviders): FaceProviders {
   // a calendar list holding the iCal link changes nothing here, so only a plugin only one counts
   const kinds = (Object.keys(KIND_ROWS) as ProviderKind[]).filter((kind) => {
     const list = written[kind];
@@ -370,7 +356,7 @@ export function faceProvidersFor(written: WrittenProviders, stockCache?: StockCa
       }
 
       // a select never saved reads the face's default, which a new list can move, as from a page
-      // with Finnhub alone, which had no select to save, to one offering Twelve Data first. the key
+      // with WeatherAPI alone, which had no select to save, to one offering OpenWeatherMap first. the key
       // row still holds the provider the store says it belongs to, so it moves the same way. a blank
       // owner, left by a default that moved to a provider taking no key, moves too, so a later
       // default that takes a key gets that provider's own key back
@@ -394,21 +380,6 @@ export function faceProvidersFor(written: WrittenProviders, stockCache?: StockCa
           }
 
           changed = changed || JSON.stringify(saved) !== before;
-        }
-      }
-
-      if (kind === 'stocks' && stockCache) {
-        // the provider the face really fetched from before this launch, the saved one or else the
-        // default its own page declared or the feature's own, against the one it fetches from now
-        const before = lower(value !== undefined ? value : pages.ownDefaults[key] !== undefined ? pages.ownDefaults[key] : STOCK_FALLBACK);
-        const now = readValue(saved[key], undefined);
-        const after = lower(now !== undefined ? now : pages.defaults[key]);
-
-        // a cache that records no provider reads as whichever loads it, so a move nothing saw would
-        // hand the old provider's quotes and stamps to the new one. forget keeps a cache the new
-        // provider saved itself, so a later launch that sees the same move empties nothing
-        if (before !== after) {
-          stockCache.forget(localStorage, after);
         }
       }
     });

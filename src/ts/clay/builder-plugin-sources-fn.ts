@@ -1,11 +1,11 @@
 /**
  * Tells a face's Clay builders which Data Sources the wearer has on the Pebble app plugin, so a
- * builder can warn about a weather, stock, or calendar panel the phone has no plugin for.
+ * builder can warn about a weather or calendar panel the phone has no plugin for.
  *
  * Clay hands a builder component nothing but its own row, so a builder cannot read the source
  * selects itself. The app runs this as part of the page's custom function on every page holding the
  * plugin kinds row, ahead of the face's own customClay, and Clay runs it with the page as `this`. Once
- * the page is built it reads `WEATHER_PROVIDER`, `STOCK_PROVIDER`, and `CALENDAR_SOURCE`, and hands
+ * the page is built it reads `WEATHER_PROVIDER` and `CALENDAR_SOURCE`, and hands
  * the answer to every row whose element carries a `_pfPluginSources` hook, which the builder piece
  * `ts/shared/plugin-warnings` hangs there. It hands it over again whenever one of the selects
  * changes. A kind with no select on the page counts as picked, since a face whose providers list is
@@ -56,7 +56,7 @@ export default function builderPluginSources(this: ClayPage): void {
     }
 
     // each kind's source select, by the kind's name in the providers list
-    const selects: Record<string, string> = { weather: 'WEATHER_PROVIDER', stocks: 'STOCK_PROVIDER', calendar: 'CALENDAR_SOURCE' };
+    const selects: Record<string, string> = { weather: 'WEATHER_PROVIDER', calendar: 'CALENDAR_SOURCE' };
     const kinds = Object.keys(selects);
 
     const push = (): void => {

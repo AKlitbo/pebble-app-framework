@@ -81,6 +81,21 @@ export interface ReadingMapping<Reading> {
    */
   errorReading?(code: string): Reading | undefined;
   /**
+   * Whether a reading holds nothing, for a kind whose plugin answers with nothing while the phone is
+   * offline. Pebble's Stocks drops every ticker it could not fetch, so an offline phone answers with no
+   * tickers at all. Set, an update holding nothing after one that held something is not sent, and the
+   * watch keeps its last reading. The cost is that a wearer who empties the plugin's own list keeps
+   * the old reading on the watch until the next launch, which is rarer than a phone losing its signal
+   * and puts right on its own. Left out, every update goes.
+   */
+  holdsNothing?(reading: Reading): boolean;
+  /**
+   * Whether an update kept stands over a clearing error. Set, an error clears the panel only while no
+   * update is kept, and an ask resends the reading the watch was last handed, for a kind whose last
+   * quotes are worth more than a status. Left out, a clearing error clears the panel whatever is kept.
+   */
+  keepsOverErrors?: boolean;
+  /**
    * The kind as a face's `pluginSourceRows` mark, its wording, and the plugin kinds store name it,
    * which is its name in the providers list, such as `crypto`. Left out, the category.
    */
@@ -126,6 +141,32 @@ export function createReadingDriver<Reading>(mapping: ReadingMapping<Reading>): 
 
     let wanted = readWanted(key);
 
+    // the reading the watch was last handed, and whether an update since the panel last cleared held
+    // something, for a kind that holds an update with nothing after one that did
+    let shown: Reading | null = null;
+    let heldSomething = false;
+
+    /** Forgets what the watch was handed, so the next update goes even when it holds nothing. */
+    function letGo(): void {
+      shown = null;
+      heldSomething = false;
+    }
+
+    /** Sends an update's reading, unless it holds nothing after one that held something. */
+    function sendUpdate(envelope: SourceEnvelope): void {
+      const reading = readingFrom(envelope);
+      const empty = mapping.holdsNothing ? mapping.holdsNothing(reading) : false;
+
+      if (empty && heldSomething) {
+        console.log(`Plugin ${category}/${item}: an update with nothing after one that held something, so the watch keeps its last reading`);
+        return;
+      }
+
+      heldSomething = heldSomething || !empty;
+      shown = reading;
+      controls.send(reading);
+    }
+
     // the kind has no other source, so the choice is whether the watch shows it, and there is no
     // fetch to shut out
     const choice = followPluginChoice({
@@ -136,20 +177,31 @@ export function createReadingDriver<Reading>(mapping: ReadingMapping<Reading>): 
       only: false,
       pickedIn: () => wanted,
       shutOut: () => {},
-      onUpdate: (envelope) => controls.send(readingFrom(envelope)),
+      // a choice that leaves the plugin ends the subscription, so the next one starts afresh
+      onLeft: letGo,
+      onUpdate: sendUpdate,
       onError(error) {
-        if (CLEARING_CODES.includes(error.code)) {
-          sendIf(clearedBy(error.code));
+        if (!CLEARING_CODES.includes(error.code)) {
+          return;
         }
+
+        // with an update kept the reading on the watch still stands for such a kind
+        if (mapping.keepsOverErrors && choice.subscription.latest() !== null) {
+          return;
+        }
+
+        letGo();
+        sendIf(clearedBy(error.code));
       },
     });
 
     const { subscription } = choice;
 
     /**
-     * Sends what the watch should show now. The kept update stands only while no error since it
-     * has cleared the panel, so a watch that rebooted after the wearer took the permission away gets
-     * the reading for no plugin rather than an old song. With nothing kept, a plugin list with nothing
+     * Sends what the watch should show now. The kept update stands only while no error since it has
+     * cleared the panel, or whatever the error for a kind that keeps its update over errors, so a watch
+     * that rebooted after the wearer took the permission away gets the reading for no plugin rather
+     * than an old song. With nothing kept, a plugin list with nothing
      * serving the kind sends the reading for no plugin too, and anything else the empty reading, since
      * an update may still be on its way. A kind with no empty reading sends nothing then, so the watch
      * keeps what it restored until the update lands.
@@ -157,10 +209,11 @@ export function createReadingDriver<Reading>(mapping: ReadingMapping<Reading>): 
     function sendLatest(): void {
       const latest = subscription.latest();
       const lastError = subscription.state().lastError || '';
-      const cleared = CLEARING_CODES.includes(lastError);
+      const cleared = CLEARING_CODES.includes(lastError) && !(mapping.keepsOverErrors && latest);
 
       if (latest && !cleared) {
-        controls.send(readingFrom(latest));
+        // a kind that held an update with nothing resends the one the watch was last handed
+        controls.send(mapping.holdsNothing && shown !== null ? shown : readingFrom(latest));
       } else if (cleared) {
         sendIf(clearedBy(lastError));
       } else if (!choice.couldAnswer()) {
@@ -199,9 +252,14 @@ export function createReadingDriver<Reading>(mapping: ReadingMapping<Reading>): 
         controls.forget();
         choice.follow();
 
-        if (wanted) {
-          sendLatest();
+        // a watch that stops showing the kind ends its subscription, so the one it starts when it
+        // shows the kind again sends its first update, even an empty one, and never an old reading
+        if (!wanted) {
+          letGo();
+          return;
         }
+
+        sendLatest();
       },
 
       refresh(slow) {

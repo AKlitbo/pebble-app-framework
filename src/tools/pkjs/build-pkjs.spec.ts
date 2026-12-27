@@ -39,7 +39,6 @@ import { PROVIDERS } from '../manifest/providers';
 import type { ProviderLists } from '../manifest/providers';
 import * as providersEntry from '../../ts/face-providers/index';
 import * as calendarTable from '../../ts/calendar/providers/index';
-import * as stockTable from '../../ts/stock/providers/index';
 import * as weatherTable from '../../ts/weather/providers/index';
 import { ENGINE } from '../shared/paths';
 
@@ -236,7 +235,6 @@ describe('the entries step', () => {
     /** A list that never reached the phone would leave the page offering every provider while the manifest lists a few. */
     test.each([
       ['weather', { weather: ['openmeteo'] }],
-      ['stocks', { stocks: ['yahoo'] }],
       ['a plugin only calendar', { calendar: ['plugin'] }],
     ])('writes the index and keeps narrow.js for %s', (_name, providers) => {
       const paths = compiledTarget('face');
@@ -295,18 +293,14 @@ describe('the entries step', () => {
   });
 
   describe('the providers entry', () => {
-    // stands in for the two modules the written entry can require
-    function loadEntry(id: string): unknown {
-      if (id === '../stock/cache') {
-        return 'the stock cache';
-      }
-
-      return { faceProvidersFor: (lists: unknown, stockCache?: unknown) => (stockCache === undefined ? { lists } : { lists, stockCache }) };
+    // stands in for narrow.js, the one module the written entry requires
+    function loadEntry(): unknown {
+      return { faceProvidersFor: (lists: unknown) => ({ lists }) };
     }
 
     /** The written index is run as it stands on the phone, so it has to load and hand narrow.js the lists with their key flags. */
     test('loads and hands faceProvidersFor each list with whether it needs a key', () => {
-      const source = faceProvidersSource(bundledProviders({ weather: ['plugin', 'owm'], stocks: ['yahoo'], calendar: ['plugin'] }));
+      const source = faceProvidersSource(bundledProviders({ weather: ['plugin', 'owm'], stocks: ['plugin'], calendar: ['plugin'] }));
       const exports: Record<string, unknown> = {};
       const load = new Function('exports', 'require', source);
 
@@ -315,23 +309,9 @@ describe('the entries step', () => {
       expect(exports.faceProviders).toEqual({
         lists: {
           weather: { offered: ['plugin', 'owm'], needsKey: true },
-          stocks: { offered: ['yahoo'], needsKey: false },
           calendar: { offered: ['plugin'], needsKey: false },
         },
-        stockCache: 'the stock cache',
       });
-    });
-
-    /** A face without a stock list that required the stock cache anyway would carry the cache's code for nothing. */
-    test('hands over no stock cache for a face without a stock list', () => {
-      const source = faceProvidersSource(bundledProviders({ weather: ['openmeteo'] }));
-      const exports: Record<string, unknown> = {};
-      const load = new Function('exports', 'require', source);
-
-      load(exports, loadEntry);
-
-      expect(exports.faceProviders).toEqual({ lists: { weather: { offered: ['openmeteo'], needsKey: false } } });
-      expect(source).not.toContain('stock/cache');
     });
 
     /** app.ts imports the real index.ts, and the phone runs the one the build writes, so a rename on one side reads as undefined on the phone. */
@@ -414,7 +394,6 @@ describe('providerTableSource', () => {
   /** Each kind's folder under ts/ and its real table, which every face with no list builds with. */
   const TABLES: Record<TableKind, { folder: string; real: Record<string, unknown> }> = {
     weather: { folder: 'weather/providers', real: weatherTable },
-    stocks: { folder: 'stock/providers', real: stockTable },
     calendar: { folder: 'calendar/providers', real: calendarTable },
   };
 
@@ -451,11 +430,11 @@ describe('providerTableSource', () => {
 
   /** A saved provider the table does not know falls to its first row, so the face's first pick has to lead. */
   test('keeps the face\'s order and leaves the plugin out', async () => {
-    const table = await loadTable('stocks', ['plugin', 'yahoo', 'finnhub']);
+    const table = await loadTable('weather', ['plugin', 'owm', 'openmeteo']);
 
     const result = Object.keys(table.providers as object);
 
-    expect(result).toEqual(['yahoo', 'finnhub']);
+    expect(result).toEqual(['owm', 'openmeteo']);
   });
 });
 
@@ -511,12 +490,13 @@ describe('the providers a compiled face reaches', () => {
    * A provider the face left out shipped anyway, ical.js and its MPL licence with it. What the plugin
    * reads the week with has to stay, or a plugin only calendar fails on the phone. tsc emits the calendar
    * reader for every face, so its file being there says nothing, and a face that requires it without
-   * ical.js beside it fails on the phone.
+   * ical.js beside it fails on the phone. Stocks come from a plugin alone, so no face ships a stock
+   * provider, whatever it lists.
    */
   test.each<[string, ProviderLists, string[], boolean]>([
     ['a face on plugins alone', { weather: ['plugin'], stocks: ['plugin'], calendar: ['plugin'] }, ['calendar/window.js'], false],
-    ['a face listing some of each', { weather: ['plugin', 'openmeteo'], stocks: ['plugin', 'yahoo'], calendar: ['plugin', 'ical'] }, [WEATHER[0], STOCKS[3], 'calendar/window.js', 'calendar/ical.js'], true],
-    ['a face with no lists', {}, [...WEATHER, ...STOCKS, 'calendar/window.js', 'calendar/ical.js'], true],
+    ['a face listing some of each', { weather: ['plugin', 'openmeteo'], stocks: ['plugin'], calendar: ['plugin', 'ical'] }, [WEATHER[0], 'calendar/window.js', 'calendar/ical.js'], true],
+    ['a face with no lists', {}, [...WEATHER, 'calendar/window.js', 'calendar/ical.js'], true],
   ])('ships only the listed providers for %s', (_name, providers, expected, icaljs) => {
     const built = fillEmit(paths, [], DEFINES, providers);
 

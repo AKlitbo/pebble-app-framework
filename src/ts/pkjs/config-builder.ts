@@ -73,10 +73,6 @@ export interface ConfigBuilderOptions {
    * reads it through KNOWN_WIND_UNIT. */
   wind?: unknown;
   battery?: { label?: string; description?: string };
-  /** Stock quotes: the data source, its key, and the tickers. description replaces the lead line, and
-   * items adds a face's own controls under the tickers, such as a refresh interval its watch reads.
-   * paidPlan adds the Paid Plan toggle under the key, on STOCK_PAID_PLAN, which the face declares. */
-  stocks?: { description?: string; items?: ClayConfigItem[]; paidPlan?: boolean };
   /** The calendar feed: the private iCal link. description replaces the lead line, and items adds a
    * face's own controls under it, such as reminders its watch buzzes for. */
   calendar?: { description?: string; items?: ClayConfigItem[] };
@@ -113,13 +109,10 @@ const beatsDateOptions = [
   { 'label': '2026.0618.672 (yyyy.mmdd.beat)', 'value': '%Y.%m%d.{B}' },
 ];
 
-/** The weather providers that need no API key, so the key row hides for them. Like the stock one
- * below, they are written out rather than read from the feature, since this file is in every face's
- * phone bundle. A spec checks both lists against the providers table. */
+/** The weather providers that need no API key, so the key row hides for them. They are written out
+ * rather than read from the feature, since this file is in every face's phone bundle. A spec checks
+ * the list against the providers table. */
 const KEYLESS_WEATHER = ['openmeteo'];
-
-/** The stock providers that need no API key. */
-const KEYLESS_STOCKS = ['yahoo'];
 
 /** The default intro under the page heading. */
 const DEFAULT_INTRO = 'Choose how your watch looks and what it shows.';
@@ -571,88 +564,6 @@ export function weatherSection(options: ConfigBuilderOptions): ClayConfigItem | 
 }
 
 /**
- * The Stock section: where quotes come from, the key that source needs, and the tickers to show.
- *
- * @param options The per-section description, read for stocks.
- * @return The section, or null for a face that shows no stocks.
- */
-export function stocksSection(options: ConfigBuilderOptions): ClayConfigItem | null {
-  if (!options.stocks) {
-    return null;
-  }
-
-  return {
-    'type': 'section',
-    'items': [
-      {
-        'type': 'heading',
-        'defaultValue': 'Stock Preferences',
-      },
-      // the lead line, the key, the plan, and the tickers only mean something for a provider, so all
-      // four hide while the quotes come from a Pebble app plugin, which keeps its own tickers. the
-      // select goes under the heading, above them
-      {
-        'type': 'text',
-        'defaultValue': options.stocks.description || 'Set your ticker or tickers below. Most sources need a free API key, and Yahoo does not.',
-        'pluginSourceHides': 'STOCK_PROVIDER',
-      },
-      {
-        'type': 'select',
-        'messageKey': 'STOCK_PROVIDER',
-        'label': 'Data Source',
-        'description': 'Finnhub gives real-time US quotes. Yahoo is real-time too and needs no key, with the widest market coverage, but it is an unofficial feed that can change without notice. Twelve Data covers US markets on a free key that allows 800 quotes a day, and 20+ markets on a paid plan. Alpha Vantage is end-of-day only, with 25 quotes a day on a free key, so it grabs the day\'s close once after the closing bell.',
-        'defaultValue': 'finnhub',
-        // a face built with plugin sources adds the Pebble app's stocks to this list
-        'pluginSource': { 'category': 'finance', 'item': 'stock' },
-        // the sources are listed here rather than read from ts/stock, since this file is in every face's
-        // phone bundle and importing the stock feature would bundle its providers into faces without
-        // stocks. a spec checks the list against the providers the feature has
-        'options': [
-          { 'label': 'Finnhub (Real-Time, Free Key)', 'value': 'finnhub' },
-          { 'label': 'Yahoo (Real-Time, No Key)', 'value': 'yahoo' },
-          { 'label': 'Twelve Data (Free Key)', 'value': 'twelvedata' },
-          { 'label': 'Alpha Vantage (End-of-Day, Free Key)', 'value': 'alphavantage' },
-        ],
-      },
-      {
-        'type': 'input',
-        'messageKey': 'STOCK_API_KEY',
-        'label': 'API Key',
-        'pluginSourceHides': 'STOCK_PROVIDER',
-        // hidden only for a provider known to need no key, so a blank or unknown choice still shows it
-        'visibleWhen': { 'key': 'STOCK_PROVIDER', 'notIn': [...KEYLESS_STOCKS] },
-        'description': 'Grab a free key from your chosen provider and paste it here.',
-        'attributes': {
-          'placeholder': 'Paste your private API key here...',
-          'maxlength': 64,
-        },
-      },
-      ...(options.stocks.paidPlan ? [{
-        'type': 'toggle',
-        'messageKey': 'STOCK_PAID_PLAN',
-        'label': 'Paid Plan',
-        'pluginSourceHides': 'STOCK_PROVIDER',
-        'visibleWhen': { 'key': 'STOCK_PROVIDER', 'notIn': [...KEYLESS_STOCKS] },
-        'description': 'Turn on if your key is on a paid plan. The face then fetches on your watch\'s interval rather than holding to the free plan\'s limits.',
-        'defaultValue': false,
-      }] : []),
-      {
-        'type': 'input',
-        'messageKey': 'STOCK_SYMBOLS',
-        'label': 'Tickers',
-        'pluginSourceHides': 'STOCK_PROVIDER',
-        'description': 'Up to four symbols, separated by commas (e.g. AAPL, MSFT, TSLA, NVDA).',
-        'attributes': {
-          'placeholder': 'AAPL, MSFT, TSLA, NVDA',
-          'maxlength': 64,
-        },
-      },
-      ...(options.stocks.items || []),
-    ],
-  };
-}
-
-/**
  * The Calendar section: the private iCal link the phone fetches events from.
  *
  * @param options The per-section description, read for calendar.
@@ -742,14 +653,14 @@ function headingText(options: ConfigBuilderOptions): string {
  * It is the section builders above in their usual order, for a face that wants the whole page. A
  * face that needs its own sections in between calls the builders it wants and lays them out itself.
  *
- * Some rows carry plugin source marks on every face. The `WEATHER_PROVIDER` and `STOCK_PROVIDER`
- * selects carry a `pluginSource` mark. The weather's API key and unit rows, the Location Settings
- * heading and its three rows, the stocks' lead line, API key, Paid Plan, and tickers, the iCal lead line, and the iCal
- * link carry `pluginSourceHides`, naming `WEATHER_PROVIDER`, `STOCK_PROVIDER`, or `CALENDAR_SOURCE`.
+ * Some rows carry plugin source marks on every face. The `WEATHER_PROVIDER` select carries a
+ * `pluginSource` mark. The weather's API key and unit rows, the Location Settings heading and its three
+ * rows, the iCal lead line, and the iCal link carry `pluginSourceHides`, naming `WEATHER_PROVIDER` or
+ * `CALENDAR_SOURCE`.
  * The weather lead line carries `pluginSourceLead`, naming `WEATHER_PROVIDER`, since it stays above the
  * select while a plugin is picked and only goes on a page with no select.
  * Clay ignores both, so the page is unchanged on a face without plugin sources. On a face built with
- * them, the weather, stock, and calendar features turn the marks into the Preferred Source option and hide
+ * them, the weather and calendar features turn the marks into the Preferred Source option and hide
  * those rows while it is picked.
  *
  * Top-level fields:
@@ -783,7 +694,6 @@ function headingText(options: ConfigBuilderOptions): string {
  *   temperature {}                               marker, adds the unit dropdown to the Weather section
  *   wind        {}                               marker, adds the wind speed unit to the Weather section
  *   calendar    { description?, items? }         the iCal link, then a face's own calendar controls
- *   stocks      { description?, items? }         the data source, key, and tickers, then a face's own controls
  *
  * @param options The per-section description to build the page from.
  * @return The assembled Clay config array, ready to hand to Clay.
@@ -808,7 +718,7 @@ function buildConfig(options: ConfigBuilderOptions): ClayConfigItem[] {
   // the sources that need setting up come ahead of Health, whose defaults work untouched. Location
   // sits straight under Weather, so picking a weather plugin folds it away just below the select
   // that hides it
-  [weatherSection(options), locationSection(options), calendarSection(options), stocksSection(options), healthSection(options)].forEach((section) => {
+  [weatherSection(options), locationSection(options), calendarSection(options), healthSection(options)].forEach((section) => {
     if (section) {
       config.push(section);
     }

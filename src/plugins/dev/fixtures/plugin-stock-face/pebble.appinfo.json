@@ -7,8 +7,6 @@
     "SETTINGS_REQUEST",
     "SETTINGS_FRESH",
     "STOCK_REQUEST",
-    "STOCK_STRIP",
-    "STOCK_API_KEY",
-    "STOCK_SYMBOLS"
+    "STOCK_STRIP"
   ]
 }

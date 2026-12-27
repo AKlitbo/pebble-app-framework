@@ -3,7 +3,7 @@
  * Specs for the page code that tells a face's builders which Data Sources are on the plugin.
  *
  * A builder cannot read the source selects itself, so this is the only way its warnings hear that a
- * stock panel's source is the plugin. Worth pinning are that every hooked builder hears the picked
+ * weather panel's source is the plugin. Worth pinning are that every hooked builder hears the picked
  * sources once the page is built and again on each change, that a kind with no select on the page reads
  * as picked, which warns only for a kind the plugin source page left in the kinds row, that the select keys and the plugin value written out here match the build's, and
  * that the hook it calls is the one the warnings piece hangs. The test drives a stand-in page.
@@ -119,27 +119,27 @@ beforeEach(() => {
 });
 
 describe('builder plugin sources page code', () => {
-  /** A builder that never hears the sources treats every weather, stock, and calendar panel as fetched, so it never warns. */
+  /** A builder that never hears the sources treats every weather and calendar panel as fetched, so it never warns. */
   test('hands every hooked builder the picked sources once the page is built', () => {
     const first = builder();
     const second = builder();
 
-    makePage({ LAYOUT: first.row, OPS: second.row, WEATHER_PROVIDER: select(PLUGIN_VALUE), STOCK_PROVIDER: select('finnhub'), CALENDAR_SOURCE: select(PLUGIN_VALUE) });
+    makePage({ LAYOUT: first.row, OPS: second.row, WEATHER_PROVIDER: select(PLUGIN_VALUE), CALENDAR_SOURCE: select('ical') });
     const result = [first.heard, second.heard];
 
-    expect(result).toEqual([[{ weather: true, stocks: false, calendar: true }], [{ weather: true, stocks: false, calendar: true }]]);
+    expect(result).toEqual([[{ weather: true, calendar: false }], [{ weather: true, calendar: false }]]);
   });
 
   /** The wearer switches the source while looking at the builder, and the warning has to follow at once. */
   test('hands the sources over again when a select changes', () => {
     const hooked = builder();
-    const stocks = select('finnhub');
+    const weather = select('openmeteo');
 
-    makePage({ LAYOUT: hooked.row, WEATHER_PROVIDER: select('openmeteo'), STOCK_PROVIDER: stocks, CALENDAR_SOURCE: select('ical') });
-    stocks.pick(PLUGIN_VALUE);
+    makePage({ LAYOUT: hooked.row, WEATHER_PROVIDER: weather, CALENDAR_SOURCE: select('ical') });
+    weather.pick(PLUGIN_VALUE);
     const result = hooked.heard[hooked.heard.length - 1];
 
-    expect(result).toEqual({ weather: false, stocks: true, calendar: false });
+    expect(result).toEqual({ weather: true, calendar: false });
   });
 
   /**
@@ -153,7 +153,7 @@ describe('builder plugin sources page code', () => {
     makePage({ LAYOUT: hooked.row });
     const result = hooked.heard;
 
-    expect(result).toEqual([{ weather: true, stocks: true, calendar: true }]);
+    expect(result).toEqual([{ weather: true, calendar: true }]);
   });
 
   /**

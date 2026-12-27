@@ -1,8 +1,8 @@
 /**
- * The API key the phone keeps for each weather and stock provider, so switching the Data Source on
+ * The API key the phone keeps for each weather provider, so switching the Data Source on
  * the settings page never hands one provider's key to another.
  *
- * The page has one key row per kind, and that row's message key, such as `STOCK_API_KEY`, carries the
+ * The page has one key row per kind, and that row's message key, such as `WEATHER_API_KEY`, carries the
  * picked provider's key to the phone code and the watch exactly as before. The keys for every
  * provider are kept on the phone under `PROVIDER_KEYS_STORE` in localStorage, beside Clay's own
  * settings rather than inside them, so a face declares no message key for them. Clay rewrites its
@@ -20,7 +20,7 @@
  * row then still holds the old provider's key. The owner says whose it is, so it is filed there and
  * never handed to the new provider.
  *
- * A key row is never filed under a provider the row hides for, such as Yahoo, Open-Meteo, or the
+ * A key row is never filed under a provider the row hides for, such as Open-Meteo or the
  * plugin, nor under no provider at all. A key left on the row there is kept apart as the spare, and
  * the page hands it to the first provider the wearer picks that needs a key and has none. A saved key
  * with no entry of its own is filed under the provider saved beside it, or kept as the spare when
@@ -34,7 +34,6 @@ import type { ClayConfigItem } from '../clay/types';
 /** Each select a provider key row belongs to, and the key row under it. */
 export const KEYED_SELECTS: ReadonlyArray<{ select: string; key: string }> = [
   { select: 'WEATHER_PROVIDER', key: 'WEATHER_API_KEY' },
-  { select: 'STOCK_PROVIDER', key: 'STOCK_API_KEY' },
 ];
 
 /** Where the phone keeps every provider's key, in localStorage. */
@@ -160,7 +159,7 @@ function rowsOf(page: ClayConfigItem[]): ClayConfigItem[] {
 
 /**
  * Whether a key row hides for a value of its select, read off the plain visibleWhen conditions it
- * puts on the select, such as `notIn: ['yahoo']`. Each one is read the way the page's show and hide
+ * puts on the select, such as `notIn: ['openmeteo']`. Each one is read the way the page's show and hide
  * in dependent-visibility.ts reads a condition. The value is compared as text and with its case, and
  * a condition holding both `in` and `notIn` goes by its `notIn`. An `anyOf` entry is left out, even
  * one naming the select, and so are conditions on other controls, since they say nothing about the

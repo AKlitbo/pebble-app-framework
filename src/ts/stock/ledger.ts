@@ -43,7 +43,7 @@ export const STOCK_QUOTA_PLANS: Record<string, QuotaPlan> = {
 /** The providers whose free plan the ledger counts, the ones with a daily cap. */
 export const COUNTED = Object.keys(STOCK_QUOTA_PLANS);
 
-/** Where the stamps live in localStorage, apart from the stock cache so a provider change keeps them. */
+/** Where the stamps live in localStorage, under a key of their own so a provider change keeps them. */
 export const LEDGER_KEY = 'stock-ledger';
 
 // the stamps are kept by what every counted plan needs, so one rule fits whichever provider they belong to
