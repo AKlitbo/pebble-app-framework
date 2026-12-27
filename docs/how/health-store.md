@@ -22,7 +22,7 @@ The three charts are parts, and the face turns one on by naming it:
 
 * **`.hr_history = HEALTH_HR_HISTORY`** keeps the hour of heart rate for a graph, and saves it to flash under `persist_key`.
 * **`.step_history = HEALTH_STEP_HISTORY`** keeps today's steps by the hour for a bar chart.
-* **`.hr_day = HEALTH_HR_DAY`** keeps today's heart rate by the hour, with the day's low, average, and high, as [Heart Rate Through the Day](#heart-rate-through-the-day) covers.
+* **`.hr_day = HEALTH_HR_DAY`** keeps today's heart rate by the hour, with the day's low, average, and high, as [Heart Rate through the Day](#heart-rate-through-the-day) covers.
 
 A face that leaves a part out does not carry its code. The store only reaches a part through the pointer the face names, so for a face that never names one, nothing points at the part's code, and the linker leaves it out. A face that still calls the part's getter, such as from a panel it builds but never shows, keeps the getter and its buffer, which answers empty. The store ignores a seed's curve for a part the face has not named.
 
@@ -46,9 +46,9 @@ Before every read the store asks the watch whether the reading exists for the sp
 
 Pebble Health sends an event when something moves, and the store reads only what that event touched:
 
-* **A heart rate update** reads the heart rate.
-* **A movement update** reads the day's totals. These arrive every few seconds while walking, and the totals move once a minute at most, so the store holds the reads to one round a minute and most movement events read nothing at all.
-* **A significant update**, such as the day changing, marks every number stale, so the store reads everything at once, past the minute limit.
+* **A Heart Rate Update.** It reads the heart rate.
+* **A Movement Update.** It reads the day's totals. These arrive every few seconds while walking, and the totals move once a minute at most, so the store holds the reads to one round a minute and most movement events read nothing at all.
+* **A Significant Update.** One such as the day changing marks every number stale, so the store reads everything at once, past the minute limit.
 
 Events alone are not enough. Heart rate events are sparse, so a graph built only from them would be dots rather than a line. Movement events stop the moment the wearer sits still, which would leave the step count where it was. So the store also reads on each turn of the face's cadence, normally the minute tick. A turn that lands in a minute an event already covered reads nothing new.
 
@@ -133,13 +133,13 @@ for (int hour = 0; hour < hours; hour++)
 
 A part the face names carries its code and its buffer, 60 bytes for the heart rate graph, 48 for the steps, and 144 for the heart rate day. A part it leaves out carries neither, unless the face calls its getter, which keeps the buffer. Without the heart rate graph there is no read of the log at launch, no window sliding each minute, and no flash write. Without the hourly steps there are no log scans and no 2.8 KB borrowed from the heap. A face that shows only a heart rate and a step count pays for two cheap reads a minute.
 
-## Heart Rate Through the Day
+## Heart Rate through the Day
 
 With `HEALTH_HR_DAY` named, the store keeps every heart rate reading of today in its hour, as an [`HrDay`](../../src/c/core/health/hr_day.h). `health_store_hr_day` hands it back, `hr_day_hour_avg` gives an hour's average for a bar, and `hr_day_stats` gives the day's low, average, and high. An hour with no readings answers -1, so a chart leaves a gap rather than a bar at 0.
 
 The watch only answers a heart rate low, average, or high over the last two hours, so the day cannot come from those. It does log a heart rate in the same minute records as the steps, kept as long as the steps are. So once the face has painted, the store reads the log from midnight up to the minute it started, in the same three hour batches as the steps. From then on it adds each new reading as it arrives, at most one a minute, which keeps the minutes HRV holds the sensor on from outweighing the rest of the day. Only a heart rate event adds one, since a peek can hand back the same reading for up to fifteen minutes. The day empties at midnight.
 
-The average weighs every reading the same, so an hour with many readings counts for more than an hour with one. The maths is in [`hr_day.c`](../../src/c/core/health/hr_day.c) with its specs. The day takes 144 bytes, only in a face that names it. `HealthSeed.hr_day` pins a day for screenshots, or prefills a live store in place of the log.
+The average weighs every reading the same, so an hour with many readings counts for more than an hour with one. The math is in [`hr_day.c`](../../src/c/core/health/hr_day.c) with its specs. The day takes 144 bytes, only in a face that names it. `HealthSeed.hr_day` pins a day for screenshots, or prefills a live store in place of the log.
 
 ## Reading It Back
 

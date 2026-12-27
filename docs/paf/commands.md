@@ -124,9 +124,9 @@ The `toolchain` line compares the SDK `pebble --version` reports with the SDK ea
 paf pin <unit> <tag|latest>
 ```
 
-Moves one unit to another framework tag, fills its `paf/`, and installs. Naming a face moves the whole family it belongs to. `latest` is the newest release of framework 4 or later, or the newest release candidate when there is no release yet.
+Moves one unit to another framework tag, fills its `paf/`, and installs. Naming a face moves the whole family it belongs to. `latest` is the newest release of framework 4 or later, or of framework 6 or later for a unit holding a plugin app, or the newest release candidate when there is no release yet.
 
-Before it writes anything it checks that the tag is a version tag of framework 4 or later, that the framework has it, and that it has every plugin the unit lists. Then it prints what changed between the two tags in the framework changelog: every breaking entry in full, and a count of the rest. It ends with the generators to run, since a new framework can change what they write.
+Before it writes anything it checks that the tag is a version tag of framework 4 or later, or of framework 6 or later for a unit holding a plugin app, that the framework has it, and that it has every plugin the unit lists. Then it prints what changed between the two tags in the framework changelog: every breaking entry in full, and a count of the rest. It ends with the generators to run, since a new framework can change what they write.
 
 Moving `my-family` to a newer tag prints this, with the parts in angle brackets filled in:
 
@@ -265,6 +265,7 @@ Clay components: every face is current
 Ring letters: every face is current
 icons: every face is current
 thumbnails: every face is current
+theme previews: every face is current
 ```
 
 For a stale face, run its generators again with `paf gen <face> all`.

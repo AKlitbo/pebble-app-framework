@@ -71,7 +71,7 @@ sequenceDiagram
   Phone->>Phone: records "60,London" as sent
 ```
 
-**Only Once the Watch Has It.** A string counts as sent only when the watch acks it. A send that fails every retry is picked up again on the next tick rather than counted as delivered. The send goes through the same queue as everything else, which [The Phone Side](phone-side.md#the-send-queue) covers.
+**Only Once the Watch Has It.** The phone counts a string as sent only when the watch acks it. A send that fails every retry goes again on the next tick rather than counting as delivered. The send goes through the same queue as everything else, which [The Phone Side](phone-side.md#the-send-queue) covers.
 
 **Up to 5 Minutes Late.** For the first few minutes after the change the second clock can still show the old hour. The check is a few lookups and sends nothing when nothing moved, so it costs the watch nothing between changes.
 

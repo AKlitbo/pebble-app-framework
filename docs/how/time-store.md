@@ -46,7 +46,7 @@ The minute tick and the .beats timer are independent, so a face can run either o
 
 **The Hour Tick Alone, or with the .beats Timer.** With `hourly` on and the minute tick off, the store also wakes at the top of each hour. That is a .beats clock with an hourly buzz. With the hour tick alone the time and the other stores move only once an hour, so a face that polls the weather or reads steps runs another ticker as well.
 
-**Neither.** The time never moves and the other stores never get their turn, so nothing polls. Only a seeded face runs this way.
+**None.** The time never moves and the other stores never get their turn, so nothing polls. Only a seeded face runs this way.
 
 The face's callback runs on every tick from any ticker. A face that does something on the hour checks `tm_min == 0` and needs the minute tick or `hourly` on. For an hourly buzz, `vibe_hourly` does the check and buzzes each hour once. On the .beats timer alone it can miss the hour. [Vibrations](vibrations.md#on-the-hour) covers both.
 
@@ -111,8 +111,8 @@ static void on_settings_changed(bool time_or_date_changed)
 }
 ```
 
-Reconfigure turns the minute tick on or off to match. A .beats timer that is already running is left alone, so the next beat still lands on its boundary rather than one timer later. One that is no longer wanted is cancelled. With `live` false both tickers stop and the time stays at the last tick. A store its init started with `live` false stays on its pinned time whatever a reconfigure passes, so a settings save never brings the real time back. `time_config_reconfigured` in [`time_config.h`](../../src/c/core/clock/time_config.h) holds `live` off for it.
+Reconfigure turns the minute tick or the hour tick on or off to match. A .beats timer that is already running is left alone, so the next beat still lands on its boundary rather than one timer later. One that is no longer wanted is cancelled. With `live` false both tickers stop and the time stays at the last tick. A store its init started with `live` false stays on its pinned time whatever a reconfigure passes, so a settings save never brings the real time back. `time_config_reconfigured` in [`time_config.h`](../../src/c/core/clock/time_config.h) holds `live` off for it.
 
 Rules that run the same tickers as the ones running change nothing, and reconfigure returns straight away. It compares what would run, so with the minute tick on a change to `hourly` alone counts as no change, and with `live` false nothing runs whatever the rest say. Most saves leave the tickers alone, and subscribing the tick again would make PebbleOS send a first tick at once, which repaints the face and gives every store another poll check for nothing. A save still starts a .beats timer that should be running and is not. The timer sets itself again on each beat, so a set that fails for want of memory ends the chain until something starts it. `time_config_same_tickers` in [`time_config.h`](../../src/c/core/clock/time_config.h) makes the check, beside `TimeConfig` itself.
 
-Reconfigure never touches the time the store holds. The settings handler rebuilds the screen anyway, and the next tick brings the time up to date.
+Reconfigure never sets the time the store holds. The settings handler rebuilds the screen anyway, and the next tick brings the time up to date. When reconfigure subscribes a tick, that is at once, since PebbleOS sends a first tick on every subscribe.

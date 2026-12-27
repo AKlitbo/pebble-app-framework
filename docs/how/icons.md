@@ -31,7 +31,7 @@ if (icon)
 
 ## Icons from a Pack
 
-A set of icons can share one resource, since an app can hold 256 at most. [Packing a Set](icons-plugin.md#packing-a-set) covers making one. `ICON_IN_PACK` gives the id of one icon in it, by its place in `icons.json`, and everything here takes that id as it takes a resource id:
+A set of icons can share one resource, since an app can hold 256 at most. [Packing a Set](icons-plugin.md#packing-a-set) covers making one. `ICON_IN_PACK` gives the id of one icon in it, by its place among that pack's icons in `icons.json`, and everything here takes that id as it takes a resource id:
 
 ```c
 GBitmap *moon = icon_get(ICON_IN_PACK(RESOURCE_ID_ICONS_MOONS_SM, phase));
@@ -81,7 +81,7 @@ if (top < MIN_TOP_GAP)
 GBitmap *icon = icon_get(wx_resource_for(weather_store_cond()));
 ```
 
-The phone sends the condition as a short label, such as `RAIN`, and after dark it sends a night form such as `RAIN_NIGHT` when the condition has a night icon. Every condition in the list has one, so after dark a clear sky shows a moon rather than a sun. Freezing drizzle and freezing rain share the sleet icons, since there is no separate glyph for freezing drizzle. A condition the watch does not know, or none at all, gets the not-available icon rather than nothing.
+The phone sends the condition as a short label, such as `RAIN`, and after dark it sends the night form, such as `RAIN_NIGHT`. Every condition in the list has a night icon, so after dark a clear sky shows a moon rather than a sun. Freezing drizzle and freezing rain share the sleet icons, since there is no separate glyph for freezing drizzle. A condition the watch does not know, or none at all, gets the not-available icon rather than nothing.
 
 **Day or Night Comes from the Phone.** The watch does not work out whether it is dark. Each weather provider says in its reply whether the reading is for day or night, and the phone adds `_NIGHT` from that, so the icon follows the provider's idea of sunset at the reading's location. The text readout trims the `_NIGHT` back off (see [Readouts](readouts.md)).
 

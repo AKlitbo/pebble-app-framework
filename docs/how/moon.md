@@ -23,7 +23,7 @@ The remainder after dividing is how far into the current cycle the time falls. F
 
 **Before the Epoch.** C's `%` keeps the sign of the number it divides, so a time before 2000 gives a negative remainder. Adding one cycle turns it into the same point counted forward. Only a watch whose clock is set wrong ever reads a time that early, and the step keeps every reading in range there too, so no picture number or percent drops below 0.
 
-**Staying in 32 Bits.** The time since the epoch is cut down to a 32-bit number before the division. A 32-bit count of seconds lasts about 68 years, so it holds until 2068, well past the life of the watch. Dividing a 64-bit number on the watch's processor needs extra helper code that the compiler adds to the app. Keeping the maths in 32 bits leaves that code out of every face that shows the moon.
+**Staying in 32 Bits.** The time since the epoch is cut down to a 32-bit number before the division. A 32-bit count of seconds lasts about 68 years, so it holds until 2068, well past the life of the watch. Dividing a 64-bit number on the watch's processor needs extra helper code that the compiler adds to the app. Keeping the math in 32 bits leaves that code out of every face that shows the moon.
 
 **How Close It Gets.** Real moon cycles are not all the same length, so the real new moon can land more than half a day either side of the one this counts, though it is usually closer. A face that changes its moon picture every few days barely shows the difference.
 
@@ -73,7 +73,7 @@ xychart-beta
   line [0, 15, 50, 85, 100, 85, 50, 15, 0]
 ```
 
-Both agree at new, at the quarters, and at full. In between, the straight line reads up to about 10 points high in the crescents and 10 points low in the gibbous phases. That is close enough for a percent beside a picture, and it keeps the code to whole-number maths with no cosine table or floating point.
+Both agree at new, at the quarters, and at full. In between, the straight line reads up to about 10 points high in the crescents and 10 points low in the gibbous phases. That is close enough for a percent beside a picture, and it keeps the code to whole-number math with no cosine table or floating point.
 
 ## Counting Down to the Next Full or New Moon
 

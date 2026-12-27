@@ -6,7 +6,7 @@ A unit is a folder with a `paf.config.json`. Each unit pins its own framework ta
 
 ## Where Units Sit
 
-`paf` looks in two places:
+`paf` looks for units in:
 
 * the repo root, for a repo that is one face or one family
 * each folder straight under `watchfaces/`, `watchapps/`, or `plugins/`, for a family or a face of its own
@@ -17,8 +17,8 @@ The three folders only sort faces, apps, and plugin apps, and a unit in any of t
 
 A face is a folder holding a `pebble.appinfo.json` at its own root.
 
-* **A face of its own:** the appinfo sits at the unit's root, and the face is named by the `name` in it.
-* **A family:** the unit has a `core/` folder for the code its faces share, and each folder beside `core/` holding an appinfo is a face, named by its folder.
+* **A Face of Its Own:** the appinfo sits at the unit's root, and the face is named by the `name` in it.
+* **A Family:** the unit has a `core/` folder for the code its faces share, and each folder beside `core/` holding an appinfo is a face, named by its folder.
 
 A face's name has to be unique across the whole repo, since commands like `paf build` take a face by name alone.
 
@@ -101,7 +101,7 @@ The unit's settings. `paf pin` writes `framework` and `commit` and leaves every 
 }
 ```
 
-**`framework`:** the framework tag the unit builds against. It has to be a framework 4 version tag, such as `v4.0.0`.
+**`framework`:** the framework tag the unit builds against. It has to be a version tag of framework 4 or later, such as `v4.0.0`, or of framework 6 or later for a unit holding a plugin app.
 
 **`commit`:** the commit the tag pointed at when it was pinned. If the tag later points somewhere else, `paf sync` stops rather than build against a framework nobody chose. `paf pin` records it, and so does the first `paf sync` when it is missing.
 
@@ -113,9 +113,9 @@ The unit's settings. `paf pin` writes `framework` and `commit` and leaves every 
 
 ## The Framework's Plugins
 
-Framework 4 ships these. List one under `plugins` to use it.
+The framework ships these. List one under `plugins` to use it.
 
-| Plugin | What `paf` runs from it |
+| Plugin | What `paf` Runs from It |
 | :-- | :-- |
 | `icons` | the `icons` generator and its check. `sources` is the folder of icon SVGs, from the unit |
 | `thumbnails` | the `thumbnails` and `theme-previews` generators and their checks, and the `pack-thumbnails` tool. `sets` names extra sets of panel pictures, each a folder from the face, as [the thumbnails plugin](../how/thumbnails-plugin.md#extra-sets-of-pictures) covers |

@@ -174,10 +174,10 @@ describe('readManifest', () => {
   });
 
   /** A map called picker-component writes theme-previews-picker-component.g.js, which the Clay component check takes for its own output. */
-  test.each(['component', 'picker-component'])('refuses the map name "%s", which ends in component', (name) => {
+  test.each(['component', 'picker-component'])('refuses the map name "%s", which is component or ends in -component', (name) => {
     const result = () => readManifest(JSON.stringify({ maps: { [name]: { 0: 'a.png' } } }), 'f.json');
 
-    expect(result).toThrow(/ends in component, so its file would end in -component\.g\.js/);
+    expect(result).toThrow(/is component or ends in -component, so its file would end in -component\.g\.js/);
   });
 
   /** One name under both keys writes two maps to one file, and whichever lands last wins. */
@@ -222,7 +222,7 @@ describe('readManifest with keys in a mapsByKey map', () => {
     return JSON.stringify({ mapsByKey: { 'scene-palette': { keys, previews } } });
   }
 
-  /** Horizon lists 8 palettes once for 11 scenes, so each scene's group has to get every option with its own folder in each path. */
+  /** A face can list 8 palettes once for 11 scenes, so each scene's group has to get every option with its own folder in each path. */
   test('reads a group per key with its name in every path', () => {
     const manifest = { mapsByKey: { 'scene-palette': { keys: { 1: 'shore', 0: 'ridge' }, previews: { 0: { emery: `shots/${KEY}/e.png`, gabbro: [`shots/${KEY}/g.png`] }, 1: `shots/${KEY}/mono.png` } } } };
 

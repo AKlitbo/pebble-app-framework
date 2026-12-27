@@ -32,7 +32,7 @@ A reading left out of a group that did arrive means the provider had none this t
 
 **A Failed Fetch.** The flag has to read exactly 1 for the current group to count, and a missing or malformed flag counts as a failure. On a failure the phone sends a status in place of the condition, which the watch only logs. The face keeps the last good temperature and condition rather than going blank. Any other group in the same message still applies.
 
-**Values That Cannot Be Right.** The current temperature, the high and low, the feels-like, and the dew point are each held to -99 to 199. So a corrupt value cannot overflow the 16-bit field the current one is kept in or draw as a five-digit number. One that arrives as the no-data value itself stays no data rather than becoming a real -99. The forecast strips' temperatures are kept as they arrive, since Open-Meteo, the one provider that sends strips, holds each column to that range on the phone. A change of unit holds them to it on the watch as well. Sunrise and sunset arrive as minutes past local midnight, and anything outside 0 to 1439 becomes -1, since no clock can show it. Text is cut to fit its field.
+**Values That Cannot Be Right.** The current temperature, the high and low, the feels-like, and the dew point are each held to -99 to 199. So a corrupt value cannot overflow the 16-bit field the current one is kept in or draw as a five-digit number. One that arrives as the no-data value itself stays no data rather than becoming a real -99. `weather_reading_apply` keeps the forecast strips' temperatures as they arrive, since the phone holds each column to that range, from an Open-Meteo fetch or a weather plugin. A change of unit holds them to it on the watch as well. Sunrise and sunset arrive as minutes past local midnight, and anything outside 0 to 1439 becomes -1, since no clock can show it. Text is cut to fit its field.
 
 **What the Return Value Means.** `weather_reading_apply` returns whether it kept anything, and stamps the time as the last sync only then. The store uses that return to decide on a redraw and a save, so a message that brought nothing usable costs neither.
 
@@ -64,7 +64,7 @@ Reading it as 23 hours ahead instead would put its first column tomorrow, and it
 
 The phone can stay out of reach for hours, and the strip on the watch stays with it. Each time the face reads a strip, the store works out how much of it has gone by and drops those columns from the front. [`forecast_age.c`](../../src/c/core/weather/forecast_age.c) does the counting.
 
-**Hourly.** A column is over once its whole step has gone by, so the column holding the current hour stays. With three hour columns starting at 15:00:
+**Hourly.** A column is over once its whole step has gone by, so the column holding the current hour stays. With three-hour columns starting at 15:00:
 
 ```
 at 17:59   2 h 59 min in, 10740 / 10800 = 0 columns over

@@ -37,6 +37,20 @@ const char *format = settings_str(SETTING_DATE_FORMAT);
 
 **A Face's Own Settings.** A setting only one face has goes in the same table with an id of `SETTING_COUNT` or more. The framework still fills in its default, cleans it, saves it, and carries it to and from the phone. It just has no typed read, so the face reads it straight off its own struct. A choice of the face's own takes its count from the page with `SETTINGS_COUNT(KEY)` when the page offers it, with `SETTINGS_COUNT_CHECKED(KEY, table_count)` when the C draws it from a table of its own, or from the face's own enum when the C decides the list. Any field of the face's own can take its default from the page with `SETTINGS_DEFAULT(KEY)`.
 
+**The Schema.** The schema names the persist key, the version, and the table. `SETTINGS_BLOB` sets the struct, its size, and the size it had in the first release that saved it:
+
+```c
+static const SettingsSchema s_schema = {
+    .key = FACE_SETTINGS_KEY,
+    .version = FACE_SETTINGS_VERSION,
+    SETTINGS_BLOB(s_settings, 25),
+    .fields = s_fields,
+    .field_count = ARRAY_LENGTH(s_fields),
+};
+```
+
+The 25 is that first size, written as a number. The Smallest Blob under [Loading at Launch](#loading-at-launch) covers what it does and how to find it.
+
 ### Counts from the Settings Page
 
 A choice's count is how many values the watch takes, and the list it counts is the settings page's options, since those are what the wearer can pick. So `paf build` reads the count off the page rather than having the face write it twice. Between the phone build and `pebble build` it loads the face's compiled page the way the phone builds it, with the face's features started, their page hooks run, and the page narrowed to its `providers` list. It loads the page once for each platform in the appinfo's `targetPlatforms`, or for every platform the SDK has when the appinfo lists none, since the SDK then builds them all. Then it writes `page/settings_page.h` into each sandbox:
@@ -54,7 +68,7 @@ A choice's count is how many values the watch takes, and the list it counts is t
 
 **Which Controls Count.** Every `select`, `radiogroup`, and `themePreview` on the page, sections included, whose option values are all whole numbers from 0 to 254, as numbers or as text holding only digits. A control with a text value, such as the date format or a provider, gets no count, and neither does one with a value past 254, since `enum_count` is a byte.
 
-**The Highest Value Plus One.** The count is not the number of options. A face that lists its themes 0, 3, 4, 7, 8, 1, 5, 2, 6 gets 9, and one that retires theme 2 from the middle of its list still gets a count that takes the last theme, so the number stays reserved.
+**The Highest Value plus One.** The count is not the number of options. A face that lists its themes 0, 3, 4, 7, 8, 1, 5, 2, 6 gets 9, and one that retires theme 2 from the middle of its list still gets a count that takes the last theme, so the number stays reserved.
 
 **The Largest Count Wins.** One pbw holds every platform the face targets, so the watch's table has to take the most any of them offers. A key with two controls, such as a rectangle-only and a round-only picker kept apart by Clay's `capabilities`, counts as the larger of the two. So does a page whose hooks offer one platform more choices than another. A key where any control has a text value gets no count at all. A key with an index, such as `SLOT_MODE[1]`, counts under `SLOT_MODE`.
 
@@ -70,21 +84,7 @@ A choice's count is how many values the watch takes, and the list it counts is t
 
 **Written for This Sandbox.** The header carries a fingerprint of the sandbox's `package.json` and everything under its `emit/`, and the waf build works it out again and compares. A sandbox without the header, one whose phone code was compiled again after it was written, or a header written by another version of `paf build`, which the header's `// format:` line names, stops the waf build with a line saying to build the face with `paf build`, so the C never takes its counts from a page the face no longer ships. The header also names the platforms the page was counted on, and the waf build stops on a platform it builds that the list lacks, such as one a newer SDK adds for a face with no `targetPlatforms`.
 
-**What Running the Page Costs.** The build runs the face's compiled `index.js` under node, with `startPebbleApp` swapped for a stand-in that records what the face hands it, and the phone's globals stubbed: a `Pebble` with a few calls, a `localStorage`, and the `message_keys` map. A face whose top-level code, or whose feature as it starts, reaches for anything else stops the build, which names the feature. Nothing calls `ready`, so no feature fetches. waf tracks the header by its contents, so a change to it rebuilds only the files that include it, with no `--clean`. The fingerprint changes with any change to the phone code, so those files compile again then too.
-
-**The Schema.** The schema names the persist key, the version, and the table. `SETTINGS_BLOB` sets the struct, its size, and the size it had in the first release that saved it:
-
-```c
-static const SettingsSchema s_schema = {
-    .key = FACE_SETTINGS_KEY,
-    .version = FACE_SETTINGS_VERSION,
-    SETTINGS_BLOB(s_settings, 25),
-    .fields = s_fields,
-    .field_count = ARRAY_LENGTH(s_fields),
-};
-```
-
-The 25 is that first size, written as a number. The Smallest Blob under [Loading at Launch](#loading-at-launch) covers what it does and how to find it.
+**What Running the Page Costs.** The build runs the face's compiled `index.js` under Node, with `startPebbleApp` swapped for a stand-in that records what the face hands it, and the phone's globals stubbed: a `Pebble` with a few calls, a `localStorage`, and the `message_keys` map. A face whose top-level code, or whose feature as it starts, reaches for anything else stops the build, which names the feature. Nothing calls `ready`, so no feature fetches. waf tracks the header by its contents, so a change to it rebuilds only the files that include it, with no `--clean`. The fingerprint changes with any change to the phone code, so those files compile again then too.
 
 ### Defaults from the Settings Page
 
@@ -112,10 +112,10 @@ A fresh watch holds each setting at its default until the phone sends a save, an
 - a key whose controls open on two values the phone reads differently on one platform, or a key a `KNOWN_*` entry keeps that opens on two values across the platforms, since the watch keeps one default for a key on every platform
 - a default for a key a `KNOWN_*` entry keeps that is the wrong kind for its field, text for a number or a number for text
 - a text default for a `KNOWN_*` entry whose UTF-8 does not fit its buffer with the end of the text, such as a date format over 15 bytes, which a fresh watch would cut short
-- a default for a `KNOWN_*` entry with a count of the framework's own, such as a vibe or the time format, that is past that count, since the watch holds no more choices than that whatever the page lists
+- a default for a `KNOWN_*` entry with a count of the framework's own, such as a vibe or the time format, that is at or past that count, since the watch holds no more choices than that whatever the page lists
 - an option on one of those entries that is at or past the framework's count, since a wearer who picks it gets the default back
 - an option on a text `KNOWN_*` entry whose UTF-8 does not fit its buffer with the end of the text, such as a date format option over 15 bytes, since a wearer who picks it gets only its start
-- a Goal Met Vibration option that is neither None, one of the letters, nor up to 40 whole milliseconds from 10 to 10000 separated by commas, since the watch would play a rhythm nobody wrote
+- a Goal Met Vibration option that is neither None, one of the letters, nor up to 40 durations separated by commas, each a whole number of milliseconds from 10 to 10000, since the watch would play a rhythm nobody wrote
 - a Custom Goal Met Vibration pick on a page with no `HEALTH_GOAL_VIBE_CUSTOM` row on the same watch, since the pick would stay quiet
 - a default on a counted key that is not a whole number below its count, which the watch would put back to the default and save again on every launch
 
@@ -197,14 +197,14 @@ flowchart TD
 
 ## Cleaning Each Value
 
-Flash can come back damaged, and a damaged byte in a theme number would otherwise send the face looking for a theme that does not exist. So every field is checked after a load:
+Flash can come back damaged, and a damaged byte in a theme number would otherwise send the face looking for a theme that does not exist. So `settings_init` checks every field after a load:
 
-* **A toggle** holding anything other than 0 or 1 goes back to its default.
-* **A choice** at or past the number of options goes back to its default.
-* **Text** has to end inside its buffer, hold no control bytes, and say something, unless its default is itself empty. Every byte from 0x20 up counts as text, so a city spelled with an accent keeps its UTF-8 bytes across a reboot rather than reading as damage.
-* **A colour** has to be opaque. Every colour the watch paints has both alpha bits set, so a byte without them came from damage rather than from the colour picker.
+* **A Toggle.** Anything other than 0 or 1 goes back to its default.
+* **A Choice.** One at or past the number of options goes back to its default.
+* **Text.** It has to end inside its buffer, hold no control bytes, and say something, unless its default is itself empty. Every byte from 0x20 up counts as text, so a city spelled with an accent keeps its UTF-8 bytes across a reboot rather than reading as damage.
+* **A Colour.** It has to be opaque. Every colour the watch paints has both alpha bits set, so a byte without them came from damage rather than from the colour picker.
 
-Anything repaired is saved back once, so the same repair does not run on every launch. The text check is `cstring_setting_is_clean`, in [`cstring_fit.h`](../../src/c/core/text/cstring_fit.h).
+It saves anything it repairs back once, so the same repair does not run on every launch. The text check is `cstring_setting_is_clean`, in [`cstring_fit.h`](../../src/c/core/text/cstring_fit.h).
 
 ## Settings across Several Keys
 
@@ -212,7 +212,7 @@ A persist key holds at most 256 bytes, and the watch saves only the first 256 by
 
 ## Taking Values from the Phone
 
-`settings_apply_inbox` walks the face's table and looks each key up in the incoming message. It only decodes. It hands back what moved and leaves saving and redrawing to the AppMessage layer, which [Talking to the Phone](talking-to-the-phone.md#what-happens-to-a-message) covers. A key in the message that is not in the table is ignored. Each type has its own checks on the way in.
+`settings_apply_inbox` walks the face's table and looks each key up in the incoming message. It only decodes. It hands back what moved and leaves saving and redrawing to the AppMessage layer, which [Talking to the Phone](talking-to-the-phone.md#what-happens-to-a-message) covers. A key in the message that is not in the table is ignored.
 
 **A Toggle or a Choice.** Each one reads through `tuple_number_or`, which takes the value whether the phone sent it as a number or as text holding only digits. Clay sends a select as text and a toggle as a number, and a face's own component can send either, so the type never decides whether a setting lands. Text holding anything but digits, such as an empty select, a word, `"-1"`, or `"3a"`, leaves the setting as it was, and so does a value of any other type. A choice past the end of its list becomes the default, so a theme of `"12"` on a face with 9 themes reads as the default theme. Digits too big for an `int32_t` count as past the end too, so they reset a choice the same way. A text setting takes only text and leaves a number alone.
 

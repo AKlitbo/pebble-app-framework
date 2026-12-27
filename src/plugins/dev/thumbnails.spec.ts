@@ -17,7 +17,7 @@ import { readDevHarness } from '../../tools/manifest/dev-switches.ts';
 import { checkBuild, cropPlan, cropShots, panelWalkOf, parseThumbnailArgs, pixelsOf, samePixels, shootSteps, stepsOnWatch } from './thumbnails.ts';
 import type { WalkIo } from './tap-walk.ts';
 
-/** Where a 1x2 and a 2x2 sit on Gridlock's screen when a panel is shown on its own. */
+/** Where a 1x2 and a 2x2 sit on a grid face's screen when a panel is shown on its own. */
 const SIZES = {
   '1x2': { crop: { left: 4, top: 94, width: 94, height: 40 } },
   '2x2': { crop: { left: 4, top: 72, width: 94, height: 83 } },

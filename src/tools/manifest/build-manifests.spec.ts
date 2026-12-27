@@ -69,8 +69,8 @@ describe('fillWscript', () => {
 
   /**
    * An app target that builds without -DBUILD_WATCHAPP compiles a face's launcher-only code out of
-   * it, which for Gridlock is the weather request it makes as it opens. The app then shows
-   * placeholders until the next half-hourly poll.
+   * it, such as a weather request it makes as it opens. The app then shows placeholders until the
+   * next half-hourly poll.
    */
   test.each([
     [true, 'WATCHFACE = True'],
@@ -282,7 +282,7 @@ describe('resolveTargets', () => {
     expect(result).toEqual([{ name: 'radar-array', watchface: true, menuIcon: undefined }]);
   });
 
-  /** Gridlock ships a watchface and a watchapp from one source, so both sandboxes must come back. */
+  /** A face can ship a watchface and a watchapp from one source, so both sandboxes must come back. */
   test('returns every target from a targets map', () => {
     const config = {
       ...makeConfig(),

@@ -43,7 +43,7 @@ sequenceDiagram
     AM->>Face: on_settings_changed, when anything moved
     AM->>Stores: unit changed, when it switched outside a restore
     AM->>Phone: a weather request, when the unit moved
-    AM->>Stores: weather, stock strip, calendar strip, coordinates
+    AM->>Stores: weather, the strips, album art, phone battery, now playing, coordinates
     AM->>Stores: inbox complete, once
   end
 ```
@@ -54,7 +54,7 @@ sequenceDiagram
 
 **Then the Reactions.** The face's `on_settings_changed` runs when any setting moved. A change of temperature unit tells the weather store, which converts the reading it holds. That is the wearer switching on the settings page, or a weather plugin's reading carrying another unit, as [Fetching the Weather](fetching-the-weather.md#from-a-pebble-app-plugin) covers. A restore does not, since the reading on the watch was already fetched in the restored unit. A change that affects the weather also queues a weather request.
 
-**Then the Readings.** Weather, the stock and calendar strips, and the coordinates each go to the store that registered for them. A part nobody registered for is skipped. They come after the settings, so a reading that brings its own unit lands in it as it is, after the reading it replaces was converted.
+**Then the Readings.** Weather, the stock, crypto, calendar, and readings strips, the readings icons, the album art, the phone's battery, now playing, and the coordinates each go to the store that registered for them. A part nobody registered for is skipped. They come after the settings, so a reading that brings its own unit lands in it as it is, after the reading it replaces was converted.
 
 **Inbox Complete Comes Last.** Once every part of the message is handled, the layer runs each function on its inbox complete list, described below.
 
@@ -62,7 +62,7 @@ sequenceDiagram
 
 Each part of a message has one handler slot, set with an `appmessage_on_*` call, and setting it again replaces the one before. The stores register their own when they start live, so a face that starts a store gets that store's messages with no code of its own.
 
-**Only for the Length of the Call.** Everything a handler is given points into the inbox, which the SDK reuses for the next message. A handler copies whatever it keeps. The stock, calendar, and readings strips and the readings icons go over raw because each store owns its format and decodes it itself, which [The Message Formats](message-formats.md) covers.
+**Only for the Length of the Call.** Everything a handler is given points into the inbox, which the SDK reuses for the next message. A handler copies whatever it keeps. The stock, crypto, calendar, and readings strips, the readings icons, and the album art go over raw because each store owns its format and decodes it itself, which [The Message Formats](message-formats.md) covers.
 
 **Work for the End of a Message.** One message can reach a store through more than one handler, such as a unit change landing beside the weather. A store adds a function with `appmessage_add_inbox_complete`, and the layer runs it once after the whole message, so the store can redraw and save once. [The Weather Store](weather-store.md#one-redraw-and-one-save-per-message) shows it in use. Unlike the handler slots, this is a list, so several stores can each add one. It holds four, runs them in the order they were added, ignores a function added twice, and logs an error if a fifth is turned away. The list itself is a small fixed array its owner provides, so nothing is allocated.
 
@@ -81,7 +81,7 @@ The face names the key, the most bytes the text takes with its end, a provider t
 
 ## Sending, One at a Time
 
-AppMessage lets the watch have one message on its way at a time, and a second send started before the first is answered fails. The watch sends a weather, stock, or calendar request, its settings reply, and the short reply that only says whether it booted empty, and all of them go through one queue:
+AppMessage lets the watch have one message on its way at a time, and a second send started before the first is answered fails. The watch sends a weather, stock, crypto, calendar, phone battery, now playing, or readings request, its settings reply, and the short reply that only says whether it booted empty, and all of them go through one queue:
 
 ```mermaid
 flowchart TD
@@ -148,7 +148,7 @@ The build reads which features the face's compiled phone code passes `startPebbl
 
 **The Fields the Build Fills In.** The build writes `sdkVersion` as `"3"` and `enableMultiJS` as `true` for a face that leaves them out, and stops on a face that turns `enableMultiJS` off, since the SDK then leaves the phone code out of the pbw. It adds `location` to the face's `capabilities` when the keys hold `WEATHER_REQUEST`, since the weather may look the wearer up by GPS, and `configurable` when the phone code calls `startPebbleApp`, since that is what builds the settings page. A face that reads Pebble Health still lists `health` itself, and the build then lists the `Health` permission for it. A plugin app has no watch code, so the build adds no keys and fills in none of these for it, as [Plugin Apps](plugin-apps.md) covers.
 
-**What a Face Deletes.** A face that lists the keys the build adds can delete them from `messageKeys`, and builds with `--clean` once:
+**What a Face Deletes.** A face that lists the keys the build adds can delete them from `messageKeys`, and the sandbox builds clean on its own once its keys change:
 
 * `WEATHER_REQUEST`, `WEATHER_TEMPERATURE`, `WEATHER_CONDITIONS`, and `WEATHER_OK` when it passes `weather` or sets `PLUGIN_WEATHER`.
 * `STOCK_STRIP` and `STOCK_REQUEST` for `PLUGIN_STOCKS`, and `CALENDAR_STRIP` and `CALENDAR_REQUEST` for `PLUGIN_CALENDAR`.
@@ -170,4 +170,4 @@ A face lists its message keys in its appinfo, the build adds the ones its featur
 
 **The Settings Pair Comes Together.** The phone asks for the watch's settings with `SETTINGS_REQUEST`, and the watch answers with `SETTINGS_FRESH` to say whether it booted with nothing saved. That flag is how the phone knows to put the wearer's settings back after a reinstall, rather than copying the watch's defaults over them, so the build stops on either key without the other. A face with no settings of its own can leave both out. The phone then never asks for the watch's settings, and a save from the page still lands. A face that keeps a plugin source choice is the exception, since the choice only reaches the phone in the settings reply, so the build adds both for it.
 
-**Refused before the Build Starts.** The build checks every one of these sets before it writes any sandbox or compiles the phone code, and its refusal names the face. The `#error`s in `appmessage_features.h` say the same, for a build run some other way.
+**Refused before the Watch Code Builds.** The build checks a set no feature can complete before it writes any sandbox or compiles the phone code, and a set a feature can complete once the features are read, as When the Keys Are Checked above covers. Its refusal names the face. The `#error`s in `appmessage_features.h` say the same, for a build run some other way.

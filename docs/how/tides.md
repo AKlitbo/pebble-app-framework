@@ -19,19 +19,22 @@ It lives in [`tide.h`](../../src/c/core/clock/tide.h) and [`tide.c`](../../src/c
 The level starts as a triangle, rising in a straight line over the first half of the cycle and falling back over the second. The code doubles the phase and folds it back at the turn, so `climb` runs from 0 up to the length of the cycle and back down:
 
 ```c
-int64_t twice = (int64_t)phase(minutes) * 2;
-int64_t climb = twice < TIDE_PERIOD_MIN ? twice : 2 * TIDE_PERIOD_MIN - twice;
+int32_t twice = phase(minutes) * 2;
+int32_t climb = twice < TIDE_PERIOD_MIN ? twice : 2 * TIDE_PERIOD_MIN - twice;
 ```
 
 Then the code eases the triangle so the water slows into each turn:
 
 ```c
-int64_t cube = (int64_t)TIDE_PERIOD_MIN * TIDE_PERIOD_MIN * TIDE_PERIOD_MIN;
+int32_t square = climb * climb;
+int32_t scale = 100 * (3 * TIDE_PERIOD_MIN - 2 * climb);
+int32_t part = ((square % TIDE_PERIOD_MIN) * scale + TIDE_HALF_CUBE) / TIDE_PERIOD_MIN;
+int32_t over_period = (square / TIDE_PERIOD_MIN) * scale + part;
 
-return (int)((100 * climb * climb * (3 * TIDE_PERIOD_MIN - 2 * climb) + cube / 2) / cube);
+return (int)(over_period / (TIDE_PERIOD_MIN * TIDE_PERIOD_MIN));
 ```
 
-That is the smoothstep curve, 3t² − 2t³, with t as `climb` over the length of the cycle, scaled to run from 0 to 100. It is exact at 0, 50, and 100, so low and high water really do reach the ends. In between it flattens both turns and steepens the middle. The code works the whole curve out in one go and rounds once at the end, so the level moves at most one point a minute, and it holds at 0 for 31 minutes a cycle and at 100 for 30, centred on each turn. The product on top runs past 40 billion, which is why it is done in 64 bits. The chart shows a cycle hour by hour. The pointed line is the triangle, `climb` as a share of the cycle out of 100, and the rounder one is the level the code returns:
+That is the smoothstep curve, 3t² − 2t³, with t as `climb` over the length of the cycle, scaled to run from 0 to 100. It is exact at 0, 50, and 100, so low and high water really do reach the ends. In between it flattens both turns and steepens the middle. The code works the whole curve out in one go and rounds once at the end, so the level moves at most one point a minute, and it holds at 0 for 31 minutes a cycle and at 100 for 30, centred on each turn. Done as one multiply over the cube, the product on top would run past 40 billion. So the code divides by the cycle's length first and then by its square, which gives the same whole number and keeps every step under 400 million, inside 32 bits. The half cube that does the rounding goes in before the first division, since added any later the steps round down first and high water lasts only a few minutes. The chart shows a cycle hour by hour. The pointed line is the triangle, `climb` as a share of the cycle out of 100, and the rounder one is the level the code returns:
 
 ```mermaid
 xychart-beta
@@ -56,7 +59,7 @@ Sailors have a rule of thumb for the same shape, the rule of twelfths. It says t
 
 **Other Kinds of Coast.** This is two equal tides a day, which is what much of the Atlantic gets. Some coasts, such as parts of the Gulf of Mexico, get one tide a day, and others, such as the Pacific coast of North America, get two of different heights. Up a river the flood is often shorter than the ebb.
 
-None of that shows on a picture of a boat, and leaving it out keeps the whole thing to two short functions in whole-number maths.
+None of that shows on a picture of a boat, and leaving it out keeps the whole thing to two short functions in whole-number math.
 
 ## Using It in a Face
 

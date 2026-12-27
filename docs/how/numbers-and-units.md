@@ -1,8 +1,8 @@
 # Numbers and Units
 
-A face draws bars, gauges, and graphs, and shows readings in the wearer's own units. The framework gives it the maths behind those: how full a goal bar is, how many cells of a battery gauge to light, which row a reading sits on in a graph, a walked distance in kilometres or miles to a tenth, and a wind speed in km/h, mph, knots, or m/s. None of it uses floating point. Float maths pulls library code into the app, and the watch's `snprintf` cannot print a float anyway (see [Fitting Text](fitting-text.md)), so every sum here multiplies before it divides and stays in whole numbers.
+A face draws bars, gauges, and graphs, and shows readings in the wearer's own units. The framework gives it the math behind those: how full a goal bar is, how many cells of a battery gauge to light, which row a reading sits on in a graph, a walked distance in kilometres or miles to a tenth, and a wind speed in km/h, mph, knots, or m/s. None of it uses floating point. Float math pulls library code into the app, and the watch's `snprintf` cannot print a float anyway (see [Fitting Text](fitting-text.md)), so every sum here multiplies before it divides and stays in whole numbers.
 
-The maths lives in `src/c/core/math/`, in [`pct.h`](../../src/c/core/math/pct.h), [`scale.h`](../../src/c/core/math/scale.h), and [`series.h`](../../src/c/core/math/series.h), and the conversions in `src/c/core/units/`, in [`distance.h`](../../src/c/core/units/distance.h) and [`wind.h`](../../src/c/core/units/wind.h). They are in `c/core` (see [Where the Code Lives](index.md#where-the-code-lives)), so they take plain numbers and give plain numbers back, never a `GRect` or a reading from the watch.
+The math lives in `src/c/core/math/`, in [`pct.h`](../../src/c/core/math/pct.h), [`scale.h`](../../src/c/core/math/scale.h), and [`series.h`](../../src/c/core/math/series.h), and the conversions in `src/c/core/units/`, in [`distance.h`](../../src/c/core/units/distance.h) and [`wind.h`](../../src/c/core/units/wind.h). They are in `c/core` (see [Where the Code Lives](index.md#where-the-code-lives)), so they take plain numbers and give back plain numbers or text, never a `GRect` or a reading from the watch.
 
 ## How Far to a Goal
 
@@ -33,7 +33,7 @@ level = clamp_int(level, 0, 100);
 int filled = (level * segments + 99) / 100;
 ```
 
-On a five cell battery gauge, 1% and 20% each light one cell, 21% lights two, and only 100% lights all five. Rounding down would show an empty gauge on a battery with 19% left. A level outside 0 to 100 is pinned first, so a stray reading cannot light a sixth cell.
+On a five cell battery gauge, 1% and 20% each light one cell, 21% lights two, and 81% to 100% light all five. Rounding down would show an empty gauge on a battery with 19% left. A level outside 0 to 100 is pinned first, so a stray reading cannot light a sixth cell.
 
 The rest of [`scale.h`](../../src/c/core/math/scale.h) and [`series.h`](../../src/c/core/math/series.h) covers the other sums a chart needs, such as pinning a value to a range, splitting a strip into cells, placing a reading on a graph's rows, and the lowest, highest, and latest real reading in a history with gaps.
 

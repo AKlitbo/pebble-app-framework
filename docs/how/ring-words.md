@@ -24,7 +24,7 @@ The files are committed, and `paf check` reports one that no longer matches its 
 
 **Space to Z.** A pack holds the characters from space to `Z`, which covers capitals, digits, and most punctuation. A word is written in capitals, and a character past `Z` is left out of it. A font comes to about 1.5 to 7 KB.
 
-**TrueType Only.** The outlines are read straight from the font file's `glyf` table, so an `.otf` with PostScript outlines is refused. A variable font packs at its default weight.
+**TrueType Only.** The generator reads the outlines straight from the font file's `glyf` table, so it refuses an `.otf` with PostScript outlines. A variable font packs at its default weight.
 
 ## Drawing a Word
 
@@ -49,6 +49,6 @@ ring_word_draw(ctx, &s_title, RESOURCE_ID_RING_LETTERS, "WEATHER", place, GColor
 
 A word's picture holds four levels for each pixel, four pixels to a byte, in a box around the word. A ten letter label at size 13 takes under 1 KB of heap. It is made again only when the text, the font, or the place changes.
 
-**When the Heap Is Short.** A letter that finds no room is left out and the rest still draw. The word is tried again ten paints later, rather than on every one, since each try reads every letter from flash.
+**When the Heap Is Short.** `ring_word_draw` leaves out a letter that finds no room, and the rest still draw. It tries the word again ten paints later, rather than on every one, since each try reads every letter from flash.
 
 `ring_word_free` gives the picture back, for a change of layout and for closing the face.

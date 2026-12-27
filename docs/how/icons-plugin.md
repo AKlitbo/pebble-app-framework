@@ -54,7 +54,7 @@ An app can hold 256 resources at most, and a set such as the 28 phases of the mo
 }
 ```
 
-The generator still draws each PNG, then packs the set into `resources/icons/moons-sm.g.bin` and lists that one file as `ICONS_MOONS_SM`. The icons in it have no resource id of their own. The C code asks for one by its place in `icons.json`, counting from 0, with `ICON_IN_PACK(RESOURCE_ID_ICONS_MOONS_SM, 3)`, as [Icons from a Pack](icons.md#icons-from-a-pack) covers. A pack holds up to 255 icons of any sizes, and 64 KB in all. Its name takes small letters, digits, and dashes.
+The generator still draws each PNG, then packs the set into `resources/icons/moons-sm.g.bin` and lists that one file as `ICONS_MOONS_SM`. The icons in it have no resource id of their own. The C code asks for one by its place among that pack's icons in `icons.json`, counting from 0, with `ICON_IN_PACK(RESOURCE_ID_ICONS_MOONS_SM, 3)`, as [Icons from a Pack](icons.md#icons-from-a-pack) covers. A pack holds up to 255 icons of any sizes, and 64 KB in all. Its name takes small letters, digits, and dashes.
 
 **White Icons Only.** A pack keeps how see-through each pixel is and nothing else, which is all a white icon has. The generator stops on an icon with a colour of its own.
 
@@ -64,11 +64,11 @@ The generator still draws each PNG, then packs the set into `resources/icons/moo
 
 ## Drawing an SVG into a PNG
 
-Before sharp draws an SVG, the generator makes its glyph white. Every `fill`, `stroke`, or `color` written as black becomes white, whether as an attribute or inside a `style`. An SVG whose root sets no fill gets a white fill on the root, and a white stroke too when the root sets no stroke either, which is the colour any shape without its own colour takes. A root that sets no `color` gets a white one, so a glyph drawn with `currentColor` comes out white. A colour the root sets in its `style` counts the same as an attribute, and each white attribute goes on only when the root does not already set it, since a second attribute of one name is an SVG sharp refuses. A root that already sets a fill, such as `fill="none"` on an outline icon, is left alone so the outline stays open rather than filling in solid. The change is a text replace on the SVG rather than a parsed document, so a colour set any other way, such as in a stylesheet or as a grey, comes through as drawn.
+Before `sharp` draws an SVG, the generator makes its glyph white. Every `fill`, `stroke`, or `color` written as black becomes white, whether as an attribute or inside a `style`. An SVG whose root sets no fill gets a white fill on the root, and a white stroke too when the root sets no stroke either, which is the colour any shape without its own colour takes. A root that sets no `color` gets a white one, so a glyph drawn with `currentColor` comes out white. A colour the root sets in its `style` counts the same as an attribute, and each white attribute goes on only when the root does not already set it, since a second attribute of one name is an SVG `sharp` refuses. A root that already sets a fill, such as `fill="none"` on an outline icon, is left alone so the outline stays open rather than filling in solid. The change is a text replace on the SVG rather than a parsed document, so a colour set any other way, such as in a stylesheet or as a grey, comes through as drawn.
 
-sharp then scales the drawing to fit the box `icons.json` gives, keeping its shape, and fills the rest of the box with clear pixels. A tall glyph in a square box sits centred, with clear space either side.
+Next, `sharp` scales the drawing to fit the box `icons.json` gives, keeping its shape, and fills the rest of the box with clear pixels. A tall glyph in a square box sits centred, with clear space either side.
 
-**Trimming to the Glyph.** Some SVGs draw a small glyph in the middle of a large empty canvas, so it comes out smaller than its neighbours at the same size. An icon marked `trim` is first drawn into a 240 pixel square and cropped to the pixels more than about six percent visible, and only then fitted to its box, so the glyph itself fills it:
+**Trimming to the Glyph.** Some SVGs draw a small glyph in the middle of a large empty canvas, so it comes out smaller than its neighbours at the same size. The generator draws an icon marked `trim` into a 240 pixel square first, crops it to the pixels more than about six percent visible, and only then fits it to its box, so the glyph itself fills it:
 
 ```json
 "weather-hilo-up": { "svg": "weather/direction-up", "size": [14, 14], "trim": true }
@@ -102,13 +102,13 @@ The cost is that a mistyped SVG name on an icon that already has a PNG only warn
 
 ## The Media List
 
-Once the PNGs are drawn, the generator writes one bitmap entry per icon into the `resources.media` list in the face's `pebble.appinfo.json`, which `paf build` turns into the face's `package.json`:
+Once the PNGs are drawn, the generator writes one bitmap entry per icon, and one raw entry per pack in place of its icons, into the `resources.media` list in the face's `pebble.appinfo.json`, which `paf build` turns into the face's `package.json`:
 
 ```json
 { "type": "bitmap", "name": "ICON_BLUETOOTH", "file": "icons/bluetooth.png" },
 ```
 
-**The Icon Block Is Rebuilt Whole.** Any bitmap or `.g.bin` pack whose file sits under an `icons/` folder counts as one of the plugin's, and the whole set is replaced from `icons.json`, in its order. An icon taken out of `icons.json` leaves the list, and so does a bitmap added there by hand under `icons/`. Its PNG stays on disk until it is deleted by hand, but nothing packs it.
+**The Icon Block Is Rebuilt Whole.** Any bitmap or `.g.bin` pack whose file sits under an `icons/` folder counts as one of the plugin's, and the generator replaces the whole set from `icons.json`, in its order. An icon taken out of `icons.json` leaves the list, and so does a bitmap added there by hand under `icons/`. The icon's PNG stays on disk until someone deletes it, but nothing packs it.
 
 **Hand Edits That Survive.** An icon the list already had keeps any extra field written on it, such as `targetPlatforms` to ship it on one watch only, or a `memoryFormat`. Running the generator again on a face that has not changed writes the same bytes.
 
@@ -116,6 +116,6 @@ Once the PNGs are drawn, the generator writes one bitmap entry per icon into the
 
 `paf check` builds each face's media list again from its `icons.json`, in memory, and compares it with the committed appinfo. An icon added to `icons.json` without a fresh `paf gen` would leave the C code with no resource id for it and the face would not build, so the check names the face and the `paf gen <face> icons` line that fixes it. It also reports a face that has an `icons.json` but no media list to write into.
 
-It then reads the width and height out of each committed PNG's header and compares them with the size `icons.json` asks for. The generator draws every icon at exactly its size, so a PNG of another size was drawn before `icons.json` changed, and it would ship the old icon at the old size inside a box laid out for the new one. A missing PNG and a file that is not a PNG are reported too, each on its own line with the `paf gen <face> icons` line that fixes it. A pack is compared the same way, by the sizes it holds and their order, since the watch asks for a packed icon by its place. A stale media list is reported alone, since the same `paf gen` fixes the PNGs with it. The check reads only JSON and the PNG headers, so it needs no sources folder and no image library, and runs anywhere the unit does, CI included.
+`paf check` then reads the width and height out of each committed PNG's header and compares them with the size `icons.json` asks for. The generator draws every icon at exactly its size, so a PNG of another size was drawn before `icons.json` changed, and it would ship the old icon at the old size inside a box laid out for the new one. A missing PNG and a file that is not a PNG are reported too, each on its own line with the `paf gen <face> icons` line that fixes it. A pack is compared the same way, by the sizes it holds and their order, since the watch asks for a packed icon by its place. A stale media list is reported alone, since the same `paf gen` fixes the PNGs with it. The check reads only JSON and the PNG headers, so it needs no sources folder and no image library, and runs anywhere the unit does, CI included.
 
 It cannot see an icon pointed at a different SVG or a changed `trim`, since both keep the PNG's size and the sources are not in the repo. Run `paf gen <face> icons` after any edit to `icons.json` to keep the two in step. [Commands](../paf/commands.md#paf-check) covers `paf check` itself.

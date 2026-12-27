@@ -73,9 +73,9 @@ The fonts are named by slot rather than held as loaded fonts, which lets a zone 
 
 **Making a Draw Slot.** It becomes a plain `Layer` at the slot's frame, carrying its slot number. When Pebble draws it, the engine calls the face's paint function with the layer's own bounds and the slot's data pointer. The bounds start at 0,0, so the paint function draws in the slot's own space, and anything it draws past the frame is clipped.
 
-**Stacking.** Each layer is added on top of the window's root layer as it is made, so the first slot sits at the bottom and the last on top. A backdrop goes first and the text after it. A layer the face adds before `engine_init`, such as a background picture, sits under every slot.
+**Stacking.** The engine adds each layer on top of the window's root layer as it makes it, so the first slot sits at the bottom and the last on top. A backdrop goes first and the text after it. A layer the face adds before `engine_init`, such as a background picture, sits under every slot.
 
-**Running out of Memory.** A layer that cannot be created leaves its slot empty rather than crashing. The rest of the screen still draws, and a repaint skips the empty slot. This matters most on a rebuild, which runs on every settings save while the heap is at its fullest.
+**Running Out of Memory.** A layer that cannot be created leaves its slot empty rather than crashing. The rest of the screen still draws, and a repaint skips the empty slot. This matters most on a rebuild, which runs on every settings save while the heap is at its fullest.
 
 Once every layer exists, the engine repaints all of them so the first frame has real text in it.
 

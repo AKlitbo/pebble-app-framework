@@ -1,10 +1,10 @@
 # The Thumbnails Plugin
 
-The `thumbnails` plugin puts real pictures on a face's settings page as base64 data URLs. It does two jobs, each with its own generator and check. The first puts a picture of each panel on a face with a layout editor, so a drag and drop grid or a slot editor shows each panel the way it looks on the watch rather than as an emoji on a coloured tile. The second puts a picture of each theme beside the theme picker, so a wearer sees the palette before they choose it. Neither draws the pictures. They are made outside the framework and committed with the face.
+The `thumbnails` plugin puts real pictures on a face's settings page as base64 data URLs, each kind with its own generator and check. It puts a picture of each panel on a face with a layout editor, so a drag and drop grid or a slot editor shows each panel the way it looks on the watch rather than as an emoji on a coloured tile. It also puts a picture of each theme under the theme picker, so a wearer sees the palette before they choose it. Neither draws the pictures. They are made outside the framework and committed with the face.
 
 The panel generator is [`embed-thumbnails.ts`](../../src/plugins/thumbnails/embed-thumbnails.ts) with the check [`check-thumbnails.ts`](../../src/plugins/thumbnails/check-thumbnails.ts), and the theme-preview generator is [`embed-theme-previews.ts`](../../src/plugins/thumbnails/embed-theme-previews.ts) with the check [`check-theme-previews.ts`](../../src/plugins/thumbnails/check-theme-previews.ts), all registered in the plugin's [`package.json`](../../src/plugins/thumbnails/package.json). Both encode through [`data-url.ts`](../../src/plugins/thumbnails/data-url.ts). The lookup an editor runs for a panel picture is [`thumbs.ts`](../../src/ts/clay/builder/ts/shared/thumbs.ts). [The Settings Page](settings-page.md#a-faces-own-builder) covers how the editors themselves are written and bundled.
 
-Most of this page is about the panel pictures. [Theme Previews](#theme-previews) at the end covers the second job, which is simpler.
+Most of this page is about the panel pictures. [Theme Previews](#theme-previews) at the end covers the theme pictures, which are simpler.
 
 ## Turning It On
 
@@ -18,7 +18,7 @@ A unit lists the plugin under `plugins` in its `paf.config.json`. With no settin
 }
 ```
 
-Its one setting is `sets`, which names extra sets of panel pictures, as [Extra Sets of Pictures](#extra-sets-of-pictures) covers. The plugin's `paf` key offers a `thumbnails` generator, with `resources/thumbnails` as its `when`, and adds its check to `paf check`. So `paf gen <face> all` runs the generator only for a face that has the folder, and `paf gen <face> thumbnails` runs it on its own. A family lists the plugin once, and each face in it that keeps a folder gets its own generated file. [`paf gen`](../paf/commands.md#paf-gen) and [Generators](../paf/workflows.md#generators) cover how the generators are found and ordered.
+Its one setting is `sets`, which names extra sets of panel pictures, as [Extra Sets of Pictures](#extra-sets-of-pictures) covers. The plugin's `paf` key offers a `thumbnails` generator, with `resources/thumbnails` as its `when`, and a `theme-previews` generator, with `resources/theme-previews.json` as its `when`. It adds both checks to `paf check`, and offers the `pack-thumbnails` tool, as [Packing the Pictures](#packing-the-pictures) covers. So `paf gen <face> all` runs each generator only for a face that has its folder or file, and `paf gen <face> thumbnails` runs the panel one on its own. A family lists the plugin once, and each face in it that keeps a folder gets its own generated file. [`paf gen`](../paf/commands.md#paf-gen) and [Generators](../paf/workflows.md#generators) cover how the generators are found and ordered.
 
 ## What a Face Provides
 
@@ -58,7 +58,7 @@ module.exports = {
 
 **The Same File Every Run.** Rows follow the order of the module list, and each row's sizes are sorted, so an unchanged folder writes the same file byte for byte. A diff of the committed file shows only the pictures that really changed.
 
-**Nothing Is Written on a Problem.** Every PNG is matched before anything is written. A PNG whose slug no panel claims, or whose size the face does not list, stops the run. So does a panel with no picture at all, and so do two panels sharing one slug, which would hand both the same pictures and leave one of them blank. The run names each file or slug at fault, and for a PNG says whether its name matches no panel, has no size after the panel's name, or carries a size the face does not list. It leaves the committed file as it was, rather than replacing a good file with a broken one.
+**Nothing Is Written on a Problem.** The generator matches every PNG before it writes anything. A PNG whose slug no panel claims, or whose size the face does not list, stops the run. So does a panel with no picture at all, and so do two panels sharing one slug, which would hand both the same pictures and leave one of them blank. The run names each file or slug at fault, and for a PNG says whether its name matches no panel, has no size after the panel's name, or carries a size the face does not list. It leaves the committed file as it was, rather than replacing a good file with a broken one.
 
 **One Picture Is Enough.** A panel counts as covered once it has a picture at any size. Most panels fit only one or two of the sizes a face offers, so asking for every size would fail every face. The cost is that a panel offered at a size it has no picture for is not caught here. The editor shows its emoji tile at that size instead.
 
@@ -238,7 +238,7 @@ buildConfig({
 }
 ```
 
-The entries outside `maps` are the main map, which goes to `theme-previews.g.js` as above. Each named map goes to a file of its own, `src/pkjs/clay/theme-previews-<name>.g.js`, so `layout` writes `theme-previews-layout.g.js`. A map's name lands in that file name, so it is lowercase letters and digits, with dashes between words. It cannot end in `component`, since a file ending in `-component.g.js` is a Clay component's generated output, and the check leaves such a file alone. A face imports the map it wants and hands it to that picker's `previews`:
+The entries outside `maps` are the main map, which goes to `theme-previews.g.js` as above. Each named map goes to a file of its own, `src/pkjs/clay/theme-previews-<name>.g.js`, so `layout` writes `theme-previews-layout.g.js`. A map's name lands in that file name, so it is lowercase letters and digits, with dashes between words. It cannot be `component` or end in `-component`, since a file ending in `-component.g.js` is a Clay component's generated output, and the check leaves such a file alone. A face imports a map and hands it to that picker's `previews`:
 
 ```ts
 import themePreviews from './clay/theme-previews.g';
@@ -298,7 +298,7 @@ import scenePalettePreviews from './clay/theme-previews-scene-palette.g';
 
 That writes byte for byte the file the same map writes in full, with a block under `"0"` whose paths read `previews/hills/…` and a block under `"1"` whose paths read `previews/coast/…`. A map that holds either `keys` or `previews` is read this way, and has to hold both and nothing else. At least one path has to hold `{key}`, written exactly so, since without it every key gets the same pictures. A near miss such as `{Key}` stops the run, and so does `{key}` anywhere outside such a map, since nothing would swap it. A key's name has to be a string with no spaces at either end. The form only works under `mapsByKey`, so `keys` or `previews` in a map under `maps` stops the run too. A missing picture names the option, the key, and the path with the name swapped in, so it says which key's folder is short. `paf check` compares every key's pictures the same way.
 
-A value under `mapsByKey` that is a path rather than a block is refused, since the picker would find no shots under any value of the other control. So is a name under both `maps` and `mapsByKey`, a `maps` or `mapsByKey` that names no map, an empty map, and an empty block. A manifest with no `maps` or `mapsByKey` is the main map alone and writes `theme-previews.g.js` even when it is empty. One that holds only named maps writes no main file. `maps` and `mapsByKey` are the two keys the manifest keeps for itself, so a picker cannot carry an option whose value is either word. Inside a `mapsByKey` map, `keys` and `previews` are kept the same way, so the other control cannot have a value called either word.
+The generator refuses a value under `mapsByKey` that is a path rather than a block, since the picker would find no shots under any value of the other control. It also refuses a name under both `maps` and `mapsByKey`, a `maps` or `mapsByKey` that names no map, an empty map, and an empty block. A manifest with no `maps` or `mapsByKey` is the main map alone and writes `theme-previews.g.js` even when it is empty. One that holds only named maps writes no main file. `maps` and `mapsByKey` are the two keys the manifest keeps for itself, so a picker cannot carry an option whose value is either word. Inside a `mapsByKey` map, `keys` and `previews` are kept the same way, so the other control cannot have a value called either word.
 
 **Loading Only When the Page Opens.** A `themePreview` item's `previews`, and `buildConfig`'s `theme.previews`, can be a function in place of the map, and the framework calls it each time the settings page opens. A face that requires the generated file inside the function loads the pictures only then, rather than every time the phone code starts:
 
@@ -322,7 +322,7 @@ The require has to sit inside the function. An `import` at the top of `config.ts
 
 Base64 writes every three bytes as four characters, so the generated file is about a third larger than the pictures it holds. 73 pictures at about 51 KB come to a file of about 72 KB, and [packing them](#packing-the-pictures) usually takes a third of that back. Each extra set adds its own pictures on top, so a set that redraws every panel costs about as much again as the main file, and the page that carries them all opens more slowly.
 
-Theme previews run larger, since each is a whole-watch shot and a theme can carry a day and a night one. A set of eight themes with both comes to roughly 80 to 100 KB. A face that carries a set per platform ships every platform's shots in the one file, so two platforms roughly double it. The whole settings page goes to the phone as one data URL, so a face that finds the page slow or refusing to open can drop to a single shot per theme, which about halves it.
+Theme previews run larger, since each is a whole-watch shot and a theme can carry a day and a night one. A set of eight themes with both comes to roughly 80 to 100 KB. A face that carries a set per platform ships every platform's shots in the one file, so two platforms roughly double it. The whole settings page goes to the phone as one data URL, so a face whose page opens slowly or not at all can drop to a single shot per theme, which roughly halves the file.
 
 **In the Phone Code.** The generated file is part of the face's phone code. It ships in every download of the face, and loads every time the phone code starts unless the face requires it inside a previews function. None of it reaches the watch, since the PNGs are not listed as watch resources and the watch never runs the phone code.
 
@@ -330,7 +330,7 @@ Theme previews run larger, since each is a whole-watch shot and a theme can carr
 
 ## What `paf check` Catches
 
-The check runs the generator in memory for every face in the unit and compares the result with the committed file, without writing anything. It reports, one line per face and problem:
+The panel check runs the generator in memory for every face in the unit and compares the result with the committed file, without writing anything. It reports, one line per face and problem:
 
 * a committed file that differs from what the generator would write now, such as after a new picture, a new panel, a renamed label, or a changed order, with the `paf gen <face> thumbnails` line that fixes it
 * a PNG that names no panel, one named for a panel with no size after it, or one at a size the face does not list, which names the size and the sizes the face does list
@@ -340,7 +340,7 @@ The check runs the generator in memory for every face in the unit and compares t
 * a set whose folder is not there, and a PNG in a set that names no panel, has no size, or carries a size the face does not list, named by its path in the set folder. A panel missing from a set is not reported, since it shows its main picture
 * a face that cannot be checked at all, such as one missing its `module-meta.ts` or its `thumbnailSizes`, with the reason
 
-The build never runs the generator, so the committed file is all the page ever sees. A re-shot picture without a fresh `paf gen` ships the old one, and this check is what catches it.
+The build never runs the generator, so the committed file is all the page ever sees. A re-shot picture without a fresh `paf gen` ships the old one, and this check is what catches it. The theme-preview check runs beside it, as What `paf check` Catches under [Theme Previews](#theme-previews) covers.
 
 ```
 $ paf check
@@ -349,4 +349,5 @@ Clay components: every face is current
 Ring letters: every face is current
 icons: every face is current
 thumbnails: every face is current
+theme previews: every face is current
 ```

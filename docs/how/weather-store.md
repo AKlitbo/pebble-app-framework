@@ -21,7 +21,7 @@ seed.cond = "CLEAR";
 weather_store_init((WeatherConfig){.live = false}, &seed);
 ```
 
-A store started with `live` false keeps its seed and takes nothing from the phone, even one the face started live before. It draws the seed exactly as written, so write the temperatures in the wearer's unit.
+A store started with `live` false keeps its seed and takes nothing from the phone, even one the face started live before. It keeps the seed exactly as written, and the face draws it that way, so write the temperatures in the wearer's unit.
 
 ## From Launch to the First Reading
 

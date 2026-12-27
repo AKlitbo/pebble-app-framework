@@ -1,6 +1,6 @@
 # Vibrations
 
-A face built on the framework can buzz the wrist at the top of each hour, when the phone connects, and when it drops. The wearer picks the buzz for each on the settings page from the same choices, None, Short, Long, or Double. It can also buzz the first time each day the wearer meets a movement goal, with a pick of its own that can also take the face's own tunes and a pattern the wearer types. Every buzz the framework plays stays silent during Quiet Time, so a phone dropping in and out overnight never buzzes through it.
+A face built on the framework can buzz the wrist at the top of each hour, when the phone connects, and when it drops. The wearer picks the buzz for each on the settings page from the same choices, None, Short, Long, or Double. The face can also buzz the first time each day the wearer meets a movement goal, with a pick of its own that can take the face's own tunes and a pattern the wearer types. Every buzz the framework plays stays silent during Quiet Time, so a phone dropping in and out overnight never buzzes through it.
 
 It lives in [`vibe.h`](../../src/c/pebble/system/vibe/vibe.h) and [`vibe.c`](../../src/c/pebble/system/vibe/vibe.c) under `src/c/pebble/system/vibe/`.
 

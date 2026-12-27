@@ -1,6 +1,6 @@
 /**
  * @defgroup lib_core Core Helpers
- * @brief Pure maths, clock, text, and unit helpers that need no watch SDK.
+ * @brief Pure math, clock, text, and unit helpers that need no watch SDK.
  *
  * Needing no SDK is what lets them be tested off the watch. Think .beats time, moon phase, weekday
  * names, number formatting, and unit conversions.
@@ -55,8 +55,8 @@
  * @ingroup lib_plugins
  * @brief Fixed fixtures and a theme walk for repeatable screenshots.
  *
- * It comes with the dev plugin, in src/plugins/dev/c/dev, apart from the runtime. The frame faces
- * share it. It fills the stores with fixed fixtures and steps through the themes on a tap, so a
+ * It comes with the dev plugin, in src/plugins/dev/c/dev, apart from the runtime, and any face that
+ * lists the plugin builds with it in a dev build. It fills the stores with fixed fixtures and steps through the themes on a tap, so a
  * face's screenshots come out the same every time. The weather and location stores are filled only
  * for a face that declares their message keys, and left empty otherwise.
  */

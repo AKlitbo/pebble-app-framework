@@ -94,9 +94,9 @@ export function outFile(face: string, name: string | null = null): string {
 const MAP_NAME = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
 /**
- * Whether a name is one a map can carry. A name ending in component is refused as well, since its
- * file would end in -component.g.js, the name a Clay component's generated output takes, and the
- * component check would read the map as one of its own.
+ * Whether a name is one a map can carry. The name component and any name ending in -component are
+ * refused as well, since the file would end in -component.g.js, the name a Clay component's generated
+ * output takes, and the component check would read the map as one of its own.
  */
 function isMapName(name: string): boolean {
   return MAP_NAME.test(name) && name !== 'component' && !name.endsWith('-component');
@@ -343,7 +343,7 @@ function readNamedMaps(section: unknown, key: string, byKey: boolean, file: stri
     }
 
     if (!isMapName(name)) {
-      throw new ToolError(`${file}: the map name "${name}" under ${key} ends in component, so its file would end in -component.g.js, the name a Clay component's output takes. Give it another name`);
+      throw new ToolError(`${file}: the map name "${name}" under ${key} is component or ends in -component, so its file would end in -component.g.js, the name a Clay component's output takes. Give it another name`);
     }
 
     const map = section[name];

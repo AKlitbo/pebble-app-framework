@@ -526,9 +526,12 @@ function ok(
 }
 
 /**
- * Builds a status/error result that carries no live reading.
+ * Builds a status result for a fetch or a parse that failed, which carries no reading.
  *
- * @param text The status or error text to show in place of a reading.
+ * The watch never shows the text. It logs it, and weather_reading_apply drops a result that is not
+ * OK, so the last good reading stays on the face.
+ *
+ * @param text The status text, such as NET ERROR, for the watch's log.
  * @return A weather result with ok set to false.
  */
 function status(text: string): WeatherResult {

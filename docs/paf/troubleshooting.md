@@ -161,7 +161,7 @@ paf: no units here. A unit is a folder with a paf.config.json holding { "framewo
 The repo has no `paf.config.json` where `paf` looks. See [Where Units Sit](units.md#where-units-sit).
 
 ```
-paf: no unit or face called gridlok. Run paf status for the units here
+paf: no unit or face called my-fcae. Run paf status for the units here
 ```
 
 The name is misspelled, or the face is in a unit whose appinfo could not be read, which the message then names. `paf status` lists every unit and face.

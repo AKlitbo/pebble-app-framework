@@ -38,15 +38,13 @@ sequenceDiagram
   Phone->>Inbox: a weather reply with both coordinate keys
   Inbox->>Store: the pair, when both are text
   Store->>Store: cut each to fit and compare with the pair it holds
-  alt the same pair
-    Note over Store: nothing to do
-  else a different pair
-    Store->>Flash: save it, when it looks like a real fix
+  Store->>Flash: save it, when it looks like a real fix and differs from what flash holds
+  opt a different pair
     Store->>Face: redraw
   end
 ```
 
-**The Same Pair Does Nothing.** A wearer who stays put gets the same two strings with every weather reply, so the store compares first and returns before saving or redrawing anything. The comparison happens after each string is cut to fit its field, so text too long to keep whole does not look new every time.
+**The Same Pair Writes and Redraws Nothing.** A wearer who stays put gets the same two strings with every weather reply. The store still hands each pair to its save, since the pair showing can be a seed that was never saved, but the save compares with what flash holds and writes nothing when they match. The store redraws only when the pair it holds changes. The comparison happens after each string is cut to fit its field, so text too long to keep whole does not look new every time.
 
 **Each Half Holds 19 Characters.** Longer text is cut to fit, so a face choosing a format keeps each coordinate within that.
 

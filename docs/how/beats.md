@@ -1,10 +1,10 @@
 # .beats
 
-The framework gives a face Swatch Internet Time in three pieces: the reading, a timer that redraws exactly as each beat turns over, and a token for putting a beat into a date. A face can show it as the clock itself, in a panel of its own, or in the date line. The reading splits the day into 1000 beats of 86.4 seconds, counted on one clock for everyone, Biel Mean Time, which is UTC plus one hour with no daylight saving. `@000` is midnight in Biel, and `@500` is midday there.
+The framework gives a face Swatch Internet Time: the reading, a timer that redraws exactly as each beat turns over, and a token for putting a beat into a date. A face can show it as the clock itself, in a panel of its own, or in the date line. The reading splits the day into 1000 beats of 86.4 seconds, counted on one clock for everyone, Biel Mean Time, which is UTC plus one hour with no daylight saving. `@000` is midnight in Biel, and `@500` is midday there.
 
 Two of the date formats on the framework's settings page carry a `.beats` reading, such as `0618.672` for the 18th of June at beat 672.
 
-The maths lives in [`beats.h`](../../src/c/core/clock/beats.h) and [`beats.c`](../../src/c/core/clock/beats.c) under `src/c/core/clock/`.
+The math lives in [`beats.h`](../../src/c/core/clock/beats.h) and [`beats.c`](../../src/c/core/clock/beats.c) under `src/c/core/clock/`.
 
 ## From the Clock to a Beat
 
@@ -18,7 +18,7 @@ return (((secs + BMT_UTC_OFFSET_S) % SECS_PER_DAY) * MS_PER_SEC) + ms;
 
 So 23:00 UTC is midnight in Biel and starts beat 0. The largest value is the last millisecond of the day, 86,399,999, which still fits a 32-bit number.
 
-It takes the clock already broken apart rather than a `time_t`, since the maths is in `c/core` and calling `gmtime` is left to the watch side (see [Where the Code Lives](index.md#where-the-code-lives)). [`units.c`](../../src/c/pebble/system/units/units.c) reads the clock with its milliseconds, breaks it apart, and hands the pieces over. When the clock cannot be broken apart, it reads `@000` instead of crashing.
+It takes the clock already broken apart rather than a `time_t`, since the math is in `c/core` and calling `gmtime` is left to the watch side (see [Where the Code Lives](index.md#where-the-code-lives)). [`units.c`](../../src/c/pebble/system/units/units.c) reads the clock with its milliseconds, breaks it apart, and hands the pieces over. When the clock cannot be broken apart, it reads `@000` instead of crashing.
 
 **Milliseconds, Not Seconds.** A beat is 86.4 seconds, so most beats start partway through a second. Counting in whole seconds would read the old beat for up to a second after the new one began, which is exactly the moment the face redraws to show it. The watch side reads the clock with `time_ms`, which gives the milliseconds too.
 

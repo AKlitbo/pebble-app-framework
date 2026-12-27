@@ -102,8 +102,8 @@ void test_year_pct_jul2_noon_2026_is_50(void)
     TEST_ASSERT_EQUAL_INT(50, result);
 }
 
-/** @brief A leap year is 366 days long, so the same date reads slightly less done. */
-void test_year_pct_jul2_noon_2024_is_49(void)
+/** @brief Day 182 of a leap year is 1 July, and its noon is just under half of the 366 days. */
+void test_year_pct_jul1_noon_2024_is_49(void)
 {
     // 182.5 of 366 is 49.86 percent
     int result = progress_year_pct(2024, 182, 12, 0, 0);
@@ -136,7 +136,7 @@ int main(void)
     RUN_TEST(test_week_day_start_past_saturday_wraps);
     RUN_TEST(test_week_day_start_below_sunday_wraps);
     RUN_TEST(test_year_pct_jul2_noon_2026_is_50);
-    RUN_TEST(test_year_pct_jul2_noon_2024_is_49);
+    RUN_TEST(test_year_pct_jul1_noon_2024_is_49);
     RUN_TEST(test_year_pct_last_second_of_leap_year_is_99);
 
     return UNITY_END();

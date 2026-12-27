@@ -14,7 +14,7 @@
 _Static_assert((int64_t)(TIDE_PERIOD_MIN - 1) * 300 * TIDE_PERIOD_MIN
                    + (int64_t)TIDE_PERIOD_MIN * TIDE_PERIOD_MIN * TIDE_PERIOD_MIN / 2
                    <= INT32_MAX,
-               "a longer TIDE_PERIOD_MIN overflows tide_level's 32-bit maths");
+               "a longer TIDE_PERIOD_MIN overflows tide_level's 32-bit math");
 
 /**
  * @brief Where in the cycle a minute count lands.

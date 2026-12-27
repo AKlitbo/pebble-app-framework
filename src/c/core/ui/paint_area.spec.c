@@ -56,7 +56,7 @@ void test_spread_draws_a_slot_that_overlaps(void)
 /**
  * @brief A backdrop under one change does not drag in a panel somewhere else on the screen.
  *
- * Sidereel's scrolling reel sits on a full screen backdrop. Counting the whole backdrop as wiped
+ * A face with a scrolling reel draws it on a full screen backdrop. Counting the whole backdrop as wiped
  * would redraw every panel on each frame of the scroll.
  */
 void test_spread_cuts_a_backdrop_to_the_change(void)
