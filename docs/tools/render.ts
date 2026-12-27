@@ -124,6 +124,7 @@ export const HOW_GROUPS: readonly PageGroup[] = [
       { file: 'docs/how/fitting-text.md', folder: 'how/fitting-text/', title: 'Fitting Text' },
       { file: 'docs/how/numbers-and-units.md', folder: 'how/numbers-and-units/', title: 'Numbers and Units' },
       { file: 'docs/how/vibrations.md', folder: 'how/vibrations/', title: 'Vibrations' },
+      { file: 'docs/how/wrist-wake.md', folder: 'how/wrist-wake/', title: 'Wrist Wake' },
     ],
   },
   {

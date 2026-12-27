@@ -190,7 +190,7 @@ HRV only means something at rest. Walking raises the heart rate and shakes the s
 
 **Which Bursts Count.** `hrv_count` decides which bursts become the main reading. `HRV_COUNT_NOT_WALKING`, the default, takes still and busy ones, `HRV_COUNT_STILL` only still ones, and `HRV_COUNT_ANY` every burst. The two limits are meant to be settings, since one wearer's still is another's fidget. The store drops a burst that cannot count as soon as that is clear, which lets the sensor go early, unless `hrv_keep_all` is set. A face with a panel that shows walking or busy readings sets it, at the cost of up to 90 more seconds of sensor per burst.
 
-**The Accelerometer Is Shared.** Its data service takes one subscriber an app, and the store holds it for each burst, so a face that reads raw accelerometer data itself cannot use HRV. Tap detection is a separate service and is not touched.
+**The Accelerometer Is Shared.** Its data service takes one subscriber an app, and the store holds it for each burst, so a face that reads raw accelerometer data itself cannot use HRV. Tap detection is a separate service and is not touched. [Wrist Wake](wrist-wake.md) steps aside during each burst and takes the batches back once it ends, so a face can have raise to look and HRV together.
 
 ### What the Store Keeps
 
