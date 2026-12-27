@@ -44,7 +44,8 @@ export default defineConfig({
       reporter: ['text', 'html', 'json-summary'],
       reportsDirectory: 'coverage',
       // every tree that has specs so the number covers the whole suite
-      include: ['src/ts/**', 'src/tools/**', 'src/plugins/**', 'tools/**'],
+      // only the TypeScript, since a bare ** also takes in the dev plugin's C and the JSON and CSS beside it
+      include: ['src/ts/**/*.ts', 'src/tools/**/*.ts', 'src/plugins/**/*.ts', 'tools/**/*.ts'],
       exclude: [
         '**/*.spec.ts',
         '**/*.d.ts',
