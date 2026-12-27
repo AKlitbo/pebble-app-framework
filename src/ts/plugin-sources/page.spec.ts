@@ -715,6 +715,16 @@ describe('pluginSourcePage the face\'s own wording', () => {
     expect(result).toEqual([expected]);
   });
 
+  /** A face that folds the source line into its own text needs a way to drop the box, or the wearer reads it twice. */
+  test('leaves the source note off for a face that gives an empty one', () => {
+    keepPluginTexts({ weather: { source: '' } });
+    const inputs = weatherInputs({ selectKey: undefined, plugins: [WEATHER_PLUGIN], texts: { source: 'Your watch shows the weather from the Pebble app.' } });
+
+    const result = noteTexts(allRows(pluginSourcePage([{ type: 'submit', defaultValue: 'Save' }], inputs)));
+
+    expect(result).toEqual([]);
+  });
+
   /** The panel's title and intro are the face's to set too, so a face can keep the panel as its wearers knew it. */
   test('titles the supported plugins panel in the face\'s own words', () => {
     keepPluginTexts({ panel: { title: 'Plugins This Watchface Supports', intro: 'This watchface reads these plugins.' } });
@@ -722,6 +732,44 @@ describe('pluginSourcePage the face\'s own wording', () => {
     const result = allRows(pluginSourcePage(weatherPage(), weatherInputs({ panel: true }))).find((row) => row.type === 'pluginPanel')?.panel;
 
     expect(result).toMatchObject({ title: 'Plugins This Watchface Supports', intro: 'This watchface reads these plugins.' });
+  });
+});
+
+describe('pluginSourcePage with the panel turned off', () => {
+  afterEach(() => {
+    keepPluginTexts(undefined);
+  });
+
+  /** A face whose page reads any plugin has no use for a list of the plugins it was made for, and it stayed at the foot of every page. */
+  test('leaves the supported plugins panel off for a face that passes panel false', () => {
+    keepPluginTexts({ panel: false });
+
+    const result = allRows(pluginSourcePage(weatherPage(), weatherInputs({ panel: true }))).filter((row) => row.type === 'pluginPanel');
+
+    expect(result).toEqual([]);
+  });
+
+  /**
+   * With plugins off and no panel to open on its line about turning them on, the face's own line for no
+   * plugin showed, telling the wearer to install a plugin they may already have switched off.
+   */
+  test('says how to turn plugins on when the panel is off and plugins are off', () => {
+    keepPluginTexts({ panel: false, stocks: { noPlugin: 'Install a stock plugin.' } });
+    const inputs = weatherInputs({ selectKey: undefined, category: 'finance', item: 'stock', rowKind: 'stocks', plugins: [], texts: { noPlugin: 'Get one.' }, panel: true });
+
+    const result = noteTexts(allRows(pluginSourcePage([{ type: 'submit', defaultValue: 'Save' }], inputs)));
+
+    expect(result).toEqual([escapeHtml(PLUGINS_OFF_TEXT)]);
+  });
+
+  /** With plugins on and nothing serving the kind, the face's own line is the one that says where to get a plugin. */
+  test('keeps the face\'s own no plugin line when the panel is off and other plugins are listed', () => {
+    keepPluginTexts({ panel: false, stocks: { noPlugin: 'Install a stock plugin.' } });
+    const inputs = weatherInputs({ selectKey: undefined, category: 'finance', item: 'stock', rowKind: 'stocks', plugins: [WEATHER_PLUGIN], texts: { noPlugin: 'Get one.' } });
+
+    const result = noteTexts(allRows(pluginSourcePage([{ type: 'submit', defaultValue: 'Save' }], inputs)));
+
+    expect(result).toEqual(['Install a stock plugin.']);
   });
 });
 
@@ -876,7 +924,7 @@ describe('pluginSourcePage with no select', () => {
   test('puts its notes in a card of their own at the foot with no panel', () => {
     const page: ClayConfigItem[] = [{ type: 'submit', defaultValue: 'Save' }];
 
-    const result = faceRows(pluginSourcePage(page, musicInputs({ plugins: [], panel: false })));
+    const result = faceRows(pluginSourcePage(page, musicInputs({ plugins: [WEATHER_PLUGIN], panel: false })));
 
     expect(result).toEqual([{ type: 'section', items: [{ type: 'pluginNote', tone: 'warning', defaultValue: NO_MUSIC_PLUGIN }] }, { type: 'submit', defaultValue: 'Save' }]);
   });

@@ -255,8 +255,9 @@ export interface PluginSourceTexts {
  * A face's own wording for the plugin rows, which it passes startPebbleApp as `pluginTexts`.
  *
  * Each kind goes by its kind name, and each text it names takes the place of the
- * framework's own for that kind. `panel` holds the supported plugins panel's title and intro. A text
- * left out keeps the framework's wording.
+ * framework's own for that kind. `panel` holds the supported plugins panel's title and intro, or
+ * `false` to leave the panel off the page. A text left out keeps the framework's wording, and an empty
+ * one leaves its row off.
  */
 export interface PluginTextOverrides {
   weather?: PluginSourceTexts;
@@ -266,7 +267,7 @@ export interface PluginTextOverrides {
   phone?: PluginSourceTexts;
   crypto?: PluginSourceTexts;
   readings?: PluginSourceTexts;
-  panel?: PluginPanelTexts;
+  panel?: PluginPanelTexts | false;
 }
 
 /** What a feature's page hook hands pluginSourcePage. */
@@ -624,6 +625,18 @@ function placeChoice(page: ClayConfigItem[], select: ClayConfigItem, inputs: Plu
   moveDescription(page, select, selectKey);
 }
 
+/**
+ * Adds the feature's kind to the supported plugins panel when the feature asks for the panel and the
+ * face has not turned it off with `panel: false` in its `pluginTexts`.
+ */
+function addPanel(page: ClayConfigItem[], inputs: PluginSourceInputs): void {
+  const wording = pluginTexts().panel;
+
+  if (inputs.panel && wording !== false) {
+    addPluginsPanel(page, inputs.category, inputs.item, inputs.plugins, wording);
+  }
+}
+
 /** Whether the supported plugins panel is on the page and opens on its line saying how to enable plugins. */
 function panelSaysPluginsOff(page: ClayConfigItem[]): boolean {
   const panel = findRow(page, (row) => row.type === PANEL_TYPE);
@@ -641,8 +654,10 @@ function panelSaysPluginsOff(page: ClayConfigItem[]): boolean {
  * error, so the note is right on a page opened before the feature has run, and after plugins were
  * turned off since the last subscription. A panel that opens on its own line saying the same takes the
  * place of that note, so the wearer reads the instruction once. That relies on the panel being on the
- * page already, which every caller makes sure of by passing `panel: true`. A
- * list the phone will not give says nothing about what is installed, so it gets the warnings the
+ * page already, which a kind asking for it makes sure of by passing `panel: true`. When the face turns
+ * that panel off, the line saying how to turn plugins on takes the place of the kind's own note. A kind
+ * that never asks for the panel, such as the complication readings, keeps its own note, since that
+ * note already names the plugin to enable. A list the phone will not give says nothing about what is installed, so it gets the warnings the
  * saved state calls for, as a list serving the kind does, with the not standard wording that points
  * at the Pebble app alone.
  *
@@ -654,12 +669,14 @@ function placeNotes(page: ClayConfigItem[], inputs: PluginSourceInputs): void {
   const listed = inputs.plugins;
   const missing = listed !== null && !servesItem(listed, inputs.category, inputs.item);
 
-  if (inputs.panel) {
-    addPluginsPanel(page, inputs.category, inputs.item, inputs.plugins, pluginTexts().panel);
-  }
+  addPanel(page, inputs);
 
+  // with plugins off and the face's panel turned off, the note says how to turn them on, as a kept plugin
+  // choice does, since the kind's own line points at the panel or only says to install a plugin
+  const pluginsOff = Boolean(inputs.panel) && Array.isArray(listed) && listed.length === 0 && !findRow(page, (row) => row.type === PANEL_TYPE);
+  const noPluginText = pluginsOff ? PLUGINS_OFF_TEXT : texts.noPlugin;
   const source = texts.source && !missing ? [noteRow(texts.source, 'info')] : [];
-  const noPlugin = texts.noPlugin && !panelSaysPluginsOff(page) ? [noteRow(texts.noPlugin)] : [];
+  const noPlugin = noPluginText && !panelSaysPluginsOff(page) ? [noteRow(noPluginText)] : [];
   const noSelect = { ...inputs, texts: { ...texts, notStandard: texts.notStandardNoSelect || texts.notStandard } };
   const notes = [...source, ...(missing ? noPlugin : warningRows(noSelect, noteRow))];
 
@@ -767,9 +784,7 @@ export function pluginSourcePage(page: ClayConfigItem[], given: PluginSourceInpu
 
   // the panel goes on whenever the face offers the choice, with plugins listed or not, since no plugins
   // is when the wearer most needs to hear what to turn on and where to get it
-  if (inputs.panel) {
-    addPluginsPanel(page, inputs.category, inputs.item, inputs.plugins, pluginTexts().panel);
-  }
+  addPanel(page, inputs);
 
   return page;
 }
