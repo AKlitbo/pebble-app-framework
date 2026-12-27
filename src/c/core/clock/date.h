@@ -1,7 +1,8 @@
 /**
  * @file date.h
  * @brief Pure calendar math you can test off the watch. Week numbers, day counts, and month
- * shapes worked out from plain numbers, so it needs no Pebble services and no struct tm.
+ * shapes worked out from plain numbers, so it needs no Pebble services and no struct tm. It also
+ * reads which comes first in a date format, the day or the month.
  *
  * The inputs are the same fields a struct tm carries, handed in one at a time so this stays
  * pure core code. Year is the full year (2026). Month is 0 January to 11 December. Weekday is
@@ -10,6 +11,7 @@
  * @ingroup lib_core
  */
 #pragma once
+#include <stdbool.h>
 
 /**
  * @addtogroup lib_core
@@ -96,5 +98,28 @@ int date_days_in_month(int year, int mon0);
  * @return The weekday of the 1st, 0 Sunday to 6 Saturday.
  */
 int date_first_wday(int wday, int mday);
+
+/**
+ * @brief How many days it is from one date to another, counting leap years, so a gap across New
+ * Year comes out right.
+ *
+ * @param year_from The full year of the first date.
+ * @param yday_from The first date's day of the year, January 1st as 0.
+ * @param year_to The full year of the second date.
+ * @param yday_to The second date's day of the year, January 1st as 0.
+ * @return The days from the first date to the second, negative when the second comes first.
+ */
+int date_days_between(int year_from, int yday_from, int year_to, int yday_to);
+
+/**
+ * @brief Whether a strftime date format puts the day before the month.
+ *
+ * The day is `%d` or `%e` and the month is `%b`, `%B`, `%h`, or `%m`. A format missing either
+ * reads as day first.
+ *
+ * @param format The date format, such as "%a %b %d" or "%d.%m.%Y".
+ * @return true when the day comes first or either field is missing.
+ */
+bool date_format_day_first(const char *format);
 
 /** @} */

@@ -2,7 +2,7 @@
 
 On the 1st of January 2027, a week readout totalled against the calendar year says `53/52`. The day is in ISO week 53 of 2026, and 2027 itself has only 52 weeks. Small calendar readouts are full of edges like that, which only show on a few days a year, and the framework gets them right once so a face does not find them on someone's wrist in January. It covers the week number, the day of the year, the days left in it, a month grid, how far through the hour, day, week, or year it is, two-letter weekday labels, and a length of time such as a night's sleep or the wait until sunset.
 
-The code lives in [`date.h`](../../src/c/core/clock/date.h) and [`date.c`](../../src/c/core/clock/date.c), [`duration.h`](../../src/c/core/clock/duration.h) and [`duration.c`](../../src/c/core/clock/duration.c), [`progress.h`](../../src/c/core/clock/progress.h) and [`progress.c`](../../src/c/core/clock/progress.c), and [`weekday.h`](../../src/c/core/clock/weekday.h) and [`weekday.c`](../../src/c/core/clock/weekday.c), all under `src/c/core/clock/`. The date functions take the fields of a `struct tm` one at a time, with the year written out in full, so a face passes `tm_year + 1900`, `tm_yday`, and `tm_wday` straight from its clock.
+The code lives in [`date.h`](../../src/c/core/clock/date.h) and [`date.c`](../../src/c/core/clock/date.c), [`duration.h`](../../src/c/core/clock/duration.h) and [`duration.c`](../../src/c/core/clock/duration.c), [`progress.h`](../../src/c/core/clock/progress.h) and [`progress.c`](../../src/c/core/clock/progress.c), [`clock_format.h`](../../src/c/core/clock/clock_format.h) and [`clock_format.c`](../../src/c/core/clock/clock_format.c), [`moment.h`](../../src/c/core/clock/moment.h) and [`moment.c`](../../src/c/core/clock/moment.c), and [`weekday.h`](../../src/c/core/clock/weekday.h) and [`weekday.c`](../../src/c/core/clock/weekday.c), all under `src/c/core/clock/`. The date functions take the fields of a `struct tm` one at a time, with the year written out in full, so a face passes `tm_year + 1900`, `tm_yday`, and `tm_wday` straight from its clock.
 
 ## Week Numbers
 
@@ -77,6 +77,18 @@ Both formats take a count of minutes. A negative count reads as zero, so a count
 **`duration_hm`.** A clock-style `H:MM`, for a total such as a night's sleep. The minutes always have two digits, so 425 minutes reads `7:05` rather than `7:5`. The hours are not capped, so 1500 minutes reads `25:00`.
 
 **`duration_hm_compact`.** `Xh Ym`, for a countdown, and just the minutes once it is under an hour. 65 minutes reads `1h 5m` and 45 reads `45m`.
+
+## Clock Times
+
+`clock_format_hm` writes an hour and minute in a `ClockStyle`: `14:30` for 24 hour, `02:30` for 12 hour, and `2:30` for 12 hour without the leading zero. Midnight and noon both read `12` on a 12 hour clock. It returns `AM` or `PM` for the caller to draw beside the time, and `NULL` on a 24 hour clock. An hour or minute out of range is pulled back to 0, so the text never outgrows five characters. `clock_meridiem` gives the marker alone. The caller picks the style from its own settings, which on the watch is `readout_clock_style`.
+
+## How Far Off a Moment Is
+
+`moment_kind` picks how a moment reads against now: `MOMENT_CLOCK` when it is under 24 hours away, before or after, `MOMENT_WEEKDAY` up to six calendar days away, and `MOMENT_DATE` past that. Breaking an epoch apart takes `localtime`, which the SDK owns on the watch, so the caller breaks both times apart into `MomentParts` and writes the text itself. On the watch that is `readout_moment`, as [Readouts](readouts.md#a-moment) covers.
+
+The gap is measured on the wall clock, so across a night the clocks change it is out by an hour. That only moves where the clock time gives way to the weekday.
+
+`date_days_between` counts the days from one date to another, each as a year and a day of the year, so a gap across New Year comes out right. `date_format_day_first` reads a strftime date format and says whether its day (`%d` or `%e`) comes before its month (`%b`, `%B`, `%h`, or `%m`).
 
 ## Weekday Names
 

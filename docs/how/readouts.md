@@ -36,13 +36,15 @@ A readout holds no state and keeps no copy. It reads the store each time it is c
 
 **System.** The watch's own 12 or 24 hour setting decides. The readout asks the watch each time it runs, so changing it in the watch's menu shows on the next repaint without a settings save.
 
-**12 Hour and 24 Hour.** Both go through `strftime`, as `%I:%M` or `%H:%M`, so the 12 hour clock reads `06:30` with its leading zero.
+**12 Hour and 24 Hour.** Both go through `clock_format_hm` in core, so the 12 hour clock reads `06:30` with its leading zero, and midnight and noon read `12`.
 
-**12 Hour without the Leading Zero.** This reads `6:30`. The C library's `%l` would give that directly, but it is an extension to the standard that the SDK's library is not guaranteed to carry, so the readout formats with `%I` and drops a leading `0` itself.
+**12 Hour without the Leading Zero.** This reads `6:30`. `clock_format_hm` writes the hour without its zero, so it never needs the C library's `%l`, which the SDK's library is not guaranteed to carry.
 
 **.beats.** The clock becomes a Swatch Internet Time reading such as `@672`, always three digits after the `@`. [.beats](beats.md) covers the maths and the timer that redraws on each beat.
 
 `readout_meridiem` writes `AM` or `PM` on either 12 hour choice, and on System when the watch is in 12 hour mode. On a 24 hour or .beats clock it writes an empty string, so a face can leave its AM/PM slot in place on every layout and the slot shows nothing when there is nothing to show.
+
+**The Style for Other Times.** `readout_clock_style` turns the Time Format setting into a `ClockStyle` for `clock_format_hm`, so a panel writing another time, such as an alarm, matches the clock. System and .beats both follow the watch's own 12 or 24 hour setting, since a time other than now written as beats would read as an odd number.
 
 ## The Date
 
@@ -51,6 +53,17 @@ A readout holds no state and keeps no copy. It reads the store each time it is c
 **A .beats Reading in the Date.** A format can carry the `{B}` token, which the readout fills with the current beat, as [.beats](beats.md#the-b-token) covers.
 
 **Too Long for the Buffer.** When the date does not fit the buffer, `strftime` leaves whatever it managed with no ending, and the readout returns an empty string rather than reading past the end looking for one. In an engine slot that means a date longer than 23 characters shows as blank rather than cut short. The date formats on the framework's settings page are all well inside that.
+
+## A Moment
+
+`readout_moment` writes a moment, such as a sunset, the next event, or when something last ran, as short as it reads against now. It takes the moment as an epoch, so it is not a slot readout. A panel calls it with its own buffer.
+
+- Under 24 hours away, before or after, it is a clock time in the Time Format setting's style, and it returns `AM` or `PM` for the panel to draw beside a 12 hour time. Tomorrow's 6:40 sunrise seen tonight reads `6:40`, not the weekday.
+- Further off and up to six days away, it is the weekday, `THU`.
+- A week or more away, it is the day and month, `24 DEC`. It follows the Date Format's order, so a format with the month first gives `DEC 24`, and `readout_date_day_first` tells a face which order that is.
+- An epoch of 0 or less is no time at all and writes `--`.
+
+The weekday and month names come from `strftime`, like the date line, so the two are always in the same language. The date has no year, so a stamp from more than a year ago reads like this year's. [Dates and Durations](dates-and-durations.md#how-far-off-a-moment-is) covers how it picks.
 
 ## Health
 

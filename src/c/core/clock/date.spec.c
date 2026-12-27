@@ -205,6 +205,39 @@ void test_first_wday_on_the_1st_is_today(void)
     TEST_ASSERT_EQUAL_INT(3, result);
 }
 
+/** @brief Dec 31 to Jan 1 is one day, or every moment past New Year reads a day too far off. */
+void test_days_between_crosses_new_year(void)
+{
+    // 2026 is not a leap year, so Dec 31 is day 364
+    int result = date_days_between(2026, 364, 2027, 0);
+
+    TEST_ASSERT_EQUAL_INT(1, result);
+}
+
+/** @brief A leap year's Dec 31 is day 365, and the step to Jan 1 is still one day. */
+void test_days_between_crosses_new_year_from_a_leap_year(void)
+{
+    int result = date_days_between(2028, 365, 2029, 0);
+
+    TEST_ASSERT_EQUAL_INT(1, result);
+}
+
+/** @brief A format with the month first reads as month first, so a reading's date matches the date line. */
+void test_date_format_day_first_reads_a_month_first_format(void)
+{
+    bool result = date_format_day_first("%a %b %d");
+
+    TEST_ASSERT_FALSE(result);
+}
+
+/** @brief A numeric day-first format reads as day first, since %m counts as the month as well as %b. */
+void test_date_format_day_first_reads_a_numeric_day_first_format(void)
+{
+    bool result = date_format_day_first("%d.%m.%Y");
+
+    TEST_ASSERT_TRUE(result);
+}
+
 int main(void)
 {
     UNITY_BEGIN();
@@ -229,6 +262,10 @@ int main(void)
     RUN_TEST(test_days_in_month_bad_month_is_0);
     RUN_TEST(test_first_wday_walks_back_to_the_1st);
     RUN_TEST(test_first_wday_on_the_1st_is_today);
+    RUN_TEST(test_days_between_crosses_new_year);
+    RUN_TEST(test_days_between_crosses_new_year_from_a_leap_year);
+    RUN_TEST(test_date_format_day_first_reads_a_month_first_format);
+    RUN_TEST(test_date_format_day_first_reads_a_numeric_day_first_format);
 
     return UNITY_END();
 }

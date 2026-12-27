@@ -117,3 +117,64 @@ int date_first_wday(int wday, int mday)
     // walk today's weekday back to the 1st of the month
     return (wday - (mday - 1) % 7 + 7) % 7;
 }
+
+/**
+ * @brief How many days come before January 1st of a year, counted from a fixed start long ago.
+ *
+ * Only the difference between two of these means anything.
+ *
+ * @param year The full year (2026, not 126).
+ * @return The days before the year starts.
+ */
+static long days_before_year(int year)
+{
+    long before = year - 1;
+    return before * 365 + before / 4 - before / 100 + before / 400;
+}
+
+int date_days_between(int year_from, int yday_from, int year_to, int yday_to)
+{
+    long from = days_before_year(year_from) + yday_from;
+    long to = days_before_year(year_to) + yday_to;
+    return (int)(to - from);
+}
+
+/**
+ * @brief Where the first of a set of strftime fields sits in a format.
+ *
+ * It looks by hand, since the firmware does not export strstr and linking it costs over 1 KB.
+ * A doubled percent is a plain percent sign, so it is stepped over.
+ *
+ * @param format The date format.
+ * @param fields The field letters to look for, such as "de".
+ * @return The position of the first match, or -1 when none is there.
+ */
+static int field_at(const char *format, const char *fields)
+{
+    for (int at = 0; format[at]; at++)
+    {
+        if (format[at] != '%' || !format[at + 1])
+        {
+            continue;
+        }
+
+        for (const char *field = fields; *field; field++)
+        {
+            if (format[at + 1] == *field)
+            {
+                return at;
+            }
+        }
+
+        at++;
+    }
+
+    return -1;
+}
+
+bool date_format_day_first(const char *format)
+{
+    int day = field_at(format, "de");
+    int month = field_at(format, "bBhm");
+    return day < 0 || month < 0 || day < month;
+}

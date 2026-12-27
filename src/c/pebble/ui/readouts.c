@@ -7,9 +7,11 @@
 #include "ui/readouts.h"
 
 #include <stdio.h>
-#include <string.h>
 
 #include "clock/beats.h"
+#include "clock/clock_format.h"
+#include "clock/date.h"
+#include "clock/moment.h"
 #include "io/stores/time_store.h"
 #include "io/stores/health_store.h"
 #include "io/stores/weather_store.h"
@@ -21,50 +23,89 @@
 #include "text/text_case.h"
 #include "weather/wx_label.h"
 
+ClockStyle readout_clock_style(void)
+{
+    switch (settings_u8(SETTING_TIME_FORMAT))
+    {
+        case TIME_FORMAT_24H:
+            return CLOCK_STYLE_24H;
+
+        case TIME_FORMAT_12H:
+            return CLOCK_STYLE_12H;
+
+        case TIME_FORMAT_12H_NO_LEAD:
+            return CLOCK_STYLE_12H_NO_LEAD;
+
+        default:
+            return clock_is_24h_style() ? CLOCK_STYLE_24H : CLOCK_STYLE_12H;
+    }
+}
+
+bool readout_date_day_first(void)
+{
+    return date_format_day_first(settings_str(SETTING_DATE_FORMAT));
+}
+
+const char *readout_moment(char *out, size_t n, time_t at)
+{
+    // the wire sends 0 for a reading with no time, which would otherwise read as 1 JAN 1970
+    if (at <= 0)
+    {
+        snprintf(out, n, "--");
+        return NULL;
+    }
+
+    // a copy, since localtime hands back a buffer it reuses
+    struct tm when = *localtime(&at);
+    const struct tm *now = time_store_tm();
+
+    MomentParts at_parts = {.year = when.tm_year + 1900, .yday = when.tm_yday,
+                            .hour = when.tm_hour, .minute = when.tm_min};
+    MomentParts now_parts = {.year = now->tm_year + 1900, .yday = now->tm_yday,
+                             .hour = now->tm_hour, .minute = now->tm_min};
+
+    MomentKind kind = moment_kind(at_parts, now_parts);
+    if (kind == MOMENT_CLOCK)
+    {
+        return clock_format_hm(out, n, when.tm_hour, when.tm_min, readout_clock_style());
+    }
+
+    // the names come from strftime, so they follow the date line's language
+    const char *format = kind == MOMENT_WEEKDAY ? "%a" : readout_date_day_first() ? "%d %b" : "%b %d";
+    if (strftime(out, n, format, &when) == 0)
+    {
+        // a result too long for the buffer leaves no terminator behind it
+        out[0] = '\0';
+        return NULL;
+    }
+
+    text_to_upper(out);
+    return NULL;
+}
+
 void readout_time(char *out, size_t n)
 {
-    uint8_t time_format = settings_u8(SETTING_TIME_FORMAT);
-
     // swatch .beats replaces the clock
-    if (time_format == TIME_FORMAT_BEATS)
+    if (settings_u8(SETTING_TIME_FORMAT) == TIME_FORMAT_BEATS)
     {
         snprintf(out, n, "@%03d", units_swatch_beats());
         return;
     }
 
-    // 24 -> 12 -> System
-    bool h24 = (time_format == TIME_FORMAT_24H)
-        || (time_format == TIME_FORMAT_SYSTEM && clock_is_24h_style());
-
-    strftime(out, n, h24 ? "%H:%M" : "%I:%M", time_store_tm());
-
-    // the no-lead 12-hour clock is the same reading with its padding zero taken off. it is
-    // trimmed here rather than asking strftime for %l, which is a POSIX extension this SDK's
-    // library is not guaranteed to carry
-    if (time_format == TIME_FORMAT_12H_NO_LEAD && out[0] == '0')
-    {
-        memmove(out, out + 1, strlen(out));
-    }
+    const struct tm *now = time_store_tm();
+    clock_format_hm(out, n, now->tm_hour, now->tm_min, readout_clock_style());
 }
 
 void readout_meridiem(char *out, size_t n)
 {
-    uint8_t time_format = settings_u8(SETTING_TIME_FORMAT);
-
-    // AM/PM only makes sense on a 12-hour clock (either of the explicit twelves, or System when
-    // the watch isn't in 24h mode). empty otherwise so it never shows on 24h/.beats
-    bool h12 = (time_format == TIME_FORMAT_12H)
-        || (time_format == TIME_FORMAT_12H_NO_LEAD)
-        || (time_format == TIME_FORMAT_SYSTEM && !clock_is_24h_style());
-
-    if (h12)
+    // empty on a 24-hour clock and on .beats, so it never shows beside either
+    const char *meridiem = NULL;
+    if (settings_u8(SETTING_TIME_FORMAT) != TIME_FORMAT_BEATS)
     {
-        snprintf(out, n, "%s", time_store_tm()->tm_hour < 12 ? "AM" : "PM");
+        meridiem = clock_meridiem(time_store_tm()->tm_hour, readout_clock_style());
     }
-    else
-    {
-        out[0] = '\0';
-    }
+
+    snprintf(out, n, "%s", meridiem ? meridiem : "");
 }
 
 void readout_date(char *out, size_t n)
