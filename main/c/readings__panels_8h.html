@@ -221,7 +221,7 @@ Macros</h2></td></tr>
 #define&#160;</td><td class="memItemRight"><b>READINGS_PANEL_FIELDS_MAX</b>&#160;&#160;&#160;3</td></tr>
 <tr class="memdesc:ga53783ff3213af28817cb9f97ec5859e2"><td class="mdescLeft">&#160;</td><td class="mdescRight">The most fields one Plugin panel shows. <br /></td></tr>
 <tr class="memitem:ga897cc90742145ca180c7b555a306762a" id="r_ga897cc90742145ca180c7b555a306762a"><td class="memItemLeft">
-#define&#160;</td><td class="memItemRight"><b>READINGS_PANEL_RECORD</b>&#160;&#160;&#160;12</td></tr>
+#define&#160;</td><td class="memItemRight"><b>READINGS_PANEL_RECORD</b>&#160;&#160;&#160;9</td></tr>
 <tr class="memdesc:ga897cc90742145ca180c7b555a306762a"><td class="mdescLeft">&#160;</td><td class="mdescRight">The characters in one Plugin panel's record. <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
@@ -232,10 +232,11 @@ Enumerations</h2></td></tr>
 , <a class="el" href="group__lib__core.html#ggaffb9f17c1276477dc794dfdee6632f40a2ac43c3124d9338317d8972cf290322a">READINGS_COLOUR_ICON</a>
 , <a class="el" href="group__lib__core.html#ggaffb9f17c1276477dc794dfdee6632f40a5db004a4825fd0db2c81c4d05a29ada7">READINGS_COLOUR_SUBTITLE</a>
 , <br />
-&#160;&#160;<a class="el" href="group__lib__core.html#ggaffb9f17c1276477dc794dfdee6632f40a8a11ed9b77d62754eeb0d822ac221966">READINGS_COLOURS</a>
+&#160;&#160;<a class="el" href="group__lib__core.html#ggaffb9f17c1276477dc794dfdee6632f40a275bbced9d7159ffcf60d14c6594fe3b">READINGS_COLOUR_BACKGROUND</a>
+, <a class="el" href="group__lib__core.html#ggaffb9f17c1276477dc794dfdee6632f40a8a11ed9b77d62754eeb0d822ac221966">READINGS_COLOURS</a>
 <br />
  }</td></tr>
-<tr class="memdesc:gaffb9f17c1276477dc794dfdee6632f40"><td class="mdescLeft">&#160;</td><td class="mdescRight">The four colours a Plugin panel can set, in the order its record carries them.  <a href="group__lib__core.html#gaffb9f17c1276477dc794dfdee6632f40">More...</a><br /></td></tr>
+<tr class="memdesc:gaffb9f17c1276477dc794dfdee6632f40"><td class="mdescLeft">&#160;</td><td class="mdescRight">The five colours a Plugin panel can set, in the order its record carries them.  <a href="group__lib__core.html#gaffb9f17c1276477dc794dfdee6632f40">More...</a><br /></td></tr>
 <tr class="memitem:ga84316354ddad03217cba14673018123f" id="r_ga84316354ddad03217cba14673018123f"><td class="memItemLeft">enum &#160;</td><td class="memItemRight"><a class="el" href="group__lib__core.html#ga84316354ddad03217cba14673018123f">ReadingsPanelStyle</a> { <a class="el" href="group__lib__core.html#gga84316354ddad03217cba14673018123fab8bb0f7182557d2a901a7c96bccc7d6a">READINGS_STYLE_BIG</a>
 , <a class="el" href="group__lib__core.html#gga84316354ddad03217cba14673018123fadf0e6f446599fd2cf8f0ac3599a60c18">READINGS_STYLE_ROWS</a>
  }</td></tr>
@@ -257,12 +258,12 @@ Functions</h2></td></tr>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Where each placed Plugin panel of a face reads from: the <span class="tt">READINGS_PANELS</span> text the settings page saves, and the reader that unpacks it. </p>
 <p>A face with Plugin panels shares its READINGS_SLOTS_MAX slots between the fields of the panels its layouts place, and the settings page hands each field its slot. A panel either shows fields of a plugin, or follows one of the Pebble app's complications, which gives it one field. The text says which slots each panel reads and how it draws, so the watch keeps no text of its own for a panel. The packer on the other side is <span class="tt">packReadingsPanels</span> in ts/pkjs/wire.ts, and the two have to agree exactly.</p>
-<p>Layout: READINGS_PANELS_MAX records of twelve characters, one for each watch number, MOD_PLUGIN_1 first.</p><ul>
+<p>Layout: READINGS_PANELS_MAX records of nine characters, one for each watch number, MOD_PLUGIN_1 first.</p><ul>
 <li>What it shows: <span class="tt">1</span> to <span class="tt">3</span> for that many plugin fields, or <span class="tt">a</span> to <span class="tt">e</span> to follow complication 1 to 5, which is one field.</li>
 <li>The first field's slot as a hex digit. The other fields follow it in order.</li>
 <li>The style, <span class="tt">B</span> big or <span class="tt">R</span> rows, in lower case for a panel drawn without its border.</li>
 <li>The header, <span class="tt">N</span> the instance's name, <span class="tt">F</span> the first field's label, <span class="tt">O</span> the wearer's own text, or <span class="tt">-</span> for none.</li>
-<li>Four colours, each two hex digits of a GColor8 in the order accent, value, icon, and subtitle, with <span class="tt">00</span> for a channel that keeps the face's theme.</li>
+<li>Five colours in the order accent, value, icon, subtitle, and background, one character each. A colour is the base64url digit of a GColor8's six colour bits, <span class="tt">A</span> to <span class="tt">Z</span>, <span class="tt">a</span> to <span class="tt">z</span>, <span class="tt">0</span> to <span class="tt">9</span>, <span class="tt">-</span>, and <span class="tt">_</span>, so <span class="tt">A</span> is black and <span class="tt">_</span> is white. <span class="tt">.</span> is a channel that keeps the face's theme.</li>
 </ul>
 <p>A record starting <span class="tt">-</span> is a free number. Anything that does not read clean reads as free, so a damaged setting draws empty panels rather than another panel's readings. A text of any length other than READINGS_PANELS_LEN - 1 reads as nothing placed, so a setting saved with a shorter record is never read as records of this length. </p>
 </div></div><!-- contents -->

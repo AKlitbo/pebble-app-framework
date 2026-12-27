@@ -66,10 +66,11 @@ var NAVTREEINDEX2 =
 "group__lib__core.html#ggae7e078308f50a757752f931a40ca9d0aabd3b3b42cd08ae79230f6d576d6412d8":[1,0,241,0],
 "group__lib__core.html#ggae7e078308f50a757752f931a40ca9d0aaee115debe7704d7fa2602f4186843875":[1,0,241,4],
 "group__lib__core.html#ggaffb9f17c1276477dc794dfdee6632f40a029eff74ec9c56e7d72ba2bf205b537d":[1,0,248,1],
+"group__lib__core.html#ggaffb9f17c1276477dc794dfdee6632f40a275bbced9d7159ffcf60d14c6594fe3b":[1,0,248,4],
 "group__lib__core.html#ggaffb9f17c1276477dc794dfdee6632f40a2ac43c3124d9338317d8972cf290322a":[1,0,248,2],
 "group__lib__core.html#ggaffb9f17c1276477dc794dfdee6632f40a5db004a4825fd0db2c81c4d05a29ada7":[1,0,248,3],
 "group__lib__core.html#ggaffb9f17c1276477dc794dfdee6632f40a77abf6903565ca45bb95c959f3f4b641":[1,0,248,0],
-"group__lib__core.html#ggaffb9f17c1276477dc794dfdee6632f40a8a11ed9b77d62754eeb0d822ac221966":[1,0,248,4],
+"group__lib__core.html#ggaffb9f17c1276477dc794dfdee6632f40a8a11ed9b77d62754eeb0d822ac221966":[1,0,248,5],
 "group__lib__dev.html":[1,6,0],
 "group__lib__dev.html#ga0e8ac61910770193b47dd05ef3fc5957":[1,6,0,25],
 "group__lib__dev.html#ga0fc1db4f8d84b98e40c608c63b2395af":[1,6,0,30],
@@ -248,6 +249,5 @@ var NAVTREEINDEX2 =
 "group__lib__settings.html#gad0b3a96e42bf252d88539d92ab38a2cc":[1,3,35],
 "group__lib__settings.html#gad2d575c6e87c1859cd11cd814560f708":[1,3,29],
 "group__lib__settings.html#gadc1a8ba6bbe41444b7ba1906e5a7f536":[1,3,25],
-"group__lib__settings.html#gadefc10b23da283a35b2957a7e6e6082c":[1,3,41],
-"group__lib__settings.html#gadf946b6adece334f68415a4bc3c2d54b":[1,3,21]
+"group__lib__settings.html#gadefc10b23da283a35b2957a7e6e6082c":[1,3,41]
 };

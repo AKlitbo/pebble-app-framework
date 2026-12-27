@@ -1,5 +1,6 @@
 var NAVTREEINDEX4 =
 {
+"group__lib__system.html#ga6c4edc61ad14869972212cf59a4f7d47":[1,4,14],
 "group__lib__system.html#ga778a748da733d11605087739ebfcc7d2":[1,4,28],
 "group__lib__system.html#ga7a8dcab20fc651efa62ffea81784017a":[1,4,26],
 "group__lib__system.html#ga7d39417dac99e4859ff926a73df9e8bd":[1,4,22],
@@ -248,6 +249,5 @@ var NAVTREEINDEX4 =
 "structDevReadingStrip.html#a5f5e49572430c2124260bb67e4cd11c9":[1,6,0,16,4],
 "structDevReadingStrip.html#a65bbb538e2f1b43f3127efbcf1fd6812":[1,6,0,16,2],
 "structDevReadingStrip.html#a76791c13d06a6722d7bd46faa5e7d865":[1,6,0,16,5],
-"structDevReadingStrip.html#ac8ae4538a3bf40ff3bd2544196f80c45":[1,6,0,16,3],
-"structDevReadingStrip.html#afbaea32663da9ee636ecc4c65361ee3a":[1,6,0,16,1]
+"structDevReadingStrip.html#ac8ae4538a3bf40ff3bd2544196f80c45":[1,6,0,16,3]
 };

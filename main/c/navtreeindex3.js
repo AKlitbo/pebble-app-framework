@@ -1,5 +1,6 @@
 var NAVTREEINDEX3 =
 {
+"group__lib__settings.html#gadf946b6adece334f68415a4bc3c2d54b":[1,3,21],
 "group__lib__settings.html#gae38319f1a2067a1c9f6b2652bb41b226":[1,3,47],
 "group__lib__settings.html#gae7d8e8aee5d1d672fbb7931627cf170c":[1,3,13],
 "group__lib__settings.html#gaeeceac8a6d66376b0fbb3b495e245a8c":[1,3,28],
@@ -248,6 +249,5 @@ var NAVTREEINDEX3 =
 "group__lib__system.html#ga4132ffc49e378387d53b1a1171fd2b05":[1,4,16],
 "group__lib__system.html#ga4177c69d7fd4c0f03dbe05733cbf574c":[1,4,8],
 "group__lib__system.html#ga68e3aacc6c4efcb6b2827627e09da299":[1,4,20],
-"group__lib__system.html#ga6abe1f5f8efd60ddf21617822f0f6fd6":[1,4,18],
-"group__lib__system.html#ga6c4edc61ad14869972212cf59a4f7d47":[1,4,14]
+"group__lib__system.html#ga6abe1f5f8efd60ddf21617822f0f6fd6":[1,4,18]
 };

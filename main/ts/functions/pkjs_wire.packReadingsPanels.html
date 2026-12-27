@@ -62,12 +62,12 @@
 <div class="tsd-description">
 <div class="tsd-comment tsd-typography"><p>Packs where each placed Plugin panel reads from, as the <code>READINGS_PANELS</code> text that
 <code>readings_panels_read</code> reads on the watch.</p>
-<p>Layout: <code>READINGS_PANELS_MAX</code> records of twelve characters, one for each watch number: <code>1</code> to <code>3</code> for
+<p>Layout: <code>READINGS_PANELS_MAX</code> records of nine characters, one for each watch number: <code>1</code> to <code>3</code> for
 that many plugin fields or <code>a</code> to <code>e</code> to follow complication 1 to 5, the first slot as a hex digit,
-the style in lower case for a panel drawn without its border, the header, and the four colours as two
-hex digits each, accent, value, icon, and subtitle, or twelve <code>-</code> for a free number. A record past
-the array given, or one whose fields would run past the last slot, packs as free, so the watch never
-reads slots that are not there.</p>
+the style in lower case for a panel drawn without its border, the header, and the five colours as
+one <code>packPanelColour</code> character each, accent, value, icon, subtitle, and background, or nine <code>-</code> for
+a free number. A record past the array given, or one whose fields would run past the last slot, packs
+as free, so the watch never reads slots that are not there.</p>
 </div>
 <div class="tsd-parameters">
 <h4 class="tsd-parameters-title">Parameters</h4>
@@ -78,7 +78,7 @@ reads slots that are not there.</p>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">string</span></h4><p>The text, <code>READINGS_PANELS_TEXT_MAX</code> characters long.</p>
 <aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/59947bf90602abeb10a2a6f4effbae27168163a6/src/ts/pkjs/wire.ts#L807">pkjs/wire.ts:807</a></li></ul></aside></div></li></ul></section></div>
+<li>Defined in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/5581a164343efc17b32e3d050fa3cb04107e68f7/src/ts/pkjs/wire.ts#L849">pkjs/wire.ts:849</a></li></ul></aside></div></li></ul></section></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">

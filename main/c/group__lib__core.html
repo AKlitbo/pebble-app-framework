@@ -737,7 +737,7 @@ Macros</h2></td></tr>
 #define&#160;</td><td class="memItemRight"><b>READINGS_PANEL_FIELDS_MAX</b>&#160;&#160;&#160;3</td></tr>
 <tr class="memdesc:ga53783ff3213af28817cb9f97ec5859e2"><td class="mdescLeft">&#160;</td><td class="mdescRight">The most fields one Plugin panel shows. <br /></td></tr>
 <tr class="memitem:ga897cc90742145ca180c7b555a306762a" id="r_ga897cc90742145ca180c7b555a306762a"><td class="memItemLeft"><a id="ga897cc90742145ca180c7b555a306762a" name="ga897cc90742145ca180c7b555a306762a"></a>
-#define&#160;</td><td class="memItemRight"><b>READINGS_PANEL_RECORD</b>&#160;&#160;&#160;12</td></tr>
+#define&#160;</td><td class="memItemRight"><b>READINGS_PANEL_RECORD</b>&#160;&#160;&#160;9</td></tr>
 <tr class="memdesc:ga897cc90742145ca180c7b555a306762a"><td class="mdescLeft">&#160;</td><td class="mdescRight">The characters in one Plugin panel's record. <br /></td></tr>
 <tr class="memitem:ga9bdd337c7019b633d602df96e98e01e0" id="r_ga9bdd337c7019b633d602df96e98e01e0"><td class="memItemLeft"><a id="ga9bdd337c7019b633d602df96e98e01e0" name="ga9bdd337c7019b633d602df96e98e01e0"></a>
 #define&#160;</td><td class="memItemRight"><b>WIRE_BITMAP_HEADER</b>&#160;&#160;&#160;3</td></tr>
@@ -890,10 +890,11 @@ Enumerations</h2></td></tr>
 , <a class="el" href="#ggaffb9f17c1276477dc794dfdee6632f40a2ac43c3124d9338317d8972cf290322a">READINGS_COLOUR_ICON</a>
 , <a class="el" href="#ggaffb9f17c1276477dc794dfdee6632f40a5db004a4825fd0db2c81c4d05a29ada7">READINGS_COLOUR_SUBTITLE</a>
 , <br />
-&#160;&#160;<a class="el" href="#ggaffb9f17c1276477dc794dfdee6632f40a8a11ed9b77d62754eeb0d822ac221966">READINGS_COLOURS</a>
+&#160;&#160;<a class="el" href="#ggaffb9f17c1276477dc794dfdee6632f40a275bbced9d7159ffcf60d14c6594fe3b">READINGS_COLOUR_BACKGROUND</a>
+, <a class="el" href="#ggaffb9f17c1276477dc794dfdee6632f40a8a11ed9b77d62754eeb0d822ac221966">READINGS_COLOURS</a>
 <br />
  }</td></tr>
-<tr class="memdesc:gaffb9f17c1276477dc794dfdee6632f40"><td class="mdescLeft">&#160;</td><td class="mdescRight">The four colours a Plugin panel can set, in the order its record carries them.  <a href="#gaffb9f17c1276477dc794dfdee6632f40">More...</a><br /></td></tr>
+<tr class="memdesc:gaffb9f17c1276477dc794dfdee6632f40"><td class="mdescLeft">&#160;</td><td class="mdescRight">The five colours a Plugin panel can set, in the order its record carries them.  <a href="#gaffb9f17c1276477dc794dfdee6632f40">More...</a><br /></td></tr>
 <tr class="memitem:ga84316354ddad03217cba14673018123f" id="r_ga84316354ddad03217cba14673018123f"><td class="memItemLeft">enum &#160;</td><td class="memItemRight"><a class="el" href="#ga84316354ddad03217cba14673018123f">ReadingsPanelStyle</a> { <a class="el" href="#gga84316354ddad03217cba14673018123fab8bb0f7182557d2a901a7c96bccc7d6a">READINGS_STYLE_BIG</a>
 , <a class="el" href="#gga84316354ddad03217cba14673018123fadf0e6f446599fd2cf8f0ac3599a60c18">READINGS_STYLE_ROWS</a>
  }</td></tr>
@@ -1692,7 +1693,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>The four colours a Plugin panel can set, in the order its record carries them. </p>
+<p>The five colours a Plugin panel can set, in the order its record carries them. </p>
 <table class="fieldtable">
 <tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggaffb9f17c1276477dc794dfdee6632f40a77abf6903565ca45bb95c959f3f4b641" name="ggaffb9f17c1276477dc794dfdee6632f40a77abf6903565ca45bb95c959f3f4b641"></a>READINGS_COLOUR_ACCENT&#160;</td><td class="fielddoc"><p>The header block, border, and bar. </p>
 </td></tr>
@@ -1701,6 +1702,8 @@ Functions</h2></td></tr>
 <tr><td class="fieldname"><a id="ggaffb9f17c1276477dc794dfdee6632f40a2ac43c3124d9338317d8972cf290322a" name="ggaffb9f17c1276477dc794dfdee6632f40a2ac43c3124d9338317d8972cf290322a"></a>READINGS_COLOUR_ICON&#160;</td><td class="fielddoc"><p>The icon. </p>
 </td></tr>
 <tr><td class="fieldname"><a id="ggaffb9f17c1276477dc794dfdee6632f40a5db004a4825fd0db2c81c4d05a29ada7" name="ggaffb9f17c1276477dc794dfdee6632f40a5db004a4825fd0db2c81c4d05a29ada7"></a>READINGS_COLOUR_SUBTITLE&#160;</td><td class="fielddoc"><p>The caption line. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaffb9f17c1276477dc794dfdee6632f40a275bbced9d7159ffcf60d14c6594fe3b" name="ggaffb9f17c1276477dc794dfdee6632f40a275bbced9d7159ffcf60d14c6594fe3b"></a>READINGS_COLOUR_BACKGROUND&#160;</td><td class="fielddoc"><p>The fill behind the panel, which a face can paint or leave to its own background. </p>
 </td></tr>
 <tr><td class="fieldname"><a id="ggaffb9f17c1276477dc794dfdee6632f40a8a11ed9b77d62754eeb0d822ac221966" name="ggaffb9f17c1276477dc794dfdee6632f40a8a11ed9b77d62754eeb0d822ac221966"></a>READINGS_COLOURS&#160;</td><td class="fielddoc"><p>How many there are. </p>
 </td></tr>

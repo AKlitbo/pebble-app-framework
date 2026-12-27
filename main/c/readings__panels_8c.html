@@ -209,6 +209,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('readings__pane
 Functions</h2></td></tr>
 <tr class="memitem:a1d49b906867cb4ffd16d0345b4ab8d10" id="r_a1d49b906867cb4ffd16d0345b4ab8d10"><td class="memItemLeft">static int&#160;</td><td class="memItemRight"><a class="el" href="#a1d49b906867cb4ffd16d0345b4ab8d10">hex_digit</a> (char c)</td></tr>
 <tr class="memdesc:a1d49b906867cb4ffd16d0345b4ab8d10"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads one hex digit.  <br /></td></tr>
+<tr class="memitem:a364dbcbaa2bb7cdccb44a17fc6ea3f90" id="r_a364dbcbaa2bb7cdccb44a17fc6ea3f90"><td class="memItemLeft">static int&#160;</td><td class="memItemRight"><a class="el" href="#a364dbcbaa2bb7cdccb44a17fc6ea3f90">colour_digit</a> (char c)</td></tr>
+<tr class="memdesc:a364dbcbaa2bb7cdccb44a17fc6ea3f90"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads one colour character, the base64url digit of a GColor8's six colour bits.  <br /></td></tr>
 <tr class="memitem:ab9175e020fc1d0b64d351df28e0c5210" id="r_ab9175e020fc1d0b64d351df28e0c5210"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#ab9175e020fc1d0b64d351df28e0c5210">read_panel</a> (const char *record, <a class="el" href="structReadingsPanelPlace.html">ReadingsPanelPlace</a> *out)</td></tr>
 <tr class="memdesc:ab9175e020fc1d0b64d351df28e0c5210"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads one Plugin panel's record.  <br /></td></tr>
 <tr class="memitem:ga168ca6938eac5062c57e3ade1e869fde" id="r_ga168ca6938eac5062c57e3ade1e869fde"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group__lib__core.html#ga168ca6938eac5062c57e3ade1e869fde">readings_panels_read</a> (const char *text, <a class="el" href="structReadingsPanels.html">ReadingsPanels</a> *out)</td></tr>
@@ -219,6 +221,40 @@ Functions</h2></td></tr>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>The reader for the <span class="tt">READINGS_PANELS</span> text, which says where each placed Plugin panel reads from. </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="a364dbcbaa2bb7cdccb44a17fc6ea3f90" name="a364dbcbaa2bb7cdccb44a17fc6ea3f90"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a364dbcbaa2bb7cdccb44a17fc6ea3f90">&#9670;&#160;</a></span>colour_digit()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int colour_digit </td>
+          <td>(</td>
+          <td class="paramtype">char</td>          <td class="paramname"><span class="paramname"><em>c</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Reads one colour character, the base64url digit of a GColor8's six colour bits. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">c</td><td>The character. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The opaque colour's argb, 0 for <span class="tt">.</span>, which keeps the theme, or -1 for a character that is not a colour. </dd></dl>
+
+</div>
+</div>
 <a id="a1d49b906867cb4ffd16d0345b4ab8d10" name="a1d49b906867cb4ffd16d0345b4ab8d10"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a1d49b906867cb4ffd16d0345b4ab8d10">&#9670;&#160;</a></span>hex_digit()</h2>
 

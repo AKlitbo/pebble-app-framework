@@ -7,6 +7,7 @@ var readings__panels_8h =
       [ "READINGS_COLOUR_VALUE", "group__lib__core.html#ggaffb9f17c1276477dc794dfdee6632f40a029eff74ec9c56e7d72ba2bf205b537d", null ],
       [ "READINGS_COLOUR_ICON", "group__lib__core.html#ggaffb9f17c1276477dc794dfdee6632f40a2ac43c3124d9338317d8972cf290322a", null ],
       [ "READINGS_COLOUR_SUBTITLE", "group__lib__core.html#ggaffb9f17c1276477dc794dfdee6632f40a5db004a4825fd0db2c81c4d05a29ada7", null ],
+      [ "READINGS_COLOUR_BACKGROUND", "group__lib__core.html#ggaffb9f17c1276477dc794dfdee6632f40a275bbced9d7159ffcf60d14c6594fe3b", null ],
       [ "READINGS_COLOURS", "group__lib__core.html#ggaffb9f17c1276477dc794dfdee6632f40a8a11ed9b77d62754eeb0d822ac221966", null ]
     ] ],
     [ "ReadingsPanelHeader", "group__lib__core.html#ga109274c39a1e47580b6cba350dbfeca4", [

@@ -61,9 +61,13 @@
 <div class="tsd-signature tsd-anchor-link" id="searchplaces"><span class="tsd-kind-call-signature">searchPlaces</span><span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">text</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">timeZone</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">request</span><span class="tsd-signature-symbol">:</span> <a href="../types/pkjs_request.RequestFn.html" class="tsd-signature-type tsd-kind-type-alias">RequestFn</a><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">nowMs</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><a href="../interfaces/pkjs_settings-host.PlaceChoice.html" class="tsd-signature-type tsd-kind-interface">PlaceChoice</a><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">&gt;</span><a href="#searchplaces" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
 <div class="tsd-description">
 <div class="tsd-comment tsd-typography"><p>Searches Open-Meteo's geocoder for what the wearer typed.</p>
-<p>A search shorter than two letters, or one that fails, offers nothing rather than an error, the way
-the Clay row shows an empty list. For a time zone field, a place the geocoder named no zone for gets
-its zone from the forecast call before it is offered, since a clock with no zone reads UTC.</p>
+<p>A search shorter than two letters offers nothing, and one that fails offers nothing rather than an
+error, the way the Clay row shows an empty list. A time zone field offers the matching zones first and
+the places after them, the order the Clay row lists them in, and keeps the zones when the geocoder
+fails, since UTC needs nothing from the network. When there are zones to offer, the places get
+<code>PLACE_SEARCH_ZONE_WAIT_MS</code> to arrive before the zones go out alone. A place the geocoder named no
+zone for gets its zone from the forecast call before it is offered, since a clock with no zone reads
+UTC.</p>
 </div>
 <div class="tsd-parameters">
 <h4 class="tsd-parameters-title">Parameters</h4>
@@ -72,7 +76,8 @@ its zone from the forecast call before it is offered, since a clock with no zone
 <div class="tsd-comment tsd-typography"><p>What the wearer typed.</p>
 </div></li>
 <li><span><span class="tsd-kind-parameter">timeZone</span>: <span class="tsd-signature-type">boolean</span></span>
-<div class="tsd-comment tsd-typography"><p>Whether the search is for a time zone field, which needs every place's zone.</p>
+<div class="tsd-comment tsd-typography"><p>Whether the search is for a time zone field, which offers zones too and needs every
+place's zone.</p>
 </div></li>
 <li><span><span class="tsd-kind-parameter">request</span>: <a href="../types/pkjs_request.RequestFn.html" class="tsd-signature-type tsd-kind-type-alias">RequestFn</a></span>
 <div class="tsd-comment tsd-typography"><p>The GET every fetch goes through.</p>
@@ -80,10 +85,10 @@ its zone from the forecast call before it is offered, since a clock with no zone
 <li><span><span class="tsd-kind-parameter">nowMs</span>: <span class="tsd-signature-type">number</span></span>
 <div class="tsd-comment tsd-typography"><p>The moment to read each place's zone offset at.</p>
 </div></li></ul></div>
-<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><a href="../interfaces/pkjs_settings-host.PlaceChoice.html" class="tsd-signature-type tsd-kind-interface">PlaceChoice</a><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">&gt;</span></h4><p>The places to offer.</p>
+<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><a href="../interfaces/pkjs_settings-host.PlaceChoice.html" class="tsd-signature-type tsd-kind-interface">PlaceChoice</a><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">&gt;</span></h4><p>The zones and places to offer.</p>
 <aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/59947bf90602abeb10a2a6f4effbae27168163a6/src/ts/pkjs/place-search.ts#L102">pkjs/place-search.ts:102</a></li></ul></aside></div></li></ul></section></div>
+<li>Defined in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/5581a164343efc17b32e3d050fa3cb04107e68f7/src/ts/pkjs/place-search.ts#L141">pkjs/place-search.ts:141</a></li></ul></aside></div></li></ul></section></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">

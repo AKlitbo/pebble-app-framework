@@ -60,10 +60,11 @@
 <li class="">
 <div class="tsd-signature tsd-anchor-link" id="panelcolours"><span class="tsd-kind-call-signature">panelColours</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">raw</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">unknown</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="../interfaces/readings_panel-records.PanelColours.html" class="tsd-signature-type tsd-kind-interface">PanelColours</a><a href="#panelcolours" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
 <div class="tsd-description">
-<div class="tsd-comment tsd-typography"><p>A panel's four colours from what a library or shared file holds. A panel saved with one <code>colour</code>
+<div class="tsd-comment tsd-typography"><p>A panel's five colours from what a library or shared file holds. A panel saved with one <code>colour</code>
 paints its header, border, reading, and icon in it, so that colour reads as the accent, value, and
-icon, and the caption stays on the theme. A channel that is not text reads as the theme, and the
-page's own checks refuse a bad colour where a wearer can see why.</p>
+icon, and the caption and background stay on the theme. A channel that is missing or not text reads
+as the theme, so a file saved with four colours reads with the background on the theme. The page's
+own checks refuse a bad colour where a wearer can see why.</p>
 </div>
 <div class="tsd-parameters">
 <h4 class="tsd-parameters-title">Parameters</h4>
@@ -71,10 +72,10 @@ page's own checks refuse a bad colour where a wearer can see why.</p>
 <li><span><span class="tsd-kind-parameter">raw</span>: <span class="tsd-signature-type">unknown</span></span>
 <div class="tsd-comment tsd-typography"><p>The saved panel, with <code>colours</code> or an older single <code>colour</code>.</p>
 </div></li></ul></div>
-<h4 class="tsd-returns-title">Returns <a href="../interfaces/readings_panel-records.PanelColours.html" class="tsd-signature-type tsd-kind-interface">PanelColours</a></h4><p>The four colours.</p>
+<h4 class="tsd-returns-title">Returns <a href="../interfaces/readings_panel-records.PanelColours.html" class="tsd-signature-type tsd-kind-interface">PanelColours</a></h4><p>The five colours.</p>
 <aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/59947bf90602abeb10a2a6f4effbae27168163a6/src/ts/readings/panel-records.ts#L78">readings/panel-records.ts:78</a></li></ul></aside></div></li></ul></section></div>
+<li>Defined in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/5581a164343efc17b32e3d050fa3cb04107e68f7/src/ts/readings/panel-records.ts#L81">readings/panel-records.ts:81</a></li></ul></aside></div></li></ul></section></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">

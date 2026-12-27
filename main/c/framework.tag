@@ -4526,6 +4526,13 @@
       <arglist>(char c)</arglist>
     </member>
     <member kind="function" static="yes">
+      <type>static int</type>
+      <name>colour_digit</name>
+      <anchorfile>readings__panels_8c.html</anchorfile>
+      <anchor>a364dbcbaa2bb7cdccb44a17fc6ea3f90</anchor>
+      <arglist>(char c)</arglist>
+    </member>
+    <member kind="function" static="yes">
       <type>static void</type>
       <name>read_panel</name>
       <anchorfile>readings__panels_8c.html</anchorfile>
@@ -4597,6 +4604,12 @@
       <name>READINGS_COLOUR_SUBTITLE</name>
       <anchorfile>group__lib__core.html</anchorfile>
       <anchor>ggaffb9f17c1276477dc794dfdee6632f40a5db004a4825fd0db2c81c4d05a29ada7</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>READINGS_COLOUR_BACKGROUND</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ggaffb9f17c1276477dc794dfdee6632f40a275bbced9d7159ffcf60d14c6594fe3b</anchor>
       <arglist></arglist>
     </member>
     <member kind="enumvalue">
@@ -18614,6 +18627,12 @@
       <name>READINGS_COLOUR_SUBTITLE</name>
       <anchorfile>group__lib__core.html</anchorfile>
       <anchor>ggaffb9f17c1276477dc794dfdee6632f40a5db004a4825fd0db2c81c4d05a29ada7</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>READINGS_COLOUR_BACKGROUND</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ggaffb9f17c1276477dc794dfdee6632f40a275bbced9d7159ffcf60d14c6594fe3b</anchor>
       <arglist></arglist>
     </member>
     <member kind="enumvalue">

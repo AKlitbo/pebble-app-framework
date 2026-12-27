@@ -1,5 +1,6 @@
 var NAVTREEINDEX6 =
 {
+"structReadingsPanelPlace.html#ab22a6bbcf664345a95d545e99573153b":[1,0,149,2],
 "structReadingsPanelPlace.html#ab4193f7333868e9e983908b2d30718c8":[1,0,149,5],
 "structReadingsPanelPlace.html#ad9adeb0bcb3d7a94c04e875b5fbb3dbd":[1,0,149,6],
 "structReadingsPanelPlace.html#af85639c25a7b1011782c11b703b0934b":[1,0,149,4],
@@ -248,6 +249,5 @@ var NAVTREEINDEX6 =
 "struct_0fstruct_0e_8s__state.html#a11d0ef78d29da6a774cd888998da275f":[1,2,66,0],
 "struct_0fstruct_0e_8s__state.html#a159cde20b06213ce3c284be791802f9d":[1,2,66,12],
 "struct_0fstruct_0e_8s__state.html#a21ac9c99ae8ee34bcc3bc028d7e10495":[1,2,66,8],
-"struct_0fstruct_0e_8s__state.html#a49d22b97f22f8f3b5f52e9c3f5320abd":[1,2,66,7],
-"struct_0fstruct_0e_8s__state.html#a4ff82846014207e0597ba097ec0aa0c8":[1,2,66,10]
+"struct_0fstruct_0e_8s__state.html#a49d22b97f22f8f3b5f52e9c3f5320abd":[1,2,66,7]
 };

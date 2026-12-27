@@ -80,16 +80,16 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">91.27% </span>
+                <span class="strong">91.21% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>136/149</span>
+                <span class='fraction'>135/148</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">80.85% </span>
+                <span class="strong">81.56% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>114/141</span>
+                <span class='fraction'>115/141</span>
             </div>
         
             
@@ -101,9 +101,9 @@
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">90.97% </span>
+                <span class="strong">90.9% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>131/144</span>
+                <span class='fraction'>130/143</span>
             </div>
         
             
@@ -713,6 +713,8 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">16x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -725,13 +727,14 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">53x</span>
-<span class="cline-any cline-yes">206x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">53x</span>
-<span class="cline-any cline-yes">51x</span>
+<span class="cline-any cline-yes">54x</span>
+<span class="cline-any cline-yes">262x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">51x</span>
+<span class="cline-any cline-yes">54x</span>
+<span class="cline-any cline-yes">52x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">52x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">2x</span>
@@ -782,16 +785,13 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">16x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">57x</span>
+<span class="cline-any cline-yes">59x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -1186,7 +1186,7 @@
  * the driver in.
  */
 &nbsp;
-import { byteLength, WIRE_CAPS } from '../pkjs/wire';
+import { BASE64URL, byteLength, WIRE_CAPS } from '../pkjs/wire';
 &nbsp;
 /** The sizes a Plugin panel comes in. */
 export type PanelSize = '1x2' | '1x4' | '2x2' | '2x4';
@@ -1226,7 +1226,7 @@ export interface FieldGauge {
 /** The letter each word takes in a kept record. */
 const WORD_LETTERS: Record&lt;GaugeWord, string&gt; = { goal: 'g', limit: 'l', left: 't' };
 &nbsp;
-/** A Plugin panel's four colours, each `theme` or the hex of one of the 64 Pebble colours. */
+/** A Plugin panel's five colours, each `theme` or the hex of one of the 64 Pebble colours. */
 export interface PanelColours {
   /** The header block, border, and bar. */
   accent: string;
@@ -1236,33 +1236,36 @@ export interface PanelColours {
   icon: string;
   /** The caption line. */
   sub: string;
+  /** The fill behind the panel, which a face can paint or leave to its own background. */
+  background: string;
 }
 &nbsp;
 /** Every colour on the theme, as a new panel starts. */
-export const THEME_COLOURS: PanelColours = { accent: 'theme', value: 'theme', icon: 'theme', sub: 'theme' };
+export const THEME_COLOURS: PanelColours = { accent: 'theme', value: 'theme', icon: 'theme', sub: 'theme', background: 'theme' };
 &nbsp;
 /**
- * A panel's four colours from what a library or shared file holds. A panel saved with one `colour`
+ * A panel's five colours from what a library or shared file holds. A panel saved with one `colour`
  * paints its header, border, reading, and icon in it, so that colour reads as the accent, value, and
- * icon, and the caption stays on the theme. A channel that is not text reads as the theme, and the
- * page's own checks refuse a bad colour where a wearer can see why.
+ * icon, and the caption and background stay on the theme. A channel that is missing or not text reads
+ * as the theme, so a file saved with four colours reads with the background on the theme. The page's
+ * own checks refuse a bad colour where a wearer can see why.
  *
  * @param raw The saved panel, with `colours` or an older single `colour`.
- * @return The four colours.
+ * @return The five colours.
  */
 export function panelColours(raw: unknown): PanelColours {
   const saved = raw &amp;&amp; typeof raw === 'object' ? (raw as { colours?: unknown; colour?: unknown }) : <span class="branch-1 cbranch-no" title="branch not covered" >{};</span>
-  const text = (value: unknown) =&gt; (typeof value === 'string' ? value : <span class="branch-1 cbranch-no" title="branch not covered" >'theme');</span>
+  const text = (value: unknown) =&gt; (typeof value === 'string' ? value : 'theme');
 &nbsp;
   if (saved.colours &amp;&amp; typeof saved.colours === 'object') {
     const colours = saved.colours as Partial&lt;Record&lt;keyof PanelColours, unknown&gt;&gt;;
 &nbsp;
-    return { accent: text(colours.accent), value: text(colours.value), icon: text(colours.icon), sub: text(colours.sub) };
+    return { accent: text(colours.accent), value: text(colours.value), icon: text(colours.icon), sub: text(colours.sub), background: text(colours.background) };
   }
 &nbsp;
   const one = text(saved.colour);
 &nbsp;
-  return { accent: one, value: one, icon: one, sub: 'theme' };
+  return { accent: one, value: one, icon: one, sub: 'theme', background: 'theme' };
 }
 &nbsp;
 /** One Plugin panel, as the library keeps it. */
@@ -1276,7 +1279,7 @@ export interface PanelDef {
   header: 'name' | 'field' | 'own' | 'off';
   /** The wearer's own header text, used when header is own. */
   ownText: string;
-  /** Its four colours, each `theme` or the hex of one of the 64 Pebble colours, such as `#00AA55`. */
+  /** Its five colours, each `theme` or the hex of one of the 64 Pebble colours, such as `#00AA55`. */
   colours: PanelColours;
   /** Whether it draws its border. Left out reads as drawn, so a shared file with no border choice keeps its borders. */
   border?: boolean;
@@ -1306,9 +1309,6 @@ export interface KeptPanel {
   /** Each field's gauge, or undefined when every field draws the plugin's own bar. */
   gauges?: FieldGauge[];
 }
-&nbsp;
-/** The characters a base64url digit can be, in order. */
-const BASE64URL = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
 &nbsp;
 /**
  * Whether a text is a uuid, dashed, in either case.
@@ -1671,7 +1671,7 @@ export function readLibraryState(text: unknown): LibraryState {
 <span class="cstat-no" title="statement not covered" >      return { panels: [], parsed: false };</span>
     }
 &nbsp;
-    // a library saved with one colour per panel reads into the four the panels keep now
+    // a library saved with one colour per panel, or with four, reads into the five a panel keeps
     const panels = (parsed as { panels: unknown[] }).panels.filter(isPanelShape).map((panel) =&gt; {
       const read = { ...panel, colours: panelColours(panel) } as PanelDef &amp; { colour?: unknown };
 &nbsp;
@@ -1706,7 +1706,7 @@ export default { packKeptPanels, readKeptPanels, readLibrary, readLibraryState, 
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
-                at 2026-12-27T02:41:31.907Z
+                at 2026-12-27T05:44:03.775Z
             </div>
         <script src="../../../prettify.js"></script>
         <script src="../../../sorter.js"></script>
