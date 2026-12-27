@@ -4,7 +4,8 @@
  *
  * The whole readout hangs off one mean synodic month counted from a known new moon.
  * The tricky parts are the wrap for dates before the epoch and the rounding that
- * snaps the age onto one of eight glyphs, so those are what these tests pin down.
+ * snaps the age onto one of eight glyphs, so those are what these tests pin down. Two real moons
+ * from 2026 pin the epoch and the cycle length, which every other test counts from.
  */
 #include "unity.h"
 
@@ -149,6 +150,27 @@ void test_moon_days_to_new_just_before_new_is_zero(void)
     TEST_ASSERT_EQUAL_INT(0, result);
 }
 
+/**
+ * @brief A real new moon, the one of 2026-08-12 at 17:37 UTC, reads as new.
+ *
+ * Every other test counts from the epoch, so a mistyped epoch or cycle length would pass them all
+ * and put the moon panel out on every day of the year.
+ */
+void test_moon_phase_name_on_a_real_new_moon_is_new(void)
+{
+    const char *result = moon_phase_name(1786556220);
+
+    TEST_ASSERT_EQUAL_STRING("NEW", result);
+}
+
+/** @brief A real full moon, the one of 2026-12-24 at 01:28 UTC, reads as full. */
+void test_moon_phase_name_on_a_real_full_moon_is_full(void)
+{
+    const char *result = moon_phase_name(1798075680);
+
+    TEST_ASSERT_EQUAL_STRING("FULL", result);
+}
+
 int main(void)
 {
     UNITY_BEGIN();
@@ -161,6 +183,8 @@ int main(void)
     RUN_TEST(test_moon_illumination_falls_back_after_the_full_moon);
     RUN_TEST(test_moon_phase_name_at_epoch_is_new);
     RUN_TEST(test_moon_phase_name_at_half_cycle_is_full);
+    RUN_TEST(test_moon_phase_name_on_a_real_new_moon_is_new);
+    RUN_TEST(test_moon_phase_name_on_a_real_full_moon_is_full);
     RUN_TEST(test_moon_days_to_full_at_new_is_15);
     RUN_TEST(test_moon_days_to_new_at_full_is_15);
     RUN_TEST(test_moon_days_to_new_just_before_new_is_zero);

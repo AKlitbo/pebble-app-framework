@@ -56,6 +56,26 @@ void test_clock_format_hm_gives_no_marker_on_a_24_hour_clock(void)
     TEST_ASSERT_NULL(result);
 }
 
+/** @brief A 24-hour clock keeps the hour's leading zero, so nine in the morning reads 09:05 and not 9:05. */
+void test_clock_format_hm_pads_a_single_digit_hour_on_a_24_hour_clock(void)
+{
+    char out[8];
+
+    clock_format_hm(out, sizeof(out), 9, 5, CLOCK_STYLE_24H);
+
+    TEST_ASSERT_EQUAL_STRING("09:05", out);
+}
+
+/** @brief The padded 12-hour clock keeps the hour's leading zero, so nine at night reads 09:05 and not 9:05. */
+void test_clock_format_hm_pads_a_single_digit_hour_on_a_12_hour_clock(void)
+{
+    char out[8];
+
+    clock_format_hm(out, sizeof(out), 21, 5, CLOCK_STYLE_12H);
+
+    TEST_ASSERT_EQUAL_STRING("09:05", out);
+}
+
 int main(void)
 {
     UNITY_BEGIN();
@@ -64,6 +84,8 @@ int main(void)
     RUN_TEST(test_clock_format_hm_reads_midnight_as_twelve_am);
     RUN_TEST(test_clock_format_hm_no_lead_drops_only_the_hours_zero);
     RUN_TEST(test_clock_format_hm_gives_no_marker_on_a_24_hour_clock);
+    RUN_TEST(test_clock_format_hm_pads_a_single_digit_hour_on_a_24_hour_clock);
+    RUN_TEST(test_clock_format_hm_pads_a_single_digit_hour_on_a_12_hour_clock);
 
     return UNITY_END();
 }

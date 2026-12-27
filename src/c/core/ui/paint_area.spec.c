@@ -75,12 +75,13 @@ void test_spread_cuts_a_backdrop_to_the_change(void)
  * @brief A slot reached only through another one is still drawn, even when it comes earlier in the list.
  *
  * The first slot touches the second, which touches the change. Stopping after one pass would leave
- * the first with a bite out of it.
+ * the first with a bite out of it. The last slot changes low down, clear of the first, so the box
+ * reaches the first slot while only the second can pull it in.
  */
 void test_spread_follows_a_chain_back_up_the_list(void)
 {
     const PaintArea frames[] = {{0, 0, 30, 20}, {20, 0, 30, 20}, {40, 0, 30, 20}, {0, 0, 5, 40}};
-    const PaintArea changed[] = {{0}, {0}, {40, 0, 30, 20}, {0, 0, 5, 40}};
+    const PaintArea changed[] = {{0}, {0}, {40, 0, 30, 20}, {0, 30, 5, 10}};
     PaintArea wipe[4];
 
     paint_area_spread(frames, changed, wipe, 4);

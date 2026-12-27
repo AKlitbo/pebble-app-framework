@@ -80,14 +80,25 @@ void test_a_northerly_leans_neither_way(void)
     TEST_ASSERT_EQUAL_INT(0, southerly);
 }
 
-/** @brief A corner of the compass carries some of it, but less than a wind straight across. */
+/** @brief A corner of the compass carries about 70 percent of it, less than a wind straight across. */
 void test_a_diagonal_leans_less_than_a_crosswind(void)
 {
-    int diagonal = wind_lean(wind_bearing("NW"));
-    int across = wind_lean(wind_bearing("W"));
+    int result = wind_lean(wind_bearing("NW"));
 
-    TEST_ASSERT_TRUE(diagonal > 0);
-    TEST_ASSERT_TRUE(diagonal < across);
+    TEST_ASSERT_EQUAL_INT(70, result);
+}
+
+/**
+ * @brief A point between the table's 15 degree stops is read off the line between them.
+ *
+ * Half the sixteen points fall between stops, such as NNE at 22 degrees. Reading the stop below
+ * would lean NNE at 25 rather than 37.
+ */
+void test_a_point_between_stops_leans_part_way(void)
+{
+    int result = wind_lean(wind_bearing("NNE"));
+
+    TEST_ASSERT_EQUAL_INT(-37, result);
 }
 
 /** @brief No reading is zero, rather than being read as north. */
@@ -108,6 +119,7 @@ int main(void)
     RUN_TEST(test_a_westerly_leans_right_and_an_easterly_left);
     RUN_TEST(test_a_northerly_leans_neither_way);
     RUN_TEST(test_a_diagonal_leans_less_than_a_crosswind);
+    RUN_TEST(test_a_point_between_stops_leans_part_way);
     RUN_TEST(test_no_bearing_leans_nothing);
 
     return UNITY_END();

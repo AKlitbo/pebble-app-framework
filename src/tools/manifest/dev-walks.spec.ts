@@ -91,12 +91,12 @@ describe('stepsOn', () => {
 describe('panelScreens', () => {
   /** The thumbnails tool names the nth shot after the nth screen, so a skipped variant left in would push every later shot into the wrong folder. */
   test('shows each panel in every variant back to back and leaves out the ones a variant skips', () => {
-    const walk = readWalks({ masks: { panels: 'all', variants: { day: { settings: { APPEARANCE_THEME: 1 } }, bare: { id: 'SHOT_BARE', skip: ['steps-1x2'] } } } }, FILE, '').masks;
+    const walk = readWalks({ masks: { panels: 'all', variants: { day: { settings: { APPEARANCE_THEME: 1 } }, bare: { id: 'SHOT_BARE', skip: ['battery-2x2'] } } } }, FILE, '').masks;
     const steps = panelSteps('all', PANELS, ['steps-1x2.png', 'battery-2x2.png'], 'gridlock');
 
     const result = panelScreens(steps, walk.kind === 'panels' ? walk.variants : []).map((screen) => `${screen.variant?.name}/${screen.step.panel}-${screen.step.size}`);
 
-    expect(result).toEqual(['day/steps-1x2', 'day/battery-2x2', 'bare/battery-2x2']);
+    expect(result).toEqual(['day/steps-1x2', 'bare/steps-1x2', 'day/battery-2x2']);
   });
 });
 

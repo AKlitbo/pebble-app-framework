@@ -102,12 +102,32 @@ void test_next_is_tomorrows_sunrise_after_set(void)
 /** @brief With no data there is no event, and the caller's flag is left as it was. */
 void test_next_no_data_is_none_and_leaves_the_flag(void)
 {
-    bool is_sunrise = false;
+    bool is_sunrise = true;
 
     int result = solar_next_event(RISE, -1, 720, &is_sunrise);
 
     TEST_ASSERT_EQUAL_INT(-1, result);
-    TEST_ASSERT_FALSE(is_sunrise);
+    TEST_ASSERT_TRUE(is_sunrise);
+}
+
+/**
+ * @brief The sunset minute ends the day full, starts no night yet, and counts down to the next sunrise.
+ *
+ * Day and night meet on that minute. If both let go of it, the face shows neither, and if both claim
+ * it, the countdown reads zero to a sunset that has already happened.
+ */
+void test_the_sunset_minute_ends_the_day(void)
+{
+    bool is_sunrise = false;
+
+    int day = solar_day_progress(RISE, SET, SET);
+    int night = solar_night_progress(RISE, SET, SET);
+    int next = solar_next_event(RISE, SET, SET, &is_sunrise);
+
+    TEST_ASSERT_EQUAL_INT(100, day);
+    TEST_ASSERT_EQUAL_INT(-1, night);
+    TEST_ASSERT_EQUAL_INT(720, next);
+    TEST_ASSERT_TRUE(is_sunrise);
 }
 
 /**
@@ -205,6 +225,7 @@ int main(void)
     RUN_TEST(test_next_is_sunset_while_up);
     RUN_TEST(test_next_is_tomorrows_sunrise_after_set);
     RUN_TEST(test_next_no_data_is_none_and_leaves_the_flag);
+    RUN_TEST(test_the_sunset_minute_ends_the_day);
     RUN_TEST(test_day_under_a_late_sunset_counts_midday);
     RUN_TEST(test_day_under_a_late_sunset_runs_past_midnight);
     RUN_TEST(test_night_under_a_late_sunset_uses_the_short_night);

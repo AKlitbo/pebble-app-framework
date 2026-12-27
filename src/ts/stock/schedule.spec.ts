@@ -6,7 +6,7 @@
  * 16:00 bells, the weekend, the post-close window) are pinned down here.
  */
 
-import { describe, test, expect, vi } from 'vitest';
+import { describe, test, expect, vi, afterEach } from 'vitest';
 import schedule from './schedule';
 
 // build an epoch ms for a given US Eastern wall-clock time. July is EDT (UTC-4) so the
@@ -22,6 +22,10 @@ const TWO_HOURS = 2 * 60 * 60 * 1000;
 const TODAY_ET = '2026-07-01';
 
 describe('marketPhase', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
   /** The 09:30 bell is the open edge, so it must count as open not pre-market. */
   test('counts the 09:30 open bell as open', () => {
     const result = schedule.marketPhase(etMs(1, 9, 30));
@@ -51,32 +55,38 @@ describe('marketPhase', () => {
   });
 
   /**
-   * The weekday comes from the ET date parts, not the locale weekday name. An engine that
+   * The weekday comes from the market's date parts, not the locale weekday name. An engine that
    * spells the short weekday differently would read undefined and let a weekend fall through
    * as an open session that over-polls paid providers.
+   *
+   * The moment is a Wednesday noon in Paris, and the stubbed engine answers with its own day. A
+   * Sunday that read open, or a Wednesday that read closed, means the stub was never asked or its
+   * day was not the one used. Each row has its own zone, since a zone's formatter is built once and
+   * kept.
    */
-  test('reads a weekend as closed even when the engine spells the weekday differently', () => {
-    // a Sunday (2026-07-05) whose short weekday is a non-English spelling
-    // a table keyed by English weekday names would not contain it
-    vi.stubGlobal('Intl', {
-      DateTimeFormat: function () {
-        return {
-          formatToParts: () => [
-            { type: 'weekday', value: 'dimanche' },
-            { type: 'year', value: '2026' },
-            { type: 'month', value: '07' },
-            { type: 'day', value: '05' },
-            { type: 'hour', value: '12' },
-            { type: 'minute', value: '00' },
-          ],
-        };
-      },
-    });
+  test.each([
+    ['Sunday', 'Europe/Paris', 'dimanche', '05', 'closed'],
+    ['Wednesday', 'Europe/Brussels', 'mercredi', '08', 'open'],
+  ])('reads a %s from its date even when the engine spells the weekday differently', (_day, zone, weekday, day, expected) => {
+    const formatter = function () {
+      return {
+        formatToParts: () => [
+          { type: 'weekday', value: weekday },
+          { type: 'year', value: '2026' },
+          { type: 'month', value: '07' },
+          { type: 'day', value: day },
+          { type: 'hour', value: '12' },
+          { type: 'minute', value: '00' },
+        ],
+      };
+    };
 
-    const result = schedule.marketPhase(Date.UTC(2026, 6, 5, 16, 0));
+    formatter.supportedLocalesOf = () => ['en'];
+    vi.stubGlobal('Intl', { DateTimeFormat: formatter });
 
-    expect(result).toBe('closed');
-    vi.unstubAllGlobals();
+    const result = schedule.marketPhase(Date.UTC(2026, 6, 8, 10, 0), { zone, open: 540, close: 1050 });
+
+    expect(result).toBe(expected);
   });
 });
 

@@ -1346,16 +1346,16 @@ describe('weather plugin mode after a reset', () => {
   });
 
   /**
-   * The phone's own saved choice wins over the watch's echo. Putting back the default over the
-   * phone's saved plugin would undo the choice the face keeps while plugins are off.
+   * A phone that already held a choice leaves the seed as it would on any other face. Only a phone
+   * holding none checks what the watch brought back, so a restored default must not come out here.
    */
   test('leaves the provider alone when the phone already held one of its own', () => {
     pebble.plugins = [];
     saveSettings({ WEATHER_PROVIDER: 'plugin' });
 
-    const result = seed({ WEATHER_PROVIDER: 'plugin' });
+    const result = seed({ WEATHER_PROVIDER: 'openmeteo' });
 
-    expect(result).toEqual({ WEATHER_PROVIDER: 'plugin' });
+    expect(result).toEqual({ WEATHER_PROVIDER: 'openmeteo' });
   });
 });
 

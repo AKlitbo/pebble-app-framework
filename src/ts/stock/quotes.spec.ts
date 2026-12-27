@@ -34,7 +34,20 @@ function yahooRequest(prices: Record<string, number>, throwsFor = ''): RequestFn
 describe('fetchQuotes', () => {
   /** A face shows the tickers in the order the wearer typed them, whichever answers first. */
   test('answers every ticker in the order given', async () => {
-    const result = await fetchQuotes(['MSFT', 'AAPL'], { provider: 'yahoo' }, yahooRequest({ MSFT: 400, AAPL: 200 }));
+    // MSFT is held back until AAPL has answered, so AAPL settles first
+    const answer = yahooRequest({ MSFT: 400, AAPL: 200 });
+    let heldBack: (() => void) | null = null;
+    const request: RequestFn = (url, callback) => {
+      if (url.includes('/chart/MSFT')) {
+        heldBack = () => answer(url, callback);
+        return;
+      }
+
+      answer(url, callback);
+      heldBack?.();
+    };
+
+    const result = await fetchQuotes(['MSFT', 'AAPL'], { provider: 'yahoo' }, request);
 
     expect(result.map((quote) => [quote.symbol, quote.price])).toEqual([['MSFT', 400], ['AAPL', 200]]);
   });

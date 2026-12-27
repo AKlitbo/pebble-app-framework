@@ -74,14 +74,32 @@ describe('replaceMediaArray', () => {
     expect(JSON.parse(result).media).toEqual(media);
   });
 
-  /** Only the media array is the generator's to rewrite. Text on either side must come through byte-for-byte. */
+  /**
+   * Only the media array is the generator's to rewrite. Text on either side must come through byte
+   * for byte, and a bracket inside a string, such as a font's character list, must not end the array
+   * early and leave half the old entries in the file.
+   */
   test('leaves surrounding text untouched', () => {
-    const raw = '{\n  "uuid": "keep-me",\n  "media": [\n    { "type": "bitmap", "name": "ICON_OLD", "file": "resources/icons/old.png" }\n  ],\n  "trailing": true\n}';
+    const raw = [
+      '{',
+      '  "uuid": "keep-me",',
+      '  "media": [',
+      String.raw`    { "type": "font", "name": "FONT_A", "file": "a.ttf", "characterRegex": "[\\]\"]" }`,
+      '  ],',
+      '  "trailing": true',
+      '}',
+    ].join('\n');
 
     const result = replaceMediaArray(raw, [{ type: 'bitmap', name: 'ICON_A', file: 'icons/a.png' }]);
 
-    expect(result).toContain('"uuid": "keep-me"');
-    expect(result).toContain('"trailing": true');
+    expect(result).toBe([
+      '{',
+      '  "uuid": "keep-me",',
+      '  "media": [',
+      '    { "type": "bitmap", "name": "ICON_A", "file": "icons/a.png" }',
+      '  ],',
+      '  "trailing": true',
+      '}',
+    ].join('\n'));
   });
 });
-

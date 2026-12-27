@@ -14,6 +14,7 @@ import { thumbByLabel, withSet } from './thumbs';
 const thumbs = {
   'Battery': { '1x2': 'data:battery-1x2', '2x2': 'data:battery-2x2' },
   'Weather': { '1x2': '' },
+  'Steps': { '1x2': 'data:steps-1x2' },
 };
 
 describe('thumbByLabel', () => {
@@ -40,6 +41,7 @@ describe('withSet', () => {
     const result = withSet(thumbs, sets, 'night');
 
     expect(thumbByLabel(result, 'Battery', '1x2')).toBe('data:battery-night');
+    expect(thumbByLabel(result, 'Moon', '1x2')).toBe('data:moon-night');
   });
 
   /** A set carries only what differs, so a size or a panel it leaves out has to fall back to the main picture rather than an emoji. */
@@ -47,7 +49,7 @@ describe('withSet', () => {
     const result = withSet(thumbs, sets, 'night');
 
     expect(thumbByLabel(result, 'Battery', '2x2')).toBe('data:battery-2x2');
-    expect(thumbByLabel(result, 'Moon', '1x2')).toBe('data:moon-night');
+    expect(thumbByLabel(result, 'Steps', '1x2')).toBe('data:steps-1x2');
   });
 
   /** Switching back to the main set must show the main pictures, and laying a set over them must not change them. */

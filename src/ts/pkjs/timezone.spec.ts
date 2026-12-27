@@ -6,7 +6,7 @@
  * switch. The dates below are fixed moments chosen to sit on each side of one.
  */
 
-import { describe, test, expect } from 'vitest';
+import { describe, test, expect, vi, afterEach } from 'vitest';
 import { offsetMinutes, phoneZone, toWire } from './timezone';
 
 // a January and a July moment, so a northern zone is on standard time for one and summer time for
@@ -66,6 +66,23 @@ describe('phoneZone', () => {
       (Intl as unknown as { DateTimeFormat: unknown }).DateTimeFormat = real;
     }
   }
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  /** A zone the phone clock agrees with is the one the weather service is sent, so a null here would leave every phone without a zone. */
+  test('names the zone when the phone clock agrees with it', () => {
+    // the phone clock is set fourteen hours ahead, the same as Kiritimati
+    vi.spyOn(Date.prototype, 'getTimezoneOffset').mockReturnValue(-840);
+    let result: string | null = 'unset';
+
+    withRuntimeZone('Pacific/Kiritimati', () => {
+      result = phoneZone(Date.UTC(2026, 5, 26, 12, 0));
+    });
+
+    expect(result).toBe('Pacific/Kiritimati');
+  });
 
   /**
    * A runtime can name a zone the phone is not on, such as UTC with no zone table behind it. Sent

@@ -65,6 +65,22 @@ void test_wrapping_window_holds_both_ends_of_the_clock(void)
     TEST_ASSERT_TRUE(clock_window_contains(NIGHT_START, NIGHT_END, 1439));
 }
 
+/** @brief A window past midnight starts dark on its start minute, so a night set for 21:00 is dark at 21:00 itself. */
+void test_wrapping_window_holds_its_start(void)
+{
+    bool result = clock_window_contains(NIGHT_START, NIGHT_END, NIGHT_START);
+
+    TEST_ASSERT_TRUE(result);
+}
+
+/** @brief A window past midnight is light again on its end minute, so a night set to end at 07:00 is light at 07:00. */
+void test_wrapping_window_leaves_out_its_end(void)
+{
+    bool result = clock_window_contains(NIGHT_START, NIGHT_END, NIGHT_END);
+
+    TEST_ASSERT_FALSE(result);
+}
+
 /** @brief Two dials set the same is an empty window, not one that never closes. */
 void test_zero_length_window_is_empty(void)
 {
@@ -154,6 +170,8 @@ int main(void)
     RUN_TEST(test_end_is_outside);
     RUN_TEST(test_wrapping_window_excludes_the_afternoon);
     RUN_TEST(test_wrapping_window_holds_both_ends_of_the_clock);
+    RUN_TEST(test_wrapping_window_holds_its_start);
+    RUN_TEST(test_wrapping_window_leaves_out_its_end);
     RUN_TEST(test_zero_length_window_is_empty);
     RUN_TEST(test_a_missing_reading_closes_the_window);
     RUN_TEST(test_an_out_of_range_reading_closes_the_window);
