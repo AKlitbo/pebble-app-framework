@@ -44,12 +44,12 @@ export const PLUGIN_LABEL = 'Pebble App: Preferred Source';
 export const PLUGINS_OFF_LABEL = 'Pebble App: Preferred Source (Plugins Off)';
 
 /** The row under the select while the saved plugin choice has no plugin on the phone to serve it. */
-export const PLUGINS_OFF_TEXT = 'The Pebble app is not offering this source right now. Turn on plugins in the Pebble app under Settings, Plugins, or update the Pebble app.';
+export const PLUGINS_OFF_TEXT = "The Pebble app is not offering this source right now. Update the Pebble app, or if the plugin that serves it is disabled, open it from the plugins in the Pebble app's Apps list and tap Enable.";
 
 /**
  * Where a kind's plugins stand as the settings page opens.
  *
- * - `off`: the phone lists no plugins at all, which is plugins off in the Pebble app, or a Pebble
+ * - `off`: the phone lists no plugins at all, which is every plugin disabled in the Pebble app, or a Pebble
  *   app from before plugins.
  * - `missing`: the phone lists plugins, and none of them serves the kind.
  * - `served`: a plugin on the phone serves the kind. A list the phone will not give reads as served
@@ -240,9 +240,9 @@ export interface PluginSourceTexts {
   source?: string;
   /**
    * The row for a kind with no source choice while the plugin list read at page open has nothing
-   * serving it, which is also what a phone with plugins off reports. It says how to turn them on, or
+   * serving it, which is also what a phone with every plugin disabled reports. It says how to enable them, or
    * for a kind the Pebble app has no plugin of its own for, how to get one. A kind with a source choice
-   * shows it under the select too, in place of the line to turn plugins on, while the phone lists
+   * shows it under the select too, in place of the line saying how to enable plugins, while the phone lists
    * other plugins. `{panel}` in it stands for the supported plugins panel's title, as `PANEL_TITLE_MARK`
    * describes.
    */
@@ -337,7 +337,7 @@ export interface PluginSourceInputs {
   movesBelow?: string;
   /**
    * Whether the page gets the supported plugins panel at its foot, listing the plugins that serve
-   * this item. It goes on whenever the face offers the plugin choice, with plugins on or off.
+   * this item. It goes on whenever the face offers the plugin choice, with plugins listed or not.
    */
   panel?: boolean;
 }
@@ -599,7 +599,7 @@ function moveDescription(page: ClayConfigItem[], select: ClayConfigItem, selectK
 function placeChoice(page: ClayConfigItem[], select: ClayConfigItem, inputs: PluginSourceInputs, selectKey: string): void {
   // a list the phone will not give says nothing about what is installed, and the phone may still
   // route a subscription to a plugin, so the choice is offered as usual. only a list read as having
-  // nothing to serve the item keeps a saved plugin as plugins off
+  // nothing to serve the item keeps a saved plugin as Plugins Off
   const listed = inputs.plugins;
   const offersPlugin = listed === null || servesItem(listed, inputs.category, inputs.item);
   const options = select.options || [];
@@ -670,7 +670,7 @@ function placeChoice(page: ClayConfigItem[], select: ClayConfigItem, inputs: Plu
   moveDescription(page, select, selectKey);
 }
 
-/** Whether the supported plugins panel is on the page and opens on its line saying to turn plugins on. */
+/** Whether the supported plugins panel is on the page and opens on its line saying how to enable plugins. */
 function panelSaysPluginsOff(page: ClayConfigItem[]): boolean {
   const panel = findRow(page, (row) => row.type === PANEL_TYPE);
 
@@ -683,7 +683,7 @@ function panelSaysPluginsOff(page: ClayConfigItem[]): boolean {
  *
  * The note saying where the data comes from leads, when the kind has one and something on the phone
  * serves it. With nothing serving the kind, the watch shows nothing, so that note is left out and the
- * one note says how to turn plugins on. The list is read at page open rather than taken from the saved
+ * one note says how to enable plugins. The list is read at page open rather than taken from the saved
  * error, so the note is right on a page opened before the feature has run, and after plugins were
  * turned off since the last subscription. A panel that opens on its own line saying the same takes the
  * place of that note, so the wearer reads the instruction once. That relies on the panel being on the
@@ -735,7 +735,7 @@ function placeNotes(page: ClayConfigItem[], inputs: PluginSourceInputs): void {
  * 3. It adds the Preferred Source option when a plugin on the phone serves the item, and opens the
  *    select on it when the feature says the choice was never saved. When none does
  *    and the plugin is the saved choice, the option stays as Preferred Source (Plugins Off), so a save
- *    keeps the choice and the plugin answers again once the wearer turns plugins back on. A kind with
+ *    keeps the choice and the plugin answers again once the wearer enables it. A kind with
  *    a `notInstalledLabel` takes that label instead while the phone lists other plugins, and offers
  *    the option then even with nothing saved, so a wearer learns a plugin can feed it.
  *    A plugin list the phone will not give offers the option as usual.
@@ -751,8 +751,8 @@ function placeNotes(page: ClayConfigItem[], inputs: PluginSourceInputs): void {
  *    sources. It hides each marked row while a plugin is picked, and a section whose rows all hide
  *    goes with them.
  * 7. It then puts the feature's note on where the data comes from under the select, and the warning
- *    rows the saved state calls for after it. A plugin choice kept with plugins off gets the one row
- *    saying how to turn them on in place of the warnings, or the kind's `noPlugin` row while the phone
+ *    rows the saved state calls for after it. A plugin choice kept with no plugins listed gets the one row
+ *    saying how to enable them in place of the warnings, or the kind's `noPlugin` row while the phone
  *    lists other plugins.
  *
  * Once the select has passed step 2, a feature that asks for it also gets the supported plugins
@@ -765,9 +765,9 @@ function placeNotes(page: ClayConfigItem[], inputs: PluginSourceInputs): void {
  * the plugin whatever the page shows.
  *
  * A kind with no source choice passes no select key, and none of the steps above apply. It gets its
- * notes alone, always shown: where its data comes from, then the one saying to turn plugins on while
+ * notes alone, always shown: where its data comes from, then the one saying how to enable plugins while
  * nothing on the phone serves the kind, or else the warnings the saved state calls for. A panel
- * opening on its own line to turn plugins on stands in for that note. They go straight after the row
+ * opening on its own line saying how to enable plugins stands in for that note. They go straight after the row
  * the face marks with `pluginSourceRows` for the kind, or at the foot of the page just above the panel.
  *
  * @param page The settings page so far, the page hook's own copy. It is changed in place.
@@ -817,7 +817,7 @@ export function pluginSourcePage(page: ClayConfigItem[], given: PluginSourceInpu
 
   placeChoice(page, select, inputs, selectKey);
 
-  // the panel goes on whenever the face offers the choice, with plugins on or off, since plugins off
+  // the panel goes on whenever the face offers the choice, with plugins listed or not, since no plugins
   // is when the wearer most needs to hear what to turn on and where to get it
   if (inputs.panel) {
     addPluginsPanel(page, inputs.category, inputs.item, inputs.plugins, pluginTexts().panel);

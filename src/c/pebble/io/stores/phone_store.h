@@ -7,9 +7,9 @@
  * clears when the phone drops, since the watch can no longer know it, and the store asks the phone
  * again when the link comes back and once at launch.
  *
- * The phone also says when no plugin on it serves the battery, such as with plugins off in the
- * Pebble app. The level then reads as none, and phone_store_no_plugin() says why, so a face can show
- * its own words, such as "PLUGINS OFF", in place of the "--" that readout_phone_battery() writes.
+ * The phone also says when no plugin on it serves the battery, such as with its plugin
+ * disabled in the Pebble app. The level then reads as none, and phone_store_no_plugin() says why, so a face can show
+ * its own words, such as "NO PLUGIN", in place of the "--" that readout_phone_battery() writes.
  *
  * It is built only for a face that declares PHONE_BATTERY and PHONE_REQUEST, which the build allows
  * only with `PLUGIN_PHONE` in the appinfo's defines. On any other face it does nothing and the level
@@ -69,8 +69,8 @@ int phone_store_battery(void);
  * @brief Whether the phone said no plugin on it serves the battery.
  *
  * It holds from the phone's word until a level arrives or the phone drops. The phone sends it while
- * plugins are off in the Pebble app, while the Pebble app is from before plugins, or while it lists
- * no Phone plugin.
+ * the Pebble app is from before plugins, or while it lists no Phone plugin, as with that plugin
+ * disabled.
  *
  * @return True while the phone reports no plugin. False with a level, with no reading yet, with the
  *   phone away, or on a face built without the phone keys.

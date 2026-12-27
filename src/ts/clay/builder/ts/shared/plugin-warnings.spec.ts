@@ -149,7 +149,7 @@ describe('warningText', () => {
   test('names two suggested plugins as a list under plugins off', () => {
     const result = warningText({ state: 'off', kind: null, panels: ['Stock', 'Weather'], suggested: [STOCKS_CRYPTO, WEATHER_ENHANCED] });
 
-    expect(result).toBe('Stock and Weather need plugins turned on in the Pebble app, under Settings, Plugins. Get Stocks + Crypto and Weather Enhanced.');
+    expect(result).toBe('Stock and Weather need a newer Pebble app, or its plugins enabled from its Apps list. Get Stocks + Crypto and Weather Enhanced.');
   });
 });
 
@@ -269,7 +269,7 @@ describe('createPluginWarnings', () => {
     view.update(['Crypto']);
     const result = shown();
 
-    expect(result).toEqual(['Crypto needs plugins turned on in the Pebble app, under Settings, Plugins.']);
+    expect(result).toEqual(['Crypto needs a newer Pebble app, or its plugins enabled from its Apps list.']);
   });
 
   /** A kinds row that does not hold an object of states must leave the builder working, with nothing to warn about. */

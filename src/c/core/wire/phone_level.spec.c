@@ -5,7 +5,7 @@
  * The level comes off a phone, so the edges are what matter. A level read as is past either end
  * draws a battery bar past full or below empty, and a no reading taken as a level shows -1% on a
  * face that only checks for the marker. The no plugin marker has to survive the read, or a face can
- * never say plugins are off.
+ * never say no plugin serves it.
  */
 #include "unity.h"
 

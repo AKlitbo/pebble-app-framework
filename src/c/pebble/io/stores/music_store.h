@@ -14,8 +14,8 @@
  * 100 pixels at 4 bits each, and frees it when the art changes, clears, or the phone drops, and in
  * music_store_deinit().
  *
- * The phone also says when no plugin on it serves now playing, such as with plugins off in the
- * Pebble app or on an iPhone. The store then reads as nothing playing, and music_store_no_plugin()
+ * The phone also says when no plugin on it serves now playing, such as with its plugin
+ * disabled in the Pebble app or on an iPhone. The store then reads as nothing playing, and music_store_no_plugin()
  * says why, so a face can show its own words in place of its empty state.
  *
  * It is built only for a face that declares MUSIC_TITLE, MUSIC_ARTIST, MUSIC_PLAYING, and
@@ -82,7 +82,7 @@ bool music_store_playing(void);
 bool music_store_has_track(void);
 
 /**
- * @brief The track's album art, as a 4-bit palettized bitmap.
+ * @brief The track's album art, as a 4-bit colour-table bitmap.
  *
  * The store owns it. It stays valid until the store calls the face back with a change, so a face
  * reads it again on every redraw rather than keeping it.

@@ -149,7 +149,7 @@ export interface PluginChoice {
    */
   pickMoved(picked: boolean): boolean;
   /**
-   * Whether the phone has the plugin calls at all. A phone with plugins switched off still has them
+   * Whether the phone has the plugin calls at all. A phone with every plugin disabled still has them
    * and lists nothing, which reads the same as a plugin removed since the pick. Only a Pebble app
    * from before plugins has no list call.
    *

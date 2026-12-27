@@ -111,7 +111,7 @@ export interface ClayConfigItem {
   /** The kind of Pebble app plugin data whose notes go straight after this row, by its name in the
    * providers list, such as `music`, `phone`, `weather`, `stocks`, or `calendar`. A face built with
    * that kind's plugin define puts the notes for a kind with no source choice here, such as the one
-   * saying to turn plugins on. Without the mark they go at the foot of the page. Clay ignores the
+   * saying how to enable plugins. Without the mark they go at the foot of the page. Clay ignores the
    * field. */
   pluginSourceRows?: string;
   /** An API key row only: the provider select it belongs to, and the key the phone holds for each of
@@ -164,7 +164,7 @@ export interface PluginPanelContent {
   title: string;
   /** The line under the title once it opens. */
   intro: string;
-  /** The line saying to turn plugins on, or empty while the phone lists any plugin. */
+  /** The line saying how to enable plugins, or empty while the phone lists any plugin. */
   off: string;
   kinds: PluginPanelKind[];
 }

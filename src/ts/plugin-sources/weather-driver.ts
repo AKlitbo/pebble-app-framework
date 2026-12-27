@@ -470,9 +470,9 @@ export function createWeatherDriver(mapping: WeatherMapping): WeatherPlugins['dr
         return;
       }
 
-      // a phone with the plugin calls keeps a restored plugin even when it lists nothing, since plugins
-      // switched off read the same as one removed, and the page keeps a saved plugin with plugins off
-      // too. the face then shows No Plugin, as the page says. a Pebble app from before plugins can
+      // a phone with the plugin calls keeps a restored plugin even when it lists nothing, since a
+      // disabled plugin reads the same as one removed, and the page keeps a saved plugin with no plugins
+      // listed too. the face then shows No Plugin, as the page says. a Pebble app from before plugins can
       // never answer, and a keyed provider with no key on the phone would show No API Key where the
       // face would otherwise show Open-Meteo weather, so either comes out and the choice reads as
       // never saved

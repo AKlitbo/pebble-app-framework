@@ -269,12 +269,12 @@ export const DOLLAR_NOT_STANDARD_TEXT = 'Rain$\'Check $$SETTINGS$$ sends weather
 export const PERMISSION_TEXT = 'This face needs Location to read the Pebble app\'s weather. Allow it for this face in the Pebble app.';
 export const SOURCE_TEXT = 'Your watch shows the weather for the first location in the Pebble app\'s weather settings.';
 export const COORDS_TEXT = 'The coordinates show only from a weather plugin that serves them.';
-export const PLUGINS_OFF_TEXT = 'The Pebble app is not offering this source right now. Turn on plugins in the Pebble app under Settings, Plugins, or update the Pebble app.';
+export const PLUGINS_OFF_TEXT = "The Pebble app is not offering this source right now. Update the Pebble app, or if the plugin that serves it is disabled, open it from the plugins in the Pebble app's Apps list and tap Enable.";
 
 // the supported plugins panel's own words, from ts/plugin-sources/panel.ts, copied for the same
 // reason and checked by the same spec
 export const PANEL_TITLE = 'Plugins This Face Supports';
-export const PANEL_OFF_TEXT = 'The Pebble app is not offering any plugins right now. Turn on plugins in the Pebble app under Settings, Plugins, or update the Pebble app.';
+export const PANEL_OFF_TEXT = 'The Pebble app is not offering any plugins right now. Update the Pebble app, or open its plugins from its Apps list and tap Enable on the ones this face needs.';
 export const BUILT_IN_TAG = 'Built Into the Pebble App';
 export const INSTALLED_TAG = 'Installed';
 export const OFF_TAG = 'Off';
@@ -331,10 +331,10 @@ const SELECT_PLACE = { textsAbove: [{ text: CALENDAR_LEAD, key: 'CALENDAR_SOURCE
 
 // the now playing and phone battery notes, from MUSIC_TEXTS in ts/plugin-sources/music.ts and
 // PHONE_TEXTS in ts/plugin-sources/phone.ts, copied for the same reason and checked by the same spec
-export const MUSIC_NO_PLUGIN_TEXT = 'Now playing needs a music plugin. The Pebble app has one built in on Android. Turn on plugins in the Pebble app under Settings, Plugins, or update the Pebble app.';
+export const MUSIC_NO_PLUGIN_TEXT = "Now playing needs a music plugin. The Pebble app has one built in on Android. Update the Pebble app, or if its Music plugin is disabled, open it from the plugins in the Pebble app's Apps list and tap Enable.";
 export const MUSIC_PERMISSION_TEXT = 'This face needs Music to show what your phone is playing. Allow it for this face in the Pebble app.';
 export const MUSIC_NOT_STANDARD_TEXT = 'Odd Music sends music this face cannot read. Pick another music plugin under Preferred Sources in the Pebble app.';
-export const PHONE_NO_PLUGIN_TEXT = 'Phone battery comes from the Phone plugin built into the Pebble app. Turn on plugins in the Pebble app under Settings, Plugins, or update the Pebble app.';
+export const PHONE_NO_PLUGIN_TEXT = "Phone battery comes from the Phone plugin built into the Pebble app. Update the Pebble app, or if the Phone plugin is disabled, open it from the plugins in the Pebble app's Apps list and tap Enable.";
 
 // the stock notes, from STOCK_TEXTS in ts/plugin-sources/stocks.ts, copied for the same reason and
 // checked by the same spec

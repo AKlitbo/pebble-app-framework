@@ -11,7 +11,7 @@
  * Its base sheet's `.section > .component` rule pads every row, and the two rules have the same
  * weight, so the sheet that comes later wins. Clay adds every component's style at the end of the
  * page's head, after its base sheet, so the component's padding wins on most phones. The Pebble
- * Android app runs a script at the very start of the page while plugins are on, and that script makes
+ * Android app runs a script at the very start of the page once it has plugins, and that script makes
  * a head of its own ahead of the page's. Every component's style then lands ahead of the base sheet,
  * and each of those rows gets a second gap under it and on each side. The rules here repeat each of
  * Clay's with one more class, so Clay's padding wins in either order. In the usual order they set what

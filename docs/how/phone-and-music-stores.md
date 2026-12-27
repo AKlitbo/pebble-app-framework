@@ -1,6 +1,6 @@
 # The Phone and Music Stores
 
-The phone store holds the phone's own battery, and the music store holds what the phone is playing. Both come from Pebble app plugins on the phone, which the phone code reads and passes on. Neither has any other source, so a face only gets them with plugins turned on in the Pebble app.
+The phone store holds the phone's own battery, and the music store holds what the phone is playing. Both come from Pebble app plugins on the phone, which the phone code reads and passes on. Neither has any other source, so a face only gets them from a Pebble app with plugins, while the plugin serving each is enabled.
 
 They live in [`phone_store.h`](../../src/c/pebble/io/stores/phone_store.h) and [`music_store.h`](../../src/c/pebble/io/stores/music_store.h), with their `.c` files beside them. The phone side is [`ts/phone/feature.ts`](../../src/ts/phone/feature.ts) and [`ts/music/feature.ts`](../../src/ts/music/feature.ts), and the plugin code behind them is in `src/ts/plugin-sources/`.
 
@@ -40,7 +40,7 @@ music_store_subscribe(redraw);
 
 `phone_store_battery` gives the level from 0 to 100, or -1 when there is none. `readout_phone_battery` writes it as `84%`, or `--` with no reading.
 
-**No Plugin.** While nothing on the phone serves the battery, the phone sends -2 in place of a level. That is a plugin list with no Phone plugin in it, such as with plugins off in the Pebble app, a subscription that found no plugin or that the phone ended, and a Pebble app from before plugins. The level still reads as -1 and the readout as `--`, and `phone_store_no_plugin` turns true, so a face can say why in place of the dashes, such as `PLUGINS OFF` on a phone battery panel. A level arriving or the phone dropping turns it false again. -1 is left for a reading still on its way, such as before the plugin's first update. The two values are `PHONE_NO_LEVEL` and `WIRE_NO_PLUGIN` in `wire_caps.g.h`, generated from `WIRE_CAPS` in `ts/pkjs/wire.ts`, so the two sides read the same numbers.
+**No Plugin.** While nothing on the phone serves the battery, the phone sends -2 in place of a level. That is a plugin list with no Phone plugin in it, such as with the Phone plugin disabled in the Pebble app, a subscription that found no plugin or that the phone ended, and a Pebble app from before plugins. The level still reads as -1 and the readout as `--`, and `phone_store_no_plugin` turns true, so a face can say why in place of the dashes, such as `NO PLUGIN` on a phone battery panel. A level arriving or the phone dropping turns it false again. -1 is left for a reading still on its way, such as before the plugin's first update. The two values are `PHONE_NO_LEVEL` and `WIRE_NO_PLUGIN` in `wire_caps.g.h`, generated from `WIRE_CAPS` in `ts/pkjs/wire.ts`, so the two sides read the same numbers.
 
 The phone sends the whole percent only when it changes, so a Wi-Fi switch with the battery where it was wakes nothing. On iOS the level only moves in steps of 5, and the store shows it as it comes.
 
@@ -87,7 +87,7 @@ Each store adds itself to the system store's link listeners (see [The System Sto
 
 ## On the Settings Page
 
-Neither kind has a choice to make, so the settings page has no select for either. What it does have is notes, always shown. With nothing on the phone serving the kind, the note says to turn plugins on in the Pebble app under Settings, Plugins, or update the Pebble app. With plugins off the phone lists no plugins at all, and the supported plugins panel opens on a line saying the same, so the kind adds no note of its own and the wearer reads the instruction once. Now playing also gets a note when the wearer has not allowed Music for the face, and either gets one for a plugin whose readings the face cannot use.
+Neither kind has a choice to make, so the settings page has no select for either. What it does have is notes, always shown. With nothing on the phone serving the kind, the note says to update the Pebble app, or to enable the built-in plugin from the plugins in its Apps list. With no plugins listed at all, the supported plugins panel opens on a line saying the same, so the kind adds no note of its own and the wearer reads the instruction once. Now playing also gets a note when the wearer has not allowed Music for the face, and either gets one for a plugin whose readings the face cannot use.
 
 The notes go straight after a row the face marks with `pluginSourceRows: 'music'` or `'phone'`, or else at the foot of the page above the supported plugins panel, which lists the plugins each kind can read from.
 

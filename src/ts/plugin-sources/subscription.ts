@@ -48,7 +48,7 @@ export const QUICK_RETRY_MS = 2 * 60 * 1000;
  * settings page each give it the full time again. Its own retries do not.
  *
  * The window is counted in retries, 15 of them, and a retry is only spent while the unit sits idle.
- * So a subscription that goes live and ends hours later, such as when the wearer turns plugins off,
+ * So a subscription that goes live and ends hours later, such as when the wearer disables the plugin,
  * still has its 30 minutes of quick retries left then. That costs at most 15 more reads of the
  * phone's plugin list, all local. It is worth it because it catches the wearer turning plugins back
  * on within minutes rather than at the next slow tick.

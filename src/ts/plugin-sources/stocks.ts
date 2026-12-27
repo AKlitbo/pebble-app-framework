@@ -18,9 +18,9 @@ export { STOCK_PROPERTIES, stockErrorStatus, stocksFromUpdate } from './quotes';
  * The stock page hook's rows, which show only while the plugin is picked. On a face whose providers
  * list is the plugin alone they always show, and the one for no plugin joins them.
  *
- * The Pebble app has no stock plugin of its own, so a phone with plugins on and nothing serving the
- * quotes is missing one rather than switched off, and the rows for it say where to get one. A phone
- * with plugins off still gets the line saying to turn them on, from the page and the panel.
+ * The Pebble app has no stock plugin of its own, so a phone listing plugins and nothing serving the
+ * quotes is missing one rather than disabled, and the rows for it say where to get one. A phone
+ * listing no plugins still gets the line saying how to enable them, from the page and the panel.
  */
 export const STOCK_TEXTS: PluginSourceTexts = {
   notStandard: (pluginName) => `${pluginName} sends quotes this face cannot read. Pick another stock plugin under Preferred Sources in the Pebble app, or another data source here.`,

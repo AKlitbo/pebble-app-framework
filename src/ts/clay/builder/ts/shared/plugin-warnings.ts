@@ -60,7 +60,7 @@ export type SuggestedPlugins = Partial<Record<string, SuggestedPlugin>>;
 
 /**
  * One warning: the panels it names and why they cannot fill. An `off` warning covers every kind at
- * once, since plugins off in the Pebble app stops them all, so it carries no kind of its own.
+ * once, since a phone listing no plugins stops them all, so it carries no kind of its own.
  */
 export interface PluginWarning {
   state: 'off' | 'missing';
@@ -101,7 +101,7 @@ export const KIND_NEEDS: ReadonlyArray<readonly [PluginKind, string]> = [
  * @param states Where each kind's plugins stand. A kind left out reads no plugin on this face.
  * @param picked Which kinds read from the plugin, picked as the Data Source or the face's only source.
  * @param suggestions Each kind's suggested plugin. A kind left out suggests none.
- * @return The warnings, plugins off first and then one for each kind with no plugin, each naming its
+ * @return The warnings, no plugins first and then one for each kind with no plugin, each naming its
  *   panels once in the order they were first placed. A warning whose kinds suggest a plugin carries
  *   each such plugin once. Empty when every placed panel can fill.
  */
@@ -198,7 +198,7 @@ export function warningPieces(warning: PluginWarning): WarningPiece[] {
   let sentence: string;
 
   if (warning.state === 'off') {
-    sentence = subject + 'plugins turned on in the Pebble app, under Settings, Plugins.';
+    sentence = subject + 'a newer Pebble app, or its plugins enabled from its Apps list.';
   } else {
     let needs = 'a plugin';
 
@@ -278,7 +278,7 @@ function readSuggestions(): SuggestedPlugins {
   return suggestions;
 }
 
-/** The Pebble app's call for opening an address outside the settings page, there only while plugins are on. */
+/** The Pebble app's call for opening an address outside the settings page, there only on a Pebble app with plugins. */
 type Opener = { openUrl: (url: string) => unknown };
 
 /** The page's `Pebble.openUrl`, or null where the Pebble app gives the page none. */

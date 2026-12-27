@@ -133,7 +133,7 @@ export function trackFromUpdate(envelope: SourceEnvelope | null | undefined, art
 export const MUSIC_TEXTS: PluginSourceTexts = {
   notStandard: (pluginName) => `${pluginName} sends music this face cannot read. Pick another music plugin under Preferred Sources in the Pebble app.`,
   permissionDenied: 'This face needs Music to show what your phone is playing. Allow it for this face in the Pebble app.',
-  noPlugin: 'Now playing needs a music plugin. The Pebble app has one built in on Android. Turn on plugins in the Pebble app under Settings, Plugins, or update the Pebble app.',
+  noPlugin: "Now playing needs a music plugin. The Pebble app has one built in on Android. Update the Pebble app, or if its Music plugin is disabled, open it from the plugins in the Pebble app's Apps list and tap Enable.",
 };
 
 /**

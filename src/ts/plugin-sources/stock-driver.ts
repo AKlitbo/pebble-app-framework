@@ -318,8 +318,8 @@ export function createStockDriver(mapping: StockMapping): StockPlugins['driver']
      *
      * The phone's own saved choice, from before this seed, stands as it would on any other face. Only
      * a choice the watch brought back to a phone holding none is checked. A phone with the plugin calls
-     * keeps it even when it lists nothing, since plugins switched off read the same as one removed, and
-     * the page keeps a saved plugin with plugins off too. A Pebble app from before plugins can never
+     * keeps it even when it lists nothing, since a disabled plugin reads the same as one removed, and
+     * the page keeps a saved plugin with no plugins listed too. A Pebble app from before plugins can never
      * answer, so there the choice comes out and the page default reads. getConfig still reads the
      * settings from before the seed, since the seed saves after its hooks.
      */

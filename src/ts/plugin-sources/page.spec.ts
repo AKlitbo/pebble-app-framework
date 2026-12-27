@@ -522,7 +522,7 @@ describe('pluginSourcePage a saved plugin choice with plugins off', () => {
 
     const result = pluginSourcePage(weatherPage(), weatherInputs({ plugins: [], saved: PLUGIN_VALUE, state }));
 
-    expect(warningsOn(result)).toEqual([{ type: 'pluginNote', tone: 'warning', defaultValue: PLUGINS_OFF_TEXT, visibleWhen: { key: 'WEATHER_PROVIDER', in: [PLUGIN_VALUE] } }]);
+    expect(warningsOn(result)).toEqual([{ type: 'pluginNote', tone: 'warning', defaultValue: escapeHtml(PLUGINS_OFF_TEXT), visibleWhen: { key: 'WEATHER_PROVIDER', in: [PLUGIN_VALUE] } }]);
     expect(sectionOf(result, 'WEATHER_PROVIDER')).toEqual(['heading', 'text', 'WEATHER_PROVIDER', 'pluginNote', 'WEATHER_API_KEY', 'WEATHER_TEMPERATURE_UNIT']);
   });
 
@@ -861,7 +861,7 @@ const MUSIC_PLUGIN: PluginSummary = {
 };
 
 // the words the now playing notes use here, each standing for the feature's own
-const NO_MUSIC_PLUGIN = 'Now playing needs a music plugin. Turn on plugins in the Pebble app under Settings, Plugins, or update the Pebble app.';
+const NO_MUSIC_PLUGIN = 'Now playing needs a music plugin. Update the Pebble app.';
 const ALLOW_MUSIC = 'Allow Music for this face in the Pebble app.';
 
 /** What the now playing page hook would hand the page, with no select and a plugin on the phone. */
@@ -993,7 +993,7 @@ describe('pluginSourcePage the notes with no select', () => {
 
     const result = pluginSourcePage([{ type: 'submit', defaultValue: 'Save' }], inputs);
 
-    expect(noteTexts(allRows(result))).toEqual([PLUGINS_OFF_TEXT]);
+    expect(noteTexts(allRows(result))).toEqual([escapeHtml(PLUGINS_OFF_TEXT)]);
   });
 
   /** The source note leads the warnings, so the wearer reads where the data comes from before what is wrong with it. */

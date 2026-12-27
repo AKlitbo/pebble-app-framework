@@ -2,7 +2,7 @@
  * The permissions a face asks for, worked out from its message keys and its capabilities.
  *
  * A pbw built as manifestVersion 2 gets only the sites and phone features its appinfo lists in
- * usesPermissions, once the wearer turns plugins on in the Pebble app. A request to a site it never
+ * usesPermissions, on a Pebble app with plugins. A request to a site it never
  * listed fails at once, and a location lookup it never listed is turned away. The list follows the
  * features a face's keys switch on, narrowed by the providers it lists, so a face never names a
  * provider's site by hand. A face that reads Pebble Health gets Health from its `health` capability.

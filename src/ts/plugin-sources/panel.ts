@@ -9,7 +9,7 @@
  * the face, or the range of them for one tested across several releases, and is marked installed when
  * the phone lists it. A built-in one a readable list leaves out
  * is marked off. When the phone lists no
- * plugins at all, the panel opens on a line saying to turn plugins on.
+ * plugins at all, the panel opens on a line saying how to enable them.
  *
  * Each kind's page hook adds its own kind, so a face with weather and the calendar gets one panel
  * listing both rather than two panels. The kinds keep the directory's order whichever hook runs first.
@@ -37,8 +37,8 @@ export interface PluginPanelTexts {
   intro?: string;
 }
 
-/** The panel's first line while the phone lists no plugins, with plugins off or a Pebble app from before them. */
-export const PANEL_OFF_TEXT = 'The Pebble app is not offering any plugins right now. Turn on plugins in the Pebble app under Settings, Plugins, or update the Pebble app.';
+/** The panel's first line while the phone lists no plugins, with every plugin disabled or a Pebble app from before them. */
+export const PANEL_OFF_TEXT = 'The Pebble app is not offering any plugins right now. Update the Pebble app, or open its plugins from its Apps list and tap Enable on the ones this face needs.';
 
 /** The word after a plugin built into the Pebble app. */
 export const BUILT_IN_TAG = 'Built Into the Pebble App';
@@ -167,8 +167,8 @@ export function addPluginsPanel(page: ClayConfigItem[], category: string, item: 
   }
 
   const entries = entriesFor(category, item, plugins);
-  // the line saying no plugin is installed only holds while the phone lists plugins. with plugins off,
-  // or a list the phone will not give, the plugin may be installed and only not showing
+  // the line saying no plugin is installed only holds while the phone lists plugins. with every plugin
+  // disabled, or a list the phone will not give, the plugin may be installed and only not showing
   const pluginsOn = Array.isArray(plugins) && plugins.length > 0;
   const added: PluginPanelKind = { category, item, label: escapeHtml(kind.label), entries, ...(!entries.length && kind.none && pluginsOn ? { none: escapeHtml(kind.none) } : {}) };
   const off = Array.isArray(plugins) && plugins.length === 0 ? escapeHtml(PANEL_OFF_TEXT) : '';

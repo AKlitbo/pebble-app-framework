@@ -42,7 +42,7 @@ A download gives up after 15 seconds. When the wearer changes the link, the phon
 
 ## Which Hosts Feeds Come From
 
-The calendar asks for any site, since the wearer's feed can sit anywhere. A face can list the hosts its wearers' feeds come from as `calendarHosts` in its appinfo's `providers`, and the calendar asks for those alone, as [What the Phone Lets It Reach](phone-side.md#what-the-phone-lets-it-reach) covers. With plugins on, a feed on a host the face did not list costs the wearer one failed fetch and a notification from the Pebble app, and loads once the wearer allows it. With plugins off, nothing is held to the list.
+The calendar asks for any site, since the wearer's feed can sit anywhere. A face can list the hosts its wearers' feeds come from as `calendarHosts` in its appinfo's `providers`, and the calendar asks for those alone, as [What the Phone Lets It Reach](phone-side.md#what-the-phone-lets-it-reach) covers. On a Pebble app with plugins, a feed on a host the face did not list costs the wearer one failed fetch and a notification from the Pebble app, and loads once the wearer allows it. On a Pebble app from before plugins, nothing is held to the list.
 
 Each host covers its subdomains. These are the hosts the common services hand out links on:
 

@@ -78,10 +78,10 @@ export interface FakePebble {
   /** What `enumeratePlugins` lists. Empty until the spec fills it. */
   plugins: unknown[];
 
-  /** The fake's `enumeratePlugins`, on the global unless plugins are off. A spec can make it throw. */
+  /** The fake's `enumeratePlugins`, on the global unless the Pebble app is from before plugins. A spec can make it throw. */
   enumeratePlugins: Mock<() => unknown>;
 
-  /** The fake's `subscribeToSource`, on the global unless plugins are off. A spec can make it throw. */
+  /** The fake's `subscribeToSource`, on the global unless the Pebble app is from before plugins. A spec can make it throw. */
   subscribeToSource: Mock<(request: SourceRequest) => { unsubscribe(): void }>;
 
   /** Every subscription the face made, oldest first, ended ones included. */

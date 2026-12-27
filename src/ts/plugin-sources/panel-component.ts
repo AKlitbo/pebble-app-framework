@@ -2,11 +2,11 @@
  * A Clay panel row, the supported plugins panel at the foot of the settings page.
  *
  * It draws a `<details>` element, so it starts closed and the wearer opens and closes it by tapping
- * its title, with no script involved. Inside sit the intro line, the line saying to turn plugins on
+ * its title, with no script involved. Inside sit the intro line, the line saying how to enable plugins
  * when the phone lists none, and a heading for each kind of data with its plugins under it.
  *
  * A store plugin's name links to its store listing only where the settings page has
- * `Pebble.openUrl`. The Pebble app hands a settings page that call while plugins are on, and it asks
+ * `Pebble.openUrl`. A Pebble app with plugins hands a settings page that call, and it asks
  * the wearer before opening the address in the phone's browser. A plain link would instead load the
  * listing inside the settings page itself and lose every unsaved change, so without the call the
  * name stays plain text with the listing's address written under it.
@@ -15,7 +15,7 @@
  *   .component-plugin-panel  the row
  *   .pf-plugins              the details element, drawn as a calm callout
  *   .pf-plugins-title        the summary the wearer taps
- *   .pf-plugins-off          the line saying to turn plugins on, drawn as a warning callout
+ *   .pf-plugins-off          the line saying how to enable plugins, drawn as a warning callout
  *   .pf-plugins-kind         a kind's heading
  *   .pf-plugins-none         the line under a heading with no plugin to list
  *   .pf-plugins-name         a plugin's name, as plain text
@@ -119,8 +119,8 @@ export default {
       return;
     }
 
-    // the Pebble app's own call for opening an address outside the settings page, there only while
-    // plugins are on
+    // the Pebble app's own call for opening an address outside the settings page, there only on a
+    // Pebble app with plugins
     const host = (window as unknown as { Pebble?: { openUrl?: unknown } }).Pebble;
     const opener = host && typeof host.openUrl === 'function' ? (host as { openUrl: (url: string) => unknown }) : null;
     const store = 'https://apps.repebble.com/';

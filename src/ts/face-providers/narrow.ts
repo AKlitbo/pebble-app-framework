@@ -439,7 +439,7 @@ export function faceProvidersFor(written: WrittenProviders, stockCache?: StockCa
       });
     });
 
-    // an anchor with no notes after it, as with plugins off, can be the last row under a heading
+    // an anchor with no notes after it, as with no plugins listed, can be the last row under a heading
     dropRows(config, isAnchor);
 
     return config;

@@ -136,7 +136,7 @@ export function createCalendarDriver(mapping: CalendarMapping): CalendarPlugins[
 
     /**
      * The settings as the choice reads them. The Calendar Source select is on the page only while a
-     * plugin is on offer, so a save made with plugins off, or on a face from before plugin sources,
+     * plugin is on offer, so a save made with no plugins listed, or on a face from before plugin sources,
      * holds the iCal link and no source. A saved link is a choice of the iCal feed, so it reads as one,
      * and a calendar plugin turning up later never takes the wearer's feed away.
      */
@@ -358,8 +358,8 @@ export function createCalendarDriver(mapping: CalendarMapping): CalendarPlugins[
      * phone takes it, as on a fresh install. A wearer who picked iCal on purpose while a plugin was on
      * offer moves onto the plugin after a reset, which costs less than every wearer who never chose
      * being pinned to iCal by every reset. A plugin choice goes back on any phone with the plugin calls,
-     * even one that lists nothing, since plugins switched off read the same as a plugin removed, and the page keeps a saved
-     * plugin with plugins off too. The agenda then keeps what it holds, as the page says. A Pebble app
+     * even one that lists nothing, since a disabled plugin reads the same as one removed, and the page keeps a saved
+     * plugin with no plugins listed too. The agenda then keeps what it holds, as the page says. A Pebble app
      * from before plugins can never answer, so there the plugin choice comes out, including one the
      * seed copied for a face that placed the select itself. The phone's own saved choice, from before
      * this seed, stands as it would on any other face. getConfig still reads the settings from before
