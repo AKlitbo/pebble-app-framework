@@ -32,6 +32,25 @@ void font_slots_put(const FontSlots *slots, int id, void *handle, bool owned)
     slots->states[id] = owned ? FONT_SLOT_OWNED : FONT_SLOT_UNOWNED;
 }
 
+/**
+ * @brief Writes a font that was just loaded into a slot, or empties the slot when the load failed.
+ *
+ * @param slots The registry's tables.
+ * @param resources One resource id a slot.
+ * @param id The slot.
+ * @param resource The resource the font was loaded from.
+ * @param handle The loaded font, or NULL when the load failed.
+ * @return true when there is a font to write.
+ */
+static bool put_loaded(const FontSlots *slots, uint32_t *resources, int id, uint32_t resource,
+                       void *handle)
+{
+    slots->handles[id] = handle;
+    slots->states[id] = handle ? FONT_SLOT_LOADED : FONT_SLOT_UNOWNED;
+    resources[id] = resource;
+    return handle != NULL;
+}
+
 bool font_slots_load(const FontSlots *slots, uint32_t *resources, int id, uint32_t resource,
                      FontSlotLoad load)
 {
@@ -41,11 +60,7 @@ bool font_slots_load(const FontSlots *slots, uint32_t *resources, int id, uint32
         return false;
     }
 
-    void *handle = load(resource);
-    slots->handles[id] = handle;
-    slots->states[id] = handle ? FONT_SLOT_LOADED : FONT_SLOT_UNOWNED;
-    resources[id] = resource;
-    return handle != NULL;
+    return put_loaded(slots, resources, id, resource, load(resource));
 }
 
 /**
@@ -114,8 +129,23 @@ bool font_slots_swap(const FontSlots *slots, uint32_t *resources, int id, uint32
         return true;
     }
 
-    let_go(slots, id, unload);
-    return font_slots_load(slots, resources, id, resource, load);
+    // the new font loads before the old one is freed, so both sit in the heap for the length of the
+    // swap, one small struct each. the firmware keeps the glyph offsets of the last font it drew and
+    // knows that font only by its address, so a new font landing in the old one's freed memory would
+    // draw with the old offsets, with letters missing and noise in their place
+    // a second swap in the same save can still land in this one's freed memory before anything draws
+    // no face swaps twice in one save. if one does, measuring a character in a system font after the
+    // free moves the firmware off that address
+    void *handle = load(resource);
+
+    // only both loads failing onto the firmware's same fallback font gives back the old handle,
+    // and the slot keeps holding that one
+    if (handle != slots->handles[id])
+    {
+        let_go(slots, id, unload);
+    }
+
+    return put_loaded(slots, resources, id, resource, handle);
 }
 
 void font_slots_unload_all(const FontSlots *slots, FontSlotUnload unload)

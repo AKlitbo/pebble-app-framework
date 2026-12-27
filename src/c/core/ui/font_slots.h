@@ -89,8 +89,10 @@ bool font_slots_load(const FontSlots *slots, uint32_t *resources, int id, uint32
 /**
  * @brief Swaps a slot's font for another resource, freeing the old one when nothing else holds it.
  *
- * It does nothing when the slot holds a font it loaded from that same resource. Otherwise it lets go
- * of the old font and loads the new one as font_slots_load does. Letting go frees the old font only
+ * It does nothing when the slot holds a font it loaded from that same resource. Otherwise it loads
+ * the new font as font_slots_load does, then lets go of the old one. The load comes first because
+ * the firmware knows the last font it drew only by its address, and a new font loaded into the old
+ * one's freed memory would draw with the old font's glyph offsets. Letting go frees the old font only
  * when the app owns it and no other slot holds it. When another slot the app owns holds it too,
  * that slot keeps it. When the only other holders were put in as system fonts, the first of them
  * takes over owning it, so it is still freed once at the end and never while one is drawing with it.

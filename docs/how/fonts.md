@@ -64,15 +64,17 @@ static void apply_header_font(void)
 }
 ```
 
-`fonts_swap` frees the font the slot held, then loads and registers the new one. The face can call it on every settings save, since it does nothing when the slot already holds that resource from `fonts_load` or an earlier swap. The first call on an empty slot just loads, so the same call works at startup. A load that fails leaves the slot empty, and the text draws in the fallback font.
+`fonts_swap` loads and registers the new font, then frees the one the slot held. The load comes first because the watch knows the last font it drew only by its address. A new font loaded into the old one's freed memory would draw with the old font's glyph positions, with letters missing and noise in their place. The face can call it on every settings save, since it does nothing when the slot already holds that resource from `fonts_load` or an earlier swap. The first call on an empty slot just loads, so the same call works at startup. A load that fails leaves the slot empty, and the text draws in the fallback font.
 
 **Rebuild Straight After.** Call `fonts_swap` only where the face rebuilds its layers right after it. A `TextLayer` keeps the font it was last fitted with, and so does a `GFont` the face copied out of `fonts_get` and kept, and after a swap that font may be freed memory. `engine_rebuild` makes the text layers again, and the face calls it after any settings save anyway (see [The Engine](engine.md)). Anything that looks the slot up while drawing gets the new font straight away.
 
-**What It Leaves Loaded.** It never frees a system font. It does not free a font another slot also holds, since that slot still draws with it. When the other slot registered it as a system font, that slot takes over owning it, so it is still freed once on the way out. In either case the old font and the new one sit in the heap together. Otherwise the old font is freed before the new one loads. `fonts_unload_all` frees whatever is left on the way out, the last font swapped in included.
+**What It Leaves Loaded.** It never frees a system font. It does not free a font another slot also holds, since that slot still draws with it. When the other slot registered it as a system font, that slot takes over owning it, so it is still freed once on the way out. The old font and the new one always sit in the heap together for the length of the swap, which costs one small struct, since the letters stay in flash. `fonts_unload_all` frees whatever is left on the way out, the last font swapped in included.
 
 **Each Write Resets the Record.** The record of which resource a slot holds lasts only until the next write to the slot. `fonts_register`, `fonts_register_system`, and `fonts_unload_all` clear it, and `fonts_load` replaces it. So a font a face registered by hand is always swapped out, even when it happens to sit at the address a freed font used.
 
-**Plain Registering Never Frees.** `fonts_register` and `fonts_load` overwrite a slot without freeing the font in it, so a face that swaps with them keeps its own handle and frees the old font first.
+**Plain Registering Never Frees.** `fonts_register` and `fonts_load` overwrite a slot without freeing the font in it, so a face that swaps with them keeps its own handle. It loads the new font before it frees the old one, for the same reason `fonts_swap` does.
+
+**One Swap a Save.** Loading first keeps a swap's new font out of the old one's memory, but not a later load. A face that swaps two slots in one save can have the second new font land where the first old one was, before anything draws, and the same garbled letters come back. Swap one slot a save, or draw between swaps.
 
 **What It Costs.** Each slot records the resource its font came from, which is 4 bytes of RAM a slot, 96 with the default 24 slots. A face that calls neither `fonts_load` nor `fonts_swap` carries none of it.
 

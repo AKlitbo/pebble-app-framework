@@ -38,6 +38,7 @@ static int s_loads;                       ///< How many loads were asked for
 static uint32_t s_last_resource;          ///< The resource the last load asked for
 static int s_unloads[POOL_SIZE];          ///< How many times each fake font was freed
 static int s_unload_total;                ///< How many frees there were in all
+static int s_unloads_before_load;         ///< How many frees had happened when the last load ran
 static int s_system;                      ///< Stands in for a system font, at an address outside the pool
 static void *s_system_font = &s_system;   ///< The system font's handle
 
@@ -46,6 +47,7 @@ static void *fake_load(uint32_t resource)
 {
     s_loads++;
     s_last_resource = resource;
+    s_unloads_before_load = s_unload_total;
     if (s_fail_next)
     {
         s_fail_next = false;
@@ -85,6 +87,7 @@ void setUp(void)
     s_loads = 0;
     s_last_resource = 0;
     s_unload_total = 0;
+    s_unloads_before_load = 0;
 }
 
 void tearDown(void) {}
@@ -111,6 +114,22 @@ void test_swap_to_a_new_resource_frees_the_old_font(void)
     TEST_ASSERT_TRUE(result);
     TEST_ASSERT_EQUAL_INT(1, s_unloads[0]);
     TEST_ASSERT_EQUAL_PTR(&s_pool[1], s_handles[0]);
+}
+
+/**
+ * @brief The new font loads while the old one is still in the heap.
+ *
+ * The firmware knows the last font it drew only by its address. Freed first, the old font's memory
+ * goes straight to the new one, which then draws with the old font's glyph offsets and comes out
+ * with letters missing and noise in their place.
+ */
+void test_swap_loads_the_new_font_before_freeing_the_old_one(void)
+{
+    font_slots_swap(&s_slots, s_resources, 0, RES_TEKO, fake_load, fake_unload);
+
+    font_slots_swap(&s_slots, s_resources, 0, RES_GOTHIC, fake_load, fake_unload);
+
+    TEST_ASSERT_EQUAL_INT(0, s_unloads_before_load);
 }
 
 /** @brief A font another owned slot still draws with stays loaded, and the end frees it once. */
@@ -241,6 +260,7 @@ int main(void)
 
     RUN_TEST(test_swap_after_a_load_of_the_same_resource_does_nothing);
     RUN_TEST(test_swap_to_a_new_resource_frees_the_old_font);
+    RUN_TEST(test_swap_loads_the_new_font_before_freeing_the_old_one);
     RUN_TEST(test_swap_keeps_a_font_another_owned_slot_holds);
     RUN_TEST(test_swap_hands_a_font_to_a_slot_holding_it_as_a_system_font);
     RUN_TEST(test_swap_never_frees_a_system_font);
