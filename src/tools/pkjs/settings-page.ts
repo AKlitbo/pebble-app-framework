@@ -1052,6 +1052,7 @@ const REQUEST_FEATURES: Readonly<Record<string, { name: string; from: string }>>
   CALENDAR_REQUEST: { name: 'calendar', from: 'ts/calendar/feature' },
   MUSIC_REQUEST: { name: 'music', from: 'ts/music/feature' },
   PHONE_REQUEST: { name: 'phone', from: 'ts/phone/feature' },
+  CRYPTO_REQUEST: { name: 'crypto', from: 'ts/crypto/feature' },
 };
 
 /** Stops on a request key the watch sends that no feature or provider hook answers. */

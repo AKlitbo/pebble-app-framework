@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Framework Changes
+
+#### Fixed
+
+- Fixed a face built with `PLUGIN_CRYPTO` that leaves out the crypto feature being told to write a feature of its own. The build now names `crypto` from `ts/crypto/feature`.
+
 ## [7.7.0] - 2026-12-21
 
 ### Framework Changes
