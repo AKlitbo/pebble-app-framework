@@ -204,11 +204,6 @@ export interface Scenario {
   save?: Record<string, unknown>;
   /** Values the save must not carry, by message key, checked on the same save. */
   saveNot?: Record<string, unknown[]>;
-  /**
-   * Whether to print how long the page's data address comes to, the way Clay encodes it, for a page
-   * whose size has to be watched, such as one carrying a long plugin catalogue.
-   */
-  printSize?: boolean;
 }
 
 // the location rows, which the location section marks to hide while the weather comes from a plugin
@@ -1194,20 +1189,6 @@ export const SCENARIOS: Scenario[] = [
     load: { notesVisible: [READINGS_NO_PLUGIN_TEXT], badged: [READINGS_NO_PLUGIN_TEXT], notesHidden: [READINGS_SOURCE_TEXT] },
     absent: [PANEL_SELECTOR],
     pluginKinds: { readings: 'off' },
-  },
-  {
-    // a face with Plugin panels on a phone with two plugins serving the same item, 200 fields between
-    // them. the page opens with the panels' hidden rows and the catalogue the editor lists from, and the
-    // check prints how big the page's data address comes to with all of that in it
-    name: 'plugin-panels',
-    face: 'panels-face',
-    defines: { PLUGIN_READINGS: 1 },
-    plugins: 'panels.json',
-    load: { notesVisible: [READINGS_SOURCE_TEXT], notesHidden: [READINGS_NO_PLUGIN_TEXT] },
-    present: ['.pf-plugin-panel-catalogue', '.pf-readings-panels', '.pf-readings-panels-kept', '.pf-readings-panel-library'],
-    absent: [PANEL_SELECTOR],
-    pluginKinds: { readings: 'served' },
-    printSize: true,
   },
 ];
 
@@ -2367,12 +2348,6 @@ function buildScenario(scenario: Scenario, fixture: Fixture): { html: string; pr
 
   fs.writeFileSync(html, scenario.androidHead ? withAndroidHead(page.html) : page.html);
   problems.push(...customFnProblems(page.html, page.customFn));
-
-  // Clay hands the Pebble app the page as a data address of the encoded page, and a page too long for
-  // that fails to open on the phone, so a scenario that carries a long catalogue prints its size
-  if (scenario.printSize) {
-    console.log(`  ${scenario.name}: the page's data address is about ${Math.round(encodeURIComponent(page.html).length / 1024)} KB`);
-  }
 
   // the phone starts every feature and runs its hooks on each open, plugin define or not, so that
   // path has to give the page the face builds with no features at all

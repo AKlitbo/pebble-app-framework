@@ -399,6 +399,15 @@ describe('checkAppinfo', () => {
     expect(call).toThrow(`gridlock's appinfo names a settingsPage, and ${words} an API key`);
   });
 
+  /** Plugin panels bring a catalogue row a Clay page cannot draw, so a face on Clay with them would get a settings page that never opens. */
+  test('refuses Plugin panels on a face with no settingsPage', () => {
+    const config = faceConfig({ messageKeys: [...WEATHER_KEYS, 'READINGS_STRIP', 'READINGS_REQUEST', 'READINGS_PANELS', 'READINGS_PANELS_KEPT', 'READINGS_PANEL_LIBRARY'], defines: { PLUGIN_READINGS: 1 } });
+
+    const call = () => checkAppinfo(config, 'gridlock');
+
+    expect(call).toThrow("gridlock has Plugin panels, which only a face's own settings page can edit");
+  });
+
   /** A face's own page with weather that needs no key is the supported setup, so it has to build. */
   test('builds a settingsPage beside weather providers that need no key', () => {
     const config = faceConfig({ providers: { weather: ['openmeteo'] } });

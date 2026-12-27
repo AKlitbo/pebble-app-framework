@@ -23,18 +23,6 @@ export { packKeptPanels, readKeptPanels, readLibrary, readLibraryState, panelCol
 /** The row type that carries the catalogue, which the driver's page hook fills. */
 export const PANEL_CATALOGUE_TYPE = 'pluginPanelCatalogue';
 
-/** The class the builder finds the catalogue's input by. */
-export const PANEL_CATALOGUE_CLASS = 'pf-plugin-panel-catalogue';
-
-/** The class of the hidden store holding `READINGS_PANELS`, which a builder finds it by. */
-export const READINGS_PANELS_CLASS = 'pf-readings-panels';
-
-/** The class of the hidden store holding the kept text the watch keeps for a restore. */
-export const PANELS_KEPT_CLASS = 'pf-readings-panels-kept';
-
-/** The class of the hidden store holding the library, which stays on the phone. */
-export const PANEL_LIBRARY_CLASS = 'pf-readings-panel-library';
-
 /** The most panels the library holds. */
 export const LIBRARY_MAX = 48;
 
@@ -1283,9 +1271,9 @@ export function emptyPluginRecords(layout: string, firstId: number, keep: readon
  */
 export function pluginPanelRows(): ClayConfigItem[] {
   return [
-    { type: 'hiddenStore', messageKey: 'READINGS_PANELS', storeClass: READINGS_PANELS_CLASS, defaultValue: '' } as ClayConfigItem,
-    { type: 'hiddenStore', messageKey: 'READINGS_PANELS_KEPT', storeClass: PANELS_KEPT_CLASS, defaultValue: '' } as ClayConfigItem,
-    { type: 'hiddenStore', messageKey: 'READINGS_PANEL_LIBRARY', storeClass: PANEL_LIBRARY_CLASS, defaultValue: JSON.stringify({ format: PANELS_FORMAT, version: PANELS_VERSION, panels: [] }) } as ClayConfigItem,
+    { type: 'hiddenStore', messageKey: 'READINGS_PANELS', defaultValue: '' } as ClayConfigItem,
+    { type: 'hiddenStore', messageKey: 'READINGS_PANELS_KEPT', defaultValue: '' } as ClayConfigItem,
+    { type: 'hiddenStore', messageKey: 'READINGS_PANEL_LIBRARY', defaultValue: JSON.stringify({ format: PANELS_FORMAT, version: PANELS_VERSION, panels: [] }) } as ClayConfigItem,
     { type: PANEL_CATALOGUE_TYPE, defaultValue: '' },
   ];
 }

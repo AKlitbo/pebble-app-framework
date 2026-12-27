@@ -1,6 +1,6 @@
 # The Settings Page
 
-The framework builds a face's settings page from a short description of what the face shows. `buildConfig` lays out the standard sections in a fixed order, from the theme picker to the stock tickers, and a face with a layout of its own builds the page from the same sections and a few row helpers. Beside the plain controls it gives every face a location search for weather and second clocks, a hidden store for a component's scratch state, and a generator that bundles a face's own editor, such as a drag and drop grid, into one Clay component file. The page is built with Clay and runs in the phone app's web view.
+The framework builds a face's settings page from a short description of what the face shows. `buildConfig` lays out the standard sections in a fixed order, from the theme picker to the daily goals, and a face with a layout of its own builds the page from the same sections and a few row helpers. Beside the plain controls it gives every face a location search for weather and second clocks, a hidden store for a component's scratch state, and a generator that bundles a face's own editor, such as a drag and drop grid, into one Clay component file. The page is built with Clay and runs in the phone app's web view.
 
 The sections are in [`config-builder.ts`](../../src/ts/pkjs/config-builder.ts) and the row helpers in [`config-rows.ts`](../../src/ts/pkjs/config-rows.ts). The components are under `src/ts/clay/`, in [`location-component.ts`](../../src/ts/clay/location-component.ts) and [`hidden-store-component.ts`](../../src/ts/clay/hidden-store-component.ts), with the shared types in [`types.ts`](../../src/ts/clay/types.ts). The generator is [`generate-components.ts`](../../src/tools/clay-components/generate-components.ts) and its check is [`check-components.ts`](../../src/tools/clay-components/check-components.ts). [The Life of a Setting](life-of-a-setting.md), [The Phone Side](phone-side.md), and [Settings on the Watch](settings-on-the-watch.md) cover what happens once the wearer presses Save. [A Face's Own Settings Page](own-settings-page.md) covers a face that brings its own app in place of Clay.
 
@@ -43,7 +43,7 @@ export default buildConfig({
 
 The sources that need setting up come ahead of Health, whose defaults work untouched. Location Settings sits straight under Weather, so picking a weather plugin folds it away just below the select that hides it.
 
-**Each Section Brings Its Keys.** Every message key a section uses has to be declared in the face's `pebble.appinfo.json`, and each one adds to the inbox the face sizes, as [Opening the Connection](talking-to-the-phone.md#opening-the-connection) covers. Bluetooth and Clock are always on the page, so their keys are always needed, apart from `CONNECTION_VIBE_DISCONNECT` on a face that passes `bluetooth: { disconnectVibe: false }`. An optional section that is left out brings no keys, which is why Health returns nothing at all, not even a heading, for a face that shows neither steps nor battery.
+**Each Section Brings Its Keys.** Every message key a section uses has to be declared in the face's `pebble.appinfo.json`, and each one adds to the inbox the face sizes, as [Opening the Connection](talking-to-the-phone.md#opening-the-connection) covers. Bluetooth and Clock are always on the page, so their keys are always needed, apart from `CONNECTION_VIBE_DISCONNECT` on a face that passes `bluetooth: { disconnectVibe: false }`. An optional section that is left out brings no keys, which is why Health returns nothing at all, not even a heading, for a face that shows no steps, battery, or goals.
 
 **Wording a Face Can Change.** The theme picker reads **Theme**, "The face's colours.", and `theme.label` and `theme.description` change it. The steps control reads **Steps Readout**, "Whether the steps readout shows steps or the distance walked.", and takes `steps.label` and `steps.description`. The Quiet Time toggle's help line is `quietTime.description`, and the connection icon's is `bluetooth.description`. The Date Format opens on `%a %d %b`, which a fresh watch shows too, unless `date.default` names another. `location.placeholder` and `clock.timeZonePlaceholder` change the hint in the empty Manual Location and Alternate Time Zone boxes.
 
@@ -99,6 +99,14 @@ export default [
 
 A hand-built page ends with its own submit button, since nothing adds one for it.
 
+**The Page Is Read Whole.** The phone code walks every item on the page, nested sections included, for each setting's default and for every second clock, so a hand-built page gets the same treatment as one from `buildConfig`. [The Phone Side](phone-side.md) covers what it does with them.
+
+**The Watch's Counts Come from Here.** `paf build` loads the page the same way and counts the choices each `select`, `radiogroup`, and `themePreview` with whole number values offers, as the highest value plus one. The watch holds each choice field to that count, through `KNOWN_THEME`, and `SETTINGS_COUNT` or `SETTINGS_COUNT_CHECKED` in the face's own fields. Keep a choice's values whole numbers from 0 to 254 for the watch to count it. The build loads the page on a phone with no plugins and nothing saved, once for each platform, and takes the largest count, so offer the same whole number choices whatever the phone has installed or saved. [Counts from the Settings Page](settings-on-the-watch.md#counts-from-the-settings-page) covers the rules.
+
+**So Do Its Defaults.** The build also writes the default each control opens with, which a fresh watch starts on, through every `KNOWN_*` entry and `SETTINGS_DEFAULT` in the face's own fields. Give a choice a default from its own options, and give every control on a key the same default on every platform, or the build stops. [Defaults from the Settings Page](settings-on-the-watch.md#defaults-from-the-settings-page) covers them.
+
+**The Build Checks the Page.** Before it writes the header, the build stops on a page the watch or the phone would get wrong, with a line naming the face and the fix. A control whose `messageKey` the appinfo does not declare stops it, since Clay sends that setting under the key `undefined0`, which breaks every settings save. So does a `_REQUEST` key in `messageKeys` that no feature passed to `startPebbleApp` answers, since the watch would ask for it and wait forever. A small feature of the face's own answers a key of its own by returning `requests: ['ITS_REQUEST']` among its hooks. The build also stops on a `customClay` not written as a `function`, below.
+
 ### Daily Goals on the Page
 
 [`goal-rows.ts`](../../src/ts/pkjs/goal-rows.ts) builds the rows for the daily movement goals and the buzz when one is met, which the watch reads through the `KNOWN_GOAL_*` entries in [Daily Goals](settings-on-the-watch.md#daily-goals). `goalRows` lays them out in their usual order, and each row is its own piece, so a face can put rows of its own between them:
@@ -127,7 +135,7 @@ const health = {
 };
 ```
 
-**What a Face Can Change.** The keys, labels, defaults, and options are fixed, since the watch's tables and a wearer's saved choices depend on them. Three rows take a help line of the face's own, since only the face knows which panels it shows:
+**What a Face Can Change.** The keys, labels, defaults, and options are fixed, since the watch's tables and a wearer's saved choices depend on them. These rows take a help line of the face's own, since only the face knows which panels it shows:
 
 * `heartRateLimitRow` takes a `description`, and has none otherwise. It also takes `capabilities`, such as `['NOT_PLATFORM_GABBRO']` for a watch with no heart rate sensor, and `heartHeading` takes the same `capabilities`, so the heading goes with the row.
 * `distanceUnitRow` takes a `description`, and has none otherwise.
@@ -137,18 +145,10 @@ const health = {
 
 **The Goal Met Vibration Is Text.** Its values are what the watch plays, so the page carries the tunes and the watch carries none. Every page offers None, Short, Long, and Double, as empty text and `S`, `L`, and `D`, which are `GOAL_VIBE_OPTIONS`.
 
-* **The Face's Own Picks.** `vibePicks` adds picks after Double, each valued as a comma list of milliseconds starting on a buzz, such as `{ label: 'Fanfare', value: '50,50,250,150,600' }`. The build stops on a pick longer than the 63 characters the watch keeps, and on one that is not a list of up to 40 whole milliseconds from 10 to 10000 with no spaces, since the watch would play it cut short or as a rhythm nobody wrote. The build holds any face's own select on `HEALTH_GOAL_VIBE` to the same rules, and stops on one offering Custom, `C`, on a page with no `HEALTH_GOAL_VIBE_CUSTOM` row, since the pick would stay quiet.
+* **The Face's Own Picks.** `vibePicks` adds picks after Double, each valued as a comma list of milliseconds starting on a buzz, such as `{ label: 'Fanfare', value: '50,50,250,150,600' }`. The build stops on a pick longer than the 63 characters the watch keeps, and on one that is not a list of up to 40 durations with no spaces, each a whole number of milliseconds from 10 to 10000, since the watch would play it cut short or as a rhythm nobody wrote. The build holds any face's own select on `HEALTH_GOAL_VIBE` to the same rules, and stops on one offering Custom, `C`, on a page with no `HEALTH_GOAL_VIBE_CUSTOM` row, since the pick would stay quiet.
 * **Custom.** `custom: true` adds Custom as the last pick, valued `C`, and the Custom Vibration Pattern box under the select, which only shows while Custom is picked and takes 120 characters. Without it the page has neither, and the face needs no `HEALTH_GOAL_VIBE_CUSTOM`.
 
 **The Tables.** `GOAL_STEPS`, `GOAL_DISTANCES`, `GOAL_CALORIES`, `GOAL_ACTIVE_MINUTES`, `GOAL_SLEEP_HOURS`, and `GOAL_HR_LIMITS` hold the goals each select offers, in menu order. Each select sends the index, and a spec checks every list against the watch's table in `goals.c`, length and order. The step labels are written in the phone's own number format.
-
-**The Page Is Read Whole.** The phone code walks every item on the page, nested sections included, for each setting's default and for every second clock, so a hand-built page gets the same treatment as one from `buildConfig`. [The Phone Side](phone-side.md) covers what it does with them.
-
-**The Watch's Counts Come from Here.** `paf build` loads the page the same way and counts the choices each `select`, `radiogroup`, and `themePreview` with whole number values offers, as the highest value plus one. The watch holds each choice field to that count, through `KNOWN_THEME`, and `SETTINGS_COUNT` or `SETTINGS_COUNT_CHECKED` in the face's own fields. Keep a choice's values whole numbers from 0 to 254 for the watch to count it. The build loads the page on a phone with no plugins and nothing saved, once for each platform, and takes the largest count, so offer the same whole number choices whatever the phone has installed or saved. [Counts from the Settings Page](settings-on-the-watch.md#counts-from-the-settings-page) covers the rules.
-
-**So Do Its Defaults.** The build also writes the default each control opens with, which a fresh watch starts on, through every `KNOWN_*` entry and `SETTINGS_DEFAULT` in the face's own fields. Give a choice a default from its own options, and give every control on a key the same default on every platform, or the build stops. [Defaults from the Settings Page](settings-on-the-watch.md#defaults-from-the-settings-page) covers them.
-
-**The Build Checks the Page.** Before it writes the header, the build stops on a page the watch or the phone would get wrong, with a line naming the face and the fix. A control whose `messageKey` the appinfo does not declare stops it, since Clay sends that setting under the key `undefined0`, which breaks every settings save. So does a `_REQUEST` key in `messageKeys` that no feature passed to `startPebbleApp` answers, since the watch would ask for it and wait forever. A small feature of the face's own answers a key of its own by returning `requests: ['ITS_REQUEST']` among its hooks. The build also stops on a `customClay` not written as a `function`, below.
 
 ## Custom Components
 
@@ -231,7 +231,7 @@ The location search, the plugin notes, and the supported plugins panel draw in C
 
 Each one left out keeps Clay's colour, so a face that sets none looks as Clay draws it. None of them changes a size. `--pf-note-info-accent` sets the grey of a calm note and of the panel. [`control-style.ts`](../../src/ts/clay/control-style.ts) holds the rules the framework's components share, and [`callout-style.ts`](../../src/ts/clay/callout-style.ts) holds the notes'.
 
-**The Theme Picker's Frames.** The theme picker draws each picture on a backing with a border round it, and takes three more properties from the same place:
+**The Theme Picker's Frames.** The theme picker draws each picture on a backing with a border round it, and takes these properties from the same place too:
 
 ```css
 :root {
@@ -263,7 +263,7 @@ Several of Clay's components take padding off their row in a card and let the la
 
 **A Face's Own Padding.** A face rule that sets the padding of one of these rows at Clay's weight, such as `.section .component-select`, loses to the framework's. Write it at `.section > .component.component-select` or higher. The framework registers its component ahead of the face's components, so a face rule of the same weight still wins. On a page where a feature's `page` hook adds the location search or the theme picker, Clay's text box or select style for it comes after the face's components.
 
-### A Line Under Save
+### A Line under Save
 
 A text row whose markup carries the `pf-footer` class is centred, for a credit or a note under the Save button, as in `{ type: 'text', defaultValue: '<div class="pf-footer">Weather data by Open-Meteo.</div>' }`. The rule rides on the same `pafPageStyle` component, so every page carries it, a plugin app's included, with no style of the page's own. It sits at `.component-text .pf-footer`, a class more than Clay's own text rules, so it holds in either order.
 
@@ -327,7 +327,7 @@ A row that does nothing under the current choice can be hidden rather than left 
 }
 ```
 
-`key` is the controlling item's messageKey, and `in` is the list of its values that show this row. A select's values match as written, and a toggle's are `true` and `false`.
+`key` is the controlling item's `messageKey`, and `in` is the list of its values that show this row. A select's values match as written, and a toggle's are `true` and `false`.
 
 **Values That Hide a Row.** `notIn` in place of `in` lists the values that hide the row, and any other value shows it. That includes a blank select, which is what a saved choice the select no longer offers leaves. The builder's key rows use it, so a key box hides for a provider known to need no key and shows for anything else:
 
@@ -365,13 +365,13 @@ Put `visibleWhen` on a control, not a `section`, since Clay gives a section no r
 
 `buildConfig` marks some of its rows on every face: the weather's Data Source select, the rows only a weather fetch needs, and the weather's lead line. Clay ignores the marks, so they change nothing on a face built without a plugin define. On a face built with `PLUGIN_WEATHER`, the weather feature's `page` hook reads them as the page opens. It adds **Pebble App: Preferred Source** to the marked select, hides the marked rows while it is picked, and adds the notes that go with it.
 
-A face that builds its own weather section marks its own rows the same way, with `pluginSourceHides` on a row that means nothing while the plugin is picked, and `pluginSourceLead` on its own line about choosing a provider. A face with stocks, the calendar, now playing, the phone's battery, crypto, or complications can mark the row it wants their notes under with `pluginSourceRows`. [Marks on the Page](plugin-sources.md#marks-on-the-page) lists each mark and the `page` hook behind them.
+A face that builds its own weather section marks its own rows the same way, with `pluginSourceHides` on a row that means nothing while the plugin is picked, and `pluginSourceLead` on its own line about choosing a provider. A face with stocks, the calendar, now playing, the phone's battery, crypto, or complications can mark the row their notes go under with `pluginSourceRows`. [Marks on the Page](plugin-sources.md#marks-on-the-page) lists each mark and the `page` hook behind them.
 
 ## Offering Fewer Providers
 
 A face that lists `providers` in its appinfo, as [The Phone Side](phone-side.md#what-the-phone-lets-it-reach) covers, gets its settings page narrowed to that list. The build writes the lists into the phone bundle, and the phone narrows the page before anything reads it, so Clay, the defaults, and the settings restore all see the narrowed page. A face that lists none keeps exactly the page it has. The code of a provider the list leaves out stays out of the phone bundle too.
 
-**Found by Key.** The rows are found by their message keys, not by a mark: `WEATHER_PROVIDER` and `WEATHER_API_KEY`. The weather feature reads the saved provider by those keys whatever row wrote it, so a face's own sections narrow the same way as the builder's, with nothing for the face to add. A row with the provider key that carries `options` counts as the picker, so a `radiogroup` narrows like a `select`. A row with the key and no options is left as it is, with a console warning.
+**Found by Key.** The phone finds the rows by their message keys, not by a mark: `WEATHER_PROVIDER` and `WEATHER_API_KEY`. The weather feature reads the saved provider by those keys whatever row wrote it, so a face's own sections narrow the same way as the builder's, with nothing for the face to add. A row with the provider key that carries `options` counts as the picker, so a `radiogroup` narrows like a `select`. A row with the key and no options is left as it is, with a console warning.
 
 **A List of Custom Providers.** The picker keeps only the listed providers, in its own order and with its own labels. The order of the custom providers in the list sets the default, which is the first one listed, and `plugin` can sit anywhere without changing it. A face whose picker defaults to a provider the list leaves out gets a console warning saying to list it first. A listed provider the picker has no option for gets a warning too, since the page cannot offer it. The API key row goes when no listed provider needs a key. A picker left with one provider goes when the page opens, along with a lead line marked `pluginSourceLead` for it, and a section left holding only headings goes with them, such as a Weather section with no temperature unit. A `visibleWhen` naming the picker is settled against that one provider. A condition that holds comes off, so its row shows, and one that fails stays, so its row stays hidden.
 
@@ -387,7 +387,7 @@ An editor too big for one hand-written component, such as a drag and drop grid w
 
 A face keeps its pieces under `src/pkjs/clay/builder/`, and a family keeps the ones its faces share under `core/pkjs/clay/builder/`. A manifest beside them names the component, its template and stylesheets, the pieces to bundle, and where the finished `*.g.js` lands in the face. One piece, `init`, hangs the hooks on the row that the generated manipulator calls. `paf gen <face> clay` bundles the pieces with esbuild into one function that becomes the component's `initialize`, and parses the finished file once before it writes it, so a file that does not parse never lands.
 
-**Where a Piece Comes From.** A piece is looked up in the face first, then in its family's core, then in the framework's `src/ts/clay/builder/`, by the same path under each. A face's copy wins even when a shared piece is the one importing it. So one manifest in a family's core can build a different editor for each face: the drag handling, the palette, the plugin warnings, and the popup panels come from the framework, and each face supplies its own grid geometry, the code that reads and writes its layout string, its starter layouts, and its template. Manifests shadow each other the same way, by file name.
+**Where a Piece Comes From.** The generator looks a piece up in the face first, then in its family's core, then in the framework's `src/ts/clay/builder/`, by the same path under each. A face's copy wins even when a shared piece is the one importing it. So one manifest in a family's core can build a different editor for each face: the drag handling, the palette, the plugin warnings, and the popup panels come from the framework, and each face supplies its own grid geometry, the code that reads and writes its layout string, its starter layouts, and its template. Manifests shadow each other the same way, by file name.
 
 **Committed, and Checked.** The build never runs the generator. It compiles the face's phone code, leaves the builder pieces out of the compile so they do not ship a second time as loose modules, and copies every committed `*.g.js` beside the result. The committed file is therefore all the page ever sees, and a piece edited without a fresh `paf gen` ships the old editor. `paf check` builds every component again in memory, compares it with the committed file, and reports a stale one with the `paf gen` line that fixes it. It also reports a committed component no manifest writes any more, since the build would still copy it into the face.
 
@@ -429,7 +429,7 @@ Its stylesheet is `css/palette.css`, which a manifest lists in its `styles` like
 
 ### Warning about Panels That Need a Plugin
 
-The `ts/shared/plugin-warnings` piece puts a warning under the watch for each placed panel that reads a Pebble app plugin the phone cannot serve, such as a now playing panel while the phone lists no plugins, or a stock panel whose Data Source is the plugin with no stock plugin installed. It reads where each kind stands from the plugin kinds row, as [Which Kinds the Phone Serves](plugin-sources.md#which-kinds-the-phone-serves) covers, so a face that reads no plugin shows no warning.
+The `ts/shared/plugin-warnings` piece puts a warning under the watch for each placed panel that reads a Pebble app plugin the phone cannot serve, such as a now playing panel while the phone lists no plugins, or a stock panel with no stock plugin installed. It reads where each kind stands from the plugin kinds row, as [Which Kinds the Phone Serves](plugin-sources.md#which-kinds-the-phone-serves) covers, so a face that reads no plugin shows no warning.
 
 ```ts
 // in the same init.ts
@@ -453,21 +453,6 @@ A face can point the wearer at a store plugin for a kind by naming it as `sugges
 The plugin's name links to its listing only where the page has `Pebble.openUrl`, which the Pebble app gives a settings page, and which asks the wearer before opening the listing in the phone's browser. A plain link would load the listing inside the settings page and lose every unsaved change. Without the call, as in the build's page probe, the name stays plain text and the listing's address sits on its own line under the words. The name carries `pf-plugin-link` as a link and `pf-plugin-name` as text, and the address line `pf-plugin-address`.
 
 A stock, calendar, now playing, phone battery, crypto, or complication panel always reads its plugin. A weather panel only reads one while its Data Source is the plugin, and a builder cannot read the source select from its own row. So the framework runs page code of its own, `builderPluginSources` in [`builder-plugin-sources-fn.ts`](../../src/ts/clay/builder-plugin-sources-fn.ts), on every page that holds the plugin kinds row, and the face passes nothing for it. It runs after the key for each provider and before the face's own `customClay`. Once the page is built, it reads `WEATHER_PROVIDER`, and hands what the wearer picked to every builder on the page that made a warning box, through the `_pfPluginSources` hook `createPluginWarnings` hangs on `root`. It does that again whenever the select changes. A kind with no select on the page reads as picked, since a face whose `providers` list is the plugin alone has no select and its panels always read the plugin. A select that drops off the page while the face is on a source of its own takes its kind out of the plugin kinds row, so its panels stay quiet. A page with no builder that made a warning box is left as it is. Until the page code first calls the hook, the box names no weather panel.
-
-### Building Plugin Panels
-
-A face with `readings.with({ pluginPanels: true })` lets the wearer build Plugin panels in its builder, as [Plugin Panels](readings-store.md#plugin-panels) covers. The framework gives the builder its parts in [`plugin-panels.ts`](../../src/ts/readings/plugin-panels.ts), with no import of the readings driver, and the builder owns its palette, its editor, and its placements:
-
-* **`pluginPanelRows()`** gives the hidden rows the page needs: `READINGS_PANELS`, `READINGS_PANELS_KEPT`, and `READINGS_PANEL_LIBRARY` as hidden stores, each with its own `storeClass` (`READINGS_PANELS_CLASS`, `PANELS_KEPT_CLASS`, and `PANEL_LIBRARY_CLASS`, which the builder finds them by), and the catalogue row, which the readings feature fills as the page opens with every installed plugin's declarations, the phone's copy of what each last served, and what each complication shows now. The face puts them beside its builder.
-* **`pickOptions(catalogue)`** builds the editor's list: the complications first, then each plugin, its sources, their instances, and each instance's fields with their values. **`readPlugin(uuid, catalogue)`** asks the phone code to read one plugin over the config page bridge when the wearer opens it, and works from the embedded copy where the bridge is missing. **`pickedFrom(plugin, source, instance, fields)`** gives the `from` a panel keeps for a pick in that list, with the plugin's name and the instance's label cut to the 32 bytes `checkPanel` allows, so a long place name can still be picked. Neither name reaches the watch.
-* **`checkPanel`** gives each reason a panel cannot be kept, counting every text in UTF-8 bytes, keeping a placed panel's size, and refusing a smaller size until the extra fields are removed.
-* **`panelReading(id, panel)`** gives the reading a panel takes and how many slots it needs, one for each field up to 3, or the one slot every panel following the same complication shares, so a builder counts its readings the way the save hands them out.
-* **`assignSlots`** hands out the watch numbers and slots across every saved layout, and **`panelPlaces`** and **`keptPanels`** build what `packReadingsPanels` and `packKeptPanels` write into the two hidden stores on save, the panels the watch's own layouts place first in the kept text.
-* **`panelSettings`** is the save path in one call. From the saved layouts' panel ids, the watch's own layouts, the library, and the handout to keep, it runs `assignSlots` and gives the `READINGS_PANELS` text, the kept text, the watch numbers the kept text had no room for, and the library's JSON with each placed panel's number set and every other panel's cleared, so the three stores never disagree.
-* **`readLibraryState`** reads the library store and says whether it read at all. A missing store, an empty text, or text that does not read gives `parsed: false`, and the builder writes and empties nothing then, so a page built before its stores never wipes a placement. **`assignmentFrom(library, places)`** rebuilds the handout the last save kept, from each panel's number and the slot its `READINGS_PANELS` record reads, so a reopened page keeps every reading where the watch already reads it.
-* **`panelsFromKept`** rebuilds the library after a Pebble app reinstall, when the library is empty and the watch handed the placed panels back. Each panel's look comes from its `READINGS_PANELS` record and its size from the layouts that place it, which the builder passes by watch number. It is named from the catalogue's label for its instance, or "Complication N", or "Panel N". A panel no layout places is left out.
-* **`exportPanels`** and **`importPanels`** write and read the shared JSON, for a read only text area with a Copy button and a text area to paste into. An import takes each good panel unplaced and lists each one it refused with why.
-* **`emptyPluginRecords`** empties the Plugin panel records out of a layout brought in from another face or phone, since a watch number there names a panel this library may not hold, and says how many it emptied. Given the numbers the library holds, it empties only the records whose number no panel holds.
 
 ## Previewing the Page
 

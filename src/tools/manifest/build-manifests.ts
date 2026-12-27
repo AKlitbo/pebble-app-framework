@@ -646,7 +646,7 @@ export function prepareAppinfo(config: Appinfo, face: string, unit: string = ROO
  *
  * It stops on anything prepareAppinfo stops on, and on a key group declared in part or without the
  * keys it is read beside, a providers list the keys cannot back, a face's own settings page beside a
- * weather provider that takes an API key, or a usesPermissions
+ * weather provider that takes an API key, Plugin panels with no own settings page, or a usesPermissions
  * entry the face cannot build with. Every target gets the same answer, so it runs once per face. The
  * checks against the message keys need the keys the face's features bring, so the build runs them
  * after the phone build. A refusal at that point leaves each target's freshly compiled emit/ and its
@@ -671,6 +671,12 @@ export function checkAppinfo(config: Appinfo, face: string, unit: string = ROOT,
 
   if (config.settingsPage !== undefined) {
     checkOwnPageProviders(prep.providers, config.messageKeys, face);
+  }
+
+  // the builder that edits Plugin panels is a face's own page, and a Clay page cannot draw the
+  // catalogue row they bring, so it would stop opening on the phone
+  if (config.settingsPage === undefined && keyNames(config.messageKeys).has('READINGS_PANELS')) {
+    throw new ToolError(`${face} has Plugin panels, which only a face's own settings page can edit, and its appinfo names no settingsPage. Name the page in settingsPage, or start the readings feature without pluginPanels`);
   }
 
   const permissions = permissionsFor(config.messageKeys, config.usesPermissions, face, prep.defines, prep.providers, config.capabilities);

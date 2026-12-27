@@ -51,7 +51,6 @@ import { getConfig } from '../pkjs/settings-store';
 import { readKeptPanels, readLibrary } from '../readings/panel-records';
 import { PANEL_CATALOGUE_TYPE, PANEL_LIMITS, permissionNames, readableKey } from '../readings/plugin-panels';
 import type { PanelCatalogue } from '../readings/plugin-panels';
-import panelCatalogueComponent from './panel-catalogue-component';
 import { loadCopy } from './plugin-copy';
 import type { PluginCopy } from './plugin-copy';
 import { pageJson } from './escape';
@@ -357,7 +356,7 @@ export function slotPlans(config: Record<string, unknown>, count: number): (Slot
 /** The most instances of one source the catalogue carries into the page. */
 export const CATALOGUE_INSTANCES_MAX = 20;
 
-/** The most bytes the copy takes in the catalogue, which rides the page's data address. */
+/** The most bytes the copy takes in the catalogue, which rides the answer to the page's open. */
 export const CATALOGUE_COPY_BYTES_MAX = 64 * 1024;
 
 /** The most bytes the plugins' declarations take in the catalogue, for the same reason. */
@@ -366,7 +365,7 @@ export const CATALOGUE_DECLARATIONS_BYTES_MAX = 32 * 1024;
 /**
  * Cuts the copy to what the page can carry: a few instances of each source, and a total past which
  * whole sources are left out. The editor reads a plugin again when the wearer opens it, so anything
- * left out here comes back then. A Clay page past about 1 MB fails to open on the phone.
+ * left out here comes back then.
  *
  * @param copy The phone's copy.
  * @return The copy the catalogue carries.
@@ -1406,7 +1405,7 @@ export function createReadingsDriver(context: FeatureContext, controls: Readings
       return page;
     },
 
-    components: [noteComponent, kindsComponent, panelCatalogueComponent],
+    components: [noteComponent, kindsComponent],
   };
 }
 
