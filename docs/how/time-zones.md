@@ -2,7 +2,7 @@
 
 A second clock shows the time somewhere else, such as a head office or family abroad. The framework handles the whole road for it: a picker on the settings page that finds a city, a zone name, or a plain UTC offset, a phone side that works out how far ahead of UTC the place is today and sends it again when the clocks change there, and small functions on the watch that read the setting. A face only has to draw the time.
 
-The picker is the location search in [`location-component.ts`](../../src/ts/clay/location-component.ts), turned on for the clock by [`config-builder.ts`](../../src/ts/pkjs/config-builder.ts). The phone side is [`timezone.ts`](../../src/ts/pkjs/timezone.ts) and the push in [`app.ts`](../../src/ts/pkjs/app.ts). The watch side is [`zone_setting.h`](../../src/c/core/clock/zone_setting.h) and [`zone_setting.c`](../../src/c/core/clock/zone_setting.c) under `src/c/core/clock/`.
+The picker is the location search in [`location-component.ts`](../../src/ts/clay/location-component.ts), turned on for the clock by [`config-builder.ts`](../../src/ts/pkjs/config-builder.ts). It matches zones and offsets with [`zone-search.ts`](../../src/ts/clay/zone-search.ts), and so does the place search in [`place-search.ts`](../../src/ts/pkjs/place-search.ts) that a face's own settings page asks the phone for, so both pages offer the same rows and save the same value. The phone side is [`timezone.ts`](../../src/ts/pkjs/timezone.ts) and the push in [`app.ts`](../../src/ts/pkjs/app.ts). The watch side is [`zone_setting.h`](../../src/c/core/clock/zone_setting.h) and [`zone_setting.c`](../../src/c/core/clock/zone_setting.c) under `src/c/core/clock/`.
 
 ## What the Watch Is Sent
 
@@ -23,13 +23,13 @@ The watch never sees the zone itself, only the minutes for now. It has no databa
 
 A face asks for the picker with `clock: { timeZone: true }` in its `buildConfig` options, which adds an **Alternate Time Zone** search to the Clock section under the `CLOCK_TIMEZONE_1` message key. As the wearer types, it offers matching rows.
 
-**Zones by Name.** The page's runtime lists the zones it knows, about four hundred, and the search matches the city on the end first, so `london` finds Europe/London. A query such as `pacific` matches anywhere in the name. UTC is offered for `utc`, `gmt`, `zulu`, and `greenwich`. Each row shows its offset now as a hint.
+**Zones by Name.** The runtime lists the zones it knows, about four hundred, and the search matches the city on the end first, so `london` finds Europe/London. A query such as `pacific` matches anywhere in the name. UTC is offered for `utc`, `gmt`, `zulu`, and `greenwich`. Each row shows its offset now as a hint. On a face's own settings page the phone runs the search, and a phone runtime with no locale data, such as the emulator's, lists no zones, so only UTC, typed offsets, and cities are offered there.
 
 **Typed Offsets.** `utc+5`, `+05:30`, `gmt-8`, and `-0330` all turn into a row. The page saves a whole hour as its real zone, so UTC+5 becomes `Etc/GMT-5`, a name whose sign runs the other way round. Anything finer, such as UTC+05:30, has no zone behind it and is saved as the minutes alone, marked as a fixed offset. A fixed offset has no daylight saving to follow, so nothing is lost.
 
 **Cities.** The same Open-Meteo geocoder as the weather location finds cities, and it names each city's zone. A second request to Open-Meteo fills in the minutes ahead of UTC for today, or the zone for a city the geocoder gave none.
 
-Whichever row is picked, the page saves it as JSON, such as `{"lat":51.5,"lon":-0.13,"label":"London, England, United Kingdom","offset":60,"tz":"Europe/London"}`. The `tz` is the part that matters. The `offset` is only the answer on the day it was picked, kept for a phone that cannot look the zone up.
+The zone rows come first and the cities after them. Whichever row is picked, the page saves it as JSON, such as `{"lat":51.5,"lon":-0.13,"label":"London, England, United Kingdom","offset":60,"tz":"Europe/London"}` for a city or `{"label":"London","offset":60,"tz":"Europe/London","fixed":false}` for a zone, which has no coordinates. The `tz` is the part that matters. The `offset` is only the answer on the day it was picked, kept for a phone that cannot look the zone up.
 
 ## From the Saved Place to the Setting
 

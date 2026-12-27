@@ -7,7 +7,8 @@
  *
  * A field marked `timeZone: true` offers time zones alongside the places, since the geocoder only knows
  * populated ones and there is no city called UTC. Typing utc, zulu, a zone name, or a plain
- * offset such as utc+05:30 all land on a row that can be picked.
+ * offset such as utc+05:30 all land on a row that can be picked. The matching lives in
+ * `zone-search.ts`, which the place search a face's own settings page asks the phone for uses too.
  *
  * Persisted value:
  *   JSON string {lat, lon, label, offset, tz, fixed}
@@ -29,11 +30,14 @@
  * (via .toString()) and run inside the Clay config webview, a separate JS
  * context. They must be self-contained and must NOT reference anything from
  * this module's scope (module-level constants, imports, etc.). Those are
- * undefined in the webview and will throw. Keep such values inline.
+ * undefined in the webview and will throw. Keep such values inline. The one way in is the zone
+ * matching, which `withZoneSearch` writes into the page beside `initialize` and hands it.
  */
 
 import { CALLOUT_BADGE, CALLOUT_BOX } from './callout-style';
 import { FOCUS_RING, LIST, LIST_ROW, LIST_ROW_PRESSED } from './control-style';
+import { zoneSearch } from './zone-search';
+import type { ZoneChoice, ZoneSearch } from './zone-search';
 
 /** The Clay component context the manipulator and initialize bind to. */
 export interface ClayComponentContext {
@@ -53,20 +57,24 @@ interface GeoPlace {
   timezone?: string;  // the IANA zone the geocoder names for the place
 }
 
-/**
- * Intl grew a list of the zones it knows in ES2022, which is newer than the lib this compiles
- * against, so the shape is spelled out here. It is a type and nothing else, which is what lets
- * `initialize` mention it and still serialize clean.
- */
-interface IntlWithZones {
-  supportedValuesOf?(key: string): string[];
-}
+/** The row's set-up, handed the zone matching it shares with a face's own settings page. */
+type Initialize = (this: ClayComponentContext, makeZoneSearch: typeof zoneSearch) => void;
 
-/** One time zone row the picker offers, ready to persist as it stands. */
-interface ZoneChoice {
-  zone: string;    // the IANA name, or empty for an offset no zone matches
-  label: string;   // the word the watch shows
-  offset: number;  // minutes ahead of UTC, negative west of it
+/**
+ * Hands the row's set-up the zone matching from `zone-search.ts`.
+ *
+ * Clay writes `initialize` into its webview as source text, which reaches no import. So the function
+ * this gives back carries a toString of its own that writes the set-up out with the matching's source
+ * passed in, and a call here on the phone side, as the specs make, passes the matching itself.
+ */
+function withZoneSearch(run: Initialize): (this: ClayComponentContext) => void {
+  const initialize = function(this: ClayComponentContext) {
+    run.call(this, zoneSearch);
+  };
+
+  initialize.toString = () => 'function () {\n(' + String(run) + ').call(this, ' + String(zoneSearch) + ');\n}';
+
+  return initialize;
 }
 
 export default {
@@ -187,7 +195,7 @@ export default {
    * A timezone field also matches time zones and plain offsets, which needs no network, so those
    * rows are on screen before the geocoder has been asked anything.
    */
-  initialize: function(this: ClayComponentContext) {
+  initialize: withZoneSearch(function(this: ClayComponentContext, makeZoneSearch: typeof zoneSearch) {
     // eslint-disable-next-line @typescript-eslint/no-this-alias
     const self = this;
     const root = self.$element[0];
@@ -211,26 +219,12 @@ export default {
     // without losing them
     let zoneRows: ZoneChoice[] = [];
 
-    // Intl names about four hundred zones and costs nothing to ask. it leaves out UTC and every
-    // Etc entry though, so UTC goes on by hand. an older webview without the call still reaches
-    // every named zone through the city search below
-    let zoneNames: string[] = [];
-
-    if (wantsZone) {
-      try {
-        const lister = (Intl as unknown as IntlWithZones).supportedValuesOf;
-
-        if (typeof lister === 'function') {
-          zoneNames = lister.call(Intl, 'timeZone').slice();
-        }
-      } catch (error) {}
-
-      zoneNames.unshift('UTC');
-    }
-
     // reading a zone means building a formatter, which is the expensive half, so each zone keeps
     // the answer it gave. it is only ever read for a dropdown row so a stale minute is harmless
     const offsets: Record<string, number> = {};
+
+    // the webview is a full browser, so it lists the zones whenever the field wants them
+    const zoneFinder: ZoneSearch = makeZoneSearch(zoneOffset, wantsZone);
 
     (root.querySelector('.pf-loc-label') as HTMLElement).textContent = self.config.label || 'Location';
 
@@ -248,18 +242,6 @@ export default {
     /** Joins a place's name, region, and country into one label, dropping missing parts. */
     function labelFor(place: GeoPlace) {
       return [place.name, place.admin1, place.country].filter(Boolean).join(', ');
-    }
-
-    /** Two digits, so an offset reads UTC+05:30 rather than UTC+5:30. */
-    function pad(value: number) {
-      return value < 10 ? '0' + value : String(value);
-    }
-
-    /** Minutes ahead of UTC written the way people say it. */
-    function offsetText(minutes: number) {
-      const away = Math.abs(minutes);
-
-      return 'UTC' + (minutes < 0 ? '-' : '+') + pad(Math.floor(away / 60)) + ':' + pad(away % 60);
     }
 
     /**
@@ -306,110 +288,9 @@ export default {
       return minutes;
     }
 
-    /**
-     * The word the watch shows for a zone. UTC keeps its name, anything else uses the city on the
-     * end of it, so Australia/Adelaide reads ADELAIDE in the panel header rather than running off
-     * the side of it.
-     */
-    function zoneLabel(zone: string) {
-      if (zone === 'UTC') {
-        return 'UTC';
-      }
-
-      return zone.substring(zone.lastIndexOf('/') + 1).replace(/_/g, ' ');
-    }
-
-    /**
-     * A typed offset turned into a row that can be picked. Takes utc+5, +05:30, gmt-8 and -0330
-     * alike.
-     *
-     * A whole hour has a real zone behind it, written Etc/GMT with the sign the other way round,
-     * so UTC+5 is stored as Etc/GMT-5. Anything finer has no zone at all, so it keeps the minutes
-     * on their own. A fixed offset has no daylight saving to follow, so nothing is lost by that.
-     */
-    function offsetChoice(needle: string): ZoneChoice | null {
-      const parts = /^(?:utc|gmt)?([+-])(\d{1,2})(?::?(\d{2}))?$/.exec(needle);
-
-      if (!parts) {
-        return null;
-      }
-
-      const hours = Number(parts[2]);
-      const minutes = Number(parts[3] || 0);
-
-      if (hours > 14 || minutes > 59) {
-        return null;
-      }
-
-      const total = (parts[1] === '-' ? -1 : 1) * (hours * 60 + minutes);
-
-      if (total === 0) {
-        return { zone: 'UTC', label: 'UTC', offset: 0 };
-      }
-
-      return {
-        zone: minutes === 0 ? 'Etc/GMT' + (total < 0 ? '+' : '-') + hours : '',
-        label: offsetText(total),
-        offset: total,
-      };
-    }
-
-    /**
-     * The zone rows for what has been typed, likeliest first and capped so the list stays
-     * scannable. Empty for a field that is not a timezone.
-     */
+    /** The zone rows for what has been typed, or none for a field that is not a timezone. */
     function zoneMatches(query: string): ZoneChoice[] {
-      if (!wantsZone) {
-        return [];
-      }
-
-      // spaces and underscores are noise here, so New York, new_york and newyork all match
-      const needle = query.toLowerCase().replace(/[\s_]/g, '');
-      const found: ZoneChoice[] = [];
-
-      const typed = offsetChoice(needle);
-
-      if (typed) {
-        found.push(typed);
-      }
-
-      // the words people reach for when they mean UTC, none of which is a zone name
-      let meansUtc = false;
-
-      ['utc', 'zulu', 'gmt', 'greenwich'].forEach(function(alias) {
-        if (alias.indexOf(needle) === 0) {
-          meansUtc = true;
-        }
-      });
-
-      if (meansUtc && !typed) {
-        found.push({ zone: 'UTC', label: 'UTC', offset: 0 });
-      }
-
-      // the city on the end is the word people type, so those rank first. matching anywhere after
-      // that is what makes a query like europe or pacific useful
-      const ending: string[] = [];
-      const anywhere: string[] = [];
-
-      zoneNames.forEach(function(zone) {
-        const lower = zone.toLowerCase().replace(/_/g, '');
-
-        if (lower.substring(lower.lastIndexOf('/') + 1).indexOf(needle) === 0) {
-          ending.push(zone);
-        } else if (lower.indexOf(needle) !== -1) {
-          anywhere.push(zone);
-        }
-      });
-
-      ending.concat(anywhere).forEach(function(zone) {
-        if (found.length >= 5 || zone === 'UTC') {
-          return;
-        }
-
-        found.push({ zone: zone, label: zoneLabel(zone), offset: zoneOffset(zone) });
-      });
-
-      return found.slice(0, 5);
+      return wantsZone ? zoneFinder.matches(query) : [];
     }
 
     /** Clears and hides the suggestions dropdown. */
@@ -527,18 +408,15 @@ export default {
         const item = document.createElement('li');
 
         item.className = 'pf-loc-item pf-loc-item-zone';
-        // the full zone name, since Adelaide on its own does not say which one. a typed offset reads
-        // its UTC label instead, since its Etc/GMT-5 name carries the sign the other way round
-        const offsetRow = choice.label.indexOf('UTC') === 0;
+        const text = zoneFinder.rowText(choice);
 
-        item.textContent = offsetRow ? choice.label : choice.zone || choice.label;
+        item.textContent = text.name;
 
-        // what that zone reads against UTC, unless the row already says so itself
-        if (!offsetRow) {
+        if (text.hint) {
           const hint = document.createElement('span');
 
           hint.className = 'pf-loc-hint';
-          hint.textContent = offsetText(choice.offset);
+          hint.textContent = text.hint;
           item.appendChild(hint);
         }
 
@@ -547,15 +425,7 @@ export default {
           queryEl.value = choice.label;
           picks++;
 
-          // no coordinates, since a zone is not a place and nothing reads them back. the minutes
-          // are only a fallback for a phone that cannot look a zone up, and fixed says the
-          // missing zone on an offset row is meant
-          hiddenEl.value = JSON.stringify({
-            label: choice.label,
-            offset: choice.offset,
-            tz: choice.zone,
-            fixed: !choice.zone,
-          });
+          hiddenEl.value = zoneFinder.value(choice);
 
           noteEl.style.display = 'none';
           unpickedEl.style.display = 'none';
@@ -702,5 +572,5 @@ export default {
     document.addEventListener('click', function(event) {
       if (!root.contains(event.target as Node)) {hideList();}
     });
-  },
+  }),
 };

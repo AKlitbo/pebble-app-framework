@@ -15,6 +15,7 @@
 import { describe, test, expect, beforeEach, afterEach, vi } from 'vitest';
 import component from './location-component';
 import { offsetMinutes } from '../pkjs/timezone';
+import { zoneChoices } from '../pkjs/place-search';
 import type { ClayComponentContext } from './location-component';
 import { fetchRequest } from '../testing/fetch-request';
 import { LOCATION_SEARCH_HOSTS } from './location-hosts';
@@ -786,6 +787,42 @@ describe('zone search', () => {
     const result = zoneRows(mounted);
 
     expect(result).toHaveLength(0);
+  });
+
+  /**
+   * A face's own settings page saves a zone pick through the phone's place search, and the phone and the
+   * watch read it back the same way whichever page saved it. A pick that saved another shape there would
+   * leave a clock the Clay page set and one the face's page set disagreeing.
+   */
+  test('saves a zone pick the same as the place search the phone runs for a face page', () => {
+    vi.setSystemTime(SUMMER);
+    const mounted = mount({ messageKey: 'CLOCK_TIMEZONE_1', timeZone: true });
+
+    mounted.ctx.initialize();
+    type(mounted.query, 'Europe/London');
+    mounted.list.querySelector('.pf-loc-item-zone').dispatchEvent(new MouseEvent('click', { bubbles: true }));
+
+    const result = mounted.hidden.value;
+
+    expect(result).toBe(zoneChoices('Europe/London', SUMMER)[0].value);
+  });
+
+  /**
+   * Clay writes initialize into its webview as source text, where no import reaches. A set-up that named
+   * anything outside the text it writes out would throw there on the first keystroke, while every spec
+   * calling it here still passed.
+   */
+  test('runs from the source Clay writes into the page, with nothing else in reach', () => {
+    const fromSource = new Function('return (' + String(component.initialize) + ');')() as () => void;
+    const mounted = mount({ messageKey: 'CLOCK_TIMEZONE_1', timeZone: true });
+
+    fromSource.call(mounted.ctx);
+    type(mounted.query, 'utc+5:30');
+    mounted.list.querySelector('.pf-loc-item-zone').dispatchEvent(new MouseEvent('click', { bubbles: true }));
+
+    const result = JSON.parse(mounted.hidden.value);
+
+    expect(result).toEqual({ label: 'UTC+05:30', offset: 330, tz: '', fixed: true });
   });
 
   /** Offline is the normal way to open the config page, and UTC needs nothing from the network. */

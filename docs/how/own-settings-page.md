@@ -45,7 +45,7 @@ The build also writes `config.html` into each sandbox and names it as `configPag
 | `open` | the page, the saved values, the defaults, the watch's platform, and `awaitingWatch` when the watch never sent its settings |
 | `saveSettings` | keeps the values on the phone and previews them |
 | `alive` | the page's ping, every 5 seconds or so |
-| `searchPlace` | the places a location search offers, `{ label, value }` |
+| `searchPlace` | the places a location search offers, `{ label, value }`, with the zones and offsets first on a time zone field |
 
 A message with no `method`, such as a plugin panel editor's `{ readPlugin }`, goes to the features as it does from a Clay page.
 
