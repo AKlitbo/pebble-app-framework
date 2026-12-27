@@ -10,6 +10,8 @@
 #include <pebble.h>
 #include <string.h>
 
+#include "system/log.h"
+
 bool long_text_set(LongText *slot, uint32_t key, uint16_t cap, LongTextProvider provider,
                    LongTextReceiver receiver, bool opened)
 {
@@ -17,7 +19,7 @@ bool long_text_set(LongText *slot, uint32_t key, uint16_t cap, LongTextProvider 
     // phone would get an empty one on every launch
     if (opened)
     {
-        APP_LOG(APP_LOG_LEVEL_ERROR, "long text set after appmessage_open, so it is left out");
+        LIB_LOG(APP_LOG_LEVEL_ERROR, "long text set after appmessage_open, so it is left out");
         return false;
     }
 
@@ -25,7 +27,7 @@ bool long_text_set(LongText *slot, uint32_t key, uint16_t cap, LongTextProvider 
     // on the stack for each send or compare
     if (cap == 0 || cap > LONG_TEXT_CAP_MAX)
     {
-        APP_LOG(APP_LOG_LEVEL_ERROR, "long text cap %d is outside 1 to %d", (int)cap, LONG_TEXT_CAP_MAX);
+        LIB_LOG(APP_LOG_LEVEL_ERROR, "long text cap %d is outside 1 to %d", (int)cap, LONG_TEXT_CAP_MAX);
         return false;
     }
 
@@ -33,7 +35,7 @@ bool long_text_set(LongText *slot, uint32_t key, uint16_t cap, LongTextProvider 
     // keep what the page sends
     if (!provider || !receiver)
     {
-        APP_LOG(APP_LOG_LEVEL_ERROR, "long text needs both a provider and a receiver");
+        LIB_LOG(APP_LOG_LEVEL_ERROR, "long text needs both a provider and a receiver");
         return false;
     }
 

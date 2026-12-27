@@ -7,6 +7,7 @@
  */
 #include "ui/fonts.h"
 #include "ui/font_slots.h"
+#include "system/log.h"
 
 static void *s_fonts[FONT_SLOTS_MAX]; ///< Loaded font handles, indexed by FontId
 
@@ -54,7 +55,7 @@ void fonts_register(FontId id, GFont handle)
 {
     if (id >= FONT_SLOTS_MAX)
     {
-        APP_LOG(APP_LOG_LEVEL_ERROR, "fonts_register: id %d out of range", id);
+        LIB_LOG(APP_LOG_LEVEL_ERROR, "fonts_register: id %d out of range", id);
         return;
     }
 
@@ -65,7 +66,7 @@ void fonts_register_system(FontId id, GFont handle)
 {
     if (id >= FONT_SLOTS_MAX)
     {
-        APP_LOG(APP_LOG_LEVEL_ERROR, "fonts_register_system: id %d out of range", id);
+        LIB_LOG(APP_LOG_LEVEL_ERROR, "fonts_register_system: id %d out of range", id);
         return;
     }
 
@@ -79,14 +80,14 @@ GFont fonts_get(FontId id)
         return s_fonts[id];
     }
 
-    // a mis-wired zone resolves the same id every tick, so each id logs its miss once rather than
+    // a mis-wired zone resolves the same id every tick, so a dev build logs each id's miss once rather than
     // spamming the log. every id past the last slot shares the one flag on the end
     static bool s_warned[FONT_SLOTS_MAX + 1];
     bool *warned = &s_warned[id < FONT_SLOTS_MAX ? id : FONT_SLOTS_MAX];
     if (!*warned)
     {
         *warned = true;
-        APP_LOG(APP_LOG_LEVEL_ERROR, "fonts_get: id %d unregistered", id);
+        LIB_LOG(APP_LOG_LEVEL_ERROR, "fonts_get: id %d unregistered", id);
     }
 
     return fonts_get_system_font(FONT_KEY_GOTHIC_24);
@@ -101,14 +102,14 @@ bool fonts_load(FontId id, uint32_t resource_id)
 {
     if (id >= FONT_SLOTS_MAX)
     {
-        APP_LOG(APP_LOG_LEVEL_ERROR, "fonts_load: id %d out of range", id);
+        LIB_LOG(APP_LOG_LEVEL_ERROR, "fonts_load: id %d out of range", id);
         return false;
     }
 
     bool loaded = font_slots_load(&s_slots, s_resources, id, resource_id, load_font);
     if (!loaded)
     {
-        APP_LOG(APP_LOG_LEVEL_ERROR, "fonts_load: slot %d did not load, falling back to a system font", id);
+        LIB_LOG(APP_LOG_LEVEL_ERROR, "fonts_load: slot %d did not load, falling back to a system font", id);
     }
 
     return loaded;
@@ -118,14 +119,14 @@ bool fonts_swap(FontId id, uint32_t resource_id)
 {
     if (id >= FONT_SLOTS_MAX)
     {
-        APP_LOG(APP_LOG_LEVEL_ERROR, "fonts_swap: id %d out of range", id);
+        LIB_LOG(APP_LOG_LEVEL_ERROR, "fonts_swap: id %d out of range", id);
         return false;
     }
 
     bool loaded = font_slots_swap(&s_slots, s_resources, id, resource_id, load_font, unload_font);
     if (!loaded)
     {
-        APP_LOG(APP_LOG_LEVEL_ERROR, "fonts_swap: slot %d did not load, falling back to a system font", id);
+        LIB_LOG(APP_LOG_LEVEL_ERROR, "fonts_swap: slot %d did not load, falling back to a system font", id);
     }
 
     return loaded;

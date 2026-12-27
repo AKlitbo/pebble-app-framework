@@ -10,6 +10,7 @@
 #include <string.h>
 
 #include "io/long_text.h"
+#include "system/log.h"
 #include "system/settings/settings.h"
 
 void readings_kept_write(char *out, size_t size)
@@ -65,7 +66,7 @@ void readings_kept_store(const char *text)
         // panels kept end at a clean cut until the next save writes them whole
         if (persist_write_string(key, piece) < (int)len)
         {
-            APP_LOG(APP_LOG_LEVEL_ERROR, "readings: kept panel key %d not saved whole", (int)key);
+            LIB_LOG(APP_LOG_LEVEL_ERROR, "readings: kept panel key %d not saved whole", (int)key);
             persist_delete(key);
             cut = true;
         }

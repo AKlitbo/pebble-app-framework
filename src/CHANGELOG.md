@@ -28,6 +28,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - The framework now needs Pebble app 2.0.0 or later. A phone with no plugin calls reads as one with every plugin disabled, so a plugin choice restored there stays and the face shows No Plugin.
 - `toolchain.json` now records pebble-tool 5.1.3, which `setup-pebble` installs. Run `uv tool install --force pebble-tool==5.1.3` to match it locally.
 - **Breaking:** Renamed `startPebbleApp`'s `clayConfig` option to `settingsConfig`, since a face with its own settings page passes it too. Rename it where the face calls `startPebbleApp`.
+- The framework's own log lines now print only in a build with `--dev`, through `LIB_LOG` in `system/log.h`, which frees about 1.7 KB of app memory. A dropped message and a failed `appmessage_open` still log in every build. Add `"LIB_LOGS": 1` to the appinfo's defines to read the rest without `--dev`. It is worth doing while moving to this version, since the key clashes below only show in the log.
 - **Breaking:** Persist keys 240 to 244 now belong to the framework, which keeps a face's placed Plugin panels there. Move any settings or store a face keeps on them.
 
 #### Removed

@@ -8,6 +8,7 @@
 #include "system/settings/plugin_source.h"
 #include "system/settings/setting_number.h"
 #include "system/settings/settings_chain.h"
+#include "system/log.h"
 
 #include "io/tuple_read.h"
 #include "text/cstring_fit.h"
@@ -285,13 +286,13 @@ static bool sanitize(const SettingsSchema *schema)
  */
 static void save_schema(const SettingsSchema *schema)
 {
-    // a failed write is logged and not tried again
+    // a failed write is not tried again, and a dev build logs it
     // a write falls short when the struct is over the 256 bytes a key holds, when the app's storage is
     // full, or when the watch cannot rewrite its settings file. none of those clears on its own, so a
     // retry would cost bytes and never land
     if (persist_write_data(schema->key, schema->blob, schema->blob_size) != (int)schema->blob_size)
     {
-        APP_LOG(APP_LOG_LEVEL_ERROR, "settings: key %lu not saved whole", (unsigned long)schema->key);
+        LIB_LOG(APP_LOG_LEVEL_ERROR, "settings: key %lu not saved whole", (unsigned long)schema->key);
     }
 }
 
@@ -370,7 +371,7 @@ static void check_doubled(const SettingsSchema *head, const uint32_t *key, const
 {
     if (settings_chain_has_field(head, key))
     {
-        APP_LOG(APP_LOG_LEVEL_ERROR, "settings: the framework keeps %s, take it out", name);
+        LIB_LOG(APP_LOG_LEVEL_ERROR, "settings: the framework keeps %s, take it out", name);
     }
 }
 
@@ -390,7 +391,7 @@ static void take_plugin_source(const SettingsSchema *head)
 
     if (settings_chain_has_key(head, SETTINGS_PLUGIN_SOURCE_KEY))
     {
-        APP_LOG(APP_LOG_LEVEL_ERROR, "settings: key %d is the framework's, no source kept", SETTINGS_PLUGIN_SOURCE_KEY);
+        LIB_LOG(APP_LOG_LEVEL_ERROR, "settings: key %d is the framework's, no source kept", SETTINGS_PLUGIN_SOURCE_KEY);
         s_tail = NULL;
     }
 
@@ -408,7 +409,7 @@ static void take_plugin_source(const SettingsSchema *head)
  *
  * Every face leaves them free, whether or not it has the panels, so turning them on later cannot
  * land them on the face's own settings. The panels are written past the schema walk, so a clash
- * would have the two overwrite each other on every save, and only the log says why.
+ * would have the two overwrite each other on every save, and only a dev build's log says why.
  *
  * @param head The face's first schema, or NULL.
  */
@@ -418,7 +419,7 @@ static void check_panel_keys(const SettingsSchema *head)
     {
         if (settings_chain_has_key(head, key))
         {
-            APP_LOG(APP_LOG_LEVEL_ERROR, "settings: key %d is the framework's, move it", (int)key);
+            LIB_LOG(APP_LOG_LEVEL_ERROR, "settings: key %d is the framework's, move it", (int)key);
         }
     }
 }
@@ -446,7 +447,7 @@ void settings_init(const SettingsSchema *head)
         // that fills in blob_size by hand with plain sizeof
         if (schema->blob_size > PERSIST_DATA_MAX_LENGTH)
         {
-            APP_LOG(APP_LOG_LEVEL_ERROR, "settings: key %lu is over %d bytes", (unsigned long)schema->key,
+            LIB_LOG(APP_LOG_LEVEL_ERROR, "settings: key %lu is over %d bytes", (unsigned long)schema->key,
                     PERSIST_DATA_MAX_LENGTH);
         }
 
@@ -666,7 +667,7 @@ bool settings_serialize(DictionaryIterator *iter)
             // than send the phone part of a snapshot
             if (result != DICT_OK)
             {
-                APP_LOG(APP_LOG_LEVEL_ERROR, "settings_serialize: outbox full at field %d", (int)i);
+                LIB_LOG(APP_LOG_LEVEL_ERROR, "settings_serialize: outbox full at field %d", (int)i);
                 return false;
             }
         }

@@ -10,6 +10,7 @@
 #include "io/link_change.h"
 #if defined(SYSTEM_STORE_LINK_LISTENERS)
 #include "io/callback_list.h"
+#include "system/log.h"
 #endif
 
 /**
@@ -124,7 +125,7 @@ void system_store_add_link_listener(void (*listener)(void))
     // a full list means a store never hears the link change, so say so
     if (!callback_list_add(&s_link_listeners, listener))
     {
-        APP_LOG(APP_LOG_LEVEL_ERROR, "link listener list full, dropping a listener");
+        LIB_LOG(APP_LOG_LEVEL_ERROR, "link listener list full, dropping a listener");
     }
 }
 

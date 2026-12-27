@@ -167,9 +167,9 @@ bool appmessage_settings_previewing(void);
  * it. A later call replaces the setting.
  *
  * Call it before appmessage_open, which sizes the outbox to hold the text at its cap. A call after that
- * is logged and refused, and so is one missing the provider or the receiver, or with a cap past
- * LONG_TEXT_CAP_MAX. appmessage_open also logs and leaves out a text whose cap the outbox cannot hold
- * beside the rest of the settings reply, or the inbox cannot hold on its own. The provider writes into
+ * is refused, and so is one missing the provider or the receiver, or with a cap past
+ * LONG_TEXT_CAP_MAX. appmessage_open also leaves out a text whose cap the outbox cannot hold beside the
+ * rest of the settings reply, or the inbox cannot hold on its own. A dev build logs each of these. The provider writes into
  * a stack buffer of the cap's size for the one send or compare, so nothing holds a worst case buffer
  * between them.
  *

@@ -17,6 +17,7 @@
 #include "io/tuple_read.h"
 #include "math/scale.h"
 #include "wire/phone_level.h"
+#include "system/log.h"
 #include "system/settings/settings.h"
 #include "wire/wire_caps.g.h"
 #if defined(APPMESSAGE_HAS_SETTINGS_PREVIEW)
@@ -158,7 +159,7 @@ void appmessage_add_inbox_complete(InboxCompleteHandler cb)
     // a full list means a store never commits what a message brought, so say so
     if (!callback_list_add(&s_inbox_complete, cb))
     {
-        APP_LOG(APP_LOG_LEVEL_ERROR, "inbox complete list full, dropping a handler");
+        LIB_LOG(APP_LOG_LEVEL_ERROR, "inbox complete list full, dropping a handler");
     }
 }
 
@@ -411,7 +412,7 @@ void appmessage_request_weather(void)
     if (!s_warned)
     {
         s_warned = true;
-        APP_LOG(APP_LOG_LEVEL_WARNING, "Weather asked for, but this face declares no weather keys");
+        LIB_LOG(APP_LOG_LEVEL_WARNING, "Weather asked for, but this face declares no weather keys");
     }
 #endif
 }
@@ -935,7 +936,7 @@ static void inbox_received_callback(DictionaryIterator *iterator, void *context)
 #endif
             if (!msg.ok)
             {
-                APP_LOG(APP_LOG_LEVEL_INFO, "Weather Unavailable: %s", cond);
+                LIB_LOG(APP_LOG_LEVEL_INFO, "Weather Unavailable: %s", cond);
             }
         }
 
@@ -1077,7 +1078,8 @@ static void inbox_received_callback(DictionaryIterator *iterator, void *context)
 static void inbox_dropped_callback(AppMessageResult reason, void *context)
 {
     // a message bigger than the inbox is dropped whole with APP_MSG_BUFFER_OVERFLOW, which is the
-    // sign a face's inbox size is too small for its settings page
+    // sign a face's inbox size is too small for its settings page. it logs in every build, since a
+    // save dropped this way leaves the settings looking broken with nothing else to say why
     APP_LOG(APP_LOG_LEVEL_ERROR, "Message dropped: %d", (int)reason);
 }
 
@@ -1093,7 +1095,7 @@ static void inbox_dropped_callback(AppMessageResult reason, void *context)
  */
 static void outbox_failed_callback(DictionaryIterator *iter, AppMessageResult reason, void *context)
 {
-    APP_LOG(APP_LOG_LEVEL_WARNING, "Outbox failed: %d", (int)reason);
+    LIB_LOG(APP_LOG_LEVEL_WARNING, "Outbox failed: %d", (int)reason);
 
     // the in-flight send is done (nacked). hold a real request for a later retry pass, then carry
     // on with the queue. the send often wakes an asleep pkjs so the next pass tends to land.
@@ -1176,7 +1178,7 @@ void appmessage_open(uint32_t inbox_size)
 #endif
         if (!long_text_take(text_bytes, reply, outbox_max, &inbox_left))
         {
-            APP_LOG(APP_LOG_LEVEL_ERROR, "long text cap %d does not fit outbox %d or inbox %d, so it is left out",
+            LIB_LOG(APP_LOG_LEVEL_ERROR, "long text cap %d does not fit outbox %d or inbox %d, so it is left out",
                     (int)slot->cap, (int)outbox_max, (int)inbox_size);
             *slot = (LongText){0};
         }
@@ -1187,14 +1189,14 @@ void appmessage_open(uint32_t inbox_size)
     {
         // a settings table this big could write a reply the outbox cannot hold, and one that
         // does not fit goes out empty
-        APP_LOG(APP_LOG_LEVEL_ERROR, "settings reply %d over outbox %d", (int)outbox_size, (int)outbox_max);
+        LIB_LOG(APP_LOG_LEVEL_ERROR, "settings reply %d over outbox %d", (int)outbox_size, (int)outbox_max);
     }
 
     // the outbox size is fixed from here, which is what makes appmessage_set_long_text refuse a later call
     s_opened = true;
 
     // a failed open leaves every message in both directions going nowhere, so say so rather than
-    // leave the panels on placeholders with no clue why
+    // leave the panels on placeholders with no clue why. like a dropped message, it logs in every build
     AppMessageResult result = app_message_open(inbox_size, s_outbox_size);
     if (result != APP_MSG_OK)
     {
