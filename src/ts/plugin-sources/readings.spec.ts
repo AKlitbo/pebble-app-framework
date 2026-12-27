@@ -5,8 +5,9 @@
  * The driver follows the wearer's picks and the watch's mask, holds one subscription a source, and
  * sends the strip and the icons. What is worth pinning is what a wearer would see go wrong: a reading
  * in the wrong panel, a panel blinking to dashes when the phone code restarts, a reading the watch
- * never gets back after it asks, a permission prompt for a panel the face does not show, and a
- * reading's subscription writing over the state a face's own weather page reads. The picks and the
+ * never gets back after it asks, a preview answered from the panels before it, a permission prompt
+ * for a panel the face does not show, and a reading's subscription writing over the state a face's
+ * own weather page reads. The picks and the
  * sources come through the fake Pebble, and the hold is driven with fake timers.
  */
 
@@ -663,6 +664,24 @@ describe('readings driver with Plugin panels', () => {
 
     expect(strips.length).toBe(before + 1);
     expect(lastStrip()[0].kind).toBe(WIRE_CAPS.READINGS_KIND_EMPTY);
+  });
+
+  /**
+   * A preview from the settings page is saved on the phone before the watch asks, and the commit comes
+   * seconds later. Answered from the plans of the last commit, a panel the preview added stayed a dash
+   * until then.
+   */
+  test('answers an ask from the panels a preview saved', () => {
+    savePanels([plugin(1, 0)], [homePanel(1, 'a', ['state'])]);
+    const hooks = panelDriver();
+
+    hooks.message?.({ [REQUEST_KEY]: 0b1 });
+    live('home')?.push(homeUpdate([['a', 'Porch', 'ON'], ['b', 'Garage', 'OPEN']]));
+    savePanels([plugin(1, 0), plugin(1, 1)], [homePanel(1, 'a', ['state']), homePanel(2, 'b', ['state'])]);
+
+    hooks.message?.({ [REQUEST_KEY]: 0b11 });
+
+    expect(lastStrip()[1].value).toBe('OPEN');
   });
 
   /** The editor lists what a plugin answers, so a read has to hand back its instances, end its subscription, and keep them in the copy. */

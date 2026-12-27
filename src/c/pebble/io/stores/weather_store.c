@@ -126,6 +126,13 @@ static void persist_flush(void)
         return;
     }
 
+    // a preview can convert the reading to a unit flash does not hold yet, so the write waits with the
+    // dirty flag kept, and the first inbox after the preview ends writes it
+    if (appmessage_settings_previewing())
+    {
+        return;
+    }
+
     // hold the dirty flag when the write does not land so the next inbox tries again rather than
     // leaving the cache quietly stale
     s_dirty = !store_save_changed(s_persist_key, &s_state, sizeof(s_state),

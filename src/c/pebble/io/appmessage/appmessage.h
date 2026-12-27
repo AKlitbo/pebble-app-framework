@@ -149,6 +149,15 @@ void appmessage_on_readings_strip(ReadingsHandler cb);           /**< @brief Pac
 void appmessage_on_readings_icon(ReadingsHandler cb);            /**< @brief One reading's icon. Does nothing on a face without the reading icon key */
 
 /**
+ * @brief Whether a settings preview is on, so a store keeps a reading it holds off flash until it ends.
+ *
+ * settings_preview_holds_readings in settings/preview.h says why.
+ *
+ * @return True while a preview is on, and always false on a face without SETTINGS_PREVIEW.
+ */
+bool appmessage_settings_previewing(void);
+
+/**
  * @brief Sets up one text setting too long for the settings blob, on a message key of the face's own.
  *
  * A settings field lives in a blob of at most 256 bytes, so a face keeps a longer text itself, split

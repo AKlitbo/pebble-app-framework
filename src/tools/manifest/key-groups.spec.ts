@@ -16,7 +16,7 @@ const WEATHER = ['WEATHER_REQUEST', 'WEATHER_TEMPERATURE', 'WEATHER_CONDITIONS',
 const SETTINGS = ['SETTINGS_REQUEST', 'SETTINGS_FRESH'];
 
 /** Every group read beside weather, by name, with its keys. */
-const BESIDE_WEATHER = KEY_GROUPS.filter((group) => group.needs).map((group) => [group.name, group.keys] as const);
+const BESIDE_WEATHER = KEY_GROUPS.filter((group) => group.needs?.name === 'weather').map((group) => [group.name, group.keys] as const);
 
 /** Every group of more than one key, by name, with its keys and what it is read beside. */
 const SPLITTABLE = KEY_GROUPS.filter((group) => group.keys.length > 1).map((group) => [group.name, group.keys, group.needs?.keys ?? []] as const);
@@ -54,7 +54,16 @@ describe('checkKeyGroups', () => {
 
     const call = () => checkKeyGroups(declared, 'gridlock');
 
-    expect(call).toThrow("gridlock's appinfo declares only part of the settings reply. Add SETTINGS_FRESH to messageKeys, or take SETTINGS_REQUEST out of it, and build with --clean");
+    expect(call).toThrow("gridlock's appinfo declares only part of the settings reply. Add SETTINGS_FRESH to messageKeys, or take SETTINGS_REQUEST out of it");
+  });
+
+  /** The watch tells a preview from a save by SETTINGS_FRESH, so a preview key alone would compile into nothing the watch reads. */
+  test('refuses SETTINGS_PREVIEW without the settings reply', () => {
+    const declared = ['SETTINGS_PREVIEW', 'APPEARANCE_THEME'];
+
+    const call = () => checkKeyGroups(declared, 'gridlock');
+
+    expect(call).toThrow("gridlock's appinfo declares the settings preview without the settings reply, and the watch only reads the settings preview beside it. Add SETTINGS_REQUEST and SETTINGS_FRESH to messageKeys, or take SETTINGS_PREVIEW out of messageKeys");
   });
 
   /** Two missing extras are both named, so a face fixes the gap in one go rather than one build at a time. */
@@ -63,7 +72,7 @@ describe('checkKeyGroups', () => {
 
     const call = () => checkKeyGroups(declared, 'gridlock');
 
-    expect(call).toThrow("gridlock's appinfo declares only part of the weather extras. Add WEATHER_WIND_DIR and WEATHER_SUNSET to messageKeys, or take WEATHER_HUMIDITY, WEATHER_WIND_SPEED, and WEATHER_SUNRISE out of it, and build with --clean");
+    expect(call).toThrow("gridlock's appinfo declares only part of the weather extras. Add WEATHER_WIND_DIR and WEATHER_SUNSET to messageKeys, or take WEATHER_HUMIDITY, WEATHER_WIND_SPEED, and WEATHER_SUNRISE out of it");
   });
 
   /** A partial weather four is named as weather, not as each group read beside it. */

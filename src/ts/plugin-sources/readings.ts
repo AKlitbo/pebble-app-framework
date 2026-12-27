@@ -993,11 +993,11 @@ export function createReadingsDriver(context: FeatureContext, controls: Readings
   }
 
   /**
-   * Takes the panels a save or a restore brings. A slot that now reads something else is marked, so
-   * the next strip sends it blank at once rather than leave the old reading there, since an unchanged
-   * mask brings no ask from the watch.
+   * Reads where each slot's reading comes from out of the settings. A shown slot that now reads
+   * something else is marked, so the next strip sends it blank at once rather than leave the old
+   * reading there.
    */
-  function takePlans(config: Record<string, unknown>): void {
+  function readPlans(config: Record<string, unknown>): void {
     if (!panels) {
       return;
     }
@@ -1011,6 +1011,15 @@ export function createReadingsDriver(context: FeatureContext, controls: Readings
     });
 
     plans = next;
+  }
+
+  /** Takes the panels a save or a restore brings, and follows them, since an unchanged mask brings no ask from the watch. */
+  function takePlans(config: Record<string, unknown>): void {
+    if (!panels) {
+      return;
+    }
+
+    readPlans(config);
 
     if (mask === 0) {
       return;
@@ -1326,6 +1335,11 @@ export function createReadingsDriver(context: FeatureContext, controls: Readings
         asked = size;
         saveWantedMask(maskKey, wire.packReadingsAsk({ ...ask, fresh: false }));
       }
+
+      // a preview from the settings page is saved on the phone before the watch asks, and its commit
+      // comes seconds later, so the plans are read again here. otherwise a panel the preview adds
+      // stays a dash until the commit, and one it moves shows the field it had before
+      readPlans(getConfig());
 
       if (ask.fresh) {
         // the watch may be missing anything sent before, so everything goes again, and a slot that

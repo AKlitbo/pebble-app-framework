@@ -251,6 +251,21 @@ void settings_init(const SettingsSchema *schema);
  */
 const char *settings_plugin_panels(void);
 
+#if defined(HAS_MESSAGE_KEY_SETTINGS_PREVIEW)
+/**
+ * @brief Reads every schema in the chain back from its saved blob, putting back the settings a
+ * preview replaced in memory. Only a face that declares `SETTINGS_PREVIEW` has it.
+ *
+ * Each schema loads the way settings_init loads it, so one with nothing saved goes back to its
+ * defaults and a fresh watch stays fresh. Only a saved blob that can no longer be read is dropped and
+ * marks the watch fresh, as it would at launch. The flags compare each field with
+ * what memory held before, the same as settings_apply_inbox gives for a message.
+ *
+ * @return Which categories of setting the reload changed.
+ */
+SettingsInbound settings_reload(void);
+#endif
+
 /**
  * @brief Whether the watch booted with no saved settings, because storage was wiped by a fresh
  * install or an update. Lets the phone know it should push its own config back rather than

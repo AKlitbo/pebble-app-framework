@@ -6,7 +6,8 @@
  * same answer.
  *
  * APPMESSAGE_HAS_SETTINGS is defined when the face declares both settings keys, so the phone can ask
- * for its settings and put them back after a wipe. APPMESSAGE_HAS_WEATHER is defined when the face
+ * for its settings and put them back after a wipe. APPMESSAGE_HAS_SETTINGS_PREVIEW is defined when it
+ * also shows its settings page's edits on the watch as they are made. APPMESSAGE_HAS_WEATHER is defined when the face
  * has weather, and APPMESSAGE_HAS_LOCATION when it gets coordinates.
  * APPMESSAGE_HAS_WEATHER_EXTRAS, APPMESSAGE_HAS_WEATHER_FORECAST, and
  * APPMESSAGE_HAS_WEATHER_AIR are defined for each weather group the face declares whole.
@@ -42,6 +43,15 @@
 #error "settings need SETTINGS_FRESH in messageKeys beside SETTINGS_REQUEST"
 #elif defined(HAS_MESSAGE_KEY_SETTINGS_FRESH)
 #error "settings need SETTINGS_REQUEST in messageKeys beside SETTINGS_FRESH"
+#endif
+
+// a face shows each edit on its settings page on the watch as it is made when it declares
+// SETTINGS_PREVIEW. the commit that ends a preview is a save from the page, which the watch only
+// tells apart by SETTINGS_FRESH, so the key needs the settings pair beside it
+#if defined(APPMESSAGE_HAS_SETTINGS) && defined(HAS_MESSAGE_KEY_SETTINGS_PREVIEW)
+#define APPMESSAGE_HAS_SETTINGS_PREVIEW 1 ///< the face declares the preview key beside the settings keys
+#elif defined(HAS_MESSAGE_KEY_SETTINGS_PREVIEW)
+#error "settings previews need SETTINGS_REQUEST and SETTINGS_FRESH in messageKeys beside SETTINGS_PREVIEW"
 #endif
 
 // a face has weather when it declares all four of these. the watch asks with the first and reads a

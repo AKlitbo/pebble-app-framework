@@ -458,6 +458,56 @@ void settings_init(const SettingsSchema *head)
     }
 }
 
+#if defined(HAS_MESSAGE_KEY_SETTINGS_PREVIEW)
+/**
+ * @brief How many bytes of a schema's blob one field's value takes.
+ *
+ * @param field The field to measure.
+ * @return The buffer size for a string, and one byte for every other type.
+ */
+static uint16_t field_bytes(const SettingField *field)
+{
+    return field->type == SETTING_CSTRING ? field->size : 1;
+}
+
+SettingsInbound settings_reload(void)
+{
+    SettingsInbound result = {false, false, false};
+
+    EACH_SCHEMA(schema)
+    {
+        // one schema at a time, so the copy is at most the 256 bytes a key holds
+        uint8_t before[schema->blob_size];
+        memcpy(before, schema->blob, schema->blob_size);
+
+        // the same load settings_init runs, so a schema with no saved blob goes back to its defaults
+        // and a saved one is read and cleaned the same way. it rewrites a blob only when that blob is
+        // older or damaged, which settings_init already fixed unless its write failed
+        load_schema(schema);
+
+        if (memcmp(before, schema->blob, schema->blob_size) == 0)
+        {
+            continue;
+        }
+
+        // a schema with no field table can still differ, so any byte counts as a change, and only the
+        // fields that moved say what kind
+        result.changed = true;
+        for (uint8_t i = 0; i < schema->field_count; i++)
+        {
+            const SettingField *field = &schema->fields[i];
+            if (memcmp(before + field->offset, field_ptr(schema, field), field_bytes(field)) != 0)
+            {
+                result.layout_changed |= field->affects_layout;
+                result.weather_changed |= field->affects_weather;
+            }
+        }
+    }
+
+    return result;
+}
+#endif
+
 bool settings_was_fresh(void)
 {
     return s_was_fresh;

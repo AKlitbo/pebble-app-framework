@@ -32,6 +32,8 @@ export interface KeyGroup {
 }
 
 /** The four keys a weather reading needs, which every other weather group is read beside, and which the weather feature brings. */
+const SETTINGS_REPLY: KeyGroup = { name: 'the settings reply', keys: ['SETTINGS_REQUEST', 'SETTINGS_FRESH'] };
+
 const WEATHER: KeyGroup = { name: 'weather', keys: WEATHER_READING_KEYS, from: 'weather from ts/weather/feature', brought: true };
 
 /**
@@ -44,7 +46,9 @@ const WEATHER: KeyGroup = { name: 'weather', keys: WEATHER_READING_KEYS, from: '
  * runs on the face's own keys, so a face that lists only one of them is still refused there.
  */
 export const KEY_GROUPS: readonly KeyGroup[] = [
-  { name: 'the settings reply', keys: ['SETTINGS_REQUEST', 'SETTINGS_FRESH'] },
+  SETTINGS_REPLY,
+  // the watch tells a preview from a save by the fresh key a save carries, so a preview needs the reply
+  { name: 'the settings preview', keys: ['SETTINGS_PREVIEW'], needs: SETTINGS_REPLY },
   WEATHER,
   { name: 'the weather extras', keys: ['WEATHER_HUMIDITY', 'WEATHER_WIND_SPEED', 'WEATHER_WIND_DIR', 'WEATHER_SUNRISE', 'WEATHER_SUNSET'], needs: WEATHER },
   { name: "today's forecast", keys: ['WEATHER_UV_INDEX', 'WEATHER_TEMP_MAX', 'WEATHER_TEMP_MIN', 'WEATHER_PRECIP_CHANCE'], needs: WEATHER },
@@ -88,7 +92,7 @@ export function checkKeyGroups(messageKeys: unknown, face: string, early: boolea
     }
 
     if (missing.length > 0) {
-      throw new ToolError(`${face}'s appinfo declares only part of ${group.name}. Add ${sentenceList(missing)} to messageKeys, or take ${sentenceList(present)} out of it, and build with --clean`);
+      throw new ToolError(`${face}'s appinfo declares only part of ${group.name}. Add ${sentenceList(missing)} to messageKeys, or take ${sentenceList(present)} out of it`);
     }
 
     // a part of the group it needs is refused on that group's own turn, so here it has all or none
@@ -97,7 +101,7 @@ export function checkKeyGroups(messageKeys: unknown, face: string, early: boolea
     if (needs && !(early && needs.brought) && !needs.keys.some((key) => declared.has(key))) {
       const bring = needs.from ? `Pass ${needs.from} in startPebbleApp's features, which brings ${sentenceList(needs.keys)}` : `Add ${sentenceList(needs.keys)} to messageKeys`;
 
-      throw new ToolError(`${face}'s appinfo declares ${group.name} without ${needs.name}, and the watch only reads ${group.name} beside it. ${bring}, or take ${sentenceList(group.keys)} out of messageKeys, and build with --clean`);
+      throw new ToolError(`${face}'s appinfo declares ${group.name} without ${needs.name}, and the watch only reads ${group.name} beside it. ${bring}, or take ${sentenceList(group.keys)} out of messageKeys`);
     }
   }
 }

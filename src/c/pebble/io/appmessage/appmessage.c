@@ -19,6 +19,9 @@
 #include "wire/phone_level.h"
 #include "system/settings/settings.h"
 #include "wire/wire_caps.g.h"
+#if defined(APPMESSAGE_HAS_SETTINGS_PREVIEW)
+#include "settings/preview.h"
+#endif
 #include <limits.h>
 
 #if defined(DEV_MODE) && DEV_MODE
@@ -626,6 +629,133 @@ static int group_int(DictionaryIterator *iter, uint32_t key, uint8_t *groups, ui
 #endif
 
 /**
+ * @brief Tell the face its settings moved, with the redraw and the unit switch a save takes.
+ *
+ * @param layout_changed Whether a field that re-renders the clock moved.
+ * @param unit_before The temperature unit before the settings moved.
+ * @param restoring True for a restore from the phone, which brings the unit any reading in hand was
+ *   fetched in, so nothing converts.
+ */
+static void settings_moved(bool layout_changed, uint8_t unit_before, bool restoring)
+{
+    if (s_handlers.on_settings_changed)
+    {
+        s_handlers.on_settings_changed(layout_changed);
+    }
+
+    // a restore brings the phone's unit, which is the unit any reading already here was fetched
+    // in. an edit on the page, or a plugin's reading in another unit, is a switch, so the
+    // reading in hand converts to match
+    uint8_t unit_after = settings_u8(SETTING_TEMPERATURE_UNIT);
+    if (unit_after != unit_before && !restoring && s_handlers.on_unit_changed)
+    {
+        s_handlers.on_unit_changed(unit_after != 0);
+    }
+}
+
+#if defined(APPMESSAGE_HAS_SETTINGS_PREVIEW)
+static SettingsPreview s_preview;  ///< Whether a settings preview is on, and when the page last sent one
+static AppTimer *s_preview_timer;  ///< Goes off once the page has been quiet for the preview timeout
+
+static void preview_timed_out(void *data);
+
+/**
+ * @brief Put the saved settings back after a preview, and redraw what that moved.
+ */
+static void preview_revert(void)
+{
+#if defined(DEV_MODE) && DEV_MODE
+    // a dev build keeps the preview on screen after the end. it never saves, so flash holds the
+    // wearer's settings from before the dev config, and a reload would put those over the config's
+    // values. the cost is a closed page's untried edits showing until the next launch, which only a
+    // developer sees
+#else
+    // the reload brings back the unit the reading in hand was converted away from, so it converts
+    // back. no weather is asked for, since a preview never asked for any
+    uint8_t unit_before = settings_u8(SETTING_TEMPERATURE_UNIT);
+    SettingsInbound settings = settings_reload();
+    if (settings.changed)
+    {
+        settings_moved(settings.layout_changed, unit_before, false);
+    }
+#endif
+}
+
+/**
+ * @brief Start the preview timeout, or move it out to a whole timeout from now.
+ */
+static void preview_timer_arm(void)
+{
+    uint32_t timeout_ms = SETTINGS_PREVIEW_TIMEOUT_S * 1000;
+    if (!s_preview_timer || !app_timer_reschedule(s_preview_timer, timeout_ms))
+    {
+        s_preview_timer = app_timer_register(timeout_ms, preview_timed_out, NULL);
+    }
+}
+
+/**
+ * @brief The page went quiet for the preview timeout, so put the saved settings back.
+ *
+ * @param data The timer context (unused).
+ */
+static void preview_timed_out(void *data)
+{
+    s_preview_timer = NULL;
+
+    if (settings_preview_timeout(&s_preview, time(NULL)) == SETTINGS_PREVIEW_REVERT)
+    {
+        preview_revert();
+    }
+    else if (s_preview.previewing)
+    {
+        // the timer counts in ms and the clock in whole seconds, so a timer that beats the clock to the
+        // timeout waits one more round rather than leave the preview on with no timer to end it
+        preview_timer_arm();
+    }
+}
+
+/**
+ * @brief Take a message into the preview state, starting or stopping the timeout to match.
+ *
+ * @param iter The message.
+ * @return What to do with it.
+ */
+static SettingsPreviewAction preview_take(DictionaryIterator *iter)
+{
+    // a preview key that does not read as a number counts as a preview, so it saves nothing and the
+    // timeout still ends it
+    Tuple *preview_t = dict_find(iter, MESSAGE_KEY_SETTINGS_PREVIEW);
+    bool fresh_sent = dict_find(iter, MESSAGE_KEY_SETTINGS_FRESH) != NULL;
+    SettingsMessageKind kind = settings_preview_kind(preview_t != NULL, tuple_int_or(preview_t, 1), fresh_sent);
+
+    SettingsPreviewAction action = settings_preview_take(&s_preview, kind, time(NULL));
+
+    // only a preview or a keep-alive moves the timeout out. a message that lands during a preview
+    // leaves it where it is
+    if (action == SETTINGS_PREVIEW_APPLY)
+    {
+        preview_timer_arm();
+    }
+    else if (!s_preview.previewing && s_preview_timer)
+    {
+        app_timer_cancel(s_preview_timer);
+        s_preview_timer = NULL;
+    }
+
+    return action;
+}
+#endif
+
+bool appmessage_settings_previewing(void)
+{
+#if defined(APPMESSAGE_HAS_SETTINGS_PREVIEW)
+    return settings_preview_holds_readings(&s_preview);
+#else
+    return false;
+#endif
+}
+
+/**
  * @brief Apply an inbox message: weather, coords, and any changed settings.
  *
  * @param iterator The dictionary iterator containing the message.
@@ -665,6 +795,26 @@ static void inbox_received_callback(DictionaryIterator *iterator, void *context)
 #else
     bool long_text_held = false;
 #endif
+
+    // a preview lands in memory only. it skips the fresh handling and the weather fetch, and writes no
+    // long text, since the long text receivers write straight to flash. a custom colour riding the long
+    // text shows with the commit instead
+    bool previewing = false;
+#if defined(APPMESSAGE_HAS_SETTINGS_PREVIEW)
+    SettingsPreviewAction preview = preview_take(iterator);
+    if (preview == SETTINGS_PREVIEW_REVERT || preview == SETTINGS_PREVIEW_NOTHING)
+    {
+        // the end carries only the preview key, so nothing else is read
+        if (preview == SETTINGS_PREVIEW_REVERT)
+        {
+            preview_revert();
+        }
+        return;
+    }
+    previewing = preview == SETTINGS_PREVIEW_APPLY;
+    long_text_held = long_text_held || previewing;
+#endif
+
     for (size_t index = 0; index < LONG_TEXT_SLOTS && !long_text_held; index++)
     {
         const LongText *slot = s_long_texts[index];
@@ -711,12 +861,26 @@ static void inbox_received_callback(DictionaryIterator *iterator, void *context)
     // then see a watch with settings and never restore it
     // the value tells a restore, 1, from a save on the page, 0. a restore brings the unit the
     // reading in hand was fetched in, and a first save on a fresh watch is the wearer switching
+    // a preview carries SETTINGS_FRESH too, the same dict as a save, but only the commit is the page's save
     Tuple *page_t = dict_find(iterator, MESSAGE_KEY_SETTINGS_FRESH);
-    bool page = page_t != NULL;
+    bool page = page_t != NULL && !previewing;
     restoring = page && tuple_int_or(page_t, 0) == 1;
     if (settings_was_fresh())
     {
         save = page;
+    }
+#endif
+
+#if defined(APPMESSAGE_HAS_SETTINGS_PREVIEW)
+    // the commit saves even with nothing moved, since the previews already moved every field. a
+    // preview, or anything landing during one, saves nothing until the commit
+    if (preview == SETTINGS_PREVIEW_SAVE)
+    {
+        save = true;
+    }
+    else if (preview != SETTINGS_PREVIEW_SAVE_IF_MOVED)
+    {
+        save = false;
     }
 #endif
 
@@ -734,21 +898,10 @@ static void inbox_received_callback(DictionaryIterator *iterator, void *context)
 
     if (moved)
     {
-        if (s_handlers.on_settings_changed)
-        {
-            s_handlers.on_settings_changed(settings.layout_changed);
-        }
+        settings_moved(settings.layout_changed, unit_before, restoring);
 
-        // a restore brings the phone's unit, which is the unit any reading already here was fetched
-        // in. an edit on the page, or a plugin's reading in another unit, is a switch, so the
-        // reading in hand converts to match
-        uint8_t unit_after = settings_u8(SETTING_TEMPERATURE_UNIT);
-        if (unit_after != unit_before && !restoring && s_handlers.on_unit_changed)
-        {
-            s_handlers.on_unit_changed(unit_after != 0);
-        }
-
-        if (settings.weather_changed)
+        // the phone fetches after the commit, so a preview asks for nothing
+        if (settings.weather_changed && !previewing)
         {
             appmessage_request_weather();
         }
