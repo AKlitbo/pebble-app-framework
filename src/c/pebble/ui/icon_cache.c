@@ -17,10 +17,12 @@
  * with a pair of two icon panels under them, touches 20, so 24 leaves a little room. Past that
  * the cache still works but thrashes. A redraw walks its icons in the same order every time, so
  * the coldest entry is always the next one wanted, and every lookup reloads the resource and
- * rescans its margins. A reload that fails on a busy heap leaves that icon blank.
+ * rescans its margins.
  *
  * Icons nothing draws any more, such as the moon glyphs of days gone by, are what gets dropped. A
- * face that draws more at once sets its own cap in its appinfo's `defines`.
+ * face that draws more at once sets its own cap in its appinfo's `defines`. A load that fails on a
+ * busy heap drops the coldest icons one at a time until it fits, so a cache that never fills still
+ * gives way to the icon being drawn.
  */
 #ifndef ICON_CACHE_MAX
 #define ICON_CACHE_MAX 24
@@ -185,9 +187,10 @@ IconMargins icon_margins_of(GBitmap *bmp)
  * @brief Loads one icon out of a pack, as the same two bit picture the SDK makes of a white icon.
  *
  * @param res An ICON_IN_PACK id.
+ * @param[out] no_room Set true when the load failed for want of heap, and left alone otherwise.
  * @return The picture, or NULL when the pack has no such icon or the heap has no room.
  */
-static GBitmap *load_packed(uint32_t res)
+static GBitmap *load_packed(uint32_t res, bool *no_room)
 {
     ResHandle pack = resource_get_handle(res & 0xFFFF);
     uint32_t index = (res >> 16) - 1;
@@ -204,6 +207,7 @@ static GBitmap *load_packed(uint32_t res)
     GColor *palette = malloc(4 * sizeof(GColor));
     if (!palette)
     {
+        *no_room = true;
         return NULL;
     }
     for (int level = 0; level < 4; level++)
@@ -216,6 +220,7 @@ static GBitmap *load_packed(uint32_t res)
     if (!bmp)
     {
         free(palette);
+        *no_room = true;
         return NULL;
     }
 
@@ -233,6 +238,55 @@ static GBitmap *load_packed(uint32_t res)
 }
 
 /**
+ * @brief Loads one icon, from a pack or from its own resource.
+ *
+ * @param res The resource id.
+ * @param[out] no_room Set true when the load failed for want of heap, and left alone otherwise.
+ * @return The picture, or NULL when it did not load.
+ */
+static GBitmap *load_icon(uint32_t res, bool *no_room)
+{
+    if (res >> 16)
+    {
+        return load_packed(res, no_room);
+    }
+
+    // a resource id is built into the app, so a picture of its own that does not load is out of heap
+    GBitmap *bmp = gbitmap_create_with_resource(res);
+    *no_room = !bmp;
+    return bmp;
+}
+
+/**
+ * @brief The entry nothing has asked for the longest, the one with the lowest stamp.
+ *
+ * @return Its index. The cache has to hold at least one entry.
+ */
+static uint8_t coldest(void)
+{
+    uint8_t found = 0;
+    for (uint8_t i = 1; i < s_cache_count; i++)
+    {
+        if (s_cache[i].used < s_cache[found].used)
+        {
+            found = i;
+        }
+    }
+    return found;
+}
+
+/**
+ * @brief Frees one entry's picture and moves the last entry into its place.
+ *
+ * @param index The entry.
+ */
+static void drop_entry(uint8_t index)
+{
+    gbitmap_destroy(s_cache[index].bmp);
+    s_cache[index] = s_cache[--s_cache_count];
+}
+
+/**
  * @brief Finds or loads the cache entry for a resource id.
  *
  * One scan feeds `icon_get`, `icon_margins`, and `icon_size`, so a caller that reads more than one
@@ -243,6 +297,12 @@ static GBitmap *load_packed(uint32_t res)
  */
 static IconEntry *icon_entry(uint32_t res)
 {
+    // 0 is no resource, so it never loads and never frees anything
+    if (!res)
+    {
+        return NULL;
+    }
+
     for (uint8_t i = 0; i < s_cache_count; i++)
     {
         if (s_cache[i].res == res)
@@ -252,35 +312,35 @@ static IconEntry *icon_entry(uint32_t res)
         }
     }
 
-    // load before freeing anything, so a resource that will not load costs nothing and a later
-    // call can still try it again
-    GBitmap *bmp = res >> 16 ? load_packed(res) : gbitmap_create_with_resource(res);
+    // load before freeing anything, so a pack index that is not there costs nothing. a load that ran
+    // out of heap frees the coldest icon and tries again, until it fits or the cache is empty. a caller
+    // draws what it asked for straight away, and the only call it makes in between is icon_margins for
+    // the same res, which hits and frees nothing. so nothing still points at a freed bitmap
+    // an icon that does not fit even in an empty cache comes back NULL for this redraw and empties the
+    // cache again on the next, so the icons that do fit reload from flash each redraw. that takes a
+    // heap with less room than one icon's decode while nothing is cached, a few KB, and a face that
+    // low is already failing elsewhere. the reloads cost less than a latch that leaves icons blank
+    // after one brief squeeze
+    bool no_room = false;
+    GBitmap *bmp = load_icon(res, &no_room);
+    while (!bmp && no_room && s_cache_count > 0)
+    {
+        drop_entry(coldest());
+        no_room = false;
+        bmp = load_icon(res, &no_room);
+    }
     if (!bmp)
     {
         return NULL;
     }
 
-    IconEntry *entry;
-    if (s_cache_count < ICON_CACHE_MAX)
+    // full, so the coldest entry gives up its slot. the cache never keeps a held icon alive, which
+    // would cost the heap it is sized to save
+    if (s_cache_count == ICON_CACHE_MAX)
     {
-        entry = &s_cache[s_cache_count++];
+        drop_entry(coldest());
     }
-    else
-    {
-        // full, so the coldest entry gives up its slot and its bitmap is freed. a caller draws what
-        // it asked for straight away, and the only call it makes in between is icon_margins for the
-        // same res, which hits and evicts nothing. so nothing still points at the freed bitmap, and
-        // the cache never keeps a held icon alive, which would cost the heap it is sized to save
-        entry = &s_cache[0];
-        for (uint8_t i = 1; i < ICON_CACHE_MAX; i++)
-        {
-            if (s_cache[i].used < entry->used)
-            {
-                entry = &s_cache[i];
-            }
-        }
-        gbitmap_destroy(entry->bmp);
-    }
+    IconEntry *entry = &s_cache[s_cache_count++];
 
     IconMargins margin = icon_margins_of(bmp);
     // the fresh value clears tint and tinted too, so a reused slot never carries the old icon's

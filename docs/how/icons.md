@@ -21,9 +21,9 @@ if (icon)
 }
 ```
 
-`GCompOpSet` draws the see-through pixels as see-through, so the soft edges blend into whatever is underneath. NULL means the picture could not be loaded, usually because the heap was full, and a later call tries again.
+`GCompOpSet` draws the see-through pixels as see-through, so the soft edges blend into whatever is underneath. NULL means the picture could not be loaded, and a later call tries again.
 
-**24 Icons at Once.** The cache holds up to 24 pictures, enough for two forecast strips of eight columns with a few panels under them. When it is full, the icon nothing has asked for in the longest time is freed to make room. That is how icons nothing draws any more, such as last week's moon phase, drop out without the face having to free them. The new picture is loaded before anything is freed, so a load that fails costs the cache nothing.
+**24 Icons at Once.** The cache holds up to 24 pictures, enough for two forecast strips of eight columns with a few panels under them. When it is full, the icon nothing has asked for in the longest time is freed to make room. That is how icons nothing draws any more, such as last week's moon phase, drop out without the face having to free them. The new picture is loaded before anything is freed, so a pack index that is not there costs the cache nothing. A load that fails for want of heap frees the cached icons asked for longest ago, one at a time, and tries again until it fits or the cache is empty. An icon that does not fit even then stays blank for that redraw, and the cache is emptied again on the next. A heap that fits only some of a screen's icons reloads the ones drawn first on each redraw, the same as an over-full cache.
 
 **Too Many for the Cache.** A screen that draws more than 24 icons still works, but slowly. A redraw asks for its icons in the same order every time, so the icon freed to make room is always the next one wanted, and every icon is loaded from flash again on every redraw. Once the heap is crowded, one of those loads can fail and leave a blank. A face that draws more than 24 sets `ICON_CACHE_MAX` in its appinfo's `defines`, up to 255.
 

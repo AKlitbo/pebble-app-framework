@@ -42,8 +42,8 @@ typedef struct
  * asked for.
  *
  * Draw it straight away rather than keeping it. A full cache frees its oldest icon to make room,
- * so a picture held across a lookup of a different icon, such as one set on a BitmapLayer, can be
- * freed underneath it.
+ * and a load short of heap frees the oldest ones until it fits, so a picture held across a lookup
+ * of a different icon, such as one set on a BitmapLayer, can be freed underneath it.
  *
  * @param res The resource id, or an ICON_IN_PACK id.
  * @return The cached picture, or NULL if it could not be loaded.
