@@ -12,6 +12,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Fixed a face built with `PLUGIN_CRYPTO` that leaves out the crypto feature being told to write a feature of its own. The build now names `crypto` from `ts/crypto/feature`.
 
+### Plugin Changes
+
+#### Fixed
+
+- **Dev Plugin:** Fixed the emulator phone's saved long text setting, such as a face's custom colours, landing over a walk the dev config lays out after its first screen. The long text is now held through such a walk.
+
 ### Wearer-Visible Changes
 
 #### Fixed

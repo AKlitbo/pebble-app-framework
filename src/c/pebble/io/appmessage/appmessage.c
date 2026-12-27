@@ -654,7 +654,16 @@ static void inbox_received_callback(DictionaryIterator *iterator, void *context)
     // the long text rides its own key, not the settings table, since it can run past what one persist
     // key holds. it is read straight off the tuple and the face stores it however it splits it
     bool long_text_changed = false;
-    if (s_long_text.cap)
+#if defined(DEV_MODE) && DEV_MODE
+    // a dev build never saves, so the phone sends its saved long text back on every launch, and it
+    // would land over a walk the dev config lays out after its first screen, so it is held through such
+    // a walk. the config itself cannot set the long text, which rides its own channel rather than the
+    // settings table, so a face sets it per screen in its own dev_show_layout
+    bool long_text_held = dev_config_walk_count() > 0;
+#else
+    bool long_text_held = false;
+#endif
+    if (s_long_text.cap && !long_text_held)
     {
         Tuple *long_text_t = dict_find(iterator, s_long_text.key);
         // the face writes this text straight to flash, so an unended one would carry whatever
