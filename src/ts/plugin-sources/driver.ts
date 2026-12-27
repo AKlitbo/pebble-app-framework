@@ -148,14 +148,6 @@ export interface PluginChoice {
    * @return True when the choice moved, or when no open was noted.
    */
   pickMoved(picked: boolean): boolean;
-  /**
-   * Whether the phone has the plugin calls at all. A phone with every plugin disabled still has them
-   * and lists nothing, which reads the same as a plugin removed since the pick. Only a Pebble app
-   * from before plugins has no list call.
-   *
-   * @return False only for a phone with no plugin list call.
-   */
-  hasPluginCalls(): boolean;
 }
 
 /**
@@ -305,10 +297,6 @@ export function followPluginChoice(options: ChoiceOptions): PluginChoice {
       pickedAtOpen = null;
 
       return before === null || before !== isPicked;
-    },
-
-    hasPluginCalls() {
-      return typeof Pebble !== 'undefined' && typeof Pebble.enumeratePlugins === 'function';
     },
   };
 }

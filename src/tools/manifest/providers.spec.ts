@@ -94,11 +94,11 @@ function optionsOf(section: ClayConfigItem | null, key: string): { label: string
 describe('readProviders', () => {
   /** A face's lists come back as written, so the permissions narrow to exactly what it named. */
   test('gives back the lists a face writes', () => {
-    const config = appinfo({ weather: ['plugin', 'openmeteo'], stocks: ['plugin'], calendar: ['plugin'] });
+    const config = appinfo({ weather: ['plugin', 'openmeteo'] });
 
-    const result = readProviders(config, 'my-face', { PLUGIN_WEATHER: 1, PLUGIN_STOCKS: 1, PLUGIN_CALENDAR: 1 });
+    const result = readProviders(config, 'my-face', { PLUGIN_WEATHER: 1 });
 
-    expect(result).toEqual({ weather: ['plugin', 'openmeteo'], stocks: ['plugin'], calendar: ['plugin'] });
+    expect(result).toEqual({ weather: ['plugin', 'openmeteo'] });
   });
 
   /** A list written without its map around it would be read key by key into nonsense. */
@@ -112,7 +112,7 @@ describe('readProviders', () => {
   test('refuses a kind it does not know, such as stock', () => {
     const call = () => readProviders(appinfo({ stock: ['plugin'] }), 'my-face', {});
 
-    expect(call).toThrow("my-face's appinfo providers names stock, which is not a kind it knows. The kinds are weather, stocks, calendar, music, phone, crypto, and readings");
+    expect(call).toThrow("my-face's appinfo providers names stock, which is not a kind it knows. Only weather takes a providers list");
   });
 
   /** A list that does not read as names leaves the build guessing what the face meant to offer. */
@@ -134,16 +134,15 @@ describe('readProviders', () => {
     expect(call).toThrow("my-face's appinfo providers.weather names openweather, which is not a weather provider. The weather providers are openmeteo, owm, weatherapi, and plugin");
   });
 
-  /** Stocks, the calendar, now playing, and phone battery come only from a plugin, so any other name is one the phone has no code for. */
-  test.each([
-    ['stocks', 'yahoo', 'stocks'],
-    ['calendar', 'ical', 'the calendar'],
-    ['music', 'spotify', 'now playing'],
-    ['phone', 'spotify', 'phone battery'],
-  ])('refuses anything but plugin for %s', (kind, name, words) => {
-    const call = () => readProviders(appinfo({ [kind]: ['plugin', name] }), 'my-face', { PLUGIN_STOCKS: 1, PLUGIN_CALENDAR: 1, PLUGIN_MUSIC: 1, PLUGIN_PHONE: 1 });
+  /**
+   * A list for a kind only a plugin serves changes nothing, so a face keeping one has to hear that its
+   * define does the work. The kinds come from the plugin kinds table, so a kind added there without a
+   * refusal here reads as one the build does not know.
+   */
+  test.each(PLUGIN_KINDS.filter((kind) => kind.define !== 'PLUGIN_WEATHER').map((kind) => [kind.file, kind.define]))('refuses a %s list, naming the define that turns it on', (kind, define) => {
+    const call = () => readProviders(appinfo({ [kind]: ['plugin'] }), 'my-face', { [define]: 1 });
 
-    expect(call).toThrow(`my-face's appinfo providers.${kind} names ${name}, but ${words} comes only from a plugin, so its list can only be ["plugin"]`);
+    expect(call).toThrow(`my-face's appinfo lists providers.${kind}, but that kind comes only from a plugin, which ${define} in its defines turns on. Take ${kind} out of providers`);
   });
 
   /**
@@ -160,7 +159,6 @@ describe('readProviders', () => {
   test.each([
     ['weather list without the define', { weather: ['plugin', 'openmeteo'] }, {}, 'providers.weather without PLUGIN_WEATHER'],
     ['weather list with the define at 0', { weather: ['plugin', 'openmeteo'] }, { PLUGIN_WEATHER: 0 }, 'providers.weather without PLUGIN_WEATHER'],
-    ['stock list without the define', { stocks: ['plugin'] }, {}, 'providers.stocks without PLUGIN_STOCKS'],
   ])('refuses plugin in a %s', (_name, providers, defines, message) => {
     const call = () => readProviders(appinfo(providers), 'my-face', defines);
 
@@ -174,13 +172,13 @@ describe('readProviders', () => {
     expect(call).toThrow("my-face's appinfo defines PLUGIN_WEATHER, but providers.weather does not list plugin");
   });
 
-  /** A plugin only face without its select keys is the shape the refusal asks for, so it has to build. */
-  test('takes plugin only weather and calendar without their select keys', () => {
-    const config = appinfo({ weather: ['plugin'], calendar: ['plugin'] }, withoutSelects());
+  /** A plugin only face without its select key is the shape the refusal asks for, so it has to build. */
+  test('takes plugin only weather without its select key', () => {
+    const config = appinfo({ weather: ['plugin'] }, withoutSelects());
 
     const result = readProviders(config, 'my-face', { PLUGIN_WEATHER: 1, PLUGIN_CALENDAR: 1 });
 
-    expect(result).toEqual({ weather: ['plugin'], calendar: ['plugin'] });
+    expect(result).toEqual({ weather: ['plugin'] });
   });
 
   /** A face that listed hosts for its own iCal link has to hear that the link is gone and what to do instead, not that calendarHosts is an unknown kind. */
@@ -221,7 +219,7 @@ describe('checkProviderKeys', () => {
 
   /** A face whose keys back every list it gives builds. */
   test('passes every kind with its keys', () => {
-    const lists = readProviders(appinfo({ weather: ['plugin', 'openmeteo'], stocks: ['plugin'], calendar: ['plugin'] }), 'my-face', { PLUGIN_WEATHER: 1, PLUGIN_STOCKS: 1, PLUGIN_CALENDAR: 1 });
+    const lists = readProviders(appinfo({ weather: ['plugin', 'openmeteo'] }), 'my-face', { PLUGIN_WEATHER: 1, PLUGIN_CALENDAR: 1 });
 
     const call = () => checkProviderKeys(lists, ALL_KEYS, 'my-face');
 
@@ -264,11 +262,11 @@ describe('PROVIDERS', () => {
     expect(result).toEqual([...names].sort());
   });
 
-  /** A plugin kind with no plugin row could never be listed, so its define would always be refused beside a list. */
-  test('has one plugin row for every plugin kind', () => {
+  /** The weather is the one kind a face lists providers for, so a plugin row for another kind would take a list that changes nothing. */
+  test('has a plugin row for the weather alone', () => {
     const result = PROVIDERS.filter((provider) => provider.plugin).map((provider) => provider.plugin.define);
 
-    expect(result).toEqual(PLUGIN_KINDS.map((kind) => kind.define));
+    expect(result).toEqual(['PLUGIN_WEATHER']);
   });
 
   /**
@@ -351,9 +349,9 @@ describe('pluginSourceDefaults', () => {
     expect(result).toBe(narrowedWeatherDefault(list));
   });
 
-  /** A plugin only kind and one with no select keep no choice on the watch, so a default for either would ask the C for a field that is not there. */
-  test('gives a plugin only kind, and one with no select, no default', () => {
-    const result = pluginSourceDefaults({ PLUGIN_WEATHER: 1, PLUGIN_CALENDAR: 1, PLUGIN_STOCKS: 1, PLUGIN_MUSIC: 1 }, { weather: ['plugin'], calendar: ['plugin'], stocks: ['plugin'] });
+  /** A plugin only weather list and a kind with no select keep no choice on the watch, so a default for either would ask the C for a field that is not there. */
+  test('gives plugin only weather, and a kind with no select, no default', () => {
+    const result = pluginSourceDefaults({ PLUGIN_WEATHER: 1, PLUGIN_CALENDAR: 1, PLUGIN_STOCKS: 1, PLUGIN_MUSIC: 1 }, { weather: ['plugin'] });
 
     // strict, since a key set to undefined still counts as one when the manifest decides whether to write the list
     expect(result).toStrictEqual({});

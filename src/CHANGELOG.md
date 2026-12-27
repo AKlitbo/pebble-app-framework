@@ -17,6 +17,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Added `wire_bitmap_read` in `wire/wire_bitmap.h`, which reads a bitmap in the album art layout against caps the caller passes in, and `wire_gbitmap_create` in `ui/wire_gbitmap.h`, which builds the GBitmap. Now playing art reads through both.
 - Added `readout_moment`, which writes a moment such as a sunset or the next event as a clock time when it is under a day away, a weekday within the week, and a day and month past that. `readout_clock_style` and `readout_date_day_first` give the Time Format and Date Format settings to a face's own drawing code. The choice is `moment_kind` in `clock/moment.h`, beside `clock_format_hm` in `clock/clock_format.h` and `date_days_between` and `date_format_day_first` in `clock/date.h`. `docs/how/readouts.md` covers the rules.
 
+#### Changed
+
+- The framework now needs Pebble app 2.0.0 or later. A phone with no plugin calls reads as one with every plugin disabled, so a plugin choice restored there stays and the face shows No Plugin.
+
 #### Removed
 
 - **Breaking:** Removed a face's own stock fetching. Stocks come from a Pebble app plugin alone. A face listing a stock provider other than `plugin`, or declaring `STOCK_PROVIDER`, `STOCK_API_KEY`, `STOCK_SYMBOLS`, or `STOCK_PAID_PLAN`, stops building. Remove those keys, build with `PLUGIN_STOCKS`, and mark the row the stock notes go under with `pluginSourceRows: 'stocks'`. `buildConfig`'s `stocks` option, `stocksSection`, `runStockRound`, `ts/stock/feature`'s `parseSymbols`, `STOCK_KEYS`, `STOCK_PROVIDERS`, and `notInstalledLabel` are gone. A wearer on the face's own source sees `NO PLUGIN` until a stock plugin is installed, and the saved key and tickers do not carry over.
@@ -25,6 +29,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Breaking:** Removed `io/frame_log.h`, with `FRAME_LOG`, `FRAME_LOG_ON`, and the `FRAMES_LOG` define. Log with `APP_LOG`, or copy the header into the face.
 - **Breaking:** Removed `SAVE_HOOK_LIMIT_MS`, since `handleSettings` waits for an `onSaved` hook with no cap. Delete any import of it.
 - **Breaking:** Removed `handleActions` and `answerAction` with `ts/plugin-app/actions.ts`, the `ts/plugin-sources/shapes.ts` path to the shape readers, `FETCH_FAILURE_KINDS`, the Clay builder's `shared/io-panel` and `shared/overlay`, `music_art_copy_rows`, `timeband_rolling`, `hrv_motion_over`, `readout_hrv`, `health_store_has_hr`, the `ICON_AUTOTRIM` and `ICON_TRIM_LOG` switches, and the `ENGINE_MAX_SLOTS` guard. Answer actions with `Pebble.registerActionHandler`, import the shape readers from `ts/plugin-shapes/shapes`, call `wire_bitmap_copy_rows` for the art's rows, test `HEALTH_HR_SENSOR` for a heart rate sensor, and delete calls to the rest. Icons are always trimmed.
+- **Breaking:** Removed the `providers` lists for stocks, the calendar, now playing, phone battery, crypto, and the complication readings, which could only hold `["plugin"]`. The build now refuses them. Take them out of the appinfo, since each kind's define, such as `PLUGIN_STOCKS`, turns it on alone.
+- **Breaking:** Removed `TIMELINE_UNAVAILABLE` from `ts/plugin-app/timeline.ts`, since every Pebble app a plugin app runs on has the pin calls, and `PluginPebble` now always has `insertTimelinePin`, `deleteTimelinePin`, and `showNotification`. Delete any check against it.
 
 #### Fixed
 
@@ -50,7 +56,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 #### Fixed
 
 - Fixed text drawing with missing letters and noise after a settings change switched a font. `fonts_swap` now loads the new font before freeing the old one.
-- Fixed the settings page pointing to a plugins switch the Pebble app no longer has. It now says to update the Pebble app, or to enable the built-in plugin from its page in the Pebble app's Apps list.
+- Fixed the settings page pointing to a plugins switch the Pebble app no longer has. It now says to update the Pebble app, or to enable the built-in plugin from its page in the Pebble app's Apps list. A saved plugin choice nothing can serve reads Pebble App: Preferred Source (Not Offered).
 - Fixed a dash, a minus sign, a superscript, or a ligature in a calendar title, a track, or a place name showing as a question mark. The phone now folds each to its plain form, so `Mon–Fri` reads `Mon-Fri` and `m²` reads `m2`.
 
 ## [7.7.0] - 2026-12-21

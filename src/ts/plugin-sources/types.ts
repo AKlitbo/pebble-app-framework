@@ -235,7 +235,7 @@ export interface SourceSubscription {
   /** Whether a subscription is running that the phone has not ended. */
   live(): boolean;
   /**
-   * The installed plugins, an empty list when the phone has none or no plugin calls at all, or null
+   * The installed plugins, an empty list when the phone has none or has no plugin calls, or null
    * when its list call throws or answers with something that is not a list. Unreadable is not empty,
    * since the phone may still route a subscription to a plugin it would not list.
    */

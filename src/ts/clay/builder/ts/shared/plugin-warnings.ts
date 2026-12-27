@@ -21,7 +21,7 @@
 import { CALLOUT_BADGE, CALLOUT_BOX } from '../../../callout-style';
 import { LINK } from '../../../control-style';
 
-/** A kind of data a panel can read from a plugin, by its name in the face's providers list. */
+/** A kind of data a panel can read from a plugin, by its kind name. */
 export type PluginKind = 'weather' | 'stocks' | 'calendar' | 'music' | 'phone' | 'crypto' | 'readings';
 
 /**
@@ -55,7 +55,7 @@ export interface SuggestedPlugin {
   listing: string;
 }
 
-/** Each kind's suggested plugin, by the kind's name in the providers list. */
+/** Each kind's suggested plugin, by the kind's name. */
 export type SuggestedPlugins = Partial<Record<string, SuggestedPlugin>>;
 
 /**
@@ -81,7 +81,7 @@ export const CHOSEN_KINDS: readonly PluginKind[] = ['weather'];
 
 /**
  * The order missing warnings show in, and what each kind needs, for the warning's words. Every kind
- * is here, and a spec checks it against the providers list's kinds.
+ * is here, and a spec checks it against the build's plugin kinds.
  */
 export const KIND_NEEDS: ReadonlyArray<readonly [PluginKind, string]> = [
   ['phone', 'the Phone plugin'],

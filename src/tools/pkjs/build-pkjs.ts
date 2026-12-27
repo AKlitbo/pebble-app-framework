@@ -379,8 +379,7 @@ export interface BundledList {
 /**
  * The lists in a face's providers that change something on the phone, each as the bundle carries it.
  *
- * Every weather list narrows its picker. The stock, calendar, music, phone, crypto, and readings
- * lists only change the build's checks and the permissions, so none of them reach the bundle.
+ * Every weather list narrows its picker, so each one reaches the bundle.
  *
  * @param providers The face's checked providers list, from readProviders.
  * @return The lists, by kind, each in the order the face wrote it. Empty for a face that lists none.

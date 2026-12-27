@@ -17,7 +17,7 @@
  * feature reads the choice by. A face whose select comes from a family core with no mark still gets
  * the choice.
  *
- * A kind with no source choice, such as now playing or a face whose providers list is the plugin
+ * A kind with no source choice, such as now playing or a face whose weather list is the plugin
  * alone, has no select. For it the page only gets the notes, always shown, straight after the row
  * the face marks with `pluginSourceRows` for that kind, or else at the foot of the page.
  */
@@ -41,7 +41,7 @@ export const PLUGIN_VALUE = 'plugin';
 export const PLUGIN_LABEL = 'Pebble App: Preferred Source';
 
 /** The label the option keeps while it is the saved choice and no plugin on the phone serves the item. */
-export const PLUGINS_OFF_LABEL = 'Pebble App: Preferred Source (Plugins Off)';
+export const PLUGINS_OFF_LABEL = 'Pebble App: Preferred Source (Not Offered)';
 
 /** The row under the select while the saved plugin choice has no plugin on the phone to serve it. */
 export const PLUGINS_OFF_TEXT = "The Pebble app is not offering this source right now. Update the Pebble app, or if the plugin that serves it is disabled, open it from the plugins in the Pebble app's Apps list and tap Enable.";
@@ -49,8 +49,8 @@ export const PLUGINS_OFF_TEXT = "The Pebble app is not offering this source righ
 /**
  * Where a kind's plugins stand as the settings page opens.
  *
- * - `off`: the phone lists no plugins at all, which is every plugin disabled in the Pebble app, or a Pebble
- *   app from before plugins.
+ * - `off`: the phone lists no plugins at all, which is every plugin disabled in the Pebble app, or a phone
+ *   with no plugin calls, such as the build's page probe.
  * - `missing`: the phone lists plugins, and none of them serves the kind.
  * - `served`: a plugin on the phone serves the kind. A list the phone will not give reads as served
  *   too, since the phone may still route to a plugin it does not list, and the page offers the
@@ -182,12 +182,12 @@ function forgetKindState(page: ClayConfigItem[], kind: string): void {
   store.defaultValue = JSON.stringify(states);
 }
 
-/** The kind's name in the providers list, which the plugin kinds store names it by. */
+/** The kind's name, which the plugin kinds store names it by. */
 function kindOf(inputs: PluginSourceInputs): string {
   return inputs.rowKind || inputs.category;
 }
 
-/** The kinds a face can give its own wording for, by their names in the providers list. */
+/** The kinds a face can give its own wording for, by their kind names. */
 type OverriddenKind = Exclude<keyof PluginTextOverrides, 'panel'>;
 
 /** The mark in a text that stands for the supported plugins panel's title, as the panel shows it. */
@@ -258,7 +258,7 @@ export interface PluginSourceTexts {
 /**
  * A face's own wording for the plugin rows, which it passes startPebbleApp as `pluginTexts`.
  *
- * Each kind goes by its name in the providers list, and each text it names takes the place of the
+ * Each kind goes by its kind name, and each text it names takes the place of the
  * framework's own for that kind. `panel` holds the supported plugins panel's title and intro. A text
  * left out keeps the framework's wording.
  */
@@ -283,9 +283,8 @@ export interface PluginSourceInputs {
   /** The category the feature subscribes to, such as `weather`. */
   category: string;
   /**
-   * The kind as a face's `pluginSourceRows` mark and the plugin kinds store name it, which is its name
-   * in the providers list, such as `stocks`. Left out, the category, which is the same name for every
-   * other kind.
+   * The kind as a face's `pluginSourceRows` mark and the plugin kinds store name it, which is its kind
+   * name, such as `stocks`. Left out, the category, which is the same name for every other kind.
    */
   rowKind?: string;
   /** The item inside it, such as `location`. */
@@ -561,7 +560,7 @@ function moveDescription(page: ClayConfigItem[], select: ClayConfigItem, selectK
 function placeChoice(page: ClayConfigItem[], select: ClayConfigItem, inputs: PluginSourceInputs, selectKey: string): void {
   // a list the phone will not give says nothing about what is installed, and the phone may still
   // route a subscription to a plugin, so the choice is offered as usual. only a list read as having
-  // nothing to serve the item keeps a saved plugin as Plugins Off
+  // nothing to serve the item keeps a saved plugin as Not Offered
   const listed = inputs.plugins;
   const offersPlugin = listed === null || servesItem(listed, inputs.category, inputs.item);
   const options = select.options || [];
@@ -693,7 +692,7 @@ function placeNotes(page: ClayConfigItem[], inputs: PluginSourceInputs): void {
  *    otherwise put a setting the watch cannot map into the save.
  * 3. It adds the Preferred Source option when a plugin on the phone serves the item, and opens the
  *    select on it when the feature says the choice was never saved. When none does
- *    and the plugin is the saved choice, the option stays as Preferred Source (Plugins Off), so a save
+ *    and the plugin is the saved choice, the option stays as Preferred Source (Not Offered), so a save
  *    keeps the choice and the plugin answers again once the wearer enables it.
  *    A plugin list the phone will not give offers the option as usual.
  * 4. It drops a select left with one option, which is no choice at all.

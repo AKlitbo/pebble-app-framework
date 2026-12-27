@@ -1324,16 +1324,6 @@ describe('weather plugin mode after a reset', () => {
     expect(result).toEqual({ WEATHER_PROVIDER: 'plugin' });
   });
 
-  /** A Pebble app from before plugins can never answer, and the face would sit on No Plugin where it could fetch. */
-  test('takes out a restored plugin on a phone with no plugin calls, so the default reads', () => {
-    pebble.restore();
-    pebble = withFakePebble({ plugins: false });
-
-    const result = seed({ WEATHER_PROVIDER: 'plugin' });
-
-    expect(result).toEqual({});
-  });
-
   /** A list the phone will not give says nothing about what is installed, and dropping the choice would lose a plugin that still answers. */
   test('keeps a restored plugin when the plugin list cannot be read', () => {
     pebble.enumeratePlugins.mockImplementation(() => {

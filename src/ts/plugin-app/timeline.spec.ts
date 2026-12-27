@@ -2,15 +2,14 @@
  * Specs for handing pins to the Pebble app from a plugin app.
  *
  * The Pebble app answers a pin call with nothing and drops a pin it refuses without a word. A call
- * throws only when the pin cannot be turned into JSON, and a Pebble app from before 1.18.0 has no pin
- * calls at all. A throw escaping would end the run that made the pin, so a bad pin would also lose the
- * events the run was serving. What is worth pinning is that every way a call can fail comes back as an
- * answer with its reason, that a refused pin reads as handed over and nothing more, and that a call
- * reaches the runtime with the pin as given.
+ * throws only when the pin cannot be turned into JSON. A throw escaping would end the run that made
+ * the pin, so a bad pin would also lose the events the run was serving. What is worth pinning is that
+ * every way a call can fail comes back as an answer with its reason, that a refused pin reads as
+ * handed over and nothing more, and that a call reaches the runtime with the pin as given.
  */
 
 import { describe, test, expect } from 'vitest';
-import { deletePin, insertPin, TIMELINE_UNAVAILABLE } from './timeline';
+import { deletePin, insertPin } from './timeline';
 import type { TimelinePin } from './timeline';
 import { fakePluginPebble } from '../testing/plugin-pebble';
 
@@ -51,15 +50,6 @@ describe('insertPin', () => {
     const result = await insertPin(phone.pebble, PIN);
 
     expect(result).toEqual({ ok: false, error: 'Converting circular structure to JSON' });
-  });
-
-  /** A Pebble app from before 1.18.0 has no pin calls, and calling one that is not there throws. */
-  test('answers TIMELINE_UNAVAILABLE when the runtime has no pin calls', async () => {
-    const phone = fakePluginPebble({ pins: 'missing' });
-
-    const result = await insertPin(phone.pebble, PIN);
-
-    expect(result).toEqual({ ok: false, error: TIMELINE_UNAVAILABLE });
   });
 });
 

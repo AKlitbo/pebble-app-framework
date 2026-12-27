@@ -210,18 +210,11 @@ describe('the entries step', () => {
       expect(result).toEqual(['calendar.js', 'index.js', 'shapes.js', 'weather.js']);
     });
 
-    /**
-     * A face whose list changes nothing on the phone has to carry the same stub as one that lists
-     * nothing, so the opt-in costs it nothing on the phone.
-     */
-    test.each([
-      ['no providers', {}],
-      ['now playing and phone battery', { music: ['plugin'], phone: ['plugin'] }],
-      ['a plugin only calendar', { calendar: ['plugin'] }],
-    ])('leaves only tsc\'s index in face-providers/ with %s', (_name, providers) => {
+    /** A face that lists no providers has to carry tsc's own stub, so the opt-in costs it nothing on the phone. */
+    test('leaves only tsc\'s index in face-providers/ with no providers', () => {
       const paths = compiledTarget('face');
 
-      writeGeneratedEntries(paths, {}, providers);
+      writeGeneratedEntries(paths, {}, {});
 
       const result = providersFolder(paths);
 
@@ -295,7 +288,7 @@ describe('the entries step', () => {
 
     /** The written index is run as it stands on the phone, so it has to load and hand narrow.js the lists with their key flags. */
     test('loads and hands faceProvidersFor each list with whether it needs a key', () => {
-      const source = faceProvidersSource(bundledProviders({ weather: ['plugin', 'owm'], stocks: ['plugin'], calendar: ['plugin'] }));
+      const source = faceProvidersSource(bundledProviders({ weather: ['plugin', 'owm'] }));
       const exports: Record<string, unknown> = {};
       const load = new Function('exports', 'require', source);
 
@@ -485,8 +478,8 @@ describe('the providers a compiled face reaches', () => {
    * iCal reader, which would need ical.js beside it, or ships a stock provider, whatever it lists.
    */
   test.each<[string, ProviderLists, string[]]>([
-    ['a face on plugins alone', { weather: ['plugin'], stocks: ['plugin'], calendar: ['plugin'] }, ['calendar/window.js']],
-    ['a face listing some of each', { weather: ['plugin', 'openmeteo'], stocks: ['plugin'], calendar: ['plugin'] }, [WEATHER[0], 'calendar/window.js']],
+    ['a face on plugins alone', { weather: ['plugin'] }, ['calendar/window.js']],
+    ['a face listing some of each', { weather: ['plugin', 'openmeteo'] }, [WEATHER[0], 'calendar/window.js']],
     ['a face with no lists', {}, [...WEATHER, 'calendar/window.js']],
   ])('ships only the listed providers for %s', (_name, providers, expected) => {
     fillEmit(paths, [], DEFINES, providers);

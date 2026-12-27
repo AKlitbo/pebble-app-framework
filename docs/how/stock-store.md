@@ -18,7 +18,7 @@ On the phone, the face sets `PLUGIN_STOCKS` in its appinfo's `defines` and lists
 app.startPebbleApp({ clayConfig, features: [stocks] });
 ```
 
-The define brings `STOCK_STRIP` and `STOCK_REQUEST`, and the build adds them to the face's message keys. A sandbox whose keys change builds clean on its own. The build refuses either key without the define, since only the plugin fills them, and the watch build stops on one without the other. The quotes come only from a plugin, so the feature carries no provider code, and its `providers` list, if the face gives one, can only be `["plugin"]`. The build refuses `STOCK_PROVIDER`, `STOCK_API_KEY`, `STOCK_SYMBOLS`, and `STOCK_PAID_PLAN`, since the framework reads none of them.
+The define brings `STOCK_STRIP` and `STOCK_REQUEST`, and the build adds them to the face's message keys. A sandbox whose keys change builds clean on its own. The build refuses either key without the define, since only the plugin fills them, and the watch build stops on one without the other. The quotes come only from a plugin, so the feature carries no provider code and the appinfo's `providers` takes no list for stocks. The build refuses `STOCK_PROVIDER`, `STOCK_API_KEY`, `STOCK_SYMBOLS`, and `STOCK_PAID_PLAN`, since the framework reads none of them.
 
 On the watch, the face starts the store and subscribes its redraw:
 

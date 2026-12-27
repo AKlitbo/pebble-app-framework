@@ -18,7 +18,7 @@ On the phone, the face sets `PLUGIN_CRYPTO` in its appinfo's `defines` and lists
 app.startPebbleApp({ clayConfig, features: [crypto] });
 ```
 
-The define brings `CRYPTO_STRIP` and `CRYPTO_REQUEST`, and the build adds them to the face's message keys. A new key needs a `--clean` build. The build refuses either key without the define, since only the plugin fills them, and the watch build stops on one without the other. Crypto has no provider of its own, so the feature carries no provider code, and its `providers` list, if the face gives one, can only be `["plugin"]`.
+The define brings `CRYPTO_STRIP` and `CRYPTO_REQUEST`, and the build adds them to the face's message keys. A new key needs a `--clean` build. The build refuses either key without the define, since only the plugin fills them, and the watch build stops on one without the other. Crypto has no provider of its own, so the feature carries no provider code and the appinfo's `providers` takes no list for it.
 
 On the watch, the face starts the store and subscribes its redraw:
 

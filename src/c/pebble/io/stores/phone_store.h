@@ -69,8 +69,7 @@ int phone_store_battery(void);
  * @brief Whether the phone said no plugin on it serves the battery.
  *
  * It holds from the phone's word until a level arrives or the phone drops. The phone sends it while
- * the Pebble app is from before plugins, or while it lists no Phone plugin, as with that plugin
- * disabled.
+ * the Pebble app lists no Phone plugin, as with that plugin disabled.
  *
  * @return True while the phone reports no plugin. False with a level, with no reading yet, with the
  *   phone away, or on a face built without the phone keys.

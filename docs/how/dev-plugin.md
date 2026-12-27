@@ -334,7 +334,7 @@ A select's value is text, as it is on the phone. A path that names no file stops
 }
 ```
 
-`plugins` is what `Pebble.enumeratePlugins()` hands back, each entry as the Pebble app lists a plugin. A current Pebble app always has the plugin calls, and with every plugin disabled its list is empty. A file without `plugins` is an older Pebble app with no plugin calls at all. `src/plugins/dev/fixtures/plugins/plugins-off.json` and `older-app.json` are the two. `state` holds what each plugin source last saved, by its category and item, which is what the page reads to pick its warning rows. The preview puts each one in `localStorage` under the key the plugin source saves it under. `unreadable`, set to `true`, is a phone whose list call throws, so the page cannot tell what is installed and still offers the plugin as a source, as `src/plugins/dev/fixtures/plugins/unreadable.json` shows:
+`plugins` is what `Pebble.enumeratePlugins()` hands back, each entry as the Pebble app lists a plugin. A Pebble app from 2.0.0 on always has the plugin calls, and with every plugin disabled its list is empty. A file without `plugins` reads the same as an empty list, which is what `src/plugins/dev/fixtures/plugins/plugins-off.json` holds. `state` holds what each plugin source last saved, by its category and item, which is what the page reads to pick its warning rows. The preview puts each one in `localStorage` under the key the plugin source saves it under. `unreadable`, set to `true`, is a phone whose list call throws, so the page cannot tell what is installed and still offers the plugin as a source, as `src/plugins/dev/fixtures/plugins/unreadable.json` shows:
 
 ```json
 { "unreadable": true }

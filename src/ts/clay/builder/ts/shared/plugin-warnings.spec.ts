@@ -21,7 +21,8 @@ import { CHOSEN_KINDS, KIND_NEEDS, createPluginWarnings, pluginWarnings, warning
 import type { KindState, PluginKind, PluginSourcesHost, SuggestedPlugin } from './plugin-warnings';
 import type { PluginKindState, SuggestedPlugin as PageSuggestedPlugin } from '../../../../plugin-sources/page';
 import { PLUGIN_KINDS_CLASS, PLUGIN_SUGGESTED_ATTRIBUTE } from '../../../../plugin-sources/kinds-component';
-import { PROVIDERS, PROVIDER_KINDS } from '../../../../../tools/manifest/providers.ts';
+import { PROVIDERS } from '../../../../../tools/manifest/providers.ts';
+import { PLUGIN_KINDS } from '../../../../../tools/manifest/plugin-kinds.ts';
 
 /** A face's panels and the kind each reads. Battery reads none, so it is left out. */
 const PANEL_KINDS: Record<string, PluginKind> = {
@@ -137,10 +138,10 @@ describe('the kinds tables', () => {
   });
 
   /** A kind with no words here would tell the wearer only that the panel needs "a plugin". */
-  test('every kind in the providers list has its own words', () => {
+  test('every plugin kind has its own words', () => {
     const result = KIND_NEEDS.map((entry) => entry[0]).sort();
 
-    expect(result).toEqual([...PROVIDER_KINDS].sort());
+    expect(result).toEqual(PLUGIN_KINDS.map((kind) => kind.file).sort());
   });
 });
 

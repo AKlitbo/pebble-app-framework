@@ -146,13 +146,13 @@ describe('installHost', () => {
     expect(result).toBeNull();
   });
 
-  /** A phone without the plugin calls has no enumeratePlugins at all, which is how plugins switched off look. */
-  test('leaves enumeratePlugins off for a file with no plugins list', () => {
+  /** A Pebble app from 2.0.0 on always has the list call, so a file with no plugins list is every plugin disabled, not a phone the page probe stands for. */
+  test('lists nothing for a file with no plugins list', () => {
     installHost({ platform: 'emery', settings: null }, previewPlugins({}, 'plugins.json'));
 
-    const result = (host.Pebble as Record<string, unknown>).enumeratePlugins;
+    const result = weatherSubscription().plugins();
 
-    expect(result).toBeUndefined();
+    expect(result).toEqual([]);
   });
 });
 

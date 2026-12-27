@@ -2,9 +2,8 @@
  * Timeline pins from a plugin app, typed from the pin guide, and the calls that hand them to the
  * Pebble app without ever ending the run that made them.
  *
- * Since Pebble app 1.18.0 a plugin's `Pebble` has `insertTimelinePin` and `deleteTimelinePin`, as
- * PebbleKit JS does. The Pebble app answers neither and never rejects. A pin the plugin has no
- * `Timeline` grant for, one that does not parse, and a delete of an id it does not know are all
+ * A plugin's `Pebble` has `insertTimelinePin` and `deleteTimelinePin`, as PebbleKit JS does. The
+ * Pebble app answers neither and never rejects. A pin the plugin has no `Timeline` grant for, one that does not parse, and a delete of an id it does not know are all
  * dropped without a word. So `insertPin` and `deletePin` say only whether the call was handed over,
  * and a plugin that has to know the pin can show checks `Timeline` first with `Pebble.permissions.query`
  * where the runtime has it. A call throws only when the pin cannot be turned into JSON, and both
@@ -143,7 +142,7 @@ export interface TimelinePin {
  */
 export interface PinResult {
   ok: boolean;
-  /** Why the call was not handed over, as `failureReason` words it, or `TIMELINE_UNAVAILABLE`. */
+  /** Why the call was not handed over, as `failureReason` words it. */
   error?: string;
 }
 
@@ -153,18 +152,11 @@ export interface PluginNotification {
   actions?: PinAction[];
 }
 
-/** The reason a pin call gives on a Pebble app from before 1.18.0, whose plugins have no timeline calls. */
-export const TIMELINE_UNAVAILABLE = 'TIMELINE_UNAVAILABLE';
-
 /**
  * Runs one pin call, which may throw, reject, or hand back nothing, and answers how it went. Nothing it
  * does escapes, so a refused pin never ends the run that made it.
  */
-async function settle(call: (() => unknown) | undefined): Promise<PinResult> {
-  if (typeof call !== 'function') {
-    return { ok: false, error: TIMELINE_UNAVAILABLE };
-  }
-
+async function settle(call: () => unknown): Promise<PinResult> {
   try {
     await call();
 
@@ -183,9 +175,7 @@ async function settle(call: (() => unknown) | undefined): Promise<PinResult> {
  * @return Whether the call was handed over, and the reason when it was not. A pin handed over can still be dropped, such as for want of `Timeline`. It never throws or rejects.
  */
 export function insertPin(pebble: PluginPebble, pin: TimelinePin): Promise<PinResult> {
-  const insert = pebble.insertTimelinePin;
-
-  return settle(insert && (() => insert.call(pebble, pin)));
+  return settle(() => pebble.insertTimelinePin(pin));
 }
 
 /**
@@ -196,9 +186,7 @@ export function insertPin(pebble: PluginPebble, pin: TimelinePin): Promise<PinRe
  * @return Whether the call was handed over, and the reason when it was not. An id the Pebble app does not know is dropped without a word. It never throws or rejects.
  */
 export function deletePin(pebble: PluginPebble, id: string): Promise<PinResult> {
-  const remove = pebble.deleteTimelinePin;
-
-  return settle(remove && (() => remove.call(pebble, id)));
+  return settle(() => pebble.deleteTimelinePin(id));
 }
 
-export default { insertPin, deletePin, TIMELINE_UNAVAILABLE };
+export default { insertPin, deletePin };

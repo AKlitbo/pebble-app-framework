@@ -1,10 +1,11 @@
 /**
- * The providers a face offers for each kind of data, from the `providers` list in its appinfo.
+ * The weather providers a face offers, from the `providers` list in its appinfo.
  *
- * A face lists them beside its defines, as in `"providers": { "weather": ["plugin", "openmeteo"],
- * "calendar": ["plugin"] }`. The names are the values the provider selects save, with `plugin` for the
- * Pebble app's Preferred Source. The manifest build narrows `usesPermissions` to the sites the listed
- * providers call, and a kind left out keeps every provider it has.
+ * A face lists them beside its defines, as in `"providers": { "weather": ["plugin", "openmeteo"] }`.
+ * The names are the values the weather's provider select saves, with `plugin` for the Pebble app's
+ * Preferred Source. The manifest build narrows `usesPermissions` to the sites the listed providers
+ * call, and a face that lists none keeps every provider. Every other kind comes only from a plugin,
+ * which its define alone turns on, so the build refuses a list for one.
  *
  * This file holds the table of every provider with the sites it calls, reads and checks the list, and
  * works out each kind's mode. The face names providers and never sites, so the table is the only place
@@ -16,7 +17,7 @@ import { PLUGIN_KINDS, pluginKindsOn } from './plugin-kinds.ts';
 import type { PluginKind } from './plugin-kinds.ts';
 
 /** A kind of data a face can list providers for, which is also its key in the providers list. */
-export type ProviderKind = 'weather' | 'stocks' | 'calendar' | 'music' | 'phone' | 'crypto' | 'readings';
+export type ProviderKind = 'weather';
 
 /** One provider a face can list. */
 export interface Provider {
@@ -55,45 +56,39 @@ export const PROVIDERS: readonly Provider[] = [
   { kind: 'weather', name: 'owm', sites: ['openweathermap.org', 'open-meteo.com'], needsKey: true },
   { kind: 'weather', name: 'weatherapi', sites: ['weatherapi.com', 'open-meteo.com'], needsKey: true },
   pluginRow('weather', 'PLUGIN_WEATHER'),
-  pluginRow('stocks', 'PLUGIN_STOCKS'),
-  pluginRow('calendar', 'PLUGIN_CALENDAR'),
-  pluginRow('music', 'PLUGIN_MUSIC'),
-  pluginRow('phone', 'PLUGIN_PHONE'),
-  pluginRow('crypto', 'PLUGIN_CRYPTO'),
-  pluginRow('readings', 'PLUGIN_READINGS'),
 ];
 
 /** Every kind a face can list providers for, in the order the checks run. */
-export const PROVIDER_KINDS: readonly ProviderKind[] = ['weather', 'stocks', 'calendar', 'music', 'phone', 'crypto', 'readings'];
+export const PROVIDER_KINDS: readonly ProviderKind[] = ['weather'];
+
+/**
+ * The kinds that come only from a plugin, each by its key in the providers list, with the define that
+ * turns it on. A list for one could only hold `["plugin"]` and change nothing, so the build refuses it
+ * and names the define.
+ */
+const PLUGIN_ONLY_KINDS: Readonly<Record<string, string>> = {
+  stocks: 'PLUGIN_STOCKS',
+  calendar: 'PLUGIN_CALENDAR',
+  music: 'PLUGIN_MUSIC',
+  phone: 'PLUGIN_PHONE',
+  crypto: 'PLUGIN_CRYPTO',
+  readings: 'PLUGIN_READINGS',
+};
 
 /** A kind in the words a refusal uses for it. */
 const KIND_WORDS: Record<ProviderKind, string> = {
   weather: 'weather',
-  stocks: 'stocks',
-  calendar: 'the calendar',
-  music: 'now playing',
-  phone: 'phone battery',
-  crypto: 'crypto',
-  readings: 'complication readings',
 };
 
-/**
- * The message key that says a face has a kind at all. Stocks, the calendar, now playing, phone
- * battery, crypto, and the readings have none here, since their define already needs every key they use.
- */
-export const FEATURE_KEYS: Readonly<Record<'weather', string>> = {
+/** The message key that says a face has a kind at all. */
+export const FEATURE_KEYS: Readonly<Record<ProviderKind, string>> = {
   weather: 'WEATHER_REQUEST',
 };
 
 /** The feature that brings each kind's feature key, as a face imports it, for the line that says to pass it. */
-const KIND_FEATURES: Readonly<Record<keyof typeof FEATURE_KEYS, string>> = {
+const KIND_FEATURES: Readonly<Record<ProviderKind, string>> = {
   weather: 'weather from ts/weather/feature',
 };
-
-/** True for a kind with a feature key, which is every kind but the plugin only ones. */
-function hasFeatureKey(kind: ProviderKind): kind is keyof typeof FEATURE_KEYS {
-  return kind in FEATURE_KEYS;
-}
 
 /** A face's checked providers list. A kind it leaves out is missing. */
 export type ProviderLists = Partial<Record<ProviderKind, string[]>>;
@@ -225,13 +220,7 @@ function checkNames(kind: ProviderKind, list: string[], face: string): void {
     return;
   }
 
-  const prefix = `${face}'s appinfo providers.${kind} names ${unknown}`;
-
-  if (names.length === 1 && names[0] === 'plugin') {
-    throw new ToolError(`${prefix}, but ${KIND_WORDS[kind]} comes only from a plugin, so its list can only be ["plugin"]`);
-  }
-
-  throw new ToolError(`${prefix}, which is not a ${kind} provider. The ${kind} providers are ${sentenceList(names)}`);
+  throw new ToolError(`${face}'s appinfo providers.${kind} names ${unknown}, which is not a ${kind} provider. The ${kind} providers are ${sentenceList(names)}`);
 }
 
 /** Refuses a list that names a provider the kind does not have, or one its plugin define disagrees with. */
@@ -261,7 +250,7 @@ function checkKind(kind: ProviderKind, list: string[], face: string, kindsOn: Pl
 
 /** Refuses a list the face has no feature for, or a plugin only list beside the kind's select key. */
 function checkKindKeys(kind: ProviderKind, list: string[], face: string, declared: Set<string>): void {
-  if (hasFeatureKey(kind) && !declared.has(FEATURE_KEYS[kind])) {
+  if (!declared.has(FEATURE_KEYS[kind])) {
     throw new ToolError(`${face}'s appinfo lists providers.${kind} without the ${FEATURE_KEYS[kind]} message key, so the face has no ${KIND_WORDS[kind]} to offer them for. Pass ${KIND_FEATURES[kind]} in startPebbleApp's features, which brings the key, or take providers.${kind} out`);
   }
 
@@ -283,8 +272,8 @@ function checkSelectKey(kind: ProviderKind, list: string[], face: string, declar
 /**
  * Reads and checks the `providers` list in a face's appinfo.
  *
- * The build stops on a list that does not read, a kind or a name the table does not have, and a list
- * and a plugin define that disagree. The phone build reads the list before the build knows every message key
+ * The build stops on a list that does not read, a kind or a name the table does not have, a list for a
+ * kind that comes only from a plugin, and a list and a plugin define that disagree. The phone build reads the list before the build knows every message key
  * the face's features bring, so the checks against the keys wait for checkProviderKeys.
  *
  * @param config The face's appinfo, read for providers.
@@ -303,7 +292,7 @@ export function readProviders(config: { providers?: unknown; messageKeys?: unkno
     throw new ToolError(`${face}'s appinfo providers has to be a map of kind to a list of providers, as in "providers": { "weather": ["openmeteo"] }`);
   }
 
-  const known: string[] = [...PROVIDER_KINDS];
+  const known: readonly string[] = PROVIDER_KINDS;
   const lists: ProviderLists = {};
 
   for (const [key, value] of Object.entries(raw)) {
@@ -313,8 +302,12 @@ export function readProviders(config: { providers?: unknown; messageKeys?: unkno
       throw new ToolError(`${face}'s appinfo lists providers.calendarHosts, the hosts for an iCal link, but the calendar comes only from a Pebble app plugin, such as Calendar Enhanced + iCal for a feed. Take calendarHosts out of providers`);
     }
 
+    if (Object.prototype.hasOwnProperty.call(PLUGIN_ONLY_KINDS, key)) {
+      throw new ToolError(`${face}'s appinfo lists providers.${key}, but that kind comes only from a plugin, which ${PLUGIN_ONLY_KINDS[key]} in its defines turns on. Take ${key} out of providers`);
+    }
+
     if (!known.includes(key)) {
-      throw new ToolError(`${face}'s appinfo providers names ${key}, which is not a kind it knows. The kinds are ${sentenceList(known)}`);
+      throw new ToolError(`${face}'s appinfo providers names ${key}, which is not a kind it knows. Only weather takes a providers list`);
     }
 
     lists[key as keyof ProviderLists] = readList(value, face, key);

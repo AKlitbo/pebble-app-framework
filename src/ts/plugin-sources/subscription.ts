@@ -42,9 +42,8 @@ export const QUICK_RETRY_MS = 2 * 60 * 1000;
 
 /**
  * How long the quick retry runs, in milliseconds, before it stops and leaves the slow tick to carry
- * on. The quick retry is there to catch a plugin the wearer is setting up right now. With plugins
- * left off, or a Pebble app from before plugins, it would otherwise wake PebbleKit JS every two
- * minutes for the whole session. A start, a save while the plugin is picked, and opening the
+ * on. The quick retry is there to catch a plugin the wearer is setting up right now. With the
+ * plugin disabled it would otherwise wake PebbleKit JS every two minutes for the whole session. A start, a save while the plugin is picked, and opening the
  * settings page each give it the full time again. Its own retries do not.
  *
  * The window is counted in retries, 15 of them, and a retry is only spent while the unit sits idle.

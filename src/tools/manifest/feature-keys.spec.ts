@@ -55,7 +55,7 @@ describe('pluginDefineKeys', () => {
 
   /** A plugin only kind keeps no choice on the watch, and the build refuses the select key beside one. */
   test('leaves the select key out for a plugin only list', () => {
-    const result = pluginDefineKeys({ PLUGIN_WEATHER: 1, PLUGIN_CALENDAR: 1 }, { weather: ['plugin'], calendar: ['plugin'] });
+    const result = pluginDefineKeys({ PLUGIN_WEATHER: 1, PLUGIN_CALENDAR: 1 }, { weather: ['plugin'] });
 
     expect(result).toEqual([...WEATHER_KEYS, 'CALENDAR_STRIP', 'CALENDAR_REQUEST']);
   });

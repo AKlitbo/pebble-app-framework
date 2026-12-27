@@ -48,8 +48,8 @@ export interface StartOptions {
   // the parts of the runtime only some faces use, such as weather, stocks, and the calendar
   features?: Feature[];
   /**
-   * The face's own wording for the plugin rows and the supported plugins panel, by kind as the
-   * providers list names it, such as `{ weather: { permissionDenied: '...' }, panel: { title: '...' } }`.
+   * The face's own wording for the plugin rows and the supported plugins panel, by kind name,
+   * such as `{ weather: { permissionDenied: '...' }, panel: { title: '...' } }`.
    * Each text it names takes the place of the framework's own, and a text left out keeps it.
    */
   pluginTexts?: PluginTextOverrides;

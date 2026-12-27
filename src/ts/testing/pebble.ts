@@ -8,7 +8,8 @@
  *
  * It also carries the plugin calls, `enumeratePlugins` and `subscribeToSource`, which list what
  * the spec puts in `plugins` and record every subscription for the spec to push updates and errors
- * through. A spec for a phone without plugins passes `{ plugins: false }` to leave both off.
+ * through. A spec for a phone with no plugin calls, such as the build's page probe, passes
+ * `{ plugins: false }` to leave both off.
  */
 
 import { vi } from 'vitest';
@@ -78,10 +79,10 @@ export interface FakePebble {
   /** What `enumeratePlugins` lists. Empty until the spec fills it. */
   plugins: unknown[];
 
-  /** The fake's `enumeratePlugins`, on the global unless the Pebble app is from before plugins. A spec can make it throw. */
+  /** The fake's `enumeratePlugins`, on the global unless the phone has no plugin calls. A spec can make it throw. */
   enumeratePlugins: Mock<() => unknown>;
 
-  /** The fake's `subscribeToSource`, on the global unless the Pebble app is from before plugins. A spec can make it throw. */
+  /** The fake's `subscribeToSource`, on the global unless the phone has no plugin calls. A spec can make it throw. */
   subscribeToSource: Mock<(request: SourceRequest) => { unsubscribe(): void }>;
 
   /** Every subscription the face made, oldest first, ended ones included. */

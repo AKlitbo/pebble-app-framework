@@ -243,8 +243,8 @@ describe('pluginSourcePage the plugin choice', () => {
 
   /**
    * With no plugin on offer nothing hides, so the page has to stay the face's own, with its order, its
-   * select's description, and no note or card that hides. A wearer who saved the plugin before plugins
-   * went off would otherwise find the location rows hidden under a blank select.
+   * select's description, and no note or card that hides. A wearer who saved the plugin before it
+   * was disabled would otherwise find the location rows hidden under a blank select.
    */
   test('leaves the page as the face laid it out, its marks aside, when no plugin serves the item', () => {
     const texts = { ...weatherInputs().texts, source: SOURCE_NOTE };
@@ -1022,8 +1022,8 @@ describe('pluginSourcePage the plugin kinds store', () => {
     expect(result).toEqual({ weather: 'off' });
   });
 
-  /** A face's builder matches its panels against the kind's name in the providers list, not the category the phone subscribes to. */
-  test('names the kind as the providers list does', () => {
+  /** A face's builder matches its panels against the kind's name, not the category the phone subscribes to. */
+  test('names the kind by its kind name, not its category', () => {
     const inputs = weatherInputs({ selectKey: undefined, category: 'finance', item: 'stock', rowKind: 'stocks', plugins: [] });
 
     const result = pluginSourcePage([{ type: 'submit', defaultValue: 'Save' }], inputs);
@@ -1038,7 +1038,7 @@ describe('pluginSourcePage the suggested plugins', () => {
     vi.restoreAllMocks();
   });
 
-  /** A stock page hook with nothing on the phone serving stocks, named as the providers list names it. */
+  /** A stock page hook with nothing on the phone serving stocks, named by its kind name. */
   function stockInputs(): PluginSourceInputs {
     return weatherInputs({ selectKey: undefined, category: 'finance', item: 'stock', rowKind: 'stocks', plugins: [] });
   }

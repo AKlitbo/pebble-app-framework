@@ -176,7 +176,7 @@ export interface Scenario {
   /** CSS selectors some element on the page has to match, checked after the changes. */
   present?: string[];
   /**
-   * Whether the settings page gets `Pebble.openUrl`, as the Pebble app hands it while plugins are on.
+   * Whether the settings page gets `Pebble.openUrl`, as the Pebble app hands it.
    * The check's stand-in records each address it is asked to open and opens nothing.
    */
   openUrl?: boolean;
@@ -232,9 +232,9 @@ const LEAD_LINE = 'Choose where your watch pulls its weather data. Open-Meteo wo
 const BUILDER_ORDER = ['LOCATION_USE_GPS', 'WEATHER_TEMPERATURE_UNIT', 'WEATHER_PROVIDER', 'WEATHER_API_KEY'];
 const SELECT_FIRST = ['WEATHER_PROVIDER', 'WEATHER_API_KEY', 'WEATHER_TEMPERATURE_UNIT', 'LOCATION_USE_GPS'];
 
-// the page and the save on a phone with no plugin to offer, which plugins off and an older Pebble app
-// both are. with no plugin choice only the key row hides, for Open-Meteo, so the sections keep the
-// order the face gave them
+// the page and the save on a phone with no plugin to offer, as with every plugin disabled. with no
+// plugin choice only the key row hides, for Open-Meteo, so the sections keep the order the face gave
+// them
 const NO_PLUGIN_PAGE = {
   load: {
     ...OPEN_METEO_ROWS,
@@ -502,14 +502,6 @@ export const SCENARIOS: Scenario[] = [
     name: 'plugins-off',
     defines: { PLUGIN_WEATHER: 1 },
     plugins: 'plugins-off.json',
-    ...NO_PLUGIN_PAGE,
-  },
-  {
-    // a Pebble app from before plugins has no plugin calls at all, and the page opens as it does with
-    // plugins off
-    name: 'older-app',
-    defines: { PLUGIN_WEATHER: 1 },
-    plugins: 'older-app.json',
     ...NO_PLUGIN_PAGE,
   },
   {
@@ -943,7 +935,6 @@ export const SCENARIOS: Scenario[] = [
     name: 'plugin-only-stocks',
     face: 'plugin-stock-face',
     defines: { PLUGIN_STOCKS: 1 },
-    providers: { stocks: ['plugin'] },
     plugins: 'stock.json',
     load: {
       textsVisible: ['Stock Preferences'],
@@ -957,7 +948,6 @@ export const SCENARIOS: Scenario[] = [
     name: 'plugin-only-stocks-none-installed',
     face: 'plugin-stock-face',
     defines: { PLUGIN_STOCKS: 1 },
-    providers: { stocks: ['plugin'] },
     plugins: 'phone-only.json',
     load: {
       textsVisible: ['Stock Preferences'],
@@ -1190,12 +1180,12 @@ export const SCENARIOS: Scenario[] = [
     pluginKinds: { readings: 'served' },
   },
   {
-    // the same face on a Pebble app from before plugins, which lists none. the note says to update it
-    // or enable Preferences, with its warning badge, since no panel stands in for it
-    name: 'readings-older-app',
+    // the same face with every plugin disabled, which lists none. the note says to update the Pebble
+    // app or enable Preferences, with its warning badge, since no panel stands in for it
+    name: 'readings-plugins-off',
     face: 'readings-face',
     defines: { PLUGIN_READINGS: 1 },
-    plugins: 'older-app.json',
+    plugins: 'plugins-off.json',
     load: { notesVisible: [READINGS_NO_PLUGIN_TEXT], badged: [READINGS_NO_PLUGIN_TEXT], notesHidden: [READINGS_SOURCE_TEXT] },
     absent: [PANEL_SELECTOR],
     pluginKinds: { readings: 'off' },

@@ -3,7 +3,7 @@
  *
  * The face's own weather section offers OpenWeatherMap alone, with no plugin source mark. Its key
  * row shows only for a keyed provider and a line about Open-Meteo shows only for Open-Meteo, each
- * through a visibleWhen of the face's own. With plugins off the select drops to its one option, and
+ * through a visibleWhen of the face's own. With every plugin disabled the select drops to its one option, and
  * each condition is settled against it, so the key row shows and the Open-Meteo line stays hidden.
  */
 import { heading, select } from '../../../../../../ts/pkjs/config-rows';

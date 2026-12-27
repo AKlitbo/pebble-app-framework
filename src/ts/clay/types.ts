@@ -108,8 +108,8 @@ export interface ClayConfigItem {
    * found it, and only a page that takes the select away takes this row with it. Clay ignores the
    * field. */
   pluginSourceLead?: string;
-  /** The kind of Pebble app plugin data whose notes go straight after this row, by its name in the
-   * providers list, such as `music`, `phone`, `weather`, `stocks`, or `calendar`. A face built with
+  /** The kind of Pebble app plugin data whose notes go straight after this row, by its kind name,
+   * such as `music`, `phone`, `weather`, `stocks`, or `calendar`. A face built with
    * that kind's plugin define puts the notes for a kind with no source choice here, such as the one
    * saying how to enable plugins. Without the mark they go at the foot of the page. Clay ignores the
    * field. */

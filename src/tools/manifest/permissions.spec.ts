@@ -278,7 +278,7 @@ describe('permissionsFor with a providers list', () => {
 
   /** A stock plugin fetches its own quotes, so a stock face still asking for the stock sites is the bug this catches. */
   test('asks a stock face for no Internet', () => {
-    const result = permissionsFor(['STOCK_STRIP', 'STOCK_REQUEST'], undefined, 'face', { PLUGIN_STOCKS: 1 }, { stocks: ['plugin'] });
+    const result = permissionsFor(['STOCK_STRIP', 'STOCK_REQUEST'], undefined, 'face', { PLUGIN_STOCKS: 1 });
 
     expect(result).toEqual([]);
   });
@@ -291,7 +291,7 @@ describe('permissionsFor with a providers list', () => {
   test('gives a face with only plugin only kinds and no picker no Internet entry', () => {
     const keys = ['WEATHER_REQUEST', 'CALENDAR_STRIP', 'MUSIC_REQUEST'];
     const defines = { PLUGIN_WEATHER: 1, PLUGIN_CALENDAR: 1, PLUGIN_MUSIC: 1 };
-    const providers = { weather: ['plugin'], calendar: ['plugin'], music: ['plugin'] };
+    const providers = { weather: ['plugin'] };
 
     const result = permissionsFor(keys, undefined, 'face', defines, providers);
 
@@ -319,7 +319,7 @@ describe('permissionsFor with a providers list', () => {
   /** Each kind narrows on its own, so one face mixing its weather and taking its calendar from a plugin asks for each kind's own part. */
   test('asks the mixed face with a plugin only calendar for Location, Calendar, and one site', () => {
     const keys = ['WEATHER_REQUEST', 'WEATHER_PROVIDER', 'CALENDAR_STRIP'];
-    const providers = { weather: ['plugin', 'openmeteo'], calendar: ['plugin'] };
+    const providers = { weather: ['plugin', 'openmeteo'] };
 
     const result = permissionsFor(keys, undefined, 'face', { PLUGIN_WEATHER: 1, PLUGIN_CALENDAR: 1 }, providers);
 

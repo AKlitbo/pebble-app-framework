@@ -29,7 +29,7 @@
  * dev-header.ts writes into each sandbox's page/ folder. A plugin
  * define, such as PLUGIN_WEATHER, brings the message keys its kind needs, and the keys only a plugin
  * fills, such as the music keys, are refused without their define. A face's
- * providers list, which names what it offers for each kind of data, is checked here too, against its
+ * providers list, which names the weather providers it offers, is checked here too, against its
  * keys and its defines, and stays in the appinfo rather than the manifest.
  *
  * The manifest also carries textDefines, the C defines the build writes as text rather than taking from

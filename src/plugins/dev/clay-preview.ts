@@ -152,9 +152,9 @@ export function parseClayPreviewArgs(args: string[]): ClayPreviewArgs {
  * Reads what a --plugins file says about the phone.
  *
  * The file is an object. `plugins` is the list Pebble.enumeratePlugins hands back, each entry as the
- * Pebble app lists a plugin. A current Pebble app always has the call, and with plugins switched off
- * it lists nothing, so an empty list is plugins off. Leaving it out is an older Pebble app with no
- * plugin calls at all. `state` holds what each plugin source last saved, by its category and
+ * Pebble app lists a plugin. A Pebble app from 2.0.0 on always has the call, and with every plugin
+ * disabled it lists nothing, so an empty list, or no `plugins` at all, is every plugin disabled.
+ * `state` holds what each plugin source last saved, by its category and
  * item, such as `weather/location`, which is what the settings page reads to pick its warnings.
  * `unreadable: true` is a phone whose list call throws, so the page cannot tell what is installed.
  *
@@ -186,7 +186,7 @@ export function previewPlugins(parsed: unknown, file: string): PhonePlugins {
   }
 
   if (parsed.plugins !== undefined && !Array.isArray(parsed.plugins)) {
-    throw new ToolError(`--plugins=${file} has a plugins that is not a list. Leave it out for a phone without plugins`);
+    throw new ToolError(`--plugins=${file} has a plugins that is not a list. Leave it out for a phone that lists none`);
   }
 
   if (parsed.state !== undefined && !isObject(parsed.state)) {
@@ -203,7 +203,7 @@ export function previewPlugins(parsed: unknown, file: string): PhonePlugins {
     storage[`pluginSource:${source}`] = JSON.stringify(saved);
   });
 
-  return { plugins: Array.isArray(parsed.plugins) ? parsed.plugins : null, unreadable: parsed.unreadable === true, storage };
+  return { plugins: Array.isArray(parsed.plugins) ? parsed.plugins : [], unreadable: parsed.unreadable === true, storage };
 }
 
 /**

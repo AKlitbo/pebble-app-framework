@@ -4,9 +4,8 @@
  * It keeps the timeline the plugin built, by id, and every pin call handed to it in order, so a spec
  * can check both what is on the watch and what was sent. The Pebble app answers a pin call with
  * nothing and drops a pin it refuses, such as one with no `Timeline` grant, without a word. `dropped`
- * plays that, and is the failure to spec against. `throw`, `reject`, and `missing` are for checking a
- * plugin holds up when a call does something the Pebble app does not do today, or is not there, as
- * on a Pebble app from before 1.18.0.
+ * plays that, and is the failure to spec against. `throw` and `reject` are for checking a plugin
+ * holds up when a call does something the Pebble app does not do today.
  *
  * `invoke` runs the registered action handler the way the watch does when the wearer picks a
  * `pluginAction`, and resolves to its first answer, however late it comes. Later answers are ignored,
@@ -22,10 +21,9 @@ import type { PluginNotification, TimelinePin } from '../plugin-app/timeline';
 
 /**
  * How the pin calls behave. `kept` puts each pin on the timeline. `dropped` takes the call and keeps
- * nothing, as the Pebble app does with a pin it refuses. `throw`, `reject`, and `missing` fail the
- * call outright, or leave the calls out.
+ * nothing, as the Pebble app does with a pin it refuses. `throw` and `reject` fail the call outright.
  */
-export type PinCallMode = 'kept' | 'dropped' | 'throw' | 'reject' | 'missing';
+export type PinCallMode = 'kept' | 'dropped' | 'throw' | 'reject';
 
 /** What a spec can start the fake with. */
 export interface FakePluginPebbleOptions {
@@ -103,21 +101,17 @@ export function fakePluginPebble(options: FakePluginPebbleOptions = {}): FakePlu
     refreshSources(sources) {
       refreshed.push([...sources]);
     },
+    insertTimelinePin: (pin) => pinCall(() => calls.push({ call: 'insert', pin }), () => timeline.set(pin.id, pin)),
+    deleteTimelinePin: (id) => pinCall(() => calls.push({ call: 'delete', id }), () => timeline.delete(id)),
+    showNotification: (notification) => {
+      notifications.push(notification);
+    },
     secureStorage: {
       getItem: async (key) => (secrets.has(key) ? (secrets.get(key) as string) : null),
       setItem: async (key, value) => void secrets.set(key, value),
       removeItem: async (key) => void secrets.delete(key),
     },
   };
-
-  if (mode !== 'missing') {
-    pebble.insertTimelinePin = (pin) => pinCall(() => calls.push({ call: 'insert', pin }), () => timeline.set(pin.id, pin));
-    pebble.deleteTimelinePin = (id) => pinCall(() => calls.push({ call: 'delete', id }), () => timeline.delete(id));
-
-    pebble.showNotification = (notification) => {
-      notifications.push(notification);
-    };
-  }
 
   function invoke(action: string, args: Record<string, unknown> = {}): Promise<ActionAnswer> {
     const handler = actionHandler;

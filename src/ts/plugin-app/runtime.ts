@@ -84,17 +84,13 @@ export interface PluginPebble {
    * Hands a pin to the Pebble app, to put on the timeline or to change the one with its id. It answers
    * nothing and never rejects. A pin the plugin has no `Timeline` grant for, or one that does not parse,
    * is dropped without a word, so a pin handed over is not a pin on the watch. It throws only when the
-   * pin cannot be turned into JSON. Left out on a Pebble app from before 1.18.0. `insertPin` in
-   * ts/plugin-app/timeline.ts calls it safely.
+   * pin cannot be turned into JSON. `insertPin` in ts/plugin-app/timeline.ts calls it safely.
    */
-  insertTimelinePin?(pin: TimelinePin): unknown;
-  /** Hands the Pebble app a pin id to take off the timeline. An unknown id is dropped without a word. Left out as `insertTimelinePin` is. */
-  deleteTimelinePin?(id: string): unknown;
-  /**
-   * Shows a notification on the watch, with a pin's layout and actions. Needs `ShowNotifications`, and
-   * answers nothing. Left out as `insertTimelinePin` is.
-   */
-  showNotification?(notification: PluginNotification): unknown;
+  insertTimelinePin(pin: TimelinePin): unknown;
+  /** Hands the Pebble app a pin id to take off the timeline. An unknown id is dropped without a word. */
+  deleteTimelinePin(id: string): unknown;
+  /** Shows a notification on the watch, with a pin's layout and actions. Needs `ShowNotifications`, and answers nothing. */
+  showNotification(notification: PluginNotification): unknown;
   secureStorage: SecureStorage;
   /**
    * Asks whether one of the plugin's own permissions works right now, taking it as the appinfo declares

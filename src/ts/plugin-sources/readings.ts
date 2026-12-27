@@ -270,7 +270,7 @@ export function createReadingsDriver(context: FeatureContext, controls: Readings
     startHold();
   }
 
-  /** Whether nothing on the phone serves the picks, which is what an old Pebble app or a turned off Preferences plugin looks like. */
+  /** Whether nothing on the phone serves the picks, which is what a disabled Preferences plugin looks like. */
   function picksUnserved(): boolean {
     return NOTHING_SERVES.includes(picksSubscription.state().lastError || '');
   }

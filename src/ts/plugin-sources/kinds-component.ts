@@ -18,15 +18,15 @@ export const PLUGIN_KINDS_TYPE = 'pluginKinds';
 
 /**
  * The class a face's component finds the input by. Its value is JSON mapping each kind the face
- * reads from a plugin, by its name in the providers list, to its `PluginKindState`, such as
+ * reads from a plugin, by its kind name, to its `PluginKindState`, such as
  * `{"weather":"served","music":"off"}`. A kind the face does not read from a plugin is left out.
  */
 export const PLUGIN_KINDS_CLASS = 'pf-plugin-kinds';
 
 /**
  * The attribute on the same input holding the store plugin each kind's warnings suggest, the ones a
- * face names as `suggested` in its `pluginTexts`. Its value is JSON mapping a kind, by its name in the
- * providers list, to the plugin's name and its listing's address, such as
+ * face names as `suggested` in its `pluginTexts`. Its value is JSON mapping a kind, by its kind name,
+ * to the plugin's name and its listing's address, such as
  * `{"stocks":{"name":"Stocks + Crypto","listing":"https://apps.repebble.com/stocks-crypto_aabbca2fe4f441deb2b5ace7"}}`.
  * A kind with no suggestion is left out, and the attribute is empty on a page with none.
  */

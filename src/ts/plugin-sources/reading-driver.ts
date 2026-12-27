@@ -97,7 +97,7 @@ export interface ReadingMapping<Reading> {
   keepsOverErrors?: boolean;
   /**
    * The kind as a face's `pluginSourceRows` mark, its wording, and the plugin kinds store name it,
-   * which is its name in the providers list, such as `crypto`. Left out, the category.
+   * which is its kind name, such as `crypto`. Left out, the category.
    */
   rowKind?: string;
   /** The readings a plugin has to declare for the face to read it. */

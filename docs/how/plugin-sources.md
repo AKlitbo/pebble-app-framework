@@ -37,12 +37,11 @@ Each define decides its own kind and nothing else. It puts that kind's plugin co
 
 ## The List beside the Define
 
-The define puts the code in. The `providers` list in the appinfo, beside `defines`, says what the settings page offers for the kind:
+The define puts the code in. For the weather, the `providers` list in the appinfo, beside `defines`, says what the settings page offers:
 
 ```json
 "providers": {
-  "weather": ["plugin", "openmeteo"],
-  "calendar": ["plugin"]
+  "weather": ["plugin", "openmeteo"]
 }
 ```
 
@@ -52,11 +51,11 @@ With the define on, the weather runs in one of three modes:
 * **The Plugin and Custom Providers,** such as `["plugin", "openmeteo"]`. The select offers the listed custom providers, and Preferred Source joins it the same way. The first custom provider listed is the default, wherever `plugin` sits.
 * **The Plugin Alone,** `["plugin"]`. The page has no select and none of the rows only a custom provider needs, and the feature always reads from the plugin, whatever is saved.
 
-Stocks, the calendar, now playing, the phone's battery, crypto, and the complication readings only ever run the third way, so their list is `["plugin"]` or left out.
+Stocks, the calendar, now playing, the phone's battery, crypto, and the complication readings always run as the plugin alone, so they take no list. The build refuses one, naming the define.
 
 **What Each Mode Brings.** Every mode brings the kind's keys from the table, which the build adds to the face's message keys after its own. The select key comes with no list or a mixed list, along with `SETTINGS_REQUEST` and `SETTINGS_FRESH`, and is refused beside a plugin only list, since a plugin only kind keeps no choice. A face moving the weather to `["plugin"]` that lists `WEATHER_PROVIDER` itself takes it out of `messageKeys` and builds with `--clean`.
 
-**What the Build Refuses.** The list and the define have to agree. `plugin` in a list needs the kind's define on, and a define on beside a list for its kind needs `plugin` in that list. [What the Build Refuses](phone-side.md#what-the-phone-lets-it-reach) lists the rest of the checks on the providers list, and [Offering Fewer Providers](settings-page.md#offering-fewer-providers) covers what each list does to the page.
+**What the Build Refuses.** The list and the define have to agree. `plugin` in the list needs `PLUGIN_WEATHER` on, and `PLUGIN_WEATHER` on beside a list needs `plugin` in it. [What the Build Refuses](phone-side.md#what-the-phone-lets-it-reach) lists the rest of the checks on the providers list, and [Offering Fewer Providers](settings-page.md#offering-fewer-providers) covers what each list does to the page.
 
 **A Face That Shows Coordinates.** A face started with `weather.withCoords` is offered the plugin choice in every mode. Its coordinate readouts take the `latitude` and `longitude` a plugin serves, and show no fix with a plugin that serves none, so the note saying where the weather comes from adds that the coordinates show only from a plugin that serves them. [Fetching the Weather](fetching-the-weather.md#from-a-pebble-app-plugin) covers the reading.
 
@@ -68,20 +67,20 @@ Stocks have no select, since only a plugin serves them. The Pebble app has no st
 
 **A Choice Never Saved.** A source choice the wearer has never saved starts on the plugin while a plugin on the phone serves the weather. The feature reads from the plugin and the page opens with Preferred Source picked, so a fresh install takes a plugin the phone already has. A plugin list the phone will not give does not count. Once the page is saved, the saved choice always stands. A choice never saved goes back to the face's default by itself once nothing serves the kind, such as after plugins go off. The phone hands over at once when the subscription reports the plugin gone, and otherwise at the next slow tick or watch ask. The phone reads its plugin list again when it follows the choice, when the page opens, and on a subscription error, rather than on every update, and a list it cannot read keeps the last answer. `freshPlugin` and `readSourceChoice` in [`driver.ts`](../../src/ts/plugin-sources/driver.ts) hold the rule, and a kind's page hook passes `pluginByDefault` to `pluginSourcePage` from the same call.
 
-With a plugin only list, the page shows notes where the select would sit: where the data comes from, and while nothing on the phone serves the kind, how to get a plugin that does. Stocks, the calendar, now playing, the phone's battery, crypto, and complications always get their notes this way, under the row the face marks with `pluginSourceRows`, as [The Phone and Music Stores](phone-and-music-stores.md#on-the-settings-page) and [The Readings Store](readings-store.md#on-the-settings-page) cover.
+With a plugin only weather list, the page shows notes where the select would sit: where the data comes from, and while nothing on the phone serves the kind, how to get a plugin that does. Stocks, the calendar, now playing, the phone's battery, crypto, and complications always get their notes this way, under the row the face marks with `pluginSourceRows`, as [The Phone and Music Stores](phone-and-music-stores.md#on-the-settings-page) and [The Readings Store](readings-store.md#on-the-settings-page) cover.
 
 **Warnings under the Choice.** While the plugin is picked, the page reads what the plugin source saved last and adds a note for each thing that went wrong. A plugin that answered and does not send the readings the face needs gets one, as [Preferred Source and the Standard Check](#preferred-source-and-the-standard-check) covers. A wearer who has not allowed the permission gets one saying to allow it for this face in the Pebble app. A stock update with no tickers gets a calmer note saying the phone may have been offline, or the plugin may have no tickers set up in its own settings. A calendar update that held no events gets a calmer note saying the Pebble app may need permission to read the phone's calendars, or that those calendars may be switched off in its calendar settings.
 
 ### With No Plugins Listed
 
-`Pebble.enumeratePlugins()` lists nothing on a Pebble app from before plugins, and to a face built without `manifestVersion` 2. A Pebble app from 2.0.0 on has no single switch for plugins, so a current one lists at least its built-in plugins, unless the wearer has disabled every one. A list with nothing in it reads the same as a plugin the wearer removed, so the face treats the two alike, and the notes say to update the Pebble app or to enable its plugins from its Apps list.
+The framework needs Pebble app 2.0.0 or later, where plugins are on for everyone. `Pebble.enumeratePlugins()` lists nothing to a face built without `manifestVersion` 2, which the framework's build always sets. A Pebble app from 2.0.0 on has no single switch for plugins, so a current one lists at least its built-in plugins, unless the wearer has disabled every one. A list with nothing in it reads the same as a plugin the wearer removed, so the face treats the two alike, and the notes say to update the Pebble app or to enable its plugins from its Apps list.
 
 * **No Define.** Nothing changes, since the face has no plugin code.
 * **No List or a Mixed List, Plugin Not Picked.** The select offers only the custom providers, and the calendar has no select. The face fetches as it would without the define, a choice never saved included. The supported plugins panel opens on a line saying to update the Pebble app or enable its plugins.
-* **A Saved Plugin Choice.** The option stays, as **Pebble App: Preferred Source (Plugins Off)**, with a note saying to update the Pebble app or enable the plugin, so a save keeps the choice and the plugin answers again once it is back. The weather panel on the watch shows `No Plugin`. The calendar sends nothing, so the watch keeps the agenda it holds.
+* **A Saved Plugin Choice.** The option stays, as **Pebble App: Preferred Source (Not Offered)**, with a note saying to update the Pebble app or enable the plugin, so a save keeps the choice and the plugin answers again once it is back. The weather panel on the watch shows `No Plugin`. The calendar sends nothing, so the watch keeps the agenda it holds.
 * **The Plugin Alone.** The page shows the note saying to update the Pebble app or enable the plugin, or leaves it to the panel when the panel opens on the same line. The weather shows `No Plugin`, the stock strip shows `NO PLUGIN`, and the calendar keeps what it holds.
 
-A Pebble app from before plugins has no plugin calls at all, and the page reads it as a phone that lists none. The one difference is a settings restore after a reset, which drops a saved plugin choice back to the page's default, since that phone can never answer it.
+A phone with no plugin calls at all, such as the build's page probe, reads the same as one that lists none.
 
 ## Each Kind
 
@@ -146,7 +145,7 @@ A face built with any plugin define gets one more row at the foot of its setting
 
 The panel's headings are in [`directory.ts`](../../src/ts/plugin-sources/directory.ts), and the plugins it knows are in [`known-plugins.json`](../../src/known-plugins.json), which the table below is written from. A kind a plugin serves that the panel has no heading for, such as `finance/crypto`, is left off the panel.
 
-**The Face's Own Wording.** The notes and the panel say "this face", so they read right on a watchface and a watchapp alike. A face that wants other words passes `pluginTexts` to `startPebbleApp`, with any of a kind's texts under its name in the providers list, and the panel's `title` and `intro` under `panel`. Each text it names takes the place of the framework's own for that kind, and a text left out keeps it:
+**The Face's Own Wording.** The notes and the panel say "this face", so they read right on a watchface and a watchapp alike. A face that wants other words passes `pluginTexts` to `startPebbleApp`, with any of a kind's texts under the kind's name, such as `stocks`, and the panel's `title` and `intro` under `panel`. Each text it names takes the place of the framework's own for that kind, and a text left out keeps it:
 
 ```ts
 startPebbleApp({
@@ -198,7 +197,7 @@ The settings page is built on the phone from the face's own config, and the buil
 | `pluginSource: { category, item }` | the select a plugin choice joins | adds Preferred Source to it |
 | `pluginSourceHides: '<select key>'` | a row that means nothing while the plugin is picked | hides it while the plugin is picked, and takes it off the page in plugin only mode |
 | `pluginSourceLead: '<select key>'` | a line that leads into the select | keeps it showing with the select, and takes it away with the select |
-| `pluginSourceRows: '<kind>'` | a row the face wants a kind's notes under, by the kind's name in the providers list, such as `'music'` or `'stocks'` | puts the notes for a kind with no select straight after it, rather than at the foot of the page |
+| `pluginSourceRows: '<kind>'` | a row the face wants a kind's notes under, by the kind's name, such as `'music'` or `'stocks'` | puts the notes for a kind with no select straight after it, rather than at the foot of the page |
 
 `buildConfig` marks its own rows: `WEATHER_PROVIDER` carries `pluginSource`, the weather lead line carries `pluginSourceLead`, and the weather's API key and unit rows, and the Location Settings heading and its three rows carry `pluginSourceHides`. A face that builds its own weather section marks its own rows the same way. A select that carries no mark is still found by its message key when it has `options`, so a weather select from a family core gets Preferred Source with nothing added. A row that already has a `visibleWhen` keeps it, and the hide joins it as one more condition that has to hold.
 
@@ -222,11 +221,11 @@ A face with no feature that supplies a `page` hook, and no API key row, opens ex
 
 Each kind's page hook records where its plugins stand as the page opens, so a face's own Clay components can act on it, such as a layout builder warning that a placed panel needs a plugin the phone lacks. The framework only provides the states. What a face does with them is its own.
 
-The states sit in a `pluginKinds` row, a hidden input with the class `pf-plugin-kinds`, which the page hooks put first on the page. It does not carry the hidden store's `pf-hidden-store` class, so a face that finds its own hidden store with a plain lookup never lands on it. Clay builds rows in the order they are declared, so a component anywhere on the page finds it already built. The store has no message key, so Clay never saves it and it never reaches the watch. Its value is JSON mapping each kind the face reads from a plugin, by its name in the providers list, to one of three states, the `PluginKindState` in [`page.ts`](../../src/ts/plugin-sources/page.ts):
+The states sit in a `pluginKinds` row, a hidden input with the class `pf-plugin-kinds`, which the page hooks put first on the page. It does not carry the hidden store's `pf-hidden-store` class, so a face that finds its own hidden store with a plain lookup never lands on it. Clay builds rows in the order they are declared, so a component anywhere on the page finds it already built. The store has no message key, so Clay never saves it and it never reaches the watch. Its value is JSON mapping each kind the face reads from a plugin, by its kind name, to one of three states, the `PluginKindState` in [`page.ts`](../../src/ts/plugin-sources/page.ts):
 
 | State | What the Phone Lists |
 | :-- | :-- |
-| `off` | no plugins at all, which is a Pebble app from before plugins, or one with every plugin disabled |
+| `off` | no plugins at all, which is every plugin disabled, or a phone with no plugin calls, such as the build's page probe |
 | `missing` | plugins, and none of them serves the kind |
 | `served` | a plugin serving the kind, or a list the phone will not give, since the phone may still route to a plugin it does not list |
 
@@ -265,7 +264,7 @@ A face with no `WEATHER_TEMPERATURE_UNIT` key has no unit setting of its own. It
 
 When the Pebble app is reinstalled, or its saved settings for the face are cleared, the phone fills its settings back in from what the watch sends, as [The Life of a Setting](life-of-a-setting.md#after-a-reinstall) shows. The watch only sends what it keeps. So on a face that offers the plugin choice, the framework keeps it on the watch in a schema of its own, with a default the build writes from the `providers` list, as [Keeping a Plugin Source](settings-on-the-watch.md#keeping-a-plugin-source) covers. The face adds nothing to its own settings for it.
 
-The features' `seeded` hooks then check what came back. A plugin choice comes back on any phone with the plugin calls, every plugin disabled included, and comes out on a Pebble app from before plugins. A weather provider that needs an API key comes out when the phone holds no key, since the key never reaches the watch, and the face reads the choice as never saved rather than showing `No API Key`. That is a plugin serving the weather, or else the default provider. A restored choice that is the face's default comes out too, since the watch keeps the default for a choice nobody ever made. The choice then reads as never saved, so a plugin on the phone takes it, as on a fresh install. A wearer who saved the default on purpose while a plugin was on offer moves onto the plugin after a reset.
+The features' `seeded` hooks then check what came back. A plugin choice comes back as it was saved, with every plugin disabled too, and the face then shows `No Plugin` as the page says. A weather provider that needs an API key comes out when the phone holds no key, since the key never reaches the watch, and the face reads the choice as never saved rather than showing `No API Key`. That is a plugin serving the weather, or else the default provider. A restored choice that is the face's default comes out too, since the watch keeps the default for a choice nobody ever made. The choice then reads as never saved, so a plugin on the phone takes it, as on a fresh install. A wearer who saved the default on purpose while a plugin was on offer moves onto the plugin after a reset.
 
 ## A Face with No Settings Page
 

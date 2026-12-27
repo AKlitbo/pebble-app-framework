@@ -17,7 +17,7 @@
  * written out again here, and a spec checks them against the build's plugin kinds table.
  */
 
-/** Which kinds read from the plugin, picked as the Data Source or the face's only source, by the kind's name in the providers list. */
+/** Which kinds read from the plugin, picked as the Data Source or the face's only source, by the kind's name. */
 type PickedKinds = Record<string, boolean>;
 
 /** A row's element, with the hook a builder hangs on it. */
@@ -54,7 +54,7 @@ export default function builderPluginSources(this: ClayPage): void {
       return;
     }
 
-    // each kind's source select, by the kind's name in the providers list
+    // each kind's source select, by the kind's name
     const selects: Record<string, string> = { weather: 'WEATHER_PROVIDER' };
     const kinds = Object.keys(selects);
 
