@@ -26,6 +26,8 @@
 #include "system/settings/settings.h"
 #include "system/settings/setting_values.h"
 #include "health/goals.h"
+#include "health/hrv_choices.h"
+#include "health/hrv_log.h"
 #include "settings_page.h"
 
 /**
@@ -432,5 +434,32 @@
     { .id = SETTING_GOAL_VIBE_CUSTOM, .message_key = &MESSAGE_KEY_HEALTH_GOAL_VIBE_CUSTOM, \
       .type = SETTING_CSTRING, SETTINGS_TEXT_FIELD(blob, member, 122), \
       .default_str = SETTINGS_DEFAULT(HEALTH_GOAL_VIBE_CUSTOM) }
+
+/**
+ * @brief The four settings fields for an HrvSettings in a face's own struct, for inside its field table's
+ * braces. They are face-only, so they have no typed read.
+ *
+ * The fields ride `HEALTH_HRV_COUNT`, `HEALTH_HRV_STILL`, `HEALTH_HRV_WALK`, and `HEALTH_HRV_SETTLE`, the
+ * keys the rows `hrvRows` builds in `ts/pkjs/hrv-rows.ts` save. Each takes its default from the settings
+ * page through SETTINGS_DEFAULT, and the build stops unless the page offers the three HrvCount values and
+ * as many limits as each table in health/hrv_choices.h holds. Read them back with hrv_choice_still_mg and
+ * its two siblings.
+ *
+ * @param owner The face's settings struct.
+ * @param member The HrvSettings member in it.
+ */
+#define HRV_SETTINGS_FIELDS(owner, member) \
+    { .id = SETTING_COUNT, .message_key = &MESSAGE_KEY_HEALTH_HRV_COUNT, .type = SETTING_ENUM_U8, \
+      .offset = offsetof(owner, member.count), .enum_count = SETTINGS_COUNT_CHECKED(HEALTH_HRV_COUNT, HRV_COUNT_ANY + 1), \
+      .default_num = SETTINGS_DEFAULT(HEALTH_HRV_COUNT) }, \
+    { .id = SETTING_COUNT, .message_key = &MESSAGE_KEY_HEALTH_HRV_STILL, .type = SETTING_ENUM_U8, \
+      .offset = offsetof(owner, member.still), .enum_count = SETTINGS_COUNT_CHECKED(HEALTH_HRV_STILL, HRV_STILL_CHOICES), \
+      .default_num = SETTINGS_DEFAULT(HEALTH_HRV_STILL) }, \
+    { .id = SETTING_COUNT, .message_key = &MESSAGE_KEY_HEALTH_HRV_WALK, .type = SETTING_ENUM_U8, \
+      .offset = offsetof(owner, member.walk), .enum_count = SETTINGS_COUNT_CHECKED(HEALTH_HRV_WALK, HRV_WALK_CHOICES), \
+      .default_num = SETTINGS_DEFAULT(HEALTH_HRV_WALK) }, \
+    { .id = SETTING_COUNT, .message_key = &MESSAGE_KEY_HEALTH_HRV_SETTLE, .type = SETTING_ENUM_U8, \
+      .offset = offsetof(owner, member.settle), .enum_count = SETTINGS_COUNT_CHECKED(HEALTH_HRV_SETTLE, HRV_SETTLE_CHOICES), \
+      .default_num = SETTINGS_DEFAULT(HEALTH_HRV_SETTLE) }
 
 /** @} */

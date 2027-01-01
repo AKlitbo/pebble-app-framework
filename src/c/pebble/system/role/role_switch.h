@@ -20,6 +20,7 @@
 #include "clock/nightsched.h"
 #include "role/role.h"
 #include "system/settings/settings.h"
+#include "system/settings/settings_catalog.h"
 
 /**
  * @addtogroup lib_system
@@ -49,25 +50,27 @@ _Static_assert(sizeof(RoleSchedule) == 3, "a RoleSchedule is three bytes, so a f
  * @brief The three settings fields for a RoleSchedule in a face's own struct, for inside its field
  * table's braces. They are face-only, so they have no typed read.
  *
- * The settings loader takes only the NightSchedMode values and the 48 steps, and puts anything else
- * back on the face's default, so a damaged save reads back as a real schedule.
+ * Each field takes its default from the settings page, through SETTINGS_DEFAULT, so a fresh watch starts
+ * on the schedule the page opens with. The counts come from the page too, and the build stops unless the
+ * mode offers the three NightSchedMode values and each time the 48 steps. The loader puts anything else
+ * back on the default, so a damaged save reads back as a real schedule.
  *
  * @param owner The face's settings struct.
  * @param member The RoleSchedule member in it.
  * @param mode_key The mode's message key, without MESSAGE_KEY_ in front.
  * @param start_key The start's message key, the same way.
  * @param end_key The end's message key, the same way.
- * @param mode_default The mode on a fresh install, a NightSchedMode.
- * @param start_default The start on a fresh install, a step.
- * @param end_default The end on a fresh install, a step.
  */
-#define ROLE_SCHEDULE_FIELDS(owner, member, mode_key, start_key, end_key, mode_default, start_default, end_default) \
+#define ROLE_SCHEDULE_FIELDS(owner, member, mode_key, start_key, end_key) \
     { .id = SETTING_COUNT, .message_key = &MESSAGE_KEY_##mode_key, .type = SETTING_ENUM_U8, \
-      .offset = offsetof(owner, member.mode), .enum_count = NIGHT_SCHED_COUNT, .default_num = (mode_default) }, \
+      .offset = offsetof(owner, member.mode), .enum_count = SETTINGS_COUNT_CHECKED(mode_key, NIGHT_SCHED_COUNT), \
+      .default_num = SETTINGS_DEFAULT(mode_key) }, \
     { .id = SETTING_COUNT, .message_key = &MESSAGE_KEY_##start_key, .type = SETTING_ENUM_U8, \
-      .offset = offsetof(owner, member.start), .enum_count = ROLE_SCHEDULE_STEPS, .default_num = (start_default) }, \
+      .offset = offsetof(owner, member.start), .enum_count = SETTINGS_COUNT_CHECKED(start_key, ROLE_SCHEDULE_STEPS), \
+      .default_num = SETTINGS_DEFAULT(start_key) }, \
     { .id = SETTING_COUNT, .message_key = &MESSAGE_KEY_##end_key, .type = SETTING_ENUM_U8, \
-      .offset = offsetof(owner, member.end), .enum_count = ROLE_SCHEDULE_STEPS, .default_num = (end_default) }
+      .offset = offsetof(owner, member.end), .enum_count = SETTINGS_COUNT_CHECKED(end_key, ROLE_SCHEDULE_STEPS), \
+      .default_num = SETTINGS_DEFAULT(end_key) }
 
 /**
  * @brief Works out the role that should be on show and puts it there.
@@ -75,7 +78,7 @@ _Static_assert(sizeof(RoleSchedule) == 3, "a RoleSchedule is three bytes, so a f
  * Call it before the first paint, so a face launched at midnight comes up on its night look, after
  * every settings save, on the minute tick, and when a weather reading lands, since a sunset that
  * arrives in the evening can mean night has already begun. The SDK says nothing when Quiet Time
- * flips, so the minute tick is where the switch sees it.
+ * flips, so the minute tick is where the switch sees it, and role_switch_quiet_moved says when it did.
  *
  * It reads the clock from the time store, so call it after time_store_init. Before that the store
  * reads 00:00, and a face launched at noon would come up on its night look. Without a sun reading,
@@ -98,5 +101,18 @@ bool role_switch_sync(const RoleSchedule *schedule, bool night_set, bool quiet_s
  * @return The role.
  */
 Role role_switch_role(void);
+
+/**
+ * @brief Whether Quiet Time started or ended at a role_switch_sync since this last answered.
+ *
+ * A face with no Quiet Time look keeps its role when Quiet Time starts, so role_switch_sync says nothing
+ * moved. A readout that shows Quiet Time still needs a repaint then, and this says when. The answer is
+ * held until it is read, so a face can read it on the minute tick alone and still catch a flip a save
+ * or a weather sync saw first. It starts on off, like the role, so the first sync counts Quiet Time
+ * already on as a move.
+ *
+ * @return True when Quiet Time flipped since the last call, which clears it.
+ */
+bool role_switch_quiet_moved(void);
 
 /** @} */

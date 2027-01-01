@@ -177,3 +177,77 @@ uint16_t readings_panel_mask(const ReadingsPanelPlace *panel)
     uint16_t run = (uint16_t)((1u << panel->fields) - 1u);
     return (uint16_t)(run << panel->first_slot);
 }
+
+int readings_panel_shown(const ReadingsPanelPlace *panel, int room)
+{
+    if (!panel || room <= 0)
+    {
+        return 0;
+    }
+
+    return panel->fields < room ? panel->fields : room;
+}
+
+const char *readings_reason(uint8_t kind, bool complication)
+{
+    switch (kind)
+    {
+        case READINGS_KIND_WAITING:
+            return "WAITING";
+        case READINGS_KIND_NO_PLUGIN:
+        case READINGS_KIND_UNAVAILABLE:
+            return "NOT AVAILABLE";
+        case READINGS_KIND_EMPTY:
+            // a plugin field fills in once the phone's next strip arrives, but an empty complication
+            // stays empty until the wearer picks one in the Pebble app
+            return complication ? "NOT AVAILABLE" : NULL;
+        default:
+            return NULL;
+    }
+}
+
+void readings_note_split(const char *note, char of_line[READINGS_NOTE_LEN], char word[READINGS_NOTE_LEN])
+{
+    of_line[0] = '\0';
+    word[0] = '\0';
+    if (!note)
+    {
+        return;
+    }
+
+    const char *split = strchr(note, READINGS_NOTE_BREAK);
+    size_t of_len = split ? (size_t)(split - note) : strlen(note);
+    of_len = of_len < READINGS_NOTE_LEN - 1 ? of_len : READINGS_NOTE_LEN - 1;
+    memcpy(of_line, note, of_len);
+    of_line[of_len] = '\0';
+
+    if (split)
+    {
+        size_t word_len = strlen(split + 1);
+        word_len = word_len < READINGS_NOTE_LEN - 1 ? word_len : READINGS_NOTE_LEN - 1;
+        memcpy(word, split + 1, word_len);
+        word[word_len] = '\0';
+    }
+}
+
+void readings_panel_slots_add(ReadingsPanelSlots *slots, const ReadingsPanelPlace *panel, int room, bool icon)
+{
+    int shown = readings_panel_shown(panel, room);
+    if (shown == 0)
+    {
+        return;
+    }
+
+    // the record says where its fields start, and a place too small for all of them leaves the rest out
+    slots->mask |= (uint16_t)(((1u << shown) - 1u) << panel->first_slot);
+
+    if (icon)
+    {
+        slots->icons |= (uint16_t)(1u << panel->first_slot);
+    }
+}
+
+uint16_t readings_panel_slots_iconless(const ReadingsPanelSlots *slots)
+{
+    return (uint16_t)(slots->mask & ~slots->icons);
+}

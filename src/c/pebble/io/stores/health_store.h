@@ -294,6 +294,21 @@ bool health_store_hrv_measuring(void);
 const HrvLog *health_store_hrv_log(void);
 
 /**
+ * @brief The reading a main HRV panel shows, and the words after it, with hrv_shown in
+ * health/hrv_shown.h over this store's log, its current reading, and the watch's clock.
+ *
+ * The current reading with "MS" after it, else the newest reading that counts with its age, such as
+ * "8M", else the newest of any kind with "WLK" or "BSY". Where HRV is not built in the log is empty, so
+ * it gives -1 with "MS".
+ *
+ * @param count Which bursts count, the wearer's HRV Readings setting.
+ * @param[out] after Where the words after the value go. Eight bytes hold every one.
+ * @param n The room in after.
+ * @return The reading in ms, or -1 with none at all.
+ */
+int health_store_hrv_shown(HrvCount count, char *after, size_t n);
+
+/**
  * @brief One of the latest HRV bursts, for a readout that shows each burst, dropped ones included, newest
  * first. Kept in memory only, so a face starts each launch with none.
  *

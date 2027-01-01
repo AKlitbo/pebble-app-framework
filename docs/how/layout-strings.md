@@ -83,7 +83,7 @@ Whether it is night comes from the night schedule, which asks whether now falls 
 | `start` | when night starts at the set times, in half hours from midnight, so 42 is 21:00 |
 | `end` | when it ends, the same way |
 
-`ROLE_SCHEDULE_FIELDS` writes the three settings fields for it, with the face's own message keys and defaults. The settings loader takes only the three modes and the 48 half hours, and puts anything else back on the face's default. The rows match the ones `nightScheduleRows` builds on the settings page, as [The Night Schedule on the Page](settings-page.md#the-night-schedule-on-the-page) covers:
+`ROLE_SCHEDULE_FIELDS` writes the three settings fields for it, with the face's own message keys. Each field takes its default from the settings page through `SETTINGS_DEFAULT`, so a fresh watch starts on the schedule the page opens with, and the build stops unless the page offers the three modes and the 48 half hours. The settings loader puts anything else back on the default. The rows are the ones `nightScheduleRows` builds on the settings page, as [The Night Schedule on the Page](settings-page.md#the-night-schedule-on-the-page) covers:
 
 ```c
 typedef struct
@@ -94,7 +94,7 @@ typedef struct
 } MyFaceRoles;
 
 static const SettingField s_role_fields[] = {
-    ROLE_SCHEDULE_FIELDS(MyFaceRoles, schedule, NIGHT_MODE, NIGHT_START, NIGHT_END, NIGHT_SCHED_SOLAR, 36, 12),
+    ROLE_SCHEDULE_FIELDS(MyFaceRoles, schedule, NIGHT_MODE, NIGHT_START, NIGHT_END),
     // the face's own fields after it
 };
 ```
@@ -104,6 +104,10 @@ static const SettingField s_role_fields[] = {
 **After the Time Store.** Before `time_store_init` the time store reads 00:00, so a face calls `role_switch_sync` after it, or a face launched at noon comes up on its night look.
 
 **At Launch.** The role starts on day, so the first call says the role moved whenever night or Quiet Time is already on. Nothing is built yet, so the face leaves that answer unused and its first build reads `role_switch_role()`.
+
+**Quiet Time without a Look of Its Own.** A face with no Quiet Time look keeps its role when Quiet Time starts, so `role_switch_sync` returns false. `role_switch_quiet_moved()` says whether Quiet Time started or ended at any sync since it last answered, and clears, so a face repaints whatever shows Quiet Time then. The answer waits to be read, so a face can read it on the minute tick alone and still catch a flip that a save or a weather sync saw first.
+
+**Nothing on a Reconnect.** A reconnect needs no call of its own. The clock and Quiet Time are the watch's, and any sun times a reconnect brings come in through the weather store's callback, where the face already calls the switch.
 
 ## A Look as a Setup Code
 

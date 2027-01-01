@@ -131,6 +131,31 @@ engine_init(window, build);
 
 **When It Pays.** It helps a face that tags its slots, or animates one corner of the screen. A face where every slot changes every minute gains nothing. One full-window slot with the time's tag also makes every minute a full repaint.
 
+## Holding a Picture under an Animation
+
+A face that animates in front of a picture that stays still, such as rain over a painted scene, can paint the picture once and put it back on each later frame. [`screen_copy.h`](../../src/c/pebble/ui/screen_copy.h) keeps what is on the screen in the heap and puts it back, from inside a draw slot:
+
+```c
+static ScreenCopy s_still;
+
+static void draw_scene(GContext *ctx, GRect bounds, const void *data)
+{
+    if (!screen_copy_restore(&s_still, ctx))
+    {
+        paint_the_scene(ctx, bounds);
+        screen_copy_keep(&s_still, ctx);
+    }
+
+    paint_the_rain(ctx, bounds);
+}
+```
+
+**Runs of One Colour.** The copy keeps every visible pixel as runs of one colour, two bytes each for a length up to 255 and the colour, with [`pixel_runs.c`](../../src/c/core/ui/pixel_runs.c) in `c/core` and its specs. A picture of flat colour packs to a small part of the screen's bytes. A round screen keeps only the pixels inside the circle, so each row packs its own span. It reads the framebuffer a byte a pixel, so it keeps nothing on a black and white screen.
+
+**The Heap Says How Much.** `screen_copy_keep` packs the screen twice, once to count and once to write, so the heap only gives up what the runs take. With too little heap it keeps nothing and sets `no_room`, and does nothing until the next `screen_copy_drop`, so a face short of heap paints in full on every frame rather than asking again on each.
+
+**When It Stops Being Right Is the Face's.** The copy knows nothing of what it holds. A face keeps whatever the picture was painted for beside it, such as the theme and the weather, and calls `screen_copy_drop` when any of it changes, when the animation ends, and in its deinit.
+
 ## Rebuilding
 
 `engine_rebuild` destroys every slot layer and runs the build again. A face calls it from its settings handler:

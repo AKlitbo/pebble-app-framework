@@ -152,6 +152,19 @@ const health = {
 
 **The Tables.** `GOAL_STEPS`, `GOAL_DISTANCES`, `GOAL_CALORIES`, `GOAL_ACTIVE_MINUTES`, `GOAL_SLEEP_HOURS`, and `GOAL_HR_LIMITS` hold the goals each select offers, in menu order. Each select sends the index, and a spec checks every list against the watch's table in `goals.c`, length and order. The step labels are written in the phone's own number format.
 
+### HRV on the Page
+
+`hrvRows` in [`hrv-rows.ts`](../../src/ts/pkjs/hrv-rows.ts) builds the Heart Rate Variability subheading and its four selects, for a face with HRV panels. The watch reads them through `HRV_SETTINGS_FIELDS`, as [The Wearer's Settings](health-store.md#the-wearers-settings) covers, and takes its defaults from them:
+
+| Row | Opens On | Message Key |
+| :-- | :-- | :-- |
+| HRV Readings | Not While Walking, then Only When Still and Any Time | `HEALTH_HRV_COUNT` |
+| Still Up To | 60, from 30 to 200 milli-g | `HEALTH_HRV_STILL` |
+| Walking From | 10 steps, from 5 to 30 | `HEALTH_HRV_WALK` |
+| Skip at Start | 10 gaps, from 3 to 20 | `HEALTH_HRV_SETTLE` |
+
+The subheading carries the id `HRV_HEADING_ID`, so a page that shows the rows only while an HRV panel is placed can find it. `capabilities` goes on the subheading and every row, such as `['NOT_PLATFORM_GABBRO']` for a watch with no heart rate sensor. `tuning` names the face's panel that shows each reading's movement, steps, and share of beats kept, such as `'the HRV Tuning panel'`, and each limit's help line then points at its MOV, STP, or KEPT column there. Without it the help names no panel. `HRV_STILL_MG`, `HRV_WALK_STEPS`, and `HRV_SETTLE_GAPS` hold the limits in menu order, and a spec checks each against the watch's table in `hrv_choices.c`.
+
 ## Custom Components
 
 A Clay component is an object that Clay turns into one kind of row, with the parts [Clay's own guide](https://github.com/pebble-dev/clay#custom-components) describes. A face passes its own in `components`:

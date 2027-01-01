@@ -68,7 +68,27 @@ startPebbleApp({ settingsConfig, features: [readings.with({ iconSize: { w: 14, h
 
 **The Slots.** `assignSlots` hands each placed reading the lowest run of free slots it needs and keeps it there while any layout places it, so an edit to one panel never moves another's reading. A panel's fields sit in consecutive slots. When no run fits but the count does, every reading is handed out afresh from slot 0 and blinks to dashes once.
 
-**On the Watch.** The face reads `settings_plugin_panels()` and unpacks it with `readings_panels_read` from `core/wire/readings_panels.h`, which gives each watch number's field count, first slot, style, header, five colours (accent, value, icon, subtitle, and background, each 0 for the theme's), whether it draws its border, and the complication it follows. The face ORs each placed panel's `readings_panel_mask` into the mask it hands the store. The header text rides the first field's `name`. A slot still waiting on its plugin, or on a permission, keeps its header text and its field's name in `label`, so the panel draws them over its dashes. The instance's name only comes with a reading, so until then a panel whose header shows it gets an empty `name`.
+**On the Watch.** The face reads `settings_plugin_panels()` and unpacks it with `readings_panels_read` from `core/wire/readings_panels.h`, which gives each watch number's field count, first slot, style, header, five colours (accent, value, icon, subtitle, and background, each 0 for the theme's), whether it draws its border, and the complication it follows. The header text rides the first field's `name`. A slot still waiting on its plugin, or on a permission, keeps its header text and its field's name in `label`, so the panel draws them over its dashes. The instance's name only comes with a reading, so until then a panel whose header shows it gets an empty `name`.
+
+**Reading a Panel to Draw It.** `readings_panel_fields(number, room, &place, fields)` in [`readings_fields.h`](../../src/c/pebble/ui/readings_fields.h) reads one watch number's record and the fields it shows at a place, where `room` is how many fields the place holds, such as 1 for a small cell and 3 for a big one. A place too small for every field shows the first ones that fit. Each `ReadingsField` has its slot, its kind, its value as text with any moment already written out, the unit, a gauge from 0 to 100 or -1 for no bar, the caption's OF line and word, and the field's label and name. `readings_reason(kind, complication)` gives the words for a field that cannot show: WAITING for one waiting on a permission, NOT AVAILABLE for one no plugin can read or serve, and NOT AVAILABLE for a complication with nothing picked in the Pebble app, since only the Pebble app can fill it. An empty plugin field has no words and shows its dash under its name. The drawing is the face's own.
+
+**The Mask.** The face hands the store only the slots its panels show, since a slot kept for nothing wakes the watch and can ask the wearer for a permission. For every place a panel is drawn on every look the watch can wear, it calls `readings_panel_slots_add(&slots, &place, room, icon)`, where `icon` says whether the face draws the first field's icon there. The store's `mask` is then `slots.mask`, and its `iconless` is `readings_panel_slots_iconless(&slots)`, the slots no place draws an icon for:
+
+```c
+ReadingsPanels panels;
+readings_panels_read(settings_plugin_panels(), &panels);
+
+// every cell that places a Plugin panel, on every look the watch can wear
+ReadingsPanelSlots slots = {0};
+for (int cell = 0; cell < cell_count; cell++)
+{
+    uint8_t number = cells[cell].plugin_number;
+    readings_panel_slots_add(&slots, &panels.panel[number], room_of(cells[cell].size), true);
+}
+
+readings_store_init((ReadingsConfig){.live = true, .mask = slots.mask,
+                                     .iconless = readings_panel_slots_iconless(&slots)}, NULL);
+```
 
 **Gauges and Goals.** Each number field of a Plugin panel picks its bar. Off draws none, even when the plugin sends a range. The plugin's bar follows the plugin's own range, and a number whose unit is `%` with no range counts as 0 to 100. My goal fills the value over a goal the wearer types, at least 0.1 with one decimal place at most, held to a full bar past it. A goal takes the word GOAL, LIMIT, or LEFT, and the plugin's bar can take one too, which writes the caption under the value, `OF 10'000` and `GOAL`, as the face's own goal panels write it. The plugin's bar writes it from the range's top, and only where the range starts at 0 or is the bare `%` one. LEFT changes only the word. A field that is not a number gets no bar and no caption whatever its choice. The phone writes the caption with no unit except `%`, grouped with `digitGroup`, and fitted to printable ASCII rather than `valueChars`, since the watch draws captions in the system font, which holds them all. It drops the `%` and then the grouping before it would ever cut the word. Panels following the same complication share one slot, so `shareComplicationGauge` writes the choice to all of them. `gaugeModes` and `defaultGauge` in `plugin-panels.ts` give the choices a field offers and the one it starts on, from whether the phone has read it as a range, a percentage, or a plain number.
 

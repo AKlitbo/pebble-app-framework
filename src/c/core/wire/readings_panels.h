@@ -111,4 +111,73 @@ void readings_panels_read(const char *text, ReadingsPanels *out);
  */
 uint16_t readings_panel_mask(const ReadingsPanelPlace *panel);
 
+/**
+ * @brief How many of a panel's fields show where it is placed.
+ *
+ * A face sizes its panels, and a place too small for every field shows the first ones that fit. A
+ * complication panel has one field, so it shows that one anywhere.
+ *
+ * @param panel The panel.
+ * @param room How many fields the place holds, such as 1 for a small cell and 3 for a big one.
+ * @return From 0 to the smaller of its fields and the room. 0 for a free number.
+ */
+int readings_panel_shown(const ReadingsPanelPlace *panel, int room);
+
+/**
+ * @brief The words a Plugin panel shows for a reading it cannot show.
+ *
+ * WAITING for a pick waiting on a permission, which the Pebble app asks for. NOT AVAILABLE for a pick no
+ * plugin on the phone can read, for one nothing can serve, and for a complication with nothing picked in the
+ * Pebble app, since only the Pebble app can fix it. A plugin field with nothing in it yet has no words, and
+ * shows its dash under its name.
+ *
+ * @param kind The field's reading, one of the READINGS_KIND_ values.
+ * @param complication Whether the panel follows one of the Pebble app's complications.
+ * @return The words, or NULL when the reading can show.
+ */
+const char *readings_reason(uint8_t kind, bool complication);
+
+/**
+ * @brief Splits a reading's note into its two parts, the OF line and the word after it.
+ *
+ * The phone writes a goal's caption as the OF line, READINGS_NOTE_BREAK, and a word such as GOAL. A note with
+ * no break is all OF line. A face draws the two apart, or together with a space between.
+ *
+ * @param note The note, as readings_slot_note gives it.
+ * @param[out] of_line Receives the OF line, or "".
+ * @param[out] word Receives the word after the break, or "".
+ */
+void readings_note_split(const char *note, char of_line[READINGS_NOTE_LEN], char word[READINGS_NOTE_LEN]);
+
+/** @brief The slots the readings store keeps for the placed Plugin panels, gathered one place at a time. */
+typedef struct
+{
+    uint16_t mask;   ///< The slots a placed panel shows, bit 0 for the first
+    uint16_t icons;  ///< The slots in the mask whose panel draws an icon for them somewhere
+} ReadingsPanelSlots;
+
+/**
+ * @brief Adds one place a panel is drawn at to the slots the readings store keeps.
+ *
+ * Call it for every place a panel is drawn on every look the watch can wear, so a panel's fields are kept
+ * while any look shows them. Only the fields the place shows go in, since a slot kept for nothing wakes
+ * the watch and can ask the wearer for a permission. Only a panel's first field draws an icon, so `icon`
+ * covers that one, and a slot keeps its icon while any place draws one.
+ *
+ * @param[in,out] slots The slots so far, starting from all zero.
+ * @param panel The panel.
+ * @param room How many fields the place holds.
+ * @param icon Whether the face draws the first field's icon at this place.
+ */
+void readings_panel_slots_add(ReadingsPanelSlots *slots, const ReadingsPanelPlace *panel, int room, bool icon);
+
+/**
+ * @brief The slots in the mask that no place draws an icon for, for the readings store's `iconless`, so the
+ * phone sends no icon for them.
+ *
+ * @param slots The slots, every place added.
+ * @return One bit for each such slot.
+ */
+uint16_t readings_panel_slots_iconless(const ReadingsPanelSlots *slots);
+
 /** @} */

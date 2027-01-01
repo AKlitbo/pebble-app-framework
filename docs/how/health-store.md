@@ -198,6 +198,32 @@ Every finished reading goes into an [`HrvLog`](../../src/c/core/health/hrv_log.h
 
 For a panel that helps the wearer pick the limits, `health_store_hrv_recent` gives the last six bursts, dropped ones included, with each one's score, steps, state, how many beats it kept, and whether it counted. `health_store_hrv_live` gives the burst being held right now, and `hrv_live_redraw` redraws the face once a second while one is. `health_store_hrv_still_mg`, `health_store_hrv_walk_steps`, and `health_store_hrv_settle_gaps` give the limits in use, so a panel shows the same numbers as the settings. The recent bursts live in memory only, since they are for watching the numbers while moving.
 
+### The Reading a Panel Shows
+
+A reading goes stale a few minutes after its burst, and a panel that blanked then would be empty most of the day. `health_store_hrv_shown(count, after, n)` gives the reading a main panel shows and writes what goes after it. The current reading comes with `MS`. Without one, the newest reading that counts under `count` stands in with its age, such as `8M` or `2H`, read from the latest of each state the log keeps, which outlasts its 24 readings. Without that, the newest reading of any kind shows with `WLK` or `BSY`, so the panel is never blank once a single burst has landed. With nothing at all it returns -1 with `MS`. The choosing is `hrv_shown` in [`hrv_shown.h`](../../src/c/core/health/hrv_shown.h), which takes the log, the current reading, and the clock, and `hrv_age_text` writes an age the same way for a panel of its own.
+
+### The Wearer's Settings
+
+A face keeps the wearer's four HRV picks as an `HrvSettings` in its settings struct, four bytes for which bursts count, the still limit, the walking steps, and the settle count. `HRV_SETTINGS_FIELDS` in `settings_catalog.h` writes its fields on `HEALTH_HRV_COUNT`, `HEALTH_HRV_STILL`, `HEALTH_HRV_WALK`, and `HEALTH_HRV_SETTLE`. Each takes its default from the settings page, and the build stops unless the page offers as many choices as the watch's tables hold. The page sends each limit as its place in a list, and `hrv_choice_still_mg`, `hrv_choice_walk_steps`, and `hrv_choice_settle_gaps` in [`hrv_choices.h`](../../src/c/core/health/hrv_choices.h) turn it back into the number, with an index past the end reading as the first:
+
+```c
+typedef struct
+{
+    uint8_t     version;
+    HrvSettings hrv;
+} MyFaceHealth;
+
+static const SettingField s_health_fields[] = {
+    HRV_SETTINGS_FIELDS(MyFaceHealth, hrv),
+};
+
+health_store_set_hrv_rules(hrv_choice_still_mg(s_health.hrv.still), hrv_choice_walk_steps(s_health.hrv.walk),
+                           hrv_choice_settle_gaps(s_health.hrv.settle), (HrvCount)s_health.hrv.count, keep_all,
+                           live_redraw);
+```
+
+The rows come from `hrvRows` in [`hrv-rows.ts`](../../src/ts/pkjs/hrv-rows.ts), as [HRV on the Page](settings-page.md#hrv-on-the-page) covers.
+
 ### How a Reading Is Worked Out
 
 One gap on its own is just the heart rate said another way. What changes with rest and stress is the difference between each gap and the one before it, so a run's reading is the square root of the mean of those differences squared, rounded to the nearest ms.

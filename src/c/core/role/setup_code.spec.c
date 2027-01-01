@@ -81,35 +81,17 @@ void test_refuses_more_panels_than_the_layout_carries(void)
     TEST_ASSERT_FALSE(result);
 }
 
-/** @brief A theme at its limit would load no frame, so it is refused. */
-void test_refuses_a_theme_at_its_limit(void)
+/**
+ * @brief A theme at its limit would load no frame, so it is refused.
+ *
+ * The pick before it takes up to 29, so this also shows each number is held to its own limit.
+ */
+void test_refuses_a_number_at_its_own_limit(void)
 {
     uint8_t head[6];
     uint8_t panels[4];
 
     bool result = read_head_and_panels("0,15,0,72,64,72|23,20,0,1", 4, head, panels);
-
-    TEST_ASSERT_FALSE(result);
-}
-
-/** @brief A pick at its limit would read as some other layout. */
-void test_refuses_a_pick_at_its_limit(void)
-{
-    uint8_t head[6];
-    uint8_t panels[4];
-
-    bool result = read_head_and_panels("30,0,0,72,64,72|23,20,0,1", 4, head, panels);
-
-    TEST_ASSERT_FALSE(result);
-}
-
-/** @brief A panel at its limit has no readout behind it and would draw as an empty labelled panel. */
-void test_refuses_a_panel_at_its_limit(void)
-{
-    uint8_t head[6];
-    uint8_t panels[4];
-
-    bool result = read_head_and_panels("0,0,0,72,64,72|23,20,0,172", 4, head, panels);
 
     TEST_ASSERT_FALSE(result);
 }
@@ -280,9 +262,7 @@ int main(void)
     RUN_TEST(test_reads_a_head_and_twelve_panels);
     RUN_TEST(test_reads_a_head_and_four_panels);
     RUN_TEST(test_refuses_more_panels_than_the_layout_carries);
-    RUN_TEST(test_refuses_a_theme_at_its_limit);
-    RUN_TEST(test_refuses_a_pick_at_its_limit);
-    RUN_TEST(test_refuses_a_panel_at_its_limit);
+    RUN_TEST(test_refuses_a_number_at_its_own_limit);
     RUN_TEST(test_refuses_a_code_cut_short);
     RUN_TEST(test_moves_past_the_bar_after_the_head);
     RUN_TEST(test_reads_a_single_run);

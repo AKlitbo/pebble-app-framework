@@ -6,6 +6,9 @@
  * with literal texts the phone's packer spec builds the same way. What matters most is that a record
  * that does not read clean, or one that points past the last slot, reads as free, so a damaged setting
  * draws empty panels rather than another panel's readings.
+ *
+ * The helpers a face reads its panels with are pinned too: a place showing only the fields that fit, the
+ * slots the store keeps for them, the words for an empty complication, and the note's two parts.
  */
 #include "unity.h"
 
@@ -136,6 +139,86 @@ void test_readings_panel_mask_covers_each_field(void)
     TEST_ASSERT_EQUAL_HEX16(0xE000, result);
 }
 
+/** @brief A place too small for every field shows the first ones that fit, or a small cell would draw three readings on top of each other. */
+void test_readings_panel_shown_holds_to_the_room(void)
+{
+    ReadingsPanelPlace panel = {.fields = 3, .first_slot = 4};
+
+    int result = readings_panel_shown(&panel, 2);
+
+    TEST_ASSERT_EQUAL_INT(2, result);
+}
+
+/**
+ * @brief An empty plugin field has no words and shows its dash, since the phone's next strip fills it. An
+ * empty complication reads as not available, since only the Pebble app can fill it.
+ */
+void test_readings_reason_tells_an_empty_complication_from_an_empty_field(void)
+{
+    const char *field = readings_reason(READINGS_KIND_EMPTY, false);
+    const char *complication = readings_reason(READINGS_KIND_EMPTY, true);
+
+    TEST_ASSERT_NULL(field);
+    TEST_ASSERT_EQUAL_STRING("NOT AVAILABLE", complication);
+}
+
+/** @brief A goal's caption splits at the break, so the OF line and its word can be drawn apart. */
+void test_readings_note_split_splits_at_the_break(void)
+{
+    char of_line[READINGS_NOTE_LEN];
+    char word[READINGS_NOTE_LEN];
+
+    readings_note_split("OF 10,000|GOAL", of_line, word);
+
+    TEST_ASSERT_EQUAL_STRING("OF 10,000", of_line);
+    TEST_ASSERT_EQUAL_STRING("GOAL", word);
+}
+
+/** @brief A note with no break is all OF line, and the word is left empty rather than holding the last field's. */
+void test_readings_note_split_without_a_break_is_all_of_line(void)
+{
+    char of_line[READINGS_NOTE_LEN];
+    char word[READINGS_NOTE_LEN] = "GOAL";
+
+    readings_note_split("OF 8 HRS", of_line, word);
+
+    TEST_ASSERT_EQUAL_STRING("OF 8 HRS", of_line);
+    TEST_ASSERT_EQUAL_STRING("", word);
+}
+
+/**
+ * @brief A panel drawn small on one look and big on another keeps every field the big one shows, and its
+ * first field keeps its icon while any place draws it. A slot kept for nothing wakes the watch and can ask the
+ * wearer for a permission, so the small place alone keeps only the first field.
+ */
+void test_readings_panel_slots_add_keeps_what_any_place_shows(void)
+{
+    ReadingsPanelPlace panel = {.fields = 3, .first_slot = 4};
+    ReadingsPanelSlots small = {0};
+    ReadingsPanelSlots both = {0};
+    readings_panel_slots_add(&small, &panel, 1, true);
+    readings_panel_slots_add(&both, &panel, 1, true);
+
+    readings_panel_slots_add(&both, &panel, 3, false);
+    uint16_t iconless = readings_panel_slots_iconless(&both);
+
+    TEST_ASSERT_EQUAL_HEX16(0x0010, small.mask);
+    TEST_ASSERT_EQUAL_HEX16(0x0070, both.mask);
+    TEST_ASSERT_EQUAL_HEX16(0x0060, iconless);
+}
+
+/** @brief A free number keeps no slots, so a watch number with no panel never asks the phone for anything. */
+void test_readings_panel_slots_add_keeps_nothing_for_a_free_number(void)
+{
+    ReadingsPanelPlace panel = {0};
+    ReadingsPanelSlots slots = {0};
+
+    readings_panel_slots_add(&slots, &panel, 3, true);
+
+    TEST_ASSERT_EQUAL_HEX16(0, slots.mask);
+    TEST_ASSERT_EQUAL_HEX16(0, slots.icons);
+}
+
 int main(void)
 {
     UNITY_BEGIN();
@@ -147,5 +230,11 @@ int main(void)
     RUN_TEST(test_readings_panels_read_reads_a_bad_colour_as_free);
     RUN_TEST(test_readings_panels_read_reads_a_text_of_six_character_records_as_free);
     RUN_TEST(test_readings_panel_mask_covers_each_field);
+    RUN_TEST(test_readings_panel_shown_holds_to_the_room);
+    RUN_TEST(test_readings_reason_tells_an_empty_complication_from_an_empty_field);
+    RUN_TEST(test_readings_note_split_splits_at_the_break);
+    RUN_TEST(test_readings_note_split_without_a_break_is_all_of_line);
+    RUN_TEST(test_readings_panel_slots_add_keeps_what_any_place_shows);
+    RUN_TEST(test_readings_panel_slots_add_keeps_nothing_for_a_free_number);
     return UNITY_END();
 }

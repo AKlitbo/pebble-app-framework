@@ -11,6 +11,7 @@
 #include "io/stores/health_hrv.h"
 #include "io/stores/health_store_parts.h"
 #include "health/hrv_run.h"
+#include "health/hrv_shown.h"
 
 #include <stddef.h>
 #include <stdlib.h>
@@ -665,4 +666,10 @@ const HrvLog *health_store_hrv_log(void)
     static const HrvLog empty;
     return &empty;
 #endif
+}
+
+int health_store_hrv_shown(HrvCount count, char *after, size_t n)
+{
+    // the log files each reading under time(NULL) in minutes, so its age is read against the same clock
+    return hrv_shown(health_store_hrv_log(), health_store_hrv_ms(), count, (uint32_t)time(NULL) / 60, after, n);
 }
