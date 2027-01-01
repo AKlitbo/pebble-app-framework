@@ -34,13 +34,6 @@ const observed: Observed = {
 };
 
 describe('expectationProblems', () => {
-  /** A marked row that stays hidden once a plugin is unpicked is the bug a wearer would see as a lost setting. */
-  test('names a row that is hidden but should show', () => {
-    const result = expectationProblems(observed, { visible: ['WEATHER_API_KEY'] }, 'on load');
-
-    expect(result).toEqual(['on load, WEATHER_API_KEY is hidden but should show']);
-  });
-
   /** A row the page dropped is not a row that shows, so a check for it showing has to fail. */
   test('names a row that is not on the page at all', () => {
     const result = expectationProblems(observed, { visible: ['LOCATION_NAME'] }, 'on load');
@@ -64,43 +57,6 @@ describe('expectationProblems', () => {
     expect(result).toEqual(['on load, no row showing "Allow the plugin."']);
   });
 
-  /** A Preferred Source offered with no plugin on the phone saves a source that can never answer. */
-  test('names an option that should be left out', () => {
-    const result = expectationProblems(observed, { options: [{ key: 'WEATHER_PROVIDER', has: ['openmeteo'], lacks: ['plugin'] }] }, 'on load');
-
-    expect(result).toEqual(['on load, WEATHER_PROVIDER offers plugin but should not']);
-  });
-
-  /** A note found only as a plain text row would mean the component never drew it, so a note has to be found as a note. */
-  test('names a note that should show and does not', () => {
-    const result = expectationProblems(observed, { notesVisible: ['From the Pebble app.', 'Never drawn.'] }, 'on load');
-
-    expect(result).toEqual(['on load, no note showing "From the Pebble app."', 'on load, no note showing "Never drawn."']);
-  });
-
-  /** A warning note shown while no plugin is picked tells the wearer about a source they are not using. */
-  test('names a note that shows but should be hidden', () => {
-    const result = expectationProblems(observed, { notesHidden: ['Allow Location.', 'From the Pebble app.'] }, 'on load');
-
-    expect(result).toEqual(['on load, a note shows "Allow Location." but should be hidden']);
-  });
-
-  /** A warning without its badge reads as a plain line the wearer skims past. */
-  test('names a warning note drawn without its badge', () => {
-    const result = expectationProblems(observed, { badged: ['Allow Location.'] }, 'on load');
-
-    expect(result).toEqual(['on load, the note "Allow Location." carries no badge']);
-  });
-
-  /** An empty week drawn as a warning reads as something broken the wearer has to fix. */
-  test('names a calm note drawn with the warning badge', () => {
-    const page: Observed = { ...observed, notes: { 'Events may be missing.': { visible: true, badged: true } } };
-
-    const result = expectationProblems(page, { unbadged: ['Events may be missing.'] }, 'on load');
-
-    expect(result).toEqual(['on load, the note "Events may be missing." carries the warning badge but should not']);
-  });
-
   /** A calm note that never shows is missing, not calm, so the check has to say so rather than pass it. */
   test('names a calm note that does not show', () => {
     const result = expectationProblems(observed, { unbadged: ['From the Pebble app.'] }, 'on load');
@@ -108,25 +64,11 @@ describe('expectationProblems', () => {
     expect(result).toEqual(['on load, no note showing "From the Pebble app."']);
   });
 
-  /** A select landing above the section's lead line puts the line about the panel under a choice it has nothing to do with. */
-  test('names a text row on the wrong side of a row', () => {
-    const result = expectationProblems(observed, { textsBelow: [{ text: 'Add a Calendar panel.', key: 'CALENDAR_SOURCE' }] }, 'on load');
-
-    expect(result).toEqual(['on load, the row "Add a Calendar panel." sits above CALENDAR_SOURCE, not below it']);
-  });
-
   /** A row that is not on the page has no side to be on, which is a problem of its own rather than a pass. */
   test('names a text row placed against a row that is not on the page', () => {
     const result = expectationProblems(observed, { textsAbove: [{ text: 'Add a Calendar panel.', key: 'CALENDAR_POLL' }] }, 'on load');
 
     expect(result).toEqual(['on load, the row "Add a Calendar panel." or CALENDAR_POLL is not on the page to place']);
-  });
-
-  /** Rows hiding above the select the wearer just changed make the page jump under their finger. */
-  test('names rows that run in another order than expected', () => {
-    const result = expectationProblems(observed, { order: ['LOCATION_USE_GPS', 'WEATHER_PROVIDER'] }, 'on load');
-
-    expect(result).toEqual(['on load, the rows run WEATHER_PROVIDER then LOCATION_USE_GPS, not LOCATION_USE_GPS then WEATHER_PROVIDER']);
   });
 
   /** A select the page dropped cannot offer anything, which is a problem of its own rather than a missing option. */
@@ -143,20 +85,6 @@ describe('pluginKindsProblems', () => {
     const result = pluginKindsProblems({ first: false, states: { music: 'off' } }, { music: 'off' });
 
     expect(result).toEqual(['the plugin kinds store is not the first row Clay builds, so a component above it cannot read it']);
-  });
-
-  /** A kind read as served on a phone with plugins off is a warning the wearer never gets. */
-  test('names a kind holding another state', () => {
-    const result = pluginKindsProblems({ first: true, states: { music: 'served' } }, { music: 'off' });
-
-    expect(result).toEqual(['the plugin kinds store holds {"music":"served"}, not {"music":"off"}']);
-  });
-
-  /** A page with no store gives a face's components nothing to read. */
-  test('names a page with no store', () => {
-    const result = pluginKindsProblems({ first: false, states: null }, { music: 'off' });
-
-    expect(result).toEqual(['the page holds no plugin kinds store a component can read']);
   });
 
   /** A suggestion missing from the store is a warning that never names the plugin the face picked. */

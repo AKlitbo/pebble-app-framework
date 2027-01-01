@@ -36,5 +36,3 @@ export const LINK = 'color: var(--pf-accent, #ff4700); text-decoration: underlin
 
 /** The ring a keyboard user sees under :focus-visible, since Clay turns the outline off on every control. */
 export const FOCUS_RING = 'outline: 2px solid var(--pf-accent, #ff4700); outline-offset: 2px;';
-
-export default { LIST, LIST_ROW, LIST_ROW_PRESSED, DISCLOSURE, DISCLOSURE_MARKER, LINK, FOCUS_RING };

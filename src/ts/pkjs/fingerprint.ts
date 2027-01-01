@@ -22,5 +22,3 @@ export function fingerprint(text: string): string {
 
   return hash.toString(36);
 }
-
-export default { fingerprint };

@@ -91,5 +91,3 @@ export function createSettingsAsk(queueSend: QueueSendFn, gaveUp?: () => void): 
     },
   };
 }
-
-export default { createSettingsAsk, SETTINGS_ASK_RETRIES, SETTINGS_ASK_RETRY_MS };

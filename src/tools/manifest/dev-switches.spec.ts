@@ -13,7 +13,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, test } from 'vitest';
 import { tempDir } from '../../ts/testing/temp-dir.ts';
-import { DEFAULTS, devDefines, isDevDefine, readDate, readDevHarness, switchesFor, unitDevDefines } from './dev-switches.ts';
+import { DEFAULTS, devDefines, isDevDefine, readDate, readDevHarness, switchesFor, unitDevSwitches } from './dev-switches.ts';
 
 const FILE = 'mosaic/paf.dev.config.json';
 
@@ -208,9 +208,12 @@ describe('a face entry over the top of the file', () => {
   });
 });
 
-describe('unitDevDefines', () => {
+describe('unitDevSwitches', () => {
   /** The faces of a family whose one committed file holds every face's harness. */
   const MOSAIC = () => ['gridlock', 'sidereel'];
+
+  /** The C defines a build of the face gets, as the manifest build writes them. */
+  const unitDevDefines = (unit: string, face: string, dev: boolean, faces?: () => string[]) => devDefines(unitDevSwitches(unit, face, dev, faces));
 
   /** The framework checked out on its own has neither file, and its fixtures still have to build. */
   test('gives DEV_MODE 0 for a folder with neither file', () => {

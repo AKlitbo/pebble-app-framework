@@ -41,7 +41,6 @@ export const PARTS = [
   'page-label',
   // the bottom bar
   'tab-bar',
-  'tab-strip',
   'tab',
   'tab-number',
   'tab-icon',

@@ -3,10 +3,6 @@
  * in a face's src/pkjs, so the framework never imports from a face.
  */
 
-/** A value Clay stores for a setting: a single value, or the { value } wrapper Clay
- * puts around some component values. */
-export type ClayValue = string | number | boolean | { value: string | number | boolean };
-
 /** One choice a select or radio group offers: its label and the value Clay stores. */
 export type ClayOption = { label: string; value: string | number };
 

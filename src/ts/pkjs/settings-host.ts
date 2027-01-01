@@ -573,5 +573,3 @@ export function createSettingsHost(options: SettingsHostOptions): SettingsHost {
     },
   };
 }
-
-export default { createSettingsHost, isHostRequest, COMMIT_WAIT_MS, PAGE_SILENT_MS, PREVIEW_GAP_MS, KEEP_ALIVE_MS, OPEN_WAIT_MS, UNCOMMITTED_KEY };

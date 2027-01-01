@@ -24,7 +24,7 @@ interface Props {
 export function TabBar({ tabs, current, onGo }: Props) {
   return (
     <nav class="tab-bar" data-part="tab-bar" aria-label="Pages">
-      <div class="tab-bar-tabs" data-part="tab-strip" style={{ gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))` }}>
+      <div class="tab-bar-tabs" style={{ gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))` }}>
         {tabs.map((tab, index) => {
           const badge = tab.badge && tab.badge.count > 0 ? tab.badge : null;
 

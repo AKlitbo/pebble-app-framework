@@ -191,5 +191,3 @@ export function createDedupedSender(queueSend: QueueSendFn, label: string, onFai
     },
   };
 }
-
-export default { createSendQueue, createDedupedSender, SEND_RETRIES, SEND_RETRY_MS, SEND_WATCHDOG_MS };

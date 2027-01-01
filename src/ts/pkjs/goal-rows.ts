@@ -279,27 +279,3 @@ export function goalRows(options: GoalRowsOptions = {}): ClayConfigItem[] {
 function withCapabilities(row: ClayConfigItem, capabilities?: string[]): ClayConfigItem {
   return capabilities ? { ...row, capabilities: capabilities } : row;
 }
-
-export default {
-  GOAL_STEPS,
-  GOAL_CALORIES,
-  GOAL_SLEEP_HOURS,
-  GOAL_ACTIVE_MINUTES,
-  GOAL_HR_LIMITS,
-  GOAL_DISTANCES,
-  GOAL_VIBE_OPTIONS,
-  GOAL_VIBE_CUSTOM_OPTION,
-  GOAL_VIBE_CUSTOM_MAX_LENGTH,
-  activityHeading,
-  stepGoalRow,
-  distanceGoalRow,
-  distanceUnitRow,
-  calorieGoalRow,
-  activityGoalRow,
-  sleepHeading,
-  sleepGoalRow,
-  heartHeading,
-  heartRateLimitRow,
-  goalAlertRows,
-  goalRows,
-};

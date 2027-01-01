@@ -172,5 +172,3 @@ export function searchPlaces(text: string, timeZone: boolean, request: RequestFn
     });
   });
 }
-
-export default { searchPlaces, placeChoices, zoneChoices, PLACE_SEARCH_COUNT, PLACE_SEARCH_ZONE_WAIT_MS };

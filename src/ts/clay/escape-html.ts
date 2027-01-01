@@ -20,5 +20,3 @@ export function escapeHtml(text: string): string {
 
   return text.replace(/[&<>"'$]/g, (character) => entities[character]);
 }
-
-export default { escapeHtml };

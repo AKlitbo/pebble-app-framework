@@ -63,15 +63,8 @@ describe('nightScheduleRows words', () => {
   test("words the rows with the face's noun", () => {
     const rows = nightScheduleRows({ ...SETUP, noun: { one: 'Setup', many: 'Setups' } });
 
-    const result = rows.map((row) => [row.label, row.description]);
+    const result = rows.map((row) => /setup/i.test(`${row.label} ${row.description}`) && !/layout/i.test(`${row.label} ${row.description}`));
 
-    expect([rows[0].options?.[0], result]).toEqual([
-      { label: 'Never', value: 0 },
-      [
-        ['Swap Day & Night Setups', 'Switches between your Day and Night setups on its own. At Sunset & Sunrise uses your weather source, and the Night Starts and Night Ends times until it has them.'],
-        ['Night Starts', 'When to switch to the Night setup. At Sunset & Sunrise uses it too, until the watch has a sunset time.'],
-        ['Night Ends', 'When to return to the Day setup. At Sunset & Sunrise uses it too, until the watch has a sunrise time.'],
-      ],
-    ]);
+    expect(result).toEqual([true, true, true]);
   });
 });

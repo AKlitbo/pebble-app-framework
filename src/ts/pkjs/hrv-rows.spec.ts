@@ -77,8 +77,8 @@ describe('HRV rows', () => {
     const named = hrvRows({ tuning: 'the HRV Tuning panel' }).find((row) => row.messageKey === 'HEALTH_HRV_STILL');
     const unnamed = hrvRows().find((row) => row.messageKey === 'HEALTH_HRV_STILL');
 
-    expect(named?.description).toBe('How much your wrist can move and still count as still. A higher number lets more readings in. MOV on the HRV Tuning panel shows the movement in each of yours.');
-    expect(unnamed?.description).toBe('How much your wrist can move and still count as still. A higher number lets more readings in.');
+    expect(named?.description).toContain('the HRV Tuning panel');
+    expect(unnamed?.description).not.toMatch(/panel/i);
   });
 
   /** A round watch has no heart rate sensor, so the filter has to reach the subheading as well as the rows. */

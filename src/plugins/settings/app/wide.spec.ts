@@ -6,7 +6,7 @@
  * sticking. The code reads the same edge to keep the preview at its full size there and to take the pin away.
  * Kept apart, the two drift, and a window between their edges shrinks a preview that no longer sticks or shows
  * Pinned over a watch that scrolls away. What is worth pinning is that the code's query is the one the
- * stylesheets' `short` and `tall` rules use, and that only a phone tall enough can pin.
+ * stylesheets' `short` rule uses, and that only a phone tall enough can pin.
  */
 
 import fs from 'node:fs';
@@ -30,14 +30,6 @@ describe('SHORT_QUERY', () => {
     const result = mixinQuery('short');
 
     expect(result).toBe(SHORT_QUERY);
-  });
-
-  /** The tall rule is the other side of the same edge, so no window height falls between the two. */
-  test('meets the tall rule at 500 px', () => {
-    const result = mixinQuery('tall');
-
-    expect(result).toBe('(min-height: 500px)');
-    expect(SHORT_QUERY).toBe('(max-height: 499.98px)');
   });
 });
 

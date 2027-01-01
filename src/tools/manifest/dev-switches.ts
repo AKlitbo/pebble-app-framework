@@ -430,19 +430,6 @@ function readUnitFiles(unit: string, configLabel: string): UnitFiles {
 }
 
 /**
- * The C defines for a build of one face, from `--dev` and the unit's paf.dev.config.json.
- *
- * @param unit The unit's folder.
- * @param face The face being built, by the name `paf build` takes.
- * @param dev Whether the build was asked for with `--dev`.
- * @param faces Gives the names of the unit's faces, the repo's own by default. Only asked when the file has an entry.
- * @return Only `DEV_MODE` 0 without `--dev`, and with it the dev mode and the face's clock and walk.
- */
-export function unitDevDefines(unit: string, face: string, dev: boolean, faces: () => string[] = listFaceNames): Record<string, number> {
-  return devDefines(unitDevSwitches(unit, face, dev, faces));
-}
-
-/**
  * What a build of one face runs with, from `--dev` and the unit's paf.dev.config.json.
  *
  * Settings left in the plugin's block in paf.config.json stop every build, since the build reads none

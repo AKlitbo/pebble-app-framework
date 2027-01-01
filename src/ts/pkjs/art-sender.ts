@@ -112,5 +112,3 @@ export function artSizeFrom(size: unknown, cap: number): ImageSize | null {
 
   return { w: Math.min(cap, sides[0]), h: Math.min(cap, sides[1]) };
 }
-
-export default { createArtSender, artSizeFrom };

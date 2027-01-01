@@ -17,7 +17,7 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, test, expect } from 'vitest';
-import { conditionCode, listedPlacesFrom, listWeatherPlaces, locationInstance, placesFrom, SHORT_LABELS, WEATHER_LOCATION_SOURCE, weatherLocations } from './weather';
+import { conditionCode, fetchablePlaces, listedPlacesFrom, listWeatherPlaces, locationInstance, SHORT_LABELS, WEATHER_LOCATION_SOURCE } from './weather';
 import { DEFAULT_UNITS } from './preferences';
 import { SHORT_TEXT_MAX } from './short-text';
 import conditions from '../weather/conditions';
@@ -434,32 +434,6 @@ function servedPlace(key: string, name: string, coords: typeof DELHI | null, cur
   };
 }
 
-describe('weatherLocations', () => {
-  /**
-   * The Pebble app shows the first place on the watch, so the order has to stay the wearer's. A current
-   * location with no fix yet has no coordinates and cannot be fetched this run.
-   */
-  test('keeps the wearer order and leaves out a place with no coordinates', async () => {
-    const update = { instances: [servedPlace('b', 'Here', null, true), servedPlace('a', 'Delhi', DELHI), servedPlace('c', 'Honolulu', HONOLULU)] };
-
-    const result = (await weatherLocations(placesPebble(update))).places;
-
-    expect(result).toEqual([
-      { key: 'a', name: 'Delhi', lat: DELHI.lat, lon: DELHI.lon, current: false },
-      { key: 'c', name: 'Honolulu', lat: HONOLULU.lat, lon: HONOLULU.lon, current: false },
-    ]);
-  });
-
-  /** Without the subscription the Pebble app never runs the plugin again when the wearer changes the list. */
-  test('subscribes to the places', async () => {
-    const pebble = placesPebble({ instances: [] });
-
-    await weatherLocations(pebble);
-
-    expect(pebble.subscribed).toEqual([{ category: 'preferences', item: 'weather_location', plugin: '00000000-0000-0000-0001-000000000009' }]);
-  });
-});
-
 describe('listWeatherPlaces', () => {
   /**
    * The first place is the one the watch shows, so a list out of the wearer's order puts the wrong city
@@ -504,6 +478,15 @@ describe('listWeatherPlaces', () => {
 
     expect(pebble.subscribed).toEqual([]);
   });
+
+  /** Without the subscription the Pebble app never runs the plugin again when the wearer changes the list. */
+  test('subscribes to the places when asked to', async () => {
+    const pebble = placesPebble({ instances: [] });
+
+    await listWeatherPlaces(pebble, { subscribe: true });
+
+    expect(pebble.subscribed).toEqual([{ category: 'preferences', item: 'weather_location', plugin: '00000000-0000-0000-0001-000000000009' }]);
+  });
 });
 
 describe('listedPlacesFrom', () => {
@@ -514,7 +497,7 @@ describe('listedPlacesFrom', () => {
   test('lists a keyed place with no properties yet, with no name and not located', () => {
     const update = { instances: [{ instanceId: 'here' }, servedPlace('a', 'Delhi', DELHI)] } as SourceEnvelope;
 
-    const result = [listedPlacesFrom(update), placesFrom(update).map((place) => place.key)];
+    const result = [listedPlacesFrom(update), fetchablePlaces(listedPlacesFrom(update)).map((place) => place.key)];
 
     expect(result).toEqual([
       [

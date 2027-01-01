@@ -248,5 +248,3 @@ export function settingsPageUrl(clay: PreviewClay, loaders: PreviewLoaders): str
     clay.config = page;
   }
 }
-
-export default { hasPicture, picturesForWatch, takePreviewLoaders, pageForWatch, watchPlatform, settingsPageUrl };

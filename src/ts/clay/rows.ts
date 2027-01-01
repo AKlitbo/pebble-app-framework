@@ -267,5 +267,3 @@ export function rowTypes(items: ClayConfigItem[], into: string[] = []): string[]
 export function typesWithoutComponent(page: ClayConfigItem[], components: Record<string, unknown>): string[] {
   return rowTypes(page).filter((type) => type !== 'section' && !(type in components));
 }
-
-export default { allItems, conditionsOf, dropRow, dropRows, findRow, footIndex, listHolding, rowTypes, settleConditions, typesWithoutComponent };

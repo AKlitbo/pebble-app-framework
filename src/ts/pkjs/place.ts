@@ -103,5 +103,3 @@ export function readPlace(saved: unknown): SavedPlace | null {
 
   return place;
 }
-
-export default { readPlace, validCoord };

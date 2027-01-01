@@ -1,6 +1,7 @@
 /**
  * The Settings page: a card for each section the face's own pages leave to it, then the Backup card. A face
- * picks the sections, puts them in order with `inSettingsOrder`, and lists the page under its tabs.
+ * picks the sections and lists the page under its tabs, and the page draws them in the order
+ * `inSettingsOrder` gives, the same on every face.
  */
 
 import { BackupCard } from '../../backup/backup-card.tsx';
@@ -10,9 +11,10 @@ import { useShell } from '../../context';
 import type { Section as PageSection } from '../page';
 import { SettingsRows } from '../settings-rows/settings-rows.tsx';
 import { rowsShown } from '../settings-rows/settings-rows.ts';
+import { inSettingsOrder } from './settings-order.ts';
 
 interface Props<F> {
-  /** The sections to draw, in order. */
+  /** The sections to draw, in page order, which the page puts in the Settings page's order. */
   sections: readonly PageSection[];
   /** The face a backup belongs to and its groups, for the Backup card. */
   backup: CardSetup<F>;
@@ -27,7 +29,7 @@ interface Props<F> {
 export function SettingsPage<F>({ sections, backup }: Props<F>) {
   return (
     <>
-      {sections.map((section) => (
+      {inSettingsOrder(sections).map((section) => (
         <SettingsCard key={section.id} section={section} />
       ))}
       <BackupCard {...backup} />

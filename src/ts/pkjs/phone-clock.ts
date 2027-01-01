@@ -69,5 +69,3 @@ export function phoneMidnight(day: number, offsetAt: PhoneOffset = phoneOffsetMi
 
   return utcMidnight - offsetAt(guess * 1000) * 60;
 }
-
-export default { phoneOffsetMinutes, phoneDayOf, phoneDayNumber, phoneMidnight };

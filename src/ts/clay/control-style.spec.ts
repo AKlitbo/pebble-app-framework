@@ -7,8 +7,8 @@
  */
 
 import { describe, test, expect } from 'vitest';
-import controlStyle from './control-style';
-import calloutStyle from './callout-style';
+import * as controlStyle from './control-style';
+import * as calloutStyle from './callout-style';
 
 const RULES = Object.entries({ ...controlStyle, ...calloutStyle });
 

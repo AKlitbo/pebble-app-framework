@@ -212,5 +212,3 @@ export function zoneSearch(offsetOf: (zone: string) => number, listZones: boolea
 
   return { matches: matches, offsetText: offsetText, rowText: rowText, value: value };
 }
-
-export default { zoneSearch };

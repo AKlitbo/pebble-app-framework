@@ -87,5 +87,3 @@ export function finishRound(state: RoundState, round: number): boolean {
 
   return true;
 }
-
-export default { createRound, startRound, roundIsCurrent, shutOutRound, finishRound };

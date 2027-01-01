@@ -20,5 +20,3 @@ export function intlUsable(): boolean {
     return false;
   }
 }
-
-export default { intlUsable };

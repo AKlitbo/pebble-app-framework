@@ -14,5 +14,3 @@ export const CALLOUT_BOX = 'position: relative; margin: 0.7rem 0 0.15rem; paddin
 
 /** The badge, written as the box's :before, a "!" in a ring. */
 export const CALLOUT_BADGE = 'content: "!"; position: absolute; left: 0.6rem; top: 0.65rem; width: 1.15em; height: 1.15em; border: 1px solid var(--pf-note-accent, #ff4700); border-radius: 50%; color: var(--pf-note-accent, #ff4700); font-size: 0.95em; font-weight: 700; line-height: 1.1em; text-align: center;';
-
-export default { CALLOUT_BOX, CALLOUT_BADGE };

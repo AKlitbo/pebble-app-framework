@@ -977,21 +977,6 @@ function defaultsOf(reads: Map<string, ReadDefault[]>): PageDefaults {
 }
 
 /**
- * Each default the page opens with, by message key, as the C the header writes for it.
- *
- * It reads each control on the page that opens, after the features' page hooks, so a provider
- * picker's default is the one the face's providers list gave it. A control with no default of its
- * own gives what Clay opens it on, as opensOn works out. A key with two defaults, across its controls
- * or the platforms, takes the first, and checkPage stops the build on it before the header is written.
- *
- * @param pages The page on each platform, as the phone opens it.
- * @return Each default by message key.
- */
-export function pageDefaults(pages: unknown[][]): PageDefaults {
-  return defaultsOf(readsByKey(pages.flatMap((page, index) => readControls(page, String(index)))));
-}
-
-/**
  * Works out what the build writes into page/settings_page.h from the loaded pages, walking each page once.
  *
  * The face's page is loaded once for each platform it targets, and each key takes its largest count

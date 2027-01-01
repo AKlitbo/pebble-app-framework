@@ -98,5 +98,3 @@ export const WIND_UNIT_OPTIONS: ClayOption[] = [
   { label: 'Knots (kts)', value: 2 },
   { label: 'Metres/second (m/s)', value: 3 },
 ];
-
-export default { select, heading, toggle, VIBE_OPTIONS, WIND_UNIT_OPTIONS };

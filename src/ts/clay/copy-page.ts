@@ -26,5 +26,3 @@ export function copyPage<T>(value: T): T {
 
   return value;
 }
-
-export default { copyPage };

@@ -33,5 +33,3 @@ export function keepPluginTexts(texts: PluginTextOverrides | undefined): void {
 export function pluginTexts(): PluginTextOverrides {
   return held;
 }
-
-export default { keepPluginTexts, pluginTexts };

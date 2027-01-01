@@ -408,5 +408,3 @@ export function faceProvidersFor(written: WrittenProviders): FaceProviders {
 
   return { lists, start, narrow, defaults: fillDefaults, settle, page };
 }
-
-export default { faceProvidersFor };

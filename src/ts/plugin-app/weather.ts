@@ -529,25 +529,14 @@ export function listedPlacesFrom(envelope: SourceEnvelope | null | undefined): L
 }
 
 /**
- * The places of a listing that can be fetched, in its order, without the `located` mark, as
- * `weatherLocations` hands them back.
+ * The places of a listing that can be fetched, in its order, without the `located` mark. A place with
+ * no coordinates, such as a current location the phone has no fix for yet, is left out.
  *
  * @param listed Places as `listWeatherPlaces` reads them.
  * @return The places that have coordinates.
  */
 export function fetchablePlaces(listed: ListedWeatherPlace[]): WeatherPlace[] {
   return listed.flatMap(({ located, ...place }) => (located ? [place as WeatherPlace] : []));
-}
-
-/**
- * The places in a `preferences/weather_location` update, in the wearer's order. A place with no
- * coordinates, such as a current location the phone has no fix for yet, is left out.
- *
- * @param envelope The update, which may be missing or carry anything.
- * @return The places that can be fetched.
- */
-export function placesFrom(envelope: SourceEnvelope | null | undefined): WeatherPlace[] {
-  return fetchablePlaces(listedPlacesFrom(envelope));
 }
 
 /**
@@ -564,7 +553,7 @@ export function placesFrom(envelope: SourceEnvelope | null | undefined): Weather
  * reason, or `NO_REASON` when the refusal names none.
  *
  * @param pebble The plugin runtime's `Pebble`.
- * @param options Set `subscribe` to also subscribe to the list, as `weatherLocations` does, so the Pebble app runs the plugin again when the wearer changes it.
+ * @param options Set `subscribe` to also subscribe to the list, so the Pebble app runs the plugin again when the wearer changes it.
  * @return Every place in the wearer's order, and the reason when the read failed.
  */
 export async function listWeatherPlaces(pebble: PluginPebble, options: { subscribe?: boolean } = {}): Promise<{ places: ListedWeatherPlace[]; error?: string }> {
@@ -577,22 +566,4 @@ export async function listWeatherPlaces(pebble: PluginPebble, options: { subscri
   } catch (error) {
     return { places: [], error: failureReason(error) };
   }
-}
-
-/**
- * Reads the wearer's places from the Pebble app's built-in Preferences plugin.
- *
- * It subscribes to them as well, so the Pebble app runs the plugin again when the wearer changes the
- * list. Naming the built-in by its uuid reaches it whichever plugin the wearer prefers. A place with
- * no coordinates is left out, as `placesFrom` leaves it. A read the Pebble app refuses, such as one
- * before the wearer allows Location, hands back no places and the reason, or `NO_REASON` when the
- * refusal names none.
- *
- * @param pebble The plugin runtime's `Pebble`.
- * @return The places in the wearer's order, and the reason when the read failed.
- */
-export async function weatherLocations(pebble: PluginPebble): Promise<{ places: WeatherPlace[]; error?: string }> {
-  const listed = await listWeatherPlaces(pebble, { subscribe: true });
-
-  return { ...listed, places: fetchablePlaces(listed.places) };
 }

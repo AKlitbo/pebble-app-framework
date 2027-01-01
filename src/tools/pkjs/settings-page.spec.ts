@@ -47,7 +47,6 @@ import {
   loadSettingsPage,
   messageKeysFrom,
   messageKeysOf,
-  pageDefaults,
   pageFacts,
   platformsOf,
   sandboxFingerprint,
@@ -225,7 +224,12 @@ function check(pages: CheckedPage[], appinfo: AppinfoFacts): void {
   checkPage('my-face', pages, pageFacts(pages), appinfo);
 }
 
-describe('pageDefaults', () => {
+/** The defaults the header writes for one page on emery. */
+function defaultsOn(page: unknown[]): Record<string, string> {
+  return pageFacts([{ platform: 'emery', clay: { config: page } }]).defaults;
+}
+
+describe('pageFacts defaults', () => {
   /**
    * The watch's fields take a number or a string. Clay saves a select as text, so a choice of "3" has
    * to reach a choice field as 3, and a toggle's true as 1.
@@ -240,7 +244,7 @@ describe('pageDefaults', () => {
       { type: 'input', messageKey: 'WEATHER_API_KEY', defaultValue: '1234' },
     ];
 
-    const result = pageDefaults([page]);
+    const result = defaultsOn(page);
 
     expect(result).toEqual({
       CONNECTION_BLUETOOTH_ICON: '0',
@@ -259,7 +263,7 @@ describe('pageDefaults', () => {
   test('escapes text so the C string holds exactly the page\'s bytes', () => {
     const page = [{ type: 'input', messageKey: 'CLOCK_LABEL', defaultValue: 'a"b\\c??d é' }];
 
-    const result = pageDefaults([page]).CLOCK_LABEL;
+    const result = defaultsOn(page).CLOCK_LABEL;
 
     expect(result).toBe('"a\\"b\\\\c\\?\\?d \\303\\251"');
   });
@@ -272,7 +276,7 @@ describe('pageDefaults', () => {
       { ...select('SLOT_MODE[1]', [0, 1]), defaultValue: 1 },
     ];
 
-    const result = pageDefaults([page]);
+    const result = defaultsOn(page);
 
     expect(result).toEqual({});
   });
@@ -293,7 +297,7 @@ describe('pageDefaults', () => {
       select('HEALTH_GOAL_VIBE', ['', 'S', 'L']),
     ];
 
-    const result = pageDefaults([page]);
+    const result = defaultsOn(page);
 
     expect(result).toEqual({ APPEARANCE_QUIET_TIME_ICON: '0', WEATHER_API_KEY: '""', APPEARANCE_ACCENT: '0', HEALTH_GOAL_VIBE: '""' });
   });
@@ -305,7 +309,7 @@ describe('pageDefaults', () => {
   test('writes a shared entry\'s default in its field\'s type whatever control gives it', () => {
     const page = [{ type: 'hiddenStore', messageKey: 'APPEARANCE_THEME', defaultValue: '2' }, { type: 'hiddenStore', messageKey: 'LAYOUT_NIGHT', defaultValue: '0' }];
 
-    const result = pageDefaults([page]);
+    const result = defaultsOn(page);
 
     expect(result).toEqual({ APPEARANCE_THEME: '2', LAYOUT_NIGHT: '"0"' });
   });
