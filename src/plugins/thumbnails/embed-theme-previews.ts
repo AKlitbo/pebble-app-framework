@@ -626,7 +626,7 @@ export function encodePreviews(face: string): BuiltPreviews {
  * @param face The face to build the theme-preview assets for.
  */
 export function build(face: string): void {
-  if (!hasClayPage(face)) {
+  if (!hasClayPage(face, 'theme previews')) {
     console.log(noClayPageLine(face, 'theme previews'));
     return;
   }

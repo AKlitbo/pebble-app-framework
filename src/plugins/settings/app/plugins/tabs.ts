@@ -5,10 +5,10 @@
  */
 
 import type { Tab } from '../components/tab-bar/tab-bar.ts';
-import type { ShellAction, ShellState } from '../store/shell';
+import type { ShellState } from '../store/shell';
 import type { PanelCatalogue } from '../../../../ts/readings/plugin-panels';
 import { unplacedPicks } from './budget';
-import type { PluginPageAction, PluginPageState } from './page-state';
+import type { PluginPageState } from './page-state';
 import { PLUGINS_PAGE } from './ports';
 import type { PluginPorts } from './ports';
 
@@ -45,6 +45,12 @@ export function withPluginsBadge(tabs: readonly Tab[], waiting: number): Tab[] {
 }
 
 /**
+ * The actions a tab tap sends: the sheet closing, the plugin editor closing, and a page opening. Each fits both
+ * the shell's actions and the plugin page's, so a face's own action list takes them as they are.
+ */
+export type PluginTabAction = { type: 'sheet'; sheet: null } | { type: 'edit'; id: null } | { type: 'page'; page: string | null };
+
+/**
  * What a tap on a tab of the bottom bar does on a face with Plugin panels, for the frame's `tabActions`. A
  * sheet closes first. The plugin editor closes, so Plugins lands on its list, and any other tab opens its page
  * in the editor's place. A tap on the tab already showing does nothing. The editor's leave check runs before
@@ -55,8 +61,8 @@ export function withPluginsBadge(tabs: readonly Tab[], waiting: number): Tab[] {
  * @param to The tab's page, or null for home.
  * @return The actions to send, in order.
  */
-export function pluginTabActions<F, C>(state: Pick<ShellState<F, C>, 'page' | 'sheet'> & Pick<PluginPageState<unknown, unknown>, 'editing' | 'editFrom'>, to: string | null): (ShellAction<F, C> | PluginPageAction<unknown, unknown>)[] {
-  const actions: (ShellAction<F, C> | PluginPageAction<unknown, unknown>)[] = [];
+export function pluginTabActions(state: Pick<ShellState<unknown, unknown>, 'page' | 'sheet'> & Pick<PluginPageState<unknown, unknown>, 'editing' | 'editFrom'>, to: string | null): PluginTabAction[] {
+  const actions: PluginTabAction[] = [];
 
   if (state.sheet) {
     actions.push({ type: 'sheet', sheet: null });

@@ -29,7 +29,7 @@ export async function checkThemePreviews(): Promise<string[]> {
 
   for (const face of listFaceNames()) {
     await checkFace(face, problems, () => {
-      if (!hasClayPage(face)) {
+      if (!hasClayPage(face, 'theme previews')) {
         return;
       }
 

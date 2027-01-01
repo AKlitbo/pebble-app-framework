@@ -27,30 +27,9 @@ function cssPx(name: string): number {
   return parseFloat(getComputedStyle(document.documentElement).getPropertyValue(name)) || 0;
 }
 
-/**
- * The part of the window a menu can show in: the box of whatever it scrolls inside, since that cuts off
- * anything past its edges, or the window when nothing does. Outside a sheet the top bar and the bottom bar
- * ride over the page, so the room stops at both. A sheet sits over both bars, so inside one it does not.
- */
-function roomFor(element: HTMLElement): { top: number; bottom: number } {
-  let room = { top: 0, bottom: window.innerHeight };
-
-  for (let parent = element.parentElement; parent; parent = parent.parentElement) {
-    const overflow = getComputedStyle(parent).overflowY;
-
-    if (overflow === 'auto' || overflow === 'scroll' || overflow === 'hidden') {
-      const box = parent.getBoundingClientRect();
-
-      room = { top: box.top, bottom: box.bottom };
-      break;
-    }
-  }
-
-  if (element.closest('[role="dialog"]')) {
-    return room;
-  }
-
-  return { top: Math.max(room.top, cssPx('--bars-only')), bottom: Math.min(room.bottom, window.innerHeight - cssPx('--sa-tab-bar-height')) };
+/** The part of the window a menu can show in: between the top bar and the bottom bar, which ride over the page. */
+function roomFor(): { top: number; bottom: number } {
+  return { top: cssPx('--bars-only'), bottom: window.innerHeight - cssPx('--sa-tab-bar-height') };
 }
 
 /**
@@ -79,7 +58,7 @@ export function useMoreMenu() {
 
     const margin = parseFloat(getComputedStyle(shown).marginTop) || 0;
 
-    setUp(opensUp(button.current.getBoundingClientRect(), shown.offsetHeight + margin, roomFor(shown)));
+    setUp(opensUp(button.current.getBoundingClientRect(), shown.offsetHeight + margin, roomFor()));
   }, [open]);
 
   useEffect(() => {

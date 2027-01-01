@@ -3,7 +3,7 @@
  * the watch in a column on the left with the page beside it. A phone, even on its side, keeps the phone
  * layout.
  *
- * The query lives only here. The stylesheets key off the `is-desk` class `followWide` puts on `<html>`, so
+ * The wide query lives only here. The stylesheets key off the `is-desk` class `followWide` puts on `<html>`, so
  * nothing has to be kept in step with it.
  */
 
@@ -33,21 +33,31 @@ export function followWide(): void {
 }
 
 /**
- * Whether the window is wide, drawn again as the window changes size.
+ * Whether the window matches a media query, drawn again as the window changes size.
  *
- * @return True for the wide layout.
+ * @param query The media query.
+ * @return True while it matches.
  */
-export function useWide(): boolean {
-  const [wide, setWide] = useState(isWide);
+export function useMedia(query: string): boolean {
+  const [matches, setMatches] = useState(() => window.matchMedia(query).matches);
 
   useEffect(() => {
-    const check = () => setWide(isWide());
+    const check = () => setMatches(window.matchMedia(query).matches);
 
     window.addEventListener('resize', check);
     check();
 
     return () => window.removeEventListener('resize', check);
-  }, []);
+  }, [query]);
 
-  return wide;
+  return matches;
+}
+
+/**
+ * Whether the window is wide, drawn again as the window changes size.
+ *
+ * @return True for the wide layout.
+ */
+export function useWide(): boolean {
+  return useMedia(WIDE_QUERY);
 }

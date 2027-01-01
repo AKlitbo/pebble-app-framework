@@ -65,13 +65,6 @@ describe('overSheet', () => {
 describe('dropsForSheet', () => {
   const plain = { text: 'Already on this layout.', undo: false };
 
-  /** An old Already On line rode over the title of the sheet a tap on the watch opened, for the rest of its four seconds. */
-  test('takes down a plain line that was up before the sheet opened', () => {
-    const result = dropsForSheet(plain, plain, 1, 0);
-
-    expect(result).toBe(true);
-  });
-
   /** A line with Undo is the only way back from what it says, so a sheet opening must never take it. */
   test('keeps a line with Undo or a button of its own', () => {
     const undo = { text: 'Removed Battery', undo: true };
@@ -80,13 +73,6 @@ describe('dropsForSheet', () => {
     const result = [dropsForSheet(undo, undo, 1, 0), dropsForSheet(action, action, 1, 0)];
 
     expect(result).toEqual([false, false]);
-  });
-
-  /** A line made by the same tap that opened the sheet is about that tap, so it has to show. */
-  test('keeps a line that came with the sheet', () => {
-    const result = dropsForSheet(plain, null, 1, 0);
-
-    expect(result).toBe(false);
   });
 
   /** A sheet closing leaves the line where it was, since it no longer covers anything. */

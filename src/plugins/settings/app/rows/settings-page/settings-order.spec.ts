@@ -8,7 +8,7 @@
 
 import { describe, expect, test } from 'vitest';
 import type { Section } from '../page';
-import { inSettingsOrder } from './settings-page';
+import { inSettingsOrder } from './settings-order';
 
 /** A section with no rows, by its id. */
 function section(id: string): Section {

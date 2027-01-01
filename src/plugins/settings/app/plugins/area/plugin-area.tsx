@@ -6,7 +6,6 @@
  */
 
 import { memo } from 'preact/compat';
-import { useEffect, useState } from 'preact/hooks';
 import type { PanelDef } from '../../../../../ts/readings/plugin-panels';
 import { fitBox } from '../fit-box';
 import { sizeWords } from '../model';
@@ -20,27 +19,10 @@ import './plugin-area.scss';
 
 type Area = ReturnType<typeof usePluginArea>;
 
-// the widest a card's picture draws, so a wide panel leaves its card room for its words. a phone narrower than
-// 400 px has room for less, or a complication's name breaks mid-word beside its Edit
-const CARD_PICTURE = 140;
-const NARROW_CARD_PICTURE = 104;
-const NARROW = '(max-width: 399.98px)';
-
-/** The widest a card's picture draws in the window as it is now, drawn again as the window changes size. */
-function useCardPicture(): { width: number } {
-  const [narrow, setNarrow] = useState(() => window.matchMedia(NARROW).matches);
-
-  useEffect(() => {
-    const check = () => setNarrow(window.matchMedia(NARROW).matches);
-
-    window.addEventListener('resize', check);
-    check();
-
-    return () => window.removeEventListener('resize', check);
-  }, []);
-
-  return { width: narrow ? NARROW_CARD_PICTURE : CARD_PICTURE };
-}
+// the widest a card's picture draws, so a wide panel leaves its card room for its words
+// a phone narrower than 400 px has room for no more, or a complication's name breaks mid-word beside its Edit
+// a wider window keeps the same width, so every card looks alike whatever the window
+const CARD_PICTURE = { width: 104 };
 
 /**
  * The Plugins & Complications page for the open layout. It stays mounted under the home page once opened, so a
@@ -157,8 +139,7 @@ function PlaceButton({ id, placing, label = '+ Place', onPlace }: { id: string; 
  */
 function CardMain({ panel, title, line, on, spoken, onOpen }: { panel: PanelDef; title: string; line: string; on?: string; spoken?: string; onOpen: () => void }) {
   const { ports, face } = usePlugins();
-  const room = useCardPicture();
-  const shown = fitBox(ports.panelPx(panel.size, face), room, 1);
+  const shown = fitBox(ports.panelPx(panel.size, face), CARD_PICTURE, 1);
 
   return (
     <button type="button" class="plugin-area-card-main" aria-label={spoken ? spoken + ', ' + line : undefined} onClick={onOpen}>

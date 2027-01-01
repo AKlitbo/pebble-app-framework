@@ -90,6 +90,15 @@ function phoneStorage(): CopyStorage | null {
   return typeof localStorage === 'undefined' ? null : localStorage;
 }
 
+/** A saved source's instances, dropping any that is not one and reading one with no values as having none. */
+function savedInstances(instances: unknown): CopiedInstance[] {
+  const saved = (Array.isArray(instances) ? instances : []) as (Partial<CopiedInstance> | null)[];
+
+  return saved
+    .filter((instance): instance is Partial<CopiedInstance> => Boolean(instance) && typeof instance === 'object')
+    .map((instance) => (instance.values && typeof instance.values === 'object' ? instance : { ...instance, values: {} }) as CopiedInstance);
+}
+
 /**
  * Reads the copy, falling back to empty for anything that does not look like one.
  *
@@ -104,15 +113,17 @@ export function loadCopy(storage: CopyStorage | null = phoneStorage()): PluginCo
       return {};
     }
 
-    // each plugin's entry is kept only when it has the shape the copy writes, so a damaged one cannot
-    // throw where the page is built
+    // each plugin's entry is kept only when it has the shape the copy writes, and each of its instances
+    // only when it is one, so a damaged one cannot throw where the page is built or on the next update
     const copy: PluginCopy = {};
 
     for (const [uuid, plugin] of Object.entries(parsed as Record<string, unknown>)) {
       const entry = plugin as Partial<CopiedPlugin> | null;
 
       if (entry && typeof entry === 'object' && entry.sources && typeof entry.sources === 'object' && !Array.isArray(entry.sources)) {
-        copy[uuid] = entry as CopiedPlugin;
+        const sources = Object.fromEntries(Object.entries(entry.sources).map(([source, instances]) => [source, savedInstances(instances)]));
+
+        copy[uuid] = { ...entry, sources } as CopiedPlugin;
       }
     }
 

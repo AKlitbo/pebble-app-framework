@@ -40,6 +40,18 @@ describe('loadCopy', () => {
 
     expect(result).toEqual(['c']);
   });
+
+  /** A saved instance with no values threw on the next update to its source, and on every one after it. */
+  test('reads a saved instance with no values as having none', () => {
+    const store: Record<string, string> = { 'readings:pluginCopy': JSON.stringify({ u: { name: 'Home', sources: { 'home/room': [{ id: 'a', name: 'Den' }] } } }) };
+    const storage = { getItem: (key: string) => store[key] ?? null, setItem: (key: string, value: string) => { store[key] = value; } };
+
+    saveCopy('u', 'Home', 'home/room', [{ id: 'a', name: '', values: { temp: '21 C' } }], storage);
+
+    const result = loadCopy(storage).u.sources['home/room'][0];
+
+    expect(result).toEqual({ id: 'a', name: 'Den', values: { temp: '21 C' }, kinds: {} });
+  });
 });
 
 describe('a moment in the copy', () => {

@@ -204,7 +204,7 @@ function noteOf<L, S extends SavedSetup<L>>(rules: SetupRules<L>, face: SetupsPa
     }
 
     case 'copySetup':
-      return notes.copied(copyName(rules, face, change.from));
+      return notes.copied(fullSetupName(rules, face, change.from));
 
     case 'clearSetup':
       return notes.cleared;
@@ -253,8 +253,16 @@ export function setupName<L, S extends SavedSetup<L>>(rules: SetupRules<L>, face
   return setup ? setup.name || rules.nameOf(setup.look) : SETUP_NOUN.one + ' ' + (index + 1);
 }
 
-/** The name the Copy button and its toast give the setup copied from: its own, or its look's longer name. */
-function copyName<L, S extends SavedSetup<L>>(rules: SetupRules<L>, face: SetupsPart<S>, index: number): string {
+/**
+ * A setup's name in full: the one the wearer gave it, or its look's longer name, so two unnamed setups whose
+ * short names match read apart. The Copy button and its toast use it, and a face's own lists can too.
+ *
+ * @param rules The face's setups.
+ * @param face The face's part.
+ * @param index The setup.
+ * @return The name, the same as `setupName` for a named or empty setup or a face with no `fullNameOf`.
+ */
+export function fullSetupName<L, S extends SavedSetup<L>>(rules: SetupRules<L>, face: SetupsPart<S>, index: number): string {
   const setup = face.setups[index];
 
   return setup && !setup.name && rules.fullNameOf ? rules.fullNameOf(setup.look) : setupName(rules, face, index);
@@ -350,7 +358,7 @@ export function setupsView<L, S extends SavedSetup<L>, F extends SetupsPart<S>>(
     nameMax: rules.nameMax,
     rows: input.rows,
     starters: rules.starters.slice(),
-    copyName: source === null ? null : copyName(rules, face, source),
+    copyName: source === null ? null : fullSetupName(rules, face, source),
     emptyHoldsNothing: true,
     close: () => dispatch({ type: 'sheet', sheet: null }),
     // the sheet stays up, so the wearer can set up each setup in turn

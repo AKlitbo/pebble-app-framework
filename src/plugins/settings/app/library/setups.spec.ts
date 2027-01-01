@@ -12,7 +12,7 @@ import { describe, expect, test } from 'vitest';
 import type { Row, Section } from '../rows/page';
 import { ROLE_NONE } from './role-library';
 import type { SavedSetup } from './setup-library';
-import { applySetupChange, pillWords, readSetupImport, setupName, setupRows, setupShareWords, setupsView } from './setups';
+import { applySetupChange, fullSetupName, pillWords, readSetupImport, setupName, setupRows, setupShareWords, setupsView } from './setups';
 import type { SetupChange, SetupRules, SetupsInput, SetupsPart } from './setups';
 
 /** A made up look: a colour, and the panels it places. */
@@ -165,6 +165,27 @@ describe('the names', () => {
     const result = [setupName(RULES, face, 0), setupName(RULES, face, 1), setupName(RULES, face, 3)];
 
     expect(result).toEqual(['Bridge', 'BLUE', 'Setup 4']);
+  });
+
+  /**
+   * Two unnamed setups on one look share the short name, so the full name has to give the longer one, while a
+   * named setup keeps its own and an empty one its number.
+   */
+  test("gives an unnamed setup its look's longer name and leaves the others as they are", () => {
+    const face = part();
+
+    const result = [fullSetupName(RULES, face, 0), fullSetupName(RULES, face, 1), fullSetupName(RULES, face, 3)];
+
+    expect(result).toEqual(['Bridge', 'BLUE with 2 panels', 'Setup 4']);
+  });
+
+  /** A face that gives no longer name still has to get one, so an unnamed setup falls back to its short name. */
+  test('falls back to the short name for a face with no longer name', () => {
+    const rules = { ...RULES, fullNameOf: undefined };
+
+    const result = fullSetupName(rules, part(), 1);
+
+    expect(result).toBe('BLUE');
   });
 
   /** The jobs read first on the pill, then the face's words for the look, and a spare setup shows its look alone. */

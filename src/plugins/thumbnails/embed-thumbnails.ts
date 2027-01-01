@@ -519,7 +519,7 @@ function writeAsset(file: string, source: string, what: string): void {
  * @param face The face to build the thumbnail assets for.
  */
 export function build(face: string): void {
-  if (!hasClayPage(face)) {
+  if (!hasClayPage(face, 'thumbnails')) {
     console.log(noClayPageLine(face, 'thumbnails'));
     return;
   }
