@@ -1,0 +1,650 @@
+/**
+ * The full backup: every setting and everything the face edits as one piece of text the wearer copies out, and
+ * an import that reads one back as one undo step.
+ *
+ * The file holds each key the way the save writes it, the same values the phone keeps, so it needs no codec of
+ * its own. Its keys sit in groups, and a group goes in all together or not at all. The face names its own
+ * groups, each with the keys it writes and the page's sections whose rows file under it, and Settings holds
+ * every other row on the page.
+ *
+ * Left out always: the keys the face names as this phone's own. A face that draws an API key row, the rows the
+ * framework's KEYED_SELECTS pairs with a provider select, has to leave it out, since a backup gets shared. It
+ * also needs an Include API Keys switch, and an import that swaps the key row when it changes the provider, or
+ * an imported provider would go out with this phone's key for another one.
+ *
+ * Nothing here draws, so the card on the Settings page is a thin view over it.
+ */
+
+import { readPlace } from '../../../../ts/pkjs/place';
+import { byteLength } from '../../../../ts/pkjs/wire';
+import type { PanelCatalogue, SlotAssignment } from '../../../../ts/readings/plugin-panels';
+import type { Page, Row } from '../rows/page';
+import type { Doc } from '../store/doc';
+import type { SettingValue } from '../store/values';
+import { joinNames } from '../words';
+
+/** What the file says it is. */
+export const BACKUP_FORMAT = 'pebble-settings-backup';
+
+/** The newest file this page reads, and the one it writes. */
+export const BACKUP_VERSION = 1;
+
+/** The group every row no face group names files under. */
+export const SETTINGS_GROUP = 'settings';
+
+/** Where a backup was made. */
+export type BackupFrom = 'phone' | 'browser';
+
+/** The face a backup belongs to. */
+export interface BackupApp {
+  uuid: string;
+  name: string;
+}
+
+/** The file as it is written. */
+export interface BackupFile {
+  format: string;
+  version: number;
+  app: BackupApp;
+  /** The watch it was made on, such as emery or gabbro. */
+  platform: string;
+  /** Where it was made: on the phone, or on the settings site in a browser. Left out reads as the phone. */
+  from?: BackupFrom;
+  groups: Record<string, Record<string, SettingValue>>;
+}
+
+/** One of the face's own groups. */
+export interface BackupGroup<F> {
+  id: string;
+  label: string;
+  /** The keys the face writes itself that the group holds, ahead of its sections' rows. */
+  keys: string[];
+  /** The ids of the page's sections whose rows file under this group rather than Settings. */
+  sections: string[];
+  /** Keys laid over the read when the backup holds this group, such as a handout its panels make stale. */
+  clears?: Record<string, SettingValue>;
+  /** Whether taking it brings the face's own panels, which starts a fresh readings handout. */
+  fresh?: boolean;
+  /**
+   * The summary's line for the group.
+   *
+   * @param read What the backup reads as.
+   * @return What taking it changes, in a sentence or two.
+   */
+  line(read: F): string;
+  /**
+   * The face's part with this group's half taken from the backup.
+   *
+   * @param face The part as it stands.
+   * @param read The part the backup reads as.
+   * @return The part with the group taken.
+   */
+  take(face: F, read: F): F;
+}
+
+/** What the backup asks of a face. */
+export interface BackupModel<F> {
+  /** The face's groups, in order. Settings follows them. */
+  groups: BackupGroup<F>[];
+  /** The keys no backup carries, whatever a row says, since they belong to this phone. */
+  local: string[];
+  /** What a backup holds, as the card says it, such as "every layout, colour, and setting". */
+  holds: string;
+  /** Why Export waits while a save is refused, ahead of the reason, such as "Export waits until your layouts can save." */
+  waits: string;
+  /**
+   * A format the face's own exports carry, such as plugin panels, so text in it pasted here is told where it
+   * goes rather than called no backup.
+   */
+  otherFormat?: { format: string; words: string };
+  /**
+   * Why one group's values cannot go in at all, which turns the whole backup away, or null when they can.
+   *
+   * @param group The group's id.
+   * @param values Its values.
+   * @return The refusal, or null.
+   */
+  refuse?(group: string, values: Record<string, SettingValue>): string | null;
+  /**
+   * A value as the file keeps it, such as a library with the phone's own stamps taken off.
+   *
+   * @param key The key.
+   * @param value The value as the save writes it.
+   * @return The value to keep.
+   */
+  exportValue?(key: string, value: SettingValue): SettingValue;
+  /**
+   * Whether a value can go in for a key the face reads itself, such as a colour string, or undefined to leave
+   * it to the key's row.
+   *
+   * @param key The key.
+   * @param value The backup's value.
+   * @return Whether it goes in, or undefined.
+   */
+  holdsValue?(key: string, value: SettingValue): boolean | undefined;
+  /**
+   * Reads values the way a fresh open reads the phone's settings, kept to what this watch can show.
+   *
+   * @param values The values as the backup would leave them.
+   * @param page The page as the phone folded it.
+   * @param platform The watch.
+   * @param catalogue The phone's plugins, or null.
+   * @return The Doc, and a note for each group on what was left out.
+   */
+  read(values: Record<string, unknown>, page: Page, platform: string, catalogue: PanelCatalogue | null): { doc: Doc<F>; notes: Record<string, string> };
+  /**
+   * What a Doc saves, so an import that changes nothing pushes no undo step.
+   *
+   * @param doc The Doc.
+   * @param last The handout the next save starts from.
+   * @return The values by key.
+   */
+  write(doc: Doc<F>, last: SlotAssignment | null): Record<string, SettingValue>;
+}
+
+/** A group as the backup files it: an id, the words the card shows, and the keys it holds on this page. */
+interface Filed {
+  id: string;
+  label: string;
+  keys: string[];
+}
+
+/** A list with each entry once, first place kept. */
+function unique(keys: string[]): string[] {
+  return keys.filter((key, index) => keys.indexOf(key) === index);
+}
+
+/**
+ * The groups in order, the face's then Settings, with the keys each holds on this page.
+ *
+ * @param model The face's backup.
+ * @param page The page as the phone folded it.
+ * @return The groups.
+ */
+export function filedGroups<F>(model: Pick<BackupModel<F>, 'groups' | 'local'>, page: Page): Filed[] {
+  const rowKeys = (wanted: (id: string) => boolean) =>
+    page.sections
+      .filter((section) => wanted(section.id))
+      .flatMap((section) => section.rows.map((row) => row.key))
+      .filter((key): key is string => Boolean(key) && !model.local.includes(key as string));
+  const named = model.groups.flatMap((group) => group.sections);
+
+  return [
+    ...model.groups.map((group) => ({ id: group.id, label: group.label, keys: unique([...group.keys, ...rowKeys((id) => group.sections.includes(id))]) })),
+    { id: SETTINGS_GROUP, label: 'Settings', keys: unique(rowKeys((id) => !named.includes(id))) },
+  ];
+}
+
+/** What to make a backup from. */
+export interface ExportInput {
+  app: BackupApp;
+  page: Page;
+  platform: string;
+  /** Every value as the save writes it, which the store works out once per change. */
+  values: Record<string, SettingValue>;
+  /** Where the backup is made, the browser for a host with no phone behind it. Left out, the phone. */
+  from?: BackupFrom;
+}
+
+/**
+ * The backup as the file holds it, before it becomes text.
+ *
+ * @param model The face's backup.
+ * @param input The face, the page, the watch, and the values.
+ * @return The file.
+ */
+export function makeBackup<F>(model: Pick<BackupModel<F>, 'groups' | 'local' | 'exportValue'>, input: ExportInput): BackupFile {
+  const groups: BackupFile['groups'] = {};
+
+  filedGroups(model, input.page).forEach((group) => {
+    const values: Record<string, SettingValue> = {};
+
+    group.keys.forEach((key) => {
+      const value = input.values[key];
+
+      if (value === undefined) {
+        return;
+      }
+
+      values[key] = model.exportValue ? model.exportValue(key, value) : value;
+    });
+
+    groups[group.id] = values;
+  });
+
+  return { format: BACKUP_FORMAT, version: BACKUP_VERSION, app: input.app, platform: input.platform, from: input.from || 'phone', groups };
+}
+
+/**
+ * The backup as the text the wearer copies.
+ *
+ * @param model The face's backup.
+ * @param input The face, the page, the watch, and the values.
+ * @return The text.
+ */
+export function exportBackup<F>(model: Pick<BackupModel<F>, 'groups' | 'local' | 'exportValue'>, input: ExportInput): string {
+  return JSON.stringify(makeBackup(model, input));
+}
+
+/** A backup read, or why it was turned away. */
+export type ReadResult = { file: BackupFile; error?: undefined } | { file?: undefined; error: string };
+
+/** The words for a text that is not a backup at all. */
+export const NOT_A_BACKUP = 'This text is not a settings backup. Copy the whole backup again, from the first { to the last }, and paste it here.';
+
+/** A group's values, keeping only those a setting can hold. */
+function readGroup(value: unknown): Record<string, SettingValue> | null {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) {
+    return null;
+  }
+
+  const values: Record<string, SettingValue> = {};
+
+  Object.entries(value as Record<string, unknown>).forEach(([key, each]) => {
+    if (typeof each === 'string' || typeof each === 'number' || typeof each === 'boolean') {
+      values[key] = each;
+    }
+  });
+
+  return values;
+}
+
+/**
+ * Reads a pasted backup, or turns it away whole: text past the most bytes a backup takes, text that is not a
+ * backup, a newer format, another face's backup, or a group the face refuses. Each refusal says why and what
+ * to do.
+ *
+ * The text is read with JSON.parse and never run. A value no setting can hold, such as a list, is dropped, and
+ * planImport checks the rest against each setting's row.
+ *
+ * @param model The face's backup.
+ * @param text What the wearer pasted.
+ * @param app The face reading it.
+ * @param most The most bytes a backup can run to.
+ * @return The file, or why it was refused.
+ */
+export function readBackup<F>(model: Pick<BackupModel<F>, 'groups' | 'otherFormat' | 'refuse'>, text: string, app: BackupApp, most: number): ReadResult {
+  let parsed: Record<string, unknown>;
+
+  if (byteLength(text) > most) {
+    return { error: 'This text runs past ' + most / 1024 + ' KB, more than any backup holds, so nothing was imported. Copy the backup again and paste only that.' };
+  }
+
+  try {
+    parsed = JSON.parse(text.trim());
+  } catch {
+    return { error: NOT_A_BACKUP };
+  }
+
+  if (parsed && typeof parsed === 'object' && model.otherFormat && parsed.format === model.otherFormat.format) {
+    return { error: model.otherFormat.words };
+  }
+
+  if (!parsed || typeof parsed !== 'object' || parsed.format !== BACKUP_FORMAT || typeof parsed.version !== 'number') {
+    return { error: NOT_A_BACKUP };
+  }
+
+  if (parsed.version > BACKUP_VERSION) {
+    return { error: 'This backup was made by a newer ' + app.name + '. Update ' + app.name + ' on your phone, then import it again.' };
+  }
+
+  const fileApp = parsed.app && typeof parsed.app === 'object' ? (parsed.app as Record<string, unknown>) : {};
+  const uuid = typeof fileApp.uuid === 'string' ? fileApp.uuid.toLowerCase() : '';
+  const fileName = typeof fileApp.name === 'string' && fileApp.name !== '' ? fileApp.name : 'another watchface';
+
+  // a test build of the face goes by the same name under its own uuid, and its settings can differ from this one's
+  if (uuid !== app.uuid.toLowerCase() && fileName === app.name) {
+    return { error: 'This backup is from a different build of ' + app.name + ', so nothing was imported. Make a backup in this build and import that.' };
+  }
+
+  if (uuid !== app.uuid.toLowerCase()) {
+    return { error: 'This backup is from ' + fileName + ', not ' + app.name + '. Import it in the settings of the watchface it came from.' };
+  }
+
+  const ids = [...model.groups.map((group) => group.id), SETTINGS_GROUP];
+  const rawGroups = parsed.groups && typeof parsed.groups === 'object' ? (parsed.groups as Record<string, unknown>) : {};
+  const groups: BackupFile['groups'] = {};
+
+  ids.forEach((group) => {
+    const values = readGroup(rawGroups[group]);
+
+    if (values) {
+      groups[group] = values;
+    }
+  });
+
+  if (ids.every((group) => !groups[group] || Object.keys(groups[group]).length === 0)) {
+    return { error: NOT_A_BACKUP };
+  }
+
+  for (const group of ids) {
+    const refused = groups[group] && model.refuse ? model.refuse(group, groups[group]) : null;
+
+    if (refused) {
+      return { error: refused };
+    }
+  }
+
+  return {
+    file: {
+      format: BACKUP_FORMAT,
+      version: parsed.version,
+      app: { uuid, name: fileName },
+      platform: typeof parsed.platform === 'string' ? parsed.platform : '',
+      from: parsed.from === 'browser' ? 'browser' : 'phone',
+      groups,
+    },
+  };
+}
+
+/** One group as the import's summary lists it. */
+export interface GroupSummary {
+  group: string;
+  label: string;
+  /** What taking it changes, in a sentence or two. */
+  line: string;
+}
+
+/** What a backup would change, worked out before anything changes. */
+export interface ImportPlan<F> {
+  file: BackupFile;
+  /** The Doc the whole backup reads as, laid over what the page has now. */
+  read: Doc<F>;
+  /** The groups the backup holds, in order. */
+  groups: GroupSummary[];
+  /** Anything worth a word before Apply, such as a backup from the other watch shape. */
+  notes: string[];
+}
+
+/** What to plan an import against. */
+export interface PlanInput<F> {
+  page: Page;
+  platform: string;
+  /** The Doc as it stands. */
+  doc: Doc<F>;
+  /** Every value as the save writes it now. */
+  values: Record<string, SettingValue>;
+  catalogue?: PanelCatalogue | null;
+}
+
+/** Whether a value is a whole number, or the text of one, from min to max. */
+function wholeIn(value: SettingValue, min: number, max: number): boolean {
+  const number = typeof value === 'number' ? value : typeof value === 'string' && /^-?\d+$/.test(value) ? Number(value) : NaN;
+
+  return Number.isInteger(number) && number >= min && number <= max;
+}
+
+/** A number an input row's attributes give, such as its maxlength, or null for none. */
+function attributeNumber(row: Row, name: string): number | null {
+  const value = Number(row.attributes?.[name]);
+
+  return row.attributes?.[name] !== undefined && row.attributes?.[name] !== '' && Number.isFinite(value) ? value : null;
+}
+
+/**
+ * Whether a row can hold a value from a backup, by the row's own definition on the page: one of a select's
+ * choices, a toggle's on or off, a colour, a place a location row reads, or text within a number input's min
+ * and max. Text past an input's maxlength is not checked here, since fitted cuts it to the maxlength. A
+ * select's choice is compared as text, since a select keeps its value as text and a default as a number. A row
+ * type with no rule here takes any value.
+ */
+function rowHolds(row: Row, value: SettingValue): boolean {
+  switch (row.type) {
+    case 'select':
+      return !row.options || row.options.length === 0 || row.options.some((option) => String(option.value) === String(value));
+
+    case 'toggle':
+      return [true, false, 0, 1, '0', '1', 'true', 'false'].includes(value);
+
+    case 'color':
+      return wholeIn(value, 0, 0xffffff);
+
+    case 'locationsearch':
+      return value === '' || (typeof value === 'string' && readPlace(value) !== null);
+
+    case 'input': {
+      const min = attributeNumber(row, 'min');
+      const max = attributeNumber(row, 'max');
+      const number = Number(value);
+
+      if (typeof value === 'boolean') {
+        return false;
+      }
+
+      return row.attributes?.type !== 'number' || value === '' || (Number.isFinite(number) && (min === null || number >= min) && (max === null || number <= max));
+    }
+
+    default:
+      return true;
+  }
+}
+
+/**
+ * A backup's value as its row keeps it: text past an input's maxlength is cut to it, and anything else comes as
+ * it is. A watch keeps a char or so past the maxlength, and a page whose box did not enforce it saved text that
+ * long, so a real backup can carry one. Cutting it keeps the wearer's text, where leaving it out would lose it
+ * on a new phone.
+ */
+function fitted(rows: Map<string, Row>, key: string, value: SettingValue): SettingValue {
+  const row = rows.get(key);
+  const most = row && row.type === 'input' ? attributeNumber(row, 'maxlength') : null;
+
+  return most !== null && typeof value === 'string' && value.length > most ? value.slice(0, most) : value;
+}
+
+/** Whether a backup's value for a key can go in: what the face says for a key it reads itself, or what its row holds. */
+function holds<F>(model: Pick<BackupModel<F>, 'holdsValue'>, rows: Map<string, Row>, key: string, value: SettingValue): boolean {
+  const own = model.holdsValue ? model.holdsValue(key, value) : undefined;
+
+  if (own !== undefined) {
+    return own;
+  }
+
+  const row = rows.get(key);
+
+  return !row || rowHolds(row, value);
+}
+
+/**
+ * A count with its noun, as "no panels", "1 panel", or "3 panels".
+ *
+ * @param amount How many.
+ * @param noun The noun for one.
+ * @return The count in words.
+ */
+export function count(amount: number, noun: string): string {
+  return (amount === 0 ? 'no' : amount) + ' ' + noun + (amount === 1 ? '' : 's');
+}
+
+/** The Settings group's line: how many settings change, and in which sections. */
+function settingsLine<F>(page: Page, keys: string[], doc: Doc<F>, read: Doc<F>): string {
+  const changed = keys.filter((key) => read.settings[key] !== undefined && String(read.settings[key]) !== String(doc.settings[key]));
+
+  if (changed.length === 0) {
+    return 'Matches the settings you have now.';
+  }
+
+  const sections = page.sections.filter((section) => section.rows.some((row) => row.key !== undefined && changed.includes(row.key))).map((section) => section.title);
+  const where = sections.length > 3 ? count(sections.length, 'section') : joinNames(sections);
+
+  return (changed.length === 1 ? '1 change' : changed.length + ' changes') + ' in ' + where + '.';
+}
+
+/** What the platforms are called in a note. */
+const SHAPES: Record<string, string> = { emery: 'square', gabbro: 'round' };
+
+/**
+ * What a backup would change, group by group, before the wearer picks.
+ *
+ * The backup's values are laid over the values the save writes now and read the way a fresh open reads the
+ * phone's settings, so a value from an older page is cleaned up the same way, and a key this page does not
+ * know is dropped. A value its row cannot hold, such as a choice a select does not offer, the wrong type, or a
+ * value the face's own read would take as nothing, is left out too, and a note says how many. Text past an
+ * input's maxlength is cut to it. The setting keeps what it has now, and the rest of its group still goes in.
+ *
+ * @param model The face's backup.
+ * @param input The page, the watch, the Doc and its values now, and the plugin catalogue.
+ * @param file The backup.
+ * @return The plan.
+ */
+export function planImport<F>(model: BackupModel<F>, input: PlanInput<F>, file: BackupFile): ImportPlan<F> {
+  const { page } = input;
+  const filed = filedGroups(model, page);
+  const merged: Record<string, unknown> = { ...input.values };
+  const rows = new Map<string, Row>();
+  let left = 0;
+
+  page.sections.forEach((section) => {
+    section.rows.forEach((row) => {
+      if (row.key && !rows.has(row.key)) {
+        rows.set(row.key, row);
+      }
+    });
+  });
+
+  const has = (group: string) => Object.keys(file.groups[group] || {}).length > 0;
+
+  filed.forEach((group) => {
+    const values = file.groups[group.id] || {};
+
+    // only the group's own keys go in, so a backup cannot set a key that belongs to this phone, a hidden store,
+    // or a key the page does not draw. an API key row the page draws is not held back here. a value its row
+    // cannot hold stays as it is now, and the rest of the group still goes in
+    group.keys.forEach((key) => {
+      if (values[key] === undefined) {
+        return;
+      }
+
+      if (!holds(model, rows, key, values[key])) {
+        left++;
+        return;
+      }
+
+      merged[key] = fitted(rows, key, values[key]);
+    });
+  });
+
+  model.groups.forEach((group) => {
+    if (has(group.id) && group.clears) {
+      Object.assign(merged, group.clears);
+    }
+  });
+
+  const opened = model.read(merged, page, input.platform, input.catalogue || null);
+  const read = opened.doc;
+  const settingsKeys = filed[filed.length - 1].keys;
+  const groups = filed.filter((group) => has(group.id)).map((group) => {
+    const own = model.groups.find((each) => each.id === group.id);
+
+    return { group: group.id, label: group.label, line: own ? own.line(read.face) : settingsLine(page, settingsKeys, input.doc, read) };
+  });
+  const notes: string[] = [];
+
+  if (file.platform && file.platform !== input.platform && SHAPES[file.platform] && SHAPES[input.platform]) {
+    notes.push('This backup was made on a ' + SHAPES[file.platform] + ' watch, so some panels may sit differently on this ' + SHAPES[input.platform] + ' one.');
+  }
+
+  model.groups.forEach((group) => {
+    if (has(group.id) && opened.notes[group.id]) {
+      notes.push(opened.notes[group.id]);
+    }
+  });
+
+  if (left > 0) {
+    notes.push(left === 1 ? '1 value in this backup is not one this page takes, so it was left out and that setting stays as it is.' : left + ' values in this backup are not ones this page takes, so they were left out and those settings stay as they are.');
+  }
+
+  if (file.from === 'browser' && has(SETTINGS_GROUP)) {
+    notes.push('This backup was made on the settings site, so Settings starts unticked and your places, units, and sources stay as they are.');
+  }
+
+  return { file, read, groups, notes };
+}
+
+/**
+ * The groups the import's summary starts with ticked. A backup made in a browser leaves Settings unticked,
+ * since its places, units, and sources are the site's own and not what the watch runs on, so designing on
+ * a computer never resets them. The wearer can still tick it.
+ *
+ * @param plan The plan the summary shows.
+ * @return The groups to tick.
+ */
+export function startTicked<F>(plan: ImportPlan<F>): string[] {
+  return plan.groups.map((each) => each.group).filter((group) => plan.file.from !== 'browser' || group !== SETTINGS_GROUP);
+}
+
+/**
+ * The Doc once the picked groups are taken from the backup. Only those groups change.
+ *
+ * A backup that would save exactly what the page saves now hands the same Doc back, so the store pushes no
+ * undo step and sends no save. The two are compared by what they write rather than field by field, since a
+ * read can give every part a fresh id.
+ *
+ * @param model The face's backup.
+ * @param page The page as the phone folded it.
+ * @param doc The Doc as it stands.
+ * @param plan The plan the summary showed.
+ * @param picked The groups the wearer ticked.
+ * @param last The handout the next save starts from, so both sides number the plugin panels alike.
+ * @return The new Doc, or the same one when nothing was picked or nothing would change.
+ */
+export function applyImport<F>(model: BackupModel<F>, page: Page, doc: Doc<F>, plan: ImportPlan<F>, picked: string[], last: SlotAssignment | null = null): Doc<F> {
+  const taking = plan.groups.map((each) => each.group).filter((group) => picked.includes(group));
+
+  if (taking.length === 0) {
+    return doc;
+  }
+
+  const filed = filedGroups(model, page);
+  const read = plan.read;
+  const settings = { ...doc.settings };
+  let next: Doc<F> = { ...doc, settings };
+
+  taking.forEach((id) => {
+    const group = filed.find((each) => each.id === id);
+    const own = model.groups.find((each) => each.id === id);
+
+    (group ? group.keys : []).forEach((key) => {
+      if (read.settings[key] !== undefined) {
+        settings[key] = read.settings[key];
+      }
+    });
+
+    if (own) {
+      next = { ...next, face: own.take(next.face, read.face) };
+    }
+  });
+
+  return sameValues(model.write(next, last), model.write(doc, last)) ? doc : next;
+}
+
+/** Whether two saves write the same value for every key, compared as text, since a select keeps its value as text. */
+function sameValues(first: Record<string, SettingValue>, second: Record<string, SettingValue>): boolean {
+  const keys = unique([...Object.keys(first), ...Object.keys(second)]);
+
+  return keys.every((key) => first[key] !== undefined && second[key] !== undefined && String(first[key]) === String(second[key]));
+}
+
+/**
+ * Whether taking these groups brings the face's own panels, which starts a fresh readings handout.
+ *
+ * @param model The face's backup.
+ * @param picked The groups taken.
+ * @return True when one of them does.
+ */
+export function takesFresh<F>(model: Pick<BackupModel<F>, 'groups'>, picked: string[]): boolean {
+  return model.groups.some((group) => group.fresh && picked.includes(group.id));
+}
+
+/**
+ * The toast's line once an import has gone in.
+ *
+ * @param model The face's backup.
+ * @param picked The groups taken, in the summary's order.
+ * @return The line.
+ */
+export function importedNote<F>(model: Pick<BackupModel<F>, 'groups'>, picked: string[]): string {
+  const labels = [...model.groups.map((group) => ({ id: group.id, label: group.label })), { id: SETTINGS_GROUP, label: 'Settings' }];
+
+  return 'Imported ' + joinNames(labels.filter((group) => picked.includes(group.id)).map((group) => group.label));
+}
