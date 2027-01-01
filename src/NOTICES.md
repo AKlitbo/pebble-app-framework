@@ -24,8 +24,16 @@ The inflate a face's own settings page falls back on, in a web view too old to u
 
 ## Preact
 
-The view library the settings plugin's app is written in. A face that does not list the settings plugin ships none of it.
+The UI library behind the `settings` plugin's app. A face that does not list the `settings` plugin ships none of it.
 
 - **Source:** <https://github.com/preactjs/preact>
-- **Licence:** MIT. The full text ships in the package at `node_modules/preact/LICENSE`
-- **What a Face with the Settings Plugin Ships:** Preact and its hooks, bundled into the face's settings page with the rest of the app
+- **Licence:** MIT. The full text ships in the package at `node_modules/preact/LICENSE`.
+- **What Ships:** Preact and its hooks, bundled into the face's settings page with the rest of the app.
+
+## Unity
+
+The C test framework for a face's host specs. It runs only in spec programs built on a computer, never in a `.pbw`, since the watch build takes nothing from `tools/`.
+
+- **Source:** <https://github.com/ThrowTheSwitch/Unity>, release `v2.6.1`
+- **Licence:** MIT. Each file carries its copyright and permission notice in its own header.
+- **What Ships:** `unity.c`, `unity.h`, and `unity_internals.h` in `tools/c-spec/unity/`, copied in unchanged.

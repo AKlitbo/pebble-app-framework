@@ -18,16 +18,18 @@ CC      ?= cc
 # -Wno-stringop-truncation quiets gcc on cstring_fit, whose whole job is to cut a string to its buffer.
 # CI fails on any warning, and the Pebble toolchain's gcc has no such warning to match it
 CFLAGS  ?= -std=c11 -Wall -Wextra -Wno-unused-parameter -Wno-stringop-truncation -fwrapv -O2
+# Unity and host/ ship in src/tools/c-spec, so a face's paf/ has them for its own specs
 # host/ holds the stub pebble.h that lets the pure src/c/pebble sources compile off the watch
 # a plugin's C folder is a root too, so its spec includes its headers the way a face does
+C_SPEC = ../../../src/tools/c-spec
 PLUGIN_C = $(wildcard ../../../src/plugins/*/c)
-INCLUDES = -I../../../src/c/core -I../../../src/c/pebble $(addprefix -I,$(PLUGIN_C)) -Ihost -Iunity
+INCLUDES = -I../../../src/c/core -I../../../src/c/pebble $(addprefix -I,$(PLUGIN_C)) -I$(C_SPEC)/host -I$(C_SPEC)/unity
 # Unity flushes after each test, so a spec that crashes still shows the FAIL lines printed before it.
 # stdout to a pipe is buffered, and a crash loses whatever is still in the buffer
 DEFINES = -DUNITY_USE_FLUSH_STDOUT
 
 BUILD = build
-UNITY = unity/unity.c
+UNITY = $(C_SPEC)/unity/unity.c
 
 # every pure core source, minus the spec files themselves
 CORE_SRC = $(shell find ../../../src/c/core -name '*.c' ! -name '*.spec.c')

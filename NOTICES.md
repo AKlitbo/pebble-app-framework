@@ -1,6 +1,6 @@
 # Third-Party Notices
 
-What ships with the framework, and so can reach a `.pbw` built on it, is listed in [src/NOTICES.md](src/NOTICES.md), which covers ical.js and fflate. The third-party work below only reaches the generated docs, and keeps its own licence.
+What ships with the framework, and so can reach a `.pbw` built on it, is listed in [src/NOTICES.md](src/NOTICES.md), which covers ical.js, fflate, Preact, and Unity. The third-party work below only reaches the generated docs, and keeps its own licence.
 
 ## doxygen-awesome-css
 

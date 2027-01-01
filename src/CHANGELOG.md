@@ -23,6 +23,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 #### Changed
 
+- **Breaking:** Unity and the host stubs for C specs moved from the repo's `tests/c/spec/` to `tools/c-spec/`, which ships, so a unit has them at `paf/tools/c-spec/`. Point a face's own spec build at `paf/tools/c-spec/unity` and `paf/tools/c-spec/host` rather than a framework clone. Its README gives the compile line.
 - The Weather section's line above the Data Source is now the select's own help line, and the select carries no `pluginSource` mark. The weather feature finds it by its `WEATHER_PROVIDER` key. A face that rewrote the row marked `pluginSourceLead` passes its words as `weather: { description }` to keep them.
 
 ### Plugin Changes

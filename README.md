@@ -113,7 +113,7 @@ npm run check:pages   # the settings page in headless Chromium, through the plug
 | Path | What It Holds |
 | :-- | :-- |
 | `tools/` | The framework's own scripts, which only run in this repo. |
-| `tests/c/spec/` | The host C test harness, and in `stops/` the compiles that have to fail. The specs sit beside the code they cover. |
+| `tests/c/spec/` | The host C test harness, and in `stops/` the compiles that have to fail. The specs sit beside the code they cover, and Unity and the host stubs ship in `src/tools/c-spec/`. |
 | `eslint.config.ts`, `vitest.config.ts`, `tsconfig.*.json` | The framework's own lint, test, and typecheck setup. Its lint takes the house style from the `code-style` plugin. |
 | `.githooks/` | The pre-commit hook that runs lint and typecheck. |
 | `.github/actions/` | The GitHub Actions, each with its script and specs under `scripts/`, and `.github/shared/` for the helpers they share. |
