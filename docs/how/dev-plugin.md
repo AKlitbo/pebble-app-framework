@@ -87,7 +87,7 @@ The build turns them into C defines for every face it builds. `DEV_MODE` is 1 wi
 - a walk that is not a lowercase name, or a clock that is not a 24-hour `HH:MM`, such as `8:00`
 - a date that is not a real day as `YYYY-MM-DD`, from 1970 to 2037
 - a setting on a key the face does not declare, or with a value that is not a whole number, true or false, or text
-- a setting whose value the face's settings page would not take, such as text for a colour, a number for a text box, or a choice past the ones the page offers
+- a setting whose value the face's settings page would not take, such as text for a colour, a number for a text box, or a choice past the ones the page offers. A choice row marked `pluginPicks` also takes a pick for each of the 16 Plugin panel watch numbers past its list
 - a store the plugin does not seed, a reading the store does not take, a number outside what the store holds, text longer than the watch keeps, or a weather condition the watch has no icon for
 - a store the face cannot show, such as stocks on a face without `STOCK_STRIP`, or HRV on a face built without `HEALTH_HRV`
 - an HRV reading after the pinned clock, the walk's, or a step's, or runs of them out of time order

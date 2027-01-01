@@ -480,6 +480,25 @@ describe('readings driver with Plugin panels', () => {
     expect(result.value).toBe('OPEN');
   });
 
+  /**
+   * The editor's list leaves the built-in Preferences plugin out, but a panel already saved on it is the
+   * wearer's to keep, so it still reads the plugin rather than going blank.
+   */
+  test('still reads a panel saved on the built-in Preferences plugin', () => {
+    const prefsUuid = '00000000-0000-0000-0001-000000000009';
+
+    pebble.plugins = [{ uuid: prefsUuid, name: 'Preferences', sources: [{ category: 'preferences', items: ['units', 'complications'] }], actions: [] }, HOME];
+    savePanels([plugin(1, 0)], [{ ...homePanel(1, 'units', ['distance']), from: { plugin: { uuid: prefsUuid, name: 'Preferences' }, source: 'preferences/units', instance: { id: 'units', label: 'Units 1' }, fields: ['distance'] } }]);
+    const hooks = panelDriver();
+
+    hooks.message?.({ [REQUEST_KEY]: 0b1 });
+    live('preferences')?.push({ pluginUuid: prefsUuid, instances: [{ instanceId: 'units', properties: { distance: { shortText: { text: 'mi' } } } }] });
+
+    const result = lastStrip()[0];
+
+    expect(result.value).toBe('MI');
+  });
+
   /** A panel saved by position reads that position, the second instance for #1, rather than the first. */
   test('reads a #1 panel from the second instance', () => {
     savePanels([plugin(1, 0)], [homePanel(1, '#1', ['state'])]);

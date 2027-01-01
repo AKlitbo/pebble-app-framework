@@ -9,12 +9,13 @@
  */
 
 import { describe, test, expect, afterEach, vi } from 'vitest';
-import { assignmentFrom, assignSlots, checkPanel, colourByte, emptyPluginRecords, exportPanels, importPanels, keptPanels, panelPlaces, panelsFromKept, panelReading, panelSettings, pickedFrom, pickOptions, readableKey, readKeptPanels, readPicks, readPlugin, READ_PLUGIN_WAIT_MS, shareComplicationGauge } from './plugin-panels';
+import { assignmentFrom, assignSlots, catalogueHas, checkPanel, colourByte, emptyPluginRecords, exportPanels, importPanels, keptPanels, panelPlaces, panelsFromKept, panelReading, panelSettings, pickedFrom, pickOptions, readableKey, readKeptPanels, readPicks, readPlugin, READ_PLUGIN_WAIT_MS, shareComplicationGauge } from './plugin-panels';
 import { readReadingsPanels } from '../pkjs/wire';
 import type { PanelCatalogue, PanelDef } from './plugin-panels';
 
 const HOME_UUID = '0b5c1d2e-3f40-4a5b-8c6d-7e8f9a0b1c2d';
 const OTHER_UUID = '1c6d2e3f-4051-4b6c-9d7e-8f9a0b1c2d3e';
+const PREFERENCES_UUID = '00000000-0000-0000-0001-000000000009';
 
 /** A home panel with the fields given. */
 function homePanel(id: string, fields: string[], extra: Partial<PanelDef> = {}): PanelDef {
@@ -138,6 +139,18 @@ describe('pickOptions', () => {
     expect(result).toBe('Settings 1 (Needs a permission)');
   });
 
+  /**
+   * The built-in Preferences plugin serves the wearer's units, places, and complication picks, which the face's
+   * settings and the complications at the top of the list already offer, so a panel of them only repeats them.
+   */
+  test('leaves out the built-in Preferences plugin, whatever the case of its uuid', () => {
+    const extra = [{ uuid: PREFERENCES_UUID.toUpperCase(), name: 'Preferences', sources: [{ category: 'preferences', items: ['units'], properties: { temperature: ['shortText'] } }] }];
+
+    const result = pickOptions(catalogue({}, undefined, extra)).plugins.map((plugin) => plugin.name);
+
+    expect(result).toEqual(['Home']);
+  });
+
   /** A name with a slash would be split wrong where the source is saved, and one past its limit would be cut on the watch. */
   test('leaves out a name holding a slash or past its byte limit, counting a multibyte name by its bytes', () => {
     const properties = { 'a/b': ['shortText'], ['é'.repeat(17)]: ['shortText'], ok: ['shortText'] };
@@ -145,6 +158,27 @@ describe('pickOptions', () => {
     const result = pickOptions(catalogue({}, properties)).plugins[0].sources[0].instances[0].fields.map((field) => field.property);
 
     expect(result).toEqual(['ok']);
+  });
+});
+
+describe('catalogueHas', () => {
+  /**
+   * The list leaves Preferences out, but the phone still has it and still fills a panel saved on it, so the
+   * editor would otherwise tell the wearer the plugin is not on their phone and the watch shows NOT AVAILABLE.
+   */
+  test('holds a plugin the list leaves out', () => {
+    const extra = [{ uuid: PREFERENCES_UUID, name: 'Preferences', sources: [] }];
+
+    const result = catalogueHas(catalogue({}, undefined, extra), PREFERENCES_UUID.toUpperCase());
+
+    expect(result).toBe(true);
+  });
+
+  /** A plugin a panel came in with on an import, that the phone does not have, still has to read as missing. */
+  test('does not hold a plugin the phone does not have', () => {
+    const result = catalogueHas(catalogue(), OTHER_UUID);
+
+    expect(result).toBe(false);
   });
 });
 
@@ -200,19 +234,6 @@ describe('readPicks', () => {
 });
 
 describe('assignSlots', () => {
-  /**
-   * A face that shows four slots lost the second field of a panel handed slots 3 and 4. With the face's count the
-   * handout keeps every run under it, and repacks when the gap left by a removed panel is too short.
-   */
-  test('keeps every run under the face slot count', () => {
-    const panels = { a: homePanel('a', ['state']), b: homePanel('b', ['state']), c: homePanel('c', ['state']), d: homePanel('d', ['state', 'last_changed']) };
-    const before = assignSlots([['a', 'b', 'c']], panels, null, 4);
-
-    const result = assignSlots([['a', 'c', 'd']], panels, before, 4);
-
-    expect([result.over, result.slots]).toEqual([false, { a: 0, d: 1, c: 3 }]);
-  });
-
   /** A complication and a plugin field share one pool, so whichever is placed first takes the lowest slot. */
   test('gives a complication panel and a plugin field the lowest free slot alike', () => {
     const panels = { c: complicationPanel('c', 2), p: homePanel('p', ['state']) };

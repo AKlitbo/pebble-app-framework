@@ -8,7 +8,7 @@
 import { useEffect, useLayoutEffect, useState } from 'preact/hooks';
 import type { RefObject } from 'preact';
 import { READINGS_FULL, READINGS_MAX, complicationPanel, newComplicationPanel, newPanelId, resized, sizeLabel, spanOf, tileReason } from '../model';
-import { PANEL_FIELDS, PANEL_LIMITS, THEME_COLOURS, checkPanel, defaultGauge, exportPanels, gaugeModes, pickedFrom, pickOptions, readableKey } from '../../../../../ts/readings/plugin-panels';
+import { PANEL_FIELDS, PANEL_LIMITS, THEME_COLOURS, catalogueHas, checkPanel, defaultGauge, exportPanels, gaugeModes, pickedFrom, pickOptions, readableKey } from '../../../../../ts/readings/plugin-panels';
 import { KNOWN_PLUGINS, storeListing } from '../../../../../ts/plugin-sources/directory';
 import type { FieldGauge, PanelCatalogue, PanelDef, PanelSize, PickField, PickInstance, PickPlugin, PickSource, SlotAssignment } from '../../../../../ts/readings/plugin-panels';
 import { byteLength, cutToBytes } from '../../../../../ts/pkjs/wire';
@@ -1119,7 +1119,6 @@ export function usePluginEditor() {
 
     return keep(placesNew ? savedNotPlaced(save.panel.name) : undefined);
   };
-  const inCatalogue = new Set(plugins.map((plugin) => plugin.uuid));
   const pinned = draft.from ? draft.from.plugin.uuid : null;
   const matched = appStore ? searchPlugins(listed, query, pinned) : listed;
   // with nothing searched the site's long list stops after the first few, past the pinned one, until Show All
@@ -1148,8 +1147,11 @@ export function usePluginEditor() {
     site: appStore ? { taken: appStore.taken() } : null,
     query,
     search: setQuery,
-    /** Whether the catalogue lacks a plugin the list keeps for the panel's pick. */
-    missing: (uuid: string) => !inCatalogue.has(uuid),
+    /**
+     * Whether the catalogue lacks a plugin the list keeps for the panel's pick. A plugin the list leaves out,
+     * such as the built-in Preferences, is still on the phone, so a panel saved on it is not missing.
+     */
+    missing: (uuid: string) => !catalogueHas(catalogue, uuid),
     /** Where to get a plugin, or null for none known. */
     link: (uuid: string) => listingOf(uuid, appStore),
     openLink: (url: string) => host.openLink(url),
@@ -1241,8 +1243,8 @@ export function usePluginEditor() {
         lastOpened = uuid;
       }
 
-      // a plugin the phone does not have has nothing to read, so the list never waits on it
-      if (open !== uuid && !appStore && inCatalogue.has(uuid)) {
+      // a plugin the list does not offer has nothing to show, so the list never waits on it
+      if (open !== uuid && !appStore && plugins.some((plugin) => plugin.uuid === uuid)) {
         setReading(uuid);
         readPlugin(uuid).then(() => setReading(null), () => setReading(null));
       }

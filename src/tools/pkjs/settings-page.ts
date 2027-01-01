@@ -197,6 +197,8 @@ export type PageControl = {
   defaultValue: unknown;
   /** What it opens on with nothing saved, from opensOn, or undefined when it opens on nothing. */
   opens: unknown;
+  /** Whether its watch setting holds a pick for each Plugin panel watch number past its own list, from its `pluginPicks`. */
+  pluginPicks: boolean;
 };
 
 /** What the build reads from the loaded page, which the checks look at and the header is written from. */
@@ -822,7 +824,7 @@ function readControls(items: unknown[], platform: string): PageControl[] {
     const type = String(item.type);
     const options = optionValues(item.options);
 
-    return [{ platform, messageKey: item.messageKey, key: stripIndex(item.messageKey), type, options, defaultValue: item.defaultValue, opens: opensOn(type, item.defaultValue, options) }];
+    return [{ platform, messageKey: item.messageKey, key: stripIndex(item.messageKey), type, options, defaultValue: item.defaultValue, opens: opensOn(type, item.defaultValue, options), pluginPicks: item.pluginPicks === true }];
   });
 }
 

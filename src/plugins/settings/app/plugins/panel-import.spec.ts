@@ -57,4 +57,14 @@ describe('readPanelImport', () => {
 
     expect(result.library?.map((panel) => panel.header)).toEqual(['field']);
   });
+
+  /** A face offering only the label text took a pasted panel's own label away, so the wearer typed it again. */
+  test('keeps a custom label for a face offering only the label text', () => {
+    const ports = fakePorts(false, { header: 'text' });
+    const labelled = { ...panelAt('Labelled', '1x2', 'own'), ownText: 'TEMP' };
+
+    const result = readPanelImport(ports, 'Made Up Face', [], exported(labelled, panelAt('Quiet', '1x2', 'off')));
+
+    expect(result.library?.map((panel) => [panel.header, panel.ownText])).toEqual([['own', 'TEMP'], ['field', '']]);
+  });
 });

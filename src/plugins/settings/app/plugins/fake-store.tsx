@@ -18,7 +18,7 @@ import { FAKE_MODEL, FAKE_RULES, fakePorts, fakeWrite } from './fake-face';
 import type { FakeChange, FakeFace, FakePickAt } from './fake-face';
 import { editorGone, pluginCanStep, pluginPageAfter, reducePluginPage, startPluginPage } from './page-state';
 import type { PluginPageAction, PluginPageState, PluginToast } from './page-state';
-import { PluginsProvider } from './ports';
+import { PluginsProvider, pluginStoreOf } from './ports';
 import type { PluginPorts, PluginStore } from './ports';
 
 /** The made up face's page state: the shell's, the plugin pages', and the look open. */
@@ -99,18 +99,8 @@ export function FakePlugins({ face, catalogue, host, ports: given, children }: P
   const now = state.history.now.face;
   const assignment = useMemo(() => assignmentFrom([], []), []);
   const written = useMemo(() => fakeWrite(now), [now]);
-  const store: PluginStore<FakeFace, FakeChange, number, FakePickAt> = {
-    ports,
-    face: now,
-    page: { open: state.open, editing: state.editing, editAt: state.editAt, pickAt: state.pickAt || NO_PICK, areaTab: state.areaTab, focusPanel: state.focusPanel, headerBefore: state.headerBefore, editorUndo: state.toast ? state.toast.editorUndo : undefined },
-    host,
-    catalogue,
-    assignment,
-    written,
-    readPlugin: () => Promise.resolve(),
-    dispatch,
-    change: (change) => dispatch({ type: 'change', change }),
-  };
+  const shell = { doc: { face: now }, state, host, catalogue, assignment, written, readPlugin: () => Promise.resolve(), dispatch, change: (change: FakeChange) => dispatch({ type: 'change', change }) };
+  const store = pluginStoreOf(shell, ports, NO_PICK);
 
   return (
     <FakeContext.Provider value={{ state, dispatch }}>

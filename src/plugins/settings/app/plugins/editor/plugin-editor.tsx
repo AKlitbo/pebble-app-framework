@@ -19,7 +19,7 @@ import type { FieldGauge, GaugeWord, PanelColours, PanelDef, PickInstance, PickP
 import { POSITIONS } from '../store-names';
 import { oneSize, sizeLabel, sizeSpan, sizeTitle, sizeWords } from '../model';
 import { panelView } from '../plugin-view';
-import { PLAIN_COLOURS, headerBack, shownControls, usePlugins } from '../ports';
+import { PLAIN_COLOURS, headerBack, shownControls, startHeader, usePlugins } from '../ports';
 import type { BoxColours } from '../ports';
 import { PANEL_CHANNELS } from './panel-colours.ts';
 import { PanelColourPicker } from './panel-colours.tsx';
@@ -471,15 +471,21 @@ export function PluginEditor({ leave }: Props) {
     editor.set({ header: was });
   };
 
-  // a face can leave out the header, the border, or both, and with both gone the part goes too
+  // a face can leave out the header, the border, or both, and with both gone the part goes too. a face offering
+  // only the label text gets a Label part with Auto and Custom, and no Header switch
+  const headerSwitch = shows.header === true;
+  const labelOnly = shows.header === 'text';
+  const headerWord = labelOnly ? 'Label' : 'Header';
   const headerPart = (shows.header || shows.border) && (
-    <Part key="header" id="editor-header" title={shows.header && shows.border ? 'Header and Border' : shows.header ? 'Header' : 'Border'}>
+    <Part key="header" id="editor-header" title={shows.header && shows.border ? headerWord + ' and Border' : shows.header ? headerWord : 'Border'}>
       <div class="plugin-editor-part">
-        <div class="plugin-editor-flags">
-          {shows.header && <Flag name="Header" owner={owner} on={headerOn} onToggle={toggleHeader} />}
-          {shows.border && <Flag name="Border" owner={owner} on={draft.border !== false} onToggle={() => editor.set({ border: draft.border === false })} />}
-        </div>
-        {shows.header && headerOn && (
+        {(headerSwitch || shows.border) && (
+          <div class="plugin-editor-flags">
+            {headerSwitch && <Flag name="Header" owner={owner} on={headerOn} onToggle={toggleHeader} />}
+            {shows.border && <Flag name="Border" owner={owner} on={draft.border !== false} onToggle={() => editor.set({ border: draft.border === false })} />}
+          </div>
+        )}
+        {headerSwitch && headerOn && (
           <div class="plugin-editor-chips" role="group" aria-label="Header text">
             {/* a complication has no name of its own, so Name would only print Complication and its number. one saved
                 with it still shows it picked, until the wearer picks another */}
@@ -490,7 +496,18 @@ export function PluginEditor({ leave }: Props) {
             ))}
           </div>
         )}
-        {draft.header === 'own' && <input type="text" class="plugin-editor-own" data-part="text-field" aria-label="Header text" maxLength={editor.ownMax} placeholder="Header text" value={draft.ownText} onInput={(event) => editor.set({ ownText: (event.target as HTMLInputElement).value })} />}
+        {labelOnly && (
+          <div class="plugin-editor-chips" role="group" aria-label="Label text">
+            {/* Auto is the header a new panel of its kind starts with, so the face draws its usual words */}
+            <button type="button" class="plugin-editor-chip" data-part="header-chip" aria-pressed={draft.header !== 'own'} onClick={() => editor.set({ header: startHeader(draft) })}>
+              Auto
+            </button>
+            <button type="button" class="plugin-editor-chip" data-part="header-chip" aria-pressed={draft.header === 'own'} onClick={() => editor.set({ header: 'own' })}>
+              Custom
+            </button>
+          </div>
+        )}
+        {draft.header === 'own' && <input type="text" class="plugin-editor-own" data-part="text-field" aria-label={headerWord + ' text'} maxLength={editor.ownMax} placeholder={headerWord + ' text'} value={draft.ownText} onInput={(event) => editor.set({ ownText: (event.target as HTMLInputElement).value })} />}
       </div>
     </Part>
   );

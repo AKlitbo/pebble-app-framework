@@ -1468,6 +1468,88 @@ describe('a face that leaves the look controls out', () => {
   });
 });
 
+describe('a face that offers only the label text', () => {
+  /** The made up face with a Label part for the header and no Border or Colours. */
+  const LABEL_ONLY = fakePorts(false, { header: 'text', border: false, colours: false });
+
+  /** A plugin panel with a label of its own, no border, and a red accent. */
+  const LABELLED: PanelDef = {
+    ...(draftFor('new:1x2', []) as PanelDef),
+    id: 'p1',
+    name: 'Den',
+    header: 'own',
+    ownText: 'TEMP',
+    border: false,
+    colours: { ...THEME_COLOURS, accent: '#FF0000' },
+    from: { plugin: { uuid: UUID, name: 'Home Hub' }, source: 'home/sensors', instance: { id: 'living', label: 'Living Room' }, fields: ['temperature'] },
+  };
+
+  /** The look fields of a panel, which are the ones the controls set. */
+  const lookOf = (panel: PanelDef) => ({ header: panel.header, ownText: panel.ownText, border: panel.border, colours: panel.colours });
+
+  afterEach(() => {
+    render(null, document.body);
+  });
+
+  /** A face that always draws a label had to offer the Header switch to let the wearer type one, and the switch changed nothing on the watch. */
+  test('draws a Label part with Auto and Custom and no Header switch', () => {
+    const doc = fakeApply(fakeFace(), { type: 'savePanel', panel: LABELLED }).face;
+
+    mountView(doc, 'p1', LABEL_ONLY);
+
+    const result = [
+      document.querySelector('#section-title-editor-header')?.textContent,
+      document.querySelector('.plugin-editor-flags'),
+      [...document.querySelectorAll('[aria-label="Label text"] button')].map((chip) => [chip.textContent, chip.getAttribute('aria-pressed')]),
+      document.querySelector<HTMLInputElement>('input[aria-label="Label text"]')?.value,
+    ];
+
+    expect(result).toEqual(['Label', null, [['Auto', 'false'], ['Custom', 'true']], 'TEMP']);
+  });
+
+  /** A label the wearer typed was put back to the reading's name on Done, as the header is for a face with no Header at all. */
+  test('keeps a custom label on Done and resets the rest of the look', () => {
+    const doc = fakeApply(fakeFace(), { type: 'savePanel', panel: LABELLED }).face;
+    const hook = mountEditor(doc, null, 'p1', LABEL_ONLY);
+
+    act(() => hook.editor && hook.editor.done());
+
+    const saved = hook.state && hook.state.history.now.face.library[0];
+    const result = saved && lookOf(saved);
+
+    expect(result).toEqual({ header: 'own', ownText: 'TEMP', border: true, colours: THEME_COLOURS });
+  });
+
+  /** Auto left the Custom text field showing, so the wearer could not tell which label the watch would draw. */
+  test('picks Auto on a tap and puts the text field away', () => {
+    const doc = fakeApply(fakeFace(), { type: 'savePanel', panel: LABELLED }).face;
+
+    mountView(doc, 'p1', LABEL_ONLY);
+    tap('[aria-label="Label text"] button:first-child');
+
+    const result = [document.querySelector('input[aria-label="Label text"]'), [...document.querySelectorAll('[aria-label="Label text"] button[aria-pressed="true"]')].map((chip) => chip.textContent)];
+
+    expect(result).toEqual([null, ['Auto']]);
+  });
+
+  /**
+   * A panel from a face with the Header switch came in off or on Reading, which this face has no chip to show or
+   * change, and a text left from Custom rode along unseen once Auto was picked.
+   */
+  test.each([
+    ['a custom header and its text', { header: 'own', ownText: 'TEMP' }, { header: 'own', ownText: 'TEMP' }],
+    ['the header off', { header: 'off', ownText: '' }, { header: 'name', ownText: '' }],
+    ['Auto, with text left from Custom', { header: 'name', ownText: 'OLD' }, { header: 'name', ownText: '' }],
+    ['the field as its header', { header: 'field', ownText: '' }, { header: 'name', ownText: '' }],
+  ] as const)('withControls brings in %s', (_name, header, expected) => {
+    const panel = { ...LABELLED, ...header };
+
+    const result = withControls(panel, LABEL_ONLY.controls);
+
+    expect({ header: result.header, ownText: result.ownText, border: result.border }).toEqual({ ...expected, border: true });
+  });
+});
+
 describe('a face with one size', () => {
   /** The made up face with its panels in one size, named Slot. */
   const ONE_SIZE = { ...fakePorts(), sizes: [{ key: '1x2' as PanelSize, label: 'Slot' }] };

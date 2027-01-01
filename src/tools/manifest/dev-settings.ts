@@ -9,6 +9,7 @@
  * the same way. A key the face does not declare stops the build once the keys are known, in
  * checkSettingKeys.
  */
+import { WIRE_CAPS } from '../../ts/pkjs/wire.ts';
 import { ToolError } from '../shared/tool-error.ts';
 import { isObject } from '../shared/values.ts';
 
@@ -91,8 +92,11 @@ export function dictSize(settings: Record<string, DevValue>): number {
 export type SettingsCatalogue = {
   /** How many choices the page offers on each choice key, by message key. */
   counts: Record<string, number>;
-  /** Every control on the page, by its message key and its Clay type. */
-  controls: Array<{ key: string; type: string }>;
+  /**
+   * Every control on the page, by its message key and its Clay type. A choice marked `pluginPicks` also holds a
+   * pick for each Plugin panel watch number past its own list.
+   */
+  controls: Array<{ key: string; type: string; pluginPicks?: boolean }>;
   /** The keys the framework's catalogue keeps, with the field each keeps its value in and its own count. */
   known: Readonly<Record<string, { field: 'default_num'; count?: number } | { field: 'default_str'; size: number }>>;
 };
@@ -110,7 +114,9 @@ const COLOUR_MAX = 0xffffff;
  * The catalogue skips a value of the wrong type and keeps what the field held, and resets a choice past
  * its count to the default, so either would build and show the wrong screen without a word. A key the
  * page has no control for and the framework does not keep, such as a face's own field written by its
- * own component, takes any value, since the type is the face's alone.
+ * own component, takes any value, since the type is the face's alone. A choice whose row is marked
+ * `pluginPicks` takes its list and a pick past it for each Plugin panel watch number, as the face's own
+ * settings page saves one.
  *
  * @param settings The settings, by message key.
  * @param catalogue What the face's settings page and the framework's catalogue say about each key.
@@ -121,7 +127,8 @@ export function checkSettingTypes(settings: Record<string, DevValue>, catalogue:
   for (const [key, value] of Object.entries(settings)) {
     const at = `paf.dev.config.json sets ${face}'s ${where}.${key} to ${JSON.stringify(value)}`;
     const known = catalogue.known[key];
-    const type = catalogue.controls.find((control) => control.key === key)?.type;
+    const control = catalogue.controls.find((each) => each.key === key);
+    const type = control?.type;
 
     if (known?.field === 'default_str' || type === 'input') {
       if (typeof value !== 'string') {
@@ -137,7 +144,8 @@ export function checkSettingTypes(settings: Record<string, DevValue>, catalogue:
 
     const count = known?.field === 'default_num' && known.count !== undefined ? known.count : catalogue.counts[key];
     const choice = known?.field === 'default_num' || (type !== undefined && CHOICE_CONTROLS.includes(type));
-    const limit = type === 'toggle' ? 2 : type === 'color' ? COLOUR_MAX + 1 : choice ? count : undefined;
+    const picks = choice && control?.pluginPicks === true && count !== undefined ? WIRE_CAPS.READINGS_PANELS_MAX : 0;
+    const limit = type === 'toggle' ? 2 : type === 'color' ? COLOUR_MAX + 1 : choice && count !== undefined ? count + picks : undefined;
 
     if (!choice && type !== 'toggle' && type !== 'color') {
       continue;

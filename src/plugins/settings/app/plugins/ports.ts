@@ -17,6 +17,7 @@ import type { Written } from '../types';
 import { THEME_COLOURS } from '../../../../ts/readings/plugin-panels';
 import type { PanelCatalogue, PanelColours, PanelDef, PanelSize, SlotAssignment } from '../../../../ts/readings/plugin-panels';
 import type { LibraryPanel, PanelTile, PanelView, ReadingChars } from './plugin-view';
+import type { PluginPageState, PluginToast } from './page-state';
 
 /** Which tab the Plugins & Complications page shows. */
 export type AreaTab = 'complications' | 'plugins';
@@ -51,8 +52,11 @@ export interface PickRow {
 
 /** Which of the plugin editor's look controls a face offers. Each one left out is offered. */
 export interface PanelControls {
-  /** The Header switch with its Source Name, Reading, and Custom choices. */
-  header?: boolean;
+  /**
+   * The Header switch with its Source Name, Reading, and Custom choices. `'text'` offers only a Label part, Auto
+   * or Custom with its text field, for a face that always draws a label and never a header to switch off.
+   */
+  header?: boolean | 'text';
   /** The Border switch. */
   border?: boolean;
   /** The Colours strip and its colour picker. */
@@ -246,6 +250,58 @@ export interface PluginStore<F = unknown, C = unknown, S = unknown, P = unknown>
   change(change: C): void;
 }
 
+/**
+ * The part of a face's shell store `pluginStoreOf` reads: the Doc, the page state with the plugin pages' fields,
+ * and what the shell keeps for every face.
+ */
+export interface PluginShell<F, C, S, P> {
+  doc: { face: F };
+  state: PluginPageState<NoInfer<S>, NoInfer<P>> & { open: number; toast: Pick<PluginToast<unknown>, 'editorUndo'> | null };
+  host: Host;
+  catalogue: PanelCatalogue;
+  assignment: SlotAssignment;
+  written: Written;
+  readPlugin: (uuid: string) => Promise<void>;
+  dispatch: (action: PluginAction<NoInfer<S>, NoInfer<C>>) => void;
+  change: (change: NoInfer<C>) => void;
+}
+
+/**
+ * What the plugin pages read, from a face's shell store, for a face that keeps the plugin pages' fields in its page
+ * state beside `open`.
+ *
+ * @param store The shell's store as it stands, such as `useShell()` gives.
+ * @param ports The face's answers.
+ * @param noPick Where the picker counts as opened while no picker is open. Keep it one object, so the rows the
+ *   pages work out from it stay put.
+ * @return The plugin pages' store.
+ */
+export function pluginStoreOf<F, C, S, P>(store: PluginShell<F, C, S, P>, ports: PluginPorts<F, C, S, P>, noPick: NoInfer<P>): PluginStore<F, C, S, P> {
+  const { state } = store;
+
+  return {
+    ports,
+    face: store.doc.face,
+    page: {
+      open: state.open,
+      editing: state.editing,
+      editAt: state.editAt,
+      pickAt: state.pickAt ?? noPick,
+      areaTab: state.areaTab,
+      focusPanel: state.focusPanel,
+      headerBefore: state.headerBefore,
+      editorUndo: state.toast ? state.toast.editorUndo : undefined,
+    },
+    host: store.host,
+    catalogue: store.catalogue,
+    assignment: store.assignment,
+    written: store.written,
+    readPlugin: store.readPlugin,
+    dispatch: store.dispatch,
+    change: store.change,
+  };
+}
+
 const PluginsContext = createContext<PluginStore | null>(null);
 
 /** Puts a face's answers on the page for the plugin pages under it. */
@@ -296,8 +352,14 @@ export function headerBack(page: Pick<PluginPage<unknown, unknown>, 'headerBefor
   return (panel.id && page.headerBefore[panel.id]) || startHeader(panel);
 }
 
-/** The header a new panel of a kind starts with: the field for a complication, since its instance is often a place, and the name for the rest. */
-function startHeader(panel: PanelDef): PanelDef['header'] {
+/**
+ * The header a new panel of a kind starts with: the field for a complication, since its instance is often a place,
+ * and the name for the rest. It is also what a Label part's Auto gives.
+ *
+ * @param panel The panel.
+ * @return The header.
+ */
+export function startHeader(panel: PanelDef): PanelDef['header'] {
   return panel.complication !== undefined ? 'field' : 'name';
 }
 
@@ -305,11 +367,11 @@ function startHeader(panel: PanelDef): PanelDef['header'] {
  * Which of the editor's look controls a face shows, each one shown unless its ports turn it off.
  *
  * @param controls The face's controls, from its ports.
- * @return Whether each control shows.
+ * @return Whether each control shows, with the header `'text'` for the Label part alone.
  */
 export function shownControls(controls: PanelControls | undefined): Required<PanelControls> {
   return {
-    header: controls?.header !== false,
+    header: controls?.header === 'text' ? 'text' : controls?.header !== false,
     border: controls?.border !== false,
     colours: controls?.colours !== false,
     style: controls?.style !== false,
@@ -320,7 +382,8 @@ export function shownControls(controls: PanelControls | undefined): Required<Pan
 /**
  * A panel with the look of each control a face turns off put back to what a new panel starts with: the header
  * a new one of its kind has with no text of its own, the border on, every colour the theme's, Big Value, and
- * no gauges of its own, so each field draws the plugin's bar. The editor
+ * no gauges of its own, so each field draws the plugin's bar. A face offering only the label text keeps a
+ * custom header and its text, and any other header goes back to the one a new panel has. The editor
  * opens its draft through this. A face that turns a control off passes every panel it brings in through it too,
  * such as an import or panels rebuilt from the watch, so a panel from a face that offers the control comes in at
  * the defaults.
@@ -335,7 +398,10 @@ export function withControls<T extends PanelDef>(panel: T, controls: PanelContro
   const next: T = { ...panel };
   let changed = false;
 
-  if (!shown.header && (panel.header !== header || panel.ownText !== '')) {
+  // with only the label text on offer, a custom header keeps its text and any other goes back to Auto
+  const kept = shown.header === true || (shown.header === 'text' && panel.header === 'own');
+
+  if (!kept && (panel.header !== header || panel.ownText !== '')) {
     next.header = header;
     next.ownText = '';
     changed = true;

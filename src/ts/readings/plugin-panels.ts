@@ -14,6 +14,7 @@ import type { PanelColourBytes, PanelPlace } from '../pkjs/wire';
 import { byteLength, cutToBytes, PANEL_COLOUR_CHANNELS, packReadingsPanels, WIRE_CAPS } from '../pkjs/wire';
 import type { CopiedInstance, NumberKind, PluginCopy } from '../plugin-sources/plugin-copy';
 import type { SourceDeclaration } from '../plugin-sources/types';
+import { BUILT_IN_PREFERENCES } from '../plugin-app/preferences';
 import { isUuid, packKeptPanels, PANEL_FIELDS, panelColours } from './panel-records';
 import type { FieldGauge, GaugeWord, KeptPanel, PanelColours, PanelDef, PanelSize } from './panel-records';
 
@@ -279,13 +280,36 @@ function fitsName(name: unknown, limit: number): name is string {
 }
 
 /**
+ * The plugins the editor's list leaves out, by uuid. The Pebble app's built-in Preferences plugin serves
+ * the wearer's units, weather places, and complication picks. The units and places are settings the face
+ * and the Pebble app already show, and the complications head the list on their own, so a panel built
+ * from it only repeats them.
+ */
+const UNLISTED_PLUGINS: readonly string[] = [BUILT_IN_PREFERENCES];
+
+/**
+ * Whether the phone has a plugin, whether or not the editor's list offers it. A panel saved on a plugin
+ * the list leaves out still fills on the watch, so the editor treats it as on the phone rather than
+ * missing.
+ *
+ * @param catalogue What the page hook wrote into the page.
+ * @param uuid The plugin's uuid, in any case.
+ * @return True when the catalogue holds the plugin.
+ */
+export function catalogueHas(catalogue: PanelCatalogue, uuid: string): boolean {
+  const wanted = uuid.toLowerCase();
+
+  return (catalogue.plugins || []).some((plugin) => isUuid(plugin.uuid) && plugin.uuid.toLowerCase() === wanted);
+}
+
+/**
  * Builds the editor's grouped list: the complications first, then each plugin, its sources, their
  * instances, and each instance's fields with their values.
  *
  * Every property a source declares is offered, in every category, unless a slot cannot show it: one
  * offered only as an icon, an image, or a series. A name holding `/` or past its byte limit is left out
  * too, and the log names it. A source the phone has not read offers its first instance alone, and one
- * behind a permission says so in its label.
+ * behind a permission says so in its label. The built-in Preferences plugin is not listed.
  *
  * @param catalogue What the page hook wrote into the page.
  * @return The list.
@@ -294,7 +318,7 @@ export function pickOptions(catalogue: PanelCatalogue): PickList {
   const plugins: PickPlugin[] = [];
 
   for (const plugin of catalogue.plugins || []) {
-    if (!isUuid(plugin.uuid)) {
+    if (!isUuid(plugin.uuid) || UNLISTED_PLUGINS.includes(plugin.uuid.toLowerCase())) {
       continue;
     }
 
@@ -861,7 +885,7 @@ export interface SlotAssignment {
   sizes: Record<string, number>;
   /** How many readings the placed panels take. */
   used: number;
-  /** True when the placed panels need more readings than the face's slots, `READINGS_SLOTS_MAX` unless it gave fewer, or more than `READINGS_PANELS_MAX` numbers, so the save has to be refused. */
+  /** True when the placed panels need more readings than the `READINGS_SLOTS_MAX` slots, or more than `READINGS_PANELS_MAX` numbers, so the save has to be refused. */
   over: boolean;
   /** True when no free run fitted a reading and every reading was handed out afresh from slot 0. */
   repacked: boolean;
@@ -891,17 +915,15 @@ export function panelReading(id: string, panel: PanelDef): { key: string; size: 
  * edit to one panel never moves another's reading. A new reading takes the lowest run of free slots it
  * needs, and one that grew takes the slots after its own when they are free. When no run fits but the
  * count does, every reading is handed out afresh from slot 0, in watch number order. Panels following
- * the same complication share one slot. A face that shows fewer readings than the watch keeps passes its own
- * count, and every run then sits below it.
+ * the same complication share one slot.
  *
  * @param layouts Each saved layout's placed panel ids.
  * @param panels The library, by panel id.
  * @param before The assignment the last save kept, or null for none.
- * @param slotCount How many slots the face shows, `READINGS_SLOTS_MAX` unless given.
  * @return The new assignment.
  */
-export function assignSlots(layouts: readonly (readonly string[])[], panels: Readonly<Record<string, PanelDef>>, before: SlotAssignment | null, slotCount: number = WIRE_CAPS.READINGS_SLOTS_MAX): SlotAssignment {
-  const count = Math.max(1, Math.min(Math.floor(slotCount), WIRE_CAPS.READINGS_SLOTS_MAX));
+export function assignSlots(layouts: readonly (readonly string[])[], panels: Readonly<Record<string, PanelDef>>, before: SlotAssignment | null): SlotAssignment {
+  const count = WIRE_CAPS.READINGS_SLOTS_MAX;
   // a loop rather than flat, which an Android web view before 73 does not have
   const every: string[] = [];
 
@@ -1230,10 +1252,9 @@ export interface PanelSettings {
  * @param watchLayoutIds The placed panel ids of the layouts the watch shows: day, night, and Quiet Time.
  * @param library The library, each panel with its id.
  * @param before The assignment to keep numbers and slots from, or null for none.
- * @param slotCount How many slots the face shows, `READINGS_SLOTS_MAX` unless given.
  * @return The handout and the three texts.
  */
-export function panelSettings(layoutIds: readonly (readonly string[])[], watchLayoutIds: readonly (readonly string[])[], library: readonly PanelDef[], before: SlotAssignment | null, slotCount: number = WIRE_CAPS.READINGS_SLOTS_MAX): PanelSettings {
+export function panelSettings(layoutIds: readonly (readonly string[])[], watchLayoutIds: readonly (readonly string[])[], library: readonly PanelDef[], before: SlotAssignment | null): PanelSettings {
   const byId: Record<string, PanelDef> = {};
 
   library.forEach((panel) => {
@@ -1242,7 +1263,7 @@ export function panelSettings(layoutIds: readonly (readonly string[])[], watchLa
     }
   });
 
-  const assignment = assignSlots(layoutIds, byId, before, slotCount);
+  const assignment = assignSlots(layoutIds, byId, before);
   const pack = packKeptPanels(keptPanels(assignment, byId, watchLayoutIds));
   const panels = library.map((panel) => {
     const rest: PanelDef = { ...panel };
@@ -1305,4 +1326,4 @@ export function pluginPanelRows(): ClayConfigItem[] {
   ];
 }
 
-export default { pickOptions, pickedFrom, permissionNames, readPlugin, readPicks, checkPanel, exportPanels, importPanels, panelReading, assignSlots, assignmentFrom, panelsFromKept, panelSettings, panelPlaces, keptPanels, emptyPluginRecords, pluginPanelRows, colourByte, gaugeModes, defaultGauge, shareComplicationGauge };
+export default { pickOptions, catalogueHas, pickedFrom, permissionNames, readPlugin, readPicks, checkPanel, exportPanels, importPanels, panelReading, assignSlots, assignmentFrom, panelsFromKept, panelSettings, panelPlaces, keptPanels, emptyPluginRecords, pluginPanelRows, colourByte, gaugeModes, defaultGauge, shareComplicationGauge };

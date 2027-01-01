@@ -104,6 +104,20 @@ function findPython(): string | null {
   return ['python3', 'python'].find((name) => spawnSync(name, ['--version']).status === 0) ?? null;
 }
 
+describe('a choice holding plugin picks', () => {
+  /** The dev check reads the mark off the control, so a mark lost on the way refused a dev build's Plugin panel picks. */
+  test('carries a row\'s pluginPicks mark to the controls the build reads', () => {
+    const page = [
+      { type: 'select', messageKey: 'APPEARANCE_SLOT_1', defaultValue: 0, options: [{ label: 'Clock', value: 0 }], pluginPicks: true },
+      { type: 'select', messageKey: 'APPEARANCE_THEME', defaultValue: 0, options: [{ label: 'Dark', value: 0 }] },
+    ];
+
+    const result = pageFacts([{ platform: 'emery', clay: { config: page } }]).controls.map((control) => control.pluginPicks);
+
+    expect(result).toEqual([true, false]);
+  });
+});
+
 describe('the rows the phone adds that never reach the watch', () => {
   /**
    * The phone adds the hidden store for each provider's API key to every page with a key row, and

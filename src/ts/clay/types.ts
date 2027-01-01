@@ -80,6 +80,10 @@ export interface ClayConfigItem {
    * option's value, so the shots under the picker follow a second choice such as the scene. The named
    * control is read once the page is built, and the preview redraws whenever it changes. */
   previewsByKey?: string;
+  /** A choice row whose watch setting also holds a Plugin panel past the row's own list, one pick for each of the
+   * `READINGS_PANELS_MAX` watch numbers, as a slot that shows a readout or a panel does. Only the face's own
+   * settings page places those picks, and a dev build's settings take them too. */
+  pluginPicks?: boolean;
   /** The builder's default intro carries the plain wording here. The page takes it in place of the
    * wording that mentions weather when no Weather section is left once the page is folded, such as
    * on a face whose weather comes from a plugin alone. Clay ignores the field. */

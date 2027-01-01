@@ -89,4 +89,17 @@ describe('checkSettingTypes', () => {
 
     expect(call).not.toThrow();
   });
+
+  /**
+   * A slot's list holds the face's own readouts, and the watch holds a pick for each Plugin panel watch number past
+   * it. A dev build placing a Plugin panel by day was refused as past the list.
+   */
+  test('takes a pick past the list for each Plugin panel number on a row marked pluginPicks', () => {
+    const slots = { ...CATALOGUE, counts: { APPEARANCE_SLOT_1: 24 }, controls: [{ key: 'APPEARANCE_SLOT_1', type: 'select', pluginPicks: true }] };
+
+    const result = [() => checkSettingTypes({ APPEARANCE_SLOT_1: 39 }, slots, 'runtime', 'settings'), () => checkSettingTypes({ APPEARANCE_SLOT_1: 40 }, slots, 'runtime', 'settings')];
+
+    expect(result[0]).not.toThrow();
+    expect(result[1]).toThrow('0 to 39');
+  });
 });
