@@ -81,16 +81,6 @@ typedef struct
  */
 void weather_store_init(WeatherConfig cfg, const WeatherSeed *seed);
 
-/**
- * @brief Re-apply the rules (e.g. the poll interval changed). Moves the next poll to the new
- * interval, and switching the store off here stops it asking the phone. Only init decides whether
- * the store is live, so one init started with live = false stays on its seed whatever cfg says,
- * and one never started ignores the call.
- *
- * @param cfg The new rules.
- */
-void weather_store_reconfigure(WeatherConfig cfg);
-
 /** @brief Hand it the function to call when the weather changes (the screen redraw). */
 void weather_store_subscribe(void (*cb)(void));
 

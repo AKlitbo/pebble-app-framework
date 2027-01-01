@@ -156,47 +156,46 @@ The sampling, the holds, and the movement check are in [`health_hrv.c`](../../sr
 **Turning It On.** HRV is built in only for a face that sets it in its appinfo's `defines`, as `"HEALTH_HRV": 1`, and only on a watch with a heart rate sensor. Anywhere else the HRV fields and seeds are ignored, the getters answer none, and the linker leaves the code out. The define is set for every watch a face builds for, so a face that also builds for gabbro makes the same calls there and reads none. `HEALTH_HRV_BUILT` in `health_store.h` is 1 where HRV is built in, for a face that leaves a panel out where it is not. A face with HRV asks for a period in its config:
 
 ```c
-health_store_init((HealthConfig){.live = true, .hrv_period_sec = 300,
-                                 .hrv_persist_key = PERSIST_HRV,
+health_store_init((HealthConfig){.live = true,
+                                 .hrv = {.period_sec = 300, .persist_key = PERSIST_HRV},
                                  .persist_key = PERSIST_HEALTH}, NULL);
 
-// when the wearer changes a setting, or places or removes a panel
-health_store_set_hrv_period(period);
-health_store_set_hrv_rules(still_mg, walk_steps, settle_gaps, HRV_COUNT_NOT_WALKING, keep_all, live_redraw);
+// when the wearer changes a setting, or places or removes a panel, with the same fields as at launch
+health_store_set_hrv((HrvConfig){.period_sec = period, .persist_key = PERSIST_HRV});
 
 // and in the face's deinit
 health_store_deinit();
 ```
 
-`hrv_period_sec` is how often the watch takes a burst of beat gaps, and 0 turns HRV off. A face that only shows HRV in one panel can pass 0 until the panel is on a layout, since every burst costs battery. `HealthSeed.hrv_ms` gives a seeded store its reading for screenshots. The emulator never sends heart rate readings, so a seed is the only way to see the readout there.
+The `hrv` part of the config is an `HrvConfig`. Its `period_sec` is how often the watch takes a burst of beat gaps, and 0 turns HRV off. `health_store_set_hrv` takes a new one without starting the store again, so the burst being held and the reading shown stay. It reads every field but the persist key, so a face hands it the limits it started with too, as [The Wearer's Settings](#the-wearers-settings) shows. A face that only shows HRV in one panel can pass 0 until the panel is on a layout, since every burst costs battery. `HealthSeed.hrv_ms` gives a seeded store its reading for screenshots. The emulator never sends heart rate readings, so a seed is the only way to see the readout there.
 
 **Stop It in Deinit.** The watch keeps an app's request for beat gaps going for an hour after the app closes. A face that leaves out `health_store_deinit` has the sensor sampling for that hour whenever the wearer opens an app from it.
 
-**Which Watches Give a Reading.** Only a sensor that reports beat gaps gives readings, and today that is the Pebble Time 2, on emery. Gabbro and flint have no heart rate sensor, so HRV is not built in there. A Time 2 with heart rate turned off in its Health settings turns the request down. `health_store_hrv_sampling` says whether the watch took the request. The store asks again on the face's cadence when the watch turned it down, or when no gap has come for as long as a reading takes to go stale. The asks are spaced by that same wait, three sample periods and never less than half an hour. A wearer who turns heart rate back on gets readings again without restarting the face, and a watch that keeps turning it down is asked about twice an hour.
+**Which Watches Give a Reading.** Only a sensor that reports beat gaps gives readings, and today that is the Pebble Time 2, on emery. Gabbro and flint have no heart rate sensor, so HRV is not built in there. A Time 2 with heart rate turned off in its Health settings turns the request down. The store asks again on the face's cadence when the watch turned it down, or when no gap has come for as long as a reading takes to go stale. The asks are spaced by that same wait, three sample periods and never less than half an hour. A wearer who turns heart rate back on gets readings again without restarting the face, and a watch that keeps turning it down is asked about twice an hour.
 
 ### Holding a Burst
 
 The watch turns the sensor off as soon as it has a good heart rate, which on a Time 2 is about six beats in, and a run needs 20 differences. So on the first gap of a burst the store asks for a period of one second, shorter than the sensor's warm up, which keeps it on. It goes back to the face's period once the run fills at 60 differences, goes quiet, or reaches 90 seconds. On a Time 2 a held burst took 40 to 90 seconds, longer when the heart beats slower.
 
-**The First Gaps Are Left Out.** For its first few seconds the sensor can swap between two gaps, 730 and 620 ms on a Time 2, close enough to pass the jump rule below. Left in, those lifted one reading from 35 ms to 50. So the store drops the first 10 gaps of each burst, or the `hrv_settle_gaps` a face sets, up to 20. A sensor that settles slower can take more, and the cap keeps a run's 21 gaps inside the 90 second hold for a heart as slow as 30 a minute. A new count from `health_store_set_hrv_rules` applies from the next burst, since a burst reads it as it starts.
+**The First Gaps Are Left Out.** For its first few seconds the sensor can swap between two gaps, 730 and 620 ms on a Time 2, close enough to pass the jump rule below. Left in, those lifted one reading from 35 ms to 50. So the store drops the first 10 gaps of each burst, or the `settle_gaps` a face sets, up to 20. A sensor that settles slower can take more, and the cap keeps a run's 21 gaps inside the 90 second hold for a heart as slow as 30 a minute. A new count from `health_store_set_hrv` applies from the next burst, since a burst reads it as it starts.
 
 ### What the Wearer Was Doing
 
 HRV only means something at rest. Walking raises the heart rate and shakes the sensor, and on a Time 2 a reading taken walking around came out at 54 ms against 27 sitting still. So the store marks each burst still, busy, or walking, as an `HrvState`.
 
-**Steps Decide Walking.** Pebble's step counter only counts a stepping rhythm, so a burst with `hrv_walk_steps` steps or more through it is a walk, 10 when the face passes 0. A wrist can move as much without walking. On a Time 2 a mouse and keyboard scored 267 with no steps, where a slow walk started at 270.
+**Steps Decide Walking.** Pebble's step counter only counts a stepping rhythm, so a burst with `walk_steps` steps or more through it is a walk, 10 when the face passes 0. A wrist can move as much without walking. On a Time 2 a mouse and keyboard scored 267 with no steps, where a slow walk started at 270.
 
-**The Wrist Splits Still from Busy.** While a burst is held the store reads the accelerometer at 10 Hz and scores the burst as the average change from one sample to the next, in milli-g, added across the three axes. A burst scoring `hrv_still_mg` or under is still, 60 when the face passes 0. On a Time 2 sitting still scored 23 to 60, and eating, gaming, and stirring a pot scored 90 to 267.
+**The Wrist Splits Still from Busy.** While a burst is held the store reads the accelerometer at 10 Hz and scores the burst as the average change from one sample to the next, in milli-g, added across the three axes. A burst scoring `still_mg` or under is still, 60 when the face passes 0. On a Time 2 sitting still scored 23 to 60, and eating, gaming, and stirring a pot scored 90 to 267.
 
-**Which Bursts Count.** `hrv_count` decides which bursts become the main reading. `HRV_COUNT_NOT_WALKING`, the default, takes still and busy ones, `HRV_COUNT_STILL` only still ones, and `HRV_COUNT_ANY` every burst. The two limits are meant to be settings, since one wearer's still is another's fidget. The store drops a burst that cannot count as soon as that is clear, which lets the sensor go early, unless `hrv_keep_all` is set. A face with a panel that shows walking or busy readings sets it, at the cost of up to 90 more seconds of sensor per burst.
+**Which Bursts Count.** `count` decides which bursts become the main reading. `HRV_COUNT_NOT_WALKING`, the default, takes still and busy ones, `HRV_COUNT_STILL` only still ones, and `HRV_COUNT_ANY` every burst. The two limits are meant to be settings, since one wearer's still is another's fidget. The store drops a burst that cannot count as soon as that is clear, which lets the sensor go early, unless `keep_all` is set. A face with a panel that shows walking or busy readings sets it, at the cost of up to 90 more seconds of sensor per burst.
 
 **The Accelerometer Is Shared.** Its data service takes one subscriber an app, and the store holds it for each burst, so a face that reads raw accelerometer data itself cannot use HRV. Tap detection is a separate service and is not touched. [Wrist Wake](wrist-wake.md) steps aside during each burst and takes the batches back once it ends, so a face can have raise to look and HRV together.
 
 ### What the Store Keeps
 
-Every finished reading goes into an [`HrvLog`](../../src/c/core/health/hrv_log.h), read with `health_store_hrv_log` and the `hrv_log` functions. It holds the latest 24 readings with what the wearer was doing and whether Pebble said they were asleep, today's readings averaged by the hour, the night's average, and the latest reading of each state. A walking reading shows in the history and as the latest walking one, but stays out of the hours and the night. A reading taken asleep between noon and 21:00 is a nap's and stays out of the night too, since those are the hours the watch calls a sleep a nap. The store saves the log under `hrv_persist_key` each time a reading lands, so a face opened again after an app still has its day. With no key it lives in memory only. `HealthSeed.hrv_log` pins one for screenshots, and a seeded log is never saved.
+Every finished reading goes into an [`HrvLog`](../../src/c/core/health/hrv_log.h), read with `health_store_hrv_log` and the `hrv_log` functions. It holds the latest 24 readings with what the wearer was doing and whether Pebble said they were asleep, today's readings averaged by the hour, the night's average, and the latest reading of each state. A walking reading shows in the history and as the latest walking one, but stays out of the hours and the night. A reading taken asleep between noon and 21:00 is a nap's and stays out of the night too, since those are the hours the watch calls a sleep a nap. The store saves the log under the `hrv` part's `persist_key` each time a reading lands, so a face opened again after an app still has its day. With no key it lives in memory only. `HealthSeed.hrv_log` pins one for screenshots, and a seeded log is never saved.
 
-For a panel that helps the wearer pick the limits, `health_store_hrv_recent` gives the last six bursts, dropped ones included, with each one's score, steps, state, how many beats it kept, and whether it counted. `health_store_hrv_live` gives the burst being held right now, and `hrv_live_redraw` redraws the face once a second while one is. `health_store_hrv_still_mg`, `health_store_hrv_walk_steps`, and `health_store_hrv_settle_gaps` give the limits in use, so a panel shows the same numbers as the settings. The recent bursts live in memory only, since they are for watching the numbers while moving.
+For a panel that helps the wearer pick the limits, `health_store_hrv_recent` gives the last six bursts, dropped ones included, with each one's score, steps, state, how many beats it kept, and whether it counted. `health_store_hrv_live` gives the burst being held right now, and `live_redraw` redraws the face once a second while one is. `health_store_hrv_still_mg`, `health_store_hrv_walk_steps`, and `health_store_hrv_settle_gaps` give the limits in use, so a panel shows the same numbers as the settings. The recent bursts live in memory only, since they are for watching the numbers while moving.
 
 ### The Reading a Panel Shows
 
@@ -204,7 +203,7 @@ A reading goes stale a few minutes after its burst, and a panel that blanked the
 
 ### The Wearer's Settings
 
-A face keeps the wearer's four HRV picks as an `HrvSettings` in its settings struct, four bytes for which bursts count, the still limit, the walking steps, and the settle count. `HRV_SETTINGS_FIELDS` in `settings_catalog.h` writes its fields on `HEALTH_HRV_COUNT`, `HEALTH_HRV_STILL`, `HEALTH_HRV_WALK`, and `HEALTH_HRV_SETTLE`. Each takes its default from the settings page, and the build stops unless the page offers as many choices as the watch's tables hold. The page sends each limit as its place in a list, and `hrv_choice_still_mg`, `hrv_choice_walk_steps`, and `hrv_choice_settle_gaps` in [`hrv_choices.h`](../../src/c/core/health/hrv_choices.h) turn it back into the number, with an index past the end reading as the first:
+A face keeps the wearer's four HRV picks as an `HrvSettings` in its settings struct, four bytes for which bursts count, the still limit, the walking steps, and the settle count. `HRV_SETTINGS_FIELDS` in `settings_catalog.h` writes its fields on `HEALTH_HRV_COUNT`, `HEALTH_HRV_STILL`, `HEALTH_HRV_WALK`, and `HEALTH_HRV_SETTLE`. Each takes its default from the settings page, and the build stops unless the page offers as many choices as the watch's tables hold. The page sends each limit as its place in a list, and `hrv_choice_still_mg`, `hrv_choice_walk_steps`, and `hrv_choice_settle_gaps` in [`hrv_choices.h`](../../src/c/core/health/hrv_choices.h) turn it back into the number, with an index past the end reading as the first. `hrv_config_from` turns all four into an `HrvConfig`, and the face fills in the fields that hang on its panels:
 
 ```c
 typedef struct
@@ -217,9 +216,17 @@ static const SettingField s_health_fields[] = {
     HRV_SETTINGS_FIELDS(MyFaceHealth, hrv),
 };
 
-health_store_set_hrv_rules(hrv_choice_still_mg(s_health.hrv.still), hrv_choice_walk_steps(s_health.hrv.walk),
-                           hrv_choice_settle_gaps(s_health.hrv.settle), (HrvCount)s_health.hrv.count, keep_all,
-                           live_redraw);
+static HrvConfig hrv_config(void)
+{
+    HrvConfig hrv = hrv_config_from(s_health.hrv);
+    hrv.period_sec = hrv_placed() ? 300 : 0;
+    hrv.keep_all = walking_placed();
+    hrv.persist_key = PERSIST_HRV;
+    return hrv;
+}
+
+// at launch as .hrv = hrv_config() in the HealthConfig, and after a settings save
+health_store_set_hrv(hrv_config());
 ```
 
 The rows come from `hrvRows` in [`hrv-rows.ts`](../../src/ts/pkjs/hrv-rows.ts), as [HRV on the Page](settings-page.md#hrv-on-the-page) covers.

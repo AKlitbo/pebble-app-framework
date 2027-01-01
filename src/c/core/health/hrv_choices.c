@@ -50,3 +50,14 @@ int hrv_choice_settle_gaps(uint8_t index)
 {
     return choice_at(s_settle_gaps, HRV_SETTLE_CHOICES, index);
 }
+
+HrvConfig hrv_config_from(HrvSettings picks)
+{
+    return (HrvConfig){
+        .still_mg = (uint16_t)hrv_choice_still_mg(picks.still),
+        .walk_steps = (uint16_t)hrv_choice_walk_steps(picks.walk),
+        .settle_gaps = (uint16_t)hrv_choice_settle_gaps(picks.settle),
+        // the health store reads a count past the last one as the default
+        .count = (HrvCount)picks.count,
+    };
+}

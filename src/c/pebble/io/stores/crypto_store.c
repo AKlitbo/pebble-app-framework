@@ -7,7 +7,7 @@
  */
 #include "io/stores/crypto_store.h"
 
-#include "io/appmessage/appmessage.h"
+#include "io/appmessage/appmessage_stores.h"
 #include "io/appmessage/appmessage_features.h"
 #include "io/stores/quote_store.h"
 #include "io/stores/store_cadence.h"
@@ -98,22 +98,7 @@ void crypto_store_init(CryptoConfig cfg, const CryptoSeed *seed)
                      seed ? seed->strip : NULL);
 }
 
-void crypto_store_reconfigure(CryptoConfig cfg)
-{
-    quote_store_reconfigure(&s_store, cfg.poll_min, cfg.live);
-}
-
-const StockStrip *crypto_store_strip(void)
-{
-    return &s_store.blob.strip;
-}
-
 const StockSlot *crypto_store_slot(uint8_t index)
 {
     return quote_store_slot(&s_store, index);
-}
-
-int crypto_store_age_s(void)
-{
-    return quote_store_age_s(&s_store);
 }

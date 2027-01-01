@@ -9,18 +9,10 @@
  */
 #include "io/stores/store_poll.h"
 
-#include "io/store_live.h"
-
 bool store_poll_start(StorePoll *poll, int poll_min, bool live, time_t now)
 {
-    poll->pinned = !live;
-    return store_poll_set(poll, poll_min, live, now);
-}
-
-bool store_poll_set(StorePoll *poll, int poll_min, bool live, time_t now)
-{
     poll->poll_min = poll_min;
-    poll->live = store_live_after_reconfigure(live, poll->pinned);
+    poll->live = live;
 
     if (!poll->live || poll_min <= 0)
     {

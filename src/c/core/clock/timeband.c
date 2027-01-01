@@ -46,17 +46,6 @@ int timeband_offset(TimeBand band, int minute_of_day)
     return offset < band.span_min ? offset : -1;
 }
 
-int timeband_pos(TimeBand band, int length, int minute_of_day)
-{
-    if (length <= 0)
-    {
-        return -1;
-    }
-
-    int offset = timeband_offset(band, minute_of_day);
-    return offset < 0 ? -1 : fraction_px(length, offset, band.span_min);
-}
-
 int timeband_pos_offset(TimeBand band, int length, int offset_min)
 {
     if (length <= 0 || offset_min < 0 || offset_min > band.span_min)

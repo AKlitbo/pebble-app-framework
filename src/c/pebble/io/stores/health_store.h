@@ -10,6 +10,7 @@
 #include <pebble.h>
 #include "health/hrv_motion.h"
 #include "health/hrv_log.h"
+#include "health/hrv_choices.h"
 #include "health/hr_day.h"
 
 /**
@@ -46,7 +47,7 @@
  * It is built in for a face that sets HEALTH_HRV in its appinfo's defines, on a watch with a heart
  * rate sensor. The define is set for every watch a face builds for, so this is what leaves HRV out
  * on gabbro. With it off nothing calls into health_hrv.c, so the linker leaves that out of the face.
- * The HRV fields and seeds are then ignored, and the HRV getters answer none.
+ * The `hrv` config and the HRV seeds are then ignored, and the HRV getters answer none.
  */
 #if defined(HEALTH_HRV) && HEALTH_HRV && HEALTH_HR_SENSOR
 #define HEALTH_HRV_BUILT 1
@@ -107,15 +108,8 @@ typedef struct HealthConfig
     bool     calories;     ///< Read the active calories total
     bool     distance;     ///< Read the walked distance, including for a steps readout that can show it instead
     // heart rate variability only runs where HEALTH_HRV_BUILT is 1, which takes HEALTH_HRV in the
-    // appinfo's defines and a watch with a heart rate sensor. these are ignored anywhere else
-    uint16_t hrv_period_sec;    ///< How often the watch takes a burst of beat gaps, in seconds, or 0 for no HRV
-    uint16_t hrv_still_mg;      ///< The most the wrist may move for a burst to be still, in milli-g a sample, or 0 for HRV_MOTION_STILL_DEFAULT
-    uint16_t hrv_walk_steps;    ///< The steps through a burst that make it a walk, or 0 for HRV_WALK_STEPS_DEFAULT
-    uint16_t hrv_settle_gaps;   ///< Gaps left out at the start of each burst while the sensor settles, or 0 for HRV_SETTLE_GAPS. Held to 1 to HRV_SETTLE_GAPS_MAX
-    HrvCount hrv_count;         ///< Which bursts count for the main reading. The default leaves out walking ones
-    bool     hrv_keep_all;      ///< Measure a burst that cannot count rather than drop it, for a panel that shows walking readings
-    bool     hrv_live_redraw;   ///< Redraw once a second while a burst is held, for a panel that shows the burst as it happens
-    uint32_t hrv_persist_key;   ///< Slot for the saved HRV readings, or 0 to keep them in memory only
+    // appinfo's defines and a watch with a heart rate sensor. it is ignored anywhere else
+    HrvConfig hrv;         ///< How the watch measures HRV. A period of 0, the default, is no HRV
     uint32_t persist_key;  ///< Slot for the saved heart rate graph, so the face owns the key instead of the store
 } HealthConfig;
 
@@ -187,28 +181,16 @@ void health_store_set_shown(uint8_t shown);
 void health_store_deinit(void);
 
 /**
- * @brief Changes how often the watch takes a burst of beat gaps, such as when the wearer changes a
- * setting or places a panel. A period of 0 stops the sampling and puts the reading back to none.
+ * @brief Changes how the watch measures HRV, such as when the wearer changes a setting or places a
+ * panel, without starting the store again, so the burst being held and the reading shown stay.
  *
- * @param period_sec How often in seconds, or 0 for no HRV.
- */
-void health_store_set_hrv_period(uint16_t period_sec);
-
-/**
- * @brief Changes which HRV bursts count and how they are measured, such as when the wearer changes
- * a setting or places a panel.
+ * A period of 0 stops the sampling and puts the reading back to none. A burst already settling keeps
+ * the settle count it started with, so a new count applies from the next burst. The persist key is
+ * read only by health_store_init, so a new one here is ignored.
  *
- * @param still_mg The most the wrist may move for a burst to be still, or 0 for HRV_MOTION_STILL_DEFAULT.
- * @param walk_steps The steps through a burst that make it a walk, or 0 for HRV_WALK_STEPS_DEFAULT.
- * @param settle_gaps Gaps left out at the start of each burst while the sensor settles, or 0 for
- * HRV_SETTLE_GAPS. It is held to 1 to HRV_SETTLE_GAPS_MAX, and a burst already settling keeps the
- * count it started with, so a new count applies from the next burst.
- * @param count Which bursts count for the main reading.
- * @param keep_all Measure a burst that cannot count rather than drop it. Holds the sensor on for up to 90 seconds more each.
- * @param live_redraw Redraw once a second while a burst is held.
+ * @param hrv The new rules.
  */
-void health_store_set_hrv_rules(uint16_t still_mg, uint16_t walk_steps, uint16_t settle_gaps, HrvCount count,
-                                bool keep_all, bool live_redraw);
+void health_store_set_hrv(HrvConfig hrv);
 
 // the store takes its own turn on the face's cadence (see store_cadence.h), registered at init,
 // so nothing here needs calling once a minute by hand
@@ -264,16 +246,6 @@ int health_store_distance_m(void);
  * Only a watch whose sensor reports beat gaps gives readings, which today is the Pebble Time 2.
  */
 int health_store_hrv_ms(void);
-
-/**
- * @brief Whether the watch took the last request for beat gaps.
- *
- * False on a watch without the sensor, with heart rate turned off in the watch's Health settings,
- * with a period of 0, or where HRV is not built in.
- *
- * @return True while the watch is sampling for HRV.
- */
-bool health_store_hrv_sampling(void);
 
 /**
  * @brief Whether a burst of beat gaps is being measured right now, with the sensor held on.

@@ -43,12 +43,18 @@ ClockStyle readout_clock_style(void)
     }
 }
 
-bool readout_date_day_first(void)
-{
-    return date_format_day_first(settings_str(SETTING_DATE_FORMAT));
-}
-
-const char *readout_moment(char *out, size_t n, time_t at)
+/**
+ * @brief Writes a moment as short as it reads against now, as readout_reading describes.
+ *
+ * The weekday and month names come from the watch's strftime, so they are in the same language as
+ * the date line. An epoch of 0 or less is no time at all and writes "--".
+ *
+ * @param[out] out Output buffer. Seven characters hold every result in English.
+ * @param n Buffer size.
+ * @param at The moment, as an epoch.
+ * @return "AM" or "PM" to draw beside a 12-hour clock time, otherwise NULL.
+ */
+static const char *moment_text(char *out, size_t n, time_t at)
 {
     // the wire sends 0 for a reading with no time, which would otherwise read as 1 JAN 1970
     if (at <= 0)
@@ -73,7 +79,7 @@ const char *readout_moment(char *out, size_t n, time_t at)
     }
 
     // the names come from strftime, so they follow the date line's language
-    const char *format = kind == MOMENT_WEEKDAY ? "%a" : readout_date_day_first() ? "%d %b" : "%b %d";
+    const char *format = kind == MOMENT_WEEKDAY ? "%a" : date_format_day_first(settings_str(SETTING_DATE_FORMAT)) ? "%d %b" : "%b %d";
     if (strftime(out, n, format, &when) == 0)
     {
         // a result too long for the buffer leaves no terminator behind it
@@ -93,7 +99,7 @@ const char *readout_reading(char *out, size_t n, uint8_t index)
     switch (readings_slot_shows(slot, &with_unit))
     {
         case READING_SHOWS_MOMENT:
-            return readout_moment(out, n, (time_t)slot->epoch);
+            return moment_text(out, n, (time_t)slot->epoch);
 
         case READING_SHOWS_VALUE:
             // a reading can hold a degree sign or an accented letter, so a short buffer is cut

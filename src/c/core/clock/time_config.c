@@ -9,8 +9,6 @@
 
 #include <stdint.h>
 
-#include "io/store_live.h"
-
 #define TICKER_MINUTE 0x1  ///< The minute tick
 #define TICKER_HOUR 0x2    ///< The hour tick, run only with the minute tick off
 #define TICKER_BEATS 0x4   ///< The .beats timer
@@ -53,7 +51,8 @@ bool time_config_same_tickers(TimeConfig a, TimeConfig b)
 
 TimeConfig time_config_reconfigured(TimeConfig cfg, bool pinned)
 {
-    cfg.live = store_live_after_reconfigure(cfg.live, pinned);
+    // only init decides whether the clock can ever run, so a store it started frozen stays frozen
+    cfg.live = cfg.live && !pinned;
     return cfg;
 }
 

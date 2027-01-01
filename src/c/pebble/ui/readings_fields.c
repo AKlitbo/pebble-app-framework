@@ -10,7 +10,16 @@
 #include "system/settings/settings.h"
 #include "ui/readouts.h"
 
-void readings_field_read(uint8_t slot, ReadingsField *field)
+/**
+ * @brief Reads one field from its slot.
+ *
+ * A slot that shows a dash has no gauge, so a lost reading never leaves its last bar behind. The label
+ * and the name point into the store, and hold until its next strip, which lands between paints.
+ *
+ * @param slot The reading slot.
+ * @param[out] field Receives the field.
+ */
+static void field_read(uint8_t slot, ReadingsField *field)
 {
     const ReadingSlot *reading = readings_store_slot(slot);
     *field = (ReadingsField){
@@ -42,7 +51,7 @@ int readings_panel_fields(uint8_t number, int room, ReadingsPanelPlace *place,
     int shown = readings_panel_shown(place, room);
     for (int index = 0; index < shown; index++)
     {
-        readings_field_read((uint8_t)(place->first_slot + index), &fields[index]);
+        field_read((uint8_t)(place->first_slot + index), &fields[index]);
     }
 
     return shown;

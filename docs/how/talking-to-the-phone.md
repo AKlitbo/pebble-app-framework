@@ -2,7 +2,7 @@
 
 The AppMessage layer is the watch's side of every conversation with the phone. It opens the connection with buffers sized for the face, reads each message the phone sends and hands each part to the store or setting that owns it, and sends the watch's own requests one at a time with retries. A store asks for weather with one call and never touches the SDK's message API, and a face does no more than pick its inbox size and open the connection.
 
-It lives in [`appmessage.h`](../../src/c/pebble/io/appmessage/appmessage.h) and [`appmessage.c`](../../src/c/pebble/io/appmessage/appmessage.c), with the feature switches in [`appmessage_features.h`](../../src/c/pebble/io/appmessage/appmessage_features.h), the send queue in [`outbox_queue.h`](../../src/c/pebble/io/outbox_queue.h), the safe readers in [`tuple_read.h`](../../src/c/pebble/io/tuple_read.h), and the list of after-message work in [`callback_list.h`](../../src/c/core/io/callback_list.h). The phone's half of the conversation, its own send queue included, is on [The Phone Side](phone-side.md).
+It lives in [`appmessage.h`](../../src/c/pebble/io/appmessage/appmessage.h) and [`appmessage.c`](../../src/c/pebble/io/appmessage/appmessage.c), with the stores' own channels and requests in [`appmessage_stores.h`](../../src/c/pebble/io/appmessage/appmessage_stores.h), the feature switches in [`appmessage_features.h`](../../src/c/pebble/io/appmessage/appmessage_features.h), the send queue in [`outbox_queue.h`](../../src/c/pebble/io/outbox_queue.h), the safe readers in [`tuple_read.h`](../../src/c/pebble/io/tuple_read.h), and the list of after-message work in [`callback_list.h`](../../src/c/core/io/callback_list.h). The phone's half of the conversation, its own send queue included, is on [The Phone Side](phone-side.md).
 
 ## Opening the Connection
 
@@ -60,7 +60,7 @@ sequenceDiagram
 
 ## Who Gets What
 
-Each part of a message has one handler slot, set with an `appmessage_on_*` call, and setting it again replaces the one before. The stores register their own when they start live, so a face that starts a store gets that store's messages with no code of its own.
+Each part of a message has one handler slot, set with an `appmessage_on_*` call, and setting it again replaces the one before. The stores register their own when they start live, so a face that starts a store gets that store's messages with no code of its own. Those calls are in `appmessage_stores.h`, which a face never includes, since a handler of the face's own would take the part from its store. The one slot a face sets is `appmessage_on_settings_changed`.
 
 **Only for the Length of the Call.** Everything a handler is given points into the inbox, which the SDK reuses for the next message. A handler copies whatever it keeps. The stock, crypto, calendar, and readings strips, the readings icons, and the album art go over raw because each store owns its format and decodes it itself, which [The Message Formats](message-formats.md) covers.
 

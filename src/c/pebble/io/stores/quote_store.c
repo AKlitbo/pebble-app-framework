@@ -109,43 +109,13 @@ void quote_store_init(QuoteStore *store, const QuoteKind *kind, int poll_min, bo
     }
 
     // one fetch shortly after launch so the store is not blank while the first deadline is still
-    // coming. poll_min 0 disables polling, matching reconfigure
+    // coming. poll_min 0 disables polling
     store_fetch_start(&store->fetch, poll_min, live, time(NULL));
 
     // the store always sends one thing after launch. a live one asks, even with polling off, since the
     // phone subscribes on that ask. one that is not live releases, since the phone keeps a subscription
     // across its restarts, and one made for an earlier layout would wake the watch on every quote
     store_fetch_arm(&store->fetch);
-}
-
-void quote_store_reconfigure(QuoteStore *store, int poll_min, bool live)
-{
-    bool was_live = store->fetch.poll.live;
-    bool waiting = store->fetch.timer != NULL;
-
-    // a store that never heard from the phone catches up right away, and one holding an answer
-    // waits for its deadline. an empty answer, such as a cleared list, is still an answer
-    store_fetch_reconfigure(&store->fetch, poll_min, live, time(NULL), store->blob.last_sync == 0);
-
-    if (!store->kind)
-    {
-        return;
-    }
-
-    // a reconfigure with polling off cancels the armed fetch, which is the ask or the release its
-    // launch sends. a settings push in the first second of a launch would then
-    // leave the phone unsubscribed until the link next drops and returns, or still subscribed for a
-    // layout that is gone, so one that was waiting is armed again. it costs nothing more than the one
-    // the launch was already sending, and a store with nothing waiting arms none, so a settings save
-    // does not send one each time
-    if (was_live && !store->fetch.poll.live)
-    {
-        store->kind->release();
-    }
-    else if (waiting || store->fetch.poll.live != was_live)
-    {
-        store_fetch_arm(&store->fetch);
-    }
 }
 
 void quote_store_take(QuoteStore *store, const uint8_t *buf, uint16_t len)

@@ -28,7 +28,7 @@ For a 12 hour window opening at 20:00, 01:00 is 300 minutes in. 19:59 is one min
 
 **Half Open.** The window holds its first minute but not the minute it ends on, which belongs to whatever comes next. Two windows laid end to end never both claim the same minute.
 
-**Onto an Axis.** `timeband_pos` turns the offset into a position along an axis of any length, rounding down, so the last minute of the window lands on the last unit rather than past it. The unit is the face's: pixels along a strip, or `TRIG_MAX_ANGLE` for the SDK's full turn round a ring. `timeband_pos_offset` does the same for a value already measured from the start, and it takes the far end too, so a block that ends with the window reaches the end of the axis rather than stopping a unit short.
+**Onto an Axis.** `timeband_pos_offset` turns an offset into a position along an axis of any length, rounding down. The unit is the face's: pixels along a strip, or `TRIG_MAX_ANGLE` for the SDK's full turn round a ring. It takes the far end too, so a block that ends with the window reaches the end of the axis rather than stopping a unit short.
 
 Every answer is an offset counting up from the window's start, so a span never runs backwards and a ring and a strip use the same sums.
 

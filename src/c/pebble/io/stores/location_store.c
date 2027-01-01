@@ -11,7 +11,7 @@
 #include <stdio.h>
 #include <string.h>
 
-#include "io/appmessage/appmessage.h"
+#include "io/appmessage/appmessage_stores.h"
 #include "wire/coords.h"
 #include "text/cstring_fit.h"
 

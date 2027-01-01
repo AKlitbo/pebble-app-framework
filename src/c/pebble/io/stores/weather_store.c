@@ -13,7 +13,7 @@
 #include <time.h>
 #include <limits.h>
 
-#include "io/appmessage/appmessage.h"
+#include "io/appmessage/appmessage_stores.h"
 #include "io/stores/store_cadence.h"
 #include "io/stores/store_persist.h"
 #include "io/stores/store_fetch.h"
@@ -320,7 +320,6 @@ void weather_store_init(WeatherConfig cfg, const WeatherSeed *seed)
     // only a live store takes its channels and the link, as stores.md and store_poll_start set out
     if (cfg.live)
     {
-        // a face that turns polling on later through reconfigure still gets the reply to its poll
         appmessage_on_weather(on_weather);
         appmessage_on_unit_changed(on_unit_changed);
         // one repaint and one save per inbox, once every handler has run
@@ -384,8 +383,8 @@ void weather_store_init(WeatherConfig cfg, const WeatherSeed *seed)
     }
 
     // one fetch shortly after launch so the face is not blank while the first deadline is still
-    // coming, re-asked on a short cadence until the phone answers. poll_min 0 disables polling,
-    // matching reconfigure. this is store_fetch_start written out, since the first timer runs the
+    // coming, re-asked on a short cadence until the phone answers. poll_min 0 disables polling.
+    // this is store_fetch_start written out, since the first timer runs the
     // boot re-asks rather than a plain fetch, and a callback slot in StoreFetch for it would cost
     // bytes on every store
     bool polling = store_poll_start(&s_fetch.poll, cfg.poll_min, cfg.live, time(NULL));
@@ -394,14 +393,6 @@ void weather_store_init(WeatherConfig cfg, const WeatherSeed *seed)
     {
         s_fetch.timer = app_timer_register(WEATHER_FIRST_POLL_MS, boot_fire, NULL);
     }
-}
-
-void weather_store_reconfigure(WeatherConfig cfg)
-{
-    // a store with no reading catches up right away, and one holding a reading waits for its
-    // deadline. the catch-up is a single ask rather than the boot re-asks, since those stop once
-    // the phone has answered at all, a failed answer included
-    store_fetch_reconfigure(&s_fetch, cfg.poll_min, cfg.live, time(NULL), s_state.last_sync == 0);
 }
 
 int         weather_store_temp(void)          { return s_state.temp; }

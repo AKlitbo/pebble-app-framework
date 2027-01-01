@@ -45,7 +45,7 @@ static uint8_t build(EngineSlot *out, uint8_t max, GRect bounds)
 
 ## Text That Fits Its Slot
 
-A city name or a long date can be wider than the space a face drew for it. A zone, in [`zone.h`](../../src/c/pebble/ui/zone.h) and [`zone.c`](../../src/c/pebble/ui/zone.c), holds the main font and up to three smaller fonts, each with an area of its own. `zone_set_text_fit` measures the text in each font from the largest down and uses the first one it fits in:
+A city name or a long date can be wider than the space a face drew for it. A zone, in [`zone.h`](../../src/c/pebble/ui/zone.h), holds the main font and up to three smaller fonts, each with an area of its own. The engine measures the text in each font from the largest down and uses the first one it fits in:
 
 ```c
 static const Zone s_city = {

@@ -20,6 +20,94 @@ static char        s_last_text[ENGINE_SLOTS_MAX][24]; ///< The last string set o
 static uint8_t     s_count;                           ///< How many slots are in use
 
 /**
+ * @brief Creates a transparent text layer for a zone and attaches it to the parent layer.
+ *
+ * @param parent The parent layer.
+ * @param zone The zone properties.
+ * @return The new text layer, or NULL when the heap had no room for it. A caller holding NULL
+ *   has an empty slot, so it must check before passing the layer back in.
+ */
+static TextLayer *zone_make_layer(Layer *parent, const Zone *zone)
+{
+    TextLayer *layer = text_layer_create(zone->rect);
+    if (!layer)
+    {
+        return NULL; // no room on the heap, so the caller gets an empty slot not a bad pointer
+    }
+
+    text_layer_set_background_color(layer, GColorClear);
+    text_layer_set_font(layer, fonts_get(zone->font_id));
+    text_layer_set_text_alignment(layer, zone->align);
+    text_layer_set_text_color(layer, zone->color);
+    layer_add_child(parent, text_layer_get_layer(layer));
+    return layer;
+}
+
+/**
+ * @brief The rendered single-line width of text in a font. Height is irrelevant for the fit
+ * test, so this only measures the width.
+ *
+ * @param text The text to measure.
+ * @param font The font to measure it in.
+ * @param align The text alignment, which the layout call needs even though it does not change
+ * the measured width.
+ * @return The width, in pixels.
+ */
+static int text_width(const char *text, GFont font, GTextAlignment align)
+{
+    GSize sz = graphics_text_layout_get_content_size(text, font, GRect(0, 0, 1000, 100),
+        GTextOverflowModeTrailingEllipsis, align);
+    return sz.w;
+}
+
+/**
+ * @brief Sets a text layer's text, stepping down through the zone's font tiers to find one
+ * the text fits in.
+ *
+ * It tries the main tier first, then each fallback tier in order, and uses the largest one
+ * whose text fits. A face skips a tier by leaving its rect zero-sized, since a zero-filled
+ * struct already reads that way. The main tier always exists. If the text fits nowhere, the
+ * smallest defined tier wins and the text layer trails an ellipsis as a last resort.
+ *
+ * @param layer The text layer.
+ * @param zone The zone specifying the fallback fonts and rects.
+ * @param text The text to set.
+ */
+static void zone_set_text_fit(TextLayer *layer, const Zone *zone, const char *text)
+{
+    // step down through the font tiers largest first and use the largest one
+    // whose text fits. a face omits a tier by leaving its rect zero-sized (C
+    // zero-fills structs). tier 0 always exists. if nothing fits the smallest
+    // defined tier wins and the text layer trails an ellipsis as a last resort
+    const FontId fonts[4] = {zone->font_id, zone->font_id_fallback, zone->font_id_fallback2,
+                             zone->font_id_fallback3};
+    const GRect rects[4] = {zone->rect, zone->rect_fallback, zone->rect_fallback2,
+                            zone->rect_fallback3};
+
+    int chosen = 0;
+    for (int tier = 0; tier < 4; tier++)
+    {
+        // a zero-sized rect means this tier (and any after it) isn't defined
+        if (tier > 0 && (rects[tier].size.w == 0 || rects[tier].size.h == 0))
+        {
+            break;
+        }
+
+        chosen = tier;
+
+        // 2px safety margin against the tier's own width
+        if (text_width(text, fonts_get(fonts[tier]), zone->align) <= rects[tier].size.w - 2)
+        {
+            break;
+        }
+    }
+
+    text_layer_set_font(layer, fonts_get(fonts[chosen]));
+    layer_set_frame(text_layer_get_layer(layer), rects[chosen]);
+    text_layer_set_text(layer, text);
+}
+
+/**
  * @name Painting Only What Changed
  *
  * PebbleOS runs every layer's paint whenever one of them is marked, so marking one slot redraws them

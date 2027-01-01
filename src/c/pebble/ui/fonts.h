@@ -94,9 +94,11 @@ bool fonts_load(FontId id, uint32_t resource_id);
  * settings save. A `TextLayer` keeps the font it was given, and so does any `GFont` a face copied
  * out of `fonts_get`, so either one draws with freed memory if the face swaps and does not rebuild.
  *
- * When it frees the old font, that goes before the new one loads, so the two never sit in the heap
- * together. When another slot still holds the old font, both stay loaded. A load that fails leaves
- * the slot empty, and `fonts_get` hands back the system font for it.
+ * The new font loads before the old one is freed, so both sit in the heap for the length of the
+ * swap. The firmware knows the last font it drew only by its address, so a new font landing in the
+ * old one's freed memory would draw with the old font's glyph offsets. When another slot still holds
+ * the old font, both stay loaded. A load that fails leaves the slot empty, and `fonts_get` hands back
+ * the system font for it.
  *
  * A face that calls this on a slot never frees that slot's font itself, since the registry frees it
  * on the next swap or in `fonts_unload_all`, and a second free faults.

@@ -46,16 +46,6 @@ typedef struct
  */
 void stock_store_init(StockConfig cfg, const StockSeed *seed);
 
-/**
- * @brief Re-apply the rules (e.g. the poll interval changed). Moves the next poll to the new
- * interval, and switching the store off here stops it asking the phone. Only init decides whether
- * the store is live, so one init started with live = false stays on its seed whatever cfg says,
- * and one never started ignores the call.
- *
- * @param cfg The new rules.
- */
-void stock_store_reconfigure(StockConfig cfg);
-
 /** @brief Hand it the function to call when a quote changes (the screen redraw). */
 void stock_store_subscribe(void (*cb)(void));
 

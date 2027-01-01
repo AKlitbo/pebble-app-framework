@@ -7,12 +7,11 @@
  * the ways a deadline goes wrong: firing more often than the interval, which spends the user's
  * phone battery and a provider's quota, and never firing at all, which leaves the face showing
  * yesterday's weather with nothing to say it is stale. The polling state on top of them decides
- * when polling is on at all, so a store seeded with fixtures or switched off never asks. Only init
- * decides whether a store is live, so a settings save never starts one seeded for screenshots
- * fetching real readings. The reconnect check has the same two ways to go wrong, and bluetooth
- * dropping in and out is what would make it fetch too often. Each store runs that check itself when
- * the phone comes back, so it has to follow the store's own interval through a save and stay quiet
- * on a store that is seeded or switched off.
+ * when polling is on at all, so a store seeded with fixtures or switched off never asks. The
+ * reconnect check has the same two ways to go wrong, and bluetooth dropping in and out is what would
+ * make it fetch too often. Each store runs that check itself when the phone comes back, so it has to
+ * follow the store's own interval when init runs again and stay quiet on a store that is seeded or
+ * switched off.
  */
 #include "unity.h"
 
@@ -119,35 +118,6 @@ void test_start_is_off_for_a_zero_interval(void)
     TEST_ASSERT_FALSE(result);
 }
 
-/**
- * @brief A settings save asking for live on a store seeded for screenshots leaves it seeded.
- *
- * A face passes `live` true on every save, so a save on the emulator would otherwise start the store
- * fetching real readings over its fixture and spend the provider's quota.
- */
-void test_set_keeps_a_store_started_not_live_off(void)
-{
-    StorePoll poll = {.next = 0};
-
-    bool started = store_poll_start(&poll, 30, false, 1000);
-    bool saved = store_poll_set(&poll, 30, true, 1000);
-
-    TEST_ASSERT_FALSE(started);
-    TEST_ASSERT_FALSE(saved);
-    TEST_ASSERT_FALSE(poll.live);
-}
-
-/** @brief A face's own store whose init calls store_poll_set is never pinned, so it still polls once live. */
-void test_set_alone_still_goes_live(void)
-{
-    StorePoll poll = {.next = 0};
-    store_poll_set(&poll, 30, false, 1000);
-
-    bool result = store_poll_set(&poll, 30, true, 1000);
-
-    TEST_ASSERT_TRUE(result);
-}
-
 /** @brief A store started again live after a seeded start polls, since each init decides afresh. */
 void test_start_again_live_lets_a_seeded_store_poll(void)
 {
@@ -159,12 +129,12 @@ void test_start_again_live_lets_a_seeded_store_poll(void)
     TEST_ASSERT_TRUE(result);
 }
 
-/** @brief A store switched off by a reconfigure must stop polling on its next turn. */
+/** @brief A store started again not live must stop polling on its next turn. */
 void test_turn_is_never_due_once_the_store_is_off(void)
 {
     StorePoll poll = {.next = 0};
     store_poll_start(&poll, 30, true, 1000);
-    store_poll_set(&poll, 30, false, 1000);
+    store_poll_start(&poll, 30, false, 1000);
 
     bool result = store_poll_turn(&poll, 5000);
 
@@ -225,12 +195,11 @@ void test_store_reconnect_leaves_a_fresh_reading_alone(void)
     TEST_ASSERT_FALSE(result);
 }
 
-/** @brief A seeded store stays seeded through a settings save that asks for live, reconnect included. */
-void test_store_reconnect_never_asks_for_a_seeded_store_after_a_save(void)
+/** @brief A seeded store asks for nothing on reconnect, even with no reading, so it keeps its fixture. */
+void test_store_reconnect_never_asks_for_a_seeded_store(void)
 {
     StorePoll poll = {.next = 0};
     store_poll_start(&poll, POLL_MIN, false, 1000);
-    store_poll_set(&poll, POLL_MIN, true, 1000);
 
     bool result = store_poll_reconnect(&poll, -1);
 
@@ -249,16 +218,16 @@ void test_store_reconnect_never_asks_with_polling_off(void)
 }
 
 /**
- * @brief A save that lengthens the interval lengthens the reconnect gate with it.
+ * @brief Starting again on a longer interval lengthens the reconnect gate with it.
  *
- * The stock interval is a setting. A gate still on the old, shorter interval would ask for a 45
- * minute old quote on an hourly watchlist, which is a fetch the polling would not have spent.
+ * The interval is a setting. A gate still on the old, shorter interval would ask for a 45 minute old
+ * reading on an hourly one, which is a fetch the polling would not have spent.
  */
-void test_store_reconnect_follows_a_longer_interval_from_a_save(void)
+void test_store_reconnect_follows_a_longer_interval_from_a_restart(void)
 {
     StorePoll poll = {.next = 0};
     store_poll_start(&poll, 30, true, 1000);
-    store_poll_set(&poll, 60, true, 1000);
+    store_poll_start(&poll, 60, true, 1000);
 
     bool result = store_poll_reconnect(&poll, 45 * SECONDS_PER_MINUTE);
 
@@ -276,17 +245,15 @@ int main(void)
     RUN_TEST(test_a_clock_that_jumped_back_pulls_the_deadline_in);
     RUN_TEST(test_a_deadline_one_interval_ahead_is_left_alone);
     RUN_TEST(test_start_is_off_for_a_zero_interval);
-    RUN_TEST(test_set_keeps_a_store_started_not_live_off);
-    RUN_TEST(test_set_alone_still_goes_live);
     RUN_TEST(test_start_again_live_lets_a_seeded_store_poll);
     RUN_TEST(test_turn_is_never_due_once_the_store_is_off);
     RUN_TEST(test_turn_fires_once_when_the_deadline_comes_round);
     RUN_TEST(test_reconnect_asks_for_a_reading_that_never_arrived);
     RUN_TEST(test_store_reconnect_asks_for_a_stale_reading);
     RUN_TEST(test_store_reconnect_leaves_a_fresh_reading_alone);
-    RUN_TEST(test_store_reconnect_never_asks_for_a_seeded_store_after_a_save);
+    RUN_TEST(test_store_reconnect_never_asks_for_a_seeded_store);
     RUN_TEST(test_store_reconnect_never_asks_with_polling_off);
-    RUN_TEST(test_store_reconnect_follows_a_longer_interval_from_a_save);
+    RUN_TEST(test_store_reconnect_follows_a_longer_interval_from_a_restart);
 
     return UNITY_END();
 }

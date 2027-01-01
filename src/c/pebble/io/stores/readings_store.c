@@ -8,7 +8,7 @@
  */
 #include "io/stores/readings_store.h"
 
-#include "io/appmessage/appmessage.h"
+#include "io/appmessage/appmessage_stores.h"
 #include "io/appmessage/appmessage_features.h"
 #include "io/stores/store_fetch.h"
 #include "io/stores/system_store.h"

@@ -9,8 +9,8 @@
  * fmt_scaled prints it.
  *
  * Only a plugin serves crypto, so the phone subscribes only while the watch shows it. The store asks
- * with a 1 when a face starts it live and sends a 0 when a face starts it not live or a reconfigure
- * switches it off, so a layout with no crypto panel stops the phone waking the watch on every quote.
+ * with a 1 when a face starts it live and sends a 0 when a face starts it not live, so a layout with
+ * no crypto panel stops the phone waking the watch on every quote.
  *
  * It is built for a face that declares CRYPTO_STRIP and CRYPTO_REQUEST, which the build allows only
  * with `PLUGIN_CRYPTO` in the appinfo's defines. On any other face it asks the phone for nothing and
@@ -56,26 +56,11 @@ typedef struct
 void crypto_store_init(CryptoConfig cfg, const CryptoSeed *seed);
 
 /**
- * @brief Re-apply the rules, as stock_store_reconfigure does. Switching the store off here tells the
- * phone to stop, and switching it back on asks again.
- *
- * @param cfg The new rules.
- */
-void crypto_store_reconfigure(CryptoConfig cfg);
-
-/**
  * @brief Hand it the function to call when a quote changes (the screen redraw).
  *
  * @param cb The function, or NULL for none.
  */
 void crypto_store_subscribe(void (*cb)(void));
-
-/**
- * @brief The whole crypto strip.
- *
- * @return The strip. Its `count` is 0 until a reading lands.
- */
-const StockStrip *crypto_store_strip(void);
 
 /**
  * @brief One slot by index, or NULL when the index is past what is filled.
@@ -84,12 +69,5 @@ const StockStrip *crypto_store_strip(void);
  * @return The slot, or NULL.
  */
 const StockSlot *crypto_store_slot(uint8_t index);
-
-/**
- * @brief How long ago the last reading turned up.
- *
- * @return The age in seconds, or -1 if none has.
- */
-int crypto_store_age_s(void);
 
 /** @} */

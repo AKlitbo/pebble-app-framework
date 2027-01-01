@@ -104,14 +104,6 @@ typedef struct
 void readings_panels_read(const char *text, ReadingsPanels *out);
 
 /**
- * @brief The slots one Plugin panel reads, as a mask.
- *
- * @param panel The panel.
- * @return One bit for each of its fields' slots, bit 0 for slot 0, or 0 for a free number.
- */
-uint16_t readings_panel_mask(const ReadingsPanelPlace *panel);
-
-/**
  * @brief How many of a panel's fields show where it is placed.
  *
  * A face sizes its panels, and a place too small for every field shows the first ones that fit. A

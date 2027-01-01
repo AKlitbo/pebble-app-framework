@@ -23,30 +23,6 @@ void tearDown(void) {}
 #define CLIP_SPAN 240
 #define CLIP_END_EPOCH (CLIP_SPAN * 60)
 
-/** @brief Noon sits halfway along a whole-day axis, since a scale that is off puts every marker on the wrong hour. */
-void test_pos_places_noon_halfway(void)
-{
-    int result = timeband_pos(timeband_full_day(), 240, 720);
-
-    TEST_ASSERT_EQUAL_INT(120, result);
-}
-
-/** @brief The last minute of the day lands on the last unit, not past the end. */
-void test_pos_last_minute_stays_inside(void)
-{
-    int result = timeband_pos(timeband_full_day(), 240, 1439);
-
-    TEST_ASSERT_EQUAL_INT(239, result);
-}
-
-/** @brief An axis with no length cannot place anything. */
-void test_pos_no_length_is_none(void)
-{
-    int result = timeband_pos(timeband_full_day(), 0, 720);
-
-    TEST_ASSERT_EQUAL_INT(-1, result);
-}
-
 /** @brief An hour past midnight is measured from the previous evening, not from midnight. */
 void test_offset_wraps_past_midnight(void)
 {
@@ -320,9 +296,6 @@ int main(void)
 {
     UNITY_BEGIN();
 
-    RUN_TEST(test_pos_places_noon_halfway);
-    RUN_TEST(test_pos_last_minute_stays_inside);
-    RUN_TEST(test_pos_no_length_is_none);
     RUN_TEST(test_offset_wraps_past_midnight);
     RUN_TEST(test_offset_at_the_end_is_none);
     RUN_TEST(test_from_hour_wraps_a_bad_hour);

@@ -8,11 +8,10 @@
  * channel, the cadence, and the link listener each take a plain function with no context, so the
  * store wires those to small functions of its own that hand its QuoteStore on to the calls here.
  *
- * The store asks with a 1 when it starts live and sends a 0 when it starts not live or
- * a reconfigure switches it off, so the phone subscribes to the plugin only while the face shows
- * the quotes. Its first poll is the ask, which goes out shortly after a live start even with polling
- * off, and it asks again every time the phone comes back while it is live, so an ask lost on the way
- * is made good on the next return.
+ * The store asks with a 1 when it starts live and sends a 0 when it starts not live, so the phone
+ * subscribes to the plugin only while the face shows the quotes. Its first poll is the ask, which
+ * goes out shortly after a live start even with polling off, and it asks again every time the phone
+ * comes back while it is live, so an ask lost on the way is made good on the next return.
  *
  * @ingroup lib_stores
  */
@@ -73,18 +72,6 @@ typedef struct
  */
 void quote_store_init(QuoteStore *store, const QuoteKind *kind, int poll_min, bool live, uint32_t persist_key,
                       bool seeded, const StockStrip *seed);
-
-/**
- * @brief Re-apply the rules, as stock_store_reconfigure describes. The store sends its release when
- * this switches the store off, and asks again when it switches it back on. An ask or a release still
- * waiting from its launch is kept, even with polling off, since the phone subscribes on that ask and
- * drops its subscription on that release.
- *
- * @param store The store's state.
- * @param poll_min Minutes between polls. 0 or less means no polling.
- * @param live True to keep polling. A store init started not live stays not live.
- */
-void quote_store_reconfigure(QuoteStore *store, int poll_min, bool live);
 
 /**
  * @brief Takes a strip off the channel and keeps it. A strip that does not read clean leaves the last

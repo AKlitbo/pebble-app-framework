@@ -69,18 +69,15 @@ static void humidity_text(char *out, size_t n)
 
 The marker prints as `--` alone, not `--%`, since the format is never used for it.
 
-**Prices in Hundredths.** The phone sends a price as whole hundredths, so 261.74 arrives as 26174 and never passes through a float. `fmt_hundredths` writes the sign out front on its own, then the whole part and the hundredths from the size of the number:
+**Prices in Hundredths.** The phone sends a price as whole hundredths, so 261.74 arrives as 26174 and never passes through a float. `fmt_hundredths` is `fmt_scaled` at two places, which writes the sign out front on its own, then the whole part and the hundredths from the size of the number:
 
 ```c
-const char *sign = value < 0 ? "-" : "";
-unsigned int magnitude = magnitude_of(value);
-
-snprintf(buffer, size, "%s%u.%02u", sign, magnitude / 100, magnitude % 100);
+fmt_scaled(buffer, size, value, 2, 0);
 ```
 
 The obvious `"%d.%02d"` with `value / 100` and `value % 100` breaks on anything between -1 and 0. For -50 the whole part is 0, which carries no sign, and the remainder is -50, so it prints `0.-50`. Taking the sign out first gives `-0.50`. The size is worked out in unsigned math, so even the most negative number an `int` holds prints correctly, which matters for a value that comes straight off the phone.
 
-**Prices at Any Places.** `fmt_hundredths` is `fmt_scaled` at 2 places. `fmt_scaled` takes the places a price is scaled by and a width, so a crypto quote at 8 places reads `0.00001234`, its fraction padded with zeros. With a width, places come off the end one at a time, rounding the last place kept, until the text fits, so BTC at 98123.45 in 5 characters reads `98123`. The whole part is never cut, since a price missing a digit is a different price, and a width of 0 keeps every place.
+**Prices at Any Places.** `fmt_scaled` takes the places a price is scaled by and a width, so a crypto quote at 8 places reads `0.00001234`, its fraction padded with zeros. With a width, places come off the end one at a time, rounding the last place kept, until the text fits, so BTC at 98123.45 in 5 characters reads `98123`. The whole part is never cut, since a price missing a digit is a different price, and a width of 0 keeps every place.
 
 `fmt_pct_signed` does the same for a percent change and adds a plus for a gain, so 125 reads `+1.25%`, -7 reads `-0.07%`, and 0 reads `0.00%` with no sign at all. The plus lets the direction read even where the face does not colour it.
 

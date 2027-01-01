@@ -54,24 +54,19 @@ A readout holds no state and keeps no copy. It reads the store each time it is c
 
 **Too Long for the Buffer.** When the date does not fit the buffer, `strftime` leaves whatever it managed with no ending, and the readout returns an empty string rather than reading past the end looking for one. In an engine slot that means a date longer than 23 characters shows as blank rather than cut short. The date formats on the framework's settings page are all well inside that.
 
-## A Moment
-
-`readout_moment` writes a moment, such as a sunset, the next event, or when something last ran, as short as it reads against now. It takes the moment as an epoch, so it is not a slot readout. A panel calls it with its own buffer.
-
-- Under 24 hours away, before or after, it is a clock time in the Time Format setting's style, and it returns `AM` or `PM` for the panel to draw beside a 12 hour time. Tomorrow's 6:40 sunrise seen tonight reads `6:40`, not the weekday.
-- Further off and up to six days away, it is the weekday, `THU`.
-- A week or more away, it is the day and month, `24 DEC`. It follows the Date Format's order, so a format with the month first gives `DEC 24`, and `readout_date_day_first` tells a face which order that is.
-- An epoch of 0 or less is no time at all and writes `--`.
-
-The weekday and month names come from `strftime`, like the date line, so the two are always in the same language. The date has no year, so a stamp from more than a year ago reads like this year's. [Dates and Durations](dates-and-durations.md#how-far-off-a-moment-is) covers how it picks.
-
 ## A Reading
 
-`readout_reading` writes one of the Pebble app's complication readings from [the readings store](readings-store.md), by its slot, 0 for the first. It takes the slot as an argument, so it is not a slot readout either.
+`readout_reading` writes one of the Pebble app's complication readings from [the readings store](readings-store.md), by its slot, 0 for the first. It takes the slot as an argument, so it is not a slot readout.
 
-- A time goes through `readout_moment`, and it returns `AM` or `PM` beside a 12 hour time.
+- A time is written as short as it reads against now, and it returns `AM` or `PM` beside a 12 hour time.
+  - Under 24 hours away, before or after, it is a clock time in the Time Format setting's style. A time of 6:40 tomorrow seen tonight reads `6:40`, not the weekday.
+  - Further off and up to six days away, it is the weekday, `THU`.
+  - A week or more away, it is the day and month, `24 DEC`. It follows the Date Format's order, so a format with the month first gives `DEC 24`.
+  - An epoch of 0 or less is no time at all and writes `--`.
 - Text, a number, and a yes or no write what the phone sent, and it returns the unit beside a number, such as `%`, or `NULL` when there is none.
 - An empty slot, one waiting on a permission, one no plugin on the phone can read, an unavailable one, and a slot the face does not show write `--` and return `NULL`. A panel that says why reads the slot's kind from the store.
+
+The weekday and month names come from `strftime`, like the date line, so the two are always in the same language. The date has no year, so a stamp from more than a year ago reads like this year's. [Dates and Durations](dates-and-durations.md#how-far-off-a-moment-is) covers how it picks.
 
 ## Health
 
@@ -89,7 +84,7 @@ A step count of -1 means there is no reading, and the readout writes `--` in eve
 
 **Condition.** `readout_weather_cond` writes the condition's short label, such as `RAIN` or `PCLDY`. After dark the phone sends a night form such as `CLEAR_NIGHT`, which picks the night icon (see [Icons](icons.md)). The readout trims the `_NIGHT` off, so the text reads `CLEAR` by day or night. With no condition yet it writes `--`.
 
-**The UV Risk Band.** There is no UV readout, since faces put the band in different places, but every face gets the band from the same place. `uv_band` in [`uv_band.h`](../../src/c/core/weather/uv_band.h) turns the weather store's UV index into its WHO risk band: 0 to 2 low, 3 to 5 moderate, 6 and 7 high, 8 to 10 very high, and 11 or more extreme. `uv_band_name` gives the full name, such as `VERY HIGH`, and `uv_band_short_name` gives at most six letters, such as `V.HIGH`, for a slot with the number in front of it. With no reading the store gives -1, the band is `UV_BAND_NONE`, and both names are empty, so a face that writes the name after its dashes adds nothing:
+**The UV Risk Band.** There is no UV readout, since faces put the band in different places, but every face gets the band from the same place. `uv_band` in [`uv_band.h`](../../src/c/core/weather/uv_band.h) turns the weather store's UV index into its WHO risk band: 0 to 2 low, 3 to 5 moderate, 6 and 7 high, 8 to 10 very high, and 11 or more extreme. `uv_band_short_name` gives its name in at most six letters, such as `V.HIGH` or `EXTRM`, for a slot with the number in front of it. With no reading the store gives -1, the band is `UV_BAND_NONE`, and the name is empty, so a face that writes the name after its dashes adds nothing:
 
 ```c
 int uv = weather_store_uv();

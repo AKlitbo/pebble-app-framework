@@ -55,13 +55,11 @@ void test_uv_band_edges(void)
 }
 
 /** @brief No reading names nothing, so a face printing the name after its dashes adds no stray word. */
-void test_uv_band_none_names_are_empty(void)
+void test_uv_band_none_name_is_empty(void)
 {
-    const char *name = uv_band_name(UV_BAND_NONE);
-    const char *short_name = uv_band_short_name(UV_BAND_NONE);
+    const char *result = uv_band_short_name(UV_BAND_NONE);
 
-    TEST_ASSERT_EQUAL_STRING("", name);
-    TEST_ASSERT_EQUAL_STRING("", short_name);
+    TEST_ASSERT_EQUAL_STRING("", result);
 }
 
 /** @brief A short name runs at most six letters, or it spills out of the small slot it is for. */
@@ -83,11 +81,11 @@ void test_uv_band_short_names_fit_six_letters(void)
 /** @brief A number cast to a band past the table gets an empty name rather than a read off its end. */
 void test_uv_band_value_past_the_enum_names_nothing(void)
 {
-    const char *name = uv_band_name((UvBand)(UV_BAND_EXTREME + 1));
-    const char *short_name = uv_band_short_name((UvBand)-1);
+    const char *past = uv_band_short_name((UvBand)(UV_BAND_EXTREME + 1));
+    const char *negative = uv_band_short_name((UvBand)-1);
 
-    TEST_ASSERT_EQUAL_STRING("", name);
-    TEST_ASSERT_EQUAL_STRING("", short_name);
+    TEST_ASSERT_EQUAL_STRING("", past);
+    TEST_ASSERT_EQUAL_STRING("", negative);
 }
 
 int main(void)
@@ -97,7 +95,7 @@ int main(void)
     RUN_TEST(test_uv_band_negative_is_none);
     RUN_TEST(test_uv_band_zero_is_low);
     RUN_TEST(test_uv_band_edges);
-    RUN_TEST(test_uv_band_none_names_are_empty);
+    RUN_TEST(test_uv_band_none_name_is_empty);
     RUN_TEST(test_uv_band_short_names_fit_six_letters);
     RUN_TEST(test_uv_band_value_past_the_enum_names_nothing);
 

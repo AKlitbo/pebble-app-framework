@@ -28,12 +28,11 @@ static bool s_live;               ///< False pins the seeded values so screensho
 static time_t s_seed_alarm;       ///< The pinned alarm used while not live
 static void (*s_cb)(void);        ///< Called whenever a reading changes, so the face can redraw
 static BtVibePolicy s_vibe;       ///< What to buzz when the phone connects or drops
-static void (*s_reconnect)(void); ///< Fired on a real change from disconnected to connected
 
 #if defined(SYSTEM_STORE_LINK_LISTENERS)
-// one slot for each store the face has that listens, and one for a listener of the face's own
-static CallbackListFn s_link_listener_entries[SYSTEM_STORE_LINK_LISTENER_SLOTS]; ///< The stores listening for the link, in the order they were added
-static CallbackList s_link_listeners = {s_link_listener_entries, SYSTEM_STORE_LINK_LISTENER_SLOTS, 0}; ///< The list over that storage
+// room for every store that listens and one listener of the face's own
+static CallbackListFn s_link_listener_entries[SYSTEM_STORE_LINK_LISTENERS_MAX]; ///< The stores listening for the link, in the order they were added
+static CallbackList s_link_listeners = {s_link_listener_entries, SYSTEM_STORE_LINK_LISTENERS_MAX, 0}; ///< The list over that storage
 #endif
 
 /**
@@ -64,13 +63,6 @@ static void set_bluetooth(bool connected)
     if (change != LINK_SAME && s_vibe)
     {
         s_vibe(connected);
-    }
-
-    // the phone app just came back, so the face can run its own extra work. the stores catch
-    // their readings up through the link listeners below
-    if (change == LINK_RECONNECTED && s_reconnect)
-    {
-        s_reconnect();
     }
 
 #if defined(SYSTEM_STORE_LINK_LISTENERS)
@@ -112,11 +104,6 @@ static void on_connection(bool connected)
 void system_store_subscribe(void (*cb)(void))
 {
     s_cb = cb;
-}
-
-void system_store_on_reconnect(void (*cb)(void))
-{
-    s_reconnect = cb;
 }
 
 #if defined(SYSTEM_STORE_LINK_LISTENERS)

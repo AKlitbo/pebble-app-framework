@@ -63,37 +63,17 @@ bool readout_date_shows_beats(void);
  * System and .beats both follow the watch's own 12 or 24-hour setting, since a time other than
  * now written as beats would read as an odd number.
  *
- * @return The style for clock_format_hm and moment_format.
+ * @return The style for clock_format_hm and clock_meridiem.
  */
 ClockStyle readout_clock_style(void);
 
 /**
- * @brief Whether the chosen date format puts the day before the month.
- *
- * @return true when the day comes first, or the format has no day or no month.
- */
-bool readout_date_day_first(void);
-
-/**
- * @brief Writes a moment, such as a sunset or the next event, as short as it reads against now.
- *
- * Under 24 hours away, before or after, it is a clock time in the Time Format setting's style.
- * Further off and up to six days away it is the weekday, THU. A week or more away it is the day
- * and month, in the order the date format uses, 24 DEC or DEC 24. The weekday and month names come
- * from the watch's strftime, so they are in the same language as the date line. An epoch of 0 or
- * less is no time at all and writes "--".
- *
- * @param[out] out Output buffer. Seven characters hold every result in English.
- * @param n Buffer size.
- * @param at The moment, as an epoch.
- * @return "AM" or "PM" to draw beside a 12-hour clock time, otherwise NULL.
- */
-const char *readout_moment(char *out, size_t n, time_t at);
-
-/**
  * @brief Writes one complication slot's reading, and says what goes beside it.
  *
- * A timestamp goes through readout_moment(). Text, a number, and a yes or no write what the phone sent.
+ * A timestamp is written as short as it reads against now. Under 24 hours away, before or after, it
+ * is a clock time in the Time Format setting's style, with "AM" or "PM" returned beside a 12-hour
+ * time. Up to six days away it is the weekday, THU, and past that the day and month in the order the
+ * date format uses, 24 DEC or DEC 24. Text, a number, and a yes or no write what the phone sent.
  * An empty slot, one waiting on a permission, one no plugin on the phone can read, an
  * unavailable one, and a slot the face does not show write "--", as readings_slot_shows() picks. A
  * panel tells those apart through readings_store_slot().

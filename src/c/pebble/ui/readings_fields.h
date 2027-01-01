@@ -38,17 +38,6 @@ typedef struct
 } ReadingsField;
 
 /**
- * @brief Reads one field from its slot.
- *
- * A slot that shows a dash has no gauge, so a lost reading never leaves its last bar behind. The label
- * and the name point into the store, and hold until its next strip, which lands between paints.
- *
- * @param slot The reading slot.
- * @param[out] field Receives the field.
- */
-void readings_field_read(uint8_t slot, ReadingsField *field);
-
-/**
  * @brief Reads one Plugin panel's record and the fields it shows at a place.
  *
  * @param number The panel's watch number, 0 for the first, below READINGS_PANELS_MAX.

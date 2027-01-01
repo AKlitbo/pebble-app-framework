@@ -9,7 +9,7 @@
 
 #include <time.h>
 
-#include "io/appmessage/appmessage.h"
+#include "io/appmessage/appmessage_stores.h"
 #include "io/stores/store_cadence.h"
 #include "io/stores/store_persist.h"
 #include "io/stores/store_fetch.h"
@@ -175,7 +175,6 @@ void calendar_store_init(CalendarConfig cfg, const CalendarSeed *seed)
     // only a live store takes its channel and the link, as stores.md and store_poll_start set out
     if (cfg.live)
     {
-        // a face that turns polling on later through reconfigure still gets the reply to its poll
         appmessage_on_calendar_strip(on_calendar_strip);
 #if defined(HAS_MESSAGE_KEY_CALENDAR_REQUEST)
         // the link list is only built for a face with a request key, and a face without this one
@@ -218,15 +217,8 @@ void calendar_store_init(CalendarConfig cfg, const CalendarSeed *seed)
     }
 
     // one fetch shortly after launch so the store is not blank while the first deadline is still
-    // coming. poll_min 0 disables polling, matching reconfigure
+    // coming. poll_min 0 disables polling
     store_fetch_start(&s_fetch, cfg.poll_min, cfg.live, time(NULL));
-}
-
-void calendar_store_reconfigure(CalendarConfig cfg)
-{
-    // a store that never heard from the phone catches up right away, and one holding an answer
-    // waits for its deadline. an empty answer, such as a cleared list, is still an answer
-    store_fetch_reconfigure(&s_fetch, cfg.poll_min, cfg.live, time(NULL), s_state.last_sync == 0);
 }
 
 const CalendarStrip *calendar_store_strip(void)

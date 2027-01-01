@@ -9,12 +9,15 @@
  * first entry, so a damaged setting still gives a real limit.
  *
  * A face keeps the four picks as an HrvSettings in its own settings struct, with HRV_SETTINGS_FIELDS
- * from settings_catalog.h, and hands the numbers to the health store's HRV rules.
+ * from settings_catalog.h, and turns them into the health store's HRV rules with hrv_config_from.
  *
  * @ingroup lib_core
  */
 #pragma once
+#include <stdbool.h>
 #include <stdint.h>
+
+#include "health/hrv_log.h"
 
 /**
  * @addtogroup lib_core
@@ -40,6 +43,24 @@ typedef struct
 _Static_assert(sizeof(HrvSettings) == 4, "an HrvSettings is four bytes, so a face's blob keeps its size");
 
 /**
+ * @brief How the health store measures heart rate variability, the `hrv` part of a HealthConfig.
+ *
+ * A zero for a limit takes the store's default, so a config with only `period_sec` set measures by
+ * the defaults.
+ */
+typedef struct
+{
+    uint16_t period_sec;   ///< How often the watch takes a burst of beat gaps, in seconds, or 0 for no HRV
+    uint16_t still_mg;     ///< The most the wrist may move for a burst to be still, in milli-g a sample, or 0 for HRV_MOTION_STILL_DEFAULT
+    uint16_t walk_steps;   ///< The steps through a burst that make it a walk, or 0 for HRV_WALK_STEPS_DEFAULT
+    uint16_t settle_gaps;  ///< Gaps left out at the start of each burst while the sensor settles, or 0 for HRV_SETTLE_GAPS. Held to 1 to HRV_SETTLE_GAPS_MAX
+    HrvCount count;        ///< Which bursts count for the main reading. The default leaves out walking ones
+    bool     keep_all;     ///< Measure a burst that cannot count rather than drop it, for a panel that shows walking readings
+    bool     live_redraw;  ///< Redraw once a second while a burst is held, for a panel that shows the burst as it happens
+    uint32_t persist_key;  ///< Slot for the saved HRV readings, or 0 to keep them in memory only
+} HrvConfig;
+
+/**
  * @brief The most the wrist may move through a burst for it to be still, for a menu choice.
  *
  * @param index The saved choice, 0 for the first option.
@@ -62,5 +83,17 @@ int hrv_choice_walk_steps(uint8_t index);
  * @return The gaps.
  */
 int hrv_choice_settle_gaps(uint8_t index);
+
+/**
+ * @brief The HRV rules the wearer's four picks give, ready for a HealthConfig.
+ *
+ * Only the limits and which bursts count come from the picks. The period, whether to keep every
+ * burst, the live redraw, and the persist key depend on the panels a face places, so they come back
+ * as 0 and false for the face to fill in.
+ *
+ * @param picks The wearer's picks, as the face saved them.
+ * @return The rules, with the limits and the count filled in.
+ */
+HrvConfig hrv_config_from(HrvSettings picks);
 
 /** @} */

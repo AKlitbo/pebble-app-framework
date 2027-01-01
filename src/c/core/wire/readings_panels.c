@@ -167,17 +167,6 @@ void readings_panels_read(const char *text, ReadingsPanels *out)
     }
 }
 
-uint16_t readings_panel_mask(const ReadingsPanelPlace *panel)
-{
-    if (!panel || panel->fields == 0)
-    {
-        return 0;
-    }
-
-    uint16_t run = (uint16_t)((1u << panel->fields) - 1u);
-    return (uint16_t)(run << panel->first_slot);
-}
-
 int readings_panel_shown(const ReadingsPanelPlace *panel, int room)
 {
     if (!panel || room <= 0)

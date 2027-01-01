@@ -203,8 +203,8 @@ static uint8_t s_rest_date;
  * complication readings stores, from the config where it gives the screen on show readings, and from
  * the fixture or empty otherwise.
  *
- * The stock and calendar stores start empty and pinned, so a settings save that reconfigures them live
- * leaves them alone rather than fetching real quotes and agendas. A face without their keys skips them
+ * The stock and calendar stores start empty and pinned, so they fetch no real quotes or agendas while
+ * the face leaves their inits alone on a save. A face without their keys skips them
  * here, so the harness never drags their buffers into its dev build. The phone battery, now playing,
  * crypto, and readings stores start empty and pinned too, since the seeded system store hears no link
  * change and a live one would hold its reading through a drop.

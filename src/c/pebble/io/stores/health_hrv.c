@@ -563,6 +563,9 @@ static void show_latest_logged(uint32_t now_sec)
     }
 }
 
+static void set_period(uint16_t period_sec);
+static void set_rules(const HrvConfig *hrv);
+
 void health_hrv_start(const HealthConfig *cfg, const HealthSeed *seed, void (*changed)(void))
 {
     int seed_ms = seed ? seed->hrv_ms : 0;
@@ -574,14 +577,12 @@ void health_hrv_start(const HealthConfig *cfg, const HealthSeed *seed, void (*ch
     // up and the reading shown. only the rules can have changed
     if (s_live && cfg->live)
     {
-        health_hrv_set_rules(cfg->hrv_still_mg, cfg->hrv_walk_steps, cfg->hrv_settle_gaps, cfg->hrv_count,
-                             cfg->hrv_keep_all, cfg->hrv_live_redraw);
-        health_hrv_set_period(cfg->hrv_period_sec);
+        health_hrv_set(&cfg->hrv);
         return;
     }
 
     bool live = cfg->live;
-    uint16_t period_sec = cfg->hrv_period_sec;
+    uint16_t period_sec = cfg->hrv.period_sec;
 
     // started again on its seed, the request an earlier start made has to stop here, since nothing
     // else would stop it
@@ -591,10 +592,9 @@ void health_hrv_start(const HealthConfig *cfg, const HealthSeed *seed, void (*ch
     s_period_sec = period_sec;
     s_sampling = false;
     hold_drop();
-    health_hrv_set_rules(cfg->hrv_still_mg, cfg->hrv_walk_steps, cfg->hrv_settle_gaps, cfg->hrv_count,
-                         cfg->hrv_keep_all, cfg->hrv_live_redraw);
+    set_rules(&cfg->hrv);
     // a seeded log is a fixture, so it never goes to flash over the wearer's own
-    s_persist_key = seed_log ? 0 : cfg->hrv_persist_key;
+    s_persist_key = seed_log ? 0 : cfg->hrv.persist_key;
     memset(s_recent, 0, sizeof(s_recent));
     s_recent_head = 0;
     s_settle = 0;
@@ -644,7 +644,13 @@ void health_hrv_start(const HealthConfig *cfg, const HealthSeed *seed, void (*ch
     request(s_period_sec, now);
 }
 
-void health_hrv_set_period(uint16_t period_sec)
+/**
+ * @brief Changes how often the watch takes a burst. A period of 0 stops the sampling and puts the
+ * reading back to none on a live store, and a seeded store keeps its seed.
+ *
+ * @param period_sec How often in seconds, or 0 for not at all.
+ */
+static void set_period(uint16_t period_sec)
 {
     if (period_sec == s_period_sec)
     {
@@ -677,17 +683,27 @@ void health_hrv_set_period(uint16_t period_sec)
     }
 }
 
-void health_hrv_set_rules(uint16_t still_mg, uint16_t walk_steps, uint16_t settle_gaps, HrvCount count, bool keep_all,
-                          bool live_redraw)
+/**
+ * @brief Changes the rules for which bursts count and how they are measured.
+ *
+ * @param hrv The rules. A limit of 0 takes its default, and the period and persist key are not read.
+ */
+static void set_rules(const HrvConfig *hrv)
 {
-    s_still_mg = still_mg > 0 ? still_mg : HRV_MOTION_STILL_DEFAULT;
-    s_walk_steps = walk_steps > 0 ? walk_steps : HRV_WALK_STEPS_DEFAULT;
+    s_still_mg = hrv->still_mg > 0 ? hrv->still_mg : HRV_MOTION_STILL_DEFAULT;
+    s_walk_steps = hrv->walk_steps > 0 ? hrv->walk_steps : HRV_WALK_STEPS_DEFAULT;
     // read only as a burst starts, so a burst already settling keeps its count and the next one
     // takes the new one
-    s_settle_gaps = hrv_settle_gaps(settle_gaps);
-    s_count = count <= HRV_COUNT_ANY ? count : HRV_COUNT_NOT_WALKING;
-    s_keep_all = keep_all;
-    s_live_redraw = live_redraw;
+    s_settle_gaps = hrv_settle_gaps(hrv->settle_gaps);
+    s_count = hrv->count <= HRV_COUNT_ANY ? hrv->count : HRV_COUNT_NOT_WALKING;
+    s_keep_all = hrv->keep_all;
+    s_live_redraw = hrv->live_redraw;
+}
+
+void health_hrv_set(const HrvConfig *hrv)
+{
+    set_rules(hrv);
+    set_period(hrv->period_sec);
 }
 
 void health_hrv_stop(void)
@@ -707,11 +723,6 @@ void health_hrv_stop(void)
 int health_hrv_ms(void)
 {
     return s_ms;
-}
-
-bool health_hrv_sampling(void)
-{
-    return s_sampling;
 }
 
 bool health_hrv_measuring(void)

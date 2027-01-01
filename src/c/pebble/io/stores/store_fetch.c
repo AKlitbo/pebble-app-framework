@@ -8,7 +8,12 @@
 
 #include "io/stores/system_store.h"
 
-void store_fetch_fire(void *data)
+/**
+ * @brief The one-shot fetch's timer callback. Clears the timer and asks the phone.
+ *
+ * @param data The StoreFetch the timer was armed for.
+ */
+static void fetch_fire(void *data)
 {
     StoreFetch *fetch = data;
     fetch->timer = NULL;
@@ -28,7 +33,7 @@ void store_fetch_arm(StoreFetch *fetch)
 {
     if (!fetch->timer)
     {
-        fetch->timer = app_timer_register(fetch->first_ms, store_fetch_fire, fetch);
+        fetch->timer = app_timer_register(fetch->first_ms, fetch_fire, fetch);
     }
 }
 
@@ -57,27 +62,6 @@ void store_fetch_start(StoreFetch *fetch, int poll_min, bool live, time_t now)
     bool polling = store_poll_start(&fetch->poll, poll_min, live, now);
     store_fetch_stop(fetch);
     if (polling)
-    {
-        store_fetch_arm(fetch);
-    }
-}
-
-void store_fetch_reconfigure(StoreFetch *fetch, int poll_min, bool live, time_t now, bool empty)
-{
-    // only a store's init sets its request, so a store the face never started has none. it ignores
-    // the reconfigure, since arming a fetch there would call a NULL request and crash the watch
-    if (!fetch->request)
-    {
-        return;
-    }
-
-    if (!store_poll_set(&fetch->poll, poll_min, live, now))
-    {
-        store_fetch_stop(fetch);
-        return;
-    }
-
-    if (empty)
     {
         store_fetch_arm(fetch);
     }

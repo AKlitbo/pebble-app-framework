@@ -1,6 +1,6 @@
 /**
  * @file uv_band.h
- * @brief The risk band a UV index falls in, with a long and a short name for each.
+ * @brief The risk band a UV index falls in, with a short name for each.
  *
  * A bare UV number means little to most wearers, so a face shows the band beside it. The bands
  * are the WHO ones: 0 to 2 low, 3 to 5 moderate, 6 and 7 high, 8 to 10 very high, and 11 or more
@@ -8,8 +8,8 @@
  * wherever it shows.
  *
  * Pure arithmetic on a number, so there is no watch behind it. Reading the store is the caller's
- * job. A negative index is the weather store's "no reading", and it gets a band of its own with
- * empty names, so nothing prints beside the dashes.
+ * job. A negative index is the weather store's "no reading", and it gets a band of its own with an
+ * empty name, so nothing prints beside the dashes.
  *
  * @ingroup lib_core
  */
@@ -40,14 +40,6 @@ typedef enum
  * @return The band, or UV_BAND_NONE for a negative index.
  */
 UvBand uv_band(int uv);
-
-/**
- * @brief The band's full name in capitals, such as "MODERATE" or "VERY HIGH".
- *
- * @param band The band.
- * @return The name, or an empty string for UV_BAND_NONE or a value outside the enum.
- */
-const char *uv_band_name(UvBand band);
 
 /**
  * @brief The band's short name in capitals, at most six letters, such as "MOD" or "V.HIGH".

@@ -469,27 +469,12 @@ void health_store_deinit(void)
 #endif
 }
 
-void health_store_set_hrv_period(uint16_t period_sec)
+void health_store_set_hrv(HrvConfig hrv)
 {
 #if HEALTH_HRV_BUILT
-    health_hrv_set_period(period_sec);
+    health_hrv_set(&hrv);
 #else
-    (void)period_sec;
-#endif
-}
-
-void health_store_set_hrv_rules(uint16_t still_mg, uint16_t walk_steps, uint16_t settle_gaps, HrvCount count,
-                                bool keep_all, bool live_redraw)
-{
-#if HEALTH_HRV_BUILT
-    health_hrv_set_rules(still_mg, walk_steps, settle_gaps, count, keep_all, live_redraw);
-#else
-    (void)still_mg;
-    (void)walk_steps;
-    (void)settle_gaps;
-    (void)count;
-    (void)keep_all;
-    (void)live_redraw;
+    (void)hrv;
 #endif
 }
 
@@ -586,15 +571,6 @@ int health_store_hrv_ms(void)
     return health_hrv_ms();
 #else
     return -1;
-#endif
-}
-
-bool health_store_hrv_sampling(void)
-{
-#if HEALTH_HRV_BUILT
-    return health_hrv_sampling();
-#else
-    return false;
 #endif
 }
 

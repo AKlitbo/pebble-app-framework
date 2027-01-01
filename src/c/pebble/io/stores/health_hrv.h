@@ -4,7 +4,7 @@
  * and then, holds the sensor on while a burst is measured, and keeps the latest reading.
  *
  * Only the health store calls these, and only where `HEALTH_HRV_BUILT` is 1. A face turns HRV on
- * with `HEALTH_HRV` in its appinfo's `defines` and the HRV fields of `HealthConfig`, and reads it back
+ * with `HEALTH_HRV` in its appinfo's `defines` and the `hrv` part of `HealthConfig`, and reads it back
  * through the health store.
  *
  * @ingroup lib_stores
@@ -34,27 +34,13 @@
 void health_hrv_start(const HealthConfig *cfg, const HealthSeed *seed, void (*changed)(void));
 
 /**
- * @brief Changes how often the watch takes a burst. A period of 0 stops the sampling and puts the
- * reading back to none on a live store, and a seeded store keeps its seed.
+ * @brief Changes the rules for which bursts count and how they are measured, then how often the
+ * watch takes a burst. A period of 0 stops the sampling and puts the reading back to none on a live
+ * store, and a seeded store keeps its seed. The persist key is left alone.
  *
- * @param period_sec How often in seconds, or 0 for not at all.
+ * @param hrv The new rules.
  */
-void health_hrv_set_period(uint16_t period_sec);
-
-/**
- * @brief Changes the rules for which bursts count and how they are measured, such as when the
- * wearer changes a setting or places a panel.
- *
- * @param still_mg The most the wrist may move for a burst to be still, or 0 for HRV_MOTION_STILL_DEFAULT.
- * @param walk_steps The steps through a burst that make it a walk, or 0 for HRV_WALK_STEPS_DEFAULT.
- * @param settle_gaps Gaps left out at the start of a burst, or 0 for HRV_SETTLE_GAPS. Held to
- * HRV_SETTLE_GAPS_MAX, and a burst already settling keeps the count it started with.
- * @param count Which bursts count for the main reading.
- * @param keep_all Measure a burst that cannot count rather than drop it.
- * @param live_redraw Redraw the face once a second while a burst is held.
- */
-void health_hrv_set_rules(uint16_t still_mg, uint16_t walk_steps, uint16_t settle_gaps, HrvCount count, bool keep_all,
-                          bool live_redraw);
+void health_hrv_set(const HrvConfig *hrv);
 
 /** @brief Reads one beat gap from the watch. The health store calls it for each HRV event. */
 void health_hrv_on_gap(void);
@@ -67,9 +53,6 @@ void health_hrv_stop(void);
 
 /** @brief The latest reading as RMSSD in ms, or -1 if there is none or it went stale. */
 int health_hrv_ms(void);
-
-/** @brief Whether the watch took the last request for beat gaps. */
-bool health_hrv_sampling(void);
 
 /** @brief Whether a burst is being measured right now, with the sensor held on. */
 bool health_hrv_measuring(void);

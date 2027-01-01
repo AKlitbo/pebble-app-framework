@@ -24,7 +24,7 @@ Each battery event stores the level, from 0 to 100, and whether the watch is plu
 
 The connection the store tracks is the link to the Pebble app on the phone, rather than the bluetooth radio on its own. That is the link the phone-fed stores need, since their data comes through the app.
 
-**The First Reading Only Seeds.** The reading taken at init sets the state and nothing else. A face that launched with the phone away never buzzes at launch, and a face that launched with the phone there never runs its reconnect work at launch, where the stores' own first fetch already covers it.
+**The First Reading Only Seeds.** The reading taken at init sets the state and nothing else. A face that launched with the phone away never buzzes at launch, and a store listening for the link never runs its reconnect work at launch, where its own first fetch already covers it.
 
 **A Real Change.** After that, every report from the connection service runs through the same steps:
 
@@ -34,14 +34,11 @@ flowchart TD
   keep --> changed{"a real change, not the first reading?"}
   changed -- no --> redraw["tell the face to redraw"]
   changed -- yes --> buzz["run the face's buzz policy, if it has one"]
-  buzz --> back{"did the phone just connect?"}
-  back -- no --> listeners["run the stores listening for the link"]
-  back -- yes --> catchup["run the face's reconnect callback"]
-  catchup --> listeners
+  buzz --> listeners["run the stores listening for the link"]
   listeners --> redraw
 ```
 
-The new state goes in first, so a buzz policy or a reconnect callback that reads the store sees the phone as connected.
+The new state goes in first, so a buzz policy or a listener that reads the store sees the phone as connected.
 
 **Buzzing.** The store never buzzes on its own. It calls the policy the face handed it, with true when the phone connected and false when it dropped, and a NULL policy keeps every change silent. The store knows nothing about settings or vibration patterns, so a face can swap in a rule of its own without touching the store, such as always buzzing twice on a drop and never on a connect:
 
@@ -61,9 +58,7 @@ The framework's own policy, `vibe_bt_transition`, plays the buzz the wearer pick
 
 **Catching Up after a Reconnect.** The phone's PebbleKit JS may have been closed the whole time the phone was away, so the weather, stocks, crypto, calendar, or readings can be stale when it comes back. Those stores listen for the link themselves, as below. The weather and calendar stores ask again for a reading older than their own interval, as [How the Stores Work](stores.md#polling-on-wall-clock-deadlines) covers, and the stock, crypto, and readings stores ask on every return while live. A face writes nothing for it.
 
-`system_store_on_reconnect` hands the store one more callback, for a face's own work when the phone comes back. The store runs it only on a change from disconnected to connected, before the listeners. A callback that also asks for the weather, stocks, or calendar sends nothing extra, since its ask and the store's come in the same moment and the outbox turns away a request whose kind is already out. It only repeats the store's check, so it can come out.
-
-**Stores Listening for the Link.** A Pebble app has one connection handler, and a second subscribe replaces the first. So the system store holds the only subscription, and a store that has to hear the link adds itself with `system_store_add_link_listener`. Each listener runs on every real change, after the buzz policy and the reconnect callback, and reads the new state with `system_store_bluetooth`. The phone battery and now playing stores use it to clear what they hold when the phone drops and to ask again when it comes back. The weather, stock, crypto, calendar, and readings stores keep what they hold on a drop and catch up on a return. The readings store asks again on every return, since its readings carry no age. Each adds itself only when its init starts it live, and an init that starts it with `live` false takes it off again with `system_store_remove_link_listener`, so a seeded store never hears the link. The list is only built for a face that declares `PHONE_REQUEST`, `MUSIC_REQUEST`, `WEATHER_REQUEST`, `STOCK_REQUEST`, `CALENDAR_REQUEST`, `CRYPTO_REQUEST`, or `READINGS_REQUEST`, so any other face carries none of it, and neither `system_store_add_link_listener` nor `system_store_remove_link_listener` exists there. The list holds a slot for each of those stores the face has, and one spare for a listener of the face's own. A second listener of the face's own is dropped, with "link listener list full" in the log.
+**Stores Listening for the Link.** A Pebble app has one connection handler, and a second subscribe replaces the first. So the system store holds the only subscription, and a store that has to hear the link adds itself with `system_store_add_link_listener`. Each listener runs on every real change, after the buzz policy, and reads the new state with `system_store_bluetooth`. The phone battery and now playing stores use it to clear what they hold when the phone drops and to ask again when it comes back. The weather, stock, crypto, calendar, and readings stores keep what they hold on a drop and catch up on a return. The readings store asks again on every return, since its readings carry no age. Each adds itself only when its init starts it live, and an init that starts it with `live` false takes it off again with `system_store_remove_link_listener`, so a seeded store never hears the link. The list is only built for a face that declares `PHONE_REQUEST`, `MUSIC_REQUEST`, `WEATHER_REQUEST`, `STOCK_REQUEST`, `CALENDAR_REQUEST`, `CRYPTO_REQUEST`, or `READINGS_REQUEST`, so any other face carries none of it, and neither `system_store_add_link_listener` nor `system_store_remove_link_listener` exists there. The list holds eight, `SYSTEM_STORE_LINK_LISTENERS_MAX`, room for all seven of those stores and one of the face's own, for a face's own work when the phone comes back. A listener past that is dropped, with "link listener list full" in the log.
 
 ## The Next Alarm
 
@@ -89,4 +84,4 @@ SystemSeed seed = {.battery = 64, .charging = false, .bluetooth = true, .next_al
 system_store_init((SystemConfig){.live = false}, &seed);
 ```
 
-The next alarm reads back the seeded time, with 0 for none. Init writes the seed straight into the store, so seeding a disconnected phone never runs the buzz policy. A store that is not live and has no seed reads 0 percent and disconnected, so a screenshot build sets the battery and the connection it shows. A seed with `live` true lasts no time at all, since init reads both services straight after it. Starting a live store again with `live` false drops both subscriptions, so the seed stays put and no drop or return reaches the buzz, the reconnect callback, or the stores listening for the link. A live phone battery or now playing store then hears no link change, so a face that seeds the system store seeds those stores too, as the dev plugin does. [How the Stores Work](stores.md#seeded-for-screenshots) covers the rest of seeding.
+The next alarm reads back the seeded time, with 0 for none. Init writes the seed straight into the store, so seeding a disconnected phone never runs the buzz policy. A store that is not live and has no seed reads 0 percent and disconnected, so a screenshot build sets the battery and the connection it shows. A seed with `live` true lasts no time at all, since init reads both services straight after it. Starting a live store again with `live` false drops both subscriptions, so the seed stays put and no drop or return reaches the buzz or the stores listening for the link. A live phone battery or now playing store then hears no link change, so a face that seeds the system store seeds those stores too, as the dev plugin does. [How the Stores Work](stores.md#seeded-for-screenshots) covers the rest of seeding.

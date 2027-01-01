@@ -129,16 +129,6 @@ void test_readings_panels_read_reads_a_text_of_six_character_records_as_free(voi
     TEST_ASSERT_EQUAL_UINT8(0, panels.panel[0].fields);
 }
 
-/** @brief A panel's mask holds one bit for each of its slots, so the watch asks for every field it shows. */
-void test_readings_panel_mask_covers_each_field(void)
-{
-    ReadingsPanelPlace panel = {.fields = 3, .first_slot = 13};
-
-    uint16_t result = readings_panel_mask(&panel);
-
-    TEST_ASSERT_EQUAL_HEX16(0xE000, result);
-}
-
 /** @brief A place too small for every field shows the first ones that fit, or a small cell would draw three readings on top of each other. */
 void test_readings_panel_shown_holds_to_the_room(void)
 {
@@ -229,7 +219,6 @@ int main(void)
     RUN_TEST(test_readings_panels_read_reads_a_run_past_the_last_slot_as_free);
     RUN_TEST(test_readings_panels_read_reads_a_bad_colour_as_free);
     RUN_TEST(test_readings_panels_read_reads_a_text_of_six_character_records_as_free);
-    RUN_TEST(test_readings_panel_mask_covers_each_field);
     RUN_TEST(test_readings_panel_shown_holds_to_the_room);
     RUN_TEST(test_readings_reason_tells_an_empty_complication_from_an_empty_field);
     RUN_TEST(test_readings_note_split_splits_at_the_break);

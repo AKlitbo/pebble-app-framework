@@ -84,7 +84,7 @@ Both formats take a count of minutes. A negative count reads as zero, so a count
 
 ## How Far Off a Moment Is
 
-`moment_kind` picks how a moment reads against now: `MOMENT_CLOCK` when it is under 24 hours away, before or after, `MOMENT_WEEKDAY` up to six calendar days away, and `MOMENT_DATE` past that. Breaking an epoch apart takes `localtime`, which the SDK owns on the watch, so the caller breaks both times apart into `MomentParts` and writes the text itself. On the watch that is `readout_moment`, as [Readouts](readouts.md#a-moment) covers.
+`moment_kind` picks how a moment reads against now: `MOMENT_CLOCK` when it is under 24 hours away, before or after, `MOMENT_WEEKDAY` up to six calendar days away, and `MOMENT_DATE` past that. Breaking an epoch apart takes `localtime`, which the SDK owns on the watch, so the caller breaks both times apart into `MomentParts` and writes the text itself. On the watch that is `readout_reading` for a reading's time, as [Readouts](readouts.md#a-reading) covers.
 
 The gap is measured on the wall clock, so across a night the clocks change it is out by an hour. That only moves where the clock time gives way to the weekday.
 

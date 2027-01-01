@@ -43,7 +43,7 @@ if (slot && slot->ok)
 }
 ```
 
-`crypto_store_slot` returns `NULL` past the filled count, and `crypto_store_age_s` gives the seconds since the last strip arrived, or -1 for none. A panel that draws stocks can draw crypto with the same code, since both stores hand back the same slot.
+`crypto_store_slot` returns `NULL` past the filled count. A panel that draws stocks can draw crypto with the same code, since both stores hand back the same slot.
 
 **Status Words in Place of a Pair.** A failed quote carries a status word in its label with `ok` false, as a stock quote does. The phone sends `NO PLUGIN` in the first slot while nothing on the phone serves crypto, and `NO ACCESS` while the Pebble app refuses the subscription. A pair the plugin has no price for keeps its slot with the plugin's own status word, such as `RATE LIMIT`, or `NO DATA` when it sends none.
 
@@ -53,7 +53,7 @@ Stocks + Crypto serves one instance per pair under `finance/crypto`, with the sa
 
 The phone packs the strip as the stock strip with each quote's places in it, as [The Message Formats](message-formats.md#the-watchlist) covers. The packer works the places out from the price: 2 for a dollar or more, and 8 below that, dropping places until the price fits the four bytes it rides in.
 
-**Only While the Watch Asks.** A plugin sends on every change, so a subscription nobody reads would wake the watch for each one. The store asks with `CRYPTO_REQUEST` set to 1 shortly after a live start, even with polling off, and the phone subscribes. A reconfigure that lands before that ask goes keeps it waiting rather than cancelling it. A store started with `live` false sends it set to 0 shortly after launch, through `appmessage_release_crypto`, and a reconfigure that switches a live store off sends it at once. The phone then ends its subscription. Start the store live only while a crypto panel is on the wearer's layout. The phone keeps the watch's last answer, so after its own restart it subscribes again unless the watch last said it shows no crypto, as [The Phone and Music Stores](phone-and-music-stores.md#setting-them-up) covers for the same ask and release.
+**Only While the Watch Asks.** A plugin sends on every change, so a subscription nobody reads would wake the watch for each one. The store asks with `CRYPTO_REQUEST` set to 1 shortly after a live start, even with polling off, and the phone subscribes. A store started with `live` false sends it set to 0 shortly after launch, through `appmessage_release_crypto`. The phone then ends its subscription. Start the store live only while a crypto panel is on the wearer's layout. The phone keeps the watch's last answer, so after its own restart it subscribes again unless the watch last said it shows no crypto, as [The Phone and Music Stores](phone-and-music-stores.md#setting-them-up) covers for the same ask and release.
 
 **What Reaches the Watch.** The phone sends each update through a sender that skips one the watch already holds, so an unchanged update wakes nothing. A watch ask gets the last update, or with nothing kept, the status the last error calls for. An ask before the first update while a plugin may still answer gets nothing, so the watch keeps the pairs it restored rather than blanking them for an offline phone or a slow plugin.
 

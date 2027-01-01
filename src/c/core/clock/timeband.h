@@ -60,20 +60,9 @@ TimeBand timeband_from_hour(int base_hour, int span_min);
 int timeband_offset(TimeBand band, int minute_of_day);
 
 /**
- * @brief Where a minute of the day lands along an axis of a given length.
+ * @brief Where a value measured from the window's start lands along an axis of a given length.
  *
- * @param band The window.
- * @param length The axis length in whatever the caller measures it in.
- * @param minute_of_day The moment, minutes past midnight.
- * @return 0 to length - 1, or -1 when the moment sits outside the window or the length is not
- *   positive.
- */
-int timeband_pos(TimeBand band, int length, int minute_of_day);
-
-/**
- * @brief The same mapping for a value already measured from the window's start.
- *
- * This is the one the drawing uses, since everything clipped comes back as an offset. It takes the
+ * Everything clipped comes back as an offset, so a face draws with this. It takes the
  * far end too, so a span ending exactly at the window's end reaches the end of the axis rather than
  * stopping a unit short.
  *

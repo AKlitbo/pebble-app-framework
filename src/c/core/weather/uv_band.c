@@ -1,6 +1,6 @@
 /**
  * @file uv_band.c
- * @brief The risk band a UV index falls in, with a long and a short name for each.
+ * @brief The risk band a UV index falls in, with a short name for each.
  *
  * @ingroup lib_core
  */
@@ -34,42 +34,20 @@ UvBand uv_band(int uv)
     return UV_BAND_EXTREME;
 }
 
-/**
- * @brief Looks a band up in one of the name tables.
- *
- * A band is an enum, so a caller can still hand in any number. Anything outside the table gets
- * the empty name rather than a read past its end. The compare is unsigned, so a negative value
- * wraps to a big one and is turned away by the same check. A `band < 0` test on an enum the
- * compiler made unsigned would fail the watch build under -Werror.
- *
- * @param names The table, one name per band.
- * @param band The band.
- * @return The band's name, or an empty string.
- */
-static const char *band_lookup(const char *const names[UV_BAND_COUNT], UvBand band)
-{
-    if ((unsigned)band >= UV_BAND_COUNT)
-    {
-        return "";
-    }
-
-    return names[band];
-}
-
-const char *uv_band_name(UvBand band)
-{
-    static const char *const names[UV_BAND_COUNT] = {
-        "", "LOW", "MODERATE", "HIGH", "VERY HIGH", "EXTREME",
-    };
-
-    return band_lookup(names, band);
-}
-
 const char *uv_band_short_name(UvBand band)
 {
     static const char *const names[UV_BAND_COUNT] = {
         "", "LOW", "MOD", "HIGH", "V.HIGH", "EXTRM",
     };
 
-    return band_lookup(names, band);
+    // a band is an enum, so a caller can still hand in any number. anything outside the table gets
+    // the empty name rather than a read past its end. the compare is unsigned, so a negative value
+    // wraps to a big one and is turned away by the same check. a band < 0 test on an enum the
+    // compiler made unsigned would fail the watch build under -Werror
+    if ((unsigned)band >= UV_BAND_COUNT)
+    {
+        return "";
+    }
+
+    return names[band];
 }

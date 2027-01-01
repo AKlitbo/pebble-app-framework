@@ -8,7 +8,7 @@
  */
 #include "io/stores/stock_store.h"
 
-#include "io/appmessage/appmessage.h"
+#include "io/appmessage/appmessage_stores.h"
 #include "io/appmessage/appmessage_features.h"
 #include "io/stores/quote_store.h"
 #include "io/stores/store_cadence.h"
@@ -78,7 +78,6 @@ void stock_store_init(StockConfig cfg, const StockSeed *seed)
     // only a live store takes its channel and the link, as stores.md and store_poll_start set out
     if (cfg.live)
     {
-        // a face that turns polling on later through reconfigure still gets the reply to its poll
         appmessage_on_stock_strip(on_stock_strip);
 #if defined(APPMESSAGE_HAS_STOCKS)
         // the link list is only built for a face with a request key, and a face without this one
@@ -96,11 +95,6 @@ void stock_store_init(StockConfig cfg, const StockSeed *seed)
 
     quote_store_init(&s_store, &STOCK_KIND, cfg.poll_min, cfg.live, cfg.persist_key, seed != NULL,
                      seed ? seed->strip : NULL);
-}
-
-void stock_store_reconfigure(StockConfig cfg)
-{
-    quote_store_reconfigure(&s_store, cfg.poll_min, cfg.live);
 }
 
 const StockStrip *stock_store_strip(void)
