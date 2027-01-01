@@ -1167,7 +1167,7 @@ export function writeSandboxes(face: string, prepared: PreparedFace, start: Face
   const rekeyed = pluginApp ? [] : prepared.targets.map((target) => path.join(ROOT, 'targets', target.name)).filter((sandbox) => keysChanged(sandbox, config.messageKeys));
 
   // the header is the face's, so it is checked and written once for all its targets
-  const devHeader = checked.devSwitches ? renderDevHeader(checked.devSwitches, { face, keys: [...keyNames(config.messageKeys)], defines: checked.defines, thumbnails: thumbnailFiles(face), bitmaps: everyPlatformBitmaps(config.resources.media) }) : null;
+  const devHeader = checked.devSwitches ? renderDevHeader(checked.devSwitches, { face, keys: [...keyNames(config.messageKeys)], defines: checked.defines, thumbnails: thumbnailFiles(face, checked.devSwitches.panels?.pictures), bitmaps: everyPlatformBitmaps(config.resources.media) }) : null;
 
   return { paths: prepared.targets.map((target) => writeTarget(face, config, rootPkg, target, checked, devHeader)), checked, messageKeys: config.messageKeys, pluginApp, rekeyed };
 }

@@ -29,7 +29,8 @@
  *
  * This:
  *   1. renders each glyph into resources/icons/<name>.png
- *   2. packs each set into resources/icons/<pack>.g.bin
+ *   2. packs each set into resources/icons/<pack>.g.bin, or the folder under resources/ the plugin's
+ *      packs setting names, such as resources/data/<pack>.g.bin for "packs": "data"
  *   3. rewrites pebble.appinfo.json's media block so name -> file stays in sync
  *
  * Re-run after editing a manifest:
@@ -40,11 +41,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
 // the media list this rewrites is the same one build-manifests reads, so share its shape
-import { buildMedia, iconPackPath, iconPacks, iconPngPath, iconSizeProblems, iconsManifestPath, mediaOf, readPngHeader, replaceMediaArray } from './media.ts';
+import { DEFAULT_PACKS, buildMedia, iconPackPath, iconPacks, iconPacksFolder, iconPngPath, iconSizeProblems, iconsManifestPath, mediaOf, readIconsConfig, readPngHeader, replaceMediaArray } from './media.ts';
 import { packIcons } from './icon-pack.ts';
-import type { IconManifest } from './media.ts';
+import type { IconManifest, IconsConfig } from './media.ts';
 import { appinfoPath, faceDir, listFaceNames } from '../../tools/shared/faces.ts';
-import { WORKSPACE, unitConfigFile } from '../../tools/shared/paths.ts';
+import { WORKSPACE } from '../../tools/shared/paths.ts';
 import { ToolError, reportFailure } from '../../tools/shared/tool-error.ts';
 import { isMainScript } from '../../tools/shared/entry.ts';
 
@@ -227,7 +228,7 @@ async function render(
 }
 
 /** The part of a unit's settings file that says where the icon sources are. */
-export type IconSourcesConfig = { plugins?: { icons?: { sources?: string } } };
+export type IconSourcesConfig = IconsConfig;
 
 /**
  * The icon sources folder a unit's paf.config.json names, as written, or undefined when it names none.
@@ -285,7 +286,7 @@ export function svgSource(sources: string, ref: string): string {
 }
 
 // rewrite a face's config so its media icon block matches the manifest
-function syncMedia(appinfoFile: string, manifest: IconManifest): void {
+function syncMedia(appinfoFile: string, manifest: IconManifest, packs: string): void {
   const raw = fs.readFileSync(appinfoFile, 'utf8');
   const media = mediaOf(raw);
 
@@ -293,7 +294,7 @@ function syncMedia(appinfoFile: string, manifest: IconManifest): void {
     throw new ToolError(`no resources.media array in ${appinfoFile}`);
   }
 
-  fs.writeFileSync(appinfoFile, replaceMediaArray(raw, buildMedia(media, manifest)));
+  fs.writeFileSync(appinfoFile, replaceMediaArray(raw, buildMedia(media, manifest, packs)));
 }
 
 // how many icons render at once. each one is a few sharp passes and a pixel scan, and a face
@@ -385,16 +386,23 @@ export async function renderFace(dir: string, manifest: IconManifest, sources: s
  *
  * @param dir The face's folder.
  * @param manifest The face's icons.json.
+ * @param packs The folder under resources/ the packs go in, from iconPacksFolder.
  */
-export async function packFace(dir: string, manifest: IconManifest): Promise<void> {
-  for (const [pack, names] of iconPacks(manifest)) {
+export async function packFace(dir: string, manifest: IconManifest, packs: string = DEFAULT_PACKS): Promise<void> {
+  const packed = iconPacks(manifest);
+
+  if (packed.size > 0) {
+    await fs.promises.mkdir(path.join(dir, 'resources', packs), { recursive: true });
+  }
+
+  for (const [pack, names] of packed) {
     const icons = await Promise.all(names.map(async (name) => {
       const { data, info } = await sharp(path.join(dir, iconPngPath(name))).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
 
       return { name, width: info.width, height: info.height, rgba: data };
     }));
 
-    await fs.promises.writeFile(path.join(dir, iconPackPath(pack)), packIcons(pack, icons));
+    await fs.promises.writeFile(path.join(dir, iconPackPath(pack, packs)), packIcons(pack, icons));
   }
 }
 
@@ -404,15 +412,15 @@ function readManifest(face: string): IconManifest {
 }
 
 /** Renders every icon a face's manifest asks for, then syncs its media list from the same manifest. */
-async function iconsFor(face: string, manifest: IconManifest, sources: string): Promise<void> {
+async function iconsFor(face: string, manifest: IconManifest, sources: string, packs: string): Promise<void> {
   // resources (icons.json + rendered PNGs) and the appinfo live under the face dir
   const rendered = await renderFace(faceDir(face), manifest, sources);
 
-  await packFace(faceDir(face), manifest);
+  await packFace(faceDir(face), manifest, packs);
 
   // the media list is synced into the face's appinfo. its package.json is regenerated from
   // it at build time, when paf build runs build-manifests.ts
-  syncMedia(appinfoPath(face), manifest);
+  syncMedia(appinfoPath(face), manifest, packs);
 
   console.log(`Rendered ${rendered} icons for ${face}.`);
 }
@@ -432,8 +440,8 @@ async function main(): Promise<void> {
     throw new ToolError(`No resources/icons.json under ${faceDir(face)}`);
   }
 
-  const configFile = unitConfigFile(ROOT);
-  const config: IconSourcesConfig = fs.existsSync(configFile) ? JSON.parse(fs.readFileSync(configFile, 'utf8')) : {};
+  const { config, configFile } = readIconsConfig(ROOT);
+  const packs = iconPacksFolder(config, configFile);
   const setting = iconSourcesSetting(config);
   const sources = iconSourcesDir(ROOT, config, process.env.ICON_SOURCES);
 
@@ -461,7 +469,7 @@ async function main(): Promise<void> {
   }
 
   for (const [name, manifest] of manifests) {
-    await iconsFor(name, manifest, sources);
+    await iconsFor(name, manifest, sources, packs);
   }
 }
 

@@ -78,9 +78,11 @@ A face repo commits the file, so anyone who checks out the repo takes the same s
 { "walk": "themes", "faces": { "night-face": { "walk": "layouts", "clock": "20:42" } } }
 ```
 
+**A Face's Own File.** A lib's face can keep its harness in a `paf.dev.config.json` of its own, in the face's folder beside its `pebble.appinfo.json`, rather than as an entry in the lib's. The face's file holds what an entry holds and takes its place, so it goes over the top of the lib's file the same way, and the lib's file can hold only what its faces share or be left out. A face whose walks and panels differ from the others, such as one with no wide panels, then keeps them in its own folder. A face with a file of its own and an entry in the lib's stops a dev build, since one of the two would never be read, and so does `faces` in a face's file. A face that is its own unit has the one file. A tool of the lib's own that needs a face's panels, such as one that paints their pictures, reads them with `devPanels` in `tools/manifest/dev-switches.ts`, which takes the face's file over the lib's the way the build does.
+
 The build turns them into C defines for every face it builds. `DEV_MODE` is 1 with `--dev` and 0 without. With `--dev` it also sets `DEV_TIME_HOUR` and `DEV_TIME_MIN` from the clock, and `DEV_TAP_WALK_<NAME>` to 1 for the walk, so `"walk": "themes"` sets `DEV_TAP_WALK_THEMES`. A walk the file lists sets `DEV_WALK_FROM_CONFIG` in its place, so a face's own C walk that reads the same name stays off and only one walk takes the taps. The date, the settings, the readings, and a listed walk's steps go into `page/dev_harness.h`, which the build writes into each of the face's sandboxes beside `settings_page.h` for a dev build, and takes away for any other. Only `dev_config.c` includes it. A build without `--dev` gets `DEV_MODE` 0 and nothing else, in a unit that lists the plugin or not, so C that reads `DEV_MODE` as a value, such as `.live = !DEV_MODE`, compiles on every face. A face whose own header still says `#define DEV_MODE 0` builds as before, since a define repeated with the same value is allowed.
 
-**What Stops a Build.** Every build, with `--dev` or without, stops on a `mode` anywhere in the file, a face's entry included, with a line saying to drop it and build with `--dev`, since the file cannot turn dev mode on. It also stops on settings left in the plugin's block in `paf.config.json`, and on a face's appinfo that sets one of these defines itself. A build without `--dev` checks nothing else in the file, so a slip in the harness never stops CI or a release, and a file that does not parse still builds. A build with `--dev` checks the whole file, every face's entry and not only the face being built, and stops with a line naming the problem on any of these:
+**What Stops a Build.** Every build, with `--dev` or without, stops on a `mode` anywhere in the file, a face's entry or the face's own file included, with a line saying to drop it and build with `--dev`, since the file cannot turn dev mode on. It also stops on settings left in the plugin's block in `paf.config.json`, and on a face's appinfo that sets one of these defines itself. A build without `--dev` checks nothing else in the file, so a slip in the harness never stops CI or a release, and a file that does not parse still builds. A build with `--dev` checks the whole file, every face's entry and not only the face being built, and the built face's own file, and stops with a line naming the problem on any of these:
 
 - a file that is not valid JSON, or that holds something other than an object
 - a setting the plugin does not read, at the top or in a face's entry
@@ -208,7 +210,7 @@ The text goes to the watch as written, since a seed stands for what the phone se
 }
 ```
 
-A panel goes by its thumbnail's name, so `phone-battery` at `1x2` is `phone-battery-1x2.png`. `"all"` is every picture in the face's `resources/thumbnails/` in a size the panels block lists, size by size in the block's order, and by name inside a size. A named list keeps its own order, which is the walk for a panel that has no picture yet. The face defines `dev_show_panel(panel, size)`, which gets the ids the panels block gives them and shows that one panel on its own:
+A panel goes by its thumbnail's name, so `phone-battery` at `1x2` is `phone-battery-1x2.png`. `"all"` is every picture in the face's pictures folder, `resources/thumbnails/` unless the panels block names another, in a size the panels block lists, size by size in the block's order, and by name inside a size. A named list keeps its own order, which is the walk for a panel that has no picture yet. The face defines `dev_show_panel(panel, size)`, which gets the ids the panels block gives them and shows that one panel on its own:
 
 ```c
 #if DEV_MODE
@@ -305,6 +307,8 @@ A dev build whose walk needs a hook the face does not define stops at the link, 
 ```
 
 An id is a whole number or a C name, and `include` names the header the C names come from, as the face's own C includes it, or a list of them. A size's name has no dash, since a picture's size is what follows its last dash. The panels block goes whole, so a face's entry with one of its own replaces the top's.
+
+**Where the Pictures Sit.** `pictures` names the folder under the face that holds the panel pictures, `resources/thumbnails` when the block leaves it out. A walk of `"all"` the panels reads that folder, the `thumbnails` tool writes there, and the thumbnails plugin's `pack-thumbnails` packs it. A face that keeps a folder of pictures for each watch names the one its walk shoots, such as `"pictures": "resources/emery/vibrant"`. The path is folder names with forward slashes, and the build stops on one that climbs out of the face.
 
 **A Panel One Watch Leaves Out.** A face built for more than one watch can draw a panel on some of them only, such as a heart rate on a watch with the sensor. `leftOut` lists those panels by the watch that does not draw them, under its platform name, and can be left out when every watch draws every panel. A panel walk skips them on that watch, whether `"all"` or a named list holds them, so a tap goes straight to the next panel. A watch that leaves out every panel of the walk gets no walk, and shows the launch screen. The build stops on a watch Pebble does not build for, and on a panel `ids` does not list.
 
@@ -467,7 +471,7 @@ paf build my-face --dev
 paf tool my-face thumbnails
 ```
 
-It installs the face's dev build on the emulator, takes a screenshot of each step of the walk into `.tmp/thumbnail-shots`, crops each one where the panels block says its size sits, and writes it to the face's `resources/thumbnails/` as `<panel>-<size>.png`. The face's own generator, if it has one, carries them into its settings page.
+It installs the face's dev build on the emulator, takes a screenshot of each step of the walk into `.tmp/thumbnail-shots`, crops each one where the panels block says its size sits, and writes it to the face's pictures folder as `<panel>-<size>.png`, `resources/thumbnails/` unless the panels block's `pictures` names another. The face's own generator, if it has one, carries them into its settings page.
 
 **A Folder for Each Variant.** A walk with `variants` shows every panel once in each, and the tool writes each variant's pictures to a folder named after it, so a walk with `vibrant` and `mono` variants writes `vibrant/<panel>-<size>.png` and `mono/<panel>-<size>.png`. A panel a variant skips takes no shot in it. A walk with variants writes nothing into the face's own folder, so the main pictures come from a walk without them. `--out` writes the pictures to another folder, which keeps a walk's variants out of the face.
 

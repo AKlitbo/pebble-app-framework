@@ -9,6 +9,12 @@
  *
  *     { "walk": "themes", "faces": { "face-a": { "walk": "clocks", "clock": "20:42" } } }
  *
+ * A lib's face can keep its own paf.dev.config.json in its own folder, beside the lib's or with none
+ * there. It holds what an entry under `faces` holds, and takes the place of that entry, so it goes over
+ * the top of the unit's file the same way. A face with a file of its own and an entry in the unit's
+ * stops a dev build, since one of the two would never be read. A face that is its own unit has the one
+ * file, which is both.
+ *
  * The walk and the clock become defines. The date, the settings, the store readings, and the walks the
  * file lays out as lists go into a header the build writes for a dev build, which dev-header.ts writes.
  * dev-settings.ts, dev-seeds.ts, and dev-walks.ts read those blocks. A face's entry takes each setting,
@@ -28,14 +34,14 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { listFaceNames } from '../shared/faces.ts';
+import { findFaces, listFaceNames } from '../shared/faces.ts';
 import { unitConfigFile } from '../shared/paths.ts';
 import { ToolError } from '../shared/tool-error.ts';
 import { isObject } from '../shared/values.ts';
 import { clockMinutes, clockText } from './dev-fields.ts';
 import { NO_STORES, STORE_NAMES, readStores, type DevStores } from './dev-seeds.ts';
 import { readSettings, type DevValue } from './dev-settings.ts';
-import { SCENE_KEYS, STEP_SCENE_KEYS, readPanels, readWalks, type DevPanels, type DevStep, type DevWalk } from './dev-walks.ts';
+import { DEFAULT_PICTURES, SCENE_KEYS, STEP_SCENE_KEYS, readPanels, readWalks, type DevPanels, type DevStep, type DevWalk } from './dev-walks.ts';
 
 /** The file beside a unit's paf.config.json that holds the dev harness. */
 export const DEV_CONFIG_FILE = 'paf.dev.config.json';
@@ -243,28 +249,60 @@ export function readDevHarness(settings: unknown, file: string, faces: () => str
     byFace[name] = readBlock(entry, file, `${name}'s `, FACE_SETTINGS, unit);
   }
 
-  // a walk's own clock, settings, and stores go over a face's only once the walk is picked, and a
-  // step's over the walk's, but a slip in any of them stops the build now, against every face that
-  // takes the walk. that includes an earlier clock that the HRV log it takes on would run past
   for (const switches of [unit, ...Object.values(byFace)]) {
-    for (const walk of Object.values(switches.walks)) {
-      const picked = walk.scene ? readBlock(walk.scene.block, walk.scene.file, walk.scene.owner, SCENE_KEYS, switches) : switches;
+    checkWalkScenes(switches);
+  }
 
-      if (walk.scene) {
-        checkHrvClock(picked, walk.scene.file, walk.scene.owner);
-      }
+  return { unit, faces: byFace };
+}
 
-      if (walk.kind === 'steps') {
-        for (const step of walk.steps) {
-          if (step.scene) {
-            checkHrvClock(withStepScene(step, picked), step.scene.file, step.scene.owner);
-          }
+/**
+ * Reads a face's own paf.dev.config.json, which holds what an entry under `faces` would, over the
+ * unit's settings.
+ *
+ * @param settings The face's file, parsed.
+ * @param file The file as a message names it, such as `face-a/paf.dev.config.json`.
+ * @param unit The unit's own settings, from readDevHarness.
+ * @return The face's switches, with the unit's under what the file leaves out.
+ */
+export function readFaceHarness(settings: unknown, file: string, unit: DevSwitches): DevSwitches {
+  if (!isObject(settings)) {
+    throw new ToolError(`${file} holds ${JSON.stringify(settings)}, which is not an object of dev settings such as { "walk": "clocks" }`);
+  }
+
+  if ('faces' in settings) {
+    throw new ToolError(`${file} sets faces. A face's own file holds that face's settings alone, so move each entry into its face's own file or the unit's`);
+  }
+
+  const switches = readBlock(settings, file, '', FACE_SETTINGS, unit);
+
+  checkWalkScenes(switches);
+  return switches;
+}
+
+/**
+ * Stops on a slip in any walk's or step's own clock, settings, or stores.
+ *
+ * They go over a face's only once the walk is picked, and a step's over the walk's, but a slip in any of
+ * them stops the build now, against every face that takes the walk. That includes an earlier clock that
+ * the HRV log it takes on would run past.
+ */
+function checkWalkScenes(switches: DevSwitches): void {
+  for (const walk of Object.values(switches.walks)) {
+    const picked = walk.scene ? readBlock(walk.scene.block, walk.scene.file, walk.scene.owner, SCENE_KEYS, switches) : switches;
+
+    if (walk.scene) {
+      checkHrvClock(picked, walk.scene.file, walk.scene.owner);
+    }
+
+    if (walk.kind === 'steps') {
+      for (const step of walk.steps) {
+        if (step.scene) {
+          checkHrvClock(withStepScene(step, picked), step.scene.file, step.scene.owner);
         }
       }
     }
   }
-
-  return { unit, faces: byFace };
 }
 
 /**
@@ -401,6 +439,10 @@ type UnitFiles = {
   plugins: Record<string, unknown>;
   devText: string | undefined;
   harness?: DevHarness;
+  /** Each face's own file, by the face's name, with the name a message gives it, or null for a face with none. */
+  faceFiles: Map<string, { text: string; label: string } | null>;
+  /** Each face's switches from its own file, once read. */
+  faceSwitches: Map<string, DevSwitches>;
 };
 
 // the files do not change while a build runs, and paf build all asks once for every face
@@ -424,19 +466,39 @@ function readUnitFiles(unit: string, configLabel: string): UnitFiles {
     throw new ToolError(`${configLabel} could not be read: ${(error as Error).message}`);
   }
 
-  const files = { plugins: isObject(config) && isObject(config.plugins) ? config.plugins : {}, devText: readText(path.join(unit, DEV_CONFIG_FILE)) };
+  const files = { plugins: isObject(config) && isObject(config.plugins) ? config.plugins : {}, devText: readText(path.join(unit, DEV_CONFIG_FILE)), faceFiles: new Map(), faceSwitches: new Map() };
 
   unitFiles.set(key, files);
   return files;
 }
 
 /**
- * What a build of one face runs with, from `--dev` and the unit's paf.dev.config.json.
+ * A face's own paf.dev.config.json, from the cache once read, or null for a face with none.
+ *
+ * The face is found among the unit's own faces, so a face that is its own unit, whose one file is the
+ * unit's, and a name the unit has no face by both have none.
+ */
+function faceFile(unit: string, files: UnitFiles, face: string): { text: string; label: string } | null {
+  if (!files.faceFiles.has(face)) {
+    const found = findFaces(unit).find((entry) => entry.name === face);
+    const file = found && found.rel !== '.' ? path.join(unit, found.rel, DEV_CONFIG_FILE) : null;
+    const text = file === null ? undefined : readText(file);
+
+    files.faceFiles.set(face, text === undefined ? null : { text, label: `${face}/${DEV_CONFIG_FILE}` });
+  }
+
+  return files.faceFiles.get(face) ?? null;
+}
+
+/**
+ * What a build of one face runs with, from `--dev` and the unit's paf.dev.config.json, with the face's
+ * own file over it when the face has one.
  *
  * Settings left in the plugin's block in paf.config.json stop every build, since the build reads none
- * of them there. Without `--dev` the dev file is only searched for a `mode`. With it the whole file
- * is checked, and the build stops when paf.config.json does not list the dev plugin as an object,
- * since the harness only comes with it.
+ * of them there. Without `--dev` the dev files are only searched for a `mode`. With it the unit's file
+ * and the face's own are checked whole, and the build stops when paf.config.json does not list the dev
+ * plugin as an object, since the harness only comes with it. It stops too on a face with a file of
+ * its own that the unit's file also has an entry for.
  *
  * @param unit The unit's folder.
  * @param face The face being built, by the name `paf build` takes.
@@ -455,8 +517,15 @@ export function unitDevSwitches(unit: string, face: string, dev: boolean, faces:
     throw new ToolError(`${configLabel} gives the dev plugin settings, which the build reads from ${DEV_CONFIG_FILE} beside it. Move them there and leave "dev": {}`);
   }
 
+  const own = faceFile(unit, files, face);
+
   if (!dev) {
     refuseMode(files.devText, devLabel);
+
+    if (own) {
+      refuseMode(own.text, own.label);
+    }
+
     return null;
   }
 
@@ -476,7 +545,62 @@ export function unitDevSwitches(unit: string, face: string, dev: boolean, faces:
     files.harness = readDevHarness(settings, devLabel, faces);
   }
 
-  return switchesFor(files.harness, face);
+  if (!own) {
+    return switchesFor(files.harness, face);
+  }
+
+  if (Object.prototype.hasOwnProperty.call(files.harness.faces, face)) {
+    throw new ToolError(`${face} has a ${DEV_CONFIG_FILE} of its own, and ${devLabel} has an entry for it too, so one of them would never be read. Move the entry into ${own.label}`);
+  }
+
+  let switches = files.faceSwitches.get(face);
+
+  if (!switches) {
+    let settings: unknown;
+
+    try {
+      settings = JSON.parse(own.text);
+    } catch (error) {
+      throw new ToolError(`${own.label} could not be read: ${(error as Error).message}`);
+    }
+
+    switches = readFaceHarness(settings, own.label, files.harness.unit);
+    files.faceSwitches.set(face, switches);
+  }
+
+  return withWalkScene(switches);
+}
+
+/**
+ * A face's panels block, as a dev build of it reads it, for a tool of the unit's own that needs the
+ * panels' names and ids, such as one that paints their pictures.
+ *
+ * With the dev plugin listed, the dev files are read as a dev build reads them, the face's own over the
+ * unit's, so a slip in them stops the tool asking, the way it stops the dev build.
+ *
+ * @param unit The unit's folder.
+ * @param face The face, by the name `paf build` takes.
+ * @param faces Gives the names of the unit's faces, the repo's own by default. Only asked when the unit's file has an entry.
+ * @return The face's panels block, or null for a face with none or a unit that does not list the dev plugin.
+ */
+export function devPanels(unit: string, face: string, faces: () => string[] = listFaceNames): DevPanels | null {
+  const name = path.basename(path.resolve(unit));
+  const { plugins } = readUnitFiles(unit, `${name}/${path.basename(unitConfigFile(unit))}`);
+
+  return isObject(plugins.dev) ? unitDevSwitches(unit, face, true, faces)?.panels ?? null : null;
+}
+
+/**
+ * The folder under a face that holds its panel pictures, as its panels block names it, and
+ * resources/thumbnails for a face with no panels block or a unit that does not list the dev plugin.
+ *
+ * @param unit The unit's folder.
+ * @param face The face, by the name `paf build` takes.
+ * @param faces Gives the names of the unit's faces, the repo's own by default. Only asked when the unit's file has an entry.
+ * @return The folder under the face, with forward slashes.
+ */
+export function panelPictures(unit: string, face: string, faces: () => string[] = listFaceNames): string {
+  return devPanels(unit, face, faces)?.pictures ?? DEFAULT_PICTURES;
 }
 
 /** A file's text, or undefined when there is none. */

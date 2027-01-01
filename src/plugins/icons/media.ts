@@ -8,6 +8,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { faceDir } from '../../tools/shared/faces.ts';
+import { unitConfigFile } from '../../tools/shared/paths.ts';
 import { ToolError } from '../../tools/shared/tool-error.ts';
 import type { MediaEntry } from '../../tools/manifest/build-manifests.ts';
 import { mediaOf, replaceMediaArray } from '../../tools/shared/appinfo-media.ts';
@@ -23,6 +24,49 @@ export type IconSpec = { svg: string; size: [number, number]; trim?: boolean; pa
 
 /** resources/icons.json, keyed by icon name (the file basename). */
 export type IconManifest = Record<string, IconSpec>;
+
+/** The icons plugin's block in a unit's paf.config.json, or its paf.lib.json for a lib. */
+export type IconsConfig = { plugins?: { icons?: { sources?: string; packs?: string } } };
+
+/** The folder under a face's resources/ that holds its icon packs when the plugin's block names none. */
+export const DEFAULT_PACKS = 'icons';
+
+/** A folder under resources/, as forward-slashed names with no dot of their own, so it cannot climb out. */
+const PACKS_FOLDER = /^[A-Za-z0-9_-]+(?:\/[A-Za-z0-9_-]+)*$/;
+
+/**
+ * The folder under each face's resources/ that the unit keeps its icon packs in, from the plugin's
+ * `packs` setting, such as `data` for resources/data/. A face's own icon PNGs stay in resources/icons/.
+ *
+ * @param config The unit's settings file, parsed.
+ * @param configFile The settings file as a refusal names it.
+ * @return The folder, `icons` when the setting is left out.
+ */
+export function iconPacksFolder(config: IconsConfig, configFile: string): string {
+  const packs = config.plugins?.icons?.packs;
+
+  if (packs === undefined) {
+    return DEFAULT_PACKS;
+  }
+
+  if (typeof packs !== 'string' || !PACKS_FOLDER.test(packs)) {
+    throw new ToolError(`${configFile} sets plugins.icons.packs to ${JSON.stringify(packs)}. It takes a folder under the face's resources/ with forward slashes, such as "data"`);
+  }
+
+  return packs;
+}
+
+/**
+ * The icons plugin's block of a unit's settings file, read from the unit's folder.
+ *
+ * @param root The unit's folder.
+ * @return The settings file parsed, or nothing for a unit without one, with the file as a refusal names it.
+ */
+export function readIconsConfig(root: string): { config: IconsConfig; configFile: string } {
+  const configFile = unitConfigFile(root);
+
+  return { config: fs.existsSync(configFile) ? JSON.parse(fs.readFileSync(configFile, 'utf8')) : {}, configFile };
+}
 
 /**
  * Where a face declares the icons it wants.
@@ -83,13 +127,20 @@ export function iconPacks(manifest: IconManifest): Map<string, string[]> {
 
 // a media entry is a face icon when it is a bitmap or a pack under an icons/ folder. media file paths
 // are relative to the face's resources/ folder, so this matches a face's own "icons/foo.png"
-// and an icons/ folder anywhere further up the path
-function isIconEntry(entry: MediaEntry): boolean {
-  if (typeof entry.file !== 'string' || !/(^|\/)icons\//.test(entry.file)) {
+// and an icons/ folder anywhere further up the path. a packs folder of the unit's own can hold other
+// raw files, such as a font's ring letters, so a pack there also has to carry its pack's resource name
+function isIconEntry(entry: MediaEntry, packs: string): boolean {
+  if (typeof entry.file !== 'string') {
     return false;
   }
 
-  return entry.type === 'bitmap' || (entry.type === 'raw' && entry.file.endsWith('.g.bin'));
+  if (/(^|\/)icons\//.test(entry.file)) {
+    return entry.type === 'bitmap' || (entry.type === 'raw' && entry.file.endsWith('.g.bin'));
+  }
+
+  const pack = entry.file.startsWith(`${packs}/`) && /^([a-z0-9-]+)\.g\.bin$/.exec(entry.file.slice(packs.length + 1));
+
+  return entry.type === 'raw' && Boolean(pack) && entry.name === packResourceName((pack as RegExpExecArray)[1]);
 }
 
 /**
@@ -99,30 +150,32 @@ function isIconEntry(entry: MediaEntry): boolean {
  * that had none). An icon the old block already had keeps its own extra fields, such
  * as a `memoryFormat` or `targetPlatforms`, while its path points at the face's own
  * render. A pack is one raw entry where its first icon would be, and its icons have none of
- * their own. Pure so it can be tested without touching disk.
+ * their own, and its file sits in the packs folder. Pure so it can be tested without touching disk.
  *
  * @param media The face's current media array.
  * @param manifest The face's icons.json manifest.
+ * @param packs The folder under resources/ the packs sit in, from iconPacksFolder.
  * @return The media array with its icon block replaced from the manifest.
  */
-export function buildMedia(media: MediaEntry[], manifest: IconManifest): MediaEntry[] {
-  const previous = new Map(media.filter(isIconEntry).map((entry) => [entry.name, entry]));
-  const packs = iconPacks(manifest);
+export function buildMedia(media: MediaEntry[], manifest: IconManifest, packs: string = DEFAULT_PACKS): MediaEntry[] {
+  const isIcon = (entry: MediaEntry): boolean => isIconEntry(entry, packs);
+  const previous = new Map(media.filter(isIcon).map((entry) => [entry.name, entry]));
+  const packed = iconPacks(manifest);
   const icons: MediaEntry[] = Object.entries(manifest).flatMap(([name, spec]) => {
     if (spec.pack === undefined) {
       return [{ ...previous.get(resourceName(name)), type: 'bitmap', name: resourceName(name), file: `icons/${name}.png` }];
     }
 
-    if (packs.get(spec.pack)?.[0] !== name) {
+    if (packed.get(spec.pack)?.[0] !== name) {
       return [];
     }
 
     const id = packResourceName(spec.pack);
 
-    return [{ ...previous.get(id), type: 'raw', name: id, file: `icons/${spec.pack}.g.bin` }];
+    return [{ ...previous.get(id), type: 'raw', name: id, file: `${packs}/${spec.pack}.g.bin` }];
   });
 
-  let insertAt = media.findIndex(isIconEntry);
+  let insertAt = media.findIndex(isIcon);
 
   if (insertAt === -1) {
     const firstFont = media.findIndex((entry) => entry.type === 'font');
@@ -130,8 +183,8 @@ export function buildMedia(media: MediaEntry[], manifest: IconManifest): MediaEn
     insertAt = firstFont === -1 ? media.length : firstFont;
   }
 
-  const keptBefore = media.slice(0, insertAt).filter((entry) => !isIconEntry(entry));
-  const keptAfter = media.slice(insertAt).filter((entry) => !isIconEntry(entry));
+  const keptBefore = media.slice(0, insertAt).filter((entry) => !isIcon(entry));
+  const keptAfter = media.slice(insertAt).filter((entry) => !isIcon(entry));
 
   return [...keptBefore, ...icons, ...keptAfter];
 }
@@ -151,10 +204,11 @@ export function iconPngPath(name: string): string {
  * Where an icon pack sits in its face, the path the generator writes and the check reads.
  *
  * @param pack The pack's name in icons.json.
+ * @param packs The folder under resources/ the packs sit in, from iconPacksFolder.
  * @return The pack's path from the face's folder, with forward slashes.
  */
-export function iconPackPath(pack: string): string {
-  return `resources/icons/${pack}.g.bin`;
+export function iconPackPath(pack: string, packs: string = DEFAULT_PACKS): string {
+  return `resources/${packs}/${pack}.g.bin`;
 }
 
 /**
@@ -166,21 +220,23 @@ export function iconPackPath(pack: string): string {
  *
  * @param manifest The face's icons.json.
  * @param readPack Reads a committed pack by name, or gives null when there is none.
+ * @param packs The folder under resources/ the packs sit in, which the lines name.
  * @return One line per pack that is out of step, empty when every pack matches.
  */
-export function iconPackProblems(manifest: IconManifest, readPack: (pack: string) => Buffer | null): string[] {
+export function iconPackProblems(manifest: IconManifest, readPack: (pack: string) => Buffer | null, packs: string = DEFAULT_PACKS): string[] {
   const problems: string[] = [];
 
   for (const [pack, names] of iconPacks(manifest)) {
     const bytes = readPack(pack);
     const sizes = bytes && packSizes(bytes);
+    const file = iconPackPath(pack, packs);
 
     if (bytes === null) {
-      problems.push(`${iconPackPath(pack)} is missing`);
+      problems.push(`${file} is missing`);
     } else if (!sizes) {
-      problems.push(`${iconPackPath(pack)} is not an icon pack`);
+      problems.push(`${file} is not an icon pack`);
     } else if (JSON.stringify(sizes) !== JSON.stringify(names.map((name) => manifest[name].size))) {
-      problems.push(`${iconPackPath(pack)} does not hold the icons icons.json puts in it`);
+      problems.push(`${file} does not hold the icons icons.json puts in it`);
     }
   }
 

@@ -1,6 +1,8 @@
 /**
- * Shrinks a face's panel PNGs on disk, in resources/thumbnails, by rewriting each one as a palette PNG
- * where that changes no pixel.
+ * Shrinks a face's panel PNGs on disk by rewriting each one as a palette PNG where that changes no pixel.
+ * It packs the folder named after the face, a folder under the face such as resources/emery/bare. With
+ * none it packs the face's panel pictures, the folder the panels block in paf.dev.config.json names as
+ * `pictures`, or resources/thumbnails when nothing names one.
  *
  * A settings page stops opening once it grows too big, and the panel pictures go into it whole. Panel pictures are usually a handful of flat colours, so a palette
  * PNG often holds the same picture in about two thirds of the bytes.
@@ -10,12 +12,14 @@
  * generated file byte for byte, so a generator embeds the committed bytes and this runs by hand.
  * The face commits the packed files and runs the generator that reads them after.
  *
- * Run: paf tool <face> pack-thumbnails
+ * Run: paf tool <face> pack-thumbnails [folder]
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
+import { panelPictures } from '../../tools/manifest/dev-switches.ts';
 import { faceDir } from '../../tools/shared/faces.ts';
+import { WORKSPACE } from '../../tools/shared/paths.ts';
 import { ToolError, reportFailure } from '../../tools/shared/tool-error.ts';
 import { isMainScript } from '../../tools/shared/entry.ts';
 
@@ -105,7 +109,7 @@ export interface Packed {
 
 /**
  * Packs every PNG directly in a folder, rewriting the ones packPng shrinks. The folders inside it,
- * such as a set kept under resources/thumbnails, are left for their own run.
+ * such as a set kept under the pictures folder, are left for their own run.
  *
  * @param dir The folder to pack.
  * @return How many PNGs were rewritten and kept, and the folder's bytes before and after.
@@ -135,27 +139,38 @@ export async function packFolder(dir: string): Promise<Packed> {
   return result;
 }
 
-/** Packs a face's resources/thumbnails and says what it saved. A face with no such folder stops the run before anything is written. */
-async function packFace(face: string): Promise<void> {
-  const dir = path.join(faceDir(face), 'resources', 'thumbnails');
+/**
+ * Packs one folder under a face and says what it saved. A folder that is not there, or that climbs out
+ * of the face, stops the run before anything is written.
+ */
+async function packFace(face: string, folder: string): Promise<void> {
+  const root = faceDir(face);
+  const dir = path.resolve(root, folder);
+  const shown = path.relative(root, dir).split(path.sep).join('/');
+
+  if (shown === '' || shown.startsWith('..') || path.isAbsolute(shown)) {
+    throw new ToolError(`${face}: ${folder} is not a folder under the face. Name one such as resources/emery/bare`);
+  }
 
   if (!fs.existsSync(dir) || !fs.statSync(dir).isDirectory()) {
-    throw new ToolError(`${face}: no thumbnail folder at resources/thumbnails`);
+    throw new ToolError(`${face}: no thumbnail folder at ${shown}`);
   }
 
   const result = await packFolder(dir);
   const saved = result.before - result.after;
 
-  console.log(`resources/thumbnails: packed ${result.packed}, kept ${result.kept}, ${result.before} to ${result.after} bytes (${Math.round(saved / 1024)} KB saved)`);
+  console.log(`${shown}: packed ${result.packed}, kept ${result.kept}, ${result.before} to ${result.after} bytes (${Math.round(saved / 1024)} KB saved)`);
   console.log('commit the packed pictures and run the generator that reads them');
 }
 
 if (isMainScript(import.meta)) {
-  const face = process.argv[2];
+  const [face, folder] = process.argv.slice(2);
 
   if (!face) {
-    reportFailure(new ToolError('usage: paf tool <face> pack-thumbnails'));
+    reportFailure(new ToolError('usage: paf tool <face> pack-thumbnails [folder]'));
   } else {
-    packFace(face).catch(reportFailure);
+    Promise.resolve()
+      .then(() => packFace(face, folder ?? panelPictures(WORKSPACE, face)))
+      .catch(reportFailure);
   }
 }

@@ -7,13 +7,15 @@
  * the dev build instead. The file is committed, so a `mode` in it has to stop every build, since it
  * would read as on in a file that cannot turn it on, while any other slip must not stop a release.
  * One file holds a whole lib's harness, so each face's entry has to reach that face alone, and an
- * entry for a face the unit does not have has to stop a dev build.
+ * entry for a face the unit does not have has to stop a dev build. A lib's face can keep a file of its
+ * own in its folder, which has to go over the lib's the way an entry does, and a face with both a file
+ * and an entry has to stop a dev build, since one of them would never be read.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, test } from 'vitest';
 import { tempDir } from '../../ts/testing/temp-dir.ts';
-import { DEFAULTS, devDefines, isDevDefine, readDate, readDevHarness, switchesFor, unitDevSwitches } from './dev-switches.ts';
+import { DEFAULTS, devDefines, devPanels, isDevDefine, readDate, readDevHarness, switchesFor, unitDevSwitches } from './dev-switches.ts';
 
 const FILE = 'mosaic/paf.dev.config.json';
 
@@ -30,6 +32,35 @@ function unitWith(config: unknown, devConfig: unknown): string {
   }
 
   return unit;
+}
+
+/**
+ * A lib listing the dev plugin, with its two faces in folders of their own beside it, and a
+ * paf.dev.config.json for the lib and for each face given one, each left out when it is undefined.
+ */
+function libWith(libDev: unknown, faceDevs: Record<string, unknown>): string {
+  const root = tempDir('dev-switches-lib-');
+  const lib = path.join(root, 'libs', 'mosaic');
+
+  fs.mkdirSync(lib, { recursive: true });
+  fs.writeFileSync(path.join(lib, 'paf.lib.json'), JSON.stringify({ faces: ['../../watchfaces/gridlock', '../../watchfaces/sidereel'], plugins: { dev: {} } }));
+
+  if (libDev !== undefined) {
+    fs.writeFileSync(path.join(lib, 'paf.dev.config.json'), JSON.stringify(libDev));
+  }
+
+  for (const face of ['gridlock', 'sidereel']) {
+    const dir = path.join(root, 'watchfaces', face);
+
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, 'pebble.appinfo.json'), JSON.stringify({ name: face }));
+
+    if (faceDevs[face] !== undefined) {
+      fs.writeFileSync(path.join(dir, 'paf.dev.config.json'), JSON.stringify(faceDevs[face]));
+    }
+  }
+
+  return lib;
 }
 
 describe('readDevHarness', () => {
@@ -310,6 +341,69 @@ describe('unitDevSwitches', () => {
       { DEV_MODE: 1, DEV_TIME_HOUR: 20, DEV_TIME_MIN: 42, DEV_TAP_WALK_MODULES: 1 },
       { DEV_MODE: 1, DEV_TIME_HOUR: 8, DEV_TIME_MIN: 0, DEV_TAP_WALK_THEMES: 1 },
     ]);
+  });
+});
+
+describe('unitDevSwitches with a face\'s own file', () => {
+  /** The faces of the lib libWith lays out. */
+  const MOSAIC = () => ['gridlock', 'sidereel'];
+
+  /** A face's own file stands in for its entry, so it has to take the lib's settings it leaves out and reach that face alone. */
+  test('lays a face\'s own file over the lib\'s and leaves the other face on the lib\'s', () => {
+    const lib = libWith({ walk: 'themes', clock: '20:42' }, { sidereel: { walk: 'reels' } });
+
+    const result = [devDefines(unitDevSwitches(lib, 'gridlock', true, MOSAIC)), devDefines(unitDevSwitches(lib, 'sidereel', true, MOSAIC))];
+
+    expect(result).toEqual([
+      { DEV_MODE: 1, DEV_TIME_HOUR: 20, DEV_TIME_MIN: 42, DEV_TAP_WALK_THEMES: 1 },
+      { DEV_MODE: 1, DEV_TIME_HOUR: 20, DEV_TIME_MIN: 42, DEV_TAP_WALK_REELS: 1 },
+    ]);
+  });
+
+  /** A lib whose faces share nothing needs no file of its own, and its faces still get their harness. */
+  test('reads a face\'s own file in a lib with no file of its own', () => {
+    const lib = libWith(undefined, { gridlock: { clock: '10:09' } });
+
+    const result = devDefines(unitDevSwitches(lib, 'gridlock', true, MOSAIC));
+
+    expect(result).toEqual({ DEV_MODE: 1, DEV_TIME_HOUR: 10, DEV_TIME_MIN: 9 });
+  });
+
+  /** One of the two would be passed over without a word, so a dev build has to stop and name both. */
+  test('refuses a face with a file of its own and an entry in the lib\'s', () => {
+    const lib = libWith({ faces: { gridlock: { walk: 'themes' } } }, { gridlock: { walk: 'clocks' } });
+
+    const call = () => unitDevSwitches(lib, 'gridlock', true, MOSAIC);
+
+    expect(call).toThrow('gridlock has a paf.dev.config.json of its own, and mosaic/paf.dev.config.json has an entry for it too, so one of them would never be read. Move the entry into gridlock/paf.dev.config.json');
+  });
+
+  /** An entry list in a face's file would be read as settings for no face, so it has to stop the build rather than drop them. */
+  test('refuses faces in a face\'s own file', () => {
+    const lib = libWith(undefined, { gridlock: { faces: { sidereel: { walk: 'themes' } } } });
+
+    const call = () => unitDevSwitches(lib, 'gridlock', true, MOSAIC);
+
+    expect(call).toThrow('gridlock/paf.dev.config.json sets faces. A face\'s own file holds that face\'s settings alone');
+  });
+
+  /** The face's file is committed too, so a mode in it must stop a release the way one in the lib's does. */
+  test('refuses a mode in a face\'s own file without --dev', () => {
+    const lib = libWith({}, { sidereel: { mode: true } });
+
+    const call = () => unitDevSwitches(lib, 'sidereel', false, MOSAIC);
+
+    expect(call).toThrow('sidereel/paf.dev.config.json sets mode. Dev mode comes from the build\'s --dev flag');
+  });
+
+  /** The lib's tools read a face's panels through here, so a face's own block has to win over the lib's. */
+  test('gives a lib\'s tool the face\'s own panels block', () => {
+    const panels = (id: string) => ({ sizes: { '1x2': { id, crop: { left: 0, top: 0, width: 1, height: 1 } } }, ids: { steps: 1 } });
+    const lib = libWith({ panels: panels('LIB_SIZE') }, { sidereel: { panels: { ...panels('OWN_SIZE'), pictures: 'resources/emery/vibrant' } } });
+
+    const result = [devPanels(lib, 'gridlock', MOSAIC)?.sizes['1x2'].id, devPanels(lib, 'sidereel', MOSAIC)?.sizes['1x2'].id, devPanels(lib, 'sidereel', MOSAIC)?.pictures];
+
+    expect(result).toEqual(['LIB_SIZE', 'OWN_SIZE', 'resources/emery/vibrant']);
   });
 });
 

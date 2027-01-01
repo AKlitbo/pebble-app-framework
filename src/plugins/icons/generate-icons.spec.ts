@@ -20,8 +20,8 @@ import sharp from 'sharp';
 import { describe, test, expect } from 'vitest';
 import { whiten, rootTag, iconSourcesDir, packFace, renderFace, holdsAnyIcon, svgSource } from './generate-icons';
 import { packSizes } from './icon-pack';
-import { buildMedia } from './media';
-import type { IconManifest } from './media';
+import { buildMedia, iconPacksFolder } from './media';
+import type { IconManifest, IconsConfig } from './media';
 import { tempDir } from '../../ts/testing/temp-dir';
 
 describe('whiten', () => {
@@ -217,6 +217,26 @@ describe('buildMedia with packs', () => {
     expect(result[1].targetPlatforms).toEqual(['gabbro']);
   });
 
+  /**
+   * A unit that keeps its packs beside other raw files moves them on the next gen. The old icons/ entry has
+   * to go, and the ring letters sharing the folder have to stay, or the face loses a font's letters.
+   */
+  test('moves a pack into the packs folder and leaves the folder\'s other files alone', () => {
+    const media = [
+      { type: 'raw', name: 'ICONS_MOONS_SM', file: 'icons/moons-sm.g.bin', targetPlatforms: ['gabbro'] },
+      { type: 'raw', name: 'RING_LETTERS', file: 'data/ring-letters.g.bin' },
+      { type: 'raw', name: 'ICONS_DROPPED', file: 'data/dropped.g.bin' },
+    ];
+
+    const result = buildMedia(media, manifest, 'data');
+
+    expect(result).toEqual([
+      { type: 'bitmap', name: 'ICON_BLUETOOTH', file: 'icons/bluetooth.png' },
+      { type: 'raw', name: 'ICONS_MOONS_SM', file: 'data/moons-sm.g.bin', targetPlatforms: ['gabbro'] },
+      { type: 'raw', name: 'RING_LETTERS', file: 'data/ring-letters.g.bin' },
+    ]);
+  });
+
   /** The name becomes a file and a C name, so a space or a slash would build neither. */
   test('stops on a pack name that cannot be a file and a C name', () => {
     const result = (): unknown => buildMedia([], { moon: { svg: 'moon/new', size: [17, 17], pack: 'Moons/SM' } });
@@ -242,6 +262,37 @@ describe('packFace', () => {
     const result = packSizes(fs.readFileSync(path.join(dir, 'set.g.bin')));
 
     expect(result).toEqual([[8, 2], [4, 2]]);
+  });
+
+  /** A unit that keeps its packs elsewhere would otherwise get them written beside the PNGs, where its media does not look. */
+  test('writes the packs into the packs folder, making it when it is not there', async () => {
+    const face = tempDir('icons-face-');
+    const dir = path.join(face, 'resources', 'icons');
+
+    fs.mkdirSync(dir, { recursive: true });
+    await sharp({ create: { width: 4, height: 2, channels: 4, background: { r: 255, g: 255, b: 255, alpha: 1 } } }).png().toFile(path.join(dir, 'a.png'));
+
+    await packFace(face, { a: { svg: 'a', size: [4, 2], pack: 'set' } }, 'data');
+
+    const result = [fs.existsSync(path.join(face, 'resources', 'data', 'set.g.bin')), fs.existsSync(path.join(dir, 'set.g.bin'))];
+
+    expect(result).toEqual([true, false]);
+  });
+});
+
+describe('iconPacksFolder', () => {
+  /** A unit with no setting keeps its packs where every face has them, so none of its media moves. */
+  test('keeps icons when the plugin names no folder', () => {
+    const result = iconPacksFolder({ plugins: { icons: { sources: 'vendor' } } }, 'paf.config.json');
+
+    expect(result).toBe('icons');
+  });
+
+  /** The generator writes into the folder, so one that climbs out of resources/ would write packs over another face's files. */
+  test.each([['../data'], ['/data'], ['data/../icons'], [''], [7]])('refuses a packs folder of %j', (packs) => {
+    const call = () => iconPacksFolder({ plugins: { icons: { packs } } } as IconsConfig, 'my-lib/paf.lib.json');
+
+    expect(call).toThrow(`my-lib/paf.lib.json sets plugins.icons.packs to ${JSON.stringify(packs)}. It takes a folder under the face's resources/ with forward slashes`);
   });
 });
 

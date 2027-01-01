@@ -20,7 +20,7 @@ Its one setting is `masks`, which names the face's mask scheme, as [Panel Masks]
 
 ## Packing the Pictures
 
-The plugin offers a `pack-thumbnails` tool that shrinks a face's panel PNGs in `resources/thumbnails`, for a face whose own settings page carries them. It rewrites each picture of 256 colours or fewer as a palette PNG with sharp, with no dither, then reads it back and compares it with the original pixel for pixel, alpha included. A pixel with no alpha only has to stay see-through, since its colour never shows. It writes the packed picture over the original only when every pixel matches and the bytes come out fewer, and leaves the file alone otherwise:
+The plugin offers a `pack-thumbnails` tool that shrinks a face's panel PNGs, for a face whose own settings page carries them. It packs the face's pictures folder, which the panels block in `paf.dev.config.json` names as `pictures` and is `resources/thumbnails` otherwise, as [The Panels Block](dev-plugin.md#the-panels-block) covers. It rewrites each picture of 256 colours or fewer as a palette PNG with sharp, with no dither, then reads it back and compares it with the original pixel for pixel, alpha included. A pixel with no alpha only has to stay see-through, since its colour never shows. It writes the packed picture over the original only when every pixel matches and the bytes come out fewer, and leaves the file alone otherwise:
 
 ```
 $ paf tool my-face pack-thumbnails
@@ -28,7 +28,13 @@ resources/thumbnails: packed 73, kept 0, 52224 to 34816 bytes (17 KB saved)
 commit the packed pictures and run the generator that reads them
 ```
 
-It packs the folder's own PNGs only, and a face with no such folder stops it before anything is written. Panel pictures are usually a handful of flat colours, so it tends to save about a third. A second run finds nothing left to save.
+It packs the folder's own PNGs only, and a face with no such folder stops it before anything is written. A folder named after the face packs that folder instead, such as a set of pictures kept inside the pictures folder, and has to be a folder under the face:
+
+```
+$ paf tool my-face pack-thumbnails resources/emery/bare
+resources/emery/bare: packed 41, kept 2, 30720 to 20480 bytes (10 KB saved)
+```
+ Panel pictures are usually a handful of flat colours, so it tends to save about a third. A second run finds nothing left to save.
 
 It runs by hand rather than as part of a generator. The encoder's output can differ by a few bytes from one machine to the next, and a check that compares a generated file byte for byte could then find a file one machine wrote stale on another. The face commits the packed PNGs, and its generator embeds those.
 

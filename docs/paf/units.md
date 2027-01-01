@@ -144,10 +144,10 @@ The framework ships these. List one under `plugins` to use it.
 
 | Plugin | What `paf` Runs from It |
 | :-- | :-- |
-| `icons` | the `icons` generator and its check. `sources` is the folder of icon SVGs, from the unit |
+| `icons` | the `icons` generator and its check. `sources` is the folder of icon SVGs, from the unit. `packs` is the folder under each face's `resources/` that holds its icon packs, `icons` unless it names another |
 | `thumbnails` | the `theme-previews` generator and its check, and the `pack-thumbnails` and `masks` tools. `masks` names the face's mask scheme, as [Panel Masks](../how/thumbnails-plugin.md#panel-masks) covers |
 | `frame` | the `background` generator, for faces with a `frame/frame.config.json` |
-| `dev` | the `clay-preview`, `tap-walk`, and `thumbnails` tools. It takes no settings here. `paf build <face> --dev` builds a face in dev mode, with the harness in a committed `paf.dev.config.json` beside the unit's settings file, as [the dev plugin](../how/dev-plugin.md#turning-it-on-for-a-dev-build) covers |
+| `dev` | the `clay-preview`, `tap-walk`, and `thumbnails` tools. It takes no settings here. `paf build <face> --dev` builds a face in dev mode, with the harness in a committed `paf.dev.config.json` beside the unit's settings file, and for a lib's face in one of the face's own if it keeps one, as [the dev plugin](../how/dev-plugin.md#turning-it-on-for-a-dev-build) covers |
 | `code-style` | `paf lint`, and `paf format`, which runs Prettier. It takes no settings |
 | `settings` | the `settings-dev` and `settings-site` tools, which build a face's settings app as a page in a browser. It carries the Preact settings app a face builds its own settings page on, as [its README](../../src/plugins/settings/README.md) covers |
 

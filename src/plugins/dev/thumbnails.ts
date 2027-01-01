@@ -4,8 +4,9 @@
  *
  * The face's walk in the unit's paf.dev.config.json has to be a panel walk, which shows one panel a
  * step through the face's dev_show_panel hook. This takes a screenshot of each step, crops each one at
- * where the panels block says its size sits, and writes it to the face's resources/thumbnails/ as
- * `<panel>-<size>.png`, or for a walk with variants as `<variant>/<panel>-<size>.png`. It writes a picture
+ * where the panels block says its size sits, and writes it to the folder the block's `pictures` names,
+ * resources/thumbnails/ unless it names another, as `<panel>-<size>.png`, or for a walk with variants as
+ * `<variant>/<panel>-<size>.png`. It writes a picture
  * only when its pixels differ from the one already there, so a re-shoot that matches leaves the committed
  * file alone.
  *
@@ -43,7 +44,8 @@ export const DEFAULT_SHOTS = '.tmp/thumbnail-shots';
 const USAGE = `usage: paf tool <face> thumbnails [options]
 
 Installs the face's dev build on the emulator, shoots its panel walk, crops each panel into
-resources/thumbnails/, from WSL with the Pebble SDK installed.
+the panels block's pictures folder, resources/thumbnails/ unless it names another, from WSL
+with the Pebble SDK installed.
 Pick a panel walk for the face in the unit's paf.dev.config.json and build it with
 paf build <face> --dev first.
 
@@ -53,7 +55,7 @@ paf build <face> --dev first.
   --target=<target>   the build to install, for a face that ships several
   --shots=<folder>    crop the screenshots already in a folder rather than walking the emulator.
                       They are named shot_000.png, shot_001.png, and on, one a screen of the walk
-  --out=<folder>      write the pictures to a folder of their own rather than resources/thumbnails
+  --out=<folder>      write the pictures to a folder of their own rather than the pictures folder
   -h, --help          print this`;
 
 /** What a thumbnails run was asked for. */
@@ -66,7 +68,7 @@ export type ThumbnailArgs = {
   target: string | null;
   /** A folder of screenshots to crop rather than walking the emulator, or null to walk it. */
   shots: string | null;
-  /** A folder to write the pictures to rather than the face's thumbnails, or null for the face's. */
+  /** A folder to write the pictures to rather than the face's pictures folder, or null for the face's. */
   out: string | null;
   /** Whether -h or --help asked for the usage. */
   help: boolean;
@@ -79,7 +81,7 @@ export type Crop = { shot: string; rect: CropRect; file: string };
 export type CropResult = { file: string; status: 'new' | 'changed' | 'unchanged' };
 
 /** A panel walk as the tool shoots it. */
-export type PanelWalk = { steps: PanelStep[]; variants: DevVariant[]; sizes: Record<string, { crop: CropRect }>; fingerprint: string };
+export type PanelWalk = { steps: PanelStep[]; variants: DevVariant[]; sizes: Record<string, { crop: CropRect }>; pictures: string; fingerprint: string };
 
 /** A picture's pixels as RGBA bytes, with its width and height. */
 export type Pixels = { data: Buffer; width: number; height: number };
@@ -288,7 +290,7 @@ export function shootSteps(io: WalkIo, count: number): void {
  * @param switches The face's switches for a dev build.
  * @param face The face, which a refusal names.
  * @param thumbnails The face's thumbnail file names, which a walk of all its panels steps through.
- * @return The steps, the variants, the sizes, and the fingerprint.
+ * @return The steps, the variants, the sizes, the pictures folder under the face, and the fingerprint.
  */
 export function panelWalkOf(switches: DevSwitches, face: string, thumbnails: string[]): PanelWalk {
   const walk = pickedWalk(switches)?.kind === 'panels' ? resolveWalk(switches, { face, keys: [], defines: {}, thumbnails, bitmaps: [] }) : null;
@@ -297,7 +299,7 @@ export function panelWalkOf(switches: DevSwitches, face: string, thumbnails: str
     throw new ToolError(`the thumbnails come from a panel walk, but ${face}'s walk in paf.dev.config.json is ${switches.walk === null ? 'none' : switches.walk}. Pick a walk that lists panels, such as { "panels": "all" }, and build with paf build ${face} --dev`);
   }
 
-  return { steps: walk.steps, variants: walk.variants, sizes: switches.panels.sizes, fingerprint: harnessFingerprint(switches, walk) };
+  return { steps: walk.steps, variants: walk.variants, sizes: switches.panels.sizes, pictures: switches.panels.pictures, fingerprint: harnessFingerprint(switches, walk) };
 }
 
 /**
@@ -329,7 +331,7 @@ function panelWalk(face: string): PanelWalk {
     throw new ToolError(`${face} has no dev switches`);
   }
 
-  return panelWalkOf(switches, face, thumbnailFiles(face));
+  return panelWalkOf(switches, face, thumbnailFiles(face, switches.panels?.pictures));
 }
 
 /** A file's last write in ms, or null when there is no file. */
@@ -356,7 +358,7 @@ async function main(): Promise<void> {
     }
 
     const declared = faceTargetNames(args.face);
-    const { steps: every, variants, sizes, fingerprint } = panelWalk(args.face);
+    const { steps: every, variants, sizes, pictures, fingerprint } = panelWalk(args.face);
     const steps = stepsOnWatch(every, args.emulator, args.face);
     const crops = cropPlan(steps, sizes, variants);
     let shots: string;
@@ -379,7 +381,7 @@ async function main(): Promise<void> {
       }
     }
 
-    const out = args.out === null ? path.join(faceDir(args.face), 'resources', 'thumbnails') : path.resolve(WORKSPACE, args.out);
+    const out = args.out === null ? path.join(faceDir(args.face), pictures) : path.resolve(WORKSPACE, args.out);
     const results = await cropShots(crops, shots, out);
 
     for (const result of results) {

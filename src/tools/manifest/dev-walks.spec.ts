@@ -184,4 +184,20 @@ describe('readPanels', () => {
 
     expect(call).toThrow(`${FILE} ${message}`);
   });
+
+  /** A face that keeps its pictures elsewhere would otherwise walk an empty folder and shoot nothing. */
+  test('reads the pictures folder, and keeps resources/thumbnails for a block that names none', () => {
+    const sizes = { '1x2': { id: 0, crop: { left: 0, top: 0, width: 1, height: 1 } } };
+
+    const result = [readPanels({ sizes, ids: {}, pictures: 'resources/emery/vibrant' }, FILE, '').pictures, readPanels({ sizes, ids: {} }, FILE, '').pictures];
+
+    expect(result).toEqual(['resources/emery/vibrant', 'resources/thumbnails']);
+  });
+
+  /** The thumbnails tool writes into the folder, so one that climbs out of the face would write pictures over another face's files. */
+  test.each([['../sidereel/resources/thumbnails'], ['/resources'], ['resources\\emery'], ['resources/./emery'], [''], [3]])('refuses a pictures folder of %j', (pictures) => {
+    const call = () => readPanels({ sizes: { '1x2': { id: 0, crop: { left: 0, top: 0, width: 1, height: 1 } } }, ids: {}, pictures }, FILE, '');
+
+    expect(call).toThrow(`${FILE} sets panels.pictures to ${JSON.stringify(pictures)}. It takes a folder under the face with forward slashes`);
+  });
 });

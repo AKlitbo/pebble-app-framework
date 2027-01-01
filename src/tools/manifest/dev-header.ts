@@ -71,7 +71,7 @@ export type HeaderFacts = {
   keys: string[];
   /** The face's C defines. */
   defines: Record<string, number>;
-  /** The file names in the face's resources/thumbnails folder, which a panel walk of all the panels steps through. */
+  /** The file names in the face's panel pictures folder, which a panel walk of all the panels steps through. */
   thumbnails: string[];
   /** The face's bitmap resources every platform builds, by name, which a seeded reading's icon names. */
   bitmaps: string[];
@@ -146,7 +146,7 @@ export function resolveWalk(switches: DevSwitches, facts: HeaderFacts): Resolved
   const steps = panelSteps(walk.panels, switches.panels, facts.thumbnails, facts.face);
 
   if (steps.length === 0) {
-    throw new ToolError(`paf.dev.config.json walks ${facts.face}'s ${name} through all its panels, but ${facts.face} has no thumbnails in the sizes its panels block lists. Name the panels to walk instead`);
+    throw new ToolError(`paf.dev.config.json walks ${facts.face}'s ${name} through all its panels, but ${facts.face} has no thumbnails in ${switches.panels.pictures} in the sizes its panels block lists. Name the panels to walk instead, or point panels.pictures at the folder holding them`);
   }
 
   return { kind: 'panels', steps, variants: resolveVariants(walk.variants, steps, switches.settings, facts, name as string) };

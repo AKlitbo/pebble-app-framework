@@ -28,6 +28,10 @@
  * An id is a whole number or a C name, and the header named by `include` is where the C names come from.
  * A panel's name is its thumbnail's, so `phone-battery` at `1x2` is `phone-battery-1x2.png`.
  *
+ * `pictures` names the folder under the face that holds those thumbnails, `resources/thumbnails` unless
+ * the block says otherwise, such as `"pictures": "resources/emery/vibrant"`. A walk of all the panels
+ * steps through it, and the thumbnails tool writes there.
+ *
  * `leftOut` lists, by watch, the panels the face does not draw there. A panel walk skips them on that
  * watch, since each would show an empty screen, and a shoot would write it over a good picture.
  *
@@ -107,7 +111,12 @@ export type DevPanels = {
   ids: Record<string, string>;
   /** The panels each watch leaves out, by the watch's platform name. */
   leftOut: Record<string, string[]>;
+  /** The folder under the face holding the panel pictures, with forward slashes. */
+  pictures: string;
 };
+
+/** Where a face keeps its panel pictures when its panels block names no folder. */
+export const DEFAULT_PICTURES = 'resources/thumbnails';
 
 /** One step of a panel walk, resolved against the panels block, with the watches that skip it. */
 export type PanelStep = { panel: string; size: string; panelId: string; sizeId: string; leftOut: string[] };
@@ -133,6 +142,9 @@ const C_ID = /^(?:[A-Za-z_][A-Za-z0-9_]*|-?\d+)$/;
 
 /** A header path an include can name, with no quote or angle bracket to break out of the line. */
 const HEADER = /^[A-Za-z0-9_./-]+\.h$/;
+
+/** A folder under the face, as forward-slashed names with no dot of their own, so it cannot climb out. */
+const FACE_FOLDER = /^[A-Za-z0-9_-]+(?:\/[A-Za-z0-9_-]+)*$/;
 
 /** Refuses a field a walk or the panels block does not take. */
 function walkFields(block: Record<string, unknown>, known: string[], where: Where, field: string): void {
@@ -362,7 +374,7 @@ function readLeftOut(value: unknown, ids: Record<string, string>, where: Where):
  * @param value The block as the file holds it.
  * @param file The file as a message names it.
  * @param owner `face-a's ` for a face's entry, or empty for the top of the file.
- * @return The headers, the sizes, the ids, and the panels each watch leaves out.
+ * @return The headers, the sizes, the ids, the panels each watch leaves out, and the pictures folder.
  */
 export function readPanels(value: unknown, file: string, owner: string): DevPanels {
   const where = { file, owner };
@@ -371,7 +383,11 @@ export function readPanels(value: unknown, file: string, owner: string): DevPane
     throw new ToolError(`${sets(where, 'panels', value)}. It takes { "sizes": {...}, "ids": {...} }, and an include when the ids are C names`);
   }
 
-  walkFields(value, ['include', 'sizes', 'ids', 'leftOut'], where, 'panels');
+  walkFields(value, ['include', 'sizes', 'ids', 'leftOut', 'pictures'], where, 'panels');
+
+  if (value.pictures !== undefined && (typeof value.pictures !== 'string' || !FACE_FOLDER.test(value.pictures))) {
+    throw new ToolError(`${sets(where, 'panels.pictures', value.pictures)}. It takes a folder under the face with forward slashes, such as "resources/emery/vibrant"`);
+  }
 
   const include = value.include === undefined ? [] : Array.isArray(value.include) ? value.include : [value.include];
 
@@ -429,19 +445,22 @@ export function readPanels(value: unknown, file: string, owner: string): DevPane
     ids[panel] = cId(id, where, `panels.ids.${panel}`);
   }
 
-  return { include: include as string[], sizes, ids, leftOut: value.leftOut === undefined ? {} : readLeftOut(value.leftOut, ids, where) };
+  const leftOut = value.leftOut === undefined ? {} : readLeftOut(value.leftOut, ids, where);
+
+  return { include: include as string[], sizes, ids, leftOut, pictures: typeof value.pictures === 'string' ? value.pictures : DEFAULT_PICTURES };
 }
 
 /**
- * The file names in a face's resources/thumbnails folder, sorted, which a walk of all its panels steps
+ * The file names in a face's panel pictures folder, sorted, which a walk of all its panels steps
  * through. The build and the thumbnails tool both read the folder through here, so the walk the watch
  * takes and the crops the tool names come out in the same order.
  *
  * @param face The face.
+ * @param pictures The folder under the face, from the panels block, resources/thumbnails unless it names one.
  * @return The file names, or none for a face without the folder.
  */
-export function thumbnailFiles(face: string): string[] {
-  const dir = path.join(faceDir(face), 'resources', 'thumbnails');
+export function thumbnailFiles(face: string, pictures: string = DEFAULT_PICTURES): string[] {
+  const dir = path.join(faceDir(face), pictures);
 
   return fs.existsSync(dir) ? fs.readdirSync(dir).sort() : [];
 }
@@ -452,7 +471,7 @@ export function thumbnailFiles(face: string): string[] {
  * A name splits on its last dash, so `phone-battery-1x2.png` is `phone-battery` at `1x2`. A file whose
  * size is not one the panels block lists is left out, since the walk could not show it.
  *
- * @param files The file names in the face's resources/thumbnails folder.
+ * @param files The file names in the face's panel pictures folder.
  * @param sizes The sizes the panels block lists.
  * @return Each thumbnail's panel and size, in the order the files come.
  */

@@ -16,10 +16,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { appinfoPath, faceDir, listFaceNames } from '../../tools/shared/faces.ts';
 import { checkFace, runCheck } from '../../tools/shared/checks.ts';
-import { buildMedia, iconPackPath, iconPackProblems, iconPngPath, iconSizeProblems, iconsManifestPath, mediaOf, readPngHeader, replaceMediaArray } from './media.ts';
+import { buildMedia, iconPackPath, iconPackProblems, iconPacksFolder, iconPngPath, iconSizeProblems, iconsManifestPath, mediaOf, readIconsConfig, readPngHeader, replaceMediaArray } from './media.ts';
 import type { IconManifest } from './media.ts';
 import type { MediaEntry } from '../../tools/manifest/build-manifests.ts';
 import { readText } from '../../tools/shared/files.ts';
+import { WORKSPACE } from '../../tools/shared/paths.ts';
 import { isMainScript } from '../../tools/shared/entry.ts';
 
 /**
@@ -29,6 +30,8 @@ import { isMainScript } from '../../tools/shared/entry.ts';
  */
 export async function checkIcons(): Promise<string[]> {
   const problems: string[] = [];
+  const { config, configFile } = readIconsConfig(WORKSPACE);
+  const packs = iconPacksFolder(config, configFile);
 
   for (const face of listFaceNames()) {
     await checkFace(face, problems, () => {
@@ -49,7 +52,7 @@ export async function checkIcons(): Promise<string[]> {
       const manifest = JSON.parse(fs.readFileSync(manifestFile, 'utf8')) as IconManifest;
 
       // a stale block and the PNGs it would miss have the one fix, so the PNGs wait for the next run
-      if (replaceMediaArray(raw, buildMedia(media as MediaEntry[], manifest)) !== raw) {
+      if (replaceMediaArray(raw, buildMedia(media as MediaEntry[], manifest, packs)) !== raw) {
         problems.push(`${face}: the appinfo media block is stale, run paf gen ${face} icons`);
         return;
       }
@@ -57,12 +60,12 @@ export async function checkIcons(): Promise<string[]> {
       const readPng = (name: string): Buffer | null => readPngHeader(path.join(faceDir(face), iconPngPath(name)));
 
       const readPack = (pack: string): Buffer | null => {
-        const file = path.join(faceDir(face), iconPackPath(pack));
+        const file = path.join(faceDir(face), iconPackPath(pack, packs));
 
         return fs.existsSync(file) ? fs.readFileSync(file) : null;
       };
 
-      for (const problem of [...iconSizeProblems(manifest, readPng), ...iconPackProblems(manifest, readPack)]) {
+      for (const problem of [...iconSizeProblems(manifest, readPng), ...iconPackProblems(manifest, readPack, packs)]) {
         problems.push(`${face}: ${problem}, run paf gen ${face} icons`);
       }
     });
