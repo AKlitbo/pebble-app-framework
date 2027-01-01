@@ -12,7 +12,7 @@ import type { ShellState, Toast as ToastLine } from '../../store/shell';
 import { openSheets, useSheetCount } from '../sheet/sheet-stack';
 import { useWide } from '../../wide';
 import { dropsForSheet, overSheet, toastPlace } from './toast.ts';
-import './toast.scss';
+import './toast.component.scss';
 
 interface Props {
   /** Whether Undo can run now. A face holding a draft outside the history rests it, as a step under the draft would change the Doc. */

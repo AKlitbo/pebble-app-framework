@@ -6,7 +6,7 @@
  * be saved over the settings the watch really holds, so the app does not draw until the phone has them.
  */
 
-import type { Host, Opened } from './host';
+import type { Host, Opened } from './host.models';
 
 /**
  * Asks the phone for the settings until it has the watch's.

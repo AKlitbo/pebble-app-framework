@@ -11,7 +11,7 @@ import { h, render } from 'preact';
 import { act } from 'preact/test-utils';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import type { PanelCatalogue, PanelDef } from '../../../../../ts/readings/plugin-panels';
-import { FollowsCard } from './follows-card.tsx';
+import { FollowsCard } from './follows-card.component.tsx';
 
 const CATALOGUE: PanelCatalogue = { plugins: [], copy: {}, complications: [{ number: 2, label: 'Complication 2', value: 'Phone: Battery' }] };
 

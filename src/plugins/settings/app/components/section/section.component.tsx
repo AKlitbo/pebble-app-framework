@@ -4,7 +4,7 @@
  */
 
 import type { ComponentChildren } from 'preact';
-import './section.scss';
+import './section.component.scss';
 
 interface Props {
   id: string;

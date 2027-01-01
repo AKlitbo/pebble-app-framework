@@ -13,7 +13,7 @@ import { push, redo, startHistory, undo } from './history';
 import type { History } from './history';
 import type { SaveState } from './save';
 import { copiedDoc } from '../plugins/handouts';
-import type { FaceModel, FaceOutcome } from '../types';
+import type { FaceModel, FaceOutcome } from '../app.models';
 
 /** The line along the foot, whether its Undo shows, and a button of its own for a line that offers one. */
 export interface Toast<C> {

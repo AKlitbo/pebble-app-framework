@@ -5,7 +5,7 @@
  */
 
 import type { ComponentChildren } from 'preact';
-import './tile-palette.scss';
+import './tile-palette.component.scss';
 
 /**
  * A tab over the tiles: its name and the span it reads under it, such as Big over 2×2. A tab that is not a size,

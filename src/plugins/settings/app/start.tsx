@@ -6,9 +6,9 @@
 import { render } from 'preact';
 import type { ComponentType, VNode } from 'preact';
 import type { PanelCatalogue, SlotAssignment } from '../../../ts/readings/plugin-panels';
-import { AppOpening } from './app.tsx';
+import { AppOpening } from './app.component.tsx';
 import { ShellProvider } from './context.tsx';
-import type { Host } from './host/host';
+import type { Host } from './host/host.models';
 import { openSettings } from './host/open-settings';
 import { FRESH_HANDOUT } from './plugins/handouts';
 import { readPage } from './rows/page';
@@ -17,7 +17,7 @@ import type { Doc } from './store/doc';
 import type { ShellAction, ShellState, Toast } from './store/shell';
 import { readSettings } from './store/values';
 import { loadSkinFonts } from './skin-fonts';
-import type { FaceModel, Skin } from './types';
+import type { FaceModel, Skin } from './app.models';
 import { followWide } from './wide';
 
 /** Everything the page opened with, read into the Doc, which the face draws its app from. */

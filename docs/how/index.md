@@ -17,7 +17,7 @@ A face built on the framework keeps its parts in the same folders, with the path
 | :-- | :-- |
 | `src/c/` | the watch app, with its [C specs](c-specs.md) beside the code they cover |
 | `src/pkjs/` | the phone companion, with the list of the face's settings in `config.ts` |
-| `src/settings-app/` | the settings web app, for a face with [its own settings page](own-settings-page.md) |
+| `src/settings-app/` | the settings web app, for a face with [its own settings page](own-settings-page.md), often built on [the settings plugin](settings-plugin.md) |
 | `src/data/` | data the watch, the phone, and the settings app share |
 | `resources/` | the watch's pictures and fonts |
 | `tools/` | the face's own generators, which `paf gen` runs |

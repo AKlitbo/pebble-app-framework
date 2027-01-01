@@ -6,7 +6,7 @@ Use it for a page Clay cannot draw well, such as a layout builder with drag and 
 
 It needs Pebble app 2.0.0 or later, which the framework already needs. The emulator's phone has no bridge, so the loader there says to update the Pebble app.
 
-The `settings` plugin is a Preact app a face can build its page on, with the store, the undo list, the hosts, the settings rows, and the frame its pages sit in, and for a face with Plugin panels the Plugins & Complications tab and the plugin editor. Its [README](../../src/plugins/settings/README.md) covers what a face supplies and gets back.
+The `settings` plugin is a Preact app a face can build its page on, with the store, the undo list, the hosts, the settings rows, and the frame its pages sit in, and for a face with Plugin panels the Plugins & Complications tab and the plugin editor. [The Settings Plugin](settings-plugin.md) walks through building a page on it, and its [README](../../src/plugins/settings/README.md) lists each export.
 
 ## The Declaration
 
@@ -84,4 +84,4 @@ A face's long text setting, such as its custom colours, travels on its own chann
 
 ## Building and Trying It
 
-The app is the face's own, so it brings its own specs and its own smoke test. `clay-preview` opens a Clay page, so it does not show a face's own page. A face on the `settings` plugin serves its app in Chrome with `paf tool <face> settings-dev`, on a browser host that answers the same methods. Any other face can serve its app on a fake host of its own.
+The app is the face's own, so it brings its own specs and its own smoke test. `clay-preview` opens a Clay page, so it does not show a face's own page. A face on the `settings` plugin serves its app in Chrome with `paf tool <face> settings-dev`, on a browser host that answers the same methods, as [Trying It in a Browser](settings-plugin.md#trying-it-in-a-browser) covers. Any other face can serve its app on a fake host of its own.

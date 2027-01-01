@@ -14,9 +14,9 @@
 import { h, render } from 'preact';
 import { act } from 'preact/test-utils';
 import { afterEach, describe, expect, test, vi } from 'vitest';
-import { LibrarySheet } from './library-sheet.tsx';
+import { LibrarySheet } from './library-sheet.component.tsx';
 import { dayNotCleared, fillFirst } from './library-words';
-import type { LibraryView } from './types';
+import type { LibraryView } from './library.models';
 
 /** A library of two entries, the first open, with one starter. */
 function view(): LibraryView {

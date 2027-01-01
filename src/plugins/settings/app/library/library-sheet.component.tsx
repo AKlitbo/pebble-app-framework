@@ -5,14 +5,14 @@
  * entries and its noun, as Layouts or Setups. A starter or a copy overwrites the entry, and its toast offers Undo as a remove's does.
  */
 
-import { Sheet } from '../components/sheet/sheet.tsx';
-import { CommitField } from '../rows/commit-field/commit-field.tsx';
-import { SettingsRows } from '../rows/settings-rows/settings-rows.tsx';
+import { Sheet } from '../components/sheet/sheet.component.tsx';
+import { CommitField } from '../rows/commit-field/commit-field.component.tsx';
+import { SettingsRows } from '../rows/settings-rows/settings-rows.component.tsx';
 import { dayNotCleared, fillFirst } from './library-words';
 import { ROLE_NONE, holdsNothing, jobsOf, switcherOf } from './role-library';
 import type { Job } from './role-library';
-import type { LibraryView } from './types';
-import './library-sheet.scss';
+import type { LibraryView } from './library.models';
+import './library-sheet.component.scss';
 
 /**
  * The library sheet over the builder.

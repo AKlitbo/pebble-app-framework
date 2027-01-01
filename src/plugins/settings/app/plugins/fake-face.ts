@@ -8,7 +8,7 @@
 
 import { panelSettings } from '../../../../ts/readings/plugin-panels';
 import type { PanelSize, SlotAssignment } from '../../../../ts/readings/plugin-panels';
-import type { FaceModel, FaceOutcome, Written } from '../types';
+import type { FaceModel, FaceOutcome, Written } from '../app.models';
 import { deletePanel, duplicatePanel, savePanel, savePlace, secondCopy, tilePanel, tileSize } from './library-edits';
 import { SAVE_REFUSED, placedLine } from './model';
 import type { LibraryPanel, PanelTile } from './plugin-view';

@@ -11,9 +11,9 @@
 import { createContext } from 'preact';
 import type { ComponentChild, ComponentType } from 'preact';
 import { useContext } from 'preact/hooks';
-import type { Host } from '../host/host';
+import type { Host } from '../host/host.models';
 import type { Noun } from '../library/role-library';
-import type { Written } from '../types';
+import type { Written } from '../app.models';
 import { THEME_COLOURS } from '../../../../ts/readings/plugin-panels';
 import type { PanelCatalogue, PanelColours, PanelDef, PanelSize, SlotAssignment } from '../../../../ts/readings/plugin-panels';
 import type { LibraryPanel, PanelTile, PanelView, ReadingChars } from './plugin-view';

@@ -9,7 +9,7 @@ import { useShell } from '../../context';
 import type { ShellState, Toast } from '../../store/shell';
 import { dropsForMenu } from '../toast/toast.ts';
 import { useMoreMenu } from './more-menu.ts';
-import './more-menu.scss';
+import './more-menu.component.scss';
 
 /** One item in the menu. */
 export interface MoreItem {

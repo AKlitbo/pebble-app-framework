@@ -1,6 +1,6 @@
 /** What the top bar shows: whether undo and redo have anything, and how the save stands. */
 
-import type { AwayWords } from '../../host/host';
+import type { AwayWords } from '../../host/host.models';
 import { useShell } from '../../context';
 import type { SaveState } from '../../store/save';
 import type { ShellState } from '../../store/shell';

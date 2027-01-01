@@ -3,7 +3,7 @@
  * all draw this one, edge and all.
  */
 
-import './flag.scss';
+import './flag.component.scss';
 
 interface Props {
   /** What the control turns on, such as Header or Border. */

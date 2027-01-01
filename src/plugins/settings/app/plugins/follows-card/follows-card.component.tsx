@@ -10,7 +10,7 @@ import type { Noun } from '../../library/role-library';
 import { complicationIs } from '../plugin-view';
 import { PANEL_NOUN } from '../ports';
 import type { PanelControls } from '../ports';
-import './follows-card.scss';
+import './follows-card.component.scss';
 
 /** What the card is drawn from. */
 interface Props {

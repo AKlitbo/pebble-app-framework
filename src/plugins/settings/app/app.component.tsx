@@ -11,20 +11,20 @@ import type { ComponentChildren, ComponentType, RefObject } from 'preact';
 import { useEffect, useLayoutEffect, useRef } from 'preact/hooks';
 import { useShell } from './context';
 import type { ShellStore } from './context';
-import { Page } from './components/page/page.tsx';
+import { Page } from './components/page/page.component.tsx';
 import { keptPages, pageDepth, pageTop, usePageFocus, usePageHistory } from './components/page/page.ts';
 import type { LeaveCheck } from './components/page/page.ts';
-import { Section } from './components/section/section.tsx';
+import { Section } from './components/section/section.component.tsx';
 import { closeTopSheet, openSheets, useSheetCount } from './components/sheet/sheet-stack';
-import { StatusBar } from './components/status-bar/status-bar.tsx';
-import { TabBar } from './components/tab-bar/tab-bar.tsx';
-import type { Tab } from './components/tab-bar/tab-bar.ts';
-import { Toast } from './components/toast/toast.tsx';
+import { StatusBar } from './components/status-bar/status-bar.component.tsx';
+import { TabBar } from './components/tab-bar/tab-bar.component.tsx';
+import type { Tab } from './components/tab-bar/tab-bar.models.ts';
+import { Toast } from './components/toast/toast.component.tsx';
 import { notSaved } from './library/library-words';
 import type { Noun } from './library/role-library';
 import type { ShellAction, ShellState } from './store/shell';
 import { useWide } from './wide';
-import './app.scss';
+import './app.component.scss';
 
 /** One tab's page, drawn once opened and kept under the others so it holds its own scroll. */
 export interface PageDef {

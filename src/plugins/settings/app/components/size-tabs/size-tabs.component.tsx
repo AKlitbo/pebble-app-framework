@@ -3,7 +3,7 @@
  * in the plugin editor. Each tab carries the face's name for the size and a short line under it.
  */
 
-import './size-tabs.scss';
+import './size-tabs.component.scss';
 
 /** One size tab. */
 export interface SizeTab {

@@ -1,10 +1,10 @@
 /** The sheet for sharing text: an export's text to copy out, or a box to paste someone's into. */
 
 import type { ComponentChildren } from 'preact';
-import { Sheet } from '../sheet/sheet.tsx';
+import { Sheet } from '../sheet/sheet.component.tsx';
 import { useShareSheet } from './share-sheet.ts';
 import type { Taken } from './share-sheet.ts';
-import './share-sheet.scss';
+import './share-sheet.component.scss';
 
 /** What a share sheet says: what it shares, the line over an export, and the line over an import. */
 export interface ShareWords {

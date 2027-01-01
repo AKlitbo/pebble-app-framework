@@ -2,7 +2,7 @@
 // src/settings-app/app.ts, the settings page its src/pkjs/config.ts lists, and its appinfo's providers lists
 
 declare module 'face:setup' {
-  export const app: import('../app/types').SettingsEntry;
+  export const app: import('../app/app.models').SettingsEntry;
 }
 
 declare module 'face:config' {

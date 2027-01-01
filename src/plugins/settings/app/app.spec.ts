@@ -11,12 +11,12 @@
 import { h, render } from 'preact';
 import { act } from 'preact/test-utils';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
-import { AppFrame } from './app.tsx';
+import { AppFrame } from './app.component.tsx';
 import { ShellProvider, useShell } from './context';
-import type { Host } from './host/host';
+import type { Host } from './host/host.models';
 import { makeShellReducer, startShell } from './store/shell';
 import type { ShellState, Toast } from './store/shell';
-import type { FaceModel } from './types';
+import type { FaceModel } from './app.models';
 
 type ToyState = ShellState<object, never>;
 

@@ -10,12 +10,12 @@ import type { ComponentChildren } from 'preact';
 import { useEffect, useId, useMemo, useRef, useState } from 'preact/hooks';
 import type { Row, Section } from '../page';
 import { cssOfInt, entryByCss, intOfCss } from '../../colour/pebble64';
-import { ColourPicker } from '../../colour/colour-picker/colour-picker.tsx';
-import { CommitField } from '../commit-field/commit-field.tsx';
+import { ColourPicker } from '../../colour/colour-picker/colour-picker.component.tsx';
+import { CommitField } from '../commit-field/commit-field.component.tsx';
 import { followLink, inputWarning, linkName, placeLabel, placeSearch, switchSaved, switchShown, useSettingsRows } from './settings-rows.ts';
 import type { Place, SearchState } from './settings-rows.ts';
 import type { SettingValue } from '../../store/values';
-import './settings-rows.scss';
+import './settings-rows.component.scss';
 
 interface RowProps {
   row: Row;

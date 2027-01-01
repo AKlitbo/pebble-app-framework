@@ -6,15 +6,15 @@
  * made, placed or not, and warn on one whose pick changed in the Pebble app since it was made, on its row and on
  * its size, while it has its own header text or a goal that the new pick leaves wrong. Each row opens at the size the watch shows, and each size shows its variation or the one a change
  * would make. Place goes on at the size in one tap and comes back off with one Undo. A face that shows fewer
- * readings than the watch keeps counts the bar and every tile against its own budget. The words about a look
- * follow the face's noun.
+ * readings than the watch keeps counts the bar and every tile against its own budget. New Plugin Panel holds back
+ * once the library is full, since Done would turn the panel away. The words about a look follow the face's noun.
  */
 
 import { describe, expect, test } from 'vitest';
 import type { PanelCatalogue, PanelDef } from '../../../../../ts/readings/plugin-panels';
-import type { Written } from '../../types';
-import { placedLine } from '../model';
-import { cardSummary, complicationRows, meterOf, placeComplication, placePanel, rowLine, rowSize, sizeMark, warningOf, whereOf } from './plugin-area.ts';
+import type { Written } from '../../app.models';
+import { LIBRARY_FULL, placedLine } from '../model';
+import { cardSummary, complicationRows, meterOf, newPanelReason, placeComplication, placePanel, rowLine, rowSize, sizeMark, warningOf, whereOf } from './plugin-area.ts';
 import { stampChange, restamped, stampedTile } from '../plugin-view';
 import { draftFor, newEditId, saveOf } from '../editor/plugin-editor.ts';
 import { BUILT_IN, FAKE_NO_ROOM, fakeApply, fakeFace, fakeLook, fakePorts, fakeWrite } from '../fake-face';
@@ -102,6 +102,17 @@ describe('placePanel', () => {
     const result = placePanel(area(full), 0, { ...(draftFor(newEditId('1x2'), []) as PanelDef), id: 'p1' });
 
     expect(result).toEqual({ tile: null, reason: FAKE_NO_ROOM });
+  });
+});
+
+describe('newPanelReason', () => {
+  /** A wearer who builds a whole panel only for Done to turn it away loses the work, so the button says so first. */
+  test('holds back New Plugin Panel once the library holds 48 panels', () => {
+    const library = Array.from({ length: 48 }, (_, index) => ({ ...(draftFor(newEditId('1x2'), []) as PanelDef), id: 'p' + index }));
+
+    const result = [newPanelReason(library.slice(0, 47)), newPanelReason(library)];
+
+    expect(result).toEqual([undefined, LIBRARY_FULL]);
   });
 });
 

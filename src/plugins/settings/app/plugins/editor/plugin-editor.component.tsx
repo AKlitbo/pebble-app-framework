@@ -22,18 +22,18 @@ import { panelView } from '../plugin-view';
 import { PLAIN_COLOURS, headerBack, shownControls, startHeader, usePlugins } from '../ports';
 import type { BoxColours } from '../ports';
 import { PANEL_CHANNELS } from './panel-colours.ts';
-import { PanelColourPicker } from './panel-colours.tsx';
-import { Flag } from '../../components/flag/flag.tsx';
-import { MoreMenu } from '../../components/more-menu/more-menu.tsx';
-import { SizeTabs, sizeTab } from '../../components/size-tabs/size-tabs.tsx';
-import { ComplicationPlacing, ReadingsBar } from '../area/plugin-area.tsx';
+import { PanelColourPicker } from './panel-colours.component.tsx';
+import { Flag } from '../../components/flag/flag.component.tsx';
+import { MoreMenu } from '../../components/more-menu/more-menu.component.tsx';
+import { SizeTabs, sizeTab } from '../../components/size-tabs/size-tabs.component.tsx';
+import { ComplicationPlacing, ReadingsBar } from '../area/plugin-area.component.tsx';
 import { complicationRow, meterOf, sizeMark } from '../area/plugin-area.ts';
-import { SwatchStrip } from '../../colour/swatch-strip/swatch-strip.tsx';
+import { SwatchStrip } from '../../colour/swatch-strip/swatch-strip.component.tsx';
 import { openSheets } from '../../components/sheet/sheet-stack';
 import { GOAL_MAX, GOAL_MIN, STUCK_SCALE, fieldRole, fieldToFront, goalOf, needsLine, orderHint, previewSize, rowsHelp, settledGoal, showsInOrder, usePluginEditor, useStickyFit, useStuck, WHICH_ONE_HELP } from './plugin-editor.ts';
 import type { LeaveCheck } from '../../components/page/page.ts';
 import { SHORT_QUERY, useMedia } from '../../wide';
-import './plugin-editor.scss';
+import './plugin-editor.component.scss';
 
 // the saved values stay name, field, and own, and the chips say what each puts in the header. off is the
 // Header switch, so it has no chip

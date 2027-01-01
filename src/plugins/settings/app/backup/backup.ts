@@ -27,7 +27,7 @@ import { writeDoc } from '../store/doc';
 import type { Doc } from '../store/doc';
 import { readSettings } from '../store/values';
 import type { SettingValue } from '../store/values';
-import type { FaceModel } from '../types';
+import type { FaceModel } from '../app.models';
 import { joinNames } from '../words';
 
 /** What the file says it is. */

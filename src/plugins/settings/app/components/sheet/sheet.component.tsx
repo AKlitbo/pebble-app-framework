@@ -4,7 +4,7 @@ import type { ComponentChildren } from 'preact';
 import { createPortal } from 'preact/compat';
 import { useEffect, useLayoutEffect, useRef } from 'preact/hooks';
 import { inPlaceOf, joinSheets, openSheets } from './sheet-stack';
-import './sheet.scss';
+import './sheet.component.scss';
 
 /** Where a sheet's opener sat: the positioned box it was drawn in, and its middle in that box. */
 interface OpenerSpot {

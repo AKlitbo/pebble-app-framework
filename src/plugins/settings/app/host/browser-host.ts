@@ -26,7 +26,7 @@ import type { PanelCatalogue } from '../../../../ts/readings/plugin-panels';
 import type { SettingValue } from '../store/values';
 import { readCatalogue as readCatalogueFile, storePage } from '../plugins/catalogue';
 import type { CataloguePlugin, PluginCatalogueFile } from '../plugins/catalogue';
-import type { AppStore, AwayWords, Host, Opened } from './host';
+import type { AppStore, AwayWords, Host, Opened } from './host.models';
 import { lookUpPlugin, storeCatalogue } from '../plugins/store-catalogue';
 
 /** Where the site keeps each face's settings in localStorage, before the face's uuid and the watch. */

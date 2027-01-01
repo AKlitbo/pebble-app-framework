@@ -12,11 +12,11 @@ import { useState } from 'preact/hooks';
 import { act } from 'preact/test-utils';
 import { afterEach, describe, expect, test } from 'vitest';
 import { ShellProvider, useShell } from '../../context';
-import type { Host } from '../../host/host';
+import type { Host } from '../../host/host.models';
 import { makeShellReducer, startShell } from '../../store/shell';
 import type { ShellAction, ShellState, Toast as ToastLine } from '../../store/shell';
-import { Sheet } from '../sheet/sheet.tsx';
-import { Toast } from './toast.tsx';
+import { Sheet } from '../sheet/sheet.component.tsx';
+import { Toast } from './toast.component.tsx';
 
 type ToyState = ShellState<object, never>;
 

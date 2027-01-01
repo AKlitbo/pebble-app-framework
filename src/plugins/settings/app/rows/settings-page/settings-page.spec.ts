@@ -10,15 +10,15 @@
 import { h, render } from 'preact';
 import { act } from 'preact/test-utils';
 import { afterEach, describe, expect, test, vi } from 'vitest';
-import { SettingsPage } from './settings-page.tsx';
+import { SettingsPage } from './settings.page.tsx';
 import type { Section } from '../page';
 
 // the cards draw as their id alone, so the page's order is all that shows
 vi.mock('../../context', () => ({ useShell: () => ({ written: { values: {} } }) }));
 vi.mock('../settings-rows/settings-rows.ts', () => ({ rowsShown: () => ['a row'] }));
-vi.mock('../settings-rows/settings-rows.tsx', () => ({ SettingsRows: () => null }));
-vi.mock('../../components/section/section.tsx', () => ({ Section: ({ id }: { id: string }) => h('p', { 'data-id': id }) }));
-vi.mock('../../backup/backup-card.tsx', () => ({ BackupCard: () => null }));
+vi.mock('../settings-rows/settings-rows.component.tsx', () => ({ SettingsRows: () => null }));
+vi.mock('../../components/section/section.component.tsx', () => ({ Section: ({ id }: { id: string }) => h('p', { 'data-id': id }) }));
+vi.mock('../../backup/backup-card.component.tsx', () => ({ BackupCard: () => null }));
 
 /** A section with no rows, by its id. */
 function section(id: string): Section {

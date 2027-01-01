@@ -11,8 +11,8 @@
 import { h, render } from 'preact';
 import { act } from 'preact/test-utils';
 import { afterEach, describe, expect, test } from 'vitest';
-import { TilePalette } from './tile-palette.tsx';
-import type { PaletteChip, PaletteSize } from './tile-palette.tsx';
+import { TilePalette } from './tile-palette.component.tsx';
+import type { PaletteChip, PaletteSize } from './tile-palette.component.tsx';
 
 /** Draws a palette with the chips, the sizes, and no tiles, and hands back each chip's button. */
 function chipsOf(chips: PaletteChip[], sizes: PaletteSize[] = [{ key: 'small', label: 'Small' }]): HTMLElement[] {

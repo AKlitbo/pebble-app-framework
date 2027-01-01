@@ -56,7 +56,7 @@ An app can hold 256 resources at most, and a set such as the 28 phases of the mo
 
 The generator still draws each PNG, then packs the set into `resources/icons/moons-sm.g.bin` and lists that one file as `ICONS_MOONS_SM`. The icons in it have no resource id of their own. The C code asks for one by its place among that pack's icons in `icons.json`, counting from 0, with `ICON_IN_PACK(RESOURCE_ID_ICONS_MOONS_SM, 3)`, as [Icons from a Pack](icons.md#icons-from-a-pack) covers. A pack holds up to 255 icons of any sizes, and 64 KB in all. Its name takes small letters, digits, and dashes.
 
-**Where the Packs Go.** A unit that keeps its generated data apart from its PNGs names another folder under each face's `resources/` as the plugin's `packs` setting, such as `"icons": { "sources": "icons", "packs": "data" }`, and the packs go to `resources/data/moons-sm.g.bin`. The PNGs stay in `resources/icons/`. The next `paf gen <face> icons` points the media entry at the new file, and the old pack under `icons/` is left on disk to delete. The setting is folder names with forward slashes, and the generator and the check stop on one that climbs out of `resources/`.
+**Where the Packs Go.** A unit that keeps its generated data apart from its PNGs names another folder under each face's `resources/` as the plugin's `packs` setting, such as `"icons": { "sources": "icons", "packs": "data" }`, and the packs go to `resources/data/moons-sm.g.bin`. The PNGs stay in `resources/icons/`. The next `paf gen <face> icons` points the media entry at the new file, and the old pack is left on disk to delete. The setting is folder names with forward slashes, and the generator and the check stop on one that climbs out of `resources/`.
 
 **White Icons Only.** A pack keeps how see-through each pixel is and nothing else, which is all a white icon has. The generator stops on an icon with a colour of its own.
 
@@ -110,7 +110,7 @@ Once the PNGs are drawn, the generator writes one bitmap entry per icon, and one
 { "type": "bitmap", "name": "ICON_BLUETOOTH", "file": "icons/bluetooth.png" },
 ```
 
-**The Icon Block Is Rebuilt Whole.** Any bitmap or `.g.bin` pack whose file sits under an `icons/` folder counts as one of the plugin's, and so does a `.g.bin` in the `packs` folder whose name is a pack's, such as `ICONS_MOONS_SM` for `moons-sm.g.bin`, so other files kept there stay in the list. The generator replaces the whole set from `icons.json`, in its order. An icon taken out of `icons.json` leaves the list, and so does a bitmap added there by hand under `icons/`. The icon's PNG stays on disk until someone deletes it, but nothing packs it.
+**The Icon Block Is Rebuilt Whole.** Any bitmap or `.g.bin` pack whose file sits under an `icons/` folder counts as one of the plugin's, and so does a `.g.bin` in any other folder whose name is a pack's, such as `ICONS_MOONS_SM` for `moons-sm.g.bin`, so a pack follows the `packs` setting wherever it moves and other files kept beside it stay in the list. The generator replaces the whole set from `icons.json`, in its order. An icon taken out of `icons.json` leaves the list, and so does a bitmap added there by hand under `icons/`. The icon's PNG stays on disk until someone deletes it, but nothing packs it.
 
 **Hand Edits That Survive.** An icon the list already had keeps any extra field written on it, such as `targetPlatforms` to ship it on one watch only, or a `memoryFormat`. Running the generator again on a face that has not changed writes the same bytes.
 

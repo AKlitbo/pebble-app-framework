@@ -5,10 +5,10 @@
 
 import { sizeText } from '../model';
 import { onThisLook, pickerOf, usePlugins } from '../ports';
-import { Sheet } from '../../components/sheet/sheet.tsx';
+import { Sheet } from '../../components/sheet/sheet.component.tsx';
 import { PLUGINS_SECTION, isOnLayoutRow, usePickSheet } from './pick-sheet.ts';
 import type { PickRow } from '../ports';
-import './pick-sheet.scss';
+import './pick-sheet.component.scss';
 
 /**
  * The picker sheet for the open spot or the panel being swapped.

@@ -127,9 +127,10 @@ export function iconPacks(manifest: IconManifest): Map<string, string[]> {
 
 // a media entry is a face icon when it is a bitmap or a pack under an icons/ folder. media file paths
 // are relative to the face's resources/ folder, so this matches a face's own "icons/foo.png"
-// and an icons/ folder anywhere further up the path. a packs folder of the unit's own can hold other
-// raw files, such as a font's ring letters, so a pack there also has to carry its pack's resource name
-function isIconEntry(entry: MediaEntry, packs: string): boolean {
+// and an icons/ folder anywhere further up the path. a pack in any other folder counts when it carries
+// its pack's resource name, so a move between packs folders replaces it, and other raw files kept
+// beside it, such as a font's ring letters, stay
+function isIconEntry(entry: MediaEntry): boolean {
   if (typeof entry.file !== 'string') {
     return false;
   }
@@ -138,9 +139,9 @@ function isIconEntry(entry: MediaEntry, packs: string): boolean {
     return entry.type === 'bitmap' || (entry.type === 'raw' && entry.file.endsWith('.g.bin'));
   }
 
-  const pack = entry.file.startsWith(`${packs}/`) && /^([a-z0-9-]+)\.g\.bin$/.exec(entry.file.slice(packs.length + 1));
+  const pack = /(?:^|\/)([a-z0-9-]+)\.g\.bin$/.exec(entry.file);
 
-  return entry.type === 'raw' && Boolean(pack) && entry.name === packResourceName((pack as RegExpExecArray)[1]);
+  return entry.type === 'raw' && pack !== null && entry.name === packResourceName(pack[1]);
 }
 
 /**
@@ -158,8 +159,7 @@ function isIconEntry(entry: MediaEntry, packs: string): boolean {
  * @return The media array with its icon block replaced from the manifest.
  */
 export function buildMedia(media: MediaEntry[], manifest: IconManifest, packs: string = DEFAULT_PACKS): MediaEntry[] {
-  const isIcon = (entry: MediaEntry): boolean => isIconEntry(entry, packs);
-  const previous = new Map(media.filter(isIcon).map((entry) => [entry.name, entry]));
+  const previous = new Map(media.filter(isIconEntry).map((entry) => [entry.name, entry]));
   const packed = iconPacks(manifest);
   const icons: MediaEntry[] = Object.entries(manifest).flatMap(([name, spec]) => {
     if (spec.pack === undefined) {
@@ -175,7 +175,7 @@ export function buildMedia(media: MediaEntry[], manifest: IconManifest, packs: s
     return [{ ...previous.get(id), type: 'raw', name: id, file: `${packs}/${spec.pack}.g.bin` }];
   });
 
-  let insertAt = media.findIndex(isIcon);
+  let insertAt = media.findIndex(isIconEntry);
 
   if (insertAt === -1) {
     const firstFont = media.findIndex((entry) => entry.type === 'font');
@@ -183,8 +183,8 @@ export function buildMedia(media: MediaEntry[], manifest: IconManifest, packs: s
     insertAt = firstFont === -1 ? media.length : firstFont;
   }
 
-  const keptBefore = media.slice(0, insertAt).filter((entry) => !isIcon(entry));
-  const keptAfter = media.slice(insertAt).filter((entry) => !isIcon(entry));
+  const keptBefore = media.slice(0, insertAt).filter((entry) => !isIconEntry(entry));
+  const keptAfter = media.slice(insertAt).filter((entry) => !isIconEntry(entry));
 
   return [...keptBefore, ...icons, ...keptAfter];
 }

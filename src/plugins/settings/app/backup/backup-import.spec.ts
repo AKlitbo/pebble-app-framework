@@ -15,7 +15,7 @@ import { readPage } from '../rows/page';
 import { makeShellReducer, startShell } from '../store/shell';
 import type { ShellState, Toast } from '../store/shell';
 import type { Doc } from '../store/doc';
-import type { FaceModel } from '../types';
+import type { FaceModel } from '../app.models';
 import { BACKUP_BYTES_MAX, BACKUP_FORMAT, NOT_A_BACKUP, PANELS_NOT_A_BACKUP, applyImport, backupWith, exportBackup, planImport, readBackup, startTicked, takesFresh } from './backup';
 import type { BackupApp, BackupFile, BackupFrom, BackupModel } from './backup';
 

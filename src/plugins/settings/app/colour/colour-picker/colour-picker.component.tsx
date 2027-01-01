@@ -6,9 +6,9 @@
 
 import type { ComponentChildren } from 'preact';
 import { markOn } from '../pebble64';
-import { Sheet } from '../../components/sheet/sheet.tsx';
+import { Sheet } from '../../components/sheet/sheet.component.tsx';
 import { allReset, channelTabs, gridMove, hasStaged, pickedName, swatchFor, swatchesOf, useColourPicker } from './colour-picker.ts';
-import './colour-picker.scss';
+import './colour-picker.component.scss';
 
 interface Props<K extends string> {
   title: string;

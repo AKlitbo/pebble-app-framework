@@ -14,11 +14,11 @@ import { act } from 'preact/test-utils';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import type { SlotAssignment } from '../../../../../ts/readings/plugin-panels';
 import { ShellProvider, useFace } from '../../context';
-import type { Host } from '../../host/host';
+import type { Host } from '../../host/host.models';
 import { makeShellReducer, startShell } from '../../store/shell';
 import type { ShellState, Toast } from '../../store/shell';
-import type { FaceModel, SettingValue } from '../../types';
-import { CommitField } from './commit-field.tsx';
+import type { FaceModel, SettingValue } from '../../app.models';
+import { CommitField } from './commit-field.component.tsx';
 
 /** Draws a box over a saved value and hands back the input and what saving calls. */
 function draw(value = '') {

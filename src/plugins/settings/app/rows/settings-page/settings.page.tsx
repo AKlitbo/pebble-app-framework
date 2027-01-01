@@ -4,12 +4,12 @@
  * `inSettingsOrder` gives, the same on every face.
  */
 
-import { BackupCard } from '../../backup/backup-card.tsx';
+import { BackupCard } from '../../backup/backup-card.component.tsx';
 import type { CardSetup } from '../../backup/backup-card.ts';
-import { Section } from '../../components/section/section.tsx';
+import { Section } from '../../components/section/section.component.tsx';
 import { useShell } from '../../context';
 import type { Section as PageSection } from '../page';
-import { SettingsRows } from '../settings-rows/settings-rows.tsx';
+import { SettingsRows } from '../settings-rows/settings-rows.component.tsx';
 import { rowsShown } from '../settings-rows/settings-rows.ts';
 import { inSettingsOrder } from './settings-order.ts';
 

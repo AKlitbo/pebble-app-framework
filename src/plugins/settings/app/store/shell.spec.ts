@@ -12,7 +12,7 @@
 import { describe, expect, test } from 'vitest';
 import { makeShellReducer, startShell } from './shell';
 import type { ShellState, Toast } from './shell';
-import type { FaceModel } from '../types';
+import type { FaceModel } from '../app.models';
 
 /** A face with a list of items, a colour the staying toast is about, and a pin. */
 interface Toy {

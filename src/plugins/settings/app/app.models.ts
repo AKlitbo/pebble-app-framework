@@ -8,7 +8,7 @@
 
 import type { PanelCatalogue, SlotAssignment } from '../../../ts/readings/plugin-panels';
 import type { BackupModel } from './backup/backup';
-import type { Host } from './host/host';
+import type { Host } from './host/host.models';
 import type { Page } from './rows/page';
 import type { Toast } from './store/shell';
 import type { Settings } from './store/values';

@@ -1,7 +1,7 @@
 /** A plugin panel's colour picker, whose example is the face's own drawing of the panel. */
 
 import type { PanelColours, PanelDef } from '../../../../../ts/readings/plugin-panels';
-import { ColourPicker } from '../../colour/colour-picker/colour-picker.tsx';
+import { ColourPicker } from '../../colour/colour-picker/colour-picker.component.tsx';
 import { usePlugins } from '../ports';
 import { PANEL_CHANNELS, panelColoursOf, panelPickerValues } from './panel-colours.ts';
 

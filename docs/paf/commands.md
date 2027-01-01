@@ -289,6 +289,8 @@ Runs a tool a listed plugin offers, with the face first and every argument after
 paf tool face-a clay-preview
 ```
 
+The `settings` plugin offers `settings-dev` and `settings-site`, as [Trying It in a Browser](../how/settings-plugin.md#trying-it-in-a-browser) covers.
+
 An unknown name lists the tools the unit has:
 
 ```

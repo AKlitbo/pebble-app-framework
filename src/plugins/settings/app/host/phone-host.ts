@@ -12,7 +12,7 @@
 import type { ClayConfigItem } from '../../../../ts/clay/types';
 import { PANEL_CATALOGUE_TYPE, readPicks, readPlugin } from '../../../../ts/readings/plugin-panels';
 import type { PanelCatalogue } from '../../../../ts/readings/plugin-panels';
-import type { Host, Opened } from './host';
+import type { Host, Opened } from './host.models';
 
 /** Asks the phone one thing. Resolves with the answer, or rejects with what went wrong. */
 export type Ask = (method: string, params?: unknown) => Promise<unknown>;

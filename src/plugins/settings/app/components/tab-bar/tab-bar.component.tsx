@@ -4,8 +4,8 @@
  * placed.
  */
 
-import type { Tab, TabIcon } from './tab-bar.ts';
-import './tab-bar.scss';
+import type { Tab, TabIcon } from './tab-bar.models.ts';
+import './tab-bar.component.scss';
 
 interface Props {
   tabs: Tab[];

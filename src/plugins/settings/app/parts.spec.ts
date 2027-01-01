@@ -111,12 +111,12 @@ describe('the parts list', () => {
   });
 
   /**
-   * A token a stylesheet reads with no default in `app.scss` and no line in the README, such as the room beside a
+   * A token a stylesheet reads with no default in `app.component.scss` and no line in the README, such as the room beside a
    * palette tile's name, is one no skin knows to set, so the shell's look stays under every skin.
    */
   test('defaults or documents every token the stylesheets read', () => {
     const readme = fs.readFileSync(path.join(APP, '..', 'README.md'), 'utf8');
-    const defaults = fs.readFileSync(path.join(APP, 'app.scss'), 'utf8');
+    const defaults = fs.readFileSync(path.join(APP, 'app.component.scss'), 'utf8');
     const read = filesIn(APP, '.scss').flatMap((file) => [...fs.readFileSync(file, 'utf8').matchAll(/var\((--sa-[a-z0-9-]+)/g)].map((match) => match[1]));
 
     const result = [...new Set(read)].filter((token) => !defaults.includes(token + ':') && !readme.includes('`' + token + '`'));

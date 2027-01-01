@@ -16,7 +16,7 @@ import { assignmentFrom, panelSettings, panelsFromKept, readKeptPanels, readLibr
 import type { PanelCatalogue, PanelDef, PanelSize, SlotAssignment } from '../../../../ts/readings/plugin-panels';
 import { readText } from '../store/values';
 import type { Settings } from '../store/values';
-import type { FaceOutcome } from '../types';
+import type { FaceOutcome } from '../app.models';
 import { deletePanel, duplicatePanel, savePanel } from './library-edits';
 import { PANEL_NUMBERS, SAVE_REFUSED, newPanelId } from './model';
 import type { LibraryPanel } from './plugin-view';

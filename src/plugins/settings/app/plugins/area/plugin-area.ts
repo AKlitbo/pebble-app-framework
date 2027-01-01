@@ -4,8 +4,8 @@
  * where each one sits.
  */
 
-import { READINGS_FULL, READINGS_MAX, SAVE_REFUSED, complicationReason, newComplicationPanel, panelSummary, placedLine, placedWords, sizeText, sizeTitle, sizeWords, tileReason } from '../model';
-import { exportPanels } from '../../../../../ts/readings/plugin-panels';
+import { LIBRARY_FULL, READINGS_FULL, READINGS_MAX, SAVE_REFUSED, complicationReason, newComplicationPanel, panelSummary, placedLine, placedWords, sizeText, sizeTitle, sizeWords, tileReason } from '../model';
+import { LIBRARY_MAX, exportPanels } from '../../../../../ts/readings/plugin-panels';
 import type { PanelCatalogue, PanelDef, PanelSize } from '../../../../../ts/readings/plugin-panels';
 import { ROLE_NONE } from '../../library/role-library';
 import { budgetOf, followedOn } from '../budget';
@@ -333,6 +333,17 @@ export function sizeMark(size: ComplicationSize): string | undefined {
 }
 
 /**
+ * Why New Plugin Panel is held back, or undefined while the library has room. The editor's Done turns away a
+ * panel the library has no room for, so the button says so before the wearer builds one.
+ *
+ * @param library The library.
+ * @return The reason, or undefined.
+ */
+export function newPanelReason(library: readonly PanelDef[]): string | undefined {
+  return library.length >= LIBRARY_MAX ? LIBRARY_FULL : undefined;
+}
+
+/**
  * The Plugins & Complications page for the open layout: the meter, a row for each complication, the plugin
  * panels, and the actions its view calls.
  *
@@ -369,6 +380,8 @@ export function usePluginArea() {
     edit: (panel: PanelDef) => dispatch({ type: 'edit', id: panel.id as string }),
     /** Opens a picked complication's edit view at the size its row shows. A size with no variation keeps nothing until the wearer changes or places it. */
     open: (row: ComplicationRow) => dispatch({ type: 'edit', id: variationEditId(library, row.number, rowSize(row).size) }),
+    /** Why New Plugin Panel is held back, as the picker's New Plugin Panel Here is. */
+    createReason: newPanelReason(library),
     // a new panel starts Small, or at the face's first size when it has no Small
     create: () => dispatch({ type: 'edit', id: newEditId(ports.sizes.some((size) => size.key === '1x2') ? '1x2' : ports.sizes[0].key) }),
     /** A size's full name, such as Small 1×2. */

@@ -14,7 +14,7 @@ import type { PluginFace } from './ports';
 import type { Doc } from '../store/doc';
 import { makeShellReducer, startShell } from '../store/shell';
 import type { ShellAction, ShellState } from '../store/shell';
-import type { FaceModel } from '../types';
+import type { FaceModel } from '../app.models';
 import { openAfter, reduceOpen, startOpen } from '../library/open-setup';
 import type { OpenAction, OpenPart, OpenState } from '../library/open-setup';
 

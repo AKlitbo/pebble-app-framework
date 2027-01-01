@@ -5,8 +5,8 @@
  */
 
 import type { ComponentType } from 'preact';
-import { ShareSheet } from '../components/share-sheet/share-sheet.tsx';
-import type { ShareWords } from '../components/share-sheet/share-sheet.tsx';
+import { ShareSheet } from '../components/share-sheet/share-sheet.component.tsx';
+import type { ShareWords } from '../components/share-sheet/share-sheet.component.tsx';
 import type { Noun } from '../library/role-library';
 import { readPanelImport } from './panel-import';
 import type { LibraryPanel } from './plugin-view';

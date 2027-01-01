@@ -12,7 +12,7 @@
 import { h, render } from 'preact';
 import { act } from 'preact/test-utils';
 import { afterEach, describe, expect, test, vi } from 'vitest';
-import { Sheet } from './sheet.tsx';
+import { Sheet } from './sheet.component.tsx';
 
 /** Opens a sheet and hands back its backdrop and what closing it calls. */
 function open(holdOnTapOutside = false) {

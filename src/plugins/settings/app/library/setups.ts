@@ -5,19 +5,19 @@
  * The face hands in its `SetupRules`, which say what a setup's look is and how its code reads and writes. It
  * keeps `SetupChange` among its own changes and sends each one to `applySetupChange`, so a setup change and
  * a change to the look inside it share one undo list. Everything here is plain, so a spec drives it with no
- * page. setup-sheets.tsx reads the store and hands it over.
+ * page. setup-sheets.component.tsx reads the store and hands it over.
  */
 
 import type { Section } from '../rows/page';
 import { ROW_TYPES } from '../rows/page';
 import type { ShellAction } from '../store/shell';
-import type { FaceOutcome } from '../types';
+import type { FaceOutcome } from '../app.models';
 import { libraryNotes } from './library-words';
 import type { OpenAction } from './open-setup';
 import { ROLE_NONE, cleanName, copySource, roleTags } from './role-library';
 import type { LibraryEntry, Noun, Role } from './role-library';
 import type { SavedSetup, SetupCodes } from './setup-library';
-import type { LibraryView, Starter } from './types';
+import type { LibraryView, Starter } from './library.models';
 
 /** What a library of setups calls an entry. */
 export const SETUP_NOUN: Noun = { one: 'Setup', many: 'Setups' };

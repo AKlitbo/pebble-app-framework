@@ -4,7 +4,7 @@
  */
 
 import { usePicture } from '../../pictures/source';
-import './picture-card.scss';
+import './picture-card.component.scss';
 
 interface Props {
   name: string;

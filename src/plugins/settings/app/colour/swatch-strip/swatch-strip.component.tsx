@@ -4,7 +4,7 @@
  */
 
 import { entryByCss } from '../pebble64';
-import './swatch-strip.scss';
+import './swatch-strip.component.scss';
 
 /** One channel's swatch. */
 export interface StripSwatch<K extends string> {

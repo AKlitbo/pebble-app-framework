@@ -4,7 +4,7 @@
  * any face's looks.
  */
 
-import type { Tab } from '../components/tab-bar/tab-bar.ts';
+import type { Tab } from '../components/tab-bar/tab-bar.models.ts';
 import type { ShellState } from '../store/shell';
 import type { PanelCatalogue } from '../../../../ts/readings/plugin-panels';
 import { unplacedPicks } from './budget';

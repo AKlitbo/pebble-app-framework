@@ -4,13 +4,13 @@
  */
 
 import type { RefObject } from 'preact';
-import type { Cover, PageDef } from '../app.tsx';
+import type { Cover, PageDef } from '../app.component.tsx';
 import type { LeaveCheck } from '../components/page/page.ts';
 import type { Section } from '../rows/page';
-import { SettingsRows } from '../rows/settings-rows/settings-rows.tsx';
+import { SettingsRows } from '../rows/settings-rows/settings-rows.component.tsx';
 import type { PanelDef } from '../../../../ts/readings/plugin-panels';
-import { PluginArea } from './area/plugin-area.tsx';
-import { PluginEditor } from './editor/plugin-editor.tsx';
+import { PluginArea } from './area/plugin-area.component.tsx';
+import { PluginEditor } from './editor/plugin-editor.component.tsx';
 import { editorKey, editorTitle } from './editor/plugin-editor.ts';
 import type { PluginPageState } from './page-state';
 import { PLUGINS_PAGE } from './ports';

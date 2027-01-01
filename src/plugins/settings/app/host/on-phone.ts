@@ -5,7 +5,7 @@
  * is open, so the phone knows when the wearer has backed out, and hands the pictures over the bridge.
  */
 
-import type { Host } from './host';
+import type { Host } from './host.models';
 import { ALIVE_MS, phoneHost } from './phone-host';
 import type { Ask } from './phone-host';
 import { setPictureSource } from '../pictures/source';

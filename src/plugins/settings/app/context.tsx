@@ -9,7 +9,7 @@ import { createContext } from 'preact';
 import type { ComponentChildren } from 'preact';
 import { useContext, useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { PanelCatalogue, SlotAssignment } from '../../../ts/readings/plugin-panels';
-import type { Host } from './host/host';
+import type { Host } from './host/host.models';
 import type { Page } from './rows/page';
 import { writeDoc } from './store/doc';
 import type { Doc, ShellChange } from './store/doc';
@@ -18,7 +18,7 @@ import type { SentHandout } from './plugins/handouts';
 import { createSaver } from './store/save';
 import { toastLasts } from './store/shell';
 import type { ShellAction, ShellState, Toast } from './store/shell';
-import type { FaceModel, Settings, Written } from './types';
+import type { FaceModel, Settings, Written } from './app.models';
 
 export interface ShellStore<F, C, S, A> {
   /** The face's model as the provider was handed it, for a part that reads values the way the page opens them. */

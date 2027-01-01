@@ -9,7 +9,7 @@
 import { describe, expect, test } from 'vitest';
 import { makeShellReducer, startShell } from '../store/shell';
 import type { ShellState, Toast } from '../store/shell';
-import type { FaceModel } from '../types';
+import type { FaceModel } from '../app.models';
 import type { OpenAction, OpenState } from './open-setup';
 import { openAfter, reduceOpen, startOpen, stepEntry } from './open-setup';
 

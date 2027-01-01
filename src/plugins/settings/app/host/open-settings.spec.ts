@@ -6,7 +6,7 @@
  */
 
 import { describe, expect, test } from 'vitest';
-import type { Host, Opened } from './host';
+import type { Host, Opened } from './host.models';
 import { openSettings } from './open-settings';
 
 /** A phone that answers each open with the next of the given answers. */

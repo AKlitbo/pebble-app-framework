@@ -13,12 +13,12 @@ import { h, render } from 'preact';
 import { act } from 'preact/test-utils';
 import { afterEach, describe, expect, test } from 'vitest';
 import type { SlotAssignment } from '../../../ts/readings/plugin-panels';
-import type { Host } from './host/host';
+import type { Host } from './host/host.models';
 import { ShellProvider, useShell } from './context';
 import type { ShellStore } from './context';
 import { makeShellReducer, startShell } from './store/shell';
 import type { ShellState, Toast } from './store/shell';
-import type { FaceModel, SettingValue } from './types';
+import type { FaceModel, SettingValue } from './app.models';
 
 interface Toy {
   items: string[];

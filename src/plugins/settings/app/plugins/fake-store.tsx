@@ -11,7 +11,7 @@ import { createContext } from 'preact';
 import { useContext, useMemo, useReducer } from 'preact/hooks';
 import { assignmentFrom } from '../../../../ts/readings/plugin-panels';
 import type { PanelCatalogue } from '../../../../ts/readings/plugin-panels';
-import type { Host } from '../host/host';
+import type { Host } from '../host/host.models';
 import { makeShellReducer, startShell } from '../store/shell';
 import type { ShellAction, ShellState } from '../store/shell';
 import { FAKE_MODEL, fakePorts, fakeWrite } from './fake-face';

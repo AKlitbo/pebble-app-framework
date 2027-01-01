@@ -152,6 +152,7 @@ export const HOW_GROUPS: readonly PageGroup[] = [
       { file: 'docs/how/frame-plugin.md', folder: 'how/frame-plugin/', title: 'The Frame Plugin' },
       { file: 'docs/how/thumbnails-plugin.md', folder: 'how/thumbnails-plugin/', title: 'The Thumbnails Plugin' },
       { file: 'docs/how/dev-plugin.md', folder: 'how/dev-plugin/', title: 'The Dev Plugin' },
+      { file: 'docs/how/settings-plugin.md', folder: 'how/settings-plugin/', title: 'The Settings Plugin' },
     ],
   },
   {

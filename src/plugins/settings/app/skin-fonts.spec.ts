@@ -11,7 +11,7 @@
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import { PICTURE_RETRIES, PICTURE_RETRY_MS, setPictureSource } from './pictures/source';
 import { loadSkinFonts } from './skin-fonts';
-import type { Skin } from './types';
+import type { Skin } from './app.models';
 
 /** Loads a skin's fonts and hands back the font rules the loader added to the page. */
 async function load(skin: Skin): Promise<string> {

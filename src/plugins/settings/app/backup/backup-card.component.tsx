@@ -3,11 +3,11 @@
  * backup's text, and Import Settings, in a sheet of its own with the import's summary and a tick box per group.
  */
 
-import { Section } from '../components/section/section.tsx';
-import { Sheet } from '../components/sheet/sheet.tsx';
+import { Section } from '../components/section/section.component.tsx';
+import { Sheet } from '../components/sheet/sheet.component.tsx';
 import { useBackupCard } from './backup-card.ts';
 import type { CardSetup } from './backup-card.ts';
-import './backup-card.scss';
+import './backup-card.component.scss';
 
 type Card = ReturnType<typeof useBackupCard>;
 

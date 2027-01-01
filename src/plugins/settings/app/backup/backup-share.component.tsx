@@ -5,8 +5,8 @@
  */
 
 import { useShell } from '../context';
-import { ShareSheet } from '../components/share-sheet/share-sheet.tsx';
-import type { ShareWords } from '../components/share-sheet/share-sheet.tsx';
+import { ShareSheet } from '../components/share-sheet/share-sheet.component.tsx';
+import type { ShareWords } from '../components/share-sheet/share-sheet.component.tsx';
 import type { ShellState } from '../store/shell';
 
 export { BACKUP_EXPORT_SHEET } from './backup-card.ts';

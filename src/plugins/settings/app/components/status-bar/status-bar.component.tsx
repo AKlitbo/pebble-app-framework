@@ -2,7 +2,7 @@
 
 import type { ComponentChildren } from 'preact';
 import { useStatusBar } from './status-bar.ts';
-import './status-bar.scss';
+import './status-bar.component.scss';
 
 /** What the line under the bar says when a save left the face's part out, around the reason. */
 export interface RefusedWords {

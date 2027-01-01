@@ -4,7 +4,7 @@
  * offers Undo on every face.
  */
 
-import './section.scss';
+import './section.component.scss';
 
 interface Props {
   /** True while the open look has nothing on it to clear. */

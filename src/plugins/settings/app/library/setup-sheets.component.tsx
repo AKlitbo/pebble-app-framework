@@ -6,10 +6,10 @@
 
 import type { ComponentType } from 'preact';
 import { useMemo } from 'preact/hooks';
-import { ShareSheet } from '../components/share-sheet/share-sheet.tsx';
+import { ShareSheet } from '../components/share-sheet/share-sheet.component.tsx';
 import { useShell } from '../context';
-import { LibraryPill } from './library-pill.tsx';
-import { LibrarySheet } from './library-sheet.tsx';
+import { LibraryPill } from './library-pill.component.tsx';
+import { LibrarySheet } from './library-sheet.component.tsx';
 import type { OpenAction, OpenState } from './open-setup';
 import type { SavedSetup } from './setup-library';
 import { SETUPS_SHEET, SETUP_EXPORT_SHEET, SETUP_IMPORT_SHEET, SETUP_NOUN, pillWords, readSetupImport, setupRows, setupsView } from './setups';

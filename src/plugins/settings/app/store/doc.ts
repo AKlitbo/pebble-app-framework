@@ -7,7 +7,7 @@
  */
 
 import type { SlotAssignment } from '../../../../ts/readings/plugin-panels';
-import type { FaceModel, SettingValue, Settings, Written } from '../types';
+import type { FaceModel, SettingValue, Settings, Written } from '../app.models';
 
 export interface Doc<F> {
   settings: Settings;

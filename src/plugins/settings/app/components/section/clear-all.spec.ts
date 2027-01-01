@@ -9,7 +9,7 @@
 import { h, render } from 'preact';
 import { act } from 'preact/test-utils';
 import { afterEach, describe, expect, test, vi } from 'vitest';
-import { ClearAll } from './clear-all.tsx';
+import { ClearAll } from './clear-all.component.tsx';
 
 afterEach(() => {
   render(null, document.body);

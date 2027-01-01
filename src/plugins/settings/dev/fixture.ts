@@ -15,7 +15,7 @@ import { WEATHER_TEXTS } from '../../../ts/plugin-sources/weather';
 import type { PanelCatalogue } from '../../../ts/readings/plugin-panels';
 import type { BrowserFixture } from '../app/host/browser-host';
 import type { SettingValue } from '../app/store/values';
-import type { Host } from '../app/host/host';
+import type { Host } from '../app/host/host.models';
 
 /** What the made up phone logs, which the dev page shows in its watch log. */
 export interface LogEntry {

@@ -237,6 +237,15 @@ describe('buildMedia with packs', () => {
     ]);
   });
 
+  /** A unit that moves its packs again, or back to icons/, would otherwise list one resource name twice, which the Pebble build refuses. */
+  test('moves a pack out of a packs folder the unit has left', () => {
+    const media = [{ type: 'raw', name: 'ICONS_MOONS_SM', file: 'data/moons-sm.g.bin' }];
+
+    const result = buildMedia(media, manifest);
+
+    expect(result.filter((entry) => entry.type === 'raw')).toEqual([{ type: 'raw', name: 'ICONS_MOONS_SM', file: 'icons/moons-sm.g.bin' }]);
+  });
+
   /** The name becomes a file and a C name, so a space or a slash would build neither. */
   test('stops on a pack name that cannot be a file and a C name', () => {
     const result = (): unknown => buildMedia([], { moon: { svg: 'moon/new', size: [17, 17], pack: 'Moons/SM' } });

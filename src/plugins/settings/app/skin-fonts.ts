@@ -4,7 +4,7 @@
  */
 
 import { PICTURE_RETRIES, PICTURE_RETRY_MS, pictureAddress } from './pictures/source';
-import type { Skin, SkinFont } from './types';
+import type { Skin, SkinFont } from './app.models';
 
 /** A value as a CSS string, quoted, with its backslashes and quotes escaped and its line breaks dropped. */
 function cssString(text: string): string {

@@ -1,11 +1,11 @@
 /**
  * The contrast check a face's skin spec calls once for its tokens.
  *
- * A skin sets the shell's `--sa-*` colours over the defaults in app.scss. A pair the shell draws as text,
+ * A skin sets the shell's `--sa-*` colours over the defaults in app.component.scss. A pair the shell draws as text,
  * such as help in `ink-muted` on a `card`, has to read at 4.5 to 1, and a control's edge has to stand out from
  * the ground it sits on at 3 to 1. This works out each pair from the skin's colours, falling back on the
  * shell's own for any the skin leaves alone, and lists every pair that falls short. It runs under node in a
- * spec, since it reads the defaults out of app.scss.
+ * spec, since it reads the defaults out of app.component.scss.
  */
 
 import fs from 'node:fs';
@@ -50,10 +50,10 @@ const EDGE_PAIRS: ContrastPair[] = ['strip', 'card', 'panel', 'inset'].map((grou
 const UNSET: SkinColours = { strip: 'var(--sa-page)' };
 
 /** The shell's own stylesheet, whose first :root block holds the default of every token. */
-const APP_SCSS = path.join(import.meta.dirname, '..', 'app.scss');
+const APP_SCSS = path.join(import.meta.dirname, '..', 'app.component.scss');
 
 /**
- * The shell's default colours, read out of app.scss so the check always holds the tokens a face would wear.
+ * The shell's default colours, read out of app.component.scss so the check always holds the tokens a face would wear.
  *
  * @return Each token's default value, by name.
  */

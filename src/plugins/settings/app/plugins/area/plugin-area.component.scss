@@ -299,6 +299,15 @@
   @include focus-ring;
 
   margin-bottom: $space-1;
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
+}
+
+.plugin-area-new-reason {
+  margin: 0 0 $space-1;
 }
 
 // Import and Export along the card's foot

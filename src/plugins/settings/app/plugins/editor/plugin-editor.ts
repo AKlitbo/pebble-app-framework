@@ -18,8 +18,8 @@ import { fitBox } from '../fit-box';
 import { budgetOf } from '../budget';
 import { PLUGINS_PAGE, usePlugins, withControls } from '../ports';
 import type { PanelControls, PluginFace, PluginPorts } from '../ports';
-import type { Written } from '../../types';
-import type { AppStore } from '../../host/host';
+import type { Written } from '../../app.models';
+import type { AppStore } from '../../host/host.models';
 import { POSITIONS, isMultiple, positionName } from '../store-names';
 import { joinNames } from '../../words';
 

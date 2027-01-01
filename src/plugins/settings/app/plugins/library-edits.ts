@@ -10,7 +10,7 @@
 
 import { LIBRARY_MAX, shareComplicationGauge } from '../../../../ts/readings/plugin-panels';
 import type { PanelDef, PanelSize } from '../../../../ts/readings/plugin-panels';
-import type { FaceOutcome } from '../types';
+import type { FaceOutcome } from '../app.models';
 import { LIBRARY_FULL, complicationPanel, copyName, newComplicationPanel, newPanelId } from './model';
 import type { LibraryPanel, PanelTile } from './plugin-view';
 

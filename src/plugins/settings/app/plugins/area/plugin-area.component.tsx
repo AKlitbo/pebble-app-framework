@@ -11,11 +11,11 @@ import { fitBox } from '../fit-box';
 import { sizeWords } from '../model';
 import { ASSIGN_IT, type PanelTile } from '../plugin-view';
 import { usePlugins } from '../ports';
-import { MoreMenu } from '../../components/more-menu/more-menu.tsx';
-import { Section } from '../../components/section/section.tsx';
+import { MoreMenu } from '../../components/more-menu/more-menu.component.tsx';
+import { Section } from '../../components/section/section.component.tsx';
 import { rowLine, rowSize, usePluginArea } from './plugin-area.ts';
 import type { ComplicationRow, Meter, Placing, Variation } from './plugin-area.ts';
-import './plugin-area.scss';
+import './plugin-area.component.scss';
 
 type Area = ReturnType<typeof usePluginArea>;
 
@@ -78,9 +78,14 @@ export const PluginArea = memo(function PluginAreaView() {
 
         {area.tab === 'plugins' && (
           <div class="plugin-area-pane" data-part="tab-box">
-            <button type="button" class="plugin-area-new" data-part="button" onClick={area.create}>
+            <button type="button" class="plugin-area-new" data-part="button" disabled={Boolean(area.createReason)} aria-describedby={area.createReason ? 'plugin-area-new-reason' : undefined} onClick={area.create}>
               + New Plugin Panel
             </button>
+            {area.createReason && (
+              <p class="plugin-area-reason plugin-area-new-reason" id="plugin-area-new-reason">
+                {area.createReason}
+              </p>
+            )}
             {/* with no phone the editor lists the store's plugins, and the panel reads from the plugin once it is on a phone */}
             {area.away && <p class="plugin-area-help">Make a panel from any plugin on the Pebble app store. It reads from that plugin on your phone once you bring it over with Export All or a backup.</p>}
             {area.panels.length === 0 && !area.away && <p class="plugin-area-empty">A plugin panel shows readings from a plugin on your phone. None made yet.</p>}
