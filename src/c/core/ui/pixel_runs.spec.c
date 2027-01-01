@@ -115,6 +115,27 @@ void test_pixel_runs_unpack_stops_at_the_end_of_its_row(void)
     TEST_ASSERT_EQUAL_HEX8_ARRAY(top, back, sizeof(top));
 }
 
+/**
+ * @brief The next row comes back from where the last one's unpack stopped.
+ *
+ * The watch puts the rows back one after another from that pointer, so a pointer a byte off scrambles every
+ * row after the first.
+ */
+void test_pixel_runs_unpack_puts_back_the_next_row_from_where_the_last_stopped(void)
+{
+    const uint8_t top[] = {4, 4, 6};
+    const uint8_t bottom[] = {6, 6, 8};
+    uint8_t back[3];
+    uint8_t runs[12];
+    size_t used = pixel_runs_pack(top, sizeof(top), runs);
+    pixel_runs_pack(bottom, sizeof(bottom), runs + used);
+    const uint8_t *next = pixel_runs_unpack(runs, back, sizeof(top));
+
+    pixel_runs_unpack(next, back, sizeof(bottom));
+
+    TEST_ASSERT_EQUAL_HEX8_ARRAY(bottom, back, sizeof(bottom));
+}
+
 int main(void)
 {
     UNITY_BEGIN();
@@ -124,5 +145,6 @@ int main(void)
     RUN_TEST(test_pixel_runs_unpack_puts_back_a_stretch_past_one_run);
     RUN_TEST(test_pixel_runs_unpack_puts_back_a_mixed_row);
     RUN_TEST(test_pixel_runs_unpack_stops_at_the_end_of_its_row);
+    RUN_TEST(test_pixel_runs_unpack_puts_back_the_next_row_from_where_the_last_stopped);
     return UNITY_END();
 }

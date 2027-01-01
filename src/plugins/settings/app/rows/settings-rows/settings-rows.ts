@@ -8,16 +8,6 @@ import { shows } from '../page';
 import type { Row, RowLink, Section } from '../page';
 import { useShell } from '../../context';
 
-/**
- * A toggle's value as a true or false, whichever form it was kept in.
- *
- * @param value The kept value.
- * @return True for on.
- */
-export function isOn(value: SettingValue | undefined): boolean {
-  return value === true || value === 'true' || value === 1 || value === '1';
-}
-
 /** The Custom Vibration Pattern box's key, which the watch plays as a comma list of milliseconds. */
 const VIBE_PATTERN_KEY = 'HEALTH_GOAL_VIBE_CUSTOM';
 

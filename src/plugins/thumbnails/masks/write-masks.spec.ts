@@ -4,7 +4,7 @@
  * The tool knows no face, so everything it decodes with comes from the module the unit names. A unit that names
  * it wrong has to be told how to name it, rather than the tool loading some other file or failing on an import
  * with no word on the setting. A picture that does not decode has to stop the run, or the face's mask set goes
- * out without it. The decode and the check themselves are pinned by the specs beside them, and by a face's own
+ * out without it. A file that is not a picture at all is left out rather than stopping it. The decode and the check themselves are pinned by the specs beside them, and by a face's own
  * masks matching its shots.
  */
 import fs from 'node:fs';
@@ -76,5 +76,17 @@ describe('writeMasks', () => {
     const result = writeMasks(SCHEME, crops, path.join(crops, '..', 'out'));
 
     await expect(result).rejects.toThrow(/mask\/clock-2x2\.png: clock-2x2 at 0,0 shows #000000 #000000, which no formula paints/);
+  });
+
+  /** A Thumbs.db or .DS_Store a file browser left in the crops read as a picture that does not decode and stopped every run. */
+  test('leaves out a file in the crops that is not a PNG', async () => {
+    const crops = await cropsOf('clock-2x2.png', { 'probe-a': 48, 'probe-b': 3 });
+
+    fs.writeFileSync(path.join(crops, 'probe-a', 'Thumbs.db'), 'not a picture');
+    fs.writeFileSync(path.join(crops, 'probe-a', '.DS_Store'), 'not a picture');
+
+    const result = await writeMasks(SCHEME, crops, path.join(crops, '..', 'out'));
+
+    expect(Object.keys(result.files)).toEqual(['mask/clock-2x2.png']);
   });
 });

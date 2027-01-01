@@ -287,8 +287,31 @@ export function readPage(page: ClayConfigItem[], platform: string, kept: string[
   return { sections, defaults, unknown: [...unknown], pluginKinds };
 }
 
-/** A setting's value, compared as text, since Clay hands a select back as a string. */
+/**
+ * A toggle's value as a true or false, whichever form it was kept in.
+ *
+ * @param value The kept value.
+ * @return True for on.
+ */
+export function isOn(value: SettingValue | undefined): boolean {
+  return value === true || value === 'true' || value === 1 || value === '1';
+}
+
+/** Whether a toggle's value is off in any form it is kept in, so a value that is neither stays neither. */
+function isOff(value: SettingValue | undefined): boolean {
+  return value === false || value === 'false' || value === 0 || value === '0';
+}
+
+/**
+ * A setting's value against one a condition names. Clay hands a select back as text, so a value is compared as
+ * text. A condition naming true or false is on a toggle, and a toggle can be kept as 1 or "1" after a backup
+ * import, so it is read the way the switch draws it.
+ */
 function same(wanted: string | number | boolean, value: SettingValue | undefined): boolean {
+  if (typeof wanted === 'boolean') {
+    return wanted ? isOn(value) : isOff(value);
+  }
+
   return value !== undefined && String(wanted) === String(value);
 }
 

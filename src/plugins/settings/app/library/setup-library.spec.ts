@@ -11,7 +11,7 @@
 import { describe, expect, test } from 'vitest';
 import { ROLE_NONE } from './role-library';
 import type { SetupCodes, SetupJobs } from './setup-library';
-import { jobCode, libraryText, readDay, readLibrary, rebuildFromCodes, setupsOf, writeLibraryWithDay } from './setup-library';
+import { NO_SETUP, jobCode, libraryText, readDay, readLibrary, rebuildFromCodes, setupsOf, writeLibraryWithDay } from './setup-library';
 
 /** The made up face's look. */
 interface Look {
@@ -40,6 +40,14 @@ const CODES: SetupCodes<Look> = {
 // a red circle and a blue square
 const RED = '1,0';
 const BLUE = '2,2';
+
+/** A made up face whose whole look is one theme under 5, so its code is a single number such as "3". */
+const THEMES: SetupCodes<number> = {
+  count: 5,
+  nameMax: 12,
+  decode: (code) => (/^[0-4]$/.test(code) ? Number(code) : null),
+  encode: (theme) => String(theme),
+};
 
 describe('readLibrary', () => {
   /** A first run has no saved library, and the page still needs a row for each setup to draw. */
@@ -126,7 +134,7 @@ describe('rebuildFromCodes', () => {
 
   /** Quiet Time alone comes back in the first row, with Night left on none. */
   test('brings back Quiet Time alone into the first row', () => {
-    const result = rebuildFromCodes(readLibrary('', CODES), '0', BLUE, CODES);
+    const result = rebuildFromCodes(readLibrary('', CODES), NO_SETUP, BLUE, CODES);
 
     expect(result.setups[0]).toEqual({ name: '', code: BLUE });
     expect([result.night, result.quiet]).toEqual([ROLE_NONE, 0]);
@@ -144,14 +152,24 @@ describe('rebuildFromCodes', () => {
   test('leaves a library with any row alone', () => {
     const library = readLibrary(JSON.stringify({ v: 1, setups: [null, null, { name: 'Day', code: BLUE }] }), CODES);
 
-    const result = rebuildFromCodes(library, RED, '0', CODES);
+    const result = rebuildFromCodes(library, RED, NO_SETUP, CODES);
 
     expect(result).toEqual(library);
   });
 
-  /** A fresh install sends "0" for both, which brings back nothing. */
+  /** A fresh install sends the marker for none for both, which brings back nothing. */
   test('brings back nothing from the no setup marker', () => {
-    const result = rebuildFromCodes(readLibrary('', CODES), '0', '0', CODES);
+    const result = rebuildFromCodes(readLibrary('', CODES), NO_SETUP, NO_SETUP, CODES);
+
+    expect(result.setups).toEqual([null, null, null, null, null]);
+  });
+
+  /**
+   * A face whose code is one number reads any digit as a theme. A marker made of a digit would bring a fresh
+   * install back with a Night and a Quiet Time setup the wearer never made, and the watch would wear it after dark.
+   */
+  test('brings back nothing from the no setup marker for a code of one number', () => {
+    const result = rebuildFromCodes(readLibrary('', THEMES), NO_SETUP, NO_SETUP, THEMES);
 
     expect(result.setups).toEqual([null, null, null, null, null]);
   });
@@ -228,7 +246,7 @@ describe('a face\'s part', () => {
   test('gives the code a job wears, and the marker for a job with none', () => {
     const result = [jobCode(PART, PART.night, CODES), jobCode(PART, PART.quiet, CODES)];
 
-    expect(result).toEqual([BLUE, '0']);
+    expect(result).toEqual([BLUE, '-']);
   });
 
   /** A save that changed the text by itself would send the watch a change the wearer never made. */

@@ -21,9 +21,10 @@ export const LIBRARY_VERSION_DAY = 2;
 
 /**
  * The code a job with no setup sends. The watch keeps what it had when a key arrives empty, so an empty string
- * would leave the last setup on the watch, and a marker that never reads as a setup clears it.
+ * would leave the last setup on the watch, and a marker that never reads as a setup clears it. A setup code
+ * starts with a digit, so a dash never reads as one, even for a face whose code is a single number.
  */
-export const NO_SETUP = '0';
+export const NO_SETUP = '-';
 
 /** One saved row: its code, and the name the wearer gave it, or an empty name for one called by its look. */
 export interface SetupEntry {

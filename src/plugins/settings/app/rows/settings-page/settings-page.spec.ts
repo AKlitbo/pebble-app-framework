@@ -33,4 +33,13 @@ describe('inSettingsOrder', () => {
 
     expect(result).toEqual(['clock', 'calendar', 'stocks', 'animations', 'alarms', 'bluetooth']);
   });
+
+  /** The phone's battery and music sat under Health, the other way round from the reference face's page. */
+  test('puts the phone ahead of Health', () => {
+    const sections = ['health', 'bluetooth', 'phone', 'clock'].map(section);
+
+    const result = inSettingsOrder(sections).map((each) => each.id);
+
+    expect(result).toEqual(['clock', 'phone', 'health', 'bluetooth']);
+  });
 });

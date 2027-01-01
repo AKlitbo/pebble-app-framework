@@ -120,4 +120,11 @@ describe('readRoles', () => {
 
     expect(result).toEqual({ day: 0, night: 2, quiet: ROLE_NONE });
   });
+
+  /** A job on half an entry names no entry at all, and the Replace With card reading it would crash the sheet. */
+  test('repairs a job that names a fraction of an entry', () => {
+    const result = readRoles({ day: 1.5, night: 1.5, quiet: 0.5 }, 3);
+
+    expect(result).toEqual({ day: 0, night: ROLE_NONE, quiet: ROLE_NONE });
+  });
 });

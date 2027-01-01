@@ -8,11 +8,12 @@
 
 import type { ComponentChildren } from 'preact';
 import { useEffect, useId, useMemo, useRef, useState } from 'preact/hooks';
+import { isOn } from '../page';
 import type { Row, Section } from '../page';
 import { cssOfInt, entryByCss, intOfCss } from '../../colour/pebble64';
 import { ColourPicker } from '../../colour/colour-picker/colour-picker.tsx';
 import { CommitField } from '../commit-field/commit-field.tsx';
-import { followLink, inputWarning, isOn, linkName, placeLabel, placeSearch, useSettingsRows } from './settings-rows.ts';
+import { followLink, inputWarning, linkName, placeLabel, placeSearch, useSettingsRows } from './settings-rows.ts';
 import type { Place, SearchState } from './settings-rows.ts';
 import type { SettingValue } from '../../store/values';
 import './settings-rows.scss';

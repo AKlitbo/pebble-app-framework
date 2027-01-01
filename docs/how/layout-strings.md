@@ -111,7 +111,7 @@ static const SettingField s_role_fields[] = {
 
 ## A Look as a Setup Code
 
-A face can keep a whole Night or Quiet Time look as one text setting, a setup code. Each number in it is one choice of the look, split by commas, such as `1,0,3,0,5,24,0`. The settings page sends `0` for no setup.
+A face can keep a whole Night or Quiet Time look as one text setting, a setup code. Each number in it is one choice of the look, split by commas, such as `1,0,3,0,5,24,0`. The settings page sends `-` for no setup, as `NO_SETUP` from the settings plugin's `setup-library.ts`. The watch's loader ignores an empty string, so a face's own default for the setting is `-` too.
 
 `setup_code_numbers(&cursor, limits, count, end, out)` reads a run of `count` numbers, each under its own limit in `limits`, with `end` after the last. `end` is `'\0'` for a run that ends the code, or another character, such as a bar, when a second run follows. On true the cursor has moved past the run and past `end`, ready for the next run:
 
@@ -125,7 +125,7 @@ bool whole = setup_code_numbers(&cursor, head_limits, 3, '|', head) &&
              setup_code_numbers(&cursor, panel_limits, panels_for(head[0]), '\0', panels);
 ```
 
-**Refused Whole.** The reader refuses a code that stops early, carries one number too many, holds a number at or past its limit, or has an empty field or anything but a digit where a number should be. It refuses `0` too, for any code of more than one number, since `0` ends after the first. A damaged code then means no setup, and the face shows the day look rather than half a look.
+**Refused Whole.** The reader refuses a code that stops early, carries one number too many, holds a number at or past its limit, or has an empty field or anything but a digit where a number should be. It refuses the `-` for no setup too, since a code starts with a digit, even for a face whose code is a single number. A damaged code then means no setup, and the face shows the day look rather than half a look.
 
 **Kept Only on True.** On a refusal the cursor stays where it was, but `out` can hold part of the run. Read into a look of the face's own and keep it only when every run reads.
 

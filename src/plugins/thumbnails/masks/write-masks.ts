@@ -64,6 +64,16 @@ export function maskSchemeSetting(config: MaskSchemeConfig): string {
   return masks;
 }
 
+/**
+ * The pictures in a folder, which are its PNG files.
+ *
+ * Anything else, such as the Thumbs.db or .DS_Store a file browser drops, is left out, so it neither stops the
+ * run as a picture that does not decode nor gets copied in with the reference shots.
+ */
+function picturesIn(folder: string): string[] {
+  return fs.readdirSync(folder).filter((file) => path.extname(file).toLowerCase() === '.png');
+}
+
 /** Whether two PNG files draw the same pixels. */
 async function samePicture(first: string, second: string): Promise<boolean> {
   const [one, other] = await Promise.all([rgbaOf(fs.readFileSync(first)), rgbaOf(fs.readFileSync(second))]);
@@ -103,7 +113,7 @@ export async function writeMasks<Formula, Look>(scheme: MaskScheme<Formula, Look
 
   // the first set's pictures, and any picture only a later set has shots of
   const later = sets.slice(1).map(([, set]) => path.join(crops, set.shots[0])).filter((folder) => fs.existsSync(folder));
-  const files = new Set([path.join(crops, sets[0][1].shots[0]), ...later].flatMap((folder) => fs.readdirSync(folder)));
+  const files = new Set([path.join(crops, sets[0][1].shots[0]), ...later].flatMap(picturesIn));
 
   for (const file of [...files].sort()) {
     const looks = scheme.referenceLooks(file);
@@ -144,7 +154,7 @@ export async function writeMasks<Formula, Look>(scheme: MaskScheme<Formula, Look
 
     fs.mkdirSync(path.join(out, folder), { recursive: true });
 
-    for (const file of fs.existsSync(from) ? fs.readdirSync(from) : []) {
+    for (const file of fs.existsSync(from) ? picturesIn(from) : []) {
       const to = path.join(out, folder, file);
 
       // a PNG encoder packs the same picture into other bytes, so a shot that draws what is committed is left alone

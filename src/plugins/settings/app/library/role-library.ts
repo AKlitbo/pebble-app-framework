@@ -143,15 +143,18 @@ export function cleanName(name: string, most: number): string {
 /**
  * An index that is a real entry, or the fallback.
  *
+ * A fraction names no entry, and looking one up reads nothing, so it falls back too. Text is read up to its
+ * first character that is not a digit, so "1abc" reads as 1, a real entry.
+ *
  * @param value The saved index, as a number or its text.
- * @param fallback What a missing or out of range index reads as.
+ * @param fallback What a missing, out of range, or fractional index reads as.
  * @param count How many entries the library holds.
  * @return The index.
  */
 export function clampIndex(value: unknown, fallback: number, count: number): number {
   const index = typeof value === 'number' ? value : parseInt(String(value), 10);
 
-  if (isNaN(index) || index < 0 || index >= count) {
+  if (!Number.isInteger(index) || index < 0 || index >= count) {
     return fallback;
   }
 

@@ -5,7 +5,7 @@
  * A setup code is one whole look a phone sent as text, and the watch draws whatever it reads. A code
  * read halfway would draw one layout with another's panels, so what is worth pinning is every way a
  * code can be wrong and still look nearly right: cut short, one number too many, a number past its
- * limit, an empty field, and the "0" a page sends for no setup. Two shapes are pinned. A code that is
+ * limit, an empty field, and the "-" a page sends for no setup. Two shapes are pinned. A code that is
  * one run, and a code with a head of six numbers ended by a bar and then a run of panels, whose
  * length the head decides.
  */
@@ -132,13 +132,17 @@ void test_reads_a_single_run(void)
     TEST_ASSERT_EQUAL_UINT8_ARRAY(want, out, 7);
 }
 
-/** @brief The "0" a page sends for no setup is refused, so it reads as no setup rather than a look of zeros. */
+/**
+ * @brief The "-" a page sends for no setup is refused even by a code of one number, so a face whose
+ * whole look is one choice reads it as no setup rather than its first choice.
+ */
 void test_refuses_the_no_setup_marker(void)
 {
-    const char *cursor = "0";
-    uint8_t out[7];
+    static const int one_limit[1] = {5};
+    const char *cursor = "-";
+    uint8_t out[1];
 
-    bool result = setup_code_numbers(&cursor, RUN_LIMITS, 7, '\0', out);
+    bool result = setup_code_numbers(&cursor, one_limit, 1, '\0', out);
 
     TEST_ASSERT_FALSE(result);
 }

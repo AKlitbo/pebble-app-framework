@@ -7,10 +7,10 @@ import type { Section } from '../page';
 
 /**
  * The sections that open the page, by the ids readPage makes from their headings: the clock, then each kind
- * of reading that needs a source, the weather with its location under it, then Health, whose defaults work
- * untouched.
+ * of reading that needs a source, the weather with its location under it, then the phone, then Health, whose
+ * defaults work untouched.
  */
-const OPENS_WITH = ['clock', 'weather', 'weather-location', 'calendar', 'stocks', 'health'];
+const OPENS_WITH = ['clock', 'weather', 'weather-location', 'calendar', 'stocks', 'phone', 'health'];
 
 /** The section that closes the page, since its defaults work untouched and it is looked for least. */
 const CLOSES_WITH = 'bluetooth';
@@ -27,8 +27,8 @@ function placeOf(section: Section): number {
 }
 
 /**
- * Sections in the Settings page's order: the clock, the weather and its location, the calendar, stocks, and
- * Health, then every section the face adds in page order, then Bluetooth.
+ * Sections in the Settings page's order: the clock, the weather and its location, the calendar, stocks, the
+ * phone, and Health, then every section the face adds in page order, then Bluetooth.
  *
  * @param sections The sections the Settings page draws, in page order.
  * @return A copy in the Settings page's order.

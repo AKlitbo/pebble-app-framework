@@ -33,7 +33,7 @@ export function unwrap(raw: unknown): SettingValue | undefined {
  * It reads by the phone's own rule, so the page opens on what the watch holds. A select kept as its text, such
  * as "2", and one kept as a number are the same choice. A switch saved under the key reads as 1 or 0, the way
  * it goes out. The watch reads text as digits alone, and stores its default for a number past its list, so
- * text with a space or a sign in it, and a choice past the count, read as the fallback.
+ * any other text, the words "true" and "false" among it, and a choice past the count read as the fallback.
  *
  * @param values The settings by key, as the host hands them over.
  * @param key The key.
@@ -42,7 +42,14 @@ export function unwrap(raw: unknown): SettingValue | undefined {
  * @return The choice.
  */
 export function readChoice(values: Record<string, unknown>, key: string, count: number, fallback: number): number {
-  const choice = choiceOf(values[key], fallback);
+  const value = unwrap(values[key]);
+
+  // the phone's reader takes the words "true" and "false" as 1 and 0, and the watch takes them as no number
+  if (typeof value === 'string' && !/^\d+$/.test(value)) {
+    return fallback;
+  }
+
+  const choice = choiceOf(value, fallback);
 
   return choice < count ? choice : fallback;
 }

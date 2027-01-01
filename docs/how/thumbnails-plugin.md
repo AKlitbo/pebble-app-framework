@@ -181,7 +181,7 @@ no mask written, since these pictures did not decode or paint their shots back:
    mask/clock-2x2.png: painted in day it differs from the shot in 34 pixels
 ```
 
-A clean run ends with `89 masks, 74 formulas`. The `plain` list in `masks.json` is always empty, and stays so a page that reads the file keeps its shape.
+The tool reads only the PNG files in the crops, so a `Thumbs.db` or `.DS_Store` a file browser leaves there does not stop it. A clean run ends with `89 masks, 74 formulas`. The `plain` list in `masks.json` is always empty, and stays so a page that reads the file keeps its shape.
 
 **The Scheme.** The tool knows nothing of a face's colours. The unit names a scheme module under the plugin's `masks`, as a path from the unit, and its default export takes the face and whether the crops are the round watch's, as `--round` says:
 

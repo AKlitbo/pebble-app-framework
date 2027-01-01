@@ -38,6 +38,27 @@ describe('shows', () => {
     expect(result).toBe(true);
   });
 
+  /**
+   * A backup import keeps a switch as 1 or "1", which the switch draws as on. The Fall Back to Manual Location
+   * row hid while Use Phone GPS showed on, so the wearer could not reach it.
+   */
+  test.each([[true], [1], ['1'], ['true']])('reads a switch kept as %j as on for a toggle rule', (kept) => {
+    const row = { type: 'toggle', visibleWhen: { key: 'GPS', in: [true] } };
+
+    const result = shows(row, { GPS: kept });
+
+    expect(result).toBe(true);
+  });
+
+  /** The same forms of off have to match a rule naming false, or a row meant for a switched off setting hides. */
+  test.each([[false], [0], ['0'], ['false']])('reads a switch kept as %j as off for a toggle rule', (kept) => {
+    const row = { type: 'toggle', visibleWhen: { key: 'GPS', in: [false] } };
+
+    const result = [shows(row, { GPS: kept }), shows({ ...row, visibleWhen: { key: 'GPS', notIn: [false] } }, { GPS: kept })];
+
+    expect(result).toEqual([true, false]);
+  });
+
   /** An API key row means nothing while the weather comes from a plugin, so it hides then. */
   test('hides a row marked for a select that is on the plugin', () => {
     const row = { type: 'input', pluginSourceHides: 'WEATHER_PROVIDER' };

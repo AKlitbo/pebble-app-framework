@@ -38,6 +38,15 @@ describe('readChoice', () => {
     expect(result).toEqual([1, 0]);
   });
 
+  /** The words reach the watch as text, which it reads as no number, so the page showed a choice the watch never wore. */
+  test.each([['true'], ['false'], [{ value: 'true' }]])('reads the word %j as the default', (saved) => {
+    const values = { THEME: saved };
+
+    const result = readChoice(values, 'THEME', 15, 2);
+
+    expect(result).toBe(2);
+  });
+
   /** The first choice is 0, so a 0 must read as itself rather than as missing. */
   test('reads a 0 as a real choice', () => {
     const values = { SLOT: '0' };
