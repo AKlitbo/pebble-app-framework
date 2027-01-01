@@ -428,6 +428,22 @@ export function wrapStoredConfig(config: Record<string, any>, settingsConfig: Cl
 }
 
 /**
+ * Drops the entry Clay built for a setting the face has no key for.
+ *
+ * Clay works out each id as the name's key plus its index, so a name the face has since dropped, still
+ * held in an older page's save, lands under `NaN`. The watch can take no such key, and PebbleKit JS
+ * refuses the whole message over it, so the rest of the save would be lost with it. Entries under a
+ * name are kept, since PebbleKit JS takes those.
+ *
+ * @param dict The settings dict Clay built from a save.
+ * @return The same dict, with no entry under `NaN`.
+ */
+export function namedKeysOnly(dict: AppMessageDict): AppMessageDict {
+  delete (dict as Record<string, unknown>).NaN;
+  return dict;
+}
+
+/**
  * The message key id for a setting's name, or undefined when the face has no key for it.
  *
  * An array key such as SLOT[4] sits in message_keys under its base name alone, and each slot is
@@ -988,7 +1004,7 @@ function startPebbleApp(faceOptions: StartOptions): void {
    * the unit the reading on the watch was fetched in and a save can be the wearer switching it.
    */
   function pageSettings(json: string, restore: boolean): AppMessageDict {
-    const dict = retimeSettings(clay.getSettings(json), messageKeys, settingsConfig, Date.now());
+    const dict = retimeSettings(namedKeysOnly(clay.getSettings(json)), messageKeys, settingsConfig, Date.now());
 
     // a save from the page is when a key kept for keyed weather goes, from the phone and from what
     // the watch hears. a restore leaves it, since the wearer did not save

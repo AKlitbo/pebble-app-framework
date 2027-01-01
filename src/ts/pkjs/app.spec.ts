@@ -17,7 +17,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, test, expect, beforeEach, afterEach, vi } from 'vitest';
-import app, { collectDefaults, createClay, faceStart, foldFeatures, hasVisibleWhen, payloadByKeyId, retimeSettings, seedConfigFromWatch, SETTINGS_REFETCH_DELAY_MS, wrapStoredConfig } from './app';
+import app, { collectDefaults, createClay, faceStart, foldFeatures, hasVisibleWhen, namedKeysOnly, payloadByKeyId, retimeSettings, seedConfigFromWatch, SETTINGS_REFETCH_DELAY_MS, wrapStoredConfig } from './app';
 import { faceProvidersFor } from '../face-providers/narrow';
 import { allItems, dropRows } from '../clay/rows';
 import locationComponent from '../clay/location-component';
@@ -447,6 +447,20 @@ describe('wrapStoredConfig', () => {
     const result = wrapStoredConfig({ RATE: 1.5 }, page, { RATE: 2 });
 
     expect(result.RATE).toEqual({ value: 1.5, precision: 1 });
+  });
+});
+
+describe('namedKeysOnly', () => {
+  /**
+   * A face that drops a setting still meets it in an older page's save, and Clay files it under NaN. Sent as it is,
+   * PebbleKit JS refuses the whole message, so every other setting in the save would be lost.
+   */
+  test('drops the entry Clay could not give a key and keeps the rest', () => {
+    const dict = { 3: 1, NaN: '1', CLOCK_DATE_FORMAT: '%a' } as unknown as Parameters<typeof namedKeysOnly>[0];
+
+    const result = namedKeysOnly(dict);
+
+    expect(result).toEqual({ 3: 1, CLOCK_DATE_FORMAT: '%a' });
   });
 });
 
