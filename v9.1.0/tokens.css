@@ -1,0 +1,80 @@
+/* The colours and fonts every page on the docs site shares.
+ *
+ * Every page loads this, the site's own pages from their templates, and the Doxygen, TypeDoc, and coverage
+ * pages through build-site.ts. site.css, site-bar.css, coverage.css, doxygen/pebble.css, and
+ * typedoc/pebble.css all read these, and diagrams.js reads them off the page for the Mermaid diagrams.
+ * A colour changes here and nowhere else.
+ *
+ * The dark set is the settings site's, so the two sites read as one family. The light set keeps the warm
+ * paper, since the settings site has no light theme to match. Orange is too pale to read as text on the
+ * paper, so there it only fills a block under dark text, and orange text takes the deeper #b33100.
+ *
+ * Dark is the default, since a Pebble screen with nothing lit is black and theme.js opens a first visit
+ * dark. theme.js puts light-mode on the html element when the reader picks light, and dark-mode otherwise.
+ * With no script the page stays dark, the way a first visit opens.
+ */
+
+:root {
+  --pf-page: #0c0e11;
+  --pf-card: #15181d;
+  --pf-panel: #1b1f26;
+  --pf-inset: #0f1115;
+  --pf-raise: #262b34;
+  --pf-line: #343a45;
+  --pf-line-control: #757e8c;
+  --pf-ink: #f4f6f9;
+  --pf-ink-2: #c9cfd9;
+  --pf-muted: #b4bbc7;
+
+  /* orange fills a block or a bar. text on it is the near black on-accent */
+  --pf-accent: #ff6a1f;
+  --pf-accent-hover: #ff8442;
+  --pf-on-accent: #140903;
+  /* orange as text, such as the page being read in a sidebar */
+  --pf-accent-text: #ff6a1f;
+
+  /* links are peach, which keeps orange for things to tap */
+  --pf-link: #ffb98f;
+  --pf-link-hover: #ffd2b5;
+
+  /* code colours from the watch's 64 colour palette */
+  --pf-code-keyword: #ff55aa;
+  --pf-code-type: #55aaff;
+  --pf-code-flow: #ffaa55;
+  --pf-code-string: #55aa55;
+  --pf-code-preprocessor: #55ffff;
+  --pf-code-function: #aaaaff;
+
+  /* system fonts, the same as the settings site, so nothing loads from another server */
+  --pf-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --pf-mono: ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace;
+
+  color-scheme: dark;
+}
+
+:root.light-mode {
+  --pf-page: #f2f0eb;
+  --pf-card: #fbfaf7;
+  --pf-panel: #f7f5f0;
+  --pf-inset: #ebe8e1;
+  --pf-raise: #e8e4dc;
+  --pf-line: #d8d4cb;
+  --pf-line-control: #8a857c;
+  --pf-ink: #16151a;
+  --pf-ink-2: #3d3a35;
+  --pf-muted: #605c55;
+
+  --pf-accent-text: #b33100;
+
+  --pf-link: #b33100;
+  --pf-link-hover: #9c2b00;
+
+  --pf-code-keyword: #aa0055;
+  --pf-code-type: #0055aa;
+  --pf-code-flow: #aa5500;
+  --pf-code-string: #005500;
+  --pf-code-preprocessor: #005555;
+  --pf-code-function: #5500aa;
+
+  color-scheme: light;
+}

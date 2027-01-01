@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Units · Pebble App Framework</title>
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <script src="../../theme.js"></script>
+    <script src="../../versions.js"></script>
+    <script src="../../diagrams.js" defer></script>
+    <script src="../../side-nav.js" defer></script>
+    <link rel="stylesheet" href="../../tokens.css" />
+    <link rel="stylesheet" href="../../site.css" />
+    <link rel="stylesheet" href="../../site-bar.css" />
+  </head>
+  <body>
+    <nav class="site-bar" aria-label="Docs site">
+  <a class="site-bar-home" href="../../index.html">Pebble App Framework</a>
+  <span class="site-bar-hatch" aria-hidden="true"></span>
+  <details class="site-bar-sections" open>
+    <summary><span class="site-bar-here">CLI</span><span class="site-bar-fold">Sections</span></summary>
+    <div class="site-bar-links">
+      <a data-section="how" href="../../how/index.html">How It Works</a>
+      <a data-section="paf" aria-current="location" href="../../paf/index.html">CLI</a>
+      <a data-section="c" href="../../c/index.html">Device API</a>
+      <a data-section="ts" href="../../ts/index.html">Phone API</a>
+      <a data-section="coverage-c" href="../../coverage/c/index.html">C Coverage</a>
+      <a data-section="coverage-ts" href="../../coverage/ts/index.html">TS Coverage</a>
+    </div>
+  </details>
+  <script src="../../site-bar.js"></script>
+  <div class="site-bar-tools">
+    <select class="site-bar-version" aria-label="Docs version" data-root="../../" disabled>
+      <option value="v9.1.0" selected>v9.1.0</option>
+    </select>
+    <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <path
+          d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
+        />
+      </svg>
+      <span>GitHub</span>
+    </a>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
+  <svg viewBox="0 0 14 14" aria-hidden="true">
+    <rect class="edge" x="0.75" y="0.75" width="12.5" height="12.5" />
+    <rect class="theme-toggle-lit" x="3" y="3" width="4" height="8" />
+  </svg>
+  <span class="theme-toggle-label">Theme</span>
+</button>
+
+  </div>
+</nav>
+
+    <div class="wrap">
+      <div class="page-layout">
+        <details class="side-nav" open>
+<summary>Pages</summary>
+<nav aria-label="paf pages">
+<a class="side-nav-index" href="../../paf/">paf</a>
+<ul>
+<li class="current"><a href="../../paf/units/" aria-current="page">Units</a></li>
+<li><a href="../../paf/commands/">Commands</a></li>
+<li><a href="../../paf/workflows/">Workflows</a></li>
+<li><a href="../../paf/troubleshooting/">Troubleshooting</a></li>
+</ul>
+</nav>
+</details>
+        <main class="page">
+          <h1>Units</h1>
+          <div class="readme"><p>A unit is a face with its own <code>paf.config.json</code>, or a lib with a <code>paf.lib.json</code>. Each unit pins its own framework tag, keeps its own copy of the framework in <code>paf/</code>, and has its own <code>package.json</code>, lock, and <code>node_modules</code>. It works like a small repo of its own inside the face repo.</p>
+<p>A lib holds the code a few related faces share, and lists those faces. The faces sit where faces always sit, such as <code>watchfaces/</code>, and build with the lib&#39;s framework and the lib&#39;s code.</p>
+<p><code>paf</code> finds the repo from the nearest folder above it holding <code>.git</code>, so it runs from anywhere inside the repo, a lib&#39;s folder or a face&#39;s included. Outside a repo it stops with <code>this is not inside a git repo. Run paf from a face repo</code>.</p>
+<h2 id="where-units-sit">Where Units Sit</h2>
+<p><code>paf</code> looks for units in:</p>
+<ul>
+<li>the repo root, for a repo that is one face</li>
+<li>each folder straight under <code>watchfaces/</code>, <code>watchapps/</code>, or <code>plugins/</code> holding a <code>paf.config.json</code>, for a face of its own</li>
+<li>each folder straight under <code>libs/</code> holding a <code>paf.lib.json</code>, for a lib</li>
+</ul>
+<p>The three face folders only sort faces, apps, and plugin apps, and a face in any of them is laid out the same. A unit at the root is named after the repo&#39;s folder. A unit under one of the folders is named after its own folder, and <code>paf</code> refuses two units with the same name. <code>paf</code> refuses a <code>paf.lib.json</code> outside <code>libs/</code>, and a <code>paf.config.json</code> in a folder under <code>libs/</code>.</p>
+<h2 id="finding-the-faces">Finding the Faces</h2>
+<p>A face is a folder holding a <code>pebble.appinfo.json</code> at its own root.</p>
+<ul>
+<li><strong>A Face of Its Own:</strong> the appinfo sits at the unit&#39;s root, and the face is named by the <code>name</code> in it.</li>
+<li><strong>A Lib&#39;s Face:</strong> the lib&#39;s <code>paf.lib.json</code> lists the face&#39;s folder, and the face is named by that folder. The face takes the lib&#39;s pin and settings, so it has no <code>paf.config.json</code>.</li>
+</ul>
+<p>A face&#39;s name has to be unique across the whole repo, since commands like <code>paf build</code> take a face by name alone.</p>
+<p>A plugin app is a face too, one whose appinfo sets <code>&quot;projectType&quot;: &quot;plugin&quot;</code>. A unit holding one needs framework 6 or later, and <a href="../../how/plugin-apps/">Plugin Apps</a> covers the rest.</p>
+<h2 id="one-face-at-the-root">One Face at the Root</h2>
+<p>A repo that is a single face:</p>
+<pre><code>my-face/
+  paf.config.json
+  package.json          workspaces: [&quot;paf&quot;, &quot;paf/plugins/*&quot;]
+  package-lock.json
+  pebble.appinfo.json   this makes the root a face
+  src/
+  resources/
+  tsconfig.json
+  paf/                  filled by paf sync
+  node_modules/
+  targets/              build output</code></pre>
+<h2 id="several-units">Several Units</h2>
+<p>A repo with several units keeps each face of its own under <code>watchfaces/</code>, <code>watchapps/</code>, or <code>plugins/</code>, and each lib under <code>libs/</code>:</p>
+<pre><code>my-faces/
+  libs/
+    my-lib/             a lib
+      paf.lib.json      lists ../../watchfaces/face-a and ../../watchfaces/face-b
+      package.json
+      package-lock.json
+      src/              the code its faces share: c/, pkjs/, and so on, shaped like a face&#39;s src/
+      config/           the lib&#39;s tsconfig, vitest, and other tool configs
+      paf/
+      node_modules/
+      targets/          build output for every face the lib lists
+  watchfaces/
+    face-a/             a lib&#39;s face: pebble.appinfo.json, src/, resources/, CHANGELOG.md
+    face-b/
+    my-face/            a face of its own
+      paf.config.json
+      package.json
+      pebble.appinfo.json
+      src/
+      paf/</code></pre>
+<h2 id="a-libs-faces">A Lib&#39;s Faces</h2>
+<p><strong>Shared C.</strong> The build stages the lib&#39;s <code>src/c</code> under the lib&#39;s folder name, so a face includes a lib header as <code>#include &quot;my-lib/sky/sky.h&quot;</code>. The name goes into the build as it is, so the folder cannot start with a dot or hold a quote, a slash, or a backslash.</p>
+<p><strong>Shared TypeScript.</strong> A face imports the lib&#39;s code and the framework by relative path, such as <code>../../../libs/my-lib/src/pkjs/rows</code> and <code>../../../libs/my-lib/paf/ts/pkjs/app</code>.</p>
+<p><strong>Packages.</strong> A lib&#39;s face has no <code>node_modules</code> above it, since it sits outside the lib. The settings page and plugin app bundles look in the lib&#39;s <code>node_modules</code> for any package they cannot find from the file, and the framework&#39;s spec tsconfig points tsc at the lib&#39;s <code>vitest</code>. A lib whose tsconfig typechecks a face&#39;s <code>.tsx</code> adds the same for Preact in its own settings tsconfig, with <code>&quot;paths&quot;: { &quot;preact&quot;: [&quot;../node_modules/preact&quot;], &quot;preact/*&quot;: [&quot;../node_modules/preact/*&quot;] }</code>.</p>
+<p><strong>The Lib&#39;s Configs.</strong> The lib&#39;s own tsconfigs, its <code>vitest.config.ts</code>, and its coverage name each face&#39;s folder, such as <code>../../watchfaces/face-a/src/**/*.spec.ts</code>. A glob over <code>../../watchfaces/*</code> would take in every other unit&#39;s faces too. Vitest leaves a file outside its root out of coverage unless told to keep it, so the coverage settings take <code>allowExternal: true</code>.</p>
+<p><strong>Lint and Format.</strong> <code>paf lint</code> and <code>paf format</code> walk the lib, then each face it lists outside it. A pattern in the lib&#39;s own ESLint config reads from the lib&#39;s root for the lib&#39;s files. For the faces outside it, ESLint reads it from the folder holding the lib and its faces, the repo root in the layout above, so a block meant for one face names it as <code>watchfaces/face-a/**</code>.</p>
+<p><strong>What paf Refuses.</strong> <code>paf</code> stops, saying what to change, on a lib that:</p>
+<ul>
+<li>has no <code>faces</code> list, or lists a folder that is not there, holds no appinfo, or holds the lib itself</li>
+<li>lists a folder written with backslashes, which only Windows reads as folders</li>
+<li>holds a <code>pebble.appinfo.json</code> of its own</li>
+<li>lists two faces with the same folder name</li>
+<li>lists a face another lib lists too</li>
+<li>lists a face that keeps a <code>paf.config.json</code> of its own</li>
+<li>pins a framework before 9</li>
+</ul>
+<h2 id="families">Families</h2>
+<p>A family is a unit with a <code>core/</code> folder and its faces beside it, the layout <code>paf</code> 2.2.1 and framework 8 read. <code>paf</code> 3 refuses one, and names it in <code>paf status</code> and <code>paf doctor</code>. Move <code>core/</code> to <code>libs/&lt;name&gt;/src</code>, the unit&#39;s other files to <code>libs/&lt;name&gt;/</code>, and list the faces in its <code>paf.lib.json</code>, or keep the repo on <code>paf</code> 2.2.1 and framework 8. A face&#39;s release from before the move still needs <code>paf</code> 2.2.1 to build again.</p>
+<h2 id="leaving-a-lib">Leaving a Lib</h2>
+<p>A face that has to stay on an older framework than the rest of its lib leaves it. <code>paf</code> has no way to hold one face back inside a lib.</p>
+<ol>
+<li>Copy the lib to a new folder under <code>libs/</code>. The copy keeps its pin.</li>
+<li>Move the face from the old lib&#39;s <code>faces</code> list to the copy&#39;s, and point the face&#39;s imports and C includes at the copy.</li>
+<li>Trim the shared specs that import the face that left.</li>
+</ol>
+<h2 id="pafconfigjson-and-paflibjson">paf.config.json and paf.lib.json</h2>
+<p>The unit&#39;s settings, in <code>paf.config.json</code> for a face of its own and <code>paf.lib.json</code> for a lib. Both take the same keys, and a lib&#39;s takes <code>faces</code> as well. <code>paf pin</code> writes <code>framework</code> and <code>commit</code> and leaves every other key as it was.</p>
+<pre class="shiki site" style="background-color:var(--code-background);color:var(--code-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--code-foreground)">{</span></span>
+<span class="line"><span style="color:var(--code-token-keyword)">  "framework"</span><span style="color:var(--code-token-punctuation)">:</span><span style="color:var(--code-token-string-expression)"> "v4.0.0"</span><span style="color:var(--code-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--code-token-keyword)">  "commit"</span><span style="color:var(--code-token-punctuation)">:</span><span style="color:var(--code-token-string-expression)"> "400253928ca9a73316ebb33082258be9ca9df5a2"</span><span style="color:var(--code-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--code-token-keyword)">  "plugins"</span><span style="color:var(--code-token-punctuation)">:</span><span style="color:var(--code-foreground)"> {</span></span>
+<span class="line"><span style="color:var(--code-token-keyword)">    "icons"</span><span style="color:var(--code-token-punctuation)">:</span><span style="color:var(--code-foreground)"> { </span><span style="color:var(--code-token-keyword)">"sources"</span><span style="color:var(--code-token-punctuation)">:</span><span style="color:var(--code-token-string-expression)"> "../../icons"</span><span style="color:var(--code-foreground)"> }</span><span style="color:var(--code-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--code-token-keyword)">    "thumbnails"</span><span style="color:var(--code-token-punctuation)">:</span><span style="color:var(--code-foreground)"> {}</span><span style="color:var(--code-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--code-token-keyword)">    "dev"</span><span style="color:var(--code-token-punctuation)">:</span><span style="color:var(--code-foreground)"> {}</span><span style="color:var(--code-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--code-token-keyword)">    "code-style"</span><span style="color:var(--code-token-punctuation)">:</span><span style="color:var(--code-foreground)"> {}</span></span>
+<span class="line"><span style="color:var(--code-foreground)">  }</span><span style="color:var(--code-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--code-token-keyword)">  "gen"</span><span style="color:var(--code-token-punctuation)">:</span><span style="color:var(--code-foreground)"> {</span></span>
+<span class="line"><span style="color:var(--code-token-keyword)">    "palettes"</span><span style="color:var(--code-token-punctuation)">:</span><span style="color:var(--code-foreground)"> { </span><span style="color:var(--code-token-keyword)">"script"</span><span style="color:var(--code-token-punctuation)">:</span><span style="color:var(--code-token-string-expression)"> "tools/generate-palettes.ts"</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-token-keyword)"> "after"</span><span style="color:var(--code-token-punctuation)">:</span><span style="color:var(--code-token-string-expression)"> "icons"</span><span style="color:var(--code-foreground)"> }</span></span>
+<span class="line"><span style="color:var(--code-foreground)">  }</span></span>
+<span class="line"><span style="color:var(--code-foreground)">}</span></span></code></pre>
+<p><strong><code>faces</code>:</strong> a lib&#39;s faces, each the path of its folder from the lib, such as <code>&quot;../../watchfaces/face-a&quot;</code>.</p>
+<p><strong><code>framework</code>:</strong> the framework tag the unit builds against. It has to be a version tag of framework 4 or later, such as <code>v4.0.0</code>, of framework 6 or later for a unit holding a plugin app, or of framework 9 or later for a lib.</p>
+<p><strong><code>commit</code>:</strong> the commit the tag pointed at when it was pinned. If the tag later points somewhere else, <code>paf sync</code> stops rather than build against a framework nobody chose. <code>paf pin</code> records it, and so does the first <code>paf sync</code> when it is missing.</p>
+<p><strong><code>plugins</code>:</strong> the framework plugins the unit uses, each with its settings, or <code>{}</code> for none. <code>paf</code> copies only the listed plugins into <code>paf/plugins/</code> and runs only their generators, checks, and tools. The order matters, since <code>paf gen &lt;face&gt; all</code> runs the plugins&#39; generators in the order they are listed.</p>
+<p><strong><code>gen</code>:</strong> the unit&#39;s own generators. Each one has a <code>script</code>, a <code>.ts</code> file with its path from the unit, and can take an <code>after</code> naming the generator it runs straight after, and a <code>when</code> naming the file or folder a face needs for it to run. See <a href="../../paf/workflows/#generators">Generators</a>.</p>
+<p><code>paf</code> refuses a name made only of digits, a generator called <code>all</code>, and the name <code>__proto__</code>.</p>
+<h2 id="the-frameworks-plugins">The Framework&#39;s Plugins</h2>
+<p>The framework ships these. List one under <code>plugins</code> to use it.</p>
+<table>
+<thead>
+<tr>
+<th align="left">Plugin</th>
+<th align="left">What <code>paf</code> Runs from It</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>icons</code></td>
+<td align="left">the <code>icons</code> generator and its check. <code>sources</code> is the folder of icon SVGs, from the unit. <code>packs</code> is the folder under each face&#39;s <code>resources/</code> that holds its icon packs, <code>icons</code> unless it names another</td>
+</tr>
+<tr>
+<td align="left"><code>thumbnails</code></td>
+<td align="left">the <code>theme-previews</code> generator and its check, and the <code>pack-thumbnails</code> and <code>masks</code> tools. <code>masks</code> names the face&#39;s mask scheme, as <a href="../../how/thumbnails-plugin/#panel-masks">Panel Masks</a> covers</td>
+</tr>
+<tr>
+<td align="left"><code>frame</code></td>
+<td align="left">the <code>background</code> generator, for faces with a <code>frame/frame.config.json</code></td>
+</tr>
+<tr>
+<td align="left"><code>dev</code></td>
+<td align="left">the <code>clay-preview</code>, <code>tap-walk</code>, and <code>thumbnails</code> tools. It takes no settings here. <code>paf build &lt;face&gt; --dev</code> builds a face in dev mode, with the harness in a committed <code>paf.dev.config.json</code> beside the unit&#39;s settings file, and for a lib&#39;s face in one of the face&#39;s own if it keeps one, as <a href="../../how/dev-plugin/#turning-it-on-for-a-dev-build">the dev plugin</a> covers</td>
+</tr>
+<tr>
+<td align="left"><code>code-style</code></td>
+<td align="left"><code>paf lint</code>, and <code>paf format</code>, which runs Prettier. It takes no settings</td>
+</tr>
+<tr>
+<td align="left"><code>settings</code></td>
+<td align="left">the <code>settings-dev</code> and <code>settings-site</code> tools, which build a face&#39;s settings app as a page in a browser. It carries the Preact settings app a face builds its own settings page on, as <a href="../../how/settings-plugin/">the settings plugin</a> covers</td>
+</tr>
+</tbody></table>
+<p>The framework itself, with no plugin listed, offers the <code>ring-letters</code> generator, the check that its output is current, and the build.</p>
+<h2 id="packagejson">package.json</h2>
+<p><code>npm</code> installs the unit from its own <code>package.json</code>, so every unit needs one, along with a <code>package-lock.json</code>. It has to list the framework and its plugins as workspaces:</p>
+<pre class="shiki site" style="background-color:var(--code-background);color:var(--code-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--code-foreground)">{</span></span>
+<span class="line"><span style="color:var(--code-token-keyword)">  "private"</span><span style="color:var(--code-token-punctuation)">:</span><span style="color:var(--code-token-constant)"> true</span><span style="color:var(--code-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--code-token-keyword)">  "workspaces"</span><span style="color:var(--code-token-punctuation)">:</span><span style="color:var(--code-foreground)"> [</span><span style="color:var(--code-token-string-expression)">"paf"</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-token-string-expression)"> "paf/plugins/*"</span><span style="color:var(--code-foreground)">]</span><span style="color:var(--code-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--code-token-keyword)">  "engines"</span><span style="color:var(--code-token-punctuation)">:</span><span style="color:var(--code-foreground)"> { </span><span style="color:var(--code-token-keyword)">"node"</span><span style="color:var(--code-token-punctuation)">:</span><span style="color:var(--code-token-string-expression)"> "^22.18.0 || >=24.2.0"</span><span style="color:var(--code-foreground)"> }</span><span style="color:var(--code-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--code-token-keyword)">  "scripts"</span><span style="color:var(--code-token-punctuation)">:</span><span style="color:var(--code-foreground)"> {</span></span>
+<span class="line"><span style="color:var(--code-token-keyword)">    "test"</span><span style="color:var(--code-token-punctuation)">:</span><span style="color:var(--code-token-string-expression)"> "vitest run"</span></span>
+<span class="line"><span style="color:var(--code-foreground)">  }</span></span>
+<span class="line"><span style="color:var(--code-foreground)">}</span></span></code></pre>
+<p>Without the workspaces npm never installs the framework&#39;s packages or the plugins&#39;, and every command that readies the unit stops and says what to add. <code>paf test</code> runs the unit&#39;s own <code>test</code> script, so a unit with specs keeps its own <code>vitest.config.ts</code>.</p>
+<h2 id="gitignore">.gitignore</h2>
+<p>The unit&#39;s <code>.gitignore</code> leaves out everything <code>paf</code> fills or writes:</p>
+<pre><code>/paf/
+/paf.paf-*/
+/node_modules/
+/targets/</code></pre>
+<p><code>paf.paf-new/</code> and <code>paf.paf-old/</code> only exist for a moment while <code>paf/</code> is swapped for a new copy. <code>paf doctor</code> reports any of these folders that git would pick up.</p>
+<h2 id="what-paf-holds">What paf/ Holds</h2>
+<p><code>paf/</code> is a copy of the framework&#39;s <code>src/</code> folder at the pinned commit. It leaves out the framework&#39;s specs, their fixtures, and any plugin the unit does not list. It has no <code>.git</code>, and an edit made there is lost the next time it is filled. To work on the framework itself, point the unit at a clone with <a href="../../paf/commands/#paf-use">paf use</a>.</p>
+<p>A face imports the framework by relative path from <code>paf/</code>, and the build stages the framework&#39;s C from there too. The editor, the specs, and the build all read the same <code>paf/</code>, so each unit checks and builds against its own framework.</p>
+</div>
+          <nav class="page-steps" aria-label="Previous and next pages">
+<a class="page-step page-step-prev" rel="prev" href="../../paf/"><span>Previous</span>paf</a>
+<a class="page-step page-step-next" rel="next" href="../../paf/commands/"><span>Next</span>Commands</a>
+</nav>
+        </main>
+      </div>
+
+      <footer class="site-foot">
+  <div class="foot-cols">
+    <div class="foot-col">
+      <div class="section-label">Project</div>
+      <a href="../../changelog/"><span>Changelog</span><span>CHANGELOG.md</span></a>
+      <a href="../../notices/"><span>Third-Party Notices</span><span>NOTICES.md</span></a>
+      <a href="https://aklitbo.github.io/pebble-watchface-configuration/" target="_blank" rel="noopener noreferrer"
+        ><span>Settings Site</span><span>pebble-watchface-configuration ↗</span></a
+      >
+    </div>
+    <div class="foot-col">
+      <div class="section-label">Licence Options (Choose One)</div>
+      <a href="../../licences/agpl-3.0-or-later/"><span>GNU Affero GPL</span><span>3.0-or-later</span></a>
+      <a href="../../licences/polyform-noncommercial-1.0.0/"><span>PolyForm Noncommercial</span><span>1.0.0</span></a>
+    </div>
+  </div>
+  <div class="foot-base">
+    <a href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">AKlitbo/pebble-app-framework</a>
+    <span>v9.1.0 · v9.1.0 @ ec46261 · built 2027-01-01</span>
+  </div>
+</footer>
+
+    </div>
+  </body>
+</html>

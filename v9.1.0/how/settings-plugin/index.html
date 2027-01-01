@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The Settings Plugin · Pebble App Framework</title>
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <script src="../../theme.js"></script>
+    <script src="../../versions.js"></script>
+    <script src="../../diagrams.js" defer></script>
+    <script src="../../side-nav.js" defer></script>
+    <link rel="stylesheet" href="../../tokens.css" />
+    <link rel="stylesheet" href="../../site.css" />
+    <link rel="stylesheet" href="../../site-bar.css" />
+  </head>
+  <body>
+    <nav class="site-bar" aria-label="Docs site">
+  <a class="site-bar-home" href="../../index.html">Pebble App Framework</a>
+  <span class="site-bar-hatch" aria-hidden="true"></span>
+  <details class="site-bar-sections" open>
+    <summary><span class="site-bar-here">How It Works</span><span class="site-bar-fold">Sections</span></summary>
+    <div class="site-bar-links">
+      <a data-section="how" aria-current="location" href="../../how/index.html">How It Works</a>
+      <a data-section="paf" href="../../paf/index.html">CLI</a>
+      <a data-section="c" href="../../c/index.html">Device API</a>
+      <a data-section="ts" href="../../ts/index.html">Phone API</a>
+      <a data-section="coverage-c" href="../../coverage/c/index.html">C Coverage</a>
+      <a data-section="coverage-ts" href="../../coverage/ts/index.html">TS Coverage</a>
+    </div>
+  </details>
+  <script src="../../site-bar.js"></script>
+  <div class="site-bar-tools">
+    <select class="site-bar-version" aria-label="Docs version" data-root="../../" disabled>
+      <option value="v9.1.0" selected>v9.1.0</option>
+    </select>
+    <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <path
+          d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
+        />
+      </svg>
+      <span>GitHub</span>
+    </a>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
+  <svg viewBox="0 0 14 14" aria-hidden="true">
+    <rect class="edge" x="0.75" y="0.75" width="12.5" height="12.5" />
+    <rect class="theme-toggle-lit" x="3" y="3" width="4" height="8" />
+  </svg>
+  <span class="theme-toggle-label">Theme</span>
+</button>
+
+  </div>
+</nav>
+
+    <div class="wrap">
+      <div class="page-layout">
+        <details class="side-nav" open>
+<summary>Pages</summary>
+<nav aria-label="How It Works pages">
+<a class="side-nav-index" href="../../how/">How It Works</a>
+<h3>Settings and Messages</h3>
+<ul>
+<li><a href="../../how/life-of-a-setting/">The Life of a Setting</a></li>
+<li><a href="../../how/phone-side/">The Phone Side</a></li>
+<li><a href="../../how/settings-page/">The Settings Page</a></li>
+<li><a href="../../how/own-settings-page/">A Face&#39;s Own Settings Page</a></li>
+<li><a href="../../how/plugin-sources/">Pebble App Plugins</a></li>
+<li><a href="../../how/plugin-apps/">Plugin Apps</a></li>
+<li><a href="../../how/settings-on-the-watch/">Settings on the Watch</a></li>
+<li><a href="../../how/talking-to-the-phone/">Talking to the Phone</a></li>
+<li><a href="../../how/message-formats/">The Message Formats</a></li>
+</ul>
+<h3>Stores</h3>
+<ul>
+<li><a href="../../how/stores/">How the Stores Work</a></li>
+<li><a href="../../how/time-store/">The Time Store</a></li>
+<li><a href="../../how/system-store/">The System Store</a></li>
+<li><a href="../../how/location-store/">The Location Store</a></li>
+<li><a href="../../how/weather-store/">The Weather Store</a></li>
+<li><a href="../../how/weather-readings/">Weather Readings</a></li>
+<li><a href="../../how/fetching-the-weather/">Fetching the Weather</a></li>
+<li><a href="../../how/stock-store/">The Stock Store</a></li>
+<li><a href="../../how/crypto-store/">The Crypto Store</a></li>
+<li><a href="../../how/calendar-store/">The Calendar Store</a></li>
+<li><a href="../../how/health-store/">The Health Store</a></li>
+<li><a href="../../how/phone-and-music-stores/">The Phone and Music Stores</a></li>
+<li><a href="../../how/readings-store/">The Readings Store</a></li>
+</ul>
+<h3>Clock and Sky</h3>
+<ul>
+<li><a href="../../how/moon/">The Moon</a></li>
+<li><a href="../../how/beats/">.beats</a></li>
+<li><a href="../../how/julian-date/">The Julian Date</a></li>
+<li><a href="../../how/sunrise-and-sunset/">Sunrise and Sunset</a></li>
+<li><a href="../../how/tides/">Tides</a></li>
+<li><a href="../../how/time-zones/">Time Zones</a></li>
+<li><a href="../../how/time-bands/">Time Bands and Night Hours</a></li>
+<li><a href="../../how/dates-and-durations/">Dates and Durations</a></li>
+</ul>
+<h3>Drawing</h3>
+<ul>
+<li><a href="../../how/engine/">The Engine</a></li>
+<li><a href="../../how/readouts/">Readouts</a></li>
+<li><a href="../../how/fonts/">Fonts</a></li>
+<li><a href="../../how/ring-words/">Words on a Curve</a></li>
+<li><a href="../../how/icons/">Icons</a></li>
+<li><a href="../../how/layout-strings/">Layout Strings</a></li>
+</ul>
+<h3>Text, Numbers, and Feedback</h3>
+<ul>
+<li><a href="../../how/fitting-text/">Fitting Text</a></li>
+<li><a href="../../how/numbers-and-units/">Numbers and Units</a></li>
+<li><a href="../../how/vibrations/">Vibrations</a></li>
+<li><a href="../../how/wrist-wake/">Wrist Wake</a></li>
+</ul>
+<h3>Plugins</h3>
+<ul>
+<li><a href="../../how/icons-plugin/">The Icons Plugin</a></li>
+<li><a href="../../how/frame-plugin/">The Frame Plugin</a></li>
+<li><a href="../../how/thumbnails-plugin/">The Thumbnails Plugin</a></li>
+<li><a href="../../how/dev-plugin/">The Dev Plugin</a></li>
+<li class="current"><a href="../../how/settings-plugin/" aria-current="page">The Settings Plugin</a></li>
+</ul>
+<h3>CI</h3>
+<ul>
+<li><a href="../../how/c-specs/">C Specs</a></li>
+<li><a href="../../how/ci-builds/">Building in CI</a></li>
+<li><a href="../../how/ci-memory/">Memory Reports</a></li>
+<li><a href="../../how/ci-releases/">Releases</a></li>
+</ul>
+</nav>
+</details>
+        <main class="page">
+          <h1>The Settings Plugin</h1>
+          <div class="readme"><p>The <code>settings</code> plugin is a Preact app a face builds its own settings page on. The face brings what only it knows: a model of the part of its settings that plain rows cannot edit, such as a grid of panels, the pages that draw that part, and a skin. The plugin brings everything else: the store with its undo list and live save, the hosts that talk to the phone or keep the settings in a browser, the frame with its tabs, sheets, and toast, the colour picker, the Backup card, and the settings rows drawn from the face&#39;s <code>config.ts</code>. This page goes from an empty folder to a page that opens on the phone and in a browser.</p>
+<pre class="mermaid">flowchart LR
+  subgraph face[&quot;what the face brings&quot;]
+    model[&quot;FaceModel: read, write, apply&quot;]
+    pages[&quot;its pages and components&quot;]
+    skin[&quot;a skin: --sa-* tokens and data-part styles&quot;]
+  end
+  subgraph plugin[&quot;what the plugin gives&quot;]
+    store[&quot;the store: Doc, undo, live save&quot;]
+    hosts[&quot;phoneHost and browserHost&quot;]
+    frame[&quot;AppFrame: tabs, sheets, toast&quot;]
+    rows[&quot;SettingsPage and the settings rows&quot;]
+    backup[&quot;the Backup card&quot;]
+  end
+  model --&gt; store
+  pages --&gt; frame
+  skin --&gt; frame
+  store --&gt; hosts
+  rows --&gt; frame
+  backup --&gt; rows</pre>
+<p><a href="#reference">Reference</a> at the end lists the plugin&#39;s files, the exports a face reaches for beyond this walk-through, and every token and part a skin sets. The app is under <code>src/plugins/settings/app/</code>, starting from <a href="https://github.com/AKlitbo/pebble-app-framework/blob/ec46261e0a9c516c558894f16f5a951634bb332c/src/plugins/settings/app/start.tsx" target="_blank" rel="noopener noreferrer"><code>start.tsx</code></a>, <a href="https://github.com/AKlitbo/pebble-app-framework/blob/ec46261e0a9c516c558894f16f5a951634bb332c/src/plugins/settings/app/app.models.ts" target="_blank" rel="noopener noreferrer"><code>app.models.ts</code></a>, and <a href="https://github.com/AKlitbo/pebble-app-framework/blob/ec46261e0a9c516c558894f16f5a951634bb332c/src/plugins/settings/app/app.component.tsx" target="_blank" rel="noopener noreferrer"><code>app.component.tsx</code></a>. The browser tools are <a href="https://github.com/AKlitbo/pebble-app-framework/blob/ec46261e0a9c516c558894f16f5a951634bb332c/src/plugins/settings/dev/build-dev.ts" target="_blank" rel="noopener noreferrer"><code>build-dev.ts</code></a> and <a href="https://github.com/AKlitbo/pebble-app-framework/blob/ec46261e0a9c516c558894f16f5a951634bb332c/src/plugins/settings/dev/build-site.ts" target="_blank" rel="noopener noreferrer"><code>build-site.ts</code></a> under <code>src/plugins/settings/dev/</code>. <a href="../../how/own-settings-page/">A Face&#39;s Own Settings Page</a> covers what every own page sits on, with or without the plugin: the <code>settingsPage</code> block, the bundle, the loader, and the host on the phone.</p>
+<h2 id="turning-it-on">Turning It On</h2>
+<p>A unit lists the plugin in its <code>paf.config.json</code>:</p>
+<pre class="shiki site" style="background-color:var(--code-background);color:var(--code-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--code-foreground)">{</span></span>
+<span class="line"><span style="color:var(--code-token-keyword)">  "plugins"</span><span style="color:var(--code-token-punctuation)">:</span><span style="color:var(--code-foreground)"> {</span></span>
+<span class="line"><span style="color:var(--code-token-keyword)">    "settings"</span><span style="color:var(--code-token-punctuation)">:</span><span style="color:var(--code-foreground)"> {}</span></span>
+<span class="line"><span style="color:var(--code-foreground)">  }</span></span>
+<span class="line"><span style="color:var(--code-foreground)">}</span></span></code></pre>
+<p>The face then names its page in <code>pebble.appinfo.json</code>, pointing <code>tsconfig</code> at the plugin&#39;s compiler options. The paths are from the face&#39;s folder, so a face one folder down from its unit starts each with <code>../</code>:</p>
+<pre class="shiki site" style="background-color:var(--code-background);color:var(--code-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--code-token-string-expression)">"settingsPage"</span><span style="color:var(--code-foreground)">: {</span></span>
+<span class="line"><span style="color:var(--code-token-keyword)">  "entry"</span><span style="color:var(--code-token-punctuation)">:</span><span style="color:var(--code-token-string-expression)"> "src/settings-app/page.ts"</span><span style="color:var(--code-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--code-token-keyword)">  "tsconfig"</span><span style="color:var(--code-token-punctuation)">:</span><span style="color:var(--code-token-string-expression)"> "paf/plugins/settings/tsconfig.settings.json"</span></span>
+<span class="line"><span style="color:var(--code-foreground)">}</span></span></code></pre>
+<p>With no <code>plugins</code> named, the build bundles with the plugin&#39;s <a href="https://github.com/AKlitbo/pebble-app-framework/blob/ec46261e0a9c516c558894f16f5a951634bb332c/src/plugins/settings/page-plugins.ts" target="_blank" rel="noopener noreferrer"><code>page-plugins.ts</code></a>, which compiles each <code>.scss</code> the app imports with the plugin&#39;s <code>styles/</code> partials on the load path, so a face&#39;s stylesheet can <code>@use &#39;tokens&#39;</code>. <a href="../../how/own-settings-page/#the-declaration">The Declaration</a> covers <code>assets</code> and the rest of the block.</p>
+<p><code>paf typecheck</code> checks the app through a settings tsconfig of the unit&#39;s own that extends the plugin&#39;s and names the face&#39;s files:</p>
+<pre class="shiki site" style="background-color:var(--code-background);color:var(--code-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--code-foreground)">{</span></span>
+<span class="line"><span style="color:var(--code-token-keyword)">  "extends"</span><span style="color:var(--code-token-punctuation)">:</span><span style="color:var(--code-token-string-expression)"> "../paf/plugins/settings/tsconfig.settings.json"</span><span style="color:var(--code-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--code-token-keyword)">  "include"</span><span style="color:var(--code-token-punctuation)">:</span><span style="color:var(--code-foreground)"> [</span></span>
+<span class="line"><span style="color:var(--code-token-string-expression)">    "../src/settings-app/**/*.ts"</span><span style="color:var(--code-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--code-token-string-expression)">    "../src/settings-app/**/*.tsx"</span><span style="color:var(--code-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--code-token-string-expression)">    "../paf/ts/pkjs/pebble.d.ts"</span><span style="color:var(--code-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--code-token-string-expression)">    "../paf/plugins/settings/app/styles/styles.d.ts"</span></span>
+<span class="line"><span style="color:var(--code-foreground)">  ]</span><span style="color:var(--code-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--code-token-keyword)">  "exclude"</span><span style="color:var(--code-token-punctuation)">:</span><span style="color:var(--code-foreground)"> [</span><span style="color:var(--code-token-string-expression)">"../**/*.spec.ts"</span><span style="color:var(--code-foreground)">]</span></span>
+<span class="line"><span style="color:var(--code-foreground)">}</span></span></code></pre>
+<p>That one sits in <code>config/</code>, so each path starts with <code>../</code>. <code>styles.d.ts</code> lets a <code>.tsx</code> import a stylesheet. A spec that reaches the app reads its JSX as Preact only when the unit&#39;s Vitest config sets <code>oxc: { jsx: { runtime: &#39;automatic&#39;, importSource: &#39;preact&#39; } }</code> and its spec tsconfig sets <code>&quot;jsx&quot;: &quot;react-jsx&quot;</code> with <code>&quot;jsxImportSource&quot;: &quot;preact&quot;</code>.</p>
+<h2 id="laying-out-the-app">Laying Out the App</h2>
+<p>The plugin&#39;s own files follow one layout, and a face&#39;s app reads best when it follows the same one. The files the app starts from sit at the root of <code>app/</code>. Everything else sits in a folder named for its area, and a component gets a folder of its own:</p>
+<pre><code>app/
+  app.component.tsx         the frame
+  app.component.scss        the tokens and their defaults
+  app.models.ts             FaceModel, SettingsEntry, and Skin
+  start.tsx                 startSettingsApp and drawShell
+  context.tsx               ShellProvider, useShell, and useFace
+  components/
+    sheet/
+      sheet.component.tsx
+      sheet.component.scss
+      sheet-stack.ts
+  plugins/
+    plugins.page.tsx
+  rows/
+    settings-page/
+      settings.page.tsx
+  backup/  colour/  host/  library/  store/  ...</code></pre>
+<p>The suffix says what a file holds:</p>
+<ul>
+<li><strong><code>&lt;name&gt;.component.tsx</code>:</strong> a component&#39;s view, with its styles in <code>&lt;name&gt;.component.scss</code> beside it, and its logic, if it has any, in a plain <code>&lt;name&gt;.ts</code>. <code>share-sheet.component.tsx</code> draws what <code>share-sheet.ts</code> works out.</li>
+<li><strong><code>&lt;name&gt;.page.tsx</code>:</strong> the view at the root of a page, as <code>plugins.page.tsx</code> and <code>settings.page.tsx</code> are.</li>
+<li><strong><code>&lt;name&gt;.models.ts</code>:</strong> types alone, such as <code>app.models.ts</code> and <code>host.models.ts</code>.</li>
+<li><strong>No suffix:</strong> everything else, such as the store, the hosts, the library, and each helper.</li>
+</ul>
+<p>A face imports a view by its full name, such as <code>paf/plugins/settings/app/components/sheet/sheet.component.tsx</code>. The example on this page lays out <code>my-face</code> the same way:</p>
+<pre><code>src/settings-app/
+  page.ts                   the entry the phone build bundles
+  app.ts                    the app the browser tools start
+  start.tsx                 startMyFace
+  app.component.tsx         the face&#39;s frame
+  app.models.ts             MyPart and MyChange
+  model.ts                  the FaceModel
+  skin.scss
+  components/
+    slots/
+      slots.component.tsx
+      slots.component.scss</code></pre>
+<h2 id="the-model">The Model</h2>
+<p>The face&#39;s model is a <code>FaceModel</code> from <a href="https://github.com/AKlitbo/pebble-app-framework/blob/ec46261e0a9c516c558894f16f5a951634bb332c/src/plugins/settings/app/app.models.ts" target="_blank" rel="noopener noreferrer"><code>app.models.ts</code></a>. It works on the face&#39;s part, the settings its own pages edit, and never touches the rest. The store keeps the plain settings by key beside the part in one <code>Doc</code>, so a settings row&#39;s change and a change to the part share one undo list.</p>
+<p><code>my-face</code> keeps a readout for each of three slots under one key of its own:</p>
+<pre class="shiki site" style="background-color:var(--code-background);color:var(--code-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--code-token-comment)">/** The part of the settings the face's own pages edit: which readout sits in each of three slots. */</span></span>
+<span class="line"><span style="color:var(--code-token-keyword)">export</span><span style="color:var(--code-token-keyword)"> interface</span><span style="color:var(--code-token-function)"> MyPart</span><span style="color:var(--code-foreground)"> {</span></span>
+<span class="line"><span style="color:var(--code-foreground)">  slots</span><span style="color:var(--code-token-keyword)">:</span><span style="color:var(--code-token-constant)"> string</span><span style="color:var(--code-foreground)">[];</span></span>
+<span class="line"><span style="color:var(--code-foreground)">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--code-token-comment)">/** One change to the part. */</span></span>
+<span class="line"><span style="color:var(--code-token-keyword)">export</span><span style="color:var(--code-token-keyword)"> type</span><span style="color:var(--code-token-function)"> MyChange</span><span style="color:var(--code-token-keyword)"> =</span><span style="color:var(--code-foreground)"> { type</span><span style="color:var(--code-token-keyword)">:</span><span style="color:var(--code-token-string-expression)"> 'place'</span><span style="color:var(--code-foreground)">; slot</span><span style="color:var(--code-token-keyword)">:</span><span style="color:var(--code-token-constant)"> number</span><span style="color:var(--code-foreground)">; readout</span><span style="color:var(--code-token-keyword)">:</span><span style="color:var(--code-token-constant)"> string</span><span style="color:var(--code-foreground)"> } </span><span style="color:var(--code-token-keyword)">|</span><span style="color:var(--code-foreground)"> { type</span><span style="color:var(--code-token-keyword)">:</span><span style="color:var(--code-token-string-expression)"> 'clear'</span><span style="color:var(--code-foreground)">; slot</span><span style="color:var(--code-token-keyword)">:</span><span style="color:var(--code-token-constant)"> number</span><span style="color:var(--code-foreground)"> };</span></span></code></pre>
+<pre class="shiki site" style="background-color:var(--code-background);color:var(--code-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--code-token-keyword)">import</span><span style="color:var(--code-token-keyword)"> type</span><span style="color:var(--code-foreground)"> { FaceModel } </span><span style="color:var(--code-token-keyword)">from</span><span style="color:var(--code-token-string-expression)"> '../../paf/plugins/settings/app/app.models'</span><span style="color:var(--code-foreground)">;</span></span>
+<span class="line"><span style="color:var(--code-token-keyword)">import</span><span style="color:var(--code-foreground)"> { readText } </span><span style="color:var(--code-token-keyword)">from</span><span style="color:var(--code-token-string-expression)"> '../../paf/plugins/settings/app/store/values'</span><span style="color:var(--code-foreground)">;</span></span>
+<span class="line"><span style="color:var(--code-token-keyword)">import</span><span style="color:var(--code-token-keyword)"> type</span><span style="color:var(--code-foreground)"> { MyChange</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-foreground)"> MyPart } </span><span style="color:var(--code-token-keyword)">from</span><span style="color:var(--code-token-string-expression)"> './app.models'</span><span style="color:var(--code-foreground)">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--code-token-keyword)">export</span><span style="color:var(--code-token-keyword)"> const</span><span style="color:var(--code-token-constant)"> MODEL</span><span style="color:var(--code-token-keyword)">:</span><span style="color:var(--code-token-function)"> FaceModel</span><span style="color:var(--code-foreground)">&#x3C;</span><span style="color:var(--code-token-function)">MyPart</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-token-function)"> MyChange</span><span style="color:var(--code-foreground)">> </span><span style="color:var(--code-token-keyword)">=</span><span style="color:var(--code-foreground)"> {</span></span>
+<span class="line"><span style="color:var(--code-token-function)">  read</span><span style="color:var(--code-foreground)">(values) {</span></span>
+<span class="line"><span style="color:var(--code-token-keyword)">    return</span><span style="color:var(--code-foreground)"> { face</span><span style="color:var(--code-token-keyword)">:</span><span style="color:var(--code-foreground)"> { slots</span><span style="color:var(--code-token-keyword)">:</span><span style="color:var(--code-token-function)"> readText</span><span style="color:var(--code-foreground)">(values</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-token-string-expression)"> 'SLOTS'</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-token-string-expression)"> 'time,date,steps'</span><span style="color:var(--code-foreground)">)</span><span style="color:var(--code-token-function)">.split</span><span style="color:var(--code-foreground)">(</span><span style="color:var(--code-token-string-expression)">','</span><span style="color:var(--code-foreground)">) } };</span></span>
+<span class="line"><span style="color:var(--code-foreground)">  }</span><span style="color:var(--code-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--code-token-function)">  write</span><span style="color:var(--code-foreground)">(face) {</span></span>
+<span class="line"><span style="color:var(--code-token-keyword)">    return</span><span style="color:var(--code-foreground)"> { values</span><span style="color:var(--code-token-keyword)">:</span><span style="color:var(--code-foreground)"> { SLOTS</span><span style="color:var(--code-token-keyword)">:</span><span style="color:var(--code-token-constant)"> face</span><span style="color:var(--code-token-function)">.</span><span style="color:var(--code-token-constant)">slots</span><span style="color:var(--code-token-function)">.join</span><span style="color:var(--code-foreground)">(</span><span style="color:var(--code-token-string-expression)">','</span><span style="color:var(--code-foreground)">) }</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-foreground)"> refused</span><span style="color:var(--code-token-keyword)">:</span><span style="color:var(--code-token-constant)"> null</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-foreground)"> readings</span><span style="color:var(--code-token-keyword)">:</span><span style="color:var(--code-token-constant)"> 0</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-foreground)"> assignment</span><span style="color:var(--code-token-keyword)">:</span><span style="color:var(--code-token-constant)"> null</span><span style="color:var(--code-foreground)"> };</span></span>
+<span class="line"><span style="color:var(--code-foreground)">  }</span><span style="color:var(--code-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--code-token-function)">  apply</span><span style="color:var(--code-foreground)">(face</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-foreground)"> change) {</span></span>
+<span class="line"><span style="color:var(--code-token-keyword)">    const</span><span style="color:var(--code-token-constant)"> slots</span><span style="color:var(--code-token-keyword)"> =</span><span style="color:var(--code-foreground)"> [</span><span style="color:var(--code-token-keyword)">...</span><span style="color:var(--code-token-constant)">face</span><span style="color:var(--code-foreground)">.slots];</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--code-foreground)">    slots[</span><span style="color:var(--code-token-constant)">change</span><span style="color:var(--code-foreground)">.slot] </span><span style="color:var(--code-token-keyword)">=</span><span style="color:var(--code-token-constant)"> change</span><span style="color:var(--code-foreground)">.type </span><span style="color:var(--code-token-keyword)">===</span><span style="color:var(--code-token-string-expression)"> 'place'</span><span style="color:var(--code-token-keyword)"> ?</span><span style="color:var(--code-token-constant)"> change</span><span style="color:var(--code-foreground)">.readout </span><span style="color:var(--code-token-keyword)">:</span><span style="color:var(--code-token-string-expression)"> ''</span><span style="color:var(--code-foreground)">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--code-token-keyword)">    return</span><span style="color:var(--code-foreground)"> { face</span><span style="color:var(--code-token-keyword)">:</span><span style="color:var(--code-foreground)"> { slots }</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-foreground)"> note</span><span style="color:var(--code-token-keyword)">:</span><span style="color:var(--code-token-constant)"> change</span><span style="color:var(--code-foreground)">.type </span><span style="color:var(--code-token-keyword)">===</span><span style="color:var(--code-token-string-expression)"> 'clear'</span><span style="color:var(--code-token-keyword)"> ?</span><span style="color:var(--code-token-string-expression)"> `Cleared slot </span><span style="color:var(--code-token-keyword)">${</span><span style="color:var(--code-token-constant)">change</span><span style="color:var(--code-foreground)">.slot </span><span style="color:var(--code-token-keyword)">+</span><span style="color:var(--code-token-constant)"> 1</span><span style="color:var(--code-token-keyword)">}</span><span style="color:var(--code-token-string-expression)">`</span><span style="color:var(--code-token-keyword)"> :</span><span style="color:var(--code-token-constant)"> undefined</span><span style="color:var(--code-foreground)"> };</span></span>
+<span class="line"><span style="color:var(--code-foreground)">  }</span><span style="color:var(--code-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--code-token-function)">  offersUndo</span><span style="color:var(--code-foreground)">(change) {</span></span>
+<span class="line"><span style="color:var(--code-token-keyword)">    return</span><span style="color:var(--code-token-constant)"> change</span><span style="color:var(--code-foreground)">.type </span><span style="color:var(--code-token-keyword)">===</span><span style="color:var(--code-token-string-expression)"> 'clear'</span><span style="color:var(--code-foreground)">;</span></span>
+<span class="line"><span style="color:var(--code-foreground)">  }</span><span style="color:var(--code-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--code-foreground)">};</span></span></code></pre>
+<ul>
+<li><strong><code>read</code>:</strong> takes the part out of the saved values as the phone hands them over, some still wrapped as <code>{ value }</code> the way Clay keeps them. <code>readText</code> and <code>readChoice</code> in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/ec46261e0a9c516c558894f16f5a951634bb332c/src/plugins/settings/app/store/values.ts" target="_blank" rel="noopener noreferrer"><code>values.ts</code></a> read a key by the phone&#39;s rule, so the page opens on what the watch holds.</li>
+<li><strong><code>write</code>:</strong> puts the part back in the forms the watch reads. The store lays these values over the settings, so a key here wins over a settings row with the same key. <code>readings</code> and <code>assignment</code> are for a face with Plugin panels, and a face without them writes <code>0</code> and <code>null</code>.</li>
+<li><strong><code>apply</code>:</strong> makes one change as a plain function of the part, so a spec runs every change with no page. Its <code>note</code> is the toast&#39;s line.</li>
+<li><strong><code>offersUndo</code>:</strong> says which changes&#39; toasts carry Undo. A change that takes something away usually does.</li>
+</ul>
+<p><code>givesWay</code> and <code>keepsToast</code> are for a face with a toast that stays up, and <code>backup</code> names the face&#39;s groups in the Backup card. Left out, a change gives way when it offers Undo, and the toast stays.</p>
+<h2 id="starting-the-app">Starting the App</h2>
+<p><code>startSettingsApp</code> in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/ec46261e0a9c516c558894f16f5a951634bb332c/src/plugins/settings/app/start.tsx" target="_blank" rel="noopener noreferrer"><code>start.tsx</code></a> opens the page through a host, waits for the watch, reads the phone&#39;s plugins and the face&#39;s part, and draws. A face with no page state of its own hands it <code>drawShell</code>, the store&#39;s reducer from <code>makeShellReducer</code>, and <code>startShell</code>:</p>
+<pre><code class="language-tsx">import type { SettingsEntry } from &#39;../../paf/plugins/settings/app/app.models&#39;;
+import type { Host } from &#39;../../paf/plugins/settings/app/host/host.models&#39;;
+import { drawShell, startSettingsApp } from &#39;../../paf/plugins/settings/app/start.tsx&#39;;
+import { makeShellReducer, startShell } from &#39;../../paf/plugins/settings/app/store/shell&#39;;
+import type { ShellState, Toast } from &#39;../../paf/plugins/settings/app/store/shell&#39;;
+import { App } from &#39;./app.component.tsx&#39;;
+import type { MyChange, MyPart } from &#39;./app.models&#39;;
+import { MODEL } from &#39;./model&#39;;
+
+export type MyState = ShellState&lt;MyPart, MyChange&gt;;
+
+// the face has no page state of its own, so its half of each step leaves the state alone
+const reduce = makeShellReducer&lt;MyPart, MyChange, Toast&lt;MyChange&gt;, MyState, never&gt;(MODEL, { reduce: (state) =&gt; state });
+
+export function startMyFace(host: Host, root: HTMLElement): Promise&lt;void&gt; {
+  return startSettingsApp&lt;MyPart, MyChange&gt;(
+    {
+      name: &#39;My Face&#39;,
+      keptTypes: [],
+      model: () =&gt; MODEL,
+      draw: drawShell({ model: MODEL, reduce, start: startShell, host, App }),
+    },
+    host,
+    root
+  );
+}
+
+export const entry: SettingsEntry = { name: &#39;My Face&#39;, uuid: &#39;&lt;the face uuid&gt;&#39;, start: startMyFace };</code></pre>
+<p><code>keptTypes</code> lists the row types in the face&#39;s <code>config.ts</code> that its own pages draw, such as a builder row, so the app does not warn that it has no drawing for them. A face with page state of its own, such as which look is open, lays its fields beside the shell&#39;s in the state and gives <code>makeShellReducer</code> its own <code>reduce</code> and <code>after</code>.</p>
+<p>The entry the phone build bundles starts the app on the phone&#39;s host:</p>
+<pre class="shiki site" style="background-color:var(--code-background);color:var(--code-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--code-token-keyword)">import</span><span style="color:var(--code-foreground)"> { startOnPhone } </span><span style="color:var(--code-token-keyword)">from</span><span style="color:var(--code-token-string-expression)"> '../../paf/plugins/settings/app/host/on-phone'</span><span style="color:var(--code-foreground)">;</span></span>
+<span class="line"><span style="color:var(--code-token-keyword)">import</span><span style="color:var(--code-foreground)"> { startMyFace } </span><span style="color:var(--code-token-keyword)">from</span><span style="color:var(--code-token-string-expression)"> './start.tsx'</span><span style="color:var(--code-foreground)">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--code-token-function)">startOnPhone</span><span style="color:var(--code-foreground)">(startMyFace);</span></span></code></pre>
+<p>The browser tools read <code>src/settings-app/app.ts</code>, which exports the same start as <code>app</code>:</p>
+<pre class="shiki site" style="background-color:var(--code-background);color:var(--code-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--code-token-keyword)">import</span><span style="color:var(--code-foreground)"> { entry } </span><span style="color:var(--code-token-keyword)">from</span><span style="color:var(--code-token-string-expression)"> './start.tsx'</span><span style="color:var(--code-foreground)">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--code-token-keyword)">export</span><span style="color:var(--code-token-keyword)"> const</span><span style="color:var(--code-token-constant)"> app</span><span style="color:var(--code-token-keyword)"> =</span><span style="color:var(--code-foreground)"> entry;</span></span></code></pre>
+<h2 id="the-frame-and-its-pages">The Frame and Its Pages</h2>
+<p><code>AppFrame</code> in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/ec46261e0a9c516c558894f16f5a951634bb332c/src/plugins/settings/app/app.component.tsx" target="_blank" rel="noopener noreferrer"><code>app.component.tsx</code></a> draws the title, the top bar with Undo, Redo, and the save state, the bottom tab bar, the pages, the open sheet, and the toast. The face hands it the watch it docks beside the pages, home&#39;s cards, the tabs and their pages, and the sheets by id:</p>
+<pre><code class="language-tsx">import { useRef } from &#39;preact/hooks&#39;;
+import { AppFrame } from &#39;../../paf/plugins/settings/app/app.component.tsx&#39;;
+import { backupApp } from &#39;../../paf/plugins/settings/app/backup/backup&#39;;
+import { BACKUP_EXPORT_SHEET } from &#39;../../paf/plugins/settings/app/backup/backup-card&#39;;
+import { BackupShareSheet } from &#39;../../paf/plugins/settings/app/backup/backup-share.component.tsx&#39;;
+import { useShell } from &#39;../../paf/plugins/settings/app/context.tsx&#39;;
+import { SettingsPage } from &#39;../../paf/plugins/settings/app/rows/settings-page/settings.page.tsx&#39;;
+import type { MyChange, MyPart } from &#39;./app.models&#39;;
+import { SlotsCard } from &#39;./components/slots/slots.component.tsx&#39;;
+import type { MyState } from &#39;./start.tsx&#39;;
+import &#39;./skin.scss&#39;;
+
+const NOUN = { one: &#39;Layout&#39;, many: &#39;Layouts&#39; };
+
+export function App() {
+  const { page } = useShell&lt;MyPart, MyChange, MyState, never&gt;();
+  const card = useRef&lt;HTMLDivElement&gt;(null);
+  const backup = { app: backupApp(&#39;My Face&#39;, &#39;&lt;the face uuid&gt;&#39;), backup: { groups: [], local: [], holds: &#39;every setting&#39;, noun: NOUN } };
+  const settings = { id: &#39;settings&#39;, title: &#39;Settings&#39;, view: &lt;SettingsPage&lt;MyPart&gt; sections={page.sections} backup={backup} /&gt; };
+
+  return (
+    &lt;AppFrame&lt;MyState, never&gt;
+      name=&quot;My Face&quot;
+      noun={NOUN}
+      canStep={() =&gt; true}
+      watch={{ view: &lt;div&gt;the watch&lt;/div&gt;, pinned: false, card }}
+      home={&lt;SlotsCard /&gt;}
+      tabs={[
+        { page: null, label: &#39;Build&#39;, icon: &#39;build&#39; },
+        { page: &#39;settings&#39;, label: &#39;Settings&#39;, icon: &#39;settings&#39; },
+      ]}
+      pages={[settings]}
+      tabActions={(state, to) =&gt; (state.page === to ? [] : [{ type: &#39;page&#39;, page: to }])}
+      sheets={{ [BACKUP_EXPORT_SHEET]: BackupShareSheet }}
+    /&gt;
+  );
+}</code></pre>
+<ul>
+<li><strong><code>noun</code>:</strong> what the face calls a look, for the line a save gets when it leaves the face&#39;s part out.</li>
+<li><strong><code>canStep</code>:</strong> the rule Undo and Redo step by, the same one the reducer uses. A face holding a draft outside the history, such as an open editor, rests them.</li>
+<li><strong><code>tabs</code> and <code>pages</code>:</strong> a tab opens the page with its id, and <code>null</code> is home. <code>opensOn</code> names a tab&#39;s page to open on in place of home.</li>
+<li><strong><code>sheets</code>:</strong> the sheets by id, drawn over everything while the state&#39;s <code>sheet</code> names one. The Backup card opens <code>BACKUP_EXPORT_SHEET</code>.</li>
+</ul>
+<p>A face&#39;s own component reads and changes its part through <code>useFace</code>, and every change is one undo step:</p>
+<pre><code class="language-tsx">import { Section } from &#39;../../../../paf/plugins/settings/app/components/section/section.component.tsx&#39;;
+import { useFace } from &#39;../../../../paf/plugins/settings/app/context.tsx&#39;;
+import type { MyChange, MyPart } from &#39;../../app.models&#39;;
+import &#39;./slots.component.scss&#39;;
+
+export function SlotsCard() {
+  const { face, change } = useFace&lt;MyPart, MyChange&gt;();
+
+  return (
+    &lt;Section id=&quot;slots&quot; title=&quot;Slots&quot;&gt;
+      {face.slots.map((readout, slot) =&gt; (
+        &lt;button key={slot} type=&quot;button&quot; data-part=&quot;button&quot; onClick={() =&gt; change({ type: &#39;clear&#39;, slot })}&gt;
+          {readout || &#39;Empty&#39;}
+        &lt;/button&gt;
+      ))}
+    &lt;/Section&gt;
+  );
+}</code></pre>
+<p><code>SettingsPage</code> draws a card for each section it is handed, in the order <code>inSettingsOrder</code> in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/ec46261e0a9c516c558894f16f5a951634bb332c/src/plugins/settings/app/rows/settings-page/settings-order.ts" target="_blank" rel="noopener noreferrer"><code>settings-order.ts</code></a> gives, then the Backup card. A face hands it the sections its own pages do not draw.</p>
+<h2 id="what-the-plugin-gives-back">What the Plugin Gives Back</h2>
+<ul>
+<li><strong>The Store:</strong> <code>ShellProvider</code>, <code>useShell</code>, and <code>useFace</code> in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/ec46261e0a9c516c558894f16f5a951634bb332c/src/plugins/settings/app/context.tsx" target="_blank" rel="noopener noreferrer"><code>context.tsx</code></a>. Undo reaches back 50 changes and lasts as long as the page is open. Each change goes to the phone as it is made, one save at a time. The phone previews it on the watch, on a face with live preview, and commits it once the changes stop, as <a href="../../how/own-settings-page/#saving-and-the-commit">Saving and the Commit</a> covers.</li>
+<li><strong>The Hosts:</strong> <code>phoneHost</code> and <code>startOnPhone</code> for the phone&#39;s loader page, and <code>browserHost</code> for a page in a browser, which keeps the settings in <code>localStorage</code>, all under <code>app/host/</code>.</li>
+<li><strong>The Frame:</strong> <code>AppFrame</code>, with the tab bar, the status bar, the pushed page&#39;s back button, the sheets, and the toast, whose Undo takes back the change it names.</li>
+<li><strong>The Settings Rows:</strong> <code>SettingsRows</code> draws one section of the folded page, and <code>SettingsPage</code> the cards. A row&#39;s <code>visibleWhen</code> reads the values the next save writes, the face&#39;s own keys included. <code>ToggleRow</code> and <code>SelectRow</code> draw a row the face keeps in its own part, with a value and an <code>onChange</code>.</li>
+<li><strong>The Pieces:</strong> the section card, sheet, menu, tile palette, picture card, share sheet, size tabs, and switches under <code>app/components/</code>, the Pebble 64 palette and <code>ColourPicker</code> under <code>app/colour/</code>, and <code>ClearAll</code> for a section that places panels.</li>
+<li><strong>The Backup:</strong> the Backup card <code>SettingsPage</code> ends on, with export, import, and a summary of what a backup holds. The face&#39;s <code>BackupModel</code> names its groups, the keys that stay on this phone, and its <code>noun</code>.</li>
+</ul>
+<p><a href="#reference">Reference</a> lists what each part offers beyond these.</p>
+<h3 id="one-change-end-to-end">One Change, End to End</h3>
+<p>A tap on the face&#39;s own page is one change. The store runs it through the model, pushes the Doc it replaced onto the undo list, writes the new Doc, and sends it to the phone. Undo runs the same way with the Doc from the list:</p>
+<pre class="mermaid">sequenceDiagram
+  participant Page as the face&#39;s page
+  participant Store as the store
+  participant Model as FaceModel
+  participant Host as the host
+  participant Phone as the phone
+  participant Watch as the watch
+  Page-&gt;&gt;Store: change, a clear of slot 2
+  Store-&gt;&gt;Model: apply(face, change, settings)
+  Model--&gt;&gt;Store: the new part and its note
+  Store-&gt;&gt;Store: push the old Doc onto the undo list
+  Store--&gt;&gt;Page: redraw, with the note as a toast offering Undo
+  Store-&gt;&gt;Model: write(face, settings, handout)
+  Model--&gt;&gt;Store: the values by key
+  Store-&gt;&gt;Host: saveSettings(values)
+  Host-&gt;&gt;Phone: over the settings page bridge
+  Phone-&gt;&gt;Watch: a preview, on a face with live preview
+  Phone-&gt;&gt;Watch: the commit, 4 seconds after the last save
+  Page-&gt;&gt;Store: Undo on the toast
+  Store-&gt;&gt;Store: step back to the Doc before
+  Store-&gt;&gt;Host: saveSettings(values)</pre>
+<h2 id="saved-setups">Saved Setups</h2>
+<p>A face whose wearer saves several looks under names, and gives them the Day, Night, and Quiet Time jobs, builds on the plugin&#39;s setups library in <code>app/library/</code>. The face&#39;s part holds the setups, with an empty one as <code>null</code>, and the row each job names, as <code>SetupsPart</code> in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/ec46261e0a9c516c558894f16f5a951634bb332c/src/plugins/settings/app/library/setups.ts" target="_blank" rel="noopener noreferrer"><code>setups.ts</code></a> gives. It describes its setups with <code>SetupRules</code>:</p>
+<pre class="shiki site" style="background-color:var(--code-background);color:var(--code-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--code-token-keyword)">import</span><span style="color:var(--code-token-keyword)"> type</span><span style="color:var(--code-foreground)"> { SetupRules } </span><span style="color:var(--code-token-keyword)">from</span><span style="color:var(--code-token-string-expression)"> '../../paf/plugins/settings/app/library/setups'</span><span style="color:var(--code-foreground)">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--code-token-comment)">/** What one setup holds: the readout in each slot. */</span></span>
+<span class="line"><span style="color:var(--code-token-keyword)">export</span><span style="color:var(--code-token-keyword)"> interface</span><span style="color:var(--code-token-function)"> MyLook</span><span style="color:var(--code-foreground)"> {</span></span>
+<span class="line"><span style="color:var(--code-foreground)">  slots</span><span style="color:var(--code-token-keyword)">:</span><span style="color:var(--code-token-constant)"> string</span><span style="color:var(--code-foreground)">[];</span></span>
+<span class="line"><span style="color:var(--code-foreground)">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--code-token-comment)">// a setup code starts with a digit, so the 1 doubles as the code's version</span></span>
+<span class="line"><span style="color:var(--code-token-keyword)">const</span><span style="color:var(--code-token-function)"> decode</span><span style="color:var(--code-token-keyword)"> =</span><span style="color:var(--code-foreground)"> (code</span><span style="color:var(--code-token-keyword)">:</span><span style="color:var(--code-token-constant)"> string</span><span style="color:var(--code-foreground)">)</span><span style="color:var(--code-token-keyword)">:</span><span style="color:var(--code-token-function)"> MyLook</span><span style="color:var(--code-token-keyword)"> |</span><span style="color:var(--code-token-constant)"> null</span><span style="color:var(--code-token-keyword)"> =></span><span style="color:var(--code-foreground)"> (</span><span style="color:var(--code-token-constant)">code</span><span style="color:var(--code-token-function)">.startsWith</span><span style="color:var(--code-foreground)">(</span><span style="color:var(--code-token-string-expression)">'1:'</span><span style="color:var(--code-foreground)">) </span><span style="color:var(--code-token-keyword)">?</span><span style="color:var(--code-foreground)"> { slots</span><span style="color:var(--code-token-keyword)">:</span><span style="color:var(--code-token-constant)"> code</span><span style="color:var(--code-token-function)">.slice</span><span style="color:var(--code-foreground)">(</span><span style="color:var(--code-token-constant)">2</span><span style="color:var(--code-foreground)">)</span><span style="color:var(--code-token-function)">.split</span><span style="color:var(--code-foreground)">(</span><span style="color:var(--code-token-string-expression)">','</span><span style="color:var(--code-foreground)">) } </span><span style="color:var(--code-token-keyword)">:</span><span style="color:var(--code-token-constant)"> null</span><span style="color:var(--code-foreground)">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--code-token-keyword)">export</span><span style="color:var(--code-token-keyword)"> const</span><span style="color:var(--code-token-constant)"> SETUP_RULES</span><span style="color:var(--code-token-keyword)">:</span><span style="color:var(--code-token-function)"> SetupRules</span><span style="color:var(--code-foreground)">&#x3C;</span><span style="color:var(--code-token-function)">MyLook</span><span style="color:var(--code-foreground)">> </span><span style="color:var(--code-token-keyword)">=</span><span style="color:var(--code-foreground)"> {</span></span>
+<span class="line"><span style="color:var(--code-foreground)">  faceName</span><span style="color:var(--code-token-keyword)">:</span><span style="color:var(--code-token-string-expression)"> 'My Face'</span><span style="color:var(--code-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--code-foreground)">  count</span><span style="color:var(--code-token-keyword)">:</span><span style="color:var(--code-token-constant)"> 5</span><span style="color:var(--code-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--code-foreground)">  nameMax</span><span style="color:var(--code-token-keyword)">:</span><span style="color:var(--code-token-constant)"> 16</span><span style="color:var(--code-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--code-token-function)">  encode</span><span style="color:var(--code-token-keyword)">:</span><span style="color:var(--code-foreground)"> (look) </span><span style="color:var(--code-token-keyword)">=></span><span style="color:var(--code-token-string-expression)"> '1:'</span><span style="color:var(--code-token-keyword)"> +</span><span style="color:var(--code-token-constant)"> look</span><span style="color:var(--code-token-function)">.</span><span style="color:var(--code-token-constant)">slots</span><span style="color:var(--code-token-function)">.join</span><span style="color:var(--code-foreground)">(</span><span style="color:var(--code-token-string-expression)">','</span><span style="color:var(--code-foreground)">)</span><span style="color:var(--code-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--code-foreground)">  decode</span><span style="color:var(--code-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--code-foreground)">  starters</span><span style="color:var(--code-token-keyword)">:</span><span style="color:var(--code-foreground)"> [{ id</span><span style="color:var(--code-token-keyword)">:</span><span style="color:var(--code-token-string-expression)"> 'weather'</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-foreground)"> name</span><span style="color:var(--code-token-keyword)">:</span><span style="color:var(--code-token-string-expression)"> 'Weather'</span><span style="color:var(--code-foreground)"> }]</span><span style="color:var(--code-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--code-token-function)">  starterLook</span><span style="color:var(--code-token-keyword)">:</span><span style="color:var(--code-foreground)"> (id) </span><span style="color:var(--code-token-keyword)">=></span><span style="color:var(--code-foreground)"> (id </span><span style="color:var(--code-token-keyword)">===</span><span style="color:var(--code-token-string-expression)"> 'weather'</span><span style="color:var(--code-token-keyword)"> ?</span><span style="color:var(--code-foreground)"> { slots</span><span style="color:var(--code-token-keyword)">:</span><span style="color:var(--code-foreground)"> [</span><span style="color:var(--code-token-string-expression)">'temp'</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-token-string-expression)"> 'wind'</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-token-string-expression)"> 'rain'</span><span style="color:var(--code-foreground)">] } </span><span style="color:var(--code-token-keyword)">:</span><span style="color:var(--code-token-constant)"> null</span><span style="color:var(--code-foreground)">)</span><span style="color:var(--code-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--code-token-function)">  copyLook</span><span style="color:var(--code-token-keyword)">:</span><span style="color:var(--code-foreground)"> (look) </span><span style="color:var(--code-token-keyword)">=></span><span style="color:var(--code-foreground)"> ({ slots</span><span style="color:var(--code-token-keyword)">:</span><span style="color:var(--code-foreground)"> [</span><span style="color:var(--code-token-keyword)">...</span><span style="color:var(--code-token-constant)">look</span><span style="color:var(--code-foreground)">.slots] })</span><span style="color:var(--code-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--code-token-function)">  nameOf</span><span style="color:var(--code-token-keyword)">:</span><span style="color:var(--code-foreground)"> (look) </span><span style="color:var(--code-token-keyword)">=></span><span style="color:var(--code-token-constant)"> look</span><span style="color:var(--code-foreground)">.slots[</span><span style="color:var(--code-token-constant)">0</span><span style="color:var(--code-foreground)">] </span><span style="color:var(--code-token-keyword)">||</span><span style="color:var(--code-token-string-expression)"> 'Empty'</span><span style="color:var(--code-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--code-token-function)">  fullNameOf</span><span style="color:var(--code-token-keyword)">:</span><span style="color:var(--code-foreground)"> (look) </span><span style="color:var(--code-token-keyword)">=></span><span style="color:var(--code-token-constant)"> look</span><span style="color:var(--code-token-function)">.</span><span style="color:var(--code-token-constant)">slots</span><span style="color:var(--code-token-function)">.join</span><span style="color:var(--code-foreground)">(</span><span style="color:var(--code-token-string-expression)">', '</span><span style="color:var(--code-foreground)">)</span><span style="color:var(--code-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--code-foreground)">  readPasted</span><span style="color:var(--code-token-keyword)">:</span><span style="color:var(--code-foreground)"> decode</span><span style="color:var(--code-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--code-foreground)">};</span></span></code></pre>
+<p><strong>Setup Codes.</strong> <code>encode</code> and <code>decode</code> turn a look into the short text the watch wears and the wearer shares, and back. A code starts with a digit, since the job with no setup sends a dash. <code>readPasted</code> reads a pasted code corrected as the watch would draw it, which is <code>decode</code> when the watch draws every code as written.</p>
+<p><strong>The Library.</strong> <code>readSetups</code> in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/ec46261e0a9c516c558894f16f5a951634bb332c/src/plugins/settings/app/library/setup-library.ts" target="_blank" rel="noopener noreferrer"><code>setup-library.ts</code></a> reads the saved library back into the face&#39;s setups, emptying a row whose code does not read, and <code>libraryText</code> and <code>writeLibraryWithDay</code> write it. When the phone lost the library, <code>readSetups</code> brings the Night and Quiet Time setups back from the codes the watch still holds, and <code>placeDayLook</code> finds the Day setup for the look the face reads from its ordinary keys.</p>
+<p><strong>The Pill and the Sheet.</strong> The frame&#39;s <code>pill</code> is <code>&lt;SetupsPill rules={SETUP_RULES} /&gt;</code>, and the face spreads <code>setupSheets(SETUP_RULES)</code> into its <code>sheets</code>. The sheet renames, gives jobs, starts from a starter, copies, clears, imports, and exports. Each is a <code>SetupChange</code> the face&#39;s <code>apply</code> hands to <code>applySetupChange</code> when <code>isSetupChange</code> says so, and <code>offersUndo</code> is true for the types in <code>SETUP_TAKES_AWAY</code>. The sheet draws the page&#39;s Saved Setups rows under Use For, so the night schedule sits beside the job it decides.</p>
+<p><strong>The Open Setup.</strong> Which setup the page edits is page state, so opening one takes no undo step. A face keeps <code>OpenState</code> beside the shell&#39;s fields, starts it with <code>startOpen</code>, answers <code>OpenAction</code> with <code>reduceOpen</code>, and passes <code>openAfter</code> as the reducer&#39;s <code>after</code>, so an undo opens the setup it changed. A face with Plugin panels gets all of that and the plugin pages&#39; state from <code>setupsPage</code> in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/ec46261e0a9c516c558894f16f5a951634bb332c/src/plugins/settings/app/plugins/setups-page.ts" target="_blank" rel="noopener noreferrer"><code>setups-page.ts</code></a>, which takes the face&#39;s model, its setup count, and the page it opens on, and gives <code>reduce</code> and <code>start</code>.</p>
+<h2 id="plugin-panels">Plugin Panels</h2>
+<p>A face whose phone code passes <code>readings.with({ pluginPanels: true })</code> lets the wearer build panels from the Pebble app&#39;s plugins and complications, and the plugin draws the tab and the editor for them. The page needs the readings rows <code>pluginPanelRows()</code> gives in its <code>config.ts</code>, as <a href="../../how/readings-store/#building-plugin-panels">Building Plugin Panels</a> covers. The face&#39;s part then holds the Plugin panel library and the three jobs, as <code>PluginFace</code> in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/ec46261e0a9c516c558894f16f5a951634bb332c/src/plugins/settings/app/plugins/ports.ts" target="_blank" rel="noopener noreferrer"><code>ports.ts</code></a> names them.</p>
+<p><strong>The Tab and the Editor.</strong> <code>pluginsPage()</code> in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/ec46261e0a9c516c558894f16f5a951634bb332c/src/plugins/settings/app/plugins/plugins.page.tsx" target="_blank" rel="noopener noreferrer"><code>plugins.page.tsx</code></a> is the Plugins &amp; Complications tab&#39;s page, for the frame&#39;s <code>pages</code>, and <code>pluginEditorCover</code> is the editor as the frame&#39;s <code>cover</code>. <code>PickSheet</code> is the picker, listed under <code>PICK_SHEET</code>, and <code>panelShare</code> makes the library&#39;s import and export sheets. <code>pluginTabActions</code> and <code>pluginCanStep</code> are the frame&#39;s <code>tabActions</code> and <code>canStep</code> for a face with the editor, so a tab closes it first and Undo rests while a panel is open in it.</p>
+<p><strong>The Ports.</strong> The pages ask the face everything they cannot know, such as the panel sizes it takes, how big each draws, where a new panel lands, and how it previews, through a <code>PluginPorts</code> object. The face puts it on the page with <code>PluginsProvider</code>, and <code>pluginStoreOf</code> reads the plugin pages&#39; fields out of a face on the shell&#39;s store. <code>controls</code> turns off the editor&#39;s Header, Border, Colours, Style, or Gauges for a face that draws every panel in its own look.</p>
+<p><strong>Numbered Panels.</strong> A face whose looks save each panel as a cell naming its watch number, such as a grid cell or a slot&#39;s pick, gets its library rules from <code>numberedPanels</code> in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/ec46261e0a9c516c558894f16f5a951634bb332c/src/plugins/settings/app/plugins/numbered-panels.ts" target="_blank" rel="noopener noreferrer"><code>numbered-panels.ts</code></a>. The face passes <code>PanelLists</code>, which say how a cell names a number and where its part keeps its lists, and gets back <code>applyLibrary</code> for the library changes, <code>readPanels</code> and <code>writePanels</code> for its model&#39;s read and write of the three Plugin panel stores, and <code>layoutIds</code> for its <code>layouts</code> port.</p>
+<p><a href="#plugin-panel-details">Plugin Panel Details</a> lists the rest. The shell never imports the plugin pages, so a face with no Plugin panels never bundles the editor.</p>
+<h2 id="skinning">Skinning</h2>
+<p>The shell&#39;s styles read <code>--sa-*</code> custom properties, set with plain defaults on <code>:root</code> in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/ec46261e0a9c516c558894f16f5a951634bb332c/src/plugins/settings/app/app.component.scss" target="_blank" rel="noopener noreferrer"><code>app.component.scss</code></a>. A face&#39;s skin sets its own over them on <code>:root</code>:</p>
+<pre><code class="language-scss">:root {
+  --sa-page: #000000;
+  --sa-card: #101010;
+  --sa-accent: #ffaa00;
+  --sa-on-accent: #000000;
+  --sa-font-display: &#39;My Display&#39;, var(--sa-font);
+}</code></pre>
+<p>A token whose default follows another, such as <code>--sa-on-warn</code> following <code>--sa-page</code>, follows only a change made on <code>:root</code>.</p>
+<p>The shell marks its pieces with <code>data-part</code>, and a skin styles those rather than the class names, which stay private. <a href="https://github.com/AKlitbo/pebble-app-framework/blob/ec46261e0a9c516c558894f16f5a951634bb332c/src/plugins/settings/app/parts.ts" target="_blank" rel="noopener noreferrer"><code>parts.ts</code></a> lists every part as <code>PARTS</code>, and renaming one is a framework major:</p>
+<pre><code class="language-scss">[data-part=&#39;tab&#39;] {
+  text-transform: uppercase;
+}
+
+[data-part=&#39;button&#39;][data-tone=&#39;danger&#39;] {
+  border-color: var(--sa-danger-line);
+}</code></pre>
+<p>A button that wipes something out carries <code>data-tone=&quot;danger&quot;</code>. The save state carries its tone as <code>ok</code>, <code>busy</code>, <code>warning</code>, or <code>danger</code>, and the alert strip as <code>warning</code> or <code>danger</code>. A skin&#39;s font file comes through the host like a picture, so the face serves it through <code>settingsPage.assets</code> and names it in the <code>skin</code> it passes <code>startSettingsApp</code>. <a href="#tokens">Tokens</a>, <a href="#parts">Parts</a>, and <a href="#fonts">Fonts</a> list them all.</p>
+<p><strong>Checking a Skin.</strong> <code>checkSkin</code> in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/ec46261e0a9c516c558894f16f5a951634bb332c/src/plugins/settings/app/testing/skin.ts" target="_blank" rel="noopener noreferrer"><code>skin.ts</code></a> works out the contrast of every pair the shell draws as text and every control edge over the face&#39;s tokens, and returns a line for each pair under its minimum. A face&#39;s skin spec expects it to return none. <code>checkPageKeys</code> in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/ec46261e0a9c516c558894f16f5a951634bb332c/src/plugins/settings/app/testing/page-keys.ts" target="_blank" rel="noopener noreferrer"><code>page-keys.ts</code></a> lists every row of the folded page that the app does not draw, the face does not keep, and its model does not write, so a setting added to <code>config.ts</code> cannot go missing from the page.</p>
+<h2 id="trying-it-in-a-browser">Trying It in a Browser</h2>
+<p>The plugin&#39;s two tools build the app as a page Chrome opens, on the browser host:</p>
+<pre class="shiki site" style="background-color:var(--code-background);color:var(--code-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--code-token-function)">paf</span><span style="color:var(--code-token-string)"> tool</span><span style="color:var(--code-token-string)"> my-face</span><span style="color:var(--code-token-string)"> settings-dev</span><span style="color:var(--code-foreground)"> [--out </span><span style="color:var(--code-token-keyword)">&#x3C;</span><span style="color:var(--code-token-string)">folde</span><span style="color:var(--code-foreground)">r</span><span style="color:var(--code-token-keyword)">></span><span style="color:var(--code-token-string)">]</span><span style="color:var(--code-foreground)"> [--watch]</span></span>
+<span class="line"><span style="color:var(--code-token-function)">paf</span><span style="color:var(--code-token-string)"> tool</span><span style="color:var(--code-token-string)"> my-face</span><span style="color:var(--code-token-string)"> settings-site</span><span style="color:var(--code-foreground)"> [face...] [--out </span><span style="color:var(--code-token-keyword)">&#x3C;</span><span style="color:var(--code-foreground)">folder</span><span style="color:var(--code-token-keyword)">></span><span style="color:var(--code-foreground)">] [--serve] [--port </span><span style="color:var(--code-token-keyword)">&#x3C;</span><span style="color:var(--code-foreground)">port</span><span style="color:var(--code-token-keyword)">></span><span style="color:var(--code-foreground)">] [--base </span><span style="color:var(--code-token-keyword)">&#x3C;</span><span style="color:var(--code-foreground)">path</span><span style="color:var(--code-token-keyword)">></span><span style="color:var(--code-foreground)">]</span></span></code></pre>
+<p>Both read <code>src/settings-app/app.ts</code> for the app and <code>src/pkjs/config.ts</code> for the settings page, and bundle with the same esbuild plugins as the phone build.</p>
+<ul>
+<li><strong><code>settings-dev</code></strong> writes the page into <code>targets/settings-dev/my-face/</code> in the unit, on a made up phone with a few plugins and complication picks, and adds a Watch Log of every save. <code>?platform=gabbro</code> opens it as the round watch, and <code>?fail=1</code> fails every save. <code>--watch</code> builds again on each change to the app or the appinfo.</li>
+<li><strong><code>settings-site</code></strong> builds each face named for a settings site that keeps the settings in the visitor&#39;s browser, under <code>targets/settings-site/</code> unless <code>--out</code> says otherwise. <code>--serve</code> serves it on port 8080, or <code>--port</code>, under <code>--base</code>, the way GitHub Pages serves a repo&#39;s site.</li>
+</ul>
+<p><a href="../../paf/commands/#paf-tool">paf tool</a> covers running a plugin&#39;s tool.</p>
+<h2 id="reference">Reference</h2>
+<h3 id="the-plugins-files">The Plugin&#39;s Files</h3>
+<p>A face imports from <code>app/</code>, and the browser tools are in <code>dev/</code>. A face imports a view by its full name, such as <code>paf/plugins/settings/app/components/sheet/sheet.component.tsx</code>, as <a href="#laying-out-the-app">Laying Out the App</a> covers.</p>
+<pre class="mermaid">flowchart TD
+  start[&quot;start.tsx: opens the page&quot;] --&gt; host[&quot;host/: phone and browser&quot;]
+  start --&gt; context[&quot;context.tsx: the store on the page&quot;]
+  start --&gt; rows[&quot;rows/: settings rows and page&quot;]
+  context --&gt; store[&quot;store/: Doc, undo, live save&quot;]
+  store --&gt; data[&quot;plugins/ data layer&quot;]
+  host --&gt; data
+  frame[&quot;app.component.tsx: AppFrame&quot;] --&gt; components[&quot;components/ and colour/&quot;]
+  frame --&gt; context
+  rows --&gt; components
+  rows --&gt; backup[&quot;backup/: the Backup card&quot;]
+  library[&quot;library/: jobs and setups&quot;] --&gt; components
+  plugins[&quot;plugins/ pages: tab, editor, picker&quot;] --&gt; frame
+  plugins --&gt; rows</pre>
+<p>An arrow is an import. The shell reaches into <code>plugins/</code> only for its data layer, so a face with no Plugin panels never bundles the editor. <code>app/imports.spec.ts</code> also keeps the app off everything outside itself and the framework&#39;s <code>ts/</code>.</p>
+<h3 id="the-store-the-frame-and-the-rows">The Store, the Frame, and the Rows</h3>
+<ul>
+<li><strong><code>readChoice</code>, <code>readText</code></strong> in <code>store/values.ts</code>: Read a face&#39;s own keys by the phone&#39;s rule. A choice past its count, or kept as text other than digits, reads as the watch&#39;s default. An empty text stays empty.</li>
+<li><strong><code>opensOn</code>:</strong> A page for <code>AppFrame</code> to open on in place of home. It sits at the bottom of the history, and the face&#39;s start state opens on it too.</li>
+<li><strong><code>components/</code>:</strong> <code>Section</code>, <code>Sheet</code>, <code>Page</code>, <code>Toast</code>, <code>MoreMenu</code>, <code>ShareSheet</code>, <code>TilePalette</code>, <code>PictureCard</code>, <code>SizeTabs</code>, and <code>Flag</code>. A <code>Sheet</code> marked <code>roomy</code> runs wider than the column on a phone on its side, and a <code>TilePalette</code> handed no sizes draws no size tabs.</li>
+<li><strong><code>ClearAll</code></strong> in <code>components/section/</code>: The <code>action</code> for a section that places panels. It rests while the look is empty, and its toast is <code>libraryNotes(noun).clearedAll</code>.</li>
+<li><strong><code>GROUP_ICONS</code></strong> in <code>components/tile-palette/group-icons.ts</code>: The palette chip drawings most faces share.</li>
+<li><strong><code>visibleWhen</code>:</strong> Reads the values the next save writes, the face&#39;s own keys included. Rows a change brings out scroll into view, and <code>rowsRevealed</code> names them.</li>
+<li><strong><code>pluginKinds</code>:</strong> Where each plugin kind stands and the store plugin it suggests, ready for <code>pluginWarnings</code>.</li>
+<li><strong><code>inverted</code>:</strong> A toggle item marked so shows the other way round from the value it saves. Clay ignores the mark.</li>
+</ul>
+<h3 id="backup-details">Backup Details</h3>
+<ul>
+<li><strong><code>BackupModel</code></strong> in <code>app/backup/backup.ts</code>: The face&#39;s <code>groups</code>, the <code>local</code> keys that stay on this phone, <code>holds</code> for the card&#39;s words, and its <code>noun</code>.</li>
+<li><strong><code>read</code>:</strong> Only for a face whose import reads differently from a fresh open.</li>
+<li><strong><code>refuse</code>:</strong> Why a group cannot go in, which turns the backup away ahead of the library checks.</li>
+<li><strong><code>library: { looks }</code>:</strong> Names the key the library&#39;s looks are saved under. The backup files the library with that group, drops each panel&#39;s pick stamp, and starts a fresh readings handout when the group is taken.</li>
+<li><strong><code>libraryError</code>:</strong> Refuses a library missing beside its looks, past <code>LIBRARY_BYTES_MAX</code>, unreadable, from a newer face, or holding two panels under one id.</li>
+<li><strong><code>BACKUP_BYTES_MAX</code>:</strong> The most a pasted backup takes. Plugin panels pasted there get <code>PANELS_NOT_A_BACKUP</code>.</li>
+<li><strong><code>backupHas</code>, <code>backupApp</code>:</strong> The summary&#39;s count, and the card&#39;s <code>app</code> from the face&#39;s name and uuid.</li>
+</ul>
+<h3 id="setup-details">Setup Details</h3>
+<ul>
+<li><strong><code>pillWords</code>, <code>exportCode</code>:</strong> Words the pill adds after its jobs, and the code an export hands over. A setup code leaves its Plugin panels behind.</li>
+<li><strong><code>setupName</code>:</strong> A setup&#39;s short name, for the ports&#39; <code>layoutName</code>. <code>setupRows</code> finds the Saved Setups rows.</li>
+<li><strong><code>placeDayLook</code>:</strong> Finds the Day setup with the face&#39;s <code>sameLook</code>, and names any setup it wrote over as <code>replaced</code>. <code>writeLibraryWithDay</code>, <code>libraryText</code>, and <code>jobCode</code> write the library back.</li>
+<li><strong><code>stepEntry</code></strong> in <code>open-setup.ts</code>: The open setup&#39;s rule for a list by another name.</li>
+<li><strong>The Library Sheet:</strong> Holds back Name and Use For on an empty entry and Clear on the Day entry, each with a line saying why. Clear empties an entry whole.</li>
+<li><strong><code>library-words.ts</code>:</strong> <code>libraryNotes</code> gives the toasts, <code>fillFirst</code> and <code>dayNotCleared</code> the sheet&#39;s refusals, and <code>entryShareWords</code> one entry&#39;s sharing words.</li>
+</ul>
+<h3 id="plugin-panel-details">Plugin Panel Details</h3>
+<ul>
+<li><strong><code>panelShare</code></strong> in <code>panel-share.component.tsx</code>: One share sheet for the library, listed under both <code>import</code> and <code>export</code>. <code>panelShareWords</code> words it in the face&#39;s <code>noun</code> for panels.</li>
+<li><strong><code>controls</code>:</strong> <code>header: &#39;text&#39;</code> offers a Label kept in <code>ownText</code> in place of the Header switch, and <code>withControls</code> sets the turned off controls to their defaults on panels the face brings in.</li>
+<li><strong><code>pluginAction</code>:</strong> Steps the face&#39;s own fields after a plugin page action, for a face on <code>setupsPage</code>.</li>
+<li><strong><code>page-state.ts</code>:</strong> <code>startPluginPage</code>, <code>reducePluginPage</code>, <code>pluginPageAfter</code>, and <code>editorGone</code> keep the plugin pages&#39; state beside the face&#39;s, for a face off <code>setupsPage</code>.</li>
+<li><strong><code>tabs.ts</code>:</strong> <code>waitingPicks</code> with <code>withPluginsBadge</code> for the Plugins tab&#39;s count.</li>
+<li><strong><code>library-edits.ts</code>:</strong> <code>savePanel</code>, <code>savePlace</code>, <code>tilePanel</code>, <code>secondCopy</code>, <code>duplicatePanel</code>, and <code>deletePanel</code>, for a face off <code>numberedPanels</code>.</li>
+<li><strong><code>FollowsCard</code>:</strong> The card a placed panel&#39;s sheet leads with, with an Edit button when the face passes <code>onEdit</code>.</li>
+<li><strong><code>panelReason</code>, <code>placedLine</code>, <code>readPanelImport</code>:</strong> The words for a panel that cannot show, the toast for one placed out of sight, and pasted panels read in. A backup pasted there gets <code>BACKUP_NOT_PANELS</code>.</li>
+</ul>
+<h3 id="drag-pictures-and-tap-targets">Drag, Pictures, and Tap Targets</h3>
+<ul>
+<li><strong><code>drag/pointer.ts</code>:</strong> The drag pointer, with its arm distance and touch hold.</li>
+<li><strong><code>pictures/</code>:</strong> Pictures loaded by name, and palette PNGs painted from a colour table.</li>
+<li><strong><code>spotTarget</code></strong> in <code>target.ts</code>: Grows a spot smaller than a finger to a 44 px tap target.</li>
+</ul>
+<h3 id="tokens">Tokens</h3>
+<p><code>app/app.component.scss</code> lists every token with its default. A full skin sets nearly all of them.</p>
+<table>
+<thead>
+<tr>
+<th align="left">Tokens</th>
+<th align="left">What They Set</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>--sa-page</code>, <code>--sa-card</code>, <code>--sa-panel</code>, <code>--sa-inset</code>, <code>--sa-raise</code>, <code>--sa-raise-press</code></td>
+<td align="left">The page and the fills on it. The accent needs 3 to 1 on <code>--sa-page</code></td>
+</tr>
+<tr>
+<td align="left"><code>--sa-strip</code></td>
+<td align="left">The ground under words drawn on the page</td>
+</tr>
+<tr>
+<td align="left"><code>--sa-line</code>, <code>--sa-line-control</code></td>
+<td align="left">Edges, and the edges of fields and outlined buttons</td>
+</tr>
+<tr>
+<td align="left"><code>--sa-ink</code>, <code>--sa-ink-2</code>, <code>--sa-ink-muted</code>, <code>--sa-ink-off</code>, <code>--sa-picked</code></td>
+<td align="left">Text, captions, controls out of use, and a row&#39;s value</td>
+</tr>
+<tr>
+<td align="left"><code>--sa-accent</code>, <code>--sa-accent-press</code>, <code>--sa-accent-tint</code>, <code>--sa-edited-tint</code>, <code>--sa-on-accent</code></td>
+<td align="left">The accent and what sits on it</td>
+</tr>
+<tr>
+<td align="left"><code>--sa-accent-ink</code>, <code>--sa-caret</code></td>
+<td align="left">The accent as words, for a dark accent, and a select&#39;s arrow as a picture</td>
+</tr>
+<tr>
+<td align="left"><code>--sa-info-line</code>, <code>--sa-info-tint</code></td>
+<td align="left">A note that only informs</td>
+</tr>
+<tr>
+<td align="left"><code>--sa-warn</code>, <code>--sa-warn-tint</code>, <code>--sa-danger-line</code>, <code>--sa-danger-ink</code>, <code>--sa-on-warn</code>, <code>--sa-on-danger</code></td>
+<td align="left">Warnings, wipes, and words on their blocks</td>
+</tr>
+<tr>
+<td align="left"><code>--sa-backdrop</code></td>
+<td align="left">What lies over the page, such as a faint grid</td>
+</tr>
+<tr>
+<td align="left"><code>--sa-font</code>, <code>--sa-font-display</code>, <code>--sa-mono</code></td>
+<td align="left">Body text, headings and buttons, and the import box</td>
+</tr>
+<tr>
+<td align="left"><code>--sa-radius-card</code>, <code>--sa-radius-control</code>, <code>--sa-radius-chip</code>, <code>--sa-head-case</code></td>
+<td align="left">Corners, and a header block&#39;s case</td>
+</tr>
+<tr>
+<td align="left"><code>--sa-tab-bar-height</code>, <code>--sa-tab-gap</code></td>
+<td align="left">The bottom bar&#39;s height and the gap between tabs</td>
+</tr>
+<tr>
+<td align="left"><code>--sa-tile-name-inset</code></td>
+<td align="left">Room beside a palette tile&#39;s name, for round tiles</td>
+</tr>
+</tbody></table>
+<p><code>--sa-strip</code> has no default. Unset, the opening line and the editor&#39;s readings bar let the page show through, and the alert strip falls back on <code>--sa-page</code>, since it covers what scrolls under the bars.</p>
+<h3 id="parts">Parts</h3>
+<table>
+<thead>
+<tr>
+<th align="left">Parts</th>
+<th align="left">What They Mark</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>title-area</code>, <code>title-bar</code>, <code>title-label</code></td>
+<td align="left">The title</td>
+</tr>
+<tr>
+<td align="left"><code>status-bar</code>, <code>undo</code>, <code>redo</code>, <code>save-state</code>, <code>status-alert</code></td>
+<td align="left">The top bar and the strip under it</td>
+</tr>
+<tr>
+<td align="left"><code>library-pill</code>, <code>library-name</code>, <code>library-jobs</code>, <code>library-caret</code>, <code>library-tab</code>, <code>starter-heading</code>, <code>starter-help</code></td>
+<td align="left">The library pill and sheet</td>
+</tr>
+<tr>
+<td align="left"><code>set-in-title</code></td>
+<td align="left">A title set into a card</td>
+</tr>
+<tr>
+<td align="left"><code>app</code>, <code>page-column</code>, <code>page-back</code></td>
+<td align="left">The frame, a page&#39;s column, and back</td>
+</tr>
+<tr>
+<td align="left"><code>section</code>, <code>section-head</code>, <code>section-label</code>, <code>section-badge</code>, <code>card</code>, <code>page-head</code>, <code>page-label</code></td>
+<td align="left">A section card and a pushed page&#39;s head</td>
+</tr>
+<tr>
+<td align="left"><code>tab-bar</code>, <code>tab</code>, <code>tab-number</code>, <code>tab-icon</code>, <code>tab-badge</code></td>
+<td align="left">The bottom bar</td>
+</tr>
+<tr>
+<td align="left"><code>button</code>, <code>button-primary</code>, <code>chip</code>, <code>select</code>, <code>text-field</code>, <code>reset-button</code>, <code>search-button</code>, <code>more-button</code></td>
+<td align="left">The controls</td>
+</tr>
+<tr>
+<td align="left"><code>switch</code>, <code>switch-track</code>, <code>switch-word</code>, <code>tick</code>, <code>tick-box</code></td>
+<td align="left">A switch and a backup checkbox</td>
+</tr>
+<tr>
+<td align="left"><code>row-name</code>, <code>row-heading</code>, <code>row-link</code>, <code>picked-place</code></td>
+<td align="left">A settings row</td>
+</tr>
+<tr>
+<td align="left"><code>palette-sizes</code>, <code>size-tab</code>, <code>tab-box</code>, <code>tile</code>, <code>tile-name</code>, <code>tile-picked</code></td>
+<td align="left">The tile palette</td>
+</tr>
+<tr>
+<td align="left"><code>size-tabs</code>, <code>size-tabs-tab</code>, <code>size-tabs-mark</code>, <code>size-tabs-note</code>, <code>flag</code>, <code>flag-track</code></td>
+<td align="left">A panel&#39;s size tabs and switches</td>
+</tr>
+<tr>
+<td align="left"><code>area-tabs</code>, <code>area-tabs-tab</code>, <code>size-chip</code>, <code>size-chip-key</code>, <code>header-chip</code>, <code>editor-foot</code></td>
+<td align="left">The Plugins page and editor</td>
+</tr>
+<tr>
+<td align="left"><code>colour-tabs</code>, <code>colour-tabs-tab</code></td>
+<td align="left">The colour picker&#39;s tabs</td>
+</tr>
+<tr>
+<td align="left"><code>picture-card</code>, <code>picture-card-shot</code>, <code>picture-card-name</code></td>
+<td align="left">A picture card</td>
+</tr>
+<tr>
+<td align="left"><code>sheet</code>, <code>sheet-head</code>, <code>sheet-label</code>, <code>sheet-close</code>, <code>toast</code>, <code>toast-button</code></td>
+<td align="left">A sheet and the toast</td>
+</tr>
+</tbody></table>
+<h3 id="fonts">Fonts</h3>
+<p>The face serves a font file through <code>settingsPage.assets</code>, such as <code>&quot;fonts&quot;: &quot;src/settings-app/fonts&quot;</code>, and names it in the <code>skin</code> it passes to <code>startSettingsApp</code>:</p>
+<pre class="shiki site" style="background-color:var(--code-background);color:var(--code-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--code-foreground)">skin</span><span style="color:var(--code-token-punctuation)">:</span><span style="color:var(--code-foreground)"> { fonts</span><span style="color:var(--code-token-punctuation)">:</span><span style="color:var(--code-foreground)"> [{ family</span><span style="color:var(--code-token-keyword)">:</span><span style="color:var(--code-token-string-expression)"> 'My Display'</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-foreground)"> asset</span><span style="color:var(--code-token-keyword)">:</span><span style="color:var(--code-token-string-expression)"> 'fonts/my-display.woff2'</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-foreground)"> weight</span><span style="color:var(--code-token-keyword)">:</span><span style="color:var(--code-token-constant)"> 600</span><span style="color:var(--code-foreground)"> }] }</span><span style="color:var(--code-token-punctuation)">,</span></span></code></pre>
+<p>A site fetches it beside the page and a phone hands it over the bridge, with the next family standing in until it lands.</p>
+</div>
+          <nav class="page-steps" aria-label="Previous and next pages">
+<a class="page-step page-step-prev" rel="prev" href="../../how/dev-plugin/"><span>Previous</span>The Dev Plugin</a>
+<a class="page-step page-step-next" rel="next" href="../../how/c-specs/"><span>Next</span>C Specs</a>
+</nav>
+        </main>
+      </div>
+
+      <footer class="site-foot">
+  <div class="foot-cols">
+    <div class="foot-col">
+      <div class="section-label">Project</div>
+      <a href="../../changelog/"><span>Changelog</span><span>CHANGELOG.md</span></a>
+      <a href="../../notices/"><span>Third-Party Notices</span><span>NOTICES.md</span></a>
+      <a href="https://aklitbo.github.io/pebble-watchface-configuration/" target="_blank" rel="noopener noreferrer"
+        ><span>Settings Site</span><span>pebble-watchface-configuration ↗</span></a
+      >
+    </div>
+    <div class="foot-col">
+      <div class="section-label">Licence Options (Choose One)</div>
+      <a href="../../licences/agpl-3.0-or-later/"><span>GNU Affero GPL</span><span>3.0-or-later</span></a>
+      <a href="../../licences/polyform-noncommercial-1.0.0/"><span>PolyForm Noncommercial</span><span>1.0.0</span></a>
+    </div>
+  </div>
+  <div class="foot-base">
+    <a href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">AKlitbo/pebble-app-framework</a>
+    <span>v9.1.0 · v9.1.0 @ ec46261 · built 2027-01-01</span>
+  </div>
+</footer>
+
+    </div>
+  </body>
+</html>

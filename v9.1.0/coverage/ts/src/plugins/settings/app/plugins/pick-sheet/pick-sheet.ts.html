@@ -1,0 +1,749 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <title>Code coverage report for src/plugins/settings/app/plugins/pick-sheet/pick-sheet.ts</title>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../../../../../../prettify.css" />
+    <link rel="stylesheet" href="../../../../../../base.css" />
+    <link rel="shortcut icon" type="image/x-icon" href="../../../../../../favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="../../../../../../theme.js"></script>
+    <style type='text/css'>
+        .coverage-summary .sorter {
+            background-image: url(../../../../../../sort-arrow-sprite.png);
+        }
+    </style>
+<!-- site-bar head -->
+<link rel="icon" href="../../../../../../../../favicon.svg" type="image/svg+xml">
+<script src="../../../../../../../../theme.js"></script>
+<script src="../../../../../../../../versions.js"></script>
+<link rel="stylesheet" href="../../../../../../../../tokens.css">
+<link rel="stylesheet" href="../../../../../../../../site-bar.css">
+<link rel="stylesheet" href="../../../../../../../../coverage.css">
+<!-- /site-bar head -->
+</head>
+    
+<body>
+<nav class="site-bar" aria-label="Docs site">
+  <a class="site-bar-home" href="../../../../../../../../index.html">Pebble App Framework</a>
+  <span class="site-bar-hatch" aria-hidden="true"></span>
+  <details class="site-bar-sections" open>
+    <summary><span class="site-bar-here">TS Coverage</span><span class="site-bar-fold">Sections</span></summary>
+    <div class="site-bar-links">
+      <a data-section="how" href="../../../../../../../../how/index.html">How It Works</a>
+      <a data-section="paf" href="../../../../../../../../paf/index.html">CLI</a>
+      <a data-section="c" href="../../../../../../../../c/index.html">Device API</a>
+      <a data-section="ts" href="../../../../../../../../ts/index.html">Phone API</a>
+      <a data-section="coverage-c" href="../../../../../../../../coverage/c/index.html">C Coverage</a>
+      <a data-section="coverage-ts" aria-current="location" href="../../../../../../../../coverage/ts/index.html">TS Coverage</a>
+    </div>
+  </details>
+  <script src="../../../../../../../../site-bar.js"></script>
+  <div class="site-bar-tools">
+    <select class="site-bar-version" aria-label="Docs version" data-root="../../../../../../../../" disabled>
+      <option value="v9.1.0" selected>v9.1.0</option>
+    </select>
+    <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <path
+          d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
+        />
+      </svg>
+      <span>GitHub</span>
+    </a>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
+  <svg viewBox="0 0 14 14" aria-hidden="true">
+    <rect class="edge" x="0.75" y="0.75" width="12.5" height="12.5" />
+    <rect class="theme-toggle-lit" x="3" y="3" width="4" height="8" />
+  </svg>
+  <span class="theme-toggle-label">Theme</span>
+</button>
+
+  </div>
+</nav>
+<div class='wrapper'>
+    
+    <div class='pad1'>
+        
+        <label class="theme-select quiet">
+            Theme
+            <select id="themeSelect" autocomplete="off">
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+                <option value="legacy">Legacy</option>
+            </select>
+        </label>
+
+        <h1><a href="../../../../../../index.html">All files</a> / <a href="index.html">src/plugins/settings/app/plugins/pick-sheet</a> pick-sheet.ts</h1>
+        <div class='clearfix'>
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">7.81% </span>
+                <span class="quiet">Statements</span>
+                <span class='fraction'>5/64</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">5.26% </span>
+                <span class="quiet">Branches</span>
+                <span class='fraction'>3/57</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">5.26% </span>
+                <span class="quiet">Functions</span>
+                <span class='fraction'>1/19</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">9.09% </span>
+                <span class="quiet">Lines</span>
+                <span class='fraction'>5/55</span>
+            </div>
+        
+            
+        </div>
+        <p class="quiet">
+            Press <em>n</em> or <em>j</em> to go to the next uncovered block, <em>b</em>, <em>p</em> or <em>k</em> for the previous block.
+        </p>
+        <template id="filterTemplate">
+            <div class="quiet">
+                Filter:
+                <input type="search" id="fileSearch">
+            </div>
+        </template>
+    </div>
+    <div class='status-line low'></div>
+    
+    <pre><table class="coverage">
+<tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
+<a name='L2'></a><a href='#L2'>2</a>
+<a name='L3'></a><a href='#L3'>3</a>
+<a name='L4'></a><a href='#L4'>4</a>
+<a name='L5'></a><a href='#L5'>5</a>
+<a name='L6'></a><a href='#L6'>6</a>
+<a name='L7'></a><a href='#L7'>7</a>
+<a name='L8'></a><a href='#L8'>8</a>
+<a name='L9'></a><a href='#L9'>9</a>
+<a name='L10'></a><a href='#L10'>10</a>
+<a name='L11'></a><a href='#L11'>11</a>
+<a name='L12'></a><a href='#L12'>12</a>
+<a name='L13'></a><a href='#L13'>13</a>
+<a name='L14'></a><a href='#L14'>14</a>
+<a name='L15'></a><a href='#L15'>15</a>
+<a name='L16'></a><a href='#L16'>16</a>
+<a name='L17'></a><a href='#L17'>17</a>
+<a name='L18'></a><a href='#L18'>18</a>
+<a name='L19'></a><a href='#L19'>19</a>
+<a name='L20'></a><a href='#L20'>20</a>
+<a name='L21'></a><a href='#L21'>21</a>
+<a name='L22'></a><a href='#L22'>22</a>
+<a name='L23'></a><a href='#L23'>23</a>
+<a name='L24'></a><a href='#L24'>24</a>
+<a name='L25'></a><a href='#L25'>25</a>
+<a name='L26'></a><a href='#L26'>26</a>
+<a name='L27'></a><a href='#L27'>27</a>
+<a name='L28'></a><a href='#L28'>28</a>
+<a name='L29'></a><a href='#L29'>29</a>
+<a name='L30'></a><a href='#L30'>30</a>
+<a name='L31'></a><a href='#L31'>31</a>
+<a name='L32'></a><a href='#L32'>32</a>
+<a name='L33'></a><a href='#L33'>33</a>
+<a name='L34'></a><a href='#L34'>34</a>
+<a name='L35'></a><a href='#L35'>35</a>
+<a name='L36'></a><a href='#L36'>36</a>
+<a name='L37'></a><a href='#L37'>37</a>
+<a name='L38'></a><a href='#L38'>38</a>
+<a name='L39'></a><a href='#L39'>39</a>
+<a name='L40'></a><a href='#L40'>40</a>
+<a name='L41'></a><a href='#L41'>41</a>
+<a name='L42'></a><a href='#L42'>42</a>
+<a name='L43'></a><a href='#L43'>43</a>
+<a name='L44'></a><a href='#L44'>44</a>
+<a name='L45'></a><a href='#L45'>45</a>
+<a name='L46'></a><a href='#L46'>46</a>
+<a name='L47'></a><a href='#L47'>47</a>
+<a name='L48'></a><a href='#L48'>48</a>
+<a name='L49'></a><a href='#L49'>49</a>
+<a name='L50'></a><a href='#L50'>50</a>
+<a name='L51'></a><a href='#L51'>51</a>
+<a name='L52'></a><a href='#L52'>52</a>
+<a name='L53'></a><a href='#L53'>53</a>
+<a name='L54'></a><a href='#L54'>54</a>
+<a name='L55'></a><a href='#L55'>55</a>
+<a name='L56'></a><a href='#L56'>56</a>
+<a name='L57'></a><a href='#L57'>57</a>
+<a name='L58'></a><a href='#L58'>58</a>
+<a name='L59'></a><a href='#L59'>59</a>
+<a name='L60'></a><a href='#L60'>60</a>
+<a name='L61'></a><a href='#L61'>61</a>
+<a name='L62'></a><a href='#L62'>62</a>
+<a name='L63'></a><a href='#L63'>63</a>
+<a name='L64'></a><a href='#L64'>64</a>
+<a name='L65'></a><a href='#L65'>65</a>
+<a name='L66'></a><a href='#L66'>66</a>
+<a name='L67'></a><a href='#L67'>67</a>
+<a name='L68'></a><a href='#L68'>68</a>
+<a name='L69'></a><a href='#L69'>69</a>
+<a name='L70'></a><a href='#L70'>70</a>
+<a name='L71'></a><a href='#L71'>71</a>
+<a name='L72'></a><a href='#L72'>72</a>
+<a name='L73'></a><a href='#L73'>73</a>
+<a name='L74'></a><a href='#L74'>74</a>
+<a name='L75'></a><a href='#L75'>75</a>
+<a name='L76'></a><a href='#L76'>76</a>
+<a name='L77'></a><a href='#L77'>77</a>
+<a name='L78'></a><a href='#L78'>78</a>
+<a name='L79'></a><a href='#L79'>79</a>
+<a name='L80'></a><a href='#L80'>80</a>
+<a name='L81'></a><a href='#L81'>81</a>
+<a name='L82'></a><a href='#L82'>82</a>
+<a name='L83'></a><a href='#L83'>83</a>
+<a name='L84'></a><a href='#L84'>84</a>
+<a name='L85'></a><a href='#L85'>85</a>
+<a name='L86'></a><a href='#L86'>86</a>
+<a name='L87'></a><a href='#L87'>87</a>
+<a name='L88'></a><a href='#L88'>88</a>
+<a name='L89'></a><a href='#L89'>89</a>
+<a name='L90'></a><a href='#L90'>90</a>
+<a name='L91'></a><a href='#L91'>91</a>
+<a name='L92'></a><a href='#L92'>92</a>
+<a name='L93'></a><a href='#L93'>93</a>
+<a name='L94'></a><a href='#L94'>94</a>
+<a name='L95'></a><a href='#L95'>95</a>
+<a name='L96'></a><a href='#L96'>96</a>
+<a name='L97'></a><a href='#L97'>97</a>
+<a name='L98'></a><a href='#L98'>98</a>
+<a name='L99'></a><a href='#L99'>99</a>
+<a name='L100'></a><a href='#L100'>100</a>
+<a name='L101'></a><a href='#L101'>101</a>
+<a name='L102'></a><a href='#L102'>102</a>
+<a name='L103'></a><a href='#L103'>103</a>
+<a name='L104'></a><a href='#L104'>104</a>
+<a name='L105'></a><a href='#L105'>105</a>
+<a name='L106'></a><a href='#L106'>106</a>
+<a name='L107'></a><a href='#L107'>107</a>
+<a name='L108'></a><a href='#L108'>108</a>
+<a name='L109'></a><a href='#L109'>109</a>
+<a name='L110'></a><a href='#L110'>110</a>
+<a name='L111'></a><a href='#L111'>111</a>
+<a name='L112'></a><a href='#L112'>112</a>
+<a name='L113'></a><a href='#L113'>113</a>
+<a name='L114'></a><a href='#L114'>114</a>
+<a name='L115'></a><a href='#L115'>115</a>
+<a name='L116'></a><a href='#L116'>116</a>
+<a name='L117'></a><a href='#L117'>117</a>
+<a name='L118'></a><a href='#L118'>118</a>
+<a name='L119'></a><a href='#L119'>119</a>
+<a name='L120'></a><a href='#L120'>120</a>
+<a name='L121'></a><a href='#L121'>121</a>
+<a name='L122'></a><a href='#L122'>122</a>
+<a name='L123'></a><a href='#L123'>123</a>
+<a name='L124'></a><a href='#L124'>124</a>
+<a name='L125'></a><a href='#L125'>125</a>
+<a name='L126'></a><a href='#L126'>126</a>
+<a name='L127'></a><a href='#L127'>127</a>
+<a name='L128'></a><a href='#L128'>128</a>
+<a name='L129'></a><a href='#L129'>129</a>
+<a name='L130'></a><a href='#L130'>130</a>
+<a name='L131'></a><a href='#L131'>131</a>
+<a name='L132'></a><a href='#L132'>132</a>
+<a name='L133'></a><a href='#L133'>133</a>
+<a name='L134'></a><a href='#L134'>134</a>
+<a name='L135'></a><a href='#L135'>135</a>
+<a name='L136'></a><a href='#L136'>136</a>
+<a name='L137'></a><a href='#L137'>137</a>
+<a name='L138'></a><a href='#L138'>138</a>
+<a name='L139'></a><a href='#L139'>139</a>
+<a name='L140'></a><a href='#L140'>140</a>
+<a name='L141'></a><a href='#L141'>141</a>
+<a name='L142'></a><a href='#L142'>142</a>
+<a name='L143'></a><a href='#L143'>143</a>
+<a name='L144'></a><a href='#L144'>144</a>
+<a name='L145'></a><a href='#L145'>145</a>
+<a name='L146'></a><a href='#L146'>146</a>
+<a name='L147'></a><a href='#L147'>147</a>
+<a name='L148'></a><a href='#L148'>148</a>
+<a name='L149'></a><a href='#L149'>149</a>
+<a name='L150'></a><a href='#L150'>150</a>
+<a name='L151'></a><a href='#L151'>151</a>
+<a name='L152'></a><a href='#L152'>152</a>
+<a name='L153'></a><a href='#L153'>153</a>
+<a name='L154'></a><a href='#L154'>154</a>
+<a name='L155'></a><a href='#L155'>155</a>
+<a name='L156'></a><a href='#L156'>156</a>
+<a name='L157'></a><a href='#L157'>157</a>
+<a name='L158'></a><a href='#L158'>158</a>
+<a name='L159'></a><a href='#L159'>159</a>
+<a name='L160'></a><a href='#L160'>160</a>
+<a name='L161'></a><a href='#L161'>161</a>
+<a name='L162'></a><a href='#L162'>162</a>
+<a name='L163'></a><a href='#L163'>163</a>
+<a name='L164'></a><a href='#L164'>164</a>
+<a name='L165'></a><a href='#L165'>165</a>
+<a name='L166'></a><a href='#L166'>166</a>
+<a name='L167'></a><a href='#L167'>167</a>
+<a name='L168'></a><a href='#L168'>168</a>
+<a name='L169'></a><a href='#L169'>169</a>
+<a name='L170'></a><a href='#L170'>170</a>
+<a name='L171'></a><a href='#L171'>171</a>
+<a name='L172'></a><a href='#L172'>172</a>
+<a name='L173'></a><a href='#L173'>173</a>
+<a name='L174'></a><a href='#L174'>174</a>
+<a name='L175'></a><a href='#L175'>175</a>
+<a name='L176'></a><a href='#L176'>176</a>
+<a name='L177'></a><a href='#L177'>177</a>
+<a name='L178'></a><a href='#L178'>178</a>
+<a name='L179'></a><a href='#L179'>179</a>
+<a name='L180'></a><a href='#L180'>180</a>
+<a name='L181'></a><a href='#L181'>181</a>
+<a name='L182'></a><a href='#L182'>182</a>
+<a name='L183'></a><a href='#L183'>183</a>
+<a name='L184'></a><a href='#L184'>184</a>
+<a name='L185'></a><a href='#L185'>185</a>
+<a name='L186'></a><a href='#L186'>186</a>
+<a name='L187'></a><a href='#L187'>187</a>
+<a name='L188'></a><a href='#L188'>188</a>
+<a name='L189'></a><a href='#L189'>189</a>
+<a name='L190'></a><a href='#L190'>190</a>
+<a name='L191'></a><a href='#L191'>191</a>
+<a name='L192'></a><a href='#L192'>192</a>
+<a name='L193'></a><a href='#L193'>193</a>
+<a name='L194'></a><a href='#L194'>194</a>
+<a name='L195'></a><a href='#L195'>195</a>
+<a name='L196'></a><a href='#L196'>196</a>
+<a name='L197'></a><a href='#L197'>197</a>
+<a name='L198'></a><a href='#L198'>198</a>
+<a name='L199'></a><a href='#L199'>199</a>
+<a name='L200'></a><a href='#L200'>200</a>
+<a name='L201'></a><a href='#L201'>201</a>
+<a name='L202'></a><a href='#L202'>202</a>
+<a name='L203'></a><a href='#L203'>203</a>
+<a name='L204'></a><a href='#L204'>204</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">4x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">/**
+ * The picker's logic: what fits in one spot on the watch, one size at a time, and the change a tap sends. An
+ * open spot places a panel there, and a placed panel's Swap puts another in its place. The face lists its own
+ * panels and works out each spot, and the rows for the complications and the library's plugin panels are built
+ * here, so every face holds them back for the same reasons.
+ */
+&nbsp;
+import { useMemo, useState } from 'preact/hooks';
+import { LIBRARY_MAX, pickOptions } from '../../../../../ts/readings/plugin-panels';
+import type { PanelCatalogue, PanelDef, PanelSize } from '../../../../../ts/readings/plugin-panels';
+import { LIBRARY_FULL, complicationPanel, complicationReason, newComplicationPanel, sizeLabel, tileReason } from '../model';
+import type { Budget } from '../model';
+import { complicationIs, isAssigned, stampedTile } from '../plugin-view';
+import type { LibraryPanel, PanelTile } from '../plugin-view';
+import { newEditId } from '../editor/plugin-editor.ts';
+import { pickerOf, usePlugins } from '../ports';
+import type { PickRow, PluginFace, PluginPorts } from '../ports';
+&nbsp;
+/** The line a held back row shows when the layout already has that panel, for a face whose looks are Layouts. onThisLook gives a face's own words. */
+export const ON_LAYOUT = 'on this layout';
+&nbsp;
+/** The line a swap's row shows for the panel already in the spot. */
+export const IN_SPOT = 'in this slot now';
+&nbsp;
+/** The picker's section for the five complications, which comes first. */
+export const COMPLICATIONS_SECTION = 'Complications';
+&nbsp;
+/** The picker's section for the library's own plugin panels, where New Plugin Panel Here sits last. */
+export const PLUGINS_SECTION = 'Plugins';
+&nbsp;
+/**
+ * Whether a row is on the layout already, which the row shows with the On badge on its picture rather than
+ * greyed like a row held back for another reason.
+ *
+ * @param row The row.
+ * @param onLook The words a row held back as on the look says, from onThisLook. A row saying `on this layout`
+ *   counts as well, so a list built without the face's words still wears the badge.
+ * @return True when the layout already has the panel.
+ */
+export function isOnLayoutRow(row: PickRow, onLook: string = ON_LAYOUT): boolean {
+  return row.reason === onLook || row.reason === ON_LAYOUT;
+}
+&nbsp;
+/** A complication's or a plugin panel's row, at the spot the face worked out for it, with the picture it draws. */
+export type PanelPickRow&lt;S, D&gt; = PickRow &amp;
+  S &amp; {
+    /** Draws its picture, which only the rows of the size showing need. */
+    draw: () =&gt; D;
+    tile: PanelTile | null;
+  };
+&nbsp;
+/** What the rows for the complications and the plugin panels are built from, as the face sees the spot. */
+export interface PanelRowsInput&lt;S, D&gt; {
+  library: readonly LibraryPanel[];
+  catalogue: PanelCatalogue;
+  /** The readings and watch numbers the look would use, with a swapped panel already gone. */
+  budget: Budget;
+  /** The face's sizes, in the order its tabs show them. */
+  sizes: PanelSize[];
+  /** Where a size goes for the spot, or null when it does not fit there. */
+  spotFor: (size: PanelSize) =&gt; S | null;
+  /** The panel a swap trades away, with the library panel it shows, or undefined for an open spot. */
+  swapped: { plugin?: string } | undefined;
+  /** Whether the look, with a swapped panel gone, already shows a complication at some size. */
+  showsComplication: (complication: number) =&gt; boolean;
+  /** Whether the look, with a swapped panel gone, already places a library panel. */
+  places: (panel: string) =&gt; boolean;
+  /** Draws a panel at a spot and a size. */
+  draw: (panel: PanelDef, spot: S, size: PanelSize) =&gt; D;
+  /** The words a row held back as on the look says, from onThisLook, `on this layout` unless given. */
+  onLook?: string;
+}
+&nbsp;
+/**
+ * The picker's rows for the complications and the library's plugin panels, each at each size that fits the
+ * spot. A row that fits but cannot go on says why, so the picker never places what the palette would grey. An
+ * unassigned complication would only place an empty panel, so it is left out. For a swap the panel in the spot
+ * is held back, since swapping it for itself changes nothing.
+ *
+ * @param input The library, the readings, and the spot as the face sees it.
+ * @return The rows for each section.
+ */
+export function <span class="fstat-no" title="function not covered" >panelPickRows&lt;S extends object, D&gt;(i</span>nput: PanelRowsInput&lt;S, D&gt;): { complications: PanelPickRow&lt;S, D&gt;[]; plugins: PanelPickRow&lt;S, D&gt;[] } {
+  const { library, catalogue, budget, swapped } = <span class="cstat-no" title="statement not covered" >input;</span>
+  const onLook = <span class="cstat-no" title="statement not covered" >input.onLook || ON_LAYOUT;</span>
+  const complications: PanelPickRow&lt;S, D&gt;[] = <span class="cstat-no" title="statement not covered" >[];</span>
+  const plugins: PanelPickRow&lt;S, D&gt;[] = <span class="cstat-no" title="statement not covered" >[];</span>
+&nbsp;
+<span class="cstat-no" title="statement not covered" >  for (const number of [1, 2, 3, 4, 5].<span class="fstat-no" title="function not covered" >filter((e</span>ach) =&gt; <span class="cstat-no" title="statement not covered" >isAssigned(catalogue, each))</span>) {</span>
+<span class="cstat-no" title="statement not covered" >    for (const size of input.sizes) {</span>
+      const spot = <span class="cstat-no" title="statement not covered" >input.spotFor(size);</span>
+&nbsp;
+<span class="cstat-no" title="statement not covered" >      if (spot === null) {</span>
+<span class="cstat-no" title="statement not covered" >        continue;</span>
+      }
+&nbsp;
+      const panel = <span class="cstat-no" title="statement not covered" >complicationPanel(library, number, size);</span>
+      const stand = <span class="cstat-no" title="statement not covered" >panel || newComplicationPanel(library, number, size, '');</span>
+      // a layout takes each complication once, though a swap can trade the variation in the spot for another
+      const reason = <span class="cstat-no" title="statement not covered" >panel &amp;&amp; swapped &amp;&amp; swapped.plugin === panel.id ? IN_SPOT : input.showsComplication(number) ? onLook : complicationReason(library, number, size, budget);</span>
+&nbsp;
+<span class="cstat-no" title="statement not covered" >      complications.push({ key: 'c' + number + '-' + size, title: 'Complication ' + number, line: complicationIs(catalogue, number), size, ...spot, <span class="fstat-no" title="function not covered" >draw: ()</span> =&gt; <span class="cstat-no" title="statement not covered" >input.draw(stand, spot, size), t</span>ile: reason ? null : stampedTile(catalogue, number, size), reason });</span>
+    }
+  }
+&nbsp;
+<span class="cstat-no" title="statement not covered" >  library</span>
+    .<span class="fstat-no" title="function not covered" >filter((p</span>anel) =&gt; <span class="cstat-no" title="statement not covered" >panel.complication === undefined &amp;&amp; panel.id)</span>
+    .<span class="fstat-no" title="function not covered" >forEach((p</span>anel) =&gt; {
+      const spot = <span class="cstat-no" title="statement not covered" >input.spotFor(panel.size);</span>
+&nbsp;
+<span class="cstat-no" title="statement not covered" >      if (spot === null) {</span>
+<span class="cstat-no" title="statement not covered" >        return;</span>
+      }
+&nbsp;
+      // a layout takes each plugin panel once, as it takes a built-in panel once
+      const reason = <span class="cstat-no" title="statement not covered" >swapped &amp;&amp; swapped.plugin === panel.id ? IN_SPOT : input.places(panel.id as string) ? onLook : tileReason(panel, budget);</span>
+&nbsp;
+<span class="cstat-no" title="statement not covered" >      plugins.push({ key: 'p' + panel.id, title: panel.name, line: 'Plugin panel', size: panel.size, ...spot, <span class="fstat-no" title="function not covered" >draw: ()</span> =&gt; <span class="cstat-no" title="statement not covered" >input.draw(panel, spot, panel.size), t</span>ile: reason ? null : { kind: 'plugin', panel: panel.id as string }, reason });</span>
+    });
+&nbsp;
+<span class="cstat-no" title="statement not covered" >  return { complications, plugins };</span>
+}
+&nbsp;
+/**
+ * What the picker's New Plugin Panel Here starts from: the tapped spot, which the new panel's Save &amp; Place
+ * fills, and why it is held back when the library is full. It needs a phone with a plugin to read from and a
+ * size that fits the spot, and a swap never offers it.
+ *
+ * @param ports The face's answers.
+ * @param face The face's part of the Doc.
+ * @param layout The open look.
+ * @param at Where the picker was opened.
+ * @param size The size tab showing, or null when nothing fits.
+ * @param catalogue The phone's plugins.
+ * @return The spot and the reason, or null when it is not offered.
+ */
+export function <span class="fstat-no" title="function not covered" >newHereOf&lt;F extends PluginFace, C, S, P&gt;(p</span>orts: PluginPorts&lt;F, C, S, P&gt;, face: F, layout: number, at: P, size: PanelSize | null, catalogue: PanelCatalogue): { at: S; reason?: string } | null {
+<span class="cstat-no" title="statement not covered" >  if (!size || pickOptions(catalogue).plugins.length === 0) {</span>
+<span class="cstat-no" title="statement not covered" >    return null;</span>
+  }
+&nbsp;
+  const spot = <span class="cstat-no" title="statement not covered" >ports.pickSpot(face, layout, at, size);</span>
+&nbsp;
+<span class="cstat-no" title="statement not covered" >  if (spot === null) {</span>
+<span class="cstat-no" title="statement not covered" >    return null;</span>
+  }
+&nbsp;
+<span class="cstat-no" title="statement not covered" >  return { at: spot, reason: face.library.length &gt;= LIBRARY_MAX ? LIBRARY_FULL : undefined };</span>
+}
+&nbsp;
+/**
+ * The picker for the open spot or the panel being swapped: the rows that fit there and the action a tap
+ * sends.
+ *
+ * @return The picker's rows and actions.
+ */
+export function <span class="fstat-no" title="function not covered" >usePickSheet(</span>) {
+  const { ports, face, page, dispatch, change, catalogue, written } = <span class="cstat-no" title="statement not covered" >usePlugins()</span>;
+  const picker = <span class="cstat-no" title="statement not covered" >pickerOf(ports);</span>
+  const at = <span class="cstat-no" title="statement not covered" >page.pickAt;</span>
+  // every panel at every size is checked against the spot, so the list is only worked out again when what it reads changes
+  const list = <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >useMemo(() =&gt; <span class="cstat-no" title="statement not covered" >p</span>orts.pickList(face, page.open, at, catalogue, written),</span> [ports, face, catalogue, written, page.open, at]);</span>
+  const [picked, setPicked] = <span class="cstat-no" title="statement not covered" >useState&lt;PanelSize | null&gt;(null);</span>
+  const size = <span class="cstat-no" title="statement not covered" >picked &amp;&amp; list.sizes.includes(picked) ? picked : picker.pickSize(face, page.open, at, list.sizes);</span>
+  const <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >close = ()</span> =&gt; <span class="cstat-no" title="statement not covered" >dispatch({ type: 'pick', at: null });</span></span>
+  const newHere = <span class="cstat-no" title="statement not covered" >newHereOf(ports, face, page.open, at, size, catalogue);</span>
+  const sections = <span class="cstat-no" title="statement not covered" >list.sections.<span class="fstat-no" title="function not covered" >map((s</span>ection) =&gt; (<span class="cstat-no" title="statement not covered" >{ ...section, rows: section.rows.<span class="fstat-no" title="function not covered" >filter((r</span>ow) =&gt; <span class="cstat-no" title="statement not covered" >row.size === size)</span> })</span>).<span class="fstat-no" title="function not covered" >filter((s</span>ection) =&gt; <span class="cstat-no" title="statement not covered" >section.rows.length &gt; 0)</span>;</span>
+&nbsp;
+  // New Plugin Panel Here sits in the Plugins section, so one with no panel at this size still shows, after Complications
+<span class="cstat-no" title="statement not covered" >  if (newHere &amp;&amp; !sections.<span class="fstat-no" title="function not covered" >some((s</span>ection) =&gt; <span class="cstat-no" title="statement not covered" >section.name === PLUGINS_SECTION)</span>) {</span>
+<span class="cstat-no" title="statement not covered" >    sections.splice(sections[0] &amp;&amp; sections[0].name === COMPLICATIONS_SECTION ? 1 : 0, 0, { name: PLUGINS_SECTION, rows: [] });</span>
+  }
+&nbsp;
+<span class="cstat-no" title="statement not covered" >  return {</span>
+    swap: picker.isSwap(at),
+    size,
+    sizes: list.sizes.<span class="fstat-no" title="function not covered" >map((k</span>ey) =&gt; (<span class="cstat-no" title="statement not covered" >{ key, label: sizeLabel(ports, key) })</span>),
+    sections,
+    pickSize: setPicked,
+    // the sheet's close, Escape, and the phone's back take a swap back to the panel's sheet
+<span class="fstat-no" title="function not covered" >    back: ()</span> =&gt; <span class="cstat-no" title="statement not covered" >dispatch({ type: 'pick', at: null, back: true }),</span>
+    newHere,
+    // the editor opens over the builder for a new panel at this size, and its Save &amp; Place fills the tapped spot
+<span class="fstat-no" title="function not covered" >    startNew: ()</span> =&gt; {
+<span class="cstat-no" title="statement not covered" >      if (!newHere || newHere.reason || !size) {</span>
+<span class="cstat-no" title="statement not covered" >        return;</span>
+      }
+&nbsp;
+<span class="cstat-no" title="statement not covered" >      close();</span>
+<span class="cstat-no" title="statement not covered" >      dispatch({ type: 'edit', id: newEditId(size), at: newHere.at });</span>
+    },
+<span class="fstat-no" title="function not covered" >    pick: (r</span>ow: PickRow) =&gt; {
+      const made = <span class="cstat-no" title="statement not covered" >picker.pickChange(at, page.open, row);</span>
+&nbsp;
+<span class="cstat-no" title="statement not covered" >      if (!made) {</span>
+<span class="cstat-no" title="statement not covered" >        return;</span>
+      }
+&nbsp;
+<span class="cstat-no" title="statement not covered" >      close();</span>
+<span class="cstat-no" title="statement not covered" >      change(made);</span>
+    },
+  };
+}
+&nbsp;</pre></td></tr></table></pre>
+
+                <div class='push'></div><!-- for sticky footer -->
+            </div><!-- /wrapper -->
+            <div class='footer quiet pad2 space-top1 center small'>
+                Code coverage generated by
+                <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
+                at 2027-01-01T22:03:15.156Z
+            </div>
+        <script src="../../../../../../prettify.js"></script>
+        <script src="../../../../../../sorter.js"></script>
+        <script src="../../../../../../block-navigation.js"></script>
+        <script src="../../../../../../tooltip.js"></script>
+        <script src="../../../../../../init.js"></script>
+    </body>
+</html>
+    

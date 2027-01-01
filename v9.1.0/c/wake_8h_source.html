@@ -1,0 +1,267 @@
+<!-- HTML header for doxygen 1.18.0 -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Pebble App Framework: src/c/pebble/system/wake/wake.h Source File</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="pebble.css" rel="stylesheet" type="text/css"/>
+<!-- the site's light and dark rules, which the shared bar's toggle switches -->
+<script type="text/javascript" src="../theme.js"></script>
+<script type="text/javascript" src="../versions.js"></script>
+<script type="text/javascript">
+  // doxygen 1.18.0 builds the outline panel on the right by running each name through its own
+  // escapeHtml and then setting the result as plain text, so a path reads c&#x2F;core&#x2F;clock on
+  // the page. this waits for the panel, then watches only the panel and puts the real characters back
+  // in each link, once each. the rest of the page changing never runs it
+  // TODO: remove once Doxygen stops double escaping names in navtree.js
+  (function () {
+    var entities = {
+      '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"',
+      '&#39;': "'", '&#x2F;': '/', '&#x60;': '`', '&#x3D;': '='
+    };
+    function unescapeOutline(panel) {
+      panel.querySelectorAll('a:not([data-unescaped])').forEach(function (link) {
+        // mark before changing the text, so the change cannot trigger this again
+        link.setAttribute('data-unescaped', '');
+        link.textContent = link.textContent.replace(
+          /&(?:amp|lt|gt|quot|#39|#x2F|#x60|#x3D);/g,
+          function (entity) {
+            return entities[entity];
+          }
+        );
+      });
+    }
+    function watchPanel(panel) {
+      unescapeOutline(panel);
+      new MutationObserver(function () {
+        unescapeOutline(panel);
+      }).observe(panel, { childList: true, subtree: true });
+    }
+    var panel = document.getElementById('page-nav-contents');
+    if (panel) {
+      watchPanel(panel);
+      return;
+    }
+    // the panel is not built yet, so wait for it and stop looking once it is there. a page with no outline
+    // never builds one, so the looking stops once the page has loaded either way
+    var finder = new MutationObserver(function () {
+      var found = document.getElementById('page-nav-contents');
+      if (found) {
+        finder.disconnect();
+        watchPanel(found);
+      }
+    });
+    finder.observe(document.documentElement, { childList: true, subtree: true });
+    window.addEventListener('load', function () {
+      finder.disconnect();
+    });
+  })();
+</script>
+<!-- site-bar head -->
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../site-bar.css">
+<!-- /site-bar head -->
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<nav class="site-bar" aria-label="Docs site">
+  <a class="site-bar-home" href="../index.html">Pebble App Framework</a>
+  <span class="site-bar-hatch" aria-hidden="true"></span>
+  <details class="site-bar-sections" open>
+    <summary><span class="site-bar-here">Device API</span><span class="site-bar-fold">Sections</span></summary>
+    <div class="site-bar-links">
+      <a data-section="how" href="../how/index.html">How It Works</a>
+      <a data-section="paf" href="../paf/index.html">CLI</a>
+      <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
+      <a data-section="ts" href="../ts/index.html">Phone API</a>
+      <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
+      <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
+    </div>
+  </details>
+  <script src="../site-bar.js"></script>
+  <div class="site-bar-tools">
+    <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
+      <option value="v9.1.0" selected>v9.1.0</option>
+    </select>
+    <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <path
+          d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
+        />
+      </svg>
+      <span>GitHub</span>
+    </a>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
+  <svg viewBox="0 0 14 14" aria-hidden="true">
+    <rect class="edge" x="0.75" y="0.75" width="12.5" height="12.5" />
+    <rect class="theme-toggle-lit" x="3" y="3" width="4" height="8" />
+  </svg>
+  <span class="theme-toggle-label">Theme</span>
+</button>
+
+  </div>
+</nav>
+<div id="titlearea">
+<div id="projectname"><a href="index.html">Pebble App Framework: Device API</a></div>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('wake_8h_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">wake.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="wake_8h.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="preprocessor">#include &lt;pebble.h&gt;</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span></div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="group__lib__system.html#gab1e5f92e47f4d132f0092f5dc3d5e93b">   25</a></span><span class="preprocessor">#define WAKE_SAMPLES 5</span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno"><a class="line" href="group__lib__system.html#ga20a4fd350020ce860dc59ce4face0185">   28</a></span><span class="preprocessor">#define WAKE_LOW_BATTERY 20</span></div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span></div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="group__lib__system.html#ga923a7b0b09b47b156fe80bb78ecbb7bb">   31</a></span><span class="preprocessor">#define WAKE_PAUSE_MS 60000</span></div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span></div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="group__lib__system.html#ga4177c69d7fd4c0f03dbe05733cbf574c">   34</a></span><span class="preprocessor">#define WAKE_CHECK_MS 5000</span></div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span></div>
+<div class="foldopen" id="foldopen00037" data-start="{" data-end="};">
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="group__lib__system.html#ga8b599f45c9905b49b9e2cdb189c006b3">   37</a></span><span class="keyword">typedef</span> <span class="keyword">enum</span></div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>{</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno"><a class="line" href="group__lib__system.html#gga8b599f45c9905b49b9e2cdb189c006b3a462e74ffe5d8d824613933c6b343eb85">   39</a></span>    <a class="code hl_enumvalue" href="group__lib__system.html#gga8b599f45c9905b49b9e2cdb189c006b3a462e74ffe5d8d824613933c6b343eb85">WAKE_NONE</a> = 0,   </div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="group__lib__system.html#gga8b599f45c9905b49b9e2cdb189c006b3a46fee6acc638d3bc1faa6ef0068c6e34">   40</a></span>    <a class="code hl_enumvalue" href="group__lib__system.html#gga8b599f45c9905b49b9e2cdb189c006b3a46fee6acc638d3bc1faa6ef0068c6e34">WAKE_FLICK</a> = 1,  </div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno"><a class="line" href="group__lib__system.html#gga8b599f45c9905b49b9e2cdb189c006b3a39e4b8ca322870bb342174a1505298aa">   41</a></span>    <a class="code hl_enumvalue" href="group__lib__system.html#gga8b599f45c9905b49b9e2cdb189c006b3a39e4b8ca322870bb342174a1505298aa">WAKE_RAISE</a> = 2,  </div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    WAKE_TRIGGER_COUNT</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>} <a class="code hl_enumeration" href="group__lib__system.html#ga8b599f45c9905b49b9e2cdb189c006b3">WakeTrigger</a>;</div>
+</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span></div>
+<div class="foldopen" id="foldopen00046" data-start="{" data-end="};">
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="structWakeConfig.html">   46</a></span><span class="keyword">typedef</span> <span class="keyword">struct</span></div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>{</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno"><a class="line" href="structWakeConfig.html#a2bab66eeb3177dffdc32e2e759ee9fea">   48</a></span>    <a class="code hl_enumeration" href="group__lib__system.html#ga8b599f45c9905b49b9e2cdb189c006b3">WakeTrigger</a> <a class="code hl_variable" href="structWakeConfig.html#a2bab66eeb3177dffdc32e2e759ee9fea">trigger</a>;       </div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno"><a class="line" href="structWakeConfig.html#a2e270386322c5572cf0d449f05188ed5">   49</a></span>    uint8_t <a class="code hl_variable" href="structWakeConfig.html#a2e270386322c5572cf0d449f05188ed5">raise_delay</a>;       </div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno"><a class="line" href="structWakeConfig.html#aff99bd63a4ea03fdef7361aff80f4c5e">   50</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structWakeConfig.html#aff99bd63a4ea03fdef7361aff80f4c5e">rest_on_low_battery</a>;  </div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno"><a class="line" href="structWakeConfig.html#a97de51a6f8b94a59f4f57d895f65723b">   51</a></span>    void (*<a class="code hl_variable" href="structWakeConfig.html#a97de51a6f8b94a59f4f57d895f65723b">woke</a>)(void);        </div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>} <a class="code hl_struct" href="structWakeConfig.html">WakeConfig</a>;</div>
+</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span></div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span><span class="keywordtype">void</span> <a class="code hl_function" href="group__lib__system.html#ga02aca13dea1ccae6521bee2cd676bdf4">wake_start</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structWakeConfig.html">WakeConfig</a> *config);</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span></div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span><span class="keywordtype">void</span> <a class="code hl_function" href="group__lib__system.html#ga778a748da733d11605087739ebfcc7d2">wake_stop</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span></div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span><span class="keywordtype">void</span> <a class="code hl_function" href="group__lib__system.html#gaa128f95376bae556739ffea005246118">wake_focus</a>(<span class="keywordtype">bool</span> in_view);</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span></div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span><span class="keywordtype">bool</span> <a class="code hl_function" href="group__lib__system.html#ga7a8dcab20fc651efa62ffea81784017a">wake_resting</a>(<span class="keywordtype">bool</span> rest_on_low_battery);</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span></div>
+<div class="ttc" id="agroup__lib__system_html_ga02aca13dea1ccae6521bee2cd676bdf4"><div class="ttname"><a href="group__lib__system.html#ga02aca13dea1ccae6521bee2cd676bdf4">wake_start</a></div><div class="ttdeci">void wake_start(const WakeConfig *config)</div><div class="ttdoc">Starts watching for a wake, or updates what is being watched.</div><div class="ttdef"><b>Definition</b> wake.c:283</div></div>
+<div class="ttc" id="agroup__lib__system_html_ga778a748da733d11605087739ebfcc7d2"><div class="ttname"><a href="group__lib__system.html#ga778a748da733d11605087739ebfcc7d2">wake_stop</a></div><div class="ttdeci">void wake_stop(void)</div><div class="ttdoc">Stops watching, drops the subscription, and cancels any pause.</div><div class="ttdef"><b>Definition</b> wake.c:260</div></div>
+<div class="ttc" id="agroup__lib__system_html_ga7a8dcab20fc651efa62ffea81784017a"><div class="ttname"><a href="group__lib__system.html#ga7a8dcab20fc651efa62ffea81784017a">wake_resting</a></div><div class="ttdeci">bool wake_resting(bool rest_on_low_battery)</div><div class="ttdoc">Whether the watch wants the face left still right now.</div><div class="ttdef"><b>Definition</b> wake.c:14</div></div>
+<div class="ttc" id="agroup__lib__system_html_ga8b599f45c9905b49b9e2cdb189c006b3"><div class="ttname"><a href="group__lib__system.html#ga8b599f45c9905b49b9e2cdb189c006b3">WakeTrigger</a></div><div class="ttdeci">WakeTrigger</div><div class="ttdoc">What wakes the face. The values are the ones a settings page saves.</div><div class="ttdef"><b>Definition</b> wake.h:38</div></div>
+<div class="ttc" id="agroup__lib__system_html_gaa128f95376bae556739ffea005246118"><div class="ttname"><a href="group__lib__system.html#gaa128f95376bae556739ffea005246118">wake_focus</a></div><div class="ttdeci">void wake_focus(bool in_view)</div><div class="ttdoc">Tells the service whether the face is the one on screen.</div><div class="ttdef"><b>Definition</b> wake.c:312</div></div>
+<div class="ttc" id="agroup__lib__system_html_gga8b599f45c9905b49b9e2cdb189c006b3a39e4b8ca322870bb342174a1505298aa"><div class="ttname"><a href="group__lib__system.html#gga8b599f45c9905b49b9e2cdb189c006b3a39e4b8ca322870bb342174a1505298aa">WAKE_RAISE</a></div><div class="ttdeci">@ WAKE_RAISE</div><div class="ttdoc">raising the wrist to read the watch, which samples twice a second</div><div class="ttdef"><b>Definition</b> wake.h:41</div></div>
+<div class="ttc" id="agroup__lib__system_html_gga8b599f45c9905b49b9e2cdb189c006b3a462e74ffe5d8d824613933c6b343eb85"><div class="ttname"><a href="group__lib__system.html#gga8b599f45c9905b49b9e2cdb189c006b3a462e74ffe5d8d824613933c6b343eb85">WAKE_NONE</a></div><div class="ttdeci">@ WAKE_NONE</div><div class="ttdoc">nothing besides the face coming into view, which the face handles itself</div><div class="ttdef"><b>Definition</b> wake.h:39</div></div>
+<div class="ttc" id="agroup__lib__system_html_gga8b599f45c9905b49b9e2cdb189c006b3a46fee6acc638d3bc1faa6ef0068c6e34"><div class="ttname"><a href="group__lib__system.html#gga8b599f45c9905b49b9e2cdb189c006b3a46fee6acc638d3bc1faa6ef0068c6e34">WAKE_FLICK</a></div><div class="ttdeci">@ WAKE_FLICK</div><div class="ttdoc">a flick of the wrist, from the tap service, which costs almost nothing</div><div class="ttdef"><b>Definition</b> wake.h:40</div></div>
+<div class="ttc" id="astructWakeConfig_html"><div class="ttname"><a href="structWakeConfig.html">WakeConfig</a></div><div class="ttdoc">How the face wants waking.</div><div class="ttdef"><b>Definition</b> wake.h:47</div></div>
+<div class="ttc" id="astructWakeConfig_html_a2bab66eeb3177dffdc32e2e759ee9fea"><div class="ttname"><a href="structWakeConfig.html#a2bab66eeb3177dffdc32e2e759ee9fea">WakeConfig::trigger</a></div><div class="ttdeci">WakeTrigger trigger</div><div class="ttdoc">what wakes the face, besides it coming into view</div><div class="ttdef"><b>Definition</b> wake.h:48</div></div>
+<div class="ttc" id="astructWakeConfig_html_a2e270386322c5572cf0d449f05188ed5"><div class="ttname"><a href="structWakeConfig.html#a2e270386322c5572cf0d449f05188ed5">WakeConfig::raise_delay</a></div><div class="ttdeci">uint8_t raise_delay</div><div class="ttdoc">0 for Short to 2 for Long, read only for WAKE_RAISE</div><div class="ttdef"><b>Definition</b> wake.h:49</div></div>
+<div class="ttc" id="astructWakeConfig_html_a97de51a6f8b94a59f4f57d895f65723b"><div class="ttname"><a href="structWakeConfig.html#a97de51a6f8b94a59f4f57d895f65723b">WakeConfig::woke</a></div><div class="ttdeci">void(*) woke(void)</div><div class="ttdoc">called on a flick or a raise while the face is in view</div><div class="ttdef"><b>Definition</b> wake.h:51</div></div>
+<div class="ttc" id="astructWakeConfig_html_aff99bd63a4ea03fdef7361aff80f4c5e"><div class="ttname"><a href="structWakeConfig.html#aff99bd63a4ea03fdef7361aff80f4c5e">WakeConfig::rest_on_low_battery</a></div><div class="ttdeci">bool rest_on_low_battery</div><div class="ttdoc">rest at WAKE_LOW_BATTERY or under, off the charger</div><div class="ttdef"><b>Definition</b> wake.h:50</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>src</b></li><li class="navelem"><b>c</b></li><li class="navelem"><b>pebble</b></li><li class="navelem"><b>system</b></li><li class="navelem"><b>wake</b></li><li class="navelem"><a href="wake_8h.html">wake.h</a></li>
+    <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

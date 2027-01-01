@@ -1,0 +1,379 @@
+<!-- HTML header for doxygen 1.18.0 -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Pebble App Framework: Globals</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="pebble.css" rel="stylesheet" type="text/css"/>
+<!-- the site's light and dark rules, which the shared bar's toggle switches -->
+<script type="text/javascript" src="../theme.js"></script>
+<script type="text/javascript" src="../versions.js"></script>
+<script type="text/javascript">
+  // doxygen 1.18.0 builds the outline panel on the right by running each name through its own
+  // escapeHtml and then setting the result as plain text, so a path reads c&#x2F;core&#x2F;clock on
+  // the page. this waits for the panel, then watches only the panel and puts the real characters back
+  // in each link, once each. the rest of the page changing never runs it
+  // TODO: remove once Doxygen stops double escaping names in navtree.js
+  (function () {
+    var entities = {
+      '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"',
+      '&#39;': "'", '&#x2F;': '/', '&#x60;': '`', '&#x3D;': '='
+    };
+    function unescapeOutline(panel) {
+      panel.querySelectorAll('a:not([data-unescaped])').forEach(function (link) {
+        // mark before changing the text, so the change cannot trigger this again
+        link.setAttribute('data-unescaped', '');
+        link.textContent = link.textContent.replace(
+          /&(?:amp|lt|gt|quot|#39|#x2F|#x60|#x3D);/g,
+          function (entity) {
+            return entities[entity];
+          }
+        );
+      });
+    }
+    function watchPanel(panel) {
+      unescapeOutline(panel);
+      new MutationObserver(function () {
+        unescapeOutline(panel);
+      }).observe(panel, { childList: true, subtree: true });
+    }
+    var panel = document.getElementById('page-nav-contents');
+    if (panel) {
+      watchPanel(panel);
+      return;
+    }
+    // the panel is not built yet, so wait for it and stop looking once it is there. a page with no outline
+    // never builds one, so the looking stops once the page has loaded either way
+    var finder = new MutationObserver(function () {
+      var found = document.getElementById('page-nav-contents');
+      if (found) {
+        finder.disconnect();
+        watchPanel(found);
+      }
+    });
+    finder.observe(document.documentElement, { childList: true, subtree: true });
+    window.addEventListener('load', function () {
+      finder.disconnect();
+    });
+  })();
+</script>
+<!-- site-bar head -->
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../site-bar.css">
+<!-- /site-bar head -->
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<nav class="site-bar" aria-label="Docs site">
+  <a class="site-bar-home" href="../index.html">Pebble App Framework</a>
+  <span class="site-bar-hatch" aria-hidden="true"></span>
+  <details class="site-bar-sections" open>
+    <summary><span class="site-bar-here">Device API</span><span class="site-bar-fold">Sections</span></summary>
+    <div class="site-bar-links">
+      <a data-section="how" href="../how/index.html">How It Works</a>
+      <a data-section="paf" href="../paf/index.html">CLI</a>
+      <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
+      <a data-section="ts" href="../ts/index.html">Phone API</a>
+      <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
+      <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
+    </div>
+  </details>
+  <script src="../site-bar.js"></script>
+  <div class="site-bar-tools">
+    <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
+      <option value="v9.1.0" selected>v9.1.0</option>
+    </select>
+    <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <path
+          d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
+        />
+      </svg>
+      <span>GitHub</span>
+    </a>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
+  <svg viewBox="0 0 14 14" aria-hidden="true">
+    <rect class="edge" x="0.75" y="0.75" width="12.5" height="12.5" />
+    <rect class="theme-toggle-lit" x="3" y="3" width="4" height="8" />
+  </svg>
+  <span class="theme-toggle-label">Theme</span>
+</button>
+
+  </div>
+</nav>
+<div id="titlearea">
+<div id="projectname"><a href="index.html">Pebble App Framework: Device API</a></div>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('globals_r.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="contents">
+<div class="textblock">Here is a list of all documented functions, variables, defines, enums, and typedefs with links to the documentation:</div><br/>
+<div class="qindex"><a class="qindex" href="globals.html#index_a">A</a><div class="alphasepar"></div><a class="qindex" href="globals_b.html#index_b">B</a><div class="alphasepar"></div><a class="qindex" href="globals_c.html#index_c">C</a><div class="alphasepar"></div><a class="qindex" href="globals_d.html#index_d">D</a><div class="alphasepar"></div><a class="qindex" href="globals_e.html#index_e">E</a><div class="alphasepar"></div><a class="qindex" href="globals_f.html#index_f">F</a><div class="alphasepar"></div><a class="qindex" href="globals_g.html#index_g">G</a><div class="alphasepar"></div><a class="qindex" href="globals_h.html#index_h">H</a><div class="alphasepar"></div><a class="qindex" href="globals_i.html#index_i">I</a><div class="alphasepar"></div><a class="qindex" href="globals_k.html#index_k">K</a><div class="alphasepar"></div><a class="qindex" href="globals_l.html#index_l">L</a><div class="alphasepar"></div><a class="qindex" href="globals_m.html#index_m">M</a><div class="alphasepar"></div><a class="qindex" href="globals_n.html#index_n">N</a><div class="alphasepar"></div><a class="qindex" href="globals_o.html#index_o">O</a><div class="alphasepar"></div><a class="qindex" href="globals_p.html#index_p">P</a><div class="alphasepar"></div><a class="qindex" href="globals_q.html#index_q">Q</a><div class="alphasepar"></div><a class="qindex" href="globals_r.html#index_r">R</a><div class="alphasepar"></div><a class="qindex" href="globals_s.html#index_s">S</a><div class="alphasepar"></div><a class="qindex" href="globals_t.html#index_t">T</a><div class="alphasepar"></div><a class="qindex" href="globals_u.html#index_u">U</a><div class="alphasepar"></div><a class="qindex" href="globals_v.html#index_v">V</a><div class="alphasepar"></div><a class="qindex" href="globals_w.html#index_w">W</a><div class="alphasepar"></div><a class="qindex" href="globals_z.html#index_z">Z</a></div>
+
+
+<h3 class="doxsection"><a id="index_r" name="index_r"></a>- r -</h3><ul>
+<li>RAISE_LOOK_DELAY_COUNT&#160;:&#160;<a class="el" href="group__lib__core.html#ga6ba163aa2f7dd7da891fd7ea4bf1795c">raise_look.h</a></li>
+<li>RAISE_LOOK_DELAY_MEDIUM&#160;:&#160;<a class="el" href="group__lib__core.html#ga6178a1efe122920c439879dd1db1ea46">raise_look.h</a></li>
+<li>RAISE_LOOK_LEAVE&#160;:&#160;<a class="el" href="group__lib__core.html#ga9ca0bcbd85dbcb60bdc394d8f5879679">raise_look.h</a></li>
+<li>RAISE_LOOK_LEAVE_MAX_SIN2&#160;:&#160;<a class="el" href="group__lib__core.html#ga68ab786dea04d6b851fd276284b46ce2">raise_look.h</a></li>
+<li>RAISE_LOOK_LEAVE_MIN_SIN2&#160;:&#160;<a class="el" href="group__lib__core.html#ga2059bf07656171f22bebf674b2418f3d">raise_look.h</a></li>
+<li>RAISE_LOOK_MAX_SIN2&#160;:&#160;<a class="el" href="group__lib__core.html#ga788b2734a5236514dee1e1c2eaff5fa4">raise_look.h</a></li>
+<li>RAISE_LOOK_MIN_SIN2&#160;:&#160;<a class="el" href="group__lib__core.html#ga23746e479147e437c09abce8a8507d83">raise_look.h</a></li>
+<li>raise_look_reset()&#160;:&#160;<a class="el" href="group__lib__core.html#gabe26f41c80eaf6bf8dde456e1551f244">raise_look.c</a>, <a class="el" href="group__lib__core.html#gabe26f41c80eaf6bf8dde456e1551f244">raise_look.h</a></li>
+<li>raise_look_set_delay()&#160;:&#160;<a class="el" href="group__lib__core.html#gad571560799af6a77fbb0010c549ae550">raise_look.c</a>, <a class="el" href="group__lib__core.html#gad571560799af6a77fbb0010c549ae550">raise_look.h</a></li>
+<li>raise_look_take()&#160;:&#160;<a class="el" href="group__lib__core.html#gacf70ea68167f818483973ec794b6b131">raise_look.c</a>, <a class="el" href="group__lib__core.html#gacf70ea68167f818483973ec794b6b131">raise_look.h</a></li>
+<li>raw_week()&#160;:&#160;<a class="el" href="date_8c.html#a2ec80a6baceb057022750ccc09a69ac5">date.c</a></li>
+<li>read_hr()&#160;:&#160;<a class="el" href="health__store_8c.html#aa5e9651b7557a0bdec77456faa7b73be">health_store.c</a></li>
+<li>read_hr_day()&#160;:&#160;<a class="el" href="health__hr__day_8c.html#a609b81fd914cb0e3fb55f6958077a55a">health_hr_day.c</a></li>
+<li>read_hr_history()&#160;:&#160;<a class="el" href="health__hr__history_8c.html#ae75b734a66f178f0637203c5db0fecf1">health_hr_history.c</a></li>
+<li>read_i16_le()&#160;:&#160;<a class="el" href="group__lib__core.html#ga3fd54f4514af9738e081706d21fd44bc">bytes_le.h</a></li>
+<li>read_i32_le()&#160;:&#160;<a class="el" href="group__lib__core.html#ga7ac2e494355ca66ce8ec8bbd881e90e9">bytes_le.h</a></li>
+<li>read_number()&#160;:&#160;<a class="el" href="setup__code_8c.html#a8be0b4f050e91e3978970a287d8e22ab">setup_code.c</a></li>
+<li>read_panel()&#160;:&#160;<a class="el" href="readings__panels_8c.html#ab9175e020fc1d0b64d351df28e0c5210">readings_panels.c</a></li>
+<li>read_slot()&#160;:&#160;<a class="el" href="readings__wire_8c.html#afdea903a803b42da5c97bb58ac55dd2e">readings_wire.c</a></li>
+<li>read_step_hourly()&#160;:&#160;<a class="el" href="health__step__history_8c.html#ac5d29c457db49f5400731bc15fcb9c32">health_step_history.c</a></li>
+<li>read_sum_today()&#160;:&#160;<a class="el" href="health__store_8c.html#a78f21309c4be5fcdb65ba548b2024d0c">health_store.c</a></li>
+<li>read_text()&#160;:&#160;<a class="el" href="readings__wire_8c.html#abff5570dc8f40792713b3d16e42c461d">readings_wire.c</a></li>
+<li>READING_SHOWS_DASH&#160;:&#160;<a class="el" href="group__lib__core.html#gga125d3a9eccde42eee98fdf81c58ef928a95357ec80eccd222e0d1852e552c4ba2">readings_wire.h</a></li>
+<li>READING_SHOWS_MOMENT&#160;:&#160;<a class="el" href="group__lib__core.html#gga125d3a9eccde42eee98fdf81c58ef928a5c464b5c14a9d44870b93d2b01cb40ba">readings_wire.h</a></li>
+<li>READING_SHOWS_VALUE&#160;:&#160;<a class="el" href="group__lib__core.html#gga125d3a9eccde42eee98fdf81c58ef928aacd91530928288554fc133abb7b09eda">readings_wire.h</a></li>
+<li>READINGS_ASK_FRESH&#160;:&#160;<a class="el" href="wire__caps_8g_8h.html#a42908c53ceb6b2d142ee97da212c874e">wire_caps.g.h</a></li>
+<li>READINGS_COLOUR_ACCENT&#160;:&#160;<a class="el" href="group__lib__core.html#ggaffb9f17c1276477dc794dfdee6632f40a77abf6903565ca45bb95c959f3f4b641">readings_panels.h</a></li>
+<li>READINGS_COLOUR_BACKGROUND&#160;:&#160;<a class="el" href="group__lib__core.html#ggaffb9f17c1276477dc794dfdee6632f40a275bbced9d7159ffcf60d14c6594fe3b">readings_panels.h</a></li>
+<li>READINGS_COLOUR_ICON&#160;:&#160;<a class="el" href="group__lib__core.html#ggaffb9f17c1276477dc794dfdee6632f40a2ac43c3124d9338317d8972cf290322a">readings_panels.h</a></li>
+<li>READINGS_COLOUR_SUBTITLE&#160;:&#160;<a class="el" href="group__lib__core.html#ggaffb9f17c1276477dc794dfdee6632f40a5db004a4825fd0db2c81c4d05a29ada7">readings_panels.h</a></li>
+<li>READINGS_COLOUR_VALUE&#160;:&#160;<a class="el" href="group__lib__core.html#ggaffb9f17c1276477dc794dfdee6632f40a029eff74ec9c56e7d72ba2bf205b537d">readings_panels.h</a></li>
+<li>READINGS_COLOURS&#160;:&#160;<a class="el" href="group__lib__core.html#ggaffb9f17c1276477dc794dfdee6632f40a8a11ed9b77d62754eeb0d822ac221966">readings_panels.h</a></li>
+<li>READINGS_COMPLICATIONS&#160;:&#160;<a class="el" href="wire__caps_8g_8h.html#a4f48ff971181c87f421c10a5815cbc0f">wire_caps.g.h</a></li>
+<li>READINGS_FACE_SLOTS&#160;:&#160;<a class="el" href="appmessage__features_8h.html#ad0c79f928441b79e183fb8d6b328364b">appmessage_features.h</a></li>
+<li>READINGS_FIELD_VALUE_LEN&#160;:&#160;<a class="el" href="group__lib__ui.html#ga469d3ffa29b39039f9ee3acbbded63d0">readings_fields.h</a></li>
+<li>READINGS_HEADER_FIELD&#160;:&#160;<a class="el" href="group__lib__core.html#gga109274c39a1e47580b6cba350dbfeca4a99528c1b675d092a00ea238d5d15969b">readings_panels.h</a></li>
+<li>READINGS_HEADER_NAME&#160;:&#160;<a class="el" href="group__lib__core.html#gga109274c39a1e47580b6cba350dbfeca4a4c19f96eac8857b0115382a3366da609">readings_panels.h</a></li>
+<li>READINGS_HEADER_OFF&#160;:&#160;<a class="el" href="group__lib__core.html#gga109274c39a1e47580b6cba350dbfeca4a820e91f6bbeb3a49c2a148fe640e201c">readings_panels.h</a></li>
+<li>READINGS_HEADER_OWN&#160;:&#160;<a class="el" href="group__lib__core.html#gga109274c39a1e47580b6cba350dbfeca4adcbbe773ce131e409c3fc6d1b1bc923c">readings_panels.h</a></li>
+<li>readings_icon_read()&#160;:&#160;<a class="el" href="group__lib__core.html#ga5b5f8086825616f154c40df4d49eb79c">readings_wire.c</a>, <a class="el" href="group__lib__core.html#ga5b5f8086825616f154c40df4d49eb79c">readings_wire.h</a></li>
+<li>READINGS_ICON_SIDE_MAX&#160;:&#160;<a class="el" href="wire__caps_8g_8h.html#a9a35d70fdd8fbaf6e85e0f47cc706be7">wire_caps.g.h</a></li>
+<li>READINGS_KEPT_LEN&#160;:&#160;<a class="el" href="wire__caps_8g_8h.html#a2ee4ffdd3ed489b04003273b01450f50">wire_caps.g.h</a></li>
+<li>readings_kept_store()&#160;:&#160;<a class="el" href="group__lib__io.html#ga68667765b0c93de46f14769cc5999a44">readings_kept.c</a>, <a class="el" href="group__lib__io.html#ga68667765b0c93de46f14769cc5999a44">readings_kept.h</a></li>
+<li>readings_kept_write()&#160;:&#160;<a class="el" href="group__lib__io.html#ga172d5742b284c2171c60196e1d950913">readings_kept.c</a>, <a class="el" href="group__lib__io.html#ga172d5742b284c2171c60196e1d950913">readings_kept.h</a></li>
+<li>READINGS_KIND_BOOLEAN&#160;:&#160;<a class="el" href="wire__caps_8g_8h.html#a1a9ded09889fc6b54b838916c36663a8">wire_caps.g.h</a></li>
+<li>READINGS_KIND_EMPTY&#160;:&#160;<a class="el" href="wire__caps_8g_8h.html#a9fdd3270c06aa35ac3e2a9edc7bce560">wire_caps.g.h</a></li>
+<li>READINGS_KIND_NO_PLUGIN&#160;:&#160;<a class="el" href="wire__caps_8g_8h.html#a619be8a7d4cc86392d03e68323b94299">wire_caps.g.h</a></li>
+<li>READINGS_KIND_NUMBER&#160;:&#160;<a class="el" href="wire__caps_8g_8h.html#a3c36d069a45fa8a9f68513dc88f1c929">wire_caps.g.h</a></li>
+<li>READINGS_KIND_TEXT&#160;:&#160;<a class="el" href="wire__caps_8g_8h.html#a140a523d4625900dfb9f19f75289655b">wire_caps.g.h</a></li>
+<li>READINGS_KIND_TIMESTAMP&#160;:&#160;<a class="el" href="wire__caps_8g_8h.html#a781aabdd04e0f82b98bd368ffc1461ff">wire_caps.g.h</a></li>
+<li>READINGS_KIND_UNAVAILABLE&#160;:&#160;<a class="el" href="wire__caps_8g_8h.html#a161460bff6eda2b4d21615c8ea360b07">wire_caps.g.h</a></li>
+<li>READINGS_KIND_WAITING&#160;:&#160;<a class="el" href="wire__caps_8g_8h.html#a09376c2ad56077949cfc768bec73046a">wire_caps.g.h</a></li>
+<li>READINGS_LABEL_LEN&#160;:&#160;<a class="el" href="wire__caps_8g_8h.html#ac3dc5af7278d7e93e7d36202ae31c3d9">wire_caps.g.h</a></li>
+<li>READINGS_NAME_LEN&#160;:&#160;<a class="el" href="wire__caps_8g_8h.html#a61201e94cb60ef797e3b59024ef38aae">wire_caps.g.h</a></li>
+<li>READINGS_NO_GAUGE&#160;:&#160;<a class="el" href="wire__caps_8g_8h.html#a857f3185fe3aa4bf1fe725f13021dc3f">wire_caps.g.h</a></li>
+<li>READINGS_NOTE_BREAK&#160;:&#160;<a class="el" href="wire__caps_8g_8h.html#a30c5fe043d0a3b8f01b768f1daf4ad67">wire_caps.g.h</a></li>
+<li>READINGS_NOTE_LEN&#160;:&#160;<a class="el" href="wire__caps_8g_8h.html#afd7da2661f7a79a951b92ecb9535a006">wire_caps.g.h</a></li>
+<li>readings_note_split()&#160;:&#160;<a class="el" href="group__lib__core.html#ga49906dcdec32891d8107de5b5d818db7">readings_panels.c</a>, <a class="el" href="group__lib__core.html#ga49906dcdec32891d8107de5b5d818db7">readings_panels.h</a></li>
+<li>readings_panel_fields()&#160;:&#160;<a class="el" href="group__lib__ui.html#gad348e832fa78f2ba9ef10d19f4b22459">readings_fields.c</a>, <a class="el" href="group__lib__ui.html#gad348e832fa78f2ba9ef10d19f4b22459">readings_fields.h</a></li>
+<li>READINGS_PANEL_FIELDS_MAX&#160;:&#160;<a class="el" href="group__lib__core.html#ga53783ff3213af28817cb9f97ec5859e2">readings_panels.h</a></li>
+<li>READINGS_PANEL_RECORD&#160;:&#160;<a class="el" href="group__lib__core.html#ga897cc90742145ca180c7b555a306762a">readings_panels.h</a></li>
+<li>readings_panel_shown()&#160;:&#160;<a class="el" href="group__lib__core.html#gacd7dce68e8449f8bd5b4b06ea430d177">readings_panels.c</a>, <a class="el" href="group__lib__core.html#gacd7dce68e8449f8bd5b4b06ea430d177">readings_panels.h</a></li>
+<li>readings_panel_slots_add()&#160;:&#160;<a class="el" href="group__lib__core.html#ga6aeb0fad1447aa58629b8b5caa124558">readings_panels.c</a>, <a class="el" href="group__lib__core.html#ga6aeb0fad1447aa58629b8b5caa124558">readings_panels.h</a></li>
+<li>readings_panel_slots_iconless()&#160;:&#160;<a class="el" href="group__lib__core.html#gae0716a257700d58bfe60caf472d2550f">readings_panels.c</a>, <a class="el" href="group__lib__core.html#gae0716a257700d58bfe60caf472d2550f">readings_panels.h</a></li>
+<li>READINGS_PANELS_LEN&#160;:&#160;<a class="el" href="wire__caps_8g_8h.html#a4c709727a8dc00a429f3ed7ab6b62570">wire_caps.g.h</a></li>
+<li>READINGS_PANELS_MAX&#160;:&#160;<a class="el" href="wire__caps_8g_8h.html#ab34f3087223ddb6d04a01a1e2ea6a1bb">wire_caps.g.h</a></li>
+<li>readings_panels_read()&#160;:&#160;<a class="el" href="group__lib__core.html#ga168ca6938eac5062c57e3ade1e869fde">readings_panels.c</a>, <a class="el" href="group__lib__core.html#ga168ca6938eac5062c57e3ade1e869fde">readings_panels.h</a></li>
+<li>readings_reason()&#160;:&#160;<a class="el" href="group__lib__core.html#gad37b98a5818d9796e971cd5ed50a68b3">readings_panels.c</a>, <a class="el" href="group__lib__core.html#gad37b98a5818d9796e971cd5ed50a68b3">readings_panels.h</a></li>
+<li>readings_slot_note()&#160;:&#160;<a class="el" href="group__lib__stores.html#ga3b301afe75b5baadeebe28e78457e932">readings_store.c</a>, <a class="el" href="group__lib__stores.html#ga3b301afe75b5baadeebe28e78457e932">readings_store.h</a></li>
+<li>readings_slot_shows()&#160;:&#160;<a class="el" href="group__lib__core.html#ga0834e2b268c3e18f403506b7e54a55cd">readings_wire.c</a>, <a class="el" href="group__lib__core.html#ga0834e2b268c3e18f403506b7e54a55cd">readings_wire.h</a></li>
+<li>READINGS_SLOTS_MAX&#160;:&#160;<a class="el" href="wire__caps_8g_8h.html#ad6753d14f058ba0fa58c068676f7e9d3">wire_caps.g.h</a></li>
+<li>readings_store_deinit()&#160;:&#160;<a class="el" href="group__lib__stores.html#ga55da60c3bb93d24df04d27dcd4f0578e">readings_store.c</a>, <a class="el" href="group__lib__stores.html#ga55da60c3bb93d24df04d27dcd4f0578e">readings_store.h</a></li>
+<li>readings_store_icon()&#160;:&#160;<a class="el" href="group__lib__stores.html#gab4e3c59a1ea9ff8d189307b8f38be322">readings_store.c</a>, <a class="el" href="group__lib__stores.html#gab4e3c59a1ea9ff8d189307b8f38be322">readings_store.h</a></li>
+<li>readings_store_init()&#160;:&#160;<a class="el" href="group__lib__stores.html#ga21215ff1d7d68406df0778640c7bcafc">readings_store.c</a>, <a class="el" href="group__lib__stores.html#ga21215ff1d7d68406df0778640c7bcafc">readings_store.h</a></li>
+<li>readings_store_reconfigure()&#160;:&#160;<a class="el" href="group__lib__stores.html#ga20eab6edb37f68bf0347ff773ad27f8d">readings_store.c</a>, <a class="el" href="group__lib__stores.html#ga20eab6edb37f68bf0347ff773ad27f8d">readings_store.h</a></li>
+<li>readings_store_slot()&#160;:&#160;<a class="el" href="group__lib__stores.html#gaa591c2c15cfcc4b3830973532fd80eac">readings_store.c</a>, <a class="el" href="group__lib__stores.html#gaa591c2c15cfcc4b3830973532fd80eac">readings_store.h</a></li>
+<li>readings_store_subscribe()&#160;:&#160;<a class="el" href="group__lib__stores.html#ga34e220c929a032474c6e1ec7051400c2">readings_store.c</a>, <a class="el" href="group__lib__stores.html#ga34e220c929a032474c6e1ec7051400c2">readings_store.h</a></li>
+<li>READINGS_STYLE_BIG&#160;:&#160;<a class="el" href="group__lib__core.html#gga84316354ddad03217cba14673018123fab8bb0f7182557d2a901a7c96bccc7d6a">readings_panels.h</a></li>
+<li>READINGS_STYLE_ROWS&#160;:&#160;<a class="el" href="group__lib__core.html#gga84316354ddad03217cba14673018123fadf0e6f446599fd2cf8f0ac3599a60c18">readings_panels.h</a></li>
+<li>READINGS_UNIT_LEN&#160;:&#160;<a class="el" href="wire__caps_8g_8h.html#a959e65de6b1fe0a47e73ccac238229a3">wire_caps.g.h</a></li>
+<li>READINGS_VALUE_LEN&#160;:&#160;<a class="el" href="wire__caps_8g_8h.html#af4b45d3f872b825c34e3b8fdc9661d8f">wire_caps.g.h</a></li>
+<li>readings_wire_ask()&#160;:&#160;<a class="el" href="group__lib__core.html#ga14e5f1b3af7716b2ad01c64d9bcd199e">readings_wire.c</a>, <a class="el" href="group__lib__core.html#ga14e5f1b3af7716b2ad01c64d9bcd199e">readings_wire.h</a></li>
+<li>readings_wire_decode()&#160;:&#160;<a class="el" href="group__lib__core.html#ga89f399afb228db4b4321ccdc70e084ee">readings_wire.c</a>, <a class="el" href="group__lib__core.html#ga89f399afb228db4b4321ccdc70e084ee">readings_wire.h</a></li>
+<li>ReadingsHandler&#160;:&#160;<a class="el" href="group__lib__io.html#gaf0c789f90102b932af89ddc0304610f6">appmessage_stores.h</a></li>
+<li>ReadingShows&#160;:&#160;<a class="el" href="group__lib__core.html#ga125d3a9eccde42eee98fdf81c58ef928">readings_wire.h</a></li>
+<li>ReadingsPanelColour&#160;:&#160;<a class="el" href="group__lib__core.html#gaffb9f17c1276477dc794dfdee6632f40">readings_panels.h</a></li>
+<li>ReadingsPanelHeader&#160;:&#160;<a class="el" href="group__lib__core.html#ga109274c39a1e47580b6cba350dbfeca4">readings_panels.h</a></li>
+<li>ReadingsPanelStyle&#160;:&#160;<a class="el" href="group__lib__core.html#ga84316354ddad03217cba14673018123f">readings_panels.h</a></li>
+<li>readout_active()&#160;:&#160;<a class="el" href="group__lib__ui.html#ga3a660e52fc322ccc1673bbd6e82a4f2f">readouts.c</a>, <a class="el" href="group__lib__ui.html#ga3a660e52fc322ccc1673bbd6e82a4f2f">readouts.h</a></li>
+<li>readout_calories()&#160;:&#160;<a class="el" href="group__lib__ui.html#ga05148353327d814a1c91216aa0634b77">readouts.c</a>, <a class="el" href="group__lib__ui.html#ga05148353327d814a1c91216aa0634b77">readouts.h</a></li>
+<li>readout_clock_style()&#160;:&#160;<a class="el" href="group__lib__ui.html#gab5f1a09dd549eed8ea0973e29360a7f3">readouts.c</a>, <a class="el" href="group__lib__ui.html#gab5f1a09dd549eed8ea0973e29360a7f3">readouts.h</a></li>
+<li>readout_date()&#160;:&#160;<a class="el" href="group__lib__ui.html#ga27e66e5fb5efa50e5cd3a641ca95f3e1">readouts.c</a>, <a class="el" href="group__lib__ui.html#ga27e66e5fb5efa50e5cd3a641ca95f3e1">readouts.h</a></li>
+<li>readout_date_shows_beats()&#160;:&#160;<a class="el" href="group__lib__ui.html#gac815591cccd1783227eb1a656212c8c5">readouts.c</a>, <a class="el" href="group__lib__ui.html#gac815591cccd1783227eb1a656212c8c5">readouts.h</a></li>
+<li>readout_day_of_year()&#160;:&#160;<a class="el" href="group__lib__ui.html#gac91baeecb695b15b277eab3e704e1fd4">readouts.c</a>, <a class="el" href="group__lib__ui.html#gac91baeecb695b15b277eab3e704e1fd4">readouts.h</a></li>
+<li>readout_distance()&#160;:&#160;<a class="el" href="group__lib__ui.html#gac85173b717439f199cd168b34b75030b">readouts.c</a>, <a class="el" href="group__lib__ui.html#gac85173b717439f199cd168b34b75030b">readouts.h</a></li>
+<li>readout_hr()&#160;:&#160;<a class="el" href="group__lib__ui.html#gab74d674a3402d0c3ccb145f54ee4d5dc">readouts.c</a>, <a class="el" href="group__lib__ui.html#gab74d674a3402d0c3ccb145f54ee4d5dc">readouts.h</a></li>
+<li>readout_lat()&#160;:&#160;<a class="el" href="group__lib__ui.html#gaa2fe71cbe1755aae8977cad2d17e71ed">readouts.c</a>, <a class="el" href="group__lib__ui.html#gaa2fe71cbe1755aae8977cad2d17e71ed">readouts.h</a></li>
+<li>readout_lon()&#160;:&#160;<a class="el" href="group__lib__ui.html#gacea2f8a4dcf1bff5344807e02a4842aa">readouts.c</a>, <a class="el" href="group__lib__ui.html#gacea2f8a4dcf1bff5344807e02a4842aa">readouts.h</a></li>
+<li>readout_meridiem()&#160;:&#160;<a class="el" href="group__lib__ui.html#gad7314f0630f01d77249d12b3f5018d20">readouts.c</a>, <a class="el" href="group__lib__ui.html#gad7314f0630f01d77249d12b3f5018d20">readouts.h</a></li>
+<li>readout_next_alarm()&#160;:&#160;<a class="el" href="group__lib__ui.html#ga569fcb04e36b7d26e990a44974d07fbb">readouts.c</a>, <a class="el" href="group__lib__ui.html#ga569fcb04e36b7d26e990a44974d07fbb">readouts.h</a></li>
+<li>readout_phone_battery()&#160;:&#160;<a class="el" href="group__lib__ui.html#ga89ae84ee592aa9854c2e5047545b145d">readouts.c</a>, <a class="el" href="group__lib__ui.html#ga89ae84ee592aa9854c2e5047545b145d">readouts.h</a></li>
+<li>readout_reading()&#160;:&#160;<a class="el" href="group__lib__ui.html#ga28c3a3d0f49949d2d6a526bcbfba46ad">readouts.c</a>, <a class="el" href="group__lib__ui.html#ga28c3a3d0f49949d2d6a526bcbfba46ad">readouts.h</a></li>
+<li>readout_sleep()&#160;:&#160;<a class="el" href="group__lib__ui.html#gad4cf372a89937741e74503399ab1d2a9">readouts.c</a>, <a class="el" href="group__lib__ui.html#gad4cf372a89937741e74503399ab1d2a9">readouts.h</a></li>
+<li>readout_steps()&#160;:&#160;<a class="el" href="group__lib__ui.html#ga46b62b70722c1a8885049b5dd237aa7e">readouts.c</a>, <a class="el" href="group__lib__ui.html#ga46b62b70722c1a8885049b5dd237aa7e">readouts.h</a></li>
+<li>readout_time()&#160;:&#160;<a class="el" href="group__lib__ui.html#ga5f1ce126b5f8ddfb48e78d1077355883">readouts.c</a>, <a class="el" href="group__lib__ui.html#ga5f1ce126b5f8ddfb48e78d1077355883">readouts.h</a></li>
+<li>readout_weather_cond()&#160;:&#160;<a class="el" href="group__lib__ui.html#ga5d4d51464278e6e297e35ecf92b88666">readouts.c</a>, <a class="el" href="group__lib__ui.html#ga5d4d51464278e6e297e35ecf92b88666">readouts.h</a></li>
+<li>readout_weather_dew_point()&#160;:&#160;<a class="el" href="group__lib__ui.html#ga6cc2413c945aa9c7503b876cede46d25">readouts.c</a>, <a class="el" href="group__lib__ui.html#ga6cc2413c945aa9c7503b876cede46d25">readouts.h</a></li>
+<li>readout_weather_feels_like()&#160;:&#160;<a class="el" href="group__lib__ui.html#gaf069c5a8279eedc1e6258821bb344b5b">readouts.c</a>, <a class="el" href="group__lib__ui.html#gaf069c5a8279eedc1e6258821bb344b5b">readouts.h</a></li>
+<li>readout_weather_high_low()&#160;:&#160;<a class="el" href="group__lib__ui.html#ga11c91bdd0ef127157b1a03f22b7274ae">readouts.c</a>, <a class="el" href="group__lib__ui.html#ga11c91bdd0ef127157b1a03f22b7274ae">readouts.h</a></li>
+<li>readout_weather_humidity()&#160;:&#160;<a class="el" href="group__lib__ui.html#ga8240c49e2c8e6e3c83ebb0ce68befe4e">readouts.c</a>, <a class="el" href="group__lib__ui.html#ga8240c49e2c8e6e3c83ebb0ce68befe4e">readouts.h</a></li>
+<li>readout_weather_pressure()&#160;:&#160;<a class="el" href="group__lib__ui.html#ga61d0ccc61220a1c2aa1cc6d44e1003fd">readouts.c</a>, <a class="el" href="group__lib__ui.html#ga61d0ccc61220a1c2aa1cc6d44e1003fd">readouts.h</a></li>
+<li>readout_weather_rain_chance()&#160;:&#160;<a class="el" href="group__lib__ui.html#ga409c704dc0f36578f76a055c9768cc4b">readouts.c</a>, <a class="el" href="group__lib__ui.html#ga409c704dc0f36578f76a055c9768cc4b">readouts.h</a></li>
+<li>readout_weather_sunrise()&#160;:&#160;<a class="el" href="group__lib__ui.html#ga48447f59803bd1223172a8339321699f">readouts.c</a>, <a class="el" href="group__lib__ui.html#ga48447f59803bd1223172a8339321699f">readouts.h</a></li>
+<li>readout_weather_sunset()&#160;:&#160;<a class="el" href="group__lib__ui.html#gaf8e69b5ff0b60731c84b4ff2315bdd1e">readouts.c</a>, <a class="el" href="group__lib__ui.html#gaf8e69b5ff0b60731c84b4ff2315bdd1e">readouts.h</a></li>
+<li>readout_weather_temp()&#160;:&#160;<a class="el" href="group__lib__ui.html#gaee4e7d275341c91bdbae7a5adc7ddc09">readouts.c</a>, <a class="el" href="group__lib__ui.html#gaee4e7d275341c91bdbae7a5adc7ddc09">readouts.h</a></li>
+<li>readout_weather_uv()&#160;:&#160;<a class="el" href="group__lib__ui.html#ga4397d50fbb7b715608cc28ed0e6b49b4">readouts.c</a>, <a class="el" href="group__lib__ui.html#ga4397d50fbb7b715608cc28ed0e6b49b4">readouts.h</a></li>
+<li>readout_weather_wind()&#160;:&#160;<a class="el" href="group__lib__ui.html#ga6be4b7fa11b83872608d92f55cd237cd">readouts.c</a>, <a class="el" href="group__lib__ui.html#ga6be4b7fa11b83872608d92f55cd237cd">readouts.h</a></li>
+<li>readout_week()&#160;:&#160;<a class="el" href="group__lib__ui.html#ga477b209dba08578e85c766f396e5c384">readouts.c</a>, <a class="el" href="group__lib__ui.html#ga477b209dba08578e85c766f396e5c384">readouts.h</a></li>
+<li>record()&#160;:&#160;<a class="el" href="health__hrv_8c.html#a1eec8cf29190373ee37ae2e9f1e6c501">health_hrv.c</a></li>
+<li>rect_of()&#160;:&#160;<a class="el" href="engine_8c.html#ab82524b8c6da0385b447961d022a660d">engine.c</a></li>
+<li>refresh_activity()&#160;:&#160;<a class="el" href="health__store_8c.html#ad11a87cd6fe81b62297e02012fd47e6d">health_store.c</a></li>
+<li>refresh_hr()&#160;:&#160;<a class="el" href="health__store_8c.html#a1198d2e95d57cb493cbfcf02ca2c498a">health_store.c</a></li>
+<li>repaint()&#160;:&#160;<a class="el" href="dev__walk_8c.html#a5a83e9755898afb2b344fcf4dbbbef8c">dev_walk.c</a></li>
+<li>repaint_slot()&#160;:&#160;<a class="el" href="engine_8c.html#aa951c14b92f78cf5e7dd25b4ebf47007">engine.c</a></li>
+<li>request()&#160;:&#160;<a class="el" href="health__hrv_8c.html#ad69029585e2bff65f98182904a9704e2">health_hrv.c</a></li>
+<li>REQUEST_RETRY_DELAY_MS&#160;:&#160;<a class="el" href="appmessage_8c.html#aa5fb091797fee70e44b207aad9233dd7">appmessage.c</a></li>
+<li>REQUEST_RETRY_MAX&#160;:&#160;<a class="el" href="appmessage_8c.html#a74e58c793ca8409dc757bf0059fff54d">appmessage.c</a></li>
+<li>reset_state()&#160;:&#160;<a class="el" href="calendar__store_8c.html#a9fbef29f6a0a976770a3055c37a35d95">calendar_store.c</a>, <a class="el" href="weather__store_8c.html#a9fbef29f6a0a976770a3055c37a35d95">weather_store.c</a></li>
+<li>resting()&#160;:&#160;<a class="el" href="wake_8c.html#ab4b8afdda74d902565f978884a837590">wake.c</a></li>
+<li>restore_quotes()&#160;:&#160;<a class="el" href="quote__store_8c.html#a2ea1af86e761b6c2359adc6e1099533a">quote_store.c</a></li>
+<li>RETRY_PAINTS&#160;:&#160;<a class="el" href="ring__words_8c.html#a1d2df45dffbc54ff2616345a38dcdbb5">ring_words.c</a></li>
+<li>retry_pass()&#160;:&#160;<a class="el" href="appmessage_8c.html#aa69231abc10b6f39ee8277edc53f1e11">appmessage.c</a></li>
+<li>ring_cover_at()&#160;:&#160;<a class="el" href="group__lib__core.html#gad24c53ddc4ec71440862bb9a2f250792">ring_letter.c</a>, <a class="el" href="group__lib__core.html#gad24c53ddc4ec71440862bb9a2f250792">ring_letter.h</a></li>
+<li>ring_cover_stride()&#160;:&#160;<a class="el" href="group__lib__core.html#ga37f6917c1505144bb0c81e215f98479f">ring_letter.c</a>, <a class="el" href="group__lib__core.html#ga37f6917c1505144bb0c81e215f98479f">ring_letter.h</a></li>
+<li>ring_letter_cover()&#160;:&#160;<a class="el" href="group__lib__core.html#gad7789687639eb7721352ba1222daf84d">ring_letter.c</a>, <a class="el" href="group__lib__core.html#gad7789687639eb7721352ba1222daf84d">ring_letter.h</a></li>
+<li>RING_LETTER_FIRST&#160;:&#160;<a class="el" href="group__lib__core.html#gab06a9f8ac4a6f8dfa2ac6b66533d7a83">ring_letter.h</a></li>
+<li>RING_LETTER_LAST&#160;:&#160;<a class="el" href="group__lib__core.html#ga974fa6e516365da054b0b0565bac86b6">ring_letter.h</a></li>
+<li>RING_LETTER_ORIGIN_X&#160;:&#160;<a class="el" href="group__lib__core.html#gaa55ad9080b6601e4465fc85065a97f93">ring_letter.h</a></li>
+<li>RING_LETTER_ORIGIN_Y&#160;:&#160;<a class="el" href="group__lib__core.html#gad43d20d8ec481be92e6ff8e17df4df17">ring_letter.h</a></li>
+<li>ring_letter_place()&#160;:&#160;<a class="el" href="group__lib__core.html#gad52ddfc610e1774737affd9fdcd1eac8">ring_letter.c</a>, <a class="el" href="group__lib__core.html#gad52ddfc610e1774737affd9fdcd1eac8">ring_letter.h</a></li>
+<li>ring_letter_read()&#160;:&#160;<a class="el" href="group__lib__core.html#gab22817af725be7ae9636f21c1e023bd2">ring_letter.c</a>, <a class="el" href="group__lib__core.html#gab22817af725be7ae9636f21c1e023bd2">ring_letter.h</a></li>
+<li>RING_LETTER_UNITS&#160;:&#160;<a class="el" href="group__lib__core.html#ga3acf6bd5393aa21d477b2fb9afbe39c3">ring_letter.h</a></li>
+<li>RING_SUB&#160;:&#160;<a class="el" href="group__lib__core.html#ga73c90f11f8b44800ae44bbc99b1059e6">ring_letter.h</a></li>
+<li>RING_SUB_SHIFT&#160;:&#160;<a class="el" href="group__lib__core.html#gaddffd2b5bd8001f1b9ff7b39db9a8d6c">ring_letter.h</a></li>
+<li>RING_TEXT_MAX&#160;:&#160;<a class="el" href="group__lib__ui.html#gab1a6fa63c9492510dafed51bbf4a118a">ring_words.h</a></li>
+<li>RING_TURN_ONE&#160;:&#160;<a class="el" href="group__lib__core.html#ga16ade2f0f280ff2afc2380d95bcee7c7">ring_letter.h</a></li>
+<li>ring_word_draw()&#160;:&#160;<a class="el" href="group__lib__ui.html#gab3220222259368d7f50c0c4aafbbdfce">ring_words.c</a>, <a class="el" href="group__lib__ui.html#gab3220222259368d7f50c0c4aafbbdfce">ring_words.h</a></li>
+<li>ring_word_free()&#160;:&#160;<a class="el" href="group__lib__ui.html#gae970c861134a01150829d46536a9ab32">ring_words.c</a>, <a class="el" href="group__lib__ui.html#gae970c861134a01150829d46536a9ab32">ring_words.h</a></li>
+<li>ring_word_length()&#160;:&#160;<a class="el" href="group__lib__ui.html#ga5ff455e9b028cc81f348a4d593b2987d">ring_words.c</a>, <a class="el" href="group__lib__ui.html#ga5ff455e9b028cc81f348a4d593b2987d">ring_words.h</a></li>
+<li>Role&#160;:&#160;<a class="el" href="group__lib__core.html#gacdd79a1a4f81dd6ee5cddcb21149b951">role.h</a></li>
+<li>ROLE_DAY&#160;:&#160;<a class="el" href="group__lib__core.html#ggacdd79a1a4f81dd6ee5cddcb21149b951a01ba56e04901f02d0afcd73315f6c8eb">role.h</a></li>
+<li>ROLE_NIGHT&#160;:&#160;<a class="el" href="group__lib__core.html#ggacdd79a1a4f81dd6ee5cddcb21149b951ae389e94798afb9fed7f0cbe4e569e0b4">role.h</a></li>
+<li>role_now()&#160;:&#160;<a class="el" href="group__lib__core.html#ga8210d6d587cdd2b5cdd8013fe33a6831">role.c</a>, <a class="el" href="group__lib__core.html#ga8210d6d587cdd2b5cdd8013fe33a6831">role.h</a></li>
+<li>role_pick()&#160;:&#160;<a class="el" href="group__lib__core.html#ga402c61aef6b17ca699ea0d42ebe1f1c8">role.c</a>, <a class="el" href="group__lib__core.html#ga402c61aef6b17ca699ea0d42ebe1f1c8">role.h</a></li>
+<li>ROLE_QUIET&#160;:&#160;<a class="el" href="group__lib__core.html#ggacdd79a1a4f81dd6ee5cddcb21149b951afb5b202311c68c4f734aa40f047b74e0">role.h</a></li>
+<li>ROLE_SCHEDULE_FIELDS&#160;:&#160;<a class="el" href="group__lib__system.html#ga4781694c7666abac715b1b8d74150838">role_switch.h</a></li>
+<li>ROLE_SCHEDULE_STEP_MIN&#160;:&#160;<a class="el" href="group__lib__system.html#gae96841b9a8df1b207edd1ff57ec7aff7">role_switch.h</a></li>
+<li>ROLE_SCHEDULE_STEPS&#160;:&#160;<a class="el" href="group__lib__system.html#gacb76d5ec5ed8b0fe47a828de78b558a4">role_switch.h</a></li>
+<li>role_switch_quiet_moved()&#160;:&#160;<a class="el" href="group__lib__system.html#ga4a9de82ac5eb60a71308e22ee629787d">role_switch.c</a>, <a class="el" href="group__lib__system.html#ga4a9de82ac5eb60a71308e22ee629787d">role_switch.h</a></li>
+<li>role_switch_role()&#160;:&#160;<a class="el" href="group__lib__system.html#gad467aeff69d3041b59586643e8c0f317">role_switch.c</a>, <a class="el" href="group__lib__system.html#gad467aeff69d3041b59586643e8c0f317">role_switch.h</a></li>
+<li>role_switch_sync()&#160;:&#160;<a class="el" href="group__lib__system.html#ga5edb45726fda3276560eafcfbbd5fdf3">role_switch.c</a>, <a class="el" href="group__lib__system.html#ga5edb45726fda3276560eafcfbbd5fdf3">role_switch.h</a></li>
+<li>root_floor()&#160;:&#160;<a class="el" href="hrv__run_8c.html#a583fd1918a62e97638ff34787f0155ad">hrv_run.c</a></li>
+<li>rotate_index()&#160;:&#160;<a class="el" href="group__lib__core.html#ga2c930ac9149442ad63c57a55927f6090">rotate.c</a>, <a class="el" href="group__lib__core.html#ga2c930ac9149442ad63c57a55927f6090">rotate.h</a></li>
+<li>RUN_MAX&#160;:&#160;<a class="el" href="pixel__runs_8c.html#a1c6f58bbfb20dbc5c76b0f9908c5c308">pixel_runs.c</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

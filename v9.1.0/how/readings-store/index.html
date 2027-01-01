@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The Readings Store · Pebble App Framework</title>
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <script src="../../theme.js"></script>
+    <script src="../../versions.js"></script>
+    <script src="../../diagrams.js" defer></script>
+    <script src="../../side-nav.js" defer></script>
+    <link rel="stylesheet" href="../../tokens.css" />
+    <link rel="stylesheet" href="../../site.css" />
+    <link rel="stylesheet" href="../../site-bar.css" />
+  </head>
+  <body>
+    <nav class="site-bar" aria-label="Docs site">
+  <a class="site-bar-home" href="../../index.html">Pebble App Framework</a>
+  <span class="site-bar-hatch" aria-hidden="true"></span>
+  <details class="site-bar-sections" open>
+    <summary><span class="site-bar-here">How It Works</span><span class="site-bar-fold">Sections</span></summary>
+    <div class="site-bar-links">
+      <a data-section="how" aria-current="location" href="../../how/index.html">How It Works</a>
+      <a data-section="paf" href="../../paf/index.html">CLI</a>
+      <a data-section="c" href="../../c/index.html">Device API</a>
+      <a data-section="ts" href="../../ts/index.html">Phone API</a>
+      <a data-section="coverage-c" href="../../coverage/c/index.html">C Coverage</a>
+      <a data-section="coverage-ts" href="../../coverage/ts/index.html">TS Coverage</a>
+    </div>
+  </details>
+  <script src="../../site-bar.js"></script>
+  <div class="site-bar-tools">
+    <select class="site-bar-version" aria-label="Docs version" data-root="../../" disabled>
+      <option value="v9.1.0" selected>v9.1.0</option>
+    </select>
+    <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <path
+          d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
+        />
+      </svg>
+      <span>GitHub</span>
+    </a>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
+  <svg viewBox="0 0 14 14" aria-hidden="true">
+    <rect class="edge" x="0.75" y="0.75" width="12.5" height="12.5" />
+    <rect class="theme-toggle-lit" x="3" y="3" width="4" height="8" />
+  </svg>
+  <span class="theme-toggle-label">Theme</span>
+</button>
+
+  </div>
+</nav>
+
+    <div class="wrap">
+      <div class="page-layout">
+        <details class="side-nav" open>
+<summary>Pages</summary>
+<nav aria-label="How It Works pages">
+<a class="side-nav-index" href="../../how/">How It Works</a>
+<h3>Settings and Messages</h3>
+<ul>
+<li><a href="../../how/life-of-a-setting/">The Life of a Setting</a></li>
+<li><a href="../../how/phone-side/">The Phone Side</a></li>
+<li><a href="../../how/settings-page/">The Settings Page</a></li>
+<li><a href="../../how/own-settings-page/">A Face&#39;s Own Settings Page</a></li>
+<li><a href="../../how/plugin-sources/">Pebble App Plugins</a></li>
+<li><a href="../../how/plugin-apps/">Plugin Apps</a></li>
+<li><a href="../../how/settings-on-the-watch/">Settings on the Watch</a></li>
+<li><a href="../../how/talking-to-the-phone/">Talking to the Phone</a></li>
+<li><a href="../../how/message-formats/">The Message Formats</a></li>
+</ul>
+<h3>Stores</h3>
+<ul>
+<li><a href="../../how/stores/">How the Stores Work</a></li>
+<li><a href="../../how/time-store/">The Time Store</a></li>
+<li><a href="../../how/system-store/">The System Store</a></li>
+<li><a href="../../how/location-store/">The Location Store</a></li>
+<li><a href="../../how/weather-store/">The Weather Store</a></li>
+<li><a href="../../how/weather-readings/">Weather Readings</a></li>
+<li><a href="../../how/fetching-the-weather/">Fetching the Weather</a></li>
+<li><a href="../../how/stock-store/">The Stock Store</a></li>
+<li><a href="../../how/crypto-store/">The Crypto Store</a></li>
+<li><a href="../../how/calendar-store/">The Calendar Store</a></li>
+<li><a href="../../how/health-store/">The Health Store</a></li>
+<li><a href="../../how/phone-and-music-stores/">The Phone and Music Stores</a></li>
+<li class="current"><a href="../../how/readings-store/" aria-current="page">The Readings Store</a></li>
+</ul>
+<h3>Clock and Sky</h3>
+<ul>
+<li><a href="../../how/moon/">The Moon</a></li>
+<li><a href="../../how/beats/">.beats</a></li>
+<li><a href="../../how/julian-date/">The Julian Date</a></li>
+<li><a href="../../how/sunrise-and-sunset/">Sunrise and Sunset</a></li>
+<li><a href="../../how/tides/">Tides</a></li>
+<li><a href="../../how/time-zones/">Time Zones</a></li>
+<li><a href="../../how/time-bands/">Time Bands and Night Hours</a></li>
+<li><a href="../../how/dates-and-durations/">Dates and Durations</a></li>
+</ul>
+<h3>Drawing</h3>
+<ul>
+<li><a href="../../how/engine/">The Engine</a></li>
+<li><a href="../../how/readouts/">Readouts</a></li>
+<li><a href="../../how/fonts/">Fonts</a></li>
+<li><a href="../../how/ring-words/">Words on a Curve</a></li>
+<li><a href="../../how/icons/">Icons</a></li>
+<li><a href="../../how/layout-strings/">Layout Strings</a></li>
+</ul>
+<h3>Text, Numbers, and Feedback</h3>
+<ul>
+<li><a href="../../how/fitting-text/">Fitting Text</a></li>
+<li><a href="../../how/numbers-and-units/">Numbers and Units</a></li>
+<li><a href="../../how/vibrations/">Vibrations</a></li>
+<li><a href="../../how/wrist-wake/">Wrist Wake</a></li>
+</ul>
+<h3>Plugins</h3>
+<ul>
+<li><a href="../../how/icons-plugin/">The Icons Plugin</a></li>
+<li><a href="../../how/frame-plugin/">The Frame Plugin</a></li>
+<li><a href="../../how/thumbnails-plugin/">The Thumbnails Plugin</a></li>
+<li><a href="../../how/dev-plugin/">The Dev Plugin</a></li>
+<li><a href="../../how/settings-plugin/">The Settings Plugin</a></li>
+</ul>
+<h3>CI</h3>
+<ul>
+<li><a href="../../how/c-specs/">C Specs</a></li>
+<li><a href="../../how/ci-builds/">Building in CI</a></li>
+<li><a href="../../how/ci-memory/">Memory Reports</a></li>
+<li><a href="../../how/ci-releases/">Releases</a></li>
+</ul>
+</nav>
+</details>
+        <main class="page">
+          <h1>The Readings Store</h1>
+          <div class="readme"><p>The readings store holds plugin readings, one in each slot, and an icon for each when the face shows icons. A face without Plugin panels keeps five slots, one for each complication the wearer filled in the Pebble app. A face with them keeps 16, which its panels share, as <a href="#plugin-panels">Plugin Panels</a> covers. Each reading comes from a Pebble app plugin on the phone, so a face only gets them from a Pebble app with plugins.</p>
+<p>It lives in <a href="../../c/readings__store_8h.html"><code>readings_store.h</code></a> and its <code>.c</code> file beside it. The strip and the icons go over as <a href="../../how/message-formats/#the-readings-strip">The Readings Strip</a> sets out.</p>
+<h2 id="setting-it-up">Setting It Up</h2>
+<p>On the phone, the face sets <code>PLUGIN_READINGS</code> in its appinfo&#39;s <code>defines</code> and lists the feature in <code>startPebbleApp</code>:</p>
+<pre class="shiki site" style="background-color:var(--code-background);color:var(--code-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--code-token-string-expression)">"defines"</span><span style="color:var(--code-foreground)">: {</span></span>
+<span class="line"><span style="color:var(--code-token-keyword)">  "PLUGIN_READINGS"</span><span style="color:var(--code-token-punctuation)">:</span><span style="color:var(--code-token-constant)"> 1</span></span>
+<span class="line"><span style="color:var(--code-foreground)">}</span></span></code></pre>
+<pre class="shiki site" style="background-color:var(--code-background);color:var(--code-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--code-token-function)">startPebbleApp</span><span style="color:var(--code-foreground)">({ settingsConfig</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-foreground)"> features</span><span style="color:var(--code-token-keyword)">:</span><span style="color:var(--code-foreground)"> [readings] });</span></span></code></pre>
+<p>The define brings <code>READINGS_STRIP</code> and <code>READINGS_REQUEST</code>, which the build adds to the face&#39;s message keys, and the build refuses the readings keys without it. <code>readings</code> on its own sends text only. A face that draws icons, or whose fonts hold other than printable ASCII, lists <code>readings.with</code> instead:</p>
+<pre class="shiki site" style="background-color:var(--code-background);color:var(--code-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--code-token-function)">startPebbleApp</span><span style="color:var(--code-foreground)">({ settingsConfig</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-foreground)"> features</span><span style="color:var(--code-token-keyword)">:</span><span style="color:var(--code-foreground)"> [</span><span style="color:var(--code-token-constant)">readings</span><span style="color:var(--code-token-function)">.with</span><span style="color:var(--code-foreground)">({</span></span>
+<span class="line"><span style="color:var(--code-foreground)">  iconSize</span><span style="color:var(--code-token-keyword)">:</span><span style="color:var(--code-foreground)"> { w</span><span style="color:var(--code-token-keyword)">:</span><span style="color:var(--code-token-constant)"> 14</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-foreground)"> h</span><span style="color:var(--code-token-keyword)">:</span><span style="color:var(--code-token-constant)"> 14</span><span style="color:var(--code-foreground)"> }</span><span style="color:var(--code-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--code-foreground)">  labelChars</span><span style="color:var(--code-token-keyword)">:</span><span style="color:var(--code-token-string-expression)"> "[A-Z0-9 /.'+:-]"</span><span style="color:var(--code-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--code-foreground)">  valueChars</span><span style="color:var(--code-token-keyword)">:</span><span style="color:var(--code-token-string-expression)"> '[ -~°]'</span><span style="color:var(--code-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--code-foreground)">})] });</span></span></code></pre>
+<ul>
+<li><strong><code>iconSize</code></strong> is the largest size the face draws an icon at, each side held from 1 to 32 pixels. It brings <code>READINGS_ICON</code> too. A size that does not read gets no icons and a warning in the log. A face that draws its icons at another size on another watch gives the largest here and says each watch&#39;s own size on the watch, as The Icon Size below covers.</li>
+<li><strong><code>labelChars</code></strong> and <strong><code>valueChars</code></strong> are the characters the label and name fonts, and the value and unit fonts, hold, written like a font&#39;s <code>characterRegex</code>. Left out, each is printable ASCII. A set that does not compile is named in the log, and printable ASCII stands in for it.</li>
+<li><strong><code>uppercase</code></strong> is on unless set to <code>false</code>, as <a href="#how-a-reading-becomes-text">How a Reading Becomes Text</a> covers.</li>
+<li><strong><code>digitGroup</code></strong> is the character a number&#39;s digits are grouped by, in threes from four digits on, such as <code>&quot;&#39;&quot;</code> for <code>8&#39;423</code>. It is one character that is not a digit, a point, or a comma, and the value font has to hold it. Left out, numbers go ungrouped. Only a number the phone writes is grouped, never a plugin&#39;s own text, and a grouped number too long for the value goes ungrouped.</li>
+</ul>
+<p>The face needs <code>manifestVersion</code> 2, as every plugin kind does, or the Pebble app lists no plugins to it. Readings adds no permission to the manifest. The Preferences plugin asks for none, and each picked source asks the wearer for its own when it starts, with no reason line, since the face never declared it. The Pebble app&#39;s default picks include the next event, so a face showing three or more slots asks for <code>Calendar</code> on a fresh install. A face can list a likely permission such as <code>Calendar</code> in its own <code>usesPermissions</code> with a reason and <code>&quot;required&quot;: false</code>, which the build passes through and the app does not ask about until it is used.</p>
+<p>A face that declares part of the key set fails to build, with the missing key named. A face with none of them gets the public calls as stubs, so every slot reads as nothing and nothing runs. A face that draws only text leaves <code>READINGS_ICON</code> out and carries no bitmap code.</p>
+<p>On the watch, the face starts the store live beside a live system store, with the mask of the slots it shows:</p>
+<pre class="shiki site" style="background-color:var(--code-background);color:var(--code-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--code-token-function)">system_store_init</span><span style="color:var(--code-foreground)">((SystemConfig){.live </span><span style="color:var(--code-token-keyword)">=</span><span style="color:var(--code-token-constant)"> true</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-foreground)"> .vibe </span><span style="color:var(--code-token-keyword)">=</span><span style="color:var(--code-foreground)"> vibe_bt_transition}</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-token-constant)"> NULL</span><span style="color:var(--code-foreground)">);</span></span>
+<span class="line"><span style="color:var(--code-token-function)">readings_store_init</span><span style="color:var(--code-foreground)">((ReadingsConfig){.live </span><span style="color:var(--code-token-keyword)">=</span><span style="color:var(--code-token-constant)"> true</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-foreground)"> .mask </span><span style="color:var(--code-token-keyword)">=</span><span style="color:var(--code-token-keyword)"> 0x</span><span style="color:var(--code-token-constant)">03</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-foreground)"> .icon_size </span><span style="color:var(--code-token-keyword)">=</span><span style="color:var(--code-token-function)"> GSize(</span><span style="color:var(--code-token-constant)">14</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-token-constant)"> 14</span><span style="color:var(--code-token-function)">)</span><span style="color:var(--code-foreground)">}</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-token-constant)"> NULL</span><span style="color:var(--code-foreground)">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--code-token-function)">readings_store_subscribe</span><span style="color:var(--code-foreground)">(redraw);</span></span></code></pre>
+<p><strong>The Mask.</strong> Bit 0 is the first slot, up to bit 4 for the fifth on a face without Plugin panels and bit 15 on one with them, so <code>0x03</code> shows the first two. The store asks the phone with <code>READINGS_REQUEST</code>, which carries the mask, and the phone subscribes to those picks and no others, so a face showing two panels never wakes the watch for the other three or asks the wearer for their permissions. A slot outside the mask reads as nothing here, even when a reply for an earlier mask lands late.</p>
+<p><strong>The Icon Size.</strong> <code>icon_size</code> is the size this watch draws an icon at, and the ask carries it beside the mask. The phone sends icons at that size, held to the face&#39;s <code>iconSize</code>, so a face built for two watches can draw 14 pixel icons on one and 19 on the other, as with <code>GSize(PBL_IF_ROUND_ELSE(19, 14), PBL_IF_ROUND_ELSE(19, 14))</code>. Left at 0 by 0, the phone sends them at <code>iconSize</code>. A face that draws text only leaves it out.</p>
+<p><strong>Changing the Slots.</strong> When a settings save or a settings preview changes the layout, the face hands the new mask and icon size to <code>readings_store_reconfigure</code>. The phone hears it and sends only what changed, such as the readings and icons of the slots that came into the mask, or the icons at a new size. An icon stays at its old size until the new one lands. A slot that leaves the mask lets its reading and icon go, so a layout that brings it back shows a dash until the phone answers, and a mask of 0 clears every reading and tells the phone the face shows none. Switching <code>live</code> off in a reconfigure does the same. A store started not live, or with a mask of 0, sends a 0 a moment after launch, so a phone that subscribed for an earlier layout stops.</p>
+<p><strong>Redraws.</strong> The store calls the face back after any reading or icon changes. A face that repaints by tags gives the panels that show readings a readings tag, and one showing a time adds the time&#39;s tag too, since a time turns into a weekday at midnight with no new reading. <a href="../../how/engine/">The Engine</a> covers tags.</p>
+<h2 id="plugin-panels">Plugin Panels</h2>
+<p>A face can let the wearer build their own panels, each showing up to three fields of one instance of any installed plugin&#39;s source, such as a home plugin&#39;s garage door, or following one of the Pebble app&#39;s complications. The wearer builds them in the face&#39;s layout builder, keeps them in a library they can import and export as JSON, and places them at any size the face draws.</p>
+<pre class="shiki site" style="background-color:var(--code-background);color:var(--code-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--code-token-function)">startPebbleApp</span><span style="color:var(--code-foreground)">({ settingsConfig</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-foreground)"> features</span><span style="color:var(--code-token-keyword)">:</span><span style="color:var(--code-foreground)"> [</span><span style="color:var(--code-token-constant)">readings</span><span style="color:var(--code-token-function)">.with</span><span style="color:var(--code-foreground)">({ iconSize</span><span style="color:var(--code-token-keyword)">:</span><span style="color:var(--code-foreground)"> { w</span><span style="color:var(--code-token-keyword)">:</span><span style="color:var(--code-token-constant)"> 14</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-foreground)"> h</span><span style="color:var(--code-token-keyword)">:</span><span style="color:var(--code-token-constant)"> 14</span><span style="color:var(--code-foreground)"> }</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-foreground)"> pluginPanels</span><span style="color:var(--code-token-keyword)">:</span><span style="color:var(--code-token-constant)"> true</span><span style="color:var(--code-foreground)"> })] });</span></span></code></pre>
+<p><code>pluginPanels</code> brings <code>READINGS_PANELS</code>, <code>READINGS_PANELS_KEPT</code>, and <code>READINGS_PANEL_LIBRARY</code>, and the settings pair, since the panels only come back to the phone in the settings reply. The face puts <code>pluginPanelRows()</code> from <a href="https://github.com/AKlitbo/pebble-app-framework/blob/ec46261e0a9c516c558894f16f5a951634bb332c/src/ts/readings/plugin-panels.ts" target="_blank" rel="noopener noreferrer"><code>plugin-panels.ts</code></a> on its page, and its builder uses the other parts there, as <a href="#building-plugin-panels">Building Plugin Panels</a> covers.</p>
+<p><strong>The Budget.</strong> A face shows at most 16 readings. Each field of each placed panel takes one, and two panels following the same complication share one. Every saved layout counts, the spare ones too, since a layout names a panel only by its watch number, <code>MOD_PLUGIN_1</code> to <code>MOD_PLUGIN_16</code>. The library can hold more than fits, up to 48 panels, since only placed panels count.</p>
+<p><strong>The Slots.</strong> <code>assignSlots</code> hands each placed reading the lowest run of free slots it needs and keeps it there while any layout places it, so an edit to one panel never moves another&#39;s reading. A panel&#39;s fields sit in consecutive slots. When no run fits but the count does, every reading is handed out afresh from slot 0 and blinks to dashes once.</p>
+<p><strong>On the Watch.</strong> The face reads <code>settings_plugin_panels()</code> and unpacks it with <code>readings_panels_read</code> from <code>core/wire/readings_panels.h</code>, which gives each watch number&#39;s field count, first slot, style, header, five colours (accent, value, icon, subtitle, and background, each 0 for the theme&#39;s), whether it draws its border, and the complication it follows. The header text rides the first field&#39;s <code>name</code>. A slot still waiting on its plugin, or on a permission, keeps its header text and its field&#39;s name in <code>label</code>, so the panel draws them over its dashes. The instance&#39;s name only comes with a reading, so until then a panel whose header shows it gets an empty <code>name</code>.</p>
+<p><strong>Reading a Panel to Draw It.</strong> <code>readings_panel_fields(number, room, &amp;place, fields)</code> in <a href="../../c/readings__fields_8h.html"><code>readings_fields.h</code></a> reads one watch number&#39;s record and the fields it shows at a place, where <code>room</code> is how many fields the place holds, such as 1 for a small cell and 3 for a big one. A place too small for every field shows the first ones that fit. Each <code>ReadingsField</code> has its slot, its kind, its value as text with any moment already written out, the unit, a gauge from 0 to 100 or -1 for no bar, the caption&#39;s OF line and word, and the field&#39;s label and name. <code>readings_reason(kind, complication)</code> gives the words for a field that cannot show: WAITING for one waiting on a permission, NOT AVAILABLE for one no plugin can read or serve, and UNASSIGNED for a complication with nothing assigned in the Pebble app, the plugin pages&#39; word for it, since only the Pebble app can fill it. A face&#39;s own settings page gives the same words from <code>panelReason</code> in the settings plugin&#39;s <code>plugin-view.ts</code>. An empty plugin field has no words and shows its dash under its name. The drawing is the face&#39;s own.</p>
+<p><strong>The Mask.</strong> The face hands the store only the slots its panels show, since a slot kept for nothing wakes the watch and can ask the wearer for a permission. For every place a panel is drawn on every look the watch can wear, it calls <code>readings_panel_slots_add(&amp;slots, &amp;place, room, icon)</code>, where <code>icon</code> says whether the face draws the first field&#39;s icon there. The store&#39;s <code>mask</code> is then <code>slots.mask</code>, and its <code>iconless</code> is <code>readings_panel_slots_iconless(&amp;slots)</code>, the slots no place draws an icon for:</p>
+<pre class="shiki site" style="background-color:var(--code-background);color:var(--code-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--code-foreground)">ReadingsPanels panels;</span></span>
+<span class="line"><span style="color:var(--code-token-function)">readings_panels_read</span><span style="color:var(--code-foreground)">(</span><span style="color:var(--code-token-function)">settings_plugin_panels</span><span style="color:var(--code-foreground)">()</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-token-keyword)"> &#x26;</span><span style="color:var(--code-foreground)">panels);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--code-token-comment)">// every cell that places a Plugin panel, on every look the watch can wear</span></span>
+<span class="line"><span style="color:var(--code-foreground)">ReadingsPanelSlots slots </span><span style="color:var(--code-token-keyword)">=</span><span style="color:var(--code-foreground)"> {</span><span style="color:var(--code-token-constant)">0</span><span style="color:var(--code-foreground)">};</span></span>
+<span class="line"><span style="color:var(--code-token-keyword)">for</span><span style="color:var(--code-foreground)"> (</span><span style="color:var(--code-token-keyword)">int</span><span style="color:var(--code-foreground)"> cell </span><span style="color:var(--code-token-keyword)">=</span><span style="color:var(--code-token-constant)"> 0</span><span style="color:var(--code-foreground)">; cell </span><span style="color:var(--code-token-keyword)">&#x3C;</span><span style="color:var(--code-foreground)"> cell_count; cell</span><span style="color:var(--code-token-keyword)">++</span><span style="color:var(--code-foreground)">)</span></span>
+<span class="line"><span style="color:var(--code-foreground)">{</span></span>
+<span class="line"><span style="color:var(--code-token-keyword)">    uint8_t</span><span style="color:var(--code-foreground)"> number </span><span style="color:var(--code-token-keyword)">=</span><span style="color:var(--code-foreground)"> cells[cell]</span><span style="color:var(--code-token-punctuation)">.</span><span style="color:var(--code-foreground)">plugin_number;</span></span>
+<span class="line"><span style="color:var(--code-token-function)">    readings_panel_slots_add(</span><span style="color:var(--code-token-keyword)">&#x26;</span><span style="color:var(--code-token-function)">slots</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-token-keyword)"> &#x26;</span><span style="color:var(--code-token-constant)">panels</span><span style="color:var(--code-token-punctuation)">.</span><span style="color:var(--code-token-function)">panel[number]</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-token-function)"> room_of(cells[cell]</span><span style="color:var(--code-token-punctuation)">.</span><span style="color:var(--code-token-function)">size)</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-token-constant)"> true</span><span style="color:var(--code-token-function)">)</span><span style="color:var(--code-foreground)">;</span></span>
+<span class="line"><span style="color:var(--code-foreground)">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--code-token-function)">readings_store_init</span><span style="color:var(--code-foreground)">((ReadingsConfig){.live </span><span style="color:var(--code-token-keyword)">=</span><span style="color:var(--code-token-constant)"> true</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-foreground)"> .mask </span><span style="color:var(--code-token-keyword)">=</span><span style="color:var(--code-token-constant)"> slots</span><span style="color:var(--code-token-punctuation)">.</span><span style="color:var(--code-foreground)">mask</span><span style="color:var(--code-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--code-foreground)">                                     .iconless </span><span style="color:var(--code-token-keyword)">=</span><span style="color:var(--code-token-function)"> readings_panel_slots_iconless(</span><span style="color:var(--code-token-keyword)">&#x26;</span><span style="color:var(--code-token-function)">slots)</span><span style="color:var(--code-foreground)">}</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-token-constant)"> NULL</span><span style="color:var(--code-foreground)">);</span></span></code></pre>
+<p><strong>Gauges and Goals.</strong> Each number field of a Plugin panel picks its bar. Off draws none, even when the plugin sends a range. The plugin&#39;s bar follows the plugin&#39;s own range, and a number whose unit is <code>%</code> with no range counts as 0 to 100. My goal fills the value over a goal the wearer types, at least 0.1 with one decimal place at most, held to a full bar past it. A goal takes the word GOAL, LIMIT, or LEFT, and the plugin&#39;s bar can take one too, which writes the caption under the value, <code>OF 10&#39;000</code> and <code>GOAL</code>, as the face&#39;s own goal panels write it. The plugin&#39;s bar writes it from the range&#39;s top, and only where the range starts at 0 or is the bare <code>%</code> one. LEFT changes only the word. A field that is not a number gets no bar and no caption whatever its choice. The phone writes the caption with no unit except <code>%</code>, grouped with <code>digitGroup</code>, and fitted to printable ASCII rather than <code>valueChars</code>, since the watch draws captions in the system font, which holds them all. It drops the <code>%</code> and then the grouping before it would ever cut the word. Panels following the same complication share one slot, so <code>shareComplicationGauge</code> writes the choice to all of them. <code>gaugeModes</code> and <code>defaultGauge</code> in <code>plugin-panels.ts</code> give the choices a field offers and the one it starts on, from whether the phone has read it as a range, a percentage, or a plain number.</p>
+<p><strong>The Caption on the Watch.</strong> <code>readings_slot_note</code> gives a slot&#39;s caption, its two parts either side of <code>READINGS_NOTE_BREAK</code>, <code>|</code>, so a panel draws them as two lines, joins them with a space where one line fits, or leaves the word out on a round panel. The gauge rides the slot as any reading&#39;s does.</p>
+<p><strong>Kept for a Restore.</strong> The watch keeps the placed panels on persist keys 240 to 244, which every face leaves free, so a reinstalled Pebble app gets them back from the settings reply. The library itself stays on the phone, so an unplaced panel is lost with the Pebble app unless it was exported.</p>
+<p><strong>The Editor&#39;s List.</strong> The page opens with a catalogue of each installed plugin&#39;s declarations and the phone&#39;s copy of what each last served. When the wearer opens a plugin in the editor, the page asks the phone code to read it over the config page bridge, and the phone reads each of its sources that needs no permission the face lacks for up to 3 seconds. A source behind one lists its first instance alone, labelled with the permission, since reading it would have the Pebble app ask the wearer. The Pebble app lists each permission as an object, and a manifest can write one as its name, so the phone reads the name from either, and the label reads it with spaces, as in &quot;Notification 1 (Needs Notifications)&quot;. Each instance also carries its <code>name</code> without that note, which <code>pickedFrom</code> keeps as the panel&#39;s instance label and a new panel can take as its name. A source listing a permission with no name is left unread too, and its label says it needs a permission. A field offered only as an icon, an image, or a series is left out, since a slot shows one value. The page carries up to 20 instances of each source, 64 KB of the copy and 32 KB of the declarations, both measured as the page escapes them, since plugins wrote their text, and each plugin&#39;s name cut to 32 bytes. A plugin whose declarations would pass that cap is listed by name alone until the wearer opens it. A read that gets nothing back, from a plugin too slow or an error, keeps the copy as it was, and the phone answers the editor inside 3 seconds even when a permission check never does. The editor waits up to 4 seconds on a read before it keeps the list it had.</p>
+<p><strong>The Complications on the Page.</strong> The editor lists each complication by what it is, its source&#39;s category and its property made readable, such as Weather: Pressure, rather than what it reads now. The picks&#39; own subscription runs only while a shown panel follows a complication, so the phone keeps the last picks it read under <code>readings:picks</code>, and the page opens with those. <code>readPicks</code> then asks the phone over the config page bridge, and the phone answers from the running subscription or reads the picks once with a short subscription of its own, which it ends inside the same 3 seconds. A complication with nothing picked in the Pebble app reads as empty. A complication&#39;s reading is named by its field, such as PRESSURE, unless its panel&#39;s header is set to its instance&#39;s name, since a weather complication&#39;s instance is a place. The catalogue gives each complication a panel follows its reading now and its instance&#39;s <code>name</code>, so the page can draw either header.</p>
+<p><strong>Named Plugins.</strong> A panel reads from the one plugin it names. The Pebble app takes that as a preference and answers from another plugin when it is gone, so the phone goes to no plugin rather than show the other plugin&#39;s reading. A panel whose plugin is missing shows its fields as unavailable, and its editor says Not Available.</p>
+<p><strong>What It Costs.</strong> A face with Plugin panels holds about 1.5 KB of heap for 16 slots with their captions and icon pointers, and each icon takes about 160 bytes more at 14 pixels or 250 at 19. The store takes the 1.5 KB while the mask shows a slot and gives it back when the face shows none, so a wearer who places no panel that reads one keeps it for the rest of the face. A heap with no room for it leaves the slots on dashes until a strip arrives that finds room, and the store then asks the phone for everything again. Its inbox has to hold the larger of a full strip, about 1.4 KB, and a settings save carrying both long texts, the kept panels at up to 1 KB beside a face&#39;s own. Nothing on the watch checks that beyond each long text, so the face sizes its inbox for both.</p>
+<h3 id="building-plugin-panels">Building Plugin Panels</h3>
+<p>A face with <code>readings.with({ pluginPanels: true })</code> lets the wearer build Plugin panels in the builder on its <a href="../../how/own-settings-page/">own settings page</a>, and the build refuses it on a face with no <code>settingsPage</code>, since a Clay page cannot draw the catalogue row. The settings plugin draws the tab and the editor, as <a href="../../how/settings-plugin/#plugin-panels">Plugin Panels</a> covers. The framework gives the builder its parts in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/ec46261e0a9c516c558894f16f5a951634bb332c/src/ts/readings/plugin-panels.ts" target="_blank" rel="noopener noreferrer"><code>plugin-panels.ts</code></a>, with no import of the readings driver, and the builder owns its palette, its editor, and its placements:</p>
+<ul>
+<li><strong><code>pluginPicks: true</code></strong> marks a choice row whose watch setting holds a Plugin panel past the row&#39;s own list, one pick for each of the <code>READINGS_PANELS_MAX</code> watch numbers, as a slot that shows either one of the face&#39;s readouts or a panel does. Only the face&#39;s own page places those picks, and the mark lets a dev build&#39;s settings place them too.</li>
+<li><strong><code>pluginPanelRows()</code></strong> gives the hidden rows the page needs: <code>READINGS_PANELS</code>, <code>READINGS_PANELS_KEPT</code>, and <code>READINGS_PANEL_LIBRARY</code> as hidden stores, and the catalogue row, which the readings feature fills as the page opens with every installed plugin&#39;s declarations, the phone&#39;s copy of what each last served, and what each complication shows now. The face puts them beside its builder.</li>
+<li><strong><code>pickOptions(catalogue)</code></strong> builds the editor&#39;s list: the complications first, then each plugin, its sources, their instances, and each instance&#39;s fields with their values. It leaves out the Pebble app&#39;s built-in Preferences plugin, whose units and weather places are settings the face already shows and whose complication picks head the list on their own. <strong><code>catalogueHas(catalogue, uuid)</code></strong> says whether the phone has a plugin, listed or not, so an editor reads a panel saved on Preferences as on the phone rather than missing, and the phone still fills it. <strong><code>readPlugin(uuid, catalogue)</code></strong> asks the phone code to read one plugin over the config page bridge when the wearer opens it, and works from the embedded copy where the bridge is missing. <strong><code>pickedFrom(plugin, source, instance, fields)</code></strong> gives the <code>from</code> a panel keeps for a pick in that list, with the plugin&#39;s name and the instance&#39;s own name, without its label&#39;s permission note, each cut to the 32 bytes <code>checkPanel</code> allows, so a long place name can still be picked. Neither name reaches the watch.</li>
+<li><strong><code>checkPanel</code></strong> gives each reason a panel cannot be kept, counting every text in UTF-8 bytes, keeping a placed panel&#39;s size, and refusing a smaller size until the extra fields are removed.</li>
+<li><strong><code>panelReading(id, panel)</code></strong> gives the reading a panel takes and how many slots it needs, one for each field up to 3, or the one slot every panel following the same complication shares, so a builder counts its readings the way the save hands them out.</li>
+<li><strong><code>assignSlots</code></strong> hands out the watch numbers and slots across every saved layout, and <strong><code>panelPlaces</code></strong> and <strong><code>keptPanels</code></strong> build what <code>packReadingsPanels</code> and <code>packKeptPanels</code> write into the two hidden stores on save, the panels the watch&#39;s own layouts place first in the kept text.</li>
+<li><strong><code>panelSettings</code></strong> is the save path in one call. From the saved layouts&#39; panel ids, the watch&#39;s own layouts, the library, and the handout to keep, it runs <code>assignSlots</code> and gives the <code>READINGS_PANELS</code> text, the kept text, the watch numbers the kept text had no room for, and the library&#39;s JSON with each placed panel&#39;s number set and every other panel&#39;s cleared, so the three stores never disagree.</li>
+<li><strong><code>readLibraryState</code></strong> reads the library store and says whether it read at all. A missing store, an empty text, or text that does not read gives <code>parsed: false</code>, and the builder writes and empties nothing then, so a page built before its stores never wipes a placement. <strong><code>assignmentFrom(library, places)</code></strong> rebuilds the handout the last save kept, from each panel&#39;s number and the slot its <code>READINGS_PANELS</code> record reads, so a reopened page keeps every reading where the watch already reads it.</li>
+<li><strong><code>panelsFromKept</code></strong> rebuilds the library after a Pebble app reinstall, when the library is empty and the watch handed the placed panels back. Each panel&#39;s look comes from its <code>READINGS_PANELS</code> record and its size from the layouts that place it, which the builder passes by watch number. It is named from the catalogue&#39;s label for its instance, or &quot;Complication N&quot;, or &quot;Panel N&quot;. A panel no layout places is left out.</li>
+<li><strong><code>exportPanels</code></strong> and <strong><code>importPanels</code></strong> write and read the shared JSON, for a read only text area with a Copy button and a text area to paste into. An import takes each good panel unplaced and lists each one it refused with why.</li>
+<li><strong><code>emptyPluginRecords</code></strong> empties the Plugin panel records out of a layout brought in from another face or phone, since a watch number there names a panel this library may not hold, and says how many it emptied. Given the numbers the library holds, it empties only the records whose number no panel holds.</li>
+</ul>
+<h2 id="the-phone-side">The Phone Side</h2>
+<p>The phone follows the wearer&#39;s picks in the Pebble app and subscribes to the plugins behind them, in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/ec46261e0a9c516c558894f16f5a951634bb332c/src/ts/plugin-sources/readings.ts" target="_blank" rel="noopener noreferrer"><code>readings.ts</code></a>. The picks are the built-in Preferences plugin&#39;s <code>preferences/complications</code> source, one instance for each filled slot.</p>
+<ul>
+<li><strong>Only Shown Slots.</strong> It subscribes only to the picks inside the watch&#39;s mask, so the wearer is never asked for a permission a panel the face does not show would need. It keeps the last mask between restarts of the phone code. A phone that has never heard one subscribes to nothing until the watch asks.</li>
+<li><strong>One Subscription a Source.</strong> Picks from one source, such as a place&#39;s temperature and its condition, share one subscription that asks for every property they name and as many instances as the furthest pick needs. One runs for each source a shown slot reads, beside the picks&#39; own, so a face without Plugin panels runs up to six at once. Their state stays in memory, so a face&#39;s own weather or calendar settings page never reads a reading&#39;s errors.</li>
+<li><strong>Waiting for the Sources.</strong> After the phone code starts, the strip waits up to 2 seconds for the picks and their sources to answer, so the panels keep their readings rather than blinking to dashes.</li>
+<li><strong>A Fresh Ask Gets Everything.</strong> The watch holds nothing after a launch, so its asks go fresh until a strip lands after the first one has gone, and so do its asks when the phone comes back. An ask that takes the place of a fresh one still waiting in the outbox keeps its flag. A fresh ask has the phone send the strip and each shown slot&#39;s icon again. That is one strip of up to about 360 bytes on a face without Plugin panels, and up to 2.7 KB of icons at the 32 pixel cap, about 600 bytes at 14 pixels. Any other ask comes from a layout change, and the phone sends only what changed, since the watch keeps the readings and icons of the slots still shown. It forgets the slots that left, so one shown again gets its reading and icon back. A slot that leaves and comes back before the phone has sent a strip showing it gone makes the ask fresh, since an ask still waiting to go carries only the newest mask and the phone may never have heard it leave.</li>
+<li><strong>Previews Read the Panels at Once.</strong> A preview from a face&#39;s own settings page is saved on the phone before the watch asks, so the phone reads where each slot&#39;s reading comes from on every ask. A panel the preview adds shows its reading straight away rather than a dash until the save goes to the watch.</li>
+</ul>
+<p>A slot&#39;s kind on the watch says what the phone found:</p>
+<table>
+<thead>
+<tr>
+<th align="left">Kind</th>
+<th align="left">Means</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">empty</td>
+<td align="left">no pick in the slot, the slot is not shown, the source has not answered yet, or the pick asks for an instance the source does not have, such as a second event when there is one</td>
+</tr>
+<tr>
+<td align="left">waiting</td>
+<td align="left">the wearer has not given the permission the source needs. The subscription stays open, so the reading follows once they allow it</td>
+</tr>
+<tr>
+<td align="left">no plugin</td>
+<td align="left">nothing on the phone serves the picks, as on a Pebble app from before complications or with its Preferences plugin turned off</td>
+</tr>
+<tr>
+<td align="left">unavailable</td>
+<td align="left">nothing serves the pick&#39;s own source, or nothing in the property can be drawn</td>
+</tr>
+</tbody></table>
+<p>Any other error from a plugin leaves the slot on what it last showed.</p>
+<h2 id="how-a-reading-becomes-text">How a Reading Becomes Text</h2>
+<p>The phone turns each pick into a slot before it sends it, in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/ec46261e0a9c516c558894f16f5a951634bb332c/src/ts/plugin-sources/reading-text.ts" target="_blank" rel="noopener noreferrer"><code>reading-text.ts</code></a>. A plugin often sends a reading in several shapes at once, and the first one that reads wins:</p>
+<ol>
+<li>A time, which the watch writes in the wearer&#39;s own style, and as a weekday once it is days away.</li>
+<li>A number with a range, with its unit and a gauge.</li>
+<li>The plugin&#39;s short text. When it is only the number and the unit the plugin sent beside it, it goes as the number with its unit in its own field, so <code>21 mi</code> beside 21.2 miles goes as <code>21.2</code> and <code>MI</code>. A text showing more digits after its point than the number keeps goes as written, so <code>187,34 €</code> keeps its cents and <code>0.00001234 BTC</code> never reads 0, as long as the face&#39;s fonts can draw every character of it. A text with words in it, such as <code>Charging 80%</code>, stays whole.</li>
+<li>A number with no range, with its unit.</li>
+<li>A yes or no, as ON or OFF.</li>
+<li>The plugin&#39;s long text.</li>
+</ol>
+<p>A number keeps one decimal at most, so 21.2 miles reads <code>21.2</code> and 74.0 reads <code>74</code>. A unit is never dropped: one the fonts cannot draw is folded, so <code>µg/m³</code> reads <code>UG/M3</code>, and the panel decides how to fit it.</p>
+<p>The face says which characters its fonts hold, one set for the label and name and one for the value and unit, written like a font&#39;s <code>characterRegex</code>. The text is uppercased, unless the face turns that off, then each character the fonts cannot draw is folded to a plain form they can, so <code>Café</code> reads <code>CAFE</code>, or dropped. A number&#39;s own digits are never filtered, since dropping a point would change the reading. A value with nothing left in it shows as unavailable.</p>
+<h2 id="on-the-settings-page">On the Settings Page</h2>
+<p>The wearer picks complications in the Pebble app, not on the face&#39;s settings page, so the page shows notes only, at the foot of the page or under a row the face marks with <code>pluginSourceRows: &#39;readings&#39;</code>. They say where the readings are picked, how to enable the Preferences plugin while the phone lists nothing serving the picks, and that no complications are picked when the picks last came back empty. A face can give its own wording for them under <code>readings</code> in <code>pluginTexts</code>. The supported plugins panel leaves readings out, since its words send the wearer to Preferred Sources, which does not decide complications.</p>
+<p><strong>Naming the Complications.</strong> A face&#39;s own settings page can name each complication, with or without Plugin panels. The settings app&#39;s <code>readCatalogue</code> sends the phone <code>readPicks</code> before the page draws, and the phone answers as <a href="#plugin-panels">The Complications on the Page</a> covers, with each complication&#39;s <code>label</code>, such as Complication 2, its <code>value</code>, the pick named as its category and property made readable, such as Phone: Battery Level, and the <code>pick</code> itself, its category, item, index, and property. While the watch shows a complication and its source has answered, the entry also carries <code>reading</code>, what it reads now, such as <code>74 %</code>, and <code>name</code>, its instance&#39;s name. A complication the watch does not show gets no reading, since reading it would start its source and could ask the wearer for a permission. The settings app hands the catalogue to the face&#39;s model in <code>read</code> and to its pages as <code>useShell().catalogue</code>.</p>
+<p>On a face without Plugin panels the catalogue holds the complications alone, with no plugins and no copy, and the phone still turns away a read of one plugin, since there is no editor to list it in. A face can put the catalogue row, <code>{ type: PANEL_CATALOGUE_TYPE, defaultValue: &#39;&#39; }</code> with <code>PANEL_CATALOGUE_TYPE</code> from <a href="https://github.com/AKlitbo/pebble-app-framework/blob/ec46261e0a9c516c558894f16f5a951634bb332c/src/ts/readings/plugin-panels.ts" target="_blank" rel="noopener noreferrer"><code>plugin-panels.ts</code></a>, on its page so a page whose read gets no answer still opens with the picks the phone last read. The Pebble app&#39;s own plugins name their categories <code>weather</code>, <code>calendar</code>, <code>phone</code>, <code>music</code>, and <code>finance</code>, for a face that draws an icon for each. A pick from any other plugin names that plugin&#39;s own category, such as <code>home</code>.</p>
+<p>A face that places a panel showing a complication lists <code>readings</code> in the panel&#39;s plugin kinds, so the page warns under the watch while nothing serves the picks, naming the Preferences plugin, as <a href="../../how/plugin-sources/#warning-about-panels-that-need-a-plugin">Warning about Panels That Need a Plugin</a> covers.</p>
+<h2 id="reading-it">Reading It</h2>
+<p><code>readings_store_slot</code> gives a slot&#39;s reading, or <code>NULL</code> for a slot outside the mask or past what the phone sent. <code>readings_slot_shows</code> says what it shows: a dash, the text the phone sent, or a time the watch writes. A slot that is empty, waiting on a permission, unreadable with no plugin to read it, or unavailable shows a dash, and the panel reads its kind to say why, such as &quot;NEEDS ACCESS&quot; for one waiting.</p>
+<p><strong>What a Complication Is.</strong> On a face without Plugin panels, a complication slot&#39;s <code>label</code> is its property made readable, such as <code>BATTERY LEVEL</code> or <code>TEMPERATURE</code>, and its <code>name</code> is its pick&#39;s category, such as <code>PHONE</code> or <code>WEATHER</code>, both uppercased unless the face turns that off. The face can match the category to an icon of its own, the Pebble app&#39;s own plugins being <code>WEATHER</code>, <code>CALENDAR</code>, <code>PHONE</code>, <code>MUSIC</code>, and <code>FINANCE</code>, and keep a fallback for a category from any other plugin. A slot keeps both while it waits on a permission, so the face can draw the icon beside its dash. An empty slot has both empty. On a face with Plugin panels the <code>name</code> is the panel&#39;s header text, as <a href="#plugin-panels">On the Watch</a> covers.</p>
+<p><code>readout_reading</code> writes a slot&#39;s value and returns what goes beside it, the unit or <code>AM</code> or <code>PM</code>, as <a href="../../how/readouts/#a-reading">Readouts</a> covers. A panel that copies a slot&#39;s <code>label</code> or <code>name</code> into a buffer of its own uses <code>cstring_fit_whole</code> from <code>core/text/cstring_fit.h</code>, which cuts the text short of a character it would split, since half of a <code>°</code> draws as a box.</p>
+<p><code>readings_store_icon</code> gives a slot&#39;s icon and whether to tint it. An icon is a glyph to tint to the panel&#39;s colour, and a colour image is drawn as it is. An icon only shows beside a reading, so a slot showing a dash never has one. A face that draws some slots without an icon, such as a panel&#39;s second and third fields, names them in <code>iconless</code>, and the store keeps no icon for them, which saves each one&#39;s pixels and palette on the heap. The store owns each bitmap and frees it when it changes, so a face reads it again on every redraw rather than keeping it, and calls <code>readings_store_deinit</code> from its own deinit.</p>
+<p><strong>The Size Limit.</strong> A full strip is 1 byte for the count and 69 for each slot at its longest, 346 bytes for five slots and about 355 with the message around it. A face with Plugin panels packs up to the last slot it shows, and each slot can carry a caption of up to 20 bytes more, 1425 bytes for all 16. An icon&#39;s message holds <code>5 + colours + ceil(w / 2) * h</code> bytes, with up to 16 colours and each side up to 32 pixels, and about 8 bytes more for the message around it. That is about 120 bytes for a 14 square and 541 at the 32 square cap. The face&#39;s inbox has to hold the larger of the biggest of these and its settings save, as <a href="../../how/talking-to-the-phone/#opening-the-connection">Opening the Connection</a> covers. Each icon takes the same pixel bytes off the heap, plus its palette, so five at the cap stay under 3 KB.</p>
+<h2 id="not-saved-and-kept-when-the-phone-drops">Not Saved, and Kept When the Phone Drops</h2>
+<p>The store saves nothing to flash. A strip would not fit one saved value, icons are far bigger, and a reading that changes every minute would write flash each time. So a launch starts empty and asks, and the panels show dashes for the few seconds the phone takes to answer.</p>
+<p>When the phone drops, the readings and icons stay, since most of them change slowly, such as a sunset, the next event, or a temperature. A face can mark them as stale meanwhile by reading <code>system_store_bluetooth()</code>. When the phone comes back, the store asks again as fresh, and the answer replaces what it held.</p>
+<h2 id="seeded-for-screenshots">Seeded for Screenshots</h2>
+<p>A store started with <code>live</code> false shows its seed and takes no messages, as every store does. The seed holds a strip, and a resource id and a tint bit for each slot&#39;s icon, which the store loads and owns like any icon it was sent. A seeded icon needs <code>READINGS_ICON</code> too. A dev build seeds the store from the <code>readings</code> block of the unit&#39;s <code>paf.dev.config.json</code>, as <a href="../../how/dev-plugin/#readings-from-the-config">Readings from the Config</a> covers.</p>
+<pre class="shiki site" style="background-color:var(--code-background);color:var(--code-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--code-token-keyword)">static</span><span style="color:var(--code-token-keyword)"> const</span><span style="color:var(--code-foreground)"> ReadingSlot SEED</span><span style="color:var(--code-token-keyword)">[]</span><span style="color:var(--code-token-keyword)"> =</span><span style="color:var(--code-foreground)"> {</span></span>
+<span class="line"><span style="color:var(--code-foreground)">    {.kind </span><span style="color:var(--code-token-keyword)">=</span><span style="color:var(--code-foreground)"> READINGS_KIND_NUMBER</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-foreground)"> .gauge </span><span style="color:var(--code-token-keyword)">=</span><span style="color:var(--code-token-constant)"> 74</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-foreground)"> .label </span><span style="color:var(--code-token-keyword)">=</span><span style="color:var(--code-token-string-expression)"> "BATTERY"</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-foreground)"> .value </span><span style="color:var(--code-token-keyword)">=</span><span style="color:var(--code-token-string-expression)"> "74"</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-foreground)"> .unit </span><span style="color:var(--code-token-keyword)">=</span><span style="color:var(--code-token-string-expression)"> "%"</span><span style="color:var(--code-foreground)">}</span><span style="color:var(--code-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--code-foreground)">};</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--code-token-function)">readings_store_init</span><span style="color:var(--code-foreground)">((ReadingsConfig){.live </span><span style="color:var(--code-token-keyword)">=</span><span style="color:var(--code-token-constant)"> false</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-foreground)"> .mask </span><span style="color:var(--code-token-keyword)">=</span><span style="color:var(--code-token-keyword)"> 0x</span><span style="color:var(--code-token-constant)">01</span><span style="color:var(--code-foreground)">}</span><span style="color:var(--code-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--code-token-keyword)">                    &#x26;</span><span style="color:var(--code-foreground)">(ReadingsSeed){.slots </span><span style="color:var(--code-token-keyword)">=</span><span style="color:var(--code-foreground)"> SEED</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-foreground)"> .count </span><span style="color:var(--code-token-keyword)">=</span><span style="color:var(--code-token-constant)"> 1</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-foreground)"> .icon_resource </span><span style="color:var(--code-token-keyword)">=</span><span style="color:var(--code-foreground)"> {RESOURCE_ID_ICON_PHONE}</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-foreground)"> .icon_tint </span><span style="color:var(--code-token-keyword)">=</span><span style="color:var(--code-token-keyword)"> 0x</span><span style="color:var(--code-token-constant)">01</span><span style="color:var(--code-foreground)">});</span></span></code></pre>
+</div>
+          <nav class="page-steps" aria-label="Previous and next pages">
+<a class="page-step page-step-prev" rel="prev" href="../../how/phone-and-music-stores/"><span>Previous</span>The Phone and Music Stores</a>
+<a class="page-step page-step-next" rel="next" href="../../how/moon/"><span>Next</span>The Moon</a>
+</nav>
+        </main>
+      </div>
+
+      <footer class="site-foot">
+  <div class="foot-cols">
+    <div class="foot-col">
+      <div class="section-label">Project</div>
+      <a href="../../changelog/"><span>Changelog</span><span>CHANGELOG.md</span></a>
+      <a href="../../notices/"><span>Third-Party Notices</span><span>NOTICES.md</span></a>
+      <a href="https://aklitbo.github.io/pebble-watchface-configuration/" target="_blank" rel="noopener noreferrer"
+        ><span>Settings Site</span><span>pebble-watchface-configuration ↗</span></a
+      >
+    </div>
+    <div class="foot-col">
+      <div class="section-label">Licence Options (Choose One)</div>
+      <a href="../../licences/agpl-3.0-or-later/"><span>GNU Affero GPL</span><span>3.0-or-later</span></a>
+      <a href="../../licences/polyform-noncommercial-1.0.0/"><span>PolyForm Noncommercial</span><span>1.0.0</span></a>
+    </div>
+  </div>
+  <div class="foot-base">
+    <a href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">AKlitbo/pebble-app-framework</a>
+    <span>v9.1.0 · v9.1.0 @ ec46261 · built 2027-01-01</span>
+  </div>
+</footer>
+
+    </div>
+  </body>
+</html>

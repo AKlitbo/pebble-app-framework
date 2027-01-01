@@ -1,0 +1,256 @@
+<!-- HTML header for doxygen 1.18.0 -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Pebble App Framework: src/c/pebble/ui/readings_fields.h Source File</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="pebble.css" rel="stylesheet" type="text/css"/>
+<!-- the site's light and dark rules, which the shared bar's toggle switches -->
+<script type="text/javascript" src="../theme.js"></script>
+<script type="text/javascript" src="../versions.js"></script>
+<script type="text/javascript">
+  // doxygen 1.18.0 builds the outline panel on the right by running each name through its own
+  // escapeHtml and then setting the result as plain text, so a path reads c&#x2F;core&#x2F;clock on
+  // the page. this waits for the panel, then watches only the panel and puts the real characters back
+  // in each link, once each. the rest of the page changing never runs it
+  // TODO: remove once Doxygen stops double escaping names in navtree.js
+  (function () {
+    var entities = {
+      '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"',
+      '&#39;': "'", '&#x2F;': '/', '&#x60;': '`', '&#x3D;': '='
+    };
+    function unescapeOutline(panel) {
+      panel.querySelectorAll('a:not([data-unescaped])').forEach(function (link) {
+        // mark before changing the text, so the change cannot trigger this again
+        link.setAttribute('data-unescaped', '');
+        link.textContent = link.textContent.replace(
+          /&(?:amp|lt|gt|quot|#39|#x2F|#x60|#x3D);/g,
+          function (entity) {
+            return entities[entity];
+          }
+        );
+      });
+    }
+    function watchPanel(panel) {
+      unescapeOutline(panel);
+      new MutationObserver(function () {
+        unescapeOutline(panel);
+      }).observe(panel, { childList: true, subtree: true });
+    }
+    var panel = document.getElementById('page-nav-contents');
+    if (panel) {
+      watchPanel(panel);
+      return;
+    }
+    // the panel is not built yet, so wait for it and stop looking once it is there. a page with no outline
+    // never builds one, so the looking stops once the page has loaded either way
+    var finder = new MutationObserver(function () {
+      var found = document.getElementById('page-nav-contents');
+      if (found) {
+        finder.disconnect();
+        watchPanel(found);
+      }
+    });
+    finder.observe(document.documentElement, { childList: true, subtree: true });
+    window.addEventListener('load', function () {
+      finder.disconnect();
+    });
+  })();
+</script>
+<!-- site-bar head -->
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../site-bar.css">
+<!-- /site-bar head -->
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<nav class="site-bar" aria-label="Docs site">
+  <a class="site-bar-home" href="../index.html">Pebble App Framework</a>
+  <span class="site-bar-hatch" aria-hidden="true"></span>
+  <details class="site-bar-sections" open>
+    <summary><span class="site-bar-here">Device API</span><span class="site-bar-fold">Sections</span></summary>
+    <div class="site-bar-links">
+      <a data-section="how" href="../how/index.html">How It Works</a>
+      <a data-section="paf" href="../paf/index.html">CLI</a>
+      <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
+      <a data-section="ts" href="../ts/index.html">Phone API</a>
+      <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
+      <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
+    </div>
+  </details>
+  <script src="../site-bar.js"></script>
+  <div class="site-bar-tools">
+    <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
+      <option value="v9.1.0" selected>v9.1.0</option>
+    </select>
+    <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <path
+          d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
+        />
+      </svg>
+      <span>GitHub</span>
+    </a>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
+  <svg viewBox="0 0 14 14" aria-hidden="true">
+    <rect class="edge" x="0.75" y="0.75" width="12.5" height="12.5" />
+    <rect class="theme-toggle-lit" x="3" y="3" width="4" height="8" />
+  </svg>
+  <span class="theme-toggle-label">Theme</span>
+</button>
+
+  </div>
+</nav>
+<div id="titlearea">
+<div id="projectname"><a href="index.html">Pebble App Framework: Device API</a></div>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('readings__fields_8h_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">readings_fields.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="readings__fields_8h.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &lt;pebble.h&gt;</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span> </div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#include &quot;<a class="code" href="readings__panels_8h.html">wire/readings_panels.h</a>&quot;</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno"><a class="line" href="group__lib__ui.html#ga469d3ffa29b39039f9ee3acbbded63d0">   24</a></span><span class="preprocessor">#define READINGS_FIELD_VALUE_LEN 24</span></div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span></div>
+<div class="foldopen" id="foldopen00027" data-start="{" data-end="};">
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="structReadingsField.html">   27</a></span><span class="keyword">typedef</span> <span class="keyword">struct</span></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>{</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="structReadingsField.html#aee7f775ab758603e256080c57269f40a">   29</a></span>    uint8_t <a class="code hl_variable" href="structReadingsField.html#aee7f775ab758603e256080c57269f40a">slot</a>;                          </div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="structReadingsField.html#a3619cefd87c9ffcff190bc2981b62bae">   30</a></span>    uint8_t <a class="code hl_variable" href="structReadingsField.html#a3619cefd87c9ffcff190bc2981b62bae">kind</a>;                          </div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="structReadingsField.html#a5f82e63d3e878cf4c08bb610e67a079c">   31</a></span>    <span class="keywordtype">char</span> <a class="code hl_variable" href="structReadingsField.html#a5f82e63d3e878cf4c08bb610e67a079c">value</a>[<a class="code hl_define" href="group__lib__ui.html#ga469d3ffa29b39039f9ee3acbbded63d0">READINGS_FIELD_VALUE_LEN</a>];  </div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="structReadingsField.html#a758c9f2b19f3e218f6100a4f47c9a968">   32</a></span>    <span class="keyword">const</span> <span class="keywordtype">char</span> *<a class="code hl_variable" href="structReadingsField.html#a758c9f2b19f3e218f6100a4f47c9a968">unit</a>;                      </div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="structReadingsField.html#aeb998ff2588e824a0f7d3b59f514d4d4">   33</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="structReadingsField.html#aeb998ff2588e824a0f7d3b59f514d4d4">gauge</a>;                             </div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="structReadingsField.html#a513390cb288c8c59da2f1106b6da1b0f">   34</a></span>    <span class="keywordtype">char</span> <a class="code hl_variable" href="structReadingsField.html#a513390cb288c8c59da2f1106b6da1b0f">of_line</a>[<a class="code hl_define" href="wire__caps_8g_8h.html#afd7da2661f7a79a951b92ecb9535a006">READINGS_NOTE_LEN</a>];       </div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="structReadingsField.html#a9093940065e1d435b3757441a87643ca">   35</a></span>    <span class="keywordtype">char</span> <a class="code hl_variable" href="structReadingsField.html#a9093940065e1d435b3757441a87643ca">word</a>[<a class="code hl_define" href="wire__caps_8g_8h.html#afd7da2661f7a79a951b92ecb9535a006">READINGS_NOTE_LEN</a>];          </div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="structReadingsField.html#ad223691dba66c68828f495460010b54a">   36</a></span>    <span class="keyword">const</span> <span class="keywordtype">char</span> *<a class="code hl_variable" href="structReadingsField.html#ad223691dba66c68828f495460010b54a">label</a>;                     </div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="structReadingsField.html#a6004a702ae60a07cc8a7bc9db5a736ea">   37</a></span>    <span class="keyword">const</span> <span class="keywordtype">char</span> *<a class="code hl_variable" href="structReadingsField.html#a6004a702ae60a07cc8a7bc9db5a736ea">name</a>;                      </div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>} <a class="code hl_struct" href="structReadingsField.html">ReadingsField</a>;</div>
+</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span></div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span><span class="keywordtype">int</span> <a class="code hl_function" href="group__lib__ui.html#gad348e832fa78f2ba9ef10d19f4b22459">readings_panel_fields</a>(uint8_t number, <span class="keywordtype">int</span> room, <a class="code hl_struct" href="structReadingsPanelPlace.html">ReadingsPanelPlace</a> *place,</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>                          <a class="code hl_struct" href="structReadingsField.html">ReadingsField</a> fields[<a class="code hl_define" href="group__lib__core.html#ga53783ff3213af28817cb9f97ec5859e2">READINGS_PANEL_FIELDS_MAX</a>]);</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span></div>
+<div class="ttc" id="agroup__lib__core_html_ga53783ff3213af28817cb9f97ec5859e2"><div class="ttname"><a href="group__lib__core.html#ga53783ff3213af28817cb9f97ec5859e2">READINGS_PANEL_FIELDS_MAX</a></div><div class="ttdeci">#define READINGS_PANEL_FIELDS_MAX</div><div class="ttdoc">The most fields one Plugin panel shows.</div><div class="ttdef"><b>Definition</b> readings_panels.h:44</div></div>
+<div class="ttc" id="agroup__lib__ui_html_ga469d3ffa29b39039f9ee3acbbded63d0"><div class="ttname"><a href="group__lib__ui.html#ga469d3ffa29b39039f9ee3acbbded63d0">READINGS_FIELD_VALUE_LEN</a></div><div class="ttdeci">#define READINGS_FIELD_VALUE_LEN</div><div class="ttdoc">The room a field&#39;s value takes, a moment the watch writes out included.</div><div class="ttdef"><b>Definition</b> readings_fields.h:24</div></div>
+<div class="ttc" id="agroup__lib__ui_html_gad348e832fa78f2ba9ef10d19f4b22459"><div class="ttname"><a href="group__lib__ui.html#gad348e832fa78f2ba9ef10d19f4b22459">readings_panel_fields</a></div><div class="ttdeci">int readings_panel_fields(uint8_t number, int room, ReadingsPanelPlace *place, ReadingsField fields[READINGS_PANEL_FIELDS_MAX])</div><div class="ttdoc">Reads one Plugin panel&#39;s record and the fields it shows at a place.</div><div class="ttdef"><b>Definition</b> readings_fields.c:44</div></div>
+<div class="ttc" id="areadings__panels_8h_html"><div class="ttname"><a href="readings__panels_8h.html">readings_panels.h</a></div><div class="ttdoc">Where each placed Plugin panel of a face reads from: the READINGS_PANELS text the settings page saves...</div></div>
+<div class="ttc" id="astructReadingsField_html"><div class="ttname"><a href="structReadingsField.html">ReadingsField</a></div><div class="ttdoc">One field of a Plugin panel, read from its slot and ready to draw.</div><div class="ttdef"><b>Definition</b> readings_fields.h:28</div></div>
+<div class="ttc" id="astructReadingsField_html_a3619cefd87c9ffcff190bc2981b62bae"><div class="ttname"><a href="structReadingsField.html#a3619cefd87c9ffcff190bc2981b62bae">ReadingsField::kind</a></div><div class="ttdeci">uint8_t kind</div><div class="ttdoc">One of the READINGS_KIND_ values.</div><div class="ttdef"><b>Definition</b> readings_fields.h:30</div></div>
+<div class="ttc" id="astructReadingsField_html_a513390cb288c8c59da2f1106b6da1b0f"><div class="ttname"><a href="structReadingsField.html#a513390cb288c8c59da2f1106b6da1b0f">ReadingsField::of_line</a></div><div class="ttdeci">char of_line[READINGS_NOTE_LEN]</div><div class="ttdoc">A goal&#39;s OF line, or &quot;&quot;.</div><div class="ttdef"><b>Definition</b> readings_fields.h:34</div></div>
+<div class="ttc" id="astructReadingsField_html_a5f82e63d3e878cf4c08bb610e67a079c"><div class="ttname"><a href="structReadingsField.html#a5f82e63d3e878cf4c08bb610e67a079c">ReadingsField::value</a></div><div class="ttdeci">char value[READINGS_FIELD_VALUE_LEN]</div><div class="ttdoc">The reading as text, a moment already written out, or &quot;--&quot;.</div><div class="ttdef"><b>Definition</b> readings_fields.h:31</div></div>
+<div class="ttc" id="astructReadingsField_html_a6004a702ae60a07cc8a7bc9db5a736ea"><div class="ttname"><a href="structReadingsField.html#a6004a702ae60a07cc8a7bc9db5a736ea">ReadingsField::name</a></div><div class="ttdeci">const char * name</div><div class="ttdoc">The instance&#39;s name, or the wearer&#39;s own header text. Never NULL.</div><div class="ttdef"><b>Definition</b> readings_fields.h:37</div></div>
+<div class="ttc" id="astructReadingsField_html_a758c9f2b19f3e218f6100a4f47c9a968"><div class="ttname"><a href="structReadingsField.html#a758c9f2b19f3e218f6100a4f47c9a968">ReadingsField::unit</a></div><div class="ttdeci">const char * unit</div><div class="ttdoc">The unit beside it, AM or PM beside a time, or NULL.</div><div class="ttdef"><b>Definition</b> readings_fields.h:32</div></div>
+<div class="ttc" id="astructReadingsField_html_a9093940065e1d435b3757441a87643ca"><div class="ttname"><a href="structReadingsField.html#a9093940065e1d435b3757441a87643ca">ReadingsField::word</a></div><div class="ttdeci">char word[READINGS_NOTE_LEN]</div><div class="ttdoc">The word after the goal, such as GOAL, or &quot;&quot;.</div><div class="ttdef"><b>Definition</b> readings_fields.h:35</div></div>
+<div class="ttc" id="astructReadingsField_html_ad223691dba66c68828f495460010b54a"><div class="ttname"><a href="structReadingsField.html#ad223691dba66c68828f495460010b54a">ReadingsField::label</a></div><div class="ttdeci">const char * label</div><div class="ttdoc">The field&#39;s name, such as BATTERY LEVEL. Never NULL.</div><div class="ttdef"><b>Definition</b> readings_fields.h:36</div></div>
+<div class="ttc" id="astructReadingsField_html_aeb998ff2588e824a0f7d3b59f514d4d4"><div class="ttname"><a href="structReadingsField.html#aeb998ff2588e824a0f7d3b59f514d4d4">ReadingsField::gauge</a></div><div class="ttdeci">int gauge</div><div class="ttdoc">How far along its range or goal, 0 to 100, or -1 for no bar.</div><div class="ttdef"><b>Definition</b> readings_fields.h:33</div></div>
+<div class="ttc" id="astructReadingsField_html_aee7f775ab758603e256080c57269f40a"><div class="ttname"><a href="structReadingsField.html#aee7f775ab758603e256080c57269f40a">ReadingsField::slot</a></div><div class="ttdeci">uint8_t slot</div><div class="ttdoc">The reading slot it reads.</div><div class="ttdef"><b>Definition</b> readings_fields.h:29</div></div>
+<div class="ttc" id="astructReadingsPanelPlace_html"><div class="ttname"><a href="structReadingsPanelPlace.html">ReadingsPanelPlace</a></div><div class="ttdoc">Where one placed Plugin panel reads from, and how it draws.</div><div class="ttdef"><b>Definition</b> readings_panels.h:78</div></div>
+<div class="ttc" id="awire__caps_8g_8h_html_afd7da2661f7a79a951b92ecb9535a006"><div class="ttname"><a href="wire__caps_8g_8h.html#afd7da2661f7a79a951b92ecb9535a006">READINGS_NOTE_LEN</a></div><div class="ttdeci">#define READINGS_NOTE_LEN</div><div class="ttdoc">A reading&#39;s note, 20 UTF-8 bytes plus its terminator.</div><div class="ttdef"><b>Definition</b> wire_caps.g.h:41</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>src</b></li><li class="navelem"><b>c</b></li><li class="navelem"><b>pebble</b></li><li class="navelem"><b>ui</b></li><li class="navelem"><a href="readings__fields_8h.html">readings_fields.h</a></li>
+    <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

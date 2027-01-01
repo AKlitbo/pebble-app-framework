@@ -1,0 +1,295 @@
+<!-- HTML header for doxygen 1.18.0 -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Pebble App Framework: src/c/core/wire/readings_wire.h Source File</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="pebble.css" rel="stylesheet" type="text/css"/>
+<!-- the site's light and dark rules, which the shared bar's toggle switches -->
+<script type="text/javascript" src="../theme.js"></script>
+<script type="text/javascript" src="../versions.js"></script>
+<script type="text/javascript">
+  // doxygen 1.18.0 builds the outline panel on the right by running each name through its own
+  // escapeHtml and then setting the result as plain text, so a path reads c&#x2F;core&#x2F;clock on
+  // the page. this waits for the panel, then watches only the panel and puts the real characters back
+  // in each link, once each. the rest of the page changing never runs it
+  // TODO: remove once Doxygen stops double escaping names in navtree.js
+  (function () {
+    var entities = {
+      '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"',
+      '&#39;': "'", '&#x2F;': '/', '&#x60;': '`', '&#x3D;': '='
+    };
+    function unescapeOutline(panel) {
+      panel.querySelectorAll('a:not([data-unescaped])').forEach(function (link) {
+        // mark before changing the text, so the change cannot trigger this again
+        link.setAttribute('data-unescaped', '');
+        link.textContent = link.textContent.replace(
+          /&(?:amp|lt|gt|quot|#39|#x2F|#x60|#x3D);/g,
+          function (entity) {
+            return entities[entity];
+          }
+        );
+      });
+    }
+    function watchPanel(panel) {
+      unescapeOutline(panel);
+      new MutationObserver(function () {
+        unescapeOutline(panel);
+      }).observe(panel, { childList: true, subtree: true });
+    }
+    var panel = document.getElementById('page-nav-contents');
+    if (panel) {
+      watchPanel(panel);
+      return;
+    }
+    // the panel is not built yet, so wait for it and stop looking once it is there. a page with no outline
+    // never builds one, so the looking stops once the page has loaded either way
+    var finder = new MutationObserver(function () {
+      var found = document.getElementById('page-nav-contents');
+      if (found) {
+        finder.disconnect();
+        watchPanel(found);
+      }
+    });
+    finder.observe(document.documentElement, { childList: true, subtree: true });
+    window.addEventListener('load', function () {
+      finder.disconnect();
+    });
+  })();
+</script>
+<!-- site-bar head -->
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../site-bar.css">
+<!-- /site-bar head -->
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<nav class="site-bar" aria-label="Docs site">
+  <a class="site-bar-home" href="../index.html">Pebble App Framework</a>
+  <span class="site-bar-hatch" aria-hidden="true"></span>
+  <details class="site-bar-sections" open>
+    <summary><span class="site-bar-here">Device API</span><span class="site-bar-fold">Sections</span></summary>
+    <div class="site-bar-links">
+      <a data-section="how" href="../how/index.html">How It Works</a>
+      <a data-section="paf" href="../paf/index.html">CLI</a>
+      <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
+      <a data-section="ts" href="../ts/index.html">Phone API</a>
+      <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
+      <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
+    </div>
+  </details>
+  <script src="../site-bar.js"></script>
+  <div class="site-bar-tools">
+    <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
+      <option value="v9.1.0" selected>v9.1.0</option>
+    </select>
+    <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <path
+          d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
+        />
+      </svg>
+      <span>GitHub</span>
+    </a>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
+  <svg viewBox="0 0 14 14" aria-hidden="true">
+    <rect class="edge" x="0.75" y="0.75" width="12.5" height="12.5" />
+    <rect class="theme-toggle-lit" x="3" y="3" width="4" height="8" />
+  </svg>
+  <span class="theme-toggle-label">Theme</span>
+</button>
+
+  </div>
+</nav>
+<div id="titlearea">
+<div id="projectname"><a href="index.html">Pebble App Framework: Device API</a></div>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('readings__wire_8h_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">readings_wire.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="readings__wire_8h.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span> </div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &lt;stdbool.h&gt;</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#include &lt;stdint.h&gt;</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="comment">// the slot count, the text lengths, the kinds, and the icon cap are generated from the phone&#39;s cap</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="comment">// table, so the two sides of the strip cannot drift</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="preprocessor">#include &quot;<a class="code" href="wire__caps_8g_8h.html">wire/wire_caps.g.h</a>&quot;</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="preprocessor">#include &quot;<a class="code" href="wire__bitmap_8h.html">wire/wire_bitmap.h</a>&quot;</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span></div>
+<div class="foldopen" id="foldopen00029" data-start="{" data-end="};">
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="structReadingSlot.html">   29</a></span><span class="keyword">typedef</span> <span class="keyword">struct</span></div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>{</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="structReadingSlot.html#a0e7c032000ed2bc0f2c4796ee1c48bd6">   31</a></span>    int32_t <a class="code hl_variable" href="structReadingSlot.html#a0e7c032000ed2bc0f2c4796ee1c48bd6">epoch</a>;                     </div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="structReadingSlot.html#aac7113e237a84e3534347f8191694405">   32</a></span>    uint8_t <a class="code hl_variable" href="structReadingSlot.html#aac7113e237a84e3534347f8191694405">kind</a>;                      </div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="structReadingSlot.html#a3d9bb8e0d5d30d2bcb5ec547025f74e5">   33</a></span>    uint8_t <a class="code hl_variable" href="structReadingSlot.html#a3d9bb8e0d5d30d2bcb5ec547025f74e5">gauge</a>;                     </div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="structReadingSlot.html#a731e9ba7e717b0e5adf1f52389726fbc">   34</a></span>    <span class="keywordtype">char</span> <a class="code hl_variable" href="structReadingSlot.html#a731e9ba7e717b0e5adf1f52389726fbc">name</a>[<a class="code hl_define" href="wire__caps_8g_8h.html#a61201e94cb60ef797e3b59024ef38aae">READINGS_NAME_LEN</a>];      </div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="structReadingSlot.html#aff59c83aa3fbea5705e35ca138730b15">   35</a></span>    <span class="keywordtype">char</span> <a class="code hl_variable" href="structReadingSlot.html#aff59c83aa3fbea5705e35ca138730b15">label</a>[<a class="code hl_define" href="wire__caps_8g_8h.html#ac3dc5af7278d7e93e7d36202ae31c3d9">READINGS_LABEL_LEN</a>];    </div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="structReadingSlot.html#acfce265beeece5fecf5ae356cc727ffe">   36</a></span>    <span class="keywordtype">char</span> <a class="code hl_variable" href="structReadingSlot.html#acfce265beeece5fecf5ae356cc727ffe">value</a>[<a class="code hl_define" href="wire__caps_8g_8h.html#af4b45d3f872b825c34e3b8fdc9661d8f">READINGS_VALUE_LEN</a>];    </div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="structReadingSlot.html#a671ef6690d31e30d6102bb6cb71224a2">   37</a></span>    <span class="keywordtype">char</span> <a class="code hl_variable" href="structReadingSlot.html#a671ef6690d31e30d6102bb6cb71224a2">unit</a>[<a class="code hl_define" href="wire__caps_8g_8h.html#a959e65de6b1fe0a47e73ccac238229a3">READINGS_UNIT_LEN</a>];      </div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>} <a class="code hl_struct" href="structReadingSlot.html">ReadingSlot</a>;</div>
+</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span></div>
+<div class="foldopen" id="foldopen00041" data-start="{" data-end="};">
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno"><a class="line" href="group__lib__core.html#ga125d3a9eccde42eee98fdf81c58ef928">   41</a></span><span class="keyword">typedef</span> <span class="keyword">enum</span></div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>{</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="group__lib__core.html#gga125d3a9eccde42eee98fdf81c58ef928a95357ec80eccd222e0d1852e552c4ba2">   43</a></span>    <a class="code hl_enumvalue" href="group__lib__core.html#gga125d3a9eccde42eee98fdf81c58ef928a95357ec80eccd222e0d1852e552c4ba2">READING_SHOWS_DASH</a>,    </div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="group__lib__core.html#gga125d3a9eccde42eee98fdf81c58ef928aacd91530928288554fc133abb7b09eda">   44</a></span>    <a class="code hl_enumvalue" href="group__lib__core.html#gga125d3a9eccde42eee98fdf81c58ef928aacd91530928288554fc133abb7b09eda">READING_SHOWS_VALUE</a>,   </div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="group__lib__core.html#gga125d3a9eccde42eee98fdf81c58ef928a5c464b5c14a9d44870b93d2b01cb40ba">   45</a></span>    <a class="code hl_enumvalue" href="group__lib__core.html#gga125d3a9eccde42eee98fdf81c58ef928a5c464b5c14a9d44870b93d2b01cb40ba">READING_SHOWS_MOMENT</a>,  </div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>} <a class="code hl_enumeration" href="group__lib__core.html#ga125d3a9eccde42eee98fdf81c58ef928">ReadingShows</a>;</div>
+</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span></div>
+<div class="foldopen" id="foldopen00049" data-start="{" data-end="};">
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno"><a class="line" href="structReadingIcon.html">   49</a></span><span class="keyword">typedef</span> <span class="keyword">struct</span></div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>{</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno"><a class="line" href="structReadingIcon.html#a916ce8bd60aa10e5082985bfdf0c7b74">   51</a></span>    uint8_t <a class="code hl_variable" href="structReadingIcon.html#a916ce8bd60aa10e5082985bfdf0c7b74">slot</a>;       </div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno"><a class="line" href="structReadingIcon.html#ac7829f492f496f2ed68b0b37610b7ca7">   52</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structReadingIcon.html#ac7829f492f496f2ed68b0b37610b7ca7">tint</a>;          </div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno"><a class="line" href="structReadingIcon.html#aaafac859e3c996f7a58ea2474dbcabc4">   53</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structReadingIcon.html#aaafac859e3c996f7a58ea2474dbcabc4">clear</a>;         </div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno"><a class="line" href="structReadingIcon.html#a65959ebccd56a66c9d7a60fd6bd58a60">   54</a></span>    <a class="code hl_struct" href="structWireBitmap.html">WireBitmap</a> <a class="code hl_variable" href="structReadingIcon.html#a65959ebccd56a66c9d7a60fd6bd58a60">bitmap</a>;  </div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>} <a class="code hl_struct" href="structReadingIcon.html">ReadingIcon</a>;</div>
+</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span></div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span><span class="keywordtype">bool</span> <a class="code hl_function" href="group__lib__core.html#ga89f399afb228db4b4321ccdc70e084ee">readings_wire_decode</a>(<span class="keyword">const</span> uint8_t *buf, uint16_t len, <a class="code hl_struct" href="structReadingSlot.html">ReadingSlot</a> *slots, uint8_t cap, uint8_t *count,</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>                          <span class="keywordtype">char</span> (*notes)[<a class="code hl_define" href="wire__caps_8g_8h.html#afd7da2661f7a79a951b92ecb9535a006">READINGS_NOTE_LEN</a>]);</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span></div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span><span class="keywordtype">bool</span> <a class="code hl_function" href="group__lib__core.html#ga5b5f8086825616f154c40df4d49eb79c">readings_icon_read</a>(<span class="keyword">const</span> uint8_t *buf, uint16_t len, <a class="code hl_struct" href="structReadingIcon.html">ReadingIcon</a> *out);</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span></div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>uint32_t <a class="code hl_function" href="group__lib__core.html#ga14e5f1b3af7716b2ad01c64d9bcd199e">readings_wire_ask</a>(uint16_t mask, <span class="keywordtype">int</span> icon_w, <span class="keywordtype">int</span> icon_h, <span class="keywordtype">bool</span> fresh);</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span></div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span><a class="code hl_enumeration" href="group__lib__core.html#ga125d3a9eccde42eee98fdf81c58ef928">ReadingShows</a> <a class="code hl_function" href="group__lib__core.html#ga0834e2b268c3e18f403506b7e54a55cd">readings_slot_shows</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structReadingSlot.html">ReadingSlot</a> *slot, <span class="keywordtype">bool</span> *with_unit);</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span></div>
+<div class="ttc" id="agroup__lib__core_html_ga0834e2b268c3e18f403506b7e54a55cd"><div class="ttname"><a href="group__lib__core.html#ga0834e2b268c3e18f403506b7e54a55cd">readings_slot_shows</a></div><div class="ttdeci">ReadingShows readings_slot_shows(const ReadingSlot *slot, bool *with_unit)</div><div class="ttdoc">Picks what a slot shows as its value, and whether its unit goes beside it.</div><div class="ttdef"><b>Definition</b> readings_wire.c:198</div></div>
+<div class="ttc" id="agroup__lib__core_html_ga125d3a9eccde42eee98fdf81c58ef928"><div class="ttname"><a href="group__lib__core.html#ga125d3a9eccde42eee98fdf81c58ef928">ReadingShows</a></div><div class="ttdeci">ReadingShows</div><div class="ttdoc">What a slot shows as its value.</div><div class="ttdef"><b>Definition</b> readings_wire.h:42</div></div>
+<div class="ttc" id="agroup__lib__core_html_ga14e5f1b3af7716b2ad01c64d9bcd199e"><div class="ttname"><a href="group__lib__core.html#ga14e5f1b3af7716b2ad01c64d9bcd199e">readings_wire_ask</a></div><div class="ttdeci">uint32_t readings_wire_ask(uint16_t mask, int icon_w, int icon_h, bool fresh)</div><div class="ttdoc">Packs the watch&#39;s ask for its readings: the slots it shows, the size it draws an icon at,...</div><div class="ttdef"><b>Definition</b> readings_wire.c:150</div></div>
+<div class="ttc" id="agroup__lib__core_html_ga5b5f8086825616f154c40df4d49eb79c"><div class="ttname"><a href="group__lib__core.html#ga5b5f8086825616f154c40df4d49eb79c">readings_icon_read</a></div><div class="ttdeci">bool readings_icon_read(const uint8_t *buf, uint16_t len, ReadingIcon *out)</div><div class="ttdoc">Reads one slot&#39;s icon off the wire.</div><div class="ttdef"><b>Definition</b> readings_wire.c:158</div></div>
+<div class="ttc" id="agroup__lib__core_html_ga89f399afb228db4b4321ccdc70e084ee"><div class="ttname"><a href="group__lib__core.html#ga89f399afb228db4b4321ccdc70e084ee">readings_wire_decode</a></div><div class="ttdeci">bool readings_wire_decode(const uint8_t *buf, uint16_t len, ReadingSlot *slots, uint8_t cap, uint8_t *count, char(*notes)[READINGS_NOTE_LEN])</div><div class="ttdoc">Unpacks the readings strip off the wire, straight into the caller&#39;s slots.</div><div class="ttdef"><b>Definition</b> readings_wire.c:97</div></div>
+<div class="ttc" id="agroup__lib__core_html_gga125d3a9eccde42eee98fdf81c58ef928a5c464b5c14a9d44870b93d2b01cb40ba"><div class="ttname"><a href="group__lib__core.html#gga125d3a9eccde42eee98fdf81c58ef928a5c464b5c14a9d44870b93d2b01cb40ba">READING_SHOWS_MOMENT</a></div><div class="ttdeci">@ READING_SHOWS_MOMENT</div><div class="ttdoc">The epoch, written on the watch as a time, weekday, or date.</div><div class="ttdef"><b>Definition</b> readings_wire.h:45</div></div>
+<div class="ttc" id="agroup__lib__core_html_gga125d3a9eccde42eee98fdf81c58ef928a95357ec80eccd222e0d1852e552c4ba2"><div class="ttname"><a href="group__lib__core.html#gga125d3a9eccde42eee98fdf81c58ef928a95357ec80eccd222e0d1852e552c4ba2">READING_SHOWS_DASH</a></div><div class="ttdeci">@ READING_SHOWS_DASH</div><div class="ttdoc">&quot;--&quot;, for a slot with nothing to show</div><div class="ttdef"><b>Definition</b> readings_wire.h:43</div></div>
+<div class="ttc" id="agroup__lib__core_html_gga125d3a9eccde42eee98fdf81c58ef928aacd91530928288554fc133abb7b09eda"><div class="ttname"><a href="group__lib__core.html#gga125d3a9eccde42eee98fdf81c58ef928aacd91530928288554fc133abb7b09eda">READING_SHOWS_VALUE</a></div><div class="ttdeci">@ READING_SHOWS_VALUE</div><div class="ttdoc">The text the phone sent.</div><div class="ttdef"><b>Definition</b> readings_wire.h:44</div></div>
+<div class="ttc" id="astructReadingIcon_html"><div class="ttname"><a href="structReadingIcon.html">ReadingIcon</a></div><div class="ttdoc">One slot&#39;s icon off the wire.</div><div class="ttdef"><b>Definition</b> readings_wire.h:50</div></div>
+<div class="ttc" id="astructReadingIcon_html_a65959ebccd56a66c9d7a60fd6bd58a60"><div class="ttname"><a href="structReadingIcon.html#a65959ebccd56a66c9d7a60fd6bd58a60">ReadingIcon::bitmap</a></div><div class="ttdeci">WireBitmap bitmap</div><div class="ttdoc">The bitmap, pointing into the message, when clear is false.</div><div class="ttdef"><b>Definition</b> readings_wire.h:54</div></div>
+<div class="ttc" id="astructReadingIcon_html_a916ce8bd60aa10e5082985bfdf0c7b74"><div class="ttname"><a href="structReadingIcon.html#a916ce8bd60aa10e5082985bfdf0c7b74">ReadingIcon::slot</a></div><div class="ttdeci">uint8_t slot</div><div class="ttdoc">The slot it belongs to, 0 to READINGS_SLOTS_MAX - 1.</div><div class="ttdef"><b>Definition</b> readings_wire.h:51</div></div>
+<div class="ttc" id="astructReadingIcon_html_aaafac859e3c996f7a58ea2474dbcabc4"><div class="ttname"><a href="structReadingIcon.html#aaafac859e3c996f7a58ea2474dbcabc4">ReadingIcon::clear</a></div><div class="ttdeci">bool clear</div><div class="ttdoc">True when the slot has no icon any more, and bitmap is unset.</div><div class="ttdef"><b>Definition</b> readings_wire.h:53</div></div>
+<div class="ttc" id="astructReadingIcon_html_ac7829f492f496f2ed68b0b37610b7ca7"><div class="ttname"><a href="structReadingIcon.html#ac7829f492f496f2ed68b0b37610b7ca7">ReadingIcon::tint</a></div><div class="ttdeci">bool tint</div><div class="ttdoc">True for an icon to tint to the panel, false for a colour image to draw as sent.</div><div class="ttdef"><b>Definition</b> readings_wire.h:52</div></div>
+<div class="ttc" id="astructReadingSlot_html"><div class="ttname"><a href="structReadingSlot.html">ReadingSlot</a></div><div class="ttdoc">One reading, already text on the phone, except a timestamp, which the watch writes.</div><div class="ttdef"><b>Definition</b> readings_wire.h:30</div></div>
+<div class="ttc" id="astructReadingSlot_html_a0e7c032000ed2bc0f2c4796ee1c48bd6"><div class="ttname"><a href="structReadingSlot.html#a0e7c032000ed2bc0f2c4796ee1c48bd6">ReadingSlot::epoch</a></div><div class="ttdeci">int32_t epoch</div><div class="ttdoc">The moment for a timestamp, in epoch seconds, 0 otherwise.</div><div class="ttdef"><b>Definition</b> readings_wire.h:31</div></div>
+<div class="ttc" id="astructReadingSlot_html_a3d9bb8e0d5d30d2bcb5ec547025f74e5"><div class="ttname"><a href="structReadingSlot.html#a3d9bb8e0d5d30d2bcb5ec547025f74e5">ReadingSlot::gauge</a></div><div class="ttdeci">uint8_t gauge</div><div class="ttdoc">0 to 100 along the reading&#39;s range, or READINGS_NO_GAUGE</div><div class="ttdef"><b>Definition</b> readings_wire.h:33</div></div>
+<div class="ttc" id="astructReadingSlot_html_a671ef6690d31e30d6102bb6cb71224a2"><div class="ttname"><a href="structReadingSlot.html#a671ef6690d31e30d6102bb6cb71224a2">ReadingSlot::unit</a></div><div class="ttdeci">char unit[READINGS_UNIT_LEN]</div><div class="ttdoc">The unit beside a number, or empty.</div><div class="ttdef"><b>Definition</b> readings_wire.h:37</div></div>
+<div class="ttc" id="astructReadingSlot_html_a731e9ba7e717b0e5adf1f52389726fbc"><div class="ttname"><a href="structReadingSlot.html#a731e9ba7e717b0e5adf1f52389726fbc">ReadingSlot::name</a></div><div class="ttdeci">char name[READINGS_NAME_LEN]</div><div class="ttdoc">The instance&#39;s name, or a complication&#39;s category such as PHONE on a face without Plugin panels.</div><div class="ttdef"><b>Definition</b> readings_wire.h:34</div></div>
+<div class="ttc" id="astructReadingSlot_html_aac7113e237a84e3534347f8191694405"><div class="ttname"><a href="structReadingSlot.html#aac7113e237a84e3534347f8191694405">ReadingSlot::kind</a></div><div class="ttdeci">uint8_t kind</div><div class="ttdoc">One of the READINGS_KIND_ values.</div><div class="ttdef"><b>Definition</b> readings_wire.h:32</div></div>
+<div class="ttc" id="astructReadingSlot_html_acfce265beeece5fecf5ae356cc727ffe"><div class="ttname"><a href="structReadingSlot.html#acfce265beeece5fecf5ae356cc727ffe">ReadingSlot::value</a></div><div class="ttdeci">char value[READINGS_VALUE_LEN]</div><div class="ttdoc">The reading as text, empty for a timestamp.</div><div class="ttdef"><b>Definition</b> readings_wire.h:36</div></div>
+<div class="ttc" id="astructReadingSlot_html_aff59c83aa3fbea5705e35ca138730b15"><div class="ttname"><a href="structReadingSlot.html#aff59c83aa3fbea5705e35ca138730b15">ReadingSlot::label</a></div><div class="ttdeci">char label[READINGS_LABEL_LEN]</div><div class="ttdoc">The property&#39;s name made readable, such as BATTERY LEVEL.</div><div class="ttdef"><b>Definition</b> readings_wire.h:35</div></div>
+<div class="ttc" id="astructWireBitmap_html"><div class="ttname"><a href="structWireBitmap.html">WireBitmap</a></div><div class="ttdoc">A bitmap read off the wire. It points into the bytes it was read from, so it lives only as long as th...</div><div class="ttdef"><b>Definition</b> wire_bitmap.h:37</div></div>
+<div class="ttc" id="awire__bitmap_8h_html"><div class="ttname"><a href="wire__bitmap_8h.html">wire_bitmap.h</a></div><div class="ttdoc">A bitmap as the phone packs it, and the reader that checks it against caps the caller gives.</div></div>
+<div class="ttc" id="awire__caps_8g_8h_html"><div class="ttname"><a href="wire__caps_8g_8h.html">wire_caps.g.h</a></div><div class="ttdoc">Strip caps and marker values shared by the phone and the watch.</div></div>
+<div class="ttc" id="awire__caps_8g_8h_html_a61201e94cb60ef797e3b59024ef38aae"><div class="ttname"><a href="wire__caps_8g_8h.html#a61201e94cb60ef797e3b59024ef38aae">READINGS_NAME_LEN</a></div><div class="ttdeci">#define READINGS_NAME_LEN</div><div class="ttdoc">A reading&#39;s instance name, 16 UTF-8 bytes plus its terminator.</div><div class="ttdef"><b>Definition</b> wire_caps.g.h:37</div></div>
+<div class="ttc" id="awire__caps_8g_8h_html_a959e65de6b1fe0a47e73ccac238229a3"><div class="ttname"><a href="wire__caps_8g_8h.html#a959e65de6b1fe0a47e73ccac238229a3">READINGS_UNIT_LEN</a></div><div class="ttdeci">#define READINGS_UNIT_LEN</div><div class="ttdoc">A reading&#39;s unit, 10 UTF-8 bytes plus its terminator.</div><div class="ttdef"><b>Definition</b> wire_caps.g.h:40</div></div>
+<div class="ttc" id="awire__caps_8g_8h_html_ac3dc5af7278d7e93e7d36202ae31c3d9"><div class="ttname"><a href="wire__caps_8g_8h.html#ac3dc5af7278d7e93e7d36202ae31c3d9">READINGS_LABEL_LEN</a></div><div class="ttdeci">#define READINGS_LABEL_LEN</div><div class="ttdoc">A reading&#39;s label, 16 UTF-8 bytes plus its terminator.</div><div class="ttdef"><b>Definition</b> wire_caps.g.h:38</div></div>
+<div class="ttc" id="awire__caps_8g_8h_html_af4b45d3f872b825c34e3b8fdc9661d8f"><div class="ttname"><a href="wire__caps_8g_8h.html#af4b45d3f872b825c34e3b8fdc9661d8f">READINGS_VALUE_LEN</a></div><div class="ttdeci">#define READINGS_VALUE_LEN</div><div class="ttdoc">A reading&#39;s value, 16 UTF-8 bytes plus its terminator.</div><div class="ttdef"><b>Definition</b> wire_caps.g.h:39</div></div>
+<div class="ttc" id="awire__caps_8g_8h_html_afd7da2661f7a79a951b92ecb9535a006"><div class="ttname"><a href="wire__caps_8g_8h.html#afd7da2661f7a79a951b92ecb9535a006">READINGS_NOTE_LEN</a></div><div class="ttdeci">#define READINGS_NOTE_LEN</div><div class="ttdoc">A reading&#39;s note, 20 UTF-8 bytes plus its terminator.</div><div class="ttdef"><b>Definition</b> wire_caps.g.h:41</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>src</b></li><li class="navelem"><b>c</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>wire</b></li><li class="navelem"><a href="readings__wire_8h.html">readings_wire.h</a></li>
+    <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>
