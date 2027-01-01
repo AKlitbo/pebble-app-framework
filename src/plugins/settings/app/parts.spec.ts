@@ -3,10 +3,10 @@
  *
  * A skin reaches the shell only through its `data-part` pieces and its `--sa-*` tokens, so a part dropped
  * from a component, or one drawn but never listed and documented, breaks a skin with no type error and no
- * failing build. What is worth pinning is that the list, the components, and the README all name the same
+ * failing build. What is worth pinning is that the list, the components, and the plugin's docs page all name the same
  * parts, that every control drawn in one of the shell's shared looks carries a part, since one left unmarked
  * keeps the shell's look under every skin, and that every token a stylesheet reads has a default or a line in
- * the README.
+ * the docs page.
  */
 
 import fs from 'node:fs';
@@ -16,6 +16,9 @@ import { PARTS } from './parts';
 
 /** The app's own folder. */
 const APP = import.meta.dirname;
+
+/** The plugin's docs page, whose Reference lists every token and part. The specs run in the framework repo, where it sits. */
+const DOCS_PAGE = path.join(APP, '..', '..', '..', '..', 'docs', 'how', 'settings-plugin.md');
 
 /** Every file under a folder with the extension. */
 function filesIn(folder: string, extension: string): string[] {
@@ -111,23 +114,23 @@ describe('the parts list', () => {
   });
 
   /**
-   * A token a stylesheet reads with no default in `app.component.scss` and no line in the README, such as the room beside a
+   * A token a stylesheet reads with no default in `app.component.scss` and no line in the docs page, such as the room beside a
    * palette tile's name, is one no skin knows to set, so the shell's look stays under every skin.
    */
   test('defaults or documents every token the stylesheets read', () => {
-    const readme = fs.readFileSync(path.join(APP, '..', 'README.md'), 'utf8');
+    const docs = fs.readFileSync(DOCS_PAGE, 'utf8');
     const defaults = fs.readFileSync(path.join(APP, 'app.component.scss'), 'utf8');
     const read = filesIn(APP, '.scss').flatMap((file) => [...fs.readFileSync(file, 'utf8').matchAll(/var\((--sa-[a-z0-9-]+)/g)].map((match) => match[1]));
 
-    const result = [...new Set(read)].filter((token) => !defaults.includes(token + ':') && !readme.includes('`' + token + '`'));
+    const result = [...new Set(read)].filter((token) => !defaults.includes(token + ':') && !docs.includes('`' + token + '`'));
 
     expect(result).toEqual([]);
   });
 
-  /** The README is where a face's author finds the parts, so one missing there is a part nobody styles. */
-  test('matches the parts the README lists', () => {
-    const readme = fs.readFileSync(path.join(APP, '..', 'README.md'), 'utf8');
-    const section = /### Parts\n([\s\S]*?)\n#/.exec(readme);
+  /** The docs page is where a face's author finds the parts, so one missing there is a part nobody styles. */
+  test('matches the parts the docs page lists', () => {
+    const docs = fs.readFileSync(DOCS_PAGE, 'utf8');
+    const section = /### Parts\r?\n([\s\S]*?)\r?\n#/.exec(docs);
 
     const result = [...new Set([...(section ? section[1] : '').matchAll(/`([a-z0-9-]+)`/g)].map((match) => match[1]))].sort();
 

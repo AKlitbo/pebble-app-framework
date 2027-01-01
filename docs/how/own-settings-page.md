@@ -6,7 +6,7 @@ Use it for a page Clay cannot draw well, such as a layout builder with drag and 
 
 It needs Pebble app 2.0.0 or later, which the framework already needs. The emulator's phone has no bridge, so the loader there says to update the Pebble app.
 
-The `settings` plugin is a Preact app a face can build its page on, with the store, the undo list, the hosts, the settings rows, and the frame its pages sit in, and for a face with Plugin panels the Plugins & Complications tab and the plugin editor. [The Settings Plugin](settings-plugin.md) walks through building a page on it, and its [README](../../src/plugins/settings/README.md) lists each export.
+The `settings` plugin is a Preact app a face can build its page on, with the store, the undo list, the hosts, the settings rows, and the frame its pages sit in, and for a face with Plugin panels the Plugins & Complications tab and the plugin editor. [The Settings Plugin](settings-plugin.md) walks through building a page on it and lists what the plugin offers.
 
 ## The Declaration
 
