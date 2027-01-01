@@ -284,3 +284,75 @@ export function libraryText<L>(part: SetupJobs<L>, codes: SetupCodes<L>): string
   library.quiet = part.quiet;
   return writeLibraryWithDay(library, part.day);
 }
+
+/** A face's setups and jobs with the Day setup found, and the setup the day look had to go over. */
+export interface DaySetups<L> extends ReadSetups<L> {
+  /** The setup the day look was written over because every setup was full, or ROLE_NONE. */
+  replaced: number;
+}
+
+/**
+ * The setup the day look goes into when no setup holds it: the first empty one, or else the last one with no
+ * other job. A library always has a setup with no job when it keeps more than its two other jobs, so the last
+ * setup is only the answer when every setup holds one.
+ */
+function roomFor<L>(setups: readonly (SavedSetup<L> | null)[], night: number, quiet: number): { index: number; over: boolean } {
+  const empty = setups.indexOf(null);
+
+  if (empty >= 0) {
+    return { index: empty, over: false };
+  }
+
+  for (let index = setups.length - 1; index >= 0; index--) {
+    if (index !== night && index !== quiet) {
+      return { index, over: true };
+    }
+  }
+
+  return { index: setups.length - 1, over: true };
+}
+
+/**
+ * Finds the Day setup for the look the watch wears by day, which the face reads from its ordinary keys. Those keys
+ * are what the watch is wearing, so they always win: the Day setup is the one holding that look, whatever the
+ * library says.
+ *
+ * The Day row the library names keeps the job while it holds the look, and otherwise the first setup that holds it
+ * takes it, so a setup can hold Day and Night at once. A named Day row that went out of step with the keys, as
+ * after a backup that brought only some of them, takes their look in its own place when it does no other job. With
+ * none of those, the look goes into the first empty setup, which is the first setup for a wearer coming from a page
+ * with no library. Only with every setup full does it go over the last one with no job, so a saved look is the one
+ * thing that can be lost and the watch's day look never is.
+ *
+ * @param read The setups and jobs as `readSetups` read them. It is not changed.
+ * @param look The look the watch wears by day.
+ * @param sameLook Whether two looks draw the same, such as a mirror saved as a switch against one saved in the pick.
+ * @return The setups with the Day setup named, and which setup the look went over.
+ */
+export function placeDayLook<L>(read: ReadSetups<L>, look: L, sameLook: (one: L, other: L) => boolean): DaySetups<L> {
+  const setups = read.setups.slice();
+  const holdsDay = (index: number): boolean => {
+    const setup = index === ROLE_NONE ? null : setups[index];
+
+    return Boolean(setup && sameLook(setup.look, look));
+  };
+  let day = holdsDay(read.day) ? read.day : setups.findIndex((_setup, index) => holdsDay(index));
+  let replaced = ROLE_NONE;
+
+  if (day === ROLE_NONE && read.day !== ROLE_NONE && read.day !== read.night && read.day !== read.quiet) {
+    const kept = setups[read.day];
+
+    setups[read.day] = { name: kept ? kept.name : '', look };
+    day = read.day;
+  }
+
+  if (day === ROLE_NONE) {
+    const room = roomFor(setups, read.night, read.quiet);
+
+    setups[room.index] = { name: '', look };
+    day = room.index;
+    replaced = room.over ? room.index : ROLE_NONE;
+  }
+
+  return { setups, day, night: read.night, quiet: read.quiet, replaced };
+}

@@ -5,13 +5,14 @@
  * come out of it. What is worth pinning is that a damaged or missing library never throws or keeps a job
  * naming nothing, that a job with no setup sends the marker for none, that a library lost on the phone comes
  * back from the codes the watch still holds rather than clearing them, and that version 2 adds the Day row
- * without a version 1 page losing the rows or the jobs.
+ * without a version 1 page losing the rows or the jobs. Finding the Day setup has to keep the look the watch
+ * wears by day whatever the library says, and lose at most one saved look doing it.
  */
 
 import { describe, expect, test } from 'vitest';
 import { ROLE_NONE } from './role-library';
-import type { SetupCodes, SetupJobs } from './setup-library';
-import { NO_SETUP, jobCode, libraryText, readSetups, writeLibraryWithDay } from './setup-library';
+import type { ReadSetups, SetupCodes, SetupJobs } from './setup-library';
+import { NO_SETUP, jobCode, libraryText, placeDayLook, readSetups, writeLibraryWithDay } from './setup-library';
 
 /** The made up face's look. */
 interface Look {
@@ -244,5 +245,45 @@ describe('a face\'s part', () => {
     const result = [text, read(text)];
 
     expect(result).toEqual(['{"v":2,"setups":[{"name":"Walk","code":"1,0"},{"name":"","code":"2,2"},null,null,null],"day":0,"night":1,"quiet":-1}', { setups: PART.setups, day: 0, night: 1, quiet: ROLE_NONE }]);
+  });
+});
+
+describe('placeDayLook', () => {
+  const red: Look = { colour: 1, shape: 0 };
+  const blue: Look = { colour: 2, shape: 2 };
+  const green: Look = { colour: 3, shape: 1 };
+  const same = (one: Look, other: Look) => one.colour === other.colour && one.shape === other.shape;
+
+  /** Setups read back with the jobs given, the rows as looks or null for an empty one. */
+  function setups(looks: (Look | null)[], jobs: Partial<Pick<ReadSetups<Look>, 'day' | 'night' | 'quiet'>> = {}): ReadSetups<Look> {
+    return { setups: looks.map((look) => (look ? { name: '', look } : null)), day: ROLE_NONE, night: ROLE_NONE, quiet: ROLE_NONE, ...jobs };
+  }
+
+  /** Two setups can hold the same look, and the one the library names keeps Day rather than the first that matches. */
+  test('keeps the Day row the library names while it holds the look', () => {
+    const result = placeDayLook(setups([red, red, null, null, null], { day: 1 }), red, same);
+
+    expect([result.day, result.replaced]).toEqual([1, ROLE_NONE]);
+  });
+
+  /** A backup that brought only some of the ordinary keys leaves the Day row out of step, and it takes their look in its own place. */
+  test('writes the look over a Day row that went out of step and does no other job', () => {
+    const result = placeDayLook(setups([blue, null, null, null, null], { day: 0 }), red, same);
+
+    expect([result.day, result.setups[0]?.look, result.setups[1]]).toEqual([0, red, null]);
+  });
+
+  /** An out of step Day row that is also Night keeps the Night look, so the day look goes into a row of its own. */
+  test('puts the look in the first empty setup when the Day row also does Night', () => {
+    const result = placeDayLook(setups([blue, null, null, null, null], { day: 0, night: 0 }), red, same);
+
+    expect([result.day, result.setups[0]?.look, result.setups[1]?.look]).toEqual([1, blue, red]);
+  });
+
+  /** With every setup full the watch's day look still wins, going over the last setup that does no other job. */
+  test('goes over the last setup with no job when every setup is full', () => {
+    const result = placeDayLook(setups([blue, blue, blue, blue, green], { night: 4 }), red, same);
+
+    expect([result.day, result.replaced, result.setups[3]?.look, result.setups[4]?.look]).toEqual([3, 3, red, green]);
   });
 });

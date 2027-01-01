@@ -4,16 +4,17 @@
  */
 
 import { render } from 'preact';
-import type { VNode } from 'preact';
+import type { ComponentType, VNode } from 'preact';
 import type { PanelCatalogue, SlotAssignment } from '../../../ts/readings/plugin-panels';
 import { AppOpening } from './app.tsx';
+import { ShellProvider } from './context.tsx';
 import type { Host } from './host/host';
 import { openSettings } from './host/open-settings';
 import { FRESH_HANDOUT } from './plugins/handouts';
 import { readPage } from './rows/page';
 import type { Page } from './rows/page';
 import type { Doc } from './store/doc';
-import type { Toast } from './store/shell';
+import type { ShellAction, ShellState, Toast } from './store/shell';
 import { readSettings } from './store/values';
 import { loadSkinFonts } from './skin-fonts';
 import type { FaceModel, Skin } from './types';
@@ -55,6 +56,51 @@ export interface AppSetup<F, C extends { type: string }> {
    * @return The app, under the face's store.
    */
   draw(opened: AppOpened<F, C>): VNode;
+}
+
+/** What a face on the shell's store hands `drawShell`. `T` is its toast, `S` its page state, and `A` its page's own actions. */
+export interface ShellApp<F, C extends { type: string }, T extends Toast<C>, S extends ShellState<F, C, T>, A> {
+  model: FaceModel<F, C>;
+  /** The reducer for the shell's actions and the page's own. */
+  reduce: (state: S, action: ShellAction<F, C> | A) => S;
+  /**
+   * The state the page opens on.
+   *
+   * @param doc The Doc as it was read.
+   * @param toast The line the page opens with, or null.
+   * @return The state.
+   */
+  start: (doc: Doc<F>, toast: T | null) => S;
+  /** The phone, or the browser host in a browser, as the face handed it to `startSettingsApp`. */
+  host: Host;
+  /** The face's app, drawn under the shell's store. */
+  App: ComponentType;
+}
+
+/**
+ * The `draw` for a face on the shell's store: its app under `ShellProvider`, with everything the page opened with.
+ *
+ * @param app The face's model, reducer, opening state, host, and app.
+ * @return The draw to hand `startSettingsApp`.
+ */
+export function drawShell<F, C extends { type: string }, T extends Toast<C>, S extends ShellState<F, C, T>, A>(app: ShellApp<F, C, T, S, A>): (opened: AppOpened<F, C>) => VNode {
+  const { App } = app;
+
+  return (opened) => (
+    <ShellProvider
+      model={app.model}
+      reduce={app.reduce}
+      start={() => app.start(opened.doc, opened.toast as T | null)}
+      host={app.host}
+      platform={opened.platform}
+      page={opened.page}
+      notKept={opened.notKept}
+      assignment={opened.handout}
+      catalogue={opened.catalogue}
+    >
+      <App />
+    </ShellProvider>
+  );
 }
 
 /**

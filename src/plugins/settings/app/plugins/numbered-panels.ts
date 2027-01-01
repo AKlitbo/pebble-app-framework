@@ -16,10 +16,12 @@ import { assignmentFrom, panelSettings, panelsFromKept, readKeptPanels, readLibr
 import type { PanelCatalogue, PanelDef, PanelSize, SlotAssignment } from '../../../../ts/readings/plugin-panels';
 import { readText } from '../store/values';
 import type { Settings } from '../store/values';
+import type { FaceOutcome } from '../types';
+import { deletePanel, duplicatePanel, savePanel } from './library-edits';
 import { PANEL_NUMBERS, SAVE_REFUSED, newPanelId } from './model';
 import type { LibraryPanel } from './plugin-view';
 import { withControls } from './ports';
-import type { PanelControls } from './ports';
+import type { LibraryChange, PanelControls } from './ports';
 
 /** The library's key, which the watch never reads. */
 export const LIBRARY_KEY = 'READINGS_PANEL_LIBRARY';
@@ -88,6 +90,12 @@ export interface PanelsWritten<F> {
   /** Where the save put each reading, or null for a refused save. */
   assignment: SlotAssignment | null;
 }
+
+/**
+ * The library changes that need no spot on a look: the plugin pages' save, delete, and copy, and a whole new
+ * library, such as an import, with the line its toast says.
+ */
+export type NumberedLibraryChange = LibraryChange | { type: 'library'; library: LibraryPanel[]; note?: string };
 
 /** The rules over one face's lists, which `numberedPanels` gives. */
 export interface NumberedPanels<F extends NumberedFace> {
@@ -172,6 +180,31 @@ export interface NumberedPanels<F extends NumberedFace> {
    */
   listNumbered(cells: readonly number[], library: readonly LibraryPanel[], numbers: Record<string, number>): number[];
   /**
+   * A list's cells with a library panel taken off, for a face taking it off one look.
+   *
+   * @param library The library.
+   * @param cells The look's cells.
+   * @param id The library panel's id.
+   * @return The cells with the panel as the face's `removed`, and the panel, or null when the list does not hold it.
+   */
+  takeOff(library: readonly LibraryPanel[], cells: readonly number[], id: string): { cells: number[]; panel: LibraryPanel } | null;
+  /**
+   * Makes one of the library changes that need no spot, keeping every list's cells on the panel they name.
+   *
+   * A cell finds its panel by the number the page holds, so a saved panel keeps the library's number whatever the
+   * editor's copy carries, and a whole new library keeps the number of each panel the page already has, with a
+   * panel new to it coming in with none. A number brought in from another library never lands on one a placed
+   * panel holds. A panel the change takes out of the library comes off every list first, while its number still
+   * finds its cells. A panel that comes back at another size comes off the lists the page only remembers, since a
+   * move back would give it cells laid out for its old size.
+   *
+   * @param face The part.
+   * @param change The change.
+   * @param sizeNote Why a placed panel keeps its size, for a save that would change it.
+   * @return The part after it, or the same part with why it was turned away.
+   */
+  applyLibrary(face: F, change: NumberedLibraryChange, sizeNote: (panel: LibraryPanel) => string): FaceOutcome<F>;
+  /**
    * The part with its Plugin panel library read in, and every list's Plugin panels checked against it.
    *
    * An empty library with placed panels the watch kept is a reinstall, or a phone that lost its settings and got the
@@ -241,6 +274,15 @@ function withoutNumber(panel: LibraryPanel): LibraryPanel {
 
   delete rest.number;
   return rest;
+}
+
+/** A panel with the number the library holds for its id, or none for a panel the library does not hold yet. */
+function withPageNumber(library: readonly LibraryPanel[], panel: LibraryPanel): LibraryPanel {
+  const held = library.find((each) => each.id === panel.id);
+  const kept: LibraryPanel = { ...panel };
+
+  delete kept.number;
+  return held && held.number !== undefined ? { ...kept, number: held.number } : kept;
 }
 
 /** A list with each cell passed through a change, the same list when no cell changes. */
@@ -441,5 +483,57 @@ export function numberedPanels<F extends NumberedFace>(lists: PanelLists<F>): Nu
     };
   };
 
-  return { panelOf, placedIn, layoutIds, numbered, withoutPlugins, keptPlugins, offEverywhere, offRemembered, listNumbered, readPanels, writePanels };
+  const takeOff = (library: readonly LibraryPanel[], cells: readonly number[], id: string): { cells: number[]; panel: LibraryPanel } | null => {
+    const panel = library.find((each) => each.id === id);
+
+    if (!panel || !cells.some((cell) => panelOf(library, cell) === panel)) {
+      return null;
+    }
+
+    return { cells: takenOff(cells as number[], library, id), panel };
+  };
+
+  const applyLibrary = (face: F, change: NumberedLibraryChange, sizeNote: (panel: LibraryPanel) => string): FaceOutcome<F> => {
+    switch (change.type) {
+      case 'savePanel': {
+        const panel = withPageNumber(face.library, change.panel);
+        const before = face.library.find((each) => each.id === panel.id);
+        const saved = savePanel(face.library, layoutIds(face), panel, sizeNote);
+
+        if (!saved.library) {
+          return { face, note: saved.note };
+        }
+
+        const resized = before && before.size !== panel.size ? offRemembered(face, panel.id as string) : face;
+
+        return { face: { ...resized, library: saved.library } };
+      }
+
+      case 'deletePanel': {
+        const deleted = deletePanel(face.library, change.id);
+
+        return deleted.library ? { face: { ...offEverywhere(face, change.id), library: deleted.library }, note: deleted.note } : { face };
+      }
+
+      case 'duplicatePanel': {
+        const copied = duplicatePanel(face.library, change.id);
+
+        return copied.library ? { face: { ...face, library: copied.library }, note: copied.note } : { face, note: copied.note };
+      }
+
+      case 'library': {
+        const gone = face.library.filter((panel) => panel.id && !change.library.some((each) => each.id === panel.id));
+        const resized = face.library.filter((panel) => panel.id && change.library.some((each) => each.id === panel.id && each.size !== panel.size));
+        const off = gone.reduce((part, panel) => offEverywhere(part, panel.id as string), face);
+        const kept = resized.reduce((part, panel) => offRemembered(part, panel.id as string), off);
+
+        return { face: { ...kept, library: change.library.map((panel) => withPageNumber(face.library, panel)) }, note: change.note };
+      }
+
+      default:
+        return { face };
+    }
+  };
+
+  return { panelOf, placedIn, layoutIds, numbered, withoutPlugins, keptPlugins, offEverywhere, offRemembered, listNumbered, takeOff, applyLibrary, readPanels, writePanels };
 }

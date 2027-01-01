@@ -102,6 +102,15 @@ describe('buildConfig optional sections', () => {
     expect(result?.items?.map((item) => item.messageKey ?? item.defaultValue)).toEqual(['Bluetooth', 'CONNECTION_BLUETOOTH_ICON', 'CONNECTION_VIBE_CONNECT']);
   });
 
+  /** A face that puts the switch beside its own look, or draws no icon, would show a second switch doing nothing. */
+  test('leaves Show Connection Icon out when bluetooth.icon is false', () => {
+    const config = buildConfig({ bluetooth: { icon: false } });
+
+    const result = config.find((section) => (section.items || []).some((item) => item.defaultValue === 'Bluetooth'));
+
+    expect(result?.items?.map((item) => item.messageKey ?? item.defaultValue)).toEqual(['Bluetooth', 'CONNECTION_VIBE_CONNECT', 'CONNECTION_VIBE_DISCONNECT']);
+  });
+
   /**
    * The Data Source shows and hides the rows under it, so a unit above it would read as unrelated to
    * the source, and a face with no plugin page hook to move it would open with the select last.
@@ -247,6 +256,16 @@ describe('buildConfig per-section values', () => {
     expect(result.label).toBe('Hourly Vibration');
     expect(result.defaultValue).toBe(0);
     expect(result.options.map((option) => option.value)).toContain(0);
+  });
+
+  /** A clock that never draws .beats would show the plain time while the page promised Swatch Internet Time. */
+  test('leaves .beats out of the Time Format when clock.beats is false', () => {
+    const config = buildConfig({ clock: { beats: false } });
+
+    const result = findItemByKey(config, 'CLOCK_TIME_FORMAT');
+
+    expect(result.options.map((option) => option.value)).toEqual([0, 1, 4, 2]);
+    expect(result.description).toBe('How the main time is shown.');
   });
 
   /** Only readout_date fills the token in, so a face that never asked would show a raw brace. */

@@ -207,3 +207,59 @@ describe('writePanels', () => {
     expect([result.refused !== null, result.values, result.face]).toEqual([true, {}, face]);
   });
 });
+
+describe('applyLibrary', () => {
+  const keepsSize = () => 'A placed panel keeps its size.';
+
+  /** The editor's copy can carry a stale number, and saving it would move the panel's cells onto another panel's records. */
+  test('saves a panel under the number the page holds, not the editor copy\'s', () => {
+    const face = toy([[FIRST + 1]], [panel('p1', 2)]);
+
+    const result = RULES.applyLibrary(face, { type: 'savePanel', panel: { ...panel('p1', 7), name: 'Garage' } }, keepsSize);
+
+    expect(result.face.library).toEqual([{ ...panel('p1', 2), name: 'Garage' }]);
+  });
+
+  /** A delete that left a cell naming the panel's number would show the next panel to take it there. */
+  test('takes a deleted panel off every list while its number still finds its cells', () => {
+    const face = toy([[FIRST, 5]], [panel('p1', 1)], [FIRST]);
+
+    const result = RULES.applyLibrary(face, { type: 'deletePanel', id: 'p1' }, keepsSize);
+
+    expect([result.face.looks[0], result.face.remembered, result.face.library, result.note]).toEqual([[OFF, 5], [OFF], [], 'Deleted Panel p1']);
+  });
+
+  /** An import brings numbers from another phone, and one landing on a placed panel's number would put it in that panel's cells. */
+  test('keeps the page\'s numbers for a whole new library and drops the ones it brings', () => {
+    const face = toy([[FIRST]], [panel('p1', 1), panel('gone', 2)], [], [FIRST + 1]);
+
+    const result = RULES.applyLibrary(face, { type: 'library', library: [panel('p1', 5), panel('new', 1)], note: 'Took 1 panel' }, keepsSize);
+
+    expect([result.face.library.map((each) => each.number), result.face.spare, result.note]).toEqual([[1, undefined], [OFF], 'Took 1 panel']);
+  });
+
+  /** A panel coming back at another size would be laid out at its old size by a move back to a remembered list. */
+  test('takes a panel the new library resizes off the remembered lists only', () => {
+    const face = toy([[FIRST]], [panel('p1', 1)], [FIRST]);
+
+    const result = RULES.applyLibrary(face, { type: 'library', library: [{ ...panel('p1', 1), size: '2x2' }] }, keepsSize);
+
+    expect([result.face.looks[0], result.face.remembered]).toEqual([[FIRST], [OFF]]);
+  });
+});
+
+describe('takeOff', () => {
+  /** A look that does not hold the panel takes no undo step, so the face has to hear there is nothing to take. */
+  test('says nothing came off a look that does not hold the panel', () => {
+    const result = RULES.takeOff([panel('p1', 1)], [FIRST + 1, 5], 'p1');
+
+    expect(result).toBeNull();
+  });
+
+  /** Every cell naming the panel has to go, or a big panel's start cell left behind still draws it. */
+  test('takes every cell naming the panel off the look', () => {
+    const result = RULES.takeOff([panel('p1', 1)], [FIRST, 5, FIRST], 'p1');
+
+    expect(result?.cells).toEqual([OFF, 5, OFF]);
+  });
+});

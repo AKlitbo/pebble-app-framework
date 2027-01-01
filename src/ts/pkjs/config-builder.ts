@@ -29,10 +29,11 @@ export interface ConfigBuilderOptions {
   /** Extra controls to sit inside the Clock section, under the time format. For a setting that
    * qualifies how the time itself is written. */
   clockItems?: ClayConfigItem[];
-  /** description replaces the connection icon's help line. disconnectVibe is on unless set to false,
-   * which leaves Vibrate on Disconnect off the page, for a face that keeps no CONNECTION_VIBE_DISCONNECT
-   * and leaves the disconnect buzz to the watch's own setting. */
-  bluetooth?: { description?: string; disconnectVibe?: boolean };
+  /** description replaces the connection icon's help line. icon and disconnectVibe are on unless set to
+   * false. icon: false leaves Show Connection Icon off the section, for a face that shows the switch
+   * elsewhere or draws no icon. disconnectVibe: false leaves Vibrate on Disconnect off the page, for a face
+   * that keeps no CONNECTION_VIBE_DISCONNECT and leaves the disconnect buzz to the watch's own setting. */
+  bluetooth?: { description?: string; icon?: boolean; disconnectVibe?: boolean };
   quietTime?: { description?: string };
   hourlyVibe?: { label?: string; description?: string };
   /** beats adds the .beat date formats to the end of the list. Only a face whose date line runs
@@ -50,8 +51,9 @@ export interface ConfigBuilderOptions {
    * `vibe_goal` plays the buzz. */
   goals?: GoalRowsOptions;
   /** timeZone adds the alternate time zone picker to the Clock section, for a face with a second
-   * clock. It needs the CLOCK_TIMEZONE_1 key, and works with or without weather. */
-  clock?: { timeZone?: boolean };
+   * clock. It needs the CLOCK_TIMEZONE_1 key, and works with or without weather. beats is on unless set
+   * to false, which leaves .beats out of the Time Format, for a face whose clock does not draw it. */
+  clock?: { timeZone?: boolean; beats?: boolean };
   /** placeholder replaces the hint shown in the empty Manual Location box. */
   location?: { gpsDefault?: boolean; placeholder?: string };
   /** Adds the Data Source to the Weather section. description gives it a help line of its own. Left out, the
@@ -161,8 +163,8 @@ export function hasAppearance(options: ConfigBuilderOptions): boolean {
 }
 
 /**
- * The Bluetooth section: the connection icon, the buzz on connect, and the buzz on disconnect unless
- * bluetooth.disconnectVibe is false.
+ * The Bluetooth section: the connection icon unless bluetooth.icon is false, the buzz on connect, and the
+ * buzz on disconnect unless bluetooth.disconnectVibe is false.
  *
  * @param options The per-section description, read for bluetooth.
  * @return The section.
@@ -177,13 +179,13 @@ export function bluetoothSection(options: ConfigBuilderOptions): ClayConfigItem 
         'type': 'heading',
         'defaultValue': 'Bluetooth',
       },
-      {
+      ...(bluetooth.icon === false ? [] : [{
         'type': 'toggle',
         'messageKey': 'CONNECTION_BLUETOOTH_ICON',
         'label': 'Show Connection Icon',
         'description': bluetooth.description || 'Display a bluetooth glyph showing whether the watch is connected to your phone.',
         'defaultValue': true,
-      },
+      }]),
       {
         'type': 'select',
         'messageKey': 'CONNECTION_VIBE_CONNECT',
@@ -224,13 +226,15 @@ function placeholderOf(placeholder: string): Partial<ClayConfigItem> {
 
 /**
  * The Clock section: the date and time formats, the face's own clock controls, and the alternate
- * time zone picker and hourly buzz when asked for.
+ * time zone picker and hourly buzz when asked for. The Time Format offers .beats unless clock.beats is
+ * false.
  *
  * @param options The per-section description, read for date, clockItems, clock, and hourlyVibe.
  * @return The section.
  */
 export function clockSection(options: ConfigBuilderOptions): ClayConfigItem {
   const date = options.date || {};
+  const beats = !options.clock || options.clock.beats !== false;
 
   const dateDescription = date.beats
     ? 'How the date line is written. The .beat formats add Swatch Internet Time, so you can read both at once.'
@@ -253,14 +257,14 @@ export function clockSection(options: ConfigBuilderOptions): ClayConfigItem {
       'type': 'select',
       'messageKey': 'CLOCK_TIME_FORMAT',
       'label': 'Time Format',
-      'description': 'How the main time is shown. .beats is Swatch Internet Time (Biel Mean Time).',
+      'description': beats ? 'How the main time is shown. .beats is Swatch Internet Time (Biel Mean Time).' : 'How the main time is shown.',
       'defaultValue': 0,
       'options': [
         { label: 'System Default', value: 0 },
         { label: '12-hour (08:30)', value: 1 },
         { label: '12-hour (8:30)', value: 4 },
         { label: '24-hour (20:30)', value: 2 },
-        { 'label': '.beats (Swatch Internet Time)', 'value': 3 },
+        ...(beats ? [{ 'label': '.beats (Swatch Internet Time)', 'value': 3 }] : []),
       ],
     },
     // a face's own clock controls follow the time format, since that is what they usually qualify
@@ -525,7 +529,7 @@ function headingText(options: ConfigBuilderOptions): string {
  *                                               shows when there is one of these or quietTime
  *   clockItems      [ClayConfigItem]            extra controls inside the Clock section
  *   weatherItems    [ClayConfigItem]            extra controls at the end of the Weather section
- *   bluetooth { description? }                   always shown
+ *   bluetooth { description?, icon?, disconnectVibe? }  always shown
  *   date     { label?, description?, default?, beats?, options? }
  *
  * Optional sections (present = included, omitted = excluded):
@@ -536,7 +540,8 @@ function headingText(options: ConfigBuilderOptions): string {
  *                                                   distanceUnit { description? } and alerts
  *                                                   { description?, vibePicks?, custom? } are on
  *                                                   unless set to false
- *   clock       { timeZone? }                    adds the alternate time zone picker to the Clock section
+ *   clock       { timeZone?, beats? }            adds the alternate time zone picker to the Clock section,
+ *                                               and beats: false leaves .beats out of the Time Format
  *   location    { gpsDefault?, placeholder? }    the GPS toggles and the manual city, which weather reads
  *   weather     { description? }                 adds the Data Source to the Weather section
  *   temperature {}                               marker, adds the unit dropdown to the Weather section
