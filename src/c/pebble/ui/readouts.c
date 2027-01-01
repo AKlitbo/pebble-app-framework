@@ -11,6 +11,7 @@
 #include "clock/beats.h"
 #include "clock/clock_format.h"
 #include "clock/date.h"
+#include "clock/duration.h"
 #include "clock/moment.h"
 #include "io/stores/time_store.h"
 #include "io/stores/health_store.h"
@@ -18,11 +19,15 @@
 #include "io/stores/location_store.h"
 #include "io/stores/phone_store.h"
 #include "io/stores/readings_store.h"
+#include "io/stores/system_store.h"
 #include "system/settings/settings.h"
 #include "system/settings/setting_values.h"
 #include "system/units/units.h"
 #include "text/cstring_fit.h"
+#include "text/number_format.h"
 #include "text/text_case.h"
+#include "units/wind.h"
+#include "weather/weather_text.h"
 #include "weather/wx_label.h"
 
 ClockStyle readout_clock_style(void)
@@ -199,25 +204,52 @@ void readout_steps(char *out, size_t n)
     }
 }
 
-void readout_weather_temp(char *out, size_t n)
+void readout_distance(char *out, size_t n, bool miles, bool tight)
 {
-    // the store hands back a whole number already in the user's unit
-    // WEATHER_NO_TEMP means we have not got a reading yet
-    // the unit letter goes on the end so it reads like "23C" or "73F"
-    int temp = weather_store_temp();
-    if (temp == WEATHER_NO_TEMP)
+    // the distance falls back to 0 with no data, so the steps count is what says there is none
+    if (health_store_steps() < 0)
     {
         snprintf(out, n, "--");
         return;
     }
 
+    char value[12];
+    units_format_distance_value(value, sizeof(value), health_store_distance_m(), miles);
+    snprintf(out, n, tight ? "%s%s" : "%s %s", value, units_distance_unit(miles));
+}
+
+void readout_sleep(char *out, size_t n, bool tight)
+{
+    duration_reading(out, n, health_store_sleep_min(), tight);
+}
+
+void readout_calories(char *out, size_t n)
+{
+    fmt_int_or_dash(out, n, health_store_calories(), "%d");
+}
+
+void readout_active(char *out, size_t n, bool tight)
+{
+    duration_reading(out, n, health_store_active_min(), tight);
+}
+
+/** @brief The letter that goes after a temperature, or '\0' on a face that cannot know its unit. */
+static char temp_unit_letter(void)
+{
 #if defined(PLUGIN_WEATHER) && PLUGIN_WEATHER && !defined(HAS_MESSAGE_KEY_WEATHER_TEMPERATURE_UNIT)
     // a face with no unit key gets plugin weather in the plugin's unit and a fetch in the Pebble app's
     // the watch never hears which one, so the number goes out bare rather than with a letter that can be wrong
-    snprintf(out, n, "%d", temp);
+    return '\0';
 #else
-    snprintf(out, n, "%d%c", temp, settings_u8(SETTING_TEMPERATURE_UNIT) ? 'F' : 'C');
+    return settings_u8(SETTING_TEMPERATURE_UNIT) ? 'F' : 'C';
 #endif
+}
+
+void readout_weather_temp(char *out, size_t n)
+{
+    // the store hands back a whole number already in the user's unit
+    // the unit letter goes on the end so it reads like "23C" or "73F"
+    weather_temp_text(out, n, weather_store_temp(), temp_unit_letter());
 }
 
 void readout_weather_cond(char *out, size_t n)
@@ -231,6 +263,57 @@ void readout_weather_cond(char *out, size_t n)
 
     // the token is the word already, less its night suffix
     wx_label_short(out, n, cond);
+}
+
+void readout_weather_high_low(char *out, size_t n)
+{
+    weather_high_low_text(out, n, weather_store_temp_max(), weather_store_temp_min());
+}
+
+void readout_weather_feels_like(char *out, size_t n)
+{
+    weather_temp_text(out, n, weather_store_feels_like(), temp_unit_letter());
+}
+
+void readout_weather_dew_point(char *out, size_t n)
+{
+    weather_temp_text(out, n, weather_store_dew_point(), temp_unit_letter());
+}
+
+void readout_weather_humidity(char *out, size_t n)
+{
+    fmt_int_or_dash(out, n, weather_store_humidity(), "%d%%");
+}
+
+void readout_weather_wind(char *out, size_t n, bool tight)
+{
+    // a face with no wind unit row reads 0 here, which is km/h
+    wind_format(out, n, weather_store_wind_kmh(), (WindUnit)settings_u8(SETTING_WIND_UNIT), tight);
+}
+
+void readout_weather_uv(char *out, size_t n)
+{
+    fmt_int_or_dash(out, n, weather_store_uv(), "%d");
+}
+
+void readout_weather_rain_chance(char *out, size_t n)
+{
+    fmt_int_or_dash(out, n, weather_store_precip_chance(), "%d%%");
+}
+
+void readout_weather_pressure(char *out, size_t n, bool tight)
+{
+    fmt_int_or_dash(out, n, weather_store_pressure(), tight ? "%d" : "%d hPa");
+}
+
+void readout_weather_sunrise(char *out, size_t n)
+{
+    clock_format_minutes(out, n, weather_store_sunrise());
+}
+
+void readout_weather_sunset(char *out, size_t n)
+{
+    clock_format_minutes(out, n, weather_store_sunset());
 }
 
 void readout_lat(char *out, size_t n)
@@ -256,4 +339,28 @@ void readout_phone_battery(char *out, size_t n)
     {
         snprintf(out, n, "--");
     }
+}
+
+void readout_next_alarm(char *out, size_t n)
+{
+    time_t alarm = 0;
+    int minutes = -1;
+    if (system_store_next_alarm(&alarm))
+    {
+        struct tm *at = localtime(&alarm);
+        minutes = at->tm_hour * 60 + at->tm_min;
+    }
+
+    clock_format_minutes(out, n, minutes);
+}
+
+void readout_week(char *out, size_t n)
+{
+    const struct tm *now = time_store_tm();
+    fmt_int_or_dash(out, n, date_iso_week(now->tm_year + 1900, now->tm_yday, now->tm_wday), "%d");
+}
+
+void readout_day_of_year(char *out, size_t n)
+{
+    fmt_int_or_dash(out, n, date_day_of_year(time_store_tm()->tm_yday), "%d");
 }

@@ -4,7 +4,8 @@
  *
  * The clock and every time a panel shows go through this, so a slip reads wrong on the watch all
  * day. The edges worth pinning are midnight and noon on a 12-hour clock, the leading zero, and the
- * marker that must never show beside a 24-hour time.
+ * marker that must never show beside a 24-hour time. A time of day from a store, such as a sunrise,
+ * also has to tell midnight from no reading.
  */
 #include "unity.h"
 
@@ -76,6 +77,46 @@ void test_clock_format_hm_pads_a_single_digit_hour_on_a_12_hour_clock(void)
     TEST_ASSERT_EQUAL_STRING("09:05", out);
 }
 
+/** @brief A sunrise before ten keeps its leading zero, so the time holds its five characters. */
+void test_clock_format_minutes_pads_an_early_hour(void)
+{
+    char out[8];
+
+    clock_format_minutes(out, sizeof(out), 402);
+
+    TEST_ASSERT_EQUAL_STRING("06:42", out);
+}
+
+/** @brief An evening time stays 24-hour, since there is no room for PM beside it. */
+void test_clock_format_minutes_stays_24_hour_in_the_evening(void)
+{
+    char out[8];
+
+    clock_format_minutes(out, sizeof(out), 1215);
+
+    TEST_ASSERT_EQUAL_STRING("20:15", out);
+}
+
+/** @brief Midnight reads 00:00 rather than the dashes for no reading. */
+void test_clock_format_minutes_reads_midnight_as_a_time(void)
+{
+    char out[8];
+
+    clock_format_minutes(out, sizeof(out), 0);
+
+    TEST_ASSERT_EQUAL_STRING("00:00", out);
+}
+
+/** @brief A store's -1 for no reading writes dashes, not a time of day. */
+void test_clock_format_minutes_writes_dashes_for_no_reading(void)
+{
+    char out[8];
+
+    clock_format_minutes(out, sizeof(out), -1);
+
+    TEST_ASSERT_EQUAL_STRING("--", out);
+}
+
 int main(void)
 {
     UNITY_BEGIN();
@@ -86,6 +127,10 @@ int main(void)
     RUN_TEST(test_clock_format_hm_gives_no_marker_on_a_24_hour_clock);
     RUN_TEST(test_clock_format_hm_pads_a_single_digit_hour_on_a_24_hour_clock);
     RUN_TEST(test_clock_format_hm_pads_a_single_digit_hour_on_a_12_hour_clock);
+    RUN_TEST(test_clock_format_minutes_pads_an_early_hour);
+    RUN_TEST(test_clock_format_minutes_stays_24_hour_in_the_evening);
+    RUN_TEST(test_clock_format_minutes_reads_midnight_as_a_time);
+    RUN_TEST(test_clock_format_minutes_writes_dashes_for_no_reading);
 
     return UNITY_END();
 }

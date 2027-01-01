@@ -73,4 +73,6 @@ The factors are the real ones to three places, and `scale_rounded` multiplies, a
 
 **No Reading First.** The store's marker for no wind reading is -1, and -1 km/h converts to -1 mph, since a half rounds away from zero. A face checks for no reading before it converts, or a missing wind shows as a number.
 
+**Writing It.** `wind_format(out, n, kmh, unit, tight)` does the check, the converting, and the writing in one call, such as `12 km/h` or `8 mph`, and `--` for no reading. Its `tight` flag leaves out the space, and the slash in km/h, as `12kmh`, for a slot about five characters wide. `readout_weather_wind` calls it with the Wind Unit setting.
+
 **The Setting.** The units are numbered 0 for km/h, 1 for mph, 2 for knots, and 3 for m/s. `wind: {}` on `buildConfig` adds the select on `WEATHER_WIND_UNIT`, and `KNOWN_WIND_UNIT` keeps it on the watch, so a face passes `settings_u8(SETTING_WIND_UNIT)` straight in. A number outside that range reads as km/h.

@@ -102,6 +102,47 @@ void readout_hr(char *out, size_t n);
 void readout_steps(char *out, size_t n);
 
 /**
+ * @brief Format the distance walked today, such as "2.4 KM", or "--" when there is no reading.
+ *
+ * It takes its unit as an argument rather than following Steps Mode, so a face can offer miles
+ * and kilometres as two picks. The step count tells no reading from none walked, since the
+ * distance alone reads 0 for both.
+ *
+ * @param[out] out Output buffer.
+ * @param n Buffer size.
+ * @param miles Miles if true, otherwise kilometres.
+ * @param tight Leave out the space, as "2.4KM".
+ */
+void readout_distance(char *out, size_t n, bool miles, bool tight);
+
+/**
+ * @brief Format last night's sleep, such as "7h 11m", or "--" when there is no reading.
+ *
+ * @param[out] out Output buffer.
+ * @param n Buffer size.
+ * @param tight Leave out the space, so it fits five characters as "7h11m".
+ */
+void readout_sleep(char *out, size_t n, bool tight);
+
+/**
+ * @brief Format the active calories so far today, such as "1834", or "--" when there is no reading.
+ *
+ * @param[out] out Output buffer.
+ * @param n Buffer size.
+ */
+void readout_calories(char *out, size_t n);
+
+/**
+ * @brief Format the active minutes so far today, such as "45m" or "1h 5m", or "--" when there is no
+ * reading.
+ *
+ * @param[out] out Output buffer.
+ * @param n Buffer size.
+ * @param tight Leave out the space, as "1h5m".
+ */
+void readout_active(char *out, size_t n, bool tight);
+
+/**
  * @brief Format the temperature with its unit letter, or "--" when there is no reading.
  *
  * A face built with `PLUGIN_WEATHER` and no `WEATHER_TEMPERATURE_UNIT` key gets the number alone,
@@ -124,6 +165,94 @@ void readout_weather_temp(char *out, size_t n);
  * @param n Buffer size.
  */
 void readout_weather_cond(char *out, size_t n);
+
+/**
+ * @brief Format the day's high and low, such as "23/12", or "--" when either is missing.
+ *
+ * There is no unit letter, so a pair below zero still fits a narrow slot.
+ *
+ * @param[out] out Output buffer.
+ * @param n Buffer size.
+ */
+void readout_weather_high_low(char *out, size_t n);
+
+/**
+ * @brief Format how warm it feels, with its unit letter as readout_weather_temp writes it, or "--".
+ *
+ * @param[out] out Output buffer.
+ * @param n Buffer size.
+ */
+void readout_weather_feels_like(char *out, size_t n);
+
+/**
+ * @brief Format the dew point, with its unit letter as readout_weather_temp writes it, or "--".
+ *
+ * @param[out] out Output buffer.
+ * @param n Buffer size.
+ */
+void readout_weather_dew_point(char *out, size_t n);
+
+/**
+ * @brief Format the humidity as a percent, such as "87%", or "--" when there is no reading.
+ *
+ * @param[out] out Output buffer.
+ * @param n Buffer size.
+ */
+void readout_weather_humidity(char *out, size_t n);
+
+/**
+ * @brief Format the wind speed in the Wind Unit setting's unit, such as "12 km/h", or "--".
+ *
+ * A face with no wind unit row reads in km/h.
+ *
+ * @param[out] out Output buffer.
+ * @param n Buffer size.
+ * @param tight Leave out the space and the slash, so it fits five characters as "12kmh".
+ */
+void readout_weather_wind(char *out, size_t n, bool tight);
+
+/**
+ * @brief Format today's UV index, such as "7", or "--" when there is no reading.
+ *
+ * @param[out] out Output buffer.
+ * @param n Buffer size.
+ */
+void readout_weather_uv(char *out, size_t n);
+
+/**
+ * @brief Format today's chance of rain as a percent, such as "40%", or "--" when there is no reading.
+ *
+ * @param[out] out Output buffer.
+ * @param n Buffer size.
+ */
+void readout_weather_rain_chance(char *out, size_t n);
+
+/**
+ * @brief Format the sea level pressure, such as "1013 hPa", or "--" when there is no reading.
+ *
+ * @param[out] out Output buffer.
+ * @param n Buffer size.
+ * @param tight Leave out the unit, as "1013".
+ */
+void readout_weather_pressure(char *out, size_t n, bool tight);
+
+/**
+ * @brief Format today's sunrise as a 24-hour time, such as "06:42", or "--" when there is no reading.
+ *
+ * Always 24-hour, whatever the Time Format, since AM or PM would not fit beside it in a narrow slot.
+ *
+ * @param[out] out Output buffer.
+ * @param n Buffer size.
+ */
+void readout_weather_sunrise(char *out, size_t n);
+
+/**
+ * @brief Format today's sunset as a 24-hour time, such as "20:15", or "--" when there is no reading.
+ *
+ * @param[out] out Output buffer.
+ * @param n Buffer size.
+ */
+void readout_weather_sunset(char *out, size_t n);
 
 /**
  * @brief Format the latitude string, or "--" when there is no fix.
@@ -152,5 +281,32 @@ void readout_lon(char *out, size_t n);
  * @param n Buffer size.
  */
 void readout_phone_battery(char *out, size_t n);
+
+/**
+ * @brief Format when the wearer's next alarm goes off as a 24-hour time, such as "07:30", or "--"
+ * with none set.
+ *
+ * Always 24-hour, whatever the Time Format, so it fits five characters.
+ *
+ * @param[out] out Output buffer.
+ * @param n Buffer size.
+ */
+void readout_next_alarm(char *out, size_t n);
+
+/**
+ * @brief Format today's ISO week number, such as "53" on the 1st of January 2027.
+ *
+ * @param[out] out Output buffer.
+ * @param n Buffer size.
+ */
+void readout_week(char *out, size_t n);
+
+/**
+ * @brief Format today's day of the year, from "1" on the 1st of January.
+ *
+ * @param[out] out Output buffer.
+ * @param n Buffer size.
+ */
+void readout_day_of_year(char *out, size_t n);
 
 /** @} */

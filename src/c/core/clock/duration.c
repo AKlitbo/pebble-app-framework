@@ -35,3 +35,20 @@ void duration_hm_compact(char *out, size_t n, int minutes)
         snprintf(out, n, "%dm", mins);
     }
 }
+
+void duration_reading(char *out, size_t n, int minutes, bool tight)
+{
+    if (minutes < 0)
+    {
+        snprintf(out, n, "--");
+        return;
+    }
+
+    if (tight && minutes >= 60)
+    {
+        snprintf(out, n, "%dh%dm", minutes / 60, minutes % 60);
+        return;
+    }
+
+    duration_hm_compact(out, n, minutes);
+}

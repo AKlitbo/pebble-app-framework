@@ -78,9 +78,13 @@ Both formats take a count of minutes. A negative count reads as zero, so a count
 
 **`duration_hm_compact`.** `Xh Ym`, for a countdown, and just the minutes once it is under an hour. 65 minutes reads `1h 5m` and 45 reads `45m`.
 
+**`duration_reading`.** The same text as `duration_hm_compact` for a reading such as a night's sleep, where a negative count is the store's marker for no reading and writes `--` rather than `0m`. Its `tight` flag leaves the space out, so 431 minutes reads `7h11m` and fits five characters.
+
 ## Clock Times
 
 `clock_format_hm` writes an hour and minute in a `ClockStyle`: `14:30` for 24 hour, `02:30` for 12 hour, and `2:30` for 12 hour without the leading zero. Midnight and noon both read `12` on a 12 hour clock. It returns `AM` or `PM` for the caller to draw beside the time, and `NULL` on a 24 hour clock. An hour or minute out of range is pulled back to 0, so the text never outgrows five characters. `clock_meridiem` gives the marker alone. The caller picks the style from its own settings, which on the watch is `readout_clock_style`.
+
+`clock_format_minutes` writes minutes past midnight, such as a sunrise, as a 24 hour time, so 402 reads `06:42`. A negative count is a store's marker for no reading and writes `--`, and midnight reads `00:00`.
 
 ## How Far Off a Moment Is
 

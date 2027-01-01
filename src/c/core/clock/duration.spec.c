@@ -4,7 +4,8 @@
  *
  * The arithmetic is a divide and a modulo, so the cases worth pinning are the display decisions:
  * the zero-padded minute, the dropped hours under an hour, and a negative reading not printing a
- * stray minus.
+ * stray minus. A readout's reading has to tell no reading from zero, and its tight form has to fit
+ * five characters.
  */
 #include "unity.h"
 
@@ -73,6 +74,56 @@ void test_compact_negative_is_zero(void)
     TEST_ASSERT_EQUAL_STRING("0m", out);
 }
 
+/** @brief A reading keeps the compact text, so a sleep readout reads the same as a countdown. */
+void test_reading_matches_the_compact_text(void)
+{
+    char out[16];
+
+    duration_reading(out, sizeof(out), 431, false);
+
+    TEST_ASSERT_EQUAL_STRING("7h 11m", out);
+}
+
+/** @brief The tight form drops the space, so a night's sleep fits five characters. */
+void test_reading_tight_drops_the_space(void)
+{
+    char out[16];
+
+    duration_reading(out, sizeof(out), 431, true);
+
+    TEST_ASSERT_EQUAL_STRING("7h11m", out);
+}
+
+/** @brief Under an hour the tight form is the same minutes alone. */
+void test_reading_tight_under_an_hour_has_no_hours(void)
+{
+    char out[16];
+
+    duration_reading(out, sizeof(out), 45, true);
+
+    TEST_ASSERT_EQUAL_STRING("45m", out);
+}
+
+/** @brief No reading writes dashes, so a missing sleep does not read as no sleep at all. */
+void test_reading_negative_writes_dashes(void)
+{
+    char out[16];
+
+    duration_reading(out, sizeof(out), -1, false);
+
+    TEST_ASSERT_EQUAL_STRING("--", out);
+}
+
+/** @brief A reading of zero is a real reading and writes 0m, not the dashes. */
+void test_reading_zero_is_a_reading(void)
+{
+    char out[16];
+
+    duration_reading(out, sizeof(out), 0, true);
+
+    TEST_ASSERT_EQUAL_STRING("0m", out);
+}
+
 int main(void)
 {
     UNITY_BEGIN();
@@ -83,6 +134,11 @@ int main(void)
     RUN_TEST(test_compact_hours_and_minutes);
     RUN_TEST(test_compact_on_the_hour);
     RUN_TEST(test_compact_negative_is_zero);
+    RUN_TEST(test_reading_matches_the_compact_text);
+    RUN_TEST(test_reading_tight_drops_the_space);
+    RUN_TEST(test_reading_tight_under_an_hour_has_no_hours);
+    RUN_TEST(test_reading_negative_writes_dashes);
+    RUN_TEST(test_reading_zero_is_a_reading);
 
     return UNITY_END();
 }

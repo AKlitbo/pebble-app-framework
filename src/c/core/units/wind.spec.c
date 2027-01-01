@@ -4,7 +4,8 @@
  *
  * Each unit has its own integer factor and the maths rounds to the nearest whole number, so the
  * factors, the rounding, and the km/h fallback are what these tests pin down. A plugin's wind reaches
- * the watch as whole km/h, and truncating it back showed a plugin's 10 mph as 9.
+ * the watch as whole km/h, and truncating it back showed a plugin's 10 mph as 9. The written speed
+ * has to tell no reading from calm, and its tight form has to fit five characters.
  */
 #include "unity.h"
 
@@ -61,6 +62,66 @@ void test_wind_falls_back_to_kmh_for_an_unknown_unit(void)
     TEST_ASSERT_EQUAL_STRING("KM/H", label);
 }
 
+/** @brief The full form spaces the unit off, as a wide slot shows it. */
+void test_wind_format_spaces_the_unit(void)
+{
+    char out[16];
+
+    wind_format(out, sizeof(out), 12, WIND_UNIT_KMH, false);
+
+    TEST_ASSERT_EQUAL_STRING("12 km/h", out);
+}
+
+/** @brief The tight form drops the space and the slash, so a breeze fits five characters. */
+void test_wind_format_tight_squeezes_kmh(void)
+{
+    char out[16];
+
+    wind_format(out, sizeof(out), 12, WIND_UNIT_KMH, true);
+
+    TEST_ASSERT_EQUAL_STRING("12kmh", out);
+}
+
+/** @brief The speed is converted before it is written, so mph shows the mph number. */
+void test_wind_format_converts_to_the_unit(void)
+{
+    char out[16];
+
+    wind_format(out, sizeof(out), 100, WIND_UNIT_MPH, false);
+
+    TEST_ASSERT_EQUAL_STRING("62 mph", out);
+}
+
+/** @brief Metres per second keeps its slash in the tight form, since m/s without it reads as ms. */
+void test_wind_format_tight_keeps_the_slash_in_metres_per_second(void)
+{
+    char out[16];
+
+    wind_format(out, sizeof(out), 36, WIND_UNIT_MS, true);
+
+    TEST_ASSERT_EQUAL_STRING("10m/s", out);
+}
+
+/** @brief No reading writes dashes, not a calm 0. */
+void test_wind_format_negative_writes_dashes(void)
+{
+    char out[16];
+
+    wind_format(out, sizeof(out), -1, WIND_UNIT_KTS, false);
+
+    TEST_ASSERT_EQUAL_STRING("--", out);
+}
+
+/** @brief A saved unit past the list writes km/h rather than reading past the labels. */
+void test_wind_format_unknown_unit_writes_kmh(void)
+{
+    char out[16];
+
+    wind_format(out, sizeof(out), 20, (WindUnit)9, false);
+
+    TEST_ASSERT_EQUAL_STRING("20 km/h", out);
+}
+
 int main(void)
 {
     UNITY_BEGIN();
@@ -70,6 +131,12 @@ int main(void)
     RUN_TEST(test_wind_converts_kmh_to_metres_per_second);
     RUN_TEST(test_wind_rounds_a_plugin_mph_back_to_itself);
     RUN_TEST(test_wind_falls_back_to_kmh_for_an_unknown_unit);
+    RUN_TEST(test_wind_format_spaces_the_unit);
+    RUN_TEST(test_wind_format_tight_squeezes_kmh);
+    RUN_TEST(test_wind_format_converts_to_the_unit);
+    RUN_TEST(test_wind_format_tight_keeps_the_slash_in_metres_per_second);
+    RUN_TEST(test_wind_format_negative_writes_dashes);
+    RUN_TEST(test_wind_format_unknown_unit_writes_kmh);
 
     return UNITY_END();
 }

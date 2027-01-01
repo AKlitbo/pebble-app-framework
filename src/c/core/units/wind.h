@@ -5,6 +5,8 @@
  * @ingroup lib_core
  */
 #pragma once
+#include <stdbool.h>
+#include <stddef.h>
 
 /**
  * @addtogroup lib_core
@@ -47,5 +49,19 @@ int wind_from_kmh(int kmh, WindUnit unit);
  * @return "KM/H" / "MPH" / "KTS" / "M/S", km/h for an unknown unit.
  */
 const char *wind_unit_label(WindUnit unit);
+
+/**
+ * @brief Write a km/h wind speed in the chosen unit, such as "12 km/h", or "--" when negative.
+ *
+ * A negative speed is how the weather store says it has no reading. An unknown unit falls back to
+ * km/h.
+ *
+ * @param out Output buffer.
+ * @param n Buffer size.
+ * @param kmh The wind speed in km/h, or negative for no reading.
+ * @param unit The unit to write it in.
+ * @param tight Leave out the space and the slash, so 12 km/h fits five characters as 12kmh.
+ */
+void wind_format(char *out, size_t n, int kmh, WindUnit unit, bool tight);
 
 /** @} */

@@ -49,4 +49,16 @@ const char *clock_meridiem(int hour24, ClockStyle style);
  */
 const char *clock_format_hm(char *out, size_t n, int hour24, int minute, ClockStyle style);
 
+/**
+ * @brief Writes minutes past midnight as a 24-hour time, such as 06:42, or "--" when negative.
+ *
+ * Always 24-hour, with no AM or PM, so a sunrise or an alarm fits five characters in any slot. A
+ * negative count is how the stores say they have no reading.
+ *
+ * @param[out] out Where the text goes.
+ * @param n The size of out.
+ * @param minutes Minutes past midnight, 0 to 1439, or negative for no reading.
+ */
+void clock_format_minutes(char *out, size_t n, int minutes);
+
 /** @} */

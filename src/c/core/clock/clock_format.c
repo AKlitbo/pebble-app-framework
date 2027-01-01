@@ -41,3 +41,14 @@ const char *clock_format_hm(char *out, size_t n, int hour24, int minute, ClockSt
     snprintf(out, n, style == CLOCK_STYLE_12H_NO_LEAD ? "%d:%02d" : "%02d:%02d", hour12, minute);
     return clock_meridiem(hour24, style);
 }
+
+void clock_format_minutes(char *out, size_t n, int minutes)
+{
+    if (minutes < 0)
+    {
+        snprintf(out, n, "--");
+        return;
+    }
+
+    clock_format_hm(out, n, minutes / 60, minutes % 60, CLOCK_STYLE_24H);
+}

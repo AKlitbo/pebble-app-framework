@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Framework Changes
 
+#### Added
+
+- Added readouts for the rest of the weather, health, and calendar readings in `ui/readouts.h`: `readout_weather_high_low`, `readout_weather_feels_like`, `readout_weather_dew_point`, `readout_weather_humidity`, `readout_weather_wind`, `readout_weather_uv`, `readout_weather_rain_chance`, `readout_weather_pressure`, `readout_weather_sunrise`, `readout_weather_sunset`, `readout_distance`, `readout_sleep`, `readout_calories`, `readout_active`, `readout_next_alarm`, `readout_week`, and `readout_day_of_year`. Each writes `--` with no reading. The wind, pressure, sleep, active time, and distance take a `tight` flag that leaves the spaces out, and the pressure's unit, for a slot about five characters wide. `clock_format_minutes`, `duration_reading`, `wind_format`, and `weather/weather_text.h` in core write their text.
+
 #### Changed
 
 - On a face without Plugin panels, a complication slot's `name` now carries its pick's category, such as `PHONE` or `WEATHER`, and its `label` keeps the property, such as `BATTERY LEVEL`. A face with Plugin panels gets the same texts as before.
