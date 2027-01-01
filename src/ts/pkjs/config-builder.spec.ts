@@ -134,6 +134,26 @@ describe('buildConfig intro', () => {
   });
 });
 
+describe('buildConfig for a face with its own page', () => {
+  /** A face's own page never draws the title, the lead line, or a search's hint, so the phone sent them for nothing. */
+  test('leaves out the title, the lead line, and both search hints', () => {
+    const page = buildConfig({ ownPage: true, location: {}, weather: {}, clock: { timeZone: true } });
+
+    const result = [page.filter((item) => item.type === 'heading' || item.type === 'text').length, allRows(page).filter((row) => row.type === 'locationsearch').map((row) => row.attributes)];
+
+    expect(result).toEqual([0, [undefined, undefined]]);
+  });
+
+  /** A Clay page still opens on its title and lead line and shows its hints, so only an own page drops them. */
+  test('keeps the title, the lead line, and the hints on a Clay page', () => {
+    const page = buildConfig({ location: {}, weather: {}, clock: { timeZone: true } });
+
+    const result = [page.filter((item) => item.type === 'heading' || item.type === 'text').length, allRows(page).filter((row) => row.type === 'locationsearch').every((row) => row.attributes && row.attributes.placeholder)];
+
+    expect(result).toEqual([2, true]);
+  });
+});
+
 describe('buildConfig neutral defaults', () => {
   /** Phone code built outside paf build has no app name, so the page still opens on a heading that fits any app. */
   test('titles the page Settings when the build wrote no app name', () => {

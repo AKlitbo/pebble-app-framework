@@ -19,6 +19,12 @@ import { escapeHtml } from '../clay/escape-html';
 /** The per-section description a face hands buildConfig. Each section is optional.
  * Present means "include it", and its own fields tune it. */
 export interface ConfigBuilderOptions {
+  /**
+   * Whether the face draws its own settings page from the folded page, which shows no page title, no lead
+   * line, and no hint in an empty location search. The page then leaves all three out, so the phone hands
+   * the settings page less to read.
+   */
+  ownPage?: boolean;
   /** The page's title. Left out, it is the app's displayName from its appinfo, or Settings where the
    * build has not written one. */
   heading?: string;
@@ -264,6 +270,11 @@ function dateDefault(date: NonNullable<ConfigBuilderOptions['date']>): string | 
   return date.options && date.options.length ? date.options[0].value : DEFAULT_DATE_FORMAT;
 }
 
+/** A location search's hint in its empty box, or nothing for a face that draws its own page. */
+function placeholderOf(options: ConfigBuilderOptions, placeholder: string): Partial<ClayConfigItem> {
+  return options.ownPage ? {} : { 'attributes': { 'placeholder': placeholder } };
+}
+
 /**
  * The Clock section: the date and time formats, the face's own clock controls, and the alternate
  * time zone picker and hourly buzz when asked for.
@@ -319,9 +330,7 @@ export function clockSection(options: ConfigBuilderOptions): ClayConfigItem {
       'timeZone': true,
       'label': 'Alternate Time Zone',
       'description': 'Sets the time shown by the alternate time zone readout. Search a city, a zone name such as Europe/London, or type UTC or an offset like UTC+05:30.',
-      'attributes': {
-        'placeholder': options.clock.timeZonePlaceholder || TIME_ZONE_PLACEHOLDER,
-      },
+      ...placeholderOf(options, options.clock.timeZonePlaceholder || TIME_ZONE_PLACEHOLDER),
     });
   }
 
@@ -458,9 +467,7 @@ export function locationSection(options: ConfigBuilderOptions): ClayConfigItem |
       'messageKey': 'LOCATION_NAME',
       'label': 'Manual Location',
       'pluginSourceHides': 'WEATHER_PROVIDER',
-      'attributes': {
-        'placeholder': options.location.placeholder || LOCATION_PLACEHOLDER,
-      },
+      ...placeholderOf(options, options.location.placeholder || LOCATION_PLACEHOLDER),
     },
   ];
 
@@ -617,6 +624,8 @@ function headingText(options: ConfigBuilderOptions): string {
  * Preferred Source option and hides those rows while it is picked.
  *
  * Top-level fields:
+ *   ownPage               the face draws its own settings page, so the title, the lead paragraph, and the
+ *                         location searches' hints are left out
  *   heading, intro        page title and lead paragraph (both optional). The default title is
  *                         the app's displayName, or Settings where the build wrote none
  *   introWithoutWeather   the lead paragraph for a page left with no Weather section
@@ -655,11 +664,8 @@ function buildConfig(options: ConfigBuilderOptions): ClayConfigItem[] {
   // with nothing for it that is the heading alone, which reads as a control that failed to load, so
   // it is left out here
   const config: ClayConfigItem[] = [
-    {
-      'type': 'heading',
-      'defaultValue': headingText(options),
-    },
-    introRow(options),
+    // a face's own page draws its own title and no lead line
+    ...(options.ownPage ? [] : [{ 'type': 'heading', 'defaultValue': headingText(options) }, introRow(options)]),
     ...(hasAppearance(options) ? [appearanceSection(options)] : []),
     // face-specific sections (e.g. a layout and goals) sit after Appearance, or open the page without it
     ...(options.layoutSections || []),

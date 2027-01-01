@@ -172,26 +172,38 @@ export interface PickList {
   plugins: PickPlugin[];
 }
 
-/** Whether a copied instance has the shape the list reads, an id that is text at the least. */
-function isCopiedInstance(entry: unknown): entry is CopiedInstance {
-  return Boolean(entry) && typeof entry === 'object' && typeof (entry as CopiedInstance).id === 'string';
-}
-
 /**
- * A field's value as the copy holds it, or empty. A property named like something every object
- * carries, such as constructor, or a copy with no values at all, reads as empty rather than handing
- * the editor a function or throwing.
+ * A field's words as the copy can show them: its text, or for a moment its time on the phone's clock as
+ * `14:59`, or empty for a field the copy has nothing for. A property named like something every object
+ * carries, such as constructor, or a copy with no values at all, reads as empty rather than handing the
+ * editor a function or throwing.
+ *
+ * @param instance The copied instance.
+ * @param property The property.
+ * @return The words, or empty.
  */
-function valueOf(instance: CopiedInstance, property: string): string {
-  const values: unknown = instance.values;
+export function copiedText(instance: CopiedInstance, property: string): string {
+  const own = (record: unknown) => Boolean(record) && typeof record === 'object' && Object.prototype.hasOwnProperty.call(record, property);
+  const value = own(instance.values) ? instance.values[property] : undefined;
 
-  if (!values || typeof values !== 'object' || !Object.prototype.hasOwnProperty.call(values, property)) {
+  if (typeof value === 'string' && value !== '') {
+    return value;
+  }
+
+  const epoch = own(instance.epochs) ? (instance.epochs as Record<string, unknown>)[property] : undefined;
+
+  if (typeof epoch !== 'number' || !(epoch > 0)) {
     return '';
   }
 
-  const value = (values as Record<string, unknown>)[property];
+  const at = new Date(epoch * 1000);
 
-  return typeof value === 'string' ? value : '';
+  return String(at.getHours()).padStart(2, '0') + ':' + String(at.getMinutes()).padStart(2, '0');
+}
+
+/** Whether a copied instance has the shape the list reads, an id that is text at the least. */
+function isCopiedInstance(entry: unknown): entry is CopiedInstance {
+  return Boolean(entry) && typeof entry === 'object' && typeof (entry as CopiedInstance).id === 'string';
 }
 
 /**
@@ -332,7 +344,7 @@ export function pickOptions(catalogue: PanelCatalogue): PickList {
               fields: offered.map((property) => ({
                 property,
                 label: readableKey(property, true),
-                value: valueOf(instance, property),
+                value: copiedText(instance, property),
                 number: pickNumber(instance, property, (declaration.properties || {})[property] || []),
               })),
             };
@@ -849,7 +861,7 @@ export interface SlotAssignment {
   sizes: Record<string, number>;
   /** How many readings the placed panels take. */
   used: number;
-  /** True when the placed panels need more than `READINGS_SLOTS_MAX` readings or `READINGS_PANELS_MAX` numbers, so the save has to be refused. */
+  /** True when the placed panels need more readings than the face's slots, `READINGS_SLOTS_MAX` unless it gave fewer, or more than `READINGS_PANELS_MAX` numbers, so the save has to be refused. */
   over: boolean;
   /** True when no free run fitted a reading and every reading was handed out afresh from slot 0. */
   repacked: boolean;
@@ -879,14 +891,17 @@ export function panelReading(id: string, panel: PanelDef): { key: string; size: 
  * edit to one panel never moves another's reading. A new reading takes the lowest run of free slots it
  * needs, and one that grew takes the slots after its own when they are free. When no run fits but the
  * count does, every reading is handed out afresh from slot 0, in watch number order. Panels following
- * the same complication share one slot.
+ * the same complication share one slot. A face that shows fewer readings than the watch keeps passes its own
+ * count, and every run then sits below it.
  *
  * @param layouts Each saved layout's placed panel ids.
  * @param panels The library, by panel id.
  * @param before The assignment the last save kept, or null for none.
+ * @param slotCount How many slots the face shows, `READINGS_SLOTS_MAX` unless given.
  * @return The new assignment.
  */
-export function assignSlots(layouts: readonly (readonly string[])[], panels: Readonly<Record<string, PanelDef>>, before: SlotAssignment | null): SlotAssignment {
+export function assignSlots(layouts: readonly (readonly string[])[], panels: Readonly<Record<string, PanelDef>>, before: SlotAssignment | null, slotCount: number = WIRE_CAPS.READINGS_SLOTS_MAX): SlotAssignment {
+  const count = Math.max(1, Math.min(Math.floor(slotCount), WIRE_CAPS.READINGS_SLOTS_MAX));
   // a loop rather than flat, which an Android web view before 73 does not have
   const every: string[] = [];
 
@@ -938,12 +953,12 @@ export function assignSlots(layouts: readonly (readonly string[])[], panels: Rea
 
   const used = [...readings.values()].reduce((sum, size) => sum + size, 0);
 
-  if (used > WIRE_CAPS.READINGS_SLOTS_MAX) {
+  if (used > count) {
     over = true;
   }
 
   const slots: Record<string, number> = {};
-  const busy = new Array(WIRE_CAPS.READINGS_SLOTS_MAX).fill(false);
+  const busy = new Array(count).fill(false);
   const free = (first: number, size: number) => first >= 0 && first + size <= busy.length && busy.slice(first, first + size).every((slot) => !slot);
   const hold = (first: number, size: number, value: boolean) => busy.fill(value, first, first + size);
   let repacked = false;
@@ -1215,9 +1230,10 @@ export interface PanelSettings {
  * @param watchLayoutIds The placed panel ids of the layouts the watch shows: day, night, and Quiet Time.
  * @param library The library, each panel with its id.
  * @param before The assignment to keep numbers and slots from, or null for none.
+ * @param slotCount How many slots the face shows, `READINGS_SLOTS_MAX` unless given.
  * @return The handout and the three texts.
  */
-export function panelSettings(layoutIds: readonly (readonly string[])[], watchLayoutIds: readonly (readonly string[])[], library: readonly PanelDef[], before: SlotAssignment | null): PanelSettings {
+export function panelSettings(layoutIds: readonly (readonly string[])[], watchLayoutIds: readonly (readonly string[])[], library: readonly PanelDef[], before: SlotAssignment | null, slotCount: number = WIRE_CAPS.READINGS_SLOTS_MAX): PanelSettings {
   const byId: Record<string, PanelDef> = {};
 
   library.forEach((panel) => {
@@ -1226,7 +1242,7 @@ export function panelSettings(layoutIds: readonly (readonly string[])[], watchLa
     }
   });
 
-  const assignment = assignSlots(layoutIds, byId, before);
+  const assignment = assignSlots(layoutIds, byId, before, slotCount);
   const pack = packKeptPanels(keptPanels(assignment, byId, watchLayoutIds));
   const panels = library.map((panel) => {
     const rest: PanelDef = { ...panel };

@@ -11,6 +11,7 @@
 import type { SourceEnvelope } from './types';
 import { instancesOf, propertiesOf, textShape } from '../plugin-shapes/shapes';
 import { hasRange, isBarePercent, readingOf } from './reading-text';
+import { WIRE_CAPS } from '../pkjs/wire';
 import type { ReadingText } from './reading-text';
 
 /** The key the copy is saved under. */
@@ -41,6 +42,11 @@ export interface CopiedInstance {
    * number. A saved copy can have none at all.
    */
   kinds?: Record<string, NumberKind>;
+  /**
+   * Each property that is a moment, in epoch seconds. Its text is the watch's to write, from its own clock
+   * setting, so the copy keeps the moment and no text for it. A copy saved before it read one has none.
+   */
+  epochs?: Record<string, number>;
 }
 
 /**
@@ -127,6 +133,7 @@ export function copiedInstances(envelope: SourceEnvelope | null): CopiedInstance
     const properties = propertiesOf(instance) || {};
     const values: Record<string, string> = {};
     const kinds: Record<string, NumberKind> = {};
+    const epochs: Record<string, number> = {};
 
     for (const property of Object.keys(properties)) {
       const reading = readingOf(properties[property], { uppercase: false });
@@ -140,11 +147,16 @@ export function copiedInstances(envelope: SourceEnvelope | null): CopiedInstance
       if (kind) {
         kinds[property] = kind;
       }
+
+      if (reading.kind === WIRE_CAPS.READINGS_KIND_TIMESTAMP && reading.epoch > 0) {
+        epochs[property] = reading.epoch;
+      }
     }
 
     const id = typeof instance.instanceId === 'string' && instance.instanceId !== '' ? instance.instanceId : `#${position}`;
+    const copied: CopiedInstance = { id, name: textShape(properties.name, 'shortText') || '', values, kinds };
 
-    return { id, name: textShape(properties.name, 'shortText') || '', values, kinds };
+    return Object.keys(epochs).length > 0 ? { ...copied, epochs } : copied;
   });
 }
 
@@ -179,11 +191,16 @@ export function saveCopy(uuid: string, name: string, source: string, instances: 
       return instance;
     }
 
-    // a property the new update sent decides its own kind, and one it left out keeps the old one
-    const sent = new Set(Object.keys(instance.values));
+    // a property the new update sent decides its own kind and moment, and one it left out keeps the old ones
+    const sent = new Set([...Object.keys(instance.values), ...Object.keys(instance.epochs || {})]);
     const kept = Object.fromEntries(Object.entries(old.kinds || {}).filter(([property]) => !sent.has(property)));
+    const keptEpochs = Object.fromEntries(Object.entries(old.epochs || {}).filter(([property]) => !sent.has(property)));
+    const epochs = { ...keptEpochs, ...(instance.epochs || {}) };
+    // a property sent as a moment drops the text it had, so the old words never stand in for the new time
+    const keptValues = Object.fromEntries(Object.entries(old.values).filter(([property]) => !Object.prototype.hasOwnProperty.call(instance.epochs || {}, property)));
+    const merged: CopiedInstance = { id: instance.id, name: instance.name || old.name, values: { ...keptValues, ...instance.values }, kinds: { ...kept, ...(instance.kinds || {}) } };
 
-    return { id: instance.id, name: instance.name || old.name, values: { ...old.values, ...instance.values }, kinds: { ...kept, ...(instance.kinds || {}) } };
+    return Object.keys(epochs).length > 0 ? { ...merged, epochs } : merged;
   });
   copy[key] = plugin;
 

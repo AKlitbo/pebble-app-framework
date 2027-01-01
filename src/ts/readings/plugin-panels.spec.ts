@@ -200,6 +200,19 @@ describe('readPicks', () => {
 });
 
 describe('assignSlots', () => {
+  /**
+   * A face that shows four slots lost the second field of a panel handed slots 3 and 4. With the face's count the
+   * handout keeps every run under it, and repacks when the gap left by a removed panel is too short.
+   */
+  test('keeps every run under the face slot count', () => {
+    const panels = { a: homePanel('a', ['state']), b: homePanel('b', ['state']), c: homePanel('c', ['state']), d: homePanel('d', ['state', 'last_changed']) };
+    const before = assignSlots([['a', 'b', 'c']], panels, null, 4);
+
+    const result = assignSlots([['a', 'c', 'd']], panels, before, 4);
+
+    expect([result.over, result.slots]).toEqual([false, { a: 0, d: 1, c: 3 }]);
+  });
+
   /** A complication and a plugin field share one pool, so whichever is placed first takes the lowest slot. */
   test('gives a complication panel and a plugin field the lowest free slot alike', () => {
     const panels = { c: complicationPanel('c', 2), p: homePanel('p', ['state']) };

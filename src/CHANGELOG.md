@@ -6,6 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Framework Changes
+
+#### Added
+
+- Added `phoneOnlyKeys` in `ts/pkjs/phone-only-keys.ts`, a feature that keeps the message keys it names off the watch on every save and restore, for hidden stores only the settings page reads.
+- Added `ownPage` to `buildConfig`'s options, for a face that draws its own settings page. The page then leaves out its title, its lead line, and the hints in both location searches, which such a page never shows.
+- Added `nightScheduleRows` in `ts/clay/night-schedule-rows.ts`, the mode select and two clocks that set when a face's night look takes over, with the face's own keys, words, and defaults. `NIGHT_MODE` gives the values `NightSchedMode` reads, and `HALF_HOURS` the clocks' steps.
+- Added an optional slot count to `panelSettings` and `assignSlots` in `ts/readings/plugin-panels.ts`, for a face that shows fewer readings than `READINGS_SLOTS_MAX`. Every reading then sits below it, and a handout past it is `over`.
+
 ### Plugin Changes
 
 #### Added

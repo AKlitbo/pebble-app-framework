@@ -72,6 +72,8 @@ The sources that need setting up come ahead of Health, whose defaults work untou
 
 `buildConfig` is the section builders in their usual order. Each one is exported on its own and takes the same description: `appearanceSection`, `bluetoothSection`, `clockSection`, `healthSection`, `locationSection`, and `weatherSection`. The optional ones return `null` when the description leaves them out. `appearanceSection` always returns its section, so a face with nothing for it gets the heading alone, and `hasAppearance` says whether to include it. A face whose page needs its own sections between the standard ones calls the builders it needs and puts them in its own order.
 
+A face that draws its own settings page from the folded page, as one on the settings plugin does, passes `ownPage: true`. Such a page shows no page title, no lead line, and no hint in an empty location search, so `buildConfig` leaves all three out and the phone hands the page less to read. `clockSection` and `locationSection` read the same option for their searches.
+
 For the rows inside its own sections, [`config-rows.ts`](../../src/ts/pkjs/config-rows.ts) has `select`, `heading`, `subheading`, and `toggle`, plus `VIBE_OPTIONS`, the plain buzz picker whose values line up with the watch's own vibration choices:
 
 ```ts
@@ -197,6 +199,24 @@ export default {
 
 **The Custom Function Too.** A face can pass Clay's custom function as `customClay`, which runs once on the page with the whole page as `this`, before any row is built. It is copied the same way and follows the same rules. Write it as a `function`, not an arrow, since Clay hands it the page as `this` and an arrow cannot take one. `paf build` stops on an arrow, a method, or anything that is not a function, naming the face. The phone still logs a warning for an arrow and stops on anything that is not a function, for a page built some other way. The framework's own page code, such as the show and hide for `visibleWhen` rows and the plugin sources a builder's warnings read, runs first, and the face's `customClay` runs after it. When both run, each runs inside its own `try`, so an error one throws is logged with `console.error` and the other still runs.
 
+### The Night Schedule on the Page
+
+[`night-schedule-rows.ts`](../../src/ts/clay/night-schedule-rows.ts) builds the rows that say when a face's night look takes over and hands back, for a face whose watch asks `night_schedule_active` in `core/clock/nightsched.h`. `nightScheduleRows` gives a mode select and two clocks, in that order:
+
+```ts
+nightScheduleRows({
+  keys: { mode: 'NIGHT_MODE', start: 'NIGHT_START', end: 'NIGHT_END' },
+  labels: { mode: 'Swap Day & Night', start: 'Night Starts', end: 'Night Ends' },
+  help: { mode: 'When the night look takes over.', start: 'When night starts.', end: 'When night ends.' },
+  modes: { never: 'Never', sun: 'At Sunset & Sunrise', custom: 'At Custom Times' },
+  defaults: { mode: 0, start: 42, end: 14 },
+});
+```
+
+* **The Mode.** Its values are `NIGHT_MODE`, 0 for Never, 1 for sunset to sunrise, and 2 for the custom times, the numbers `NightSchedMode` gives them. A face that turns its night look off another way leaves `never` out of `modes`, and the select offers the other two.
+* **The Clocks.** Each saves a half-hour step from midnight, so 42 is 21:00, from `HALF_HOURS`. The watch uses them at the custom times, and at sunset and sunrise until the weather brings the sun's times. With Never on offer they show only while it is not picked.
+* **`visibleWhen`.** A condition every row also waits on, such as only while some entry holds the Night job.
+
 ### Scratch State in a Hidden Store
 
 The web view gives the page no `localStorage` of its own, so a component cannot remember anything there between visits. The `hiddenStore` component is a hidden input on Clay's `val` manipulator. It shows nothing, and Clay saves its value with the other settings and hands it back the next time the page opens. The framework registers it for any page with a `hiddenStore` row, so the face does not list it in `components`.
@@ -213,6 +233,8 @@ The web view gives the page no `localStorage` of its own, so a component cannot 
 **Stores Go above the Component.** A row below a component is not on the page yet when the component initializes, so a store declared after its editor is not there to be read. Declare the stores first. An editor can also read its stores again once the page has finished building.
 
 **A Store Costs Message Room.** A store is a message key like any other. It has to be declared, and Clay sends it to the watch on every save even when the watch never reads it, so a large library adds to the size the watch's inbox needs. [Opening the Connection](talking-to-the-phone.md#opening-the-connection) covers sizing the inbox for the whole page.
+
+**Keeping a Store off the Watch.** `phoneOnlyKeys` in [`phone-only-keys.ts`](../../src/ts/pkjs/phone-only-keys.ts) is a feature that takes the keys it names out of every save and restore the phone sends the watch, through its `settingsOut` hook. The phone still keeps them, so the page reads them back on its next visit. List it in `startPebbleApp` with the stores the watch never reads, such as `phoneOnlyKeys(['GRID_LIBRARY'])`. A name the face never declared is passed over.
 
 ### Colouring the Framework's Own Rows
 

@@ -2,11 +2,13 @@
  * Specs for the phone's copy of what each plugin last served.
  *
  * The Plugin panel editor offers each number field its gauge choices from the copy, so what is worth
- * pinning is that each property's kind of number comes from the same reading the driver draws.
+ * pinning is that each property's kind of number comes from the same reading the driver draws, and that a
+ * moment keeps its epoch, since its text is the watch's to write.
  */
 
 import { describe, test, expect } from 'vitest';
-import { copiedInstances, loadCopy } from './plugin-copy';
+import { copiedInstances, loadCopy, saveCopy } from './plugin-copy';
+import { copiedText } from '../readings/plugin-panels';
 
 describe('copiedInstances', () => {
   /** A kind worked out any other way than the driver's own reading would offer a choice the watch cannot draw. */
@@ -37,5 +39,37 @@ describe('loadCopy', () => {
     const result = Object.keys(loadCopy(storage));
 
     expect(result).toEqual(['c']);
+  });
+});
+
+describe('a moment in the copy', () => {
+  /** A timestamp field read as empty text, so the editor listed it as -- and the preview drew no time. */
+  test('keeps the epoch, shows it as a time, and keeps it through an update that left it out', () => {
+    const at = Math.floor(new Date(2026, 11, 28, 14, 59).getTime() / 1000);
+    const envelope = { instances: [{ instanceId: 'a', properties: { start: { timestamp: { value: at } }, title: { shortText: { text: 'Standup' } } } }] };
+    const store: Record<string, string> = {};
+    const storage = { getItem: (key: string) => store[key] ?? null, setItem: (key: string, value: string) => { store[key] = value; } };
+
+    saveCopy('u', 'Cal', 'calendar/events', copiedInstances(envelope), storage);
+    saveCopy('u', 'Cal', 'calendar/events', [{ id: 'a', name: '', values: { title: 'Retro' } }], storage);
+    const kept = loadCopy(storage).u.sources['calendar/events'][0];
+
+    const result = [kept.epochs, copiedText(kept, 'start'), copiedText(kept, 'title')];
+
+    expect(result).toEqual([{ start: at }, '14:59', 'Retro']);
+  });
+
+  /** A property read once as text and then as a moment kept showing the old words, while the watch drew the new time. */
+  test('drops the old text of a property sent as a moment', () => {
+    const at = Math.floor(new Date(2026, 11, 28, 14, 59).getTime() / 1000);
+    const store: Record<string, string> = {};
+    const storage = { getItem: (key: string) => store[key] ?? null, setItem: (key: string, value: string) => { store[key] = value; } };
+
+    saveCopy('u', 'Markets', 'finance/stock', [{ id: 'a', name: '', values: { updated: '4:00 PM' } }], storage);
+    saveCopy('u', 'Markets', 'finance/stock', copiedInstances({ instances: [{ instanceId: 'a', properties: { updated: { timestamp: { value: at } } } }] }), storage);
+
+    const result = copiedText(loadCopy(storage).u.sources['finance/stock'][0], 'updated');
+
+    expect(result).toBe('14:59');
   });
 });
