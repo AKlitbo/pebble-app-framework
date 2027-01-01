@@ -21,7 +21,7 @@ The watch never sees the zone itself, only the minutes for now. It has no databa
 
 ## Picking a Place
 
-A face asks for the picker with `clock: { timeZone: true }` in its `buildConfig` options, which adds an **Alternate Time Zone** search to the Clock section under the `CLOCK_TIMEZONE_1` message key. As the wearer types, it offers matching rows.
+A face asks for the picker with `clock: { timeZone: true }` in its `buildConfig` options, which adds an **Alternate Time Zone** search to the Clock section under the `CLOCK_TIMEZONE_1` message key. As the wearer types, it offers matching rows. The search's help line names the panel the time shows on when the face passes it as `clock.timeZonePanel`, as `clock: { timeZone: true, timeZonePanel: 'Time Zone 1' }` gives "Shown on the Time Zone 1 panel." Left out, the line speaks of the second clock.
 
 **Zones by Name.** The runtime lists the zones it knows, about four hundred, and the search matches the city on the end first, so `london` finds Europe/London. A query such as `pacific` matches anywhere in the name. UTC is offered for `utc`, `gmt`, `zulu`, and `greenwich`. Each row shows its offset now as a hint. On a face's own settings page the phone runs the search, and a phone runtime with no locale data, such as the emulator's, lists no zones, so only UTC, typed offsets, and cities are offered there.
 

@@ -91,6 +91,14 @@ $side: 400px;
   }
 }
 
+// a rule for a short window wide enough to set two columns side by side, such as a phone on its side, so a
+// sheet can keep what it shows in view beside the controls that change it
+@mixin short-wide {
+  @media (max-height: 499.98px) and (min-width: 600px) {
+    @content;
+  }
+}
+
 // a rule for a window tall enough for what rides over the page, the other side of short
 @mixin tall {
   @media (min-height: 500px) {

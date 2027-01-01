@@ -23,16 +23,18 @@ interface Props {
   light?: boolean;
   /** Set while the sheet holds an edit a tap outside would lose, so only its own buttons and the phone's back close it. */
   holdOnTapOutside?: boolean;
+  /** Lets the sheet run wider than the app's column on a phone on its side, for a sheet that sets two columns side by side there. */
+  roomy?: boolean;
 }
 
 /**
  * A sheet that rises from the foot over the page, with its title and a close button.
  *
- * @param props Its title, what closing does, what it holds, its foot, whether it leaves the page undimmed, and
- *   whether a tap outside leaves it up.
+ * @param props Its title, what closing does, what it holds, its foot, whether it leaves the page undimmed,
+ *   whether a tap outside leaves it up, and whether it runs wider on a phone on its side.
  * @return The sheet.
  */
-export function Sheet({ title, onClose, children, foot, light = false, holdOnTapOutside = false }: Props) {
+export function Sheet({ title, onClose, children, foot, light = false, holdOnTapOutside = false, roomy = false }: Props) {
   const heading = useRef<HTMLHeadingElement>(null);
   const live = useRef(onClose);
   // whether the press behind a click on the backdrop started there. a finger tap that opens a sheet sends
@@ -114,7 +116,7 @@ export function Sheet({ title, onClose, children, foot, light = false, holdOnTap
       }}
     >
       <div
-        class="sheet"
+        class={'sheet' + (roomy ? ' is-roomy' : '')}
         data-part="sheet"
         role="dialog"
         aria-modal="true"

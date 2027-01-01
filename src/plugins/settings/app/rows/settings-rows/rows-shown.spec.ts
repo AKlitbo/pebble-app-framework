@@ -6,7 +6,8 @@
  * Night job, with the night schedule rows shown only while one does. Those keys live in the face's part, not
  * the settings, so a row read against the settings alone would stay as the page opened and never follow the
  * edit. What is worth pinning is that a row reads the values the next save writes, and that a section whose
- * rows all hide, such as Weather Location while a plugin is the weather's source, is left with none.
+ * rows all hide, such as Weather Location while a plugin is the weather's source, is left with none. Rows a
+ * change brings out under an open sheet stay where they are, so the page behind the sheet never moves.
  */
 
 import { h, render } from 'preact';
@@ -23,7 +24,7 @@ import type { ShellState, Toast } from '../../store/shell';
 import type { FaceModel } from '../../app.models';
 import { readPage } from '../page';
 import type { Section } from '../page';
-import { rowsShown, useSettingsRows } from './settings-rows';
+import { behindSheet, rowsShown, useSettingsRows } from './settings-rows';
 
 interface Toy {
   night: number;
@@ -110,5 +111,28 @@ describe('rowsShown', () => {
     const result = rowsShown(locationCard(), { WEATHER_PROVIDER: 'openmeteo', LOCATION_USE_GPS: true }).map((row) => row.key);
 
     expect(result).toEqual(['LOCATION_USE_GPS', 'LOCATION_GPS_FALLBACK', 'LOCATION_NAME']);
+  });
+});
+
+describe('behindSheet', () => {
+  /** Draws rows on the page, or inside a sheet, and another sheet over them when asked. */
+  function drawRows(inSheet: boolean, sheetOver: boolean): Element {
+    document.body.innerHTML = (inSheet ? '<div class="sheet"><div class="rows"></div></div>' : '<main><div class="rows"></div></main>') + (sheetOver ? '<div class="sheet"></div>' : '');
+
+    return document.querySelector('.rows') as Element;
+  }
+
+  /** A colour picker's Apply can bring out rows on the page under it, and scrolling those would move the page behind the picker. */
+  test('says the page rows sit behind a sheet opened over them', () => {
+    const result = behindSheet(drawRows(false, true), document);
+
+    expect(result).toBe(true);
+  });
+
+  /** The Setups sheet's own night rows are the ones the wearer is looking at, so they still scroll into view. */
+  test('leaves out the sheet that holds the rows', () => {
+    const result = [behindSheet(drawRows(true, false), document), behindSheet(drawRows(false, false), document)];
+
+    expect(result).toEqual([false, false]);
   });
 });

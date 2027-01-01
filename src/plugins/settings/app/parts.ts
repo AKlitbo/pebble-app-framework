@@ -75,6 +75,7 @@ export const PARTS = [
   'size-tabs',
   'size-tabs-tab',
   'size-tabs-mark',
+  'size-tabs-note',
   'flag',
   'flag-track',
   // the Plugins & Complications page's tabs, and the plugin editor's size chips, header text chips, and foot

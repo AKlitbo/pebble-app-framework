@@ -181,7 +181,10 @@ export interface PluginPorts<F extends PluginFace, C, S, P> {
    * look. Left out, a look is a Layout.
    */
   noun?: Noun;
-  /** A look's name in the pages' words, such as Night or Layout 2. */
+  /**
+   * A look's name in the pages' words, such as Night or Layout 2. The ✓ On badge, the card lines, and the placed
+   * toast all use it, so it is the same short name the face's pill shows. A face on saved setups passes `setupName`.
+   */
   layoutName(face: F, index: number): string;
 
   /** The first spot a size fits on a look, which is where a tap places a panel, or null for none. */

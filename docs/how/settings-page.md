@@ -30,7 +30,7 @@ export default buildConfig({
 | Appearance | `quietTime` is passed, or `appearanceItems` holds at least one item | the face's `appearanceItems`, and a Quiet Time icon toggle with `quietTime` |
 | the face's own | `layoutSections` is passed | whatever the face builds, such as a layout editor |
 | Bluetooth | always | the connection icon unless `bluetooth.icon` is `false`, a buzz on connect, and a buzz on disconnect unless `bluetooth.disconnectVibe` is `false` |
-| Clock | always | the date and time formats, the face's `clockItems`, a second clock's time zone with `clock.timeZone`, and the hourly buzz with `hourlyVibe`. The Time Format offers .beats unless `clock.beats` is `false`. A face that has offered .beats in a release keeps it, since a wearer's saved .beats would match no choice |
+| Clock | always | the date and time formats, the face's `clockItems`, a second clock's time zone with `clock.timeZone`, its help line naming the panel in `clock.timeZonePanel`, and the hourly buzz with `hourlyVibe`. The Time Format offers .beats unless `clock.beats` is `false`. A face that has offered .beats in a release keeps it, since a wearer's saved .beats would match no choice |
 | Weather | `weather`, `temperature`, or `wind` | the Data Source when `weather` is passed, then the temperature unit, the wind speed unit with `wind`, and the face's `weatherItems` |
 | Weather Location | `location` | phone GPS, a fallback, and a manual place |
 | Health | `steps` or `goals` | what the steps readout counts, and the daily goals with the goal buzz |
@@ -206,7 +206,7 @@ nightScheduleRows({
 
 * **The Words.** The rows read **Swap Day & Night Setups** over Never, At Sunset & Sunrise, and At Custom Times, then **Night Starts** and **Night Ends**, each with a help line naming the face's looks by `noun`, a Layout unless it gives one.
 * **The Mode.** Its values are `NIGHT_MODE`, 0 for Never, 1 for sunset to sunrise, and 2 for the custom times, the numbers `NightSchedMode` gives them.
-* **The Clocks.** Each saves a half-hour step from midnight, so 42 is 21:00, from `HALF_HOURS`. The watch uses them at the custom times, and at sunset and sunrise until the weather brings the sun's times. They show only while Never is not picked.
+* **The Clocks.** Each saves a half-hour step from midnight, so 42 is 21:00, from `HALF_HOURS`. The watch uses them at the custom times, and at sunset and sunrise until the weather brings the sun's times. They show only while Never is not picked, and on a face's own settings page the pick that brings them out scrolls them into view.
 * **The Defaults.** `defaults` sets each row's first value. Left out, the rows start on Never from 21:00 to 07:00, so a night look does nothing until the wearer says when.
 
 On the watch, `ROLE_SCHEDULE_FIELDS` in [`role_switch.h`](../../src/c/pebble/system/role/role_switch.h) writes the settings fields for the mode and both clocks, as [The Role Switch](layout-strings.md#the-role-switch) covers.

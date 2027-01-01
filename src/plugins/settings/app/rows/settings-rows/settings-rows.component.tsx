@@ -12,7 +12,7 @@ import type { Row, Section } from '../page';
 import { cssOfInt, entryByCss, intOfCss } from '../../colour/pebble64';
 import { ColourPicker } from '../../colour/colour-picker/colour-picker.component.tsx';
 import { CommitField } from '../commit-field/commit-field.component.tsx';
-import { followLink, inputWarning, linkName, placeLabel, placeSearch, switchSaved, switchShown, useSettingsRows } from './settings-rows.ts';
+import { behindSheet, followLink, inputWarning, linkName, placeLabel, placeSearch, revealShift, switchSaved, switchShown, useSettingsRows } from './settings-rows.ts';
 import type { Place, SearchState } from './settings-rows.ts';
 import type { SettingValue } from '../../store/values';
 import './settings-rows.component.scss';
@@ -28,18 +28,38 @@ interface RowProps {
 const ITEM = 'settings-rows-item ';
 
 /**
- * One section's rows, each drawn as its Clay type.
+ * One section's rows, each drawn as its Clay type. A change that brings out rows below it, such as Night
+ * Starts and Night Ends under Swap Day & Night, scrolls them into view.
  *
  * @param props The section.
  * @return The rows.
  */
 export function SettingsRows({ section }: { section: Section }) {
   const rows = useSettingsRows(section);
+  const box = useRef<HTMLDivElement>(null);
+  // the keys a change brought out, waiting for the draw that shows them
+  const reveal = useRef<string[]>([]);
+  const set = (key: string, value: SettingValue) => {
+    reveal.current = rows.revealed(key, value);
+    rows.set(key, value);
+  };
+
+  useEffect(() => {
+    if (reveal.current.length === 0 || !box.current) {
+      return;
+    }
+
+    // a sheet still open over the rows by the draw that shows them, such as a picker that stays up, means the
+    // rows are out of sight, so they are let go. a picker that closes as it applies is gone by this draw
+    if (behindSheet(box.current, document) || showRevealed(box.current, rows.rows, reveal.current)) {
+      reveal.current = [];
+    }
+  });
 
   return (
-    <div class="settings-rows">
+    <div class="settings-rows" ref={box}>
       {rows.rows.map((row, index) => {
-        const props = { row, value: rows.value(row), set: (value: SettingValue) => row.key && rows.set(row.key, value), open: rows.openLink };
+        const props = { row, value: rows.value(row), set: (value: SettingValue) => row.key && set(row.key, value), open: rows.openLink };
         const key = row.key || row.type + index;
 
         switch (row.type) {
@@ -108,6 +128,48 @@ export function SettingsRows({ section }: { section: Section }) {
       })}
     </div>
   );
+}
+
+/**
+ * Scrolls rows a change brought out into view, in the scroller holding them and no other, so a pick that opens
+ * rows below the fold shows them. It moves only as far as `revealShift` says. A scroll into view would move
+ * every scroller around the rows, the page behind a sheet included.
+ *
+ * Each row draws one element, so a row's place among the rows is its place among the box's children. It
+ * says false while none of the rows is drawn yet, so the next draw tries again.
+ */
+function showRevealed(box: HTMLElement, rows: readonly Row[], keys: readonly string[]): boolean {
+  const places = keys.map((key) => rows.findIndex((row) => row.key === key)).filter((place) => box.children[place] instanceof HTMLElement);
+
+  if (places.length === 0) {
+    return false;
+  }
+
+  const first = box.children[places[0]].getBoundingClientRect().top;
+  const last = box.children[places[places.length - 1]].getBoundingClientRect().bottom;
+  const scroller = scrollerOf(box);
+  const view = scroller === document.scrollingElement ? { top: 0, bottom: window.innerHeight } : scroller.getBoundingClientRect();
+  const shift = revealShift(view, first, last);
+  const still = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (shift > 0) {
+    scroller.scrollBy({ top: shift, behavior: still ? 'auto' : 'smooth' });
+  }
+
+  return true;
+}
+
+/** The nearest element around the rows that scrolls up and down, or the document's own scroller. */
+function scrollerOf(box: HTMLElement): Element {
+  for (let at = box.parentElement; at; at = at.parentElement) {
+    const overflow = getComputedStyle(at).overflowY;
+
+    if ((overflow === 'auto' || overflow === 'scroll') && at.scrollHeight > at.clientHeight) {
+      return at;
+    }
+  }
+
+  return document.scrollingElement || document.documentElement;
 }
 
 /** The help under a row's first line, spanning the row, and its store link when it has one. */

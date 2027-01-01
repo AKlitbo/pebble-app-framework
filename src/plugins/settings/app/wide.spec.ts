@@ -6,7 +6,8 @@
  * sticking. The code reads the same edge to keep the preview at its full size there and to take the pin away.
  * Kept apart, the two drift, and a window between their edges shrinks a preview that no longer sticks or shows
  * Pinned over a watch that scrolls away. What is worth pinning is that the code's query is the one the
- * stylesheets' `short` rule uses, and that only a phone tall enough can pin.
+ * stylesheets' `short` rule uses, and that only a phone tall enough can pin. The colour picker's side by side
+ * layout reads `short-wide` the same way, so its query is pinned too.
  */
 
 import fs from 'node:fs';
@@ -14,7 +15,7 @@ import path from 'node:path';
 import { h, render } from 'preact';
 import { act } from 'preact/test-utils';
 import { afterEach, describe, expect, test, vi } from 'vitest';
-import { SHORT_QUERY, usePinnable } from './wide';
+import { SHORT_QUERY, SHORT_WIDE_QUERY, usePinnable } from './wide';
 
 /** The media query a mixin in the shared tokens wraps its rules in. */
 function mixinQuery(name: string): string {
@@ -30,6 +31,15 @@ describe('SHORT_QUERY', () => {
     const result = mixinQuery('short');
 
     expect(result).toBe(SHORT_QUERY);
+  });
+});
+
+describe('SHORT_WIDE_QUERY', () => {
+  /** A window the stylesheets set side by side but the code calls stacked would leave a Big example too tall for its column. */
+  test('is the query the short-wide rule uses', () => {
+    const result = mixinQuery('short-wide');
+
+    expect(result).toBe(SHORT_WIDE_QUERY);
   });
 });
 

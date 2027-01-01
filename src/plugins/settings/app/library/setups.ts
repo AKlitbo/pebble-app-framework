@@ -75,7 +75,7 @@ export interface SetupRules<L> extends SetupCodes<L> {
   starterLook(id: string): L | null;
   /** A copy of a look the copy can change without changing the original. */
   copyLook(look: L): L;
-  /** What a setup with no name of its own goes by, such as its look's, on the pill and in the Name box. */
+  /** What a setup with no name of its own goes by, such as its look's, on the pill, in the Name box, and where a panel was placed. */
   nameOf(look: L): string;
   /** A longer name, for the Copy button and its toast, so two unnamed setups whose short names match read apart. */
   fullNameOf(look: L): string;
@@ -230,7 +230,8 @@ export function applySetupChange<L, S extends SavedSetup<L>, F extends SetupsPar
 
 /**
  * The name a setup goes by: the one the wearer gave it, the one its look gives it, or its number for an
- * empty one, as Setup 3.
+ * empty one, as Setup 3. The pill shows it, and so does anywhere else the pages name a setup, such as the
+ * plugin pages' `layoutName` and the line for a panel placed on it.
  *
  * @param rules The face's setups.
  * @param face The face's part.
@@ -245,7 +246,8 @@ export function setupName<L, S extends SavedSetup<L>>(rules: SetupRules<L>, face
 
 /**
  * A setup's name in full: the one the wearer gave it, or its look's longer name, so two unnamed setups whose
- * short names match read apart. The Copy button and its toast use it, and a face's own lists can too.
+ * short names match read apart. Only the Copy button and its toast use it, since copying is where two setups
+ * are set side by side.
  *
  * @param rules The face's setups.
  * @param face The face's part.

@@ -84,6 +84,14 @@ $toast-room: 80px;
   }
 }
 
+// a roomy sheet runs past the app's column on a phone on its side, so each of its two columns keeps room. at
+// 720 the colour picker's seven swatches beside its example come out about 60 px across
+.sheet.is-roomy {
+  @include short-wide {
+    max-width: 720px;
+  }
+}
+
 @keyframes sheet-up {
   from {
     transform: translateY(24px);

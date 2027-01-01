@@ -173,6 +173,22 @@ export function hasStaged<K extends string>(staged: Record<K, string>, values: R
 }
 
 /**
+ * How much the example shrinks to fit the room it has beside the swatches. It never grows past its own size,
+ * since a picture drawn bigger than the face made it only blurs.
+ *
+ * @param room The width and height the example can take.
+ * @param drawn The example's own width and height.
+ * @return The scale, 1 when it fits as it is.
+ */
+export function fitScale(room: { width: number; height: number }, drawn: { width: number; height: number }): number {
+  if (drawn.width <= 0 || drawn.height <= 0) {
+    return 1;
+  }
+
+  return Math.max(0, Math.min(1, room.width / drawn.width, room.height / drawn.height));
+}
+
+/**
  * The swatch an arrow key moves to in the grid, a row being GRID_COLUMNS columns. Left and right step one
  * swatch along. Up and down go to the swatch in the same column a row away, and the unset swatch, when it
  * leads, takes the first two columns. Home and End go to the first and the last, and a move off the edge

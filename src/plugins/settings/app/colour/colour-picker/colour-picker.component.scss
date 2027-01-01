@@ -4,7 +4,8 @@
 // the example stays at the top of the sheet as the grid scrolls under it, so a pick from the lower rows still
 // shows on the panel. it sticks inside the body's padding, so its shadows are the sheet's own fill over the
 // gaps above and under it, and the swatches pass out of sight there rather than showing through. a short
-// window, such as a phone on its side, has no room for the swatches under a stuck Big panel, so it scrolls away there
+// window has no room for the swatches under a stuck Big panel, so it scrolls away there unless the window is wide
+// enough to set it beside them, as the side by side rules at the foot do
 .colour-picker-example {
   @media (min-height: 700px) {
     position: sticky;
@@ -21,6 +22,15 @@
   padding: $gap;
   background: #000;
   border: 1px solid $line;
+}
+
+// the groups take no box of their own anywhere but a phone on its side, so the parts stack and the example sticks
+// to the body just as they would with no groups round them
+.colour-picker-layout,
+.colour-picker-side,
+.colour-picker-main,
+.colour-picker-fit {
+  display: contents;
 }
 
 // the channels as tabs on top of the box holding the picked colour's line and the grid, drawn like the
@@ -165,5 +175,46 @@
 
   &.is-primary {
     @include primary-button;
+  }
+}
+
+// a phone on its side has no height for the example over the swatches, so the example and Reset All take a
+// column on the left and stick there as the tabs and the grid scroll past on the right. fitExample shrinks the
+// example until the column fits the body's height, and the roomy sheet keeps each swatch about 60 px across
+@include short-wide {
+  .colour-picker-layout {
+    display: grid;
+    grid-template-columns: 216px minmax(0, 1fr);
+    gap: $gap;
+    align-items: start;
+  }
+
+  .colour-picker-side {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    gap: $space-2;
+  }
+
+  .colour-picker-main {
+    display: block;
+  }
+
+  .colour-picker-fit {
+    display: flex;
+  }
+
+  .colour-picker-example {
+    margin-bottom: 0;
+    padding: $space-2;
+  }
+
+  .colour-picker-all {
+    margin-bottom: 0;
+
+    .colour-picker-reset {
+      flex: 1;
+    }
   }
 }

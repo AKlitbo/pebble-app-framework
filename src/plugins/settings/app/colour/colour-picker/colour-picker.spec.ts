@@ -5,10 +5,11 @@
  * pinning are the ones that touch every channel together: Reset, and the tabs that show what each channel
  * holds. The swatch grid's order and arrow keys are pinned too, since a wrong step drops the focus on the
  * wrong colour. A tap outside keeps the picker up while a pick is staged, so what counts as staged is pinned too.
+ * On a phone on its side the example shrinks to fit beside the swatches, so how far it shrinks is pinned as well.
  */
 
 import { describe, expect, test } from 'vitest';
-import { UNSET, allReset, allUnset, channelTabs, familyOrder, gridMove, hasStaged, pickedName, swatchesOf } from './colour-picker.ts';
+import { UNSET, allReset, allUnset, channelTabs, familyOrder, fitScale, gridMove, hasStaged, pickedName, swatchesOf } from './colour-picker.ts';
 import { PALETTE } from '../pebble64';
 
 const CHANNELS = [
@@ -170,5 +171,21 @@ describe('hasStaged', () => {
     const result = hasStaged({ accent: '#FF5500' }, { accent: '#ff5500' });
 
     expect(result).toBe(false);
+  });
+});
+
+describe('fitScale', () => {
+  /** A Big panel at 188 by 166 beside the swatches on a phone on its side would push Reset All past the sheet's foot. */
+  test('lets the tighter side decide', () => {
+    const result = fitScale({ width: 198, height: 131 }, { width: 188, height: 166 });
+
+    expect(result).toBeCloseTo(0.789, 3);
+  });
+
+  /** A small example blown up to fill its column would draw the panel blurred and bigger than the face made it. */
+  test('never grows an example that already fits', () => {
+    const result = fitScale({ width: 198, height: 131 }, { width: 120, height: 60 });
+
+    expect(result).toBe(1);
   });
 });

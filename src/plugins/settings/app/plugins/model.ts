@@ -308,13 +308,14 @@ export function panelSummary(panel: PanelDef, where: string, size: string = pane
 }
 
 /**
- * Where a panel is placed, in words.
+ * Where a panel is placed, in words. A name comes once however many layouts go by it, since two unnamed setups
+ * on the same look share the short name the pill shows.
  *
  * @param roles Each job's name and whether its layout places the panel.
  * @return Such as "on Day and Night", or "not placed".
  */
 export function placedWords(roles: { name: string; places: boolean }[]): string {
-  const names = roles.filter(function (role) { return role.places; }).map(function (role) { return role.name; });
+  const names = [...new Set(roles.filter((role) => role.places).map((role) => role.name))];
 
   if (names.length === 0) {
     return 'not placed';

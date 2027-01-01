@@ -7,14 +7,17 @@
  * A plain note is the help the phone moved out of a select, so it goes back under the select rather than
  * in the warning box, and a real warning keeps its box. A switch shown the other way round has to save the
  * value its released key means, or a watch already reading it would do the opposite of what the page shows.
+ * A pick that brings rows out names them, so the section can scroll them into view, and the scroll keeps the
+ * first of them in sight.
  */
 
 import { describe, expect, test } from 'vitest';
-import { followLink, inputWarning, linkName, placeLabel, placeSearch, switchSaved, switchShown, withPlainHelp } from './settings-rows.ts';
+import { followLink, inputWarning, linkName, placeLabel, placeSearch, revealShift, rowsRevealed, switchSaved, switchShown, withPlainHelp } from './settings-rows.ts';
 import type { Place, SearchState } from './settings-rows.ts';
 import { readPage } from '../page.ts';
 import type { RowLink } from '../page.ts';
 import type { ClayConfigItem } from '../../../../../ts/clay/types';
+import { nightScheduleRows } from '../../../../../ts/clay/night-schedule-rows';
 
 describe('placeLabel', () => {
   /** A weather location is kept as JSON, and showing the raw blob would bury the city's name. */
@@ -239,5 +242,56 @@ describe('an inverted switch', () => {
     const result = [switchShown(row, true), switchSaved(row, true)];
 
     expect(result).toEqual([true, true]);
+  });
+});
+
+describe('rowsRevealed', () => {
+  const KEYS = { mode: 'NIGHT_MODE', start: 'NIGHT_START', end: 'NIGHT_END' };
+  const section = readPage([{ type: 'section', items: [{ type: 'heading', defaultValue: 'Night' }, ...nightScheduleRows({ keys: KEYS })] }], 'emery').sections[0];
+
+  /** Night Starts and Night Ends open below the fold when the schedule leaves Never, so both have to be named to be scrolled to. */
+  test('names both clocks when the schedule leaves Never', () => {
+    const result = rowsRevealed(section, { NIGHT_MODE: 0 }, 'NIGHT_MODE', '2');
+
+    expect(result).toEqual(['NIGHT_START', 'NIGHT_END']);
+  });
+
+  /** A move between two modes that both show the clocks opens nothing, so the sheet stays where the wearer left it. */
+  test('names nothing for a move between two modes that both show the clocks', () => {
+    const result = rowsRevealed(section, { NIGHT_MODE: 1 }, 'NIGHT_MODE', '2');
+
+    expect(result).toEqual([]);
+  });
+
+  /** Going back to Never hides the clocks, and a hidden row is nothing to scroll to. */
+  test('names nothing when the change hides rows', () => {
+    const result = rowsRevealed(section, { NIGHT_MODE: 2 }, 'NIGHT_MODE', '0');
+
+    expect(result).toEqual([]);
+  });
+});
+
+describe('revealShift', () => {
+  const VIEW = { top: 100, bottom: 700 };
+
+  /** Night Starts and Night Ends opened under the fold, so the sheet moves just far enough to show the last one. */
+  test('moves just far enough to show the last row brought out', () => {
+    const result = revealShift(VIEW, 500, 820);
+
+    expect(result).toBe(120);
+  });
+
+  /** Rows taller than the view would scroll their first one away, so the move stops with it at the top to read down from. */
+  test('stops with the first row at the top when the rows run taller than the view', () => {
+    const result = revealShift(VIEW, 400, 1500);
+
+    expect(result).toBe(300);
+  });
+
+  /** Rows that already show need no move, so the page stays where the wearer left it. */
+  test('stays put when the rows already show', () => {
+    const result = revealShift(VIEW, 300, 650);
+
+    expect(result).toBe(0);
   });
 });

@@ -39,3 +39,13 @@
     font-weight: 600;
   }
 }
+
+// the note opens on its dot and stays whole, so a narrow tab drops it to its own line rather than leaving the
+// dot behind. a skin can set it on a line of its own and take the dot away
+.size-tabs-note {
+  white-space: nowrap;
+
+  &::before {
+    content: '\00b7\00a0';
+  }
+}

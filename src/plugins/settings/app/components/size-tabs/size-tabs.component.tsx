@@ -8,8 +8,10 @@ import './size-tabs.component.scss';
 /** One size tab. */
 export interface SizeTab {
   label: string;
-  /** A short line under the size, such as its grid and On Watch, or none. */
+  /** A short line under the size, such as its grid, or none. */
   mark?: string;
+  /** A note after the mark, such as On Watch, which the strip sets after a dot and never breaks. */
+  note?: string;
   /** Whether the mark is said quietly, as for a size the watch is not showing. */
   quiet?: boolean;
 }
@@ -25,9 +27,7 @@ export interface SizeTab {
  * @return The tab.
  */
 export function sizeTab(name: string, grid: string, note: string | undefined, quiet: boolean): SizeTab {
-  // the dot and the note's own words never part, so a strip of four tabs breaks the line before the dot,
-  // leaving neither the dot at a line's end nor On Watch split
-  return { label: name, mark: note ? grid + ' ·\u00a0' + note.replace(/ /g, '\u00a0') : grid, quiet };
+  return { label: name, mark: grid, note, quiet };
 }
 
 interface Props {
@@ -74,7 +74,18 @@ export function SizeTabs({ id, name, tabs, at, onPick, controls }: Props) {
       {tabs.map((tab, index) => (
         <button key={index} type="button" role="tab" class="size-tabs-tab" data-part="size-tabs-tab" id={tabId(index)} aria-selected={index === at} aria-controls={controls} tabIndex={index === at ? 0 : -1} onClick={() => onPick(index)} onKeyDown={onTabKey}>
           <span>{tab.label}</span>
-          {tab.mark && <span class={'size-tabs-mark' + (tab.quiet ? ' is-quiet' : '')} data-part="size-tabs-mark">{tab.mark}</span>}
+          {(tab.mark || tab.note) && (
+            <span class={'size-tabs-mark' + (tab.quiet ? ' is-quiet' : '')} data-part="size-tabs-mark">
+              {tab.mark}
+              {/* the note keeps its dot and its words together, so a narrow tab breaks the line only at the space before it */}
+              {tab.mark && tab.note && ' '}
+              {tab.note && (
+                <span class="size-tabs-note" data-part="size-tabs-note">
+                  {tab.note}
+                </span>
+              )}
+            </span>
+          )}
         </button>
       ))}
     </div>

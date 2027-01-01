@@ -1615,7 +1615,7 @@ describe('a face whose sizes write their own span', () => {
 
     const result = [chips, [...document.querySelectorAll('[data-part="size-tabs-mark"]')].map((mark) => mark.textContent), cardSummary(SPANS, doc, panel, 0)];
 
-    expect(result).toEqual([['1×1', '1×2', '2×1', '2×2'], ['1×1 ·\u00a0On\u00a0Watch', '1×2', '2×1', '2×2'], '1×1 · 1 field · not placed']);
+    expect(result).toEqual([['1×1', '1×2', '2×1', '2×2'], ['1×1 On Watch', '1×2', '2×1', '2×2'], '1×1 · 1 field · not placed']);
   });
 });
 

@@ -169,6 +169,53 @@ export function rowsShown(section: Section, values: Record<string, SettingValue>
 }
 
 /**
+ * The rows a change would bring out, such as Night Starts and Night Ends once Swap Day & Night leaves Never.
+ * The section scrolls them into view, since they open below the control that was changed and can land below
+ * the fold. Only rows with a key count. A row with none, such as a heading, is matched by its place in the
+ * section, and that place moves as the rows above it come and go.
+ *
+ * @param section The section.
+ * @param values Every value the next save writes, by key, as they stand before the change.
+ * @param key The setting the change sets.
+ * @param value What it sets it to.
+ * @return The keys of the rows that show after the change and not before, in page order.
+ */
+export function rowsRevealed(section: Section, values: Record<string, SettingValue>, key: string, value: SettingValue): string[] {
+  const before = new Set(rowsShown(section, values).map((row) => row.key));
+
+  return rowsShown(section, { ...values, [key]: value })
+    .map((row) => row.key)
+    .filter((shown): shown is string => shown !== undefined && !before.has(shown));
+}
+
+/**
+ * How far a scroller moves to show rows a change brought out: just far enough to bring the last one up, but
+ * never so far that the first one leaves the top. Rows taller than the view start at the top, so the wearer
+ * reads them from their first.
+ *
+ * @param view The scroller's visible top and bottom, on the screen.
+ * @param first The top of the first row the change brought out, on the screen.
+ * @param last The bottom of the last row it brought out, on the screen.
+ * @return How far to scroll down, or 0 when the rows already show.
+ */
+export function revealShift(view: { top: number; bottom: number }, first: number, last: number): number {
+  return Math.max(0, Math.min(last - view.bottom, first - view.top));
+}
+
+/**
+ * Whether a sheet is open over the rows, such as a colour picker a row opened. A change made in the sheet can
+ * bring out rows on the page under it, and scrolling them would move the page behind the sheet, out of sight.
+ * A sheet holding the rows, such as the Setups sheet's, is the one the wearer is in, so it does not count.
+ *
+ * @param box The rows' own element.
+ * @param root Where the sheets are drawn, normally the document.
+ * @return True when an open sheet does not hold the rows.
+ */
+export function behindSheet(box: Element, root: ParentNode): boolean {
+  return [...root.querySelectorAll('.sheet')].some((sheet) => !sheet.contains(box));
+}
+
+/**
  * The shown rows as the section draws them. A plain note holds the help the phone's plugin fold moved out
  * of the select above it, so the note goes back under that control as its help. The control's store link
  * then follows the help, as it does on any other row. A plain note with no control above it, or under one
@@ -211,6 +258,7 @@ export function useSettingsRows(section: Section) {
     rows: withPlainHelp(rowsShown(section, written.values)),
     value: (row: Row) => (row.key ? values[row.key] : undefined),
     set: (key: string, value: SettingValue) => change({ type: 'setting', key, value }),
+    revealed: (key: string, value: SettingValue) => rowsRevealed(section, written.values, key, value),
     reset: (keys: string[], label: string) => {
       const reset: Record<string, SettingValue> = {};
 

@@ -51,10 +51,12 @@ export interface ConfigBuilderOptions {
    * `vibe_goal` plays the buzz. */
   goals?: GoalRowsOptions;
   /** timeZone adds the alternate time zone picker to the Clock section, for a face with a second
-   * clock. It needs the CLOCK_TIMEZONE_1 key, and works with or without weather. beats is on unless set
-   * to false, which leaves .beats out of the Time Format, for a face whose clock does not draw it. A face
-   * that has offered .beats in a release keeps it, since a wearer's saved .beats would match no choice. */
-  clock?: { timeZone?: boolean; beats?: boolean };
+   * clock. It needs the CLOCK_TIMEZONE_1 key, and works with or without weather. timeZonePanel names the
+   * panel that shows the second clock, such as Time Zone 1, for the picker's help line to say where the
+   * time shows. beats is on unless set to false, which leaves .beats out of the Time Format, for a face
+   * whose clock does not draw it. A face that has offered .beats in a release keeps it, since a wearer's
+   * saved .beats would match no choice. */
+  clock?: { timeZone?: boolean; timeZonePanel?: string; beats?: boolean };
   /** placeholder replaces the hint shown in the empty Manual Location box. */
   location?: { gpsDefault?: boolean; placeholder?: string };
   /** Adds the Data Source to the Weather section. description gives it a help line of its own. Left out, the
@@ -226,6 +228,16 @@ function placeholderOf(placeholder: string): Partial<ClayConfigItem> {
 }
 
 /**
+ * The Alternate Time Zone picker's help line: where the time shows, then what the search takes. A face that
+ * names its panel gets it in the line, and one that does not gets a line about its second clock.
+ */
+function timeZoneHelp(panel: string | undefined): string {
+  const shown = panel ? 'Shown on the ' + panel + ' panel.' : 'Sets the time the second clock shows.';
+
+  return shown + ' Search a city or a zone such as Europe/London, or type UTC or an offset such as UTC+05:30.';
+}
+
+/**
  * The Clock section: the date and time formats, the face's own clock controls, and the alternate
  * time zone picker and hourly buzz when asked for. The Time Format offers .beats unless clock.beats is
  * false.
@@ -281,7 +293,7 @@ export function clockSection(options: ConfigBuilderOptions): ClayConfigItem {
       'messageKey': 'CLOCK_TIMEZONE_1',
       'timeZone': true,
       'label': 'Alternate Time Zone',
-      'description': 'Sets the time shown by the alternate time zone readout. Search a city, a zone name such as Europe/London, or type UTC or an offset like UTC+05:30.',
+      'description': timeZoneHelp(options.clock.timeZonePanel),
       ...placeholderOf(TIME_ZONE_PLACEHOLDER),
     });
   }
@@ -541,8 +553,10 @@ function headingText(options: ConfigBuilderOptions): string {
  *                                                   distanceUnit { description? } and alerts
  *                                                   { description?, vibePicks?, custom? } are on
  *                                                   unless set to false
- *   clock       { timeZone?, beats? }            adds the alternate time zone picker to the Clock section,
- *                                               and beats: false leaves .beats out of the Time Format
+ *   clock       { timeZone?, timeZonePanel?, beats? }  adds the alternate time zone picker to the Clock
+ *                                               section, with timeZonePanel naming the panel its help
+ *                                               line points at, and beats: false leaves .beats out of
+ *                                               the Time Format
  *   location    { gpsDefault?, placeholder? }    the GPS toggles and the manual city, which weather reads
  *   weather     { description? }                 adds the Data Source to the Weather section
  *   temperature {}                               marker, adds the unit dropdown to the Weather section

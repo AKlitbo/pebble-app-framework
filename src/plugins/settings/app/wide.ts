@@ -20,6 +20,13 @@ export const WIDE_QUERY = '(min-width: 900px) and (min-height: 600px)';
 export const SHORT_QUERY = '(max-height: 499.98px)';
 
 /**
+ * A short window wide enough for two columns, such as a phone on its side. The colour picker sets its example
+ * beside the swatches there, and shrinks the example to fit the column. The stylesheets' `short-wide` rule uses
+ * the same query.
+ */
+export const SHORT_WIDE_QUERY = '(max-height: 499.98px) and (min-width: 600px)';
+
+/**
  * Whether the window is wide enough for the wide layout now.
  *
  * @return True for the wide layout.

@@ -11,6 +11,7 @@ import {
   complicationPanel,
   copyName,
   placedLine,
+  placedWords,
   newComplicationPanel,
   resized,
   tileReason,
@@ -133,6 +134,15 @@ describe('a panel at another size', () => {
     const result = resized(rows, '1x2');
 
     expect([result.size, result.style, result.from && result.from.fields, result.gauges]).toEqual(['1x2', 'big', ['state'], [{ mode: 'plugin' }]]);
+  });
+});
+
+describe('placedWords', () => {
+  /** Two unnamed setups on the same look go by one short name, and saying it twice reads as a slip. */
+  test('names a layout name once when two layouts share it', () => {
+    const result = placedWords([{ name: 'Day', places: true }, { name: 'Stardate', places: true }, { name: 'Stardate', places: true }]);
+
+    expect(result).toBe('on Day and Stardate');
   });
 });
 

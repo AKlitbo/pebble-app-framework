@@ -330,6 +330,24 @@ describe('buildConfig time zone picker', () => {
     expect(findItemByKey(clockSection?.items ?? [], 'CLOCK_TIMEZONE_1')?.type).toBe('locationsearch');
   });
 
+  /** The help line is how the wearer finds which panel the picked zone lands on, so it has to use the face's name for it. */
+  test('names the face\'s panel in the picker\'s help line', () => {
+    const config = buildConfig({ clock: { timeZone: true, timeZonePanel: 'Time Zone 1' } });
+
+    const result = findItemByKey(config, 'CLOCK_TIMEZONE_1')?.description;
+
+    expect(result).toBe('Shown on the Time Zone 1 panel. Search a city or a zone such as Europe/London, or type UTC or an offset such as UTC+05:30.');
+  });
+
+  /** A face that names no panel gets a general line, since any name the builder picked could be one the face never uses. */
+  test('gives a face with no panel name a line about its second clock', () => {
+    const config = buildConfig({ clock: { timeZone: true } });
+
+    const result = findItemByKey(config, 'CLOCK_TIMEZONE_1')?.description;
+
+    expect(result).toBe('Sets the time the second clock shows. Search a city or a zone such as Europe/London, or type UTC or an offset such as UTC+05:30.');
+  });
+
   /** The picker needs the CLOCK_TIMEZONE_1 key, so a face that does not ask must not get an item it cannot save. */
   test('leaves the picker out for a clock with timeZone set to false', () => {
     const config = buildConfig({ clock: { timeZone: false } });
