@@ -22,6 +22,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Added `screen_copy.h` in `ui/`, which keeps the screen in the heap as runs of one colour and puts it back, for a face that animates over a still picture. `pixel_runs.h` in `core/ui/` packs and unpacks one row.
 - Added `pluginPicks` for a choice row whose watch setting also holds a pick for each Plugin panel watch number past the row's list. A dev build's settings take those picks on a row marked with it.
 - Added `catalogueHas(catalogue, uuid)` in `ts/readings/plugin-panels.ts`, which says whether the phone has a plugin, including the built-in Preferences plugin that `pickOptions` now leaves out. A face with its own plugin editor checks it rather than the list before calling a saved panel's plugin missing.
+- Added `runHostProgram` and `resourcesHeader` in `tools/c-spec/host-program.ts`, which build a face's own C into a program on the computer and run it, for a tool that reads back what the watch code works out, and `tools/c-spec/host/gcolor.h`, the SDK's `GColor8` and its 64 colours for a face's own SDK stand-in. The `tools/c-spec` README gives the call.
 
 #### Changed
 
