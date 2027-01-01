@@ -176,7 +176,6 @@ export function createReadingDriver<Reading>(mapping: ReadingMapping<Reading>): 
       iconPixelSize: imageSize,
       only: false,
       pickedIn: () => wanted,
-      shutOut: () => {},
       // a choice that leaves the plugin ends the subscription, so the next one starts afresh
       onLeft: letGo,
       onUpdate: sendUpdate,

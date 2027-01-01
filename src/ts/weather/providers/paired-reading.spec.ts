@@ -5,8 +5,7 @@
  * with WeatherAPI's unused hourly block trimmed. They pair with the Open-Meteo fixture taken twelve
  * minutes earlier. The bad key answers are the real ones each provider gave a key that does not exist.
  *
- * What is worth pinning is which half each value comes from, that the current values are the ones a
- * face's own fetch reads from the same answer, each status a ledger acts on, the Open-Meteo answer
+ * What is worth pinning is which half each value comes from, each status a ledger acts on, the Open-Meteo answer
  * kept beside a provider failure, the Open-Meteo half failing on its own, a request that throws, and
  * that every condition code the providers publish gets a token and a WMO code that agree.
  */
@@ -23,7 +22,7 @@ import { routing } from '../../testing/routing';
 import type { ReadingResult, ReadingStatus, WeatherReading } from '../reading';
 import { NETWORK_ERROR } from '../../pkjs/request';
 import type { ReadingSend, SendHook } from '../../pkjs/request';
-import type { RequestFn, WeatherCoords, WeatherResult } from '../util';
+import type { RequestFn, WeatherCoords } from '../util';
 
 /** A fixture's text. */
 function fixture(name: string): string {
@@ -72,21 +71,6 @@ describe('OpenWeatherMap fetchReading', () => {
     const result = [delhi.source, delhi.temperature, delhi.pressure, delhi.condition, delhi.dewPoint, delhi.utcOffset, delhi.hourly.time.length, honolulu.windSpeed, honolulu.windDirection];
 
     expect(result).toEqual(['owm', 21.99, 1016, { token: 'FOGGY', wmo: 45, isDay: false }, 16.3, 19800, 48, 6.69 * 3.6, 80]);
-  });
-
-  /** A reading that disagreed with the face's own fetch for the same answer would show two skies for one place. */
-  test('reads the values a face fetch reads from the same answer', () => {
-    let face!: WeatherResult;
-
-    owm.fetch({ key: 'k', coords: HONOLULU, fields: [] }, stub({ body: OPEN_METEO }, { body: OWM_DELHI }, { body: OWM_HONOLULU }), (received) => {
-      face = received;
-    });
-
-    const reading = run(owm.fetchReading, [HONOLULU], 'k', stub({ body: OPEN_METEO }, { body: OWM_DELHI }, { body: OWM_HONOLULU }))[0] as WeatherReading;
-
-    const result = [Math.round(reading.temperature as number), Math.round(reading.windSpeed as number), Math.round(reading.pressure as number), util.applyNight(reading.condition.token, reading.condition.isDay !== false)];
-
-    expect(result).toEqual([face.temperature, face.windKmh, face.pressure, face.condition]);
   });
 
   /** A wearer with no key must cost no call at all, to OpenWeatherMap or to Open-Meteo. */
@@ -151,17 +135,6 @@ describe('WeatherAPI.com fetchReading', () => {
     const result = [honolulu.source, honolulu.temperature, honolulu.windSpeed, honolulu.windDirection, honolulu.pressure, honolulu.dewPoint, honolulu.condition, honolulu.utcOffset, honolulu.daily.time.length];
 
     expect(result).toEqual(['weatherapi', 21.9, 19.8, 58, 1021, 20.7, { token: 'SHWR', wmo: 80, isDay: false }, -36000, 8]);
-  });
-
-  /** A reading that disagreed with the face's own fetch for the same answer would show two skies for one place. */
-  test('reads the values a face fetch reads from the same answer', () => {
-    const face = weatherApi.parseWeather(JSON.parse(WEATHERAPI_HONOLULU), {});
-
-    const reading = run(weatherApi.fetchReading, [HONOLULU], 'k', stub({ body: OPEN_METEO }, {}, { body: WEATHERAPI_HONOLULU }))[0] as WeatherReading;
-
-    const result = [Math.round(reading.temperature as number), Math.round(reading.windSpeed as number), Math.round(reading.dewPoint as number), util.applyNight(reading.condition.token, reading.condition.isDay !== false)];
-
-    expect(result).toEqual([face.temperature, face.windKmh, face.dewPoint, face.condition]);
   });
 
   /**
@@ -347,22 +320,6 @@ function weatherApiReadingCondition(code: number, text: string) {
   return (run(weatherApi.fetchReading, [DELHI], 'k', stub({ body: OPEN_METEO }, { body: answer }, {}))[0] as WeatherReading).condition;
 }
 
-/** The day token a face's OpenWeatherMap fetch gives for a condition. */
-function owmFaceToken(id: number, main: string, icon: string): string {
-  let face!: WeatherResult;
-  const answer = JSON.stringify({ cod: 200, main: { temp: 10 }, weather: [{ id, main, icon }] });
-
-  owm.fetch({ key: 'k', coords: DELHI, fields: [] }, (_url, callback) => callback(null, answer), (received) => {
-    face = received;
-  });
-  return face.condition;
-}
-
-/** The day token a face's WeatherAPI fetch gives for a condition. */
-function weatherApiFaceToken(code: number, text: string): string {
-  return weatherApi.parseWeather({ current: { temp_c: 10, is_day: 1, condition: { code, text } } }, {}).condition;
-}
-
 describe('the WMO codes', () => {
   /** An id with no code served no weather_code, so a face reading the code showed nothing for a sky it knew. */
   test('gives every OpenWeatherMap condition a code but squalls and tornadoes', () => {
@@ -371,16 +328,12 @@ describe('the WMO codes', () => {
     expect(result).toEqual([771, 781]);
   });
 
-  /**
-   * A token and a code that named two skies served dust as N/A to one face and as fog to another, and
-   * the reading's token has to be the face's wherever the face has one.
-   */
-  test('gives every OpenWeatherMap condition a token and a code that agree, and the face token where it has one', () => {
+  /** A token and a code that named two skies served dust as N/A to one face and as fog to another. */
+  test('gives every OpenWeatherMap condition a token and a code that agree', () => {
     const result = OWM_DOCUMENTED.filter(([id, main, icon]) => {
       const reading = owmReadingCondition(id, main, icon);
-      const face = owmFaceToken(id, main, icon);
 
-      return util.wmoToCondition(reading.wmo) !== reading.token || (face !== 'UNKNOWN' && face !== reading.token);
+      return util.wmoToCondition(reading.wmo) !== reading.token;
     });
 
     expect(result).toEqual([]);
@@ -393,16 +346,12 @@ describe('the WMO codes', () => {
     expect(result).toEqual([]);
   });
 
-  /**
-   * A token and a code that named two skies served smog as N/A to one face and as fog to another, and
-   * the reading's token has to be the face's wherever the face has one.
-   */
-  test('gives every WeatherAPI condition a token and a code that agree, and the face token where it has one', () => {
+  /** A token and a code that named two skies served smog as N/A to one face and as fog to another. */
+  test('gives every WeatherAPI condition a token and a code that agree', () => {
     const result = WEATHERAPI_DOCUMENTED.filter(([code, text]) => {
       const reading = weatherApiReadingCondition(code, text);
-      const face = weatherApiFaceToken(code, text);
 
-      return util.wmoToCondition(reading.wmo) !== reading.token || (face !== 'UNKNOWN' && face !== reading.token);
+      return util.wmoToCondition(reading.wmo) !== reading.token;
     });
 
     expect(result).toEqual([]);

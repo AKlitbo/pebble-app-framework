@@ -2,37 +2,35 @@
  * Specs for the theme-previews generator.
  *
  * The manifest is face-owned and points at arbitrary paths, so readManifest is what turns a typo
- * into a named error rather than a broken page. It also splits the manifest into the maps it holds,
- * the main map for the theme picker and the named maps a second or third picker reads, so a slip
- * there hands one picker another's shots or writes a map to the wrong file. buildSource and
- * buildKeyedSource are what keep the committed assets stable run to run, so the staleness check
- * means something. build writes each map to its own file, and a manifest with no named maps has to
- * write theme-previews.g.js alone, byte for byte the same, or every face would need a fresh run.
- *
- * A mapsByKey map can list its options once under keys and previews. The name each key swaps into
- * the paths is what sends each scene to its own folder, so a slip there shows one scene another's shots.
+ * into a named error rather than a broken page. Each picker's map lists its options once under keys
+ * and previews, and the name each key swaps into the paths is what sends each scene to its own folder,
+ * so a slip there shows one scene another's shots. buildKeyedSource keeps the committed assets stable
+ * run to run, so the staleness check means something, and build writes each map to its own file.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { describe, test, expect, vi, beforeEach, afterEach } from 'vitest';
-import { readManifest, buildSource, buildKeyedSource, build, outFile } from './embed-theme-previews';
+import { readManifest, buildKeyedSource, build, outFile } from './embed-theme-previews';
 import { ToolError } from '../../tools/shared/tool-error';
 import { openFaceWorkspace, pictureUrl, writeFace } from '../../ts/testing/preview-faces';
 
 const requireAsset = createRequire(import.meta.url);
 
-// the token a mapsByKey map with keys puts where each key's name goes
+// the token a map puts where each key's name goes
 const KEY = '{key}';
 
 // the faces live in a temp folder per spec, so build reads and writes there and never in the repo
 vi.mock('../../tools/shared/faces.ts', () => import('../../ts/testing/preview-faces'));
 
-/** The main map's entries, for the specs about the shapes one entry can take. */
-function mainEntries(text: string): unknown {
-  const maps = readManifest(text, 'f.json');
+/** A manifest holding one map with one key, its previews as given. */
+function oneMap(previews: unknown, name = 'scene-palette'): string {
+  return JSON.stringify({ mapsByKey: { [name]: { keys: { 0: 'ridge' }, previews } } });
+}
 
-  return maps[0].kind === 'plain' && maps[0].name === null ? maps[0].entries : null;
+/** The entries of the one group a oneMap manifest reads into. */
+function entriesOf(text: string): unknown {
+  return readManifest(text, 'f.json')[0].groups[0].entries;
 }
 
 describe('readManifest', () => {
@@ -43,61 +41,52 @@ describe('readManifest', () => {
     expect(result).toThrow(ToolError);
   });
 
-  /** A manifest with no named maps is the main map alone, so a face that names no maps builds theme-previews.g.js alone. */
-  test('reads a manifest with no named maps as the main map alone', () => {
-    const result = readManifest('{ "0": "a.png", "1": "b.png" }', 'f.json');
+  /** Entries beside mapsByKey belong to no picker, so the face would commit pictures nothing reads. */
+  test.each(['{ "0": "a.png" }', '{ "maps": { "layout": { "0": "a.png" } } }'])('refuses a manifest holding more than mapsByKey, such as %s', (text) => {
+    const result = () => readManifest(text, 'f.json');
 
-    expect(result).toEqual([
-      {
-        name: null,
-        kind: 'plain',
-        entries: [
-          { value: '0', kind: 'flat', files: ['a.png'] },
-          { value: '1', kind: 'flat', files: ['b.png'] },
-        ],
-      },
-    ]);
+    expect(result).toThrow(/holds mapsByKey and nothing else/);
   });
 
-  /** An empty manifest still writes its main file, the same empty asset a face that has not taken its shots yet commits. */
-  test('keeps an empty main map for an empty manifest', () => {
-    const result = readManifest('{}', 'f.json');
+  /** An empty block builds nothing, and the check would then report every committed map file as one no map builds. */
+  test.each(['{}', '{ "mapsByKey": {} }'])('refuses %s, which names no map', (text) => {
+    const result = () => readManifest(text, 'f.json');
 
-    expect(result).toEqual([{ name: null, kind: 'plain', entries: [] }]);
+    expect(result).toThrow(/mapsByKey has to be an object naming at least one map/);
   });
 
   /** A theme with a day and a night shot keeps both, in order, so the picker draws them left to right. */
   test('keeps a list of paths in order', () => {
-    const result = mainEntries('{ "0": ["day.png", "night.png"] }');
+    const result = entriesOf(oneMap({ 0: [`${KEY}/day.png`, `${KEY}/night.png`] }));
 
-    expect(result).toEqual([{ value: '0', kind: 'flat', files: ['day.png', 'night.png'] }]);
+    expect(result).toEqual([{ value: '0', kind: 'flat', files: ['ridge/day.png', 'ridge/night.png'] }]);
   });
 
   /** An absolute path would not survive a fresh checkout on another machine, so it is refused. */
   test('refuses an absolute path', () => {
-    const result = () => readManifest('{ "0": "/tmp/a.png" }', 'f.json');
+    const result = () => readManifest(oneMap({ 0: `/tmp/${KEY}/a.png` }), 'f.json');
 
     expect(result).toThrow(ToolError);
   });
 
   /** A value that names no picture is a slip worth stopping on rather than a blank row. */
-  test.each(['""', '5'])('refuses %s as a path', (picture) => {
-    const result = () => readManifest(`{ "0": ${picture} }`, 'f.json');
+  test.each(['', 5])('refuses %j as a path', (picture) => {
+    const result = () => readManifest(oneMap({ 0: `${KEY}/a.png`, 1: picture }), 'f.json');
 
-    expect(result).toThrow(/a path for "0" has to be a non-empty string/);
+    expect(result).toThrow(/a path for "1" under "0" in map "scene-palette" has to be a non-empty string/);
   });
 
   /** A platform-keyed value keeps a list per platform in order, so each watch draws its own shots. */
   test('keeps a platform-keyed value as a list per platform', () => {
-    const result = mainEntries('{ "0": { "emery": ["e.png"], "gabbro": ["g1.png", "g2.png"] } }');
+    const result = entriesOf(oneMap({ 0: { emery: [`${KEY}/e.png`], gabbro: [`${KEY}/g1.png`, `${KEY}/g2.png`] } }));
 
     expect(result).toEqual([
       {
         value: '0',
         kind: 'byPlatform',
         platforms: [
-          { platform: 'emery', files: ['e.png'] },
-          { platform: 'gabbro', files: ['g1.png', 'g2.png'] },
+          { platform: 'emery', files: ['ridge/e.png'] },
+          { platform: 'gabbro', files: ['ridge/g1.png', 'ridge/g2.png'] },
         ],
       },
     ]);
@@ -105,119 +94,35 @@ describe('readManifest', () => {
 
   /** An empty platform map names no pictures, so it stops rather than shipping a blank row. */
   test('refuses an empty platform map', () => {
-    const result = () => readManifest('{ "0": {} }', 'f.json');
+    const result = () => readManifest(oneMap({ 0: `${KEY}/a.png`, 1: {} }), 'f.json');
 
     expect(result).toThrow(ToolError);
   });
 
-  /**
-   * A second picker's shots kept beside the theme shots under prefixed keys made the face split the
-   * one asset apart again in its config. A named map comes out as its own map, and none of its values
-   * land in the main one.
-   */
-  test('reads a named map beside the main one, keeping each picker to its own values', () => {
-    const result = readManifest('{ "0": "theme.png", "maps": { "layout": { "0": "legacy.png", "1": "wide.png" } } }', 'f.json');
-
-    expect(result).toEqual([
-      { name: null, kind: 'plain', entries: [{ value: '0', kind: 'flat', files: ['theme.png'] }] },
-      {
-        name: 'layout',
-        kind: 'plain',
-        entries: [
-          { value: '0', kind: 'flat', files: ['legacy.png'] },
-          { value: '1', kind: 'flat', files: ['wide.png'] },
-        ],
-      },
-    ]);
-  });
-
-  /** A face whose every picker has a named map would otherwise commit an empty main asset nothing reads. */
-  test('leaves out the main map when the manifest holds only named maps', () => {
-    const result = readManifest('{ "maps": { "layout": { "0": "legacy.png" } } }', 'f.json');
-
-    expect(result.map((map) => map.name)).toEqual(['layout']);
-  });
-
-  /** A picker whose shots follow another control reads a set per value of it, so each group keeps its own values and platforms. */
-  test('reads a map under mapsByKey as a group per value of the control it follows', () => {
-    const result = readManifest('{ "mapsByKey": { "scene-palette": { "1": { "0": "retro.png", "2": { "gabbro": "retro-round.png" } } } } }', 'f.json');
-
-    expect(result).toEqual([
-      {
-        name: 'scene-palette',
-        kind: 'byKey',
-        groups: [
-          {
-            key: '1',
-            entries: [
-              { value: '0', kind: 'flat', files: ['retro.png'] },
-              { value: '2', kind: 'byPlatform', platforms: [{ platform: 'gabbro', files: ['retro-round.png'] }] },
-            ],
-          },
-        ],
-      },
-    ]);
-  });
-
-  /** A typo inside a named map has to say which map it is in, or the author hunts through every map's "0". */
+  /** A typo inside a map has to say which map and key it is in, or the author hunts through every map's "0". */
   test('names the map in a refusal from inside it', () => {
-    const result = () => readManifest('{ "maps": { "layout": { "0": { "emry": "e.png" } } } }', 'f.json');
+    const result = () => readManifest(oneMap({ 0: { emry: `${KEY}/e.png` } }), 'f.json');
 
-    expect(result).toThrow(/"0" in map "layout" names an unknown platform "emry"/);
+    expect(result).toThrow(/"0" under "0" in map "scene-palette" names an unknown platform "emry"/);
   });
 
   /** A map's name becomes a file name and an import, so a capital, an underscore, or a slash would write somewhere the face does not look. */
   test.each(['Layout', 'my_layout', '../layout', '', '-layout'])('refuses the map name "%s"', (name) => {
-    const result = () => readManifest(JSON.stringify({ maps: { [name]: { 0: 'a.png' } } }), 'f.json');
+    const result = () => readManifest(oneMap({ 0: `${KEY}/a.png` }, name), 'f.json');
 
     expect(result).toThrow(/has to be lowercase letters and digits/);
   });
 
-  /** A map called picker-component writes theme-previews-picker-component.g.js, which the Clay component check takes for its own output. */
+  /** A map called picker-component writes theme-previews-picker-component.g.js, which reads as a Clay component's output. */
   test.each(['component', 'picker-component'])('refuses the map name "%s", which is component or ends in -component', (name) => {
-    const result = () => readManifest(JSON.stringify({ maps: { [name]: { 0: 'a.png' } } }), 'f.json');
+    const result = () => readManifest(oneMap({ 0: `${KEY}/a.png` }, name), 'f.json');
 
     expect(result).toThrow(/is component or ends in -component, so its file would end in -component\.g\.js/);
   });
-
-  /** One name under both keys writes two maps to one file, and whichever lands last wins. */
-  test('refuses a name under both maps and mapsByKey', () => {
-    const result = () => readManifest('{ "maps": { "layout": { "0": "a.png" } }, "mapsByKey": { "layout": { "1": { "0": "b.png" } } } }', 'f.json');
-
-    expect(result).toThrow(/"layout" is under both maps and mapsByKey/);
-  });
-
-  /** A named map with nothing in it writes an asset whose picker shows no picture for any option. */
-  test('refuses an empty named map', () => {
-    const result = () => readManifest('{ "maps": { "layout": {} } }', 'f.json');
-
-    expect(result).toThrow(/the map "layout" under maps has to be an object naming at least one value/);
-  });
-
-  /** An empty maps block builds no map at all, and the check then calls every committed map file a leftover. */
-  test.each(['maps', 'mapsByKey'])('refuses an empty %s block', (key) => {
-    const result = () => readManifest(`{ "${key}": {} }`, 'f.json');
-
-    expect(result).toThrow(`${key} has to name at least one map, or be left out`);
-  });
-
-  /** A plain map put under mapsByKey would read each option's path as a group, and the picker would find no shots under any value. */
-  test('refuses a mapsByKey group that is not a map of its own', () => {
-    const result = () => readManifest('{ "mapsByKey": { "palette": { "0": "a.png" } } }', 'f.json');
-
-    expect(result).toThrow(/"0" in map "palette" has to be an object of option value to pictures/);
-  });
-
-  /** maps holding a list or a path rather than named maps is a slip worth stopping on, not a main entry called maps. */
-  test('refuses a maps key that is not an object of maps', () => {
-    const result = () => readManifest('{ "maps": ["layout.png"] }', 'f.json');
-
-    expect(result).toThrow(/maps has to be an object of map name to map/);
-  });
 });
 
-describe('readManifest with keys in a mapsByKey map', () => {
-  /** A short-form map with the given previews and keys, as manifest text. */
+describe('readManifest keys and previews', () => {
+  /** A map with the given previews and keys, as manifest text. */
   function shortForm(previews: unknown, keys: unknown = { 0: 'ridge' }): string {
     return JSON.stringify({ mapsByKey: { 'scene-palette': { keys, previews } } });
   }
@@ -231,7 +136,6 @@ describe('readManifest with keys in a mapsByKey map', () => {
     expect(result).toEqual([
       {
         name: 'scene-palette',
-        kind: 'byKey',
         groups: [
           {
             key: '0',
@@ -273,7 +177,7 @@ describe('readManifest with keys in a mapsByKey map', () => {
   test.each(['key', 'Keys'])('refuses previews beside "%s" rather than keys, saying keys is missing', (field) => {
     const result = () => readManifest(JSON.stringify({ mapsByKey: { 'scene-palette': { [field]: { 0: 'ridge' }, previews: { 0: `${KEY}/a.png` } } } }), 'f.json');
 
-    expect(result).toThrow(/the map "scene-palette" holds previews but no keys/);
+    expect(result).toThrow(/the map "scene-palette" has no keys/);
   });
 
   /** Keys with no options under them write an asset where no scene shows a picture. */
@@ -304,41 +208,6 @@ describe('readManifest with keys in a mapsByKey map', () => {
     expect(result).toThrow(`holds ${token}, which is not {key}`);
   });
 
-  /** keys and previews under maps would read as two options of a plain map, and the message would be about platforms rather than the section. */
-  test('refuses keys and previews under maps, saying they only work under mapsByKey', () => {
-    const result = () => readManifest(JSON.stringify({ maps: { layout: { keys: { 0: 'ridge' }, previews: { 0: `${KEY}/a.png` } } } }), 'f.json');
-
-    expect(result).toThrow(/the map "layout" under maps holds keys or previews, the form that lists its options once, which only works under mapsByKey/);
-  });
-
-  /** The token outside a map with keys is never swapped, so the path would point at a folder called {key}. */
-  test.each([
-    ['the main map', { 0: `${KEY}/a.png` }],
-    ['a plain map', { maps: { layout: { 0: `${KEY}/a.png` } } }],
-    ['a full mapsByKey map', { mapsByKey: { 'scene-palette': { 0: { 0: `${KEY}/a.png` } } } }],
-  ])('refuses the token in %s', (_where, manifest) => {
-    const result = () => readManifest(JSON.stringify(manifest), 'f.json');
-
-    expect(result).toThrow(/\{key\} only means something in a mapsByKey map that holds keys and previews/);
-  });
-});
-
-describe('buildSource', () => {
-  /** An unchanged manifest has to write the same bytes, or the staleness check fails every run. */
-  test('writes each value as a list of data urls in order', () => {
-    const result = buildSource([
-      { value: '0', dataUrls: ['data:image/png;base64,AA', 'data:image/png;base64,BB'] },
-      { value: '1', dataUrls: ['data:image/png;base64,CC'] },
-    ]);
-
-    expect(result).toBe(
-      '// generated by the thumbnails plugin\n' +
-      '// do not edit by hand: run `paf gen <face> theme-previews` after changing the pictures\n' +
-      'module.exports = {\n' +
-      '  "0": ["data:image/png;base64,AA", "data:image/png;base64,BB"],\n' +
-      '  "1": ["data:image/png;base64,CC"],\n' +
-      '};\n');
-  });
 });
 
 describe('buildKeyedSource', () => {
@@ -377,45 +246,20 @@ describe('build', () => {
     vi.restoreAllMocks();
   });
 
-  /** A face with no named maps has to get theme-previews.g.js and nothing else, or its committed asset goes stale on the next check. */
-  test('writes only the main file for a manifest with no named maps', () => {
-    writeFace('plain-face', { 0: 'shots/a.png' }, ['shots/a.png']);
+  /** Each map lands in its own file that a face imports straight into its picker, so a map written into another's file hands one picker the other's shots. */
+  test('writes each map to its own file, keyed by the other control and then the option', () => {
+    const pictures = ['shots/ridge/a.png', 'shots/ridge/b.png', 'shots/shore/a.png', 'shots/shore/b.png'];
 
-    build('plain-face');
-
-    expect(fs.readdirSync(path.dirname(outFile('plain-face')))).toEqual(['theme-previews.g.js']);
-  });
-
-  /**
-   * Each named map lands in its own file that a face imports straight into the picker, so a map
-   * written into another's file hands one picker the other's shots.
-   */
-  test('writes each named map to its own file beside the main one', () => {
-    writeFace('my-face', { 0: 'a.png', maps: { layout: { 0: 'b.png' } }, mapsByKey: { 'scene-palette': { 1: { 0: 'c.png' } } } }, ['a.png', 'b.png', 'c.png']);
+    writeFace('my-face', { mapsByKey: { 'scene-palette': { keys: { 0: 'ridge', 1: 'shore' }, previews: { 0: 'shots/{key}/a.png', 1: 'shots/{key}/b.png' } } } }, pictures);
 
     build('my-face');
 
-    expect(requireAsset(outFile('my-face'))).toEqual({ 0: [pictureUrl(0)] });
-    expect(requireAsset(outFile('my-face', 'layout'))).toEqual({ 0: [pictureUrl(1)] });
-    expect(requireAsset(outFile('my-face', 'scene-palette'))).toEqual({ 1: { 0: [pictureUrl(2)] } });
-  });
-
-  /** A map that lists its options once has to write the very file the same map written out in full would, so the picker reads it the same way. */
-  test('writes a map with keys the same as the map written out in full', () => {
-    const pictures = ['shots/ridge/a.png', 'shots/ridge/b.png', 'shots/shore/a.png', 'shots/shore/b.png'];
-
-    writeFace('short-face', { mapsByKey: { 'scene-palette': { keys: { 0: 'ridge', 1: 'shore' }, previews: { 0: 'shots/{key}/a.png', 1: 'shots/{key}/b.png' } } } }, pictures);
-    writeFace('full-face', { mapsByKey: { 'scene-palette': { 0: { 0: pictures[0], 1: pictures[1] }, 1: { 0: pictures[2], 1: pictures[3] } } } }, pictures);
-    build('full-face');
-
-    build('short-face');
-
-    expect(fs.readFileSync(outFile('short-face', 'scene-palette'), 'utf8')).toBe(fs.readFileSync(outFile('full-face', 'scene-palette'), 'utf8'));
-    expect(requireAsset(outFile('short-face', 'scene-palette'))).toEqual({ 0: { 0: [pictureUrl(0)], 1: [pictureUrl(1)] }, 1: { 0: [pictureUrl(2)], 1: [pictureUrl(3)] } });
+    expect(fs.readdirSync(path.dirname(outFile('my-face', 'scene-palette')))).toEqual(['theme-previews-scene-palette.g.js']);
+    expect(requireAsset(outFile('my-face', 'scene-palette'))).toEqual({ 0: { 0: [pictureUrl(0)], 1: [pictureUrl(1)] }, 1: { 0: [pictureUrl(2)], 1: [pictureUrl(3)] } });
   });
 
   /** A scene missing one shot has to say which scene's folder is short, so the message names the option, the key, and the path with the name in it. */
-  test('names the option, the key, and the filled-in path for a missing picture under keys', () => {
+  test('names the option, the key, and the filled-in path for a missing picture', () => {
     writeFace('my-face', { mapsByKey: { 'scene-palette': { keys: { 0: 'ridge', 1: 'shore' }, previews: { 0: 'shots/{key}/a.png' } } } }, ['shots/ridge/a.png']);
 
     const result = () => build('my-face');
@@ -423,13 +267,13 @@ describe('build', () => {
     expect(result).toThrow('"0" under "1" in map "scene-palette": shots/shore/a.png is missing');
   });
 
-  /** A missing picture in a named map has to stop the run before any file is written, or the good main asset is replaced on the way to failing. */
-  test('writes nothing when a named map names a missing picture', () => {
-    writeFace('my-face', { 0: 'a.png', maps: { layout: { 0: 'gone.png' } } }, ['a.png']);
+  /** A missing picture has to stop the run before any file is written, or a good committed asset is replaced on the way to failing. */
+  test('writes nothing when a map names a missing picture', () => {
+    writeFace('my-face', { mapsByKey: { layout: { keys: { 0: 'ridge' }, previews: { 0: '{key}/gone.png' } } } }, []);
 
     const result = () => build('my-face');
 
-    expect(result).toThrow(/"0" in map "layout": gone\.png is missing/);
-    expect(fs.existsSync(outFile('my-face'))).toBe(false);
+    expect(result).toThrow(/"0" under "0" in map "layout": ridge\/gone\.png is missing/);
+    expect(fs.existsSync(outFile('my-face', 'layout'))).toBe(false);
   });
 });

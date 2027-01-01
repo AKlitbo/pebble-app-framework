@@ -23,12 +23,10 @@ A face names its page in its `pebble.appinfo.json`. The paths are from the face'
 
 * **`entry`:** the app's entry file. Any framework that builds to plain JavaScript works, such as Preact.
 * **`assets`:** the pictures and fonts the page asks for by name, served over the bridge one at a time so they never sit in the page itself. A folder string serves its files by their own names. A map serves a folder's files as `<key>/<file>`, or a single file under its key. Only the files straight inside a folder are served, and a file whose name starts with a dot is left out.
-* **`plugins`:** a module whose default export is an array of esbuild plugins, such as one that compiles `.scss`.
+* **`plugins`:** a module whose default export is an array of esbuild plugins, such as one that compiles `.scss`. Left out, a unit that lists the settings plugin bundles with its `page-plugins.ts`, and any other bundles with none.
 * **`tsconfig`:** the file esbuild takes its JSX settings from, such as `jsxImportSource`.
 
 A face that names `settingsPage` gets no Clay page and cannot name `configPage` itself. A plugin app cannot name it.
-
-A Clay page keeps an API key for each weather provider and a face's own page keeps none, so the build refuses `settingsPage` on a face whose weather offers a provider that takes a key. A face with no `providers.weather` list offers them all, so it lists the ones that need none, such as `["plugin", "openmeteo"]`.
 
 ## What the Build Does
 

@@ -1,6 +1,6 @@
 /**
  * The esbuild plugins a settings page on this plugin builds with, which the dev page and the framework's own
- * settings page build both use. A face names this file as `settingsPage.plugins` in its appinfo.
+ * settings page build both use. A face whose appinfo names no `settingsPage.plugins` bundles with this file.
  */
 import path from 'node:path';
 import type { Plugin } from 'esbuild';

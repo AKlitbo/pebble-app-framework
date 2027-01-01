@@ -160,7 +160,7 @@ The face says which characters its fonts hold, one set for the label and name an
 
 The wearer picks complications in the Pebble app, not on the face's settings page, so the page shows notes only, at the foot of the page or under a row the face marks with `pluginSourceRows: 'readings'`. They say where the readings are picked, how to enable the Preferences plugin while the phone lists nothing serving the picks, and that no complications are picked when the picks last came back empty. A face can give its own wording for them under `readings` in `pluginTexts`. The supported plugins panel leaves readings out, since its words send the wearer to Preferred Sources, which does not decide complications.
 
-A face that places a panel showing a complication with a builder lists `readings` in the panel's plugin kinds, so the page warns under the watch while nothing serves the picks, naming the Preferences plugin, as [Warning about Panels That Need a Plugin](settings-page.md#warning-about-panels-that-need-a-plugin) covers.
+A face that places a panel showing a complication lists `readings` in the panel's plugin kinds, so the page warns under the watch while nothing serves the picks, naming the Preferences plugin, as [Warning about Panels That Need a Plugin](plugin-sources.md#warning-about-panels-that-need-a-plugin) covers.
 
 ## Reading It
 

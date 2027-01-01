@@ -20,8 +20,8 @@ import type { ClayComponentContext } from './location-component';
 import { fetchRequest } from '../testing/fetch-request';
 import { LOCATION_SEARCH_HOSTS } from './location-hosts';
 import { installFakeXhr } from '../testing/xhr';
-import * as harness from './builder/ts/testing/harness';
-import type { ClayComponentDefinition } from './builder/ts/testing/harness';
+import * as harness from '../testing/clay-component';
+import type { ClayComponentDefinition } from '../testing/clay-component';
 
 /**
  * Mounts the component the way Clay does, plus the elements the specs assert against.

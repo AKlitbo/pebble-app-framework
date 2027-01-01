@@ -139,7 +139,27 @@ function warningsOn(page: ClayConfigItem[]): ClayConfigItem[] {
 }
 
 // a weather face's page, with the provider select and the location rows the builder marks
-const weatherPage = () => buildConfig({ location: {}, weather: {}, temperature: {} });
+/**
+ * The builder's weather page, with two more providers on its select and a key row of the face's own
+ * under it, as a face that still fetches from a keyed provider lays it out. The plugin page reads the
+ * rows by their keys and marks, not by the providers table, so these pin the moves on a full section.
+ */
+function weatherPage(): ClayConfigItem[] {
+  const page = buildConfig({ location: {}, weather: {}, temperature: {} });
+  const items = (page.find((item) => item.items?.some((row) => row.messageKey === 'WEATHER_PROVIDER'))?.items || []) as ClayConfigItem[];
+  const source = items.find((row) => row.messageKey === 'WEATHER_PROVIDER') as ClayConfigItem;
+
+  source.options = [...(source.options || []), { label: 'OpenWeatherMap', value: 'owm' }, { label: 'WeatherAPI.com', value: 'weatherapi' }];
+  items.splice(items.indexOf(source) + 1, 0, {
+    type: 'input',
+    messageKey: 'WEATHER_API_KEY',
+    label: 'API Key',
+    pluginSourceHides: 'WEATHER_PROVIDER',
+    visibleWhen: { key: 'WEATHER_PROVIDER', notIn: ['openmeteo'] },
+  });
+
+  return page;
+}
 
 // a calendar face's page, with the row its notes go under marked for the calendar
 const calendarPage = (): ClayConfigItem[] => [{ type: 'section', items: [{ type: 'heading', defaultValue: 'Calendar', pluginSourceRows: 'calendar' }] }];
@@ -454,7 +474,7 @@ describe('pluginSourcePage settling conditions on a dropped select', () => {
    * hold its heading and nothing else.
    */
   test('takes off a section the dropped select leaves holding only its heading', () => {
-    const providers = faceProvidersFor({ weather: { offered: ['plugin', 'openmeteo'], needsKey: false } });
+    const providers = faceProvidersFor({ weather: { offered: ['plugin', 'openmeteo'] } });
     const page = providers.narrow(buildConfig({ location: {}, weather: {} }));
 
     const result = pluginSourcePage(page, weatherInputs({ plugins: [] }));

@@ -50,8 +50,9 @@
 #define PLUGIN_SOURCE_KEEPS_ANY (PLUGIN_SOURCE_KEEPS_WEATHER || PLUGIN_SOURCE_KEEPS_PANELS)
 
 /**
- * @brief The size of the weather source buffer. `weatherapi` is the longest value the settings page
- * saves, and its 10 characters plus its end leave one byte spare.
+ * @brief The size of the weather source buffer. `openmeteo` is the longest value the settings page
+ * saves, and its 9 characters plus its end leave two bytes spare. A `weatherapi` a watch already holds
+ * still fits whole, and the size stays put since the panels sit at a fixed byte after it.
  */
 #define PLUGIN_SOURCE_WEATHER_LEN 12
 

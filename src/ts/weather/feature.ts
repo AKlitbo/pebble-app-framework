@@ -24,7 +24,7 @@ import type { WeatherResult } from './util';
 import wire from '../pkjs/wire';
 import { createDedupedSender } from '../pkjs/send-queue';
 import { request } from '../pkjs/request';
-import { getConfig, readBool, readChoice, readFahrenheit, readText, readValue, watchSettings } from '../pkjs/settings-store';
+import { getConfig, readBool, readChoice, readFahrenheit, readValue, watchSettings } from '../pkjs/settings-store';
 import { WEATHER_FALLBACK } from '../pkjs/providers';
 import type { Feature, FeatureContext, FeatureHooks } from '../pkjs/feature';
 import { weatherPlugins } from '../plugin-sources/index';
@@ -36,7 +36,6 @@ export { validCoord } from '../pkjs/place';
 import { ASK_GAP_MS, askShouldFetch, createAsks, fetchFinished, refetchAfterSave, slowTickShouldFetch } from '../pkjs/asks';
 import { createRound, finishRound, roundIsCurrent, shutOutRound, startRound } from '../pkjs/round';
 import type { RoundState } from '../pkjs/round';
-import { cleanKey } from '../quota/ledger';
 
 /** The weather round state runWeatherRound carries between calls. */
 export type WeatherState = RoundState;
@@ -78,7 +77,7 @@ export interface WeatherFeature extends Feature {
 export const WEATHER_MESSAGE_KEYS = ['WEATHER_REQUEST', 'WEATHER_TEMPERATURE', 'WEATHER_CONDITIONS', 'WEATHER_OK'];
 
 /** The weather settings that mean a refetch is worth it after the config closes. */
-export const WEATHER_KEYS = ['WEATHER_PROVIDER', 'WEATHER_API_KEY', 'WEATHER_TEMPERATURE_UNIT', 'LOCATION_USE_GPS', 'LOCATION_GPS_FALLBACK', 'LOCATION_NAME'];
+export const WEATHER_KEYS = ['WEATHER_PROVIDER', 'WEATHER_TEMPERATURE_UNIT', 'LOCATION_USE_GPS', 'LOCATION_GPS_FALLBACK', 'LOCATION_NAME'];
 
 // extra weather readings that map a message key to its field on the provider result
 const EXTRA_WEATHER_FIELDS = [
@@ -127,19 +126,17 @@ export function getManualLocation(config: any): { coords: { lat: number; lon: nu
   return { coords: { lat: place.lat, lon: place.lon }, label: place.label };
 }
 
-// the failures a retry seconds later cannot fix, since they wait on the wearer's settings or on the
-// provider's quota coming back. each retry of one would spend a call on that quota, and a paired
-// Open-Meteo call with it
-const SETTINGS_FAILURES = ['NO API KEY', 'INVALID KEY', 'NO LOCATION', 'LOC NOT FOUND', 'RATE LIMIT'];
+// the failures a retry seconds later cannot fix, since they wait on the wearer's settings
+const SETTINGS_FAILURES = ['NO LOCATION'];
 
 /**
  * Decides how long to wait before retrying a weather fetch, or null when no retry
  * should run. A successful fetch never retries, nor does one that failed on the wearer's
- * settings, such as a bad key, and the attempts are capped.
+ * settings, such as no place to fetch for, and the attempts are capped.
  *
  * @param resultOk Whether the fetch that just finished succeeded.
  * @param attempt How many retries have already run.
- * @param condition The failed fetch's status word, such as NET ERROR or INVALID KEY.
+ * @param condition The failed fetch's status word, such as NET ERROR or NO LOCATION.
  * @return The delay in milliseconds before the next retry, or null when no retry should run.
  */
 export function weatherRetryDelayMs(resultOk: boolean, attempt: number, condition = ''): number | null {
@@ -359,7 +356,6 @@ function startWeather(context: FeatureContext, formatCoords: CoordsFormatter | n
 
     const opts: any = {
       provider: String(readValue(config.WEATHER_PROVIDER, defaults.WEATHER_PROVIDER || WEATHER_FALLBACK)),
-      key: cleanKey(readText(config.WEATHER_API_KEY, String(defaults.WEATHER_API_KEY || ''))),
       fahrenheit: unitFrom ? unitFrom() : readFahrenheit(config, defaults),
       coords: null,
       label: undefined,

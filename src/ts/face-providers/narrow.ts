@@ -8,12 +8,12 @@
  * faceProvidersFor here. A face that lists none never reaches this file, so everything the app does
  * only for a face with a list lives here rather than in app.ts.
  *
- * The rows are found by their message keys, `WEATHER_PROVIDER` and `WEATHER_API_KEY`. The weather
- * feature reads the saved provider by those keys whatever row wrote it, so a face's own sections are
+ * The picker is found by its message key, `WEATHER_PROVIDER`. The weather feature reads the saved
+ * provider by that key whatever row wrote it, so a face's own sections are
  * narrowed the same way as the config builder's, with no mark for the face to add.
  *
  * Each kind's list puts it in one of three modes. A list of custom providers, such as
- * `["openmeteo", "owm"]`, narrows the picker to them. `["plugin"]` takes the kind from a Pebble app
+ * `["openmeteo"]`, narrows the picker to them. `["plugin"]` takes the kind from a Pebble app
  * plugin alone, so the picker and every row only a custom provider needs come off the page. A list
  * holding `plugin` and custom providers narrows the picker to the custom ones, and the plugin source
  * page adds the plugin choice when the page opens. The default in both is the first custom provider
@@ -29,8 +29,7 @@
 
 import { allItems, dropRow, dropRows, findRow, settleConditions } from '../clay/rows';
 import { copyPage } from '../clay/copy-page';
-import { getConfig, readText, readValue } from '../pkjs/settings-store';
-import { KEYED_SELECTS, dropSelectKeys, loadProviderKeys, moveKeyRow, rowTakesKey, saveProviderKeys } from '../pkjs/provider-keys';
+import { getConfig, readValue } from '../pkjs/settings-store';
 import type { ClayConfigItem } from '../clay/types';
 import type { FaceStart, StartOptions } from '../pkjs/app';
 import type { FeatureHooks, ProviderLists } from '../pkjs/feature';
@@ -45,8 +44,6 @@ export type ProviderKind = 'weather';
 export interface WrittenList {
   /** The providers the face offers, in its own order, such as `['plugin', 'openmeteo']`. */
   offered: string[];
-  /** Whether any provider offered needs an API key, which keeps the key row on the page. */
-  needsKey: boolean;
 }
 
 /** The lists the build writes, by kind. Only a weather list reaches the phone. */
@@ -79,8 +76,8 @@ export interface FaceProviders {
    */
   start(options: StartOptions, collect: (items: ClayConfigItem[]) => Record<string, unknown>): Omit<FaceStart, 'previewLoaders'>;
   /**
-   * The first pass. It narrows each picker, sets its default, takes the key row off when no listed
-   * provider needs a key, and takes off the custom rows of a plugin only kind.
+   * The first pass. It narrows each picker, sets its default, and takes off the picker of a plugin
+   * only kind.
    *
    * @param config The face's own settings page. It is never changed.
    * @return A new page.
@@ -119,16 +116,12 @@ export interface FaceProviders {
 interface KindRows {
   /** The provider picker, which is also the select a plugin choice joins. */
   picker: string;
-  /** The API key row, for a kind whose providers can need a key. */
-  keyRow?: string;
-  /** The rows only a custom provider reads, which a plugin only kind takes off with the picker. */
-  customRows: string[];
   /** The start of every key the kind's own rows use, for the section a plugin only kind's notes join. */
   prefix: string;
 }
 
 const KIND_ROWS: Record<ProviderKind, KindRows> = {
-  weather: { picker: 'WEATHER_PROVIDER', keyRow: 'WEATHER_API_KEY', customRows: ['WEATHER_API_KEY'], prefix: 'WEATHER_' },
+  weather: { picker: 'WEATHER_PROVIDER', prefix: 'WEATHER_' },
 };
 
 /** A value compared the way the features pick a provider, as lowercase text. */
@@ -150,7 +143,7 @@ function customOf(list: WrittenList): string[] {
  * The listed custom providers a page can offer, in the face's order, each as the value it saves. A
  * picker offers the ones it has an option for, matched without regard to case as the features match
  * them, and each keeps the picker's own spelling, so a face whose option saves `OpenMeteo` opens on that
- * option. A page whose key row has no options, or no row at all, can save any of them, and a picker
+ * option. A page whose picker has no options, or no picker at all, can save any of them, and a picker
  * that offers none of them leaves them all, since the default has to be one the list names.
  */
 function offeredOn(page: ClayConfigItem[], picker: string, custom: string[]): Array<string | number> {
@@ -182,7 +175,7 @@ function isAnchor(item: ClayConfigItem): boolean {
   return item.type === 'text' && item.pluginSourceRows !== undefined && item.defaultValue === undefined;
 }
 
-/** Narrows each picker of a kind with custom providers listed, and takes off a key row nothing needs. */
+/** Narrows each picker of a kind with custom providers listed. */
 function narrowCustom(page: ClayConfigItem[], kind: ProviderKind, list: WrittenList): void {
   const rows = KIND_ROWS[kind];
   const custom = customOf(list);
@@ -210,17 +203,13 @@ function narrowCustom(page: ClayConfigItem[], kind: ProviderKind, list: WrittenL
 
     picker.defaultValue = offeredOn([picker], rows.picker, custom)[0];
   });
-
-  if (rows.keyRow && !list.needsKey) {
-    dropRows(page, (item) => item.messageKey === rows.keyRow);
-  }
 }
 
 /**
- * Takes a plugin only kind's picker and custom rows off the page, and leaves an anchor for its notes.
+ * Takes a plugin only kind's picker off the page, and leaves an anchor for its notes.
  *
- * The anchor takes the picker's place, or failing that the first custom row's, such as the API key
- * row. With neither on the page it goes at the end of the section holding the kind's other rows,
+ * The anchor takes the picker's place. With none on the page it goes at the end of the section holding
+ * the kind's other rows,
  * and with none of those either, the notes go at the foot of the page. A face that marks a row for the
  * kind's notes itself keeps that row as the anchor.
  *
@@ -231,7 +220,7 @@ function takePluginOnly(page: ClayConfigItem[], kind: ProviderKind): void {
   const rows = KIND_ROWS[kind];
   const key = rows.picker;
   const marked = allItems(page).some((item) => item.pluginSourceRows === kind);
-  const target = findRow(page, (item) => item.messageKey === key) || findRow(page, (item) => item.messageKey !== undefined && rows.customRows.includes(item.messageKey));
+  const target = findRow(page, (item) => item.messageKey === key);
 
   if (target && !marked) {
     target.list.splice(target.list.indexOf(target.row), 1, anchorRow(kind));
@@ -239,7 +228,6 @@ function takePluginOnly(page: ClayConfigItem[], kind: ProviderKind): void {
 
   dropRows(page, (item) => {
     return item.messageKey === key
-      || (item.messageKey !== undefined && rows.customRows.includes(item.messageKey))
       || item.pluginSourceHides === key
       || item.pluginSourceLead === key;
   });
@@ -307,23 +295,11 @@ export function faceProvidersFor(written: WrittenProviders): FaceProviders {
 
     // the first save from the page drops the value of a row that is not there, and a feature would
     // read that as a changed setting and fetch again for nothing. that covers a plugin only kind's
-    // picker, key, and location rows, and a key row no listed provider needs
+    // picker and location rows
     keysOf(pages.own).forEach((key) => {
       if (!kept.has(key) && saved[key] !== undefined) {
         delete saved[key];
         changed = true;
-      }
-    });
-
-    // a key row the face no longer offers takes the keys kept for each of its providers with it. a
-    // later list that offers the row again starts it blank, which costs a paste, where keeping them
-    // would leave keys on the phone for good with nothing on the page to change or clear them
-    KEYED_SELECTS.filter((pair) => !kept.has(pair.key)).forEach((pair) => {
-      const held = loadProviderKeys(localStorage);
-      const dropped = dropSelectKeys(held, pair.select);
-
-      if (JSON.stringify(dropped) !== JSON.stringify(held)) {
-        saveProviderKeys(localStorage, dropped);
       }
     });
 
@@ -338,40 +314,6 @@ export function faceProvidersFor(written: WrittenProviders): FaceProviders {
       if (value !== undefined && !(lower(value) === PLUGIN ? list.offered.includes(PLUGIN) : offered.map(lower).includes(lower(value)))) {
         saved[key] = offered[0];
         changed = true;
-
-        // the key row still holds the dropped provider's key, so it goes back to that provider, and
-        // the row takes the new provider's own key or none, or the feature would fetch with the old one
-        if (KEYED_SELECTS.some((pair) => pair.select === key && kept.has(pair.key))) {
-          saveProviderKeys(localStorage, moveKeyRow(loadProviderKeys(localStorage), saved, key, String(value), String(offered[0]), pages.narrowed));
-        }
-      }
-
-      // a select never saved reads the face's default, which a new list can move, as from a page
-      // with WeatherAPI alone, which had no select to save, to one offering OpenWeatherMap first. the key
-      // row still holds the provider the store says it belongs to, so it moves the same way. a blank
-      // owner, left by a default that moved to a provider taking no key, moves too, so a later
-      // default that takes a key gets that provider's own key back
-      const pair = KEYED_SELECTS.find((known) => known.select === key && kept.has(known.key));
-
-      if (value === undefined && pair) {
-        const held = loadProviderKeys(localStorage);
-        const owner = held[key] ? held[key].owner : undefined;
-        const now = String(pages.defaults[key] ?? '');
-
-        // a blank owner and a default that takes no key have nothing to move, unless the row still
-        // holds a key, so a launch with nothing changed writes nothing and sends the watch nothing
-        const moves = owner !== '' || rowTakesKey(pages.narrowed, key, pair.key, now) || readText(saved[pair.key], '').trim() !== '';
-
-        if (owner !== undefined && now && lower(owner) !== lower(now) && moves) {
-          const before = JSON.stringify(saved);
-          const moved = moveKeyRow(held, saved, key, owner, now, pages.narrowed);
-
-          if (JSON.stringify(moved) !== JSON.stringify(held)) {
-            saveProviderKeys(localStorage, moved);
-          }
-
-          changed = changed || JSON.stringify(saved) !== before;
-        }
       }
     });
 

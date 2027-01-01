@@ -1,15 +1,14 @@
 /**
- * Shrinks a face's panel PNGs on disk, in resources/thumbnails and in every extra set folder the
- * unit's paf.config.json names, by rewriting each one as a palette PNG where that changes no pixel.
+ * Shrinks a face's panel PNGs on disk, in resources/thumbnails, by rewriting each one as a palette PNG
+ * where that changes no pixel.
  *
- * The whole settings page travels as one data URL and stops opening once it grows too big, and the
- * panel pictures go into it whole. Panel pictures are usually a handful of flat colours, so a palette
+ * A settings page stops opening once it grows too big, and the panel pictures go into it whole. Panel pictures are usually a handful of flat colours, so a palette
  * PNG often holds the same picture in about two thirds of the bytes.
  *
  * It rewrites the committed PNGs rather than packing them on the way into the page. The encoder's
  * output can differ by a few bytes from one machine to the next, and paf check compares the
- * generated file byte for byte, so the generator embeds the committed bytes and this runs by hand.
- * The face commits the packed files and runs paf gen <face> thumbnails after.
+ * generated file byte for byte, so a generator embeds the committed bytes and this runs by hand.
+ * The face commits the packed files and runs the generator that reads them after.
  *
  * Run: paf tool <face> pack-thumbnails
  */
@@ -19,7 +18,6 @@ import sharp from 'sharp';
 import { faceDir } from '../../tools/shared/faces.ts';
 import { ToolError, reportFailure } from '../../tools/shared/tool-error.ts';
 import { isMainScript } from '../../tools/shared/entry.ts';
-import { thumbsDir, unitSets } from './embed-thumbnails.ts';
 
 /** The most colours a palette PNG can hold. */
 const PALETTE_MAX = 256;
@@ -137,37 +135,19 @@ export async function packFolder(dir: string): Promise<Packed> {
   return result;
 }
 
-/**
- * The folders the tool packs for a face: resources/thumbnails, then each set's folder in the order
- * paf.config.json lists them.
- *
- * @param face The face.
- * @param sets The extra sets by name with their folders.
- * @return Each folder's absolute path with the name it is reported under.
- */
-export function foldersToPack(face: string, sets: Record<string, string>): Array<{ name: string; dir: string }> {
-  const main = { name: 'resources/thumbnails', dir: thumbsDir(face) };
-
-  return [main].concat(Object.keys(sets).map((name) => ({ name: sets[name], dir: path.resolve(faceDir(face), sets[name]) })));
-}
-
-/** Packs a face's folders and says what each one saved. A folder that is not there stops the run before anything is written. */
+/** Packs a face's resources/thumbnails and says what it saved. A face with no such folder stops the run before anything is written. */
 async function packFace(face: string): Promise<void> {
-  const folders = foldersToPack(face, unitSets());
-  const gone = folders.filter((folder) => !fs.existsSync(folder.dir) || !fs.statSync(folder.dir).isDirectory());
+  const dir = path.join(faceDir(face), 'resources', 'thumbnails');
 
-  if (gone.length) {
-    throw new ToolError(`${face}: no thumbnail folder at ${gone.map((folder) => folder.name).join(', ')}`);
+  if (!fs.existsSync(dir) || !fs.statSync(dir).isDirectory()) {
+    throw new ToolError(`${face}: no thumbnail folder at resources/thumbnails`);
   }
 
-  for (const folder of folders) {
-    const result = await packFolder(folder.dir);
-    const saved = result.before - result.after;
+  const result = await packFolder(dir);
+  const saved = result.before - result.after;
 
-    console.log(`${folder.name}: packed ${result.packed}, kept ${result.kept}, ${result.before} to ${result.after} bytes (${Math.round(saved / 1024)} KB saved)`);
-  }
-
-  console.log(`commit the packed pictures and run paf gen ${face} thumbnails`);
+  console.log(`resources/thumbnails: packed ${result.packed}, kept ${result.kept}, ${result.before} to ${result.after} bytes (${Math.round(saved / 1024)} KB saved)`);
+  console.log('commit the packed pictures and run the generator that reads them');
 }
 
 if (isMainScript(import.meta)) {

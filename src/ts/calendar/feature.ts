@@ -9,42 +9,19 @@
  * code lives behind plugin-sources/index, so a face built without the define reads null there and
  * carries none of it. Listed without the define, the feature logs why and does nothing.
  */
-import type { CalendarEvent } from './ical';
 import wire from '../pkjs/wire';
-import { createDedupedSender } from '../pkjs/send-queue';
-import { warnBuiltWithout } from '../pkjs/feature';
-import type { Feature } from '../pkjs/feature';
+import { stripFeature } from '../pkjs/strip-feature';
 import { calendarPlugins } from '../plugin-sources/index';
 
-/**
- * Starts the calendar feature for a face.
- *
- * @param context What the app shares: the face's message keys and the send queue.
- * @return The hooks the app calls on ready, on a watch message, on each refresh tick, and around the
- *   settings page, or none for a face built without `PLUGIN_CALENDAR`.
- */
-const calendar: Feature = (context) => {
-  const { messageKeys, queueSend } = context;
-
-  if (!calendarPlugins) {
-    warnBuiltWithout('Calendar', 'calendar', 'PLUGIN_CALENDAR', 'reads no events');
-    return {};
-  }
-
-  // the strip the watch holds, so an update that moved nothing the watch shows wakes nothing. forgotten
-  // on ready and on a watch ask, so the watch always gets a fresh answer
-  const sender = createDedupedSender(queueSend, 'Calendar');
-
-  return calendarPlugins.driver(context, {
-    send: (events: CalendarEvent[]) => {
-      const bytes = wire.packCalendarStrip(events);
-
-      if (bytes) {
-        sender.push({ [messageKeys.CALENDAR_STRIP]: bytes });
-      }
-    },
-    forget: () => sender.forget(),
-  });
-};
+/** The calendar feature, or one that does nothing for a face built without `PLUGIN_CALENDAR`. */
+const calendar = stripFeature({
+  plugins: () => calendarPlugins,
+  label: 'Calendar',
+  name: 'calendar',
+  define: 'PLUGIN_CALENDAR',
+  without: 'reads no events',
+  key: 'CALENDAR_STRIP',
+  pack: (events) => wire.packCalendarStrip(events),
+});
 
 export default calendar;

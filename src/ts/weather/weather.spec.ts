@@ -1,50 +1,28 @@
 /**
  * Specs for the provider dispatcher.
  *
- * fetchWeather routes the configured provider name to its module and falls
- * back to Open-Meteo for anything unknown. The provider names are a wire
- * contract with config.ts (the WEATHER_PROVIDER select values), so a drift
- * between the two silently routes the user to the wrong source.
- *
- * Rather than mock the modules, each provider is identified by the distinct
- * endpoint it requests, so the real dispatch path is exercised end to end.
+ * fetchWeather routes the configured provider name to its module and falls back to Open-Meteo for
+ * anything unknown, such as a saved provider the phone no longer fetches from. Worth pinning is that
+ * fallback, since a wearer whose saved choice went would otherwise get no weather at all.
  */
 
 import { describe, test, expect } from 'vitest';
 import weather from './weather';
 import { replying } from '../testing/routing';
 
-/**
- * The endpoint each provider hits. The fingerprint that tells them apart.
- */
-const ENDPOINT = {
-  openmeteo: '/v1/forecast',
-  owm: '/data/2.5/weather',
-  weatherapi: '/v1/forecast.json',
-};
+// the path Open-Meteo's forecast requests go to
+const OPEN_METEO = '/v1/forecast';
 
-const BASE = { key: 'k', coords: { lat: 40, lon: -73 }, fahrenheit: false };
+const BASE = { coords: { lat: 40, lon: -73 }, fahrenheit: false };
 
 describe('fetchWeather dispatcher', () => {
-  /** Each config provider name must route to its own module, or the user's choice is silently ignored. */
-  test.each(['openmeteo', 'owm', 'weatherapi'])('routes provider "%s" to its endpoint', (name) => {
+  /** A saved OpenWeatherMap choice from an older release must still get weather, from Open-Meteo. */
+  test.each(['definitely-not-a-provider', 'owm'])('falls back to Open-Meteo for %s', (provider) => {
     const calls: string[] = [];
 
-    weather.fetchWeather({ ...BASE, provider: name }, replying('{}', calls), () => {});
+    weather.fetchWeather({ ...BASE, provider }, replying('{}', calls), () => {});
 
-    // a provider that borrows from Open-Meteo sends both arms in one pass, so the routed call is
-    // the one to look for rather than the first one out
-    expect(calls.length).toBeGreaterThanOrEqual(1);
-    expect(calls.some((url) => url.includes(ENDPOINT[name]))).toBe(true);
-  });
-
-  /** An unknown provider must fall back to Open-Meteo, never leave the weather unfetched. */
-  test('falls back to Open-Meteo for an unknown provider', () => {
-    const calls: string[] = [];
-
-    weather.fetchWeather({ ...BASE, provider: 'definitely-not-a-provider' }, replying('{}', calls), () => {});
-
-    expect(calls[0]).toContain(ENDPOINT.openmeteo);
+    expect(calls[0]).toContain(OPEN_METEO);
   });
 
   /** A name that only exists on every object's prototype must fall back too, not crash calling .fetch on a built-in. */
@@ -53,6 +31,6 @@ describe('fetchWeather dispatcher', () => {
 
     weather.fetchWeather({ ...BASE, provider }, replying('{}', calls), () => {});
 
-    expect(calls[0]).toContain(ENDPOINT.openmeteo);
+    expect(calls[0]).toContain(OPEN_METEO);
   });
 });

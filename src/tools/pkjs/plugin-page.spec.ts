@@ -439,7 +439,7 @@ describe('components on a plugin page', () => {
    * into the page as its own text, every platform's shots with it.
    */
   test('loads a previews function into the page, cut to the list the picker draws with no watch', () => {
-    const clayConfig: ClayConfigItem[] = [{ type: 'themePreview', messageKey: 'THEME', label: 'Theme', options: [{ label: 'A', value: 0 }], previews: () => ({ 0: { emery: ['data:image/png;base64,EMERYSHOT'], gabbro: ['data:image/png;base64,GABBROSHOT'] } }) }];
+    const clayConfig: ClayConfigItem[] = [{ type: 'themePreview', messageKey: 'THEME', label: 'Theme', options: [{ label: 'A', value: 0 }], previewsByKey: 'SCENE', previews: () => ({ 0: { 0: { emery: ['data:image/png;base64,EMERYSHOT'], gabbro: ['data:image/png;base64,GABBROSHOT'] } } }) }];
 
     const result = renderPluginPage({ clayConfig, components: [themePreviewComponent] }, 'picker-plugin');
 

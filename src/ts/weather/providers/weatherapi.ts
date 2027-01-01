@@ -1,14 +1,11 @@
 /**
- * WeatherAPI.com weather provider (requires an API key).
+ * WeatherAPI.com readings for a plugin app, with the wearer's own API key.
  *
- * Takes coordinates only, sent as a "lat,lon" query: the phone's GPS fix, or the saved place the
- * settings page looked up once (see ../../clay/location-component.ts). This module never geocodes.
+ * Takes coordinates only, sent as a "lat,lon" query, so this module never geocodes.
  */
 
 import util from '../util';
-import { joinCalls } from '../../pkjs/providers';
-import openMeteo from './openmeteo';
-import type { RequestFn, DoneFn, WeatherOpts, WeatherResult, ForecastCols, WeatherCoords } from '../util';
+import type { RequestFn, WeatherCoords } from '../util';
 import { fetchPairedReading } from './paired-reading';
 import type { ProviderCurrent } from './paired-reading';
 import type { SendHook } from '../../pkjs/request';
@@ -60,36 +57,6 @@ export const WEATHERAPI_WMO: Record<number, number> = {
   1087: 95, 1273: 95, 1276: 95, 1279: 95, 1282: 95,
 };
 
-export interface WeatherApiDay {
-  maxtemp_f?: number; maxtemp_c?: number; mintemp_f?: number; mintemp_c?: number;
-  daily_chance_of_rain?: number;
-}
-
-export interface WeatherApiForecastDay {
-  date?: string;
-  astro?: { sunrise?: string; sunset?: string };
-  day?: WeatherApiDay;
-}
-
-/**
- * The forecast day that is the phone's today, or null when the response does not hold it.
- *
- * WeatherAPI dates each day on the location's own calendar, and the watch keeps the high, low, and
- * rain chance as the phone's today. For a city on another date the first day is the wrong one, so
- * the day is matched by date. A response with no moment or no dates to match on takes the first day.
- */
-function phoneTodayOf(days: WeatherApiForecastDay[], epochSeconds: unknown): WeatherApiForecastDay | null {
-  const epochMs = Number(epochSeconds) * 1000;
-
-  if (!Number.isFinite(epochMs) || !days.some((forecast) => forecast.date)) {
-    return days[0] || null;
-  }
-
-  const today = util.phoneDayOf(epochMs, util.phoneOffsetMinutes(epochMs));
-
-  return days.find((forecast) => forecast.date === today) || null;
-}
-
 /** The subset of a WeatherAPI forecast.json response this provider reads. */
 export interface WeatherApiResponse {
   error?: { message?: string; code?: number };
@@ -102,142 +69,30 @@ export interface WeatherApiResponse {
     feelslike_f?: number; feelslike_c?: number; pressure_mb?: number;
     dewpoint_f?: number; dewpoint_c?: number;
   };
-  forecast?: { forecastday?: WeatherApiForecastDay[] };
 }
 
 /**
- * Turns a WeatherAPI forecast.json response into a weather result.
+ * The status word for a WeatherAPI error body. 1006 is a place it cannot find, 1002, 2006, and 2008 are
+ * forms of an invalid or disabled key, and 2007 is the key's monthly quota used up, which another try
+ * seconds later only spends more of.
  *
- * Kept separate from the network flow so the parsing is easy to exercise on its own.
- * Returns a status result for an error or missing-data response, or a full reading.
- *
- * @param json The WeatherAPI response to read.
- * @param opts The weather request options, read for the unit and the label to prefer.
- * @return A status result on error or missing data, or the parsed weather result.
+ * @param error The error object the answer carries.
+ * @return The status word, such as `Invalid Key`.
  */
-function parseWeather(json: WeatherApiResponse, opts: WeatherOpts): WeatherResult {
-  // WeatherAPI signals failures with an error object carrying a numeric code
-  if (json.error) {
-    console.log('weatherapi error:', json.error.message);
+function errorWord(error: { code?: number | string; message?: string }): string {
+  console.log('weatherapi error:', error.message);
 
-    // 1006 is 'no matching location found'
-    if (json.error.code === 1006) {
-      return util.status('Loc Not Found');
-    }
+  const code = Number(error.code);
 
-    // codes 1002 and 2006 and 2008 are forms of invalid or disabled API keys
-    if ([1002, 2006, 2008].includes(Number(json.error.code))) {
-      return util.status('Invalid Key');
-    }
-
-    // 2007 is the key's monthly quota used up, which another try seconds later only spends more of
-    if (Number(json.error.code) === 2007) {
-      return util.status('Rate Limit');
-    }
-
-    return util.status('API Error');
+  if (code === 1006) {
+    return 'Loc Not Found';
   }
 
-  if (!json.current || !json.current.condition) {
-    return util.status('No Wx Data');
+  if ([1002, 2006, 2008].includes(code)) {
+    return 'Invalid Key';
   }
 
-  // prefer the label resolved at geocode time then WeatherAPI's own resolved name
-  const label = opts.label ||
-      (json.location && json.location.name) ||
-      'My Location';
-
-  const temperature = opts.fahrenheit ? json.current.temp_f : json.current.temp_c;
-
-  // is_day is 1 by day and 0 at night. a missing value counts as day so a
-  // clear sky never wrongly shows a moon
-  const isDay = json.current.is_day !== 0;
-
-  // WeatherAPI echoes the resolved location's coordinates in json.location
-  const loc: { name?: string; lat?: number; lon?: number; localtime?: string; localtime_epoch?: number } = json.location || {};
-
-  const forecastDays: WeatherApiForecastDay[] = json.forecast?.forecastday || [];
-  // the sun times come from the location's first day, which is a few minutes off at most on
-  // another date. the high, low, and rain chance are left out rather than taken from the wrong day
-  const astro: { sunrise?: string; sunset?: string } = (forecastDays[0] && forecastDays[0].astro) || {};
-  const day: WeatherApiDay = (phoneTodayOf(forecastDays, loc.localtime_epoch) || {}).day || {};
-
-  // prefer the stable numeric code and fall back to the localized text which
-  // shorten() still resolves through CONDITION_ALIASES for any unlisted code
-  const cond = WEATHERAPI_CODE[Number(json.current.condition.code)] || json.current.condition.text || '';
-
-  return util.ok(
-    temperature,
-    util.applyNight(cond, isDay),
-    label,
-    loc.lat,
-    loc.lon,
-    {
-      humidity: json.current.humidity,
-      windKmh: json.current.wind_kph,
-      windDir: json.current.wind_dir,
-      uvIndex: json.current.uv,
-      feelsLike: opts.fahrenheit ? json.current.feelslike_f : json.current.feelslike_c,
-      pressure: json.current.pressure_mb,
-      dewPoint: opts.fahrenheit ? json.current.dewpoint_f : json.current.dewpoint_c,
-      tempMax: opts.fahrenheit ? day.maxtemp_f : day.maxtemp_c,
-      tempMin: opts.fahrenheit ? day.mintemp_f : day.mintemp_c,
-      precipChance: day.daily_chance_of_rain,
-      // the astro times are the location's own clock, so they move onto the phone's, which the watch keeps
-      sunrise: util.minutesAtPhone(util.minutesFrom12Hour(astro.sunrise), loc.localtime, loc.localtime_epoch),
-      sunset: util.minutesAtPhone(util.minutesFrom12Hour(astro.sunset), loc.localtime, loc.localtime_epoch),
-    }
-  );
-}
-
-/**
- * Fetches current weather from WeatherAPI.com.
- *
- * @param opts The weather request options, read for the key, the coordinates, and whether a forecast is wanted.
- * @param request The function that performs the actual network request.
- * @param done Called with the weather result.
- */
-function fetch(opts: WeatherOpts, request: RequestFn, done: DoneFn): void {
-  if (!opts.key) {
-    return done(util.status('No API Key'));
-  }
-
-  if (!opts.coords) {
-    return done(util.status('No Location'));
-  }
-
-  const query = `${opts.coords.lat},${opts.coords.lon}`;
-
-  const url = `${WEATHER_API_URL}?key=${encodeURIComponent(opts.key)}&q=${encodeURIComponent(query)}&days=2`;
-
-  // WeatherAPI has no forecast strip of its own so when the face shows the forecast row we
-  // borrow it from Open-Meteo the same way OWM does. firing it in parallel here keeps it from
-  // becoming a fragile follow-up request
-  let result: WeatherResult | null = null;
-  let forecast: ForecastCols | null = null;
-
-  const tryDone = joinCalls(opts.wantForecast ? 2 : 1, () => {
-    if (result && result.ok && forecast) {
-      util.attachForecast(result, forecast);
-    }
-
-    done(result as WeatherResult);
-  });
-
-  util.requestJson<WeatherApiResponse>(url, request, (status) => {
-    result = status;
-    tryDone();
-  }, (json) => {
-    result = parseWeather(json, opts);
-    tryDone();
-  });
-
-  if (opts.wantForecast) {
-    openMeteo.fetchForecast(opts, request, (fetched) => {
-      forecast = fetched;
-      tryDone();
-    });
-  }
+  return code === 2007 ? 'Rate Limit' : 'API Error';
 }
 
 /** What one place costs against WeatherAPI.com's limits in `fetchReading`, one call. */
@@ -262,8 +117,8 @@ function offsetOf(localtime: unknown, epochSeconds: unknown): number | null {
 }
 
 /**
- * The sky from WeatherAPI's current condition, read the way the face's fetch reads it. Where the face
- * has no token but the code has a WMO code, the token is the code's, so the two never name different
+ * The sky from WeatherAPI's current condition, as the token its code or its text gives. Where neither
+ * gives a token but the code has a WMO code, the token is the code's, so the two never name different
  * skies.
  */
 function weatherApiCondition(condition: { code?: number; text?: string }, isDay: unknown): ReadingCondition {
@@ -282,9 +137,9 @@ function weatherApiCondition(condition: { code?: number; text?: string }, isDay:
 /**
  * Reads a WeatherAPI answer, or its error, into a place's current values.
  *
- * A 429 is `RATE LIMIT` whatever the body says. An error body is read the way the face reads it, so
- * an invalid or disabled key is `INVALID KEY` and a spent monthly quota is `RATE LIMIT` with its
- * `limit` set to `month`.
+ * A 429 is `RATE LIMIT` whatever the body says. An error body is read by its code, so an invalid or
+ * disabled key is `INVALID KEY` and a spent monthly quota is `RATE LIMIT` with its `limit` set to
+ * `month`.
  */
 function parseWeatherApiCurrent(err: string | null, json: WeatherApiResponse | null): ProviderCurrent | ReadingStatus {
   if (err === 'http 429') {
@@ -296,7 +151,7 @@ function parseWeatherApiCurrent(err: string | null, json: WeatherApiResponse | n
   }
 
   if (json.error) {
-    const status = readingStatus(parseWeather(json, {}).condition);
+    const status = readingStatus(errorWord(json.error));
 
     // 2007 is the month's calls spent, so the key answers nothing until the 1st
     if (Number(json.error.code) === 2007) {
@@ -349,4 +204,4 @@ export function fetchReading(places: Array<WeatherCoords | null | undefined>, ke
   }, places, key, request, done, onSend);
 }
 
-export default { fetch, parseWeather, fetchReading };
+export default { fetchReading };

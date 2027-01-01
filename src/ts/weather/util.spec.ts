@@ -234,35 +234,6 @@ describe('minutesFromUnix', () => {
   });
 });
 
-describe('minutesFrom12Hour', () => {
-  /**
-   * A botched 12-hour parse shows WeatherAPI's sunrise and sunset at the wrong time on the watch. The
-   * 12 o'clock hour is the off-by-twelve trap, since 12 AM is midnight and 12 PM is noon.
-   */
-  test.each([
-    ['12:00 AM', 0],
-    ['12:30 AM', 30],
-    ['12:00 PM', 12 * 60],
-    ['12:30 PM', 12 * 60 + 30],
-    ['05:42 AM', 5 * 60 + 42],
-    ['5:42 AM', 5 * 60 + 42],
-    ['11:59 AM', 11 * 60 + 59],
-    ['05:42 PM', 17 * 60 + 42],
-    ['11:59 PM', 23 * 60 + 59],
-  ])('converts %s to %i minutes', (input, expected) => {
-    const result = util.minutesFrom12Hour(input);
-
-    expect(result).toBe(expected);
-  });
-
-  /** An unparseable time must yield null so the watch shows a placeholder. */
-  test.each([['not a time'], [null], [undefined]])('returns null for invalid input (%s)', (input) => {
-    const result = util.minutesFrom12Hour(input);
-
-    expect(result).toBe(null);
-  });
-});
-
 describe('shiftDayMinutes', () => {
   /** A time moved past midnight has to wrap round, or the watch gets a minute count past the day. */
   test.each([
@@ -277,36 +248,6 @@ describe('shiftDayMinutes', () => {
   /** No time in stays no time out, so a missing sunrise still reads as none. */
   test('passes a missing time through', () => {
     const result = util.shiftDayMinutes(null, 60);
-
-    expect(result).toBe(null);
-  });
-});
-
-describe('minutesAtPhone', () => {
-  /**
-   * WeatherAPI's sun times are the location's own clock. For London while the phone is elsewhere,
-   * a 06:00 sunrise has to move by the gap between the two zones, or the night schedule flips hours
-   * off. The specs run on Toronto's clock, five hours behind London in June, so it lands on 01:00.
-   */
-  test('moves a location time onto the phone clock', () => {
-    const epoch = Date.UTC(2026, 5, 26, 13, 0) / 1000;
-    const londonNow = '2026-06-26 14:00'; // an hour ahead of UTC in the summer
-
-    const result = util.minutesAtPhone(6 * 60, londonNow, epoch);
-
-    expect(result).toBe(60);
-  });
-
-  /** Without the location's time now the offset cannot be read, so the time is left as it came. */
-  test('leaves a time alone when the location time is missing', () => {
-    const result = util.minutesAtPhone(6 * 60, undefined, undefined);
-
-    expect(result).toBe(6 * 60);
-  });
-
-  /** No time in stays no time out. */
-  test('passes a missing time through', () => {
-    const result = util.minutesAtPhone(null, '2026-06-26 14:00', 1782478800);
 
     expect(result).toBe(null);
   });

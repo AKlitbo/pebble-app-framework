@@ -1,8 +1,8 @@
 /**
  * Getting a theme picker's pictures ready for the one watch the settings page opens on.
  *
- * A face's previews carry every platform's shots, and a picker with previewsByKey carries a whole
- * set for every value of the other control, which can run to megabytes of base64. Clay writes the
+ * A face's previews carry every platform's shots for every value of the other control, which can run
+ * to megabytes of base64. Clay writes the
  * whole page into its data URL each time the page opens, so the page only gets the shots the watch in
  * hand would draw.
  *
@@ -92,9 +92,9 @@ export function picturesForWatch(pictures: ThemePreviewPictures, platform: strin
   return first === undefined ? pictures : { [first]: pictures[first] };
 }
 
-/** Cuts every theme in a previews map down to one watch's shots. A map nested under previewsByKey
- * is cut one level down, inside each of the other control's values. Anything that is not an object
- * is handed back as it is, since the picker draws nothing from it either way. */
+/** Cuts every theme in a previews map down to one watch's shots, inside each of the other control's
+ * values. Anything that is not an object is handed back as it is, since the picker draws nothing from
+ * it either way. */
 function mapForWatch(map: unknown, nested: boolean, platform: string): unknown {
   if (!map || typeof map !== 'object' || Array.isArray(map)) {
     return map;
@@ -180,10 +180,7 @@ function loadPreviews(item: ClayConfigItem, load: () => ThemePreviewMap): unknow
     const where = `the ${label} picker`;
 
     if (map && typeof map === 'object') {
-      const nested = map as Record<string, unknown>;
-      const groups: Array<[string, unknown]> = item.previewsByKey ? Object.keys(nested).map((key) => [`${where} under "${key}"`, nested[key]]) : [[where, map]];
-
-      groups.forEach(([at, group]) => warnMissingPictures(item.options, (group || {}) as Record<string, ThemePreviewPictures>, at));
+      Object.keys(map).forEach((key) => warnMissingPictures(item.options, (map[key] || {}) as Record<string, ThemePreviewPictures>, `${where} under "${key}"`));
     }
 
     return map;
@@ -211,7 +208,7 @@ export function pageForWatch(page: ClayConfigItem[], platform: string, loaders: 
     const load = typeof source === 'function' ? source : item.messageKey ? loaders[item.messageKey] : undefined;
     const map = load ? loadPreviews(item, load) : source;
 
-    return { ...item, previews: mapForWatch(map, Boolean(item.previewsByKey), platform) as ThemePreviewMap };
+    return { ...item, previews: mapForWatch(map, true, platform) as ThemePreviewMap };
   });
 }
 

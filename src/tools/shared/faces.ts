@@ -87,10 +87,7 @@ export function familyCoreFor(root: string, rel: string): string | null {
 /**
  * The name of the family a face belongs to, or null for a face in no family.
  *
- * The C build puts the name in front of the family's headers. It is the folder's name, unless the
- * family's package.json sets `"framework": { "family": "<name>" }`. A family that is a repo of its own is
- * checked out under the repo's name, in CI especially, so a repo named anything but the family sets it,
- * or every include of a core header fails.
+ * The C build puts the name in front of the family's headers. It is the folder's name.
  *
  * @param root The repo root.
  * @param rel The face's directory relative to the repo root, as returned by findFaces.
@@ -103,7 +100,7 @@ export function familyNameFor(root: string, rel: string): string | null {
     return null;
   }
 
-  const name = familySetting(family) || path.basename(path.resolve(family));
+  const name = path.basename(path.resolve(family));
 
   // the name goes into the generated wscript as a string and into the sandbox as a folder, so a quote,
   // a backslash, or a control character would break the one, and a slash or .. would stage the family's
@@ -111,21 +108,10 @@ export function familyNameFor(root: string, rel: string): string | null {
   // folder can be named builds
   // eslint-disable-next-line no-control-regex
   if (!name || name.startsWith('.') || /["'\\/\x00-\x1f]/.test(name)) {
-    throw new ToolError(`the family name "${name}" cannot start with a dot or hold a quote, a slash, or a backslash. Set "framework": { "family": "<name>" } in ${path.join(family, 'package.json')}`);
+    throw new ToolError(`the family name "${name}" cannot start with a dot or hold a quote, a slash, or a backslash. Rename the family's folder`);
   }
 
   return name;
-}
-
-/** The name a family's package.json gives it, or null when it gives none or has no package.json. */
-function familySetting(family: string): string | null {
-  try {
-    const pkg = JSON.parse(fs.readFileSync(path.join(family, 'package.json'), 'utf8'));
-
-    return typeof pkg.framework?.family === 'string' && pkg.framework.family ? pkg.framework.family : null;
-  } catch {
-    return null;
-  }
 }
 
 /** The folder holding a face's family core, which is the root for a face beside a core/ there. */

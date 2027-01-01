@@ -16,5 +16,5 @@
     "noEmit": true
   },
   "include": ["ts/**/*.ts"],
-  "exclude": ["ts/clay/builder/**", "ts/testing/**", "**/*.spec.ts"]
+  "exclude": ["ts/testing/**", "**/*.spec.ts"]
 }

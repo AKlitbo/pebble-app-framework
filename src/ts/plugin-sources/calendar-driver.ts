@@ -65,7 +65,6 @@ export function createCalendarDriver(mapping: CalendarMapping): CalendarPlugins[
       limit: CALENDAR_PLUGIN_LIMIT,
       only: true,
       pickedIn: () => true,
-      shutOut: () => {},
       // an empty list still goes, since that is how the watch hears every event was deleted
       onUpdate: (envelope) => controls.send(eventsFrom(envelope)),
       // an error sends nothing. the watch has no status line for the calendar, so it keeps its agenda
@@ -111,8 +110,6 @@ export function createCalendarDriver(mapping: CalendarMapping): CalendarPlugins[
       },
 
       configOpened() {
-        choice.opened();
-
         // a wearer opening the settings may be setting up a plugin right now, so the quick retry gets
         // its whole window again while the plugin waits on one
         subscription.retrySoon();

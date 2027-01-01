@@ -93,10 +93,10 @@ The unit's settings. `paf pin` writes `framework` and `commit` and leaves every 
     "icons": { "sources": "../../icons" },
     "thumbnails": {},
     "dev": {},
-    "code-style": { "prettier": true }
+    "code-style": {}
   },
   "gen": {
-    "palettes": { "script": "tools/generate-palettes.ts", "after": "clay" }
+    "palettes": { "script": "tools/generate-palettes.ts", "after": "icons" }
   }
 }
 ```
@@ -118,13 +118,13 @@ The framework ships these. List one under `plugins` to use it.
 | Plugin | What `paf` Runs from It |
 | :-- | :-- |
 | `icons` | the `icons` generator and its check. `sources` is the folder of icon SVGs, from the unit |
-| `thumbnails` | the `thumbnails` and `theme-previews` generators and their checks, and the `pack-thumbnails` and `masks` tools. `sets` names extra sets of panel pictures, each a folder from the face, as [the thumbnails plugin](../how/thumbnails-plugin.md#extra-sets-of-pictures) covers, and `masks` names the face's mask scheme, as [Panel Masks](../how/thumbnails-plugin.md#panel-masks) covers |
+| `thumbnails` | the `theme-previews` generator and its check, and the `pack-thumbnails` and `masks` tools. `masks` names the face's mask scheme, as [Panel Masks](../how/thumbnails-plugin.md#panel-masks) covers |
 | `frame` | the `background` generator, for faces with a `frame/frame.config.json` |
 | `dev` | the `clay-preview`, `tap-walk`, and `thumbnails` tools. It takes no settings here. `paf build <face> --dev` builds a face in dev mode, with the harness in a committed `paf.dev.config.json` beside `paf.config.json`, as [the dev plugin](../how/dev-plugin.md#turning-it-on-for-a-dev-build) covers |
-| `code-style` | `paf lint` and `paf format`. `"prettier": true` turns on Prettier for `paf format` |
+| `code-style` | `paf lint`, and `paf format`, which runs Prettier. It takes no settings |
 | `settings` | the `settings-dev` and `settings-site` tools, which build a face's settings app as a page in a browser. It carries the Preact settings app a face builds its own settings page on, as [its README](../../src/plugins/settings/README.md) covers |
 
-The framework itself, with no plugin listed, offers the `clay` and `ring-letters` generators, the checks that their output is current, and the build.
+The framework itself, with no plugin listed, offers the `ring-letters` generator, the check that its output is current, and the build.
 
 ## package.json
 

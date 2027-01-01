@@ -3,8 +3,8 @@
  *
  * The build never runs the generator, so the committed assets are all a settings page ever sees.
  * The check is what catches a re-shot picture or an edited manifest that was not regenerated, and it
- * has to do that for every map a face's manifest names, not only the main one. A named map's asset
- * left behind after its map is taken out still ships with the face, so that is worth pinning too.
+ * has to do that for every map a face's manifest names. A map's asset left behind after its map is
+ * taken out still ships with the face, so that is worth pinning too.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -16,8 +16,15 @@ import { faceDir, openFaceWorkspace, pictureBytes, writeFace } from '../../ts/te
 // the faces live in a temp folder per spec, so the check walks those and never the repo's own
 vi.mock('../../tools/shared/faces.ts', () => import('../../ts/testing/preview-faces'));
 
-/** A face with a main map, a plain named map, and a map by key, all current once built. */
-const MANIFEST = { 0: 'a.png', maps: { layout: { 0: 'b.png' } }, mapsByKey: { 'scene-palette': { 1: { 0: 'c.png' } } } };
+/** One map's entry in the manifest, with one key whose folder holds the pictures named. */
+function map(pictures: Record<string, string>) {
+  return { keys: { 1: 'shots' }, previews: pictures };
+}
+
+/** A face with two maps, both current once built. */
+const MAPS = { layout: map({ 0: '{key}/b.png' }), 'scene-palette': map({ 0: '{key}/c.png' }) };
+const MANIFEST = { mapsByKey: MAPS };
+const PICTURES = ['shots/b.png', 'shots/c.png'];
 
 describe('checkThemePreviews', () => {
   beforeEach(() => {
@@ -35,7 +42,7 @@ describe('checkThemePreviews', () => {
    * page to import the assets, so missing ones are not stale.
    */
   test('passes over a face that draws its own settings page and has no Clay folder', async () => {
-    writeFace('my-face', MANIFEST, ['a.png', 'b.png', 'c.png']);
+    writeFace('my-face', MANIFEST, PICTURES);
     fs.writeFileSync(path.join(faceDir('my-face'), 'pebble.appinfo.json'), JSON.stringify({ settingsPage: { entry: 'src/settings-app/page.ts' } }));
 
     const result = await checkThemePreviews();
@@ -45,7 +52,7 @@ describe('checkThemePreviews', () => {
 
   /** A face whose every asset matches its manifest has to pass, or the check fails every unit with named maps. */
   test('passes a face whose every map is current', async () => {
-    writeFace('my-face', MANIFEST, ['a.png', 'b.png', 'c.png']);
+    writeFace('my-face', MANIFEST, PICTURES);
     build('my-face');
 
     const result = await checkThemePreviews();
@@ -53,11 +60,11 @@ describe('checkThemePreviews', () => {
     expect(result).toEqual([]);
   });
 
-  /** A re-shot picture in a named map without a fresh run ships the old shot under that picker, so its file has to read as stale. */
-  test('reports a named map whose picture changed since it was built', async () => {
-    writeFace('my-face', MANIFEST, ['a.png', 'b.png', 'c.png']);
+  /** A re-shot picture without a fresh run ships the old shot under that picker, so its file has to read as stale. */
+  test('reports a map whose picture changed since it was built', async () => {
+    writeFace('my-face', MANIFEST, PICTURES);
     build('my-face');
-    fs.writeFileSync(path.join(faceDir('my-face'), 'b.png'), pictureBytes(9));
+    fs.writeFileSync(path.join(faceDir('my-face'), 'shots', 'b.png'), pictureBytes(9));
 
     const result = await checkThemePreviews();
 
@@ -65,8 +72,8 @@ describe('checkThemePreviews', () => {
   });
 
   /** A map added to the manifest and never built leaves its picker with nothing to import, so the missing file counts as stale. */
-  test('reports a map by key that was never built', async () => {
-    writeFace('my-face', MANIFEST, ['a.png', 'b.png', 'c.png']);
+  test('reports a map that was never built', async () => {
+    writeFace('my-face', MANIFEST, PICTURES);
     build('my-face');
     fs.rmSync(outFile('my-face', 'scene-palette'));
 
@@ -77,27 +84,27 @@ describe('checkThemePreviews', () => {
 
   /** A map taken out of the manifest leaves its asset shipping in the face's phone code with nothing to keep it current. */
   test('reports an asset whose map the manifest does not have', async () => {
-    writeFace('my-face', MANIFEST, ['a.png', 'b.png', 'c.png']);
+    writeFace('my-face', MANIFEST, PICTURES);
     build('my-face');
-    writeFace('my-face', { 0: 'a.png', mapsByKey: MANIFEST.mapsByKey }, ['a.png', 'b.png', 'c.png']);
+    writeFace('my-face', { mapsByKey: { 'scene-palette': MAPS['scene-palette'] } }, PICTURES);
 
     const result = await checkThemePreviews();
 
     expect(result).toEqual(['my-face: commits theme-previews-layout.g.js, but resources/theme-previews.json has no map that builds it, so delete it or put its map back']);
   });
 
-  /** A missing picture in a named map has to say which map, since two pickers can both have an option 0. */
+  /** A missing picture has to say which map, since two pickers can both have an option 0. */
   test('names the map when a picture in it is missing', async () => {
-    writeFace('my-face', { 0: 'a.png', maps: { layout: { 0: 'gone.png' } } }, ['a.png']);
+    writeFace('my-face', { mapsByKey: { layout: map({ 0: '{key}/gone.png' }) } }, []);
 
     const result = await checkThemePreviews();
 
-    expect(result).toEqual(['my-face: "0" in map "layout": gone.png is missing']);
+    expect(result).toEqual(['my-face: "0" under "1" in map "layout": shots/gone.png is missing']);
   });
 
   /** A face that drops its manifest still ships every asset it built, so each one is named. */
   test('reports every committed asset of a face with no manifest', async () => {
-    writeFace('my-face', MANIFEST, ['a.png', 'b.png', 'c.png']);
+    writeFace('my-face', MANIFEST, PICTURES);
     build('my-face');
     fs.rmSync(path.join(faceDir('my-face'), 'resources', 'theme-previews.json'));
 
@@ -106,15 +113,14 @@ describe('checkThemePreviews', () => {
     expect(result).toEqual([
       'my-face: commits theme-previews-layout.g.js, but has no resources/theme-previews.json to build it from',
       'my-face: commits theme-previews-scene-palette.g.js, but has no resources/theme-previews.json to build it from',
-      'my-face: commits theme-previews.g.js, but has no resources/theme-previews.json to build it from',
     ]);
   });
 
   /** A Clay component's output also starts theme-previews-, and telling the face to delete it would take the picker's own code off the page. */
   test('leaves out a Clay component output that starts theme-previews-', async () => {
-    writeFace('my-face', MANIFEST, ['a.png', 'b.png', 'c.png']);
+    writeFace('my-face', MANIFEST, PICTURES);
     build('my-face');
-    fs.writeFileSync(path.join(path.dirname(outFile('my-face')), 'theme-previews-picker-component.g.js'), 'module.exports = {};\n');
+    fs.writeFileSync(path.join(path.dirname(outFile('my-face', 'layout')), 'theme-previews-picker-component.g.js'), 'module.exports = {};\n');
 
     const result = await checkThemePreviews();
 

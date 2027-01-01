@@ -12,17 +12,16 @@ List the plugin in the unit's `paf.config.json`:
 "plugins": { "settings": {} }
 ```
 
-Then point the face's `settingsPage` at the plugin's esbuild plugins and compiler options, and extend the compiler options in the unit's own settings tsconfig. The paths are from the face's folder, so a face at the root of its unit writes them as here, and a face one folder down starts each with `../`:
+Then point the face's `settingsPage` at the plugin's compiler options, and extend them in the unit's own settings tsconfig. The paths are from the face's folder, so a face at the root of its unit writes them as here, and a face one folder down starts each with `../`:
 
 ```json
 "settingsPage": {
   "entry": "src/settings-app/page.ts",
-  "plugins": "paf/plugins/settings/page-plugins.ts",
   "tsconfig": "paf/plugins/settings/tsconfig.settings.json"
 }
 ```
 
-`page-plugins.ts` compiles each `.scss` the page imports, with the app's `styles/` partials on the load path, so a face's stylesheet can `@use 'tokens'` as the app's own do.
+A face that names no `plugins` bundles with the plugin's `page-plugins.ts`, which compiles each `.scss` the page imports, with the app's `styles/` partials on the load path, so a face's stylesheet can `@use 'tokens'` as the app's own do.
 
 The plugin's `package.json` lists Preact, Sass, and esbuild, which the unit's `paf/plugins/*` workspace installs.
 

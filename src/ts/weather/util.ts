@@ -1,8 +1,8 @@
 /**
  * Shared helpers for the weather provider modules.
  *
- * Provides the parsing, formatting, and result builders used by openmeteo,
- * owm, and weatherapi so every provider returns the same normalized shape.
+ * Provides the parsing, formatting, and result builders every provider uses, so each returns the
+ * same normalized shape.
  */
 
 import conditions from './conditions';
@@ -77,7 +77,6 @@ export interface WeatherResult {
 /** The lookup options a face hands the dispatcher and each provider. */
 export interface WeatherOpts {
   provider?: string;
-  key?: string;
   fahrenheit?: boolean;
   coords?: WeatherCoords | null;
   label?: string;
@@ -306,61 +305,6 @@ function minutesFromUnix(unixSeconds: unknown): number | null {
 }
 
 /**
- * Minutes past midnight for a 12-hour time string like "05:42 AM".
- *
- * @param timeStr A 12-hour time string, such as "05:42 AM".
- * @return Minutes past midnight, or null when it cannot be parsed.
- */
-function minutesFrom12Hour(timeStr: unknown): number | null {
-  const match = /^(\d{1,2}):(\d{2})\s*(AM|PM)$/i.exec(String(timeStr || '').trim());
-
-  if (!match) {
-    return null;
-  }
-
-  let hours = parseInt(match[1], 10);
-  const isPM = match[3].toUpperCase() === 'PM';
-
-  if (hours === 12) {
-    hours = isPM ? 12 : 0;
-  } else if (isPM) {
-    hours += 12;
-  }
-
-  return hours * 60 + Number(match[2]);
-}
-
-/**
- * Moves a time of day from a location's own clock onto the phone's.
- *
- * WeatherAPI gives its sunrise and sunset in the location's local time with no zone on them, but it
- * also gives the location's local time now beside the matching epoch, and the gap between those two
- * is the location's offset. A location in the phone's zone comes out unchanged.
- *
- * @param minutes The time of day on the location's clock, or null for none.
- * @param localtime The location's local time now, such as "2026-06-26 14:05".
- * @param epochSeconds The same moment as a unix time.
- * @return Minutes past the phone's midnight, or the time unchanged when the offset cannot be read.
- */
-function minutesAtPhone(minutes: number | null, localtime: unknown, epochSeconds: unknown): number | null {
-  if (minutes === null) {
-    return null;
-  }
-
-  const match = /^(\d{4})-(\d{2})-(\d{2}) (\d{1,2}):(\d{2})$/.exec(String(localtime || ''));
-  const epoch = Number(epochSeconds);
-
-  if (!match || !Number.isFinite(epoch)) {
-    return minutes;
-  }
-
-  const wall = Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3]), Number(match[4]), Number(match[5]));
-  const locationOffset = Math.round((wall - Math.floor(epoch / 60) * 60000) / 60000);
-
-  return shiftDayMinutes(minutes, phoneOffsetMinutes(epoch * 1000) - locationOffset);
-}
-
-/**
  * Puts a reading's units into a dict for the watch as the face's unit settings, each only when the
  * face declares its key.
  *
@@ -550,8 +494,6 @@ export default {
   degToCompass,
   minutesFromIso,
   minutesFromUnix,
-  minutesFrom12Hour,
-  minutesAtPhone,
   phoneOffsetMinutes,
   phoneDayOf,
   shiftDayMinutes,

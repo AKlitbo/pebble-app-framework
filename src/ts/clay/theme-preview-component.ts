@@ -16,10 +16,10 @@
  * platform out, or a watch the map does not name, falls back to any list the map does carry rather
  * than an empty row.
  *
- * A config item can also set previewsByKey, the messageKey of another control on the page. The
- * previews then nest, keyed first by that control's value, so the picker draws the set for whatever
- * the sibling holds, such as the scene chosen above the palette. Clay only lists the controls once
- * the page is built, so the sibling is reached then and the preview redraws whenever it changes.
+ * The previews nest, keyed first by the value of the control previewsByKey names, so the picker
+ * draws the set for whatever the sibling holds, such as the scene chosen above the palette. Clay
+ * only lists the controls once the page is built, so the sibling is reached then and the preview
+ * redraws whenever it changes. A picker with no previewsByKey draws no pictures.
  *
  * Labels are written with textContent, not as markup, so a label holding angle brackets shows them
  * as text rather than as tags. None of ours carries markup.
@@ -41,7 +41,7 @@ export interface ThemePreviewContext {
     description?: string;
     messageKey?: string;
     options?: Array<{ label: string; value: string | number }>;
-    previews?: Record<string, ThemePreviewPictures> | Record<string, Record<string, ThemePreviewPictures>>;
+    previews?: Record<string, Record<string, ThemePreviewPictures>>;
     previewsByKey?: string;
   };
   on(event: string, handler: () => void): void;
@@ -156,19 +156,14 @@ export default {
       select.appendChild(el);
     });
 
-    /** The theme to pictures map the preview draws from. A flat previews map is drawn as it is. With
-     * previewsByKey, the sibling's current value picks the nested map, so a scene change swaps the
-     * whole set of shots under the picker. */
+    /** The theme to pictures map the preview draws from. The sibling's current value picks the nested
+     * map, so a scene change swaps the whole set of shots under the picker. */
     function themeMap(): Record<string, ThemePreviewPictures> {
-      if (!previewsByKey) {
-        return previews as Record<string, ThemePreviewPictures>;
-      }
-
       if (!sibling) {
         return {};
       }
 
-      const nested = (previews as Record<string, Record<string, ThemePreviewPictures>>)[String(sibling.get())];
+      const nested = previews[String(sibling.get())];
 
       return nested && typeof nested === 'object' ? nested : {};
     }

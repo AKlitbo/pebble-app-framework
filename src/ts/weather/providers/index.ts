@@ -11,8 +11,6 @@
  */
 
 import openmeteo from './openmeteo';
-import owm from './owm';
-import weatherapi from './weatherapi';
 import type { RequestFn, DoneFn, WeatherOpts } from '../util';
 
 /** A provider module: the one fetch entry the dispatcher calls. */
@@ -21,4 +19,4 @@ export interface WeatherProvider {
 }
 
 /** Each provider by its name. Empty on a face that takes its weather from a plugin alone, which never fetches. */
-export const providers: Record<string, WeatherProvider> = { openmeteo, owm, weatherapi };
+export const providers: Record<string, WeatherProvider> = { openmeteo };

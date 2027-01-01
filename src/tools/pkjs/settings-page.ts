@@ -146,8 +146,6 @@ export type Phone = {
   platform: string;
   /** A file of saved values to fill the page from, or null for a fresh install. */
   settings: string | null;
-  /** A file of the API key kept for each provider, as the phone keeps it under pf-provider-keys, or left out for none. */
-  providerKeys?: string | null;
 };
 
 /** A face's settings page as the phone would open it, and what the face started it with. */
@@ -510,15 +508,6 @@ export function installHost(phone: Phone, plugins: PhonePlugins | null): () => v
     store['clay-settings'] = fs.readFileSync(phone.settings, 'utf8');
   }
 
-  if (phone.providerKeys) {
-    if (!fs.existsSync(phone.providerKeys)) {
-      restore();
-      throw new ToolError(`the provider keys file ${phone.providerKeys} names no file`);
-    }
-
-    store['pf-provider-keys'] = fs.readFileSync(phone.providerKeys, 'utf8');
-  }
-
   Object.defineProperty(host, 'localStorage', {
     configurable: true,
     writable: true,
@@ -713,9 +702,8 @@ function loadPage(paths: FacePaths, entry: string, messageKeys: Record<string, n
     checkFeatureRequests(face, features, messageKeys);
   }
 
-  // the phone runs this on every open, page hooks or none, since it also gives each API key row the
-  // key held for every provider. a face with its own settings page opens the folded page with no Clay
-  // components behind it, so its rows are read from that page rather than Clay's fallback
+  // a face with its own settings page opens the folded page with no Clay components behind it, so its
+  // rows are read from that page rather than Clay's fallback
   if (hasOwnPage(paths)) {
     clay.config = app.ownSettingsPage(start.options, [...features, ...start.hooks], built);
   } else {
@@ -798,14 +786,6 @@ function opensOn(type: string, defaultValue: unknown, options: unknown[]): unkno
   return CHOICE_TYPES.includes(type) && options.map(String).includes('') ? '' : undefined;
 }
 
-/**
- * The message keys of rows the phone adds to every page that never reach the watch. The hidden store
- * the settings page keeps each provider's API key in rides on `PF_PROVIDER_KEYS`, which the phone
- * takes out of the save, so a face declares no such key and the watch holds no such setting. The
- * name is written out again in ts/pkjs/provider-keys.ts, and a spec checks the two agree.
- */
-export const PAGE_ONLY_KEYS: readonly string[] = ['PF_PROVIDER_KEYS'];
-
 /** Every control with a message key on one platform's page, sections opened up, in page order. */
 function readControls(items: unknown[], platform: string): PageControl[] {
   return items.flatMap((item): PageControl[] => {
@@ -817,7 +797,7 @@ function readControls(items: unknown[], platform: string): PageControl[] {
       return readControls(item.items, platform);
     }
 
-    if (typeof item.messageKey !== 'string' || PAGE_ONLY_KEYS.includes(item.messageKey)) {
+    if (typeof item.messageKey !== 'string') {
       return [];
     }
 
@@ -1315,7 +1295,7 @@ function checkPluginDefaults(face: string, pages: CheckedPage[], reads: Map<stri
       return;
     }
 
-    const source = `The build takes it from the first custom provider in providers.${row.kind}, or ${kind.pageDefault} with no list`;
+    const source = `The build takes it from the first custom provider in providers.weather, or ${kind.pageDefault} with no list`;
 
     pages.forEach((page) => {
       readControls(page.given.settingsConfig, page.platform).forEach((control) => {
@@ -1324,7 +1304,7 @@ function checkPluginDefaults(face: string, pages: CheckedPage[], reads: Map<stri
         }
 
         if (!control.options.some((option) => String(option).toLowerCase() === written.toLowerCase())) {
-          throw new ToolError(`${face}'s own ${kind.selectKey} picker does not offer ${written}, which the watch starts on as its ${row.kind} source. ${source}. Offer ${written} in the picker, or list one it offers first in providers.${row.kind}`);
+          throw new ToolError(`${face}'s own ${kind.selectKey} picker does not offer ${written}, which the watch starts on as its weather source. ${source}. Offer ${written} in the picker, or list one it offers first in providers.weather`);
         }
       });
     });
@@ -1332,7 +1312,7 @@ function checkPluginDefaults(face: string, pages: CheckedPage[], reads: Map<stri
     const opened = reads.get(kind.selectKey)?.[0].read;
 
     if (opened !== undefined && String(opened).toLowerCase() !== written.toLowerCase()) {
-      throw new ToolError(`${face}'s settings page opens with ${kind.selectKey} on ${shown(opened)}, but the watch starts on "${written}" until the first save. ${source}, so list the providers in providers.${row.kind} with ${shown(opened)} first`);
+      throw new ToolError(`${face}'s settings page opens with ${kind.selectKey} on ${shown(opened)}, but the watch starts on "${written}" until the first save. ${source}, so list the providers in providers.weather with ${shown(opened)} first`);
     }
   });
 }

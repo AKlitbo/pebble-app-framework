@@ -41,7 +41,7 @@ function choices(page: ClayConfigItem[]): Array<string | number> {
 describe('narrowedPage', () => {
   /** A face listing Open-Meteo and the plugin still offered OpenWeatherMap on the dev page, which its phone drops. */
   test('offers only the listed providers and the plugin', () => {
-    const narrowed = narrowedPage(PAGE, { weather: { offered: ['plugin', 'openmeteo'], needsKey: false } }, fold);
+    const narrowed = narrowedPage(PAGE, { weather: { offered: ['plugin', 'openmeteo'] } }, fold);
 
     const result = choices((narrowed.fold as typeof fold)(narrowed.page));
 

@@ -23,6 +23,7 @@ import { buildMedia, buildManifest, buildPluginManifest, checkAppinfo, checkPlug
 import { fillAppinfo } from './feature-keys';
 import type { SharedAppinfo } from './build-manifests';
 import { tempDir } from '../../ts/testing/temp-dir.ts';
+import { ENGINE } from '../shared/paths.ts';
 
 // a fresh config per test so the mutation check can't be masked by an earlier test
 function makeConfig(): SharedAppinfo {
@@ -351,7 +352,7 @@ describe('checkAppinfo', () => {
 
     const result = JSON.stringify(buildManifest(config, { author: 'x', version: '1.0.0' }, { name: 'gridlock', watchface: true }, checked.defines, checked.permissions, checked.textDefines));
 
-    expect(result).toBe('{"name":"gridlock","author":"x","version":"1.0.0","private":true,"pebble":{"displayName":"Test","uuid":"uuid-1","sdkVersion":"3","enableMultiJS":true,"targetPlatforms":["emery"],"watchapp":{"watchface":true},"capabilities":["health"],"messageKeys":["WEATHER_REQUEST","WEATHER_TEMPERATURE","WEATHER_CONDITIONS","WEATHER_OK","WEATHER_PROVIDER"],"resources":{"media":[{"type":"bitmap","name":"ICON_ONE","file":"one.png"},{"type":"bitmap","name":"ICON_TWO","file":"two.png"}]},"usesPermissions":[{"name":"Location","reason":"To show the weather where you are","required":false},{"name":"Health","reason":"To show your Pebble Health readings","required":false},{"name":"Internet","parameters":{"domains":["open-meteo.com","openweathermap.org","weatherapi.com"]},"reason":"To get the weather","required":false}]}}');
+    expect(result).toBe('{"name":"gridlock","author":"x","version":"1.0.0","private":true,"pebble":{"displayName":"Test","uuid":"uuid-1","sdkVersion":"3","enableMultiJS":true,"targetPlatforms":["emery"],"watchapp":{"watchface":true},"capabilities":["health"],"messageKeys":["WEATHER_REQUEST","WEATHER_TEMPERATURE","WEATHER_CONDITIONS","WEATHER_OK","WEATHER_PROVIDER"],"resources":{"media":[{"type":"bitmap","name":"ICON_ONE","file":"one.png"},{"type":"bitmap","name":"ICON_TWO","file":"two.png"}]},"usesPermissions":[{"name":"Location","reason":"To show the weather where you are","required":false},{"name":"Health","reason":"To show your Pebble Health readings","required":false},{"name":"Internet","parameters":{"domains":["open-meteo.com"]},"reason":"To get the weather","required":false}]}}');
   });
 
   /** The SDK copies only the pebble block, so providers has to stay out of the manifest the way defines does. */
@@ -369,16 +370,7 @@ describe('checkAppinfo', () => {
     expect(JSON.stringify(result)).not.toContain('providers');
   });
 
-  /** A keyed first provider builds, and the face developer hears about the No API Key it starts on. */
-  test('carries the warnings for a keyed first provider', () => {
-    const config = faceConfig({ providers: { weather: ['owm', 'openmeteo'] } });
-
-    const result = checkAppinfo(config, 'gridlock').warnings;
-
-    expect(result).toEqual([expect.stringContaining("gridlock's appinfo providers.weather lists owm as its first custom provider")]);
-  });
-
-  /** The permissions warning reaches the build log through the same list as the providers ones. */
+  /** The permissions warning reaches the build log. */
   test('carries the warning for a plugin only weather face with a location search key', () => {
     const config = faceConfig({ messageKeys: ['WEATHER_REQUEST', 'WEATHER_TEMPERATURE', 'WEATHER_CONDITIONS', 'WEATHER_OK', 'LOCATION_NAME'], defines: { PLUGIN_WEATHER: 1 }, providers: { weather: ['plugin'] } });
 
@@ -400,23 +392,6 @@ describe('checkAppinfo', () => {
     expect(call).toThrow("gridlock's appinfo declares only part of weather. Add WEATHER_REQUEST, WEATHER_TEMPERATURE, and WEATHER_CONDITIONS to messageKeys");
   });
 
-  /**
-   * A face's own settings page keeps no API key for each provider, so a switch on it would send one
-   * provider's key to the next. A face with no weather list offers the keyed providers too.
-   */
-  test.each([
-    ['a keyed provider in its list', { weather: ['openmeteo', 'owm'] }, 'its weather offers owm, which takes'],
-    ['no weather list', undefined, 'its weather offers owm and weatherapi, which take'],
-  ])('refuses a settingsPage beside %s', (_name, providers, words) => {
-    const config = faceConfig(providers ? { providers } : {});
-    // the page's own fields are read against the disk, which this face has none of
-    const prep = prepareAppinfo(config, 'gridlock');
-
-    const call = () => checkAppinfo({ ...config, settingsPage: { entry: 'src/settings-app/page.ts' } }, 'gridlock', undefined, false, prep);
-
-    expect(call).toThrow(`gridlock's appinfo names a settingsPage, and ${words} an API key`);
-  });
-
   /** Plugin panels bring a catalogue row a Clay page cannot draw, so a face on Clay with them would get a settings page that never opens. */
   test('refuses Plugin panels on a face with no settingsPage', () => {
     const config = faceConfig({ messageKeys: [...WEATHER_KEYS, 'READINGS_STRIP', 'READINGS_REQUEST', 'READINGS_PANELS', 'READINGS_PANELS_KEPT', 'READINGS_PANEL_LIBRARY'], defines: { PLUGIN_READINGS: 1 } });
@@ -426,8 +401,8 @@ describe('checkAppinfo', () => {
     expect(call).toThrow("gridlock has Plugin panels, which only a face's own settings page can edit");
   });
 
-  /** A face's own page with weather that needs no key is the supported setup, so it has to build. */
-  test('builds a settingsPage beside weather providers that need no key', () => {
+  /** A face's own page beside the weather providers is the supported setup, so it has to build. */
+  test('builds a settingsPage beside a weather list', () => {
     const config = faceConfig({ providers: { weather: ['openmeteo'] } });
     const prep = prepareAppinfo(config, 'gridlock');
 
@@ -467,11 +442,11 @@ describe('checkAppinfo', () => {
    * choice on the watch, so without the default the waf build has no string to give the C.
    */
   test('works out the source default the watch keeps from a mixed weather list', () => {
-    const config = faceConfig({ messageKeys: ['WEATHER_REQUEST', 'WEATHER_TEMPERATURE', 'WEATHER_CONDITIONS', 'WEATHER_OK', 'WEATHER_PROVIDER'], defines: { PLUGIN_WEATHER: 1 }, providers: { weather: ['plugin', 'weatherapi', 'openmeteo'] } });
+    const config = faceConfig({ messageKeys: ['WEATHER_REQUEST', 'WEATHER_TEMPERATURE', 'WEATHER_CONDITIONS', 'WEATHER_OK', 'WEATHER_PROVIDER'], defines: { PLUGIN_WEATHER: 1 }, providers: { weather: ['plugin', 'openmeteo'] } });
 
     const result = checkAppinfo(config, 'gridlock').textDefines;
 
-    expect(result).toEqual({ PLUGIN_SOURCE_WEATHER_DEFAULT: 'weatherapi' });
+    expect(result).toEqual({ PLUGIN_SOURCE_WEATHER_DEFAULT: 'openmeteo' });
   });
 });
 
@@ -653,6 +628,15 @@ describe('readSettingsPage', () => {
     const result = () => readSettingsPage(appinfo, 'my-face', FACE_DIR);
 
     expect(result).toThrow(/names "thumbs\/big", which has to be one plain name with no slash/);
+  });
+
+  /** Every face on the settings plugin names the same Sass plugins, so a face that leaves them out has to get them, or its page builds with no styles. */
+  test('takes the settings plugin\'s esbuild plugins for a face that names none', () => {
+    const appinfo = { settingsPage: { entry: 'src/settings-app/page.ts' } };
+
+    const result = readSettingsPage(appinfo, 'my-face', FACE_DIR)?.plugins;
+
+    expect(result).toBe(path.join(ENGINE, 'plugins', 'settings', 'page-plugins.ts'));
   });
 });
 

@@ -25,7 +25,6 @@ import themePreviewComponent from '../clay/theme-preview-component';
 import hiddenStoreComponent from '../clay/hidden-store-component';
 import pageStyleComponent from '../clay/page-style-component';
 import dependentVisibility from '../clay/dependent-visibility';
-import builderPluginSources from '../clay/builder-plugin-sources-fn';
 import noteComponent from '../plugin-sources/note-component';
 import { ASK_GAP_MS } from './asks';
 import buildConfig from './config-builder';
@@ -106,14 +105,14 @@ function runtimeGraph(entry: string): string[] {
   return [...seen];
 }
 
-/** Every source file under ts/ that can reach a face's bundle, leaving out the specs, their helpers, and the builder pieces. */
+/** Every source file under ts/ that can reach a face's bundle, leaving out the specs and their helpers. */
 function shippedSources(): string[] {
   const root = path.join(import.meta.dirname, '..');
   const files = fs.readdirSync(root, { recursive: true, encoding: 'utf8' }).map((file) => file.split(path.sep).join('/'));
 
   return files
     .filter((file) => file.endsWith('.ts') && !file.endsWith('.spec.ts') && !file.endsWith('.d.ts'))
-    .filter((file) => !file.startsWith('testing/') && !file.startsWith('clay/builder/'))
+    .filter((file) => !file.startsWith('testing/'))
     .map((file) => path.join(root, file));
 }
 
@@ -732,19 +731,6 @@ describe('createClay', () => {
     expect(RecordingClay.made).toBe(2);
   });
 
-  /**
-   * The page Clay is built with opens on its own when no feature has a page hook, so its intro is
-   * settled there too. The face's own page keeps the mark, since every later open settles it again.
-   */
-  test('builds Clay from the page with the builder\'s intro settled and its mark gone', () => {
-    const settingsConfig: ClayConfigItem[] = [{ type: 'text', defaultValue: 'Personalize your layout, dial in your weather preferences, and make this watchface your own.', introWithoutWeather: 'Personalize your layout and make this watchface your own.' }];
-
-    createClay({ settingsConfig });
-
-    expect(RecordingClay.built?.config).toEqual([{ type: 'text', defaultValue: 'Personalize your layout and make this watchface your own.' }]);
-    expect(settingsConfig[0].introWithoutWeather).toBe('Personalize your layout and make this watchface your own.');
-  });
-
   /** A face's page code and its rows have to reach Clay, and Clay's own send path has to stay off. */
   test('builds Clay from the page and customClay the face passes, with its own event handling off', () => {
     const settingsConfig = [{ type: 'heading', defaultValue: 'Page' }];
@@ -1341,43 +1327,6 @@ describe('startPebbleApp settings restore', () => {
   });
 
   /**
-   * The page sends every provider's key back beside the settings. Clay would send that field to the
-   * watch under a key the face never declared, which breaks the whole save, so it comes out first and
-   * the watch gets the picked provider's key alone, under the key row's own message key.
-   */
-  test('keeps the key of every provider on the phone and sends the watch the picked one alone', () => {
-    keys = { CLOCK_DATE_FORMAT: 'CLOCK_DATE_FORMAT', WEATHER_PROVIDER: 'WEATHER_PROVIDER', WEATHER_API_KEY: 'WEATHER_API_KEY' };
-    const weatherRows: ClayConfigItem[] = [
-      { type: 'select', messageKey: 'WEATHER_PROVIDER', defaultValue: 'owm', options: [{ label: 'OpenWeatherMap', value: 'owm' }, { label: 'WeatherAPI', value: 'weatherapi' }] },
-      { type: 'input', messageKey: 'WEATHER_API_KEY' },
-    ];
-
-    app.startPebbleApp({ settingsConfig: weatherRows });
-    pebble.fire('ready');
-    const pageKeys = encodeURIComponent(JSON.stringify({ WEATHER_PROVIDER: { keys: { owm: 'owm-key', weatherapi: 'wa-key' }, spare: '' } }));
-    const response = { CLOCK_DATE_FORMAT: { value: '%d.%m.%Y' }, WEATHER_PROVIDER: { value: 'weatherapi' }, WEATHER_API_KEY: { value: 'wa-key' }, PF_PROVIDER_KEYS: { value: pageKeys } };
-
-    pebble.fire('webviewclosed', { response: encodeURIComponent(JSON.stringify(response)) });
-    const result = restoreSends();
-
-    expect(result).toEqual([{ CLOCK_DATE_FORMAT: '%d.%m.%Y', WEATHER_PROVIDER: 'weatherapi', WEATHER_API_KEY: 'wa-key' }]);
-    expect(JSON.parse(localStorage.getItem('pf-provider-keys') as string).WEATHER_PROVIDER.keys).toEqual({ owm: 'owm-key', weatherapi: 'wa-key' });
-  });
-
-  /** A face with no API key row keeps no keys, so a save writes nothing for them. */
-  test('writes no provider keys on a save from a face with no key row', () => {
-    keys = { CLOCK_DATE_FORMAT: 'CLOCK_DATE_FORMAT', APPEARANCE_THEME: 'APPEARANCE_THEME' };
-    app.startPebbleApp({ settingsConfig: [] });
-    pebble.fire('ready');
-
-    pebble.fire('webviewclosed', { response: JSON.stringify({ CLOCK_DATE_FORMAT: { value: '%d.%m.%Y' } }) });
-
-    const result = localStorage.getItem('pf-provider-keys');
-
-    expect(result).toBe(null);
-  });
-
-  /**
    * A factory reset watch stayed on its default theme until the wearer pressed Save. The phone app
    * keys the watch's reply by name alone, and the restore looked the marker up by number, so it
    * never saw the reply and nothing went back to the watch. The reply holds only the marker and the
@@ -1886,25 +1835,6 @@ describe('startPebbleApp settings page hooks', () => {
     expect(result.customFn).toBe(result.builtCustomFn);
   });
 
-  /**
-   * One key row serves every provider of its select, so a page that opened without each provider's
-   * key would hand the old provider's key to the new one on a switch, and the watch would show
-   * INVALID KEY until the wearer pasted the right one.
-   */
-  test('opens a key row with the key held for each provider, even with no page hook', () => {
-    localStorage.setItem('clay-settings', JSON.stringify({ WEATHER_PROVIDER: 'owm', WEATHER_API_KEY: 'owm-key' }));
-    localStorage.setItem('pf-provider-keys', JSON.stringify({ WEATHER_PROVIDER: { keys: { weatherapi: 'wapi-key' }, spare: '' } }));
-    openSettings(buildConfig({ weather: {} }), [() => ({})]);
-    const opened = PageClay.opened[0];
-    const row = (opened.config as ClayConfigItem[]).flatMap((item) => [item, ...(item.items || [])]).find((item) => item.messageKey === 'WEATHER_API_KEY');
-
-    const result = JSON.parse(decodeURIComponent(String(row?.providerKeys?.keys)));
-
-    expect(row?.providerKeys?.select).toBe('WEATHER_PROVIDER');
-    expect(result).toEqual({ keys: { weatherapi: 'wapi-key', owm: 'owm-key' }, spare: '', owner: 'owm' });
-    expect(String(opened.customFn)).toContain('PF_PROVIDER_KEYS');
-  });
-
   /** A fold from the last open's page would add the same rows again on every open. */
   test('folds from the face\'s own page on every open', () => {
     const settingsConfig: ClayConfigItem[] = [{ type: 'heading', defaultValue: 'Page' }, { type: 'text', defaultValue: 'Intro' }];
@@ -1943,56 +1873,12 @@ describe('startPebbleApp settings page hooks', () => {
     expect(hasVisibleWhen(PageClay.opened[0].config as ClayConfigItem[])).toBe(true);
   });
 
-  describe('the plugin sources for builders', () => {
-    const plugin = { uuid: 'weather-uuid', name: 'Weather', sources: [{ category: 'weather', items: ['location'] }] };
-    const state = { pluginUuid: null, lastError: null, lastEmpty: false };
-    const inputs = { selectKey: 'WEATHER_PROVIDER', category: 'weather', item: 'location', plugins: [plugin], messageKeys: { WEATHER_PROVIDER: 1 }, state, standard: WEATHER_STANDARD, texts: {} };
-
-    /**
-     * Runs the text Clay writes for a custom function on a stand-in page holding a builder that hooked
-     * the plugin sources and a weather select on the plugin, and gives back what the builder heard.
-     */
-    function heardOnPage(customFn: unknown): unknown[] {
-      const heard: unknown[] = [];
-      const element = { _pfPluginSources: (picked: unknown) => heard.push(picked) };
-      const builderRow = { $element: [element], get: () => '', on: () => {} };
-      const selects: Record<string, string> = { WEATHER_PROVIDER: 'plugin' };
-      const selectRows = Object.keys(selects).map((key) => ({ key, $element: [{}], get: () => selects[key], on: () => {} }));
-      let afterBuild: (() => void) | null = null;
-      const page = {
-        EVENTS: { AFTER_BUILD: 'after_build' },
-        on: (event: string, handler: () => void) => {
-          if (event === 'after_build') {
-            afterBuild = handler;
-          }
-        },
-        getAllItems: () => [builderRow, ...selectRows],
-        getItemByMessageKey: (key: string) => selectRows.find((row) => row.key === key),
-      };
-      const written = new Function('return ' + String(customFn))() as (this: unknown) => void;
-
-      written.call(page);
-      afterBuild?.();
-
-      return heard;
-    }
-
-    /** A builder's warnings only hear the picked sources through this, so a face that passes nothing would never warn about a weather panel. */
-    test('hands a hooked builder the sources on a page with the plugin kinds row and no customClay', () => {
-      openSettings(buildConfig({ location: {}, weather: {} }), [pageFeature((config) => pluginSourcePage(config, inputs))]);
-
-      const result = heardOnPage(PageClay.opened[0].customFn);
-
-      expect(result).toEqual([{ weather: true }]);
-    });
-  });
-
   /**
-   * A plugin page on a face with its own customClay has to hide its rows and hand the builder its
-   * sources as well as run the face's code, or the location rows stay showing while the plugin is
-   * picked. The face's code goes last, so it can still change a row after the framework has.
+   * A plugin page on a face with its own customClay has to hide its rows as well as run the face's
+   * code, or the location rows stay showing while the plugin is picked. The face's code goes last, so
+   * it can still change a row after the framework has.
    */
-  test('runs the show and hide, the plugin sources, and then the face\'s customClay on a plugin page', () => {
+  test('runs the show and hide and then the face\'s customClay on a plugin page', () => {
     const customClay = function () {
       document.title = 'face page code';
     };
@@ -2002,11 +1888,10 @@ describe('startPebbleApp settings page hooks', () => {
 
     openSettings(buildConfig({ location: {}, weather: {} }), [pageFeature((config) => pluginSourcePage(config, inputs))], customClay);
 
-    const result = partPlaces(PageClay.opened[0].customFn, [dependentVisibility, builderPluginSources, customClay]);
+    const result = partPlaces(PageClay.opened[0].customFn, [dependentVisibility, customClay]);
 
     expect(result[0]).toBeGreaterThanOrEqual(0);
     expect(result[1]).toBeGreaterThan(result[0]);
-    expect(result[2]).toBeGreaterThan(result[1]);
   });
 
   /**
@@ -2161,41 +2046,14 @@ describe('startPebbleApp settings page hooks', () => {
     expect(PageClay.opened[0].config).toEqual([{ type: 'text', defaultValue: 'Intro' }, store]);
   });
 
-  /** An intro asking the wearer to dial in weather preferences over a page with no Weather section promises settings it does not have. */
-  test('takes the builder\'s intro back to its plain wording when a fold leaves no Weather section', () => {
-    const dropWeather = pageFeature((config) => {
-      dropRows(config, (item) => item.messageKey === 'WEATHER_PROVIDER' || item.messageKey === 'WEATHER_API_KEY' || item.type === 'text' && item.pluginSourceLead !== undefined);
-      return config;
-    });
-
-    openSettings(buildConfig({ weather: {}, intro: 'Set up your weather.', introWithoutWeather: 'Pick your look.' }), [dropWeather]);
-
-    const result = (PageClay.opened[0].config as ClayConfigItem[])[1];
-
-    expect(result).toEqual({ type: 'text', defaultValue: 'Pick your look.' });
-  });
-
-  /** The weather wording has to stay while the Weather section does, with the mark gone so it reaches the page as plain text. */
-  test('keeps the builder\'s weather intro when the fold leaves the Weather section', () => {
-    openSettings(buildConfig({ weather: {}, temperature: {}, intro: 'Set up your weather.', introWithoutWeather: 'Pick your look.' }), [pageFeature((config) => config.slice())]);
-
-    const result = (PageClay.opened[0].config as ClayConfigItem[])[1];
-
-    expect(result).toEqual({ type: 'text', defaultValue: 'Set up your weather.' });
-  });
-
-  /**
-   * A row no component can draw stops the page from opening at all, so the open falls back to the page
-   * without the features' rows. The wearer sees that page too, and an unsettled intro would promise
-   * weather settings over a page whose Weather section the start took off.
-   */
-  test('falls back to the page with its intro settled when a hook adds a type no component draws', () => {
+  /** A row no component can draw stops the page from opening at all, so the open falls back to the page without the features' rows. */
+  test('falls back to the page without the features\' rows when a hook adds a type no component draws', () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
-    const intro: ClayConfigItem = { type: 'text', defaultValue: 'Personalize your layout, dial in your weather preferences, and make this watchface your own.', introWithoutWeather: 'Personalize your layout and make this watchface your own.' };
+    const intro: ClayConfigItem = { type: 'text', defaultValue: 'Make this watchface your own.' };
 
     openSettings([intro], [pageFeature((config) => [...config, { type: 'layoutBuilder', messageKey: 'NEW' }])]);
 
-    expect(PageClay.opened[0].config).toEqual([{ type: 'text', defaultValue: 'Personalize your layout and make this watchface your own.' }]);
+    expect(PageClay.opened[0].config).toEqual([intro]);
     expect(warn).toHaveBeenCalledWith(expect.stringContaining('layoutBuilder'));
   });
 
@@ -2324,14 +2182,16 @@ describe('faceStart', () => {
 
   /** A start that read the face's own page would offer every provider while the manifest lists only some. */
   test('narrows the page every reader takes, and fills the provider default', () => {
-    const options = { settingsConfig: weatherPage() };
+    const page = weatherPage();
+    const picker = allItems(page).find((item) => item.messageKey === 'WEATHER_PROVIDER') as ClayConfigItem;
 
-    const result = faceStart(options, faceProvidersFor({ weather: { offered: ['plugin', 'weatherapi'], needsKey: true } }));
+    picker.options = [...(picker.options || []), { label: 'Other', value: 'other' }];
 
-    expect(result.defaults.WEATHER_PROVIDER).toBe('weatherapi');
-    expect(result.providers).toEqual({ weather: ['plugin', 'weatherapi'] });
-    expect(options.settingsConfig).toEqual(weatherPage());
-    expect(allItems(result.options.settingsConfig).find((item) => item.messageKey === 'WEATHER_PROVIDER')?.options).toEqual([{ label: 'WeatherAPI.com', value: 'weatherapi' }]);
+    const result = faceStart({ settingsConfig: page }, faceProvidersFor({ weather: { offered: ['plugin', 'other'] } }));
+
+    expect(result.defaults.WEATHER_PROVIDER).toBe('other');
+    expect(result.providers).toEqual({ weather: ['plugin', 'other'] });
+    expect(allItems(result.options.settingsConfig).find((item) => item.messageKey === 'WEATHER_PROVIDER')?.options).toEqual([{ label: 'Other', value: 'other' }]);
   });
 
   /**
@@ -2339,7 +2199,7 @@ describe('faceStart', () => {
    * make the phone look like it had its own and skip that restore.
    */
   test('leaves clay-settings unset on an empty phone', () => {
-    faceStart({ settingsConfig: weatherPage() }, faceProvidersFor({ weather: { offered: ['openmeteo'], needsKey: false } }));
+    faceStart({ settingsConfig: weatherPage() }, faceProvidersFor({ weather: { offered: ['openmeteo'] } }));
 
     const result = localStorage.getItem('clay-settings');
 
@@ -2424,7 +2284,7 @@ describe('startPebbleApp face providers', () => {
   test('hands every feature the lists the build wrote', () => {
     const contexts: Array<{ providers: unknown }> = [];
 
-    providerCode.current = faceProvidersFor({ weather: { offered: ['plugin', 'openmeteo'], needsKey: false } });
+    providerCode.current = faceProvidersFor({ weather: { offered: ['plugin', 'openmeteo'] } });
     app.startPebbleApp({ settingsConfig: ownPage(), features: [(context) => { contexts.push(context); return {}; }, (context) => { contexts.push(context); return {}; }] });
 
     const result = contexts.map((context) => context.providers);
@@ -2461,7 +2321,7 @@ describe('startPebbleApp face providers', () => {
    * a pass that dropped that select before the hooks ran would take away the choice the hook adds.
    */
   test('runs the page pass after every feature\'s page hook', () => {
-    providerCode.current = faceProvidersFor({ weather: { offered: ['plugin', 'openmeteo'], needsKey: false } });
+    providerCode.current = faceProvidersFor({ weather: { offered: ['plugin', 'openmeteo'] } });
     app.startPebbleApp({
       settingsConfig: ownPage(),
       features: [() => ({
@@ -2485,7 +2345,7 @@ describe('startPebbleApp face providers', () => {
    * it stays on the dropped provider while the phone shows another.
    */
   test('saves the settings a seed into an empty phone settled and sends them to the watch', () => {
-    providerCode.current = faceProvidersFor({ weather: { offered: ['openmeteo', 'weatherapi'], needsKey: true } });
+    providerCode.current = faceProvidersFor({ weather: { offered: ['openmeteo', 'weatherapi'] } });
     app.startPebbleApp({ settingsConfig: ownPage(), features: [] });
     pebble.fire('ready');
 
@@ -2504,7 +2364,7 @@ describe('startPebbleApp face providers', () => {
    */
   test('sends the launch settle to the watch once', () => {
     localStorage.setItem('clay-settings', JSON.stringify({ WEATHER_PROVIDER: 'owm' }));
-    providerCode.current = faceProvidersFor({ weather: { offered: ['openmeteo', 'weatherapi'], needsKey: true } });
+    providerCode.current = faceProvidersFor({ weather: { offered: ['openmeteo', 'weatherapi'] } });
     app.startPebbleApp({ settingsConfig: ownPage(), features: [] });
     pebble.fire('ready');
     pebble.fire('appmessage', { payload: { SETTINGS_REQUEST: WIRE_CAPS.SETTINGS_REQUEST_FRESH, SETTINGS_FRESH: 0 } });
@@ -2517,27 +2377,10 @@ describe('startPebbleApp face providers', () => {
     expect(result).toEqual([{ WEATHER_PROVIDER: 'openmeteo', SETTINGS_FRESH: 1 }]);
   });
 
-  /**
-   * The watch sends a key and its provider together. Filed under the provider the phone had on record,
-   * the key would later go out to the wrong service, and the watch would show INVALID KEY.
-   */
-  test('files a key the watch brings back under the provider it came with', () => {
-    localStorage.setItem('pf-provider-keys', JSON.stringify({ WEATHER_PROVIDER: { keys: {}, spare: '', owner: 'weatherapi' } }));
-    providerCode.current = faceProvidersFor({ weather: { offered: ['openmeteo', 'weatherapi'], needsKey: true } });
-    app.startPebbleApp({ settingsConfig: [...ownPage(), { type: 'input', messageKey: 'WEATHER_API_KEY' }], features: [] });
-    pebble.fire('ready');
-
-    pebble.fire('appmessage', { payload: { SETTINGS_REQUEST: WIRE_CAPS.SETTINGS_REQUEST_FULL, SETTINGS_FRESH: 0, WEATHER_PROVIDER: 'owm', WEATHER_API_KEY: 'owm-key' } });
-
-    const result = JSON.parse(localStorage.getItem('pf-provider-keys') as string).WEATHER_PROVIDER.keys;
-
-    expect(result).toEqual({ owm: 'owm-key' });
-  });
-
   /** A wiped watch's restore already carries the settled provider, and a second send of it would write flash for nothing. */
   test('sends a wiped watch the launch settle inside its restore alone', () => {
     localStorage.setItem('clay-settings', JSON.stringify({ WEATHER_PROVIDER: 'owm' }));
-    providerCode.current = faceProvidersFor({ weather: { offered: ['openmeteo', 'weatherapi'], needsKey: true } });
+    providerCode.current = faceProvidersFor({ weather: { offered: ['openmeteo', 'weatherapi'] } });
     app.startPebbleApp({ settingsConfig: ownPage(), features: [] });
     pebble.fire('ready');
 
@@ -2567,7 +2410,7 @@ describe('startPebbleApp face providers', () => {
      */
     test('sends the settled restore alone with the zones inside it', () => {
       localStorage.setItem('clay-settings', JSON.stringify({ WEATHER_PROVIDER: 'owm', CLOCK_TIMEZONE_1: london }));
-      providerCode.current = faceProvidersFor({ weather: { offered: ['openmeteo', 'weatherapi'], needsKey: true } });
+      providerCode.current = faceProvidersFor({ weather: { offered: ['openmeteo', 'weatherapi'] } });
       app.startPebbleApp({ settingsConfig: [...ownPage(), zoneRow], features: [] });
       pebble.answer = 'nack';
       pebble.fire('ready');
@@ -2586,7 +2429,7 @@ describe('startPebbleApp face providers', () => {
   /** A phone the settle left alone holds what the watch was last sent, and a send on every launch would wake the watch for nothing. */
   test('sends a watch with settings nothing when the launch settle left the phone alone', () => {
     localStorage.setItem('clay-settings', JSON.stringify({ WEATHER_PROVIDER: 'weatherapi' }));
-    providerCode.current = faceProvidersFor({ weather: { offered: ['openmeteo', 'weatherapi'], needsKey: true } });
+    providerCode.current = faceProvidersFor({ weather: { offered: ['openmeteo', 'weatherapi'] } });
     app.startPebbleApp({ settingsConfig: ownPage(), features: [] });
     pebble.fire('ready');
 
@@ -2599,7 +2442,7 @@ describe('startPebbleApp face providers', () => {
 
   /** A watch already in line has nothing to hear, and a send on every launch would wake it for nothing. */
   test('sends the watch nothing after a seed the settle left alone', () => {
-    providerCode.current = faceProvidersFor({ weather: { offered: ['openmeteo', 'weatherapi'], needsKey: true } });
+    providerCode.current = faceProvidersFor({ weather: { offered: ['openmeteo', 'weatherapi'] } });
     app.startPebbleApp({ settingsConfig: ownPage(), features: [] });
     pebble.fire('ready');
 
@@ -2612,7 +2455,7 @@ describe('startPebbleApp face providers', () => {
 
   /** A hook that throws is skipped, and the providers' own pass still takes away a picker left with one provider. */
   test('drops a one-provider picker when a feature\'s page hook throws', () => {
-    providerCode.current = faceProvidersFor({ weather: { offered: ['openmeteo'], needsKey: false } });
+    providerCode.current = faceProvidersFor({ weather: { offered: ['openmeteo'] } });
     app.startPebbleApp({ settingsConfig: ownPage(), features: [() => ({ page: () => { throw new Error('broken'); } })] });
 
     pebble.fire('showConfiguration');
@@ -2628,7 +2471,7 @@ describe('startPebbleApp face providers', () => {
     ['a one-provider dropdown', ['openmeteo']],
     ['the empty row the notes hang off', ['plugin']],
   ])('falls back to a page with the providers\' pass run on it, leaving no %s', (_name, offered) => {
-    providerCode.current = faceProvidersFor({ weather: { offered, needsKey: false } });
+    providerCode.current = faceProvidersFor({ weather: { offered } });
 
     app.startPebbleApp({ settingsConfig: ownPage(), features: [() => ({ page: (config) => [...config, { type: 'layoutBuilder', messageKey: 'NEW' }] })] });
     pebble.fire('showConfiguration');

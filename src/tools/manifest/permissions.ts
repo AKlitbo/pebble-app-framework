@@ -12,8 +12,8 @@
 import { ToolError } from '../shared/tool-error.ts';
 import { keyNames } from './message-keys.ts';
 import { pluginKindsOn } from './plugin-kinds.ts';
-import { FEATURE_KEYS, providerMode, providersOffered } from './providers.ts';
-import type { ProviderKind, ProviderLists } from './providers.ts';
+import { WEATHER_FEATURE_KEY, providerMode, providersOffered } from './providers.ts';
+import type { ProviderLists } from './providers.ts';
 
 /**
  * One usesPermissions entry, as the Pebble app reads it: a bare name, or a name with its arguments. An
@@ -22,8 +22,7 @@ import type { ProviderKind, ProviderLists } from './providers.ts';
 export type Permission = string | { name: string; parameters?: Record<string, string[]>; plugin?: string; reason?: string; required?: boolean };
 
 // each domain covers its subdomains on the phone, so open-meteo.com takes in api.open-meteo.com
-// OpenWeatherMap and WeatherAPI borrow the readings they lack from Open-Meteo, so every weather face lists it
-export const WEATHER_DOMAINS = ['open-meteo.com', 'openweathermap.org', 'weatherapi.com'];
+export const WEATHER_DOMAINS = ['open-meteo.com'];
 
 /**
  * The sites the settings page itself reaches. The location and time zone pickers search Open-Meteo
@@ -63,16 +62,16 @@ export function isPickerKey(key: string): boolean {
 }
 
 /**
- * A framework site list cut down to the sites a kind's listed providers call. It keeps the framework
+ * A framework site list cut down to the sites the listed weather providers call. It keeps the framework
  * list's order rather than the face's, so the order a face lists its providers in never changes the
  * manifest, and a face listing every provider gets the same list as one listing none.
  */
-function narrowed(all: string[], kind: ProviderKind, list: string[] | undefined): string[] {
+function narrowed(all: string[], list: string[] | undefined): string[] {
   if (list === undefined) {
     return all;
   }
 
-  const sites = new Set(providersOffered(kind, list).flatMap((provider) => provider.sites));
+  const sites = new Set(providersOffered(list).flatMap((provider) => provider.sites));
 
   return all.filter((site) => sites.has(site));
 }
@@ -267,7 +266,7 @@ function siteEntries(groups: { purpose: Purpose; sites: string[] }[], claimed: S
  */
 export function permissionsFor(messageKeys: unknown, declared: unknown, face: string, defines: Record<string, number> = {}, providers: ProviderLists = {}, capabilities: unknown = undefined): Permission[] {
   const keys = keyNames(messageKeys);
-  const weather = keys.has(FEATURE_KEYS.weather);
+  const weather = keys.has(WEATHER_FEATURE_KEY);
   // the build cannot see the settings page, since the phone builds it, so it goes by the keys a picker
   // saves under. a page that puts a locationsearch under any other key gets no site from here, and
   // the face lists open-meteo.com in its own usesPermissions, as the docs say. a plugin only weather
@@ -277,7 +276,7 @@ export function permissionsFor(messageKeys: unknown, declared: unknown, face: st
   const noLocationSearch = providerMode(providers.weather) === 'plugin';
   const picker = [...keys].some((key) => isPickerKey(key) && !(noLocationSearch && key === 'LOCATION_NAME'));
   const groups = [
-    { purpose: WEATHER_PURPOSE, sites: weather ? narrowed(WEATHER_DOMAINS, 'weather', providers.weather) : [] },
+    { purpose: WEATHER_PURPOSE, sites: weather ? narrowed(WEATHER_DOMAINS, providers.weather) : [] },
     { purpose: PICKER_PURPOSE, sites: picker ? PICKER_DOMAINS : [] },
   ];
   const generated: { name: string; reason: string; required: boolean }[] = [];

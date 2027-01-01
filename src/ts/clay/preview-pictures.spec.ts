@@ -14,10 +14,14 @@ import type { ClayConfigItem, ThemePreviewMap } from './types';
 // a theme with a day and a night shot per watch, the shape a platform-keyed manifest writes
 const BOTH = { emery: ['data:image/png;base64,ED', 'data:image/png;base64,EN'], gabbro: ['data:image/png;base64,GD', 'data:image/png;base64,GN'] };
 
-/** A theme picker row with the given previews. */
-function picker(previews: ClayConfigItem['previews'], previewsByKey?: string): ClayConfigItem {
-  return { type: 'themePreview', messageKey: 'APPEARANCE_THEME', label: 'Palette', options: [{ label: 'One', value: 0 }], previews, previewsByKey };
+/** A theme picker row with the given previews, which follow the scene picked above it. */
+function picker(previews: ClayConfigItem['previews']): ClayConfigItem {
+  return { type: 'themePreview', messageKey: 'APPEARANCE_THEME', label: 'Palette', options: [{ label: 'One', value: 0 }], previews, previewsByKey: 'APPEARANCE_SCENE' };
 }
+
+// one scene's cut of BOTH for each watch
+const EMERY = { '0': { '0': { emery: ['data:image/png;base64,ED', 'data:image/png;base64,EN'] } } };
+const GABBRO = { '0': { '0': { gabbro: ['data:image/png;base64,GD', 'data:image/png;base64,GN'] } } };
 
 afterEach(() => {
   vi.restoreAllMocks();
@@ -42,7 +46,7 @@ describe('picturesForWatch', () => {
 describe('takePreviewLoaders', () => {
   /** Clay rebuilds a function from its text, which loses the require inside it, so the function has to come off before Clay is built. */
   test('files a previews function under its picker\'s messageKey without calling it', () => {
-    const load = vi.fn((): ThemePreviewMap => ({ '0': BOTH }));
+    const load = vi.fn((): ThemePreviewMap => ({ '0': { '0': BOTH } }));
 
     const result = takePreviewLoaders([picker(load)]);
 
@@ -53,7 +57,7 @@ describe('takePreviewLoaders', () => {
 
   /** A face with plain previews keeps the page it always had, so its start is untouched. */
   test('hands back the same page when no previews is a function', () => {
-    const page = [picker({ '0': BOTH })];
+    const page = [picker({ '0': { '0': BOTH } })];
 
     const result = takePreviewLoaders(page);
 
@@ -75,35 +79,35 @@ describe('takePreviewLoaders', () => {
 describe('pageForWatch', () => {
   /** A previews function is how a face keeps the pictures out of every launch, so the open is where it runs. */
   test('calls the picker\'s previews function from the table and cuts what it hands back', () => {
-    const load = vi.fn((): ThemePreviewMap => ({ '0': BOTH }));
+    const load = vi.fn((): ThemePreviewMap => ({ '0': { '0': BOTH } }));
 
     const result = pageForWatch([picker({})], 'emery', { APPEARANCE_THEME: load });
 
     expect(load).toHaveBeenCalledTimes(1);
-    expect(result[0].previews).toEqual({ '0': { emery: ['data:image/png;base64,ED', 'data:image/png;base64,EN'] } });
+    expect(result[0].previews).toEqual(EMERY);
   });
 
   /** A feature's page hook can add a picker with a function of its own, which still loads as the page opens. */
   test('calls a previews function still sitting on the page', () => {
-    const load = vi.fn((): ThemePreviewMap => ({ '0': BOTH }));
+    const load = vi.fn((): ThemePreviewMap => ({ '0': { '0': BOTH } }));
 
     const result = pageForWatch([picker(load)], 'gabbro');
 
-    expect(result[0].previews).toEqual({ '0': { gabbro: ['data:image/png;base64,GD', 'data:image/png;base64,GN'] } });
+    expect(result[0].previews).toEqual(GABBRO);
   });
 
-  /** buildConfig cannot see inside a function, so an option missing its picture is warned about once the map loads. */
+  /** Nothing can see inside a function before it runs, so an option missing its picture is warned about once the map loads. */
   test('warns for an option the loaded map has no picture for', () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
 
-    pageForWatch([picker({})], 'emery', { APPEARANCE_THEME: () => ({ '1': BOTH }) });
+    pageForWatch([picker({})], 'emery', { APPEARANCE_THEME: () => ({ '0': { '1': BOTH } }) });
 
-    expect(warn).toHaveBeenCalledWith('the Palette picker has no picture for "One" (value 0)');
+    expect(warn).toHaveBeenCalledWith('the Palette picker under "0" has no picture for "One" (value 0)');
   });
 
-  /** Under previewsByKey the themes sit one level down, so the cut has to reach inside every scene's set. */
-  test('cuts inside each value of the other control under previewsByKey', () => {
-    const page = [picker({ '0': { '0': BOTH }, '1': { '0': BOTH } }, 'APPEARANCE_SCENE')];
+  /** The themes sit one level down, so the cut has to reach inside every scene's set. */
+  test('cuts inside each value of the other control', () => {
+    const page = [picker({ '0': { '0': BOTH }, '1': { '0': BOTH } })];
 
     const result = pageForWatch(page, 'gabbro');
 
@@ -113,20 +117,13 @@ describe('pageForWatch', () => {
     });
   });
 
-  /** A face passing plain previews keeps working, and its page gets the same cut. */
-  test('cuts a plain previews map as well', () => {
-    const result = pageForWatch([picker({ '0': BOTH, '1': ['data:image/png;base64,A'] })], 'gabbro');
-
-    expect(result[0].previews).toEqual({ '0': { gabbro: ['data:image/png;base64,GD', 'data:image/png;base64,GN'] }, '1': ['data:image/png;base64,A'] });
-  });
-
-  /** buildConfig puts the picker inside the Appearance section, so the walk has to reach into sections. */
+  /** A face puts the picker inside its Appearance section, so the walk has to reach into sections. */
   test('reaches a picker inside a section', () => {
-    const page: ClayConfigItem[] = [{ type: 'section', items: [{ type: 'heading', defaultValue: 'Appearance' }, picker({ '0': BOTH })] }];
+    const page: ClayConfigItem[] = [{ type: 'section', items: [{ type: 'heading', defaultValue: 'Appearance' }, picker({ '0': { '0': BOTH } })] }];
 
     const result = pageForWatch(page, 'emery');
 
-    expect(result[0].items?.[1].previews).toEqual({ '0': { emery: ['data:image/png;base64,ED', 'data:image/png;base64,EN'] } });
+    expect(result[0].items?.[1].previews).toEqual(EMERY);
   });
 
   /** A previews file that throws as it loads costs the picker its pictures, not the whole settings page. */
@@ -161,16 +158,16 @@ describe('settingsPageUrl', () => {
 
   /** The picker reads the watch from Clay's meta, so the cut has to read the same field or the two disagree. */
   test('cuts for the watch in Clay\'s meta', () => {
-    const { clay, written } = recordingClay('gabbro', [picker({ '0': BOTH })]);
+    const { clay, written } = recordingClay('gabbro', [picker({ '0': { '0': BOTH } })]);
 
     settingsPageUrl(clay, {});
 
-    expect((written[0] as ClayConfigItem[])[0].previews).toEqual({ '0': { gabbro: ['data:image/png;base64,GD', 'data:image/png;base64,GN'] } });
+    expect((written[0] as ClayConfigItem[])[0].previews).toEqual(GABBRO);
   });
 
   /** The next open may come from another watch, so Clay has to keep the uncut page between opens. */
   test('gives Clay its own page back once the URL is written', () => {
-    const page = [picker({ '0': BOTH })];
+    const page = [picker({ '0': { '0': BOTH } })];
     const { clay } = recordingClay('gabbro', page);
 
     settingsPageUrl(clay, {});

@@ -115,9 +115,9 @@ function refuseOutsidePackages(temp: string): void {
   }
 }
 
-/** Writes the files of a unit that is one face, listing the plugins given, with Prettier on for code-style. */
+/** Writes the files of a unit that is one face, listing the plugins given. */
 function writeUnit(unit: string, plugins: string[]): void {
-  const listed = Object.fromEntries(plugins.map((name) => [name, name === 'code-style' ? { prettier: true } : {}]));
+  const listed = Object.fromEntries(plugins.map((name) => [name, {}]));
 
   fs.writeFileSync(path.join(unit, 'paf.config.json'), JSON.stringify({ plugins: listed }, null, 2) + '\n');
   fs.writeFileSync(path.join(unit, 'package.json'), JSON.stringify({ name: 'fresh-unit', private: true, workspaces: ['paf', 'paf/plugins/*'] }, null, 2) + '\n');

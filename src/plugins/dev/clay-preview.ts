@@ -475,7 +475,6 @@ function watch(args: ClayPreviewArgs, paths: FacePaths, messageKeys: Record<stri
   };
 
   console.log('watching for changes. refresh the browser after each save.');
-  console.log('note: edits under clay/builder need `paf gen ' + args.face + ' clay` first.');
   watched.forEach((dir) => {
     fs.watch(dir, { recursive: true }, () => {
       if (timer) { clearTimeout(timer); }

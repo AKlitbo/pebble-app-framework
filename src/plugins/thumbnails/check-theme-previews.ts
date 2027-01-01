@@ -2,12 +2,11 @@
  * Checks that every face's committed theme-preview assets match its manifest and pictures.
  *
  * A re-shot screenshot or an edited manifest without a `paf gen <face> theme-previews` run ships a
- * picker showing old pictures. That holds for the main theme-previews.g.js and for each named map's
- * theme-previews-<name>.g.js alike. A path that is missing or is not a PNG means the manifest and the
- * files on disk disagree. A face that commits an asset no map in its manifest builds is reported too,
- * whether the manifest is gone or only the map, since the face would still ship it. A face with no Clay page,
- * one that draws its own settings page and keeps no inlined pictures in src/pkjs/clay, is passed over, since its manifest
- * is there for its own page's tools.
+ * picker showing old pictures, for each map's theme-previews-<name>.g.js. A path that is missing or is not
+ * a PNG means the manifest and the files on disk disagree. A face that commits an asset no map in its
+ * manifest builds is reported too, whether the manifest is gone or only the map, since the face would still
+ * ship it. A face that draws its own settings page is passed over, since its manifest is there for its own
+ * page's tools.
  *
  * paf check runs this from the unit when it lists the thumbnails plugin.
  */
@@ -29,7 +28,7 @@ export async function checkThemePreviews(): Promise<string[]> {
 
   for (const face of listFaceNames()) {
     await checkFace(face, problems, () => {
-      if (!hasClayPage(face, 'theme previews')) {
+      if (!hasClayPage(face)) {
         return;
       }
 

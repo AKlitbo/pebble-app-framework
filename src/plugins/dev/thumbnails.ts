@@ -1,14 +1,13 @@
 /**
- * Shoots a face's panel walk on the emulator and crops each panel into the picture the settings page's
- * layout builder shows for it, from WSL with the Pebble SDK installed.
+ * Shoots a face's panel walk on the emulator and crops each panel into the picture the settings page
+ * shows for it, from WSL with the Pebble SDK installed.
  *
  * The face's walk in the unit's paf.dev.config.json has to be a panel walk, which shows one panel a
  * step through the face's dev_show_panel hook. This takes a screenshot of each step, crops each one at
  * where the panels block says its size sits, and writes it to the face's resources/thumbnails/ as
  * `<panel>-<size>.png`, or for a walk with variants as `<variant>/<panel>-<size>.png`. It writes a picture
  * only when its pixels differ from the one already there, so a re-shoot that matches leaves the committed
- * file alone. Then it runs the thumbnails plugin's
- * generator, which `paf gen <face> thumbnails` runs, so the settings page carries the new pictures.
+ * file alone.
  *
  * Every step of the walk is shot whether or not it draws the same as another, since the shots are
  * matched to the walk by their place in it. So the build on the emulator has to walk the very steps the
@@ -18,7 +17,7 @@
  *
  * The crop runs on its own with --shots, against a folder of screenshots already taken, so it can be
  * checked without the emulator. A panel the panels block leaves out of the watch being shot has no step
- * there and gets no picture, so the one already on disk stays. --out writes the pictures to another folder and skips the generator.
+ * there and gets no picture, so the one already on disk stays. --out writes the pictures to another folder.
  *
  * Usage, from the unit that holds the face: paf tool <face> thumbnails [options]. USAGE below lists the
  * options.
@@ -26,7 +25,6 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { spawnSync } from 'node:child_process';
 import sharp, { type Sharp } from 'sharp';
 import { faceTargetNames } from '../../tools/manifest/build-manifests.ts';
 import { DEV_HEADER, harnessFingerprint, headerFingerprint, resolveWalk } from '../../tools/manifest/dev-header.ts';
@@ -34,7 +32,7 @@ import { pickedWalk, unitDevSwitches, type DevSwitches } from '../../tools/manif
 import { panelScreens, stepsOn, thumbnailFiles, type CropRect, type DevVariant, type PanelStep } from '../../tools/manifest/dev-walks.ts';
 import { faceDir } from '../../tools/shared/faces.ts';
 import { WORKSPACE } from '../../tools/shared/paths.ts';
-import { ToolError, exitCodeOf, reportFailure } from '../../tools/shared/tool-error.ts';
+import { ToolError, reportFailure } from '../../tools/shared/tool-error.ts';
 import { isMainScript } from '../../tools/shared/entry.ts';
 import { clearOut, emulatorIo, installFace, outFolder, pickTarget, shotName, type WalkIo } from './tap-walk.ts';
 
@@ -45,7 +43,7 @@ export const DEFAULT_SHOTS = '.tmp/thumbnail-shots';
 const USAGE = `usage: paf tool <face> thumbnails [options]
 
 Installs the face's dev build on the emulator, shoots its panel walk, crops each panel into
-resources/thumbnails/, and runs the thumbnails generator, from WSL with the Pebble SDK installed.
+resources/thumbnails/, from WSL with the Pebble SDK installed.
 Pick a panel walk for the face in the unit's paf.dev.config.json and build it with
 paf build <face> --dev first.
 
@@ -55,8 +53,7 @@ paf build <face> --dev first.
   --target=<target>   the build to install, for a face that ships several
   --shots=<folder>    crop the screenshots already in a folder rather than walking the emulator.
                       They are named shot_000.png, shot_001.png, and on, one a screen of the walk
-  --out=<folder>      write the pictures to a folder of their own rather than resources/thumbnails,
-                      and leave the generator alone
+  --out=<folder>      write the pictures to a folder of their own rather than resources/thumbnails
   -h, --help          print this`;
 
 /** What a thumbnails run was asked for. */
@@ -281,29 +278,6 @@ export function shootSteps(io: WalkIo, count: number): void {
   }
 }
 
-/** The thumbnails plugin's generator, beside this plugin in the unit's paf/plugins/. */
-function thumbnailsGenerator(): string {
-  return path.join(import.meta.dirname, '..', 'thumbnails', 'embed-thumbnails.ts');
-}
-
-/** Runs the thumbnails generator for the face, the way paf gen <face> thumbnails runs it. */
-function runGenerator(face: string): void {
-  const script = thumbnailsGenerator();
-
-  if (!fs.existsSync(script)) {
-    console.log(`>> the unit does not list the thumbnails plugin, so the settings page's copy was not rebuilt. List it and run paf gen ${face} thumbnails`);
-    return;
-  }
-
-  console.log(`>> paf gen ${face} thumbnails`);
-
-  const run = spawnSync(process.execPath, ['--disable-warning=MODULE_TYPELESS_PACKAGE_JSON', script, face], { cwd: WORKSPACE, stdio: 'inherit' });
-
-  if (run.status !== 0) {
-    throw new ToolError(`the thumbnails generator stopped. Fix what it names and run paf gen ${face} thumbnails`, exitCodeOf(run));
-  }
-}
-
 /**
  * The panel walk a face's switches pick: its steps, its variants, its sizes, and the fingerprint of what it shows.
  *
@@ -422,10 +396,6 @@ async function main(): Promise<void> {
     const shown = below === '' ? '.' : below.startsWith('..') ? out : below;
 
     console.log(`>> ${results.length} pictures in ${shown}/, ${moved} new or changed`);
-
-    if (args.out === null) {
-      runGenerator(args.face);
-    }
   } catch (error) {
     reportFailure(error);
   }

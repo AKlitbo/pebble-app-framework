@@ -37,7 +37,7 @@ import panelComponent from './panel-component';
 import kindsComponent from './kinds-component';
 import type { SourceEnvelope, WeatherPlugins } from './types';
 import type { AppUnits, ReadingUnits, WeatherMappingOptions } from './weather';
-import { getConfig, readText, readValue, watchSettings } from '../pkjs/settings-store';
+import { getConfig, readValue, watchSettings } from '../pkjs/settings-store';
 import { WEATHER_FALLBACK } from '../pkjs/providers';
 import type { FeatureHooks } from '../pkjs/feature';
 import weatherUtil from '../weather/util';
@@ -61,14 +61,6 @@ export const UNIT_KEYS = ['WEATHER_TEMPERATURE_UNIT'];
 export function fetchKeys(settingKeys: string[]): string[] {
   return settingKeys.filter((key) => !PROVIDER_KEYS.includes(key) && !UNIT_KEYS.includes(key));
 }
-
-/**
- * The weather providers that fetch nothing without an API key, which is every one but Open-Meteo. The
- * build's provider table says the same in its `needsKey` column, and a spec beside the table checks
- * the two agree. The list lives here rather than beside `WEATHER_FALLBACK`, since that file ships with
- * every weather face and only a face built with `PLUGIN_WEATHER` reads this.
- */
-export const KEYED_WEATHER_PROVIDERS: readonly string[] = ['owm', 'weatherapi'];
 
 /**
  * Where the phone keeps the last temperature unit the Pebble app gave. A new JS session sends its
@@ -464,18 +456,10 @@ export function createWeatherDriver(mapping: WeatherMapping): WeatherPlugins['dr
       // the watch keeps the face's default for a choice nobody ever made, so a restored default reads
       // as never saved and a plugin on the phone takes it, as on a fresh install. a wearer who saved the
       // default on purpose while a plugin was on offer moves onto the plugin after a reset, which costs
-      // less than every wearer who never chose being pinned to the default by every reset
+      // less than every wearer who never chose being pinned to the default by every reset. a restored
+      // plugin stays even when the phone lists nothing, since a disabled plugin reads the same as one
+      // removed, and the face then shows No Plugin, as the page says
       if (restored === String(defaults.WEATHER_PROVIDER || WEATHER_FALLBACK).toLowerCase()) {
-        delete config.WEATHER_PROVIDER;
-        return;
-      }
-
-      // a restored plugin stays even when the phone lists nothing, since a disabled plugin reads the
-      // same as one removed, and the page keeps a saved plugin with no plugins listed too. the face then
-      // shows No Plugin, as the page says. a keyed provider with no key on the phone would show No API
-      // Key where the face would otherwise show Open-Meteo weather, so it comes out and the choice reads
-      // as never saved
-      if (KEYED_WEATHER_PROVIDERS.includes(restored) && readText(config.WEATHER_API_KEY, '').trim() === '') {
         delete config.WEATHER_PROVIDER;
       }
     }

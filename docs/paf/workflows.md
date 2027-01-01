@@ -76,7 +76,7 @@ Dropping a plugin is the same in reverse. Its folder leaves `paf/plugins/` on th
 
 A unit's own generator with an `after` runs straight after the generator it names. One without `after` runs last. `paf` refuses a generator naming one nobody offers, or a ring of `after`s, and prints the names involved.
 
-A generator only runs under `all` on a face that holds the file or folder its `when` names, such as `frame/frame.config.json` for `background`. For a `when` under `src/pkjs/`, a face in a family also counts its core's matching folder under `core/pkjs/`, where a family keeps its shared Clay builder. A unit generator placed after `clay` still runs on a face with no Clay page, unless it has a `when` of its own.
+A generator only runs under `all` on a face that holds the file or folder its `when` names, such as `frame/frame.config.json` for `background`. For a `when` under `src/pkjs/`, a face in a family also counts its core's matching folder under `core/pkjs/`. A unit generator placed after another still runs on a face the other skips, unless it has a `when` of its own.
 
 `paf gen <face> <kind>` runs one generator whatever its `when` says, and passes on the arguments typed after it. Under `all` each generator gets the arguments its plugin set for it, such as every frame and every theme for `background`.
 

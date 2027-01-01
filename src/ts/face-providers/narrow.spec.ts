@@ -15,8 +15,6 @@ import { faceProvidersFor } from './narrow';
 import { locationSection, weatherSection } from '../pkjs/config-builder';
 import { heading, select } from '../pkjs/config-rows';
 import { collectDefaults } from '../pkjs/app';
-import { settingsSnapshot } from '../pkjs/settings-store';
-import { WEATHER_KEYS } from '../weather/feature';
 import type { ClayConfigItem } from '../clay/types';
 import type { SettlePages, WrittenProviders } from './narrow';
 
@@ -24,11 +22,25 @@ import type { SettlePages, WrittenProviders } from './narrow';
 const LEAD_LINE = 'Choose where your watch pulls its weather data.';
 
 /**
+ * The narrowing reads provider names off the picker, not off the provider table, so the builder's picker
+ * gets two more options here to narrow between.
+ */
+function withThreeProviders(section: ClayConfigItem): ClayConfigItem {
+  const picker = section.items?.find((item) => item.messageKey === 'WEATHER_PROVIDER');
+
+  if (picker) {
+    picker.options = [...(picker.options || []), { label: 'OpenWeatherMap', value: 'owm' }, { label: 'WeatherAPI.com', value: 'weatherapi' }];
+  }
+
+  return section;
+}
+
+/**
  * A page built the way a face with the builder's weather and location sections builds it, with a lead
  * line of its own over the Data Source.
  */
 function builderPage(): ClayConfigItem[] {
-  const weather = weatherSection({ weather: {}, temperature: {} }) as ClayConfigItem;
+  const weather = withThreeProviders(weatherSection({ weather: {}, temperature: {} }) as ClayConfigItem);
 
   weather.items?.splice(1, 0, { type: 'text', defaultValue: LEAD_LINE, pluginSourceLead: 'WEATHER_PROVIDER' });
 
@@ -40,12 +52,12 @@ function builderPage(): ClayConfigItem[] {
   ];
 }
 
-/** The builder's page for a face with weather and no temperature unit, so the picker and its key row are all the Weather card holds. */
+/** The builder's page for a face with weather and no temperature unit, so the picker is all the Weather card holds. */
 function noUnitPage(): ClayConfigItem[] {
   return [
     heading('Face'),
     locationSection({ location: {} }) as ClayConfigItem,
-    weatherSection({ weather: {} }) as ClayConfigItem,
+    withThreeProviders(weatherSection({ weather: {} }) as ClayConfigItem),
     { type: 'submit', defaultValue: 'Save' },
   ];
 }
@@ -99,13 +111,12 @@ function textsOf(page: ClayConfigItem[]): string[] {
   return rowsOf(page).filter((item) => item.type === 'text' || item.type === 'heading').map((item) => String(item.defaultValue));
 }
 
-/** The lists a face writes, with needsKey worked out the way the build does. */
+/** The lists a face writes, the way the build writes them. */
 function written(lists: Record<string, string[]>): WrittenProviders {
-  const keyed = ['owm', 'weatherapi'];
   const out: WrittenProviders = {};
 
   Object.keys(lists).forEach((kind) => {
-    out[kind as keyof WrittenProviders] = { offered: lists[kind], needsKey: lists[kind].some((name) => keyed.includes(name)) };
+    out[kind as keyof WrittenProviders] = { offered: lists[kind] };
   });
 
   return out;
@@ -173,27 +184,14 @@ describe('narrow with custom providers', () => {
     expect(warn).toHaveBeenCalledWith(expect.stringContaining('providers.weather lists weatherapi, but the WEATHER_PROVIDER picker has no option for it'));
   });
 
-  /** A key row with no keyed provider behind it asks the wearer for something nothing reads. */
-  test.each([
-    ['weather', ['openmeteo'], 'WEATHER_API_KEY', false],
-    ['weather', ['openmeteo', 'owm'], 'WEATHER_API_KEY', true],
-  ])('with %s %j keeps the key row: %s %s', (kind, list, key, expected) => {
-    const providers = faceProvidersFor(written({ [kind]: list }));
-
-    const result = rowWithKey(providers.narrow(builderPage()), key) !== undefined;
-
-    expect(result).toBe(expected);
-  });
-
   /** A face's own weather section, found by its key with no mark, has to narrow the way the builder's does. */
-  test('narrows a face\'s own weather section with a key row of its own', () => {
+  test('narrows a face\'s own weather section and keeps its own rows', () => {
     const providers = faceProvidersFor(written({ weather: ['openmeteo'] }));
 
     const result = providers.narrow(ownWeatherPage());
 
     expect(optionsOf(result, 'WEATHER_PROVIDER')).toEqual(['openmeteo']);
     expect(rowWithKey(result, 'WEATHER_PROVIDER')?.defaultValue).toBe('openmeteo');
-    expect(rowWithKey(result, 'WEATHER_API_KEY')).toBeUndefined();
     expect(rowWithKey(result, 'FACE_NOTE')).toBeDefined();
   });
 });
@@ -232,15 +230,6 @@ describe('narrow with the plugin alone', () => {
 
     expect(rowWithKey(result, 'CLOCK_TIMEZONE_1')).toBeDefined();
     expect(rowWithKey(result, 'LOCATION_NAME')).toBeUndefined();
-  });
-
-  /** A plugin only face declares no WEATHER_PROVIDER, so its page most often has no picker, and the notes still belong with the weather rows. */
-  test('puts the anchor in the key row\'s place on a page with no picker', () => {
-    const page: ClayConfigItem[] = [{ type: 'section', items: [heading('Weather'), { type: 'input', messageKey: 'WEATHER_API_KEY' }, { type: 'toggle', messageKey: 'WEATHER_TEMPERATURE_UNIT' }] }];
-
-    const result = faceProvidersFor(written({ weather: ['plugin'] })).narrow(page);
-
-    expect(result[0].items).toEqual([heading('Weather'), { type: 'text', pluginSourceRows: 'weather' }, { type: 'toggle', messageKey: 'WEATHER_TEMPERATURE_UNIT' }]);
   });
 
   /** With no picker and no key row, the notes still go with the weather rows rather than at the foot of the page. */
@@ -391,35 +380,13 @@ describe('settle', () => {
   });
 
   /**
-   * The first save from a page with no key row drops the saved key, and the weather feature read that
-   * as a changed setting and fetched again for nothing.
-   */
-  test('deletes a removed key row\'s value, so the first save changes no weather setting', () => {
-    const providers = faceProvidersFor(written({ weather: ['openmeteo'] }));
-    const pages = pagesFor(providers, builderPage());
-    const settings: Record<string, unknown> = { WEATHER_PROVIDER: 'openmeteo', WEATHER_API_KEY: 'abc', LOCATION_USE_GPS: false };
-
-    providers.settle(settings, pages);
-    localStorage.setItem('clay-settings', JSON.stringify(settings));
-
-    const before = settingsSnapshot(WEATHER_KEYS, pages.defaults);
-
-    // the page saves only the rows it holds, which no longer include the key row
-    localStorage.setItem('clay-settings', JSON.stringify({ WEATHER_PROVIDER: 'openmeteo', LOCATION_USE_GPS: false }));
-
-    const result = settingsSnapshot(WEATHER_KEYS, pages.defaults);
-
-    expect(result).toEqual(before);
-  });
-
-  /**
-   * A face that moved its weather to the plugin alone kept the old provider, key, and location saved.
+   * A face that moved its weather to the plugin alone kept the old provider and location saved.
    * The first save from the page dropped them all, which read as changed settings and forced a refetch.
    */
   test('deletes the saved values of a plugin only kind\'s custom rows, so the first save changes no setting', () => {
     const providers = faceProvidersFor(written({ weather: ['plugin'] }));
     const pages = pagesFor(providers, builderPage());
-    const settings: Record<string, unknown> = { WEATHER_PROVIDER: 'owm', WEATHER_API_KEY: 'abc', WEATHER_TEMPERATURE_UNIT: 1, LOCATION_USE_GPS: true, LOCATION_NAME: 'Paris' };
+    const settings: Record<string, unknown> = { WEATHER_PROVIDER: 'owm', WEATHER_TEMPERATURE_UNIT: 1, LOCATION_USE_GPS: true, LOCATION_NAME: 'Paris' };
     const onPage = new Set(rowsOf(pages.narrowed).map((item) => item.messageKey));
 
     const changed = providers.settle(settings, pages);
@@ -471,16 +438,6 @@ describe('page', () => {
 
     expect(rowWithKey(result, 'WEATHER_API_KEY')?.visibleWhen).toBeUndefined();
     expect(rowsOf(result).find((item) => item.defaultValue === 'Open-Meteo needs no key.')?.visibleWhen).toEqual({ key: 'WEATHER_PROVIDER', in: ['openmeteo'] });
-  });
-
-  /** The builder's key rows show only for a keyed provider, so a face listing one keyed provider alone would lose the key box it has to fill in. */
-  test('shows the builder\'s key rows for a face listing one keyed provider alone', () => {
-    const providers = faceProvidersFor(written({ weather: ['owm'] }));
-
-    const result = providers.page(providers.narrow(builderPage()));
-
-    expect(rowWithKey(result, 'WEATHER_API_KEY')).toBeDefined();
-    expect(rowWithKey(result, 'WEATHER_API_KEY')?.visibleWhen).toBeUndefined();
   });
 
   /** A Weather card whose one other row was the picker would stand empty under its heading once the picker goes. */

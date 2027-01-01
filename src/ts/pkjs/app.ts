@@ -15,19 +15,16 @@ import themePreviewComponent from '../clay/theme-preview-component';
 import hiddenStoreComponent from '../clay/hidden-store-component';
 import pageStyleComponent from '../clay/page-style-component';
 import dependentVisibility from '../clay/dependent-visibility';
-import providerKeysFn from '../clay/provider-keys-fn';
-import builderPluginSources from '../clay/builder-plugin-sources-fn';
 import { combineCustomFns, customClayShape } from '../clay/custom-fn';
 import { copyPage } from '../clay/copy-page';
 import { BORROWED_LOOKS, borrowLooks, componentName } from '../clay/looks';
 import { settingsPageUrl, takePreviewLoaders } from '../clay/preview-pictures';
 import type { PreviewLoaders } from '../clay/preview-pictures';
-import { rowTypes, settleIntro, typesWithoutComponent } from '../clay/rows';
+import { allItems, rowTypes, typesWithoutComponent } from '../clay/rows';
 import timezone from './timezone';
 import { createSendQueue } from './send-queue';
 import { createSettingsAsk } from './settings-ask';
 import { getConfig, readValue } from './settings-store';
-import { addProviderKeys, fileSavedRows, forgetOwners, hasKeyRows, keysForOpen, loadProviderKeys, mergeProviderKeys, recordOwners, saveProviderKeys, takePageKeys } from './provider-keys';
 import { WIRE_CAPS } from './wire';
 import { createSettingsHost, isHostRequest } from './settings-host';
 import type { HostOpened, SettingsHost } from './settings-host';
@@ -75,30 +72,28 @@ export const OLD_APP_PAGE = '<!doctype html><html lang="en"><head><meta charset=
  * @return A map from message key to default value.
  */
 export function collectDefaults(items: ClayConfigItem[]): Record<string, any> {
-  return items.reduce((defaults: Record<string, any>, item) => {
+  const defaults: Record<string, any> = {};
+
+  allItems(items).forEach((item) => {
     if (item.messageKey && item.defaultValue !== undefined) {
       defaults[item.messageKey] = item.defaultValue;
     }
+  });
 
-    if (item.items) {
-      Object.assign(defaults, collectDefaults(item.items));
-    }
-
-    return defaults;
-  }, {});
+  return defaults;
 }
 
 /**
  * Whether any item on the page, sections and their nested items included, is of one component type.
- * Clay builds the rows of a list that sits where a row goes, so a list is looked into, the way
- * rowTypes in clay/rows.ts walks it.
+ * Clay builds the rows of a list that sits where a row goes, so a list is looked into, as rowTypes
+ * does.
  *
  * @param items The Clay config items to walk.
  * @param type The component type name to look for, such as 'themePreview'.
  * @return True when any item carries that type.
  */
 export function usesComponent(items: ClayConfigItem[], type: string): boolean {
-  return items.some((item) => (Array.isArray(item) ? usesComponent(item, type) : item.type === type || (item.items ? usesComponent(item.items, type) : false)));
+  return rowTypes(items).includes(type);
 }
 
 /**
@@ -108,44 +103,25 @@ export function usesComponent(items: ClayConfigItem[], type: string): boolean {
  * @return True when any item depends on another's value for whether it shows.
  */
 export function hasVisibleWhen(items: ClayConfigItem[]): boolean {
-  return items.some((item) => item.visibleWhen !== undefined || (item.items ? hasVisibleWhen(item.items) : false));
-}
-
-/** Whether any row on a page carries the keys for its provider select. */
-function hasProviderKeys(items: ClayConfigItem[]): boolean {
-  return items.some((item) => item.providerKeys !== undefined || (item.items ? hasProviderKeys(item.items) : false));
+  return allItems(items).some((item) => item.visibleWhen !== undefined);
 }
 
 /**
- * The type of the plugin kinds row, `PLUGIN_KINDS_TYPE` in plugin-sources/kinds-component.ts. It is
+ * The type of the Plugin panel catalogue row, `PANEL_CATALOGUE_TYPE` in readings/plugin-panels.ts. It is
  * written out here because a value import of that folder would break a face built without plugin
- * defines, and app.spec.ts opens a page the plugin page really made, so the two cannot drift apart
- * unnoticed.
- */
-const PLUGIN_KINDS_ROW = 'pluginKinds';
-
-/**
- * The type of the Plugin panel catalogue row, `PANEL_CATALOGUE_TYPE` in readings/plugin-panels.ts, written out
- * for the same reason. Only a face's own settings page reads the row, and the build refuses Plugin panels on a
- * face without one, so no Clay component draws it.
+ * defines. Only a face's own settings page reads the row, and the build refuses Plugin panels on a face
+ * without one, so no Clay component draws it.
  */
 const PANEL_CATALOGUE_ROW = 'pluginPanelCatalogue';
 
 /**
  * The custom function Clay gets for one page. The framework's show and hide comes first when the
- * page has any visibleWhen row, then the key for each provider when a key row carries them, then the
- * sources a builder's plugin warnings read when the page has the plugin kinds row. The face's
- * customClay runs last, so the face's code can still change a row the framework showed or hid. A page
+ * page has any visibleWhen row. The face's customClay runs last, so the face's code can still change a row the framework showed or hid. A page
  * with none of them gets no custom function.
- *
- * The framework runs builderPluginSources on its own on every page with the plugin kinds row, so a
- * face never passes it.
  */
 function pageCustomFn(page: ClayConfigItem[], customClay: unknown): unknown {
   return combineCustomFns([
     { code: hasVisibleWhen(page) ? dependentVisibility : undefined, label: 'the framework\'s show and hide' },
-    { code: hasProviderKeys(page) ? providerKeysFn : undefined, label: 'the framework\'s key for each provider' },
-    { code: usesComponent(page, PLUGIN_KINDS_ROW) ? builderPluginSources : undefined, label: 'the framework\'s plugin sources for builders' },
     { code: customClay, label: 'the face\'s customClay' },
   ]);
 }
@@ -206,7 +182,7 @@ export function foldFeatures(config: ClayConfigItem[], features: FeatureHooks[])
 
 /** The page and the custom function an open goes back to when a fold cannot open. */
 export interface BuiltPage {
-  /** The face's page as faceStart's fallbackPage gives it, with its intro settled. */
+  /** The face's page as faceStart's fallbackPage gives it. */
   config: unknown[];
   /** The custom function Clay was built with. */
   customFn: unknown;
@@ -216,20 +192,16 @@ export interface BuiltPage {
  * Gets the Clay page ready to open, the way the phone does each time the wearer opens the settings.
  *
  * Each feature's configOpened runs first, while the old settings are still the saved ones. Then,
- * when any feature has a page hook or the page has an API key row, the page goes through
- * foldFeatures, each key row gets the key held for every provider of its select, and Clay gets the
- * result. Clay writes the page from clay.config and clay.customFn on every generateUrl, so both are
+ * when any feature has a page hook, the page goes through foldFeatures and Clay gets the result. Clay writes the page from clay.config and clay.customFn on every generateUrl, so both are
  * set here rather than building Clay again. The folds always start from the face's own page, which
  * the defaults and the settings restore also read. With neither the page is left as Clay built it.
  *
  * A feature can hand over the Clay components its page hook's rows need, as the plugin sources do
  * for their notes. Each one is registered for a page that uses it, and taken off again on an open
  * whose page does not, so a page without those rows never carries their code. The hidden store is
- * registered for a folded page that gains a hiddenStore row, and the builder's intro drops its
- * mention of weather when the fold leaves no Weather section. The custom function
- * is put together again on every open from that open's page, the framework's show and hide when it
- * has a visibleWhen row, the key for each provider when it has a key row, and then the face's
- * customClay, so no open keeps the one an earlier open needed. A fold that throws, or that needs a
+ * registered for a folded page that gains a hiddenStore row. The custom function is put together
+ * again on every open from that open's page, the framework's show and hide when it has a visibleWhen
+ * row and then the face's customClay, so no open keeps the one an earlier open needed. A fold that throws, or that needs a
  * component nothing registers, opens the page Clay was built with, since a settings page that will
  * not build is worse than one without the features' rows.
  *
@@ -246,21 +218,15 @@ export function prepareSettingsPage(clay: InstanceType<ClayConstructor>, options
 
   const settingsConfig = options.settingsConfig;
 
-  // a face whose features bring no page hook, and whose page has no API key row to keep a key per
-  // provider in, opens the page Clay was built with, untouched
-  if (!features.some((feature) => typeof feature.page === 'function') && !hasKeyRows(settingsConfig)) {
+  // a face whose features bring no page hook opens the page Clay was built with, untouched
+  if (!features.some((feature) => typeof feature.page === 'function')) {
     return;
   }
 
   const brought = features.reduce((all: unknown[], feature) => all.concat(Array.isArray(feature.components) ? feature.components : []), []);
 
   try {
-    const folded = settledPage(foldFeatures(settingsConfig, features));
-
-    // each key row opens with the key the phone holds for every provider of its select. the saved
-    // row is filed under the provider it belongs to first, and a saved key with no entry of its own
-    // is filed under the provider saved beside it
-    addProviderKeys(folded, keysForOpen(loadProviderKeys(localStorage), getConfig(), collectDefaults(settingsConfig), folded));
+    const folded = copyPage(foldFeatures(settingsConfig, features)) as ClayConfigItem[];
 
     fitComponents(clay, brought, folded);
 
@@ -356,22 +322,14 @@ const asBool = (value: any) => value === 1;
 function timezoneFieldsIn(items: ClayConfigItem[], messageKeys: any): Array<{ name: string; key: number }> {
   const fields: Array<{ name: string; key: number }> = [];
 
-  const walk = (list: ClayConfigItem[]) => {
-    list.forEach((item) => {
-      // an array key such as CLOCK_TZ[1] is looked up through its base name, the same as the restore
-      const key = item.type === 'locationsearch' && item.timeZone && item.messageKey ? keyIdFor(messageKeys, item.messageKey) : undefined;
+  allItems(items).forEach((item) => {
+    // an array key such as CLOCK_TZ[1] is looked up through its base name, the same as the restore
+    const key = item.type === 'locationsearch' && item.timeZone && item.messageKey ? keyIdFor(messageKeys, item.messageKey) : undefined;
 
-      if (key !== undefined) {
-        fields.push({ name: item.messageKey as string, key });
-      }
-
-      if (item.items) {
-        walk(item.items);
-      }
-    });
-  };
-
-  walk(items);
+    if (key !== undefined) {
+      fields.push({ name: item.messageKey as string, key });
+    }
+  });
 
   return fields;
 }
@@ -410,14 +368,12 @@ export function retimeSettings(dict: AppMessageDict, messageKeys: any, settingsC
  * Walks the settings page, sections included, and records the type of every item that has a
  * message key into the map passed in, keyed by message key name.
  */
-function itemTypes(items: ClayConfigItem[], into: Record<string, string> = {}): Record<string, string> {
-  items.forEach((item) => {
+function itemTypes(items: ClayConfigItem[]): Record<string, string> {
+  const into: Record<string, string> = {};
+
+  allItems(items).forEach((item) => {
     if (item.messageKey) {
       into[item.messageKey] = item.type;
-    }
-
-    if (item.items) {
-      itemTypes(item.items, into);
     }
   });
   return into;
@@ -427,16 +383,14 @@ function itemTypes(items: ClayConfigItem[], into: Record<string, string> = {}): 
  * How many decimal places each slider's step carries, keyed by message key name. Clay scales a
  * slider's value up by that many places on the way to the watch, so 1.5 on a step of 0.1 goes as 15.
  */
-function sliderPrecisions(items: ClayConfigItem[], into: Record<string, number> = {}): Record<string, number> {
-  items.forEach((item) => {
+function sliderPrecisions(items: ClayConfigItem[]): Record<string, number> {
+  const into: Record<string, number> = {};
+
+  allItems(items).forEach((item) => {
     if (item.type === 'slider' && item.messageKey && typeof item.step === 'number') {
       const decimals = String(item.step).split('.')[1];
 
       into[item.messageKey] = decimals ? decimals.length : 0;
-    }
-
-    if (item.items) {
-      sliderPrecisions(item.items, into);
     }
   });
   return into;
@@ -753,7 +707,7 @@ export function createClay(options: StartOptions): InstanceType<ClayConstructor>
   // sends the saved settings itself so every send goes through the one queue
   checkCustomClay(options.customClay);
 
-  const page = settledPage(options.settingsConfig);
+  const page = copyPage(options.settingsConfig) as ClayConfigItem[];
   const clay = new Clay(page, pageCustomFn(page, options.customClay), { autoHandleEvents: false });
 
   // the framework's rules for the whole page go ahead of the face's components, so a face's component
@@ -786,25 +740,10 @@ export function createClay(options: StartOptions): InstanceType<ClayConstructor>
 }
 
 /**
- * A copy of the page with the builder's intro settled for the rows it holds, as settleIntro does it.
- *
- * Every page the phone opens comes through here, the one Clay is built with, each fold, and the
- * fallback, so none of them mentions a Weather section it lost and Clay never sees the mark. The copy
- * leaves the face's own page as it was, mark and all, for the next open to settle again.
- */
-function settledPage(page: unknown[]): ClayConfigItem[] {
-  const copy = copyPage(page) as ClayConfigItem[];
-
-  settleIntro(copy);
-  return copy;
-}
-
-/**
  * The page a face's own settings page opens with, the one a Clay page would be built from on this open.
  *
- * It is the face's page folded through each feature's page hook, with its intro settled, as
- * prepareSettingsPage builds it for Clay.
- * No Clay components are involved, since the face's own app draws every row. A fold that throws
+ * It is the face's page folded through each feature's page hook, as prepareSettingsPage builds it for
+ * Clay. No Clay components are involved, since the face's own app draws every row. A fold that throws
  * opens the page Clay was built with, as a Clay page does, since a page with no rows from the
  * features is better than none. The settings host answers open with it, and the build's page probe
  * reads a face's choices and defaults from it.
@@ -816,7 +755,7 @@ function settledPage(page: unknown[]): ClayConfigItem[] {
  */
 export function ownSettingsPage(options: StartOptions, features: FeatureHooks[], built: BuiltPage): ClayConfigItem[] {
   try {
-    return settledPage(foldFeatures(options.settingsConfig, features));
+    return copyPage(foldFeatures(options.settingsConfig, features)) as ClayConfigItem[];
   } catch (error) {
     console.log('the features\' settings page threw, so the page opens without their rows: ' + error);
     return built.config as ClayConfigItem[];
@@ -890,8 +829,8 @@ export function faceStart(options: StartOptions, providers: FaceProviders | null
     : { options: own, defaults: collectDefaults(own.settingsConfig), providers: null, hooks: [], seedSettled: () => false, launchSettled: () => false, fallbackPage: (config: unknown[]) => config };
   const fallback = start.fallbackPage;
 
-  // the fallback is a page the phone opens too, so its intro is settled once its rows are final
-  return { ...start, fallbackPage: (config) => settledPage(fallback(config)), previewLoaders: taken.loaders };
+  // the fallback is a page the phone opens too, so it gets a copy Clay can change without reaching the face's page
+  return { ...start, fallbackPage: (config) => copyPage(fallback(config)) as ClayConfigItem[], previewLoaders: taken.loaders };
 }
 
 /**
@@ -925,17 +864,6 @@ function startPebbleApp(faceOptions: StartOptions): void {
 
   // the defaults declared in config.ts, with the provider defaults the face's list sets
   const DEFAULTS = start.defaults;
-
-  // whether the page has an API key row beside its provider select, so the phone keeps a key for each provider
-  const keyRows = hasKeyRows(settingsConfig);
-
-  // a key row saved with no owner on record is the provider's saved beside it, or the default's. it is
-  // recorded now, so a later launch whose list moves the default moves the row from it
-  const owners = keyRows ? recordOwners(loadProviderKeys(localStorage), getConfig(), DEFAULTS, settingsConfig) : null;
-
-  if (owners) {
-    saveProviderKeys(localStorage, owners);
-  }
 
   // the face's timezone fields, empty for a face that declares none
   const timezoneFields = timezoneFieldsIn(settingsConfig, messageKeys);
@@ -1113,9 +1041,6 @@ function startPebbleApp(faceOptions: StartOptions): void {
    * Keeps a face's own settings page's values over the saved settings, the way a Clay save keeps
    * them. Each value can come bare or wrapped as `{ value }`. The saved settings are merged first,
    * since the page can send only the keys it holds, and Clay's getSettings writes over everything.
-   *
-   * The build refuses a face's own page beside a weather provider that takes an API key, so no key row
-   * reaches here and nothing files a key under its provider.
    */
   function ownPageStore(sent: Record<string, unknown>): AppMessageDict {
     const merged: Record<string, any> = Object.assign({}, getConfig());
@@ -1268,18 +1193,7 @@ function startPebbleApp(faceOptions: StartOptions): void {
     // the seed runs once, into a phone with nothing saved, and the same way whether the page is open
     // or closed, so it is written once here
     const seedFromWatch = (from: any) => {
-      // the watch sends a key row and its provider together, so the provider it sends owns the row,
-      // whatever the phone recorded. the owner goes before the seed, since the settle in it moves
-      // the row from its owner when the watch brings back a provider the face no longer offers
-      if (keyRows) {
-        saveProviderKeys(localStorage, forgetOwners(loadProviderKeys(localStorage)));
-      }
-
       seedConfigFromWatch(messageKeys, from, settingsConfig, features);
-
-      if (keyRows) {
-        saveProviderKeys(localStorage, fileSavedRows(loadProviderKeys(localStorage), getConfig(), DEFAULTS, settingsConfig));
-      }
 
       // the watch sent back a value the face's providers list no longer allows, such as a provider
       // it dropped, and the settle changed it on the phone. the watch keeps what it was last sent, so
@@ -1412,21 +1326,11 @@ function startPebbleApp(faceOptions: StartOptions): void {
     // localStorage happens inside clay.getSettings, which pageSettings calls. some phones close the
     // page with a response that is not the settings at all, such as CANCELLED, and getSettings
     // throws on it. nothing was saved then, so there is nothing for a feature to refetch either
-    // the keys for every provider come back beside the settings, and Clay would send them to the
-    // watch under a key the face never declared, so they come out first
-    const taken = takePageKeys(event.response);
-
     try {
-      sendPageSettings(taken.response, false);
+      sendPageSettings(event.response, false);
     } catch (error) {
       console.error('settings: page closed without settings', error);
       return;
-    }
-
-    // the keys the page sent go over the ones held, and the saved key row files the picked provider's.
-    // a face with no key row keeps nothing, so its saves write nothing here
-    if (keyRows) {
-      saveProviderKeys(localStorage, fileSavedRows(mergeProviderKeys(loadProviderKeys(localStorage), taken.keys), getConfig(), DEFAULTS, settingsConfig));
     }
 
     // the save carries every setting, the ones the settle at launch changed included, so the settings

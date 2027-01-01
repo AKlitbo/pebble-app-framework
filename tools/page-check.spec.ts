@@ -19,7 +19,6 @@ import { PHONE_TEXTS } from '../src/ts/plugin-sources/phone.ts';
 import { STOCK_TEXTS } from '../src/ts/plugin-sources/stocks.ts';
 import { CRYPTO_TEXTS } from '../src/ts/plugin-sources/crypto.ts';
 import { READINGS_TEXTS } from '../src/ts/plugin-sources/readings.ts';
-import { PAGE_KEYS_FIELD } from '../src/ts/pkjs/provider-keys.ts';
 import { PANEL_TITLE_MARK, PLUGIN_KINDS_CLASS as PAGE_PLUGIN_KINDS_CLASS, PLUGIN_SUGGESTED_ATTRIBUTE as PAGE_PLUGIN_SUGGESTED_ATTRIBUTE, PLUGINS_OFF_TEXT as PAGE_PLUGINS_OFF_TEXT } from '../src/ts/plugin-sources/page.ts';
 import panel from '../src/ts/plugin-sources/panel.ts';
 import { KNOWN_PLUGINS, storeListing } from '../src/ts/plugin-sources/directory.ts';
@@ -580,7 +579,7 @@ describe('the scenario table', () => {
       ...(expected.order || []),
       ...Object.keys(expected.values || {}),
       ...[...(expected.textsAbove || []), ...(expected.textsBelow || [])].map((place) => place.key),
-    ]).concat((scenario.changes || []).map((change) => change.key), Object.keys(scenario.save || {}), Object.keys(scenario.saveNot || {})).filter((key) => key !== PAGE_KEYS_FIELD);
+    ]).concat((scenario.changes || []).map((change) => change.key), Object.keys(scenario.save || {}), Object.keys(scenario.saveNot || {}));
   }
 
   /**

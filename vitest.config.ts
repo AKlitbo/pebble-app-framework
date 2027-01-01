@@ -51,8 +51,7 @@ export default defineConfig({
       exclude: [
         '**/*.spec.ts',
         '**/*.d.ts',
-        // generated from the clay-components pieces which carry their own coverage
-        // counting the assembled copies would double-book them
+        // the generated files, which the specs of the generators that write them cover
         '**/*.g.js',
         '**/fixtures/**',
         // the helpers the specs share, which a default run only partly touches

@@ -95,7 +95,7 @@ describe('useSettingsRows', () => {
 describe('rowsShown', () => {
   /** The Weather Location section as the page reads it. */
   function locationCard() {
-    return readPage([locationSection({ location: { gpsDefault: true }, ownPage: true }) as ClayConfigItem], 'emery').sections[0];
+    return readPage([locationSection({ location: { gpsDefault: true } }) as ClayConfigItem], 'emery').sections[0];
   }
 
   /** A card the Settings page draws with no row showing stands as a Weather Location header over nothing. */

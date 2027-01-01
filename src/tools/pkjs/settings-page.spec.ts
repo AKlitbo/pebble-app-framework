@@ -36,7 +36,6 @@ import { pluginSourceDefaults } from '../manifest/providers.ts';
 import { NO_START, fillAppinfo } from '../manifest/feature-keys.ts';
 import { tempDir } from '../../ts/testing/temp-dir.ts';
 import { stubModuleLoad } from '../../ts/testing/module-load.ts';
-import { PAGE_KEYS_FIELD } from '../../ts/pkjs/provider-keys.ts';
 import {
   captureStart,
   forgetCompiled,
@@ -51,7 +50,6 @@ import {
   pageDefaults,
   pageFacts,
   platformsOf,
-  PAGE_ONLY_KEYS,
   sandboxFingerprint,
   settingsPageHeader,
   startFacts,
@@ -115,28 +113,6 @@ describe('a choice holding plugin picks', () => {
     const result = pageFacts([{ platform: 'emery', clay: { config: page } }]).controls.map((control) => control.pluginPicks);
 
     expect(result).toEqual([true, false]);
-  });
-});
-
-describe('the rows the phone adds that never reach the watch', () => {
-  /**
-   * The phone adds the hidden store for each provider's API key to every page with a key row, and
-   * takes it out of the save. Counted as a control, it would read as a key the face never declared
-   * and stop the build.
-   */
-  test('leaves the provider keys store out of the controls the build reads', () => {
-    const page = [{ type: 'hiddenStore', messageKey: PAGE_KEYS_FIELD, defaultValue: '' }];
-
-    const result = pageFacts([{ platform: 'emery', clay: { config: page } }]).controls;
-
-    expect(result).toEqual([]);
-  });
-
-  /** The phone code and the build each write the name out, so one that drifted would count the store again. */
-  test('names the same store the phone adds', () => {
-    const result = PAGE_ONLY_KEYS;
-
-    expect(result).toEqual([PAGE_KEYS_FIELD]);
   });
 });
 
@@ -1036,7 +1012,7 @@ describe('loading a face page', () => {
   test('reads the defaults of the page the phone opens', () => {
     const result = pageFacts(facePages).defaults;
 
-    expect(result).toMatchObject({ CALENDAR_POLL: '1', WEATHER_PROVIDER: '"openmeteo"', WEATHER_TEMPERATURE_UNIT: '0', LOCATION_USE_GPS: '0' });
+    expect(result).toMatchObject({ CALENDAR_POLL: '1', WEATHER_TEMPERATURE_UNIT: '0', LOCATION_USE_GPS: '0' });
   });
 
   /**

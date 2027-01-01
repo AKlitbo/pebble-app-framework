@@ -70,7 +70,7 @@ import { NO_START, fillAppinfo, type FaceStartFacts } from './feature-keys.ts';
 import { keyNames } from './message-keys.ts';
 import { checkOwnPermissions, permissionWarnings, permissionsFor, readOwn } from './permissions.ts';
 import { PLUGIN_KINDS, pluginKindsOn } from './plugin-kinds.ts';
-import { checkOwnPageProviders, checkProviderKeys, checkSelectKeys, pluginSourceDefaults, providerWarnings, readProviders, sentenceList } from './providers.ts';
+import { checkProviderKeys, checkSelectKeys, pluginSourceDefaults, readProviders, sentenceList } from './providers.ts';
 import type { Permission } from './permissions.ts';
 import type { ProviderLists } from './providers.ts';
 
@@ -617,7 +617,7 @@ export interface CheckedAppinfo extends AppinfoPrep {
   permissions: Permission[];
   /** The C defines the build writes as text, from pluginSourceDefaults. */
   textDefines: TextDefines;
-  /** What the build warns about and carries on past, from providerWarnings and permissionWarnings. */
+  /** What the build warns about and carries on past, from permissionWarnings. */
   warnings: string[];
 }
 
@@ -665,8 +665,8 @@ export function prepareAppinfo(config: Appinfo, face: string, unit: string = ROO
  * Reads and checks everything in a face's appinfo that every one of its targets shares.
  *
  * It stops on anything prepareAppinfo stops on, and on a key group declared in part or without the
- * keys it is read beside, a providers list the keys cannot back, a face's own settings page beside a
- * weather provider that takes an API key, Plugin panels with no own settings page, or a usesPermissions
+ * keys it is read beside, a providers list the keys cannot back, Plugin panels with no own settings
+ * page, or a usesPermissions
  * entry the face cannot build with. Every target gets the same answer, so it runs once per face. The
  * checks against the message keys need the keys the face's features bring, so the build runs them
  * after the phone build. A refusal at that point leaves each target's freshly compiled emit/ and its
@@ -689,10 +689,6 @@ export function checkAppinfo(config: Appinfo, face: string, unit: string = ROOT,
 
   checkMessageKeys(config.messageKeys, face, prep.defines, prep.providers);
 
-  if (config.settingsPage !== undefined) {
-    checkOwnPageProviders(prep.providers, config.messageKeys, face);
-  }
-
   // the builder that edits Plugin panels is a face's own page, and a Clay page cannot draw the
   // catalogue row they bring, so it would stop opening on the phone
   if (config.settingsPage === undefined && keyNames(config.messageKeys).has('READINGS_PANELS')) {
@@ -702,7 +698,7 @@ export function checkAppinfo(config: Appinfo, face: string, unit: string = ROOT,
   const permissions = permissionsFor(config.messageKeys, config.usesPermissions, face, prep.defines, prep.providers, config.capabilities);
   const textDefines = pluginSourceDefaults(prep.defines, prep.providers);
 
-  return { ...prep, permissions, textDefines, warnings: [...providerWarnings(prep.providers, face), ...permissionWarnings(config.messageKeys, face, prep.providers)] };
+  return { ...prep, permissions, textDefines, warnings: permissionWarnings(config.messageKeys, face, prep.providers) };
 }
 
 /**
@@ -872,10 +868,20 @@ export interface SettingsPage {
   entry: string;
   /** The folders and single files of pictures the page asks for by name, in the order the appinfo lists them. */
   assets: PageAsset[];
-  /** A module whose default export is a list of esbuild plugins the bundle uses, or null for none. */
+  /**
+   * A module whose default export is a list of esbuild plugins the bundle uses. Left out of the appinfo,
+   * it is the settings plugin's page-plugins.ts when the unit lists that plugin, and otherwise none.
+   */
   plugins: string | null;
   /** A tsconfig the bundle reads its JSX settings from, or null to use the one nearest the entry. */
   tsconfig: string | null;
+}
+
+/** The settings plugin's esbuild plugins for a page, or null for a unit that does not list the plugin. */
+function settingsPagePlugins(): string | null {
+  const file = path.join(ENGINE, 'plugins', 'settings', 'page-plugins.ts');
+
+  return fs.existsSync(file) ? file : null;
 }
 
 /** What an asset key can be, one name with no slash, so a served name splits back into prefix and file. */
@@ -960,7 +966,7 @@ export function readSettingsPage(appinfo: { settingsPage?: unknown; configPage?:
   return {
     entry: pagePath(page.entry, 'entry', dir, face, 'file'),
     assets: pageAssets(page.assets, dir, face),
-    plugins: page.plugins === undefined ? null : pagePath(page.plugins, 'plugins', dir, face, 'file'),
+    plugins: page.plugins === undefined ? settingsPagePlugins() : pagePath(page.plugins, 'plugins', dir, face, 'file'),
     tsconfig: page.tsconfig === undefined ? null : pagePath(page.tsconfig, 'tsconfig', dir, face, 'file'),
   };
 }

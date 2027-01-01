@@ -195,7 +195,6 @@ jobs:
         with:
           projects: |
             src/tsconfig.json
-            tsconfig.builder.json
             tsconfig.tools.json
             tsconfig.spec.json
             src/plugins/settings/tsconfig.settings.json

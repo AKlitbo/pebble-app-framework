@@ -1,7 +1,7 @@
 /**
  * A generic Clay settings-page builder.
  *
- * buildConfig stamps out the common sections (theme, date, weather, location, and
+ * buildConfig stamps out the common sections (date, weather, location, and
  * so on) from a small per-section description, so a plain face gets a settings page
  * without hand-assembling one. Each section is its own exported builder taking the
  * same description, so a face whose layout or theme picker needs its own sections in
@@ -9,8 +9,7 @@
  * starting point a copied face would reach for first.
  */
 
-import type { ClayConfigItem, ThemePreviewPictures } from '../clay/types';
-import { warnMissingPictures } from '../clay/preview-pictures';
+import type { ClayConfigItem } from '../clay/types';
 import { VIBE_OPTIONS, WIND_UNIT_OPTIONS } from './config-rows';
 import { goalRows, type GoalRowsOptions } from './goal-rows';
 import { appName } from '../app-name';
@@ -19,31 +18,13 @@ import { escapeHtml } from '../clay/escape-html';
 /** The per-section description a face hands buildConfig. Each section is optional.
  * Present means "include it", and its own fields tune it. */
 export interface ConfigBuilderOptions {
-  /**
-   * Whether the face draws its own settings page from the folded page, which shows no page title, no lead
-   * line, and no hint in an empty location search. The page then leaves all three out, so the phone hands
-   * the settings page less to read. Such a page keeps no key for each weather provider, so its Data Source
-   * offers only the providers that need no key, with no key row.
-   */
-  ownPage?: boolean;
   /** The page's title. Left out, it is the app's displayName from its appinfo, or Settings where the
    * build has not written one. */
   heading?: string;
   /** The lead line under the heading. Left out, the page gets the default one. */
   intro?: string;
-  /** The lead line for a page with no Weather section, including one the phone's folds leave without it,
-   * such as on a face whose weather comes from a plugin alone and that shows no unit. Left out, the
-   * lead line is the same either way. */
-  introWithoutWeather?: string;
-  /** previews shows a picture of the chosen theme under the dropdown, keyed by the option's value as
-   * a string, each a list of one or more pictures (such as a day and a night shot), or a map of such
-   * a list per platform so each watch shows its own shots. It comes from the file
-   * `paf gen <face> theme-previews` writes. It can also be a function that hands that map back, which
-   * the framework calls as the settings page opens, so the pictures only load then. Without it the
-   * picker is the plain select. */
-  theme?: { label?: string; description?: string; options?: Array<{ label: string; value: string | number }>; previews?: Record<string, ThemePreviewPictures> | (() => Record<string, ThemePreviewPictures>) };
-  /** Extra controls to sit inside the Appearance section, under the theme picker. For a setting
-   * that belongs with the look of the face rather than in a section of its own. */
+  /** Extra controls to sit inside the Appearance section, for a setting that belongs with the look of
+   * the face rather than in a section of its own. */
   appearanceItems?: ClayConfigItem[];
   /** Extra controls to sit inside the Clock section, under the time format. For a setting that
    * qualifies how the time itself is written. */
@@ -69,9 +50,8 @@ export interface ConfigBuilderOptions {
    * `vibe_goal` plays the buzz. */
   goals?: GoalRowsOptions;
   /** timeZone adds the alternate time zone picker to the Clock section, for a face with a second
-   * clock. It needs the CLOCK_TIMEZONE_1 key, and works with or without weather. timeZonePlaceholder
-   * replaces the hint shown in its empty box. */
-  clock?: { timeZone?: boolean; timeZonePlaceholder?: string };
+   * clock. It needs the CLOCK_TIMEZONE_1 key, and works with or without weather. */
+  clock?: { timeZone?: boolean };
   /** placeholder replaces the hint shown in the empty Manual Location box. */
   location?: { gpsDefault?: boolean; placeholder?: string };
   /** Adds the Data Source to the Weather section. description replaces the help line under it. link adds
@@ -85,7 +65,6 @@ export interface ConfigBuilderOptions {
   /** A marker that adds the wind speed unit to the Weather section, on WEATHER_WIND_UNIT. The watch
    * reads it through KNOWN_WIND_UNIT. */
   wind?: unknown;
-  battery?: { label?: string; description?: string };
   layoutSections?: ClayConfigItem[];
 }
 
@@ -119,16 +98,9 @@ const beatsDateOptions = [
   { 'label': '2026.0618.672 (yyyy.mmdd.beat)', 'value': '%Y.%m%d.{B}' },
 ];
 
-/** The weather providers that need no API key, so the key row hides for them. They are written out
- * rather than read from the feature, since this file is in every face's phone bundle. A spec checks
- * the list against the providers table. */
-const KEYLESS_WEATHER = ['openmeteo'];
-
-/** The providers the Data Source offers, in its order. */
+/** The providers the Data Source offers, in its order. The plugin source page adds the plugin. */
 const WEATHER_PROVIDERS = [
   { 'label': 'Open-Meteo (Free, No Key)', 'value': 'openmeteo' },
-  { 'label': 'OpenWeatherMap', 'value': 'owm' },
-  { 'label': 'WeatherAPI.com', 'value': 'weatherapi' },
 ];
 
 /** The help line under the weather's Data Source. */
@@ -150,48 +122,13 @@ const LOCATION_PLACEHOLDER = 'Search a city, e.g. Tokyo';
 const TIME_ZONE_PLACEHOLDER = 'e.g. Tokyo, UTC, or Europe/London';
 
 /**
- * The theme picker: rows with a picture beside each name when the face has previews, the plain
- * select otherwise. Either way the value saves under APPEARANCE_THEME with 0 as the default.
+ * The Appearance section: the face's own appearance controls, and the Quiet Time icon toggle when
+ * asked for.
  *
- * @param theme The theme section description, read for its label, description, options, and previews.
- * @return The picker item.
- */
-function themePicker(theme: NonNullable<ConfigBuilderOptions['theme']>): ClayConfigItem {
-  const picker: ClayConfigItem = {
-    'type': 'select',
-    'messageKey': 'APPEARANCE_THEME',
-    'label': theme.label || 'Theme',
-    'description': theme.description || 'The face\'s colours.',
-    'defaultValue': 0,
-    'options': theme.options,
-  };
-
-  const previews = theme.previews;
-
-  // a function only hands its pictures over as the page opens, so it is the picker whatever it holds,
-  // and its missing pictures are warned about once it has loaded them
-  if (typeof previews === 'function') {
-    return { ...picker, 'type': 'themePreview', 'previews': previews };
-  }
-
-  if (!previews || !Object.keys(previews).length) {
-    return picker;
-  }
-
-  warnMissingPictures(theme.options, previews, 'buildConfig: theme.previews');
-
-  return { ...picker, 'type': 'themePreview', 'previews': previews };
-}
-
-/**
- * The Appearance section: the theme picker when the face has one, its own appearance controls, and
- * the Quiet Time icon toggle when asked for.
+ * It always returns a section, so a face with no appearanceItems and no quietTime gets the heading
+ * alone. buildConfig leaves that out, and a face laying out its own page checks hasAppearance first.
  *
- * It always returns a section, so a face with no theme, no appearanceItems, and no quietTime gets the
- * heading alone. buildConfig leaves that out, and a face laying out its own page checks
- * hasAppearance first.
- *
- * @param options The per-section description, read for theme, appearanceItems, and quietTime.
+ * @param options The per-section description, read for appearanceItems and quietTime.
  * @return The section.
  */
 export function appearanceSection(options: ConfigBuilderOptions): ClayConfigItem {
@@ -202,11 +139,8 @@ export function appearanceSection(options: ConfigBuilderOptions): ClayConfigItem
         'type': 'heading',
         'defaultValue': 'Appearance',
       },
-      // a face that colours itself from individual pickers rather than a preset list omits
-      // theme entirely, and the section is then just its own appearanceItems
-      ...(options.theme ? [themePicker(options.theme)] : []),
-      // a face's own appearance controls sit with the theme picker rather than in a section
-      // of their own, because a section per setting reads as a longer page than it is
+      // a face's own appearance controls sit together here rather than in a section of their own,
+      // because a section per setting reads as a longer page than it is
       ...(options.appearanceItems || []),
       ...(options.quietTime ? [{
         'type': 'toggle',
@@ -220,14 +154,14 @@ export function appearanceSection(options: ConfigBuilderOptions): ClayConfigItem
 }
 
 /**
- * Whether the Appearance section has anything to show: a theme picker, at least one of the face's own
- * appearance controls, or the Quiet Time icon toggle.
+ * Whether the Appearance section has anything to show: at least one of the face's own appearance
+ * controls, or the Quiet Time icon toggle.
  *
- * @param options The per-section description, read for theme, appearanceItems, and quietTime.
+ * @param options The per-section description, read for appearanceItems and quietTime.
  * @return True when appearanceSection would hold more than its heading.
  */
 export function hasAppearance(options: ConfigBuilderOptions): boolean {
-  return Boolean(options.theme || options.appearanceItems?.length || options.quietTime);
+  return Boolean(options.appearanceItems?.length || options.quietTime);
 }
 
 /**
@@ -287,9 +221,9 @@ function dateDefault(date: NonNullable<ConfigBuilderOptions['date']>): string | 
   return date.options && date.options.length ? date.options[0].value : DEFAULT_DATE_FORMAT;
 }
 
-/** A location search's hint in its empty box, or nothing for a face that draws its own page. */
-function placeholderOf(options: ConfigBuilderOptions, placeholder: string): Partial<ClayConfigItem> {
-  return options.ownPage ? {} : { 'attributes': { 'placeholder': placeholder } };
+/** A location search's hint in its empty box. */
+function placeholderOf(placeholder: string): Partial<ClayConfigItem> {
+  return { 'attributes': { 'placeholder': placeholder } };
 }
 
 /**
@@ -347,7 +281,7 @@ export function clockSection(options: ConfigBuilderOptions): ClayConfigItem {
       'timeZone': true,
       'label': 'Alternate Time Zone',
       'description': 'Sets the time shown by the alternate time zone readout. Search a city, a zone name such as Europe/London, or type UTC or an offset like UTC+05:30.',
-      ...placeholderOf(options, options.clock.timeZonePlaceholder || TIME_ZONE_PLACEHOLDER),
+      ...placeholderOf(TIME_ZONE_PLACEHOLDER),
     });
   }
 
@@ -369,14 +303,14 @@ export function clockSection(options: ConfigBuilderOptions): ClayConfigItem {
 }
 
 /**
- * The Health section: what the steps readout shows, the battery readout, and the daily goals, each when
- * asked for. A face that shows none of them gets no section, and so declares no health keys.
+ * The Health section: what the steps readout shows and the daily goals, each when asked for. A face that
+ * shows neither gets no section, and so declares no health keys.
  *
- * @param options The per-section description, read for steps, battery, and goals.
+ * @param options The per-section description, read for steps and goals.
  * @return The section, or null for a face that asks for none of them.
  */
 export function healthSection(options: ConfigBuilderOptions): ClayConfigItem | null {
-  if (!options.steps && !options.battery && !options.goals) {
+  if (!options.steps && !options.goals) {
     return null;
   }
 
@@ -385,13 +319,12 @@ export function healthSection(options: ConfigBuilderOptions): ClayConfigItem | n
   // when the steps control is the only thing in this section and it is filtered out, the heading
   // goes with it. a lone section title with nothing under it reads as a control that failed to
   // load rather than one that does not apply
-  const healthHeadingCapabilities = steps.capabilities && !options.battery && !options.goals ? steps.capabilities : undefined;
+  const healthHeadingCapabilities = steps.capabilities && !options.goals ? steps.capabilities : undefined;
 
   const healthItems: ClayConfigItem[] = [
     {
       'type': 'heading',
-      // with only the battery control the section is titled for it
-      'defaultValue': options.steps || options.goals ? 'Health' : 'Battery',
+      'defaultValue': 'Health',
       ...(healthHeadingCapabilities ? { 'capabilities': healthHeadingCapabilities } : {}),
     },
   ];
@@ -409,21 +342,6 @@ export function healthSection(options: ConfigBuilderOptions): ClayConfigItem | n
         { 'label': 'Distance (Kilometres)', 'value': 2 },
       ],
       ...(steps.capabilities ? { 'capabilities': steps.capabilities } : {}),
-    });
-  }
-
-  if (options.battery) {
-    healthItems.push({
-      'type': 'select',
-      'messageKey': 'BATTERY_DISPLAY',
-      'label': options.battery.label || 'Battery',
-      'description': options.battery.description || 'What the battery readout shows.',
-      'defaultValue': 0,
-      'options': [
-        { 'label': 'Icon + Percent', 'value': 0 },
-        { 'label': 'Icon Only', 'value': 1 },
-        { 'label': 'Percent Only', 'value': 2 },
-      ],
     });
   }
 
@@ -487,7 +405,7 @@ export function locationSection(options: ConfigBuilderOptions): ClayConfigItem |
       'label': 'Manual Location',
       'description': 'The city for the weather when GPS is off or cannot find you.',
       'pluginSourceHides': 'WEATHER_PROVIDER',
-      ...placeholderOf(options, options.location.placeholder || LOCATION_PLACEHOLDER),
+      ...placeholderOf(options.location.placeholder || LOCATION_PLACEHOLDER),
     },
   ];
 
@@ -498,13 +416,12 @@ export function locationSection(options: ConfigBuilderOptions): ClayConfigItem |
 }
 
 /**
- * The Weather section: the Data Source with its API key row, then the temperature unit, the wind speed
- * unit, and the face's weatherItems, each when asked for. A face's own page gets no key row.
+ * The Weather section: the Data Source, then the temperature unit, the wind speed unit, and the face's
+ * weatherItems, each when asked for.
  *
  * The Data Source comes first, since it shows and hides the rows under it.
  *
- * @param options The per-section description, read for ownPage, weather, temperature, wind, and
- *   weatherItems.
+ * @param options The per-section description, read for weather, temperature, wind, and weatherItems.
  * @return The section, or null for a face that asks for none of the Data Source and the units.
  */
 export function weatherSection(options: ConfigBuilderOptions): ClayConfigItem | null {
@@ -520,15 +437,13 @@ export function weatherSection(options: ConfigBuilderOptions): ClayConfigItem | 
   ];
 
   if (options.weather) {
-    // a face's own settings page keeps no key for each provider, and the build refuses a provider that
-    // takes one there, so its Data Source offers the providers that need no key and has no key row
     const source: ClayConfigItem & { link?: { label: string; url: string } } = {
       'type': 'select',
       'messageKey': 'WEATHER_PROVIDER',
       'label': 'Data Source',
       'description': options.weather.description || WEATHER_HELP,
       'defaultValue': 'openmeteo',
-      'options': WEATHER_PROVIDERS.filter((provider) => !options.ownPage || KEYLESS_WEATHER.includes(provider.value)),
+      'options': WEATHER_PROVIDERS,
     };
 
     if (options.weather.link) {
@@ -536,22 +451,6 @@ export function weatherSection(options: ConfigBuilderOptions): ClayConfigItem | 
     }
 
     weatherItems.push(source);
-  }
-
-  if (options.weather && !options.ownPage) {
-    weatherItems.push({
-      'type': 'input',
-      'messageKey': 'WEATHER_API_KEY',
-      'label': 'API Key',
-      'pluginSourceHides': 'WEATHER_PROVIDER',
-      // hidden only for a provider known to need no key, so a blank or unknown choice still shows it
-      'visibleWhen': { 'key': 'WEATHER_PROVIDER', 'notIn': [...KEYLESS_WEATHER] },
-      'description': 'Grab a free key from your chosen provider and paste it here.',
-      'attributes': {
-        'placeholder': 'Paste your private API key here...',
-        'maxlength': 64,
-      },
-    });
   }
 
   // a plugin's weather comes in the plugin's own units, so the unit rows hide while one is picked
@@ -591,28 +490,11 @@ export function weatherSection(options: ConfigBuilderOptions): ClayConfigItem | 
 /**
  * The lead line under the page heading: the face's own intro, or the default.
  *
- * A face that passes introWithoutWeather gets it in place of the intro on a page with no Weather
- * section, from weather, temperature, or wind. A fold can take that section off later, such as on a
- * face whose weather comes from a plugin alone and that shows no unit, so a page with one carries both,
- * and the phone settles it on every page it opens.
- *
- * @param options The per-section description, read for intro, introWithoutWeather, and the Weather
- *   section's fields.
+ * @param options The per-section description, read for intro.
  * @return The text row.
  */
 function introRow(options: ConfigBuilderOptions): ClayConfigItem {
-  const intro = options.intro || DEFAULT_INTRO;
-  const withoutWeather = options.introWithoutWeather;
-
-  if (!withoutWeather) {
-    return { 'type': 'text', 'defaultValue': intro };
-  }
-
-  if (!weatherSection(options)) {
-    return { 'type': 'text', 'defaultValue': withoutWeather };
-  }
-
-  return { 'type': 'text', 'defaultValue': intro, 'introWithoutWeather': withoutWeather };
+  return { 'type': 'text', 'defaultValue': options.intro || DEFAULT_INTRO };
 }
 
 /**
@@ -636,22 +518,19 @@ function headingText(options: ConfigBuilderOptions): string {
  * It is the section builders above in their usual order, for a face that wants the whole page. A
  * face that needs its own sections in between calls the builders it wants and lays them out itself.
  *
- * Some rows carry plugin source marks on every face. The weather's API key and unit rows, and the
- * Weather Location heading and its three rows, carry `pluginSourceHides`, naming `WEATHER_PROVIDER`.
+ * Some rows carry plugin source marks on every face. The weather's unit rows, and the Weather Location
+ * heading and its three rows, carry `pluginSourceHides`, naming `WEATHER_PROVIDER`.
  * Clay ignores the mark, so the page is unchanged on a face without plugin sources. On a face built
  * with them, the weather feature finds the `WEATHER_PROVIDER` select by its key, adds the Preferred
  * Source option to it, and hides those rows while it is picked.
  *
  * Top-level fields:
- *   ownPage               the face draws its own settings page, so the title, the lead paragraph, and the
- *                         location searches' hints are left out
  *   heading, intro        page title and lead paragraph (both optional). The default title is
  *                         the app's displayName, or Settings where the build wrote none
- *   introWithoutWeather   the lead paragraph for a page left with no Weather section
  *
  * Section objects (each section is customized through its own fields):
  *   appearanceItems [ClayConfigItem]            extra controls inside the Appearance section, which
- *                                               shows when there is a theme, one of these, or quietTime
+ *                                               shows when there is one of these or quietTime
  *   clockItems      [ClayConfigItem]            extra controls inside the Clock section
  *   weatherItems    [ClayConfigItem]            extra controls at the end of the Weather section
  *   bluetooth { description? }                   always shown
@@ -659,18 +538,13 @@ function headingText(options: ConfigBuilderOptions): string {
  *
  * Optional sections (present = included, omitted = excluded):
  *   steps       { label?, description?, capabilities? }  the steps control in the Health section
- *   battery     { label?, description? }         the battery readout control in the Health section
  *   goals       { heartRate?, distanceUnit?, alerts? }  the daily goals and the goal buzz in the
  *                                                   Health section. heartRate { description?,
  *                                                   capabilities? } adds the Heart Rate Limit.
  *                                                   distanceUnit { description? } and alerts
  *                                                   { description?, vibePicks?, custom? } are on
  *                                                   unless set to false
- *   theme       { label?, description?, options?, previews? }  the theme picker. options is the theme
- *                                                   list, and a picker given none has nothing to offer.
- *                                                   previews shows a picture beside each name, and
- *                                                   can be a function the page calls as it opens
- *   clock       { timeZone?, timeZonePlaceholder? }  adds the alternate time zone picker to the Clock section
+ *   clock       { timeZone? }                    adds the alternate time zone picker to the Clock section
  *   location    { gpsDefault?, placeholder? }    the GPS toggles and the manual city, which weather reads
  *   weather     { description?, link? }          adds the Data Source to the Weather section
  *   temperature {}                               marker, adds the unit dropdown to the Weather section
@@ -684,8 +558,8 @@ function buildConfig(options: ConfigBuilderOptions): ClayConfigItem[] {
   // with nothing for it that is the heading alone, which reads as a control that failed to load, so
   // it is left out here
   const config: ClayConfigItem[] = [
-    // a face's own page draws its own title and no lead line
-    ...(options.ownPage ? [] : [{ 'type': 'heading', 'defaultValue': headingText(options) }, introRow(options)]),
+    { 'type': 'heading', 'defaultValue': headingText(options) },
+    introRow(options),
     ...(hasAppearance(options) ? [appearanceSection(options)] : []),
     // face-specific sections (e.g. a layout and goals) sit after Appearance, or open the page without it
     ...(options.layoutSections || []),

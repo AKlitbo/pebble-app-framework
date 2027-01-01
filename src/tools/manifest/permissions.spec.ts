@@ -19,9 +19,9 @@ const TS = path.join(import.meta.dirname, '..', '..', 'ts');
 const NAMESPACE_HOST = 'www.w3.org';
 
 /** Every host a folder's sources call, providers and all, read off the URLs written in them. */
-function hostsCalledIn(folder: string): string[] {
+function hostsCalledIn(folder: string, skip: string[] = []): string[] {
   const dir = path.join(TS, folder);
-  const sources = fs.readdirSync(dir, { recursive: true, encoding: 'utf8' }).filter((file) => file.endsWith('.ts') && !file.endsWith('.spec.ts'));
+  const sources = fs.readdirSync(dir, { recursive: true, encoding: 'utf8' }).filter((file) => file.endsWith('.ts') && !file.endsWith('.spec.ts') && !skip.includes(path.basename(file, '.ts')));
   const hosts = sources.flatMap((file) => [...fs.readFileSync(path.join(dir, file), 'utf8').matchAll(/https?:\/\/([a-z0-9.-]+)/gi)].map((match) => match[1].toLowerCase()));
 
   return [...new Set(hosts)].filter((host) => host !== NAMESPACE_HOST);
@@ -60,7 +60,7 @@ describe('permissionsFor', () => {
 
     const result = permissionsFor(keys, undefined, 'face');
 
-    expect(result).toEqual([LOCATION, sitesEntry(['open-meteo.com', 'openweathermap.org', 'weatherapi.com'], WEATHER_REASON)]);
+    expect(result).toEqual([LOCATION, sitesEntry(['open-meteo.com'], WEATHER_REASON)]);
   });
 
   /**
@@ -113,7 +113,7 @@ describe('permissionsFor', () => {
 
     const result = permissionsFor(keys, undefined, 'face');
 
-    expect(result).toEqual([LOCATION, sitesEntry(['open-meteo.com', 'openweathermap.org', 'weatherapi.com'], 'To get the weather and search for places')]);
+    expect(result).toEqual([LOCATION, sitesEntry(['open-meteo.com'], 'To get the weather and search for places')]);
   });
 
   /** A face with no phone-side fetches gets an empty list, which the manifest then leaves out. */
@@ -208,11 +208,11 @@ describe('permissionsFor', () => {
 
   /** A face marking one of the providers' sites required has to win, or the site sits in two entries with two answers to required. */
   test('lets a face\'s own marked site take the place of the generated one', () => {
-    const own = [{ name: 'Internet', parameters: { domains: ['openweathermap.org'] }, reason: 'To get the weather from OpenWeatherMap', required: true }];
+    const own = [{ name: 'Internet', parameters: { domains: ['open-meteo.com'] }, reason: 'To get the weather from Open-Meteo', required: true }];
 
-    const result = permissionsFor(['WEATHER_REQUEST'], own, 'face', {}, { weather: ['owm'] });
+    const result = permissionsFor(['WEATHER_REQUEST'], own, 'face', {}, { weather: ['openmeteo'] });
 
-    expect(result).toEqual([LOCATION, sitesEntry(['open-meteo.com'], WEATHER_REASON), own[0]]);
+    expect(result).toEqual([LOCATION, own[0]]);
   });
 
   /**
@@ -267,15 +267,6 @@ describe('permissionsFor', () => {
 });
 
 describe('permissionsFor with a providers list', () => {
-  const weatherKeys = ['WEATHER_REQUEST'];
-
-  /** OWM borrows readings from Open-Meteo, so a face offering it alone that left Open-Meteo out would lose its UV, dew point, and forecast. */
-  test('asks a face offering OWM alone for Open-Meteo too, in the framework order', () => {
-    const result = permissionsFor(weatherKeys, undefined, 'face', {}, { weather: ['owm'] });
-
-    expect(result).toEqual([LOCATION, sitesEntry(['open-meteo.com', 'openweathermap.org'], WEATHER_REASON)]);
-  });
-
   /** A stock plugin fetches its own quotes, so a stock face still asking for the stock sites is the bug this catches. */
   test('asks a stock face for no Internet', () => {
     const result = permissionsFor(['STOCK_STRIP', 'STOCK_REQUEST'], undefined, 'face', { PLUGIN_STOCKS: 1 });
@@ -348,11 +339,12 @@ describe('permissionWarnings', () => {
 });
 
 describe('the site lists', () => {
-  /** A provider moved to a new host that the list does not cover fails every fetch to it once the wearer has plugins on. */
-  test.each([
-    ['weather', WEATHER_DOMAINS],
-  ])('cover every host a %s provider calls', (folder, domains) => {
-    const result = hostsCalledIn(folder).filter((host) => !covers(domains, host));
+  /**
+   * A provider moved to a new host that the list does not cover fails every fetch to it once the wearer has
+   * plugins on. OpenWeatherMap and WeatherAPI.com are read only by plugin apps, which list their own sites.
+   */
+  test('cover every host a weather provider calls', () => {
+    const result = hostsCalledIn('weather', ['owm', 'weatherapi']).filter((host) => !covers(WEATHER_DOMAINS, host));
 
     expect(result).toEqual([]);
   });

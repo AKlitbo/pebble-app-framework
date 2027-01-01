@@ -368,7 +368,7 @@ describe('openmeteo provider', () => {
     test('reports No Location when coords are missing', () => {
       const calls: string[] = [];
 
-      const result = run({ key: '', coords: null, fahrenheit: false }, routing({}, calls));
+      const result = run({ coords: null, fahrenheit: false }, routing({}, calls));
 
       expect(result.condition).toBe('NO LOCATION');
       expect(calls).toHaveLength(0);
@@ -584,7 +584,7 @@ describe('openmeteo provider', () => {
 
     /** The real coords path must still parse into a usable reading. */
     test('returns a usable reading for coordinates', async () => {
-      const result = await live({ key: '', coords: { lat: 51.5074, lon: -0.1278 }, fahrenheit: false });
+      const result = await live({ coords: { lat: 51.5074, lon: -0.1278 }, fahrenheit: false });
 
       expect(result.ok).toBe(true);
       expect(typeof result.temperature).toBe('number');

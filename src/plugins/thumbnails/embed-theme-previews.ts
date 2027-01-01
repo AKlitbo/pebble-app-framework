@@ -7,41 +7,26 @@
  * runs in a sandboxed config webview that cannot reach local files, so the pictures have to travel
  * as data URLs.
  *
- * Input:  resources/theme-previews.json  ->  { "<theme value>": "<png path>" | ["<png>", "<png>"], ... }
- * Output: src/pkjs/clay/theme-previews.g.js  ->  module.exports = { "<theme value>": [dataUrl, ...], ... }
+ * The manifest names a map under mapsByKey for each picker, one whose shots follow another control
+ * through previewsByKey. Each map holds keys, each value of that control mapped to a name, and
+ * previews, the picker's options. The options are read once per key, with {key} in each path swapped
+ * for that key's name, and each map is written to src/pkjs/clay/theme-previews-<name>.g.js, keyed first
+ * by the other control's value and then by the option's:
  *
- * A theme can carry one picture or a few (such as a day and a night shot), so a value is a path or a
- * list of paths. The output always holds a list, so the picker draws however many it is given side
- * by side.
+ *   { "mapsByKey": { "scene-palette": {
+ *     "keys": { "0": "beach", "1": "forest" },
+ *     "previews": { "0": { "emery": ["shots/{key}/emery_day.png", "shots/{key}/emery_night.png"] } } } } }
  *
- * A value can instead be a map keyed by platform, `{ "emery": <path|list>, "gabbro": <path|list> }`,
- * so a face shows a round watch its round shots and a rectangular one its own. The picker reads the
- * watch the page was opened from and draws that platform's list. A platform name has to be one Pebble
- * knows, so a typo stops the run rather than shipping a theme that shows nothing on that watch. The
- * output mirrors the shape, a list for a flat value and a map of lists for a platform-keyed one.
+ * An option carries one picture or a few (such as a day and a night shot), so a value is a path or a
+ * list of paths, and the output always holds a list. A value can instead be a map keyed by platform,
+ * so a face shows a round watch its round shots and a rectangular one its own. A platform name has to
+ * be one Pebble knows, so a typo stops the run rather than shipping a theme that shows nothing on that
+ * watch.
  *
- * A face with more than one picture picker names a map for each other picker. The manifest's maps
- * key holds a map per name, in the same shape as the manifest's own entries, and each is written to
- * src/pkjs/clay/theme-previews-<name>.g.js. Its mapsByKey key holds a map per name for a picker whose
- * shots follow another control through previewsByKey. Each of those is keyed first by that control's
- * value and then by the picker's, and written to the same kind of file. The entries outside both keys
- * are the main map, written to theme-previews.g.js. A manifest holding only named maps writes no main
- * file.
- *
- * A mapsByKey map can list its options once instead of once per value of the other control. It then
- * holds keys, each value of that control mapped to a name, and previews, the options in any shape a
- * map takes. The options are read once per key, with {key} in each path swapped for that key's name.
- * So the other control cannot use keys or previews as a value, since a map holding either is read
- * this way.
- *
- *   { "keys": { "0": "beach", "1": "forest" },
- *     "previews": { "0": { "emery": ["shots/{key}/emery_day.png", "shots/{key}/emery_night.png"] } } }
- *
- * The keys are the option values the picker carries, as strings, since JSON keys are strings and
- * Clay sends the value as one anyway. A path is relative to the face folder, and may climb out of it
- * with .. since the whole repo is checked out when this runs. JS lists an object's integer keys
- * smallest first and any other key in insertion order, so the values a picker uses come out smallest
- * first and the asset is the same however the manifest is ordered.
+ * The keys are the option values as strings, since JSON keys are strings and Clay sends the value as
+ * one anyway. A path is relative to the face folder, and may climb out of it with .. since the whole
+ * repo is checked out when this runs. JS lists an object's integer keys smallest first and any other
+ * key in insertion order, so the asset is the same however the manifest is ordered.
  *
  * Run: paf gen <face> theme-previews, or by hand with no face for every face with a manifest. It
  * reports what it encoded and throws if a path is missing or is not a PNG.
@@ -70,24 +55,23 @@ function clayDir(face: string): string {
 }
 
 /**
- * The file name one map is written to, theme-previews.g.js for the main map and
- * theme-previews-<name>.g.js for a named one.
+ * The file name a map is written to.
  *
- * @param name The map's name, or null for the main map.
- * @return The file name, with no folder.
+ * @param name The map's name.
+ * @return The file name, theme-previews-<name>.g.js, with no folder.
  */
-export function outName(name: string | null): string {
-  return name === null ? 'theme-previews.g.js' : `theme-previews-${name}.g.js`;
+export function outName(name: string): string {
+  return `theme-previews-${name}.g.js`;
 }
 
 /**
  * Where a face's generated theme-preview asset is written.
  *
  * @param face The face.
- * @param name The map's name, or null or left out for the main map.
+ * @param name The map's name.
  * @return The generated asset's path, under src/pkjs/clay/ in the face.
  */
-export function outFile(face: string, name: string | null = null): string {
+export function outFile(face: string, name: string): string {
   return path.join(clayDir(face), outName(name));
 }
 
@@ -110,7 +94,7 @@ function isMapName(name: string): boolean {
  * alone rather than reported as a map's leftover.
  *
  * @param face The face.
- * @return Each theme-previews.g.js and theme-previews-<name>.g.js file name, sorted.
+ * @return Each theme-previews-<name>.g.js file name, sorted.
  */
 export function committedOutNames(face: string): string[] {
   const dir = clayDir(face);
@@ -122,10 +106,6 @@ export function committedOutNames(face: string): string[] {
   return fs
     .readdirSync(dir)
     .filter((file) => {
-      if (file === outName(null)) {
-        return true;
-      }
-
       const match = file.match(/^theme-previews-(.+)\.g\.js$/);
 
       return match !== null && isMapName(match[1]);
@@ -136,17 +116,14 @@ export function committedOutNames(face: string): string[] {
 /** The platform names a platform-keyed value may use, the ones Pebble builds for. */
 export const KNOWN_PLATFORMS = ['emery', 'gabbro', 'chalk', 'basalt', 'aplite', 'diorite', 'flint'];
 
-/** The manifest keys that hold named maps rather than an option of the main map. */
-const MAP_KEYS = ['maps', 'mapsByKey'];
-
-/** What a path in a mapsByKey map that lists its options once writes for each key's name. */
+/** What a path in a map writes for each key's name. */
 const KEY_TOKEN = '{key}';
 
 /** {key} however it is spelt, with any capitals or spaces, so a near miss is caught rather than read as a folder name. */
 const ANY_KEY_TOKEN = /\{\s*key\s*\}/i;
 
-/** The two fields of a mapsByKey map that lists its options once. */
-const SHORT_FORM = ['keys', 'previews'];
+/** The two fields every map holds. */
+const MAP_FIELDS = ['keys', 'previews'];
 
 /**
  * One manifest entry: the option value as its string key, and its pictures.
@@ -158,15 +135,11 @@ export type PreviewEntry =
   | { value: string; kind: 'flat'; files: string[] }
   | { value: string; kind: 'byPlatform'; platforms: Array<{ platform: string; files: string[] }> };
 
-/**
- * One map the manifest describes, and the file it is written to.
- *
- * The main map has no name. A plain map carries its entries. A map for a picker with previewsByKey
- * carries a group of entries per value of the control it follows.
- */
-export type PreviewMap =
-  | { name: string | null; kind: 'plain'; entries: PreviewEntry[] }
-  | { name: string; kind: 'byKey'; groups: Array<{ key: string; entries: PreviewEntry[] }> };
+/** One map the manifest describes, by the name of the file it is written to, with a group of entries per value of the control it follows. */
+export interface PreviewMap {
+  name: string;
+  groups: Array<{ key: string; entries: PreviewEntry[] }>;
+}
 
 /** Validates one value's paths, a single path or a list of them, and hands them back as a list.
  * label says what the paths belong to, the value or a platform under it, so a bad one names the
@@ -187,10 +160,10 @@ function readPaths(picture: unknown, label: string, file: string): string[] {
       throw new ToolError(`${file}: a path for ${label} has to be relative to the face folder, not absolute`);
     }
 
-    // a mapsByKey map with keys swaps the name in before its paths get here, so a token left in a
-    // path sits where nothing swaps it and would be read as a folder called {key}
+    // a map swaps the name in before its paths get here, so a token left in a path is one the key's
+    // own name brought in, and would be read as a folder called {key}
     if (ANY_KEY_TOKEN.test(one)) {
-      throw new ToolError(`${file}: a path for ${label} holds ${one.match(ANY_KEY_TOKEN)?.[0]}, and ${KEY_TOKEN} only means something in a mapsByKey map that holds keys and previews`);
+      throw new ToolError(`${file}: a path for ${label} holds ${one.match(ANY_KEY_TOKEN)?.[0]} after its key's name went in`);
     }
   });
 
@@ -202,8 +175,8 @@ function isObject(value: unknown): value is Record<string, unknown> {
   return value !== null && typeof value === 'object' && !Array.isArray(value);
 }
 
-/** Reads one map's entries, each value to a path, a list of paths, or a map of either per platform.
- * where names the map in a message, empty for the main map. */
+/** Reads one group's entries, each value to a path, a list of paths, or a map of either per platform.
+ * where names the group in a message. */
 function readEntries(map: Record<string, unknown>, keys: string[], where: string, file: string): PreviewEntry[] {
   return keys.map((value): PreviewEntry => {
     const picture = map[value];
@@ -270,22 +243,17 @@ function pathsIn(value: unknown): string[] {
   return isObject(value) ? Object.keys(value).flatMap((field) => pathsIn(value[field])) : [];
 }
 
-/** Whether a map holds either field of the form that lists its options once. */
-function isShortForm(map: Record<string, unknown>): boolean {
-  return SHORT_FORM.some((field) => Object.prototype.hasOwnProperty.call(map, field));
-}
-
-/** Reads a mapsByKey map that lists its options once, as a group per key with that key's name in
- * every path. Each group is checked on its own, so a path the swap makes absolute is refused too. */
+/** Reads a map as a group per key with that key's name in every path. Each group is checked on its
+ * own, so a path the swap makes absolute is refused too. */
 function readKeyedGroups(map: Record<string, unknown>, name: string, file: string): Array<{ key: string; entries: PreviewEntry[] }> {
   if (!Object.prototype.hasOwnProperty.call(map, 'keys')) {
-    throw new ToolError(`${file}: the map "${name}" holds previews but no keys. Add keys, each value of the other control mapped to the name ${KEY_TOKEN} stands for`);
+    throw new ToolError(`${file}: the map "${name}" has no keys. Add keys, each value of the other control mapped to the name ${KEY_TOKEN} stands for`);
   }
 
-  const extra = Object.keys(map).filter((field) => SHORT_FORM.indexOf(field) === -1);
+  const extra = Object.keys(map).filter((field) => MAP_FIELDS.indexOf(field) === -1);
 
   if (extra.length) {
-    throw new ToolError(`${file}: the map "${name}" holds keys, so it holds keys and previews and nothing else, not ${extra.map((field) => `"${field}"`).join(', ')}`);
+    throw new ToolError(`${file}: the map "${name}" holds keys and previews and nothing else, not ${extra.map((field) => `"${field}"`).join(', ')}`);
   }
 
   const keys = map.keys;
@@ -297,7 +265,7 @@ function readKeyedGroups(map: Record<string, unknown>, name: string, file: strin
   const previews = map.previews;
 
   if (!isObject(previews) || !Object.keys(previews).length) {
-    throw new ToolError(`${file}: the map "${name}" holds keys, so it needs previews, an object naming at least one option`);
+    throw new ToolError(`${file}: the map "${name}" needs previews, an object naming at least one option`);
   }
 
   const paths = pathsIn(previews);
@@ -307,7 +275,7 @@ function readKeyedGroups(map: Record<string, unknown>, name: string, file: strin
     throw new ToolError(`${file}: a path in map "${name}" holds ${nearMiss}, which is not ${KEY_TOKEN}, so no name is swapped into it`);
   }
 
-  // without the token every key reads the same pictures, which is a map written out in full by mistake
+  // without the token every key reads the same pictures
   if (!paths.some((one) => one.indexOf(KEY_TOKEN) !== -1)) {
     throw new ToolError(`${file}: no path in map "${name}" holds ${KEY_TOKEN}, so every key would get the same pictures. Put ${KEY_TOKEN} where each key's name goes`);
   }
@@ -325,80 +293,20 @@ function readKeyedGroups(map: Record<string, unknown>, name: string, file: strin
   });
 }
 
-/** Reads the named maps under one of the manifest's map keys, checking each name and that each map
- * holds something. byKey reads each map as a group per value of the control it follows. */
-function readNamedMaps(section: unknown, key: string, byKey: boolean, file: string): PreviewMap[] {
-  if (!isObject(section)) {
-    throw new ToolError(`${file}: ${key} has to be an object of map name to map`);
-  }
-
-  // an empty block builds nothing and says nothing, and the check then reports every committed
-  // map file as one no map builds, which reads as a broken check rather than an empty block
-  if (!Object.keys(section).length) {
-    throw new ToolError(`${file}: ${key} has to name at least one map, or be left out`);
-  }
-
-  return Object.keys(section).map((name): PreviewMap => {
-    if (!MAP_NAME.test(name)) {
-      throw new ToolError(`${file}: the map name "${name}" under ${key} has to be lowercase letters and digits, with dashes between words, since it names the file the map is written to`);
-    }
-
-    if (!isMapName(name)) {
-      throw new ToolError(`${file}: the map name "${name}" under ${key} is component or ends in -component, so its file would end in -component.g.js, the name a Clay component's output takes. Give it another name`);
-    }
-
-    const map = section[name];
-
-    if (!isObject(map) || !Object.keys(map).length) {
-      throw new ToolError(`${file}: the map "${name}" under ${key} has to be an object naming at least one value`);
-    }
-
-    if (!byKey && isShortForm(map)) {
-      throw new ToolError(`${file}: the map "${name}" under ${key} holds keys or previews, the form that lists its options once, which only works under mapsByKey`);
-    }
-
-    if (!byKey) {
-      return { name: name, kind: 'plain', entries: readEntries(map, Object.keys(map), ` in map "${name}"`, file) };
-    }
-
-    if (isShortForm(map)) {
-      return { name: name, kind: 'byKey', groups: readKeyedGroups(map, name, file) };
-    }
-
-    const groups = Object.keys(map).map((group) => {
-      const inner = map[group];
-
-      if (!isObject(inner) || !Object.keys(inner).length) {
-        throw new ToolError(`${file}: "${group}" in map "${name}" has to be an object of option value to pictures, since ${key} maps are keyed first by the other control's value`);
-      }
-
-      return { key: group, entries: readEntries(inner, Object.keys(inner), ` under "${group}" in map "${name}"`, file) };
-    });
-
-    return { name: name, kind: 'byKey', groups: groups };
-  });
-}
-
 /**
  * Reads and validates the manifest text into the maps it describes, keeping the keys in the order JS
  * lists them, smallest integer first.
  *
- * The manifest parses as an object of option value to a path, a list of paths, or a map of a path or
- * list per platform. Those entries are the main map. Its maps and mapsByKey keys hold named maps of
- * the same entries, the second keyed first by another control's value, or listing its options once
- * under keys and previews. A value that is not any of those shapes, a path that is absolute, a
- * platform name Pebble does not build for, a map name that cannot be a file name, a key with an empty
- * name, or one name used twice is the author's mistake and stops the run naming the key. A single
- * path is normalised to a one-item list. Whether a file is there is left to encodePreviews, since
- * that is a separate thing from whether the manifest is well formed.
- *
- * A manifest with no maps or mapsByKey is the main map alone, written even when it is empty. One with
- * named maps carries a main map only when it has entries outside them, so a face whose every picker
- * has a named map gets no empty main file.
+ * The manifest parses as an object holding mapsByKey alone, a map per name, each holding keys and
+ * previews. A value that is not a path, a list of paths, or a map of either per platform, a path that
+ * is absolute, a platform name Pebble does not build for, a map name that cannot be a file name, or a
+ * key with an empty name is the author's mistake and stops the run naming it. A single path is
+ * normalised to a one-item list. Whether a file is there is left to encodePreviews, since that is a
+ * separate thing from whether the manifest is well formed.
  *
  * @param text The manifest's contents.
  * @param file The manifest's path, for the error message.
- * @return The main map first when there is one, then the plain maps, then the maps by key, each in manifest order.
+ * @return The maps, in manifest order.
  */
 export function readManifest(text: string, file: string): PreviewMap[] {
   let parsed: unknown;
@@ -410,40 +318,40 @@ export function readManifest(text: string, file: string): PreviewMap[] {
   }
 
   if (!isObject(parsed)) {
-    throw new ToolError(`${file} has to be a JSON object of option value to a picture path, a list of them, or a map per platform`);
+    throw new ToolError(`${file} has to be a JSON object holding mapsByKey`);
   }
 
-  const mainKeys = Object.keys(parsed).filter((key) => MAP_KEYS.indexOf(key) === -1);
-  const named = 'maps' in parsed || 'mapsByKey' in parsed;
-  const maps: PreviewMap[] = [];
+  const extra = Object.keys(parsed).filter((key) => key !== 'mapsByKey');
 
-  if (!named || mainKeys.length) {
-    maps.push({ name: null, kind: 'plain', entries: readEntries(parsed, mainKeys, '', file) });
+  if (extra.length) {
+    throw new ToolError(`${file} holds mapsByKey and nothing else, not ${extra.map((key) => `"${key}"`).join(', ')}. Give each picker a map under mapsByKey`);
   }
 
-  if ('maps' in parsed) {
-    maps.push(...readNamedMaps(parsed.maps, 'maps', false, file));
+  const section = parsed.mapsByKey;
+
+  // an empty block builds nothing and says nothing, and the check then reports every committed
+  // map file as one no map builds, which reads as a broken check rather than an empty block
+  if (!isObject(section) || !Object.keys(section).length) {
+    throw new ToolError(`${file}: mapsByKey has to be an object naming at least one map`);
   }
 
-  if ('mapsByKey' in parsed) {
-    maps.push(...readNamedMaps(parsed.mapsByKey, 'mapsByKey', true, file));
-  }
-
-  const seen = new Set<string>();
-
-  maps.forEach((map) => {
-    if (map.name === null) {
-      return;
+  return Object.keys(section).map((name): PreviewMap => {
+    if (!MAP_NAME.test(name)) {
+      throw new ToolError(`${file}: the map name "${name}" has to be lowercase letters and digits, with dashes between words, since it names the file the map is written to`);
     }
 
-    if (seen.has(map.name)) {
-      throw new ToolError(`${file}: the map "${map.name}" is under both maps and mapsByKey, and both would be written to ${outName(map.name)}`);
+    if (!isMapName(name)) {
+      throw new ToolError(`${file}: the map name "${name}" is component or ends in -component, so its file would end in -component.g.js, the name a Clay component's output takes. Give it another name`);
     }
 
-    seen.add(map.name);
+    const map = section[name];
+
+    if (!isObject(map) || !Object.keys(map).length) {
+      throw new ToolError(`${file}: the map "${name}" has to be an object holding keys and previews`);
+    }
+
+    return { name: name, groups: readKeyedGroups(map, name, file) };
   });
-
-  return maps;
 }
 
 /**
@@ -454,7 +362,7 @@ export type EncodedPreview =
   | { value: string; dataUrls: string[] }
   | { value: string; byPlatform: Array<{ platform: string; dataUrls: string[] }> };
 
-/** One encoded group of a map for a picker with previewsByKey: the other control's value and its previews. */
+/** One encoded group of a map: the other control's value and its previews. */
 export interface EncodedGroup {
   key: string;
   previews: EncodedPreview[];
@@ -482,24 +390,8 @@ const BANNER = [
 ];
 
 /**
- * Renders a plain map's asset source, rows in the order given so the file is stable across runs.
- *
- * @param previews Each value and its encoded data URLs, smallest key first.
- * @return The generated asset's full source text.
- */
-export function buildSource(previews: EncodedPreview[]): string {
-  const lines = [...BANNER];
-
-  previews.forEach((preview) => {
-    lines.push('  ' + JSON.stringify(preview.value) + ': ' + pictures(preview) + ',');
-  });
-  lines.push('};', '');
-  return lines.join('\n');
-}
-
-/**
- * Renders the asset source of a map for a picker with previewsByKey, a block per value of the control
- * it follows, rows in the order given so the file is stable across runs.
+ * Renders a map's asset source, a block per value of the control it follows, rows in the order given
+ * so the file is stable across runs.
  *
  * @param groups Each value of the other control and its previews, smallest key first.
  * @return The generated asset's full source text.
@@ -518,9 +410,9 @@ export function buildKeyedSource(groups: EncodedGroup[]): string {
   return lines.join('\n');
 }
 
-/** One asset a run would write: the map's name, null for the main map, its source, and how many values it encoded. */
+/** One asset a run would write: the map's name, its source, and how many values it encoded. */
 export interface BuiltFile {
-  name: string | null;
+  name: string;
   source: string;
   count: number;
 }
@@ -604,12 +496,6 @@ export function encodePreviews(face: string): BuiltPreviews {
   }
 
   const files = maps.map((map): BuiltFile => {
-    if (map.kind === 'plain') {
-      const previews = encodeEntries(map.entries, map.name === null ? '' : ` in map "${map.name}"`);
-
-      return { name: map.name, source: buildSource(previews), count: previews.length };
-    }
-
     const groups = map.groups.map((group) => ({ key: group.key, previews: encodeEntries(group.entries, ` under "${group.key}" in map "${map.name}"`) }));
     const count = groups.reduce((total, group) => total + group.previews.length, 0);
 
@@ -626,8 +512,8 @@ export function encodePreviews(face: string): BuiltPreviews {
  * @param face The face to build the theme-preview assets for.
  */
 export function build(face: string): void {
-  if (!hasClayPage(face, 'theme previews')) {
-    console.log(noClayPageLine(face, 'theme previews'));
+  if (!hasClayPage(face)) {
+    console.log(noClayPageLine(face));
     return;
   }
 

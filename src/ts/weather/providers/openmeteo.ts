@@ -274,9 +274,7 @@ function parseDaily(json: OpenMeteoResponse | null, phone: PhoneClock): DailyStr
 /**
  * Pulls the hourly and 7-day forecast strips out of an Open-Meteo response.
  *
- * Shared like parseExtras: the openmeteo provider parses it from its own
- * response, while owm/weatherapi feed a supplemental Open-Meteo response
- * through the same parser so every face gets the same forecast shape.
+ * Shared like parseExtras, so every caller gets the same forecast shape.
  *
  * @param json The Open-Meteo response to read the strips from, or null when there is none.
  * @return The hourly and daily forecast strips, each null on its own when the response has nothing usable.
@@ -411,7 +409,7 @@ function fetchForecast(opts: WeatherOpts, request: RequestFn, done: (forecast: F
  *
  * A zone name Open-Meteo does not know fails the whole request, so without the retry the reading,
  * the extras, or the forecast would go missing on every fetch. Every call to Open-Meteo goes
- * through here, including the ones OWM and WeatherAPI make for what their own APIs lack.
+ * through here.
  *
  * @param opts The weather request options, read for the zone.
  * @param urlFor Builds the query from the options, so the retry can build it again without the zone.

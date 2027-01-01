@@ -12,7 +12,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Added `phoneOnlyKeys` in `ts/pkjs/phone-only-keys.ts`, a feature that keeps the message keys it names off the watch on every save and restore, for hidden stores only the settings page reads.
 - Added `weather.description`, `weather.link`, and `weatherItems` to `buildConfig`'s options. `weather.description` replaces the help line under the Data Source, `weather.link` adds a button under it on a face's own settings page, and `weatherItems` adds the face's own rows at the end of the Weather section.
-- Added `ownPage` to `buildConfig`'s options, for a face that draws its own settings page. The page then leaves out its title, its lead line, and the hints in both location searches, which such a page never shows. Its Data Source offers only the weather providers that need no key, with no key row, since the build refuses any other on such a page.
 - Added `nightScheduleRows` in `ts/clay/night-schedule-rows.ts`, the mode select and two clocks that set when a face's night look takes over, with the face's own keys and defaults. The rows are worded in the face's `noun`, as "Swap Day & Night Layouts", and `defaults` starts them on Never from 21:00 to 07:00 unless the face gives its own. `NIGHT_MODE` gives the values `NightSchedMode` reads, and `HALF_HOURS` the clocks' steps.
 - Added the role switch for a face that swaps its look by day, night, and Quiet Time. `role_now` in `core/role/role.h` asks the night schedule and `role_pick` in one call. `role_switch.h` in `pebble/system/role/` holds the three byte `RoleSchedule`, its settings fields as `ROLE_SCHEDULE_FIELDS`, which take their defaults and counts from the settings page, and `role_switch_sync` and `role_switch_role`, which read the clock, the sun, and Quiet Time and track the role on show. `role_switch_quiet_moved` says when Quiet Time started or ended without the role moving, for a face whose readouts show it. `setup_code_numbers` in `core/role/setup_code.h` reads a saved look sent as text and refuses it whole when anything in it is wrong.
 - Added the HRV settings for a face with HRV panels. `hrvRows` in `ts/pkjs/hrv-rows.ts` builds the Heart Rate Variability rows, `HRV_SETTINGS_FIELDS` in `settings_catalog.h` keeps them in a face's four byte `HrvSettings` with the page's defaults and counts, and `hrv_choice_still_mg`, `hrv_choice_walk_steps`, and `hrv_choice_settle_gaps` in `health/hrv_choices.h` turn each pick into its number.
@@ -26,7 +25,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - **Breaking:** Unity and the host stubs for C specs moved from the repo's `tests/c/spec/` to `tools/c-spec/`, which ships, so a unit has them at `paf/tools/c-spec/`. Point a face's own spec build at `paf/tools/c-spec/unity` and `paf/tools/c-spec/host` rather than a framework clone. Its README gives the compile line.
 - The Weather section's line above the Data Source is now the select's own help line, and the select carries no `pluginSource` mark. The weather feature finds it by its `WEATHER_PROVIDER` key. A face that rewrote the row marked `pluginSourceLead` passes its words as `weather: { description }` to keep them.
+- A face's `settingsPage` that names no `plugins` now bundles with the settings plugin's `page-plugins.ts` when the unit lists that plugin. Take the line out of the appinfo.
 - `prepareSettingsPage` now keeps the features' rows on a page holding the Plugin panel catalogue row, which no Clay component draws. A spec that opens a face with its own settings page through Clay no longer needs a stand in component for `pluginPanelCatalogue`.
+
+#### Removed
+
+- **Breaking:** Removed the `"framework": { "family": "<name>" }` setting in a family's `package.json`. The C build always names a family after its folder, so rename a family checked out under another name.
+- **Breaking:** Removed a face's own keyed weather. `owm` and `weatherapi` are gone from `providers.weather`, which now takes `openmeteo` and `plugin` and refuses the rest, and from the weather feature's providers. A face with no list offers Open-Meteo alone. The API key row, the key kept for each provider under `pf-provider-keys`, `provider-keys.ts`, `provider-keys-fn.ts`, `PAGE_KEYS_FIELD`, `KEYED_WEATHER_PROVIDERS`, `providerWarnings`, and the `fetch` and `parseWeather` of `owm.ts` and `weatherapi.ts` go with it. Take `owm` and `weatherapi` out of `providers.weather` and any `WEATHER_API_KEY` row out of the face's own page, and drop `PAGE_KEYS_FIELD` from any list of keys the face keeps. A wearer on OpenWeatherMap or WeatherAPI.com gets Open-Meteo's weather until they pick a source again, and the saved key does not carry over. `fetchReading` in `owm.ts` and `weatherapi.ts` stays for plugin apps.
+- **Breaking:** Removed `buildConfig`'s `theme`, `battery`, `clock.timeZonePlaceholder`, and `introWithoutWeather` options, with `settleIntro` in `ts/clay/rows.ts`. Write a face's own `themePreview` or `select` row into `appearanceItems` for a theme picker, and its own `BATTERY_DISPLAY` row for the battery readout.
+- **Breaking:** A `themePreview` row now draws pictures only beside a `previewsByKey`, with its `previews` keyed by that control's value and then the option's. Nest a flat map under the sibling's values and name the sibling, or drop the pictures.
+- **Breaking:** Removed the Clay builder kit under `ts/clay/builder/`, with `createDrag`, `createPalette`, `createPluginWarnings`, `thumbByLabel`, `withSet`, and `palette.css`, the `builderPluginSources` page code, and the `clay` generator and its check in `tools/clay-components/`. `pluginWarnings`, `warningPieces`, `warningText`, and their types are now in `ts/plugin-sources/warnings.ts`, `PaletteGroup` is in the settings plugin's `app/components/tile-palette/group-icons.ts`, `RawOption` is in `ts/clay/types.ts`, and the Clay component spec helper is `ts/testing/clay-component.ts`. Point those imports at the new files and take any `clay/builder` glob out of the face's tsconfigs.
 
 ### Plugin Changes
 
@@ -59,17 +67,24 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 #### Changed
 
 - **Code Style Plugin:** The house lint now covers `.tsx` files as well as `.ts`, so `paf lint` reads a settings page's components.
+- **Code Style Plugin:** `paf format` now runs Prettier on any unit that lists the plugin, and its `prettier` setting is gone. Take `"prettier": true` out of `paf.config.json`.
+- **Dev Plugin:** The `thumbnails` tool no longer runs a generator once it has written the pictures.
+
+#### Removed
+
+- **Thumbnails Plugin:** **Breaking:** The theme previews manifest now holds `mapsByKey` alone, each map listing its options once under `keys` and `previews`. The main map with `theme-previews.g.js`, the `maps` block, and a `mapsByKey` map written out in full are refused. Move each picker's shots into a map with `keys` and `previews`, and import its `theme-previews-<name>.g.js`.
+- **Thumbnails Plugin:** **Breaking:** Removed the `thumbnails` generator, its check, and the `sets` setting, which wrote `module-thumbnails.g.js` and `module-thumbnail-sets.g.js` for a Clay layout builder, along with `ModuleMeta` in `ts/clay/types.ts`. Take `sets` out of `paf.config.json`, delete those files, and drop any `paf gen <face> thumbnails` from the face's scripts. `pack-thumbnails` no longer packs the `sets` folders.
 
 #### Fixed
 
 - **Dev Plugin:** Fixed a seeded next alarm reading a different time on each run. `alarmIn` now counts from the pinned clock rather than the watch's real one.
-- **Thumbnails Plugin:** Fixed `paf check` and `paf gen` failing on a face that names `settingsPage` and keeps none of the plugin's inlined pictures in `src/pkjs/clay`, over a `resources/thumbnails` folder or a `resources/theme-previews.json` its own page reads. Both gens and both checks now pass over such a face.
+- **Thumbnails Plugin:** Fixed `paf check` and `paf gen` failing on a face that names `settingsPage` over a `resources/theme-previews.json` its own page reads. The theme previews gen and its check now pass over such a face.
 
 ### Wearer-Visible Changes
 
 #### Changed
 
-- The Weather section now opens on **Data Source**, with its help line under it, ahead of the API key and the units. Open-Meteo reads as **Open-Meteo (Free, No Key)**. `weatherSection` builds the section.
+- The Weather section now opens on **Data Source**, with its help line under it, ahead of the units. Open-Meteo reads as **Open-Meteo (Free, No Key)**. `weatherSection` builds the section.
 - Renamed the Location Settings section to Weather Location, with **Use Phone GPS**, **Fall Back to Manual Location**, and a help line under **Manual Location**. Fall Back to Manual Location now shows only while Use Phone GPS is on. `locationSection` builds the section, and the settings plugin's page reads it as `weather-location`.
 - The Steps Readout's distance choice now reads **Distance (Kilometres)**, the spelling the rest of the page uses. `buildConfig` builds the row.
 

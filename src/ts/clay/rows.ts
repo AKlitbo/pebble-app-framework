@@ -227,34 +227,6 @@ export function settleConditions(page: ClayConfigItem[], key: string, onlyValue?
 }
 
 /**
- * Takes the builder's default intro back to its plain wording when no Weather section is left.
- *
- * The builder writes the wording that mentions weather for a face whose page has a Weather section.
- * A fold can take that section off, such as the face providers' pass on a face whose weather comes
- * from a plugin alone and that shows no unit, and the intro would then promise settings the page
- * no longer has. A section counts while its Weather heading is on the page, since a section goes
- * with the last of its rows. The mark comes off either way, so it is settled once.
- *
- * @param page The settings page. It is changed in place.
- */
-export function settleIntro(page: ClayConfigItem[]): void {
-  const rows = allItems(page);
-  const hasWeather = rows.some((item) => item.type === 'heading' && item.defaultValue === 'Weather');
-
-  rows.forEach((item) => {
-    if (typeof item.introWithoutWeather !== 'string') {
-      return;
-    }
-
-    if (!hasWeather) {
-      item.defaultValue = item.introWithoutWeather;
-    }
-
-    delete item.introWithoutWeather;
-  });
-}
-
-/**
  * Every row type on the page, sections and the rows inside them, each once, in the order each first
  * shows.
  *
@@ -296,4 +268,4 @@ export function typesWithoutComponent(page: ClayConfigItem[], components: Record
   return rowTypes(page).filter((type) => type !== 'section' && !(type in components));
 }
 
-export default { allItems, conditionsOf, dropRow, dropRows, findRow, footIndex, listHolding, rowTypes, settleConditions, settleIntro, typesWithoutComponent };
+export default { allItems, conditionsOf, dropRow, dropRows, findRow, footIndex, listHolding, rowTypes, settleConditions, typesWithoutComponent };

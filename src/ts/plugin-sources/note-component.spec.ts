@@ -8,8 +8,8 @@
  */
 import { describe, test, expect } from 'vitest';
 import component from './note-component';
-import * as harness from '../clay/builder/ts/testing/harness';
-import type { ClayComponentDefinition } from '../clay/builder/ts/testing/harness';
+import * as harness from '../testing/clay-component';
+import type { ClayComponentDefinition } from '../testing/clay-component';
 
 /** Mounts the note the way Clay does, runs initialize, then sets the words as Clay sets a defaultValue. */
 function showNote(value: string, config: Record<string, unknown> = {}) {

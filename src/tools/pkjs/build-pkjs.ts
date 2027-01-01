@@ -53,7 +53,6 @@ import { readFaceBuildInfo, type FaceBuildInfo } from '../manifest/build-manifes
 import type { Defines } from '../manifest/build-manifests.ts';
 import { PLUGIN_KINDS, pluginKindsOn } from '../manifest/plugin-kinds.ts';
 import type { PluginKind } from '../manifest/plugin-kinds.ts';
-import { providersOffered } from '../manifest/providers.ts';
 import type { ProviderKind, ProviderLists } from '../manifest/providers.ts';
 import { ENGINE, WORKSPACE } from '../shared/paths.ts';
 import { ToolError, exitCodeOf, reportFailure } from '../shared/tool-error.ts';
@@ -84,7 +83,6 @@ export interface FacePaths {
   appName: string;   // targets/<target>/emit/<framework folder>/ts/app-name
   ownPage: string;   // targets/<target>/emit/<framework folder>/ts/own-page
   tsconfig: string;  // targets/<target>/tsconfig.pkjs.json (generated)
-  skipDir: string;   // <sourceFace>/src/pkjs/clay/builder
 }
 
 /**
@@ -140,7 +138,6 @@ export function facePaths(target: string, sourceFace: string = target, place: Fa
     appName: path.join(emit, ...engineRel.split('/'), 'ts', 'app-name'),
     ownPage: path.join(emit, ...engineRel.split('/'), 'ts', 'own-page'),
     tsconfig: path.join(sandbox, 'tsconfig.pkjs.json'),
-    skipDir: path.join(faceSrc, 'clay', 'builder'),
   };
 }
 
@@ -174,13 +171,8 @@ export function writeTsconfig(sourceFace: string, p: FacePaths, place: FacePlace
     extends: path.relative(p.sandbox, PKJS_BASE_TSCONFIG).split(path.sep).join('/'),
     compilerOptions: { rootDir: up, outDir: 'emit' },
     include: [path.posix.join(up, rel, 'src/pkjs/**/*.ts'), path.posix.join(up, engineRel, 'ts/**/*.ts')],
-    // builder pieces are bundled into the committed *.g.js so compiling them here
-    // would ship them a second time as loose modules against the 65535 byte cap
-    // the framework's are excluded for every face even the ones carrying no Clay builder
-    // ts/testing only holds helpers the specs share, so it never ships either
+    // ts/testing only holds helpers the specs share, so it never ships
     exclude: [
-      path.posix.join(up, rel, 'src/pkjs/clay/builder/**'),
-      path.posix.join(up, engineRel, 'ts/clay/builder/**'),
       path.posix.join(up, engineRel, 'ts/testing/**'),
       path.posix.join(up, '**/*.spec.ts'),
     ],
@@ -219,10 +211,6 @@ export function compile(p: FacePaths): void {
 export function findGenerated(p: FacePaths): string[] {
   const found: string[] = [];
   const walk = (current: string): void => {
-    if (current === p.skipDir) {
-      return;
-    }
-
     for (const entry of fs.readdirSync(current, { withFileTypes: true })) {
       const full = path.join(current, entry.name);
 
@@ -390,8 +378,6 @@ function writePluginSourcesEntry(p: FacePaths, kindsOn: PluginKind[]): string[] 
 export interface BundledList {
   /** The face's list for the kind, in its own order. */
   offered: string[];
-  /** Whether any provider in it needs an API key, from the provider table. */
-  needsKey: boolean;
 }
 
 /**
@@ -403,19 +389,7 @@ export interface BundledList {
  * @return The lists, by kind, each in the order the face wrote it. Empty for a face that lists none.
  */
 export function bundledProviders(providers: ProviderLists): Partial<Record<ProviderKind, BundledList>> {
-  const bundled: Partial<Record<ProviderKind, BundledList>> = {};
-
-  for (const kind of ['weather'] as const) {
-    const list = providers[kind];
-
-    if (!list) {
-      continue;
-    }
-
-    bundled[kind] = { offered: [...list], needsKey: providersOffered(kind, list).some((provider) => provider.needsKey) };
-  }
-
-  return bundled;
+  return providers.weather ? { weather: { offered: [...providers.weather] } } : {};
 }
 
 /**
@@ -482,28 +456,19 @@ export function appNameSource(name: string | null): string {
   ].join('\n') + '\n';
 }
 
-/** The kinds whose code sits behind a table of providers, with the table's folder under ts/ and the file each provider's row requires. */
-const PROVIDER_TABLES = {
-  weather: { folder: 'weather/providers', file: (name: string) => `./${name}` },
-};
-
-/** A kind with a table of providers. */
-export type TableKind = keyof typeof PROVIDER_TABLES;
-
 /**
- * The providers/index.js a face that lists a kind's providers builds with.
+ * The weather/providers/index.js a face that lists its weather providers builds with.
  *
- * It reads the same as tsc's output for the kind's own index.ts, so the dispatcher's import of it works
+ * It reads the same as tsc's output for the table's own index.ts, so the dispatcher's import of it works
  * unchanged. Only the listed providers are required, in the face's order, so the bundler leaves the
  * rest out. The plugin has no row, since its code comes through plugin-sources/, so a plugin only list
  * gives an empty table.
  *
- * @param kind The kind of data.
- * @param list The face's list for the kind.
+ * @param list The face's weather list.
  * @return The file's text.
  */
-export function providerTableSource(kind: TableKind, list: string[]): string {
-  const rows = list.filter((name) => name !== 'plugin').map((name) => `  ${name}: require('${PROVIDER_TABLES[kind].file(name)}').default,`);
+export function providerTableSource(list: string[]): string {
+  const rows = list.filter((name) => name !== 'plugin').map((name) => `  ${name}: require('./${name}').default,`);
 
   return [
     "'use strict';",
@@ -515,22 +480,18 @@ export function providerTableSource(kind: TableKind, list: string[]): string {
 }
 
 /**
- * Writes the emitted providers/index.js again for each kind the face lists providers for. A kind it
- * leaves out keeps tsc's own, which holds every provider.
+ * Writes the emitted weather/providers/index.js again for a face that lists its weather providers. A
+ * face that leaves them out keeps tsc's own, which holds every provider.
  */
-function writeProviderTables(p: FacePaths, providers: ProviderLists): void {
-  for (const kind of Object.keys(PROVIDER_TABLES) as TableKind[]) {
-    const list = providers[kind];
-
-    if (!list) {
-      continue;
-    }
-
-    const dir = path.join(path.dirname(p.faceProviders), PROVIDER_TABLES[kind].folder);
-
-    fs.mkdirSync(dir, { recursive: true });
-    fs.writeFileSync(path.join(dir, 'index.js'), providerTableSource(kind, list));
+function writeProviderTable(p: FacePaths, providers: ProviderLists): void {
+  if (!providers.weather) {
+    return;
   }
+
+  const dir = path.join(path.dirname(p.faceProviders), 'weather', 'providers');
+
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, 'index.js'), providerTableSource(providers.weather));
 }
 
 /** Writes the emitted app-name/index.js again with the face's display name. */
@@ -571,7 +532,7 @@ export function writeGeneratedEntries(p: FacePaths, defines: Defines, providers:
   const plugins = writePluginSourcesEntry(p, pluginKindsOn(defines));
   const offered = writeFaceProvidersEntry(p, providers);
 
-  writeProviderTables(p, providers);
+  writeProviderTable(p, providers);
   writeAppNameEntry(p, appName);
 
   return { plugins, providers: offered, ownPage: writeOwnPageEntry(p.ownPage, ownPage) };

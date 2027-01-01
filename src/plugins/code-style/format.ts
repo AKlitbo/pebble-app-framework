@@ -1,12 +1,8 @@
 /**
- * Formats a unit's CSS, JSON, and YAML with Prettier, for a unit that turns it on.
+ * Formats a unit's CSS, JSON, and YAML with Prettier, for a unit that lists the code-style plugin.
  *
- * It is off until the unit sets "plugins": { "code-style": { "prettier": true } } in its
- * paf.config.json, so listing the plugin for its lint never rewrites a file. With it off this prints one
- * line and passes, so a repo's CI can run it over every unit.
- *
- * ESLint keeps the TypeScript, .ts and .tsx alike. HTML is left alone, since a frame page is baked into pixels and the Clay
- * generator flattens its templates line by line, so a re-wrap would change what either one writes.
+ * ESLint keeps the TypeScript, .ts and .tsx alike. HTML is left alone, since a frame page is baked into pixels,
+ * so a re-wrap would change what the frame generator writes.
  *
  * A file a tool writes is left to that tool. The icons generator writes each media entry of a
  * pebble.appinfo.json on one line, which Prettier would wrap, so formatting it would leave paf check
@@ -23,19 +19,6 @@ import { WORKSPACE } from '../../tools/shared/paths.ts';
 import { ToolError, reportFailure } from '../../tools/shared/tool-error.ts';
 import { isMainScript } from '../../tools/shared/entry.ts';
 import { skipsFolder } from './unit-folders.ts';
-
-/** The part of a unit's paf.config.json that turns Prettier on. */
-export type CodeStyleConfig = { plugins?: { 'code-style'?: { prettier?: boolean } } };
-
-/**
- * Whether a unit's paf.config.json turns Prettier on.
- *
- * @param config The unit's paf.config.json.
- * @return True only when the code-style plugin's prettier setting is true.
- */
-export function prettierIsOn(config: CodeStyleConfig): boolean {
-  return config.plugins?.['code-style']?.prettier === true;
-}
 
 // files a tool writes in a layout of its own: the icons generator, npm, and paf
 const TOOL_FILES = new Set(['pebble.appinfo.json', 'package.json', 'package-lock.json', 'paf.config.json']);
@@ -168,14 +151,6 @@ async function main(): Promise<void> {
   }
 
   requireMounted();
-
-  const configFile = path.join(WORKSPACE, 'paf.config.json');
-  const config: CodeStyleConfig = fs.existsSync(configFile) ? JSON.parse(fs.readFileSync(configFile, 'utf8')) : {};
-
-  if (!prettierIsOn(config)) {
-    console.log('Prettier is off for this unit. Turn it on with "plugins": { "code-style": { "prettier": true } } in paf.config.json');
-    return;
-  }
 
   await formatTree(WORKSPACE, { takes: formats }, args.includes('--check'), 'paf format');
 }

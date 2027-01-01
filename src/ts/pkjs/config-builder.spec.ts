@@ -39,8 +39,6 @@ function allRows(config: ClayConfigItem[]): ClayConfigItem[] {
   return config.flatMap((entry) => [entry, ...allRows(entry.items || [])]);
 }
 
-const minimalTheme = { options: [{ label: 'A', value: 0 }] };
-
 describe('buildConfig wire contract', () => {
   /**
    * A renamed or dropped core key silently breaks the settings round-trip with the watch. A section the
@@ -92,17 +90,6 @@ describe('buildConfig optional sections', () => {
     expect(result?.items?.map((item) => item.messageKey ?? item.defaultValue)).toEqual(['Appearance', 'APPEARANCE_INVERT']);
   });
 
-  /** A face with a battery readout and no steps gets the battery control alone, under a heading that says so. */
-  test('gives a battery-only face the battery control and no steps control', () => {
-    const config = buildConfig({ theme: minimalTheme, battery: {} });
-
-    const result = collectMessageKeys(config);
-
-    expect(result).toContain('BATTERY_DISPLAY');
-    expect(result).not.toContain('HEALTH_STEPS_MODE');
-    expect(config.some((section) => (section.items || []).some((item) => item.defaultValue === 'Battery'))).toBe(true);
-  });
-
   /**
    * A face that leaves the disconnect buzz to the watch's own setting declares no
    * CONNECTION_VIBE_DISCONNECT, and the build stops on a row whose key the face never declared.
@@ -119,13 +106,13 @@ describe('buildConfig optional sections', () => {
    * The Data Source shows and hides the rows under it, so a unit above it would read as unrelated to
    * the source, and a face with no plugin page hook to move it would open with the select last.
    */
-  test('opens the Weather section on the Data Source, then the key row, the units, and the face\'s own rows', () => {
+  test('opens the Weather section on the Data Source, then the units, and the face\'s own rows', () => {
     const config = buildConfig({ weather: {}, temperature: {}, wind: {}, weatherItems: [{ type: 'select', messageKey: 'WEATHER_WIND_DIRECTION' }] });
     const section = config.find((entry) => (entry.items || []).some((item) => item.defaultValue === 'Weather'));
 
     const result = section?.items?.map((item) => item.messageKey ?? item.defaultValue);
 
-    expect(result).toEqual(['Weather', 'WEATHER_PROVIDER', 'WEATHER_API_KEY', 'WEATHER_TEMPERATURE_UNIT', 'WEATHER_WIND_UNIT', 'WEATHER_WIND_DIRECTION']);
+    expect(result).toEqual(['Weather', 'WEATHER_PROVIDER', 'WEATHER_TEMPERATURE_UNIT', 'WEATHER_WIND_UNIT', 'WEATHER_WIND_DIRECTION']);
   });
 
   /** A face with only the wind unit would lose the row with nothing said if the section needed weather too. */
@@ -138,40 +125,23 @@ describe('buildConfig optional sections', () => {
   });
 });
 
-describe('buildConfig intro', () => {
-  /** A page that never had a Weather section opens on the face's line for one without, since no fold runs to settle it. */
-  test('opens on the face\'s intro without weather on a page with no Weather section', () => {
-    const result = buildConfig({ location: {}, intro: 'Set up the weather.', introWithoutWeather: 'Pick a scene.' }).find((item) => item.type === 'text');
-
-    expect(result).toEqual({ type: 'text', defaultValue: 'Pick a scene.' });
-  });
-});
-
-describe('buildConfig for a face with its own page', () => {
-  /**
-   * A face's own page never draws the title, the lead line, or a search's hint, so the phone sent them for
-   * nothing. It keeps no key for each provider either, so a key row there would put an empty key in every save.
-   */
-  test('leaves out the title, the lead line, both search hints, the key row, and the providers that take a key', () => {
-    const page = buildConfig({ ownPage: true, location: {}, weather: {}, clock: { timeZone: true } });
-
-    const result = [
-      page.filter((item) => item.type === 'heading' || item.type === 'text').length,
-      allRows(page).filter((row) => row.type === 'locationsearch').map((row) => row.attributes),
-      findItemByKey(page, 'WEATHER_API_KEY'),
-      findItemByKey(page, 'WEATHER_PROVIDER')?.options?.map((option) => option.value),
-    ];
-
-    expect(result).toEqual([0, [undefined, undefined], undefined, ['openmeteo']]);
-  });
-
-  /** A Clay page still opens on its title and lead line and shows its hints, so only an own page drops them. */
-  test('keeps the title, the lead line, and the hints on a Clay page', () => {
+describe('buildConfig search hints', () => {
+  /** A Clay page opens on its title and lead line and shows a hint in each empty search. */
+  test('keeps the title, the lead line, and the hints', () => {
     const page = buildConfig({ location: {}, weather: {}, clock: { timeZone: true } });
 
     const result = [page.filter((item) => item.type === 'heading' || item.type === 'text').length, allRows(page).filter((row) => row.type === 'locationsearch').every((row) => row.attributes && row.attributes.placeholder)];
 
     expect(result).toEqual([2, true]);
+  });
+
+  /** The phone fetches only from Open-Meteo, so a Data Source offering more would save a choice nothing fetches. */
+  test('offers Open-Meteo alone as the Data Source, with no key row', () => {
+    const page = buildConfig({ weather: {} });
+
+    const result = [findItemByKey(page, 'WEATHER_PROVIDER')?.options?.map((option) => option.value), findItemByKey(page, 'WEATHER_API_KEY')];
+
+    expect(result).toEqual([['openmeteo'], undefined]);
   });
 });
 
@@ -231,13 +201,11 @@ describe('buildConfig keeps a face\'s own wording', () => {
   const OWN = {
     heading: 'Watchface Configuration',
     intro: 'Personalize your layout, dial in your weather preferences, and make this watchface your own.',
-    introWithoutWeather: 'Personalize your layout and make this watchface your own.',
-    theme: { label: 'Frame Theme', description: 'Colour scheme for the watch frame.', options: [{ label: 'Day', value: 0 }] },
     steps: { label: 'Stats Readout', description: 'What the stats slot shows: step count, or distance walked.' },
     quietTime: { description: 'Show a muted-speaker glyph next to bluetooth while Quiet Time is on.' },
     date: { default: '%Y.%m%d' },
     location: { placeholder: 'Search a city, e.g. Phoenix' },
-    clock: { timeZone: true, timeZonePlaceholder: 'e.g. Phoenix, UTC, or Europe/London' },
+    clock: { timeZone: true },
     weather: { description: 'Where the weather comes from.' },
   };
 
@@ -248,7 +216,6 @@ describe('buildConfig keeps a face\'s own wording', () => {
     const result = {
       heading: config[0].defaultValue,
       intro: config[1],
-      theme: findItemByKey(config, 'APPEARANCE_THEME'),
       steps: findItemByKey(config, 'HEALTH_STEPS_MODE'),
       quiet: findItemByKey(config, 'APPEARANCE_QUIET_TIME_ICON')?.description,
       date: findItemByKey(config, 'CLOCK_DATE_FORMAT')?.defaultValue,
@@ -259,40 +226,21 @@ describe('buildConfig keeps a face\'s own wording', () => {
 
     expect(result).toMatchObject({
       heading: 'Watchface Configuration',
-      intro: { type: 'text', defaultValue: OWN.intro, introWithoutWeather: OWN.introWithoutWeather },
-      theme: { label: 'Frame Theme', description: 'Colour scheme for the watch frame.' },
+      intro: { type: 'text', defaultValue: OWN.intro },
       steps: { label: 'Stats Readout', description: 'What the stats slot shows: step count, or distance walked.' },
       quiet: 'Show a muted-speaker glyph next to bluetooth while Quiet Time is on.',
       date: '%Y.%m%d',
       location: { placeholder: 'Search a city, e.g. Phoenix' },
-      zone: { placeholder: 'e.g. Phoenix, UTC, or Europe/London' },
+      zone: { placeholder: 'e.g. Tokyo, UTC, or Europe/London' },
       source: 'Where the weather comes from.',
     });
-  });
-});
-
-describe('buildConfig API key rows', () => {
-  /**
-   * The key row hides for the values its condition names. A condition on the wrong select, or on a
-   * value the select never offers, leaves the key box showing for a keyless provider.
-   */
-  test.each([
-    ['WEATHER_API_KEY', 'WEATHER_PROVIDER', buildConfig({ weather: {} })],
-  ])('hides %s only for values its own %s offers', (keyRow, picker, config) => {
-    const condition = findItemByKey(config, keyRow)?.visibleWhen as { key: string; notIn: string[] };
-    const offered = (findItemByKey(config, picker)?.options as { value: string }[]).map((option) => option.value);
-
-    const result = condition.notIn.filter((value) => !offered.includes(value));
-
-    expect(condition.key).toBe(picker);
-    expect(result).toEqual([]);
   });
 });
 
 describe('buildConfig per-section values', () => {
   /** A face with an hourly buzz has no other way to turn it on, so the row has to show and open on off. */
   test('puts the Hourly Vibration row in the Clock section for a face that asks for it', () => {
-    const config = buildConfig({ theme: minimalTheme, hourlyVibe: {} });
+    const config = buildConfig({ hourlyVibe: {} });
 
     const result = findItemByKey(config, 'CLOCK_HOURLY_VIBE');
 
@@ -303,7 +251,7 @@ describe('buildConfig per-section values', () => {
 
   /** Only readout_date fills the token in, so a face that never asked would show a raw brace. */
   test('leaves the .beats date formats out unless the face opts in', () => {
-    const config = buildConfig({ theme: minimalTheme });
+    const config = buildConfig({});
 
     const dateSelect = findItemByKey(config, 'CLOCK_DATE_FORMAT');
     const result = dateSelect.options.filter((option) => String(option.value).includes('{B}'));
@@ -313,7 +261,7 @@ describe('buildConfig per-section values', () => {
 
   /** The {B} token is what the C side swaps for a reading, so a typo here shows a raw brace. */
   test('appends the .beats date formats when the face opts in', () => {
-    const config = buildConfig({ theme: minimalTheme, date: { beats: true } });
+    const config = buildConfig({ date: { beats: true } });
 
     const dateSelect = findItemByKey(config, 'CLOCK_DATE_FORMAT');
     const result = dateSelect.options.slice(-2);
@@ -323,7 +271,7 @@ describe('buildConfig per-section values', () => {
 
   /** date_format is a 16 byte field on the watch, so a longer value arrives truncated. */
   test('keeps every stock date format inside the watch buffer', () => {
-    const config = buildConfig({ theme: minimalTheme, date: { beats: true } });
+    const config = buildConfig({ date: { beats: true } });
 
     const dateSelect = findItemByKey(config, 'CLOCK_DATE_FORMAT');
     const result = dateSelect.options.filter((option) => String(option.value).length > 15);
@@ -350,69 +298,13 @@ describe('buildConfig per-section values', () => {
   });
 });
 
-describe('buildConfig theme preview picker', () => {
-  /** Without previews the picker stays Clay's stock select, so a face that added none is unaffected. */
-  test('keeps the plain select when the theme has no previews', () => {
-    const config = buildConfig({ theme: minimalTheme });
-
-    const picker = findItemByKey(config, 'APPEARANCE_THEME');
-
-    expect(picker.type).toBe('select');
-  });
-
-  /** With previews the picker becomes the image component, or the pictures never reach the page, and it still saves under the theme key with its options and default. */
-  test('keeps the theme key, options, default, and previews on the picture picker', () => {
-    const options = [{ label: 'A', value: 0 }];
-    const previews = { 0: ['data:image/png;base64,AAAA'] };
-
-    const config = buildConfig({ theme: { options, previews } });
-    const picker = findItemByKey(config, 'APPEARANCE_THEME');
-
-    expect(picker.type).toBe('themePreview');
-    expect(picker.messageKey).toBe('APPEARANCE_THEME');
-    expect(picker.options).toEqual(options);
-    expect(picker.defaultValue).toBe(0);
-    expect(picker.previews).toEqual(previews);
-  });
-
-  /** A theme option with no picture is a gen or manifest slip, so the builder names the one it missed. */
-  test('warns once for each option with no picture', () => {
-    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
-    const options = [{ label: 'A', value: 0 }, { label: 'B', value: 1 }];
-    const previews = { 0: ['data:image/png;base64,AAAA'] };
-
-    buildConfig({ theme: { options, previews } });
-
-    expect(warn).toHaveBeenCalledTimes(1);
-    expect(warn.mock.calls[0][0]).toContain('"B"');
-
-    warn.mockRestore();
-  });
-
-  /**
-   * A previews function holds its pictures until the page opens, so the picker has to stay the
-   * picture picker and pass the function on uncalled. Calling it here would load the pictures on
-   * every launch, since buildConfig runs as the phone code starts.
-   */
-  test('passes a previews function on to the picture picker without calling it', () => {
-    const previews = vi.fn(() => ({ 0: ['data:image/png;base64,AAAA'] }));
-
-    const config = buildConfig({ theme: { options: [{ label: 'A', value: 0 }], previews } });
-    const picker = findItemByKey(config, 'APPEARANCE_THEME');
-
-    expect(picker.type).toBe('themePreview');
-    expect(picker.previews).toBe(previews);
-    expect(previews).not.toHaveBeenCalled();
-  });
-});
-
 describe('buildConfig time zone picker', () => {
   /**
    * A second clock does not need weather, so the picker has to come from the Clock section. A face
    * with no location section would otherwise have no way to set it.
    */
   test('adds the picker to the Clock section when the clock asks for it', () => {
-    const config = buildConfig({ theme: minimalTheme, clock: { timeZone: true } });
+    const config = buildConfig({ clock: { timeZone: true } });
 
     const clockSection = config.find((item) => item.type === 'section' && item.items?.[0]?.defaultValue === 'Clock');
 
@@ -421,7 +313,7 @@ describe('buildConfig time zone picker', () => {
 
   /** The picker needs the CLOCK_TIMEZONE_1 key, so a face that does not ask must not get an item it cannot save. */
   test('leaves the picker out for a clock with timeZone set to false', () => {
-    const config = buildConfig({ theme: minimalTheme, clock: { timeZone: false } });
+    const config = buildConfig({ clock: { timeZone: false } });
 
     const result = collectMessageKeys(config);
 
@@ -434,7 +326,7 @@ describe('buildConfig time zone picker', () => {
    */
   test('warns when a face still passes location.timeZone', () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
-    const options = { theme: minimalTheme, location: { gpsDefault: false, timeZone: true } };
+    const options = { location: { gpsDefault: false, timeZone: true } };
 
     buildConfig(options);
 
@@ -462,7 +354,7 @@ function watchEnums(): Record<string, number[]> {
 }
 
 describe('buildConfig agrees with the choices the watch names', () => {
-  const config = buildConfig({ theme: minimalTheme, steps: {}, battery: {}, wind: {}, goals: {} });
+  const config = buildConfig({ steps: {}, wind: {}, goals: {} });
 
   /**
    * The framework's own choice fields take their counts from these enums rather than the page, so a
@@ -473,7 +365,6 @@ describe('buildConfig agrees with the choices the watch names', () => {
     ['CLOCK_TIME_FORMAT', 'TimeFormat'],
     ['HEALTH_STEPS_MODE', 'StepsMode'],
     ['CONNECTION_VIBE_CONNECT', 'VibeChoice'],
-    ['BATTERY_DISPLAY', 'BatteryDisplay'],
     ['WEATHER_WIND_UNIT', 'WindUnit'],
     ['HEALTH_DISTANCE_UNIT', 'DistanceUnit'],
   ])('offers on %s the values %s names', (key, name) => {
@@ -502,13 +393,13 @@ describe('buildConfig agrees with the choices the watch names', () => {
 });
 
 describe('buildConfig goals', () => {
-  /** The goals come under their own subheadings, so the plain steps and battery rows have to sit above them. */
-  test('puts the goals under the steps and battery rows', () => {
-    const config = buildConfig({ steps: {}, battery: {}, goals: { heartRate: {}, alerts: { custom: true } } });
+  /** The goals come under their own subheadings, so the plain steps row has to sit above them. */
+  test('puts the goals under the steps row', () => {
+    const config = buildConfig({ steps: {}, goals: { heartRate: {}, alerts: { custom: true } } });
 
-    const result = collectMessageKeys(config).filter((key) => key.startsWith('HEALTH_') || key === 'BATTERY_DISPLAY');
+    const result = collectMessageKeys(config).filter((key) => key.startsWith('HEALTH_'));
 
-    expect(result).toEqual(['HEALTH_STEPS_MODE', 'BATTERY_DISPLAY', 'HEALTH_GOAL_STEPS', 'HEALTH_GOAL_DISTANCE', 'HEALTH_DISTANCE_UNIT', 'HEALTH_GOAL_CALORIES', 'HEALTH_GOAL_ACTIVE', 'HEALTH_GOAL_SLEEP', 'HEALTH_GOAL_HR', 'HEALTH_GOAL_VIBE', 'HEALTH_GOAL_VIBE_CUSTOM']);
+    expect(result).toEqual(['HEALTH_STEPS_MODE', 'HEALTH_GOAL_STEPS', 'HEALTH_GOAL_DISTANCE', 'HEALTH_DISTANCE_UNIT', 'HEALTH_GOAL_CALORIES', 'HEALTH_GOAL_ACTIVE', 'HEALTH_GOAL_SLEEP', 'HEALTH_GOAL_HR', 'HEALTH_GOAL_VIBE', 'HEALTH_GOAL_VIBE_CUSTOM']);
   });
 
   /** The goals still show where the steps row is filtered out, so the Health heading must not take the steps filter with it. */
@@ -526,24 +417,24 @@ describe('buildConfig plugin source marks', () => {
   const fullPage = () => buildConfig({ location: {}, weather: {}, temperature: {} });
 
   /**
-   * An unmarked row would stay on the page in plugin mode, asking for a city, a key, or a unit nothing
+   * An unmarked row would stay on the page in plugin mode, asking for a city or a unit nothing
    * reads. A plugin's weather comes in the plugin's own units, so the unit rows only feed a fetch too.
    */
   test('marks every row that only feeds a weather fetch, the Weather Location heading included', () => {
     const result = allRows(fullPage()).filter((row) => row.pluginSourceHides === 'WEATHER_PROVIDER');
 
-    expect(result.map((row) => row.messageKey ?? row.defaultValue)).toEqual(['WEATHER_API_KEY', 'WEATHER_TEMPERATURE_UNIT', 'Weather Location', 'LOCATION_USE_GPS', 'LOCATION_GPS_FALLBACK', 'LOCATION_NAME']);
+    expect(result.map((row) => row.messageKey ?? row.defaultValue)).toEqual(['WEATHER_TEMPERATURE_UNIT', 'Weather Location', 'LOCATION_USE_GPS', 'LOCATION_GPS_FALLBACK', 'LOCATION_NAME']);
   });
 
   /**
    * Every face's page carries the marks, built with plugin sources or not. Clay ignores both fields,
-   * and without a page hook to turn them into a visibleWhen, the only rows that hide are the key row,
-   * which hides for a provider that needs no key, and the GPS fallback, which waits for GPS.
+   * and without a page hook to turn them into a visibleWhen, the only row that hides is the GPS
+   * fallback, which waits for GPS.
    */
-  test('adds no visibleWhen past the key row and the fallback, so a page without a page hook hides nothing else', () => {
+  test('adds no visibleWhen past the fallback, so a page without a page hook hides nothing else', () => {
     const result = allRows(fullPage()).filter((row) => row.visibleWhen !== undefined).map((row) => row.messageKey);
 
-    expect(result).toEqual(['WEATHER_API_KEY', 'LOCATION_GPS_FALLBACK']);
+    expect(result).toEqual(['LOCATION_GPS_FALLBACK']);
   });
 });
 

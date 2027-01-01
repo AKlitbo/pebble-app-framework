@@ -1,15 +1,11 @@
 /**
- * OpenWeatherMap weather provider (requires an API key).
+ * OpenWeatherMap readings for a plugin app, with the wearer's own API key.
  *
- * Takes resolved coordinates only. Place-name geocoding happens once at
- * settings time (see clay/location-component.ts), so this module never geocodes.
+ * Takes resolved coordinates only, so this module never geocodes.
  */
 
 import util from '../util';
-import { joinCalls } from '../../pkjs/providers';
-import openMeteo from './openmeteo';
-import type { RequestFn, DoneFn, WeatherOpts, WeatherResult, WeatherCoords } from '../util';
-import type { OpenMeteoResponse } from './openmeteo';
+import type { RequestFn, WeatherCoords } from '../util';
 import { fetchPairedReading } from './paired-reading';
 import type { ProviderCurrent } from './paired-reading';
 import type { SendHook } from '../../pkjs/request';
@@ -36,125 +32,13 @@ interface OwmResponse {
 }
 
 /**
- * Fetches current weather from OpenWeatherMap for the supplied coordinates.
- *
- * @param opts The weather request options, read for the key, the coordinates, and the unit.
- * @param request The function that performs the actual network request.
- * @param done Called with the weather result.
- */
-function fetch(opts: WeatherOpts, request: RequestFn, done: DoneFn): void {
-  if (!opts.key) {
-    return done(util.status('No API Key'));
-  }
-
-  if (!opts.coords) {
-    return done(util.status('No Location'));
-  }
-
-  const units = opts.fahrenheit ? 'imperial' : 'metric';
-  const encodedKey = encodeURIComponent(opts.key);
-  const lat = opts.coords.lat;
-  const lon = opts.coords.lon;
-  const url = `${OWM_WEATHER_API}?lat=${lat}&lon=${lon}&units=${units}&appid=${encodedKey}`;
-
-  // OWM's free endpoint carries no UV, dew point or forecast, so Open-Meteo is asked for those
-  // at the same time rather than after. weatherapi borrows its strip the same way
-  // a face showing none of those skips the Open-Meteo call entirely
-  const borrowed = Object.keys(openMeteo.parseExtras(null));
-  const needOpenMeteo = opts.wantForecast || !opts.fields || opts.fields.some((field) => borrowed.includes(field));
-  let result: WeatherResult | null = null;
-  let extras: OpenMeteoResponse | null = null;
-
-  const tryDone = joinCalls(needOpenMeteo ? 2 : 1, () => {
-    if (result && result.ok && extras) {
-      util.attachExtras(result, openMeteo.parseExtras(extras));
-
-      if (opts.wantForecast) {
-        util.attachForecast(result, openMeteo.parseForecast(extras));
-      }
-    }
-
-    done(result as WeatherResult);
-  });
-
-  if (needOpenMeteo) {
-    openMeteo.requestZoned(opts, openMeteo.extrasUrl, request, () => tryDone(), (om) => {
-      extras = om;
-      tryDone();
-    });
-  }
-
-  util.requestJson<OwmResponse>(url, request, (status) => {
-    result = status;
-    tryDone();
-  }, (json) => {
-    // OWM returns a 'cod' field with the HTTP status. 401 is usually a bad key
-    // it comes as a number on success but often a string on errors so normalize first
-    const cod = Number(json.cod);
-
-    if (Number.isFinite(cod) && cod !== 200) {
-      console.log('owm api error:', json.message);
-      // a 429 is the key's call cap, which another try seconds later only spends more of
-      result = util.status(cod === 401 ? 'Invalid Key' : cod === 429 ? 'Rate Limit' : 'API Error');
-      return tryDone();
-    }
-
-    if (!json.main || !json.weather || !json.weather.length) {
-      result = util.status('No Wx Data');
-      return tryDone();
-    }
-
-    // OWM icon codes end in 'd' for day or 'n' for night. a missing icon counts
-    // as day so a clear sky never wrongly shows a moon
-    const icon = json.weather[0].icon || '';
-    const isDay = !icon.endsWith('n');
-
-    // OWM wind speed is m/s for metric or mph for imperial so normalize to km/h
-    const toKmh = (value: unknown) => Number(value) * (opts.fahrenheit ? 1.609344 : 3.6);
-    const wind: OwmWind = json.wind || {};
-    // Number(null) is 0, so a null speed is ruled out first or it would read as dead calm
-    const windKmh = wind.speed !== null && Number.isFinite(Number(wind.speed)) ? toKmh(wind.speed) : undefined;
-
-    const sys: OwmSys = json.sys || {};
-
-    // OWM lumps every cloud level under main "Clouds". split partly (icon code
-    // 02) from overcast (03/04) using the icon code before night promotion
-    let cond = json.weather[0].main || '';
-
-    if (String(cond).toLowerCase() === 'clouds') {
-      cond = icon.slice(0, 2) === '02' ? 'PCLDY' : 'CLDY';
-    }
-
-    result = util.ok(
-      json.main.temp,
-      util.applyNight(cond, isDay),
-      opts.label || json.name,
-      lat,
-      lon,
-      {
-        humidity: json.main.humidity,
-        windKmh: windKmh,
-        windDir: util.degToCompass(wind.deg),
-        feelsLike: json.main.feels_like,
-        pressure: json.main.pressure,
-        // read on the phone's clock, which the watch keeps, rather than the location's
-        sunrise: util.minutesFromUnix(sys.sunrise),
-        sunset: util.minutesFromUnix(sys.sunset),
-      }
-    );
-
-    tryDone();
-  });
-}
-
-/**
  * The nearest WMO weather code for each condition id OpenWeatherMap publishes, from the codes
  * Open-Meteo uses.
  *
- * The face reads OpenWeatherMap's sky from its group name, so every rain id reads as `RAIN` and every
- * snow id as `SNOW`. Each code here keeps to the token the face gives, so a shower reads as rain of the
- * same strength, freezing rain as light rain, sleet as snow grains, and scattered cloud as overcast.
- * The face has no token for dust, sand, or ash, so they take fog, the nearest sky that hides the view,
+ * The sky token comes from OpenWeatherMap's group name, so every rain id reads as `RAIN` and every
+ * snow id as `SNOW`. Each code here keeps to the token its group name gives, so a shower reads as rain
+ * of the same strength, freezing rain as light rain, sleet as snow grains, and scattered cloud as
+ * overcast. Dust, sand, and ash have no token, so they take fog, the nearest sky that hides the view,
  * and a reading takes fog's token with it. Squalls and tornadoes have no code near them, so they have
  * none and stay `UNKNOWN`.
  */
@@ -171,15 +55,15 @@ export const OWM_WMO: Record<number, number> = {
 export const READING_WEIGHT = 1;
 
 /**
- * The sky from OpenWeatherMap's first weather entry, read the way the face's fetch reads it. Where the
- * face has no token but the id has a WMO code, the token is the code's, so the two never name
- * different skies.
+ * The sky from OpenWeatherMap's first weather entry, as the token its group name gives. Where the group
+ * name has no token but the id has a WMO code, the token is the code's, so the two never name different
+ * skies.
  */
 function owmCondition(weather: { id?: number; icon?: string; main?: string }): ReadingCondition {
   const icon = weather.icon || '';
   let cond = weather.main || '';
 
-  // the same split the face makes, partly cloudy for icon 02 and cloudy for 03 and 04
+  // the Clouds group splits by its icon, partly cloudy for 02 and cloudy for 03 and 04
   if (String(cond).toLowerCase() === 'clouds') {
     cond = icon.slice(0, 2) === '02' ? 'PCLDY' : 'CLDY';
   }
@@ -195,9 +79,9 @@ function owmCondition(weather: { id?: number; icon?: string; main?: string }): R
  * Reads an OpenWeatherMap answer, or its error, into a place's current values.
  *
  * A 429 is `RATE LIMIT` whatever the body says, and a 401 is `INVALID KEY`, with a body or without.
- * Otherwise the answer's own `cod` decides, as it does for the face, and a failed request whose body
- * carries no `cod` is `NET ERROR`. Wind comes in m/s and leaves in km/h, and OpenWeatherMap's free call
- * has no UV or dew point, so both come from Open-Meteo.
+ * Otherwise the answer's own `cod` decides, and a failed request whose body carries no `cod` is
+ * `NET ERROR`. Wind comes in m/s and leaves in km/h, and OpenWeatherMap's free call has no UV or dew
+ * point, so both come from Open-Meteo.
  */
 function parseOwmCurrent(err: string | null, json: OwmResponse | null): ProviderCurrent | ReadingStatus {
   if (err === 'http 429') {
@@ -263,4 +147,4 @@ export function fetchReading(places: Array<WeatherCoords | null | undefined>, ke
   }, places, key, request, done, onSend);
 }
 
-export default { fetch, fetchReading };
+export default { fetchReading };

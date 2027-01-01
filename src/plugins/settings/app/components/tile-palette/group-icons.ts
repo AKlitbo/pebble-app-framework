@@ -11,6 +11,19 @@ export interface GroupIcon {
   iconSvg: string;
 }
 
+/**
+ * One group chip on a face's palette: its name, which the palette tells its chips apart by, and its
+ * emoji. `iconSvg` is the markup inside an `<svg viewBox="0 0 24 24">`, drawn in `currentColor`, and the
+ * chip falls back on the emoji when it is missing or does not parse. `iconColor` is the drawing's colour
+ * while the chip is not picked. The markup comes from the face's source, never from saved settings.
+ */
+export interface PaletteGroup {
+  name: string;
+  icon: string;
+  iconSvg?: string;
+  iconColor?: string;
+}
+
 /** The kinds the drawings are for. */
 export type GroupIconName = 'Complications' | 'Plugins' | 'Clock' | 'Date' | 'Weather' | 'Sky' | 'Health' | 'Status' | 'All';
 

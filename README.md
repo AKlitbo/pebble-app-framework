@@ -9,12 +9,12 @@ A face builds in only the parts it uses. The phone gathers the weather, stock qu
 
 ## Features
 
-- Weather from OpenWeatherMap, WeatherAPI, or Open-Meteo, with forecasts.
+- Weather from Open-Meteo, with forecasts.
 - Readings from Pebble app plugins: the weather, stocks, crypto pairs, the phone's calendars, now playing, the phone's battery, and the complications the wearer picks in the Pebble app. The [Supported Plugins](docs/how/plugin-sources.md#supported-plugins) table lists the plugins a face can read from.
 - Plugin apps, Pebble app plugins with no watch code that serve data to any face, including the weather from Open-Meteo, OpenWeatherMap, or WeatherAPI.com with each provider's calls counted against its plan.
 - Steps, heart rate, and heart rate variability from the watch's health service, with daily goals and a buzz when one is met.
 - Sunrise and sunset, the moon, tides, time zones, and time bands, worked out on the watch with no phone.
-- A Clay settings page with a key for each provider, rows that show and hide with other settings, and a face's own components.
+- A Clay settings page with rows that show and hide with other settings, and a face's own components.
 - A face's own settings page app in place of Clay, served from the phone code, with each change shown on the watch as it is made.
 - Generators and checks for a face's settings page, icons, and frames.
 - GitHub Actions for a face repo's CI, memory report, and releases.
@@ -35,12 +35,12 @@ A face builds in only the parts it uses. The phone gathers the weather, stock qu
     "thumbnails": {}
   },
   "gen": {
-    "palette": { "script": "core/tools/palette.ts", "after": "clay" }
+    "palette": { "script": "core/tools/palette.ts" }
   }
 }
 ```
 
-`gen` lists the unit's own generators. Each names its script, relative to the unit, and the generator it runs after. `paf pin` writes the tag and its commit.
+`gen` lists the unit's own generators. Each names its script, relative to the unit, and can take an `after` naming the generator it runs straight after. `paf pin` writes the tag and its commit.
 
 ```sh
 paf sync                     # fill paf/ and install
@@ -81,8 +81,8 @@ A unit lists the plugins it wants in its `paf.config.json`, and paf copies only 
 | :-- | :-- |
 | `frame` | Bakes a face's HTML frame into background PNGs, and carries `css/pebble-colors.css`, the Pebble-64 palette the frames link to. It needs Playwright and `sharp`. |
 | `icons` | Turns a face's SVG glyphs into its icon PNGs, and checks the appinfo media block and each PNG's size are current. It reads the SVGs from `plugins.icons.sources`, relative to the unit, or from `ICON_SOURCES` when that names none. It needs `sharp`. |
-| `thumbnails` | Inlines a face's panel PNGs and theme previews as base64 for its settings page, and checks both are current. |
-| `code-style` | The ESLint style `paf lint` uses, and Prettier for a unit's CSS, JSON, and YAML through `paf format`, once the unit turns it on. |
+| `thumbnails` | Inlines a face's theme previews as base64 for its Clay page and checks they are current, packs its panel PNGs, and writes its panel masks. |
+| `code-style` | The ESLint style `paf lint` uses, and Prettier for a unit's CSS, JSON, and YAML through `paf format`. |
 | `dev` | The screenshot harness in `c/dev/`, the settings preview in `clay-preview.ts`, `tap-walk.ts`, which screenshots every state of a face's dev tap walk, and `thumbnails.ts`, which crops a face's panel pictures out of a walk. |
 | `settings` | The Preact settings app a face builds its own settings page on, in place of Clay, and the `settings-dev` and `settings-site` tools, which build that page for a browser. It needs Preact and Sass. |
 

@@ -4,7 +4,7 @@
  * A face reads a weather plugin through the framework's reader, and the Pebble app builds the watch's
  * own Weather app from the same instance, so an instance that drifts from the built-in's shapes shows
  * wrong numbers on both with nothing to say why. What is worth pinning is that a reading served and
- * read back shows what a face's own fetch shows, that every instance carries the days the Pebble app
+ * read back shows what its answer gives, that every instance carries the days the Pebble app
  * insists on, that only what is asked goes out, the condition and unit tables, the naming rule the
  * declaration keeps, and the read of the wearer's places. The units read has its specs beside it in
  * preferences.spec.ts.
@@ -48,8 +48,7 @@ const NOW = Date.UTC(2026, 10, 12, 16) / 1000;
 
 const PLACE = { key: '6a1c4d20-0000-4000-8000-000000000001', name: 'Home', lat: 28.6139, lon: 77.209 };
 
-const FACE_FIELDS = ['humidity', 'windKmh', 'windDir', 'feelsLike'];
-const ALL_FIELDS = [...FACE_FIELDS, 'uvIndex', 'sunrise', 'sunset', 'tempMax', 'tempMin', 'precipChance'];
+const ALL_FIELDS = ['humidity', 'windKmh', 'windDir', 'feelsLike', 'uvIndex', 'sunrise', 'sunset', 'tempMax', 'tempMin', 'precipChance'];
 
 /** Answers every request from the recorded answers, by host and place. */
 const recorded: RequestFn = (url, callback) => {
@@ -85,16 +84,6 @@ function servedAndRead(reading: WeatherReading): WeatherResult {
   return weatherFromUpdate({ instances: [instance] }, { fahrenheit: false, nowSeconds: NOW, fields: ALL_FIELDS, wantForecast: false });
 }
 
-/** A face's own fetch from the same recorded answer, asking only what the provider gives itself. */
-function faceFetch(provider: typeof owm | typeof weatherApi, coords: typeof DELHI): WeatherResult {
-  let face!: WeatherResult;
-
-  provider.fetch({ key: 'k', coords, fields: FACE_FIELDS }, recorded, (received) => {
-    face = received;
-  });
-  return face;
-}
-
 /**
  * The current values a face shows, with the sky put through the standard's nine codes. A weather
  * plugin's sky reaches a face as one of the nine, so that is the detail a round trip can keep.
@@ -109,32 +98,29 @@ function dailyView(result: WeatherResult): Array<number | undefined> {
 }
 
 /**
- * The round trip holds for the places below. Two differences come from the readings themselves rather
- * than the serving: a wind at 146 degrees reads SE through a plugin, which serves degrees, and SSE on
- * a face whose WeatherAPI fetch takes WeatherAPI's own compass point, and WeatherAPI's code 1042 for
- * smog reads as fog through a plugin but `UNKNOWN` on a face, since a reading gives every code a sky.
- * So WeatherAPI is checked at Honolulu, where neither comes up.
+ * A reading served and read back as a face reads a weather plugin, pinned from each provider's recorded
+ * answer for one place.
  */
 describe('a reading served and read back', () => {
-  /** A served reading that read back differently from a face's own fetch put two temperatures on two faces for one place. */
-  test('shows what a face fetch shows from Open-Meteo', () => {
+  /** A served reading that read back differently from its answer put the wrong temperature on the face. */
+  test('shows what Open-Meteo gives', () => {
     const result = servedAndRead(readings('openmeteo')[0]);
 
     expect([...currentView(result), result.uvIndex, ...dailyView(result)]).toEqual([24, 'sun', true, 64, 3, 'W', 25, 0, 28, 18, 0, 1211, 419]);
   });
 
-  /** OpenWeatherMap's current values have to come back as the face's own OpenWeatherMap fetch shows them. */
-  test('shows what a face fetch shows from OpenWeatherMap', () => {
+  /** OpenWeatherMap's current values have to come back as Delhi's recorded answer gives them. */
+  test('shows what OpenWeatherMap gives', () => {
     const result = servedAndRead(readings('owm')[0]);
 
-    expect([currentView(result), dailyView(result)]).toEqual([currentView(faceFetch(owm, DELHI)), [28, 18, 0, 1211, 419]]);
+    expect([currentView(result), dailyView(result)]).toEqual([[22, 'cloudy', true, 100, 0, 'N', 23], [28, 18, 0, 1211, 419]]);
   });
 
-  /** WeatherAPI's current values have to come back as the face's own WeatherAPI fetch shows them. */
-  test('shows what a face fetch shows from WeatherAPI.com', () => {
+  /** WeatherAPI's current values have to come back as Honolulu's recorded answer gives them. */
+  test('shows what WeatherAPI.com gives', () => {
     const result = servedAndRead(readings('weatherapi')[1]);
 
-    expect([...currentView(result), result.uvIndex]).toEqual([...currentView(faceFetch(weatherApi, HONOLULU)), faceFetch(weatherApi, HONOLULU).uvIndex]);
+    expect([...currentView(result), result.uvIndex]).toEqual([22, 'light_rain', true, 93, 20, 'ENE', 22, 0]);
   });
 });
 

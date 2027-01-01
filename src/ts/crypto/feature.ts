@@ -11,39 +11,18 @@
  * does nothing.
  */
 import wire from '../pkjs/wire';
-import { createDedupedSender } from '../pkjs/send-queue';
-import { warnBuiltWithout } from '../pkjs/feature';
-import type { Feature } from '../pkjs/feature';
+import { stripFeature } from '../pkjs/strip-feature';
 import { cryptoPlugins } from '../plugin-sources/index';
 
-/**
- * Starts the crypto feature for a face.
- *
- * @param context What the app shares: the face's message keys and the send queue.
- * @return The hooks the app calls on ready, on a watch message, on each refresh tick, and around the
- *   settings page, or none for a face built without `PLUGIN_CRYPTO`.
- */
-const crypto: Feature = (context) => {
-  const { messageKeys, queueSend } = context;
-
-  if (!cryptoPlugins) {
-    warnBuiltWithout('Crypto', 'crypto', 'PLUGIN_CRYPTO', 'reads no crypto');
-    return {};
-  }
-
-  // the strip the watch holds, so an update that moved nothing the watch shows wakes nothing
-  const sender = createDedupedSender(queueSend, 'Crypto');
-
-  return cryptoPlugins.driver(context, {
-    send: (quotes) => {
-      const bytes = wire.packStockStrip(quotes, true);
-
-      if (bytes) {
-        sender.push({ [messageKeys.CRYPTO_STRIP]: bytes });
-      }
-    },
-    forget: () => sender.forget(),
-  });
-};
+/** The crypto feature, or one that does nothing for a face built without `PLUGIN_CRYPTO`. */
+const crypto = stripFeature({
+  plugins: () => cryptoPlugins,
+  label: 'Crypto',
+  name: 'crypto',
+  define: 'PLUGIN_CRYPTO',
+  without: 'reads no crypto',
+  key: 'CRYPTO_STRIP',
+  pack: (quotes) => wire.packStockStrip(quotes, true),
+});
 
 export default crypto;

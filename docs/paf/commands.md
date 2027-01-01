@@ -235,8 +235,8 @@ Runs a generator for a face. The framework, each listed plugin, and the unit its
 
 ```
 $ paf gen my-face all
-== gen clay: my-face ==
-wrote src/pkjs/clay/panel-picker.g.js (24000 bytes)
+== gen ring-letters: my-face ==
+wrote resources/ring-letters.bin (2400 bytes)
 == gen icons: my-face ==
 …
 ```
@@ -245,7 +245,7 @@ A face with nothing to generate prints `<face> has nothing to generate`. An unkn
 
 ```
 $ paf gen my-face nope
-paf: no generator called nope. What the unit lists offers clay, ring-letters, icons, thumbnails, and background, and no plugin the unit leaves out offers it either
+paf: no generator called nope. What the unit lists offers ring-letters, icons, theme-previews, and background, and no plugin the unit leaves out offers it either
 ```
 
 When a plugin the unit leaves out offers it, the message names that plugin to list instead. The order `all` runs in is under [Generators](workflows.md#generators).
@@ -261,10 +261,8 @@ Runs every check the framework and the listed plugins ship, such as whether each
 ```
 $ paf check
 == check: my-face ==
-Clay components: every face is current
 Ring letters: every face is current
 icons: every face is current
-thumbnails: every face is current
 theme previews: every face is current
 ```
 
@@ -331,7 +329,6 @@ Runs `tsc --noEmit` on every `tsconfig.json` and `tsconfig.*.json` the unit hold
 
 ```
 $ paf typecheck
-== typecheck: my-face config/tsconfig.builder.json ==
 == typecheck: my-face config/tsconfig.json ==
 == typecheck: my-face config/tsconfig.spec.json ==
 == typecheck: my-face config/tsconfig.tools.json ==
@@ -362,7 +359,7 @@ linted with paf/plugins/code-style/eslint.config.ts
 paf format [unit] [--check]
 ```
 
-Formats a unit the same way. `code-style` runs Prettier over its CSS, JSON, and YAML once the unit sets `"code-style": { "prettier": true }` under `plugins`. The TypeScript, `.tsx` included, is left to `paf lint --fix`, so the two never disagree over a file.
+Formats a unit the same way. `code-style` runs Prettier over its CSS, JSON, and YAML. The TypeScript, `.tsx` included, is left to `paf lint --fix`, so the two never disagree over a file.
 
 **`--check`** writes nothing and lists the files that would change.
 

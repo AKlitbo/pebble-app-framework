@@ -6,7 +6,7 @@
  * a plugin is picked. The app draws the page as folded, so a row a feature adds needs no app code.
  */
 
-import type { KindState, SuggestedPlugin } from '../../../../ts/clay/builder/ts/shared/plugin-warnings';
+import type { KindState, SuggestedPlugin } from '../../../../ts/plugin-sources/warnings';
 import { allItems } from '../../../../ts/clay/rows';
 import type { ClayConfigItem, VisibilityCondition, VisibilityRule } from '../../../../ts/clay/types';
 import type { SettingValue } from '../store/values';
@@ -48,7 +48,7 @@ export interface Section {
 /**
  * Where each plugin kind stands as the page opens, and the store plugin each kind's warnings suggest, as the
  * phone writes them into the plugin kinds row. A face hands both to `pluginWarnings` from
- * `ts/clay/builder/ts/shared/plugin-warnings.ts` for the warnings about panels the phone cannot fill.
+ * `ts/plugin-sources/warnings.ts` for the warnings about panels the phone cannot fill.
  */
 export interface PluginKinds {
   /** Each kind the face reads from a plugin, by its kind name, such as `{ weather: 'served' }`. */

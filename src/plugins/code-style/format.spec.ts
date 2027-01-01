@@ -6,8 +6,7 @@
  * the formatter rewriting each other's output, and paf check failing after every paf format.
  */
 import { describe, expect, test } from 'vitest';
-import { formats, prettierIsOn } from './format.ts';
-import type { CodeStyleConfig } from './format.ts';
+import { formats } from './format.ts';
 
 describe('formats', () => {
   /**
@@ -73,25 +72,6 @@ describe('formats', () => {
     '.github/workflows/ci.yml',
   ])('formats %s', (file) => {
     const result = formats(file);
-
-    expect(result).toBe(true);
-  });
-});
-
-describe('prettierIsOn', () => {
-  /**
-   * Listing the plugin for its lint must not rewrite a unit's CSS and JSON on the next paf format. The
-   * setting comes from JSON, so it can hold anything, and only true itself turns Prettier on.
-   */
-  test.each([[{}], [{ plugins: {} }], [{ plugins: { 'code-style': {} } }], [{ plugins: { 'code-style': { prettier: false } } }], [{ plugins: { 'code-style': { prettier: 'false' } } }], [{ plugins: { 'code-style': { prettier: 1 } } }]])('is off for %j', (config) => {
-    const result = prettierIsOn(config as CodeStyleConfig);
-
-    expect(result).toBe(false);
-  });
-
-  /** A unit that set it and still got the skip line would think its files were formatted. */
-  test('is on when the code-style plugin sets prettier', () => {
-    const result = prettierIsOn({ plugins: { 'code-style': { prettier: true } } });
 
     expect(result).toBe(true);
   });

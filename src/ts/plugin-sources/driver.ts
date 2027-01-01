@@ -77,8 +77,8 @@ export interface ChoiceOptions {
   only: boolean;
   /** Whether some settings pick the plugin. */
   pickedIn(config: Record<string, unknown>): boolean;
-  /** Drops the feature's fetch round still out, so its answer cannot land over the plugin's. */
-  shutOut(): void;
+  /** Drops the feature's fetch round still out, so its answer cannot land over the plugin's. Left out for a kind with no fetch of its own. */
+  shutOut?(): void;
   /** Gets each update that arrives while the plugin is picked. */
   onUpdate(envelope: SourceEnvelope): void;
   /** Gets each error that arrives while the plugin is picked, after it is logged. */
@@ -228,7 +228,7 @@ export function followPluginChoice(options: ChoiceOptions): PluginChoice {
 
   /** Starts the subscription afresh, ending any live one first, and shuts out the fetch round still out. */
   function start(): void {
-    options.shutOut();
+    options.shutOut?.();
     started = true;
     subscription.start();
   }

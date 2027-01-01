@@ -10,8 +10,8 @@
 
 import { describe, test, expect } from 'vitest';
 import component from './hidden-store-component';
-import * as harness from './builder/ts/testing/harness';
-import type { ClayComponentDefinition } from './builder/ts/testing/harness';
+import * as harness from '../testing/clay-component';
+import type { ClayComponentDefinition } from '../testing/clay-component';
 
 /**
  * Mounts the component the way Clay does. It rides on Clay's own 'val' manipulator, so the

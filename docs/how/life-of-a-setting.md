@@ -22,17 +22,12 @@ sequenceDiagram
 
 ## On the Settings Page
 
-The face builds its page with `buildConfig` from [`config-builder.ts`](../../src/ts/pkjs/config-builder.ts). It hands over what it needs, such as the list of themes, and `buildConfig` lays out the standard sections in a fixed order, ending with a **Save & Apply to Watch** button. The theme becomes a select:
+The face builds its page with `buildConfig` from [`config-builder.ts`](../../src/ts/pkjs/config-builder.ts). It hands over what it needs, and `buildConfig` lays out the standard sections in a fixed order, ending with a **Save & Apply to Watch** button. The theme is the face's own row. The face writes it with `select` from [`config-rows.ts`](../../src/ts/pkjs/config-rows.ts) and hands it over in `appearanceItems`, which `buildConfig` puts in the Appearance section:
 
 ```ts
-{
-  'type': 'select',
-  'messageKey': 'APPEARANCE_THEME',
-  'label': theme.label || 'Theme',
-  'description': theme.description || 'The face\'s colours.',
-  'defaultValue': 0,
-  'options': theme.options,
-}
+appearanceItems: [
+  select('APPEARANCE_THEME', 'Theme', THEME_OPTIONS, 0, 'The face\'s colours.'),
+],
 ```
 
 The `messageKey` is the name the watch knows the setting by. Every key the page uses has to be listed under `messageKeys` in the face's `pebble.appinfo.json`.
@@ -117,6 +112,6 @@ sequenceDiagram
   end
 ```
 
-When the phone has none, it copies each value the watch sends for a row on the face's page, and then each feature's `seeded` hook runs on those settings before they are saved. A hook can set a value the page has no row for. It can also take out a value that no longer makes sense on this phone, such as a weather provider that needs an API key the phone does not hold, since the key never reaches the watch. Everything a hook sets is saved with the rest. A hook that throws is skipped, and the settings are still saved. [Keeping the Choice through a Reset](plugin-sources.md#keeping-the-choice-through-a-reset) covers the hooks the plugin sources supply.
+When the phone has none, it copies each value the watch sends for a row on the face's page, and then each feature's `seeded` hook runs on those settings before they are saved. A hook can set a value the page has no row for. It can also take out a value that no longer makes sense on this phone, such as a restored weather choice that is the face's default, so a plugin on the phone takes it as on a fresh install. Everything a hook sets is saved with the rest. A hook that throws is skipped, and the settings are still saved. [Keeping the Choice through a Reset](plugin-sources.md#keeping-the-choice-through-a-reset) covers the hooks the plugin sources supply.
 
 The phone keeps the settings for good. Until the restore lands, the watch saves nothing to flash, which [Settings on the Watch](settings-on-the-watch.md#the-fresh-state) explains. A restore also skips the unit conversion, since the reading on the watch was fetched in the restored unit already.

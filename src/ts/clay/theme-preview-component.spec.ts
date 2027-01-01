@@ -8,40 +8,62 @@
  */
 import { describe, test, expect } from 'vitest';
 import component from './theme-preview-component';
-import * as harness from './builder/ts/testing/harness';
-import type { ClayComponentDefinition } from './builder/ts/testing/harness';
+import * as harness from '../testing/clay-component';
+import type { ClayComponentDefinition } from '../testing/clay-component';
 
 const DAY = 'data:image/png;base64,AAAA';
 const NIGHT = 'data:image/png;base64,BBBB';
 const EMERY = 'data:image/png;base64,CCCC';
 const GABBRO = 'data:image/png;base64,DDDD';
 
+/** A picker's previews for the one scene its sibling holds, `0`, as the generator nests them. */
+function oneScene(previews: Record<string, unknown>): Record<string, unknown> {
+  return { 0: previews };
+}
+
 const themeConfig = {
   label: 'Palette',
   options: [{ label: 'Paper', value: 0 }, { label: 'Forest', value: 4 }],
-  previews: { 0: [DAY, NIGHT], 4: [DAY] },
+  previewsByKey: 'APPEARANCE_SCENE',
+  previews: oneScene({ 0: [DAY, NIGHT], 4: [DAY] }),
 };
 
 const platformConfig = {
   label: 'Palette',
   options: [{ label: 'Paper', value: 0 }],
-  previews: { 0: { emery: [EMERY], gabbro: [GABBRO] } },
+  previewsByKey: 'APPEARANCE_SCENE',
+  previews: oneScene({ 0: { emery: [EMERY], gabbro: [GABBRO] } }),
 };
 
 const gabbroOnlyConfig = {
   label: 'Palette',
   options: [{ label: 'Paper', value: 0 }],
-  previews: { 0: { gabbro: [GABBRO] } },
+  previewsByKey: 'APPEARANCE_SCENE',
+  previews: oneScene({ 0: { gabbro: [GABBRO] } }),
 };
 
-/** Clay hands initialize the config instance second, whose meta names the watch the page opened from. */
-function clayOn(platform: string) {
-  return { meta: { activeWatchInfo: { platform } } };
+/**
+ * Clay hands initialize the config instance second, whose meta names the watch the page opened from,
+ * here with the scene control holding `0` and a build that fires once initialize has run.
+ */
+function clayOn(platform = '') {
+  const built: Array<() => void> = [];
+
+  return {
+    meta: { activeWatchInfo: { platform } },
+    EVENTS: { AFTER_BUILD: 'AFTER_BUILD' },
+    on: (_event: string, handler: () => void) => {
+      built.push(handler);
+    },
+    getItemByMessageKey: () => ({ get: () => '0', on: () => {} }),
+    build: () => built.forEach((handler) => handler()),
+  };
 }
 
-/** Runs initialize the way Clay does, passing the lodash build and the config instance. */
-function run(context: { initialize(): void }, clay?: unknown): void {
+/** Runs initialize the way Clay does, passing the lodash build and the config instance, then builds the page. */
+function run(context: { initialize(): void }, clay: { build?: () => void } = clayOn()): void {
   (context.initialize as unknown as (minified: unknown, clay: unknown) => void)(undefined, clay);
+  clay.build?.();
 }
 
 /**
@@ -113,7 +135,7 @@ describe('the preview', () => {
   test('draws every picture for the chosen theme', () => {
     const { context, root } = mount(themeConfig);
 
-    context.initialize();
+    run(context);
 
     const result = previewSrcs(root);
 
@@ -124,7 +146,7 @@ describe('the preview', () => {
   test('redraws the pictures when the theme changes', () => {
     const { context, root, handlers } = mount(themeConfig);
 
-    context.initialize();
+    run(context);
     (root.querySelector('.pf-theme-select') as HTMLSelectElement).value = '4';
     handlers.change();
 
@@ -135,9 +157,9 @@ describe('the preview', () => {
 
   /** A preview that is not a data url is a page or manifest slip, so the row shows no broken image. */
   test('skips a preview that is not a data url', () => {
-    const { context, root } = mount({ options: [{ label: 'A', value: 0 }], previews: { 0: ['https://example.com/x.png'] } });
+    const { context, root } = mount({ options: [{ label: 'A', value: 0 }], previewsByKey: 'APPEARANCE_SCENE', previews: oneScene({ 0: ['https://example.com/x.png'] }) });
 
-    context.initialize();
+    run(context);
 
     const result = previewSrcs(root).length;
 
@@ -197,8 +219,8 @@ describe('platform-keyed previews', () => {
     expect(result).toEqual([true]);
   });
 
-  /** A flat value carries no platform, so its shape is unknown and it keeps the square box it always
-   * had rather than being clipped to a circle that may chop its edges. */
+  /** A flat value carries no platform, so its shape is unknown and it keeps a square box rather than
+   * being clipped to a circle that may chop its edges. */
   test('leaves a flat value square even on a round watch', () => {
     const { context, root } = mount(themeConfig);
 
@@ -324,6 +346,19 @@ describe('previews keyed by a sibling control', () => {
   });
 });
 
+describe('a picker with no sibling', () => {
+  /** The previews are keyed by the sibling's value, so a picker that names none has no set to draw from. */
+  test('draws no pictures without previewsByKey', () => {
+    const { context, root } = mount({ ...themeConfig, previewsByKey: undefined });
+
+    run(context);
+
+    const result = previewSrcs(root);
+
+    expect(result).toEqual([]);
+  });
+});
+
 describe('robustness', () => {
   /** A throw in initialize takes the whole settings page down, so a missing config must survive. */
   test('does not throw without options, previews, or config', () => {
@@ -339,7 +374,7 @@ describe('robustness', () => {
   /** A platform value that is a bare string instead of a list is malformed, so initialize treats it
    * as no pictures rather than calling forEach on a string and taking the whole settings page down. */
   test('does not throw when a platform value is not a list', () => {
-    const { context } = mount({ options: [{ label: 'A', value: 0 }], previews: { 0: { gabbro: 'data:image/png;base64,AAAA' } } });
+    const { context } = mount({ options: [{ label: 'A', value: 0 }], previewsByKey: 'APPEARANCE_SCENE', previews: oneScene({ 0: { gabbro: 'data:image/png;base64,AAAA' } }) });
 
     const result = () => run(context, clayOn('gabbro'));
 

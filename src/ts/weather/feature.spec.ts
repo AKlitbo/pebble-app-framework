@@ -109,14 +109,9 @@ describe('weatherLabel', () => {
 });
 
 describe('weatherRetryDelayMs', () => {
-  /**
-   * A bad key or a spent quota fails the same way seconds later, so each retry spent another call on
-   * the provider's quota, plus the paired Open-Meteo call, for an answer that could not change. A
-   * network failure can clear by the next try.
-   */
+  /** No saved place fails the same way seconds later, while a network failure can clear by the next try. */
   test.each([
-    ['gives up on a bad key', 'INVALID KEY', null],
-    ['gives up on a rate limit', 'RATE LIMIT', null],
+    ['gives up with no place to fetch for', 'NO LOCATION', null],
     ['retries a network failure', 'NET ERROR', WEATHER_RETRY_DELAYS_MS[0]],
   ])('%s', (_label, condition, expected) => {
     const result = weatherRetryDelayMs(false, 0, condition);
@@ -1219,7 +1214,7 @@ describe('weather plugin mode on the settings page', () => {
 
     const result = hooks.page?.(buildConfig({ location: {}, weather: {} })) || [];
 
-    expect(allRowsOf(result).find((row) => row.messageKey === 'WEATHER_PROVIDER')?.options?.map((option) => option.value)).toEqual(['openmeteo', 'owm', 'weatherapi', 'plugin']);
+    expect(allRowsOf(result).find((row) => row.messageKey === 'WEATHER_PROVIDER')?.options?.map((option) => option.value)).toEqual(['openmeteo', 'plugin']);
   });
 
   /** The face reads a provider never saved as a plugin that serves the weather, so a page opening on Open-Meteo would show a source the watch is not getting. */
@@ -1241,14 +1236,14 @@ describe('weather plugin mode on the settings page', () => {
     expect(allRowsOf(result).find((row) => row.messageKey === 'WEATHER_PROVIDER')?.defaultValue).toBe('openmeteo');
   });
 
-  /** With plugins off a fresh page has to open on the face's default, which is what the watch fetches. */
-  test('keeps the face\'s default on the Data Source select with nothing saved and plugins off', () => {
+  /** With plugins off and nothing saved, Open-Meteo is the one source left, and a select with one option is no choice. */
+  test('takes the Data Source off with nothing saved and plugins off', () => {
     pebble.plugins = [];
     const { hooks } = startFace();
 
     const result = hooks.page?.(buildConfig({ location: {}, weather: {} })) || [];
 
-    expect(allRowsOf(result).find((row) => row.messageKey === 'WEATHER_PROVIDER')?.defaultValue).toBe('openmeteo');
+    expect(allRowsOf(result).find((row) => row.messageKey === 'WEATHER_PROVIDER')).toBeUndefined();
   });
 
   /** The note on where the weather comes from and the supported plugins panel are drawn by components the app has to register, and a face without the define must never be handed them. */
@@ -1279,7 +1274,7 @@ describe('weather plugin mode on the settings page', () => {
 
     const result = hooks.page?.(buildConfig({ location: {}, weather: {} })) || [];
 
-    expect(allRowsOf(result).find((row) => row.messageKey === 'WEATHER_PROVIDER')?.options?.map((option) => option.value)).toEqual(['openmeteo', 'owm', 'weatherapi', 'plugin']);
+    expect(allRowsOf(result).find((row) => row.messageKey === 'WEATHER_PROVIDER')?.options?.map((option) => option.value)).toEqual(['openmeteo', 'plugin']);
   });
 });
 
@@ -1305,11 +1300,11 @@ describe('weather plugin mode after a reset', () => {
     expect(result).toEqual({});
   });
 
-  /** A provider other than the default was a real choice, and one that needs no key works as it stands. */
+  /** A provider other than the default was a real choice, so it stands as it was. */
   test('keeps a restored provider other than the default', () => {
-    const result = seed({ WEATHER_PROVIDER: 'owm', WEATHER_API_KEY: 'abc' });
+    const result = seed({ WEATHER_PROVIDER: 'owm' });
 
-    expect(result).toEqual({ WEATHER_PROVIDER: 'owm', WEATHER_API_KEY: 'abc' });
+    expect(result).toEqual({ WEATHER_PROVIDER: 'owm' });
   });
 
   /**
@@ -1333,16 +1328,6 @@ describe('weather plugin mode after a reset', () => {
     const result = seed({ WEATHER_PROVIDER: 'plugin' });
 
     expect(result).toEqual({ WEATHER_PROVIDER: 'plugin' });
-  });
-
-  /**
-   * The 64 character key is never on the watch, so a reset that left an OpenWeatherMap face showing
-   * No API Key where it showed Open-Meteo weather before is the bug this catches.
-   */
-  test('takes out a restored owm with no API key saved', () => {
-    const result = seed({ WEATHER_PROVIDER: 'owm' });
-
-    expect(result).toEqual({});
   });
 
   /**

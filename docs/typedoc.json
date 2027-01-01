@@ -3,7 +3,7 @@
   "name": "Pebble App Framework: Phone API",
   "entryPoints": ["../src/ts"],
   "entryPointStrategy": "expand",
-  "exclude": ["../src/ts/**/*.spec.ts", "../src/ts/**/*.d.ts", "../src/ts/clay/builder/**", "../src/ts/testing/**"],
+  "exclude": ["../src/ts/**/*.spec.ts", "../src/ts/**/*.d.ts", "../src/ts/testing/**"],
   "tsconfig": "../src/tsconfig.json",
   "out": "site/dist/ts",
   "readme": "none",

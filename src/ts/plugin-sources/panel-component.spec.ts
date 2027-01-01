@@ -10,8 +10,8 @@
 import { describe, test, expect, afterEach, vi } from 'vitest';
 import component from './panel-component';
 import { escapeHtml } from './escape';
-import * as harness from '../clay/builder/ts/testing/harness';
-import type { ClayComponentDefinition } from '../clay/builder/ts/testing/harness';
+import * as harness from '../testing/clay-component';
+import type { ClayComponentDefinition } from '../testing/clay-component';
 import type { PluginPanelContent } from '../clay/types';
 
 // where MET Norway Weather's listing is on the store

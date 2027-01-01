@@ -3,7 +3,7 @@
  *
  * The copy step runs between tsc and the Pebble build to place any committed Clay *.g.js
  * components into emit/ beside the compiled output. These specs pin what findGenerated hands
- * the copy: only .g.js files under src/pkjs, and never a clay/builder piece. They run against a
+ * the copy: only .g.js files under src/pkjs. They run against a
  * small face under fixtures/, which is enough, since findGenerated only ever returns what it read
  * off the disk and so cannot go wrong on one real face and not another.
  *
@@ -35,7 +35,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, test, expect } from 'vitest';
 import { appNameSource, bundledProviders, cleanEmit, compile, faceProvidersSource, facePaths, fillEmit, findGenerated, pluginIndexSource, providerTableSource, refuseDirectPluginImports, requires, writeGeneratedEntries, writeTsconfig } from './build-pkjs';
-import type { FacePaths, TableKind } from './build-pkjs';
+import type { FacePaths } from './build-pkjs';
 import type { OwnPageBuild } from './own-page';
 import { PLUGIN_KINDS, pluginKindsOn } from '../manifest/plugin-kinds';
 import * as pluginEntry from '../../ts/plugin-sources/index';
@@ -45,7 +45,7 @@ import * as providersEntry from '../../ts/face-providers/index';
 import * as weatherTable from '../../ts/weather/providers/index';
 import { ENGINE } from '../shared/paths';
 
-// a face-shaped folder with one component, one plain module, and a .g.js inside clay/builder
+// a face-shaped folder with one component and one plain module
 const FIXTURE = path.join(import.meta.dirname, 'fixtures');
 const FIXTURE_SRC = path.join(FIXTURE, 'face', 'src', 'pkjs');
 
@@ -60,14 +60,10 @@ const FIXTURE_PATHS: FacePaths = {
   appName: path.join(FIXTURE, 'targets', 'face', 'emit', 'ts', 'app-name'),
   ownPage: path.join(FIXTURE, 'targets', 'face', 'emit', 'ts', 'own-page'),
   tsconfig: path.join(FIXTURE, 'targets', 'face', 'tsconfig.pkjs.json'),
-  skipDir: path.join(FIXTURE_SRC, 'clay', 'builder'),
 };
 
 describe('findGenerated', () => {
-  /**
-   * Everything it returns is a committed .g.js component, and plain modules are left to tsc. clay/builder
-   * holds the pieces components are stitched from, so copying one would ship the sources twice.
-   */
+  /** Everything it returns is a committed .g.js component, and plain modules are left to tsc, which already emits them. */
   test('returns only the committed .g.js components', () => {
     const result = findGenerated(FIXTURE_PATHS);
 
@@ -292,9 +288,9 @@ describe('the entries step', () => {
       return { faceProvidersFor: (lists: unknown) => ({ lists }) };
     }
 
-    /** The written index is run as it stands on the phone, so it has to load and hand narrow.js the lists with their key flags. */
-    test('loads and hands faceProvidersFor each list with whether it needs a key', () => {
-      const source = faceProvidersSource(bundledProviders({ weather: ['plugin', 'owm'] }));
+    /** The written index is run as it stands on the phone, so it has to load and hand narrow.js the lists. */
+    test('loads and hands faceProvidersFor each list', () => {
+      const source = faceProvidersSource(bundledProviders({ weather: ['plugin', 'openmeteo'] }));
       const exports: Record<string, unknown> = {};
       const load = new Function('exports', 'require', source);
 
@@ -302,7 +298,7 @@ describe('the entries step', () => {
 
       expect(exports.faceProviders).toEqual({
         lists: {
-          weather: { offered: ['plugin', 'owm'], needsKey: true },
+          weather: { offered: ['plugin', 'openmeteo'] },
         },
       });
     });
@@ -450,18 +446,13 @@ describe('the entries step', () => {
 });
 
 describe('providerTableSource', () => {
-  /** Each kind's folder under ts/ and its real table, which every face with no list builds with. */
-  const TABLES: Record<TableKind, { folder: string; real: Record<string, unknown> }> = {
-    weather: { folder: 'weather/providers', real: weatherTable },
-  };
-
   // runs a written table as it stands on the phone, against the source files its requires name
-  async function loadTable(kind: TableKind, list: string[]): Promise<Record<string, unknown>> {
-    const source = providerTableSource(kind, list);
+  async function loadTable(list: string[]): Promise<Record<string, unknown>> {
+    const source = providerTableSource(list);
     const modules: Record<string, unknown> = {};
 
     for (const match of source.matchAll(/require\('([^']+)'\)/g)) {
-      const file = path.join(ENGINE, 'ts', TABLES[kind].folder, `${match[1]}.ts`);
+      const file = path.join(ENGINE, 'ts', 'weather', 'providers', `${match[1]}.ts`);
 
       // vite only follows a path it can read off the source one folder deep, and these differ in depth
       modules[match[1]] = await import(/* @vite-ignore */ file);
@@ -475,24 +466,24 @@ describe('providerTableSource', () => {
   }
 
   /**
-   * The dispatchers import the real table, and the phone runs the written one. A provider whose file
+   * The dispatcher imports the real table, and the phone runs the written one. A provider whose file
    * or name differs between them crashes the first fetch of a face that lists it.
    */
-  test.each(Object.keys(TABLES) as TableKind[])('gives a face listing every %s provider the real table', async (kind) => {
-    const every = PROVIDERS.filter((provider) => provider.kind === kind).map((provider) => provider.name);
+  test('gives a face listing every weather provider the real table', async () => {
+    const every = PROVIDERS.map((provider) => provider.name);
 
-    const result = await loadTable(kind, every);
+    const result = await loadTable(every);
 
-    expect(result).toEqual({ ...TABLES[kind].real });
+    expect(result).toEqual({ ...weatherTable });
   });
 
-  /** A saved provider the table does not know falls to its first row, so the face's first pick has to lead. */
-  test('keeps the face\'s order and leaves the plugin out', async () => {
-    const table = await loadTable('weather', ['plugin', 'owm', 'openmeteo']);
+  /** The plugin's code comes through plugin-sources, so a row for it would require a file that is not there. */
+  test('leaves the plugin out', async () => {
+    const table = await loadTable(['plugin', 'openmeteo']);
 
     const result = Object.keys(table.providers as object);
 
-    expect(result).toEqual(['owm', 'openmeteo']);
+    expect(result).toEqual(['openmeteo']);
   });
 });
 
@@ -552,22 +543,13 @@ describe('the providers a compiled face reaches', () => {
   test.each<[string, ProviderLists, string[]]>([
     ['a face on plugins alone', { weather: ['plugin'] }, ['calendar/window.js']],
     ['a face listing some of each', { weather: ['plugin', 'openmeteo'] }, [WEATHER[0], 'calendar/window.js']],
-    ['a face with no lists', {}, [...WEATHER, 'calendar/window.js']],
+    ['a face with no lists', {}, [WEATHER[0], 'calendar/window.js']],
   ])('ships only the listed providers for %s', (_name, providers, expected) => {
     fillEmit(paths, [], DEFINES, providers);
 
     const result = reached([...WEATHER, ...STOCKS, 'calendar/window.js', 'calendar/ical.js']);
 
     expect(result).toEqual(expected);
-  });
-
-  /** OpenWeatherMap borrows readings from Open-Meteo, so a face listing it alone still needs both files. */
-  test('keeps the provider a listed one borrows from', () => {
-    fillEmit(paths, [], { PLUGIN_WEATHER: 0 }, { weather: ['owm'] });
-
-    const result = reached(WEATHER);
-
-    expect(result).toEqual(WEATHER.slice(0, 2));
   });
 });
 
@@ -590,8 +572,8 @@ describe('writeTsconfig', () => {
     writeTsconfig('fixture', paths, place);
 
     const tsconfig = JSON.parse(fs.readFileSync(paths.tsconfig, 'utf8'));
-    const result = [tsconfig.compilerOptions.rootDir, tsconfig.include[0], tsconfig.exclude[0], tsconfig.exclude[3]];
+    const result = [tsconfig.compilerOptions.rootDir, tsconfig.include[0], tsconfig.exclude[1]];
 
-    expect(result).toEqual(['../..', '../../face/src/pkjs/**/*.ts', '../../face/src/pkjs/clay/builder/**', '../../**/*.spec.ts']);
+    expect(result).toEqual(['../..', '../../face/src/pkjs/**/*.ts', '../../**/*.spec.ts']);
   });
 });

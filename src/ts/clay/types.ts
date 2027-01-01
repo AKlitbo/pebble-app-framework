@@ -24,9 +24,9 @@ export type VisibilityRule = VisibilityCondition | { anyOf: VisibilityCondition[
  * face's manifest uses. */
 export type ThemePreviewPictures = string[] | Record<string, string[]>;
 
-/** A themePreview row's pictures for every option, keyed by the option's value as a string. Under
- * previewsByKey it nests one level deeper, keyed first by the other control's value. */
-export type ThemePreviewMap = Record<string, ThemePreviewPictures> | Record<string, Record<string, ThemePreviewPictures>>;
+/** A themePreview row's pictures, keyed first by the value of the control its previewsByKey names and
+ * then by the option's value, each as a string. */
+export type ThemePreviewMap = Record<string, Record<string, ThemePreviewPictures>>;
 
 /** A themePreview row's previews: the map itself, or a function that hands it back. The framework
  * calls the function each time the settings page opens, so a face that requires its generated file
@@ -63,31 +63,24 @@ export interface ClayConfigItem {
   /** Marks a `locationsearch` item as a time zone picker. It offers zones and plain offsets beside the
    * places, and the phone sends it to the watch as "offset,label" with the offset read off the zone. */
   timeZone?: boolean;
-  // custom components (layoutBuilder / themeBuilder / slotBuilder) carry these
+  // a face's own custom components carry their option list here
   moduleOptions?: unknown;
-  moduleThumbnails?: unknown;
-  moduleThumbnailSets?: unknown;
-  /** themePreview only: the pictures for each option, keyed by the option's value as a string, from
-   * the face's theme-previews.g.js or a named map's theme-previews-<name>.g.js. A value is a list of data URLs, drawn side by side, so a theme
-   * can carry one picture or a few (such as a day and a night shot). A value can instead be a map
-   * keyed by platform, so a round and a rectangular watch each show their own shots. With
-   * previewsByKey set, it nests one level deeper, keyed first by the sibling control's value. It can
-   * also be a function handing the map back, which the framework calls as the settings page opens.
-   * Either way the page gets only the shots for the watch it opens on. */
+  /** themePreview only: the pictures for each option, from the face's theme-previews-<name>.g.js,
+   * keyed first by the value of the control previewsByKey names and then by the option's value as a
+   * string. A value is a list of data URLs, drawn side by side, so a theme can carry one picture or a
+   * few (such as a day and a night shot). A value can instead be a map keyed by platform, so a round
+   * and a rectangular watch each show their own shots. It can also be a function handing the map
+   * back, which the framework calls as the settings page opens. Either way the page gets only the
+   * shots for the watch it opens on. A picker with no previewsByKey draws no pictures. */
   previews?: ThemePreviewSource;
   /** themePreview only: the messageKey of another control on the page whose value picks which set of
-   * previews to draw. The previews map then nests, keyed first by that control's value and then by the
-   * option's value, so the shots under the picker follow a second choice such as the scene. The named
+   * previews to draw, so the shots under the picker follow a second choice such as the scene. The named
    * control is read once the page is built, and the preview redraws whenever it changes. */
   previewsByKey?: string;
   /** A choice row whose watch setting also holds a Plugin panel past the row's own list, one pick for each of the
    * `READINGS_PANELS_MAX` watch numbers, as a slot that shows a readout or a panel does. Only the face's own
    * settings page places those picks, and a dev build's settings take them too. */
   pluginPicks?: boolean;
-  /** The builder's default intro carries the plain wording here. The page takes it in place of the
-   * wording that mentions weather when no Weather section is left once the page is folded, such as
-   * on a face whose weather comes from a plugin alone. Clay ignores the field. */
-  introWithoutWeather?: string;
   /** hiddenStore only: the extra class that tells one store on a page from another. */
   storeClass?: string;
   /** Shows this item only while another control holds one of the given values, so a row that does
@@ -103,7 +96,7 @@ export interface ClayConfigItem {
    * field, so on any other face the select is left as it is. */
   pluginSource?: { category: string; item: string };
   /** The messageKey of a pluginSource select this row means nothing under while a plugin is picked,
-   * such as the API key row under WEATHER_PROVIDER. A face built with plugin sources hides the row
+   * such as the temperature unit under WEATHER_PROVIDER. A face built with plugin sources hides the row
    * while that select reads from a plugin. Clay ignores the field, so on any other face the row
    * shows as it always does. */
   pluginSourceHides?: string;
@@ -118,13 +111,9 @@ export interface ClayConfigItem {
    * saying how to enable plugins. Without the mark they go at the foot of the page. Clay ignores the
    * field. */
   pluginSourceRows?: string;
-  /** An API key row only: the provider select it belongs to, and the key the phone holds for each of
-   * that select's providers, written by the phone each time the page opens. The page swaps the row's
-   * value as the select changes, as provider-keys-fn.ts covers. Clay ignores the field. */
-  providerKeys?: { select: string; keys: string };
   /** pluginNote only: `warning`, the default, with its "!" badge, `info` for the calmer look, or `plain` for a select's own description. */
   tone?: 'warning' | 'info' | 'plain';
-  /** pluginKinds only: the store plugin each kind's builder warnings suggest, as JSON with its `<`, `>`, `&`, and dollar signs
+  /** pluginKinds only: the store plugin each kind's panel warnings suggest, as JSON with its `<`, `>`, `&`, and dollar signs
    * written as JSON escapes, so it passes through Clay's script block whole. `PLUGIN_SUGGESTED_ATTRIBUTE` in
    * kinds-component.ts covers what it holds. */
   suggested?: string;
@@ -174,18 +163,12 @@ export interface PluginPanelContent {
 }
 
 /**
- * Per-option presentation metadata, keyed by label in a face's clay/module-meta.ts.
- *
- * embed-thumbnails.ts reads the slug from here, so the thumbnail list has one home rather than a
- * second copy alongside the option list.
- *
- * Here rather than with the builder types because a module-meta.ts is runtime code that config.ts
- * ships. A type import reaching into clay/builder/ would pull that folder into the compiled
- * bundle, which is the one thing those pieces must never do.
+ * One row of a select's option list, with the icon and colour a picker draws it with. A face carrying
+ * more for each option extends this rather than redeclaring it.
  */
-export interface ModuleMeta {
-  icon: string;
-  blockColor: string;
-  /** resources/thumbnails/<slug>-<size>.png filename stem. */
-  slug: string;
+export interface RawOption {
+  value: number;
+  label: string;
+  icon?: string;
+  color?: string;
 }
