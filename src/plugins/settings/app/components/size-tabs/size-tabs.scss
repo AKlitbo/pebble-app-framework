@@ -1,0 +1,41 @@
+@use 'tokens' as *;
+@use 'controls' as *;
+
+// the sizes as a strip of tabs over the box that shows the one picked. the tabs run to the strip's edges, so a
+// picked tab at either end lines up with the box's side under it
+.size-tabs {
+  @include tabs;
+
+  margin-top: $gap;
+  padding-right: 0;
+  padding-left: 0;
+}
+
+// a size with a mark says so under its name, so the two lines stay inside the tab's finger tall box. on a
+// strip of four the mark can wrap to a third line, and the room above and below lets the tab grow for it
+.size-tabs-tab {
+  @include tab;
+  @include focus-ring;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: $space-1;
+  padding-bottom: $space-1;
+  line-height: 1.15;
+}
+
+// the size's grid under its name, with On Watch beside it on the size the open look shows
+.size-tabs-mark {
+  display: block;
+  color: $ink-2;
+  font-size: $text-small;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+
+  &.is-quiet {
+    color: $ink-muted;
+    font-weight: 600;
+  }
+}
