@@ -1,0 +1,491 @@
+/* The two coverage reports, restyled to sit on the docs site.
+ *
+ * build-site.ts links this after each report's own stylesheet, so these rules win over theirs.
+ *
+ * The site's colours and fonts come from tokens.css, which build-site.ts links before this. gcovr keeps
+ * most of its colours in variables on the html element's theme class, so its look is mostly new values
+ * for those. Vitest's report writes its colours straight into its rules, so those are overridden one
+ * by one. Both keep red, yellow, and green for low, medium, and high coverage, in shades that read on
+ * either background.
+ *
+ * If a newer gcovr or Vitest renames a class, that part falls back to the report's own look. Nothing
+ * breaks, and the bar and the page colours still apply.
+ */
+
+:root {
+  --cov-paper: var(--pf-page);
+  --cov-raised: var(--pf-card);
+  --cov-ink: var(--pf-ink);
+  --cov-muted: var(--pf-muted);
+  --cov-rule: var(--pf-line);
+  --cov-signal: var(--pf-link);
+  --cov-code-comment: var(--pf-muted);
+  --cov-code-keyword: var(--pf-code-keyword);
+  --cov-code-type: var(--pf-code-type);
+  --cov-code-string: var(--pf-code-string);
+  --cov-code-number: var(--pf-code-flow);
+  --cov-code-preprocessor: var(--pf-code-preprocessor);
+
+  /* low, medium, and high coverage, dark first like the rest of the site */
+  --cov-high: #1e3519;
+  --cov-high-strong: #6fbf4a;
+  --cov-medium: #2f2710;
+  --cov-medium-strong: #e0b43a;
+  --cov-low: #3f1b1e;
+  --cov-low-strong: #ff6b5e;
+  --cov-none: #22262d;
+}
+
+html.light-mode {
+  --cov-high: #d3e6c4;
+  --cov-high-strong: #3f7d20;
+  --cov-medium: #f1e4b2;
+  --cov-medium-strong: #b88a00;
+  --cov-low: #f1d0d3;
+  --cov-low-strong: #b3261e;
+  --cov-none: #e6e1d8;
+}
+
+/* ---------------------------------------------------------------- both reports */
+
+html,
+body {
+  background: var(--cov-paper) !important;
+  color: var(--cov-ink) !important;
+}
+
+/* gcovr leaves the browser's own body margin in place, which would inset the shared bar from the edges */
+body {
+  margin: 0 !important;
+  font-family: var(--pf-sans) !important;
+}
+
+/* Istanbul's wrapper is as tall as the window so its footer sits at the bottom, and with the bar above it
+   every page scrolled by the bar's height. the body stacks them in a column and the wrapper fills only what
+   the bar leaves. gcovr has no wrapper, so its pages keep their own layout */
+body:has(> .wrapper) {
+  display: flex;
+  flex-direction: column;
+}
+
+body:has(> .wrapper) > .wrapper {
+  flex: 1 0 auto;
+  width: 100%;
+  min-height: 0;
+}
+
+a:link,
+a:visited,
+a {
+  color: var(--cov-signal);
+}
+
+h1 {
+  font-family: var(--pf-sans);
+  font-weight: 700;
+}
+
+pre,
+code,
+.fraction,
+table.coverage,
+.linecount,
+.linebranch {
+  font-family: var(--pf-mono) !important;
+}
+
+input[type='search'] {
+  background: var(--cov-raised);
+  border: 1px solid var(--cov-rule);
+  color: var(--cov-ink);
+  font: inherit;
+  padding: 2px 6px;
+}
+
+/* ---------------------------------------------------------------- gcovr */
+
+.theme-green,
+.theme-blue {
+  --color-fg-default: var(--cov-ink);
+  --color-fg-muted: var(--cov-muted);
+  --color-canvas-default: var(--cov-paper);
+  --color-canvas-subtle: var(--cov-raised);
+  --color-border-default: var(--cov-rule);
+  --color-border-muted: var(--cov-rule);
+  --color-accent-subtle: var(--cov-raised);
+
+  --high_color: var(--cov-high);
+  --covered_color: var(--cov-high);
+  --medium_color: var(--cov-medium);
+  --partial_covered_color: var(--cov-medium);
+  --low_color: var(--cov-low);
+  --uncovered_color: var(--cov-low);
+  --unknown_color: var(--cov-none);
+  --excluded_color: var(--cov-none);
+  --warning_color: var(--cov-low-strong);
+
+  --takenBranch_color: var(--cov-high-strong);
+  --takenCondition_color: var(--cov-high-strong);
+  --takenDecision_color: var(--cov-high-strong);
+  --invokedCall_color: var(--cov-high-strong);
+  --notTakenBranch_color: var(--cov-low-strong);
+  --notTakenCondition_color: var(--cov-low-strong);
+  --notTakenDecision_color: var(--cov-low-strong);
+  --notInvokedCall_color: var(--cov-low-strong);
+  --uncheckedDecision_color: var(--cov-medium-strong);
+}
+
+/* with the body margin gone, the report keeps its gutter here instead */
+.Layout-main {
+  padding: 20px 20px 40px;
+}
+
+.linebranch,
+.linecondition,
+.linedecision,
+.linecall,
+.linecount,
+.lineblockids {
+  background-color: var(--cov-raised);
+  border-right-color: var(--cov-rule);
+  color: var(--cov-muted);
+}
+
+.linebranchContents,
+.lineconditionContents,
+.linedecisionContents,
+.linecallContents {
+  background: var(--cov-raised);
+  border-color: var(--cov-rule);
+}
+
+#scroll_marker .marker {
+  background: var(--cov-muted);
+}
+
+/* gcovr writes black and blue straight into its summary tables, which disappear on the dark paper */
+table.legend,
+table.legend td.legend,
+table.coverage td,
+table.coverage th,
+table.coverage th[scope='row'] {
+  color: var(--cov-ink);
+}
+
+table.legend td,
+table.coverage th[scope='col'] {
+  color: var(--cov-muted);
+}
+
+table.coverage td {
+  background-color: var(--cov-raised);
+}
+
+div.file-list > span:not(:has(meter)) {
+  color: var(--cov-ink) !important;
+}
+
+/* the line numbers down the side of the source view */
+.lineno {
+  background-color: var(--cov-raised);
+  border-right-color: var(--cov-rule);
+  color: var(--cov-muted);
+}
+
+td.linenos .special,
+span.linenos.special,
+.hll {
+  background-color: var(--cov-medium);
+  color: var(--cov-ink);
+}
+
+/* the source view's syntax colours, taken from the watch's palette the same way the Doxygen pages are */
+.c,
+.ch,
+.cm,
+.c1,
+.cs,
+.cpf {
+  color: var(--cov-code-comment);
+}
+.k,
+.kc,
+.kd,
+.kn,
+.kp,
+.kr {
+  color: var(--cov-code-keyword);
+}
+.kt,
+.nc,
+.nn {
+  color: var(--cov-code-type);
+}
+.s,
+.s1,
+.s2,
+.sa,
+.sb,
+.sc,
+.dl,
+.sd,
+.sh,
+.sx {
+  color: var(--cov-code-string);
+}
+.m,
+.mb,
+.mf,
+.mh,
+.mi,
+.mo,
+.il,
+.se {
+  color: var(--cov-code-number);
+}
+.cp {
+  color: var(--cov-code-preprocessor);
+}
+.o,
+.ow,
+.w {
+  color: var(--cov-muted);
+}
+.nf,
+.fm,
+.nb,
+.bp,
+.nv,
+.no,
+.vc,
+.vg,
+.vi,
+.vm,
+.nl {
+  color: var(--cov-ink);
+}
+
+/* on a phone gcovr's file list keeps its columns, and the Lines, Functions, and Branches labels over them
+   draw on top of each other. each row stacks instead, with every figure under the file name carrying its
+   own label, and the legend wraps rather than running off the edge. the meter goes, since the Lines
+   figure beside it says the same */
+@media (max-width: 640px) {
+  table.legend td.legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  #summary table.coverage th,
+  #summary table.coverage td {
+    padding-inline: 4px;
+    white-space: normal;
+  }
+
+  .filelist .Box-header {
+    display: none !important;
+  }
+
+  .filelist .Box-row {
+    display: grid !important;
+    gap: 4px;
+  }
+
+  .filelist .Box-row > div:nth-child(2) {
+    display: none !important;
+  }
+
+  .filelist .Box-row > div.col-2 {
+    display: grid !important;
+    grid-template-columns: 6.5em auto 1fr;
+    justify-content: start;
+    gap: 10px;
+    width: auto;
+    font-family: var(--pf-mono);
+    white-space: nowrap;
+  }
+
+  .filelist .Box-row > div.col-2::before {
+    color: var(--cov-muted);
+  }
+
+  .filelist .Box-row > div:nth-child(3)::before {
+    content: 'Lines';
+  }
+
+  .filelist .Box-row > div:nth-child(4)::before {
+    content: 'Functions';
+  }
+
+  .filelist .Box-row > div:nth-child(5)::before {
+    content: 'Branches';
+  }
+}
+
+/* ---------------------------------------------------------------- Vitest */
+
+.quiet {
+  color: var(--cov-muted);
+}
+
+/* Vitest fades every link inside .quiet, which drops the source view's line numbers below readable */
+.quiet a,
+.quiet a:link,
+.quiet a:visited {
+  opacity: 1;
+  color: var(--cov-muted);
+}
+
+/* a link in running text, such as the footer or the folder trail in a page title, is told apart by more than its colour */
+.footer a,
+h1 a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.fraction {
+  background: var(--cov-raised);
+  border: 1px solid var(--cov-rule);
+  border-radius: 0;
+  color: var(--cov-muted);
+  font-size: 12px;
+}
+
+/* the summary table runs wider than a phone, so it scrolls in its own box rather than the whole page. the
+   wrapper above lets it by taking the page's width, since its own centring margins otherwise size it to
+   the widest thing in it */
+.pad1:has(> .coverage-summary) {
+  overflow-x: auto;
+}
+
+div.path a:link,
+div.path a:visited {
+  color: var(--cov-ink);
+}
+
+.coverage-summary tr,
+.coverage-summary tbody,
+.coverage-summary td,
+.keyline-all {
+  border-color: var(--cov-rule) !important;
+}
+
+/* the file names sit on the red, yellow, and green cells, where the signal orange falls short */
+.coverage-summary td.file a {
+  color: var(--cov-ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.coverage-summary td.empty,
+table.coverage td.line-count,
+table.coverage td.line-coverage {
+  color: var(--cov-muted);
+}
+
+.low,
+.cline-no,
+.cstat-no,
+.fstat-no {
+  background: var(--cov-low);
+}
+
+.medium {
+  background: var(--cov-medium);
+}
+
+.high,
+.cline-yes,
+.cstat-yes {
+  background: var(--cov-high);
+}
+
+.red.solid,
+.status-line.low,
+.low .cover-fill {
+  background: var(--cov-low-strong);
+}
+
+.status-line.medium,
+.medium .cover-fill {
+  background: var(--cov-medium-strong);
+}
+
+.status-line.high,
+.high .cover-fill {
+  background: var(--cov-high-strong);
+}
+
+.low .chart {
+  border-color: var(--cov-low-strong);
+}
+.medium .chart {
+  border-color: var(--cov-medium-strong);
+}
+.high .chart {
+  border-color: var(--cov-high-strong);
+}
+
+.cover-empty {
+  background: var(--cov-raised);
+}
+
+/* the highlights keep a pale fill so the code's own colours still read on them, and take a strong edge to stand out */
+.cbranch-no {
+  background: var(--cov-medium) !important;
+  box-shadow: inset 0 0 0 1px var(--cov-medium-strong);
+  color: var(--cov-ink);
+}
+
+.highlighted,
+.highlighted .cstat-no,
+.highlighted .fstat-no,
+.highlighted .cbranch-no {
+  background: var(--cov-low) !important;
+  box-shadow: inset 0 0 0 2px var(--cov-low-strong);
+  color: var(--cov-ink);
+}
+
+.cstat-skip,
+.fstat-skip,
+.cbranch-skip,
+span.cline-neutral {
+  background: var(--cov-none) !important;
+  color: var(--cov-muted) !important;
+}
+
+.missing-if-branch {
+  background: var(--cov-ink);
+  color: var(--cov-paper);
+}
+
+/* prettify's syntax colours, which Vitest's source view uses */
+.pln,
+.pun,
+.opn,
+.clo {
+  color: var(--cov-ink);
+}
+.com {
+  color: var(--cov-code-comment) !important;
+}
+.kwd,
+.tag {
+  color: var(--cov-code-keyword);
+}
+.typ,
+.atn,
+.dec,
+.var {
+  color: var(--cov-code-type);
+}
+.str,
+.atv {
+  color: var(--cov-code-string);
+}
+.lit {
+  color: var(--cov-code-number);
+}
+.fun {
+  color: var(--cov-ink);
+}

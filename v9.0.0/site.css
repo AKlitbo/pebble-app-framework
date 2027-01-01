@@ -1,0 +1,776 @@
+/* The docs site. The home page, the changelog, the notices, the licence pages, the paf pages, the How It
+ * Works pages, and the page a missing address lands on.
+ *
+ * The colours and fonts come from tokens.css, which every page loads before this. They are the settings
+ * site's, so a reader coming from there finds the same orange header bars, cards, and buttons here.
+ *
+ * Depth is drawn the way a Pebble screen draws it. An original screen has one bit per pixel and cannot
+ * draw a soft shadow, so there are no blurs, no drop shadows, and no soft gradients. The checker in a
+ * card's header bar is the watch's dither, the same as the settings editor's panel headers.
+ */
+
+:root {
+  --code-background: var(--pf-card);
+  --code-foreground: var(--pf-ink);
+  --code-token-keyword: var(--pf-code-keyword);
+  --code-token-string: var(--pf-code-string);
+  --code-token-string-expression: var(--pf-code-string);
+  --code-token-constant: var(--pf-code-type);
+  --code-token-function: var(--pf-code-function);
+  --code-token-parameter: var(--pf-ink);
+  --code-token-punctuation: var(--pf-muted);
+  --code-token-comment: var(--pf-muted);
+  --code-token-link: var(--pf-link);
+}
+
+/* ---------------------------------------------------------------- page */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--pf-page);
+  color: var(--pf-ink);
+  font: 400 16px/1.6 var(--pf-sans);
+}
+
+/* the side gutter sits here and not on the body, so the shared bar above runs the full width */
+.wrap {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+a:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--pf-accent-text);
+  outline-offset: 2px;
+}
+
+/* a small label in mono capitals, such as a column's name in the footer */
+.section-label {
+  font: 600 12px/1 var(--pf-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--pf-muted);
+}
+
+/* the mono capitals over a heading, in peach, as the settings site sets them */
+.kicker {
+  margin: 0;
+  font: 400 15px/1.2 var(--pf-mono);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--pf-link);
+}
+
+/* ---------------------------------------------------------------- buttons */
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid transparent;
+  font: 600 15px/1.2 var(--pf-sans);
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: var(--pf-accent);
+  color: var(--pf-on-accent);
+}
+
+.btn-primary:hover {
+  background: var(--pf-accent-hover);
+}
+
+.btn-secondary {
+  background: var(--pf-raise);
+  border-color: var(--pf-line-control);
+  color: var(--pf-ink);
+}
+
+.btn-secondary:hover {
+  border-color: var(--pf-muted);
+}
+
+/* on a phone each button takes the full width, so neither wraps onto a line of its own at half width */
+@media (max-width: 600px) {
+  .actions {
+    display: grid;
+  }
+}
+
+/* ---------------------------------------------------------------- home page header */
+
+.site-head {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.head-text {
+  flex: 1 1 440px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.site-head h1 {
+  margin: 0;
+  font: 700 clamp(34px, 7vw, 48px)/1.05 var(--pf-sans);
+  letter-spacing: -0.5px;
+  text-wrap: balance;
+}
+
+.lead {
+  margin: 0;
+  max-width: 34em;
+  color: var(--pf-ink-2);
+  font-size: clamp(16px, 2.4vw, 18px);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.site-head .logo {
+  flex: none;
+  width: 112px;
+  height: 112px;
+}
+
+/* on a phone the bar already names the site, and the logo would only push the buttons down */
+@media (max-width: 640px) {
+  .site-head .logo {
+    display: none;
+  }
+}
+
+/* ---------------------------------------------------------------- cards */
+
+.section-title {
+  margin: 40px 0 16px;
+  font: 700 24px/1.2 var(--pf-sans);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+/* a row holding one card that runs the full width, such as How It Works at the top of the home page */
+.cards.cards-wide {
+  grid-template-columns: 1fr;
+}
+
+@media (max-width: 640px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+  background: var(--pf-card);
+  border: 1px solid var(--pf-line);
+  color: inherit;
+  text-decoration: none;
+}
+
+a.card:hover {
+  border-color: var(--pf-line-control);
+}
+
+/* the header bar, drawn like a panel's on the watch: the name in a solid block, the checker running on
+   inside an orange edge, and a chip at the end naming the language */
+.card-bar {
+  display: flex;
+  align-items: stretch;
+  min-height: 36px;
+}
+
+.card-bar h3 {
+  flex: none;
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0 12px;
+  background: var(--pf-accent);
+  color: var(--pf-on-accent);
+  font: 400 17px/1.2 var(--pf-mono);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.card-bar h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.card-bar h3 a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.card-check {
+  flex: 1;
+  min-width: 12px;
+  border: 2px solid var(--pf-accent);
+  border-left: 0;
+  background: repeating-conic-gradient(var(--pf-accent) 0 25%, var(--pf-card) 0 50%) 0 0 / 4px 4px;
+}
+
+.card-chip {
+  flex: none;
+  display: flex;
+  align-items: center;
+  margin-left: -2px;
+  padding: 0 10px;
+  background: var(--pf-accent);
+}
+
+.card-chip span {
+  padding: 3px 8px;
+  background: var(--pf-page);
+  color: var(--pf-link);
+  font: 600 12px/1.2 var(--pf-mono);
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+}
+
+.card-body p {
+  margin: 0;
+  color: var(--pf-ink-2);
+  font-size: 15px;
+  text-wrap: pretty;
+}
+
+/* a link to the first page of each group in the section */
+.card-groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card-groups a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  background: var(--pf-inset);
+  border: 1px solid var(--pf-line);
+  color: var(--pf-ink);
+  font: 600 14px/1.2 var(--pf-sans);
+  text-decoration: none;
+}
+
+.card-groups a:hover {
+  background: var(--pf-raise);
+}
+
+.card-foot {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding-top: 4px;
+  border-top: 1px solid var(--pf-line);
+  color: var(--pf-muted);
+  font: 400 13px/1.4 var(--pf-mono);
+}
+
+.card-foot b {
+  color: var(--pf-link);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* the coverage strip. one lit pixel for each full ten percent of lines */
+.pixels {
+  display: flex;
+  gap: 2px;
+}
+
+.pixels i {
+  width: 8px;
+  height: 8px;
+  background: var(--pf-ink);
+}
+
+.pixels i.off {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--pf-line-control);
+}
+
+/* ---------------------------------------------------------------- rendered markdown */
+
+.readme > :first-child {
+  margin-top: 0;
+}
+
+.readme h2 {
+  font: 700 24px/1.25 var(--pf-sans);
+  margin: 44px 0 12px;
+  scroll-margin-top: 24px;
+}
+
+.readme h3 {
+  font: 700 18px/1.3 var(--pf-sans);
+  margin: 28px 0 8px;
+  scroll-margin-top: 24px;
+}
+
+.readme h4 {
+  font: 700 16px/1.3 var(--pf-sans);
+  margin: 20px 0 6px;
+  scroll-margin-top: 24px;
+}
+
+.readme p {
+  margin: 0 0 14px;
+}
+
+/* running text fills the column beside the sidebar and wraps without one word alone on its last line */
+.readme > p,
+.readme > ul,
+.readme > ol,
+.readme > blockquote {
+  text-wrap: pretty;
+}
+
+.readme ul,
+.readme ol {
+  margin: 0 0 14px;
+  padding-left: 20px;
+}
+
+.readme li {
+  margin-bottom: 6px;
+}
+
+.readme blockquote {
+  margin: 0 0 14px;
+  padding: 2px 0 2px 16px;
+  border-left: 3px solid var(--pf-line);
+  color: var(--pf-ink-2);
+}
+
+.readme a {
+  color: var(--pf-link);
+  text-underline-offset: 2px;
+}
+
+.readme a:hover {
+  color: var(--pf-link-hover);
+}
+
+.readme code {
+  font: 0.88em var(--pf-mono);
+  background: var(--pf-card);
+  border: 1px solid var(--pf-line);
+  padding: 0 4px;
+  overflow-wrap: anywhere;
+}
+
+.readme pre {
+  margin: 0 0 16px;
+  padding: 14px 16px;
+  background: var(--pf-card);
+  border: 1px solid var(--pf-line);
+  border-left: 3px solid var(--pf-accent);
+  overflow-x: auto;
+  font: 400 13.5px/1.65 var(--pf-mono);
+}
+
+.readme pre code {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  overflow-wrap: normal;
+}
+
+/* a licence reads exactly as written, so it keeps its own line breaks and wraps only what runs too long */
+.readme pre.licence {
+  white-space: pre-wrap;
+  border-left-color: var(--pf-line);
+  font-size: 13px;
+}
+
+/* a Mermaid diagram, drawn by diagrams.js. until it is drawn, or without scripts, its source shows as text.
+   the drawing keeps its own size so its labels stay readable, and the box scrolls sideways where the
+   diagram is wider than the column. a centred drawing wider than its box would hang off both sides,
+   with the left part out of reach, so it is centred by its margins, which drop to nothing once it is wider */
+.readme pre.mermaid {
+  border-left-color: var(--pf-line);
+}
+
+.readme pre.mermaid svg {
+  display: block;
+  max-width: none;
+  height: auto;
+  margin: 0 auto;
+}
+
+/* tables stay narrow, since a page has no way to scroll one sideways */
+.readme table {
+  border-collapse: collapse;
+  margin: 0 0 16px;
+  width: 100%;
+}
+
+.readme th,
+.readme td {
+  border: 1px solid var(--pf-line);
+  padding: 6px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.readme th {
+  font: 600 12px/1.4 var(--pf-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--pf-muted);
+  background: var(--pf-card);
+}
+
+/* ---------------------------------------------------------------- other pages */
+
+.page h1 {
+  margin: 0 0 24px;
+  font: 700 clamp(28px, 4vw, 34px)/1.1 var(--pf-sans);
+  letter-spacing: -0.5px;
+  text-wrap: balance;
+}
+
+/* a page with a section's sidebar gets a wider page, and the sidebar a column of its own beside the text */
+.wrap:has(.side-nav) {
+  max-width: 1240px;
+}
+
+.page-layout:has(.side-nav) {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 40px;
+}
+
+/* the sidebar stays in view while the text scrolls, and scrolls on its own once it holds more than fits */
+.side-nav {
+  position: sticky;
+  top: 16px;
+  align-self: start;
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+  font: 400 14px/1.4 var(--pf-sans);
+}
+
+.side-nav summary {
+  display: none;
+}
+
+.side-nav-index {
+  display: block;
+  margin-bottom: 14px;
+  font: 600 13px/1.4 var(--pf-mono);
+  color: var(--pf-ink);
+  text-decoration: none;
+}
+
+.side-nav h3 {
+  margin: 18px 0 6px;
+  font: 600 12px/1 var(--pf-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--pf-muted);
+}
+
+.side-nav ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.side-nav li {
+  border-left: 2px solid var(--pf-line);
+}
+
+.side-nav li a {
+  display: block;
+  padding: 5px 0 5px 10px;
+  color: var(--pf-ink-2);
+  text-decoration: none;
+}
+
+.side-nav a:hover {
+  color: var(--pf-ink);
+}
+
+.side-nav-index[aria-current='page'] {
+  color: var(--pf-accent-text);
+}
+
+.side-nav li.current {
+  border-left-color: var(--pf-accent);
+}
+
+.side-nav li.current a {
+  color: var(--pf-ink);
+  font-weight: 600;
+}
+
+/* on a phone the sidebar goes above the text, and side-nav.js folds it into a Pages button there. the
+   button and each page in the list are a finger's height */
+@media (max-width: 820px) {
+  .page-layout:has(.side-nav) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .side-nav {
+    position: static;
+    max-height: none;
+    margin-bottom: 24px;
+    background: var(--pf-card);
+    border: 1px solid var(--pf-line);
+  }
+
+  .side-nav summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 44px;
+    padding: 0 14px;
+    font: 600 14px/1.2 var(--pf-sans);
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .side-nav summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .side-nav summary::after {
+    content: '▾' / '';
+    color: var(--pf-muted);
+  }
+
+  .side-nav[open] summary::after {
+    content: '▴' / '';
+  }
+
+  .side-nav nav {
+    padding: 4px 14px 12px;
+  }
+
+  .side-nav-index {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    margin: 0;
+  }
+
+  .side-nav li a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding-block: 0;
+  }
+}
+
+/* the previous and next links under a page's text, so a reader can go on without the sidebar */
+.page-steps {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 48px;
+  padding-top: 20px;
+  border-top: 1px solid var(--pf-line);
+}
+
+.page-step {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  border: 1px solid var(--pf-line);
+  background: var(--pf-card);
+  color: var(--pf-ink);
+  font: 600 15px/1.3 var(--pf-sans);
+  text-decoration: none;
+}
+
+.page-step span {
+  font: 600 12px/1 var(--pf-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--pf-muted);
+}
+
+.page-step-next {
+  grid-column: 2;
+  text-align: right;
+}
+
+a.page-step:hover {
+  border-color: var(--pf-line-control);
+}
+
+/* a missing neighbour keeps its column, so the other link stays on its own side */
+span.page-step {
+  border: 0;
+  background: none;
+}
+
+/* the grouped list of pages on a section's index page */
+.section-index h2 {
+  margin: 32px 0 10px;
+  font: 600 12px/1 var(--pf-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--pf-muted);
+}
+
+.section-index ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 8px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---------------------------------------------------------------- the page a missing address lands on */
+
+.missing {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 34em;
+  padding: 24px 0 8px;
+}
+
+.missing h1 {
+  margin: 0;
+}
+
+.missing p:not(.kicker) {
+  margin: 0;
+  color: var(--pf-ink-2);
+  text-wrap: pretty;
+}
+
+.missing .actions {
+  margin-top: 8px;
+}
+
+/* ---------------------------------------------------------------- footer */
+
+.site-foot {
+  margin-top: 64px;
+  border-top: 1px solid var(--pf-line);
+  padding-top: 28px;
+}
+
+.foot-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 48px;
+}
+
+@media (max-width: 640px) {
+  .foot-cols {
+    grid-template-columns: 1fr;
+  }
+}
+
+.foot-col .section-label {
+  margin: 0 0 10px;
+}
+
+.foot-col a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  border-top: 1px solid var(--pf-line);
+  color: var(--pf-ink);
+  text-decoration: none;
+}
+
+.foot-col a:last-of-type {
+  border-bottom: 1px solid var(--pf-line);
+}
+
+.foot-col a span:last-child {
+  font: 400 13px/1.6 var(--pf-mono);
+  color: var(--pf-muted);
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+/* a row that leaves the site names where it goes in peach */
+.foot-col a[target='_blank'] span:last-child {
+  color: var(--pf-link);
+}
+
+.foot-col a:hover span:first-child {
+  color: var(--pf-accent-text);
+}
+
+.foot-base {
+  margin-top: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 20px;
+  font: 400 12px/1.5 var(--pf-mono);
+  color: var(--pf-muted);
+}
+
+.foot-base a {
+  color: var(--pf-ink);
+  text-underline-offset: 3px;
+}
+
+.foot-base a:hover {
+  color: var(--pf-accent-text);
+}

@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Layout Strings · Pebble App Framework</title>
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <script src="../../theme.js"></script>
+    <script src="../../versions.js"></script>
+    <script src="../../diagrams.js" defer></script>
+    <script src="../../side-nav.js" defer></script>
+    <link rel="stylesheet" href="../../tokens.css" />
+    <link rel="stylesheet" href="../../site.css" />
+    <link rel="stylesheet" href="../../site-bar.css" />
+  </head>
+  <body>
+    <nav class="site-bar" aria-label="Docs site">
+  <a class="site-bar-home" href="../../index.html">Pebble App Framework</a>
+  <span class="site-bar-hatch" aria-hidden="true"></span>
+  <details class="site-bar-sections" open>
+    <summary><span class="site-bar-here">How It Works</span><span class="site-bar-fold">Sections</span></summary>
+    <div class="site-bar-links">
+      <a data-section="how" aria-current="location" href="../../how/index.html">How It Works</a>
+      <a data-section="paf" href="../../paf/index.html">CLI</a>
+      <a data-section="c" href="../../c/index.html">Device API</a>
+      <a data-section="ts" href="../../ts/index.html">Phone API</a>
+      <a data-section="coverage-c" href="../../coverage/c/index.html">C Coverage</a>
+      <a data-section="coverage-ts" href="../../coverage/ts/index.html">TS Coverage</a>
+    </div>
+  </details>
+  <script src="../../site-bar.js"></script>
+  <div class="site-bar-tools">
+    <select class="site-bar-version" aria-label="Docs version" data-root="../../" disabled>
+      <option value="v9.0.0" selected>v9.0.0</option>
+    </select>
+    <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <path
+          d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
+        />
+      </svg>
+      <span>GitHub</span>
+    </a>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
+  <svg viewBox="0 0 14 14" aria-hidden="true">
+    <rect class="edge" x="0.75" y="0.75" width="12.5" height="12.5" />
+    <rect class="theme-toggle-lit" x="3" y="3" width="4" height="8" />
+  </svg>
+  <span class="theme-toggle-label">Theme</span>
+</button>
+
+  </div>
+</nav>
+
+    <div class="wrap">
+      <div class="page-layout">
+        <details class="side-nav" open>
+<summary>Pages</summary>
+<nav aria-label="How It Works pages">
+<a class="side-nav-index" href="../../how/">How It Works</a>
+<h3>Settings and Messages</h3>
+<ul>
+<li><a href="../../how/life-of-a-setting/">The Life of a Setting</a></li>
+<li><a href="../../how/phone-side/">The Phone Side</a></li>
+<li><a href="../../how/settings-page/">The Settings Page</a></li>
+<li><a href="../../how/own-settings-page/">A Face&#39;s Own Settings Page</a></li>
+<li><a href="../../how/plugin-sources/">Pebble App Plugins</a></li>
+<li><a href="../../how/plugin-apps/">Plugin Apps</a></li>
+<li><a href="../../how/settings-on-the-watch/">Settings on the Watch</a></li>
+<li><a href="../../how/talking-to-the-phone/">Talking to the Phone</a></li>
+<li><a href="../../how/message-formats/">The Message Formats</a></li>
+</ul>
+<h3>Stores</h3>
+<ul>
+<li><a href="../../how/stores/">How the Stores Work</a></li>
+<li><a href="../../how/time-store/">The Time Store</a></li>
+<li><a href="../../how/system-store/">The System Store</a></li>
+<li><a href="../../how/location-store/">The Location Store</a></li>
+<li><a href="../../how/weather-store/">The Weather Store</a></li>
+<li><a href="../../how/weather-readings/">Weather Readings</a></li>
+<li><a href="../../how/fetching-the-weather/">Fetching the Weather</a></li>
+<li><a href="../../how/stock-store/">The Stock Store</a></li>
+<li><a href="../../how/crypto-store/">The Crypto Store</a></li>
+<li><a href="../../how/calendar-store/">The Calendar Store</a></li>
+<li><a href="../../how/health-store/">The Health Store</a></li>
+<li><a href="../../how/phone-and-music-stores/">The Phone and Music Stores</a></li>
+<li><a href="../../how/readings-store/">The Readings Store</a></li>
+</ul>
+<h3>Clock and Sky</h3>
+<ul>
+<li><a href="../../how/moon/">The Moon</a></li>
+<li><a href="../../how/beats/">.beats</a></li>
+<li><a href="../../how/julian-date/">The Julian Date</a></li>
+<li><a href="../../how/sunrise-and-sunset/">Sunrise and Sunset</a></li>
+<li><a href="../../how/tides/">Tides</a></li>
+<li><a href="../../how/time-zones/">Time Zones</a></li>
+<li><a href="../../how/time-bands/">Time Bands and Night Hours</a></li>
+<li><a href="../../how/dates-and-durations/">Dates and Durations</a></li>
+</ul>
+<h3>Drawing</h3>
+<ul>
+<li><a href="../../how/engine/">The Engine</a></li>
+<li><a href="../../how/readouts/">Readouts</a></li>
+<li><a href="../../how/fonts/">Fonts</a></li>
+<li><a href="../../how/ring-words/">Words on a Curve</a></li>
+<li><a href="../../how/icons/">Icons</a></li>
+<li class="current"><a href="../../how/layout-strings/" aria-current="page">Layout Strings</a></li>
+</ul>
+<h3>Text, Numbers, and Feedback</h3>
+<ul>
+<li><a href="../../how/fitting-text/">Fitting Text</a></li>
+<li><a href="../../how/numbers-and-units/">Numbers and Units</a></li>
+<li><a href="../../how/vibrations/">Vibrations</a></li>
+<li><a href="../../how/wrist-wake/">Wrist Wake</a></li>
+</ul>
+<h3>Plugins</h3>
+<ul>
+<li><a href="../../how/icons-plugin/">The Icons Plugin</a></li>
+<li><a href="../../how/frame-plugin/">The Frame Plugin</a></li>
+<li><a href="../../how/thumbnails-plugin/">The Thumbnails Plugin</a></li>
+<li><a href="../../how/dev-plugin/">The Dev Plugin</a></li>
+<li><a href="../../how/settings-plugin/">The Settings Plugin</a></li>
+</ul>
+<h3>CI</h3>
+<ul>
+<li><a href="../../how/c-specs/">C Specs</a></li>
+<li><a href="../../how/ci-builds/">Building in CI</a></li>
+<li><a href="../../how/ci-memory/">Memory Reports</a></li>
+<li><a href="../../how/ci-releases/">Releases</a></li>
+</ul>
+</nav>
+</details>
+        <main class="page">
+          <h1>Layout Strings</h1>
+          <div class="readme"><p>Some faces let the wearer build their own screen on the settings page, placing panels on a grid, and can hold more than one grid: one for the day, one for after dark, and one for while Quiet Time is on. The layout code is the part of that every such face needs the same way. It reads the numbers out of a grid sent as text without ever overflowing on a damaged one, tells a grid with real panels in it from an empty or broken one, and picks which of the three grids belongs on the screen right now. A face that adds a night or Quiet Time grid gets the fallbacks for free, so a trigger with no grid behind it never leaves the wearer looking at a blank screen.</p>
+<p>It lives in <a href="../../c/layout__string_8h.html"><code>layout_string.h</code></a> and <a href="../../c/layout__string_8c.html"><code>layout_string.c</code></a> under <code>src/c/core/layout/</code>, with the grid picker in <a href="../../c/role_8h.html"><code>role.h</code></a> and <a href="../../c/role_8c.html"><code>role.c</code></a> under <code>src/c/core/role/</code>, and the setup code reader in <a href="../../c/setup__code_8h.html"><code>setup_code.h</code></a> and <a href="../../c/setup__code_8c.html"><code>setup_code.c</code></a> beside them (see <a href="../../how/#where-the-code-lives">Where the Code Lives</a>). These take plain answers and strings. The role switch in <a href="../../c/role__switch_8h.html"><code>role_switch.h</code></a> and <a href="../../c/role__switch_8c.html"><code>role_switch.c</code></a> under <code>src/c/pebble/system/role/</code> reads Quiet Time, the clock, and the sun&#39;s times for the face and hands them down.</p>
+<h2 id="a-grid-as-text">A Grid as Text</h2>
+<p>A grid reaches the watch as one text setting, a run of records separated by semicolons. A grid face might write each record as five numbers, the panel and then its row, column, width, and height:</p>
+<pre><code>3,0,0,2,1;7,1,0,4,2;12,3,2,2,1</code></pre>
+<p>Each lib, or face of its own, has its own catalogue of panels, so the panel number means something different on each, and each face parses the rest of a record its own way. The framework only fixes what they all share: records end at a semicolon, every record starts with its panel number, and panel 0 is an empty spot rather than a panel.</p>
+<p>Text takes more bytes than packed numbers would, but it rides in a settings message like any other text setting, with no message format of its own between the page and the watch.</p>
+<p><strong>What an Empty Grid Looks Like.</strong> The settings page sends a grid the wearer cleared as <code>0</code>, a single empty spot, rather than as an empty string. The watch keeps a text setting&#39;s old value when an empty one arrives for a field whose default is not empty (see <a href="../../how/settings-on-the-watch/">Settings on the Watch</a>), so an empty string would leave the old grid in place.</p>
+<h2 id="reading-a-number">Reading a Number</h2>
+<p><code>layout_parse_int</code> reads a run of digits at a cursor and moves the cursor past them. Every face&#39;s parser is built on it:</p>
+<pre class="shiki site" style="background-color:var(--code-background);color:var(--code-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--code-token-keyword)">const</span><span style="color:var(--code-token-keyword)"> char</span><span style="color:var(--code-token-keyword)"> *</span><span style="color:var(--code-foreground)">cursor </span><span style="color:var(--code-token-keyword)">=</span><span style="color:var(--code-foreground)"> layout;</span></span>
+<span class="line"><span style="color:var(--code-token-keyword)">int</span><span style="color:var(--code-foreground)"> panel </span><span style="color:var(--code-token-keyword)">=</span><span style="color:var(--code-token-function)"> layout_parse_int</span><span style="color:var(--code-foreground)">(</span><span style="color:var(--code-token-keyword)">&#x26;</span><span style="color:var(--code-foreground)">cursor);</span></span>
+<span class="line"><span style="color:var(--code-token-keyword)">if</span><span style="color:var(--code-foreground)"> (</span><span style="color:var(--code-token-keyword)">*</span><span style="color:var(--code-foreground)">cursor </span><span style="color:var(--code-token-keyword)">==</span><span style="color:var(--code-token-string-expression)"> ','</span><span style="color:var(--code-foreground)">)</span></span>
+<span class="line"><span style="color:var(--code-foreground)">{</span></span>
+<span class="line"><span style="color:var(--code-foreground)">    cursor</span><span style="color:var(--code-token-keyword)">++</span><span style="color:var(--code-foreground)">;</span></span>
+<span class="line"><span style="color:var(--code-foreground)">}</span></span>
+<span class="line"><span style="color:var(--code-token-keyword)">int</span><span style="color:var(--code-foreground)"> row </span><span style="color:var(--code-token-keyword)">=</span><span style="color:var(--code-token-function)"> layout_parse_int</span><span style="color:var(--code-foreground)">(</span><span style="color:var(--code-token-keyword)">&#x26;</span><span style="color:var(--code-foreground)">cursor);</span></span></code></pre>
+<p><strong>No Digits Reads as 0.</strong> A field with no number in it reads as 0, which makes a record with a missing or mangled panel number an empty spot.</p>
+<p><strong>Too Big Reads as -1.</strong> The grid is saved to flash and read back at launch, and a damaged copy can hold a run of digits far longer than any real field. Reading that into an <code>int</code> one digit at a time would overflow it, which C leaves undefined. So the number stops growing past 9999, far above anything the settings page writes, and comes back as -1. A panel number of -1 drops the record, and a face&#39;s parser pulls a -1 row or size back to the nearest one that fits, so a damaged number never places a panel off the grid.</p>
+<p><strong>The Cursor Always Moves On.</strong> Even a number that is too big has all its digits skipped. The cursor lands on the next field either way, so one bad field never pushes every field after it out of step.</p>
+<h2 id="is-there-anything-in-it">Is There Anything in It</h2>
+<p><code>layout_has_any_block(layout, type_count)</code> answers whether a grid holds at least one real panel. It reads only the first number of each record, and stops at the first one that names a panel between 1 and the end of the face&#39;s catalogue.</p>
+<p>One test covers every way a grid can be nothing: the <code>0</code> of a cleared grid, an empty string, a NULL, and whatever a damaged copy left behind. A panel number past the end of the catalogue does not count either. The settings page&#39;s grid builder is shared by a lib&#39;s faces, and a grid made for a face with more panels can name ones this face does not have.</p>
+<p>The answer decides whether a night or Quiet Time grid counts as set. A night schedule over an empty night grid, or Quiet Time with an empty Quiet Time grid, leaves the day grid up.</p>
+<h2 id="which-grid-is-showing">Which Grid Is Showing</h2>
+<p><code>role_pick</code> takes four answers and returns the grid that wins:</p>
+<pre class="shiki site" style="background-color:var(--code-background);color:var(--code-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--code-foreground)">Role </span><span style="color:var(--code-token-function)">role_pick</span><span style="color:var(--code-foreground)">(</span><span style="color:var(--code-token-keyword)">bool</span><span style="color:var(--code-foreground)"> quiet_on</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-token-keyword)"> bool</span><span style="color:var(--code-foreground)"> quiet_set</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-token-keyword)"> bool</span><span style="color:var(--code-foreground)"> night_on</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-token-keyword)"> bool</span><span style="color:var(--code-foreground)"> night_set)</span></span>
+<span class="line"><span style="color:var(--code-foreground)">{</span></span>
+<span class="line"><span style="color:var(--code-token-keyword)">    if</span><span style="color:var(--code-foreground)"> (quiet_on </span><span style="color:var(--code-token-keyword)">&#x26;&#x26;</span><span style="color:var(--code-foreground)"> quiet_set)</span></span>
+<span class="line"><span style="color:var(--code-foreground)">    {</span></span>
+<span class="line"><span style="color:var(--code-token-keyword)">        return</span><span style="color:var(--code-foreground)"> ROLE_QUIET;</span></span>
+<span class="line"><span style="color:var(--code-foreground)">    }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--code-token-keyword)">    if</span><span style="color:var(--code-foreground)"> (night_on </span><span style="color:var(--code-token-keyword)">&#x26;&#x26;</span><span style="color:var(--code-foreground)"> night_set)</span></span>
+<span class="line"><span style="color:var(--code-foreground)">    {</span></span>
+<span class="line"><span style="color:var(--code-token-keyword)">        return</span><span style="color:var(--code-foreground)"> ROLE_NIGHT;</span></span>
+<span class="line"><span style="color:var(--code-foreground)">    }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--code-token-keyword)">    return</span><span style="color:var(--code-foreground)"> ROLE_DAY;</span></span>
+<span class="line"><span style="color:var(--code-foreground)">}</span></span></code></pre>
+<p><strong>Quiet Time Comes First.</strong> Someone who set both a Quiet Time grid and a night grid is asking for a quieter screen while the watch is quiet, and that holds whether it is dark out or not.</p>
+<p><strong>A Trigger with No Grid Is Skipped.</strong> Each trigger arrives as a pair, whether it is on and whether it has a grid. One that is on with nothing behind it passes to the next, and the day grid catches everything else. So a wearer can set up only a night grid and Quiet Time changes nothing, or only a Quiet Time grid and the night schedule changes nothing.</p>
+<p>Whether it is night comes from the night schedule, which asks whether now falls inside the night window, as <a href="../../how/time-bands/#is-it-night">Time Bands and Night Hours</a> covers. <code>role_now</code> asks it and hands the answer to <code>role_pick</code> in one call, from the plain readings: the mode, now, the sunrise and sunset, the two set times in minutes, whether Quiet Time is on, and whether Quiet Time and night each have something assigned, in the order <code>role_pick</code> takes them. A clock reading of -1 is no reading, and reads as not night. Quiet Time still wins then, since it needs no clock.</p>
+<h2 id="the-role-switch">The Role Switch</h2>
+<p><code>role_switch.h</code> is the part that reads the watch. A face saves when night comes as a <code>RoleSchedule</code>, three bytes in this order:</p>
+<table>
+<thead>
+<tr>
+<th align="left">Byte</th>
+<th align="left">Holds</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>mode</code></td>
+<td align="left">a <code>NightSchedMode</code>: off, at sunset and sunrise, or at the set times</td>
+</tr>
+<tr>
+<td align="left"><code>start</code></td>
+<td align="left">when night starts at the set times, in half hours from midnight, so 42 is 21:00</td>
+</tr>
+<tr>
+<td align="left"><code>end</code></td>
+<td align="left">when it ends, the same way</td>
+</tr>
+</tbody></table>
+<p><code>ROLE_SCHEDULE_FIELDS</code> writes the three settings fields for it, with the face&#39;s own message keys. Each field takes its default from the settings page through <code>SETTINGS_DEFAULT</code>, so a fresh watch starts on the schedule the page opens with, and the build stops unless the page offers the three modes and the 48 half hours. The settings loader puts anything else back on the default. The rows are the ones <code>nightScheduleRows</code> builds on the settings page, as <a href="../../how/settings-page/#the-night-schedule-on-the-page">The Night Schedule on the Page</a> covers:</p>
+<pre class="shiki site" style="background-color:var(--code-background);color:var(--code-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--code-token-keyword)">typedef</span><span style="color:var(--code-token-keyword)"> struct</span></span>
+<span class="line"><span style="color:var(--code-foreground)">{</span></span>
+<span class="line"><span style="color:var(--code-token-keyword)">    uint8_t</span><span style="color:var(--code-foreground)">      version;</span></span>
+<span class="line"><span style="color:var(--code-foreground)">    RoleSchedule schedule;</span></span>
+<span class="line"><span style="color:var(--code-token-keyword)">    char</span><span style="color:var(--code-foreground)">         night_setup[</span><span style="color:var(--code-token-constant)">24</span><span style="color:var(--code-foreground)">];</span></span>
+<span class="line"><span style="color:var(--code-foreground)">} MyFaceRoles;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--code-token-keyword)">static</span><span style="color:var(--code-token-keyword)"> const</span><span style="color:var(--code-foreground)"> SettingField s_role_fields</span><span style="color:var(--code-token-keyword)">[]</span><span style="color:var(--code-token-keyword)"> =</span><span style="color:var(--code-foreground)"> {</span></span>
+<span class="line"><span style="color:var(--code-token-function)">    ROLE_SCHEDULE_FIELDS(MyFaceRoles</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-token-function)"> schedule</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-token-function)"> NIGHT_MODE</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-token-function)"> NIGHT_START</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-token-function)"> NIGHT_END)</span><span style="color:var(--code-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--code-token-comment)">    // the face's own fields after it</span></span>
+<span class="line"><span style="color:var(--code-foreground)">};</span></span></code></pre>
+<p><code>role_switch_sync(&amp;schedule, night_set, quiet_set)</code> reads the time store&#39;s clock, the weather store&#39;s sunrise and sunset, and Quiet Time, asks <code>role_now</code>, and returns true when the role on show moved. <code>role_switch_role()</code> gives the role on show, which starts on the day role. Whether night and Quiet Time have something assigned is the face&#39;s to say, since only the face knows what a look holds. The weather store builds into every face, so a face with no weather keys can use the switch too. Without a sun reading, the mode that follows the sun uses the set times.</p>
+<p><strong>After the Time Store.</strong> Before <code>time_store_init</code> the time store reads 00:00, so a face calls <code>role_switch_sync</code> after it, or a face launched at noon comes up on its night look.</p>
+<p><strong>At Launch.</strong> The role starts on day, so the first call says the role moved whenever night or Quiet Time is already on. Nothing is built yet, so the face leaves that answer unused and its first build reads <code>role_switch_role()</code>.</p>
+<p><strong>Quiet Time without a Look of Its Own.</strong> A face with no Quiet Time look keeps its role when Quiet Time starts, so <code>role_switch_sync</code> returns false. <code>role_switch_quiet_moved()</code> says whether Quiet Time started or ended at any sync since it last answered, and clears, so a face repaints whatever shows Quiet Time then. The answer waits to be read, so a face can read it on the minute tick alone and still catch a flip that a save or a weather sync saw first.</p>
+<p><strong>Nothing on a Reconnect.</strong> A reconnect needs no call of its own. The clock and Quiet Time are the watch&#39;s, and any sun times a reconnect brings come in through the weather store&#39;s callback, where the face already calls the switch.</p>
+<h2 id="a-look-as-a-setup-code">A Look as a Setup Code</h2>
+<p>A face can keep a whole Night or Quiet Time look as one text setting, a setup code. Each number in it is one choice of the look, split by commas, such as <code>1,0,3,0,5,24,0</code>. The settings page sends <code>-</code> for no setup, as <code>NO_SETUP</code> from the settings plugin&#39;s <code>setup-library.ts</code>. The watch&#39;s loader ignores an empty string, so a face&#39;s own default for the setting is <code>-</code> too.</p>
+<p><code>setup_code_numbers(&amp;cursor, limits, count, end, out)</code> reads a run of <code>count</code> numbers, each under its own limit in <code>limits</code>, with <code>end</code> after the last. <code>end</code> is <code>&#39;\0&#39;</code> for a run that ends the code, or another character, such as a bar, when a second run follows. On true the cursor has moved past the run and past <code>end</code>, ready for the next run:</p>
+<pre class="shiki site" style="background-color:var(--code-background);color:var(--code-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--code-token-keyword)">static</span><span style="color:var(--code-token-keyword)"> const</span><span style="color:var(--code-token-keyword)"> int</span><span style="color:var(--code-foreground)"> head_limits[</span><span style="color:var(--code-token-constant)">3</span><span style="color:var(--code-foreground)">] </span><span style="color:var(--code-token-keyword)">=</span><span style="color:var(--code-foreground)"> {</span><span style="color:var(--code-token-constant)">6</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-token-constant)"> 7</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-token-constant)"> 4</span><span style="color:var(--code-foreground)">};</span></span>
+<span class="line"><span style="color:var(--code-token-keyword)">const</span><span style="color:var(--code-token-keyword)"> char</span><span style="color:var(--code-token-keyword)"> *</span><span style="color:var(--code-foreground)">cursor </span><span style="color:var(--code-token-keyword)">=</span><span style="color:var(--code-foreground)"> code;</span></span>
+<span class="line"><span style="color:var(--code-token-keyword)">uint8_t</span><span style="color:var(--code-foreground)"> head[</span><span style="color:var(--code-token-constant)">3</span><span style="color:var(--code-foreground)">];</span></span>
+<span class="line"><span style="color:var(--code-token-keyword)">uint8_t</span><span style="color:var(--code-foreground)"> panels[PANELS_MAX];</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--code-token-keyword)">bool</span><span style="color:var(--code-foreground)"> whole </span><span style="color:var(--code-token-keyword)">=</span><span style="color:var(--code-token-function)"> setup_code_numbers</span><span style="color:var(--code-foreground)">(</span><span style="color:var(--code-token-keyword)">&#x26;</span><span style="color:var(--code-foreground)">cursor</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-foreground)"> head_limits</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-token-constant)"> 3</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-token-string-expression)"> '|'</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-foreground)"> head) </span><span style="color:var(--code-token-keyword)">&#x26;&#x26;</span></span>
+<span class="line"><span style="color:var(--code-token-function)">             setup_code_numbers</span><span style="color:var(--code-foreground)">(</span><span style="color:var(--code-token-keyword)">&#x26;</span><span style="color:var(--code-foreground)">cursor</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-foreground)"> panel_limits</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-token-function)"> panels_for</span><span style="color:var(--code-foreground)">(head[</span><span style="color:var(--code-token-constant)">0</span><span style="color:var(--code-foreground)">])</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-token-string-expression)"> '\0'</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-foreground)"> panels);</span></span></code></pre>
+<p><strong>Refused Whole.</strong> The reader refuses a code that stops early, carries one number too many, holds a number at or past its limit, or has an empty field or anything but a digit where a number should be. It refuses the <code>-</code> for no setup too, since a code starts with a digit, even for a face whose code is a single number. A damaged code then means no setup, and the face shows the day look rather than half a look.</p>
+<p><strong>Kept Only on True.</strong> On a refusal the cursor stays where it was, but <code>out</code> can hold part of the run. Read into a look of the face&#39;s own and keep it only when every run reads.</p>
+<p><strong>A Byte Each.</strong> Each number lands in a <code>uint8_t</code>, so a limit past 256 still stops at 255.</p>
+<h2 id="putting-it-together-in-a-face">Putting It Together in a Face</h2>
+<p>A face with more than one grid checks again on every minute tick, after a settings save, and when a weather reply lands, since a newly arrived sunset can mean the night grid should already be up. A new grid moves every panel, which a repaint cannot do, so a change of grid rebuilds the screen:</p>
+<pre class="mermaid">sequenceDiagram
+  participant Time as Time Store
+  participant Face
+  participant Switch as Role Switch
+  participant Layout as Layout Code
+  participant Engine
+  Time-&gt;&gt;Face: the minute tick
+  Face-&gt;&gt;Layout: layout_has_any_block, for the night and Quiet Time grids
+  Face-&gt;&gt;Switch: role_switch_sync
+  Switch-&gt;&gt;Switch: read the clock, the sun, and Quiet Time
+  Switch-&gt;&gt;Layout: role_now
+  Layout--&gt;&gt;Switch: day, night, or quiet
+  Switch--&gt;&gt;Face: whether the role moved
+  alt the role moved
+    Face-&gt;&gt;Engine: engine_rebuild
+    Engine-&gt;&gt;Face: build, which parses the new grid
+  else the same role
+    Face-&gt;&gt;Engine: repaint only
+  end</pre>
+<p>Most minutes the answer is the same, and the face only repaints. The rebuild happens a few times a day at most, when the night window opens or closes or Quiet Time starts or ends. On launch the face calls <code>role_switch_sync</code> before the engine builds its first screen, so a face started at midnight comes straight up on the night grid rather than flashing the day one first.</p>
+<p><strong>Checked Again When Parsing.</strong> The face&#39;s parser checks the chosen grid with <code>layout_has_any_block</code> once more before reading it, and falls back to the day grid if it comes up empty. The pick and the parse happen at different moments, and a grid that went bad in between still never leaves the screen blank.</p>
+<p><strong>Parsed Once per Change.</strong> A face can keep the last string it parsed and the panels it read from it, so a repaint compares the string and only reads the text again when the grid really changed.</p>
+<p><a href="../../how/engine/">The Engine</a> covers the rebuild itself.</p>
+</div>
+          <nav class="page-steps" aria-label="Previous and next pages">
+<a class="page-step page-step-prev" rel="prev" href="../../how/icons/"><span>Previous</span>Icons</a>
+<a class="page-step page-step-next" rel="next" href="../../how/fitting-text/"><span>Next</span>Fitting Text</a>
+</nav>
+        </main>
+      </div>
+
+      <footer class="site-foot">
+  <div class="foot-cols">
+    <div class="foot-col">
+      <div class="section-label">Project</div>
+      <a href="../../changelog/"><span>Changelog</span><span>CHANGELOG.md</span></a>
+      <a href="../../notices/"><span>Third-Party Notices</span><span>NOTICES.md</span></a>
+      <a href="https://aklitbo.github.io/pebble-watchface-configuration/" target="_blank" rel="noopener noreferrer"
+        ><span>Settings Site</span><span>pebble-watchface-configuration ↗</span></a
+      >
+    </div>
+    <div class="foot-col">
+      <div class="section-label">Licence Options (Choose One)</div>
+      <a href="../../licences/agpl-3.0-or-later/"><span>GNU Affero GPL</span><span>3.0-or-later</span></a>
+      <a href="../../licences/polyform-noncommercial-1.0.0/"><span>PolyForm Noncommercial</span><span>1.0.0</span></a>
+    </div>
+  </div>
+  <div class="foot-base">
+    <a href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">AKlitbo/pebble-app-framework</a>
+    <span>v9.0.0 · v9.0.0 @ 1f21163 · built 2027-01-01</span>
+  </div>
+</footer>
+
+    </div>
+  </body>
+</html>

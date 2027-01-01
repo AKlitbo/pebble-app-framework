@@ -1,0 +1,421 @@
+/* The bar across the top of every page on the docs site.
+ *
+ * The home page and the site's own pages carry it from their templates. build-site.ts puts it into every
+ * page Doxygen, TypeDoc, gcovr, and Vitest write. So it sits inside stylesheets it does not control, and it
+ * sets its own colours, fonts, and spacing rather than inheriting them. The colours and fonts are the ones
+ * in tokens.css, which every page loads.
+ *
+ * It opens with the settings site's header bar, the name in an orange block and then the hatch. Every
+ * control is 44px tall, a finger's height. Below 1180px GitHub and the theme toggle drop their words, and
+ * at 1000px and under the sections fold into a Sections button, which site-bar.js opens and closes.
+ */
+
+.site-bar {
+  position: relative;
+  /* above Doxygen's menu, which sits at 9999 inside #top with the bar, so the open Sections list is not
+     covered by it on a narrow screen */
+  z-index: 10001;
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: var(--pf-card);
+  border: 0;
+  border-bottom: 1px solid var(--pf-line);
+  color: var(--pf-ink);
+  font: 600 14px/1.2 var(--pf-sans);
+  letter-spacing: normal;
+  text-align: left;
+  text-transform: none;
+}
+
+.site-bar *,
+.site-bar *::before,
+.site-bar *::after {
+  box-sizing: border-box;
+}
+
+/* the link colours are marked important, since a tool's own link rules can carry an id and outrank these */
+.site-bar a,
+.site-bar a:link,
+.site-bar a:visited {
+  color: inherit !important;
+  font-weight: 600;
+  text-decoration: none;
+  background: none;
+  box-shadow: none;
+}
+
+.site-bar a:focus-visible,
+.site-bar button:focus-visible,
+.site-bar summary:focus-visible,
+.site-bar select:focus-visible {
+  outline: 2px solid var(--pf-accent-text);
+  outline-offset: -2px;
+}
+
+/* the name in the orange block, in mono capitals as the settings site sets its own */
+.site-bar .site-bar-home {
+  flex: none;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  font-family: var(--pf-mono) !important;
+  font-size: 15px !important;
+  font-weight: 400;
+  line-height: 1 !important;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* its colours name the link states, so they outrank the colour every link in the bar takes */
+.site-bar a.site-bar-home:link,
+.site-bar a.site-bar-home:visited {
+  background: var(--pf-accent) !important;
+  color: var(--pf-on-accent) !important;
+}
+
+.site-bar a.site-bar-home:hover {
+  background: var(--pf-accent-hover) !important;
+}
+
+/* the hatch shrinks before anything else does, so the bar keeps one row a little longer. its large shrink
+   factor hands it nearly all of the shortfall, and the links take the rest only once it is gone */
+.site-bar-hatch {
+  flex: 0 1000 96px;
+  min-width: 0;
+  background: repeating-linear-gradient(135deg, var(--pf-accent) 0 3px, var(--pf-page) 3px 6px);
+}
+
+/* the sections. the build writes them open, so without scripts every one still shows */
+.site-bar-sections {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.site-bar-sections summary {
+  display: none;
+}
+
+/* the links and the controls pin their font, since Doxygen sets its own on every div inside #top */
+.site-bar-links,
+.site-bar .site-bar-links a,
+.site-bar summary,
+.site-bar .site-bar-github,
+.site-bar .theme-toggle {
+  font-family: var(--pf-sans) !important;
+  font-size: 14px !important;
+  line-height: 1.2 !important;
+}
+
+.site-bar-links {
+  display: flex;
+  height: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.site-bar .site-bar-links a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  color: var(--pf-ink-2) !important;
+  white-space: nowrap;
+}
+
+.site-bar .site-bar-links a:hover {
+  background: var(--pf-raise);
+  color: var(--pf-ink) !important;
+}
+
+/* the section you are in takes an orange bar along its foot, the way the settings editor marks its tab */
+.site-bar .site-bar-links a[aria-current='location'] {
+  color: var(--pf-ink) !important;
+  box-shadow: inset 0 -3px var(--pf-accent);
+}
+
+.site-bar-tools {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+}
+
+/* the version picker. its font is pinned because Doxygen and TypeDoc both style form controls of their own */
+.site-bar .site-bar-version {
+  height: 44px;
+  margin: 0;
+  padding: 0 8px;
+  background: var(--pf-inset);
+  border: 1px solid var(--pf-line-control);
+  border-radius: 0;
+  color: var(--pf-ink);
+  font-family: var(--pf-mono) !important;
+  font-size: 13px !important;
+  line-height: 1.2 !important;
+  cursor: pointer;
+}
+
+.site-bar .site-bar-version:hover:enabled {
+  border-color: var(--pf-muted);
+}
+
+/* disabled until the list of versions loads, which a local build never has */
+.site-bar .site-bar-version:disabled {
+  color: var(--pf-muted);
+  cursor: default;
+  opacity: 1;
+}
+
+/* the link to the repo and the theme toggle, both square buttons like the settings site's secondary ones
+   the mark is GitHub's own from Octicons, drawn in the text colour */
+.site-bar .site-bar-github,
+.site-bar .theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0 12px;
+  background: var(--pf-raise);
+  border: 1px solid var(--pf-line-control);
+  border-radius: 0;
+  color: var(--pf-ink) !important;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.site-bar .site-bar-github:hover,
+.site-bar .theme-toggle:hover {
+  border-color: var(--pf-muted);
+}
+
+.site-bar .site-bar-github svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+  flex: none;
+  fill: currentColor;
+}
+
+/* the toggle is a square like the watch's own screen, half lit */
+.site-bar .theme-toggle svg {
+  display: block;
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+
+.site-bar .theme-toggle .theme-toggle-lit {
+  fill: currentColor;
+}
+
+.site-bar .theme-toggle .edge {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+/* the hatch goes first, then the words on GitHub and the theme toggle, so the bar keeps to one row */
+@media (max-width: 1179px) {
+  .site-bar-hatch {
+    display: none;
+  }
+
+  .site-bar .site-bar-home {
+    padding: 0 14px;
+    font-size: 13px !important;
+  }
+
+  .site-bar .site-bar-links a {
+    padding: 0 9px;
+  }
+
+  .site-bar .site-bar-github,
+  .site-bar .theme-toggle {
+    width: 44px;
+    padding: 0;
+  }
+
+  /* the words stay for screen readers when they leave the screen */
+  .site-bar .site-bar-github span,
+  .site-bar .theme-toggle-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .site-bar-tools {
+    gap: 6px;
+    padding: 0 6px;
+  }
+}
+
+/* two rows. the name and the theme toggle on the first, then the Sections button, the version picker, and
+   GitHub. the sections open as a list over the top of the page under the bar */
+@media (max-width: 1000px) {
+  .site-bar {
+    flex-wrap: wrap;
+  }
+
+  .site-bar .site-bar-home {
+    order: 1;
+  }
+
+  .site-bar-hatch {
+    order: 2;
+    display: block;
+    flex: 1 1 0;
+  }
+
+  .site-bar-tools {
+    display: contents;
+  }
+
+  /* each stretches to its row, which the Sections button sets */
+  .site-bar .site-bar-version,
+  .site-bar .site-bar-github,
+  .site-bar .theme-toggle {
+    height: auto;
+    min-height: 44px;
+  }
+
+  .site-bar .theme-toggle {
+    order: 3;
+    border-width: 0 0 0 1px;
+    border-color: var(--pf-line);
+  }
+
+  /* a basis of its own keeps it off the line the break below takes */
+  .site-bar-sections {
+    order: 4;
+    flex: 1 1 160px;
+    border-top: 1px solid var(--pf-line);
+  }
+
+  .site-bar .site-bar-version {
+    order: 5;
+    border-width: 1px 1px 0;
+    border-color: var(--pf-line);
+  }
+
+  .site-bar .site-bar-github {
+    order: 6;
+    border-width: 1px 0 0;
+    border-color: var(--pf-line);
+    background: var(--pf-card);
+  }
+
+  /* a line break in the row, so the second row starts after the theme toggle */
+  .site-bar::after {
+    content: '';
+    order: 3;
+    flex: 0 0 100%;
+  }
+
+  .site-bar-sections summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 0 14px;
+    color: var(--pf-ink);
+    list-style: none;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .site-bar-sections summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* Doxygen draws its own arrow before every summary on its pages */
+  .site-bar .site-bar-sections > summary::before {
+    content: none;
+  }
+
+  .site-bar-here {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .site-bar-fold {
+    margin-left: auto;
+    color: var(--pf-muted);
+    font-weight: 400;
+  }
+
+  .site-bar-fold::after {
+    content: ' ▾' / '';
+  }
+
+  .site-bar-sections[open] .site-bar-fold::after {
+    content: ' ▴' / '';
+  }
+
+  .site-bar-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    height: auto;
+    overflow: visible;
+    background: var(--pf-card);
+    border-top: 1px solid var(--pf-line);
+    border-bottom: 1px solid var(--pf-line);
+  }
+
+  .site-bar .site-bar-links a {
+    padding: 0 16px;
+  }
+
+  .site-bar .site-bar-links a[aria-current='location'] {
+    box-shadow: inset 3px 0 var(--pf-accent);
+  }
+}
+
+/* with scripts the open list sits over the top of the page, the way a menu opens. without them it can never
+   fold, so it takes a row of its own at the foot of the bar and pushes the page down rather than covering it */
+@media (max-width: 1000px) and (scripting: enabled) {
+  .site-bar-links {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+  }
+}
+
+@media (max-width: 1000px) and (scripting: none) {
+  .site-bar-sections {
+    order: 7;
+    flex-basis: 100%;
+  }
+
+  .site-bar .site-bar-sections > summary {
+    display: none;
+  }
+}
+
+/* on a phone the name block takes the first row by itself, and the hatch leaves */
+@media (max-width: 640px) {
+  .site-bar .site-bar-home {
+    flex: 1 1 0;
+  }
+
+  .site-bar-hatch {
+    display: none;
+  }
+}
