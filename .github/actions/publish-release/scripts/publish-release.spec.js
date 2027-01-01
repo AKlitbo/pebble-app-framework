@@ -85,7 +85,24 @@ describe('publish-release', () => {
     expect(fs.readFileSync(path.join(assets, 'gridlock-app-1.3.1.pbw'), 'utf8')).toBe('gridlock-app');
   });
 
-  /** A family with its own framework builds into its own targets/, so reading the repo root's would find no pbw and stop the release. */
+  /** A lib's face builds into the lib's targets/ with the lib's paf/, so reading the face's own folder would find no pbw and stop the release. */
+  test('attaches the pbw a lib built for a face outside it', async () => {
+    fs.rmSync(path.join(workspace, 'pebble.appinfo.json'));
+    fs.mkdirSync(path.join(workspace, 'libs', 'kit', 'paf'), { recursive: true });
+    fs.mkdirSync(path.join(workspace, 'watchfaces', 'gridlock'), { recursive: true });
+    fs.writeFileSync(path.join(workspace, 'libs', 'kit', 'paf.lib.json'), JSON.stringify({ faces: ['../../watchfaces/gridlock'] }));
+    fs.writeFileSync(path.join(workspace, 'libs', 'kit', 'paf', 'package.json'), '{}');
+    fs.writeFileSync(path.join(workspace, 'watchfaces', 'gridlock', 'pebble.appinfo.json'), JSON.stringify({ name: 'gridlock' }));
+    writeTarget('gridlock', ['emery'], { project: 'libs/kit' });
+
+    const { core, exec } = await publish(({ command }) => (command === 'node' ? { stdout: 'gridlock\n' } : {}));
+
+    expect(core.setFailed).not.toHaveBeenCalled();
+    expect(exec.getExecOutput).toHaveBeenCalledWith('node', expect.arrayContaining([path.join(workspace, 'libs', 'kit', 'paf', 'tools', 'manifest', 'build-manifests.ts')]), expect.objectContaining({ cwd: path.join(workspace, 'libs', 'kit') }));
+    expect(fs.readFileSync(path.join(workspace, 'release-assets', 'gridlock-emery-1.3.1.pbw'), 'utf8')).toBe('gridlock');
+  });
+
+  /** A family on framework 8 or before builds into its own targets/, so reading the repo root's would find no pbw and stop the release. */
   test('attaches the pbw a family project built', async () => {
     fs.mkdirSync(path.join(workspace, 'watchfaces', 'mosaic', 'gridlock'), { recursive: true });
     fs.rmSync(path.join(workspace, 'pebble.appinfo.json'));

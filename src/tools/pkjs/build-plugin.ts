@@ -20,7 +20,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import esbuild from 'esbuild';
-import { icaljsBundle, WORKSPACE } from '../shared/paths.ts';
+import { icaljsBundle, UNIT_NODE_MODULES, WORKSPACE } from '../shared/paths.ts';
 import { ToolError } from '../shared/tool-error.ts';
 
 /** Where a plugin app's script starts, relative to the plugin app's folder. */
@@ -96,6 +96,8 @@ export async function bundlePlugin(pluginDir: string, outFile: string, name: str
       // esbuild names each bundled module in a comment relative to this folder, so a run from a
       // subfolder would rewrite every path in the bundle
       absWorkingDir: WORKSPACE,
+      // a package is looked for in the unit's node_modules last, since a lib's face can sit outside the lib
+      nodePaths: [UNIT_NODE_MODULES],
       bundle: true,
       format: 'iife',
       target: 'es2017',

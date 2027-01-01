@@ -26,7 +26,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: AKlitbo/pebble-app-framework-cli/.github/actions/sync@v2.2.0
+      - uses: AKlitbo/pebble-app-framework-cli/.github/actions/sync@v3.0.0
 
       - name: Prepare Release
         id: release
@@ -79,9 +79,9 @@ Nothing is published before the last step, so a run that stops earlier leaves no
 
 A release tag is shaped `<face>-v<version>`. `prepare-release` splits it at the last `-v` with a digit straight after it. A face name can hold `-v` itself, as in `retro-vapor`, and so can a pre-release label, as in `-very.1`, and neither is followed by a digit, so `retro-vapor-v2.0.0-very.1` still splits into `retro-vapor` and `2.0.0-very.1`. A tag with no such `-v` stops the release with the shape it should have.
 
-**The Face's Name.** A face goes by the name the tools give it where it builds. A face that is its own unit, at the repo root or in a folder under `watchfaces/`, `watchapps/`, or `plugins/`, goes by the `name` in its appinfo, since its folder is named after wherever it was cloned. A face in a family goes by its folder's name beside the family's `core/`. So a face named `my-face` at its repo's root releases as `my-face-v1.4.2`, and `face-a` in `my-family` as `face-a-v1.0.0`.
+**The Face's Name.** A face goes by the name the tools give it where it builds. A face that is its own unit, at the repo root or in a folder under `watchfaces/`, `watchapps/`, or `plugins/`, goes by the `name` in its appinfo, since its folder is named after wherever it was cloned. A lib's face goes by its folder's name. So a face named `my-face` at its repo's root releases as `my-face-v1.4.2`, and `face-a`, which `my-lib` lists, as `face-a-v1.0.0`.
 
-**Finding Its Unit.** The action looks at the repo root and every folder under `watchfaces/`, `watchapps/`, and `plugins/` for a face of that name, which also tells it the unit the face builds from. Then it lists the faces with [`faces.ts`](../../src/tools/shared/faces.ts) from that unit's own `paf/`, the same lookup the face's build uses, even when the action comes from a newer tag. A name that matches no face stops the release there.
+**Finding Its Unit.** The action reads every lib's `paf.lib.json` under `libs/` first, then looks at the repo root and every folder under `watchfaces/`, `watchapps/`, and `plugins/` for a face of that name, which also tells it the unit the face builds from. A lib's face builds from its lib, and its changelog sits in its own folder. A face on framework 8 or before can also sit in a family, beside a `core/`, and the action still finds it there. Then it lists the faces with [`faces.ts`](../../src/tools/shared/faces.ts) from that unit's own `paf/`, the same lookup the face's build uses, even when the action comes from a newer tag. A name that matches no face stops the release there.
 
 **One Name, One Face.** A face's name is its release tag, so two faces with the same name anywhere in the repo stop the lookup with both paths. Picking one would publish the wrong face's build and notes under the tag.
 

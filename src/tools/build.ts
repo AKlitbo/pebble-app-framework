@@ -6,7 +6,7 @@
  * sandbox with the keys those features need added, loads the settings page from that code, checks it
  * against the appinfo, and writes what the watch needs from it into each sandbox's
  * page/settings_page.h, then runs pebble build in each sandbox. The face project is one face, or a
- * family with its faces beside its core/. A face that names its own settingsPage has the app built
+ * lib with the faces its paf.lib.json lists. A face that names its own settingsPage has the app built
  * into its phone code and the loader page, config.html, written into each sandbox by the phone build.
  *
  * A plugin app has no watch code, no phone build, and no settings page header. Its sandbox gets its

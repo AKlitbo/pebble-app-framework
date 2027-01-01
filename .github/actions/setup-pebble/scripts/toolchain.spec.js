@@ -22,7 +22,24 @@ afterEach(() => {
 });
 
 describe('toolchain', () => {
-  /** A face in a family builds with that family's framework, so its versions come from the family's paf/. */
+  /** A lib's face builds with the lib's framework, so its versions come from the lib's paf/, not from beside the face. */
+  test('reads the versions from the paf/ of the lib that lists the face', async () => {
+    repo({
+      'libs/kit/paf.lib.json': '{ "faces": ["../../watchfaces/gridlock"] }',
+      'libs/kit/paf/toolchain.json': '{ "format": 1, "sdk": "4.44", "pebbleTool": "5.0.40", "node": 24 }',
+      'libs/kit/node_modules/.package-lock.json': '{}',
+      'watchfaces/gridlock/pebble.appinfo.json': '{ "name": "gridlock" }',
+    });
+    vi.stubEnv('FACE', 'gridlock');
+    const core = fakeCore();
+
+    await toolchain({ core });
+
+    expect(core.setFailed).not.toHaveBeenCalled();
+    expect(core.setOutput).toHaveBeenCalledWith('sdk', '4.44');
+  });
+
+  /** A face in a family on framework 8 or before builds with that family's framework, so its versions come from the family's paf/. */
   test('reads the versions from the paf/ of the family the face is in', async () => {
     repo({
       'watchfaces/mosaic/core/.gitkeep': '',

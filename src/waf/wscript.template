@@ -6,7 +6,7 @@
 # folders below when it writes this sandbox (targets/<target>/), so the build
 # never has to work out where the framework or the face sits.
 #
-# Stage the face's sources, its family core and the framework's C into this
+# Stage the face's sources, its lib's C and the framework's C into this
 # folder, then hand the build (sources, per-platform compile, bundle, .pbw
 # archive) to the framework's waf/paf_staging.py and waf/paf_build.py. Only those folders differ between
 # targets, which is why this is generated rather than committed per face.
@@ -15,12 +15,14 @@ import os.path
 import sys
 from waflib.Tools import c_preproc
 
-# where the sources sit, each relative to the repo root two levels up (this folder sits under targets/)
+# where the sources sit, each relative to the unit two levels up (this folder sits under targets/), but
+# face_emit, which is the face's folder inside emit/
 SOURCE = {
     'engine': '{{ENGINE_DIR}}',
     'face': '{{FACE_DIR}}',
-    'family_core': '{{FAMILY_CORE_DIR}}',
-    'family': '{{FAMILY}}',
+    'face_emit': '{{FACE_EMIT_DIR}}',
+    'lib_c': '{{LIB_C_DIR}}',
+    'lib': '{{LIB}}',
 }
 
 # what this target installs as. an app target compiles with -DBUILD_WATCHAPP, which is how a face
@@ -50,7 +52,7 @@ def configure(ctx):
 
 
 def build(ctx):
-    # load the shared waf helpers from the framework at the repo root. the staged copy of the framework
+    # load the shared waf helpers from the framework in the unit. the staged copy of the framework
     # here does not exist until stage_shared_sources runs, so load from the real one
     helpers = os.path.join(ctx.path.parent.parent.abspath(), SOURCE['engine'], 'waf')
     if helpers not in sys.path:

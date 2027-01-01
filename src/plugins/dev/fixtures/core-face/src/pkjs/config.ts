@@ -1,8 +1,8 @@
 /**
- * The settings page of the page check's family core fixture.
+ * The settings page of the page check's lib fixture.
  *
  * The location section comes from the config builder, marks and all. The weather section is laid
- * out the way a family core builds its own, with the Data Source select made by config-rows and no
+ * out the way a lib builds its own, with the Data Source select made by config-rows and no
  * plugin source mark on it or on its key row, so the plugin choice has to find the select by its key.
  */
 import { locationSection } from '../../../../../../ts/pkjs/config-builder';

@@ -34,10 +34,12 @@
  * all of the framework's ts/ for every face, and only what the face's entry reaches ships.
  *
  * emit/ is written straight into the target's waf staging sandbox (targets/<target>/) so the
- * native build never has to stage it. tsc roots at the repo root (the framework sits outside any
- * one face), so the tree keeps its source shape: emit/<face>/src/pkjs/index.js for a face in a family,
- * or emit/src/pkjs/index.js for a face on its own, beside the framework's emit/<framework folder>/ts/**.
- * The wscript tells paf_build.build_face which of those the entry is.
+ * native build never has to stage it. tsc roots at the folder holding both the face and the framework,
+ * so the tree keeps its source shape. That is emit/src/pkjs/index.js for a face on its own, beside the
+ * framework's emit/<framework folder>/ts/**. A lib's face can sit outside the lib, such as at
+ * watchfaces/<face>/ beside libs/<lib>/, so tsc roots at the repo and the entry is at
+ * emit/watchfaces/<face>/src/pkjs/index.js, beside emit/libs/<lib>/<framework folder>/ts/**. The wscript
+ * tells paf_build.build_face which of those the entry is.
  *
  * A face that ships several targets, such as a watchface and a watchapp, compiles once. The emit tree
  * does not depend on the target, so the first target's emit/ is copied whole into each of the others.
@@ -48,7 +50,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
-import { faceRelative } from '../shared/faces.ts';
+import { faceDir, faceRoot } from '../shared/faces.ts';
 import { readFaceBuildInfo, type FaceBuildInfo } from '../manifest/build-manifests.ts';
 import type { Defines } from '../manifest/build-manifests.ts';
 import { PLUGIN_KINDS, pluginKindsOn } from '../manifest/plugin-kinds.ts';
@@ -96,14 +98,20 @@ export interface FacePlace {
   root: string;
   /** The face's folder relative to root, with forward slashes, or . for a face at the root. */
   rel: string;
-  /** The target's sandbox. Left out, it is targets/<target> under root. */
+  /** The target's sandbox. Left out, it is targets/<target> under unit. */
   sandbox?: string;
+  /** The unit the face builds in, whose targets/ holds the sandbox. Left out, it is root. */
+  unit?: string;
 }
 
 /** Where the build finds a face by name: its folder in the repo mounting the framework. */
 function placeOf(sourceFace: string): FacePlace {
-  // a face may sit one level deeper inside a family folder, so its real path is looked up
-  return { root: ROOT, rel: faceRelative(sourceFace) };
+  // a lib's face may sit outside the lib, so tsc roots at the folder above both and the sandbox stays in
+  // the lib's targets/. a face on its own roots at its own folder, so a repo that is one face never
+  // climbs into whatever folder it was cloned in
+  const root = faceRoot(sourceFace);
+
+  return { root, rel: path.relative(root, faceDir(sourceFace)).split(path.sep).join('/') || '.', unit: ROOT };
 }
 
 /** The framework's folder relative to a root, with forward slashes, written the way ENGINE_REL is. */
@@ -125,7 +133,7 @@ export function facePaths(target: string, sourceFace: string = target, place: Fa
   const { root, rel } = place;
   const engineRel = engineFrom(root);
   const faceSrc = path.join(root, rel, 'src', 'pkjs');
-  const sandbox = place.sandbox ?? path.join(root, 'targets', target);
+  const sandbox = place.sandbox ?? path.join(place.unit ?? root, 'targets', target);
   const emit = path.join(sandbox, 'emit');
 
   return {

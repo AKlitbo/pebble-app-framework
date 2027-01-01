@@ -77,7 +77,7 @@ module.exports = step(async ({ core }) => {
     fail(`${log} has a memory report, but none of its figures could be read. The SDK may have changed how it prints them.`);
   }
 
-  // the build writes targets/ into the face's project, which is its own folder or its family's
+  // the build writes targets/ into the face's project, which is its own folder, its lib's, or on framework 8 its family's
   const { rel } = faceProject(workspace, face);
 
   const rows = blocks.map((block) => {

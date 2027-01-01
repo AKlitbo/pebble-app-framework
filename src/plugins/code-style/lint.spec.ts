@@ -1,15 +1,17 @@
 /**
- * Specs for which config paf lint hands ESLint.
+ * Specs for which config paf lint hands ESLint, and which files it hands it.
  *
- * The lint itself is ESLint's. What this decides is which config it runs with, and a wrong answer is
- * silent: the lint still passes, on rules the unit never chose or on none at all. Those are worth
- * pinning, since nothing in a face repo fails when they go wrong.
+ * The lint itself is ESLint's. What this decides is which config it runs with and over which folders,
+ * and a wrong answer is silent: the lint still passes, on rules the unit never chose, on none at all, or
+ * with a lib's face outside the lib never read. Those are worth pinning, since nothing in a face repo
+ * fails when they go wrong.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, test } from 'vitest';
 import { tempDir } from '../../ts/testing/temp-dir.ts';
-import { configFile, configFrom } from './lint.ts';
+import houseStyle from './eslint.config.ts';
+import { configFile, configFrom, lintUnit } from './lint.ts';
 
 /** A unit folder holding the files given, each empty. */
 function unitWith(files: string[]): string {
@@ -79,5 +81,36 @@ describe('configFrom', () => {
     const result = configFrom(block, 'config/eslint.config.ts');
 
     expect(result).toEqual([block]);
+  });
+});
+
+describe('lintUnit', () => {
+  /** A repo with a lib, a face it lists outside it, and a face of another unit, each with a double-quoted string the house style refuses. */
+  function repoWithLib(): { lib: string; listed: string } {
+    const repo = tempDir('code-style-lib-');
+    const lib = path.join(repo, 'libs', 'kit');
+    const listed = path.join(repo, 'watchfaces', 'listed');
+    const other = path.join(repo, 'watchfaces', 'other');
+
+    for (const dir of [path.join(lib, 'src'), path.join(listed, 'src'), path.join(other, 'src')]) {
+      fs.mkdirSync(dir, { recursive: true });
+      fs.writeFileSync(path.join(dir, 'quoted.ts'), 'export const word = "double";\n');
+    }
+
+    return { lib, listed };
+  }
+
+  /**
+   * ESLint skips a file above its working folder without a word, so a lib's face outside the lib would
+   * pass every lint unread, while a face of another unit beside it must not be linted by this one.
+   */
+  test("lints the lib and its face outside it, and leaves another unit's face alone", async () => {
+    const { lib, listed } = repoWithLib();
+
+    const results = await lintUnit(lib, [listed], houseStyle, false);
+
+    const result = results.filter((entry) => entry.errorCount > 0).map((entry) => path.relative(path.dirname(path.dirname(lib)), entry.filePath).split(path.sep).join('/')).sort();
+
+    expect(result).toEqual(['libs/kit/src/quoted.ts', 'watchfaces/listed/src/quoted.ts']);
   });
 });

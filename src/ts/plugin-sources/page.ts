@@ -15,7 +15,7 @@
  * and the rows marked for it then show as they do on a face without plugin sources.
  *
  * The select is found by its mark, or failing that by its message key, since the key is what the
- * feature reads the choice by. The builder's Data Source and a family core's carry no mark and still
+ * feature reads the choice by. The builder's Data Source and a lib's carry no mark and still
  * get the choice.
  *
  * A kind with no source choice, such as now playing or a face whose weather list is the plugin
@@ -399,7 +399,7 @@ function leadsInto(item: ClayConfigItem, selectKey: string): boolean {
  * The section's own heading and opening text stay on top, and so does the lead line right above the
  * select. Then comes the select, then the rows that already sat under it, then the rows from above it
  * that belong to it, then the section's other rows in their own order. The rows under it stay next to
- * it, such as a family core's key row with no mark, so a key row stays by the Data Source it is for.
+ * it, such as a lib's key row with no mark, so a key row stays by the Data Source it is for.
  * The rows from above that belong to it are the ones it hides and the ones whose visibleWhen names
  * it. A select outside any section is left where it is, since moving it would move the page.
  */

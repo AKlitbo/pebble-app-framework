@@ -27,6 +27,7 @@ import esbuild from 'esbuild';
 import { CONFIG_PAGE } from '../manifest/build-manifests.ts';
 import type { PageAsset, SettingsPage } from '../manifest/build-manifests.ts';
 import { writeIfChanged } from '../shared/files.ts';
+import { UNIT_NODE_MODULES } from '../shared/paths.ts';
 import { ToolError } from '../shared/tool-error.ts';
 import type { OwnPageChunks } from '../../ts/own-page/index.ts';
 
@@ -188,11 +189,16 @@ export async function loadPagePlugins(file: string | null, face: string): Promis
  * comes from the tsconfig settingsPage names, or else from the tsconfig nearest the entry, as esbuild
  * finds it.
  *
+ * A package is looked for from the importing file's folder up, as node does, and then in the unit's
+ * node_modules. A lib's face can sit outside the lib with no node_modules above it, and its page still
+ * imports Preact, if only through its JSX.
+ *
  * @param page The face's own page, from readSettingsPage.
  * @param face The face, which a refusal names.
+ * @param nodePaths The folders a package is looked for in last, the unit's node_modules unless a spec passes its own.
  * @return The script.
  */
-export async function bundleOwnPage(page: SettingsPage, face: string): Promise<string> {
+export async function bundleOwnPage(page: SettingsPage, face: string, nodePaths: string[] = [UNIT_NODE_MODULES]): Promise<string> {
   const plugins = await loadPagePlugins(page.plugins, face);
   let result: esbuild.BuildResult<{ write: false }>;
 
@@ -211,6 +217,7 @@ export async function bundleOwnPage(page: SettingsPage, face: string): Promise<s
       jsx: 'automatic',
       define: { 'process.env.NODE_ENV': '"production"' },
       logLevel: 'silent',
+      nodePaths,
       ...(page.tsconfig ? { tsconfig: page.tsconfig } : {}),
       plugins,
     });

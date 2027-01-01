@@ -12,7 +12,7 @@ A grid reaches the watch as one text setting, a run of records separated by semi
 3,0,0,2,1;7,1,0,4,2;12,3,2,2,1
 ```
 
-Each family of faces has its own catalogue of panels, so the panel number means something different on each, and each face parses the rest of a record its own way. The framework only fixes what they all share: records end at a semicolon, every record starts with its panel number, and panel 0 is an empty spot rather than a panel.
+Each lib, or face of its own, has its own catalogue of panels, so the panel number means something different on each, and each face parses the rest of a record its own way. The framework only fixes what they all share: records end at a semicolon, every record starts with its panel number, and panel 0 is an empty spot rather than a panel.
 
 Text takes more bytes than packed numbers would, but it rides in a settings message like any other text setting, with no message format of its own between the page and the watch.
 
@@ -42,7 +42,7 @@ int row = layout_parse_int(&cursor);
 
 `layout_has_any_block(layout, type_count)` answers whether a grid holds at least one real panel. It reads only the first number of each record, and stops at the first one that names a panel between 1 and the end of the face's catalogue.
 
-One test covers every way a grid can be nothing: the `0` of a cleared grid, an empty string, a NULL, and whatever a damaged copy left behind. A panel number past the end of the catalogue does not count either. The settings page's grid builder is shared by a family of faces, and a grid made for a face with more panels can name ones this face does not have.
+One test covers every way a grid can be nothing: the `0` of a cleared grid, an empty string, a NULL, and whatever a damaged copy left behind. A panel number past the end of the catalogue does not count either. The settings page's grid builder is shared by a lib's faces, and a grid made for a face with more panels can name ones this face does not have.
 
 The answer decides whether a night or Quiet Time grid counts as set. A night schedule over an empty night grid, or Quiet Time with an empty Quiet Time grid, leaves the day grid up.
 

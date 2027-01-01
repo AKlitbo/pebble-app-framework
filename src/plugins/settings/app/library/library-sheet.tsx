@@ -1,7 +1,7 @@
 /**
  * The library sheet from the top bar's pill: the entries to pick from, then the open one's name, its jobs with
  * the page's own rows under them, a copy of another entry and the starters that replace it under Start Fresh,
- * and Import, Export, and Clear. An empty entry leads with the copy and the starters instead. It reads only names, tags, and jobs, so a face hands over its
+ * and Import, Export, and Clear. An entry that holds nothing, no name and no job included, leads with the copy and the starters instead. It reads only names, tags, and jobs, so a face hands over its
  * entries and its noun, as Layouts or Setups. A starter or a copy overwrites the entry, and its toast offers Undo as a remove's does.
  */
 
@@ -9,7 +9,7 @@ import { Sheet } from '../components/sheet/sheet.tsx';
 import { CommitField } from '../rows/commit-field/commit-field.tsx';
 import { SettingsRows } from '../rows/settings-rows/settings-rows.tsx';
 import { dayNotCleared, fillFirst } from './library-words';
-import { ROLE_NONE, jobsOf, switcherOf } from './role-library';
+import { ROLE_NONE, holdsNothing, jobsOf, switcherOf } from './role-library';
 import type { Job } from './role-library';
 import type { LibraryView } from './types';
 import './library-sheet.scss';
@@ -24,10 +24,11 @@ export function LibrarySheet({ view }: { view: LibraryView }) {
   const { open, noun } = view;
   const one = noun.one.toLowerCase();
   const jobs = jobsOf(view, open);
+  // an entry with nothing in it has nothing to export or for the watch to wear, so no job is handed to it. one
+  // that also has no name and no job holds nothing to name or clear either. the watch always wears a Day
+  // entry, so Clear waits there too. the sheet holds back what would only be refused after the tap
   const empty = view.entries[open].empty;
-  // an empty entry holds nothing to name or wear, and the watch always wears a Day entry, so the sheet holds back
-  // what would only be refused after the tap
-  const waitsToFill = empty;
+  const waitsToFill = holdsNothing(view, view.entries, open);
   const dayHeld = view.day === open;
   // the day job always needs an entry, so it moves by giving Day to another one
   const toggleJob = (job: Job) => {
@@ -52,12 +53,12 @@ export function LibrarySheet({ view }: { view: LibraryView }) {
         </span>
         <div class="layouts-sheet-jobs">
           {jobs.map((job) => (
-            <button key={job.role} type="button" class="layouts-sheet-chip" data-part="chip" aria-pressed={job.on} disabled={job.locked || (waitsToFill && !job.on)} onClick={() => toggleJob(job)}>
+            <button key={job.role} type="button" class="layouts-sheet-chip" data-part="chip" aria-pressed={job.on} disabled={job.locked || (empty && !job.on)} onClick={() => toggleJob(job)}>
               {job.label}
             </button>
           ))}
         </div>
-        {waitsToFill && <p class="layouts-sheet-help">{fillFirst(noun)}</p>}
+        {empty && <p class="layouts-sheet-help">{fillFirst(noun)}</p>}
         {/* Clear waits on the Day entry too, and its line already says how Day moves */}
         {jobs[0].locked && <p class="layouts-sheet-help">{dayNotCleared(noun)}</p>}
       </div>
@@ -110,7 +111,7 @@ export function LibrarySheet({ view }: { view: LibraryView }) {
           <button type="button" class="layouts-sheet-tool" data-part="button" disabled={empty} onClick={view.exportEntry}>
             Export
           </button>
-          <button type="button" class="layouts-sheet-tool is-danger" data-part="button" data-tone="danger" disabled={empty || dayHeld} onClick={view.clear}>
+          <button type="button" class="layouts-sheet-tool is-danger" data-part="button" data-tone="danger" disabled={waitsToFill || dayHeld} onClick={view.clear}>
             Clear
           </button>
         </>
@@ -131,19 +132,20 @@ export function LibrarySheet({ view }: { view: LibraryView }) {
           ))}
         </div>
 
-        {/* an empty entry leads with Replace With, since starting it is the first thing to do there. the page's own
-            rows, such as when Night takes over, are not about this entry, so there they get a card of their own last */}
-        {empty && replace}
+        {/* an entry that holds nothing leads with Replace With, since starting it is the first thing to do there. the
+            page's own rows, such as when Night takes over, are not about this entry, so there they get a card of their
+            own last */}
+        {waitsToFill && replace}
         <div class="layouts-sheet-card" data-part="card">
           {entry}
-          {!empty && rows}
+          {!waitsToFill && rows}
         </div>
-        {empty && rows && (
+        {waitsToFill && rows && (
           <div class="layouts-sheet-card" data-part="card">
             {rows}
           </div>
         )}
-        {!empty && replace}
+        {!waitsToFill && replace}
       </div>
     </Sheet>
   );

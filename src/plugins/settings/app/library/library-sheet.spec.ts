@@ -6,7 +6,9 @@
  * of another entry. What is worth pinning is that the heading and its line follow the starters, so a face with no
  * starters gets no heading over nothing. Every face gets Name and Use For held back on an empty entry, and Clear
  * on the Day entry, each with a line saying why, so Clear means the same on every face.
- * An empty entry leads with Replace With, since starting it is the first thing to do there.
+ * An empty entry leads with Replace With, since starting it is the first thing to do there. An entry with no
+ * panels that keeps a name or a job still holds those, so it can be renamed and cleared, while Export and a new
+ * job wait for something in it.
  */
 
 import { h, render } from 'preact';
@@ -138,5 +140,63 @@ describe('LibrarySheet on an empty entry and the Day entry', () => {
     const result = [clear.disabled, [...document.querySelectorAll('.layouts-sheet-help')].map((line) => line.textContent)];
 
     expect(result).toEqual([true, [dayNotCleared(SETUP)]]);
+  });
+
+  /** The open entry's controls: Name, each Use For chip, Export, and Clear, true where held back. */
+  function heldBack(): [boolean, boolean[], boolean, boolean] {
+    const buttons = [...document.querySelectorAll('button')];
+    const named = (words: string) => (buttons.find((each) => each.textContent === words) as HTMLButtonElement).disabled;
+
+    return [
+      (document.querySelector('[data-part="text-field"]') as HTMLInputElement).disabled,
+      [...document.querySelectorAll<HTMLButtonElement>('[data-part="chip"]')].map((chip) => chip.disabled),
+      named('Export'),
+      named('Clear'),
+    ];
+  }
+
+  /**
+   * Clear All on the build leaves a layout with no panels that keeps its name and its Night job. Held back as
+   * empty, it could not be renamed or cleared until a panel went back on.
+   */
+  test('keeps Name and Clear on an entry with no panels that keeps a name and a job, and holds back Export and new jobs', () => {
+    const library = { ...view(), night: 1, open: 1, name: 'Late', entries: [{ name: 'Work', empty: false }, { name: 'Late', empty: true }] };
+
+    act(() => render(h(LibrarySheet, { view: library }), document.body));
+
+    const result = heldBack();
+
+    expect(result).toEqual([false, [true, false, true], true, false]);
+  });
+
+  /** An entry with no panels whose only hold is a job, such as Quiet Time, still has a job to take away by clearing it. */
+  test('keeps Name and Clear on an entry with no panels and no name that keeps a job', () => {
+    const library = { ...view(), quiet: 1, open: 1, name: '' };
+
+    act(() => render(h(LibrarySheet, { view: library }), document.body));
+
+    const result = heldBack();
+
+    expect(result).toEqual([false, [true, true, false], true, false]);
+  });
+
+  /** An entry with no panels, no name, and no job has nothing to name, export, give a job, or clear. */
+  test('holds back every control on an entry that holds nothing', () => {
+    act(() => render(h(LibrarySheet, { view: { ...view(), open: 1, name: '' } }), document.body));
+
+    const result = heldBack();
+
+    expect(result).toEqual([true, [true, true, true], true, true]);
+  });
+
+  /** A named entry with no panels has a name to see and change, so it keeps Name first rather than leading with Replace With. */
+  test('leads with Name on an entry with no panels that keeps a name', () => {
+    const library = { ...view(), open: 1, name: 'Late', entries: [{ name: 'Work', empty: false }, { name: 'Late', empty: true }] };
+
+    act(() => render(h(LibrarySheet, { view: library }), document.body));
+
+    const result = [...document.querySelectorAll('[data-part="set-in-title"]')].map((title) => title.textContent);
+
+    expect(result).toEqual(['Name', 'Use For', 'Replace With']);
   });
 });

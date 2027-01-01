@@ -6,7 +6,7 @@
  * gives the clock and the walk the C reads, and that a setting the plugin would quietly misread stops
  * the dev build instead. The file is committed, so a `mode` in it has to stop every build, since it
  * would read as on in a file that cannot turn it on, while any other slip must not stop a release.
- * One file holds a whole family's harness, so each face's entry has to reach that face alone, and an
+ * One file holds a whole lib's harness, so each face's entry has to reach that face alone, and an
  * entry for a face the unit does not have has to stop a dev build.
  */
 import fs from 'node:fs';
@@ -49,7 +49,7 @@ describe('readDevHarness', () => {
     expect(result.unit).toEqual({ ...DEFAULTS, walk: 'themes', hour: 9, minute: 8 });
   });
 
-  /** One committed file holds a family's harness, so a face with a walk and clock of its own needs an entry that keeps the rest. */
+  /** One committed file holds a lib's harness, so a face with a walk and clock of its own needs an entry that keeps the rest. */
   test('reads a face entry over the unit\'s settings', () => {
     const result = readDevHarness({ walk: 'themes', faces: { gridlock: { walk: 'modules', clock: '20:42' }, sidereel: { clock: '10:10' } } }, FILE, () => FACES);
 
@@ -134,7 +134,7 @@ describe('readDate', () => {
 });
 
 describe('a face entry over the top of the file', () => {
-  /** A family shares one file, so a face that changes one setting or one store must keep the rest of the top's. */
+  /** A lib shares one file, so a face that changes one setting or one store must keep the rest of the top's. */
   test('takes each setting, store, and walk it leaves out from the top', () => {
     const file = {
       settings: { APPEARANCE_THEME: 1, CLOCK_TIME_FORMAT: 2 },
@@ -209,7 +209,7 @@ describe('a face entry over the top of the file', () => {
 });
 
 describe('unitDevSwitches', () => {
-  /** The faces of a family whose one committed file holds every face's harness. */
+  /** The faces of a lib whose one committed file holds every face's harness. */
   const MOSAIC = () => ['gridlock', 'sidereel'];
 
   /** The C defines a build of the face gets, as the manifest build writes them. */
@@ -300,8 +300,8 @@ describe('unitDevSwitches', () => {
     expect(call).toThrow(`${path.basename(unit)}/paf.config.json gives the dev plugin settings, which the build reads from paf.dev.config.json beside it`);
   });
 
-  /** The family's one committed file has to give each face its own walk and clock on a dev build. */
-  test('gives each face in a family its own entry or the unit\'s settings', () => {
+  /** The lib's one committed file has to give each face its own walk and clock on a dev build. */
+  test('gives each face in a lib its own entry or the unit\'s settings', () => {
     const unit = unitWith({ plugins: { dev: {} } }, { walk: 'themes', faces: { gridlock: { walk: 'modules', clock: '20:42' } } });
 
     const result = [unitDevDefines(unit, 'gridlock', true, MOSAIC), unitDevDefines(unit, 'sidereel', true, MOSAIC)];

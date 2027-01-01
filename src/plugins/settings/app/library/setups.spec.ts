@@ -131,6 +131,18 @@ describe('the setup changes', () => {
     expect(result).toEqual([true, ROLE_NONE]);
   });
 
+  /**
+   * Night or Quiet Time on an empty setup would have the watch wear nothing then, and the sheet would keep Name
+   * and Clear live on a setup they cannot change.
+   */
+  test('refuses Night and Quiet Time to an empty setup', () => {
+    const face = part();
+
+    const result = [apply(face, { type: 'role', role: 'night', setup: 3 }).face === face, apply(face, { type: 'role', role: 'quiet', setup: 3 }).face === face];
+
+    expect(result).toEqual([true, true]);
+  });
+
   /** Giving a job to the setup that already does it would add an undo step that does nothing. */
   test('refuses a job given to the setup that has it', () => {
     const face = part();

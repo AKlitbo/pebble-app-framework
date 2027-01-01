@@ -3,13 +3,14 @@
  *
  * Every tool reads faces from that workspace and writes its output there, so getting it wrong puts
  * build sandboxes and manifests inside the framework, or reads faces from a repo that never asked for
- * them. What is worth pinning is that the framework's folder name plays no part, and that a folder of
- * faces that does not list the framework as a workspace is not taken for its home.
+ * them. What is worth pinning is that the framework's folder name plays no part, that a folder of
+ * faces that does not list the framework as a workspace is not taken for its home, and that a lib's
+ * settings are read from its own file.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, test } from 'vitest';
-import { workspaceFor } from './paths';
+import { unitConfigFile, workspaceFor } from './paths';
 import { tempDir } from '../../ts/testing/temp-dir';
 
 const WORKSPACES = path.join(import.meta.dirname, 'fixtures', 'workspaces');
@@ -34,11 +35,11 @@ describe('workspaceFor', () => {
     expect(result).toBe(root);
   });
 
-  /** A framework mounted inside a family has to find the family as its home, or its faces are never built. */
-  test('finds a family that holds its faces beside a core', () => {
-    const result = workspaceFor(path.join(WORKSPACES, 'family-root', 'paf'));
+  /** A framework mounted inside a lib has to find the lib as its home, or its faces are never built. */
+  test('finds a lib whose faces sit elsewhere in the repo', () => {
+    const result = workspaceFor(path.join(WORKSPACES, 'lib-repo', 'libs', 'kit', 'paf'));
 
-    expect(result).toBe(path.join(WORKSPACES, 'family-root'));
+    expect(result).toBe(path.join(WORKSPACES, 'lib-repo', 'libs', 'kit'));
   });
 
   /** A framework cloned beside someone's faces without being listed must not start writing build output into their repo. */
@@ -48,5 +49,21 @@ describe('workspaceFor', () => {
     const result = workspaceFor(engine);
 
     expect(result).toBe(engine);
+  });
+});
+
+describe('unitConfigFile', () => {
+  /** A tool reading a lib's settings from paf.config.json would find none, so the masks check, the icons, and the dev harness would pass or build with nothing set. */
+  test("reads a lib's settings from its paf.lib.json", () => {
+    const result = unitConfigFile(path.join(WORKSPACES, 'lib-repo', 'libs', 'kit'));
+
+    expect(result).toBe(path.join(WORKSPACES, 'lib-repo', 'libs', 'kit', 'paf.lib.json'));
+  });
+
+  /** A face of its own keeps its settings in paf.config.json, which must not move for it. */
+  test("reads a face's settings from its paf.config.json", () => {
+    const result = unitConfigFile(path.join(WORKSPACES, 'one-face'));
+
+    expect(result).toBe(path.join(WORKSPACES, 'one-face', 'paf.config.json'));
   });
 });

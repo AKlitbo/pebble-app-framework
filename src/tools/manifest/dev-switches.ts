@@ -29,6 +29,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { listFaceNames } from '../shared/faces.ts';
+import { unitConfigFile } from '../shared/paths.ts';
 import { ToolError } from '../shared/tool-error.ts';
 import { isObject } from '../shared/values.ts';
 import { clockMinutes, clockText } from './dev-fields.ts';
@@ -207,7 +208,7 @@ function readBlock(block: Record<string, unknown>, file: string, owner: string, 
  * walk that is not a lowercase name, and a clock that is not a 24-hour `HH:MM`, at the top or in an entry.
  *
  * @param settings The unit's paf.dev.config.json, parsed.
- * @param file The file as a message names it, such as `my-family/paf.dev.config.json`.
+ * @param file The file as a message names it, such as `my-lib/paf.dev.config.json`.
  * @param faces Gives the names of the unit's faces, as `paf build` takes them. It is only asked when the file has an entry.
  * @return The unit's settings and each face entry's, with the defaults for anything the file leaves out.
  */
@@ -405,7 +406,7 @@ type UnitFiles = {
 // the files do not change while a build runs, and paf build all asks once for every face
 const unitFiles = new Map<string, UnitFiles>();
 
-/** A unit's paf.config.json plugins and its paf.dev.config.json text, from the cache once read. */
+/** A unit's settings file plugins and its paf.dev.config.json text, from the cache once read. */
 function readUnitFiles(unit: string, configLabel: string): UnitFiles {
   const key = path.resolve(unit);
   const cached = unitFiles.get(key);
@@ -414,7 +415,7 @@ function readUnitFiles(unit: string, configLabel: string): UnitFiles {
     return cached;
   }
 
-  const configText = readText(path.join(unit, 'paf.config.json'));
+  const configText = readText(unitConfigFile(unit));
   let config: unknown;
 
   try {
@@ -445,7 +446,7 @@ function readUnitFiles(unit: string, configLabel: string): UnitFiles {
  */
 export function unitDevSwitches(unit: string, face: string, dev: boolean, faces: () => string[] = listFaceNames): DevSwitches | null {
   const name = path.basename(path.resolve(unit));
-  const configLabel = `${name}/paf.config.json`;
+  const configLabel = `${name}/${path.basename(unitConfigFile(unit))}`;
   const devLabel = `${name}/${DEV_CONFIG_FILE}`;
   const files = readUnitFiles(unit, configLabel);
   const { plugins } = files;

@@ -32,7 +32,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { isMainScript } from '../../../tools/shared/entry.ts';
-import { WORKSPACE } from '../../../tools/shared/paths.ts';
+import { WORKSPACE, unitConfigFile } from '../../../tools/shared/paths.ts';
 import { ToolError, reportFailure } from '../../../tools/shared/tool-error.ts';
 import { rgbaOf } from '../pack-thumbnails.ts';
 import { checkMask } from './check.ts';
@@ -44,7 +44,7 @@ import type { FaceMasksModule, Mask, MaskScheme, MaskSet, ProbePalettes } from '
 
 const USAGE = 'usage: paf tool <face> masks --crops=<folder> [--round], or paf tool <face> masks --search [--seed=<n>] [--round]';
 
-/** The part of a unit's paf.config.json that names the face's scheme module. */
+/** The part of a unit's settings file that names the face's scheme module. */
 export type MaskSchemeConfig = { plugins?: { thumbnails?: { masks?: unknown } } };
 
 /**
@@ -58,7 +58,7 @@ export function maskSchemeSetting(config: MaskSchemeConfig): string {
   const masks = config.plugins && config.plugins.thumbnails && config.plugins.thumbnails.masks;
 
   if (typeof masks !== 'string' || masks.trim() === '' || path.isAbsolute(masks)) {
-    throw new ToolError('the masks tool needs the face\'s scheme module as a path from the unit, named as "plugins": { "thumbnails": { "masks": "<file>" } } in paf.config.json');
+    throw new ToolError('the masks tool needs the face\'s scheme module as a path from the unit, named as "plugins": { "thumbnails": { "masks": "<file>" } } in the unit\'s paf.config.json, or its paf.lib.json for a lib');
   }
 
   return masks;
@@ -168,9 +168,9 @@ export async function writeMasks<Formula, Look>(scheme: MaskScheme<Formula, Look
   return index;
 }
 
-/** Loads the face's scheme module from the unit's paf.config.json. */
+/** Loads the face's scheme module from the unit's settings file. */
 async function faceMasksModule(): Promise<FaceMasksModule<unknown, unknown>> {
-  const configFile = path.join(WORKSPACE, 'paf.config.json');
+  const configFile = unitConfigFile(WORKSPACE);
   const config: MaskSchemeConfig = fs.existsSync(configFile) ? JSON.parse(fs.readFileSync(configFile, 'utf8')) : {};
   const file = path.resolve(WORKSPACE, maskSchemeSetting(config));
 

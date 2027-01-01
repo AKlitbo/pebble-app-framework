@@ -278,6 +278,9 @@ function isPrereleaseTag(name) {
 /** The appinfo that makes a folder a face, at the face's own root. */
 const APPINFO = 'pebble.appinfo.json';
 
+// the settings file of a lib, which lists the faces built on it. tools/shared/paths.ts names it too
+const LIB_FILE = 'paf.lib.json';
+
 /** Whether a folder holds a face, by the appinfo at its root. */
 function holdsFace(dir) {
   return fs.existsSync(path.join(dir, APPINFO));
@@ -292,13 +295,45 @@ function appinfoName(root, dir) {
 }
 
 /**
+ * Every lib under libs/, with the folders of the faces its paf.lib.json lists, each made absolute.
+ *
+ * @param root The repo root.
+ * @return Each lib's folder and its faces' folders.
+ */
+function libsIn(root) {
+  const dir = path.join(root, 'libs');
+
+  if (!fs.existsSync(dir)) {
+    return [];
+  }
+
+  return fs.readdirSync(dir, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory() && fs.existsSync(path.join(dir, entry.name, LIB_FILE)))
+    .map((entry) => {
+      const lib = path.join(dir, entry.name);
+      const rel = `libs/${entry.name}/${LIB_FILE}`;
+      const faces = readJson(path.join(lib, LIB_FILE), rel).faces;
+
+      if (!Array.isArray(faces) || faces.some((face) => typeof face !== 'string' || !face)) {
+        fail(`${rel} needs "faces": a list of the folders of the faces built on the lib.`);
+      }
+
+      return { lib, faces: faces.map((face) => path.resolve(lib, face)) };
+    });
+}
+
+/**
  * Finds a face by name, and the project folder it builds from.
  *
- * The project is the folder with the framework in its paf/. A repo that is one face or one family is a
- * project itself. A repo of several keeps each face and each family under watchfaces/ or watchapps/ as
- * a project of its own. The two folders only sort faces from apps, and a project in either is laid out
- * the same. A face goes by the name the tools give it where it builds: its appinfo's when it is a project
- * on its own, since its folder is named after wherever it was cloned, and its folder's in a family.
+ * The project is the folder with the framework in its paf/. A repo that is one face is a project itself.
+ * A repo of several keeps each face of its own under watchfaces/, watchapps/, or plugins/ as a project of
+ * its own, and each lib under libs/, where its paf.lib.json lists the folders of the faces built on it.
+ * Those faces can sit anywhere in the repo, and a lib's face is its lib's project rather than one of its
+ * own. A face goes by the name the tools give it where it builds: its appinfo's when it is a project on
+ * its own, since its folder is named after wherever it was cloned, and its folder's in a lib.
+ *
+ * A face on framework 8 or before can sit in a family, a project with a core/ and its faces beside it,
+ * which is found too, so a repo's older releases still go out with these actions.
  *
  * A face's name is its release tag, so two faces with the same name stop the lookup rather than have
  * one of them picked, which would publish the wrong face's build and notes under the tag.
@@ -308,8 +343,8 @@ function appinfoName(root, dir) {
  * @return The project and face folders, or null when the repo has no such face.
  */
 function findFaceProject(repoRoot, name) {
-  // inside a project this repeats the rules of tools/shared/faces.ts, so a new place a face can sit
-  // in one has to be added in both. the face has to be found before its paf/ is known, so faces.ts cannot be asked first
+  // this repeats the rules of tools/shared/faces.ts, so a new place a face can sit in one has to be added
+  // in both. the face has to be found before its paf/ is known, so faces.ts cannot be asked first
   // a face's name is one folder name, so one reaching into another folder, or out of the repo, is none
   if (!name || /[\\/]/.test(name) || name === '.' || name === '..') {
     return null;
@@ -317,6 +352,25 @@ function findFaceProject(repoRoot, name) {
 
   const root = path.resolve(repoRoot);
   const projects = [root];
+  const found = [];
+  const listed = new Set();
+
+  // the libs go first, since a lib's face holds its appinfo at its own root and would otherwise read as
+  // a project of its own with no framework in it
+  for (const { lib, faces } of libsIn(root)) {
+    for (const face of faces) {
+      // a face two libs list is one face, which the framework's own lookup refuses by name
+      if (listed.has(face)) {
+        continue;
+      }
+
+      listed.add(face);
+
+      if (path.basename(face) === name && holdsFace(face)) {
+        found.push({ project: lib, face });
+      }
+    }
+  }
 
   for (const folder of ['watchfaces', 'watchapps', 'plugins']) {
     const dir = path.join(root, folder);
@@ -330,14 +384,12 @@ function findFaceProject(repoRoot, name) {
     }
   }
 
-  const found = [];
-
-  for (const project of projects) {
+  for (const project of projects.filter((dir) => !listed.has(dir))) {
     if (holdsFace(project)) {
       if (appinfoName(root, project) === name) {
         found.push({ project, face: project });
       }
-    } else if (fs.existsSync(path.join(project, 'core')) && holdsFace(path.join(project, name))) {
+    } else if (fs.existsSync(path.join(project, 'core')) && holdsFace(path.join(project, name)) && !listed.has(path.join(project, name))) {
       found.push({ project, face: path.join(project, name) });
     }
   }

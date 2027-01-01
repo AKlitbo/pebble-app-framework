@@ -56,7 +56,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { appinfoPath, faceDir, faceRelative, familyCoreFor, familyNameFor, listFaceNames } from '../shared/faces.ts';
+import { appinfoPath, faceDir, faceRelative, faceRoot, libNameFor, libSrcFor, listFaceNames } from '../shared/faces.ts';
 import { writeIfChanged } from '../shared/files.ts';
 import { isObject } from '../shared/values.ts';
 import { ENGINE, ENGINE_REL, WORKSPACE } from '../shared/paths.ts';
@@ -551,14 +551,15 @@ export function buildPluginManifest(config: Appinfo, rootPkg: RootPkg, permissio
 }
 
 /**
- * Where one sandbox's sources sit, each folder relative to the repo root with forward slashes, plus the
- * family's name and what the target installs as.
+ * Where one sandbox's sources sit, each folder relative to the unit with forward slashes, plus the lib's
+ * name and what the target installs as.
  */
 export interface SandboxDirs {
   engine: string;     // the framework, such as paf
-  face: string;       // the face, such as face-a in a family, or . for a face on its own
-  familyCore: string; // the face's family core, which is core in a family, or empty for none
-  family: string;     // the family's name, such as my-family, or empty for none
+  face: string;       // the face, such as ../../watchfaces/face-a for a lib's face, or . for a face on its own
+  faceEmit: string;   // the face's folder inside emit/, which keeps the shape of the folder the phone build roots at
+  libC: string;       // the lib's C, which is src/c in a lib, or empty for a face of its own
+  lib: string;        // the lib's name, such as my-lib, or empty for none
   watchface: boolean; // true for a face target, false for an app one, which builds with -DBUILD_WATCHAPP
 }
 
@@ -574,7 +575,7 @@ function pythonQuoted(value: string): string {
  * Fills the wscript template in with where one sandbox's sources sit.
  *
  * The build runs from inside targets/<target>/, and everything it needs about where the framework, the
- * face and its family core are is written into the wscript here, so waf never goes looking for them.
+ * face and its lib's C are is written into the wscript here, so waf never goes looking for them.
  * The watchface flag rides along, since it decides whether the target compiles with
  * -DBUILD_WATCHAPP, and it is spelled the way Python reads a boolean.
  *
@@ -586,8 +587,9 @@ export function fillWscript(template: string, dirs: SandboxDirs): string {
   return template
     .split('{{ENGINE_DIR}}').join(pythonQuoted(dirs.engine))
     .split('{{FACE_DIR}}').join(pythonQuoted(dirs.face))
-    .split('{{FAMILY_CORE_DIR}}').join(pythonQuoted(dirs.familyCore))
-    .split('{{FAMILY}}').join(pythonQuoted(dirs.family))
+    .split('{{FACE_EMIT_DIR}}').join(pythonQuoted(dirs.faceEmit))
+    .split('{{LIB_C_DIR}}').join(pythonQuoted(dirs.libC))
+    .split('{{LIB}}').join(pythonQuoted(dirs.lib))
     .split('{{WATCHFACE}}').join(dirs.watchface ? 'True' : 'False');
 }
 
@@ -731,16 +733,16 @@ function writeTarget(face: string, config: Appinfo, rootPkg: RootPkg, target: Ta
 /**
  * A face target's wscript. The waf entry point has to exist before `pebble build` runs in its sandbox.
  * The sandbox is named after the target, but its sources are the face's, and one face can feed several
- * targets, so the wscript is told where the face, its family core and the framework sit.
+ * targets, so the wscript is told where the face, its lib's C and the framework sit.
  */
 function faceWscript(face: string, target: Target): string {
-  const rel = faceRelative(face);
-  const core = familyCoreFor(ROOT, rel);
+  const src = libSrcFor(ROOT);
   const dirs: SandboxDirs = {
     engine: ENGINE_REL,
-    face: rel,
-    familyCore: core ? path.relative(ROOT, core).split(path.sep).join('/') : '',
-    family: familyNameFor(ROOT, rel) || '',
+    face: faceRelative(face),
+    faceEmit: path.relative(faceRoot(face), faceDir(face)).split(path.sep).join('/') || '.',
+    libC: src ? path.relative(ROOT, path.join(src, 'c')).split(path.sep).join('/') : '',
+    lib: libNameFor(ROOT) || '',
     watchface: target.watchface,
   };
 

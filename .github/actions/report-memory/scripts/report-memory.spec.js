@@ -76,7 +76,23 @@ describe('report-memory', () => {
     ]);
   });
 
-  /** A family with its own framework builds into its own targets/, so reading the repo root's would report every size as 0. */
+  /** A lib's face sits outside the lib but builds into the lib's targets/, so reading the face's folder would report every size as 0. */
+  test('reads the binaries a lib built for a face outside it', async () => {
+    fs.rmSync(path.join(workspace, 'pebble.appinfo.json'));
+    fs.mkdirSync(path.join(workspace, 'libs', 'kit'), { recursive: true });
+    fs.mkdirSync(path.join(workspace, 'watchfaces', 'ridgeline'), { recursive: true });
+    fs.writeFileSync(path.join(workspace, 'libs', 'kit', 'paf.lib.json'), JSON.stringify({ faces: ['../../watchfaces/ridgeline'] }));
+    fs.writeFileSync(path.join(workspace, 'watchfaces', 'ridgeline', 'pebble.appinfo.json'), JSON.stringify({ name: 'ridgeline' }));
+    writeBinary('gabbro', 22132, 24888, 'libs/kit');
+    writeBinary('emery', 22844, 25592, 'libs/kit');
+
+    const { core, rows } = await report();
+
+    expect(core.warning).not.toHaveBeenCalled();
+    expect(rows.map((row) => [row.platform, row.image, row.virtualSize])).toEqual([['gabbro', 22132, 24888], ['emery', 22844, 25592]]);
+  });
+
+  /** A family on framework 8 or before builds into its own targets/, so reading the repo root's would report every size as 0. */
   test('reads the binaries a family project built', async () => {
     fs.rmSync(path.join(workspace, 'pebble.appinfo.json'));
     fs.mkdirSync(path.join(workspace, 'watchfaces', 'contour', 'ridgeline'), { recursive: true });

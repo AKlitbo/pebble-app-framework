@@ -1,27 +1,29 @@
 /**
  * Finding a face's source directory.
  *
- * A face is a directory holding pebble.appinfo.json. The folder mounting the framework is either
- * one face, or a family with its faces beside the code they share ({core,face-a,...}).
+ * A face is a directory holding pebble.appinfo.json. The folder mounting the framework is either one
+ * face, or a lib: shared code in its src/, with a paf.lib.json that lists the folders of the faces built
+ * on it. A listed face can sit anywhere in the repo, such as watchfaces/ beside the libs/ folder, so a
+ * face's folder is not always inside the unit.
  *
- * A family's core/ carries no appinfo, which is what keeps it from being mistaken for a face, and
- * nothing has to be registered anywhere.
- *
- * Everything downstream (targets/<face>/, the CI matrix, release tags) keys off a face's name. In a
- * family the name is the face's folder. A face on its own goes by its appinfo's, because its folder is
- * named after wherever the repo was cloned.
+ * Everything downstream (targets/<face>/, the CI matrix, release tags) keys off a face's name. In a lib
+ * the name is the face's folder. A face on its own goes by its appinfo's, because its folder is named
+ * after wherever the repo was cloned.
  */
 import fs from 'fs';
 import path from 'path';
-import { APPINFO_REL, MOUNTED, WORKSPACE, isFamilyRoot } from './paths.ts';
+import { APPINFO_REL, CONFIG_FILE, LIB_FILE, MOUNTED, WORKSPACE, isLib } from './paths.ts';
 import { ToolError } from './tool-error.ts';
 
-/** Whether a directory is a face rather than, say, a family's shared core. */
+/** Whether a directory is a face. */
 function isFace(dir: string): boolean {
   return fs.existsSync(path.join(dir, APPINFO_REL));
 }
 
-/** One face: its name, and its directory relative to the repo root (`.` for a face on its own). */
+/**
+ * One face: its name, and its directory relative to the unit with forward slashes. That is `.` for a
+ * face on its own, and climbs out of the lib with `..` for a lib's face that sits elsewhere.
+ */
 export type Face = { name: string; rel: string };
 
 /** Orders faces by name, so build order is stable. */
@@ -33,90 +35,212 @@ function byName(first: Face, second: Face): number {
   return first.name < second.name ? -1 : 1;
 }
 
+/** A path as faces.ts hands it out, with forward slashes, and . for the folder itself. */
+function slashed(rel: string): string {
+  return rel.split(path.sep).join('/') || '.';
+}
+
+/** A file's JSON, with a ToolError naming the file when it does not parse. */
+function readJson(file: string): unknown {
+  try {
+    return JSON.parse(fs.readFileSync(file, 'utf8'));
+  } catch (error) {
+    throw new ToolError(`${file} could not be read: ${(error as Error).message}`);
+  }
+}
+
+/** One folder a lib lists: as its file writes it, and made absolute from the lib. */
+type Listed = { entry: string; dir: string };
+
+/** The face folders a lib's file lists, or null when its faces is not a list of folder names. */
+function listedFolders(lib: string): Listed[] | null {
+  const config = readJson(path.join(lib, LIB_FILE));
+  const faces = config && typeof config === 'object' ? (config as { faces?: unknown }).faces : undefined;
+
+  if (!Array.isArray(faces) || faces.some((entry) => typeof entry !== 'string' || !entry)) {
+    return null;
+  }
+
+  return faces.map((entry: string) => ({ entry, dir: path.resolve(lib, entry) }));
+}
+
 /**
- * Every face in a repo. Takes the repo root, so the lookup works on a fixture as well as on the
- * repo mounting the framework.
+ * Stops a lib's face that is listed by a second lib beside it.
  *
- * @param root The repo root to search from.
+ * A face builds with one framework and one lib's code, so a face two libs list would build differently
+ * depending on which lib ran the build. Only the folders beside the lib are read, which is where paf keeps
+ * every lib, so a lib with no siblings costs one folder listing.
+ */
+function refuseSharedFaces(lib: string, faces: Listed[]): void {
+  const parent = path.dirname(lib);
+
+  for (const entry of fs.readdirSync(parent, { withFileTypes: true })) {
+    const other = path.join(parent, entry.name);
+
+    if (!entry.isDirectory() || other === lib || !isLib(other)) {
+      continue;
+    }
+
+    // a sibling whose file cannot be read is left for its own tools to name
+    let listed: Listed[] | null;
+
+    try {
+      listed = listedFolders(other);
+    } catch {
+      continue;
+    }
+
+    const shared = faces.find((face) => listed?.some((each) => each.dir === face.dir));
+
+    if (shared) {
+      throw new ToolError(`${path.basename(lib)}/${LIB_FILE} and ${entry.name}/${LIB_FILE} both list ${shared.entry}. A face builds against one lib, so take it off the other's list`);
+    }
+  }
+}
+
+/**
+ * The faces a lib lists, each named by its folder.
+ *
+ * Every listed folder has to hold a face, and every face takes the lib's framework and settings, so a
+ * listed face that keeps a settings file of its own is refused rather than quietly built on the lib's.
+ */
+function libFaces(lib: string): Face[] {
+  const file = `${path.basename(lib)}/${LIB_FILE}`;
+  const folders = listedFolders(lib);
+
+  if (!folders) {
+    throw new ToolError(`${file} needs a faces list of the folders its faces sit in, from the lib, such as { "faces": ["../../watchfaces/my-face"] }`);
+  }
+
+  const found: Face[] = [];
+
+  for (const { entry, dir } of folders) {
+    // a backslash only separates folders on Windows, so the same list would find the face there and not
+    // in WSL or CI
+    if (entry.includes('\\')) {
+      throw new ToolError(`${file} lists ${entry}. Write it with forward slashes, so it is found on every system`);
+    }
+
+    // a listed folder holding the lib would make the lib its own face, or the repo root a face of a lib
+    if (!path.relative(dir, lib).startsWith('..')) {
+      throw new ToolError(`${file} lists ${entry}, which holds the lib itself. List the folder of each face the lib builds`);
+    }
+
+    if (!fs.existsSync(dir)) {
+      throw new ToolError(`${file} lists ${entry}, which is not there. Fix the path, or take it off the list`);
+    }
+
+    if (!isFace(dir)) {
+      throw new ToolError(`${file} lists ${entry}, which holds no ${APPINFO_REL}. List the face's own folder`);
+    }
+
+    // every tool reads the lib's settings file, so one left in the face's folder would be passed over
+    // without a word, its pin and its plugin settings alike
+    if (fs.existsSync(path.join(dir, CONFIG_FILE))) {
+      throw new ToolError(`${entry}/${CONFIG_FILE} is never read, since a face in a lib builds with the lib's framework and settings. Move what it sets into ${file} and delete it, or take the face off ${file} to give it a unit of its own`);
+    }
+
+    const name = path.basename(dir);
+    const rel = slashed(path.relative(lib, dir));
+    const twin = found.find((face) => face.name === name);
+
+    if (twin) {
+      throw new ToolError(`${file} lists ${twin.rel} and ${rel}, and a face in a lib is named by its folder, so both would be ${name}. Rename one of the folders`);
+    }
+
+    found.push({ name, rel });
+  }
+
+  refuseSharedFaces(lib, folders);
+  return found.sort(byName);
+}
+
+/**
+ * Every face in a unit. Takes the unit's folder, so the lookup works on a fixture as well as on the unit
+ * mounting the framework.
+ *
+ * @param root The unit's folder.
  * @return Every face found, ordered by name.
  */
 export function findFaces(root: string): Face[] {
-  // a root that is a face is that one face and nothing else, which is how paf and the release actions
-  // read it too. a face folder beside a core/ under it is not built, since no other tool would find it
+  // a unit that is a face is that one face and nothing else, which is how paf and the release actions
+  // read it too
   if (isFace(root)) {
-    const appinfo = JSON.parse(fs.readFileSync(path.join(root, APPINFO_REL), 'utf8'));
+    // a lib with an appinfo of its own would build that one face here while paf reads the list, so the two
+    // would disagree on every face
+    if (isLib(root)) {
+      throw new ToolError(`${path.basename(root)} holds both a ${LIB_FILE} and a ${APPINFO_REL}. A lib's faces sit in folders of their own, so move the face out and list its folder`);
+    }
+
+    const appinfo = readJson(path.join(root, APPINFO_REL)) as { name?: unknown };
 
     if (!appinfo.name) {
       throw new ToolError(`the face at the repo root needs a name in its ${APPINFO_REL}`);
     }
 
-    return [{ name: appinfo.name, rel: '.' }];
+    return [{ name: String(appinfo.name), rel: '.' }];
   }
 
-  const found: Face[] = [];
-
-  // a family: its faces are the root's children that carry an appinfo
-  if (isFamilyRoot(root)) {
-    for (const entry of fs.readdirSync(root, { withFileTypes: true })) {
-      if (entry.isDirectory() && isFace(path.join(root, entry.name))) {
-        found.push({ name: entry.name, rel: entry.name });
-      }
-    }
-  }
-
-  return found.sort(byName);
+  return isLib(root) ? libFaces(root) : [];
 }
 
 /**
- * The family core beside a face, or null for a face in no family.
+ * The shared code of the lib a unit is, or null for a face of its own.
  *
- * Nothing declares it: a face nested beside a core/ is in that family, the same positional rule
- * the C build follows. The core mirrors a face's own src/, so core/pkjs sits where the face has
- * src/pkjs, which is what lets a lookup fall back from one to the other by swapping the root.
+ * The lib's src/ mirrors a face's own src/, so src/c holds its C and src/pkjs its phone code.
  *
- * @param root The repo root.
- * @param rel The face's directory relative to the repo root, as returned by findFaces.
- * @return The family core's absolute directory, or null when the face is not in a family.
+ * @param root The unit's folder.
+ * @return The lib's absolute src/ folder, or null when the unit is not a lib.
  */
-export function familyCoreFor(root: string, rel: string): string | null {
-  const family = familyFolder(root, rel);
-
-  return family ? path.join(family, 'core') : null;
+export function libSrcFor(root: string): string | null {
+  return isLib(root) ? path.join(root, 'src') : null;
 }
 
 /**
- * The name of the family a face belongs to, or null for a face in no family.
+ * The name a lib's C is included under, or null for a face of its own.
  *
- * The C build puts the name in front of the family's headers. It is the folder's name.
+ * The C build stages the lib's src/c under this name, so a face includes the lib's headers as
+ * "<name>/...". It is the lib's folder name.
  *
- * @param root The repo root.
- * @param rel The face's directory relative to the repo root, as returned by findFaces.
- * @return The family's name, or null when the face is not in a family.
+ * @param root The unit's folder.
+ * @return The lib's name, or null when the unit is not a lib.
  */
-export function familyNameFor(root: string, rel: string): string | null {
-  const family = familyFolder(root, rel);
-
-  if (!family) {
+export function libNameFor(root: string): string | null {
+  if (!isLib(root)) {
     return null;
   }
 
-  const name = path.basename(path.resolve(family));
+  const name = path.basename(path.resolve(root));
 
   // the name goes into the generated wscript as a string and into the sandbox as a folder, so a quote,
-  // a backslash, or a control character would break the one, and a slash or .. would stage the family's
+  // a backslash, or a control character would break the one, and a slash or .. would stage the lib's
   // C outside the other. any leading dot is refused, which takes in .. along with it. anything else a
   // folder can be named builds
   // eslint-disable-next-line no-control-regex
   if (!name || name.startsWith('.') || /["'\\/\x00-\x1f]/.test(name)) {
-    throw new ToolError(`the family name "${name}" cannot start with a dot or hold a quote, a slash, or a backslash. Rename the family's folder`);
+    throw new ToolError(`the lib name "${name}" cannot start with a dot or hold a quote, a slash, or a backslash. Rename the lib's folder`);
   }
 
   return name;
 }
 
-/** The folder holding a face's family core, which is the root for a face beside a core/ there. */
-function familyFolder(root: string, rel: string): string | null {
-  return rel !== '.' && !rel.includes('/') && fs.existsSync(path.join(root, 'core')) ? root : null;
+/**
+ * The deepest folder holding both of two folders, which is the first when it holds the second.
+ *
+ * @param first One folder.
+ * @param second The other.
+ * @return The folder holding both.
+ */
+export function commonRoot(first: string, second: string): string {
+  let root = path.resolve(first);
+  const other = path.resolve(second);
+
+  // the dirname of a drive's root is the root again, which is where the climb ends at the latest
+  while (path.relative(root, other).startsWith('..') && path.dirname(root) !== root) {
+    root = path.dirname(root);
+  }
+
+  return root;
 }
 
 // the faces do not move while a tool runs, and one build asks for them several times over
@@ -157,21 +281,21 @@ export function listFaceNames(): string[] {
  */
 export function requireMounted(mounted: boolean = MOUNTED): void {
   if (!mounted) {
-    throw new ToolError("No unit with faces mounts this framework. List paf and paf/plugins/* in the unit's package.json workspaces, and check each face is a folder holding pebble.appinfo.json, at the unit's root or beside the core/ of a family there.");
+    throw new ToolError("No unit with faces mounts this framework. List paf and paf/plugins/* in the unit's package.json workspaces, and check the unit is a face with pebble.appinfo.json at its root, or a lib with a paf.lib.json listing its faces.");
   }
 }
 
 /**
- * A face's directory relative to the repo root, by name. Throws when there is no such face.
+ * A face's directory relative to the unit, by name. Throws when there is no such face.
  *
  * @param face The face's name.
- * @return Its directory relative to the repo root.
+ * @return Its directory relative to the unit, which climbs out with .. for a lib's face that sits elsewhere.
  */
 export function faceRelative(face: string): string {
   const match = listFaces().find((entry) => entry.name === face);
 
   if (!match) {
-    throw new ToolError(`no such face: ${face} (no ${APPINFO_REL} at the repo root or beside a family core names it)`);
+    throw new ToolError(`no such face: ${face} (no ${APPINFO_REL} at the unit's root names it, and no lib lists a folder by that name)`);
   }
 
   return match.rel;
@@ -198,11 +322,22 @@ export function appinfoPath(face: string): string {
 }
 
 /**
- * A face's family core directory, or null for a face that belongs to no family.
+ * The folder a face's phone build roots at: the unit for a face inside it, and the deepest folder holding
+ * both the unit and the face for a lib's face that sits elsewhere, so the build reaches both.
  *
  * @param face The face's name.
- * @return Its family core's absolute directory, or null when it belongs to no family.
+ * @return The folder.
  */
-export function familyCoreDir(face: string): string | null {
-  return familyCoreFor(WORKSPACE, faceRelative(face));
+export function faceRoot(face: string): string {
+  return commonRoot(WORKSPACE, faceDir(face));
+}
+
+/**
+ * The folders of the unit's faces that sit outside it, which a tool walking the unit's own folder would
+ * miss. A face of its own, and a lib's face inside the lib, give none.
+ *
+ * @return Each such face's absolute folder, ordered by name.
+ */
+export function outsideFaceDirs(): string[] {
+  return listFaces().filter((face) => face.rel.split('/')[0] === '..').map((face) => path.join(WORKSPACE, face.rel));
 }

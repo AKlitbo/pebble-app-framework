@@ -32,7 +32,7 @@ import pageStyleComponent from '../../ts/clay/page-style-component.ts';
 import { rowTypes, typesWithoutComponent } from '../../ts/clay/rows.ts';
 import pluginSettingsPage from '../../ts/plugin-app/page.ts';
 import { stubModuleLoad } from '../../ts/testing/module-load.ts';
-import { APPINFO_REL, ENGINE, icaljsBundle, WORKSPACE } from '../shared/paths.ts';
+import { APPINFO_REL, ENGINE, icaljsBundle, UNIT_NODE_MODULES, WORKSPACE } from '../shared/paths.ts';
 import { ToolError } from '../shared/tool-error.ts';
 import { isObject } from '../shared/values.ts';
 import { icaljsPlugin } from './build-plugin.ts';
@@ -257,8 +257,9 @@ export async function readPluginPage(pluginDir: string, name: string): Promise<P
 
   try {
     // a page that shares a file with the plugin's script can reach the iCal reader, whose ./icaljs only
-    // the build provides, so it is mapped here as it is for the script
-    const result = await esbuild.build({ entryPoints: [entry], absWorkingDir: WORKSPACE, bundle: true, write: false, format: 'cjs', platform: 'node', logLevel: 'silent', plugins: [icaljsPlugin(icaljsBundle())] });
+    // the build provides, so it is mapped here as it is for the script. a package the page imports is
+    // looked for in the unit's node_modules last, since a lib's face can sit outside the lib
+    const result = await esbuild.build({ entryPoints: [entry], absWorkingDir: WORKSPACE, bundle: true, write: false, format: 'cjs', platform: 'node', logLevel: 'silent', nodePaths: [UNIT_NODE_MODULES], plugins: [icaljsPlugin(icaljsBundle())] });
 
     code = result.outputFiles[0].text;
   } catch (error) {

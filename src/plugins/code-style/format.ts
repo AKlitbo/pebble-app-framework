@@ -9,19 +9,20 @@
  * and paf format disagreeing for good.
  *
  * paf format runs this from the unit when it lists the code-style plugin, and --check reports the files
- * that would change without writing them.
+ * that would change without writing them. A lib's faces that sit outside the lib are walked after it, each
+ * file named from the folder holding the lib and them, so a failure says which face it is in.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import prettier from 'prettier';
-import { requireMounted } from '../../tools/shared/faces.ts';
+import { commonRoot, outsideFaceDirs, requireMounted } from '../../tools/shared/faces.ts';
 import { WORKSPACE } from '../../tools/shared/paths.ts';
 import { ToolError, reportFailure } from '../../tools/shared/tool-error.ts';
 import { isMainScript } from '../../tools/shared/entry.ts';
 import { skipsFolder } from './unit-folders.ts';
 
 // files a tool writes in a layout of its own: the icons generator, npm, and paf
-const TOOL_FILES = new Set(['pebble.appinfo.json', 'package.json', 'package-lock.json', 'paf.config.json']);
+const TOOL_FILES = new Set(['pebble.appinfo.json', 'package.json', 'package-lock.json', 'paf.config.json', 'paf.lib.json']);
 
 /**
  * Whether Prettier formats a file, by its path from the unit's root.
@@ -72,26 +73,29 @@ function filesUnder(root: string, rules: FormatRules, folder = ''): string[] {
   return found.sort();
 }
 
+/** One folder a format run walks, and what its files are named from in a message, empty for the folder itself. */
+export type FormatTree = { root: string; shown: string };
+
 /**
- * Formats every file under a root that the rules take, with the settings beside this file, or with check
- * only says which would change.
+ * Formats every file under each folder that the rules take, with the settings beside this file, or with
+ * check only says which would change. The rules read each file's path from its own folder, and a message
+ * names it with the folder's shown path in front.
  *
  * A file Prettier cannot parse is named and the rest still run, and it fails the run at the end. A run
  * that writes says how many files it rewrote whether or not another stopped it.
  *
- * @param root The folder to format, a unit or the framework's own repo.
+ * @param trees The folders to format, a unit and any faces of it outside it, or the framework's own repo.
  * @param rules Which files it takes and which folders it leaves.
  * @param check True to write nothing and fail when a file would change.
  * @param rewrite The command that rewrites the files, which a failed check names.
  */
-export async function formatTree(root: string, rules: FormatRules, check: boolean, rewrite: string): Promise<void> {
+export async function formatTrees(trees: FormatTree[], rules: FormatRules, check: boolean, rewrite: string): Promise<void> {
   const options = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, 'prettier.config.json'), 'utf8'));
-  const files = filesUnder(root, rules);
+  const files = trees.flatMap((tree) => filesUnder(tree.root, rules).map((rel) => ({ file: path.join(tree.root, rel), rel: tree.shown ? `${tree.shown}/${rel}` : rel })));
   const changed: string[] = [];
   const unread: string[] = [];
 
-  for (const rel of files) {
-    const file = path.join(root, rel);
+  for (const { file, rel } of files) {
     const source = fs.readFileSync(file, 'utf8');
     let formatted: string;
 
@@ -142,6 +146,32 @@ export async function formatTree(root: string, rules: FormatRules, check: boolea
   }
 }
 
+/**
+ * Formats every file under one folder that the rules take, as formatTrees does.
+ *
+ * @param root The folder to format.
+ * @param rules Which files it takes and which folders it leaves.
+ * @param check True to write nothing and fail when a file would change.
+ * @param rewrite The command that rewrites the files, which a failed check names.
+ */
+export async function formatTree(root: string, rules: FormatRules, check: boolean, rewrite: string): Promise<void> {
+  await formatTrees([{ root, shown: '' }], rules, check, rewrite);
+}
+
+/**
+ * The folders paf format walks for a unit: the unit, then each face of it outside it. The faces' files are
+ * named from the folder holding the unit and them, as watchfaces/<face>/..., so a failure says which face.
+ *
+ * @param unit The unit's folder.
+ * @param outside The folders of the unit's faces that sit outside it, from outsideFaceDirs.
+ * @return The folders, the unit first.
+ */
+export function unitTrees(unit: string, outside: string[]): FormatTree[] {
+  const root = outside.reduce(commonRoot, unit);
+
+  return [{ root: unit, shown: '' }, ...outside.map((dir) => ({ root: dir, shown: path.relative(root, dir).split(path.sep).join('/') }))];
+}
+
 async function main(): Promise<void> {
   const args = process.argv.slice(2);
   const unknown = args.find((arg) => arg !== '--check');
@@ -152,7 +182,7 @@ async function main(): Promise<void> {
 
   requireMounted();
 
-  await formatTree(WORKSPACE, { takes: formats }, args.includes('--check'), 'paf format');
+  await formatTrees(unitTrees(WORKSPACE, outsideFaceDirs()), { takes: formats }, args.includes('--check'), 'paf format');
 }
 
 if (isMainScript(import.meta)) {

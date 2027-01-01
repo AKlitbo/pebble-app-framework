@@ -7,8 +7,8 @@
  * rows hide only while a plugin is picked, and that a page with no plugin on offer stays the face's
  * own.
  *
- * Two rules reach past the builder's own page. A face's select with no mark, such as one a family
- * core builds, is found by its key. A face's own condition on a select dropped with one option left
+ * Two rules reach past the builder's own page. A face's select with no mark, such as one a lib
+ * builds, is found by its key. A face's own condition on a select dropped with one option left
  * is settled against that option rather than dropped, so a row the face hides for that value stays
  * hidden.
  *
@@ -229,7 +229,7 @@ const ALL_PROVIDERS = [
 const KEY_ROW: ClayConfigItem = { type: 'input', messageKey: 'WEATHER_API_KEY', label: 'API Key', visibleWhen: { key: 'WEATHER_PROVIDER', in: ['owm', 'weatherapi'] } };
 
 /**
- * A page laid out the way a family core builds its weather section, with the select made by
+ * A page laid out the way a lib builds its weather section, with the select made by
  * config-rows and no mark on it, beside the builder's location rows.
  */
 function corePage(options = ALL_PROVIDERS, keyRow: ClayConfigItem = KEY_ROW): ClayConfigItem[] {
@@ -391,7 +391,7 @@ describe('pluginSourcePage the marked rows', () => {
 });
 
 describe('pluginSourcePage finding the select by its key', () => {
-  /** A face whose weather section comes from a family core would never be offered the Pebble app. */
+  /** A face whose weather section comes from a lib would never be offered the Pebble app. */
   test('gives an unmarked select with the key the Preferred Source option and hides the marked rows under it', () => {
     const result = pluginSourcePage(corePage(), weatherInputs());
 
@@ -564,7 +564,7 @@ describe('pluginSourcePage the select first in its section', () => {
   });
 
   /**
-   * A family core puts its unit selects above the Data Source and its key row, with no mark, under
+   * A lib puts its unit selects above the Data Source and its key row, with no mark, under
    * it. The key row is for the select, so it has to stay next to it rather than drop below the units.
    */
   test('keeps an unmarked row that sat under the select next to it, ahead of the rows from above', () => {

@@ -2,7 +2,7 @@
 
 The shared framework for Pebble watchfaces, watchapps, and Pebble app plugins: the watch code, the phone side, the settings page, and the build.
 
-A face builds in only the parts it uses. The phone gathers the weather, stock quotes, and calendars and sends them to the watch in small packed messages, and the watch keeps each reading through a restart. [paf](https://github.com/AKlitbo/pebble-app-framework-cli) gives each face or family its own copy at a pinned version. The [docs site](https://aklitbo.github.io/pebble-app-framework/) holds the guides, the C and TypeScript reference, and the changelog.
+A face builds in only the parts it uses. The phone gathers the weather, stock quotes, and calendars and sends them to the watch in small packed messages, and the watch keeps each reading through a restart. [paf](https://github.com/AKlitbo/pebble-app-framework-cli) gives each face or lib its own copy at a pinned version. The [docs site](https://aklitbo.github.io/pebble-app-framework/) holds the guides, the C and TypeScript reference, and the changelog.
 
 > [!NOTE]
 > Built and tested with Pebble SDK 4.44 and pebble-tool 5.1.3, for emery and gabbro. SDK 4.44 is the oldest it supports. SDK 4.42.0 is where a pbw starts carrying the `usesPermissions` list the Pebble app checks, and 4.44 is the first of those `pebble sdk install` offers. A PebbleOS feature the SDK lacks, such as the newer vibe patterns, is not available to a face. A face built with another SDK may behave differently.
@@ -22,7 +22,7 @@ A face builds in only the parts it uses. The phone gathers the weather, stock qu
 ## Getting Started
 
 1. **Install paf.** The [paf README](https://github.com/AKlitbo/pebble-app-framework-cli#install) covers it. Building needs WSL, Linux, or macOS with the Pebble SDK.
-2. **Make a Unit.** A unit is one face, with its `pebble.appinfo.json`, `src/`, and `resources/` at its root, or a family, with its `core/` and one folder per face. Give it a `paf.config.json` naming its framework tag and the plugins it wants.
+2. **Make a Unit.** A unit is one face, with its `pebble.appinfo.json`, `src/`, and `resources/` at its root, or a lib under `libs/`, with the code a few faces share and a `paf.lib.json` listing their folders. Give it a `paf.config.json`, or a lib its `paf.lib.json`, naming its framework tag and the plugins it wants.
 3. **List the Workspaces.** The unit's `package.json` lists `paf` and `paf/plugins/*` as npm workspaces, so the framework's dependencies and each listed plugin's install once. Without that the generators and checks stop and say to add it.
 4. **Sync and Build.** `paf sync` fills the unit's `paf/` and installs, and `paf build <face>` makes the `.pbw`.
 
@@ -35,7 +35,7 @@ A face builds in only the parts it uses. The phone gathers the weather, stock qu
     "thumbnails": {}
   },
   "gen": {
-    "palette": { "script": "core/tools/palette.ts" }
+    "palette": { "script": "tools/palette.ts" }
   }
 }
 ```
@@ -56,7 +56,7 @@ paf typecheck
 
 A face imports the framework by relative path from `paf/`. The build stages the framework's C and each listed plugin's C into `targets/<target>/`, and all build output lands in `targets/`, so add it to `.gitignore`.
 
-A generator runs for a face only when the face holds the file or folder it reads. A face in a family also counts its core's matching folder under `core/pkjs/`.
+A generator runs for a face only when the face holds the file or folder it reads. For a file under `src/pkjs/`, a lib's face also counts the lib's matching folder under its `src/pkjs/`.
 
 ## What Ships
 

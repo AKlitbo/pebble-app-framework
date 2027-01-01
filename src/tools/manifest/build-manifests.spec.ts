@@ -49,20 +49,21 @@ describe('fillWscript', () => {
   test('fills every folder the real template asks for', () => {
     const template = fs.readFileSync(path.join(import.meta.dirname, '..', '..', 'waf', 'wscript.template'), 'utf8');
 
-    const result = fillWscript(template, { engine: 'engine', face: 'gridlock', familyCore: 'core', family: 'mosaic', watchface: true });
+    const result = fillWscript(template, { engine: 'paf', face: '../../watchfaces/face-a', faceEmit: 'watchfaces/face-a', libC: 'src/c', lib: 'my-lib', watchface: true });
 
     expect(result).not.toContain('{{');
-    expect(result).toContain("'engine': 'engine'");
-    expect(result).toContain("'face': 'gridlock'");
-    expect(result).toContain("'family_core': 'core'");
-    expect(result).toContain("'family': 'mosaic'");
+    expect(result).toContain("'engine': 'paf'");
+    expect(result).toContain("'face': '../../watchfaces/face-a'");
+    expect(result).toContain("'face_emit': 'watchfaces/face-a'");
+    expect(result).toContain("'lib_c': 'src/c'");
+    expect(result).toContain("'lib': 'my-lib'");
   });
 
   /** A quote in a folder name ended the Python string it was written into, and waf failed on a syntax error far from the cause. */
   test('writes a folder name with a quote or a backslash as a working Python string', () => {
     const template = fs.readFileSync(path.join(import.meta.dirname, '..', '..', 'waf', 'wscript.template'), 'utf8');
 
-    const result = fillWscript(template, { engine: "andrew's lib", face: "andrew's face", familyCore: 'core', family: 'andrews', watchface: true });
+    const result = fillWscript(template, { engine: "andrew's lib", face: "andrew's face", faceEmit: "andrew's face", libC: 'src/c', lib: 'andrews', watchface: true });
 
     expect(result).toContain("'engine': 'andrew\\'s lib'");
     expect(result).toContain("'face': 'andrew\\'s face'");
@@ -79,7 +80,7 @@ describe('fillWscript', () => {
   ])('writes the watchface flag as %s the way python reads it', (watchface, expected) => {
     const template = fs.readFileSync(path.join(import.meta.dirname, '..', '..', 'waf', 'wscript.template'), 'utf8');
 
-    const result = fillWscript(template, { engine: 'engine', face: '.', familyCore: '', family: '', watchface });
+    const result = fillWscript(template, { engine: 'engine', face: '.', faceEmit: '.', libC: '', lib: '', watchface });
 
     expect(result).toContain(expected);
   });

@@ -52,7 +52,8 @@ export interface ConfigBuilderOptions {
   goals?: GoalRowsOptions;
   /** timeZone adds the alternate time zone picker to the Clock section, for a face with a second
    * clock. It needs the CLOCK_TIMEZONE_1 key, and works with or without weather. beats is on unless set
-   * to false, which leaves .beats out of the Time Format, for a face whose clock does not draw it. */
+   * to false, which leaves .beats out of the Time Format, for a face whose clock does not draw it. A face
+   * that has offered .beats in a release keeps it, since a wearer's saved .beats would match no choice. */
   clock?: { timeZone?: boolean; beats?: boolean };
   /** placeholder replaces the hint shown in the empty Manual Location box. */
   location?: { gpsDefault?: boolean; placeholder?: string };

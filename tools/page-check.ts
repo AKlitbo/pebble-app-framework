@@ -502,7 +502,7 @@ export const SCENARIOS: Scenario[] = [
     save: { WEATHER_PROVIDER: 'plugin' },
   },
   {
-    // a weather section laid out the way a family core builds it, whose select carries no mark. the
+    // a weather section laid out the way a lib builds it, whose select carries no mark. the
     // weather hook finds it by its key, and the builder's location rows still hide under it
     name: 'core-select',
     face: 'core-face',

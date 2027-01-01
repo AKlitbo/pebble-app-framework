@@ -7,7 +7,9 @@
  * the one place an editor's ESLint looks. The config used is printed, so a copy left by mistake shows up.
  *
  * It runs ESLint through its API with the config loaded here, so ESLint looks up no config file of its
- * own and reads every pattern from the unit's root.
+ * own and reads every pattern from the unit's root. A lib's faces that sit outside the lib are linted
+ * with the same config in a second pass, which reads its patterns from the folder holding the lib and
+ * those faces, the repo's root for a lib at libs/<lib> with its faces at watchfaces/<face>.
  *
  * paf lint runs this from the unit when it lists the code-style plugin, and --fix writes what ESLint can
  * fix itself.
@@ -17,7 +19,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { ESLint } from 'eslint';
 import type { Linter } from 'eslint';
-import { requireMounted } from '../../tools/shared/faces.ts';
+import { commonRoot, outsideFaceDirs, requireMounted } from '../../tools/shared/faces.ts';
 import { WORKSPACE } from '../../tools/shared/paths.ts';
 import { ToolError, reportFailure } from '../../tools/shared/tool-error.ts';
 import { isMainScript } from '../../tools/shared/entry.ts';
@@ -63,6 +65,36 @@ export function configFrom(config: unknown, file: string): Linter.Config[] {
   return blocks;
 }
 
+/**
+ * Lints a unit and the faces of it that sit outside it, with one config.
+ *
+ * ESLint skips a file above its working folder without a word, so faces outside the unit are linted in a
+ * second pass from the folder holding the unit and them all. The unit keeps its own pass, so a pattern in
+ * its config still reads from the unit's root there. Only the faces are named in the second pass, never
+ * the whole folder, which would lint every other unit in the repo.
+ *
+ * A unit with no file the config covers has nothing to lint, which gives no results rather than stopping
+ * on ESLint's own error for a pattern that matched nothing.
+ *
+ * @param unit The unit's folder.
+ * @param outside The folders of the unit's faces that sit outside it, from outsideFaceDirs.
+ * @param config The config to lint with, from configFrom.
+ * @param fix Whether ESLint works out its fixes, which the caller writes.
+ * @return Every file's result, the unit's first.
+ */
+export async function lintUnit(unit: string, outside: string[], config: Linter.Config[], fix: boolean): Promise<ESLint.LintResult[]> {
+  const results = await new ESLint({ cwd: unit, overrideConfigFile: true, overrideConfig: config, fix, errorOnUnmatchedPattern: false }).lintFiles(['.']);
+
+  if (outside.length > 0) {
+    const root = outside.reduce(commonRoot, unit);
+    const faces = new ESLint({ cwd: root, overrideConfigFile: true, overrideConfig: config, fix, errorOnUnmatchedPattern: false });
+
+    results.push(...await faces.lintFiles(outside.map((dir) => path.relative(root, dir).split(path.sep).join('/'))));
+  }
+
+  return results;
+}
+
 async function main(): Promise<void> {
   const args = process.argv.slice(2);
   const unknown = args.find((arg) => arg !== '--fix');
@@ -89,10 +121,7 @@ async function main(): Promise<void> {
     throw error;
   }
 
-  // a unit with no file the config covers has nothing to lint, which passes rather than stopping on
-  // ESLint's own error for a pattern that matched nothing
-  const eslint = new ESLint({ cwd: WORKSPACE, overrideConfigFile: true, overrideConfig: configFrom(exported, named), fix, errorOnUnmatchedPattern: false });
-  const results = await eslint.lintFiles(['.']);
+  const results = await lintUnit(WORKSPACE, outsideFaceDirs(), configFrom(exported, named), fix);
 
   if (results.length === 0) {
     console.log(`nothing to lint, since the unit holds no file ${named} covers`);
@@ -103,7 +132,7 @@ async function main(): Promise<void> {
     await ESLint.outputFixes(results);
   }
 
-  const formatter = await eslint.loadFormatter('stylish');
+  const formatter = await new ESLint({ cwd: WORKSPACE, overrideConfigFile: true }).loadFormatter('stylish');
   const report = await formatter.format(results);
 
   if (report) {

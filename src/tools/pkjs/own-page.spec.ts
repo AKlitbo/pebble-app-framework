@@ -133,6 +133,29 @@ describe('bundleOwnPage', () => {
     fs.rmSync(dir, { recursive: true, force: true });
     expect(result).toBe(true);
   });
+
+  /**
+   * A lib's face can sit outside the lib, with no node_modules above it, so a package its page imports,
+   * Preact through its JSX if nothing else, would not resolve and the page would not build at all.
+   */
+  test("finds a package the page imports in the unit's node_modules when none sits above the face", async () => {
+    const repo = fs.mkdtempSync(path.join(os.tmpdir(), 'own-page-lib-'));
+    const modules = path.join(repo, 'libs', 'kit', 'node_modules');
+    const face = path.join(repo, 'watchfaces', 'outside');
+
+    fs.mkdirSync(path.join(modules, 'kit-only'), { recursive: true });
+    fs.writeFileSync(path.join(modules, 'kit-only', 'package.json'), JSON.stringify({ name: 'kit-only', main: 'index.js' }));
+    fs.writeFileSync(path.join(modules, 'kit-only', 'index.js'), "module.exports = 'from the unit';\n");
+    fs.mkdirSync(face, { recursive: true });
+    fs.writeFileSync(path.join(face, 'app.ts'), "import word from 'kit-only';\nconsole.log(word);\n");
+
+    const script = await bundleOwnPage({ entry: path.join(face, 'app.ts'), assets: [], plugins: null, tsconfig: null }, 'outside', [modules]);
+
+    const result = script.includes('from the unit');
+
+    fs.rmSync(repo, { recursive: true, force: true });
+    expect(result).toBe(true);
+  });
 });
 
 describe('the built page', () => {

@@ -1,5 +1,5 @@
 {
-  "name": "family-root",
+  "name": "kit",
   "private": true,
   "workspaces": [
     "paf"

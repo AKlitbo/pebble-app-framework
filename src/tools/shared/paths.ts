@@ -1,9 +1,10 @@
 /**
  * Where the framework sits, and where the repo mounting it sits.
  *
- * A face or a family mounts the framework one folder down, at paf/ when paf fills it, so its faces, build
- * sandboxes, and node_modules/ live one level above the framework. The folder can have any name. Checked
- * out on its own, the framework is its own workspace and holds no faces.
+ * A face or a lib mounts the framework one folder down, at paf/ when paf fills it, so its build sandboxes
+ * and node_modules/ live one level above the framework. A face sits there too, and a lib lists its faces,
+ * which can sit anywhere in the repo. The folder can have any name. Checked out on its own, the framework
+ * is its own workspace and holds no faces.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -28,27 +29,38 @@ function listsWorkspace(dir: string, name: string): boolean {
   }
 }
 
+/** The settings file of a unit that is a face of its own. */
+export const CONFIG_FILE = 'paf.config.json';
+
+/** The settings file of a lib, the unit that holds shared code and lists the faces built on it. */
+export const LIB_FILE = 'paf.lib.json';
+
 /**
- * Whether a folder is a family: a core/ beside at least one face.
+ * Whether a folder is a lib, by the paf.lib.json at its root.
  *
  * @param dir The folder to look in.
- * @return True when the folder holds a core/ and a face beside it.
+ * @return True when the folder holds a paf.lib.json.
  */
-export function isFamilyRoot(dir: string): boolean {
-  if (!fs.existsSync(path.join(dir, 'core'))) {
-    return false;
-  }
+export function isLib(dir: string): boolean {
+  return fs.existsSync(path.join(dir, LIB_FILE));
+}
 
-  return fs.readdirSync(dir, { withFileTypes: true })
-    .some((entry) => entry.isDirectory() && fs.existsSync(path.join(dir, entry.name, APPINFO_REL)));
+/**
+ * A unit's settings file: paf.lib.json for a lib, and paf.config.json for a face of its own. Every tool
+ * that reads the unit's settings opens it through this, so none of them reads a lib's as missing.
+ *
+ * @param unit The unit's folder.
+ * @return The file's absolute path, which may not exist for a unit that keeps no settings.
+ */
+export function unitConfigFile(unit: string): string {
+  return path.join(unit, isLib(unit) ? LIB_FILE : CONFIG_FILE);
 }
 
 /**
  * The workspace a framework folder belongs to: the repo of faces above it, or the framework itself.
  *
  * The folder above counts when its package.json lists the framework's folder in workspaces and it is
- * a face, or a family with its faces beside a core/. The name the framework's folder was given plays no
- * part. The workspaces listing is what stops a framework cloned on its own from mistaking whatever
+ * a face or a lib. The name the framework's folder was given plays no part. The workspaces listing is what stops a framework cloned on its own from mistaking whatever
  * folder it sits in for a repo of faces.
  *
  * @param engine The framework's folder.
@@ -56,7 +68,7 @@ export function isFamilyRoot(dir: string): boolean {
  */
 export function workspaceFor(engine: string): string {
   const parent = path.dirname(engine);
-  const holdsFaces = fs.existsSync(path.join(parent, APPINFO_REL)) || isFamilyRoot(parent);
+  const holdsFaces = fs.existsSync(path.join(parent, APPINFO_REL)) || isLib(parent);
 
   return holdsFaces && listsWorkspace(parent, path.basename(engine)) ? parent : engine;
 }
@@ -76,6 +88,12 @@ export const MOUNTED = WORKSPACE !== ENGINE;
  * a build uses this rather than assuming a name.
  */
 export const ENGINE_REL = path.relative(WORKSPACE, ENGINE).split(path.sep).join('/') || '.';
+
+/**
+ * The unit's node_modules. A face a lib lists sits outside the lib, with no node_modules above it, so a
+ * bundle of the face's own code looks here for a package its file imports.
+ */
+export const UNIT_NODE_MODULES = path.join(WORKSPACE, 'node_modules');
 
 /**
  * Where ical.js's prebuilt ES5 CommonJS file sits, found the way node finds the package from the

@@ -33,8 +33,8 @@ import { readPluginPage, renderPluginPage } from '../../tools/pkjs/plugin-page.t
 import { readProviders } from '../../tools/manifest/providers.ts';
 import type { ProviderLists } from '../../tools/manifest/providers.ts';
 import { pluginKindsOn } from '../../tools/manifest/plugin-kinds.ts';
-import { appinfoPath, faceDir, familyCoreDir } from '../../tools/shared/faces.ts';
-import { ENGINE } from '../../tools/shared/paths.ts';
+import { appinfoPath, faceDir, libSrcFor } from '../../tools/shared/faces.ts';
+import { ENGINE, WORKSPACE } from '../../tools/shared/paths.ts';
 import { stubModuleLoad } from '../../ts/testing/module-load.ts';
 import { ToolError, reportFailure } from '../../tools/shared/tool-error.ts';
 import { isMainScript } from '../../tools/shared/entry.ts';
@@ -443,12 +443,12 @@ function build(args: ClayPreviewArgs, paths: FacePaths, messageKeys: Record<stri
 
 /** Rebuilds the page after every save under the face's sources until stopped. */
 function watch(args: ClayPreviewArgs, paths: FacePaths, messageKeys: Record<string, number>): void {
-  // the face's page, the family core's shared sections, and the framework's ts, which the page
-  // builders and the Clay components both come from
-  const core = familyCoreDir(args.face);
+  // the face's page, the lib's shared sections, and the framework's ts, which the page builders and the
+  // Clay components both come from
+  const lib = libSrcFor(WORKSPACE);
   const watched = [
     paths.faceSrc,
-    core ? path.join(core, 'pkjs') : '',
+    lib ? path.join(lib, 'pkjs') : '',
     path.join(ENGINE, 'ts'),
   ].filter((dir) => dir && fs.existsSync(dir));
 

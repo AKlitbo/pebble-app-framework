@@ -2,8 +2,8 @@
  * Specs for the step that checks a face release before anything is built.
  *
  * This is the last thing between a pushed tag and a published release that cannot be taken back cleanly.
- * What is worth pinning is that each thing that should stop a release does, that a face in a family is
- * found in the family's folder, and that a release that passes gets notes built from its changelog entry.
+ * What is worth pinning is that each thing that should stop a release does, that a lib's face is found
+ * with its lib's framework, and that a release that passes gets notes built from its changelog entry.
  *
  * Each spec builds a small repo of faces in a temporary folder, and fakes gh.
  */
@@ -211,19 +211,21 @@ describe('prepare-release', () => {
   });
 
   /**
-   * A family builds from its own folder. Looking at the repo root instead would find no changelog there
-   * and stop the release, or read another project's framework.
+   * A lib's face builds with the lib's framework, and keeps its changelog in its own folder outside the
+   * lib. Looking at the repo root or the face's folder for the framework would stop the release, and
+   * looking in the lib for the changelog would find none.
    */
-  test('releases a face in a family project from the family folder', async () => {
-    fs.mkdirSync(path.join(workspace, 'watchfaces', 'mosaic', 'core'), { recursive: true });
-    writeFramework({ version: '3.1.0', project: 'watchfaces/mosaic' });
-    writeFace('watchfaces/mosaic/gridlock', { name: 'gridlock', version: '1.3.1', changelog: '## [1.3.1] - 2026-09-07\n\n- Fixed the grey bell.\n' });
+  test("releases a lib's face with the lib's framework and the face's own changelog", async () => {
+    fs.mkdirSync(path.join(workspace, 'libs', 'kit'), { recursive: true });
+    fs.writeFileSync(path.join(workspace, 'libs', 'kit', 'paf.lib.json'), JSON.stringify({ faces: ['../../watchfaces/gridlock'] }));
+    writeFramework({ version: '9.0.0', project: 'libs/kit' });
+    writeFace('watchfaces/gridlock', { name: 'gridlock', version: '1.3.1', changelog: '## [1.3.1] - 2026-09-07\n\n- Fixed the grey bell.\n' });
     vi.stubEnv('RELEASE_TAG', 'gridlock-v1.3.1');
 
     const { core } = await prepare();
 
     expect(core.setFailed).not.toHaveBeenCalled();
-    expect(core.info).toHaveBeenCalledWith('gridlock-v1.3.1 is ready to release on framework v3.1.0.');
+    expect(core.info).toHaveBeenCalledWith('gridlock-v1.3.1 is ready to release on framework v9.0.0.');
     expect(fs.readFileSync(path.join(workspace, 'release-notes.md'), 'utf8')).toBe('Released 2026-09-07.\n\n- Fixed the grey bell.\n');
   });
 });

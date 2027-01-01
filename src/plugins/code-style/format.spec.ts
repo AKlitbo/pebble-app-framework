@@ -3,10 +3,14 @@
  *
  * Prettier rewrites whatever it is given, so the choice of files is the whole decision. What is worth
  * pinning is the files a tool writes in a layout of its own. Formatting one of those leaves the tool and
- * the formatter rewriting each other's output, and paf check failing after every paf format.
+ * the formatter rewriting each other's output, and paf check failing after every paf format. A lib's
+ * faces outside the lib have to be walked too, or a check passes with their files never read.
  */
+import fs from 'node:fs';
+import path from 'node:path';
 import { describe, expect, test } from 'vitest';
-import { formats } from './format.ts';
+import { tempDir } from '../../ts/testing/temp-dir.ts';
+import { formatTrees, formats, unitTrees } from './format.ts';
 
 describe('formats', () => {
   /**
@@ -20,6 +24,7 @@ describe('formats', () => {
     'package.json',
     'package-lock.json',
     'paf.config.json',
+    'paf.lib.json',
     'resources/icons.json',
     'gridlock/resources/icons.json',
   ])('leaves %s to the tool that writes it', (file) => {
@@ -74,5 +79,29 @@ describe('formats', () => {
     const result = formats(file);
 
     expect(result).toBe(true);
+  });
+});
+
+describe('formatTrees', () => {
+  /**
+   * A lib's face outside the lib sits where a walk of the lib's folder never reaches, so its files would
+   * pass every check unread, and a face of another unit beside it must be left alone.
+   */
+  test("fails on a lib's face outside the lib, naming it, and leaves another unit's face alone", async () => {
+    const repo = tempDir('format-lib-');
+    const lib = path.join(repo, 'libs', 'kit');
+    const listed = path.join(repo, 'watchfaces', 'listed');
+    const other = path.join(repo, 'watchfaces', 'other');
+
+    for (const dir of [lib, listed, other]) {
+      fs.mkdirSync(path.join(dir, 'resources'), { recursive: true });
+      fs.writeFileSync(path.join(dir, 'resources', 'tall.json'), '{"a":1}');
+    }
+
+    fs.writeFileSync(path.join(lib, 'resources', 'tall.json'), '{ "a": 1 }\n');
+
+    const result = formatTrees(unitTrees(lib, [listed]), { takes: formats }, true, 'paf format');
+
+    await expect(result).rejects.toThrow(/1 of 2 files are not formatted\. Run paf format to rewrite them:\nwatchfaces\/listed\/resources\/tall\.json$/);
   });
 });

@@ -44,7 +44,7 @@ import { buildMedia, iconPackPath, iconPacks, iconPngPath, iconSizeProblems, ico
 import { packIcons } from './icon-pack.ts';
 import type { IconManifest } from './media.ts';
 import { appinfoPath, faceDir, listFaceNames } from '../../tools/shared/faces.ts';
-import { WORKSPACE } from '../../tools/shared/paths.ts';
+import { WORKSPACE, unitConfigFile } from '../../tools/shared/paths.ts';
 import { ToolError, reportFailure } from '../../tools/shared/tool-error.ts';
 import { isMainScript } from '../../tools/shared/entry.ts';
 
@@ -226,7 +226,7 @@ async function render(
     .toFile(outputFile);
 }
 
-/** The part of a unit's paf.config.json that says where the icon sources are. */
+/** The part of a unit's settings file that says where the icon sources are. */
 export type IconSourcesConfig = { plugins?: { icons?: { sources?: string } } };
 
 /**
@@ -432,7 +432,7 @@ async function main(): Promise<void> {
     throw new ToolError(`No resources/icons.json under ${faceDir(face)}`);
   }
 
-  const configFile = path.join(ROOT, 'paf.config.json');
+  const configFile = unitConfigFile(ROOT);
   const config: IconSourcesConfig = fs.existsSync(configFile) ? JSON.parse(fs.readFileSync(configFile, 'utf8')) : {};
   const setting = iconSourcesSetting(config);
   const sources = iconSourcesDir(ROOT, config, process.env.ICON_SOURCES);

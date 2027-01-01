@@ -27,7 +27,10 @@ export interface Noun {
 export interface LibraryEntry {
   /** The name the wearer gave it, or empty for one still called by its number. */
   name: string;
-  /** Whether it holds nothing yet. */
+  /**
+   * Whether it has nothing in it yet, such as a layout with no panels on it. A name or a job it keeps does not
+   * count, so a named layout emptied panel by panel is still empty here.
+   */
   empty: boolean;
 }
 
@@ -112,6 +115,22 @@ export function switcherOf(roles: Roles, entries: LibraryEntry[], noun: Noun, op
 
     return { index, name: entry.name, tags: shown, label, open: index === open };
   });
+}
+
+/**
+ * Whether an entry holds nothing at all: nothing in it, no name, and no job. Such an entry has nothing to name,
+ * hand a job, or clear yet. An empty entry that keeps a name or a job still holds those, so the wearer can rename
+ * it, take its job away, or clear it.
+ *
+ * @param roles Which entry does each job.
+ * @param entries Each entry's name and whether it has anything in it.
+ * @param index The entry.
+ * @return True for an entry with nothing in it, no name, and no job.
+ */
+export function holdsNothing(roles: Roles, entries: LibraryEntry[], index: number): boolean {
+  const entry = entries[index];
+
+  return entry.empty && !entry.name && roleTags(roles, index).length === 0;
 }
 
 /**

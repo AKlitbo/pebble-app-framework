@@ -4,11 +4,12 @@
  * The switcher's tags are how the wearer finds the night or the Quiet Time entry among numbered buttons, so a
  * tag on the wrong one sends them editing an entry the watch is not showing. Day cannot be switched off, which
  * keeps the watch from ever being left with no day look. The copy has to name an entry other than the open
- * one, and a saved library with a job pointing nowhere has to read back as one the watch can wear.
+ * one, and a saved library with a job pointing nowhere has to read back as one the watch can wear. An entry with
+ * nothing in it that keeps a name or a job still holds those, or the sheet locks the wearer out of them.
  */
 
 import { describe, expect, test } from 'vitest';
-import { ROLE_NONE, cleanName, copySource, jobsOf, readRoles, roleTags, switcherOf } from './role-library';
+import { ROLE_NONE, cleanName, copySource, holdsNothing, jobsOf, readRoles, roleTags, switcherOf } from './role-library';
 
 const SETUP = { one: 'Setup', many: 'Setups' };
 
@@ -41,6 +42,26 @@ describe('jobsOf', () => {
     const result = [jobsOf(roles, 1)[0].locked, jobsOf(roles, 0)[0].locked];
 
     expect(result).toEqual([true, false]);
+  });
+});
+
+describe('holdsNothing', () => {
+  const roles = { day: 0, night: 2, quiet: ROLE_NONE };
+  const list = [{ name: '', empty: false }, { name: 'Late', empty: true }, { name: '', empty: true }, { name: '', empty: true }];
+
+  /**
+   * A layout emptied by Clear All keeps its name and its Night job. Read as holding nothing, it could not be
+   * renamed or cleared until a panel went back on.
+   */
+  test.each([
+    [0, 'an entry with panels', false],
+    [1, 'an entry with no panels and a name', false],
+    [2, 'an entry with no panels and a job', false],
+    [3, 'an entry with no panels, no name, and no job', true],
+  ])('reads entry %i, %s, as holding nothing: %s', (index, _case, expected) => {
+    const result = holdsNothing(roles, list, index);
+
+    expect(result).toBe(expected);
   });
 });
 

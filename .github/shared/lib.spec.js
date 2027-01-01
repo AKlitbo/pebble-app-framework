@@ -4,7 +4,8 @@
  * repoPath decides where every annotation lands, so a path it gets wrong puts a failure on no line or on
  * the wrong file. step decides whether a failing check reads as a plain failure or as a crash in the
  * script. existingPath is what stops a mistyped input reaching a tool. findFaceProject decides where a
- * release and a memory report look for a face's build output. Those are what is worth pinning.
+ * release and a memory report look for a face's build output, for a face of its own, a lib's face, and a
+ * family's face on an older framework. Those are what is worth pinning.
  */
 import fs from 'node:fs';
 import { afterEach, describe, expect, test, vi } from 'vitest';
@@ -109,7 +110,64 @@ function tree(files) {
 }
 
 describe('findFaceProject', () => {
-  /** A family with its own framework keeps its build output in its own folder, not the repo root. */
+  /**
+   * A lib's face keeps its appinfo at its own root, outside the lib. Taken for a project of its own, the
+   * release read a paf/ that is not there, and the memory report looked for binaries the lib built.
+   */
+  test('finds the lib a face outside it builds from, by the face\'s folder name', () => {
+    const root = tree({
+      'libs/kit/paf.lib.json': '{ "faces": ["../../watchfaces/gridlock", "../../watchfaces/sidereel"] }',
+      'watchfaces/gridlock/pebble.appinfo.json': '{ "name": "gridlock-app" }',
+      'watchfaces/sidereel/pebble.appinfo.json': '{ "name": "sidereel" }',
+    });
+
+    const result = findFaceProject(root, 'gridlock');
+
+    expect(result).toEqual({ project: path.join(root, 'libs', 'kit'), face: path.join(root, 'watchfaces', 'gridlock') });
+  });
+
+  /** A lib's face goes by its folder, so its appinfo name must not find it a second time as a project of its own. */
+  test('finds nothing by the appinfo name of a face a lib lists', () => {
+    const root = tree({
+      'libs/kit/paf.lib.json': '{ "faces": ["../../watchfaces/gridlock"] }',
+      'watchfaces/gridlock/pebble.appinfo.json': '{ "name": "gridlock-app" }',
+    });
+
+    const result = findFaceProject(root, 'gridlock-app');
+
+    expect(result).toBeNull();
+  });
+
+  /**
+   * Partway through moving a family to a lib, its core/ can still sit beside a face the lib lists. Matched
+   * both ways, the release stopped on two faces at the same path.
+   */
+  test("finds a lib's face once when a family's core/ still sits beside it", () => {
+    const root = tree({
+      'libs/kit/paf.lib.json': '{ "faces": ["../../watchfaces/mosaic/gridlock"] }',
+      'watchfaces/mosaic/core/.gitkeep': '',
+      'watchfaces/mosaic/gridlock/pebble.appinfo.json': '{ "name": "gridlock" }',
+    });
+
+    const result = findFaceProject(root, 'gridlock');
+
+    expect(result).toEqual({ project: path.join(root, 'libs', 'kit'), face: path.join(root, 'watchfaces', 'mosaic', 'gridlock') });
+  });
+
+  /** A face of its own beside a lib's faces still builds in its own folder, with its own framework. */
+  test('still finds a face of its own beside a lib', () => {
+    const root = tree({
+      'libs/kit/paf.lib.json': '{ "faces": ["../../watchfaces/gridlock"] }',
+      'watchfaces/gridlock/pebble.appinfo.json': '{ "name": "gridlock" }',
+      'watchfaces/runtime/pebble.appinfo.json': '{ "name": "runtime" }',
+    });
+
+    const result = findFaceProject(root, 'runtime');
+
+    expect(result).toEqual({ project: path.join(root, 'watchfaces', 'runtime'), face: path.join(root, 'watchfaces', 'runtime') });
+  });
+
+  /** A family on framework 8 or before keeps its build output in its own folder, and its older releases still go out with these actions. */
   test('finds the family folder a face in it builds from', () => {
     const root = tree({
       'watchfaces/mosaic/core/.gitkeep': '',

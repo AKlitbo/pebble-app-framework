@@ -2,6 +2,8 @@
 
 What a host C spec builds against off the watch, for the framework's own specs and a face's. It ships, so a unit has it at `paf/tools/c-spec/`.
 
+[C Specs](../../../docs/how/c-specs.md) on the docs site covers writing a face's spec and running it with `paf spec`.
+
 * **`unity/`:** the [Unity](https://github.com/ThrowTheSwitch/Unity) test framework, which every `*.spec.c` is a program of.
 * **`host/pebble.h`:** a stub `pebble.h` with the handful of SDK names a pure unit under `c/pebble` reaches for, such as a constant or the log macro. It stands in for nothing with behaviour. A unit that needs a real SDK call faked to be testable belongs on the device instead.
 * **`host/pack_le.h`:** the little-endian writers the wire specs build their messages with, one byte, a 16 or 32-bit value, or a length-prefixed string at a time.
@@ -25,7 +27,8 @@ cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Wno-stringop-truncation -fwrapv
   -o targets/spec/thing && ./targets/spec/thing
 ```
 
-* **The Face's Folders.** A face's own headers are included from its `src/c`, and a family's from its `core/c`. A family header included by its staged name, such as `mosaic/...`, needs a folder with a link of that name to `core/c` on the path. A spec that reads a face's header, such as a ring size, runs once for each face with that face's `src/c` on the path.
+* **The Include Order.** The framework's C comes first, then each listed plugin's `c/` in `paf/plugins/`, then the face's folders, then the host stubs and Unity, in the watch build's order, so a spec finds the same header the watch does. A spec that includes a plugin header such as `dev/dev_walk.h` finds it through its plugin's folder.
+* **The Face's Folders.** A face's own headers are included from its `src/c`, and a lib's from the lib's `src/c`. A lib header included by its staged name, such as `my-lib/...`, needs a folder with a link of that name to the lib's `src/c` on the path. A spec that reads a face's header, such as a ring size, runs once for each face with that face's `src/c` on the path.
 * **The Whole of Core.** paf leaves the framework's `*.spec.c` out of `paf/`, so `find paf/c/core -name '*.c'` is every core source and nothing else. A spec reaching any of them links. A face source that defines a name core also defines fails to link, which is a copy that should be the framework's.
 * **No Sibling.** A spec for a header-only unit has no `.c` beside it and needs none.
 * **Sanitizers.** `-fsanitize=address,undefined -fno-sanitize-recover=all` stops a read or a write past a buffer, for a spec that guards one.

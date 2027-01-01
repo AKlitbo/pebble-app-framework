@@ -3,7 +3,7 @@
 `paf help`, `paf --help`, `paf -h`, or `paf` on its own prints the list:
 
 ```
-paf: gives each family or face its own pebble-app-framework, and builds and checks it in place
+paf: gives each lib or face its own pebble-app-framework, and builds and checks it in place
 
 usage: paf <command> [args]
 
@@ -11,7 +11,7 @@ usage: paf <command> [args]
                                fill each unit's paf/ from its pinned tag and install its node_modules
   status                       each unit's faces, tag, the newest framework tag, and whether it is ready
   pin <unit> <tag|latest>
-                               move a unit to another tag and fill its paf/, printing the breaking entries between them first
+                               move a unit, or a lib with every face it lists, to another tag and fill its paf/, printing the breaking entries between them first
   use <unit> local [path]      point a unit's paf/ at a local framework clone, builds included
   use <unit> pinned            put it back on its tag
   build <face|all> [--clean] [--dev]
@@ -25,29 +25,31 @@ usage: paf <command> [args]
   run <unit|face> <script> [args]
                                run any npm script in a unit
   test | typecheck [unit]      run the unit's own test script, or tsc on its own tsconfigs, in every unit or one
+  spec [unit]                  build and run the unit's C host specs against its framework's Unity, in every unit or one
   lint [unit] [--fix]          lint a unit with what a listed plugin offers, or its own lint script, in every unit or one
   format [unit] [--check]      format a unit's files the same way, or with --check say which would change
   doctor                       check git, node, the pins, the unit layout, the SDK, and the workflows
 
-A unit is a folder with a paf.config.json: a family or a face of its own under watchfaces/, watchapps/, or
-plugins/, or the repo root for a repo that is one face or one family. PAF_HOME moves the cache. PAF_REPO
-fetches the framework from another URL or path.
+A unit is a face of its own with a paf.config.json, under watchfaces/, watchapps/, or plugins/ or at the
+repo root, or a lib, a folder under libs/ with a paf.lib.json that lists the faces sharing its code and its
+framework. A face in a lib is named by its folder, and a command given it works on its lib. PAF_HOME moves
+the cache. PAF_REPO fetches the framework from another URL or path.
 ```
 
-The examples on this page come from two face repos. `my-face` is a single face of the same name at its root. The other keeps several units under `watchfaces/`, among them the `my-family` family with its `face-a` and `face-b` faces.
+The examples on this page come from two face repos. `my-face` is a single face of the same name at its root. The other keeps several units, among them the `my-lib` lib under `libs/`, which lists its `face-a` and `face-b` faces under `watchfaces/`.
 
 ## What Every Command Shares
 
-**Naming a Unit.** Wherever a command takes `[unit]`, a face name works too and picks the unit that holds it. So `paf sync face-a` syncs the whole `my-family` family. Leaving the unit out runs every unit in the repo.
+**Naming a Unit.** Wherever a command takes `[unit]`, a face name works too and picks the unit that holds it. So `paf sync face-a` syncs the whole `my-lib` lib. `paf pin` is the one command that stops on a lib's face, as [paf pin](#paf-pin) covers. Leaving the unit out runs every unit in the repo.
 
-**One Unit at a Time.** `sync`, `check`, `test`, `typecheck`, `lint`, and `format` take at most one unit, and stop when given two:
+**One Unit at a Time.** `sync`, `check`, `test`, `spec`, `typecheck`, `lint`, and `format` take at most one unit, and stop when given two:
 
 ```
 $ paf sync a b
 paf: paf sync takes one unit and was given 2: a, b. Run it once for each, or with none for every unit
 ```
 
-**Flags.** `sync`, `status`, `pin`, `use`, `check`, `test`, `typecheck`, `lint`, `format`, and `doctor` refuse a flag they do not take, so a mistyped `--locked` in CI stops rather than running a sync that writes:
+**Flags.** `sync`, `status`, `pin`, `use`, `check`, `test`, `spec`, `typecheck`, `lint`, `format`, and `doctor` refuse a flag they do not take, so a mistyped `--locked` in CI stops rather than running a sync that writes:
 
 ```
 $ paf status --verbose
@@ -56,11 +58,11 @@ paf: paf status has no flag --verbose
 
 `build`, `gen`, `run`, and `tool` pass every argument on to what they run.
 
-**Readying a Unit.** `build`, `gen`, `check`, `tool`, `run`, `test`, `typecheck`, `lint`, and `format` sync the unit before they run anything, so they take care of a fresh clone or a pin a teammate moved. They only fetch the framework when the cache lacks the pinned commit, so they work offline once a unit has synced. `sync`, `pin`, and `use <unit> pinned` always fetch. `status` and `doctor` never do.
+**Readying a Unit.** `build`, `gen`, `check`, `tool`, `run`, `test`, `spec`, `typecheck`, `lint`, and `format` sync the unit before they run anything, so they take care of a fresh clone or a pin a teammate moved. `spec` skips the sync for a unit with no specs, which passes as it is. They only fetch the framework when the cache lacks the pinned commit, so they work offline once a unit has synced. `sync`, `pin`, and `use <unit> pinned` always fetch. `status` and `doctor` never do.
 
 **Node.** `build`, `gen`, `check`, `tool`, `lint`, and `format` run the framework's own scripts, and refuse a Node outside the range in `paf/package.json`.
 
-**Exit Codes.** `0` when everything passed, `1` when anything failed. `gen` and `tool` exit with the code of the script they ran. A command that runs over every unit carries on past a failing one, then names each that failed, such as `sync failed in watchfaces/my-family`. An error `paf` stops on is printed to stderr, starting `paf:`.
+**Exit Codes.** `0` when everything passed, `1` when anything failed. `gen` and `tool` exit with the code of the script they ran. A command that runs over every unit carries on past a failing one, then names each that failed, such as `sync failed in libs/my-lib`. An error `paf` stops on is printed to stderr, starting `paf:`.
 
 ## paf sync
 
@@ -68,7 +70,7 @@ paf: paf status has no flag --verbose
 paf sync [unit] [--locked] [--force]
 ```
 
-Fills each unit's `paf/` from its pinned tag and installs its `node_modules`. It fetches the framework once, then for each unit records the tag's commit if `paf.config.json` has none, refills `paf/` when the commit or the listed plugins changed, and installs when the lock, the system, or a `package.json` in `paf/` changed. A unit already in step is left alone, so a sync with nothing to do prints nothing.
+Fills each unit's `paf/` from its pinned tag and installs its `node_modules`. It fetches the framework once, then for each unit records the tag's commit if `paf.config.json`, or a lib's `paf.lib.json`, has none, refills `paf/` when the commit or the listed plugins changed, and installs when the lock, the system, or a `package.json` in `paf/` changed. A unit already in step is left alone, so a sync with nothing to do prints nothing.
 
 A first sync in a fresh clone:
 
@@ -97,13 +99,13 @@ Shows each unit, its faces, the tag it pins, the newest framework tag paf fills,
 ```
 $ paf status
 UNIT                     FACES                   TAG     LATEST  STATE
-watchfaces/face-c        face-c                  v4.0.0  v4.0.0  ready
-watchfaces/face-d        face-d                  v4.0.0  v4.0.0  ready
-watchfaces/my-family     face-a, face-b          v4.0.0  v4.0.0  ready
-watchfaces/other-family  face-e, face-f, face-g  v4.0.0  v4.0.0  ready
+watchfaces/face-c        face-c                  v9.0.0  v9.0.0  ready
+watchfaces/face-d        face-d                  v9.0.0  v9.0.0  ready
+libs/my-lib              face-a, face-b          v9.0.0  v9.0.0  ready
+libs/other-lib           face-e, face-f, face-g  v9.0.0  v9.0.0  ready
 LATEST is the newest framework tag paf fills as of the last fetch, a release when there is one, and paf sync fetches again.
 
-toolchain: SDK 4.33.1 active. v4.0.0 was built with 4.33.1
+toolchain: SDK 4.44 active. v9.0.0 was built with 4.44
 ```
 
 **`STATE`** is one of:
@@ -112,7 +114,7 @@ toolchain: SDK 4.33.1 active. v4.0.0 was built with 4.33.1
 * `needs paf sync`: `paf/` is missing or on another commit, a listed plugin is missing, or the install is behind.
 * `node_modules from linux` or `from win32`: installed from the other system. See [paf sync](#paf-sync) and `--force`.
 * `local, <path>`: on a local framework clone through `paf use`.
-* `problem: <message>`: the unit could not be read, with the reason.
+* `problem: <message>`: the unit could not be read, with the reason, such as a lib listing a folder that is not there, or a family, which `paf` 3 refuses.
 
 A face shows as `?` when its appinfo cannot be read.
 
@@ -124,21 +126,28 @@ The `toolchain` line compares the SDK `pebble --version` reports with the SDK ea
 paf pin <unit> <tag|latest>
 ```
 
-Moves one unit to another framework tag, fills its `paf/`, and installs. Naming a face moves the whole family it belongs to. `latest` is the newest release of framework 4 or later, or of framework 6 or later for a unit holding a plugin app, or the newest release candidate when there is no release yet.
+Moves one unit to another framework tag, fills its `paf/`, and installs. A lib moves with every face it lists. `latest` is the newest release of framework 4 or later, of framework 6 or later for a unit holding a plugin app, or of framework 9 or later for a lib, or the newest release candidate when there is no release yet.
 
-Before it writes anything it checks that the tag is a version tag of framework 4 or later, or of framework 6 or later for a unit holding a plugin app, that the framework has it, and that it has every plugin the unit lists. Then it prints what changed between the two tags in the framework changelog: every breaking entry in full, and a count of the rest. It ends with the generators to run, since a new framework can change what they write.
+Before it writes anything it checks that the tag is a version tag of framework 4 or later, of framework 6 or later for a unit holding a plugin app, or of framework 9 or later for a lib, that the framework has it, and that it has every plugin the unit lists. Then it prints what changed between the two tags in the framework changelog: every breaking entry in full, and a count of the rest. It ends with the generators to run, since a new framework can change what they write.
 
-Moving `my-family` to a newer tag prints this, with the parts in angle brackets filled in:
+Moving `my-lib` to a newer tag prints this, with the parts in angle brackets filled in:
 
 ```
-$ paf pin my-family latest
-my-family: v4.0.0 to <new tag>
+$ paf pin my-lib latest
+my-lib: v9.0.0 to <new tag>
 Breaking
   - **Breaking:** <each breaking entry between the two tags>
 <n> other changelog entries. The full list is in paf/CHANGELOG.md once the pin moves
 then run paf gen <face> all for face-a, face-b
-watchfaces/my-family: paf/ is on <new tag> (<commit>), <n> files
-watchfaces/my-family: installing node_modules, which brings the lock up to date if the framework moved
+libs/my-lib: paf/ is on <new tag> (<commit>), <n> files
+libs/my-lib: installing node_modules, which brings the lock up to date if the framework moved
+```
+
+**A Lib's Face.** Naming one of a lib's faces stops before anything is written, since the pin would move every other face the lib lists too:
+
+```
+$ paf pin face-a latest
+paf: face-a builds on the my-lib lib's pin, along with face-b. Pin the lib with paf pin my-lib latest, which moves every face it lists
 ```
 
 Moving back to an older tag lists what is being left behind instead. A unit that pins nothing yet prints `first pin` in place of the old tag.
@@ -206,7 +215,7 @@ Before it writes the header, the script checks the page and stops with a line na
 $ paf build my-face
 == my-face: no passing build here to go on from, so this one is clean ==
 Sandbox targets/my-face is ready (source face my-face 1.0.0, watchface=true).
-built emit/ for my-face and copied 2 generated components into targets/my-face/emit/src/pkjs/
+built emit/ for my-face without plugins and copied 2 generated components into targets/my-face/emit/src/pkjs/
 == building my-face (face my-face) ==
 …
 [177/177] Creating app_bundle:  -> build/my-face.pbw
@@ -296,8 +305,8 @@ paf run <unit|face> <script> [args]
 Runs one of the unit's own npm scripts, after readying the unit. Any arguments go after a `--`, and a `--` typed first is dropped, so these are the same:
 
 ```sh
-paf run my-family test:coverage --reporter=dot
-paf run my-family test:coverage -- --reporter=dot
+paf run my-lib test:coverage --reporter=dot
+paf run my-lib test:coverage -- --reporter=dot
 ```
 
 It exits `0` or `1`, whatever code npm returned.
@@ -335,7 +344,23 @@ $ paf typecheck
 == typecheck: my-face tsconfig.json ==
 ```
 
-A unit with no tsconfig fails rather than passing with nothing checked.
+A unit with no tsconfig fails rather than passing with nothing checked. A lib's tsconfigs are the ones under the lib, which name its faces' files, so a face's own folder holds none of them.
+
+## paf spec
+
+```
+paf spec [unit]
+```
+
+Builds the unit's C host specs, each `*.spec.c` beside the C it covers, with the Unity and host stubs from the unit's `paf/tools/c-spec/`, and runs them, in every unit or one. It runs on WSL or Linux, and refuses on Windows itself. Every program is written under the unit's `targets/spec/`. It fails when any spec fails to build or to pass.
+
+* **A Face of Its Own:** each spec under `src/c/` builds with `src/c/` on the include path.
+* **A Lib's Face:** each spec under the face's own `src/c/` builds with that folder and the lib's `src/c/`, which it includes as `"<lib>/..."` through a link at `targets/spec/.inc/<lib>`.
+* **A Lib's Own Specs:** each spec under the lib's `src/c/` builds once for every face that has a `src/c/`, since lib code can include a header each face gives. A lib with no such face builds each spec once on its own.
+
+A spec anywhere else is named and fails the run, since there is no telling what it builds with.
+
+[C Specs](../how/c-specs.md) covers writing a spec, what it builds with, and running it in CI.
 
 ## paf lint
 
@@ -379,7 +404,7 @@ Checks the whole setup without changing anything:
 
 * `git` on the PATH, and Node against each unit's framework range
 * `paf/`, its swap folders, and `targets/` are gitignored in every unit
-* no `lib/` left from `paf` 1.0.0, no appinfo left in `config/`, and the workspaces set
+* no `lib/` left from `paf` 1.0.0, no appinfo left in `config/`, no family, every folder a lib lists is a face, and the workspaces set
 * every listed plugin is in `paf/`, and no swap folder is left over
 * every unit is on its pin, the same as `paf status`
 * the active SDK against the SDK each tag was built with
@@ -391,7 +416,7 @@ ok       git version 2.43.0
 ok       node 24.18.0
 ok       every unit on a tag matches its pin
 ok       pebble-tool 5.0.40
-ok       SDK 4.33.1 is what v4.0.0 was built with (face-c, face-d, my-family, other-family)
+ok       SDK 4.44 is what v9.0.0 was built with (face-c, face-d, my-lib, other-lib)
 ```
 
 Each line starts with `ok`, `problem`, `behind`, `note`, or `skipped`. An SDK older than a tag was built with is `behind`, and a newer one is only a `note`. Without `pebble`, as on Windows outside WSL, the SDK line is `skipped`. It exits `1` when there is any `problem` or `behind`.

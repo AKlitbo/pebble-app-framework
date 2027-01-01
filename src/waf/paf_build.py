@@ -8,6 +8,7 @@ import os
 import re
 
 from paf_features import define_cflags, feature_cflags, link_time_optimization, read_manifest, text_define_cflags
+from paf_staging import LIB_STAGE
 
 # the lines tools/pkjs/settings-page.ts writes into page/settings_page.h
 FINGERPRINT_LINE = re.compile(r'^// sandbox fingerprint: ([0-9a-f]{64})$', re.MULTILINE)
@@ -161,21 +162,20 @@ def build_face(ctx, source, extra_cflags=None):
         local_c.abspath()
     ]
 
-    # the family root, for a face that belongs to one (see paf_staging.stage_shared_sources). it goes on
-    # last so a face-local header always wins, and family headers carry the family's name as
-    # their first path segment (e.g. "line/sky/sky.h") so they cannot shadow the face's own
-    # scene/, theme/ or widgets/
-    family_dir = ctx.path.find_dir('family')
-    if family_dir:
-        include_paths.append(family_dir.abspath())
+    # the staged libs/ folder, for a face built on a lib (see paf_staging.stage_shared_sources). it goes on
+    # last so a face-local header always wins, and lib headers carry the lib's name as their first path
+    # segment (e.g. "my-lib/sky/sky.h") so they cannot shadow the face's own scene/, theme/ or widgets/
+    lib_dir = ctx.path.find_dir(LIB_STAGE)
+    if lib_dir:
+        include_paths.append(lib_dir.abspath())
 
     # one glob recurses the whole staged tree: c/core/ (pure), c/pebble/ (SDK), and any plugin's C,
     # such as c/dev/ (the harness, which the linker drops from any face that never calls it).
     # the framework's host specs are never staged, so none of them reach the watch
     c_sources = ctx.path.ant_glob('src/c/**/*.c') + lib_c.ant_glob('**/*.c')
 
-    if family_dir:
-        c_sources += family_dir.ant_glob('**/*.c', excl=['**/*.spec.c'])
+    if lib_dir:
+        c_sources += lib_dir.ant_glob('**/*.c', excl=['**/*.spec.c'])
 
     # emit/ is the pkjs build's output and holds nothing but the JS the watch ships. the specs
     # and the spec helpers are left out by the tsconfig that tools/pkjs/build-pkjs.ts writes,
@@ -230,9 +230,9 @@ def build_face(ctx, source, extra_cflags=None):
     ctx.env = cached_env
 
     # emit/ keeps the source tree's shape, so the entry sits under the face's own folder: straight
-    # at emit/src/pkjs/ for a face on its own, one folder deeper for a face in a family, and under the
-    # face rather than the sandbox when a face feeds several targets
-    entry = ctx.path.find_node(os.path.normpath(os.path.join('emit', source['face'], 'src', 'pkjs', 'index.js')))
+    # at emit/src/pkjs/ for a face on its own, and under the face's path from the folder the phone build
+    # roots at for a lib's face, such as emit/watchfaces/face-a/src/pkjs/
+    entry = ctx.path.find_node(os.path.normpath(os.path.join('emit', source['face_emit'], 'src', 'pkjs', 'index.js')))
     if not entry:
         ctx.fatal('No pkjs entry in emit/. tools/build.ts runs the pkjs build first, so build the face with paf build.')
     js_entry = entry.path_from(ctx.path)

@@ -13,7 +13,7 @@
  * `DEV_WALK_FROM_CONFIG`, and the rest of the config reaches the harness through dev/dev_config.h.
  *
  * A face that includes this header deletes its own `dev_seed_stores`, `dev_start`, `dev_stop`, and
- * `dev_force_time` everywhere, in every file and in its family core too. Each copy is static, so one
+ * `dev_force_time` everywhere, in every file and in its lib's shared code too. Each copy is static, so one
  * left in a file that never includes this header builds without a word and runs its own switches in
  * that file alone.
  *

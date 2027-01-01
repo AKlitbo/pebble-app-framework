@@ -2,7 +2,7 @@
 
 A face repo's build workflow turns every push and pull request into a built `.pbw` for each face, made with the framework, plugins, packages, SDK, and pebble-tool the face's unit committed to. It runs the CLI's sync action to fill the unit's `paf/` from its pinned tag, the framework's `setup-pebble` action to install the SDK and pebble-tool that framework records, and then `paf build`, once per face in a matrix. The workflow names no version of anything but the actions' own tags, so moving a unit to a new framework means changing its `paf.config.json` and lock. The next run builds with whatever that framework records.
 
-The sync action is the CLI's [`action.yml`](https://github.com/AKlitbo/pebble-app-framework-cli/blob/v2.2.0/.github/actions/sync/action.yml), and what it runs is [`sync.ts`](https://github.com/AKlitbo/pebble-app-framework-cli/blob/v2.2.0/src/commands/sync.ts). `setup-pebble` is the framework's [`action.yml`](../../.github/actions/setup-pebble/action.yml), with its scripts beside it in [`toolchain.js`](../../.github/actions/setup-pebble/scripts/toolchain.js) and [`verify-pebble.js`](../../.github/actions/setup-pebble/scripts/verify-pebble.js). [Workflows](../paf/workflows.md#ci) has the short version for setting a repo up. The memory steps in the same job are on [Memory Reports](ci-memory.md).
+The sync action is the CLI's [`action.yml`](https://github.com/AKlitbo/pebble-app-framework-cli/blob/v3.0.0/.github/actions/sync/action.yml), and what it runs is [`sync.ts`](https://github.com/AKlitbo/pebble-app-framework-cli/blob/v3.0.0/src/commands/sync.ts). `setup-pebble` is the framework's [`action.yml`](../../.github/actions/setup-pebble/action.yml), with its scripts beside it in [`toolchain.js`](../../.github/actions/setup-pebble/scripts/toolchain.js) and [`verify-pebble.js`](../../.github/actions/setup-pebble/scripts/verify-pebble.js). [Workflows](../paf/workflows.md#ci) has the short version for setting a repo up. The memory steps in the same job are on [Memory Reports](ci-memory.md).
 
 ## The Build Job
 
@@ -17,12 +17,12 @@ jobs:
       matrix:
         include:
           - { face: face-c, unit: watchfaces/face-c }
-          - { face: face-a, unit: watchfaces/my-family }
-          - { face: face-b, unit: watchfaces/my-family }
+          - { face: face-a, unit: libs/my-lib }
+          - { face: face-b, unit: libs/my-lib }
     steps:
       - uses: actions/checkout@v7
 
-      - uses: AKlitbo/pebble-app-framework-cli/.github/actions/sync@v2.2.0
+      - uses: AKlitbo/pebble-app-framework-cli/.github/actions/sync@v3.0.0
         with:
           face: ${{ matrix.face }}
 
@@ -44,21 +44,21 @@ jobs:
 
 The steps run in this order because each reads what the one before it left. The sync fills the unit's `paf/` and `node_modules`. `setup-pebble` reads the toolchain out of that `paf/`. `paf build` needs both, and the upload needs the build's output.
 
-**One Job per Face.** `fail-fast: false` keeps a face that breaks from cancelling the rest, so every other face still builds and uploads its `.pbw`. Each face is a matrix entry of its own, even when several share a unit, such as `face-a` and `face-b` in `my-family`. Faces sharing a unit each fill it again in their own job, and in return a failure shows on the job named for the face that broke.
+**One Job per Face.** `fail-fast: false` keeps a face that breaks from cancelling the rest, so every other face still builds and uploads its `.pbw`. Each face is a matrix entry of its own, even when several share a unit, such as `face-a` and `face-b` in `my-lib`. Faces sharing a unit each fill it again in their own job, and in return a failure shows on the job named for the face that broke.
 
-**The Unit Column.** The build writes into the `targets/` folder of the unit the face builds from, so the upload path needs the unit's folder. Nothing else reads it. A repo that is one face or one family builds into `targets/` at its root and can leave the column out.
+**The Unit Column.** The build writes into the `targets/` folder of the unit the face builds from, so the upload path needs the unit's folder. That is the lib for a lib's face, not the face's own folder. Nothing else reads it. A repo that is one face builds into `targets/` at its root and can leave the column out.
 
 **Every Target the Face Builds.** The `face*` in the path picks up each target's sandbox, so a face that builds a watchface and a watchapp from one source, such as `my-face-watchface` and `my-face-app`, uploads both. `if-no-files-found: error` fails the job when the build left nothing to upload.
 
 **Piped through `tee`.** The log is kept for `report-memory`, as [What report-memory Reads](ci-memory.md#what-report-memory-reads) covers. A plugin app gets no memory report, since it runs on the phone and links no watch binary. `report-memory` says so in one line and uploads no rows for it. `shell: bash` runs the step with `pipefail`, so a build that fails still fails the step rather than passing on `tee`'s exit code.
 
-The other jobs in the same workflow, such as `paf test`, `paf lint`, `paf typecheck`, and `paf check`, run the sync action with no `face`. That fills every unit in the repo, and each command then runs across all of them.
+The other jobs in the same workflow, such as `paf test`, `paf spec`, `paf lint`, `paf typecheck`, and `paf check`, run the sync action with no `face`. That fills every unit in the repo, and each command then runs across all of them. [Running Them in CI](c-specs.md#running-them-in-ci) gives the spec job.
 
 ## Filling the Unit
 
 The sync action sets up Node, installs `paf`, and runs `paf sync --locked`, passing the face when the workflow gave one.
 
-**paf Comes from the Action's Tag.** The runner checks out the CLI repo at the tag the workflow names to run the action, and the action installs `paf` from that checkout with `npm ci` and a global install. Nothing is fetched from npm for it, so the `@v2.2.0` on the `uses:` line is the `paf` version the job runs.
+**paf Comes from the Action's Tag.** The runner checks out the CLI repo at the tag the workflow names to run the action, and the action installs `paf` from that checkout with `npm ci` and a global install. Nothing is fetched from npm for it, so the `@v3.0.0` on the `uses:` line is the `paf` version the job runs.
 
 **Node.** `node-version` defaults to 24. The install and any `paf` command in the same job run under it, so it has to fall inside the framework's `engines.node`, which on framework 4 is 22.18 or later on Node 22, or 24.2 or later. A `paf` command that runs the framework's tools refuses a Node outside that range before it starts. In a build job, `setup-pebble` then installs the Node major the framework records, and the build runs under that one. Keeping `node-version` at the same major keeps the install and the build on one Node.
 

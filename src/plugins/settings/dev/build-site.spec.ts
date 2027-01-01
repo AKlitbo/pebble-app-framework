@@ -16,7 +16,7 @@ describe('repoRoot', () => {
   /** A unit two folders down finds the root above it, not its own folder. */
   test('walks up from a unit to the folder holding .git', () => {
     const repo = tempDir('settings-site-');
-    const unit = path.join(repo, 'faces', 'my-family');
+    const unit = path.join(repo, 'faces', 'my-lib');
 
     fs.mkdirSync(path.join(repo, '.git'));
     fs.mkdirSync(unit, { recursive: true });

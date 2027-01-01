@@ -30,7 +30,7 @@ export default buildConfig({
 | Appearance | `quietTime` is passed, or `appearanceItems` holds at least one item | the face's `appearanceItems`, and a Quiet Time icon toggle with `quietTime` |
 | the face's own | `layoutSections` is passed | whatever the face builds, such as a layout editor |
 | Bluetooth | always | the connection icon unless `bluetooth.icon` is `false`, a buzz on connect, and a buzz on disconnect unless `bluetooth.disconnectVibe` is `false` |
-| Clock | always | the date and time formats, the face's `clockItems`, a second clock's time zone with `clock.timeZone`, and the hourly buzz with `hourlyVibe`. The Time Format offers .beats unless `clock.beats` is `false` |
+| Clock | always | the date and time formats, the face's `clockItems`, a second clock's time zone with `clock.timeZone`, and the hourly buzz with `hourlyVibe`. The Time Format offers .beats unless `clock.beats` is `false`. A face that has offered .beats in a release keeps it, since a wearer's saved .beats would match no choice |
 | Weather | `weather`, `temperature`, or `wind` | the Data Source when `weather` is passed, then the temperature unit, the wind speed unit with `wind`, and the face's `weatherItems` |
 | Weather Location | `location` | phone GPS, a fallback, and a manual place |
 | Health | `steps` or `goals` | what the steps readout counts, and the daily goals with the goal buzz |

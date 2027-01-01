@@ -157,6 +157,7 @@ export const HOW_GROUPS: readonly PageGroup[] = [
   {
     name: 'CI',
     pages: [
+      { file: 'docs/how/c-specs.md', folder: 'how/c-specs/', title: 'C Specs' },
       { file: 'docs/how/ci-builds.md', folder: 'how/ci-builds/', title: 'Building in CI' },
       { file: 'docs/how/ci-memory.md', folder: 'how/ci-memory/', title: 'Memory Reports' },
       { file: 'docs/how/ci-releases.md', folder: 'how/ci-releases/', title: 'Releases' },
