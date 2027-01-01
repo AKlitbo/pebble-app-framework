@@ -290,7 +290,7 @@ function ColourRow({ row, value, set, open }: RowProps) {
     <div class={ITEM + 'settings-rows-row'}>
       <span class="settings-rows-line">
         <span class="settings-rows-label" data-part="row-name">{row.label}</span>
-        <button type="button" class="settings-rows-colour" data-part="colour-swatch" style={{ background: css }} aria-label={row.label + ', ' + (entryByCss(css)?.name || css)} aria-describedby={helpId(row)} onClick={() => setPicking(true)} />
+        <button type="button" class="settings-rows-colour" style={{ background: css }} aria-label={row.label + ', ' + (entryByCss(css)?.name || css)} aria-describedby={helpId(row)} onClick={() => setPicking(true)} />
       </span>
       <Help row={row} open={open} />
       {picking && (
@@ -341,11 +341,14 @@ function LocationRow({ row, value, set, open, search }: LocationProps) {
         <span class="settings-rows-label" data-part="row-name" id={labelId}>
           {row.label}
         </span>
-        <span class={'settings-rows-picked' + (picked ? '' : ' is-none')}>{picked || 'None Picked'}</span>
+        <span class={'settings-rows-picked' + (picked ? '' : ' is-none')} data-part="picked-place">
+          {picked || 'None Picked'}
+        </span>
         {picked && (
           <button
             type="button"
             class="settings-rows-clear"
+            data-part="button"
             aria-label={'Clear ' + row.label}
             onClick={() => {
               // empty is what the page saves for no place, the same as typing over a pick

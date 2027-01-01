@@ -43,12 +43,12 @@ export function Page({ id, title, current, onBack, children }: Props) {
       inert={!current}
     >
       {/* the same column as home, so its edges and side lines stay put when the tabs change */}
-      <div class="page-column">
+      <div class="page-column" data-part="page-column">
         {pushed && (
           <div class="page-bars">
             <div class="page-bar" data-part="page-head">
               <div class="page-label" data-part="page-label">
-                <button type="button" class="page-back" aria-label="Back" onClick={onBack}>
+                <button type="button" class="page-back" data-part="page-back" aria-label="Back" onClick={onBack}>
                   <span aria-hidden="true">‹</span>
                 </button>
                 <h2 class="page-title" id={'page-title-' + id} tabIndex={-1}>

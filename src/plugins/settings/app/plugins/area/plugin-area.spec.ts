@@ -7,7 +7,7 @@
  * its size, while it has its own header text or a goal that the new pick leaves wrong. Each row opens at the size the watch shows, and each size shows its variation or the one a change
  * would make. Place goes on at the size in one tap and comes back off with one Undo. A face that shows fewer
  * readings than the watch keeps counts the bar and every tile against its own budget. The words about a look
- * follow the face's noun, and a face with one look and no jobs speaks of the watch.
+ * follow the face's noun.
  */
 
 import { describe, expect, test } from 'vitest';
@@ -20,7 +20,7 @@ import { draftFor, newEditId, saveOf } from '../editor/plugin-editor.ts';
 import { BUILT_IN, FAKE_NO_ROOM, fakeApply, fakeFace, fakeLook, fakePorts, fakeWrite } from '../fake-face';
 import type { FakeFace, FakeLook } from '../fake-face';
 import { fakeReduce, fakeState } from '../fake-store.tsx';
-import { lookName, onThisLook } from '../ports';
+import { onThisLook } from '../ports';
 
 /** The made up face's answers, which the page's logic asks. */
 const PORTS = fakePorts();
@@ -402,23 +402,14 @@ describe('a face with its own readings budget', () => {
   });
 });
 
-describe('a face with one look or its own noun', () => {
-  /** The made up face's answers with no names of its own for its looks and no jobs. */
-  const PLAIN = { ...fakePorts(), layoutName: undefined, jobs: undefined };
+describe('a face with its own noun', () => {
+  /** The made up face's answers, calling its looks Setups. */
+  const SETUPS = { ...fakePorts(), noun: { one: 'Setup', many: 'Setups' } };
 
-  /** The same, calling its looks Setups. */
-  const SETUPS = { ...PLAIN, noun: { one: 'Setup', many: 'Setups' } };
+  /** A face of setups read "on this layout", words for looks it does not have. */
+  test('names a look by the face noun', () => {
+    const result = [onThisLook(SETUPS), onThisLook(PORTS)];
 
-  /** A plugin panel in the library. */
-  const DEN: PanelDef = { ...(draftFor(newEditId('1x2'), []) as PanelDef), id: 'p1', name: 'Den' };
-
-  /** A face with one look read "On Layout 1", and a face of setups read "on Day and Layout 3" for jobs it does not have. */
-  test('names a look by the face noun, or as the watch for a face with one look', () => {
-    const one: FakeFace = { ...fakeFace(), library: [DEN], looks: [fakeLook(['p1', null, null, null])] };
-    const three: FakeFace = { ...fakeFace(), library: [DEN], looks: [fakeLook([null, null]), fakeLook(['p1', null]), fakeLook([null, null])] };
-
-    const result = [lookName(PLAIN, one, 0), onThisLook(PLAIN, one), whereOf(SETUPS, three, 'p1'), onThisLook(SETUPS, three), lookName(PORTS, three, 1)];
-
-    expect(result).toEqual(['the Watch', 'on the watch', 'on Setup 2', 'on this setup', 'Look 2']);
+    expect(result).toEqual(['on this setup', 'on this layout']);
   });
 });

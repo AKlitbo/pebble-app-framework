@@ -1,0 +1,75 @@
+/**
+ * The words the library sheet and a face's library changes share, keyed by what the face calls an entry, so
+ * every face's sheet and toasts read alike.
+ */
+
+import type { Noun } from './role-library';
+
+/**
+ * Why the open entry's name and jobs wait, for a face whose empty entry holds nothing to name or wear.
+ *
+ * @param noun What the face calls an entry.
+ * @return The line.
+ */
+export function fillFirst(noun: Noun): string {
+  return 'This ' + noun.one.toLowerCase() + ' is empty. Pick what to start it from under Replace With first.';
+}
+
+/**
+ * Why Clear waits on the entry doing the Day job, for a face whose watch cannot wear an empty Day entry.
+ *
+ * @param noun What the face calls an entry.
+ * @return The line.
+ */
+export function dayNotCleared(noun: Noun): string {
+  const one = noun.one.toLowerCase();
+
+  return 'The watch always wears a Day ' + one + '. Give Day to another ' + one + ' before clearing this one.';
+}
+
+/**
+ * Why the Day job cannot be switched off on the entry doing it.
+ *
+ * @param noun What the face calls an entry.
+ * @return The line.
+ */
+export function dayStays(noun: Noun): string {
+  const one = noun.one.toLowerCase();
+
+  return 'The watch always has a Day ' + one + '. Give Day to another ' + one + ' to move it.';
+}
+
+/** The toast lines for a library's changes, so a face's toasts name what changed. */
+export interface LibraryNotes {
+  /** After a starter replaced the entry, naming the starter. */
+  started(name: string): string;
+  /** After a copy replaced the entry, naming the entry it came from. */
+  copied(name: string): string;
+  /** After a panel came off, naming it. */
+  removed(name: string): string;
+  /** After a panel took another's place, naming the one that came in. */
+  swapped(name: string): string;
+  /** After Clear emptied the entry. */
+  cleared: string;
+  /** After an import replaced the entry. */
+  took: string;
+}
+
+/**
+ * The toast lines for a library's changes, such as "Started from Weather" or "Cleared the layout".
+ *
+ * @param noun What the face calls an entry.
+ * @return The lines.
+ */
+export function libraryNotes(noun: Noun): LibraryNotes {
+  const one = noun.one.toLowerCase();
+
+  return {
+    started: (name) => 'Started from ' + name,
+    copied: (name) => 'Copied from ' + name,
+    removed: (name) => 'Removed ' + name,
+    swapped: (name) => 'Swapped in ' + name,
+    cleared: 'Cleared the ' + one,
+    took: 'Took the ' + one,
+  };
+}

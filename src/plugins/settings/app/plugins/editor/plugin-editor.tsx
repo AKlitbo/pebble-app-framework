@@ -17,7 +17,7 @@ import { createPortal } from 'preact/compat';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import type { FieldGauge, GaugeWord, PanelColours, PanelDef, PickInstance, PickPlugin, PickSource } from '../../../../../ts/readings/plugin-panels';
 import { POSITIONS } from '../store-names';
-import { oneSize, readingsMax, sizeLabel, sizeText, sizeTitle, sizeWords } from '../model';
+import { oneSize, readingsMax, sizeLabel, sizeSpan, sizeTitle, sizeWords } from '../model';
 import { panelView } from '../plugin-view';
 import { headerBack, shownControls, usePlugins } from '../ports';
 import type { BoxColours } from '../ports';
@@ -154,7 +154,7 @@ export function PluginEditor({ leave }: Props) {
   const namePart = (
     <Part key="name" id="editor-name" title="Name">
       <div class="plugin-editor-part">
-        <input type="text" aria-labelledby="section-title-editor-name" maxLength={editor.nameMax} value={draft.name} onInput={(event) => editor.rename((event.target as HTMLInputElement).value)} />
+        <input type="text" data-part="text-field" aria-labelledby="section-title-editor-name" maxLength={editor.nameMax} value={draft.name} onInput={(event) => editor.rename((event.target as HTMLInputElement).value)} />
       </div>
     </Part>
   );
@@ -173,7 +173,7 @@ export function PluginEditor({ leave }: Props) {
           {ports.sizes.map((size) => (
             <button key={size.key} type="button" class="plugin-editor-chip is-size" data-part="size-chip" data-size={size.key} aria-pressed={draft.size === size.key} disabled={draft.size !== size.key && (editor.placed || !editor.sizes.includes(size.key))} onClick={() => editor.setSize(size.key)}>
               {size.label}
-              <span class="plugin-editor-chip-key" data-part="size-chip-key">{sizeText(size.key)}</span>
+              <span class="plugin-editor-chip-key" data-part="size-chip-key">{sizeSpan(ports, size.key)}</span>
             </button>
           ))}
         </div>}
@@ -185,6 +185,7 @@ export function PluginEditor({ leave }: Props) {
             <button
               type="button"
               class="plugin-editor-front"
+              data-part="button"
               aria-label={'Undo. ' + editor.shrank.text}
               onClick={(event) => {
                 const shrank = editor.shrank;
@@ -243,6 +244,7 @@ export function PluginEditor({ leave }: Props) {
                 <button
                   type="button"
                   class="plugin-editor-front"
+                  data-part="button"
                   aria-label={'Make ' + field.label + (rows ? ' line 1' : ' big')}
                   onClick={(event) => {
                     (event.currentTarget.previousElementSibling as HTMLElement | null)?.focus();
@@ -263,6 +265,7 @@ export function PluginEditor({ leave }: Props) {
             <button
               type="button"
               class="plugin-editor-front"
+              data-part="button"
               aria-label={'Undo. ' + editor.grew.text}
               onClick={(event) => {
                 const grew = editor.grew;
@@ -298,11 +301,11 @@ export function PluginEditor({ leave }: Props) {
           </span>
           <div class="plugin-editor-chips">
             {POSITIONS.map((word, at) => (
-              <button key={word} type="button" class="plugin-editor-chip is-small" aria-pressed={'at' in which && which.at === at} onClick={() => editor.setWhich(plugin, source, { at })}>
+              <button key={word} type="button" class="plugin-editor-chip is-small" data-part="chip" aria-pressed={'at' in which && which.at === at} onClick={() => editor.setWhich(plugin, source, { at })}>
                 {word}
               </button>
             ))}
-            <button type="button" class="plugin-editor-chip is-small" aria-pressed={'id' in which} onClick={() => {
+            <button type="button" class="plugin-editor-chip is-small" data-part="chip" aria-pressed={'id' in which} onClick={() => {
               if (!('id' in which)) {
                 editor.setWhich(plugin, source, { id: '' });
               }
@@ -314,6 +317,7 @@ export function PluginEditor({ leave }: Props) {
             <input
               type="text"
               class="plugin-editor-own"
+              data-part="text-field"
               aria-label={'Id of the ' + source.label}
               placeholder="The id the plugin gives it"
               maxLength={64}
@@ -337,7 +341,7 @@ export function PluginEditor({ leave }: Props) {
         )}
         {site && (
           <div class="plugin-editor-search">
-            <input type="search" class="plugin-editor-own" aria-label="Search Plugins" placeholder="Search by name or what it serves" value={editor.query} onInput={(event) => editor.search((event.target as HTMLInputElement).value)} />
+            <input type="search" class="plugin-editor-own" data-part="text-field" aria-label="Search Plugins" placeholder="Search by name or what it serves" value={editor.query} onInput={(event) => editor.search((event.target as HTMLInputElement).value)} />
             <p class="plugin-editor-help">{site.taken ? "The Pebble app store's plugin list from " + site.taken + '.' : "The store's plugin list did not load. Paste a store link below, or reload the page later."}</p>
           </div>
         )}
@@ -359,6 +363,7 @@ export function PluginEditor({ leave }: Props) {
                 {link && (site || missing) && (
                   <a
                     class="plugin-editor-get"
+                    data-part="row-link"
                     href={link}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -405,7 +410,7 @@ export function PluginEditor({ leave }: Props) {
           );
         })}
         {editor.more > 0 && (
-          <button type="button" class="plugin-editor-more" onClick={editor.showAll}>
+          <button type="button" class="plugin-editor-more" data-part="button" onClick={editor.showAll}>
             Show All {editor.plugins.length + editor.more}
           </button>
         )}
@@ -430,11 +435,11 @@ export function PluginEditor({ leave }: Props) {
       <div class="plugin-editor-part">
         <div class="plugin-editor-chips">
           {/* named Big Value so it never reads as the Big size. the saved value stays big */}
-          <button type="button" class="plugin-editor-chip is-style" aria-pressed={draft.style === 'big'} onClick={() => editor.set({ style: 'big' })}>
+          <button type="button" class="plugin-editor-chip is-style" data-part="chip" aria-pressed={draft.style === 'big'} onClick={() => editor.set({ style: 'big' })}>
             <StyleDiagram style="big" colours={colours} />
             Big Value
           </button>
-          <button type="button" class="plugin-editor-chip is-style" aria-pressed={draft.style === 'rows'} disabled={fields.length < 2 || (draft.size !== '2x2' && draft.size !== '2x4')} onClick={() => editor.set({ style: 'rows' })}>
+          <button type="button" class="plugin-editor-chip is-style" data-part="chip" aria-pressed={draft.style === 'rows'} disabled={fields.length < 2 || (draft.size !== '2x2' && draft.size !== '2x4')} onClick={() => editor.set({ style: 'rows' })}>
             <StyleDiagram style="rows" colours={colours} />
             Rows
           </button>
@@ -481,7 +486,7 @@ export function PluginEditor({ leave }: Props) {
             ))}
           </div>
         )}
-        {draft.header === 'own' && <input type="text" class="plugin-editor-own" aria-label="Header text" maxLength={editor.ownMax} placeholder="Header text" value={draft.ownText} onInput={(event) => editor.set({ ownText: (event.target as HTMLInputElement).value })} />}
+        {draft.header === 'own' && <input type="text" class="plugin-editor-own" data-part="text-field" aria-label="Header text" maxLength={editor.ownMax} placeholder="Header text" value={draft.ownText} onInput={(event) => editor.set({ ownText: (event.target as HTMLInputElement).value })} />}
       </div>
     </Part>
   );
@@ -531,8 +536,11 @@ export function PluginEditor({ leave }: Props) {
           slot
         )}
 
-      {/* the readings bar scrolls away with the page, so the block that stays in view holds only the preview */}
-      <ReadingsBar meter={meter} />
+      {/* the readings bar scrolls away with the page, so the block that stays in view holds only the preview. it
+          sits on the page rather than on a card, so it wears the strip's ground */}
+      <div class="plugin-editor-readings">
+        <ReadingsBar meter={meter} />
+      </div>
 
       <div class="plugin-editor-marker" ref={marker} aria-hidden="true" />
       <div class={'plugin-editor-stick' + (stuck ? ' is-stuck' : '')} ref={stick} style={{ top: fit.top }}>
@@ -546,7 +554,7 @@ export function PluginEditor({ leave }: Props) {
         </div>
       </div>
 
-      {!complication && <div class="plugin-editor-pane">{parts}</div>}
+      {!complication && <div class="plugin-editor-pane" data-part="tab-box">{parts}</div>}
 
       {/* a complication draws its one reading, so Rows never applies and it has no Style. its tabs sit over the box of
           what each size keeps, and the gauge they share comes after it */}
@@ -559,13 +567,13 @@ export function PluginEditor({ leave }: Props) {
                 <SizeTabs
                   id="editor"
                   name={name}
-                  tabs={row.sizes.map((each) => sizeTab(sizeLabel(ports, each.size), sizeText(each.size), sizeMark(each), !each.onWatch))}
+                  tabs={row.sizes.map((each) => sizeTab(sizeLabel(ports, each.size), sizeSpan(ports, each.size), sizeMark(each), !each.onWatch))}
                   at={sizeAt}
                   onPick={(index) => editor.switchSize(row.sizes[index].size)}
                   controls="editor-size-pane"
                 />
               )}
-              <div class={'plugin-editor-pane' + (single ? '' : ' is-tabbed')} id="editor-size-pane" role={single ? undefined : 'tabpanel'} aria-labelledby={single ? undefined : 'editor-size-' + sizeAt}>
+              <div class={'plugin-editor-pane' + (single ? '' : ' is-tabbed')} data-part="tab-box" id="editor-size-pane" role={single ? undefined : 'tabpanel'} aria-labelledby={single ? undefined : 'editor-size-' + sizeAt}>
                 <div class="plugin-editor-section">
                   <ComplicationPlacing
                     row={row}
@@ -588,7 +596,7 @@ export function PluginEditor({ leave }: Props) {
               </div>
             </>
           ) : (
-            <div class="plugin-editor-pane">
+            <div class="plugin-editor-pane" data-part="tab-box">
               {sizePart}
               {headerPart}
               {coloursPart}
@@ -596,7 +604,7 @@ export function PluginEditor({ leave }: Props) {
           )}
         </div>
       )}
-      {complication && gaugesPart && <div class="plugin-editor-pane">{gaugesPart}</div>}
+      {complication && gaugesPart && <div class="plugin-editor-pane" data-part="tab-box">{gaugesPart}</div>}
 
       {/* always on the page, so a screen reader hears a grow or a shrink the moment its words land */}
       <p class="plugin-editor-said" aria-live="polite">
@@ -611,15 +619,15 @@ export function PluginEditor({ leave }: Props) {
         </ul>
       )}
 
-      <div class="plugin-editor-foot">
+      <div class="plugin-editor-foot" data-part="editor-foot">
         {/* a complication's tabs and Place keep each size as they go, so its Cancel only ever drops the size in view.
             it says so, and greys out while that size has nothing to drop */}
-        <button type="button" class="plugin-editor-button" disabled={complication !== null && !editor.dirty} onClick={editor.cancel}>
+        <button type="button" class="plugin-editor-button" data-part="button" disabled={complication !== null && !editor.dirty} onClick={editor.cancel}>
           {complication ? 'Discard Changes' : 'Cancel'}
         </button>
         {/* a held back Done stays tappable, and a tap puts the first reason on the toast, since the list sits at
             the end of a long page, out of view */}
-        <button type="button" class="plugin-editor-button is-primary" aria-disabled={editor.reasons.length > 0 ? 'true' : undefined} onClick={editor.done}>
+        <button type="button" class="plugin-editor-button is-primary" data-part="button-primary" aria-disabled={editor.reasons.length > 0 ? 'true' : undefined} onClick={editor.done}>
           {editor.placesNew ? 'Save & Place' : 'Done'}
         </button>
       </div>
@@ -653,8 +661,8 @@ function StoreLinkBox({ looking, onLookUp }: StoreLinkProps) {
         Paste a Store Link
       </label>
       <div class="plugin-editor-link-row">
-        <input id="plugin-editor-link" type="text" inputMode="url" autoComplete="off" spellcheck={false} class="plugin-editor-own" placeholder="apps.repebble.com/..." value={text} onInput={(event) => setText((event.target as HTMLInputElement).value)} />
-        <button type="submit" class="plugin-editor-front" disabled={looking.busy || text.trim() === ''}>
+        <input id="plugin-editor-link" type="text" inputMode="url" autoComplete="off" spellcheck={false} class="plugin-editor-own" data-part="text-field" placeholder="apps.repebble.com/..." value={text} onInput={(event) => setText((event.target as HTMLInputElement).value)} />
+        <button type="submit" class="plugin-editor-front" data-part="button" disabled={looking.busy || text.trim() === ''}>
           Look Up
         </button>
       </div>
@@ -734,7 +742,7 @@ function GaugeRow({ label, modes, gauge, onChange }: GaugeProps) {
       <span class="plugin-editor-gauge-name">{label}</span>
       <div class="plugin-editor-chips">
         {modes.map((mode) => (
-          <button key={mode} type="button" class="plugin-editor-chip" aria-pressed={gauge.mode === mode} onClick={() => onChange(mode === 'goal' ? { mode, goal: gauge.goal || 10, word: gauge.word || 'goal' } : { mode })}>
+          <button key={mode} type="button" class="plugin-editor-chip" data-part="chip" aria-pressed={gauge.mode === mode} onClick={() => onChange(mode === 'goal' ? { mode, goal: gauge.goal || 10, word: gauge.word || 'goal' } : { mode })}>
             {MODE_NAMES[mode]}
           </button>
         ))}
@@ -743,7 +751,7 @@ function GaugeRow({ label, modes, gauge, onChange }: GaugeProps) {
       {gauge.mode !== 'off' && (
         <div class="plugin-editor-chips is-words">
           {WORDS.filter((word) => gauge.mode === 'plugin' || word.key !== '').map((word) => (
-            <button key={word.key} type="button" class="plugin-editor-chip is-small" aria-pressed={(gauge.word || '') === word.key} onClick={() => onChange(word.key ? { ...gauge, word: word.key } : { mode: gauge.mode })}>
+            <button key={word.key} type="button" class="plugin-editor-chip is-small" data-part="chip" aria-pressed={(gauge.word || '') === word.key} onClick={() => onChange(word.key ? { ...gauge, word: word.key } : { mode: gauge.mode })}>
               {word.label}
             </button>
           ))}
@@ -792,6 +800,7 @@ function GoalBox({ goal, onGoal }: GoalBoxProps) {
         <span>Goal</span>
         <input
           type="number"
+          data-part="text-field"
           min={GOAL_MIN}
           max={GOAL_MAX}
           step="0.1"

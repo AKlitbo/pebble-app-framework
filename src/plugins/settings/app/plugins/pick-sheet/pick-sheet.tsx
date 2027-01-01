@@ -17,23 +17,23 @@ import './pick-sheet.scss';
  */
 export function PickSheet() {
   const sheet = usePickSheet();
-  const { ports, face } = usePlugins();
-  const onLook = onThisLook(ports, face);
+  const { ports } = usePlugins();
+  const onLook = onThisLook(ports);
   const picture = (row: PickRow) => ports.pickPicture(row);
 
   return (
     <Sheet title={sheet.swap ? 'Swap Panel' : 'Add a Panel'} onClose={sheet.back}>
       {sheet.sizes.length === 0 && <p class="pick-sheet-empty">Nothing fits in this slot. Remove or move a panel beside it to make room.</p>}
       {sheet.sizes.length > 1 && (
-        <div class="pick-sheet-sizes" role="group" aria-label="Panel size">
+        <div class="pick-sheet-sizes" data-part="palette-sizes" role="group" aria-label="Panel size">
           {sheet.sizes.map((each) => (
-            <button key={each.key} type="button" class="pick-sheet-size" aria-pressed={each.key === sheet.size} onClick={() => sheet.pickSize(each.key)}>
+            <button key={each.key} type="button" class="pick-sheet-size" data-part="size-tab" aria-pressed={each.key === sheet.size} onClick={() => sheet.pickSize(each.key)}>
               {each.label}
             </button>
           ))}
         </div>
       )}
-      <div class={sheet.sizes.length > 1 ? 'pick-sheet-box' : undefined}>
+      <div class={sheet.sizes.length > 1 ? 'pick-sheet-box' : undefined} data-part={sheet.sizes.length > 1 ? 'tab-box' : undefined}>
         {sheet.sections.map((section) => (
           <section key={section.name} class="pick-sheet-group" aria-label={section.name}>
             <h3 class="pick-sheet-title">{section.name}</h3>
@@ -62,7 +62,7 @@ export function PickSheet() {
             </ul>
             {section.name === PLUGINS_SECTION && sheet.newHere && (
               <>
-                <button type="button" class="pick-sheet-new" disabled={Boolean(sheet.newHere.reason)} aria-describedby={sheet.newHere.reason ? 'pick-sheet-new-reason' : undefined} onClick={sheet.startNew}>
+                <button type="button" class="pick-sheet-new" data-part="button" disabled={Boolean(sheet.newHere.reason)} aria-describedby={sheet.newHere.reason ? 'pick-sheet-new-reason' : undefined} onClick={sheet.startNew}>
                   + New Plugin Panel Here
                 </button>
                 {sheet.newHere.reason && (

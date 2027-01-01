@@ -5,12 +5,15 @@
  * A face can write keys of its own that a settings row's visibleWhen names, such as which entry holds the
  * Night job, with the night schedule rows shown only while one does. Those keys live in the face's part, not
  * the settings, so a row read against the settings alone would stay as the page opened and never follow the
- * edit. What is worth pinning is that a row reads the values the next save writes.
+ * edit. What is worth pinning is that a row reads the values the next save writes, and that a section whose
+ * rows all hide, such as Weather Location while a plugin is the weather's source, is left with none.
  */
 
 import { h, render } from 'preact';
 import { act } from 'preact/test-utils';
 import { afterEach, describe, expect, test } from 'vitest';
+import type { ClayConfigItem } from '../../../../../ts/clay/types';
+import { locationSection } from '../../../../../ts/pkjs/config-builder';
 import type { SlotAssignment } from '../../../../../ts/readings/plugin-panels';
 import type { Host } from '../../host/host';
 import { ShellProvider, useShell } from '../../context';
@@ -18,8 +21,9 @@ import type { ShellStore } from '../../context';
 import { makeShellReducer, startShell } from '../../store/shell';
 import type { ShellState, Toast } from '../../store/shell';
 import type { FaceModel } from '../../types';
+import { readPage } from '../page';
 import type { Section } from '../page';
-import { useSettingsRows } from './settings-rows';
+import { rowsShown, useSettingsRows } from './settings-rows';
 
 interface Toy {
   night: number;
@@ -37,8 +41,6 @@ const model: FaceModel<Toy, ToyChange> = {
   write: (face) => ({ values: { NIGHT_ENTRY: face.night }, refused: null, readings: 0, assignment: null }),
   apply: (face, change) => ({ face: { ...face, night: change.entry } }),
   offersUndo: () => false,
-  givesWay: () => false,
-  keepsToast: () => true,
 };
 
 const reduce = makeShellReducer<Toy, ToyChange, Toast<ToyChange>, ToyState, never>(model, { reduce: (state) => state });
@@ -87,5 +89,26 @@ describe('useSettingsRows', () => {
     const result = page.labels();
 
     expect(result).toEqual(['Night Starts']);
+  });
+});
+
+describe('rowsShown', () => {
+  /** The Weather Location section as the page reads it. */
+  function locationCard() {
+    return readPage([locationSection({ location: { gpsDefault: true }, ownPage: true }) as ClayConfigItem], 'emery').sections[0];
+  }
+
+  /** A card the Settings page draws with no row showing stands as a Weather Location header over nothing. */
+  test('leaves no Weather Location row while the weather comes from a plugin', () => {
+    const result = rowsShown(locationCard(), { WEATHER_PROVIDER: 'plugin', LOCATION_USE_GPS: true });
+
+    expect(result).toEqual([]);
+  });
+
+  /** Open-Meteo fetches for the place set here, so its rows have to stay for the wearer to set it. */
+  test('keeps the Weather Location rows while Open-Meteo is the source', () => {
+    const result = rowsShown(locationCard(), { WEATHER_PROVIDER: 'openmeteo', LOCATION_USE_GPS: true }).map((row) => row.key);
+
+    expect(result).toEqual(['LOCATION_USE_GPS', 'LOCATION_GPS_FALLBACK', 'LOCATION_NAME']);
   });
 });

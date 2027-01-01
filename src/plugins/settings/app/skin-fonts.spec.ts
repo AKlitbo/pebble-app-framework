@@ -39,9 +39,9 @@ describe('loadSkinFonts', () => {
 
   /** In a browser the file sits beside the page, so its name is its address. */
   test('uses the file name as the address with no host behind the page', async () => {
-    const result = await load({ fonts: [{ family: 'Display', asset: 'fonts/display.woff2', style: 'italic' }] });
+    const result = await load({ fonts: [{ family: 'Display', asset: 'fonts/display.woff2' }] });
 
-    expect(result).toBe('@font-face{font-family:"Display";src:url("fonts/display.woff2");font-style:italic;font-display:swap}\n');
+    expect(result).toBe('@font-face{font-family:"Display";src:url("fonts/display.woff2");font-display:swap}\n');
   });
 
   /** The phone can time out on a font while it is busy opening the settings, which would leave the skin on its fallback all visit. */

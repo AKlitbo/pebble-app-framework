@@ -30,9 +30,9 @@ describe('isOnLayoutRow', () => {
     expect(result).toBe(true);
   });
 
-  /** A face with one look holds its rows back as on the watch, and a sheet matching only the layout words dropped their badge. */
+  /** A face of setups holds its rows back as on this setup, and a sheet matching only the layout words dropped their badge. */
   test("marks a row held back in the face's own words, or in the layout words", () => {
-    const result = [isOnLayoutRow(row({ tile: null, reason: 'on the watch' }), 'on the watch'), isOnLayoutRow(row({ tile: null, reason: ON_LAYOUT }), 'on the watch')];
+    const result = [isOnLayoutRow(row({ tile: null, reason: 'on this setup' }), 'on this setup'), isOnLayoutRow(row({ tile: null, reason: ON_LAYOUT }), 'on this setup')];
 
     expect(result).toEqual([true, true]);
   });

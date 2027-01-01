@@ -1,20 +1,22 @@
 // @vitest-environment jsdom
 /**
- * Specs for the library sheet's Replace With.
+ * Specs for the library sheet's Replace With and what it holds back on an empty entry.
  *
- * A face can hand Replace With its starters in groups, each under a heading with a line saying what they are
- * for. What is worth pinning is that a group draws its heading, its help, and its starters, and that a face
- * with no groups gets the one row of starters it always had.
+ * Replace With draws the face's starters under Start Fresh, with a line saying what a starter does, after a copy
+ * of another entry. What is worth pinning is that the heading and its line follow the starters, so a face with no
+ * starters gets no heading over nothing. A face whose empty entry holds nothing gets Name and Use For held back
+ * on an empty entry, and Clear on the Day entry, each with a line saying why, while any other face keeps them.
  */
 
 import { h, render } from 'preact';
 import { act } from 'preact/test-utils';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import { LibrarySheet } from './library-sheet.tsx';
-import type { LibraryView, StarterGroup } from './types';
+import { dayNotCleared, fillFirst } from './library-words';
+import type { LibraryView } from './types';
 
-/** A library of two entries, the first open, with a starter and the groups given. */
-function view(starterGroups?: StarterGroup[]): LibraryView {
+/** A library of two entries, the first open, with one starter. */
+function view(): LibraryView {
   return {
     day: 0,
     night: -1,
@@ -28,7 +30,6 @@ function view(starterGroups?: StarterGroup[]): LibraryView {
     name: 'Work',
     nameMax: 20,
     starters: [{ id: 'blank', name: 'Blank' }],
-    starterGroups,
     copyName: null,
     close: vi.fn(),
     openEntry: vi.fn(),
@@ -41,9 +42,6 @@ function view(starterGroups?: StarterGroup[]): LibraryView {
     importEntry: vi.fn(),
   };
 }
-
-/** A group of one starter. */
-const CREWS: StarterGroup[] = [{ heading: 'Crews', help: 'A setup made for one crew.', starters: [{ id: 'bridge', name: 'Bridge' }] }];
 
 /** Opens the sheet over a library and hands back one of its buttons by its words. */
 function buttonOn(library: LibraryView, words: string): HTMLButtonElement {
@@ -65,31 +63,70 @@ afterEach(() => {
 });
 
 describe('LibrarySheet', () => {
-  /** Replace With was one flat list, so a face had no way to say what each kind of starter does. */
-  test('draws each group under its heading with its help', () => {
-    act(() => render(h(LibrarySheet, { view: view(CREWS) }), document.body));
+  /** A starter replaces the setup and keeps its name, and a row of bare buttons left the wearer guessing at both. */
+  test('draws the starters under Start Fresh with its line, after the copy', () => {
+    act(() => render(h(LibrarySheet, { view: { ...view(), copyName: 'Home' } }), document.body));
 
     const result = replaceWith();
 
-    expect(result).toEqual(['Blank', 'Crews', 'A setup made for one crew.', 'Bridge']);
+    expect(result).toEqual(['Copy from Home', 'Start Fresh', 'Each one replaces this setup with that starter. Its name stays.', 'Blank']);
   });
 
-  /** A face with no groups has to get its one row of starters, with no heading or help over it. */
-  test('draws only the starters for a face with no groups', () => {
-    act(() => render(h(LibrarySheet, { view: view() }), document.body));
+  /** A face offering only a copy drew Start Fresh and its line over no buttons. */
+  test('draws no Start Fresh for a face with no starters', () => {
+    act(() => render(h(LibrarySheet, { view: { ...view(), copyName: 'Home', starters: [] } }), document.body));
 
     const result = replaceWith();
 
-    expect(result).toEqual(['Blank']);
+    expect(result).toEqual(['Copy from Home']);
   });
 
-  /** A tap on a grouped starter has to replace the entry like any other starter, or the button does nothing. */
-  test('starts from a grouped starter', () => {
-    const library = view(CREWS);
-    const button = buttonOn(library, 'Bridge');
+  /** A tap on a starter has to replace the entry, or the button does nothing. */
+  test('starts from a starter', () => {
+    const library = view();
+    const button = buttonOn(library, 'Blank');
 
     act(() => button.click());
 
-    expect(library.start).toHaveBeenCalledWith('bridge');
+    expect(library.start).toHaveBeenCalledWith('blank');
+  });
+});
+
+describe('LibrarySheet on a face whose empty entry holds nothing', () => {
+  const SETUP = { one: 'Setup', many: 'Setups' };
+
+  /** Name and Use For took a tap on an empty setup and only then said it was empty, so the controls looked broken. */
+  test('holds back Name and Use For on an empty entry and says why', () => {
+    const library = { ...view(), emptyHoldsNothing: true, open: 1, name: '' };
+
+    act(() => render(h(LibrarySheet, { view: library }), document.body));
+
+    const result = [
+      (document.querySelector('[data-part="text-field"]') as HTMLInputElement).disabled,
+      [...document.querySelectorAll<HTMLButtonElement>('[data-part="chip"]')].map((chip) => chip.disabled),
+      [...document.querySelectorAll('.layouts-sheet-help')].map((line) => line.textContent),
+    ];
+
+    expect(result).toEqual([true, [true, true, true], [fillFirst(SETUP)]]);
+  });
+
+  /** Clear on the Day setup looked ready and then refused, since the watch always wears a Day setup. */
+  test('holds back Clear on the Day entry and says why', () => {
+    const clear = buttonOn({ ...view(), emptyHoldsNothing: true }, 'Clear');
+
+    const result = [clear.disabled, [...document.querySelectorAll('.layouts-sheet-help')].map((line) => line.textContent)];
+
+    expect(result).toEqual([true, [dayNotCleared(SETUP)]]);
+  });
+
+  /** A face whose empty entry can still be named and given jobs would lose both if the hold applied to every face. */
+  test('keeps Name and Use For on an empty entry, and Clear on the Day entry, without the flag', () => {
+    const clear = buttonOn(view(), 'Clear').disabled;
+
+    act(() => render(h(LibrarySheet, { view: { ...view(), open: 1, name: '' } }), document.body));
+
+    const result = [clear, (document.querySelector('[data-part="text-field"]') as HTMLInputElement).disabled, [...document.querySelectorAll<HTMLButtonElement>('[data-part="chip"]')].map((chip) => chip.disabled)];
+
+    expect(result).toEqual([false, false, [false, false, false]]);
   });
 });

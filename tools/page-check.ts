@@ -209,6 +209,9 @@ export interface Scenario {
 // the location rows, which the location section marks to hide while the weather comes from a plugin
 const LOCATION_MARKED = ['LOCATION_USE_GPS', 'LOCATION_GPS_FALLBACK', 'LOCATION_NAME'];
 
+// the location rows a fresh page shows. the fallback waits for GPS, which every fixture face starts off
+const LOCATION_SHOWN = ['LOCATION_USE_GPS', 'LOCATION_NAME'];
+
 // the unit row, which the weather section marks to hide while the weather comes in the plugin's units
 const UNIT_MARKED = ['WEATHER_TEMPERATURE_UNIT'];
 
@@ -216,20 +219,19 @@ const UNIT_MARKED = ['WEATHER_TEMPERATURE_UNIT'];
 // key row also hides for a provider that needs no key, such as Open-Meteo
 const WEATHER_MARKED = ['WEATHER_API_KEY', ...UNIT_MARKED, ...LOCATION_MARKED];
 
+// the marked rows a fresh page shows while a provider with a key is picked
+const WEATHER_SHOWN = ['WEATHER_API_KEY', ...UNIT_MARKED, ...LOCATION_SHOWN];
+
 // rows the weather hook never hides, which every weather scenario on the fixture face expects on the page
 const ALWAYS_SHOWN = ['WEATHER_PROVIDER', 'CALENDAR_POLL'];
 
 // what shows while Open-Meteo is picked on the fixture face, every row but the key row
-const OPEN_METEO_ROWS = { visible: [...ALWAYS_SHOWN, ...UNIT_MARKED, ...LOCATION_MARKED], hidden: ['WEATHER_API_KEY'] };
-
-// the builder's lead line, the select's own lead line above it, which stays showing while the plugin
-// is picked so the select never moves under the wearer's finger
-const LEAD_LINE = 'Choose where your watch pulls its weather data. Open-Meteo works right out of the box with no setup required.';
+const OPEN_METEO_ROWS = { visible: [...ALWAYS_SHOWN, ...UNIT_MARKED, ...LOCATION_SHOWN], hidden: ['WEATHER_API_KEY', 'LOCATION_GPS_FALLBACK'] };
 
 // the order the builder lays its rows in, and the order the weather hook puts them in while a plugin
 // choice is on offer. the select comes first in its section with the key row it hides under it and
 // the unit after, and the location section moves below
-const BUILDER_ORDER = ['LOCATION_USE_GPS', 'WEATHER_TEMPERATURE_UNIT', 'WEATHER_PROVIDER', 'WEATHER_API_KEY'];
+const BUILDER_ORDER = ['LOCATION_USE_GPS', 'WEATHER_PROVIDER', 'WEATHER_API_KEY', 'WEATHER_TEMPERATURE_UNIT'];
 const SELECT_FIRST = ['WEATHER_PROVIDER', 'WEATHER_API_KEY', 'WEATHER_TEMPERATURE_UNIT', 'LOCATION_USE_GPS'];
 
 // the page and the save on a phone with no plugin to offer, as with every plugin disabled. with no
@@ -238,7 +240,7 @@ const SELECT_FIRST = ['WEATHER_PROVIDER', 'WEATHER_API_KEY', 'WEATHER_TEMPERATUR
 const NO_PLUGIN_PAGE = {
   load: {
     ...OPEN_METEO_ROWS,
-    textsVisible: ['Location Settings', LEAD_LINE],
+    textsVisible: ['Weather Location'],
     options: [{ key: 'WEATHER_PROVIDER', has: ['openmeteo', 'owm', 'weatherapi'], lacks: ['plugin'] }],
     order: BUILDER_ORDER,
   },
@@ -379,13 +381,13 @@ export const SCENARIOS: Scenario[] = [
     unchanged: true,
     load: {
       ...OPEN_METEO_ROWS,
-      textsVisible: ['Location Settings', LEAD_LINE],
+      textsVisible: ['Weather Location'],
       options: [{ key: 'WEATHER_PROVIDER', has: ['openmeteo', 'owm', 'weatherapi'], lacks: ['plugin'] }],
       order: BUILDER_ORDER,
     },
     // the key row shows only for a provider that needs a key
     changes: [
-      { key: 'WEATHER_PROVIDER', value: 'owm', visible: [...ALWAYS_SHOWN, ...WEATHER_MARKED] },
+      { key: 'WEATHER_PROVIDER', value: 'owm', visible: [...ALWAYS_SHOWN, ...WEATHER_SHOWN] },
       { key: 'WEATHER_PROVIDER', value: 'openmeteo', ...OPEN_METEO_ROWS },
     ],
     absent: [PANEL_SELECTOR],
@@ -400,7 +402,7 @@ export const SCENARIOS: Scenario[] = [
     plugins: null,
     settings: 'plugin-picked.json',
     load: {
-      visible: [...ALWAYS_SHOWN, ...WEATHER_MARKED],
+      visible: [...ALWAYS_SHOWN, ...WEATHER_SHOWN],
       options: [{ key: 'WEATHER_PROVIDER', has: ['openmeteo', 'owm', 'weatherapi'], lacks: ['plugin'] }],
     },
   },
@@ -414,8 +416,7 @@ export const SCENARIOS: Scenario[] = [
     load: {
       visible: ALWAYS_SHOWN,
       hidden: WEATHER_MARKED,
-      textsVisible: [LEAD_LINE],
-      textsHidden: ['Location Settings'],
+      textsHidden: ['Weather Location'],
       notesVisible: [SOURCE_TEXT],
       options: [{ key: 'WEATHER_PROVIDER', has: ['openmeteo', 'owm', 'weatherapi', 'plugin'] }],
       order: SELECT_FIRST,
@@ -423,8 +424,8 @@ export const SCENARIOS: Scenario[] = [
     // the key row's own condition for the keyed providers and the plugin's both have to hold, so it
     // shows for OpenWeatherMap and hides again for the plugin
     changes: [
-      { key: 'WEATHER_PROVIDER', value: 'openmeteo', ...OPEN_METEO_ROWS, textsVisible: ['Location Settings', LEAD_LINE], notesHidden: [SOURCE_TEXT] },
-      { key: 'WEATHER_PROVIDER', value: 'owm', visible: [...ALWAYS_SHOWN, ...WEATHER_MARKED], notesHidden: [SOURCE_TEXT] },
+      { key: 'WEATHER_PROVIDER', value: 'openmeteo', ...OPEN_METEO_ROWS, textsVisible: ['Weather Location'], notesHidden: [SOURCE_TEXT] },
+      { key: 'WEATHER_PROVIDER', value: 'owm', visible: [...ALWAYS_SHOWN, ...WEATHER_SHOWN], notesHidden: [SOURCE_TEXT] },
       { key: 'WEATHER_PROVIDER', value: 'plugin', hidden: WEATHER_MARKED, notesVisible: [SOURCE_TEXT] },
     ],
     save: { WEATHER_PROVIDER: 'plugin' },
@@ -481,7 +482,7 @@ export const SCENARIOS: Scenario[] = [
       options: [{ key: 'WEATHER_PROVIDER', has: ['openmeteo', 'owm', 'weatherapi'], lacks: ['plugin'] }],
     },
     changes: [
-      { key: 'WEATHER_PROVIDER', value: 'owm', visible: [...ALWAYS_SHOWN, ...WEATHER_MARKED], textsVisible: ['Location Settings'] },
+      { key: 'WEATHER_PROVIDER', value: 'owm', visible: [...ALWAYS_SHOWN, ...WEATHER_SHOWN], textsVisible: ['Weather Location'] },
     ],
     save: { WEATHER_PROVIDER: 'owm' },
   },
@@ -516,13 +517,12 @@ export const SCENARIOS: Scenario[] = [
       hidden: WEATHER_MARKED,
       notesVisible: [PLUGINS_OFF_TEXT, SOURCE_TEXT],
       badged: [PLUGINS_OFF_TEXT],
-      textsVisible: [LEAD_LINE],
-      textsHidden: ['Location Settings'],
+      textsHidden: ['Weather Location'],
       options: [{ key: 'WEATHER_PROVIDER', has: ['openmeteo', 'owm', 'weatherapi', 'plugin'] }],
       order: SELECT_FIRST,
     },
     changes: [
-      { key: 'WEATHER_PROVIDER', value: 'openmeteo', ...OPEN_METEO_ROWS, textsVisible: ['Location Settings'], notesHidden: [PLUGINS_OFF_TEXT] },
+      { key: 'WEATHER_PROVIDER', value: 'openmeteo', ...OPEN_METEO_ROWS, textsVisible: ['Weather Location'], notesHidden: [PLUGINS_OFF_TEXT] },
       { key: 'WEATHER_PROVIDER', value: 'plugin', hidden: WEATHER_MARKED, notesVisible: [PLUGINS_OFF_TEXT] },
     ],
     save: { WEATHER_PROVIDER: 'plugin' },
@@ -545,7 +545,7 @@ export const SCENARIOS: Scenario[] = [
       order: ['WEATHER_PROVIDER', 'WEATHER_API_KEY', 'WEATHER_TEMPERATURE_UNIT', 'WEATHER_WIND_UNIT', 'LOCATION_USE_GPS'],
     },
     changes: [
-      { key: 'WEATHER_PROVIDER', value: 'openmeteo', visible: ['WEATHER_PROVIDER', 'WEATHER_API_KEY', ...WEATHER_MARKED], notesHidden: [SOURCE_TEXT] },
+      { key: 'WEATHER_PROVIDER', value: 'openmeteo', visible: ['WEATHER_PROVIDER', 'WEATHER_API_KEY', ...WEATHER_SHOWN], notesHidden: [SOURCE_TEXT] },
       { key: 'WEATHER_PROVIDER', value: 'plugin', visible: ['WEATHER_API_KEY'], hidden: LOCATION_MARKED, notesVisible: [SOURCE_TEXT] },
     ],
     save: { WEATHER_PROVIDER: 'plugin' },
@@ -614,7 +614,7 @@ export const SCENARIOS: Scenario[] = [
   },
   {
     // a face listing the plugin alone runs its weather from it whatever is saved, and offers no
-    // choice on the page. the Data Source select, its lead line, the key row, the unit row, and the
+    // choice on the page. the Data Source select, the key row, the unit row, and the
     // location rows are gone. the page says where the weather comes from, a plugin serves it so no other note
     // shows, and the panel lists the weather plugins
     name: 'plugin-only-weather',
@@ -626,7 +626,7 @@ export const SCENARIOS: Scenario[] = [
     load: {
       visible: ['CALENDAR_POLL'],
       hidden: WEATHER_MARKED,
-      textsHidden: [LEAD_LINE, 'Location Settings'],
+      textsHidden: ['Weather Location'],
       notesVisible: [SOURCE_TEXT],
       unbadged: [SOURCE_TEXT],
       notesHidden: [PLUGINS_OFF_TEXT],
@@ -750,7 +750,7 @@ export const SCENARIOS: Scenario[] = [
       options: [{ key: 'WEATHER_PROVIDER', has: ['openmeteo', 'plugin'] }],
     },
     changes: [
-      { key: 'WEATHER_PROVIDER', value: 'openmeteo', visible: LOCATION_MARKED, hidden: ['WEATHER_API_KEY'], notesVisible: [CALENDAR_SOURCE_TEXT], notesHidden: [SOURCE_TEXT] },
+      { key: 'WEATHER_PROVIDER', value: 'openmeteo', visible: LOCATION_SHOWN, hidden: ['WEATHER_API_KEY'], notesVisible: [CALENDAR_SOURCE_TEXT], notesHidden: [SOURCE_TEXT] },
     ],
     pluginKinds: { weather: 'served', calendar: 'served' },
     save: { WEATHER_PROVIDER: 'openmeteo' },
@@ -764,7 +764,6 @@ export const SCENARIOS: Scenario[] = [
     plugins: null,
     load: {
       ...OPEN_METEO_ROWS,
-      textsVisible: [LEAD_LINE],
       options: [{ key: 'WEATHER_PROVIDER', has: ['openmeteo', 'owm'], lacks: ['weatherapi', 'plugin'] }],
       order: BUILDER_ORDER,
     },
@@ -775,17 +774,15 @@ export const SCENARIOS: Scenario[] = [
     save: { WEATHER_PROVIDER: 'owm' },
   },
   {
-    // a face listing Open-Meteo alone. a dropdown with one provider is no choice, so it goes with its
-    // lead line, and Open-Meteo needs no key, so the key row goes too. the location rows stay
+    // a face listing Open-Meteo alone. a dropdown with one provider is no choice, so it goes, and Open-Meteo needs no key, so the key row goes too. the location rows stay
     name: 'one-provider-weather',
     defines: {},
     providers: { weather: ['openmeteo'] },
     plugins: null,
     load: {
-      visible: ['WEATHER_TEMPERATURE_UNIT', 'LOCATION_USE_GPS', 'LOCATION_GPS_FALLBACK', 'LOCATION_NAME'],
+      visible: ['WEATHER_TEMPERATURE_UNIT', ...LOCATION_SHOWN],
       hidden: ['WEATHER_PROVIDER', 'WEATHER_API_KEY'],
-      textsVisible: ['Location Settings'],
-      textsHidden: [LEAD_LINE],
+      textsVisible: ['Weather Location'],
     },
     absent: [OWM_OPTION],
     saveNot: { WEATHER_PROVIDER: ['owm', 'weatherapi'] },
@@ -826,7 +823,7 @@ export const SCENARIOS: Scenario[] = [
       options: [{ key: 'WEATHER_PROVIDER', has: ['openmeteo', 'plugin'], lacks: ['owm', 'weatherapi'] }],
     },
     changes: [
-      { key: 'WEATHER_PROVIDER', value: 'openmeteo', visible: ['WEATHER_PROVIDER', ...LOCATION_MARKED], hidden: ['WEATHER_API_KEY'], notesHidden: [SOURCE_TEXT] },
+      { key: 'WEATHER_PROVIDER', value: 'openmeteo', visible: ['WEATHER_PROVIDER', ...LOCATION_SHOWN], hidden: ['WEATHER_API_KEY'], notesHidden: [SOURCE_TEXT] },
       { key: 'WEATHER_PROVIDER', value: 'plugin', hidden: LOCATION_MARKED, notesVisible: [SOURCE_TEXT] },
     ],
     save: { WEATHER_PROVIDER: 'plugin' },
@@ -846,39 +843,38 @@ export const SCENARIOS: Scenario[] = [
       options: [{ key: 'WEATHER_PROVIDER', has: ['openmeteo', 'plugin'], lacks: ['owm', 'weatherapi'] }],
     },
     changes: [
-      { key: 'WEATHER_PROVIDER', value: 'openmeteo', visible: ['WEATHER_PROVIDER', ...LOCATION_MARKED], notesHidden: [`${SOURCE_TEXT} ${COORDS_TEXT}`] },
+      { key: 'WEATHER_PROVIDER', value: 'openmeteo', visible: ['WEATHER_PROVIDER', ...LOCATION_SHOWN], notesHidden: [`${SOURCE_TEXT} ${COORDS_TEXT}`] },
       { key: 'WEATHER_PROVIDER', value: 'plugin', hidden: LOCATION_MARKED, notesVisible: [`${SOURCE_TEXT} ${COORDS_TEXT}`] },
     ],
     save: { WEATHER_PROVIDER: 'plugin' },
   },
   {
-    // the same face with plugins off. Open-Meteo is the one choice left, so the select and its lead
-    // line go, and the location rows show for it
+    // the same face with plugins off. Open-Meteo is the one choice left, so the select goes, and the
+    // location rows show for it
     name: 'mixed-weather-plugins-off',
     defines: { PLUGIN_WEATHER: 1 },
     providers: { weather: ['plugin', 'openmeteo'] },
     plugins: 'plugins-off.json',
     load: {
-      visible: ['WEATHER_TEMPERATURE_UNIT', 'LOCATION_USE_GPS', 'LOCATION_GPS_FALLBACK', 'LOCATION_NAME'],
+      visible: ['WEATHER_TEMPERATURE_UNIT', ...LOCATION_SHOWN],
       hidden: ['WEATHER_PROVIDER', 'WEATHER_API_KEY'],
-      textsVisible: ['Location Settings'],
-      textsHidden: [LEAD_LINE],
+      textsVisible: ['Weather Location'],
     },
     saveNot: { WEATHER_PROVIDER: ['plugin', 'owm', 'weatherapi'] },
   },
   {
-    // a face with no temperature unit listing Open-Meteo alone. the select and its lead line go, and
-    // the key row with them, which leaves the Weather card nothing to hold, so it goes too
+    // a face with no temperature unit listing Open-Meteo alone. the select goes, and the key
+    // row with it, which leaves the Weather card nothing to hold, so it goes too
     name: 'one-provider-weather-no-unit',
     face: 'no-unit-face',
     defines: {},
     providers: { weather: ['openmeteo'] },
     plugins: null,
     load: {
-      visible: ['LOCATION_USE_GPS', 'LOCATION_GPS_FALLBACK', 'LOCATION_NAME'],
+      visible: LOCATION_SHOWN,
       hidden: ['WEATHER_PROVIDER', 'WEATHER_API_KEY'],
-      textsVisible: ['Location Settings'],
-      textsHidden: [LEAD_LINE, 'Weather'],
+      textsVisible: ['Weather Location'],
+      textsHidden: ['Weather'],
     },
   },
   {
@@ -891,24 +887,24 @@ export const SCENARIOS: Scenario[] = [
     plugins: null,
     androidHead: true,
     load: {
-      visible: ['LOCATION_USE_GPS', 'LOCATION_GPS_FALLBACK', 'LOCATION_NAME'],
+      visible: LOCATION_SHOWN,
       hidden: ['WEATHER_PROVIDER', 'WEATHER_API_KEY'],
     },
   },
   {
     // the same page on a face offering Open-Meteo and the Pebble app's weather, on a phone whose
-    // plugins serve no weather. the plugin hook drops the select to Open-Meteo alone with its lead
-    // line, and the Weather card goes with them
+    // plugins serve no weather. the plugin hook drops the select to Open-Meteo alone, and the
+    // Weather card goes with it
     name: 'mixed-weather-no-unit-no-weather-plugin',
     face: 'no-unit-face',
     defines: { PLUGIN_WEATHER: 1 },
     providers: { weather: ['plugin', 'openmeteo'] },
     plugins: 'phone-only.json',
     load: {
-      visible: ['LOCATION_USE_GPS', 'LOCATION_GPS_FALLBACK', 'LOCATION_NAME'],
+      visible: LOCATION_SHOWN,
       hidden: ['WEATHER_PROVIDER', 'WEATHER_API_KEY'],
-      textsVisible: ['Location Settings'],
-      textsHidden: [LEAD_LINE, 'Weather'],
+      textsVisible: ['Weather Location'],
+      textsHidden: ['Weather'],
     },
     panel: { kinds: [PANEL_WEATHER_OFF], off: false },
   },
@@ -924,7 +920,7 @@ export const SCENARIOS: Scenario[] = [
     load: {
       // the face has no unit row to hide
       hidden: WEATHER_MARKED.filter((key) => !UNIT_MARKED.includes(key)),
-      textsHidden: [LEAD_LINE, 'Weather', 'Location Settings'],
+      textsHidden: ['Weather', 'Weather Location'],
       notesHidden: [SOURCE_TEXT, PLUGINS_OFF_TEXT],
     },
     panel: { kinds: [PANEL_WEATHER_OFF], off: true },
@@ -1069,7 +1065,7 @@ export const SCENARIOS: Scenario[] = [
     face: 'no-choice-face',
     defines: { PLUGIN_WEATHER: 1 },
     plugins: 'built-in.json',
-    load: { visible: ['LOCATION_USE_GPS', 'LOCATION_GPS_FALLBACK', 'LOCATION_NAME'] },
+    load: { visible: LOCATION_SHOWN },
     absent: [PANEL_SELECTOR],
   },
   {

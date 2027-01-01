@@ -3,8 +3,9 @@
  *
  * The rows are a mode picker and two clocks. The clocks double as the fixed schedule and as the stand in
  * before the weather has brought the sun's times, so nobody has to be asked what happens before it arrives.
- * The keys, the words, and the defaults are the face's, and the values line up with `NightSchedMode` in
- * `core/clock/nightsched.h`, which the watch hands to `night_schedule_active`.
+ * The keys and the defaults are the face's, and the words are shared, worded in the face's noun. The
+ * values line up with `NightSchedMode` in `core/clock/nightsched.h`, which the watch hands to
+ * `night_schedule_active`.
  */
 
 import type { ClayConfigItem, ClayOption, VisibilityCondition } from './types';
@@ -30,42 +31,76 @@ export interface NightScheduleParts<T> {
   end: T;
 }
 
+/** What a face calls one of its looks, such as { one: 'Setup', many: 'Setups' }. */
+export interface NightScheduleNoun {
+  one: string;
+  many: string;
+}
+
+/** The words on the mode picker's choices. */
+interface NightScheduleModes {
+  never: string;
+  sun: string;
+  custom: string;
+}
+
+/** The rows' words: each label and help line, and the mode picker's choices. */
+interface NightScheduleWords {
+  labels: NightScheduleParts<string>;
+  help: NightScheduleParts<string>;
+  modes: NightScheduleModes;
+}
+
+/**
+ * The rows' shared words, with the face's name for its looks: "Swap Day & Night Layouts" over Never, At
+ * Sunset & Sunrise, and At Custom Times, then Night Starts and Night Ends. The wording names both ends of the
+ * swap, since naming only sunset reads as a one-way trip into night with no way back.
+ */
+function nightScheduleWords(noun: NightScheduleNoun): NightScheduleWords {
+  return {
+    labels: { mode: 'Swap Day & Night ' + noun.many, start: 'Night Starts', end: 'Night Ends' },
+    help: {
+      mode: 'Switches between your Day and Night ' + noun.many.toLowerCase() + ' on its own. At Sunset & Sunrise uses your weather source, and the Night Starts and Night Ends times until it has them.',
+      start: 'When to switch to the Night ' + noun.one.toLowerCase() + '. At Sunset & Sunrise uses it too, until the watch has a sunset time.',
+      end: 'When to return to the Day ' + noun.one.toLowerCase() + '. At Sunset & Sunrise uses it too, until the watch has a sunrise time.',
+    },
+    modes: { never: 'Never', sun: 'At Sunset & Sunrise', custom: 'At Custom Times' },
+  };
+}
+
 /** What a face hands `nightScheduleRows`. */
 export interface NightScheduleSetup {
   /** The message keys the watch reads the mode and the two times from. */
   keys: NightScheduleParts<string>;
-  /** Each row's label. */
-  labels: NightScheduleParts<string>;
-  /** Each row's help line. */
-  help: NightScheduleParts<string>;
+  /** What the face calls a look, for the shared words. Left out, a Layout. */
+  noun?: NightScheduleNoun;
   /**
-   * The words on the mode picker's choices. Leave `never` out for a face that turns its night look off some
-   * other way, and the two clocks then show whenever the rows do.
+   * Each row's first value: a mode, and the two times as half-hour steps from midnight, such as 42 for 21:00.
+   * Left out, it is Never from 21:00 to 07:00, so a night look does nothing until the wearer says when.
    */
-  modes: { never?: string; sun: string; custom: string };
-  /** Each row's first value: a mode, and the two times as half-hour steps from midnight, such as 42 for 21:00. */
-  defaults: NightScheduleParts<number>;
-  /** A condition every row also waits on, such as only while some entry holds the Night job. */
-  visibleWhen?: VisibilityCondition;
+  defaults?: NightScheduleParts<number>;
 }
 
+/** Never, from 21:00 to 07:00. */
+const DEFAULTS: NightScheduleParts<number> = { mode: NIGHT_MODE.never, start: 42, end: 14 };
+
 /**
- * The mode picker and the two clocks, in the order they appear, ready to go in a section.
+ * The mode picker and the two clocks, in the order they appear, ready to go in a section. The clocks show only
+ * while the mode is not Never, since they mean nothing then.
  *
- * @param setup The face's keys, words, and defaults.
+ * @param setup The face's keys, its noun, and its defaults.
  * @return The three rows.
  */
 export function nightScheduleRows(setup: NightScheduleSetup): ClayConfigItem[] {
-  const { keys, labels, help, modes, defaults, visibleWhen } = setup;
+  const { labels, help, modes } = nightScheduleWords(setup.noun || { one: 'Layout', many: 'Layouts' });
+  const { keys } = setup;
+  const defaults = setup.defaults || DEFAULTS;
   const options: ClayOption[] = [
-    ...(modes.never === undefined ? [] : [{ label: modes.never, value: NIGHT_MODE.never }]),
+    { label: modes.never, value: NIGHT_MODE.never },
     { label: modes.sun, value: NIGHT_MODE.sun },
     { label: modes.custom, value: NIGHT_MODE.custom },
   ];
-  // with Never on offer the clocks mean nothing while it is picked
-  const notNever: VisibilityCondition | null = modes.never === undefined ? null : { key: keys.mode, in: [NIGHT_MODE.sun, NIGHT_MODE.custom] };
-  const clockRules = [visibleWhen, notNever].filter((rule): rule is VisibilityCondition => Boolean(rule));
-  const clockShows = clockRules.length > 1 ? { visibleWhen: clockRules } : clockRules.length === 1 ? { visibleWhen: clockRules[0] } : {};
+  const notNever: VisibilityCondition = { key: keys.mode, in: [NIGHT_MODE.sun, NIGHT_MODE.custom] };
   const clock = (part: 'start' | 'end'): ClayConfigItem => ({
     type: 'select',
     messageKey: keys[part],
@@ -73,7 +108,7 @@ export function nightScheduleRows(setup: NightScheduleSetup): ClayConfigItem[] {
     defaultValue: defaults[part],
     options: [...HALF_HOURS],
     description: help[part],
-    ...clockShows,
+    visibleWhen: notNever,
   });
 
   return [
@@ -84,7 +119,6 @@ export function nightScheduleRows(setup: NightScheduleSetup): ClayConfigItem[] {
       defaultValue: defaults.mode,
       options,
       description: help.mode,
-      ...(visibleWhen ? { visibleWhen } : {}),
     },
     clock('start'),
     clock('end'),

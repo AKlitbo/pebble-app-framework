@@ -58,8 +58,6 @@ interface Props<T> {
   sizes: PaletteSize[];
   size: string;
   pickSize: (key: string) => void;
-  /** What the tabs are for a screen reader, Panel size unless given. */
-  sizesLabel?: string;
   chips: PaletteChip[];
   chip: string;
   pickChip: (name: string) => void;
@@ -105,22 +103,26 @@ export function TilePalette<T>(props: Props<T>) {
         </div>
       )}
 
-      <div class="palette-sizes" data-part="palette-sizes" role="group" aria-label={props.sizesLabel || 'Panel size'}>
-        {props.sizes.map((each) => (
-          <button key={each.key} type="button" class={'palette-size' + (each.key === props.size ? ' is-picked' : '')} data-part="size-tab" aria-pressed={each.key === props.size} onClick={() => props.pickSize(each.key)}>
-            {each.label}
-            {each.span !== undefined && <span class="palette-size-key">{each.span}</span>}
-          </button>
-        ))}
-      </div>
-      <div class="palette-box">
+      {/* a face with panels of one size has no tabs, and an empty strip would still be a group a screen reader stops on */}
+      {props.sizes.length > 0 && (
+        <div class="palette-sizes" data-part="palette-sizes" role="group" aria-label="Panel size">
+          {props.sizes.map((each) => (
+            <button key={each.key} type="button" class={'palette-size' + (each.key === props.size ? ' is-picked' : '')} data-part="size-tab" aria-pressed={each.key === props.size} onClick={() => props.pickSize(each.key)}>
+              {each.label}
+              {each.span !== undefined && <span class="palette-size-key">{each.span}</span>}
+            </button>
+          ))}
+        </div>
+      )}
+      <div class="palette-box" data-part="tab-box">
         <div class="palette-chips" role="group" aria-label="Kind of panel">
           {props.chips.map((chip) => (
             <button key={chip.name} type="button" class="palette-chip" data-part="chip" aria-pressed={chip.name === props.chip} onClick={() => props.pickChip(chip.name)}>
+              {/* a chip with neither leaves the slot off, since the chip's gap around an empty one pushes the label off centre */}
               {chip.iconSvg ? (
                 <svg class="palette-chip-icon" viewBox="0 0 24 24" aria-hidden="true" style={{ color: chip.name === props.chip ? undefined : chip.iconColor }} dangerouslySetInnerHTML={{ __html: chip.iconSvg }} />
               ) : (
-                <span aria-hidden="true">{chip.icon}</span>
+                chip.icon && <span aria-hidden="true">{chip.icon}</span>
               )}
               <span>{chip.label}</span>
               {chip.count && chip.count.value > 0 && (

@@ -20,20 +20,27 @@ import { WEATHER_KEYS } from '../weather/feature';
 import type { ClayConfigItem } from '../clay/types';
 import type { SettlePages, WrittenProviders } from './narrow';
 
-// the builder's weather lead line, which sits right above the Data Source select
-const LEAD_LINE = 'Choose where your watch pulls its weather data. Open-Meteo works right out of the box with no setup required.';
+// a face's own line about choosing a source, marked as the Data Source's lead line
+const LEAD_LINE = 'Choose where your watch pulls its weather data.';
 
-/** A page built the way a face with the builder's weather and location sections builds it. */
+/**
+ * A page built the way a face with the builder's weather and location sections builds it, with a lead
+ * line of its own over the Data Source.
+ */
 function builderPage(): ClayConfigItem[] {
+  const weather = weatherSection({ weather: {}, temperature: {} }) as ClayConfigItem;
+
+  weather.items?.splice(1, 0, { type: 'text', defaultValue: LEAD_LINE, pluginSourceLead: 'WEATHER_PROVIDER' });
+
   return [
     heading('Face'),
     locationSection({ location: {} }) as ClayConfigItem,
-    weatherSection({ weather: {}, temperature: {} }) as ClayConfigItem,
+    weather,
     { type: 'submit', defaultValue: 'Save' },
   ];
 }
 
-/** The builder's page for a face with weather and no temperature unit, so the picker and its lead line are all the Weather card holds. */
+/** The builder's page for a face with weather and no temperature unit, so the picker and its key row are all the Weather card holds. */
 function noUnitPage(): ClayConfigItem[] {
   return [
     heading('Face'),
@@ -123,7 +130,7 @@ describe('narrow with custom providers', () => {
     const result = rowWithKey(providers.narrow(builderPage()), 'WEATHER_PROVIDER')?.options;
 
     expect(result).toEqual([
-      { label: 'Open-Meteo (Free, No Key Required)', value: 'openmeteo' },
+      { label: 'Open-Meteo (Free, No Key)', value: 'openmeteo' },
       { label: 'WeatherAPI.com', value: 'weatherapi' },
     ]);
   });
@@ -200,7 +207,7 @@ describe('narrow with the plugin alone', () => {
 
     expect(['WEATHER_PROVIDER', 'WEATHER_API_KEY', 'WEATHER_TEMPERATURE_UNIT', 'LOCATION_USE_GPS', 'LOCATION_GPS_FALLBACK', 'LOCATION_NAME'].filter((key) => rowWithKey(result, key))).toEqual([]);
     expect(textsOf(result)).not.toContain(LEAD_LINE);
-    expect(textsOf(result)).not.toContain('Location Settings');
+    expect(textsOf(result)).not.toContain('Weather Location');
   });
 
   /** The plugin source page puts the kind's notes after the anchor, so one left anywhere else puts them far from the weather rows. */
@@ -482,7 +489,7 @@ describe('page', () => {
 
     const result = cardsOf(providers.page(providers.narrow(noUnitPage())));
 
-    expect(result).toEqual(['Location Settings']);
+    expect(result).toEqual(['Weather Location']);
   });
 
   /** A plugin only kind with plugins off gets no note after its anchor, so taking the anchor off empties the Weather card. */

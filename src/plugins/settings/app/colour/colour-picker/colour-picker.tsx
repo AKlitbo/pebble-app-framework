@@ -100,11 +100,11 @@ export function ColourPicker<K extends string>({ title, channels, values, first,
       holdOnTapOutside={hasStaged(picker.staged, values)}
       foot={
         <>
-          <button type="button" class="colour-picker-button" onClick={onClose}>
+          <button type="button" class="colour-picker-button" data-part="button" onClick={onClose}>
             Cancel
           </button>
           {!applyOnTap && (
-            <button type="button" class="colour-picker-button is-primary" onClick={apply}>
+            <button type="button" class="colour-picker-button is-primary" data-part="button-primary" onClick={apply}>
               Apply
             </button>
           )}
@@ -116,29 +116,29 @@ export function ColourPicker<K extends string>({ title, channels, values, first,
           nothing left to reset it only looks disabled, so the focus stays on it after a press */}
       {unsetLabel && channels.length > 1 && (
         <div class="colour-picker-all">
-          <button type="button" class="colour-picker-reset" aria-disabled={allReset(picker.staged)} onClick={picker.reset}>
+          <button type="button" class="colour-picker-reset" data-part="reset-button" aria-disabled={allReset(picker.staged)} onClick={picker.reset}>
             Reset All to {unsetLabel}
           </button>
         </div>
       )}
       {channels.length > 1 && (
-        <div class={'colour-picker-channels' + (channels.length > 4 ? ' is-five' : '')} role="group" aria-label="Colour to edit">
+        <div class={'colour-picker-channels' + (channels.length > 4 ? ' is-five' : '')} data-part="colour-tabs" role="group" aria-label="Colour to edit">
           {tabs.map((tab) => (
-            <button key={tab.key} type="button" class="colour-picker-channel" aria-pressed={tab.key === picker.channel} aria-label={tab.label + ', ' + tab.name} onClick={() => picker.setChannel(tab.key)}>
+            <button key={tab.key} type="button" class="colour-picker-channel" data-part="colour-tabs-tab" aria-pressed={tab.key === picker.channel} aria-label={tab.label + ', ' + tab.name} onClick={() => picker.setChannel(tab.key)}>
               <span class={'colour-picker-chip' + (tab.css ? '' : ' is-unset')} style={tab.css ? { background: tab.css } : undefined} aria-hidden="true" />
               {tab.label}
             </button>
           ))}
         </div>
       )}
-      <div class={channels.length > 1 ? 'colour-picker-box' : undefined}>
+      <div class={channels.length > 1 ? 'colour-picker-box' : undefined} data-part={channels.length > 1 ? 'tab-box' : undefined}>
         <div class="colour-picker-picked">
           <span class="colour-picker-name" aria-live="polite">
             {channels.length > 1 && <span class="colour-picker-name-channel">{label}: </span>}
             {pickedName(swatches, picker.staged[picker.channel])}
           </span>
           {unsetLabel && channels.length === 1 && (
-            <button type="button" class="colour-picker-reset" aria-disabled={allReset(picker.staged)} onClick={picker.reset}>
+            <button type="button" class="colour-picker-reset" data-part="reset-button" aria-disabled={allReset(picker.staged)} onClick={picker.reset}>
               Reset to {unsetLabel}
             </button>
           )}

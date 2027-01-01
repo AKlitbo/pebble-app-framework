@@ -9,11 +9,15 @@
  * A panel's view also carries the caption the phone sends under each gauge. It follows the phone's own rule,
  * since the editor's tags count the watch's caption lines from it and a caption the phone never sends would
  * hide a field the watch draws.
+ *
+ * The settings site has no phone, so its stand in complications have to let a panel be placed and draw as a
+ * number with no reading.
  */
 
 import { describe, expect, test } from 'vitest';
 import type { PanelCatalogue } from '../../../../ts/readings/plugin-panels';
-import { panelView, stampChange, pickStamp, restamped, withoutStamps } from './plugin-view';
+import { standInCatalogue } from '../host/browser-host';
+import { isAssigned, panelView, stampChange, pickStamp, restamped, withoutStamps } from './plugin-view';
 import type { LibraryPanel } from './plugin-view';
 import type { FieldGauge, PanelDef } from '../../../../ts/readings/plugin-panels';
 import type { NumberKind } from '../../../../ts/plugin-sources/plugin-copy';
@@ -341,5 +345,25 @@ describe('panelView positions', () => {
     const result = panelView(panelAt('#4'), catalogue, CHARS);
 
     expect(result.fields[0].value).toBe('--');
+  });
+});
+
+describe('standInCatalogue', () => {
+  /** An unassigned complication cannot be placed, so without a stand in the site could never place one. */
+  test('lets every complication be placed', () => {
+    const catalogue = standInCatalogue();
+
+    const result = [1, 2, 3, 4, 5].map((number) => isAssigned(catalogue, number));
+
+    expect(result).toEqual([true, true, true, true, true]);
+  });
+
+  /** A complication panel showing a made up reading would read as what the watch will show. */
+  test('draws a complication panel with its number and no reading', () => {
+    const panel: PanelDef = { id: 'p2', name: 'Complication 2', size: '1x2', style: 'rows', header: 'name', ownText: '', colours: { accent: 'theme', value: 'theme', icon: 'theme', sub: 'theme', background: 'theme' }, complication: 2 };
+
+    const result = panelView(panel, standInCatalogue(), { label: "[A-Z0-9 /.'+:-]", digitGroup: ',' }).fields[0];
+
+    expect([result.label, result.value]).toEqual(['COMPLICATION 2', '--']);
   });
 });

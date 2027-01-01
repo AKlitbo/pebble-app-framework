@@ -9,6 +9,21 @@ Each page follows one piece of the framework from end to end: what it does for a
 * **`src/ts/`:** the phone side, with the settings page, the PebbleKit JS runtime, and the weather, stock, and calendar features.
 * **`src/plugins/`:** what a face opts into by listing it in `paf.config.json`, such as the icon and background generators and the dev harness. The `code-style` plugin is lint and format only, so it has no page here.
 
+## What's Where in a Face
+
+A face built on the framework keeps its parts in the same folders, with the paths from the face's own folder:
+
+| Folder | What It Holds |
+| :-- | :-- |
+| `src/c/` | the watch app |
+| `src/pkjs/` | the phone companion, with the list of the face's settings in `config.ts` |
+| `src/settings-app/` | the settings web app, for a face with [its own settings page](own-settings-page.md) |
+| `src/data/` | data the watch, the phone, and the settings app share |
+| `resources/` | the watch's pictures and fonts |
+| `tools/` | the generators the build runs |
+
+A family keeps what its faces share under `core/` in the same shape, such as `core/settings-app/` for a settings app its faces build on.
+
 ## Where to Start
 
 [How the Stores Work](stores.md), [The Engine](engine.md), and [The Life of a Setting](life-of-a-setting.md) cover what every face does: read data, draw it, and take settings.

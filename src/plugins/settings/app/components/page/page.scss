@@ -65,9 +65,12 @@
 }
 
 // the solid block holds the back arrow before the title, both in the block's own colours
+// a long title shrinks the block rather than run out past the bar
 .page-label {
   @include header-label;
 
+  flex: 0 1 auto;
+  min-width: 0;
   padding: 0 14px 0 0;
 }
 
@@ -105,9 +108,14 @@
   }
 }
 
+// a title too long for the bar ends in an ellipsis rather than being cut partway through a letter
 .page-title {
+  min-width: 0;
   margin: 0;
+  overflow: hidden;
   font: inherit;
+  white-space: nowrap;
+  text-overflow: ellipsis;
   outline: none;
 }
 

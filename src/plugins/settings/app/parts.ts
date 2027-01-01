@@ -18,9 +18,16 @@ export const PARTS = [
   'library-name',
   'library-jobs',
   'library-caret',
-  // the library sheet's Replace With groups
+  // the strip under the top bar while the watch is out of reach or a save was refused, with its tone as data-tone
+  'status-alert',
+  // the library sheet's tabs for each entry, and its Replace With groups
+  'library-tab',
   'starter-heading',
   'starter-help',
+  // the frame, which is also home's column, the column each page draws in, and a pushed page's back button
+  'app',
+  'page-column',
+  'page-back',
   // a section card and a pushed page's head
   'section',
   'section-head',
@@ -31,6 +38,7 @@ export const PARTS = [
   'page-label',
   // the bottom bar
   'tab-bar',
+  'tab-strip',
   'tab',
   'tab-number',
   'tab-icon',
@@ -41,19 +49,23 @@ export const PARTS = [
   'chip',
   'select',
   'text-field',
-  'colour-swatch',
   'reset-button',
   'search-button',
   'switch',
   'switch-track',
   'switch-word',
-  // a settings row's own pieces
+  'more-button',
+  'tick',
+  'tick-box',
+  // a settings row's own pieces, with the place a location row holds
   'row-name',
   'row-heading',
   'row-link',
-  // the tile palette and picture cards
+  'picked-place',
+  // the tile palette and picture cards, and the box under any strip of tabs
   'palette-sizes',
   'size-tab',
+  'tab-box',
   'tile',
   'tile-name',
   'tile-picked',
@@ -63,14 +75,16 @@ export const PARTS = [
   'size-tabs-mark',
   'flag',
   'flag-track',
-  'flag-name',
-  'flag-note',
-  // the Plugins & Complications page's tabs, and the plugin editor's size chips and header text chips
+  // the Plugins & Complications page's tabs, and the plugin editor's size chips, header text chips, and foot
   'area-tabs',
   'area-tabs-tab',
   'size-chip',
   'size-chip-key',
   'header-chip',
+  'editor-foot',
+  // the colour picker's tabs, and the picture cards
+  'colour-tabs',
+  'colour-tabs-tab',
   'picture-card',
   'picture-card-shot',
   'picture-card-name',

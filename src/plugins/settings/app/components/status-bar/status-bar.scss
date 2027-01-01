@@ -2,12 +2,15 @@
 @use 'page' as *;
 @use 'controls' as *;
 
+// every part of the row stretches to its tallest, which is usually the pill, so a skin that sets a taller
+// pill gets Undo, Redo, and the save state at that height too. the padding fits a 44px row in the bar's
+// 52px with its 1px edge along the foot
 .status-bar {
   display: flex;
-  align-items: center;
+  align-items: stretch;
   gap: 4px;
-  height: $status-height;
-  padding: 0 8px;
+  min-height: $status-height;
+  padding: ($status-height - 1px - $target) * 0.5 8px;
   box-sizing: border-box;
   background: $card;
   border-bottom: 1px solid $line;
@@ -22,7 +25,7 @@
   align-items: center;
   flex: 1;
   min-width: 0;
-  height: $target;
+  min-height: $target;
   padding: 0 10px;
   background: $inset;
   border: 1px solid $line-control;
@@ -85,7 +88,7 @@
 
   flex: none;
   width: $target;
-  height: $target;
+  min-height: $target;
   background: $raise;
   border: 1px solid $line-control;
   color: $ink;
@@ -100,10 +103,15 @@
   }
 }
 
-// how the save stands, in a small solid block with no edge, so it reads as a label beside the edged buttons
+// how the save stands, in a solid block with no edge, so it reads as a label beside the edged buttons
 // rather than one more to tap. it is wide enough for its longest words, so the layout's button does not
-// twitch as the save comes and goes
+// twitch as the save comes and goes. its words sit in the middle of the row's height, and the gap puts
+// back the space before the tick, which the flex row drops
 .status-bar-save {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3em;
   flex: none;
   min-width: 80px;
   margin-left: $space-1;
@@ -111,8 +119,7 @@
   box-sizing: border-box;
   font-size: $text-small;
   font-weight: 700;
-  line-height: 28px;
-  text-align: center;
+  line-height: 1.2;
   white-space: nowrap;
 
   &.is-ok,
@@ -124,12 +131,12 @@
   // offline is a warning, since the page keeps trying. red is kept for a save the watch refused
   &.is-warning {
     background: $warn;
-    color: $page;
+    color: $on-warn;
   }
 
   &.is-danger {
     background: $danger-ink;
-    color: $page;
+    color: $on-danger;
   }
 }
 
@@ -141,7 +148,8 @@
   gap: $space-3;
   margin: 0;
   padding: 6px 8px;
-  background: $page;
+  // the strip covers what scrolls under the bars, so it falls back on the page rather than on nothing
+  background: var(--sa-strip, #{$page});
   border-left: 4px solid $warn;
   border-bottom: 1px solid $warn;
   color: $ink-2;

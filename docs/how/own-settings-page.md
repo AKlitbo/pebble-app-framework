@@ -14,7 +14,7 @@ A face names its page in its `pebble.appinfo.json`. The paths are from the face'
 
 ```json
 "settingsPage": {
-  "entry": "src/settings/page.ts",
+  "entry": "src/settings-app/page.ts",
   "assets": { "thumbs": "resources/thumbnails", "round": "resources/round", "face.png": "resources/face.png" },
   "plugins": "../tools/page-plugins.ts",
   "tsconfig": "../config/tsconfig.settings.json"

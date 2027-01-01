@@ -1,6 +1,6 @@
 /**
- * The pages' logic: which page is on top, an entry in the browser's history for each step down from the
- * home page, so the phone's own back closes the top one as the back arrow does, where the focus goes as
+ * The pages' logic: which page is on top, an entry in the browser's history for each step up from the page
+ * the app opens on, so the phone's own back closes the top one as the back arrow does, where the focus goes as
  * pages come and go, and a check before a page pushed over the others closes, such as an editor, so a draft
  * that cannot be kept yet holds it open.
  */
@@ -31,21 +31,29 @@ export function pageTop(page: string | null, cover: string | null): PageTop {
 }
 
 /**
- * How many pages are open over home. Every page on the bottom bar is one step, so a tab tap from one page to
- * another stays at the same depth. A pushed page opened from its tab's page is a page over that one. Opened
- * from home it stands in its tab's place, so back goes straight home.
+ * How many pages are open over the page the app opens on, home unless the face names a tab's page. Every
+ * other page on the bottom bar, home among them, is one step over it, so a tab tap from one to another stays
+ * at the same depth. A pushed page opened from its tab's page is a page over that one. Opened from home it
+ * stands in its tab's place one step over home, so back goes straight home.
  *
- * @param page Whether a page is open.
+ * @param page Whether a page other than the one the app opens on is open, home among them.
  * @param covered Whether a page is pushed over it.
  * @param overPage Whether the pushed page opened from its tab's page rather than home.
- * @return How many backs it takes to reach home.
+ * @param homeOver Whether home is a step over the page the app opens on, for a face that opens on a tab's page.
+ * @return How many backs it takes to reach the page the app opens on.
  */
-export function pageDepth(page: boolean, covered: boolean, overPage: boolean): number {
-  if (!page) {
-    return 0;
+export function pageDepth(page: boolean, covered: boolean, overPage: boolean, homeOver = false): number {
+  const under = page ? 1 : 0;
+
+  if (!covered) {
+    return under;
   }
 
-  return covered && overPage ? 2 : 1;
+  if (overPage) {
+    return under + 1;
+  }
+
+  return homeOver ? 2 : 1;
 }
 
 /**
@@ -105,13 +113,13 @@ export function usePageFocus(top: PageTop): void {
 
 /**
  * When this load of the page began, which tags its own history entries. A reload keeps the entries the last
- * load pushed while its count starts again at home.
+ * load pushed while its count starts again at the page it opens on.
  */
 const LOAD = Date.now();
 
 /**
- * How deep a history entry is. An entry another load pushed counts as home, since its pages went with
- * that load. Read as its own depth, a reload's first sheet would push an entry as deep as the one under it, and
+ * How deep a history entry is. An entry another load pushed counts as the page the app opens on, since its
+ * pages went with that load. Read as its own depth, a reload's first sheet would push an entry as deep as the one under it, and
  * the back that should close the sheet would land on a depth already counted.
  */
 function depthOf(state: unknown): number {

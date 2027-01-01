@@ -40,8 +40,6 @@ export interface AppSetup<F, C extends { type: string }> {
   name: string;
   /** The row types on the folded page the face draws or keeps itself, such as its builders. */
   keptTypes: string[];
-  /** Whether a text row with no words still gets a row, for a face that draws one on purpose. Left out, it gets none. */
-  keepBlankText?: boolean;
   /**
    * Whether the face has Plugin panels, so the page reads the phone's plugins before it opens. The catalogue's
    * `plugins` list is only filled when this is true.
@@ -90,7 +88,7 @@ export async function startSettingsApp<F, C extends { type: string }>(setup: App
 
   const opened = await opening;
   const model = setup.model(opened.platform);
-  const page = readPage(opened.page, opened.platform, setup.keptTypes, { keepBlankText: setup.keepBlankText });
+  const page = readPage(opened.page, opened.platform, setup.keptTypes);
   const catalogue = setup.plugins ? await host.readCatalogue() : EMPTY_CATALOGUE;
   const read = model.read(opened.values, page, opened.platform, catalogue);
   const doc = { settings: readSettings(page, opened.values), face: read.face };

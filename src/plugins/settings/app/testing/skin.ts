@@ -22,22 +22,32 @@ export interface ContrastPair {
   min?: number;
 }
 
-/** Text the shell draws, and the grounds it draws it on. */
+/**
+ * Text the shell draws, and the grounds it draws it on. The page itself carries no words, so a skin can set it
+ * to any colour that keeps the accent's edge in view. Words that sit on the page rather than on a card take
+ * the strip's ground.
+ */
 const TEXT_PAIRS: ContrastPair[] = [
-  ...['ink', 'ink-2', 'ink-muted'].flatMap((ink) => ['page', 'card', 'panel'].map((ground) => ({ ink, ground }))),
+  ...['ink', 'ink-2', 'ink-muted'].flatMap((ink) => ['strip', 'card', 'panel'].map((ground) => ({ ink, ground }))),
   { ink: 'on-accent', ground: 'accent' },
-  { ink: 'accent', ground: 'page' },
-  { ink: 'accent-ink', ground: 'page' },
+  // a pushed page's header block, with its back button, sits on the page, so its edge has to show there
+  { ink: 'accent', ground: 'page', min: 3 },
   { ink: 'accent-ink', ground: 'card' },
   { ink: 'danger-ink', ground: 'card' },
+  // the strip under the top bar and the editor's readings bar, amber while near the limit and red once full
+  { ink: 'warn', ground: 'strip' },
+  { ink: 'danger-ink', ground: 'strip' },
   // the save state's block
   { ink: 'ink-2', ground: 'raise' },
-  { ink: 'page', ground: 'warn' },
-  { ink: 'page', ground: 'danger-ink' },
+  { ink: 'on-warn', ground: 'warn' },
+  { ink: 'on-danger', ground: 'danger-ink' },
 ];
 
 /** A field's or an outlined button's edge, on each fill it sits on. */
-const EDGE_PAIRS: ContrastPair[] = ['page', 'card', 'panel', 'inset'].map((ground) => ({ ink: 'line-control', ground, min: 3 }));
+const EDGE_PAIRS: ContrastPair[] = ['strip', 'card', 'panel', 'inset'].map((ground) => ({ ink: 'line-control', ground, min: 3 }));
+
+/** The tokens the shell leaves unset, by what shows through in their place. */
+const UNSET: SkinColours = { strip: 'var(--sa-page)' };
 
 /** The shell's own stylesheet, whose first :root block holds the default of every token. */
 const APP_SCSS = path.join(import.meta.dirname, '..', 'app.scss');
@@ -110,7 +120,7 @@ function ratioOf(first: number[], second: number[]): number {
  * @return One line for each pair under its minimum, empty when every pair reads.
  */
 export function checkSkin(skin: SkinColours, pairs: ContrastPair[] = []): string[] {
-  const tokens = { ...defaultTokens(), ...skin };
+  const tokens = { ...UNSET, ...defaultTokens(), ...skin };
   const colourOf = (name: string) => (name.startsWith('#') ? name : `var(--sa-${name})`);
 
   return [...TEXT_PAIRS, ...EDGE_PAIRS, ...pairs].flatMap(({ ink, ground, min = 4.5 }) => {

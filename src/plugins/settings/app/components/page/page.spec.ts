@@ -4,7 +4,8 @@
  * The phone's back has to mean "where I just was". Each page on the bottom bar is one step over home, so a
  * tab tap from one page to another adds no step, and one back from any of them lands home. A page pushed over
  * the others from home stands in its tab's place, so one back returns home. Pushed from its tab's page it is
- * a page over that one, so one back returns to the page.
+ * a page over that one, so one back returns to the page. A face that opens on a tab's page counts from that
+ * page instead, with home one step over it.
  */
 
 import { describe, expect, test } from 'vitest';
@@ -19,6 +20,18 @@ describe('pageDepth', () => {
     ['the editor opened from its page', true, true, true, 2],
   ])('counts %s', (_, page, editing, fromArea, expected) => {
     const result = pageDepth(page, editing, fromArea);
+
+    expect(result).toBe(expected);
+  });
+
+  /** On a face that opens on Look, a back from the editor opened from the builder would land on Look rather than the builder. */
+  test.each([
+    ['the page it opens on', false, false, false, 0],
+    ['home', true, false, false, 1],
+    ['the editor opened from the builder', true, true, false, 2],
+    ['the editor opened from its page', true, true, true, 2],
+  ])('counts %s on a face that opens on a tab\'s page', (_, page, editing, fromArea, expected) => {
+    const result = pageDepth(page, editing, fromArea, true);
 
     expect(result).toBe(expected);
   });

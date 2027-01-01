@@ -4,11 +4,12 @@
  *
  * The crops folder holds one folder a variant, each with one crop a picture under the same file name. For every
  * picture a set's first shot folder holds, this decodes a mask for each set that has its shots, paints it in
- * each reference look, and keeps it only when every pixel matches the shots. A picture that fails either way is
- * listed as plain and keeps its shots. Then it writes into the output folder the face's scheme module names:
+ * each reference look, and keeps it only when every pixel matches the shots. A picture that fails either way
+ * stops the run before anything is written, with every such picture named and why it failed, so a mask set never
+ * goes out with a picture missing. Then it writes into the output folder the face's scheme module names:
  *
  *   <set>/<picture>.png   each set's masks, one folder a set
- *   masks.json            the formulas, the formula each mask index stands for, and the plain pictures
+ *   masks.json            the formulas, and the formula each mask index stands for
  *   the reference shots   each variant in the folder the scheme names, so the masks and the shots they are
  *                         checked against always come from one shoot
  *
@@ -91,12 +92,13 @@ async function decodeChecked<Formula, Look>(scheme: MaskScheme<Formula, Look>, p
  * @param scheme The face's scheme.
  * @param crops The folder the mask walk's shots were cropped into.
  * @param out The folder the masks, masks.json, and the reference shots go in.
- * @return The index written to masks.json.
+ * @return The index written to masks.json. A picture that does not decode, or whose mask does not paint its
+ *   reference shots back, throws with each such picture named and why, and nothing is written.
  */
 export async function writeMasks<Formula, Look>(scheme: MaskScheme<Formula, Look>, crops: string, out: string): Promise<MaskIndex> {
   const palettes = scheme.palettes();
   const sets = Object.entries(scheme.sets);
-  const plain: string[] = [];
+  const failed: string[] = [];
   const masks: Record<string, Mask> = {};
 
   // the first set's pictures, and any picture only a later set has shots of
@@ -114,8 +116,7 @@ export async function writeMasks<Formula, Look>(scheme: MaskScheme<Formula, Look
       const result = await decodeChecked(scheme, palettes, crops, file, set, looks);
 
       if (typeof result === 'string') {
-        plain.push(`${folder}/${file}`);
-        console.log(`   plain ${folder}/${file}: ${result}`);
+        failed.push(`${folder}/${file}: ${result}`);
         continue;
       }
 
@@ -123,7 +124,11 @@ export async function writeMasks<Formula, Look>(scheme: MaskScheme<Formula, Look
     }
   }
 
-  const index = indexMasks(masks, plain);
+  if (failed.length > 0) {
+    throw new ToolError(`no mask written, since these pictures did not decode or paint their shots back:\n${failed.map((line) => `   ${line}`).join('\n')}`);
+  }
+
+  const index = indexMasks(masks);
 
   for (const [folder] of sets) {
     fs.rmSync(path.join(out, folder), { recursive: true, force: true });
@@ -199,7 +204,7 @@ async function run(face: string, args: string[]): Promise<void> {
 
   const index = await writeMasks(faceMasks.scheme, path.resolve(crops), faceMasks.out);
 
-  console.log(`${Object.keys(index.files).length} masks, ${index.formulas.length} formulas, ${index.plain.length} plain`);
+  console.log(`${Object.keys(index.files).length} masks, ${index.formulas.length} formulas`);
 }
 
 if (isMainScript(import.meta)) {

@@ -17,10 +17,16 @@
 
 import { readPlace } from '../../../../ts/pkjs/place';
 import { byteLength } from '../../../../ts/pkjs/wire';
+import { readLibraryState } from '../../../../ts/readings/panel-records';
+import { IMPORT_BYTES_MAX, IMPORT_PANELS_MAX, LIBRARY_MAX, PANELS_FORMAT, PANELS_VERSION } from '../../../../ts/readings/plugin-panels';
 import type { PanelCatalogue, SlotAssignment } from '../../../../ts/readings/plugin-panels';
+import type { Noun } from '../library/role-library';
 import type { Page, Row } from '../rows/page';
+import { writeDoc } from '../store/doc';
 import type { Doc } from '../store/doc';
+import { readSettings } from '../store/values';
 import type { SettingValue } from '../store/values';
+import type { FaceModel } from '../types';
 import { joinNames } from '../words';
 
 /** What the file says it is. */
@@ -39,6 +45,17 @@ export type BackupFrom = 'phone' | 'browser';
 export interface BackupApp {
   uuid: string;
   name: string;
+}
+
+/**
+ * The face a backup belongs to, from the name and uuid its `SettingsEntry` carries.
+ *
+ * @param name The face's name.
+ * @param uuid The face's uuid.
+ * @return The app a backup carries.
+ */
+export function backupApp(name: string, uuid: string): BackupApp {
+  return { uuid, name };
 }
 
 /** The file as it is written. */
@@ -123,7 +140,8 @@ export interface BackupModel<F> {
    */
   holdsValue?(key: string, value: SettingValue): boolean | undefined;
   /**
-   * Reads values the way a fresh open reads the phone's settings, kept to what this watch can show.
+   * Reads values the way a fresh open reads the phone's settings, kept to what this watch can show. Left out,
+   * the face's model reads them as the page opens them, and its opening line is the first group's note.
    *
    * @param values The values as the backup would leave them.
    * @param page The page as the phone folded it.
@@ -131,15 +149,45 @@ export interface BackupModel<F> {
    * @param catalogue The phone's plugins, or null.
    * @return The Doc, and a note for each group on what was left out.
    */
-  read(values: Record<string, unknown>, page: Page, platform: string, catalogue: PanelCatalogue | null): { doc: Doc<F>; notes: Record<string, string> };
+  read?(values: Record<string, unknown>, page: Page, platform: string, catalogue: PanelCatalogue | null): { doc: Doc<F>; notes: Record<string, string> };
   /**
-   * What a Doc saves, so an import that changes nothing pushes no undo step.
+   * What a Doc saves, so an import that changes nothing pushes no undo step. Left out, it is what a save
+   * writes through the face's model.
    *
    * @param doc The Doc.
    * @param last The handout the next save starts from.
    * @return The values by key.
    */
-  write(doc: Doc<F>, last: SlotAssignment | null): Record<string, SettingValue>;
+  write?(doc: Doc<F>, last: SlotAssignment | null): Record<string, SettingValue>;
+}
+
+/** A face's backup with the read and the write an import runs. */
+export type FullBackup<F> = BackupModel<F> & Required<Pick<BackupModel<F>, 'read' | 'write'>>;
+
+/** What a backup's read and write fall back on: the face's own model. */
+export interface BackupFace<F> {
+  read(values: Record<string, unknown>, page: Page, platform: string, catalogue: PanelCatalogue | null): { face: F; toast?: { text: string } | null };
+  write: FaceModel<F, never>['write'];
+}
+
+/**
+ * A face's backup with the read and the write it leaves out taken from its model. The read opens the values
+ * as the page opens the phone's, with the opening line as the first group's note, and the write is what a
+ * save writes.
+ *
+ * @param backup The face's backup.
+ * @param model The face's model.
+ * @return The backup with both.
+ */
+export function backupWith<F>(backup: BackupModel<F>, model: BackupFace<F>): FullBackup<F> {
+  const read: FullBackup<F>['read'] = (values, page, platform, catalogue) => {
+    const opened = model.read(values, page, platform, catalogue);
+    const first = backup.groups[0];
+
+    return { doc: { settings: readSettings(page, values), face: opened.face }, notes: first && opened.toast ? { [first.id]: opened.toast.text } : {} };
+  };
+
+  return { ...backup, read: backup.read || read, write: backup.write || ((doc, last) => writeDoc(model, doc, last).values) };
 }
 
 /** A group as the backup files it: an id, the words the card shows, and the keys it holds on this page. */
@@ -337,6 +385,103 @@ export function readBackup<F>(model: Pick<BackupModel<F>, 'groups' | 'otherForma
   };
 }
 
+/** The words for plugin panels pasted where a backup goes, for a face's `otherFormat`. */
+export const PANELS_NOT_A_BACKUP = 'This is plugin panels, not a settings backup. Import them with Import Panels on the Plugins page.';
+
+/**
+ * The most bytes a backup's Plugin panel library can run to. A backup replaces the whole library, so it takes
+ * the panels a library holds, at the panel import's allowance of bytes for each. That allowance is past what
+ * the biggest panel the page lets a wearer make takes, so a full library of the biggest panels still fits.
+ */
+export const LIBRARY_BYTES_MAX = (IMPORT_BYTES_MAX / IMPORT_PANELS_MAX) * LIBRARY_MAX;
+
+/**
+ * The most bytes a pasted backup can run to, for a face whose backup holds a Plugin panel library, checked
+ * before it is read. The library is the biggest part by far, and as text inside the file each of its quotes
+ * takes a backslash, so it counts twice. The looks and the settings run to a few KB between them, and the
+ * rest is headroom.
+ */
+export const BACKUP_BYTES_MAX = 2 * LIBRARY_BYTES_MAX + 32 * 1024;
+
+/** What `libraryError` checks. */
+export interface LibraryCheck {
+  /** The face's name, for a library from a newer one. */
+  name: string;
+  /** The library's text as the backup's group holds it, or undefined when it holds none. */
+  library: SettingValue | undefined;
+  /**
+   * For a face whose looks name their Plugin panels by watch number: what it calls a look, and whether the
+   * group holds them. Looks that came without their library are turned away, since their numbers would name
+   * this phone's panels. Left out for a face whose looks never name a panel.
+   */
+  looks?: { noun: Noun; held: boolean };
+}
+
+/**
+ * Why the Plugin panel library in a backup's group cannot go in, or null when it can, for a face's `refuse`.
+ * A library past what one holds, one that does not read, one from a newer face, and one with two panels under
+ * one id are turned away, so the whole backup is.
+ *
+ * @param check The face's name, the library's text, and the looks that go with it.
+ * @return The refusal, or null.
+ */
+export function libraryError(check: LibraryCheck): string | null {
+  const { name, library, looks } = check;
+  const fresh = 'so nothing was imported. Export a fresh backup and paste that.';
+
+  if (library === undefined) {
+    return looks && looks.held ? 'The ' + looks.noun.many.toLowerCase() + ' in this backup came without their plugin panels, ' + fresh : null;
+  }
+
+  const text = String(library);
+
+  if (byteLength(text) > LIBRARY_BYTES_MAX) {
+    return 'The plugin panels in this backup run past ' + LIBRARY_BYTES_MAX / 1024 + ' KB, more than a library holds, so nothing was imported.';
+  }
+
+  if (!readLibraryState(text).parsed) {
+    return 'The plugin panels in this backup do not read, ' + fresh;
+  }
+
+  const parsed = JSON.parse(text) as { format?: unknown; version?: unknown; panels: unknown[] };
+
+  if (parsed.panels.length > LIBRARY_MAX) {
+    return 'This backup has ' + parsed.panels.length + ' plugin panels, but the library holds up to ' + LIBRARY_MAX + ', so nothing was imported.';
+  }
+
+  if (parsed.format !== PANELS_FORMAT || typeof parsed.version !== 'number') {
+    return 'The plugin panels in this backup do not read, ' + fresh;
+  }
+
+  if (parsed.version > PANELS_VERSION) {
+    return 'The plugin panels in this backup come from a newer ' + name + '. Update ' + name + ' on your phone, then import it again.';
+  }
+
+  // a look finds its panel by id, so two panels under one id would be placed, edited, and deleted as one
+  const ids = parsed.panels.map((panel) => (panel && typeof panel === 'object' ? (panel as { id?: unknown }).id : undefined)).filter((id) => typeof id === 'string' && id !== '');
+
+  if (new Set(ids).size < ids.length) {
+    return 'Two plugin panels in this backup share an id, ' + fresh;
+  }
+
+  return null;
+}
+
+/**
+ * The summary's count of what a backup's group holds, as "The backup has 2 layouts in use and 3 plugin
+ * panels." A complication's panel is not counted, since it belongs to the Pebble app's pick.
+ *
+ * @param noun What the face calls a look.
+ * @param used How many looks the backup has in use.
+ * @param library The backup's Plugin panel library, or left out for a face with none.
+ * @return The line.
+ */
+export function backupHas(noun: Noun, used: number, library?: readonly { complication?: number }[]): string {
+  const panels = library ? ' and ' + count(library.filter((panel) => panel.complication === undefined).length, 'plugin panel') : '';
+
+  return 'The backup has ' + count(used, noun.one.toLowerCase()) + ' in use' + panels + '.';
+}
+
 /** One group as the import's summary lists it. */
 export interface GroupSummary {
   group: string;
@@ -482,12 +627,12 @@ const SHAPES: Record<string, string> = { emery: 'square', gabbro: 'round' };
  * value the face's own read would take as nothing, is left out too, and a note says how many. Text past an
  * input's maxlength is cut to it. The setting keeps what it has now, and the rest of its group still goes in.
  *
- * @param model The face's backup.
+ * @param model The face's backup, with its read and write.
  * @param input The page, the watch, the Doc and its values now, and the plugin catalogue.
  * @param file The backup.
  * @return The plan.
  */
-export function planImport<F>(model: BackupModel<F>, input: PlanInput<F>, file: BackupFile): ImportPlan<F> {
+export function planImport<F>(model: FullBackup<F>, input: PlanInput<F>, file: BackupFile): ImportPlan<F> {
   const { page } = input;
   const filed = filedGroups(model, page);
   const merged: Record<string, unknown> = { ...input.values };
@@ -580,7 +725,7 @@ export function startTicked<F>(plan: ImportPlan<F>): string[] {
  * undo step and sends no save. The two are compared by what they write rather than field by field, since a
  * read can give every part a fresh id.
  *
- * @param model The face's backup.
+ * @param model The face's backup, with its read and write.
  * @param page The page as the phone folded it.
  * @param doc The Doc as it stands.
  * @param plan The plan the summary showed.
@@ -588,7 +733,7 @@ export function startTicked<F>(plan: ImportPlan<F>): string[] {
  * @param last The handout the next save starts from, so both sides number the plugin panels alike.
  * @return The new Doc, or the same one when nothing was picked or nothing would change.
  */
-export function applyImport<F>(model: BackupModel<F>, page: Page, doc: Doc<F>, plan: ImportPlan<F>, picked: string[], last: SlotAssignment | null = null): Doc<F> {
+export function applyImport<F>(model: FullBackup<F>, page: Page, doc: Doc<F>, plan: ImportPlan<F>, picked: string[], last: SlotAssignment | null = null): Doc<F> {
   const taking = plan.groups.map((each) => each.group).filter((group) => picked.includes(group));
 
   if (taking.length === 0) {

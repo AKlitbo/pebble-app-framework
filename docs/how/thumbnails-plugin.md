@@ -173,13 +173,15 @@ Which set goes with which choice on the page is the face's own call, since only 
 
 A face whose settings page paints each panel's picture in the wearer's own colours keeps a mask beside each picture. A mask is a palette PNG whose entry N is the grey (N, N, N), and `masks.json` beside the masks says which formula each index stands for, such as a panel's accent or one colour blended a third over another. The page paints a mask by working out each formula in the wearer's colours. [`masks/paint.ts`](../../src/plugins/thumbnails/masks/paint.ts) does that, and nothing in it needs node.
 
-The `masks` tool writes them from emulator shots. Each picture is shot under a few probe palettes that give every formula its own run of colours, and the tool reads each pixel's run back to its formula. It then paints the mask in each reference look, such as the face's own themes, and keeps it only when every pixel matches that look's shot. A picture that fails either way is listed as plain in `masks.json` and keeps its shots:
+The `masks` tool writes them from emulator shots. Each picture is shot under a few probe palettes that give every formula its own run of colours, and the tool reads each pixel's run back to its formula. It then paints the mask in each reference look, such as the face's own themes, and keeps it only when every pixel matches that look's shot. A picture that fails either way stops the run before anything is written, with each such picture named and why it failed, so reshoot it and run the tool again:
 
 ```
 $ paf tool my-face masks --crops=shots/masks
-   plain mask/clock-2x2.png: painted in day it differs from the shot in 34 pixels
-89 masks, 74 formulas, 1 plain
+no mask written, since these pictures did not decode or paint their shots back:
+   mask/clock-2x2.png: painted in day it differs from the shot in 34 pixels
 ```
+
+A clean run ends with `89 masks, 74 formulas`. The `plain` list in `masks.json` is always empty, and stays so a page that reads the file keeps its shape.
 
 **The Scheme.** The tool knows nothing of a face's colours. The unit names a scheme module under the plugin's `masks`, as a path from the unit, and its default export takes the face and whether the crops are the round watch's, as `--round` says:
 
@@ -196,6 +198,8 @@ $ paf tool my-face masks --crops=shots/masks
 It returns a `MaskScheme` from [`masks/scheme.ts`](../../src/plugins/thumbnails/masks/scheme.ts), the folder the masks go in, and `savePalettes`. The scheme lists the formulas, works out the colour each paints in a look, names the probe and reference shots for each set of masks, and gives the committed probe palettes. Every colour is a 6 bit rgb value, `r << 4 | g << 2 | b`.
 
 **New Probe Palettes.** `paf tool <face> masks --search` looks for palettes under which every formula the scheme lists reads as its own run of colours, from seed 1 unless `--seed` names another, and hands them to `savePalettes`. Every mask is shot under the kept palettes, so new ones mean shooting every mask again.
+
+**The Probe File.** A face commits its palettes in a JSON file and describes its shape as a `ProbeFileLayout` from [`masks/probe-file.ts`](../../src/plugins/thumbnails/masks/probe-file.ts): where the file is, the probes' names, and each group's colour names, with `groupNames` for a file that keeps each probe as named groups. `readPalettes` gives the scheme its `palettes`, and `savePalettes` writes found ones back in the layout Prettier keeps. `argbByte` writes a colour the way the face's dev build header needs it, with both alpha bits set.
 
 ## Theme Previews
 

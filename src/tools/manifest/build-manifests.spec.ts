@@ -412,7 +412,7 @@ describe('checkAppinfo', () => {
     // the page's own fields are read against the disk, which this face has none of
     const prep = prepareAppinfo(config, 'gridlock');
 
-    const call = () => checkAppinfo({ ...config, settingsPage: { entry: 'src/settings/page.ts' } }, 'gridlock', undefined, false, prep);
+    const call = () => checkAppinfo({ ...config, settingsPage: { entry: 'src/settings-app/page.ts' } }, 'gridlock', undefined, false, prep);
 
     expect(call).toThrow(`gridlock's appinfo names a settingsPage, and ${words} an API key`);
   });
@@ -431,7 +431,7 @@ describe('checkAppinfo', () => {
     const config = faceConfig({ providers: { weather: ['openmeteo'] } });
     const prep = prepareAppinfo(config, 'gridlock');
 
-    const call = () => checkAppinfo({ ...config, settingsPage: { entry: 'src/settings/page.ts' } }, 'gridlock', undefined, false, prep);
+    const call = () => checkAppinfo({ ...config, settingsPage: { entry: 'src/settings-app/page.ts' } }, 'gridlock', undefined, false, prep);
 
     expect(call).not.toThrow();
   });
@@ -630,7 +630,7 @@ describe('readSettingsPage', () => {
 
   /** The build writes configPage for a face with its own page, so one the face names as well would point the Pebble app somewhere else. */
   test('refuses a face that names configPage beside settingsPage', () => {
-    const appinfo = { settingsPage: { entry: 'src/settings/page.ts' }, configPage: 'https://example.com/settings' };
+    const appinfo = { settingsPage: { entry: 'src/settings-app/page.ts' }, configPage: 'https://example.com/settings' };
 
     const result = () => readSettingsPage(appinfo, 'my-face', FACE_DIR);
 
@@ -639,16 +639,16 @@ describe('readSettingsPage', () => {
 
   /** A missing entry would only show as an esbuild error deep in the phone build, after the compile, rather than naming the field. */
   test('refuses an entry that names no file, naming the field', () => {
-    const appinfo = { settingsPage: { entry: 'src/settings/missing.tsx' } };
+    const appinfo = { settingsPage: { entry: 'src/settings-app/missing.tsx' } };
 
     const result = () => readSettingsPage(appinfo, 'my-face', FACE_DIR);
 
-    expect(result).toThrow('my-face\'s appinfo settingsPage.entry names src/settings/missing.tsx, which is not a file');
+    expect(result).toThrow('my-face\'s appinfo settingsPage.entry names src/settings-app/missing.tsx, which is not a file');
   });
 
   /** A slash in an asset key would serve names the page cannot split back into a prefix and a file. */
   test('refuses an asset prefix with a slash in it', () => {
-    const appinfo = { settingsPage: { entry: 'src/settings/page.ts', assets: { 'thumbs/big': 'resources/thumbs' } } };
+    const appinfo = { settingsPage: { entry: 'src/settings-app/page.ts', assets: { 'thumbs/big': 'resources/thumbs' } } };
 
     const result = () => readSettingsPage(appinfo, 'my-face', FACE_DIR);
 
@@ -813,7 +813,7 @@ describe('plugin apps', () => {
 
   /** A plugin app's page is its Clay config, so a face's own page block on one would never build and only mislead. */
   test('refuses a face\'s own settings page on a plugin app', () => {
-    const config = pluginConfig({ settingsPage: { entry: 'src/settings/page.ts' } });
+    const config = pluginConfig({ settingsPage: { entry: 'src/settings-app/page.ts' } });
 
     const result = () => checkPluginApp(config, 'calendar-ical');
 

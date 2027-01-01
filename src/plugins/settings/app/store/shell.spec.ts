@@ -4,8 +4,8 @@
  * A settings row's change and a face change land on one undo list, so Undo has to step back through both in the
  * order they were made. A change the face makes with no undo step, such as keeping the watch in view, has to land
  * on every Doc in the history, or an undo flips it back. The staying toast crosses the split as well: the face's
- * model says which changes take it down and which steps leave it up, and the shell parks it so an undo brings it
- * back, even after a change with no undo step swapped every Doc for a copy.
+ * model says which changes take it down and which steps leave it up, or leaves both to the shell, and the shell
+ * parks it so an undo brings it back, even after a change with no undo step swapped every Doc for a copy.
  */
 
 import { describe, expect, test } from 'vitest';
@@ -115,6 +115,16 @@ describe('the staying toast', () => {
     const result = [added.toast, reduce(added, { type: 'change', change: { type: 'paint', colour: 'green' } }).toast];
 
     expect(result).toEqual([STAYING, null]);
+  });
+
+  /** Most faces give neither rule, and a removal that kept the staying toast up hid its own Undo under it. */
+  test('gives way to a change that offers Undo and stays through the rest, for a model with neither rule', () => {
+    const plain = makeShellReducer<Toy, ToyChange, Toast<ToyChange>, ToyState, never>({ apply: model.apply, offersUndo: model.offersUndo }, { reduce: (state) => state });
+    const painted = plain(opened(STAYING), { type: 'change', change: { type: 'paint', colour: 'green' } });
+
+    const result = [painted.toast, plain(painted, { type: 'change', change: { type: 'remove', item: 'a' } }).toast];
+
+    expect(result).toEqual([STAYING, { text: 'Removed a', undo: true }]);
   });
 
   /** The pin swaps every Doc for a copy, so the parked toast has to follow its Doc to the copy or an undo loses it. */

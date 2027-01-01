@@ -21,6 +21,8 @@ import type { ShellAction, ShellState, Toast } from './store/shell';
 import type { FaceModel, Settings, Written } from './types';
 
 export interface ShellStore<F, C, S, A> {
+  /** The face's model as the provider was handed it, for a part that reads values the way the page opens them. */
+  model: ShellModel<F, C>;
   host: Host;
   platform: string;
   /** The page as the phone folded it, with its sections, rows, and defaults. */
@@ -91,8 +93,11 @@ export function useFace<F, C>(): { face: F; change: (change: C | ShellChange) =>
   return { face: store.doc.face, change: store.change, set: store.set };
 }
 
+/** What the provider asks of the face's model: its read, for a backup's import, and its write, for every save. */
+type ShellModel<F, C> = Pick<FaceModel<F, C & { type: string }>, 'read' | 'write'>;
+
 interface Props<F, C extends { type: string }, S, A> {
-  model: Pick<FaceModel<F, C>, 'write'>;
+  model: ShellModel<F, C>;
   /** The reducer for the shell's actions and the face page's own. */
   reduce: (state: S, action: ShellAction<F, C> | A) => S;
   /** The state the page opens on, asked for once. */
@@ -234,6 +239,7 @@ export function ShellProvider<F, C extends { type: string }, T extends Toast<C>,
   }, [state.toast]);
 
   const store: ShellStore<F, C, S, A> = {
+    model,
     host,
     platform,
     page,

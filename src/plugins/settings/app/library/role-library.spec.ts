@@ -8,7 +8,7 @@
  */
 
 import { describe, expect, test } from 'vitest';
-import { ROLE_NONE, cleanName, copySource, jobsOf, readRoles, switcherOf } from './role-library';
+import { ROLE_NONE, cleanName, copySource, jobsOf, readRoles, roleTags, switcherOf } from './role-library';
 
 const SETUP = { one: 'Setup', many: 'Setups' };
 
@@ -16,6 +16,22 @@ const SETUP = { one: 'Setup', many: 'Setups' };
 function entries(...held: boolean[]) {
   return held.map((holds) => ({ name: '', empty: !holds }));
 }
+
+describe('roleTags', () => {
+  /** One entry can be day and night at once, and the pill has to say both or the wearer edits the night look as the day one. */
+  test('lists every job an entry does, in the order the watch steps through them', () => {
+    const result = roleTags({ day: 0, night: 0, quiet: 0 }, 0);
+
+    expect(result).toEqual(['Day', 'Night', 'Quiet']);
+  });
+
+  /** A job switched off is ROLE_NONE, which must not read as a job on any entry. */
+  test('gives no tag for a job switched off', () => {
+    const result = [roleTags({ day: 3, night: ROLE_NONE, quiet: 3 }, 3), roleTags({ day: 3, night: ROLE_NONE, quiet: 3 }, 1)];
+
+    expect(result).toEqual([['Day', 'Quiet'], []]);
+  });
+});
 
 describe('jobsOf', () => {
   /** Day switched off would leave the watch with no day look at all. */
@@ -46,6 +62,25 @@ describe('switcherOf', () => {
     const result = switcherOf(roles, list, SETUP, 0)[1].label;
 
     expect(result).toBe('Setup 2, Gym, Night');
+  });
+
+  /** Two spare entries both reading Spare cannot be told apart, so the name the wearer gave one shows in its place. */
+  test('shows a jobless entry by its name rather than Spare', () => {
+    const roles = { day: 0, night: ROLE_NONE, quiet: ROLE_NONE };
+    const list = [{ name: '', empty: false }, { name: 'Travel', empty: false }];
+
+    const result = switcherOf(roles, list, SETUP, 0)[1];
+
+    expect([result.name, result.tags]).toEqual(['Travel', []]);
+  });
+
+  /** Only the entry being edited is picked, so the wearer can tell which one the sheet below is changing. */
+  test('picks only the open entry', () => {
+    const roles = { day: 0, night: ROLE_NONE, quiet: ROLE_NONE };
+
+    const result = switcherOf(roles, entries(true, false, false), SETUP, 2).map((item) => item.open);
+
+    expect(result).toEqual([false, false, true]);
   });
 });
 

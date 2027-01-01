@@ -83,7 +83,7 @@ describe('pageAssetFiles', () => {
     ['a single folder', 'resources/thumbs', ['clock.svg']],
     ['a single file by its key', { 'face.svg': 'resources/round/clock.svg' }, ['face.svg']],
   ])('serves %s under the names the page asks with', (_name, assets, names) => {
-    const page = readSettingsPage({ settingsPage: { entry: 'src/settings/page.ts', assets } }, 'own-page', FACE_DIR) as SettingsPage;
+    const page = readSettingsPage({ settingsPage: { entry: 'src/settings-app/page.ts', assets } }, 'own-page', FACE_DIR) as SettingsPage;
 
     const result = Object.keys(pageAssetFiles(page.assets, 'own-page'));
 
@@ -98,7 +98,7 @@ describe('the manifest', () => {
 
   /** Without configPage the Pebble app fires showConfiguration rather than opening the loader, and the page never opens. */
   test.each([
-    ['names config.html for a face with its own page', { settingsPage: { entry: 'src/settings/page.ts' } }, 'config.html'],
+    ['names config.html for a face with its own page', { settingsPage: { entry: 'src/settings-app/page.ts' } }, 'config.html'],
     ['names none for a face on Clay', {}, undefined],
   ])('%s', (_name, extra, configPage) => {
     const manifest = buildManifest({ ...CONFIG, ...extra }, ROOT_PKG, TARGET);

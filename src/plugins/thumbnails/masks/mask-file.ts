@@ -16,7 +16,10 @@ export type MaskIndex = {
   formulas: string[];
   /** For each mask file, the formula each of its indices stands for, by its place in formulas. */
   files: Record<string, number[]>;
-  /** The mask files a picture has none of, since its decode or its check failed, so it keeps its shots. */
+  /**
+   * Always empty. The masks tool stops on a picture whose decode or check fails rather than leaving it out, and
+   * the list stays so a settings page reading masks.json keeps the shape it was typed with.
+   */
   plain: string[];
 };
 
@@ -69,11 +72,10 @@ export function maskPng(mask: Mask): Buffer {
  * The index masks.json keeps for a set of masks, each formula listed once in the order the masks first use it.
  *
  * @param masks Each mask by its file, such as `mask/battery-1x2.png`.
- * @param plain The mask files a picture has none of.
  * @return The index.
  */
-export function indexMasks(masks: Record<string, Mask>, plain: string[]): MaskIndex {
-  const index: MaskIndex = { formulas: [], files: {}, plain };
+export function indexMasks(masks: Record<string, Mask>): MaskIndex {
+  const index: MaskIndex = { formulas: [], files: {}, plain: [] };
 
   for (const [name, mask] of Object.entries(masks)) {
     index.files[name] = mask.formulas.map((formula) => {

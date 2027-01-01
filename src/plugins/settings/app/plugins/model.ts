@@ -46,6 +46,20 @@ export function sizeLabel(owner: { sizes: readonly { key: string; label: string 
 }
 
 /**
+ * The grid a face writes for a size: its own `span` where it gives one, or the key's grid, such as `1×2`, for a
+ * size with none or a size the face does not list.
+ *
+ * @param owner The face or its ports, for its sizes.
+ * @param key The size key.
+ * @return The grid.
+ */
+export function sizeSpan(owner: { sizes: readonly { key: string; span?: string }[] }, key: string): string {
+  const size = owner.sizes.find((each) => each.key === key);
+
+  return size && size.span !== undefined ? size.span : sizeText(key);
+}
+
+/**
  * Whether a face's panels come in one size, so the page has no size to tell apart or pick.
  *
  * @param owner The face or its ports, for its sizes.
@@ -56,15 +70,16 @@ export function oneSize(owner: { sizes: readonly unknown[] }): boolean {
 }
 
 /**
- * The words a line writes for a size, such as `1×2`. A face with one size has none for that size, so its
- * lines leave it out, and a size it does not list, as an import can bring, still reads as its grid.
+ * The words a line writes for a size, its grid as `sizeSpan` writes it, such as `1×2`. A face with one size has
+ * none for that size, so its lines leave it out, and a size it does not list, as an import can bring, still reads
+ * as its key's grid.
  *
  * @param owner The face or its ports, for its sizes.
  * @param key The size key.
  * @return The words, or empty.
  */
-export function sizeWords(owner: { sizes: readonly { key: string }[] }, key: string): string {
-  return oneSize(owner) && owner.sizes[0].key === key ? '' : sizeText(key);
+export function sizeWords(owner: { sizes: readonly { key: string; span?: string }[] }, key: string): string {
+  return oneSize(owner) && owner.sizes[0].key === key ? '' : sizeSpan(owner, key);
 }
 
 /**
@@ -75,7 +90,7 @@ export function sizeWords(owner: { sizes: readonly { key: string }[] }, key: str
  * @param key The size key.
  * @return The name.
  */
-export function sizeTitle(owner: { sizes: readonly { key: string; label: string }[] }, key: string): string {
+export function sizeTitle(owner: { sizes: readonly { key: string; label: string; span?: string }[] }, key: string): string {
   const words = sizeWords(owner, key);
 
   if (!owner.sizes.some((size) => size.key === key)) {

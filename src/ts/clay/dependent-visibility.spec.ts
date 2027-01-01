@@ -227,7 +227,7 @@ describe('dependentVisibility sections', () => {
     return { card, page: makePage(rows, config) };
   }
 
-  /** Clay cannot hide a card, so without this every row hiding leaves an empty Location Settings card on the page. */
+  /** Clay cannot hide a card, so without this every row hiding leaves an empty Weather Location card on the page. */
   test('hides a marked section while every row in it is hidden, and shows it once one returns', () => {
     const { card, page } = locationPage(true);
 

@@ -5,7 +5,7 @@
  *
  *   paf tool <face> settings-dev [--out <folder>] [--watch]
  *
- * The face's src/settings/app.ts exports its app as `app`, a SettingsEntry, and the page the dev page opens
+ * The face's src/settings-app/app.ts exports its app as `app`, a SettingsEntry, and the page the dev page opens
  * on is the default export of its src/pkjs/config.ts. It writes index.html, app.js, app.css, and the face's
  * pictures into the folder, by default the unit's targets/settings-dev/<face>/, and reports each file's size
  * and gzipped size. The pictures are the ones the
@@ -48,7 +48,7 @@ function facePlugin(face: string): Plugin {
   return {
     name: 'face',
     setup(build) {
-      build.onResolve({ filter: /^face:setup$/ }, () => ({ path: path.join(dir, 'src', 'settings', 'app.ts') }));
+      build.onResolve({ filter: /^face:setup$/ }, () => ({ path: path.join(dir, 'src', 'settings-app', 'app.ts') }));
       build.onResolve({ filter: /^face:config$/ }, () => ({ path: path.join(dir, 'src', 'pkjs', 'config.ts') }));
       build.onResolve({ filter: /^face:providers$/ }, () => ({ path: 'providers', namespace: 'face' }));
       // read again on each build, and the appinfo is watched, so --watch picks up an appinfo edit

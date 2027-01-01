@@ -167,7 +167,7 @@ typedef struct
     char note[READINGS_FACE_SLOTS][READINGS_NOTE_LEN]; ///< Each slot's goal caption, empty for none. Kept only on a face with Plugin panels
 } DevReadingStrip;
 
-/** @brief One system seed, with its next alarm counted from when the stores are seeded. */
+/** @brief One system seed, with its next alarm counted from the pinned clock. */
 typedef struct
 {
     SystemSeed seed;      ///< The battery and the link

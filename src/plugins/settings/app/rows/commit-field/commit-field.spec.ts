@@ -4,13 +4,20 @@
  *
  * A layout's name trims its ends as it saves. Saving on every key dropped the space in "Gym Day" before the D
  * arrived, and made every key its own undo step. What is worth pinning is that typing saves nothing, letting
- * go saves once, and a box that goes from the page while still holding typing saves it.
- *
+ * go saves once, and a box that goes from the page while still holding typing saves it. A reload or the Pebble
+ * app closing the page never draws again, and the store only sends a save after a draw, so over the store a box
+ * that saves as the page hides, or on Enter right before a reload, has to reach the host in the same call.
  */
 
 import { h, render } from 'preact';
 import { act } from 'preact/test-utils';
 import { afterEach, describe, expect, test, vi } from 'vitest';
+import type { SlotAssignment } from '../../../../../ts/readings/plugin-panels';
+import { ShellProvider, useFace } from '../../context';
+import type { Host } from '../../host/host';
+import { makeShellReducer, startShell } from '../../store/shell';
+import type { ShellState, Toast } from '../../store/shell';
+import type { FaceModel, SettingValue } from '../../types';
 import { CommitField } from './commit-field.tsx';
 
 /** Draws a box over a saved value and hands back the input and what saving calls. */
@@ -112,5 +119,70 @@ describe('CommitField', () => {
     });
 
     expect(onCommit).not.toHaveBeenCalled();
+  });
+});
+
+describe('CommitField over the store', () => {
+  /** A face whose part is one name. */
+  interface Named {
+    name: string;
+  }
+
+  type Rename = { type: 'rename'; name: string };
+
+  const model: FaceModel<Named, Rename> = {
+    read: () => ({ face: { name: '' } }),
+    write: (face) => ({ values: { NAME: face.name }, refused: null, readings: 0, assignment: null }),
+    apply: (_face, change) => ({ face: { name: change.name } }),
+    offersUndo: () => false,
+  };
+
+  const reduce = makeShellReducer<Named, Rename, Toast<Rename>, ShellState<Named, Rename>, never>(model, { reduce: (state) => state });
+
+  const NO_HANDOUT: SlotAssignment = { numbers: {}, slots: {}, sizes: {}, used: 0, over: false, repacked: false };
+
+  /** Draws a name box over the store, on a host that keeps each save as it is handed one, and hands back the names saved. */
+  function drawOverStore() {
+    const saved: string[] = [];
+    const host = { saveSettings: (values: Record<string, SettingValue>) => Promise.resolve(saved.push(String(values.NAME))).then(() => undefined) } as unknown as Host;
+
+    function Name() {
+      const { face, change } = useFace<Named, Rename>();
+
+      return h(CommitField, { value: face.name, onCommit: (name: string) => change({ type: 'rename', name }) });
+    }
+
+    act(() =>
+      render(
+        h(ShellProvider<Named, Rename, Toast<Rename>, ShellState<Named, Rename>, never>, { model, reduce, start: () => startShell<Named, Rename, Toast<Rename>>({ settings: {}, face: { name: '' } }), host, platform: 'emery', page: { sections: [], defaults: {}, unknown: [] }, assignment: NO_HANDOUT, children: h(Name, null) }),
+        document.body
+      )
+    );
+
+    return { saved, input: document.querySelector('input') as HTMLInputElement };
+  }
+
+  /** Closing the page in the Pebble app or reloading it lost a name still being typed, since the page never drew the change that the save follows. */
+  test('sends a name typed as the page hides, in the same call', () => {
+    const { saved, input } = drawOverStore();
+
+    type(input, 'Gym Day');
+    window.dispatchEvent(new Event('pagehide'));
+
+    const result = saved;
+
+    expect(result).toContain('Gym Day');
+  });
+
+  /** Enter and then a reload straight away lost the name now and then, when the reload beat the draw. */
+  test('sends a name on Enter before the page draws again', () => {
+    const { saved, input } = drawOverStore();
+
+    type(input, 'Gym Day');
+    input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+
+    const result = saved;
+
+    expect(result).toContain('Gym Day');
   });
 });

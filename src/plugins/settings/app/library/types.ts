@@ -9,13 +9,6 @@ export interface Starter {
   name: string;
 }
 
-/** Starters Replace With draws together under a heading, with a line saying what they are for. */
-export interface StarterGroup {
-  heading: string;
-  help: string;
-  starters: Starter[];
-}
-
 /** The library as the sheet draws it, and what each of its controls does. */
 export interface LibraryView extends Roles {
   /** What the face calls an entry, such as { one: 'Setup', many: 'Setups' }. */
@@ -34,12 +27,16 @@ export interface LibraryView extends Roles {
   nameMax: number;
   /** The page's own rows that sit under Use For, such as the night schedule. */
   rows?: Section;
-  /** What Replace With offers besides a copy of another entry. */
+  /** What Replace With offers under Start Fresh, after a copy of another entry. */
   starters: Starter[];
-  /** More of what Replace With offers, in groups the face explains, after the starters. */
-  starterGroups?: StarterGroup[];
   /** The name of the entry Replace With offers to copy, or null for none. */
   copyName: string | null;
+  /**
+   * Set for a face whose empty entry holds nothing to name or wear, and whose watch cannot wear an empty Day
+   * entry. The sheet then holds back Name and Use For on an empty entry, and Clear on the Day entry, each
+   * with a line saying why. Left out, an empty entry can still be named and given jobs.
+   */
+  emptyHoldsNothing?: boolean;
   close(): void;
   /** Opens an entry in the builder, with the sheet left up. */
   openEntry(index: number): void;

@@ -11,7 +11,7 @@ import { ROLE_NONE } from '../../library/role-library';
 import { budgetOf, followedOn } from '../budget';
 import { complicationIs, stampChange, stampedTile, withoutStamps } from '../plugin-view';
 import type { LibraryPanel, PanelTile } from '../plugin-view';
-import { lookName, usePlugins } from '../ports';
+import { usePlugins } from '../ports';
 import type { AreaTab, PluginPorts, PluginStore } from '../ports';
 import { newEditId, variationEditId } from '../editor/plugin-editor.ts';
 
@@ -60,20 +60,13 @@ export function whereOf(ports: Ports, face: unknown, id: string): string {
   return placedWords(rolesPlacing(ports, face, id, ROLE_NONE));
 }
 
-/**
- * Each job and each layout with no job, and whether it places the panel, leaving out the layout `skip`. A face
- * with no jobs names every layout.
- */
+/** Each job and each layout with no job, and whether it places the panel, leaving out the layout `skip`. */
 function rolesPlacing(ports: Ports, face: unknown, id: string, skip: number): { name: string; places: boolean }[] {
   const layouts = ports.layouts(face);
-  const { day, night, quiet } = ports.jobs ? ports.jobs(face) : { day: ROLE_NONE, night: ROLE_NONE, quiet: ROLE_NONE };
+  const { day, night, quiet } = ports.jobs(face);
   const places = (index: number) => index !== ROLE_NONE && index !== skip && layouts[index].includes(id);
   const jobs = [day, night, quiet];
-  const named = layouts.map((_layout, index) => ({ name: lookName(ports, face, index), places: !jobs.includes(index) && places(index) }));
-
-  if (!ports.jobs) {
-    return named;
-  }
+  const named = layouts.map((_layout, index) => ({ name: ports.layoutName(face, index), places: !jobs.includes(index) && places(index) }));
 
   return [{ name: 'Day', places: places(day) }, { name: 'Night', places: places(night) }, { name: 'Quiet Time', places: places(quiet) }, ...named];
 }
@@ -150,7 +143,7 @@ export function meterOf(used: number, refused: boolean, max: number = READINGS_M
  * @return The tile a tap places, or why it cannot go on.
  */
 export function placePanel(store: AreaStore, layout: number, panel: PanelDef): Placing {
-  if (!store.ports.hasRoom(store.face, layout, panel.size)) {
+  if (store.ports.firstSpot(store.face, layout, panel.size) === null) {
     return { tile: null, reason: store.ports.noRoom(panel.size) };
   }
 
@@ -172,7 +165,7 @@ export function placeComplication(store: AreaStore, layout: number, complication
   const { ports, face } = store;
 
   // a bigger size says a smaller one may still fit, since its tab is one tap away
-  if (!ports.hasRoom(face, layout, size)) {
+  if (ports.firstSpot(face, layout, size) === null) {
     return { tile: null, reason: ports.noRoom(size) };
   }
 
@@ -354,7 +347,7 @@ export function usePluginArea() {
   const library = ports.library(face);
   const own = library.filter((panel) => panel.complication === undefined);
   const complications = complicationRows(store, layout);
-  const name = lookName(ports, face, layout);
+  const name = ports.layoutName(face, layout);
 
   return {
     /** Whether the page has no phone behind it, so no plugin can be read and no complication shows its pick. */

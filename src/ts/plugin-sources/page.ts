@@ -7,15 +7,16 @@
  * read, is never changed.
  *
  * The config builder marks its rows on every face, built with plugin sources or not. A
- * `pluginSource` mark sits on the select a plugin choice joins, and a `pluginSourceHides` mark sits
- * on a row that means nothing while a plugin is picked. Clay ignores both. This is what acts on them.
+ * `pluginSourceHides` mark sits on a row that means nothing while a plugin is picked, and a face can
+ * put a `pluginSource` mark on the select a plugin choice joins. Clay ignores both. This is what acts
+ * on them.
  * It adds the "Pebble App: Preferred Source" option, hides the marked rows while it is picked, and
  * puts the feature's warnings under the select. A select with no real choice left on it is dropped,
  * and the rows marked for it then show as they do on a face without plugin sources.
  *
  * The select is found by its mark, or failing that by its message key, since the key is what the
- * feature reads the choice by. A face whose select comes from a family core with no mark still gets
- * the choice.
+ * feature reads the choice by. The builder's Data Source and a family core's carry no mark and still
+ * get the choice.
  *
  * A kind with no source choice, such as now playing or a face whose weather list is the plugin
  * alone, has no select. For it the page only gets the notes, always shown, straight after the row
@@ -468,7 +469,7 @@ function stripMarks(page: ClayConfigItem[], selectKey: string, onlyValue?: strin
  * joins it, since every condition in the list has to hold.
  *
  * Clay draws a section as a card and cannot hide one, so a section whose rows all hide would leave
- * an empty card, as the builder's Location Settings does. Such a section gets `hideWhenEmpty`, and
+ * an empty card, as the builder's Weather Location does. Such a section gets `hideWhenEmpty`, and
  * `dependentVisibility` hides the card while every row in it is hidden.
  */
 function hideMarkedRows(page: ClayConfigItem[], select: ClayConfigItem, selectKey: string): void {

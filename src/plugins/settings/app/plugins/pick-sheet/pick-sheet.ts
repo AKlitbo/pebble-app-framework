@@ -124,8 +124,8 @@ export function panelPickRows<S extends object, D>(input: PanelRowsInput<S, D>):
 
 /**
  * What the picker's New Plugin Panel Here starts from: the tapped spot, which the new panel's Save & Place
- * fills, and why it is held back when the library is full. It needs a face with plugin panels, a phone with a
- * plugin to read from, and a size that fits the spot, and a swap never offers it.
+ * fills, and why it is held back when the library is full. It needs a phone with a plugin to read from and a
+ * size that fits the spot, and a swap never offers it.
  *
  * @param ports The face's answers.
  * @param face The face's part of the Doc.
@@ -136,7 +136,7 @@ export function panelPickRows<S extends object, D>(input: PanelRowsInput<S, D>):
  * @return The spot and the reason, or null when it is not offered.
  */
 export function newHereOf<F, C, S, P>(ports: PluginPorts<F, C, S, P>, face: F, layout: number, at: P, size: PanelSize | null, catalogue: PanelCatalogue): { at: S; reason?: string } | null {
-  if (!size || !ports.hasPanels || pickOptions(catalogue).plugins.length === 0) {
+  if (!size || pickOptions(catalogue).plugins.length === 0) {
     return null;
   }
 

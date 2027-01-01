@@ -165,7 +165,7 @@ function placeOf(page: ClayConfigItem[], messageKey: string): number {
 }
 
 /**
- * A weather page with Location Settings moved above Weather. The builder puts it under Weather, but a
+ * A weather page with Weather Location moved above Weather. The builder puts it under Weather, but a
  * page a face builds itself can have it either side, and this is the one the move has work on.
  */
 function locationFirstPage(page = weatherPage()): ClayConfigItem[] {
@@ -176,12 +176,28 @@ function locationFirstPage(page = weatherPage()): ClayConfigItem[] {
   return page;
 }
 
-// the builder's weather lead line, which stays above the select while a plugin is picked
-const LEAD_LINE = 'Choose where your watch pulls its weather data. Open-Meteo works right out of the box with no setup required.';
+// a face's own lead line, which stays above the select while a plugin is picked
+const LEAD_LINE = 'Choose where your watch pulls its weather data.';
+
+/**
+ * A weather page laid out as a face's own can be, with the unit above the Data Source and a lead line
+ * marked for the select right above it. The builder already puts the select first, so this is the page
+ * the move has work on.
+ */
+function unitFirstPage(): ClayConfigItem[] {
+  const page = weatherPage();
+  const items = sectionItems(page, 'WEATHER_PROVIDER');
+  const source = rowByKey(page, 'WEATHER_PROVIDER') as ClayConfigItem;
+
+  delete source.description;
+  items.splice(0, items.length, items[0], rowByKey(page, 'WEATHER_TEMPERATURE_UNIT') as ClayConfigItem, { type: 'text', defaultValue: LEAD_LINE, pluginSourceLead: 'WEATHER_PROVIDER' }, source, rowByKey(page, 'WEATHER_API_KEY') as ClayConfigItem);
+
+  return page;
+}
 
 // the providers the builder's select offers
 const ALL_PROVIDERS = [
-  { label: 'Open-Meteo (Free, No Key Required)', value: 'openmeteo' },
+  { label: 'Open-Meteo (Free, No Key)', value: 'openmeteo' },
   { label: 'OpenWeatherMap', value: 'owm' },
   { label: 'WeatherAPI.com', value: 'weatherapi' },
 ];
@@ -213,7 +229,7 @@ describe('pluginSourcePage the plugin choice', () => {
     const result = pluginSourcePage(weatherPage(), weatherInputs({ plugins: [WEATHER_PLUGIN, SECOND_WEATHER_PLUGIN] }));
 
     expect(rowByKey(result, 'WEATHER_PROVIDER')?.options).toEqual([
-      { label: 'Open-Meteo (Free, No Key Required)', value: 'openmeteo' },
+      { label: 'Open-Meteo (Free, No Key)', value: 'openmeteo' },
       { label: 'OpenWeatherMap', value: 'owm' },
       { label: 'WeatherAPI.com', value: 'weatherapi' },
       { label: PLUGIN_LABEL, value: PLUGIN_VALUE },
@@ -293,33 +309,40 @@ describe('pluginSourcePage the select description', () => {
 });
 
 describe('pluginSourcePage the marked rows', () => {
-  /** The heading needs it as well as its rows, or plugin mode leaves "Location Settings" standing over nothing. */
+  /** The heading needs it as well as its rows, or plugin mode leaves "Weather Location" standing over nothing. */
   test('hides every marked weather row while the plugin is picked', () => {
     const result = pluginSourcePage(weatherPage(), weatherInputs());
 
-    const hidden = allRows(result).filter((row) => row.visibleWhen !== undefined);
+    // the select's help moves into a note that hides too, which the notes specs cover
+    const hidden = allRows(result).filter((row) => row.visibleWhen !== undefined && row.type !== 'pluginNote');
 
     const pluginOff = { key: 'WEATHER_PROVIDER', in: ['openmeteo', 'owm', 'weatherapi'] };
 
-    expect(hidden.map((row) => row.messageKey ?? row.defaultValue)).toEqual(['WEATHER_API_KEY', 'WEATHER_TEMPERATURE_UNIT', 'Location Settings', 'LOCATION_USE_GPS', 'LOCATION_GPS_FALLBACK', 'LOCATION_NAME']);
-    // the key row keeps the builder's own condition for the keyed providers, and both have to hold
-    expect(hidden.map((row) => row.visibleWhen)).toEqual([[{ key: 'WEATHER_PROVIDER', notIn: ['openmeteo'] }, pluginOff], ...Array(5).fill([pluginOff])]);
+    expect(hidden.map((row) => row.messageKey ?? row.defaultValue)).toEqual(['WEATHER_API_KEY', 'WEATHER_TEMPERATURE_UNIT', 'Weather Location', 'LOCATION_USE_GPS', 'LOCATION_GPS_FALLBACK', 'LOCATION_NAME']);
+    // the key row and the GPS fallback keep the builder's own conditions, and both have to hold
+    expect(hidden.map((row) => row.visibleWhen)).toEqual([
+      [{ key: 'WEATHER_PROVIDER', notIn: ['openmeteo'] }, pluginOff],
+      ...Array(3).fill([pluginOff]),
+      [{ key: 'LOCATION_USE_GPS', in: [true] }, pluginOff],
+      [pluginOff],
+    ]);
   });
 
-  /** Clay cannot hide a section, so with every row in it hidden the Location Settings card would sit empty. */
+  /** Clay cannot hide a section, so with every row in it hidden the Weather Location card would sit empty. */
   test('marks a section whose rows all hide to hide when empty, and no other', () => {
     const result = pluginSourcePage(weatherPage(), weatherInputs());
 
     const marked = result.filter((item) => item.hideWhenEmpty);
 
-    expect(marked.map((section) => section.items?.[0]?.defaultValue)).toEqual(['Location Settings']);
+    expect(marked.map((section) => section.items?.[0]?.defaultValue)).toEqual(['Weather Location']);
   });
 
   /** locationSection marks its rows without knowing, so a face with no provider select would lose its location rows. */
   test('leaves location rows marked for a provider select the page does not have showing', () => {
     const result = pluginSourcePage(buildConfig({ location: {} }), weatherInputs());
 
-    expect(allRows(result).filter((row) => row.visibleWhen !== undefined || row.pluginSourceHides !== undefined)).toEqual([]);
+    // only the fallback's own wait on GPS is left
+    expect(allRows(result).filter((row) => row.visibleWhen !== undefined || row.pluginSourceHides !== undefined).map((row) => [row.messageKey, row.visibleWhen])).toEqual([['LOCATION_GPS_FALLBACK', { key: 'LOCATION_USE_GPS', in: [true] }]]);
   });
 
   /** A face's own condition on a missing select would read as false and hide its row for good. */
@@ -427,10 +450,10 @@ describe('pluginSourcePage settling conditions on a dropped select', () => {
 
   /**
    * A face listing the plugin and Open-Meteo, with no temperature unit, on a phone where nothing
-   * serves the weather. The select drops to Open-Meteo alone and takes its lead line with it, so a
-   * Weather card left standing would hold its heading and nothing else.
+   * serves the weather. The select drops to Open-Meteo alone, so a Weather card left standing would
+   * hold its heading and nothing else.
    */
-  test('takes off a section the dropped select and its lead line leave holding only its heading', () => {
+  test('takes off a section the dropped select leaves holding only its heading', () => {
     const providers = faceProvidersFor({ weather: { offered: ['plugin', 'openmeteo'], needsKey: false } });
     const page = providers.narrow(buildConfig({ location: {}, weather: {} }));
 
@@ -456,7 +479,7 @@ describe('pluginSourcePage a saved plugin choice with plugins off', () => {
     const result = pluginSourcePage(weatherPage(), weatherInputs({ plugins: [], saved: PLUGIN_VALUE, state }));
 
     expect(warningsOn(result)).toEqual([{ type: 'pluginNote', tone: 'warning', defaultValue: escapeHtml(PLUGINS_OFF_TEXT), visibleWhen: { key: 'WEATHER_PROVIDER', in: [PLUGIN_VALUE] } }]);
-    expect(sectionOf(result, 'WEATHER_PROVIDER')).toEqual(['heading', 'text', 'WEATHER_PROVIDER', 'pluginNote', 'WEATHER_API_KEY', 'WEATHER_TEMPERATURE_UNIT']);
+    expect(sectionOf(result, 'WEATHER_PROVIDER')).toEqual(['heading', 'WEATHER_PROVIDER', 'pluginNote', 'pluginNote', 'WEATHER_API_KEY', 'WEATHER_TEMPERATURE_UNIT']);
   });
 
 });
@@ -492,14 +515,14 @@ describe('pluginSourcePage moving the rows the select hides', () => {
     const result = pluginSourcePage(weatherPage(), weatherInputs({ state, texts }));
 
     expect(warningsOn(result).map((row) => [row.tone, row.defaultValue])).toEqual([['info', SOURCE_NOTE], ['warning', 'Allow Location for this face in the Pebble app.']]);
-    expect(sectionOf(result, 'WEATHER_PROVIDER')).toEqual(['heading', 'text', 'WEATHER_PROVIDER', 'pluginNote', 'pluginNote', 'WEATHER_API_KEY', 'WEATHER_TEMPERATURE_UNIT']);
+    expect(sectionOf(result, 'WEATHER_PROVIDER')).toEqual(['heading', 'WEATHER_PROVIDER', 'pluginNote', 'pluginNote', 'pluginNote', 'WEATHER_API_KEY', 'WEATHER_TEMPERATURE_UNIT']);
   });
 });
 
 describe('pluginSourcePage the select first in its section', () => {
   /** The control that shows and hides rows has to come before them, or picking it makes rows vanish above it and the page jumps. */
   test('puts the select after its heading and lead line, with the rows it hides under it and the other rows after those', () => {
-    const result = pluginSourcePage(weatherPage(), weatherInputs());
+    const result = pluginSourcePage(unitFirstPage(), weatherInputs());
 
     expect(sectionOf(result, 'WEATHER_PROVIDER')).toEqual(['heading', 'text', 'WEATHER_PROVIDER', 'WEATHER_API_KEY', 'WEATHER_TEMPERATURE_UNIT']);
     expect(rowByKey(result, 'WEATHER_PROVIDER') === sectionItems(result, 'WEATHER_PROVIDER')[2]).toBe(true);
@@ -564,7 +587,7 @@ describe('pluginSourcePage the warning rows', () => {
 
     const result = pluginSourcePage(weatherPage(), weatherInputs({ plugins: [WEATHER_PLUGIN, ODD_WEATHER_PLUGIN], state }));
 
-    expect(sectionOf(result, 'WEATHER_PROVIDER')).toEqual(['heading', 'text', 'WEATHER_PROVIDER', 'pluginNote', 'WEATHER_API_KEY', 'WEATHER_TEMPERATURE_UNIT']);
+    expect(sectionOf(result, 'WEATHER_PROVIDER')).toEqual(['heading', 'WEATHER_PROVIDER', 'pluginNote', 'pluginNote', 'WEATHER_API_KEY', 'WEATHER_TEMPERATURE_UNIT']);
     expect(allRows(result).find((row) => row.defaultValue === 'Odd Weather sends weather this face cannot read.')?.visibleWhen).toEqual({ key: 'WEATHER_PROVIDER', in: [PLUGIN_VALUE] });
   });
 

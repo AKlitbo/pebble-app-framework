@@ -1492,6 +1492,33 @@ describe('a face with one size', () => {
   });
 });
 
+describe('a face whose sizes write their own span', () => {
+  /** The made up face with each size covering half the cells its key says, as a face whose grid is coarser would. */
+  const SPANS = { ...fakePorts(), sizes: [{ key: '1x2' as PanelSize, label: 'Small', span: '1×1' }, { key: '1x4' as PanelSize, label: 'Wide', span: '1×2' }, { key: '2x2' as PanelSize, label: 'Big', span: '2×1' }, { key: '2x4' as PanelSize, label: 'Big Wide', span: '2×2' }] };
+
+  afterEach(() => {
+    render(null, document.body);
+  });
+
+  /** The chips, the complication's tabs, and the card lines wrote each key's grid, so a size the face's own grid calls 1×1 read 1×2 here. */
+  test('writes its span on the chips, the tabs, and a card line', async () => {
+    const panel: PanelDef = { ...(draftFor(newEditId('1x2'), []) as PanelDef), id: 'p1', name: 'Den' };
+    const doc = fakeApply(fakeFace(), { type: 'savePanel', panel }).face;
+    const complication = withComplication();
+
+    mountView(doc, 'p1', SPANS);
+    const chips = [...document.querySelectorAll('[data-part="size-chip-key"]')].map((chip) => chip.textContent);
+
+    render(null, document.body);
+    mountView(complication, complication.library[0].id as string, SPANS);
+    await act(async () => {});
+
+    const result = [chips, [...document.querySelectorAll('[data-part="size-tabs-mark"]')].map((mark) => mark.textContent), cardSummary(SPANS, doc, panel, 0)];
+
+    expect(result).toEqual([['1×1', '1×2', '2×1', '2×2'], ['1×1 ·\u00a0On\u00a0Watch', '1×2', '2×1', '2×2'], '1×1 · 1 field · not placed']);
+  });
+});
+
 describe('a face that leaves the style and gauges out', () => {
   /** The made up face with the Style and Gauges controls off. */
   const NO_STYLE = fakePorts(false, { style: false, gauges: false });

@@ -33,7 +33,7 @@ export function MoreMenu({ label, items }: Props) {
 
   return (
     <span class="more-menu" ref={menu.root}>
-      <button type="button" class="more-menu-button" ref={menu.button} aria-label={label} aria-expanded={menu.open} onClick={menu.toggle}>
+      <button type="button" class="more-menu-button" data-part="more-button" ref={menu.button} aria-label={label} aria-expanded={menu.open} onClick={menu.toggle}>
         ⋯
       </button>
       {menu.open && (

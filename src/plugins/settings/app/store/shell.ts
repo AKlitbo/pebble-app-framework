@@ -174,7 +174,7 @@ export function makeShellReducer<F, C extends { type: string }, T extends Toast<
 
   /** Whether a staying toast is still up after a step from one Doc to the next. */
   function staysUp(toast: T | null, before: Doc<F>, next: Doc<F>): boolean {
-    return Boolean(toast && toast.stays) && model.keepsToast(before.face, next.face);
+    return Boolean(toast && toast.stays) && (!model.keepsToast || model.keepsToast(before.face, next.face));
   }
 
   /** What is parked once a change or an import goes in: the staying toast it took down, or what was parked already. */
@@ -216,7 +216,7 @@ export function makeShellReducer<F, C extends { type: string }, T extends Toast<
         // staying toast stays until the model says a step takes it down or a change that went in gives way to its
         // own line, so a refused change still leaves the way back. the status bar's Undo still takes a change
         // back while its line is hidden. a change that takes it down parks it, for its undo to bring back
-        const kept = staysUp(state.toast, now, history.now) && !(changed && note && !shell && model.givesWay(change));
+        const kept = staysUp(state.toast, now, history.now) && !(changed && note && !shell && (model.givesWay ? model.givesWay(change) : model.offersUndo(change)));
         const offers = shell ? action.change.type === 'reset' : model.offersUndo(change);
         const made = note ? ({ text: note, undo: changed && offers } as T) : null;
         const toast = kept ? state.toast : made || (changed ? null : state.toast);

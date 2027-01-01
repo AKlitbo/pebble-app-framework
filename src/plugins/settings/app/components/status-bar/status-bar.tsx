@@ -46,7 +46,7 @@ export function StatusBar({ pill, resting, refused }: Props) {
       </div>
       {/* a refused save leaves the watch on its last save, so the reason stays in view until there is room */}
       {bar.refused && (
-        <p class="status-bar-alert is-danger" role="alert">
+        <p class="status-bar-alert is-danger" data-part="status-alert" data-tone="danger" role="alert">
           <span class="status-bar-alert-text">
             <strong>{refused.lead}</strong> {bar.refused}
             {' ' + refused.tail}
@@ -55,7 +55,7 @@ export function StatusBar({ pill, resting, refused }: Props) {
       )}
       {/* the save chip already says the save failed to a screen reader, so the strip only adds the way to try now */}
       {bar.offline && (
-        <div class="status-bar-alert">
+        <div class="status-bar-alert" data-part="status-alert" data-tone="warning">
           <span class="status-bar-alert-text">{bar.offlineLine}</span>
           <button type="button" class="status-bar-retry" data-part="button" onClick={bar.retry}>
             Retry

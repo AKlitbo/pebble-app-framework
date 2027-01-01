@@ -36,7 +36,7 @@ describe('checkThemePreviews', () => {
    */
   test('passes over a face that draws its own settings page and has no Clay folder', async () => {
     writeFace('my-face', MANIFEST, ['a.png', 'b.png', 'c.png']);
-    fs.writeFileSync(path.join(faceDir('my-face'), 'pebble.appinfo.json'), JSON.stringify({ settingsPage: { entry: 'src/settings/page.ts' } }));
+    fs.writeFileSync(path.join(faceDir('my-face'), 'pebble.appinfo.json'), JSON.stringify({ settingsPage: { entry: 'src/settings-app/page.ts' } }));
 
     const result = await checkThemePreviews();
 

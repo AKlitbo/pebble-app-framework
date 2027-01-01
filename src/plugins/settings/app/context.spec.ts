@@ -38,8 +38,6 @@ const model: FaceModel<Toy, ToyChange> = {
   write: (face, _settings, handout) => ({ values: { ITEMS: face.items.join(','), NUMBERS: JSON.stringify(handout ? handout.numbers : null) }, refused: null, readings: 0, assignment: null }),
   apply: (face, change) => ({ face: { ...face, items: [...face.items, change.item] } }),
   offersUndo: () => false,
-  givesWay: () => false,
-  keepsToast: () => true,
 };
 
 const reduce = makeShellReducer<Toy, ToyChange, Toast<ToyChange>, ToyState, never>(model, { reduce: (state) => state });

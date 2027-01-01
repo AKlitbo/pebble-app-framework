@@ -242,11 +242,10 @@ export function fakeWrite(face: FakeFace, last: SlotAssignment | null = null): W
 const OFFERS_UNDO: FakeChange['type'][] = ['remove', 'deletePanel', 'library', 'savePlace', 'add'];
 
 /** The made up face's model, as far as the shell's reducer reads it. */
-export const FAKE_MODEL: Pick<FaceModel<FakeFace, FakeChange>, 'apply' | 'offersUndo' | 'givesWay' | 'keepsToast'> = {
+export const FAKE_MODEL: Pick<FaceModel<FakeFace, FakeChange>, 'apply' | 'offersUndo' | 'givesWay'> = {
   apply: (face, change) => fakeApply(face, change),
   offersUndo: (change) => OFFERS_UNDO.includes(change.type),
   givesWay: (change) => change.type === 'remove' || change.type === 'deletePanel' || change.type === 'library',
-  keepsToast: () => true,
 };
 
 /** What the plugin page's half of the reducer asks of the made up face's changes. */
@@ -266,7 +265,6 @@ export const FAKE_RULES: PluginRules<FakeFace, FakeChange> = {
 export function fakePorts(round = false, controls?: PanelControls): PluginPorts<FakeFace, FakeChange, number, FakePickAt> {
   return {
     sizes: FAKE_SIZES,
-    hasPanels: true,
     round,
     controls,
     chars: { label: "[A-Z0-9 /.'+:-]", digitGroup: ',' },
@@ -277,7 +275,6 @@ export function fakePorts(round = false, controls?: PanelControls): PluginPorts<
     jobs: (face) => ({ day: face.day, night: face.night, quiet: face.quiet }),
     firstSpot: (face, layout, size) => firstFree(face.looks[layout], size),
     spotFor: (face, layout, at, size) => freeAt(face.looks[layout], at, size),
-    hasRoom: (face, layout, size) => firstFree(face.looks[layout], size) !== null,
     noRoom: () => FAKE_NO_ROOM,
     sizeNote: () => '',
     apply: fakeApply,

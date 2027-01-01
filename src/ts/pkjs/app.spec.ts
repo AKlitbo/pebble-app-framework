@@ -1838,9 +1838,9 @@ describe('startPebbleApp settings page hooks', () => {
 
   /** A feature with only a page hook. */
   function pageFeature(page: (config: ClayConfigItem[]) => ClayConfigItem[]): Feature {
-    // a plugin page hook puts the plugin kinds row on the page, so the feature brings its component,
-    // as the plugin drivers do
-    return () => ({ page, components: [kindsComponent] });
+    // a plugin page hook puts the plugin kinds row and its notes on the page, so the feature brings
+    // both components, as the plugin drivers do
+    return () => ({ page, components: [kindsComponent, noteComponent] });
   }
 
   /** Starts the app and opens the settings page, as the phone does when the wearer taps settings. */

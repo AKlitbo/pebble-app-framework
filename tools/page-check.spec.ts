@@ -27,7 +27,7 @@ import { KNOWN_PLUGINS, storeListing } from '../src/ts/plugin-sources/directory.
 /** A page where the API key row is drawn but hidden, and the Data Source select offers two sources. */
 const observed: Observed = {
   keys: { WEATHER_API_KEY: { exists: true, visible: false }, LOCATION_NAME: { exists: false, visible: false } },
-  texts: { 'Location Settings': false },
+  texts: { 'Weather Location': false },
   notes: { 'Allow Location.': { visible: true, badged: false }, 'From the Pebble app.': { visible: false, badged: false } },
   options: { WEATHER_PROVIDER: ['openmeteo', 'plugin'], CALENDAR_SOURCE: null },
   order: ['WEATHER_PROVIDER', 'LOCATION_USE_GPS'],
@@ -58,9 +58,9 @@ describe('expectationProblems', () => {
 
   /** Every listed text has to show, so one showing does not cover another that never appears. */
   test('names each listed text that does not show, even beside one that does', () => {
-    const page: Observed = { ...observed, texts: { 'Location Settings': true, 'Allow the plugin.': false } };
+    const page: Observed = { ...observed, texts: { 'Weather Location': true, 'Allow the plugin.': false } };
 
-    const result = expectationProblems(page, { textsVisible: ['Location Settings', 'Allow the plugin.'] }, 'on load');
+    const result = expectationProblems(page, { textsVisible: ['Weather Location', 'Allow the plugin.'] }, 'on load');
 
     expect(result).toEqual(['on load, no row showing "Allow the plugin."']);
   });

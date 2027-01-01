@@ -94,8 +94,8 @@ function ImportSheet({ card }: { card: Card }) {
 
           return (
             <li key={group.group} class="backup-card-group">
-              <button type="button" class="backup-card-tick" role="checkbox" aria-checked={on} aria-describedby={'backup-group-' + group.group} onClick={() => card.toggle(group.group)}>
-                <span class="backup-card-box" aria-hidden="true">
+              <button type="button" class="backup-card-tick" data-part="tick" role="checkbox" aria-checked={on} aria-describedby={'backup-group-' + group.group} onClick={() => card.toggle(group.group)}>
+                <span class="backup-card-box" data-part="tick-box" aria-hidden="true">
                   {on ? '✓' : ''}
                 </span>
                 <span class="backup-card-name">{group.label}</span>

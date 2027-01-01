@@ -884,7 +884,7 @@ const ASSET_PREFIX = /^[A-Za-z0-9][A-Za-z0-9._-]*$/;
 /** A path in settingsPage made absolute, refused when it is not a string or names nothing on disk. */
 function pagePath(value: unknown, field: string, dir: string, face: string, kind: 'file' | 'folder'): string {
   if (typeof value !== 'string' || !value) {
-    throw new ToolError(`${face}'s appinfo settingsPage.${field} has to be a path relative to the face's folder, such as ${kind === 'file' ? '"src/settings/page.tsx"' : '"resources/thumbnails"'}`);
+    throw new ToolError(`${face}'s appinfo settingsPage.${field} has to be a path relative to the face's folder, such as ${kind === 'file' ? '"src/settings-app/page.tsx"' : '"resources/thumbnails"'}`);
   }
 
   const full = path.resolve(dir, value);
@@ -954,7 +954,7 @@ export function readSettingsPage(appinfo: { settingsPage?: unknown; configPage?:
   }
 
   if (!isObject(page) || Array.isArray(page)) {
-    throw new ToolError(`${face}'s appinfo settingsPage has to be a block such as { "entry": "src/settings/page.tsx" }`);
+    throw new ToolError(`${face}'s appinfo settingsPage has to be a block such as { "entry": "src/settings-app/page.tsx" }`);
   }
 
   return {

@@ -22,7 +22,8 @@ export interface ConfigBuilderOptions {
   /**
    * Whether the face draws its own settings page from the folded page, which shows no page title, no lead
    * line, and no hint in an empty location search. The page then leaves all three out, so the phone hands
-   * the settings page less to read.
+   * the settings page less to read. Such a page keeps no key for each weather provider, so its Data Source
+   * offers only the providers that need no key, with no key row.
    */
   ownPage?: boolean;
   /** The page's title. Left out, it is the app's displayName from its appinfo, or Settings where the
@@ -73,7 +74,13 @@ export interface ConfigBuilderOptions {
   clock?: { timeZone?: boolean; timeZonePlaceholder?: string };
   /** placeholder replaces the hint shown in the empty Manual Location box. */
   location?: { gpsDefault?: boolean; placeholder?: string };
-  weather?: unknown;
+  /** Adds the Data Source to the Weather section. description replaces the help line under it. link adds
+   * a button under the help on a face's own settings page, such as to a weather plugin's store page, and
+   * Clay leaves it out. */
+  weather?: { description?: string; link?: { label: string; url: string } };
+  /** Extra controls to sit at the end of the Weather section, under the units. For a weather setting the
+   * face shows whatever the source, such as how it draws the wind's direction. */
+  weatherItems?: ClayConfigItem[];
   temperature?: unknown;
   /** A marker that adds the wind speed unit to the Weather section, on WEATHER_WIND_UNIT. The watch
    * reads it through KNOWN_WIND_UNIT. */
@@ -116,6 +123,16 @@ const beatsDateOptions = [
  * rather than read from the feature, since this file is in every face's phone bundle. A spec checks
  * the list against the providers table. */
 const KEYLESS_WEATHER = ['openmeteo'];
+
+/** The providers the Data Source offers, in its order. */
+const WEATHER_PROVIDERS = [
+  { 'label': 'Open-Meteo (Free, No Key)', 'value': 'openmeteo' },
+  { 'label': 'OpenWeatherMap', 'value': 'owm' },
+  { 'label': 'WeatherAPI.com', 'value': 'weatherapi' },
+];
+
+/** The help line under the weather's Data Source. */
+const WEATHER_HELP = 'Where the weather comes from. Open-Meteo works right out of the box with no setup required.';
 
 /** The default intro under the page heading. */
 const DEFAULT_INTRO = 'Choose how your watch looks and what it shows.';
@@ -422,7 +439,7 @@ export function healthSection(options: ConfigBuilderOptions): ClayConfigItem | n
 }
 
 /**
- * The Location Settings section: the GPS toggles and the manual city the weather fetch reads.
+ * The Weather Location section: the GPS toggles and the manual city the weather fetch reads.
  *
  * @param options The per-section description, read for location.
  * @return The section, or null for a face that asks for no location.
@@ -443,29 +460,32 @@ export function locationSection(options: ConfigBuilderOptions): ClayConfigItem |
   const locationItems: ClayConfigItem[] = [
     {
       'type': 'heading',
-      'defaultValue': 'Location Settings',
+      'defaultValue': 'Weather Location',
       'pluginSourceHides': 'WEATHER_PROVIDER',
     },
     {
       'type': 'toggle',
       'messageKey': 'LOCATION_USE_GPS',
-      'pluginSourceHides': 'WEATHER_PROVIDER',
-      'label': 'Enable Phone GPS',
-      'description': 'Automatically fetch weather for your current location.',
+      'label': 'Use Phone GPS',
+      'description': 'Gets the weather for wherever you are.',
       'defaultValue': options.location.gpsDefault !== undefined ? options.location.gpsDefault : false,
+      'pluginSourceHides': 'WEATHER_PROVIDER',
     },
+    // the fallback only means something while GPS is on
     {
       'type': 'toggle',
       'messageKey': 'LOCATION_GPS_FALLBACK',
-      'pluginSourceHides': 'WEATHER_PROVIDER',
-      'label': 'Fallback to Manual Location',
-      'description': 'If GPS is on but cannot find you, use the city picked below.',
+      'label': 'Fall Back to Manual Location',
+      'description': 'Uses the city below when GPS cannot find you.',
       'defaultValue': true,
+      'pluginSourceHides': 'WEATHER_PROVIDER',
+      'visibleWhen': { 'key': 'LOCATION_USE_GPS', 'in': [true] },
     },
     {
       'type': 'locationsearch',
       'messageKey': 'LOCATION_NAME',
       'label': 'Manual Location',
+      'description': 'The city for the weather when GPS is off or cannot find you.',
       'pluginSourceHides': 'WEATHER_PROVIDER',
       ...placeholderOf(options, options.location.placeholder || LOCATION_PLACEHOLDER),
     },
@@ -478,11 +498,14 @@ export function locationSection(options: ConfigBuilderOptions): ClayConfigItem |
 }
 
 /**
- * The Weather section: the temperature unit, the wind speed unit, and the provider picker, each when
- * asked for.
+ * The Weather section: the Data Source with its API key row, then the temperature unit, the wind speed
+ * unit, and the face's weatherItems, each when asked for. A face's own page gets no key row.
  *
- * @param options The per-section description, read for temperature, wind, and weather.
- * @return The section, or null for a face that asks for none of them.
+ * The Data Source comes first, since it shows and hides the rows under it.
+ *
+ * @param options The per-section description, read for ownPage, weather, temperature, wind, and
+ *   weatherItems.
+ * @return The section, or null for a face that asks for none of the Data Source and the units.
  */
 export function weatherSection(options: ConfigBuilderOptions): ClayConfigItem | null {
   if (!(options.weather || options.temperature || options.wind)) {
@@ -495,6 +518,41 @@ export function weatherSection(options: ConfigBuilderOptions): ClayConfigItem | 
       'defaultValue': 'Weather',
     },
   ];
+
+  if (options.weather) {
+    // a face's own settings page keeps no key for each provider, and the build refuses a provider that
+    // takes one there, so its Data Source offers the providers that need no key and has no key row
+    const source: ClayConfigItem & { link?: { label: string; url: string } } = {
+      'type': 'select',
+      'messageKey': 'WEATHER_PROVIDER',
+      'label': 'Data Source',
+      'description': options.weather.description || WEATHER_HELP,
+      'defaultValue': 'openmeteo',
+      'options': WEATHER_PROVIDERS.filter((provider) => !options.ownPage || KEYLESS_WEATHER.includes(provider.value)),
+    };
+
+    if (options.weather.link) {
+      source.link = options.weather.link;
+    }
+
+    weatherItems.push(source);
+  }
+
+  if (options.weather && !options.ownPage) {
+    weatherItems.push({
+      'type': 'input',
+      'messageKey': 'WEATHER_API_KEY',
+      'label': 'API Key',
+      'pluginSourceHides': 'WEATHER_PROVIDER',
+      // hidden only for a provider known to need no key, so a blank or unknown choice still shows it
+      'visibleWhen': { 'key': 'WEATHER_PROVIDER', 'notIn': [...KEYLESS_WEATHER] },
+      'description': 'Grab a free key from your chosen provider and paste it here.',
+      'attributes': {
+        'placeholder': 'Paste your private API key here...',
+        'maxlength': 64,
+      },
+    });
+  }
 
   // a plugin's weather comes in the plugin's own units, so the unit rows hide while one is picked
   if (options.temperature) {
@@ -522,44 +580,7 @@ export function weatherSection(options: ConfigBuilderOptions): ClayConfigItem | 
     });
   }
 
-  if (options.weather) {
-    weatherItems.push(
-      // the lead line sits right above the select and stays while a plugin is picked, since hiding it
-      // would move the select under the wearer's finger. its mark lets a page with no select at all
-      // take it away with the select
-      {
-        'type': 'text',
-        'defaultValue': 'Choose where your watch pulls its weather data. Open-Meteo works right out of the box with no setup required.',
-        'pluginSourceLead': 'WEATHER_PROVIDER',
-      },
-      {
-        'type': 'select',
-        'messageKey': 'WEATHER_PROVIDER',
-        'label': 'Data Source',
-        'defaultValue': 'openmeteo',
-        // a face built with plugin sources adds the Pebble app's weather to this list
-        'pluginSource': { 'category': 'weather', 'item': 'location' },
-        'options': [
-          { 'label': 'Open-Meteo (Free, No Key Required)', 'value': 'openmeteo' },
-          { 'label': 'OpenWeatherMap', 'value': 'owm' },
-          { 'label': 'WeatherAPI.com', 'value': 'weatherapi' },
-        ],
-      },
-      {
-        'type': 'input',
-        'messageKey': 'WEATHER_API_KEY',
-        'label': 'API Key',
-        'pluginSourceHides': 'WEATHER_PROVIDER',
-        // hidden only for a provider known to need no key, so a blank or unknown choice still shows it
-        'visibleWhen': { 'key': 'WEATHER_PROVIDER', 'notIn': [...KEYLESS_WEATHER] },
-        'description': 'Grab a free key from your chosen provider and paste it here.',
-        'attributes': {
-          'placeholder': 'Paste your private API key here...',
-          'maxlength': 64,
-        },
-      }
-    );
-  }
+  weatherItems.push(...(options.weatherItems || []));
 
   return {
     'type': 'section',
@@ -615,13 +636,11 @@ function headingText(options: ConfigBuilderOptions): string {
  * It is the section builders above in their usual order, for a face that wants the whole page. A
  * face that needs its own sections in between calls the builders it wants and lays them out itself.
  *
- * Some rows carry plugin source marks on every face. The `WEATHER_PROVIDER` select carries a
- * `pluginSource` mark. The weather's API key and unit rows, and the Location Settings heading and its
- * three rows, carry `pluginSourceHides`, naming `WEATHER_PROVIDER`. The weather lead line carries
- * `pluginSourceLead`, naming `WEATHER_PROVIDER`, since it stays above the select while a plugin is
- * picked and only goes on a page with no select. Clay ignores both, so the page is unchanged on a face
- * without plugin sources. On a face built with them, the weather feature turns the marks into the
- * Preferred Source option and hides those rows while it is picked.
+ * Some rows carry plugin source marks on every face. The weather's API key and unit rows, and the
+ * Weather Location heading and its three rows, carry `pluginSourceHides`, naming `WEATHER_PROVIDER`.
+ * Clay ignores the mark, so the page is unchanged on a face without plugin sources. On a face built
+ * with them, the weather feature finds the `WEATHER_PROVIDER` select by its key, adds the Preferred
+ * Source option to it, and hides those rows while it is picked.
  *
  * Top-level fields:
  *   ownPage               the face draws its own settings page, so the title, the lead paragraph, and the
@@ -634,6 +653,7 @@ function headingText(options: ConfigBuilderOptions): string {
  *   appearanceItems [ClayConfigItem]            extra controls inside the Appearance section, which
  *                                               shows when there is a theme, one of these, or quietTime
  *   clockItems      [ClayConfigItem]            extra controls inside the Clock section
+ *   weatherItems    [ClayConfigItem]            extra controls at the end of the Weather section
  *   bluetooth { description? }                   always shown
  *   date     { label?, description?, default?, beats?, options? }
  *
@@ -652,7 +672,7 @@ function headingText(options: ConfigBuilderOptions): string {
  *                                                   can be a function the page calls as it opens
  *   clock       { timeZone?, timeZonePlaceholder? }  adds the alternate time zone picker to the Clock section
  *   location    { gpsDefault?, placeholder? }    the GPS toggles and the manual city, which weather reads
- *   weather     {}                               marker, adds the provider picker to the Weather section
+ *   weather     { description?, link? }          adds the Data Source to the Weather section
  *   temperature {}                               marker, adds the unit dropdown to the Weather section
  *   wind        {}                               marker, adds the wind speed unit to the Weather section
  *

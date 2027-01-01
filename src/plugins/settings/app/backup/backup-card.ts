@@ -6,7 +6,7 @@
 import { useState } from 'preact/hooks';
 import { useShell } from '../context';
 import type { ShellState } from '../store/shell';
-import { applyImport, exportBackup, importedNote, planImport, readBackup, startTicked, takesFresh } from './backup';
+import { BACKUP_BYTES_MAX, applyImport, backupWith, exportBackup, importedNote, planImport, readBackup, startTicked, takesFresh } from './backup';
 import type { BackupApp, BackupModel, ImportPlan } from './backup';
 
 /**
@@ -22,6 +22,9 @@ export function exportWaits(waits: string, refused: string | null): string {
   return refused ? waits + ' ' + refused : '';
 }
 
+/** The export sheet's id, which Export All Settings opens. A face lists `BackupShareSheet` under it. */
+export const BACKUP_EXPORT_SHEET = 'backup-export';
+
 /** The line for an Apply that would change nothing. */
 export const NOTHING_TO_CHANGE = 'The parts you ticked already match what you have, so nothing changed.';
 
@@ -29,7 +32,8 @@ export const NOTHING_TO_CHANGE = 'The parts you ticked already match what you ha
 export interface CardSetup<F> {
   app: BackupApp;
   backup: BackupModel<F>;
-  most: number;
+  /** The most bytes a pasted backup can run to. Left out, it is `BACKUP_BYTES_MAX`, room for a full Plugin panel library. */
+  most?: number;
 }
 
 /**
@@ -38,8 +42,10 @@ export interface CardSetup<F> {
  * @param setup The face a backup belongs to, its groups, and the most bytes a backup takes.
  * @return The card's state and actions.
  */
-export function useBackupCard<F>({ app, backup, most }: CardSetup<F>) {
+export function useBackupCard<F>({ app, backup: own, most = BACKUP_BYTES_MAX }: CardSetup<F>) {
   const store = useShell<F, never, ShellState<F, never>, never>();
+  // a backup that leaves out its read or its write takes the model's, as the page opens and saves
+  const backup = backupWith(own, store.model);
   const { page, platform, written, catalogue, assignment, dispatch } = store;
   // a backup holds the settings rows as well as the face's part, so it reads and writes the whole Doc
   const doc = store.state.history.now;
@@ -70,7 +76,7 @@ export function useBackupCard<F>({ app, backup, most }: CardSetup<F>) {
         return;
       }
 
-      dispatch({ type: 'sheet', sheet: 'backup-export', exportText: exportBackup(backup, { app, page, platform, values: written.values, from: store.host.away ? 'browser' : 'phone' }) });
+      dispatch({ type: 'sheet', sheet: BACKUP_EXPORT_SHEET, exportText: exportBackup(backup, { app, page, platform, values: written.values, from: store.host.away ? 'browser' : 'phone' }) });
     },
     importing,
     openImport: () => setImporting(true),

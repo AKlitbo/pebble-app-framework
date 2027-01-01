@@ -1,6 +1,6 @@
 /**
- * A header or border switch with its name beside it, and the quiet note that stands in for one a size never
- * draws. A panel card, a placed panel's sheet, and the plugin editor all draw this one, edge and all.
+ * A header or border switch with its name beside it. A panel card, a placed panel's sheet, and the plugin editor
+ * all draw this one, edge and all.
  */
 
 import './flag.scss';
@@ -25,16 +25,8 @@ export function Flag({ name, owner, on, onToggle }: Props) {
     <button type="button" class="flag" data-part="flag" aria-pressed={on} onClick={onToggle}>
       <span class="flag-hidden">{owner} </span>
       <span class="flag-switch" data-part="flag-track" aria-hidden="true" />
-      <span class="flag-name" data-part="flag-name">{name}</span>
+      <span class="flag-name">{name}</span>
     </button>
   );
 }
 
-/**
- * A size the watch never heads, said quietly in the Header switch's place and at its width.
- *
- * @return The note.
- */
-export function FlagNote() {
-  return <span class="flag-note" data-part="flag-note">No header at this size</span>;
-}

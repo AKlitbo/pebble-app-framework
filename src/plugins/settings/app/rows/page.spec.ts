@@ -97,13 +97,4 @@ describe('readPage', () => {
 
     expect(result).toEqual(['text']);
   });
-
-  /** A face that draws a text row with no words on purpose, such as a spacer, would lose it with no way to keep it. */
-  test('keeps a text row with no words for a face that asks', () => {
-    const page: ClayConfigItem[] = [{ type: 'section', items: [{ type: 'heading', defaultValue: 'Phone' }, { type: 'text', pluginSourceRows: 'phone' }] }];
-
-    const result = readPage(page, 'emery', [], { keepBlankText: true }).sections[0].rows.length;
-
-    expect(result).toBe(1);
-  });
 });

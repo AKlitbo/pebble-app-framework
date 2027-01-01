@@ -45,7 +45,7 @@ describe('the house style config', () => {
    * components are .tsx, so a pattern that only matched .ts would pass them unread. .github/ is the one dot
    * folder that holds a repo's own files, so it has to come back after the rest are taken out.
    */
-  test.each(['src/pkjs/index.ts', 'src/settings/app.tsx', '.github/scripts/release.ts'])('lints %s', async (file) => {
+  test.each(['src/pkjs/index.ts', 'src/settings-app/app.tsx', '.github/scripts/release.ts'])('lints %s', async (file) => {
     const result = await eslint.isPathIgnored(file);
 
     expect(result).toBe(false);

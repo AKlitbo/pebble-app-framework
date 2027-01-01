@@ -42,14 +42,9 @@ export function followedOn(library: readonly PanelDef[], layouts: readonly (read
  * @param catalogue The catalogue naming what each complication is.
  * @param library The library.
  * @param layout The look, as the library panels it places.
- * @param hasPanels Whether the face places Plugin panels at all.
  * @return The complication numbers, the first first.
  */
-export function unplacedPicks(catalogue: PanelCatalogue, library: readonly PanelDef[], layout: readonly string[], hasPanels: boolean): number[] {
-  if (!hasPanels) {
-    return [];
-  }
-
+export function unplacedPicks(catalogue: PanelCatalogue, library: readonly PanelDef[], layout: readonly string[]): number[] {
   const followed = followedOn(library, [layout]);
   const picked = (entry: { number: number; value?: string }) => Boolean(entry.value) && entry.value !== standInPick(entry.number);
 

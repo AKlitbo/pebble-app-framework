@@ -90,28 +90,30 @@ export interface FaceModel<F, C extends { type: string }> {
   offersUndo(change: C): boolean;
   /**
    * Whether a change that went in with a line takes a staying toast down, as a change that takes something
-   * away does, so its own Undo stands in for the staying toast's button.
+   * away does, so its own Undo stands in for the staying toast's button. Left out, a change gives way when its
+   * line offers Undo.
    *
    * @param change The change.
    * @return True when its line replaces a staying toast.
    */
-  givesWay(change: C): boolean;
+  givesWay?(change: C): boolean;
   /**
    * Whether a staying toast is still up after a step from one part to the next. A face whose staying toast
-   * is about some part of it, such as colours a move left off, takes it down once that part changes.
+   * is about some part of it, such as colours a move left off, takes it down once that part changes. Left out,
+   * a staying toast stays through every step.
    *
    * @param before The part before the step.
    * @param after The part after it.
    * @return True when the staying toast stays.
    */
-  keepsToast(before: F, after: F): boolean;
+  keepsToast?(before: F, after: F): boolean;
   /** The backup's groups past Settings, the keys that belong to this phone, and how a backup is read. */
   backup?: BackupModel<F>;
 }
 
 /**
  * A face's settings app as the plugin's dev page and site build start it, which the face's
- * `src/settings/app.ts` exports as `app`.
+ * `src/settings-app/app.ts` exports as `app`.
  */
 export interface SettingsEntry {
   /** The face's name, for a page that could not open. */
@@ -140,8 +142,6 @@ export interface SkinFont {
   asset: string;
   /** The weight the file draws, such as 400 or 700. Left out, it draws every weight. */
   weight?: number;
-  /** The style the file draws, normal or italic. Left out, it draws both. */
-  style?: 'normal' | 'italic';
 }
 
 /**

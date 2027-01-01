@@ -17,9 +17,8 @@ function cssString(text: string): string {
  */
 function fontRule(font: SkinFont, address: string): string {
   const weight = font.weight === undefined ? '' : 'font-weight:' + font.weight + ';';
-  const style = font.style === undefined ? '' : 'font-style:' + font.style + ';';
 
-  return '@font-face{font-family:' + cssString(font.family) + ';src:url(' + cssString(address) + ');' + weight + style + 'font-display:swap}';
+  return '@font-face{font-family:' + cssString(font.family) + ';src:url(' + cssString(address) + ');' + weight + 'font-display:swap}';
 }
 
 /**

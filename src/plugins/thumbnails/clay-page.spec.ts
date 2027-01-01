@@ -31,7 +31,7 @@ describe('hasClayPage', () => {
 
   /** A face on its own settings page with no Clay folder has nowhere for the pictures to go. */
   test('reads a face that names settingsPage and has no Clay folder as having none', () => {
-    writeAppinfo('my-face', { settingsPage: { entry: 'src/settings/page.ts' } }, []);
+    writeAppinfo('my-face', { settingsPage: { entry: 'src/settings-app/page.ts' } }, []);
 
     const result = hasClayPage('my-face');
 
@@ -40,7 +40,7 @@ describe('hasClayPage', () => {
 
   /** A face whose Clay pieces still import the pictures has to stay checked, or they ship stale. */
   test('reads a face that names settingsPage and keeps inlined pictures as having one', () => {
-    writeAppinfo('my-face', { settingsPage: { entry: 'src/settings/page.ts' } }, ['module-meta.ts', 'theme-previews-dark.g.js']);
+    writeAppinfo('my-face', { settingsPage: { entry: 'src/settings-app/page.ts' } }, ['module-meta.ts', 'theme-previews-dark.g.js']);
 
     const result = hasClayPage('my-face');
 
@@ -49,7 +49,7 @@ describe('hasClayPage', () => {
 
   /** A face on its own page that keeps only its own files in its Clay folder was told to generate thumbnails nothing reads. */
   test('reads a face that names settingsPage and keeps only its own Clay files as having none', () => {
-    writeAppinfo('my-face', { settingsPage: { entry: 'src/settings/page.ts' } }, ['module-meta.ts', 'my-table.g.js']);
+    writeAppinfo('my-face', { settingsPage: { entry: 'src/settings-app/page.ts' } }, ['module-meta.ts', 'my-table.g.js']);
 
     const result = hasClayPage('my-face');
 
@@ -58,7 +58,7 @@ describe('hasClayPage', () => {
 
   /** A Clay piece importing pictures not generated yet would get no first gen, and the build would fail on the import. */
   test('reads a face that names settingsPage and imports pictures not written yet as having one', () => {
-    writeAppinfo('my-face', { settingsPage: { entry: 'src/settings/page.ts' } }, ['my-builder.ts'], { 'my-builder.ts': "import thumbs from './module-thumbnails.g';\n" });
+    writeAppinfo('my-face', { settingsPage: { entry: 'src/settings-app/page.ts' } }, ['my-builder.ts'], { 'my-builder.ts': "import thumbs from './module-thumbnails.g';\n" });
 
     const result = hasClayPage('my-face');
 
@@ -67,7 +67,7 @@ describe('hasClayPage', () => {
 
   /** A face whose Clay folder holds module-thumbnails.g.js still imports it, so it has to stay checked. */
   test('reads a face that names settingsPage and keeps its thumbnails as having one', () => {
-    writeAppinfo('my-face', { settingsPage: { entry: 'src/settings/page.ts' } }, ['module-thumbnails.g.js']);
+    writeAppinfo('my-face', { settingsPage: { entry: 'src/settings-app/page.ts' } }, ['module-thumbnails.g.js']);
 
     const result = hasClayPage('my-face');
 

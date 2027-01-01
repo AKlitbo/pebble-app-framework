@@ -1,6 +1,7 @@
 /**
- * The bar along the foot of the screen: home, then the pages that open over it. The tab showing wears an
- * accent edge along its top. A tab can carry a count, such as the complications waiting to be placed.
+ * The bar along the foot of the screen: home and the pages that open over it, in the face's order. The tab
+ * showing wears an accent edge along its top. A tab can carry a count, such as the complications waiting to be
+ * placed.
  */
 
 import type { Tab, TabIcon } from './tab-bar.ts';
@@ -23,7 +24,7 @@ interface Props {
 export function TabBar({ tabs, current, onGo }: Props) {
   return (
     <nav class="tab-bar" data-part="tab-bar" aria-label="Pages">
-      <div class="tab-bar-tabs" style={{ gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))` }}>
+      <div class="tab-bar-tabs" data-part="tab-strip" style={{ gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))` }}>
         {tabs.map((tab, index) => {
           const badge = tab.badge && tab.badge.count > 0 ? tab.badge : null;
 

@@ -113,10 +113,12 @@ export type PluginAction<S> =
  * picker was opened.
  */
 export interface PluginPorts<F, C, S, P> {
-  /** The sizes a panel comes in, in the order the face's tabs show them, with the name the face gives each. */
-  sizes: { key: PanelSize; label: string }[];
-  /** Whether the face places Plugin panels at all. */
-  hasPanels: boolean;
+  /**
+   * The sizes a panel comes in, in the order the face's tabs show them, with the name the face gives each. `span`
+   * is the grid the page writes beside the name, for a face whose size keys do not match the cells a panel covers
+   * on its screen. Left out, it is the key's own grid, such as 1×2.
+   */
+  sizes: { key: PanelSize; label: string; span?: string }[];
   /** Whether the watch is round, where a panel draws fewer caption lines. */
   round: boolean;
   /** The characters the face's fonts hold, which a reading's words are fitted to. */
@@ -136,27 +138,22 @@ export interface PluginPorts<F, C, S, P> {
 
   /** The Plugin panel library. */
   library(face: F): LibraryPanel[];
-  /** Every look's placed Plugin panels by library id, in the face's order of looks. A face with one look answers one list. */
+  /** Every look's placed Plugin panels by library id, in the face's order of looks. */
   layouts(face: F): string[][];
   /**
    * What the face calls a look, such as `{ one: 'Setup', many: 'Setups' }`, for the words the pages write about a
    * look. Left out, a look is a Layout.
    */
   noun?: Noun;
-  /**
-   * A look's own name. Left out, a look is the noun and its number, as Layout 2, or the Watch for a face with one
-   * look.
-   */
-  layoutName?(face: F, index: number): string;
-  /** Which look does the Day, Night, and Quiet Time jobs, -1 for none. Left out, the face has no jobs. */
-  jobs?(face: F): { day: number; night: number; quiet: number };
+  /** A look's name in the pages' words, such as Night or Layout 2. */
+  layoutName(face: F, index: number): string;
+  /** Which look does the Day, Night, and Quiet Time jobs, -1 for none. */
+  jobs(face: F): { day: number; night: number; quiet: number };
 
   /** The first spot a size fits on a look, which is where a tap places a panel, or null for none. */
   firstSpot(face: F, layout: number, size: PanelSize): S | null;
   /** Where a panel of a size goes for a spot the wearer tapped, or null when it does not fit there. */
   spotFor(face: F, layout: number, at: S, size: PanelSize): S | null;
-  /** Whether a look has a free spot for a size. */
-  hasRoom(face: F, layout: number, size: PanelSize): boolean;
   /** Why a panel at a size cannot go on for want of a free spot. */
   noRoom(size: PanelSize): string;
   /** What the editor says about a placed panel's size, since a placed panel changes size on the watch. */
@@ -247,32 +244,13 @@ export function usePlugins(): PluginStore {
 const LOOK_NOUN: Noun = { one: 'Layout', many: 'Layouts' };
 
 /**
- * What a look is called in the pages' words: the face's own name for it, or else the Watch for a face with one
- * look, or the face's noun and the look's number, as Layout 2.
+ * The words a picker row held back as already on the open look says, such as `on this layout`.
  *
- * @param ports The face's answers.
- * @param face The face's part of the Doc.
- * @param index The look.
- * @return The name.
- */
-export function lookName<F>(ports: Pick<PluginPorts<F, unknown, unknown, unknown>, 'layouts' | 'noun' | 'layoutName'>, face: F, index: number): string {
-  if (ports.layoutName) {
-    return ports.layoutName(face, index);
-  }
-
-  return ports.layouts(face).length === 1 ? 'the Watch' : (ports.noun || LOOK_NOUN).one + ' ' + (index + 1);
-}
-
-/**
- * The words a picker row held back as already on the open look says, such as `on this layout`, or `on the watch`
- * for a face with one look.
- *
- * @param ports The face's answers.
- * @param face The face's part of the Doc.
+ * @param ports The face's answers, for its noun.
  * @return The words.
  */
-export function onThisLook<F>(ports: Pick<PluginPorts<F, unknown, unknown, unknown>, 'layouts' | 'noun'>, face: F): string {
-  return ports.layouts(face).length === 1 ? 'on the watch' : 'on this ' + (ports.noun || LOOK_NOUN).one.toLowerCase();
+export function onThisLook(ports: Pick<PluginPorts<unknown, unknown, unknown, unknown>, 'noun'>): string {
+  return 'on this ' + (ports.noun || LOOK_NOUN).one.toLowerCase();
 }
 
 /**

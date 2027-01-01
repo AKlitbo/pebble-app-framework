@@ -432,7 +432,11 @@ bool dev_config_seed(DevStore store)
         {
             const DevSystem *system = &s_dev_system[which];
             SystemSeed seed = system->seed;
-            seed.next_alarm = system->alarm_in_min > 0 ? time(NULL) + system->alarm_in_min * SECONDS_PER_MINUTE : 0;
+            // the alarm is counted from the pinned clock the time store holds, so its time reads the same
+            // on every run. a countdown a face works out from the real clock moves with the run instead
+            const struct tm *pinned = time_store_tm();
+            time_t pinned_at = time_store_day_at(pinned, pinned->tm_hour, pinned->tm_min);
+            seed.next_alarm = system->alarm_in_min > 0 ? pinned_at + system->alarm_in_min * SECONDS_PER_MINUTE : 0;
             system_store_init((SystemConfig){.live = false, .vibe = NULL}, &seed);
             return true;
         }

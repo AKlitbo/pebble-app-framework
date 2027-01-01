@@ -1,5 +1,5 @@
 // the modules build-dev.ts points at the face it builds: the face's settings app, from its
-// src/settings/app.ts, the settings page its src/pkjs/config.ts lists, and its appinfo's providers lists
+// src/settings-app/app.ts, the settings page its src/pkjs/config.ts lists, and its appinfo's providers lists
 
 declare module 'face:setup' {
   export const app: import('../app/types').SettingsEntry;

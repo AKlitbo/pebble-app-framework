@@ -3,6 +3,8 @@
 // own stylesheet, and a face's skin
 
 $page: var(--sa-page);
+// the strip under words on the page, unset unless a skin sets it, so the page shows through
+$strip: var(--sa-strip, transparent);
 $card: var(--sa-card);
 $panel: var(--sa-panel);
 $inset: var(--sa-inset);
@@ -28,6 +30,8 @@ $danger-line: var(--sa-danger-line);
 $danger-ink: var(--sa-danger-ink);
 $warn: var(--sa-warn);
 $warn-tint: var(--sa-warn-tint);
+$on-warn: var(--sa-on-warn);
+$on-danger: var(--sa-on-danger);
 $font: var(--sa-font);
 $font-display: var(--sa-font-display);
 $mono: var(--sa-mono);
@@ -37,6 +41,8 @@ $radius-chip: var(--sa-radius-chip);
 $head-case: var(--sa-head-case);
 $tab-bar-height: var(--sa-tab-bar-height);
 $tab-gap: var(--sa-tab-gap);
+// the room each side of a palette tile's name, none unless a skin sets it
+$tile-name-inset: var(--sa-tile-name-inset, 0px);
 
 // the smallest a finger can hit reliably
 $target: 44px;

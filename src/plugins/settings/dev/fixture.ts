@@ -182,9 +182,9 @@ const COMPLICATIONS: PanelCatalogue['complications'] = [
 const PLUGIN_OPTION = { label: 'Pebble App: Preferred Source', value: 'plugin' };
 
 /**
- * A select's options with the plugin choice added last, unless the select already offers it. The weather's own
- * Data Source carries a plugin source mark and the weather's key, so both of the fold's passes reach it, and the
- * phone's fold adds the choice once.
+ * A select's options with the plugin choice added last, unless the select already offers it. A face's own weather
+ * Data Source can carry a plugin source mark as well as the weather's key, so both of the fold's passes reach it,
+ * and the phone's fold adds the choice once.
  */
 function withPlugin(options: ClayOption[]): ClayOption[] {
   return options.some((option) => option.value === PLUGIN_OPTION.value) ? options : [...options, PLUGIN_OPTION];

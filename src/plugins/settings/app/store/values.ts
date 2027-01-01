@@ -5,6 +5,7 @@
  * default, so a wearer moving from the Clay page finds their settings as they left them.
  */
 
+import { readChoice as choiceOf, readText as textOf } from '../../../../ts/pkjs/settings-store';
 import type { Page } from '../rows/page';
 
 /** A setting as the phone keeps it. */
@@ -23,6 +24,40 @@ export function unwrap(raw: unknown): SettingValue | undefined {
   const value = raw && typeof raw === 'object' && 'value' in raw ? (raw as { value: unknown }).value : raw;
 
   return typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean' ? value : undefined;
+}
+
+/**
+ * A choice key as the watch stores it: a whole number from 0 up to the count, or the fallback, for a face's
+ * `read` of its own keys.
+ *
+ * It reads by the phone's own rule, so the page opens on what the watch holds. A select kept as its text, such
+ * as "2", and one kept as a number are the same choice. A switch saved under the key reads as 1 or 0, the way
+ * it goes out. The watch reads text as digits alone, and stores its default for a number past its list, so
+ * text with a space or a sign in it, and a choice past the count, read as the fallback.
+ *
+ * @param values The settings by key, as the host hands them over.
+ * @param key The key.
+ * @param count How many choices the watch takes, so the highest is one less.
+ * @param fallback The watch's default for the key.
+ * @return The choice.
+ */
+export function readChoice(values: Record<string, unknown>, key: string, count: number, fallback: number): number {
+  const choice = choiceOf(values[key], fallback);
+
+  return choice < count ? choice : fallback;
+}
+
+/**
+ * A text key as the phone keeps it, or the fallback for one it has nothing for, for a face's `read` of its own
+ * keys. An empty text is the wearer's own and stays empty.
+ *
+ * @param values The settings by key, as the host hands them over.
+ * @param key The key.
+ * @param fallback What a key never saved reads as.
+ * @return The text.
+ */
+export function readText(values: Record<string, unknown>, key: string, fallback: string): string {
+  return textOf(unwrap(values[key]), fallback);
 }
 
 /**

@@ -252,6 +252,8 @@
   justify-content: center;
   width: 100%;
   margin-top: 4px;
+  // a skin with rounder tiles sets the inset, so the picked mark keeps clear of the edge
+  padding: 0 $tile-name-inset;
   color: $ink-2;
   font-size: $text-small;
   line-height: 1.25;

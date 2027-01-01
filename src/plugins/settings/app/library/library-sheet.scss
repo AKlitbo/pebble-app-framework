@@ -73,6 +73,11 @@
   @include text-field;
 
   width: 100%;
+
+  // held back on an empty entry, for a face whose empty entry has nothing to name
+  &:disabled {
+    @include disabled-look;
+  }
 }
 
 .layouts-sheet-jobs,
@@ -96,7 +101,8 @@
   @include focus-ring;
 
   min-width: 0;
-  padding: 0 6px;
+  // a starter's name that wraps to two lines keeps clear of the border
+  padding: 4px 6px;
   overflow-wrap: anywhere;
 
   // a layout's name runs to twenty letters, so the copy takes the whole row rather than wrap in a third of it

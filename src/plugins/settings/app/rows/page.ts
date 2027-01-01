@@ -231,22 +231,15 @@ function blankText(item: ClayConfigItem): boolean {
   return item.type === 'text' && (item.defaultValue === undefined || String(item.defaultValue).trim() === '') && linkOf((item as ClayConfigItem & { link?: unknown }).link) === null;
 }
 
-/** What a face can change about how the page is read. */
-export interface ReadOptions {
-  /** Whether a text row with no words still gets a row, for a face that draws one on purpose. Left out, it gets none. */
-  keepBlankText?: boolean;
-}
-
 /**
  * Reads the folded page.
  *
  * @param page The page items, as the phone folded them.
  * @param platform The watch the page opened from.
  * @param kept The row types the face draws or keeps itself, such as its builders, which get no row.
- * @param options Whether a text row with no words still gets a row.
  * @return The sections, the defaults, any row type the app cannot draw, and the plugin kinds row.
  */
-export function readPage(page: ClayConfigItem[], platform: string, kept: string[] = [], options: ReadOptions = {}): Page {
+export function readPage(page: ClayConfigItem[], platform: string, kept: string[] = []): Page {
   const unknown = new Set<string>();
   const defaults: Record<string, SettingValue> = {};
 
@@ -268,7 +261,7 @@ export function readPage(page: ClayConfigItem[], platform: string, kept: string[
         return rowsOf(item.items, undefined);
       }
 
-      if (KEPT_BY_SHELL.includes(item.type) || kept.includes(item.type) || (blankText(item) && !options.keepBlankText)) {
+      if (KEPT_BY_SHELL.includes(item.type) || kept.includes(item.type) || blankText(item)) {
         return [];
       }
 

@@ -75,8 +75,14 @@ export interface FrameProps<S, A> {
   watch?: WatchDock;
   /** The home page's cards beside the watch. */
   home: ComponentChildren;
-  /** The bottom bar's tabs, home first. */
+  /** The bottom bar's tabs, in the order they show. */
   tabs: Tab[];
+  /**
+   * The tab's page the app opens on, for a face that opens on one rather than home. It sits at the bottom of
+   * the history in home's place, so opening on it adds no history entry and back from home lands on it. The
+   * face's start state opens on the same page. Left out, the app opens on home.
+   */
+  opensOn?: string;
   /** The tab pages, in the order they are drawn. */
   pages: PageDef[];
   cover?: Cover<A> | null;
@@ -105,9 +111,10 @@ export function AppFrame<S extends ShellState<unknown, unknown>, A>(props: Frame
   const bars = useRef<HTMLDivElement>(null);
   const noLeave = useRef<LeaveCheck | null>(null);
   const leave = props.leave || noLeave;
-  // back closes the top page: a pushed page over its tab's page, or the tab's page itself, which takes a page
-  // pushed in its place with it
-  const closeTop = () => dispatch(cover && cover.overPage ? cover.close : { type: 'page', page: null });
+  const opensOn = props.opensOn ?? null;
+  // back closes the top page: a pushed page over its tab's page, back to that page, a pushed page standing in
+  // its tab's place, back home, or a tab's page, back to the page the app opens on
+  const closeTop = () => dispatch(cover && cover.overPage ? cover.close : { type: 'page', page: cover ? null : opensOn });
 
   // a sheet is one more step back, over home or over a page, so the phone's back closes it first. the colour
   // pickers a component opens on its own count too, so none is left up over a page going away. the count is
@@ -127,7 +134,7 @@ export function AppFrame<S extends ShellState<unknown, unknown>, A>(props: Frame
   });
 
   const coverId = cover ? cover.id : null;
-  const depth = pageDepth(state.page !== null, cover !== null, Boolean(cover && cover.overPage));
+  const depth = pageDepth(state.page !== opensOn, cover !== null, Boolean(cover && cover.overPage), opensOn !== null);
   const top = pageTop(state.page, coverId);
   const back = usePageHistory(depth, closeAny, check);
   // each page stays on the page once opened, hidden while another is on top, so it keeps its own scroll
@@ -167,7 +174,7 @@ export function AppFrame<S extends ShellState<unknown, unknown>, A>(props: Frame
   const SheetView = state.sheet ? props.sheets[state.sheet] : undefined;
 
   return (
-    <div class={'app' + (props.className ? ' ' + props.className : '')}>
+    <div class={'app' + (props.className ? ' ' + props.className : '')} data-part="app">
       {/* the top bar stays over the pages too, so undo, the save state, and Retry are always in reach */}
       <div class="app-bars" ref={bars}>
         <AppTitle name={props.name} />
@@ -244,7 +251,7 @@ interface OpeningProps {
  */
 export function AppOpening({ name, onRetry }: OpeningProps) {
   return (
-    <div class="app-opening" role={onRetry ? undefined : 'status'}>
+    <div class="app-opening" data-part="page-column" role={onRetry ? undefined : 'status'}>
       <AppTitle name={name} opening />
       {onRetry ? (
         <div class="app-opening-cards">

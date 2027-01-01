@@ -1,13 +1,14 @@
 /**
  * The library sheet from the top bar's pill: the entries to pick from, then the open one's name, its jobs with
- * the page's own rows under them, a copy of another entry and the starters that replace it, in groups when the
- * face gives them, and Import, Export, and Clear. It reads only names, tags, and jobs, so a face hands over its
+ * the page's own rows under them, a copy of another entry and the starters that replace it under Start Fresh,
+ * and Import, Export, and Clear. It reads only names, tags, and jobs, so a face hands over its
  * entries and its noun, as Layouts or Setups. A starter or a copy overwrites the entry, and its toast offers Undo as a remove's does.
  */
 
 import { Sheet } from '../components/sheet/sheet.tsx';
 import { CommitField } from '../rows/commit-field/commit-field.tsx';
 import { SettingsRows } from '../rows/settings-rows/settings-rows.tsx';
+import { dayNotCleared, dayStays, fillFirst } from './library-words';
 import { ROLE_NONE, jobsOf, switcherOf } from './role-library';
 import type { Job } from './role-library';
 import type { LibraryView } from './types';
@@ -24,8 +25,9 @@ export function LibrarySheet({ view }: { view: LibraryView }) {
   const one = noun.one.toLowerCase();
   const jobs = jobsOf(view, open);
   const empty = view.entries[open].empty;
-  // a group with nothing in it would only draw its heading and help over no buttons
-  const groups = (view.starterGroups || []).filter((group) => group.starters.length > 0);
+  // a face whose empty entry holds nothing holds back what would only be refused after the tap
+  const waitsToFill = Boolean(view.emptyHoldsNothing) && empty;
+  const dayHeld = Boolean(view.emptyHoldsNothing) && view.day === open;
   // the day job always needs an entry, so it moves by giving Day to another one
   const toggleJob = (job: Job) => {
     if (!job.locked) {
@@ -45,7 +47,7 @@ export function LibrarySheet({ view }: { view: LibraryView }) {
           <button type="button" class="layouts-sheet-tool" data-part="button" disabled={empty} onClick={view.exportEntry}>
             Export
           </button>
-          <button type="button" class="layouts-sheet-tool is-danger" data-part="button" disabled={empty} onClick={view.clear}>
+          <button type="button" class="layouts-sheet-tool is-danger" data-part="button" disabled={empty || dayHeld} onClick={view.clear}>
             Clear
           </button>
         </>
@@ -54,7 +56,7 @@ export function LibrarySheet({ view }: { view: LibraryView }) {
       <div class="layouts-sheet">
         <div class="layouts-sheet-switcher" role="group" aria-label={noun.one + ' being edited'}>
           {switcherOf(view, view.entries, noun, open).map((item) => (
-            <button key={item.index} type="button" class="layouts-sheet-layout" aria-pressed={item.open} aria-label={item.label} onClick={() => view.openEntry(item.index)}>
+            <button key={item.index} type="button" class="layouts-sheet-layout" data-part="library-tab" aria-pressed={item.open} aria-label={item.label} onClick={() => view.openEntry(item.index)}>
               <span class="layouts-sheet-number">{item.index + 1}</span>
               {item.name && <span class="layouts-sheet-name">{item.name}</span>}
               {item.tags.map((tag) => (
@@ -70,19 +72,21 @@ export function LibrarySheet({ view }: { view: LibraryView }) {
           <label class="layouts-sheet-field">
             <span class="layouts-sheet-title">Name</span>
             {/* keyed by the entry, so a name half typed into one saves to that one and never shows on the next */}
-            <CommitField key={open} data-part="text-field" type="text" maxLength={view.nameMax} placeholder={view.placeholder || noun.one + ' ' + (open + 1)} value={view.name} onCommit={view.rename} />
+            <CommitField key={open} data-part="text-field" type="text" disabled={waitsToFill} maxLength={view.nameMax} placeholder={view.placeholder || noun.one + ' ' + (open + 1)} value={view.name} onCommit={view.rename} />
           </label>
 
           <div role="group" aria-label={'Use this ' + one + ' for'}>
             <span class="layouts-sheet-title">Use For</span>
             <div class="layouts-sheet-jobs">
               {jobs.map((job) => (
-                <button key={job.role} type="button" class="layouts-sheet-chip" data-part="chip" aria-pressed={job.on} disabled={job.locked} onClick={() => toggleJob(job)}>
+                <button key={job.role} type="button" class="layouts-sheet-chip" data-part="chip" aria-pressed={job.on} disabled={job.locked || (waitsToFill && !job.on)} onClick={() => toggleJob(job)}>
                   {job.label}
                 </button>
               ))}
             </div>
-            {jobs[0].locked && <p class="layouts-sheet-help">{'The watch always has a day ' + one + '. Give Day to another ' + one + ' to move it.'}</p>}
+            {waitsToFill && <p class="layouts-sheet-help">{fillFirst(noun)}</p>}
+            {/* Clear waits on the Day entry too, and its line already says how Day moves */}
+            {jobs[0].locked && <p class="layouts-sheet-help">{dayHeld ? dayNotCleared(noun) : dayStays(noun)}</p>}
           </div>
 
           {view.rows && <SettingsRows section={view.rows} />}
@@ -90,38 +94,33 @@ export function LibrarySheet({ view }: { view: LibraryView }) {
 
         {/* a starter or a copy overwrites the whole entry, so these are buttons that act rather than chips that pick.
             a face with neither gets no card, rather than a title over nothing */}
-        {(view.copyName || view.starters.length > 0 || groups.length > 0) && (
+        {(view.copyName || view.starters.length > 0) && (
           <div class="layouts-sheet-card" data-part="card" role="group" aria-label={'Replace this ' + one + ' with'}>
             <span class="layouts-sheet-title">Replace With</span>
-            <div class="layouts-sheet-starters">
-              {view.copyName && (
+            {view.copyName && (
+              <div class="layouts-sheet-starters">
                 <button type="button" class="layouts-sheet-starter is-copy" data-part="button" onClick={view.copy}>
                   Copy from {view.copyName}
                 </button>
-              )}
-              {view.starters.map((starter) => (
-                <button key={starter.id} type="button" class="layouts-sheet-starter" data-part="button" onClick={() => view.start(starter.id)}>
-                  {starter.name}
-                </button>
-              ))}
-            </div>
-            {groups.map((group) => (
-              <div key={group.heading} class="layouts-sheet-group" role="group" aria-label={group.heading}>
+              </div>
+            )}
+            {view.starters.length > 0 && (
+              <div class="layouts-sheet-group" role="group" aria-label="Start Fresh">
                 <span class="layouts-sheet-group-title" data-part="starter-heading">
-                  {group.heading}
+                  Start Fresh
                 </span>
                 <p class="layouts-sheet-group-help" data-part="starter-help">
-                  {group.help}
+                  {'Each one replaces this ' + one + ' with that starter. Its name stays.'}
                 </p>
                 <div class="layouts-sheet-starters">
-                  {group.starters.map((starter) => (
+                  {view.starters.map((starter) => (
                     <button key={starter.id} type="button" class="layouts-sheet-starter" data-part="button" onClick={() => view.start(starter.id)}>
                       {starter.name}
                     </button>
                   ))}
                 </div>
               </div>
-            ))}
+            )}
           </div>
         )}
       </div>

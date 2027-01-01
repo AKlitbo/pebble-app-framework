@@ -103,7 +103,7 @@ export interface ClayConfigItem {
    * while that select reads from a plugin. Clay ignores the field, so on any other face the row
    * shows as it always does. */
   pluginSourceHides?: string;
-  /** The messageKey of the provider select this text row leads into, such as the builder's line above
+  /** The messageKey of the provider select this text row leads into, such as a face's own line above
    * WEATHER_PROVIDER. It shows with a plugin choice on offer, so the select stays where the wearer
    * found it, and only a page that takes the select away takes this row with it. Clay ignores the
    * field. */

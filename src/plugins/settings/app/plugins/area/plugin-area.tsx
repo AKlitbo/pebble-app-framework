@@ -10,7 +10,7 @@ import type { PanelDef } from '../../../../../ts/readings/plugin-panels';
 import { fitBox } from '../fit-box';
 import { sizeWords } from '../model';
 import type { PanelTile } from '../plugin-view';
-import { lookName, usePlugins } from '../ports';
+import { usePlugins } from '../ports';
 import { MoreMenu } from '../../components/more-menu/more-menu.tsx';
 import { Section } from '../../components/section/section.tsx';
 import { rowLine, rowSize, usePluginArea } from './plugin-area.ts';
@@ -40,10 +40,10 @@ export const PluginArea = memo(function PluginAreaView() {
         foot={
           area.tab === 'plugins' && (
             <div class="plugin-area-share">
-              <button type="button" class="plugin-area-button" onClick={area.importPanels}>
+              <button type="button" class="plugin-area-button" data-part="button" onClick={area.importPanels}>
                 Import Panels
               </button>
-              <button type="button" class="plugin-area-button" disabled={area.panels.length === 0} onClick={area.exportAll}>
+              <button type="button" class="plugin-area-button" data-part="button" disabled={area.panels.length === 0} onClick={area.exportAll}>
                 Export All
               </button>
             </div>
@@ -62,7 +62,7 @@ export const PluginArea = memo(function PluginAreaView() {
         </div>
 
         {area.tab === 'complications' && (
-          <div class="plugin-area-pane">
+          <div class="plugin-area-pane" data-part="tab-box">
             <p class="plugin-area-help">
               Pick what each one shows in the Pebble app, under Watch Settings, Complications.{area.away && ' Here each one is a numbered stand in, and the watch shows its pick.'}
             </p>
@@ -75,8 +75,8 @@ export const PluginArea = memo(function PluginAreaView() {
         )}
 
         {area.tab === 'plugins' && (
-          <div class="plugin-area-pane">
-            <button type="button" class="plugin-area-new" onClick={area.create}>
+          <div class="plugin-area-pane" data-part="tab-box">
+            <button type="button" class="plugin-area-new" data-part="button" onClick={area.create}>
               + New Plugin Panel
             </button>
             {/* with no phone the editor lists the store's plugins, and the panel reads from the plugin once it is on a phone */}
@@ -125,7 +125,7 @@ function PlaceButton({ id, placing, label = '+ Place', onPlace }: { id: string; 
   const tile = placing.tile;
 
   return (
-    <button type="button" class="plugin-area-place" disabled={!tile} aria-describedby={placing.reason ? id + '-reason' : undefined} onClick={() => tile && onPlace(tile)}>
+    <button type="button" class="plugin-area-place" data-part="button" disabled={!tile} aria-describedby={placing.reason ? id + '-reason' : undefined} onClick={() => tile && onPlace(tile)}>
       {label}
     </button>
   );
@@ -183,7 +183,7 @@ function PanelCard({ area, panel, title, spoken, summary, placing, assigned = tr
       <span class="plugin-area-card-tools">
         {placing && placing.onLayout && <span class="plugin-area-on">✓ On {area.layoutName}</span>}
         {placing && !placing.onLayout && <PlaceButton id={id} placing={placing.place} onPlace={(tile) => area.place(tile, panel.name)} />}
-        <button type="button" class="plugin-area-edit" aria-label={'Edit ' + name} onClick={edit}>
+        <button type="button" class="plugin-area-edit" data-part="button" aria-label={'Edit ' + name} onClick={edit}>
           Edit
         </button>
         <MoreMenu label={'More for ' + name} items={menuOf(area, panel, assigned)} />
@@ -214,7 +214,7 @@ function ComplicationItem({ area, row }: { area: Area; row: ComplicationRow }) {
       <li class={'plugin-area-card is-row' + (focused ? ' is-focused' : '')}>
         <span class="plugin-area-card-row">
           <CardMain panel={rowSize(row).panel} title={title} line={rowLine(row)} on={row.onLayout ? '✓ On ' + area.layoutName : undefined} onOpen={() => area.open(row)} />
-          <button type="button" class="plugin-area-edit is-end" aria-label={'Edit ' + title} onClick={() => area.open(row)}>
+          <button type="button" class="plugin-area-edit is-end" data-part="button" aria-label={'Edit ' + title} onClick={() => area.open(row)}>
             Edit
           </button>
         </span>
@@ -291,7 +291,7 @@ export function ComplicationPlacing({ row, at, onPlace, onRemove }: PlacingProps
   const { ports, face, page } = usePlugins();
   const tab = row.sizes[at];
   const id = 'plugin-area-c' + row.number;
-  const layout = lookName(ports, face, page.open);
+  const layout = ports.layoutName(face, page.open);
   const shownAt = row.sizes.find((each) => each.onWatch);
   // a face with one size has no size to name, so the lines leave it out
   const words = sizeWords(ports, tab.size);
@@ -303,7 +303,7 @@ export function ComplicationPlacing({ row, at, onPlace, onRemove }: PlacingProps
         {tab.onWatch && <span class="plugin-area-on">✓ On {layout}</span>}
         {/* the foot's Delete takes the size off every layout, so Remove is the way off this one alone */}
         {tab.onWatch && onRemove && (
-          <button type="button" class="plugin-area-remove" aria-label={'Remove ' + (words ? words + ' ' : '') + 'from ' + layout} onClick={onRemove}>
+          <button type="button" class="plugin-area-remove" data-part="button" aria-label={'Remove ' + (words ? words + ' ' : '') + 'from ' + layout} onClick={onRemove}>
             Remove
           </button>
         )}

@@ -57,19 +57,19 @@ describe('buildConfig wire contract', () => {
 
 describe('buildConfig section order', () => {
   /**
-   * Picking a weather plugin hides Location Settings, so it has to sit straight under Weather or the
+   * Picking a weather plugin hides Weather Location, so it has to sit straight under Weather or the
    * card that folds away is somewhere the wearer is not looking. Health, whose defaults work
    * untouched, comes after the sources that need setting up.
    */
-  test('puts Location Settings under Weather and Health after the sources', () => {
+  test('puts Weather Location under Weather and Health after the sources', () => {
     const config = buildConfig({ weather: {}, location: {}, steps: {} });
 
     const result = config
       .map((section) => (section.items || []).find((item) => item.type === 'heading'))
       .map((heading) => (heading ? heading.defaultValue : undefined))
-      .filter((title) => title === 'Weather' || title === 'Location Settings' || title === 'Health');
+      .filter((title) => title === 'Weather' || title === 'Weather Location' || title === 'Health');
 
-    expect(result).toEqual(['Weather', 'Location Settings', 'Health']);
+    expect(result).toEqual(['Weather', 'Weather Location', 'Health']);
   });
 });
 
@@ -115,6 +115,19 @@ describe('buildConfig optional sections', () => {
     expect(result?.items?.map((item) => item.messageKey ?? item.defaultValue)).toEqual(['Bluetooth', 'CONNECTION_BLUETOOTH_ICON', 'CONNECTION_VIBE_CONNECT']);
   });
 
+  /**
+   * The Data Source shows and hides the rows under it, so a unit above it would read as unrelated to
+   * the source, and a face with no plugin page hook to move it would open with the select last.
+   */
+  test('opens the Weather section on the Data Source, then the key row, the units, and the face\'s own rows', () => {
+    const config = buildConfig({ weather: {}, temperature: {}, wind: {}, weatherItems: [{ type: 'select', messageKey: 'WEATHER_WIND_DIRECTION' }] });
+    const section = config.find((entry) => (entry.items || []).some((item) => item.defaultValue === 'Weather'));
+
+    const result = section?.items?.map((item) => item.messageKey ?? item.defaultValue);
+
+    expect(result).toEqual(['Weather', 'WEATHER_PROVIDER', 'WEATHER_API_KEY', 'WEATHER_TEMPERATURE_UNIT', 'WEATHER_WIND_UNIT', 'WEATHER_WIND_DIRECTION']);
+  });
+
   /** A face with only the wind unit would lose the row with nothing said if the section needed weather too. */
   test('gives a face with only the wind unit the Weather section with the row in it', () => {
     const config = buildConfig({ wind: {} });
@@ -135,13 +148,21 @@ describe('buildConfig intro', () => {
 });
 
 describe('buildConfig for a face with its own page', () => {
-  /** A face's own page never draws the title, the lead line, or a search's hint, so the phone sent them for nothing. */
-  test('leaves out the title, the lead line, and both search hints', () => {
+  /**
+   * A face's own page never draws the title, the lead line, or a search's hint, so the phone sent them for
+   * nothing. It keeps no key for each provider either, so a key row there would put an empty key in every save.
+   */
+  test('leaves out the title, the lead line, both search hints, the key row, and the providers that take a key', () => {
     const page = buildConfig({ ownPage: true, location: {}, weather: {}, clock: { timeZone: true } });
 
-    const result = [page.filter((item) => item.type === 'heading' || item.type === 'text').length, allRows(page).filter((row) => row.type === 'locationsearch').map((row) => row.attributes)];
+    const result = [
+      page.filter((item) => item.type === 'heading' || item.type === 'text').length,
+      allRows(page).filter((row) => row.type === 'locationsearch').map((row) => row.attributes),
+      findItemByKey(page, 'WEATHER_API_KEY'),
+      findItemByKey(page, 'WEATHER_PROVIDER')?.options?.map((option) => option.value),
+    ];
 
-    expect(result).toEqual([0, [undefined, undefined]]);
+    expect(result).toEqual([0, [undefined, undefined], undefined, ['openmeteo']]);
   });
 
   /** A Clay page still opens on its title and lead line and shows its hints, so only an own page drops them. */
@@ -217,7 +238,7 @@ describe('buildConfig keeps a face\'s own wording', () => {
     date: { default: '%Y.%m%d' },
     location: { placeholder: 'Search a city, e.g. Phoenix' },
     clock: { timeZone: true, timeZonePlaceholder: 'e.g. Phoenix, UTC, or Europe/London' },
-    weather: {},
+    weather: { description: 'Where the weather comes from.' },
   };
 
   /** Each option a face passes lands on its row, so a face can keep every line of its page as it was. */
@@ -233,6 +254,7 @@ describe('buildConfig keeps a face\'s own wording', () => {
       date: findItemByKey(config, 'CLOCK_DATE_FORMAT')?.defaultValue,
       location: findItemByKey(config, 'LOCATION_NAME')?.attributes,
       zone: findItemByKey(config, 'CLOCK_TIMEZONE_1')?.attributes,
+      source: findItemByKey(config, 'WEATHER_PROVIDER')?.description,
     };
 
     expect(result).toMatchObject({
@@ -244,6 +266,7 @@ describe('buildConfig keeps a face\'s own wording', () => {
       date: '%Y.%m%d',
       location: { placeholder: 'Search a city, e.g. Phoenix' },
       zone: { placeholder: 'e.g. Phoenix, UTC, or Europe/London' },
+      source: 'Where the weather comes from.',
     });
   });
 });
@@ -315,6 +338,15 @@ describe('buildConfig per-section values', () => {
     const result = configs.map((config) => findItemByKey(config, 'LOCATION_USE_GPS').defaultValue);
 
     expect(result).toEqual([false, true]);
+  });
+
+  /** With GPS off there is nothing to fall back from, so the switch asked a question that changed nothing. */
+  test('shows Fall Back to Manual Location only while GPS is on', () => {
+    const config = buildConfig({ location: {} });
+
+    const result = findItemByKey(config, 'LOCATION_GPS_FALLBACK');
+
+    expect([result.label, result.visibleWhen]).toEqual(['Fall Back to Manual Location', { key: 'LOCATION_USE_GPS', in: [true] }]);
   });
 });
 
@@ -493,43 +525,25 @@ describe('buildConfig plugin source marks', () => {
   // a face with every section the marks reach
   const fullPage = () => buildConfig({ location: {}, weather: {}, temperature: {} });
 
-  /** The weather page hook only finds the select a plugin choice joins by this mark, so without it no face offers the plugin. */
-  test('marks the weather provider select as the one the weather plugin joins', () => {
-    const result = findItemByKey(fullPage(), 'WEATHER_PROVIDER');
-
-    expect(result?.pluginSource).toEqual({ category: 'weather', item: 'location' });
-  });
-
   /**
    * An unmarked row would stay on the page in plugin mode, asking for a city, a key, or a unit nothing
    * reads. A plugin's weather comes in the plugin's own units, so the unit rows only feed a fetch too.
    */
-  test('marks every row that only feeds a weather fetch, the Location Settings heading included', () => {
+  test('marks every row that only feeds a weather fetch, the Weather Location heading included', () => {
     const result = allRows(fullPage()).filter((row) => row.pluginSourceHides === 'WEATHER_PROVIDER');
 
-    expect(result.map((row) => row.messageKey ?? row.defaultValue)).toEqual(['WEATHER_TEMPERATURE_UNIT', 'WEATHER_API_KEY', 'Location Settings', 'LOCATION_USE_GPS', 'LOCATION_GPS_FALLBACK', 'LOCATION_NAME']);
-  });
-
-  /**
-   * The lead line sits right above the select, so hiding it would move the select under the wearer's
-   * finger. A page with no select still has to know to take it away, or it asks for a choice of
-   * source over nothing.
-   */
-  test('marks the weather lead line as leading into the select, not as a row it hides', () => {
-    const result = allRows(fullPage()).filter((row) => row.pluginSourceLead === 'WEATHER_PROVIDER');
-
-    expect(result.map((row) => [row.defaultValue, row.pluginSourceHides])).toEqual([['Choose where your watch pulls its weather data. Open-Meteo works right out of the box with no setup required.', undefined]]);
+    expect(result.map((row) => row.messageKey ?? row.defaultValue)).toEqual(['WEATHER_API_KEY', 'WEATHER_TEMPERATURE_UNIT', 'Weather Location', 'LOCATION_USE_GPS', 'LOCATION_GPS_FALLBACK', 'LOCATION_NAME']);
   });
 
   /**
    * Every face's page carries the marks, built with plugin sources or not. Clay ignores both fields,
-   * and without a page hook to turn them into a visibleWhen, the only row that hides is the key row,
-   * which hides for a provider that needs no key.
+   * and without a page hook to turn them into a visibleWhen, the only rows that hide are the key row,
+   * which hides for a provider that needs no key, and the GPS fallback, which waits for GPS.
    */
-  test('adds no visibleWhen past the key row, so a page without a page hook hides nothing else', () => {
+  test('adds no visibleWhen past the key row and the fallback, so a page without a page hook hides nothing else', () => {
     const result = allRows(fullPage()).filter((row) => row.visibleWhen !== undefined).map((row) => row.messageKey);
 
-    expect(result).toEqual(['WEATHER_API_KEY']);
+    expect(result).toEqual(['WEATHER_API_KEY', 'LOCATION_GPS_FALLBACK']);
   });
 });
 

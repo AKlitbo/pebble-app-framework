@@ -43,18 +43,6 @@
   text-align: left;
 }
 
-// a size the watch never heads, said quietly in the Header switch's place and at its width
-.flag-note {
-  display: flex;
-  align-self: center;
-  align-items: center;
-  width: $flag-width;
-  min-height: $target;
-  color: $ink-muted;
-  font-size: $text-small;
-  line-height: 1.3;
-}
-
 // read out with the switch but not shown, so each says which size it belongs to
 .flag-hidden {
   @include hidden-text;

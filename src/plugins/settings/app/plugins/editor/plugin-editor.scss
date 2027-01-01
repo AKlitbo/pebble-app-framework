@@ -12,6 +12,11 @@
   overflow-anchor: none;
 }
 
+// the readings bar sits on the page itself, so its words take the strip's ground when a skin sets one
+.plugin-editor-readings {
+  background: $strip;
+}
+
 // the empty marker the editor watches to tell when the block below it sticks. it takes back the gap it adds
 .plugin-editor-marker {
   height: 0;
