@@ -21,3 +21,11 @@ The inflate a face's own settings page falls back on, in a web view too old to u
 - **Source:** <https://github.com/101arrowz/fflate>
 - **Licence:** MIT. The full text ships in the package at `node_modules/fflate/LICENSE`
 - **What a Face with Its Own Settings Page Ships:** fflate's `gunzipSync` and the code it reaches, bundled unchanged into the loader script inside the pbw's `config.html`. The script opens with fflate's whole licence as a comment, read from the installed package as the face builds, so the copyright and permission notice travel with the code
+
+## Preact
+
+The view library the settings plugin's app is written in. A face that does not list the settings plugin ships none of it.
+
+- **Source:** <https://github.com/preactjs/preact>
+- **Licence:** MIT. The full text ships in the package at `node_modules/preact/LICENSE`
+- **What a Face with the Settings Plugin Ships:** Preact and its hooks, bundled into the face's settings page with the rest of the app

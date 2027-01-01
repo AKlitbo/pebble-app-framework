@@ -1,0 +1,17 @@
+{
+  "name": "@paf/settings",
+  "description": "The settings app a face builds its own settings page on, in place of Clay: the shell with its store, undo, live save, hosts, settings rows, sheets, colour picker, backup, and named library, which a face skins and fills with its own pages, and the dev page and settings site builds that serve it in a browser.",
+  "author": "Null Syntax",
+  "license": "AGPL-3.0-or-later OR PolyForm-Noncommercial-1.0.0",
+  "private": true,
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "preact": "^10.29.8",
+    "sass": "^1.109.0"
+  },
+  "paf": {
+    "gen": {},
+    "check": [],
+    "tools": {}
+  }
+}

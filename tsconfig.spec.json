@@ -4,5 +4,6 @@
   "extends": "./src/tsconfig.spec.json",
   "include": ["**/*.spec.ts"],
   // the docs site specs import packages only the docs install has, so docs/tsconfig.json checks them
-  "exclude": ["node_modules", "docs"]
+  // the settings plugin's specs reach its Preact files, so its own tsconfig.spec.json checks them with JSX on
+  "exclude": ["node_modules", "docs", "src/plugins/settings"]
 }

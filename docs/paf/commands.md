@@ -346,7 +346,7 @@ A unit with no tsconfig fails rather than passing with nothing checked.
 paf lint [unit] [--fix]
 ```
 
-Lints a unit with the listed plugin that offers it, normally the framework's `code-style`. A unit listing none runs its own `lint` script. One with neither fails, and names the plugin to list when the framework has one that offers it.
+Lints a unit with the listed plugin that offers it, normally the framework's `code-style`, which lints its `.ts` and `.tsx` files with the house style. A unit listing none runs its own `lint` script. One with neither fails, and names the plugin to list when the framework has one that offers it.
 
 ```
 $ paf lint
@@ -362,7 +362,7 @@ linted with paf/plugins/code-style/eslint.config.ts
 paf format [unit] [--check]
 ```
 
-Formats a unit the same way. `code-style` runs Prettier over its CSS, JSON, and YAML once the unit sets `"code-style": { "prettier": true }` under `plugins`.
+Formats a unit the same way. `code-style` runs Prettier over its CSS, JSON, and YAML once the unit sets `"code-style": { "prettier": true }` under `plugins`. The TypeScript, `.tsx` included, is left to `paf lint --fix`, so the two never disagree over a file.
 
 **`--check`** writes nothing and lists the files that would change.
 

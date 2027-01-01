@@ -41,10 +41,11 @@ describe('the house style config', () => {
   });
 
   /**
-   * A pattern that swallowed the unit's own code would pass a lint that checked nothing. .github/ is the one
-   * dot folder that holds a repo's own files, so it has to come back after the rest are taken out.
+   * A pattern that swallowed the unit's own code would pass a lint that checked nothing. A settings page's
+   * components are .tsx, so a pattern that only matched .ts would pass them unread. .github/ is the one dot
+   * folder that holds a repo's own files, so it has to come back after the rest are taken out.
    */
-  test.each(['src/pkjs/index.ts', '.github/scripts/release.ts'])('lints %s', async (file) => {
+  test.each(['src/pkjs/index.ts', 'src/settings/app.tsx', '.github/scripts/release.ts'])('lints %s', async (file) => {
     const result = await eslint.isPathIgnored(file);
 
     expect(result).toBe(false);

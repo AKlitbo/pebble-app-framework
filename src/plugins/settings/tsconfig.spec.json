@@ -1,0 +1,13 @@
+// typechecks the plugin's specs and the testing helpers a face's specs call, which run under Vitest
+// they reach the app's Preact files, so the JSX settings match tsconfig.settings.json
+// run by npm run typecheck in the framework repo
+{
+  "extends": "../../tsconfig.spec.json",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "jsxImportSource": "preact",
+    "allowImportingTsExtensions": true
+  },
+  "include": ["**/*.spec.ts", "app/testing/**/*.ts", "app/styles/styles.d.ts"],
+  "exclude": ["node_modules"]
+}

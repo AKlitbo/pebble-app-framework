@@ -1,0 +1,26 @@
+// the compiler options a settings page on this plugin builds with, Preact in the phone's web view, and the
+// dev page's browser files
+// a face names this file as settingsPage.tsconfig in its appinfo, which is where the page build takes its JSX
+// settings from, and its own settings tsconfig extends it and names its files
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "jsxImportSource": "preact",
+    "lib": ["DOM", "DOM.Iterable", "ES2020"],
+    "allowImportingTsExtensions": true,
+    "noEmit": true
+  },
+  "include": [
+    "app/**/*.ts",
+    "app/**/*.tsx",
+    "dev/*.tsx",
+    "dev/fixture.ts",
+    "dev/narrow-page.ts",
+    "dev/page-storage.ts",
+    "dev/site-files.ts",
+    "dev/face-modules.d.ts",
+    "../../ts/pkjs/pebble.d.ts"
+  ],
+  "exclude": ["**/*.spec.ts", "app/testing/**"]
+}

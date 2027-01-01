@@ -2,8 +2,19 @@
 // the same options a face's tools extend
 // run by npm run typecheck. these run under node so they never ship to the watch
 // the dev plugin's fixture faces are phone code, which the page check compiles with the phone's options
+// the settings plugin's app and its dev page's browser files are browser code, which its own
+// tsconfig.settings.json checks
 {
   "extends": "./src/tsconfig.tools.json",
   "include": ["tools/**/*.ts", "*.config.ts", "src/tools/**/*.ts", "src/plugins/**/*.ts"],
-  "exclude": ["node_modules", "**/*.spec.ts", "src/plugins/dev/fixtures/*/src/**"]
+  "exclude": [
+    "node_modules",
+    "**/*.spec.ts",
+    "src/plugins/dev/fixtures/*/src/**",
+    "src/plugins/settings/app/**",
+    "src/plugins/settings/dev/fixture.ts",
+    "src/plugins/settings/dev/narrow-page.ts",
+    "src/plugins/settings/dev/page-storage.ts",
+    "src/plugins/settings/dev/face-modules.d.ts"
+  ]
 }

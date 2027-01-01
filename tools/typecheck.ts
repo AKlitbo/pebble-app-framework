@@ -1,7 +1,8 @@
 /**
  * Typechecks the framework's own TypeScript projects, all at once.
  *
- * The projects are the pkjs runtime in src/tsconfig.json and the builder, tools, and spec configs. Each
+ * The projects are the pkjs runtime in src/tsconfig.json, the builder, tools, and spec configs, and the
+ * settings plugin's page and specs, which build with Preact's JSX. Each
  * one is its own tsc run, and none of them waits on another, so they run side by side. Every project
  * runs to the end whether or not another failed, so one broken project never hides the errors in the
  * rest.
@@ -25,6 +26,8 @@ export const PROJECTS = [
   path.join(ROOT, 'tsconfig.builder.json'),
   path.join(ROOT, 'tsconfig.tools.json'),
   path.join(ROOT, 'tsconfig.spec.json'),
+  path.join(ROOT, 'src', 'plugins', 'settings', 'tsconfig.settings.json'),
+  path.join(ROOT, 'src', 'plugins', 'settings', 'tsconfig.spec.json'),
 ];
 
 /** One project's run: whether it passed and what tsc printed. */

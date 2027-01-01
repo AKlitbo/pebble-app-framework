@@ -198,4 +198,6 @@ jobs:
             tsconfig.builder.json
             tsconfig.tools.json
             tsconfig.spec.json
+            src/plugins/settings/tsconfig.settings.json
+            src/plugins/settings/tsconfig.spec.json
             docs/tsconfig.json

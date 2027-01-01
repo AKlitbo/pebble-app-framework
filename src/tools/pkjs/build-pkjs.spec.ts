@@ -366,6 +366,35 @@ describe('the entries step', () => {
 
       expect(call).not.toThrow();
     });
+
+    /**
+     * A face whose phone code type-imports a plugin editor type has tsc emit the settings plugin's
+     * files too, and the plugin's own field-gauge require read as the face's refused the whole build.
+     */
+    test('passes the settings plugin files a face type-import brings in', () => {
+      const paths = compiledFace('"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\n');
+      const view = path.join(paths.emit, 'paf', 'plugins', 'settings', 'app', 'plugins', 'plugin-view.js');
+
+      fs.mkdirSync(path.dirname(view), { recursive: true });
+      fs.writeFileSync(view, '"use strict";\nconst field_gauge_1 = require("../../../../ts/plugin-sources/field-gauge");\n');
+
+      const call = () => refuseDirectPluginImports(paths);
+
+      expect(call).not.toThrow();
+    });
+
+    /** A face that requires a settings plugin file at runtime bundles it, so its field-gauge require would fail on the phone. */
+    test('refuses a settings plugin file a face requires that reaches past the index', () => {
+      const paths = compiledFace('"use strict";\nconst view_1 = require("../../../paf/plugins/settings/app/plugins/plugin-view");\n');
+      const view = path.join(paths.emit, 'paf', 'plugins', 'settings', 'app', 'plugins', 'plugin-view.js');
+
+      fs.mkdirSync(path.dirname(view), { recursive: true });
+      fs.writeFileSync(view, '"use strict";\nconst field_gauge_1 = require("../../../../ts/plugin-sources/field-gauge");\n');
+
+      const call = () => refuseDirectPluginImports(paths);
+
+      expect(call).toThrow('paf/plugins/settings/app/plugins/plugin-view.js imports ../../../../ts/plugin-sources/field-gauge, which reaches past the plugin-sources index');
+    });
   });
 
   describe('fillEmit', () => {

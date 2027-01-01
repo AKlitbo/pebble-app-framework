@@ -22,6 +22,8 @@ if (!ICALJS) {
 }
 
 export default defineConfig({
+  // the settings plugin's app is Preact, so a spec that reaches one of its .tsx files reads its JSX the same way
+  oxc: { jsx: { runtime: 'automatic', importSource: 'preact' } },
   resolve: {
     alias: [{ find: /^\.\/icaljs$/, replacement: ICALJS }],
   },

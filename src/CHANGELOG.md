@@ -21,6 +21,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - **Thumbnails Plugin:** Added the `masks` tool, which decodes the masks a settings page paints a panel picture in the wearer's colours from, out of emulator shots under probe palettes, and keeps each one only when it paints the reference shots back. Name the face's scheme module as `masks` under the plugin. `paf tool <face> masks --search` finds new probe palettes.
 
+#### Changed
+
+- **Code Style Plugin:** The house lint now covers `.tsx` files as well as `.ts`, so `paf lint` reads a settings page's components.
+
 #### Fixed
 
 - **Thumbnails Plugin:** Fixed `paf check` and `paf gen` failing on a face that names `settingsPage` and keeps none of the plugin's inlined pictures in `src/pkjs/clay`, over a `resources/thumbnails` folder or a `resources/theme-previews.json` its own page reads. Both gens and both checks now pass over such a face.

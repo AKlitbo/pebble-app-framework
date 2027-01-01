@@ -269,22 +269,30 @@ export function copyGenerated(p: FacePaths): string[] {
  * @return True when the requires lead from one to the other.
  */
 export function requires(from: string, to: string): boolean {
+  return reachedFrom([from], to).has(path.resolve(to));
+}
+
+/**
+ * Every emitted file a chain of relative requires leads to from the files given, those files included. The
+ * walk stops early once it reaches the file to look for, when one is given.
+ */
+function reachedFrom(starts: string[], stopAt?: string): Set<string> {
   const seen = new Set<string>();
-  const pending = [path.resolve(from)];
-  const target = path.resolve(to);
+  const pending = starts.map((start) => path.resolve(start));
+  const target = stopAt === undefined ? undefined : path.resolve(stopAt);
 
   while (pending.length) {
     const file = pending.pop() as string;
-
-    if (file === target) {
-      return true;
-    }
 
     if (seen.has(file) || !fs.existsSync(file)) {
       continue;
     }
 
     seen.add(file);
+
+    if (file === target) {
+      break;
+    }
 
     for (const match of fs.readFileSync(file, 'utf8').matchAll(/require\(["'](\.{1,2}\/[^"']+)["']\)/g)) {
       const base = path.resolve(path.dirname(file), match[1]);
@@ -296,7 +304,7 @@ export function requires(from: string, to: string): boolean {
     }
   }
 
-  return false;
+  return seen;
 }
 
 /**
@@ -306,26 +314,27 @@ export function requires(from: string, to: string): boolean {
  * A face with every plugin define off has the rest of plugin-sources/ taken out of its emit tree, and
  * a face that lists no providers has the rest of face-providers/ taken out, so such a require fails
  * on the phone with "Cannot find module". With another plugin kind on, the file is still there, so
- * the require works and ships code for a kind the face left off. Only the face's own files are read,
- * since the framework's are held to the same rule by its specs.
+ * the require works and ships code for a kind the face left off. The face's own files are read, and so
+ * is any file under the framework's plugins/ that they require. The framework's ts/ is held to the same
+ * rule by its specs. Its plugins/ is browser code a face's settings page bundles, and tsc also emits it
+ * here when a face's phone code imports one of its types. That leaves no require behind, so the bundler
+ * never takes the file and its own requires never reach the phone.
  *
  * @param p The paths for the target that compiled.
  */
 export function refuseDirectPluginImports(p: FacePaths): void {
   const frameworkTs = path.dirname(p.pluginSources);
+  const framework = [frameworkTs, path.join(path.dirname(frameworkTs), 'plugins')];
   const folders = [
     { dir: p.pluginSources, name: 'plugin-sources', why: 'a face built without that kind\'s define leaves the file out' },
     { dir: p.faceProviders, name: 'face-providers', why: 'a face that lists no providers leaves the file out' },
   ];
-  const files = fs.existsSync(p.emit) ? fs.readdirSync(p.emit, { recursive: true, encoding: 'utf8' }) : [];
+  const emitted = fs.existsSync(p.emit) ? fs.readdirSync(p.emit, { recursive: true, encoding: 'utf8' }) : [];
+  const own = emitted.map((name) => path.join(p.emit, name)).filter((file) => file.endsWith('.js') && !framework.some((dir) => file.startsWith(dir + path.sep)) && fs.statSync(file).isFile());
+  const pluginsDir = framework[1] + path.sep;
+  const reached = [...reachedFrom(own)].filter((file) => file.startsWith(pluginsDir));
 
-  for (const name of files) {
-    const file = path.join(p.emit, name);
-
-    if (!file.endsWith('.js') || file.startsWith(frameworkTs + path.sep) || !fs.statSync(file).isFile()) {
-      continue;
-    }
-
+  for (const file of [...own, ...reached]) {
     for (const match of fs.readFileSync(file, 'utf8').matchAll(/require\(["'](\.{1,2}\/[^"']+)["']\)/g)) {
       const target = path.resolve(path.dirname(file), match[1]);
       const folder = folders.find((generated) => target.startsWith(generated.dir + path.sep));

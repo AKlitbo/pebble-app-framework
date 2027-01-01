@@ -5,7 +5,7 @@
  * paf.config.json, so listing the plugin for its lint never rewrites a file. With it off this prints one
  * line and passes, so a repo's CI can run it over every unit.
  *
- * ESLint keeps the TypeScript. HTML is left alone, since a frame page is baked into pixels and the Clay
+ * ESLint keeps the TypeScript, .ts and .tsx alike. HTML is left alone, since a frame page is baked into pixels and the Clay
  * generator flattens its templates line by line, so a re-wrap would change what either one writes.
  *
  * A file a tool writes is left to that tool. The icons generator writes each media entry of a

@@ -79,7 +79,7 @@ export const unitIgnores = [...SKIPPED_FOLDER_GLOBS, '**/*.js'];
 /** Lints every TypeScript source except declaration files, with the house style. */
 export const typescript = defineConfig([
   {
-    files: ['**/*.ts'],
+    files: ['**/*.ts', '**/*.tsx'],
     ignores: ['**/*.d.ts'],
     // typescript-eslint disables the core rules it replaces
     extends: [js.configs.recommended, tseslint.configs.recommended],
