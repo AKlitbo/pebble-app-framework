@@ -37,6 +37,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - `prepareSettingsPage` now keeps the features' rows on a page holding the Plugin panel catalogue row, which no Clay component draws. A spec that opens a face with its own settings page through Clay no longer needs a stand in component for `pluginPanelCatalogue`.
 - **Breaking:** A `themePreview` row now draws pictures only beside a `previewsByKey`, with its `previews` keyed by that control's value and then the option's. Nest a flat map under the sibling's values and name the sibling, or drop the pictures.
 
+#### Deprecated
+
+- Deprecated the phone's own stock fetching (`stock.ts`, `quotes.ts`, `schedule.ts`, `ledger.ts`, `limits.ts`, `symbols.ts`, and `providers/` in `ts/stock/`) and its iCal reader (`parseIcal` and `keywords.ts` in `ts/calendar/`, with the `ical.js` dependency), which are planned to move into the plugin apps that use them in 10.0.0. The `StockQuote` and `CalendarEvent` shapes, the watch's stock and calendar stores and wire formats, the `stocks` and `calendar` features, the `ts/plugin-app/` helpers that serve stocks and calendar events to faces, and reading from a Pebble app plugin through `ts/plugin-sources/` all stay. A face that fetches quotes or reads an iCal feed itself should read them from a Pebble app plugin instead.
+
 #### Removed
 
 - **Breaking:** Removed `weather_store_reconfigure`, `stock_store_reconfigure`, `crypto_store_reconfigure`, `calendar_store_reconfigure`, `quote_store_reconfigure`, `store_fetch_reconfigure`, `store_poll_set`, and `io/store_live.h`. Run the store's init again with the new rules, which restores its saved reading and arms its launch fetch. A face's own polling store calls `store_poll_start` again, and `StorePoll` has no `pinned`. `time_store_reconfigure` and `readings_store_reconfigure` stay.
