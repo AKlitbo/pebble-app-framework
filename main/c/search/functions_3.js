@@ -39,5 +39,6 @@ var searchData=
   ['draw_5fupdate_36',['draw_update',['../engine_8c.html#acea3c30698a26ada1bf81c4b8bff34a4',1,'engine.c']]],
   ['drop_5fentry_37',['drop_entry',['../icon__cache_8c.html#a8598f6d8d65180e911480a8114d681ff',1,'icon_cache.c']]],
   ['duration_5fhm_38',['duration_hm',['../group__lib__core.html#ga4fe493c620f4247fb241b538db2aec72',1,'duration_hm(char *out, size_t n, int minutes):&#160;duration.c'],['../group__lib__core.html#ga4fe493c620f4247fb241b538db2aec72',1,'duration_hm(char *out, size_t n, int minutes):&#160;duration.c']]],
-  ['duration_5fhm_5fcompact_39',['duration_hm_compact',['../group__lib__core.html#ga0b34387761f2f9297553dcad5ac0f206',1,'duration_hm_compact(char *out, size_t n, int minutes):&#160;duration.c'],['../group__lib__core.html#ga0b34387761f2f9297553dcad5ac0f206',1,'duration_hm_compact(char *out, size_t n, int minutes):&#160;duration.c']]]
+  ['duration_5fhm_5fcompact_39',['duration_hm_compact',['../group__lib__core.html#ga0b34387761f2f9297553dcad5ac0f206',1,'duration_hm_compact(char *out, size_t n, int minutes):&#160;duration.c'],['../group__lib__core.html#ga0b34387761f2f9297553dcad5ac0f206',1,'duration_hm_compact(char *out, size_t n, int minutes):&#160;duration.c']]],
+  ['duration_5freading_40',['duration_reading',['../group__lib__core.html#ga108f00d4451d5c1579f21233b69fecbf',1,'duration_reading(char *out, size_t n, int minutes, bool tight):&#160;duration.c'],['../group__lib__core.html#ga108f00d4451d5c1579f21233b69fecbf',1,'duration_reading(char *out, size_t n, int minutes, bool tight):&#160;duration.c']]]
 ];

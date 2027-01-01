@@ -405,6 +405,10 @@ Files</h2></td></tr>
 <tr class="memdesc:weather__reading_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Turns one weather message into the reading a store keeps. <br /></td></tr>
 <tr class="memitem:src_2Fc_2Fcore_2Fweather_2Fweather_5Freading_2Eh" id="r_src_2Fc_2Fcore_2Fweather_2Fweather_5Freading_2Eh"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="weather__reading_8h.html">src/c/core/weather/weather_reading.h</a></td></tr>
 <tr class="memdesc:weather__reading_8h"><td class="mdescLeft">&#160;</td><td class="mdescRight">One weather message off the phone, and the reading it leaves behind. <br /></td></tr>
+<tr class="memitem:src_2Fc_2Fcore_2Fweather_2Fweather_5Ftext_2Ec" id="r_src_2Fc_2Fcore_2Fweather_2Fweather_5Ftext_2Ec"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="weather__text_8c.html">src/c/core/weather/weather_text.c</a></td></tr>
+<tr class="memdesc:weather__text_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">A temperature, and the day's high and low, written as the readouts show them. <br /></td></tr>
+<tr class="memitem:src_2Fc_2Fcore_2Fweather_2Fweather_5Ftext_2Eh" id="r_src_2Fc_2Fcore_2Fweather_2Fweather_5Ftext_2Eh"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="weather__text_8h.html">src/c/core/weather/weather_text.h</a></td></tr>
+<tr class="memdesc:weather__text_8h"><td class="mdescLeft">&#160;</td><td class="mdescRight">A temperature, and the day's high and low, written as the readouts show them. <br /></td></tr>
 <tr class="memitem:src_2Fc_2Fcore_2Fweather_2Fwind_5Fdir_2Ec" id="r_src_2Fc_2Fcore_2Fweather_2Fwind_5Fdir_2Ec"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="wind__dir_8c.html">src/c/core/weather/wind_dir.c</a></td></tr>
 <tr class="memdesc:wind__dir_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">The compass direction a wind is blowing from, as a bearing and as a sideways component. <br /></td></tr>
 <tr class="memitem:src_2Fc_2Fcore_2Fweather_2Fwind_5Fdir_2Eh" id="r_src_2Fc_2Fcore_2Fweather_2Fwind_5Fdir_2Eh"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="wind__dir_8h.html">src/c/core/weather/wind_dir.h</a></td></tr>
@@ -963,6 +967,8 @@ Functions</h2></td></tr>
 <tr class="memdesc:ga23e71e72d9f1a52c2f002412f617ccc4"><td class="mdescLeft">&#160;</td><td class="mdescRight">The AM or PM marker for an hour, or NULL on a 24-hour clock.  <br /></td></tr>
 <tr class="memitem:ga1a64056f265b6640e8765e699feea236" id="r_ga1a64056f265b6640e8765e699feea236"><td class="memItemLeft">const char *&#160;</td><td class="memItemRight"><a class="el" href="#ga1a64056f265b6640e8765e699feea236">clock_format_hm</a> (char *out, size_t n, int hour24, int minute, <a class="el" href="#gac0a74990212c4be674e0784dd1df2603">ClockStyle</a> style)</td></tr>
 <tr class="memdesc:ga1a64056f265b6640e8765e699feea236"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes an hour and minute in a clock style. Midnight and noon both read as 12 on a 12-hour clock.  <br /></td></tr>
+<tr class="memitem:ga4cc5e2cd6ae213f1ee6712c92e8553a4" id="r_ga4cc5e2cd6ae213f1ee6712c92e8553a4"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga4cc5e2cd6ae213f1ee6712c92e8553a4">clock_format_minutes</a> (char *out, size_t n, int minutes)</td></tr>
+<tr class="memdesc:ga4cc5e2cd6ae213f1ee6712c92e8553a4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes minutes past midnight as a 24-hour time, such as 06:42, or "--" when negative.  <br /></td></tr>
 <tr class="memitem:gaee874b4db4f19a63aec92cf2c57defd2" id="r_gaee874b4db4f19a63aec92cf2c57defd2"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#gaee874b4db4f19a63aec92cf2c57defd2">date_iso_week</a> (int year, int yday, int wday)</td></tr>
 <tr class="memdesc:gaee874b4db4f19a63aec92cf2c57defd2"><td class="mdescLeft">&#160;</td><td class="mdescRight">The ISO 8601 week number, which always counts weeks from Monday.  <br /></td></tr>
 <tr class="memitem:ga0c190d7c5d5f7d46fc36c3f04bd3e56a" id="r_ga0c190d7c5d5f7d46fc36c3f04bd3e56a"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#ga0c190d7c5d5f7d46fc36c3f04bd3e56a">date_iso_week_year</a> (int year, int yday, int wday)</td></tr>
@@ -987,6 +993,8 @@ Functions</h2></td></tr>
 <tr class="memdesc:ga4fe493c620f4247fb241b538db2aec72"><td class="mdescLeft">&#160;</td><td class="mdescRight">Format minutes as a clock-style "H:MM", e.g. 445 -&gt; "7:25".  <br /></td></tr>
 <tr class="memitem:ga0b34387761f2f9297553dcad5ac0f206" id="r_ga0b34387761f2f9297553dcad5ac0f206"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga0b34387761f2f9297553dcad5ac0f206">duration_hm_compact</a> (char *out, size_t n, int minutes)</td></tr>
 <tr class="memdesc:ga0b34387761f2f9297553dcad5ac0f206"><td class="mdescLeft">&#160;</td><td class="mdescRight">Format minutes as "Xh Ym", dropping the hours once it is under one ("45m").  <br /></td></tr>
+<tr class="memitem:ga108f00d4451d5c1579f21233b69fecbf" id="r_ga108f00d4451d5c1579f21233b69fecbf"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga108f00d4451d5c1579f21233b69fecbf">duration_reading</a> (char *out, size_t n, int minutes, bool tight)</td></tr>
+<tr class="memdesc:ga108f00d4451d5c1579f21233b69fecbf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Format a reading of minutes as "7h 11m", or "--" when there is no reading.  <br /></td></tr>
 <tr class="memitem:ga7c35b1a9c0faafc665826130832ddf52" id="r_ga7c35b1a9c0faafc665826130832ddf52"><td class="memItemLeft">time_t&#160;</td><td class="memItemRight"><a class="el" href="#ga7c35b1a9c0faafc665826130832ddf52">hour_latch_start</a> (time_t now, int tm_min, int tm_sec)</td></tr>
 <tr class="memdesc:ga7c35b1a9c0faafc665826130832ddf52"><td class="mdescLeft">&#160;</td><td class="mdescRight">When the local hour holding a moment began, as seconds since the epoch.  <br /></td></tr>
 <tr class="memitem:gaafead0993ab7c57e2ae8a7b8fe65d6d7" id="r_gaafead0993ab7c57e2ae8a7b8fe65d6d7"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#gaafead0993ab7c57e2ae8a7b8fe65d6d7">hour_latch_take</a> (<a class="el" href="structHourLatch.html">HourLatch</a> *latch, int tick_min, time_t start)</td></tr>
@@ -1266,6 +1274,8 @@ Functions</h2></td></tr>
 <tr class="memdesc:ga56c983dede8e0be266f38d389a62c371"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert a km/h wind speed into the chosen unit.  <br /></td></tr>
 <tr class="memitem:gafd0dc1755ed3d4dd661c56e5c498e84d" id="r_gafd0dc1755ed3d4dd661c56e5c498e84d"><td class="memItemLeft">const char *&#160;</td><td class="memItemRight"><a class="el" href="#gafd0dc1755ed3d4dd661c56e5c498e84d">wind_unit_label</a> (<a class="el" href="#ga81835140b8dd390d395cd5fcf7dee1b1">WindUnit</a> unit)</td></tr>
 <tr class="memdesc:gafd0dc1755ed3d4dd661c56e5c498e84d"><td class="mdescLeft">&#160;</td><td class="mdescRight">The short label for a wind unit.  <br /></td></tr>
+<tr class="memitem:ga723b35e95ff38cbb95a41fdda886eef4" id="r_ga723b35e95ff38cbb95a41fdda886eef4"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga723b35e95ff38cbb95a41fdda886eef4">wind_format</a> (char *out, size_t n, int kmh, <a class="el" href="#ga81835140b8dd390d395cd5fcf7dee1b1">WindUnit</a> unit, bool tight)</td></tr>
+<tr class="memdesc:ga723b35e95ff38cbb95a41fdda886eef4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write a km/h wind speed in the chosen unit, such as "12 km/h", or "--" when negative.  <br /></td></tr>
 <tr class="memitem:ga39e6efbba632aacf61875379354b1c38" id="r_ga39e6efbba632aacf61875379354b1c38"><td class="memItemLeft">uint8_t&#160;</td><td class="memItemRight"><a class="el" href="#ga39e6efbba632aacf61875379354b1c38">forecast_hours_past</a> (int32_t seconds_into_strip, uint8_t step_hours, uint8_t count)</td></tr>
 <tr class="memdesc:ga39e6efbba632aacf61875379354b1c38"><td class="mdescLeft">&#160;</td><td class="mdescRight">How many of an hourly strip's columns are over.  <br /></td></tr>
 <tr class="memitem:ga2f750b53c34d89db9ce79a2a252ebf02" id="r_ga2f750b53c34d89db9ce79a2a252ebf02"><td class="memItemLeft">uint8_t&#160;</td><td class="memItemRight"><a class="el" href="#ga2f750b53c34d89db9ce79a2a252ebf02">forecast_days_past</a> (int days_since_first, uint8_t count)</td></tr>
@@ -1280,6 +1290,10 @@ Functions</h2></td></tr>
 <tr class="memdesc:ga92142e4b7daf9d7aa1a88b8aa76b3740"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts one temperature to the other unit, rounded to the nearest degree and held to the range the weather keeps. No data stays no data.  <br /></td></tr>
 <tr class="memitem:ga6fcabd81132c73ba225beaf6f035fe5c" id="r_ga6fcabd81132c73ba225beaf6f035fe5c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga6fcabd81132c73ba225beaf6f035fe5c">weather_reading_convert</a> (<a class="el" href="structWeatherState.html">WeatherState</a> *state, bool to_fahrenheit)</td></tr>
 <tr class="memdesc:ga6fcabd81132c73ba225beaf6f035fe5c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert every temperature in the kept weather to the other unit.  <br /></td></tr>
+<tr class="memitem:ga84cd5f0860c26c6921600c1f5dd21c04" id="r_ga84cd5f0860c26c6921600c1f5dd21c04"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga84cd5f0860c26c6921600c1f5dd21c04">weather_temp_text</a> (char *out, size_t n, int temp, char unit)</td></tr>
+<tr class="memdesc:ga84cd5f0860c26c6921600c1f5dd21c04"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write a temperature with its unit letter, such as "23C", or "--" for no reading.  <br /></td></tr>
+<tr class="memitem:ga24b9236e9e8351e34ad56de28906bc29" id="r_ga24b9236e9e8351e34ad56de28906bc29"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga24b9236e9e8351e34ad56de28906bc29">weather_high_low_text</a> (char *out, size_t n, int high, int low)</td></tr>
+<tr class="memdesc:ga24b9236e9e8351e34ad56de28906bc29"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write the day's high and low as "23/12", or "--" when either is missing.  <br /></td></tr>
 <tr class="memitem:gaf6fadf25dfa1b520911598ccade94119" id="r_gaf6fadf25dfa1b520911598ccade94119"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#gaf6fadf25dfa1b520911598ccade94119">wind_bearing</a> (const char *dir)</td></tr>
 <tr class="memdesc:gaf6fadf25dfa1b520911598ccade94119"><td class="mdescLeft">&#160;</td><td class="mdescRight">The bearing a 16-point compass abbreviation stands for.  <br /></td></tr>
 <tr class="memitem:ga357ae2f2cfb0a32380b717e9a8ac6ce8" id="r_ga357ae2f2cfb0a32380b717e9a8ac6ce8"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#ga357ae2f2cfb0a32380b717e9a8ac6ce8">wind_lean</a> (int bearing)</td></tr>
@@ -2372,6 +2386,43 @@ Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="ga4cc5e2cd6ae213f1ee6712c92e8553a4" name="ga4cc5e2cd6ae213f1ee6712c92e8553a4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga4cc5e2cd6ae213f1ee6712c92e8553a4">&#9670;&#160;</a></span>clock_format_minutes()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void clock_format_minutes </td>
+          <td>(</td>
+          <td class="paramtype">char *</td>          <td class="paramname"><span class="paramname"><em>out</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>n</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>minutes</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Writes minutes past midnight as a 24-hour time, such as 06:42, or "--" when negative. </p>
+<p>Always 24-hour, with no AM or PM, so a sunrise or an alarm fits five characters in any slot. A negative count is how the stores say they have no reading.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[out]</td><td class="paramname">out</td><td>Where the text goes. </td></tr>
+    <tr><td class="paramdir"></td><td class="paramname">n</td><td>The size of out. </td></tr>
+    <tr><td class="paramdir"></td><td class="paramname">minutes</td><td>Minutes past midnight, 0 to 1439, or negative for no reading. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="ga23e71e72d9f1a52c2f002412f617ccc4" name="ga23e71e72d9f1a52c2f002412f617ccc4"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga23e71e72d9f1a52c2f002412f617ccc4">&#9670;&#160;</a></span>clock_meridiem()</h2>
 
@@ -3215,6 +3266,49 @@ Functions</h2></td></tr>
     <tr><td class="paramname">out</td><td>Output buffer. </td></tr>
     <tr><td class="paramname">n</td><td>Buffer size. </td></tr>
     <tr><td class="paramname">minutes</td><td>The duration in minutes. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga108f00d4451d5c1579f21233b69fecbf" name="ga108f00d4451d5c1579f21233b69fecbf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga108f00d4451d5c1579f21233b69fecbf">&#9670;&#160;</a></span>duration_reading()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void duration_reading </td>
+          <td>(</td>
+          <td class="paramtype">char *</td>          <td class="paramname"><span class="paramname"><em>out</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>n</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>minutes</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>tight</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Format a reading of minutes as "7h 11m", or "--" when there is no reading. </p>
+<p>The same text as duration_hm_compact, for a sleep or active time readout. A negative count is how the health store says it has no reading, so it writes "--" rather than "0m".</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">out</td><td>Output buffer. </td></tr>
+    <tr><td class="paramname">n</td><td>Buffer size. </td></tr>
+    <tr><td class="paramname">minutes</td><td>The duration in minutes, or negative for no reading. </td></tr>
+    <tr><td class="paramname">tight</td><td>Leave out the space, so seven hours and eleven minutes fits five characters as 7h11m. </td></tr>
   </table>
   </dd>
 </dl>
@@ -8294,6 +8388,49 @@ Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="ga24b9236e9e8351e34ad56de28906bc29" name="ga24b9236e9e8351e34ad56de28906bc29"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga24b9236e9e8351e34ad56de28906bc29">&#9670;&#160;</a></span>weather_high_low_text()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void weather_high_low_text </td>
+          <td>(</td>
+          <td class="paramtype">char *</td>          <td class="paramname"><span class="paramname"><em>out</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>n</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>high</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>low</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Write the day's high and low as "23/12", or "--" when either is missing. </p>
+<p>There is no unit letter, so a pair below zero such as "-3/-11" still fits a narrow slot.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">out</td><td>Output buffer. </td></tr>
+    <tr><td class="paramname">n</td><td>Buffer size. </td></tr>
+    <tr><td class="paramname">high</td><td>The day's high, or WEATHER_NO_TEMP for no reading. </td></tr>
+    <tr><td class="paramname">low</td><td>The day's low, or WEATHER_NO_TEMP for no reading. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="gaa8a79a3914a591d37a2080d4a9c2dd86" name="gaa8a79a3914a591d37a2080d4a9c2dd86"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#gaa8a79a3914a591d37a2080d4a9c2dd86">&#9670;&#160;</a></span>weather_hourly_decode()</h2>
 
@@ -8433,6 +8570,48 @@ Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="ga84cd5f0860c26c6921600c1f5dd21c04" name="ga84cd5f0860c26c6921600c1f5dd21c04"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga84cd5f0860c26c6921600c1f5dd21c04">&#9670;&#160;</a></span>weather_temp_text()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void weather_temp_text </td>
+          <td>(</td>
+          <td class="paramtype">char *</td>          <td class="paramname"><span class="paramname"><em>out</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>n</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>temp</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char</td>          <td class="paramname"><span class="paramname"><em>unit</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Write a temperature with its unit letter, such as "23C", or "--" for no reading. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">out</td><td>Output buffer. </td></tr>
+    <tr><td class="paramname">n</td><td>Buffer size. </td></tr>
+    <tr><td class="paramname">temp</td><td>The temperature, or WEATHER_NO_TEMP for no reading. </td></tr>
+    <tr><td class="paramname">unit</td><td>The letter to put after it, such as 'C' or 'F', or '\0' for the number alone. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="gadccedafdeb6e437c664e8426bfd9812b" name="gadccedafdeb6e437c664e8426bfd9812b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#gadccedafdeb6e437c664e8426bfd9812b">&#9670;&#160;</a></span>weekday_short()</h2>
 
@@ -8483,6 +8662,55 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Degrees from 0 to 337, or -1 when the string is not one of the sixteen points. </dd></dl>
+
+</div>
+</div>
+<a id="ga723b35e95ff38cbb95a41fdda886eef4" name="ga723b35e95ff38cbb95a41fdda886eef4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga723b35e95ff38cbb95a41fdda886eef4">&#9670;&#160;</a></span>wind_format()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void wind_format </td>
+          <td>(</td>
+          <td class="paramtype">char *</td>          <td class="paramname"><span class="paramname"><em>out</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>n</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>kmh</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#ga81835140b8dd390d395cd5fcf7dee1b1">WindUnit</a></td>          <td class="paramname"><span class="paramname"><em>unit</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>tight</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Write a km/h wind speed in the chosen unit, such as "12 km/h", or "--" when negative. </p>
+<p>A negative speed is how the weather store says it has no reading. An unknown unit falls back to km/h.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">out</td><td>Output buffer. </td></tr>
+    <tr><td class="paramname">n</td><td>Buffer size. </td></tr>
+    <tr><td class="paramname">kmh</td><td>The wind speed in km/h, or negative for no reading. </td></tr>
+    <tr><td class="paramname">unit</td><td>The unit to write it in. </td></tr>
+    <tr><td class="paramname">tight</td><td>Leave out the space and the slash, so 12 km/h fits five characters as 12kmh. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>

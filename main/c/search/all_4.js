@@ -97,5 +97,6 @@ var searchData=
   ['duration_2ec_94',['duration.c',['../duration_8c.html',1,'']]],
   ['duration_2eh_95',['duration.h',['../duration_8h.html',1,'']]],
   ['duration_5fhm_96',['duration_hm',['../group__lib__core.html#ga4fe493c620f4247fb241b538db2aec72',1,'duration_hm(char *out, size_t n, int minutes):&#160;duration.c'],['../group__lib__core.html#ga4fe493c620f4247fb241b538db2aec72',1,'duration_hm(char *out, size_t n, int minutes):&#160;duration.c']]],
-  ['duration_5fhm_5fcompact_97',['duration_hm_compact',['../group__lib__core.html#ga0b34387761f2f9297553dcad5ac0f206',1,'duration_hm_compact(char *out, size_t n, int minutes):&#160;duration.c'],['../group__lib__core.html#ga0b34387761f2f9297553dcad5ac0f206',1,'duration_hm_compact(char *out, size_t n, int minutes):&#160;duration.c']]]
+  ['duration_5fhm_5fcompact_97',['duration_hm_compact',['../group__lib__core.html#ga0b34387761f2f9297553dcad5ac0f206',1,'duration_hm_compact(char *out, size_t n, int minutes):&#160;duration.c'],['../group__lib__core.html#ga0b34387761f2f9297553dcad5ac0f206',1,'duration_hm_compact(char *out, size_t n, int minutes):&#160;duration.c']]],
+  ['duration_5freading_98',['duration_reading',['../group__lib__core.html#ga108f00d4451d5c1579f21233b69fecbf',1,'duration_reading(char *out, size_t n, int minutes, bool tight):&#160;duration.c'],['../group__lib__core.html#ga108f00d4451d5c1579f21233b69fecbf',1,'duration_reading(char *out, size_t n, int minutes, bool tight):&#160;duration.c']]]
 ];

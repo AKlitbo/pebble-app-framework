@@ -196,6 +196,13 @@
       <anchor>ga1a64056f265b6640e8765e699feea236</anchor>
       <arglist>(char *out, size_t n, int hour24, int minute, ClockStyle style)</arglist>
     </member>
+    <member kind="function">
+      <type>void</type>
+      <name>clock_format_minutes</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga4cc5e2cd6ae213f1ee6712c92e8553a4</anchor>
+      <arglist>(char *out, size_t n, int minutes)</arglist>
+    </member>
   </compound>
   <compound kind="file">
     <name>clock_format.h</name>
@@ -239,6 +246,13 @@
       <anchorfile>group__lib__core.html</anchorfile>
       <anchor>ga1a64056f265b6640e8765e699feea236</anchor>
       <arglist>(char *out, size_t n, int hour24, int minute, ClockStyle style)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>clock_format_minutes</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga4cc5e2cd6ae213f1ee6712c92e8553a4</anchor>
+      <arglist>(char *out, size_t n, int minutes)</arglist>
     </member>
   </compound>
   <compound kind="file">
@@ -446,6 +460,13 @@
       <anchor>ga0b34387761f2f9297553dcad5ac0f206</anchor>
       <arglist>(char *out, size_t n, int minutes)</arglist>
     </member>
+    <member kind="function">
+      <type>void</type>
+      <name>duration_reading</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga108f00d4451d5c1579f21233b69fecbf</anchor>
+      <arglist>(char *out, size_t n, int minutes, bool tight)</arglist>
+    </member>
   </compound>
   <compound kind="file">
     <name>duration.h</name>
@@ -464,6 +485,13 @@
       <anchorfile>group__lib__core.html</anchorfile>
       <anchor>ga0b34387761f2f9297553dcad5ac0f206</anchor>
       <arglist>(char *out, size_t n, int minutes)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>duration_reading</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga108f00d4451d5c1579f21233b69fecbf</anchor>
+      <arglist>(char *out, size_t n, int minutes, bool tight)</arglist>
     </member>
   </compound>
   <compound kind="file">
@@ -3997,6 +4025,13 @@
       <anchor>gafd0dc1755ed3d4dd661c56e5c498e84d</anchor>
       <arglist>(WindUnit unit)</arglist>
     </member>
+    <member kind="function">
+      <type>void</type>
+      <name>wind_format</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga723b35e95ff38cbb95a41fdda886eef4</anchor>
+      <arglist>(char *out, size_t n, int kmh, WindUnit unit, bool tight)</arglist>
+    </member>
   </compound>
   <compound kind="file">
     <name>wind.h</name>
@@ -4052,6 +4087,13 @@
       <anchorfile>group__lib__core.html</anchorfile>
       <anchor>gafd0dc1755ed3d4dd661c56e5c498e84d</anchor>
       <arglist>(WindUnit unit)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>wind_format</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga723b35e95ff38cbb95a41fdda886eef4</anchor>
+      <arglist>(char *out, size_t n, int kmh, WindUnit unit, bool tight)</arglist>
     </member>
   </compound>
   <compound kind="file">
@@ -4337,6 +4379,46 @@
       <anchorfile>group__lib__core.html</anchorfile>
       <anchor>ga6fcabd81132c73ba225beaf6f035fe5c</anchor>
       <arglist>(WeatherState *state, bool to_fahrenheit)</arglist>
+    </member>
+  </compound>
+  <compound kind="file">
+    <name>weather_text.c</name>
+    <path>src/c/core/weather/</path>
+    <filename>weather__text_8c.html</filename>
+    <includes id="weather__text_8h" name="weather_text.h" local="yes" import="no" module="no" objc="no">weather/weather_text.h</includes>
+    <includes id="wire__caps_8g_8h" name="wire_caps.g.h" local="yes" import="no" module="no" objc="no">wire/wire_caps.g.h</includes>
+    <member kind="function">
+      <type>void</type>
+      <name>weather_temp_text</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga84cd5f0860c26c6921600c1f5dd21c04</anchor>
+      <arglist>(char *out, size_t n, int temp, char unit)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>weather_high_low_text</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga24b9236e9e8351e34ad56de28906bc29</anchor>
+      <arglist>(char *out, size_t n, int high, int low)</arglist>
+    </member>
+  </compound>
+  <compound kind="file">
+    <name>weather_text.h</name>
+    <path>src/c/core/weather/</path>
+    <filename>weather__text_8h.html</filename>
+    <member kind="function">
+      <type>void</type>
+      <name>weather_temp_text</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga84cd5f0860c26c6921600c1f5dd21c04</anchor>
+      <arglist>(char *out, size_t n, int temp, char unit)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>weather_high_low_text</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga24b9236e9e8351e34ad56de28906bc29</anchor>
+      <arglist>(char *out, size_t n, int high, int low)</arglist>
     </member>
   </compound>
   <compound kind="file">
@@ -12960,6 +13042,7 @@
     <includes id="beats_8h" name="beats.h" local="yes" import="no" module="no" objc="no">clock/beats.h</includes>
     <includes id="clock__format_8h" name="clock_format.h" local="yes" import="no" module="no" objc="no">clock/clock_format.h</includes>
     <includes id="date_8h" name="date.h" local="yes" import="no" module="no" objc="no">clock/date.h</includes>
+    <includes id="duration_8h" name="duration.h" local="yes" import="no" module="no" objc="no">clock/duration.h</includes>
     <includes id="moment_8h" name="moment.h" local="yes" import="no" module="no" objc="no">clock/moment.h</includes>
     <includes id="time__store_8h" name="time_store.h" local="yes" import="no" module="no" objc="no">io/stores/time_store.h</includes>
     <includes id="health__store_8h" name="health_store.h" local="yes" import="no" module="no" objc="no">io/stores/health_store.h</includes>
@@ -12967,11 +13050,15 @@
     <includes id="location__store_8h" name="location_store.h" local="yes" import="no" module="no" objc="no">io/stores/location_store.h</includes>
     <includes id="phone__store_8h" name="phone_store.h" local="yes" import="no" module="no" objc="no">io/stores/phone_store.h</includes>
     <includes id="readings__store_8h" name="readings_store.h" local="yes" import="no" module="no" objc="no">io/stores/readings_store.h</includes>
+    <includes id="system__store_8h" name="system_store.h" local="yes" import="no" module="no" objc="no">io/stores/system_store.h</includes>
     <includes id="settings_8h" name="settings.h" local="yes" import="no" module="no" objc="no">system/settings/settings.h</includes>
     <includes id="setting__values_8h" name="setting_values.h" local="yes" import="no" module="no" objc="no">system/settings/setting_values.h</includes>
     <includes id="units_8h" name="units.h" local="yes" import="no" module="no" objc="no">system/units/units.h</includes>
     <includes id="cstring__fit_8h" name="cstring_fit.h" local="yes" import="no" module="no" objc="no">text/cstring_fit.h</includes>
+    <includes id="number__format_8h" name="number_format.h" local="yes" import="no" module="no" objc="no">text/number_format.h</includes>
     <includes id="text__case_8h" name="text_case.h" local="yes" import="no" module="no" objc="no">text/text_case.h</includes>
+    <includes id="wind_8h" name="wind.h" local="yes" import="no" module="no" objc="no">units/wind.h</includes>
+    <includes id="weather__text_8h" name="weather_text.h" local="yes" import="no" module="no" objc="no">weather/weather_text.h</includes>
     <includes id="wx__label_8h" name="wx_label.h" local="yes" import="no" module="no" objc="no">weather/wx_label.h</includes>
     <member kind="function">
       <type>ClockStyle</type>
@@ -13038,6 +13125,41 @@
     </member>
     <member kind="function">
       <type>void</type>
+      <name>readout_distance</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>gac85173b717439f199cd168b34b75030b</anchor>
+      <arglist>(char *out, size_t n, bool miles, bool tight)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>readout_sleep</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>gad4cf372a89937741e74503399ab1d2a9</anchor>
+      <arglist>(char *out, size_t n, bool tight)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>readout_calories</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>ga05148353327d814a1c91216aa0634b77</anchor>
+      <arglist>(char *out, size_t n)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>readout_active</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>ga3a660e52fc322ccc1673bbd6e82a4f2f</anchor>
+      <arglist>(char *out, size_t n, bool tight)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static char</type>
+      <name>temp_unit_letter</name>
+      <anchorfile>readouts_8c.html</anchorfile>
+      <anchor>a3e7f1f2af9e46b113b961b25c291b69b</anchor>
+      <arglist>(void)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
       <name>readout_weather_temp</name>
       <anchorfile>group__lib__ui.html</anchorfile>
       <anchor>gaee4e7d275341c91bdbae7a5adc7ddc09</anchor>
@@ -13048,6 +13170,76 @@
       <name>readout_weather_cond</name>
       <anchorfile>group__lib__ui.html</anchorfile>
       <anchor>ga5d4d51464278e6e297e35ecf92b88666</anchor>
+      <arglist>(char *out, size_t n)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>readout_weather_high_low</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>ga11c91bdd0ef127157b1a03f22b7274ae</anchor>
+      <arglist>(char *out, size_t n)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>readout_weather_feels_like</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>gaf069c5a8279eedc1e6258821bb344b5b</anchor>
+      <arglist>(char *out, size_t n)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>readout_weather_dew_point</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>ga6cc2413c945aa9c7503b876cede46d25</anchor>
+      <arglist>(char *out, size_t n)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>readout_weather_humidity</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>ga8240c49e2c8e6e3c83ebb0ce68befe4e</anchor>
+      <arglist>(char *out, size_t n)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>readout_weather_wind</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>ga6be4b7fa11b83872608d92f55cd237cd</anchor>
+      <arglist>(char *out, size_t n, bool tight)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>readout_weather_uv</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>ga4397d50fbb7b715608cc28ed0e6b49b4</anchor>
+      <arglist>(char *out, size_t n)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>readout_weather_rain_chance</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>ga409c704dc0f36578f76a055c9768cc4b</anchor>
+      <arglist>(char *out, size_t n)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>readout_weather_pressure</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>ga61d0ccc61220a1c2aa1cc6d44e1003fd</anchor>
+      <arglist>(char *out, size_t n, bool tight)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>readout_weather_sunrise</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>ga48447f59803bd1223172a8339321699f</anchor>
+      <arglist>(char *out, size_t n)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>readout_weather_sunset</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>gaf8e69b5ff0b60731c84b4ff2315bdd1e</anchor>
       <arglist>(char *out, size_t n)</arglist>
     </member>
     <member kind="function">
@@ -13069,6 +13261,27 @@
       <name>readout_phone_battery</name>
       <anchorfile>group__lib__ui.html</anchorfile>
       <anchor>ga89ae84ee592aa9854c2e5047545b145d</anchor>
+      <arglist>(char *out, size_t n)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>readout_next_alarm</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>ga569fcb04e36b7d26e990a44974d07fbb</anchor>
+      <arglist>(char *out, size_t n)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>readout_week</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>ga477b209dba08578e85c766f396e5c384</anchor>
+      <arglist>(char *out, size_t n)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>readout_day_of_year</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>gac91baeecb695b15b277eab3e704e1fd4</anchor>
       <arglist>(char *out, size_t n)</arglist>
     </member>
   </compound>
@@ -13135,6 +13348,34 @@
     </member>
     <member kind="function">
       <type>void</type>
+      <name>readout_distance</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>gac85173b717439f199cd168b34b75030b</anchor>
+      <arglist>(char *out, size_t n, bool miles, bool tight)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>readout_sleep</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>gad4cf372a89937741e74503399ab1d2a9</anchor>
+      <arglist>(char *out, size_t n, bool tight)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>readout_calories</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>ga05148353327d814a1c91216aa0634b77</anchor>
+      <arglist>(char *out, size_t n)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>readout_active</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>ga3a660e52fc322ccc1673bbd6e82a4f2f</anchor>
+      <arglist>(char *out, size_t n, bool tight)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
       <name>readout_weather_temp</name>
       <anchorfile>group__lib__ui.html</anchorfile>
       <anchor>gaee4e7d275341c91bdbae7a5adc7ddc09</anchor>
@@ -13145,6 +13386,76 @@
       <name>readout_weather_cond</name>
       <anchorfile>group__lib__ui.html</anchorfile>
       <anchor>ga5d4d51464278e6e297e35ecf92b88666</anchor>
+      <arglist>(char *out, size_t n)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>readout_weather_high_low</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>ga11c91bdd0ef127157b1a03f22b7274ae</anchor>
+      <arglist>(char *out, size_t n)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>readout_weather_feels_like</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>gaf069c5a8279eedc1e6258821bb344b5b</anchor>
+      <arglist>(char *out, size_t n)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>readout_weather_dew_point</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>ga6cc2413c945aa9c7503b876cede46d25</anchor>
+      <arglist>(char *out, size_t n)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>readout_weather_humidity</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>ga8240c49e2c8e6e3c83ebb0ce68befe4e</anchor>
+      <arglist>(char *out, size_t n)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>readout_weather_wind</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>ga6be4b7fa11b83872608d92f55cd237cd</anchor>
+      <arglist>(char *out, size_t n, bool tight)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>readout_weather_uv</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>ga4397d50fbb7b715608cc28ed0e6b49b4</anchor>
+      <arglist>(char *out, size_t n)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>readout_weather_rain_chance</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>ga409c704dc0f36578f76a055c9768cc4b</anchor>
+      <arglist>(char *out, size_t n)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>readout_weather_pressure</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>ga61d0ccc61220a1c2aa1cc6d44e1003fd</anchor>
+      <arglist>(char *out, size_t n, bool tight)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>readout_weather_sunrise</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>ga48447f59803bd1223172a8339321699f</anchor>
+      <arglist>(char *out, size_t n)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>readout_weather_sunset</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>gaf8e69b5ff0b60731c84b4ff2315bdd1e</anchor>
       <arglist>(char *out, size_t n)</arglist>
     </member>
     <member kind="function">
@@ -13166,6 +13477,27 @@
       <name>readout_phone_battery</name>
       <anchorfile>group__lib__ui.html</anchorfile>
       <anchor>ga89ae84ee592aa9854c2e5047545b145d</anchor>
+      <arglist>(char *out, size_t n)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>readout_next_alarm</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>ga569fcb04e36b7d26e990a44974d07fbb</anchor>
+      <arglist>(char *out, size_t n)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>readout_week</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>ga477b209dba08578e85c766f396e5c384</anchor>
+      <arglist>(char *out, size_t n)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>readout_day_of_year</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>gac91baeecb695b15b277eab3e704e1fd4</anchor>
       <arglist>(char *out, size_t n)</arglist>
     </member>
   </compound>
@@ -17941,6 +18273,8 @@
     <file path="src/c/core/weather/">uv_band.h</file>
     <file path="src/c/core/weather/">weather_reading.c</file>
     <file path="src/c/core/weather/">weather_reading.h</file>
+    <file path="src/c/core/weather/">weather_text.c</file>
+    <file path="src/c/core/weather/">weather_text.h</file>
     <file path="src/c/core/weather/">wind_dir.c</file>
     <file path="src/c/core/weather/">wind_dir.h</file>
     <file path="src/c/core/weather/">wx_cond.c</file>
@@ -19286,6 +19620,13 @@
       <arglist>(char *out, size_t n, int hour24, int minute, ClockStyle style)</arglist>
     </member>
     <member kind="function">
+      <type>void</type>
+      <name>clock_format_minutes</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga4cc5e2cd6ae213f1ee6712c92e8553a4</anchor>
+      <arglist>(char *out, size_t n, int minutes)</arglist>
+    </member>
+    <member kind="function">
       <type>int</type>
       <name>date_iso_week</name>
       <anchorfile>group__lib__core.html</anchorfile>
@@ -19368,6 +19709,13 @@
       <anchorfile>group__lib__core.html</anchorfile>
       <anchor>ga0b34387761f2f9297553dcad5ac0f206</anchor>
       <arglist>(char *out, size_t n, int minutes)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>duration_reading</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga108f00d4451d5c1579f21233b69fecbf</anchor>
+      <arglist>(char *out, size_t n, int minutes, bool tight)</arglist>
     </member>
     <member kind="function">
       <type>time_t</type>
@@ -20343,6 +20691,13 @@
       <arglist>(WindUnit unit)</arglist>
     </member>
     <member kind="function">
+      <type>void</type>
+      <name>wind_format</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga723b35e95ff38cbb95a41fdda886eef4</anchor>
+      <arglist>(char *out, size_t n, int kmh, WindUnit unit, bool tight)</arglist>
+    </member>
+    <member kind="function">
       <type>uint8_t</type>
       <name>forecast_hours_past</name>
       <anchorfile>group__lib__core.html</anchorfile>
@@ -20390,6 +20745,20 @@
       <anchorfile>group__lib__core.html</anchorfile>
       <anchor>ga6fcabd81132c73ba225beaf6f035fe5c</anchor>
       <arglist>(WeatherState *state, bool to_fahrenheit)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>weather_temp_text</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga84cd5f0860c26c6921600c1f5dd21c04</anchor>
+      <arglist>(char *out, size_t n, int temp, char unit)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>weather_high_low_text</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga24b9236e9e8351e34ad56de28906bc29</anchor>
+      <arglist>(char *out, size_t n, int high, int low)</arglist>
     </member>
     <member kind="function">
       <type>int</type>
@@ -23744,6 +24113,34 @@
     </member>
     <member kind="function">
       <type>void</type>
+      <name>readout_distance</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>gac85173b717439f199cd168b34b75030b</anchor>
+      <arglist>(char *out, size_t n, bool miles, bool tight)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>readout_sleep</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>gad4cf372a89937741e74503399ab1d2a9</anchor>
+      <arglist>(char *out, size_t n, bool tight)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>readout_calories</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>ga05148353327d814a1c91216aa0634b77</anchor>
+      <arglist>(char *out, size_t n)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>readout_active</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>ga3a660e52fc322ccc1673bbd6e82a4f2f</anchor>
+      <arglist>(char *out, size_t n, bool tight)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
       <name>readout_weather_temp</name>
       <anchorfile>group__lib__ui.html</anchorfile>
       <anchor>gaee4e7d275341c91bdbae7a5adc7ddc09</anchor>
@@ -23754,6 +24151,76 @@
       <name>readout_weather_cond</name>
       <anchorfile>group__lib__ui.html</anchorfile>
       <anchor>ga5d4d51464278e6e297e35ecf92b88666</anchor>
+      <arglist>(char *out, size_t n)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>readout_weather_high_low</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>ga11c91bdd0ef127157b1a03f22b7274ae</anchor>
+      <arglist>(char *out, size_t n)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>readout_weather_feels_like</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>gaf069c5a8279eedc1e6258821bb344b5b</anchor>
+      <arglist>(char *out, size_t n)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>readout_weather_dew_point</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>ga6cc2413c945aa9c7503b876cede46d25</anchor>
+      <arglist>(char *out, size_t n)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>readout_weather_humidity</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>ga8240c49e2c8e6e3c83ebb0ce68befe4e</anchor>
+      <arglist>(char *out, size_t n)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>readout_weather_wind</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>ga6be4b7fa11b83872608d92f55cd237cd</anchor>
+      <arglist>(char *out, size_t n, bool tight)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>readout_weather_uv</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>ga4397d50fbb7b715608cc28ed0e6b49b4</anchor>
+      <arglist>(char *out, size_t n)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>readout_weather_rain_chance</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>ga409c704dc0f36578f76a055c9768cc4b</anchor>
+      <arglist>(char *out, size_t n)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>readout_weather_pressure</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>ga61d0ccc61220a1c2aa1cc6d44e1003fd</anchor>
+      <arglist>(char *out, size_t n, bool tight)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>readout_weather_sunrise</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>ga48447f59803bd1223172a8339321699f</anchor>
+      <arglist>(char *out, size_t n)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>readout_weather_sunset</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>gaf8e69b5ff0b60731c84b4ff2315bdd1e</anchor>
       <arglist>(char *out, size_t n)</arglist>
     </member>
     <member kind="function">
@@ -23775,6 +24242,27 @@
       <name>readout_phone_battery</name>
       <anchorfile>group__lib__ui.html</anchorfile>
       <anchor>ga89ae84ee592aa9854c2e5047545b145d</anchor>
+      <arglist>(char *out, size_t n)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>readout_next_alarm</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>ga569fcb04e36b7d26e990a44974d07fbb</anchor>
+      <arglist>(char *out, size_t n)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>readout_week</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>ga477b209dba08578e85c766f396e5c384</anchor>
+      <arglist>(char *out, size_t n)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>readout_day_of_year</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>gac91baeecb695b15b277eab3e704e1fd4</anchor>
       <arglist>(char *out, size_t n)</arglist>
     </member>
     <member kind="function">

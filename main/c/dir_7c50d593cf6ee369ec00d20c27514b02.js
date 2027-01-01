@@ -6,6 +6,8 @@ var dir_7c50d593cf6ee369ec00d20c27514b02 =
     [ "uv_band.h", "uv__band_8h.html", "uv__band_8h" ],
     [ "weather_reading.c", "weather__reading_8c.html", "weather__reading_8c" ],
     [ "weather_reading.h", "weather__reading_8h.html", "weather__reading_8h" ],
+    [ "weather_text.c", "weather__text_8c.html", "weather__text_8c" ],
+    [ "weather_text.h", "weather__text_8h.html", "weather__text_8h" ],
     [ "wind_dir.c", "wind__dir_8c.html", "wind__dir_8c" ],
     [ "wind_dir.h", "wind__dir_8h.html", "wind__dir_8h" ],
     [ "wx_cond.c", "wx__cond_8c.html", "wx__cond_8c" ],

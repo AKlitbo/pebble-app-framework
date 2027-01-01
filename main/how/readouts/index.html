@@ -135,10 +135,11 @@
           <div class="readme"><p>A readout is a ready-made line of text: the time, the date, the heart rate, the steps, the temperature, and so on. Each one reads its store, follows the setting the wearer picked for it, and writes the text into a buffer, with <code>--</code> or nothing at all when there is no reading yet. A face drops one into a slot and gets the formatting, the settings, and the no-data case without writing any of it, and every face that uses the same readout shows the same reading the same way.</p>
 <p>They live in <a href="../../c/readouts_8h.html"><code>readouts.h</code></a> and <a href="../../c/readouts_8c.html"><code>readouts.c</code></a> under <code>src/c/pebble/ui/</code>.</p>
 <h2 id="using-one">Using One</h2>
-<p>Every readout has the shape <code>void readout_x(char *out, size_t n)</code>, the same as a text slot&#39;s function in <a href="../../how/engine/">The Engine</a>, so a slot binds straight to one:</p>
+<p>Most readouts have the shape <code>void readout_x(char *out, size_t n)</code>, the same as a text slot&#39;s function in <a href="../../how/engine/">The Engine</a>, so a slot binds straight to one:</p>
 <pre class="shiki site" style="background-color:var(--code-background);color:var(--code-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--code-foreground)">out[i</span><span style="color:var(--code-token-keyword)">++</span><span style="color:var(--code-foreground)">] </span><span style="color:var(--code-token-keyword)">=</span><span style="color:var(--code-foreground)"> (EngineSlot){.zone </span><span style="color:var(--code-token-keyword)">=</span><span style="color:var(--code-token-keyword)"> &#x26;</span><span style="color:var(--code-foreground)">s_zones[ZONE_TIME]</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-foreground)"> .text </span><span style="color:var(--code-token-keyword)">=</span><span style="color:var(--code-foreground)"> readout_time};</span></span>
 <span class="line"><span style="color:var(--code-foreground)">out[i</span><span style="color:var(--code-token-keyword)">++</span><span style="color:var(--code-foreground)">] </span><span style="color:var(--code-token-keyword)">=</span><span style="color:var(--code-foreground)"> (EngineSlot){.zone </span><span style="color:var(--code-token-keyword)">=</span><span style="color:var(--code-token-keyword)"> &#x26;</span><span style="color:var(--code-foreground)">s_zones[ZONE_DATE]</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-foreground)"> .text </span><span style="color:var(--code-token-keyword)">=</span><span style="color:var(--code-foreground)"> readout_date};</span></span>
 <span class="line"><span style="color:var(--code-foreground)">out[i</span><span style="color:var(--code-token-keyword)">++</span><span style="color:var(--code-foreground)">] </span><span style="color:var(--code-token-keyword)">=</span><span style="color:var(--code-foreground)"> (EngineSlot){.zone </span><span style="color:var(--code-token-keyword)">=</span><span style="color:var(--code-token-keyword)"> &#x26;</span><span style="color:var(--code-foreground)">s_zones[ZONE_HR]</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-foreground)">   .text </span><span style="color:var(--code-token-keyword)">=</span><span style="color:var(--code-foreground)"> readout_hr};</span></span></code></pre>
+<p>A readout whose text can run wide takes a <code>tight</code> flag after the buffer, and <code>readout_distance</code> takes its unit as well. A face calls those from a text function of its own, as <code>readout_weather_wind(out, n, true)</code>. <code>readout_reading</code> takes the slot it reads.</p>
 <p>They are plain functions, so a face can call one from its own drawing code too. A face that draws a heart beside the heart rate calls <code>readout_hr</code> into its own buffer and measures that string to place the icon, so the icon sits against exactly the text the slot shows.</p>
 <p>A readout holds no state and keeps no copy. It reads the store each time it is called, so it is always as fresh as the store, and the engine&#39;s check for an unchanged string keeps that cheap.</p>
 <table>
@@ -181,9 +182,39 @@
 <td align="left"><code>--</code></td>
 </tr>
 <tr>
+<td align="left"><code>readout_distance</code></td>
+<td align="left">the health store</td>
+<td align="left">the unit it is given</td>
+<td align="left"><code>--</code></td>
+</tr>
+<tr>
+<td align="left"><code>readout_sleep</code>, <code>readout_active</code></td>
+<td align="left">the health store</td>
+<td align="left">nothing</td>
+<td align="left"><code>--</code></td>
+</tr>
+<tr>
+<td align="left"><code>readout_calories</code></td>
+<td align="left">the health store</td>
+<td align="left">nothing</td>
+<td align="left"><code>--</code></td>
+</tr>
+<tr>
 <td align="left"><code>readout_weather_temp</code></td>
 <td align="left">the weather store</td>
 <td align="left">Temperature Unit</td>
+<td align="left"><code>--</code></td>
+</tr>
+<tr>
+<td align="left"><code>readout_weather_feels_like</code>, <code>readout_weather_dew_point</code></td>
+<td align="left">the weather store</td>
+<td align="left">Temperature Unit</td>
+<td align="left"><code>--</code></td>
+</tr>
+<tr>
+<td align="left"><code>readout_weather_high_low</code></td>
+<td align="left">the weather store</td>
+<td align="left">nothing</td>
 <td align="left"><code>--</code></td>
 </tr>
 <tr>
@@ -191,6 +222,42 @@
 <td align="left">the weather store</td>
 <td align="left">nothing</td>
 <td align="left"><code>--</code></td>
+</tr>
+<tr>
+<td align="left"><code>readout_weather_humidity</code>, <code>readout_weather_rain_chance</code></td>
+<td align="left">the weather store</td>
+<td align="left">nothing</td>
+<td align="left"><code>--</code></td>
+</tr>
+<tr>
+<td align="left"><code>readout_weather_wind</code></td>
+<td align="left">the weather store</td>
+<td align="left">Wind Unit</td>
+<td align="left"><code>--</code></td>
+</tr>
+<tr>
+<td align="left"><code>readout_weather_uv</code>, <code>readout_weather_pressure</code></td>
+<td align="left">the weather store</td>
+<td align="left">nothing</td>
+<td align="left"><code>--</code></td>
+</tr>
+<tr>
+<td align="left"><code>readout_weather_sunrise</code>, <code>readout_weather_sunset</code></td>
+<td align="left">the weather store</td>
+<td align="left">nothing</td>
+<td align="left"><code>--</code></td>
+</tr>
+<tr>
+<td align="left"><code>readout_next_alarm</code></td>
+<td align="left">the alarm service</td>
+<td align="left">nothing</td>
+<td align="left"><code>--</code></td>
+</tr>
+<tr>
+<td align="left"><code>readout_week</code>, <code>readout_day_of_year</code></td>
+<td align="left">the time store</td>
+<td align="left">nothing</td>
+<td align="left">always has a number</td>
 </tr>
 <tr>
 <td align="left"><code>readout_lat</code>, <code>readout_lon</code></td>
@@ -235,10 +302,19 @@
 <p><strong>Heart Rate.</strong> <code>readout_hr</code> writes the beats per minute, or <code>--</code>. It prints only a rate above 0, so a reading of 0 shows <code>--</code> as well.</p>
 <p><strong>Steps.</strong> <code>readout_steps</code> follows the Steps Mode setting. In steps mode it writes the count. In miles or kilometres mode it writes the distance walked to one decimal place with its unit, such as <code>2.4 KM</code> or <code>1.5 MI</code>. The conversion stays in whole numbers by counting tenths of a unit, so no floating point code is linked into the face.</p>
 <p>A step count of -1 means there is no reading, and the readout writes <code>--</code> in every mode, since the distance alone reads 0 with no data (see <a href="../../how/health-store/#what-each-read-costs">The Health Store</a>).</p>
+<p><strong>Distance.</strong> <code>readout_distance</code> writes the same distance, such as <code>2.4 KM</code>, in the unit it is given rather than the one Steps Mode picks, so a face can offer miles and kilometres as two choices of its own. The step count decides the dashes here too.</p>
+<p><strong>Sleep and Active Time.</strong> <code>readout_sleep</code> writes last night&#39;s sleep and <code>readout_active</code> today&#39;s active minutes, as <code>7h 11m</code>, or <code>45m</code> under an hour. <code>duration_reading</code> in core writes both, and a reading of 0 writes <code>0m</code>, not the dashes.</p>
+<p><strong>Calories.</strong> <code>readout_calories</code> writes today&#39;s active calories as a bare number, such as <code>1834</code>.</p>
 <h2 id="weather">Weather</h2>
 <p><strong>Temperature.</strong> <code>readout_weather_temp</code> writes the temperature with its unit letter, such as <code>23C</code> or <code>73F</code>. The weather store already holds it in the wearer&#39;s unit, so the readout only adds the letter. When the store has no temperature yet it writes <code>--</code>.</p>
 <p><strong>A Face with No Unit Setting.</strong> A face built with <code>PLUGIN_WEATHER</code> and no <code>WEATHER_TEMPERATURE_UNIT</code> key gets the number alone, such as <code>73</code>. The phone sends that face&#39;s plugin weather in the plugin&#39;s own unit, and a fetch, or a plugin with fixed units such as the built-in, in the unit the wearer picked in the Pebble app, as <a href="../../how/fetching-the-weather/#units-and-values">Fetching the Weather</a> covers. The watch never hears which unit that is. Every other face keeps its letter.</p>
 <p><strong>Condition.</strong> <code>readout_weather_cond</code> writes the condition&#39;s short label, such as <code>RAIN</code> or <code>PCLDY</code>. After dark the phone sends a night form such as <code>CLEAR_NIGHT</code>, which picks the night icon (see <a href="../../how/icons/">Icons</a>). The readout trims the <code>_NIGHT</code> off, so the text reads <code>CLEAR</code> by day or night. With no condition yet it writes <code>--</code>.</p>
+<p><strong>Feels Like and Dew Point.</strong> <code>readout_weather_feels_like</code> and <code>readout_weather_dew_point</code> write their temperatures the way <code>readout_weather_temp</code> does, letter and all, and the number alone on a face with no unit setting. <code>weather_temp_text</code> in <a href="../../c/weather__text_8h.html"><code>weather_text.h</code></a> writes all three.</p>
+<p><strong>High and Low.</strong> <code>readout_weather_high_low</code> writes today&#39;s pair as <code>23/12</code> with no unit letter, so a pair below zero such as <code>-3/-11</code> still fits a narrow slot. When either half is missing it writes <code>--</code>, rather than half a pair.</p>
+<p><strong>Humidity, UV, and Rain Chance.</strong> <code>readout_weather_humidity</code> writes <code>87%</code>, <code>readout_weather_uv</code> the bare index such as <code>7</code>, and <code>readout_weather_rain_chance</code> today&#39;s chance as <code>40%</code>. The UV index and the rain chance belong to today, so once the day they came with is over the store gives no reading and they write <code>--</code>.</p>
+<p><strong>Wind.</strong> <code>readout_weather_wind</code> writes the speed in the Wind Unit setting&#39;s unit, such as <code>12 km/h</code>, <code>8 mph</code>, <code>7 kts</code>, or <code>3 m/s</code>. A face with no wind unit row reads in km/h. <code>wind_format</code> in <a href="../../c/wind_8h.html"><code>wind.h</code></a> does the converting and the writing.</p>
+<p><strong>Pressure.</strong> <code>readout_weather_pressure</code> writes the sea level pressure as <code>1013 hPa</code>.</p>
+<p><strong>Sunrise and Sunset.</strong> <code>readout_weather_sunrise</code> and <code>readout_weather_sunset</code> write the time as <code>06:42</code>. They are always 24 hour, whatever the Time Format, since <code>AM</code> or <code>PM</code> would not fit beside them in a narrow slot. <code>clock_format_minutes</code> in core writes them, and midnight reads <code>00:00</code> rather than the dashes.</p>
 <p><strong>The UV Risk Band.</strong> There is no UV readout, since faces put the band in different places, but every face gets the band from the same place. <code>uv_band</code> in <a href="../../c/uv__band_8h.html"><code>uv_band.h</code></a> turns the weather store&#39;s UV index into its WHO risk band: 0 to 2 low, 3 to 5 moderate, 6 and 7 high, 8 to 10 very high, and 11 or more extreme. <code>uv_band_short_name</code> gives its name in at most six letters, such as <code>V.HIGH</code> or <code>EXTRM</code>, for a slot with the number in front of it. With no reading the store gives -1, the band is <code>UV_BAND_NONE</code>, and the name is empty, so a face that writes the name after its dashes adds nothing:</p>
 <pre class="shiki site" style="background-color:var(--code-background);color:var(--code-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--code-token-keyword)">int</span><span style="color:var(--code-foreground)"> uv </span><span style="color:var(--code-token-keyword)">=</span><span style="color:var(--code-token-function)"> weather_store_uv</span><span style="color:var(--code-foreground)">();</span></span>
 <span class="line"><span style="color:var(--code-token-keyword)">if</span><span style="color:var(--code-foreground)"> (uv </span><span style="color:var(--code-token-keyword)">&#x3C;</span><span style="color:var(--code-token-constant)"> 0</span><span style="color:var(--code-foreground)">)</span></span>
@@ -252,6 +328,46 @@
 <p>The band is an enum, so a face can also colour the reading by it. The font has to carry the space and the full stop the names use.</p>
 <h2 id="location">Location</h2>
 <p><code>readout_lat</code> and <code>readout_lon</code> write the latitude and longitude as the phone formatted them, or <code>--</code> when the watch has no location yet. The location store keeps them as text, so the readout copies them as they are.</p>
+<h2 id="the-alarm-and-the-calendar">The Alarm and the Calendar</h2>
+<p><code>readout_next_alarm</code> writes when the wearer&#39;s next alarm goes off, such as <code>07:30</code>, or <code>--</code> with none set or on a watch without the alarm API. Like the sunrise it is always 24 hour, so it fits five characters.</p>
+<p><code>readout_week</code> writes today&#39;s ISO week, which is <code>53</code> on the 1st of January 2027, and <code>readout_day_of_year</code> the day of the year from <code>1</code>. <a href="../../how/dates-and-durations/">Dates and Durations</a> covers the edges.</p>
+<h2 id="a-narrow-slot">A Narrow Slot</h2>
+<p>The readouts that can run past five characters take a <code>tight</code> flag. Set, it leaves the spaces out, and the pressure leaves its unit out, so each fits a slot about five characters wide in ordinary use.</p>
+<table>
+<thead>
+<tr>
+<th align="left">Readout</th>
+<th align="left">Full</th>
+<th align="left">Tight</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>readout_weather_wind</code></td>
+<td align="left"><code>12 km/h</code></td>
+<td align="left"><code>12kmh</code></td>
+</tr>
+<tr>
+<td align="left"><code>readout_weather_pressure</code></td>
+<td align="left"><code>1013 hPa</code></td>
+<td align="left"><code>1013</code></td>
+</tr>
+<tr>
+<td align="left"><code>readout_sleep</code></td>
+<td align="left"><code>7h 11m</code></td>
+<td align="left"><code>7h11m</code></td>
+</tr>
+<tr>
+<td align="left"><code>readout_active</code></td>
+<td align="left"><code>1h 5m</code></td>
+<td align="left"><code>1h5m</code></td>
+</tr>
+<tr>
+<td align="left"><code>readout_distance</code></td>
+<td align="left"><code>2.4 KM</code></td>
+<td align="left"><code>2.4KM</code></td>
+</tr>
+</tbody></table>
+<p>A few still run to six: a high and low with two numbers below zero, such as <code>-3/-11</code>, a distance of 10 or more, such as <code>12.4KM</code>, a wind of 100 km/h or more, and a sleep of 10 hours or more. A face with less room cuts the text itself.</p>
 <h2 id="the-phones-battery">The Phone&#39;s Battery</h2>
 <p><code>readout_phone_battery</code> writes the phone&#39;s battery as a percent, such as <code>84%</code>, or <code>--</code> when the watch has no reading. It has none with the phone away, with no plugin on it serving the battery, and on a face built without the phone battery keys (see <a href="../../how/phone-and-music-stores/">The Phone and Music Stores</a>).</p>
 </div>
@@ -280,7 +396,7 @@
   </div>
   <div class="foot-base">
     <a href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">AKlitbo/pebble-app-framework</a>
-    <span>v9.0.0 · main @ 1f21163 · built 2027-01-01</span>
+    <span>v9.1.0 · main @ ec46261 · built 2027-01-01</span>
   </div>
 </footer>
 

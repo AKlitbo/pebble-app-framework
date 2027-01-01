@@ -202,7 +202,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('wind_8h.html',
 
 <p>Pure wind-speed conversions and unit labels, no SDK behind them.  
 <a href="#details">More...</a></p>
-
+<div class="textblock"><code>#include &lt;stdbool.h&gt;</code><br />
+<code>#include &lt;stddef.h&gt;</code><br />
+</div>
 <p><a href="wind_8h_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
@@ -224,6 +226,8 @@ Functions</h2></td></tr>
 <tr class="memdesc:ga56c983dede8e0be266f38d389a62c371"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert a km/h wind speed into the chosen unit.  <br /></td></tr>
 <tr class="memitem:gafd0dc1755ed3d4dd661c56e5c498e84d" id="r_gafd0dc1755ed3d4dd661c56e5c498e84d"><td class="memItemLeft">const char *&#160;</td><td class="memItemRight"><a class="el" href="group__lib__core.html#gafd0dc1755ed3d4dd661c56e5c498e84d">wind_unit_label</a> (<a class="el" href="group__lib__core.html#ga81835140b8dd390d395cd5fcf7dee1b1">WindUnit</a> unit)</td></tr>
 <tr class="memdesc:gafd0dc1755ed3d4dd661c56e5c498e84d"><td class="mdescLeft">&#160;</td><td class="mdescRight">The short label for a wind unit.  <br /></td></tr>
+<tr class="memitem:ga723b35e95ff38cbb95a41fdda886eef4" id="r_ga723b35e95ff38cbb95a41fdda886eef4"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group__lib__core.html#ga723b35e95ff38cbb95a41fdda886eef4">wind_format</a> (char *out, size_t n, int kmh, <a class="el" href="group__lib__core.html#ga81835140b8dd390d395cd5fcf7dee1b1">WindUnit</a> unit, bool tight)</td></tr>
+<tr class="memdesc:ga723b35e95ff38cbb95a41fdda886eef4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write a km/h wind speed in the chosen unit, such as "12 km/h", or "--" when negative.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Pure wind-speed conversions and unit labels, no SDK behind them. </p>

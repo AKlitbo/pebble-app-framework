@@ -211,6 +211,8 @@ Functions</h2></td></tr>
 <tr class="memdesc:ga23e71e72d9f1a52c2f002412f617ccc4"><td class="mdescLeft">&#160;</td><td class="mdescRight">The AM or PM marker for an hour, or NULL on a 24-hour clock.  <br /></td></tr>
 <tr class="memitem:ga1a64056f265b6640e8765e699feea236" id="r_ga1a64056f265b6640e8765e699feea236"><td class="memItemLeft">const char *&#160;</td><td class="memItemRight"><a class="el" href="group__lib__core.html#ga1a64056f265b6640e8765e699feea236">clock_format_hm</a> (char *out, size_t n, int hour24, int minute, <a class="el" href="group__lib__core.html#gac0a74990212c4be674e0784dd1df2603">ClockStyle</a> style)</td></tr>
 <tr class="memdesc:ga1a64056f265b6640e8765e699feea236"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes an hour and minute in a clock style. Midnight and noon both read as 12 on a 12-hour clock.  <br /></td></tr>
+<tr class="memitem:ga4cc5e2cd6ae213f1ee6712c92e8553a4" id="r_ga4cc5e2cd6ae213f1ee6712c92e8553a4"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group__lib__core.html#ga4cc5e2cd6ae213f1ee6712c92e8553a4">clock_format_minutes</a> (char *out, size_t n, int minutes)</td></tr>
+<tr class="memdesc:ga4cc5e2cd6ae213f1ee6712c92e8553a4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes minutes past midnight as a 24-hour time, such as 06:42, or "--" when negative.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Writes an hour and minute in the wearer's clock style, host-testable off-device. </p>

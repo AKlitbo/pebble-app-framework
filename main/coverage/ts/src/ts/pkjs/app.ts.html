@@ -80,9 +80,9 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">93.65% </span>
+                <span class="strong">93.68% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>384/410</span>
+                <span class='fraction'>386/412</span>
             </div>
         
             
@@ -94,16 +94,16 @@
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">95.57% </span>
+                <span class="strong">95.61% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>108/113</span>
+                <span class='fraction'>109/114</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">93.36% </span>
+                <span class="strong">93.4% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>352/377</span>
+                <span class='fraction'>354/379</span>
             </div>
         
             
@@ -1528,7 +1528,23 @@
 <a name='L1405'></a><a href='#L1405'>1405</a>
 <a name='L1406'></a><a href='#L1406'>1406</a>
 <a name='L1407'></a><a href='#L1407'>1407</a>
-<a name='L1408'></a><a href='#L1408'>1408</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L1408'></a><a href='#L1408'>1408</a>
+<a name='L1409'></a><a href='#L1409'>1409</a>
+<a name='L1410'></a><a href='#L1410'>1410</a>
+<a name='L1411'></a><a href='#L1411'>1411</a>
+<a name='L1412'></a><a href='#L1412'>1412</a>
+<a name='L1413'></a><a href='#L1413'>1413</a>
+<a name='L1414'></a><a href='#L1414'>1414</a>
+<a name='L1415'></a><a href='#L1415'>1415</a>
+<a name='L1416'></a><a href='#L1416'>1416</a>
+<a name='L1417'></a><a href='#L1417'>1417</a>
+<a name='L1418'></a><a href='#L1418'>1418</a>
+<a name='L1419'></a><a href='#L1419'>1419</a>
+<a name='L1420'></a><a href='#L1420'>1420</a>
+<a name='L1421'></a><a href='#L1421'>1421</a>
+<a name='L1422'></a><a href='#L1422'>1422</a>
+<a name='L1423'></a><a href='#L1423'>1423</a>
+<a name='L1424'></a><a href='#L1424'>1424</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -1955,6 +1971,22 @@
 <span class="cline-any cline-yes">32x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">25x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">27x</span>
+<span class="cline-any cline-yes">27x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -3365,6 +3397,22 @@ export function wrapStoredConfig(config: Record&lt;string, any&gt;, settingsConf
 }
 &nbsp;
 /**
+ * Drops the entry Clay built for a setting the face has no key for.
+ *
+ * Clay works out each id as the name's key plus its index, so a name the face has since dropped, still
+ * held in an older page's save, lands under `NaN`. The watch can take no such key, and PebbleKit JS
+ * refuses the whole message over it, so the rest of the save would be lost with it. Entries under a
+ * name are kept, since PebbleKit JS takes those.
+ *
+ * @param dict The settings dict Clay built from a save.
+ * @return The same dict, with no entry under `NaN`.
+ */
+export function namedKeysOnly(dict: AppMessageDict): AppMessageDict {
+  delete (dict as Record&lt;string, unknown&gt;).NaN;
+  return dict;
+}
+&nbsp;
+/**
  * The message key id for a setting's name, or undefined when the face has no key for it.
  *
  * An array key such as SLOT[4] sits in message_keys under its base name alone, and each slot is
@@ -3925,7 +3973,7 @@ function startPebbleApp(faceOptions: StartOptions): void {
    * the unit the reading on the watch was fetched in and a save can be the wearer switching it.
    */
   function pageSettings(json: string, restore: boolean): AppMessageDict {
-    const dict = retimeSettings(clay.getSettings(json), messageKeys, settingsConfig, Date.now());
+    const dict = retimeSettings(namedKeysOnly(clay.getSettings(json)), messageKeys, settingsConfig, Date.now());
 &nbsp;
     // a save from the page is when a key kept for keyed weather goes, from the phone and from what
     // the watch hears. a restore leaves it, since the wearer did not save
@@ -4349,7 +4397,7 @@ export default {
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
-                at 2027-01-01T03:09:59.644Z
+                at 2027-01-01T22:03:29.908Z
             </div>
         <script src="../../../prettify.js"></script>
         <script src="../../../sorter.js"></script>

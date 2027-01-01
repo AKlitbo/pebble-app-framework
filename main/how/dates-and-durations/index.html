@@ -197,8 +197,10 @@
 <p>Both formats take a count of minutes. A negative count reads as zero, so a countdown that has just passed never shows a stray minus sign. Both write with <code>snprintf</code>, so a buffer too small for the text gets it cut short rather than overrun.</p>
 <p><strong><code>duration_hm</code>.</strong> A clock-style <code>H:MM</code>, for a total such as a night&#39;s sleep. The minutes always have two digits, so 425 minutes reads <code>7:05</code> rather than <code>7:5</code>. The hours are not capped, so 1500 minutes reads <code>25:00</code>.</p>
 <p><strong><code>duration_hm_compact</code>.</strong> <code>Xh Ym</code>, for a countdown, and just the minutes once it is under an hour. 65 minutes reads <code>1h 5m</code> and 45 reads <code>45m</code>.</p>
+<p><strong><code>duration_reading</code>.</strong> The same text as <code>duration_hm_compact</code> for a reading such as a night&#39;s sleep, where a negative count is the store&#39;s marker for no reading and writes <code>--</code> rather than <code>0m</code>. Its <code>tight</code> flag leaves the space out, so 431 minutes reads <code>7h11m</code> and fits five characters.</p>
 <h2 id="clock-times">Clock Times</h2>
 <p><code>clock_format_hm</code> writes an hour and minute in a <code>ClockStyle</code>: <code>14:30</code> for 24 hour, <code>02:30</code> for 12 hour, and <code>2:30</code> for 12 hour without the leading zero. Midnight and noon both read <code>12</code> on a 12 hour clock. It returns <code>AM</code> or <code>PM</code> for the caller to draw beside the time, and <code>NULL</code> on a 24 hour clock. An hour or minute out of range is pulled back to 0, so the text never outgrows five characters. <code>clock_meridiem</code> gives the marker alone. The caller picks the style from its own settings, which on the watch is <code>readout_clock_style</code>.</p>
+<p><code>clock_format_minutes</code> writes minutes past midnight, such as a sunrise, as a 24 hour time, so 402 reads <code>06:42</code>. A negative count is a store&#39;s marker for no reading and writes <code>--</code>, and midnight reads <code>00:00</code>.</p>
 <h2 id="how-far-off-a-moment-is">How Far Off a Moment Is</h2>
 <p><code>moment_kind</code> picks how a moment reads against now: <code>MOMENT_CLOCK</code> when it is under 24 hours away, before or after, <code>MOMENT_WEEKDAY</code> up to six calendar days away, and <code>MOMENT_DATE</code> past that. Breaking an epoch apart takes <code>localtime</code>, which the SDK owns on the watch, so the caller breaks both times apart into <code>MomentParts</code> and writes the text itself. On the watch that is <code>readout_reading</code> for a reading&#39;s time, as <a href="../../how/readouts/#a-reading">Readouts</a> covers.</p>
 <p>The gap is measured on the wall clock, so across a night the clocks change it is out by an hour. That only moves where the clock time gives way to the weekday.</p>
@@ -231,7 +233,7 @@
   </div>
   <div class="foot-base">
     <a href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">AKlitbo/pebble-app-framework</a>
-    <span>v9.0.0 · main @ 1f21163 · built 2027-01-01</span>
+    <span>v9.1.0 · main @ ec46261 · built 2027-01-01</span>
   </div>
 </footer>
 

@@ -201,14 +201,18 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('duration_8h_so
 <div class="contents">
 <a href="duration_8h.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
 <div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#pragma once</span></div>
-<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &lt;stddef.h&gt;</span></div>
-<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span></div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span></div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="keywordtype">void</span> <a class="code hl_function" href="group__lib__core.html#ga4fe493c620f4247fb241b538db2aec72">duration_hm</a>(<span class="keywordtype">char</span> *out, <span class="keywordtype">size_t</span> n, <span class="keywordtype">int</span> minutes);</div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span></div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span><span class="keywordtype">void</span> <a class="code hl_function" href="group__lib__core.html#ga0b34387761f2f9297553dcad5ac0f206">duration_hm_compact</a>(<span class="keywordtype">char</span> *out, <span class="keywordtype">size_t</span> n, <span class="keywordtype">int</span> minutes);</div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &lt;stdbool.h&gt;</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &lt;stddef.h&gt;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="keywordtype">void</span> <a class="code hl_function" href="group__lib__core.html#ga4fe493c620f4247fb241b538db2aec72">duration_hm</a>(<span class="keywordtype">char</span> *out, <span class="keywordtype">size_t</span> n, <span class="keywordtype">int</span> minutes);</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span></div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span><span class="keywordtype">void</span> <a class="code hl_function" href="group__lib__core.html#ga0b34387761f2f9297553dcad5ac0f206">duration_hm_compact</a>(<span class="keywordtype">char</span> *out, <span class="keywordtype">size_t</span> n, <span class="keywordtype">int</span> minutes);</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span></div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span><span class="keywordtype">void</span> <a class="code hl_function" href="group__lib__core.html#ga108f00d4451d5c1579f21233b69fecbf">duration_reading</a>(<span class="keywordtype">char</span> *out, <span class="keywordtype">size_t</span> n, <span class="keywordtype">int</span> minutes, <span class="keywordtype">bool</span> tight);</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span></div>
 <div class="ttc" id="agroup__lib__core_html_ga0b34387761f2f9297553dcad5ac0f206"><div class="ttname"><a href="group__lib__core.html#ga0b34387761f2f9297553dcad5ac0f206">duration_hm_compact</a></div><div class="ttdeci">void duration_hm_compact(char *out, size_t n, int minutes)</div><div class="ttdoc">Format minutes as &quot;Xh Ym&quot;, dropping the hours once it is under one (&quot;45m&quot;).</div><div class="ttdef"><b>Definition</b> duration.c:20</div></div>
+<div class="ttc" id="agroup__lib__core_html_ga108f00d4451d5c1579f21233b69fecbf"><div class="ttname"><a href="group__lib__core.html#ga108f00d4451d5c1579f21233b69fecbf">duration_reading</a></div><div class="ttdeci">void duration_reading(char *out, size_t n, int minutes, bool tight)</div><div class="ttdoc">Format a reading of minutes as &quot;7h 11m&quot;, or &quot;--&quot; when there is no reading.</div><div class="ttdef"><b>Definition</b> duration.c:39</div></div>
 <div class="ttc" id="agroup__lib__core_html_ga4fe493c620f4247fb241b538db2aec72"><div class="ttname"><a href="group__lib__core.html#ga4fe493c620f4247fb241b538db2aec72">duration_hm</a></div><div class="ttdeci">void duration_hm(char *out, size_t n, int minutes)</div><div class="ttdoc">Format minutes as a clock-style &quot;H:MM&quot;, e.g. 445 -&gt; &quot;7:25&quot;.</div><div class="ttdef"><b>Definition</b> duration.c:11</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
