@@ -1,0 +1,227 @@
+@use 'tokens' as *;
+@use 'page' as *;
+
+// the tokens every component reads through _tokens.scss, set once here. a face's skin sets its own over
+// these, so these are only what a face with no skin of its own wears
+:root {
+  color-scheme: dark;
+
+  --sa-page: #0c0e11; // the page behind the cards
+  --sa-card: #15181d; // a section card, a sheet row, and a popup
+  --sa-panel: #1b1f26; // a panel set into a card
+  --sa-inset: #0f1115; // wells, inputs, and a tab that is not picked
+  --sa-raise: #262b34; // the fill of a secondary button
+  --sa-raise-press: #303743;
+  --sa-line: #343a45; // a divider or a panel's edge, which is not tappable
+  // the edge of a field or an outlined button. 3.27:1 or better on every fill it sits on
+  --sa-line-control: #757e8c;
+  --sa-ink: #f4f6f9;
+  --sa-ink-2: #c9cfd9; // a tab that is not picked, and plain text between rows
+  --sa-ink-muted: #b4bbc7; // help and captions. 7.5:1 or better on every card and well
+  --sa-ink-off: #8a93a1; // the words on a control that cannot be used now. 4.5:1 or better on every fill
+  --sa-accent: #8ab4f8; // tap here, or this one is picked. never plain status text
+  --sa-accent-press: #6f9be6;
+  --sa-accent-ink: var(--sa-accent); // the accent as words or a drawing, for a skin whose accent is too dark to read
+  --sa-accent-tint: rgba(138, 180, 248, 0.2);
+  --sa-edited-tint: rgba(138, 180, 248, 0.08); // the card just edited. faint, so a greyed Place still reads on it
+  // a select's arrow. a picture cannot read a variable, so a skin with its own accent brings its own
+  --sa-caret: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M0 0h10L5 6z' fill='%238ab4f8'/%3E%3C/svg%3E");
+  --sa-on-accent: #0b1220;
+  --sa-picked: #c6dafc; // what a row is set to, so it reads apart from the row's name
+  --sa-info-line: var(--sa-accent); // a note that only informs
+  --sa-info-tint: var(--sa-accent-tint);
+  --sa-danger-line: #c25a4c;
+  --sa-danger-ink: #ff9a8e; // a button that wipes something, and text that says something went wrong
+  // a warning, such as the watch out of reach or the readings nearing the limit. 8.6:1 or better on every
+  // card and well
+  --sa-warn: #ffaa00;
+  --sa-warn-tint: rgba(255, 170, 0, 0.1);
+  // what lies over the page behind the cards, such as a faint grid
+  --sa-backdrop: none;
+  --sa-font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  // headings, tab labels, chips, and buttons, all 16 px or larger. help lines and small print stay on --sa-font
+  --sa-font-display: var(--sa-font);
+  --sa-mono: ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace; // only the import box, which is code
+  --sa-radius-card: 0;
+  --sa-radius-control: 0;
+  --sa-radius-chip: 0;
+  // how a header's solid block sets its words
+  --sa-head-case: uppercase;
+  // the bottom bar's height, which the pages, the toast, and anything riding at the foot keep clear of, and
+  // the space between its tabs
+  --sa-tab-bar-height: 58px;
+  --sa-tab-gap: 0px;
+}
+
+// a ring for a keyboard or switch user on every control. :focus-visible keeps it off a plain tap
+:root button:focus-visible,
+:root summary:focus-visible,
+:root select:focus-visible,
+:root input:focus-visible,
+:root textarea:focus-visible,
+:root a:focus-visible {
+  outline: 2px solid var(--sa-accent);
+  outline-offset: 2px;
+}
+
+// a placeholder can be real information, such as the name a blank layout name gets on the watch, so every
+// field shows it in the quietest ink that still reads, rather than the browser's fainter grey
+:root ::placeholder {
+  color: var(--sa-ink-off);
+  opacity: 1;
+}
+
+// the page itself: the faint grid behind the cards, the phone's own font, and room under the last card
+
+html,
+body {
+  margin: 0;
+  background: var(--sa-backdrop), $page;
+  color: $ink;
+  font-family: $font;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  overscroll-behavior-y: none;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+// what shows while the phone answers: the title bar and one quiet line, in the column the app draws in
+.app-opening {
+  @include page-column;
+
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.app-opening-line {
+  margin: 0;
+  padding: $space-5 $gap;
+  color: $ink-2;
+  font-size: $text-body;
+  text-align: center;
+}
+
+// the card that stands in for the line while the watch has not sent its settings, with a way to ask again.
+// wide, it keeps the phone's column in the middle of the frame rather than one long line across it
+.app-opening-cards {
+  @include page-cards;
+
+  @include wide {
+    max-width: $column;
+    margin: 0 auto;
+  }
+}
+
+.app-waiting-words {
+  @include help;
+
+  margin: $space-2 0 $space-3;
+}
+
+.app-waiting-retry {
+  @include primary-button;
+
+  margin-bottom: $space-3;
+}
+
+// one solid column from the top bar to the bottom bar, the same one every page draws in
+.app {
+  @include page-column;
+
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  &.is-dragging {
+    cursor: grabbing;
+    user-select: none;
+  }
+}
+
+// the cards at the page's inset, with room at the foot so the palette scrolls clear of the bottom bar
+.app-build {
+  @include page-cards;
+
+  // wide, the watch takes the left column and Add Panels the rest. each column keeps the page's inset on
+  // both its sides, so Add Panels' edges sit where every page's cards do
+  @include wide {
+    display: grid;
+    grid-template-columns: ($side - 2 * $page-side) minmax(0, 1fr);
+    column-gap: 2 * $page-side;
+  }
+}
+
+// the watch card is alone in the wrapper the pin makes sticky, so the wrapper keeps the gap under it
+.app-watch {
+  margin-bottom: $card-gap;
+
+  // wide, the watch stays in view under the top bar however far the page beside it scrolls. a grid item
+  // stretches to its row and would never stick, so it keeps its own height. a short window scrolls the
+  // card on its own rather than cutting the watch off
+  @include wide {
+    position: sticky;
+    top: calc(var(--bars-only, #{$status-height}) + #{$card-gap});
+    align-self: start;
+    max-height: calc(100vh - var(--bars-only, #{$status-height}) - #{2 * $card-gap});
+    margin-bottom: 0;
+    overflow-y: auto;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    // beside the plugin editor the watch is inert. a web view too old for inert still sets the attribute,
+    // so this keeps a tap there from opening a panel's sheet over the editor and dropping its draft
+    &[inert] {
+      pointer-events: none;
+    }
+  }
+}
+
+// pinned, the whole watch card rides under the top bar while the palette scrolls under it
+.app-watch.is-pinned {
+  position: sticky;
+  top: var(--bars-only, #{$status-height});
+  z-index: 15;
+  // the column shows round the card while it rides, so nothing scrolls into view beside it
+  box-shadow: 0 (-$card-gap) 0 $page;
+  // a placed panel's sheet puts the card up under the top bar, so the panel being edited shows above the
+  // sheet. the page's height stays as it is, so nothing under the card moves
+  transform: translateY(calc(-1 * var(--pinned-raise, 0px)));
+}
+
+.app-bars {
+  position: sticky;
+  top: 0;
+  // over the pages and the bottom bar, under the sheets and the toast
+  z-index: 56;
+  background: $page;
+}
+
+// the face's name along the very top, in a header bar slimmer than a card's, on the top bar's fill so the
+// two read as one strip
+.app-title {
+  padding: $space-1 $space-2 0;
+  background: $card;
+}
+
+.app-title-bar {
+  @include header-bar(28px);
+
+  font-size: inherit;
+}
+
+.app-title-label {
+  @include header-label;
+
+  padding: 0 10px;
+  font-size: $text-small;
+  letter-spacing: 1.5px;
+}
