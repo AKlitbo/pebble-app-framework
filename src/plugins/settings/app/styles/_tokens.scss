@@ -83,6 +83,21 @@ $side: 400px;
   }
 }
 
+// a rule for a window too short to spare room for what rides over the page, such as a phone on its side.
+// under 500 px a pinned watch or a sheet's bars would leave almost nothing of the page in view
+@mixin short {
+  @media (max-height: 499.98px) {
+    @content;
+  }
+}
+
+// a rule for a window tall enough for what rides over the page, the other side of short
+@mixin tall {
+  @media (min-height: 500px) {
+    @content;
+  }
+}
+
 // a hover look only where there is a pointer that hovers, so a tap on a phone never leaves one stuck on
 @mixin hover {
   @media (hover: hover) {

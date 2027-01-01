@@ -4,11 +4,12 @@
 
 // every part of the row stretches to its tallest, which is usually the pill, so a skin that sets a taller
 // pill gets Undo, Redo, and the save state at that height too. the padding fits a 44px row in the bar's
-// 52px with its 1px edge along the foot
+// 52px with its 1px edge along the foot. the buttons sit 8px apart so a thumb on Undo misses the pill and Redo,
+// closing to 4px on a phone narrower than 340px, where the pill would give up too much of its name
 .status-bar {
   display: flex;
   align-items: stretch;
-  gap: 4px;
+  gap: clamp(4px, calc((100vw - 320px) / 5), 8px);
   min-height: $status-height;
   padding: ($status-height - 1px - $target) * 0.5 8px;
   box-sizing: border-box;

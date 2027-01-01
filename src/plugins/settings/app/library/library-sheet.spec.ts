@@ -6,6 +6,7 @@
  * of another entry. What is worth pinning is that the heading and its line follow the starters, so a face with no
  * starters gets no heading over nothing. A face whose empty entry holds nothing gets Name and Use For held back
  * on an empty entry, and Clear on the Day entry, each with a line saying why, while any other face keeps them.
+ * An empty entry leads with Replace With, since starting it is the first thing to do there.
  */
 
 import { h, render } from 'preact';
@@ -79,6 +80,26 @@ describe('LibrarySheet', () => {
     const result = replaceWith();
 
     expect(result).toEqual(['Copy from Home']);
+  });
+
+  /**
+   * On an empty setup the starters sat under Name, Use For, and the Night rows, as far as 422 px down a phone,
+   * so the one thing to do there was off the first screen. A filled setup keeps its name first.
+   */
+  test('leads with Replace With on an empty entry and with Name on a filled one', () => {
+    const titles = () => [...document.querySelectorAll('[data-part="set-in-title"]')].map((title) => title.textContent);
+
+    act(() => render(h(LibrarySheet, { view: view() }), document.body));
+    const filled = titles();
+
+    act(() => render(h(LibrarySheet, { view: { ...view(), open: 1, name: '' } }), document.body));
+
+    const result = [filled, titles()];
+
+    expect(result).toEqual([
+      ['Name', 'Use For', 'Replace With'],
+      ['Replace With', 'Name', 'Use For'],
+    ]);
   });
 
   /** A tap on a starter has to replace the entry, or the button does nothing. */

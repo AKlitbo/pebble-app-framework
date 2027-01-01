@@ -49,6 +49,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Settings Plugin:** Added `SettingsPage` and `SettingsCard` in `app/rows/settings-page/`, the Settings page's cards and its Backup card, and `inSettingsOrder`, which opens the page on the clock and the weather and closes it on Bluetooth. `backupApp` makes the Backup card's `app`, and the card's `most` is now optional, `BACKUP_BYTES_MAX` unless given.
 - **Settings Plugin:** Added `readChoice` and `readText` to `app/store/values.ts`, which read a face's own keys by the phone's rule for its model's `read`.
 - **Settings Plugin:** Added `waitingPicks`, `withPluginsBadge`, and `pluginTabActions` in `app/plugins/tabs.ts`, for the count on the Plugins tab and a tab tap while the plugin editor is open, and `readPanelImport` in `panel-import.ts`, which reads pasted panels into the library at the face's sizes and look controls.
+- **Settings Plugin:** A face change can carry its own toast line as `{ type: 'change', change, note }`, for a change whose model says nothing. The line offers Undo whenever the change went in.
+- **Settings Plugin:** Danger buttons carry `data-tone="danger"`, and the titles over a block set into a card carry the `set-in-title` part.
 - **Thumbnails Plugin:** Added the `masks` tool, which decodes the masks a settings page paints a panel picture in the wearer's colours from, out of emulator shots under probe palettes, and keeps each one only when it paints the reference shots back. A picture that does not decode, or whose mask paints its shots back wrong, stops the run with the picture named. Name the face's scheme module as `masks` under the plugin. `paf tool <face> masks --search` finds new probe palettes, and `probe-file.ts` reads and writes the face's committed palettes from its `ProbeFileLayout`.
 
 #### Changed
@@ -66,6 +68,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - The Weather section now opens on **Data Source**, with its help line under it, ahead of the API key and the units. Open-Meteo reads as **Open-Meteo (Free, No Key)**. `weatherSection` builds the section.
 - Renamed the Location Settings section to Weather Location, with **Use Phone GPS**, **Fall Back to Manual Location**, and a help line under **Manual Location**. Fall Back to Manual Location now shows only while Use Phone GPS is on. `locationSection` builds the section, and the settings plugin's page reads it as `weather-location`.
+- The Steps Readout's distance choice now reads **Distance (Kilometres)**, the spelling the rest of the page uses. `buildConfig` builds the row.
 
 ## [8.0.0] - 2026-12-26
 

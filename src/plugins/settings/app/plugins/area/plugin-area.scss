@@ -216,8 +216,12 @@
   @include row-line;
 }
 
-// the badge under a complication's line while the open layout shows it
+// the badge under a complication's line while the open layout shows it, on one line so it never splits
+// between ✓ On and the layout's name. a long name is cut short
 .plugin-area-card-on {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
   color: $picked;
   font-size: $text-small;
   font-weight: 700;

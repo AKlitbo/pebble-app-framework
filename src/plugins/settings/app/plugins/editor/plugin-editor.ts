@@ -775,6 +775,16 @@ export function reasonsOf(reasons: string[]): string[] {
   return reasons.map((reason) => (reason === SHARED_NO_READING ? PICK_A_READING : reason));
 }
 
+/**
+ * What the toast says when leaving the editor saves a new plugin panel without placing it.
+ *
+ * @param name The panel's name.
+ * @return The line.
+ */
+export function savedNotPlaced(name: string): string {
+  return 'Saved ' + name + '. Not on the watch yet.';
+}
+
 /** What the toast says when a full panel is asked for one more field, since the tap changes nothing. */
 function fieldsFull(size: string, limit: number): string {
   return 'A ' + size + ' panel shows up to ' + limit + ' fields. Tap a picked one to let it go first.';
@@ -1060,14 +1070,22 @@ export function usePluginEditor() {
   const set = (patch: Partial<PanelDef>) => setDraft({ ...draft, ...patch });
   const close = () => dispatch({ type: 'edit', id: null });
 
-  /** Keeps the draft, or says why it cannot. The closing is left to whoever asked. */
-  const keep = (): boolean => {
+  /**
+   * Keeps the draft, or says why it cannot. The closing is left to whoever asked. A line given goes on the toast
+   * with an Undo, for a save the wearer did not ask for in words.
+   */
+  const keep = (line?: string): boolean => {
     if (reasons.length > 0 || save.next === face) {
       dispatch({ type: 'toast', text: reasons[0] || save.note || 'Nothing changed.' });
       return false;
     }
 
-    change(ports.savePanel(save.panel));
+    if (line) {
+      dispatch({ type: 'change', change: ports.savePanel(save.panel), note: line });
+    } else {
+      change(ports.savePanel(save.panel));
+    }
+
     // back on the tab it came from with its card tinted, where Place it is one tap away
     dispatch({ type: 'areaTab', tab: draft.complication === undefined ? 'plugins' : 'complications', focus: save.panel.id as string });
     return true;
@@ -1084,7 +1102,8 @@ export function usePluginEditor() {
   };
   // the page's back, the phone's back, and a complication's size tabs keep the draft the same way. an untouched
   // draft just goes, and so does one with nothing to save, such as a placed panel given another size, with the
-  // reason on the toast
+  // reason on the toast. a new plugin panel kept this way is saved but not placed, so its toast says so and
+  // offers Undo, since Back reads as leaving rather than saving
   const leave = (): boolean => {
     if (JSON.stringify(draft) === opened) {
       return true;
@@ -1098,7 +1117,7 @@ export function usePluginEditor() {
       return true;
     }
 
-    return keep();
+    return keep(placesNew ? savedNotPlaced(save.panel.name) : undefined);
   };
   const inCatalogue = new Set(plugins.map((plugin) => plugin.uuid));
   const pinned = draft.from ? draft.from.plugin.uuid : null;

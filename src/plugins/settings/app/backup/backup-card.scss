@@ -110,9 +110,11 @@
   margin: 0 0 $space-1 36px;
 }
 
+// the way to keep a copy first, between the line on top and the ticks, set off from the ticks by a rule
 .backup-card-first {
-  padding-top: $space-3;
-  border-top: 1px solid $line;
+  margin-bottom: $space-3;
+  padding-bottom: $space-3;
+  border-bottom: 1px solid $line;
 
   .backup-card-button {
     width: 100%;

@@ -1,7 +1,8 @@
 @use 'tokens' as *;
 @use 'controls' as *;
 
-// the menu drops from the button's right edge, over whatever is under it
+// the menu drops from the button's right edge, over whatever is under it, or rises from it when the room
+// under the button runs out
 .more-menu {
   position: relative;
   flex: none;
@@ -18,4 +19,8 @@
 
 .more-menu-list {
   @include popup-menu;
+
+  &.is-up {
+    @include popup-menu-up;
+  }
 }

@@ -1,16 +1,17 @@
 /**
  * The line along the foot that says what a change did, with Undo for one that took something away, or a button
  * of its own for a line that offers one, such as Bring Back. A line that stays up until the wearer acts has a
- * close button. While a sheet is up the line keeps off it, as toastPlace says.
+ * close button. While a sheet is up the line keeps off it, as toastPlace says, and a plain line already up as
+ * a sheet opens goes, as dropsForSheet says.
  */
 
 import { createPortal } from 'preact/compat';
-import { useLayoutEffect, useRef } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useRef } from 'preact/hooks';
 import { useShell } from '../../context';
 import type { ShellState, Toast as ToastLine } from '../../store/shell';
-import { useSheetCount } from '../sheet/sheet-stack';
+import { openSheets, useSheetCount } from '../sheet/sheet-stack';
 import { useWide } from '../../wide';
-import { overSheet, toastPlace } from './toast.ts';
+import { dropsForSheet, overSheet, toastPlace } from './toast.ts';
 import './toast.scss';
 
 interface Props {
@@ -31,6 +32,21 @@ export function Toast({ undoWorks }: Props) {
   const toast = state.toast;
   const wide = useWide();
   const place = toastPlace(Boolean(toast && toast.stays), sheets, wide);
+  // the line and the sheet count as last seen, so a line already up is told apart from one the sheet came with.
+  // the count is read live rather than as drawn, since a sheet joins after the draw that opens it. read as
+  // drawn, a line made by the tap that opened the sheet would look older than the sheet and go at once
+  const seen = useRef({ toast, sheets: openSheets() });
+
+  useEffect(() => {
+    const before = seen.current;
+    const now = openSheets();
+
+    seen.current = { toast, sheets: now };
+
+    if (dropsForSheet(toast, before.toast, now, before.sheets)) {
+      dispatch({ type: 'toast', text: null });
+    }
+  }, [toast, sheets]);
 
   // over a sheet the line sits by the newest one's top edge, which is the last in the body since each sheet
   // is drawn there as it opens. offsetTop is read rather than the drawn box, so the sheet's rise as it opens

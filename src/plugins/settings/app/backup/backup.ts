@@ -15,6 +15,7 @@
  * Nothing here draws, so the card on the Settings page is a thin view over it.
  */
 
+import { flatOptions } from '../../../../ts/clay/rows';
 import { readPlace } from '../../../../ts/pkjs/place';
 import { byteLength } from '../../../../ts/pkjs/wire';
 import { readLibraryState } from '../../../../ts/readings/panel-records';
@@ -530,13 +531,16 @@ function attributeNumber(row: Row, name: string): number | null {
  * Whether a row can hold a value from a backup, by the row's own definition on the page: one of a select's
  * choices, a toggle's on or off, a colour, a place a location row reads, or text within a number input's min
  * and max. Text past an input's maxlength is not checked here, since fitted cuts it to the maxlength. A
- * select's choice is compared as text, since a select keeps its value as text and a default as a number. A row
- * type with no rule here takes any value.
+ * select's choice is compared as text, since a select keeps its value as text and a default as a number, and its
+ * option groups are opened up, so a choice inside a group counts. A row type with no rule here takes any value.
  */
 function rowHolds(row: Row, value: SettingValue): boolean {
   switch (row.type) {
-    case 'select':
-      return !row.options || row.options.length === 0 || row.options.some((option) => String(option.value) === String(value));
+    case 'select': {
+      const choices = flatOptions(row.options);
+
+      return choices.length === 0 || choices.some((option) => String(option.value) === String(value));
+    }
 
     case 'toggle':
       return [true, false, 0, 1, '0', '1', 'true', 'false'].includes(value);

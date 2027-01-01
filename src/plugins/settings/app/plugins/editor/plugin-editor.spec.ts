@@ -45,7 +45,7 @@ import { afterEach, describe, expect, test, vi } from 'vitest';
 import { joinSheets } from '../../components/sheet/sheet-stack';
 import type { PanelCatalogue, PanelDef, PanelSize, PickInstance } from '../../../../../ts/readings/plugin-panels';
 import type { Host } from '../../host/host';
-import { PICK_A_READING, draftFor, editorKey, editorTitle, fieldModes, fieldRole, fieldToFront, goalOf, GOAL_MAX, fieldsShown, goalHidesFields, grownPick, namedAfterPick, namedForSave, newEditId, orderHint, previewSize, usePluginEditor, reasonsOf, rowsHelp, saveOf, savePlaceOf, settledGoal, showsAs, startOpen, toggleField, idMissing, keptPick, listingOf, movedTo, searchPlugins, whichInstance, whichOneHelp } from './plugin-editor.ts';
+import { PICK_A_READING, draftFor, editorKey, editorTitle, fieldModes, fieldRole, fieldToFront, goalOf, GOAL_MAX, fieldsShown, goalHidesFields, grownPick, namedAfterPick, namedForSave, newEditId, orderHint, previewSize, usePluginEditor, reasonsOf, rowsHelp, saveOf, savePlaceOf, savedNotPlaced, settledGoal, showsAs, startOpen, toggleField, idMissing, keptPick, listingOf, movedTo, searchPlugins, whichInstance, whichOneHelp } from './plugin-editor.ts';
 import { THEME_COLOURS, checkPanel, exportPanels, importPanels, pickOptions } from '../../../../../ts/readings/plugin-panels';
 import { PluginEditor } from './plugin-editor.tsx';
 import { BUILT_IN, FAKE_NO_ROOM, fakeApply, fakeFace, fakeLook, fakePorts, fakeWrite } from '../fake-face';
@@ -873,6 +873,33 @@ describe('Save & Place with no room', () => {
     const result = state && [state.editFrom, state.page, state.areaTab, state.focusPanel === state.history.now.face.library[0].id];
 
     expect(result).toEqual(['builder', 'plugins', 'plugins', true]);
+  });
+});
+
+describe('leaving a new panel by Back', () => {
+  afterEach(() => {
+    render(null, document.body);
+  });
+
+  /**
+   * Back saves a new panel on purpose, so the draft is never lost, but it said nothing. The wearer took Back for
+   * Cancel and found a panel they thought they had dropped, with no word of it and no way back but Delete.
+   */
+  test('saves it with a toast that says it is not on the watch, and Undo takes it back', () => {
+    const hook = pickTwo(mountEditor(fakeFace(), null));
+    let left = false;
+
+    act(() => {
+      left = Boolean(hook.editor && hook.editor.leave());
+    });
+    act(() => hook.dispatch && hook.dispatch({ type: 'edit', id: null }));
+    const state = hook.state as FakeState;
+    const name = state.history.now.face.library[0].name;
+    const undone = fakeReduce(state, { type: 'undo' });
+
+    const result = [left, state.toast, placedOn(state.history.now.face, 0), undone.history.now.face.library.length];
+
+    expect(result).toEqual([true, { text: savedNotPlaced(name), undo: true }, 0, 0]);
   });
 });
 

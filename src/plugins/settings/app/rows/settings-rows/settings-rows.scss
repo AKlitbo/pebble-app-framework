@@ -68,6 +68,17 @@
     }
   }
 
+  // a switch or a colour keeps to the right of its name however long the name runs, and the name wraps beside
+  // it instead, since a lone control under a long name reads as belonging to the row below
+  &.is-control {
+    flex-wrap: nowrap;
+
+    > .settings-rows-label {
+      flex: 1 1 0;
+      min-width: 0;
+    }
+  }
+
   // a Chromium select drawn with an arrow of its own, as base-select draws one, keeps that arrow here.
   // hidden, it leaves only the accent one
   select::picker-icon {
@@ -226,10 +237,20 @@
   align-self: flex-start;
 }
 
-// the place a location row holds, in accent at the right, wrapping under the name when it is long
-.settings-rows-picked {
+// the place a location row holds with its Clear, at the right, wrapping under the name together when the
+// place is long. the place wraps inside it beside Clear, so Clear always stays at the right end
+.settings-rows-held {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: $space-3;
   min-width: 0;
   margin-left: auto;
+}
+
+// the place itself, in accent
+.settings-rows-picked {
+  min-width: 0;
   color: $picked;
   font-size: $text-body;
   font-weight: 700;

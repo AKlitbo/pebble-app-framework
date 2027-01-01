@@ -26,7 +26,10 @@ interface Words {
 
 const APP: BackupApp = { uuid: '11111111-1111-4111-8111-111111111111', name: 'Toy' };
 
-/** A Clock section with a select, a toggle, a number box, and a short text box, and a Words section the face files. */
+/**
+ * A Clock section with a select, a toggle, a number box, a short text box, and a select whose choices sit in
+ * groups, and a Words section the face files.
+ */
 const PAGE = readPage(
   [
     {
@@ -38,6 +41,15 @@ const PAGE = readPage(
         { type: 'input', messageKey: 'GOAL', defaultValue: '10', attributes: { type: 'number', min: 0, max: 99 } },
         { type: 'input', messageKey: 'NOTE', defaultValue: '', attributes: { maxlength: 5 } },
         { type: 'toggle', messageKey: 'PIN', defaultValue: false },
+        {
+          type: 'select',
+          messageKey: 'READOUT',
+          defaultValue: 'steps',
+          options: [
+            { label: 'Health', value: [{ label: 'Steps', value: 'steps' }, { label: 'Sleep', value: 'sleep' }] },
+            { label: 'Weather', value: [{ label: 'Wind', value: 'wind' }] },
+          ],
+        },
       ],
     },
     { type: 'section', items: [{ type: 'heading', defaultValue: 'Words' }, { type: 'toggle', messageKey: 'WORDS_LOUD', defaultValue: false }] },
@@ -71,7 +83,7 @@ const BACKUP = backupWith(OWN, MODEL);
 
 /** A Doc with the settings and words given, every other setting at its default. */
 function docOf(settings: Record<string, string | number | boolean>, words: string[]): Doc<Words> {
-  return { settings: { CLOCK_FORMAT: '24', CLOCK_VIBE: false, GOAL: '10', NOTE: '', PIN: false, WORDS_LOUD: false, ...settings }, face: { words } };
+  return { settings: { CLOCK_FORMAT: '24', CLOCK_VIBE: false, GOAL: '10', NOTE: '', PIN: false, WORDS_LOUD: false, READOUT: 'steps', ...settings }, face: { words } };
 }
 
 /** What a save writes for a Doc. */
@@ -214,6 +226,20 @@ describe('picking groups', () => {
       'abcde',
       ['3 values in this backup are not ones this page takes, so they were left out and those settings stay as they are.'],
     ]);
+  });
+
+  /**
+   * A select's choices inside a group were not looked for, so a backup made on this very page said a grouped
+   * choice was not one this page takes, left it out, and kept the old one.
+   */
+  test('takes a choice from inside a select\'s group with no note', () => {
+    const text = backupText(docOf({ READOUT: 'wind' }, []));
+    const onto = docOf({}, []);
+    const plan = planImport(BACKUP, { page: PAGE, platform: 'emery', doc: onto, values: valuesOf(onto) }, readFile(text));
+
+    const result = applyImport(BACKUP, PAGE, onto, plan, ['settings']);
+
+    expect([result.settings.READOUT, plan.notes]).toEqual(['wind', []]);
   });
 });
 

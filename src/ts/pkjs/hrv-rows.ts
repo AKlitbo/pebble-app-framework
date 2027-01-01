@@ -57,7 +57,7 @@ export function hrvRows(options: HrvRowOptions = {}): ClayConfigItem[] {
     ], 0, 'Which readings count toward your HRV. Walking makes it read high, so Not While Walking is a good place to start.'),
     select('HEALTH_HRV_STILL', 'Still Up To', places(HRV_STILL_MG, ''), 3, 'How much your wrist can move and still count as still. A higher number lets more readings in.' + column('MOV', 'the movement in each of yours')),
     select('HEALTH_HRV_WALK', 'Walking From', places(HRV_WALK_STEPS, ' steps'), 1, 'How many steps during a reading count as walking, since typing moves your wrist too.' + column('STP', 'the steps in each of yours')),
-    select('HEALTH_HRV_SETTLE', 'Skip at Start', places(HRV_SETTLE_GAPS, ' gaps'), 3, 'How many gaps between heartbeats to skip while the sensor settles. Raise it if your readings start out uneven.' + column('KEPT', 'how much of each reading counted')),
+    select('HEALTH_HRV_SETTLE', 'Skip at Start', places(HRV_SETTLE_GAPS, ' gaps'), 3, 'How many gaps between heartbeats to skip while the sensor settles. Raise it if your readings start out uneven.' + column('KEPT', 'how much of each reading counted, out of 100')),
   ];
 
   return capabilities ? rows.map((row) => ({ ...row, capabilities })) : rows;

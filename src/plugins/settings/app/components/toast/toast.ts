@@ -57,3 +57,19 @@ export function overSheet(sheetTop: number, backdropHeight: number, light: boole
 
   return { top: '', bottom: backdropHeight - sheetTop + SHEET_GAP + 'px', right: '' };
 }
+
+/**
+ * Whether a line goes as a sheet opens. A plain line that was already up when the sheet opened says nothing
+ * about the sheet and only rides over its title, so it goes. A line with Undo or a button of its own stays, since
+ * that button is the only way back, and so does one that stays until the wearer acts, which waits on its own.
+ * A line that came with the sheet, such as one the tap that opened it made, is new and stays.
+ *
+ * @param toast The line up now, or null for none.
+ * @param before The line that was up the last time the sheets were counted, or null for none.
+ * @param sheets How many sheets are up now.
+ * @param sheetsBefore How many sheets were up the last time they were counted.
+ * @return True to take the line down.
+ */
+export function dropsForSheet(toast: { undo: boolean; action?: unknown; stays?: boolean } | null, before: unknown, sheets: number, sheetsBefore: number): boolean {
+  return toast !== null && toast === before && sheets > sheetsBefore && !toast.undo && !toast.action && !toast.stays;
+}

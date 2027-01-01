@@ -406,7 +406,7 @@ export function healthSection(options: ConfigBuilderOptions): ClayConfigItem | n
       'options': [
         { 'label': 'Steps', 'value': 0 },
         { 'label': 'Distance (Miles)', 'value': 1 },
-        { 'label': 'Distance (Kilometers)', 'value': 2 },
+        { 'label': 'Distance (Kilometres)', 'value': 2 },
       ],
       ...(steps.capabilities ? { 'capabilities': steps.capabilities } : {}),
     });

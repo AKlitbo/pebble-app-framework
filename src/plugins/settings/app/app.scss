@@ -192,13 +192,18 @@ body {
   }
 }
 
-// pinned, the whole watch card rides under the top bar while the palette scrolls under it
+// pinned, the whole watch card rides under the top bar while the palette scrolls under it. a short window,
+// such as a phone on its side, has no room for both, so there the card scrolls with the page, and it rides
+// again once the window is taller
 .app-watch.is-pinned {
-  position: sticky;
-  top: var(--bars-only, #{$status-height});
-  z-index: 15;
-  // the column shows round the card while it rides, so nothing scrolls into view beside it
-  box-shadow: 0 (-$card-gap) 0 $page;
+  @include tall {
+    position: sticky;
+    top: var(--bars-only, #{$status-height});
+    z-index: 15;
+    // the column shows round the card while it rides, so nothing scrolls into view beside it
+    box-shadow: 0 (-$card-gap) 0 $page;
+  }
+
   // a placed panel's sheet puts the card up under the top bar, so the panel being edited shows above the
   // sheet. the page's height stays as it is, so nothing under the card moves
   transform: translateY(calc(-1 * var(--pinned-raise, 0px)));

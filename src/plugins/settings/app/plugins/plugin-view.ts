@@ -103,6 +103,9 @@ function fittingOf(chars: ReadingChars): Fitting {
   return fitting;
 }
 
+/** What a new panel's preview says in place of a field's name until a reading is picked. */
+const NO_READING_YET = 'PICK READING';
+
 /** The characters the phone fits a reading's value to, which the family leaves at printable ASCII. */
 const VALUE_CHARS = charSet(undefined);
 
@@ -249,7 +252,8 @@ export function panelView(panel: PanelDef, catalogue: PanelCatalogue, chars: Rea
     });
     named = instance && instance.name ? instance.name : '';
   } else {
-    fields = [{ label: 'PICK A READING', value: '--', bar: null, note: [] }];
+    // short enough to fit a small panel's caption on every face, and fitted to the face's characters like any other
+    fields = [{ label: slotLabel(NO_READING_YET, fitting), value: '--', bar: null, note: [] }];
   }
 
   fields = fields.slice(0, PANEL_FIELDS[panel.size]);

@@ -1,5 +1,5 @@
 /**
- * A ⋯ button with a short menu dropping from it. Picking an item closes the menu, then does the item. The
+ * A ⋯ button with a short menu dropping from it, or rising over it when there is no room under it. Picking an item closes the menu, then does the item. The
  * button wears the shared secondary button's edge at a target square, so every ⋯ on the page looks the same.
  * A tap outside, Escape, or another ⋯ opening closes it.
  */
@@ -37,7 +37,7 @@ export function MoreMenu({ label, items }: Props) {
         ⋯
       </button>
       {menu.open && (
-        <span class="more-menu-list" role="menu">
+        <span class={'more-menu-list' + (menu.up ? ' is-up' : '')} role="menu" ref={menu.list}>
           {items.map((item) => (
             <button
               key={item.label}

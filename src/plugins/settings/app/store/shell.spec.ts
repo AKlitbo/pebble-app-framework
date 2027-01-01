@@ -5,7 +5,8 @@
  * order they were made. A change the face makes with no undo step, such as keeping the watch in view, has to land
  * on every Doc in the history, or an undo flips it back. The staying toast crosses the split as well: the face's
  * model says which changes take it down and which steps leave it up, or leaves both to the shell, and the shell
- * parks it so an undo brings it back, even after a change with no undo step swapped every Doc for a copy.
+ * parks it so an undo brings it back, even after a change with no undo step swapped every Doc for a copy. A
+ * caller can give a change its own line, which only stands in where the model has none.
  */
 
 import { describe, expect, test } from 'vitest';
@@ -84,6 +85,24 @@ describe('one undo list', () => {
 
     expect(result).toEqual({ text: 'Removed a', undo: true });
   });
+
+  /**
+   * A caller's line is for a change its model says nothing about, so it offers Undo. Over a refused change it
+   * would offer an Undo of nothing, and over the model's own line it would hide why the change was refused.
+   */
+  test('shows a caller\'s line with Undo only for a change that went in and has no line of its own', () => {
+    const start = opened();
+
+    const result = [
+      reduce(start, { type: 'change', change: { type: 'add', item: 'b' }, note: 'Saved b' }).toast,
+      reduce(start, { type: 'change', change: { type: 'add', item: 'a' }, note: 'Saved a' }).toast,
+    ];
+
+    expect(result).toEqual([
+      { text: 'Saved b', undo: true },
+      { text: 'Already there', undo: false },
+    ]);
+  });
 });
 
 describe('a change with no undo step', () => {
@@ -106,6 +125,15 @@ describe('the staying toast', () => {
     const result = [removed.toast, reduce(removed, { type: 'undo' }).toast];
 
     expect(result).toEqual([{ text: 'Removed a', undo: true }, STAYING]);
+  });
+
+  /** A caller's line offers Undo, so under the staying toast the save it names went by with no word and no way back. */
+  test('parks for a change with a caller\'s line, and comes back on its undo', () => {
+    const saved = reduce(opened(STAYING), { type: 'change', change: { type: 'add', item: 'b' }, note: 'Saved b' });
+
+    const result = [saved.toast, reduce(saved, { type: 'undo' }).toast];
+
+    expect(result).toEqual([{ text: 'Saved b', undo: true }, STAYING]);
   });
 
   /** The model says what the toast is about, so a change to that part takes it down where any other change leaves it. */

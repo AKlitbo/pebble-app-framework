@@ -24,6 +24,9 @@ export const PARTS = [
   'library-tab',
   'starter-heading',
   'starter-help',
+  // the title over a block set into a card, such as the library sheet's Name, a picker sheet's group, or a plugin
+  // editor section
+  'set-in-title',
   // the frame, which is also home's column, the column each page draws in, and a pushed page's back button
   'app',
   'page-column',

@@ -215,7 +215,7 @@ export function ToggleRow({ label, value, onChange, help, describedBy, children 
 
   return (
     <div class={ITEM + 'settings-rows-row'}>
-      <span class="settings-rows-line">
+      <span class="settings-rows-line is-control">
         <span class="settings-rows-label" data-part="row-name">{label}</span>
         <button type="button" class="settings-rows-switch" data-part="switch" role="switch" aria-checked={value} aria-label={label || undefined} aria-describedby={help ? helpLine : describedBy} onClick={() => onChange(!value)}>
           <span class="settings-rows-track" data-part="switch-track" />
@@ -289,7 +289,7 @@ function ColourRow({ row, value, set, open }: RowProps) {
 
   return (
     <div class={ITEM + 'settings-rows-row'}>
-      <span class="settings-rows-line">
+      <span class="settings-rows-line is-control">
         <span class="settings-rows-label" data-part="row-name">{row.label}</span>
         <button type="button" class="settings-rows-colour" style={{ background: css }} aria-label={row.label + ', ' + (entryByCss(css)?.name || css)} aria-describedby={helpId(row)} onClick={() => setPicking(true)} />
       </span>
@@ -342,25 +342,28 @@ function LocationRow({ row, value, set, open, search }: LocationProps) {
         <span class="settings-rows-label" data-part="row-name" id={labelId}>
           {row.label}
         </span>
-        <span class={'settings-rows-picked' + (picked ? '' : ' is-none')} data-part="picked-place">
-          {picked || 'None Picked'}
+        {/* the place and its Clear stay together, so a long place wraps beside Clear rather than leaving it alone */}
+        <span class="settings-rows-held">
+          <span class={'settings-rows-picked' + (picked ? '' : ' is-none')} data-part="picked-place">
+            {picked || 'None Picked'}
+          </span>
+          {picked && (
+            <button
+              type="button"
+              class="settings-rows-clear"
+              data-part="button"
+              aria-label={'Clear ' + row.label}
+              onClick={() => {
+                // empty is what the page saves for no place, the same as typing over a pick
+                set('');
+                // the button goes once nothing is picked, so the focus moves to the field rather than being lost
+                field.current?.focus({ preventScroll: true });
+              }}
+            >
+              Clear
+            </button>
+          )}
         </span>
-        {picked && (
-          <button
-            type="button"
-            class="settings-rows-clear"
-            data-part="button"
-            aria-label={'Clear ' + row.label}
-            onClick={() => {
-              // empty is what the page saves for no place, the same as typing over a pick
-              set('');
-              // the button goes once nothing is picked, so the focus moves to the field rather than being lost
-              field.current?.focus({ preventScroll: true });
-            }}
-          >
-            Clear
-          </button>
-        )}
       </span>
       <span class="settings-rows-search">
         <input

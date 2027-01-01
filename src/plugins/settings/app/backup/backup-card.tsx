@@ -65,7 +65,7 @@ function ImportSheet({ card }: { card: Card }) {
           </button>
         }
       >
-        <p class="backup-card-help is-sheet">Paste a backup exported from {card.name}. You see what it changes before anything does.</p>
+        <p class="backup-card-help is-sheet">Paste a backup exported from {card.name}. You see what it changes before it changes anything.</p>
         <textarea class="backup-card-text" value={card.pasted} rows={8} placeholder="Paste here" aria-label="Backup" onInput={(event) => card.setPasted((event.target as HTMLTextAreaElement).value)} />
         {words}
       </Sheet>
@@ -88,6 +88,14 @@ function ImportSheet({ card }: { card: Card }) {
       }
     >
       <p class="backup-card-help is-sheet">Tick what to take from the backup. Each part you tick replaces what you have now, and Undo brings it back while this page is open.</p>
+      {/* the copy of what the wearer has now comes before the ticks, so it is in view without a scroll on any phone */}
+      <div class="backup-card-first">
+        <p class="backup-card-help">Undo does not outlive this page, so keep a copy of what you have now first.</p>
+        <button type="button" class="backup-card-button" data-part="button" aria-disabled={card.waits ? 'true' : undefined} onClick={card.openExport}>
+          Export Current Settings First
+        </button>
+        {card.waits && <p class="backup-card-help">{card.waits}</p>}
+      </div>
       <ul class="backup-card-groups">
         {plan.groups.map((group) => {
           const on = card.picked.includes(group.group);
@@ -117,13 +125,6 @@ function ImportSheet({ card }: { card: Card }) {
           {card.words}
         </p>
       )}
-      <div class="backup-card-first">
-        <p class="backup-card-help">Undo does not outlive this page, so keep a copy of what you have now first.</p>
-        <button type="button" class="backup-card-button" data-part="button" aria-disabled={card.waits ? 'true' : undefined} onClick={card.openExport}>
-          Export Current Settings First
-        </button>
-        {card.waits && <p class="backup-card-help">{card.waits}</p>}
-      </div>
     </Sheet>
   );
 }

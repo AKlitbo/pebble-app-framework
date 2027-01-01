@@ -70,7 +70,11 @@ export interface ShellState<F, C, T extends Toast<C> = Toast<C>> {
 
 /** The actions the shell answers. Every other action is the face page's. */
 export type ShellAction<F, C> =
-  | { type: 'change'; change: C | ShellChange }
+  /**
+   * One change as one undo step. note is the line a change says when its model says nothing, such as a panel
+   * the plugin editor saved on its way out. That line offers Undo whenever the change went in.
+   */
+  | { type: 'change'; change: C | ShellChange; note?: string }
   /**
    * A change to the face's part that is how the page looks rather than a change to the watch, such as keeping
    * the watch in view. It takes no undo step, and every Doc in the history takes it, so an undo never takes it
@@ -209,6 +213,13 @@ export function makeShellReducer<F, C extends { type: string }, T extends Toast<
           note = outcome.note;
         }
 
+        // the caller's line stands in only where the model has nothing to say, and never for a change turned away
+        const own = !note && action.note !== undefined && doc !== now;
+
+        if (own) {
+          note = action.note;
+        }
+
         const change = action.change as C;
         const history = push(state.history, doc);
         const changed = history !== state.history;
@@ -216,8 +227,9 @@ export function makeShellReducer<F, C extends { type: string }, T extends Toast<
         // staying toast stays until the model says a step takes it down or a change that went in gives way to its
         // own line, so a refused change still leaves the way back. the status bar's Undo still takes a change
         // back while its line is hidden. a change that takes it down parks it, for its undo to bring back
-        const kept = staysUp(state.toast, now, history.now) && !(changed && note && !shell && (model.givesWay ? model.givesWay(change) : model.offersUndo(change)));
-        const offers = shell ? action.change.type === 'reset' : model.offersUndo(change);
+        // a caller's own line always offers Undo, so it takes a staying toast down as any change with Undo does
+        const kept = staysUp(state.toast, now, history.now) && !(changed && note && !shell && (own || (model.givesWay ? model.givesWay(change) : model.offersUndo(change))));
+        const offers = own || (shell ? action.change.type === 'reset' : model.offersUndo(change));
         const made = note ? ({ text: note, undo: changed && offers } as T) : null;
         const toast = kept ? state.toast : made || (changed ? null : state.toast);
 

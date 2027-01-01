@@ -689,7 +689,7 @@ interface PartProps {
 function Part({ id, title, status, children }: PartProps) {
   return (
     <section class="plugin-editor-section" aria-labelledby={'section-title-' + id}>
-      <h3 class="plugin-editor-section-title" id={'section-title-' + id}>
+      <h3 class="plugin-editor-section-title" data-part="set-in-title" id={'section-title-' + id}>
         <span>{title}</span>
         {status && <span class="plugin-editor-section-status">{status}</span>}
       </h3>

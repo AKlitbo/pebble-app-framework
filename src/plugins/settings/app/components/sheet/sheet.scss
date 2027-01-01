@@ -65,6 +65,12 @@ $toast-room: 80px;
   // the bar
   max-height: min(86vh, calc(100% - var(--bars-only, #{$status-height}) - #{$toast-room}));
   background: $card;
+
+  // a short window, such as a phone on its side, cannot spare the toast's room, so the sheet reaches the top
+  // bar there and a toast over its edge sits on the bar for its few seconds
+  @include short {
+    max-height: calc(100% - var(--bars-only, #{$status-height}));
+  }
   border-top: 2px solid $accent;
   animation: sheet-up 0.16s ease-out;
 

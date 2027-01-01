@@ -1,7 +1,7 @@
 /**
  * The library sheet from the top bar's pill: the entries to pick from, then the open one's name, its jobs with
  * the page's own rows under them, a copy of another entry and the starters that replace it under Start Fresh,
- * and Import, Export, and Clear. It reads only names, tags, and jobs, so a face hands over its
+ * and Import, Export, and Clear. An empty entry leads with the copy and the starters instead. It reads only names, tags, and jobs, so a face hands over its
  * entries and its noun, as Layouts or Setups. A starter or a copy overwrites the entry, and its toast offers Undo as a remove's does.
  */
 
@@ -35,6 +35,68 @@ export function LibrarySheet({ view }: { view: LibraryView }) {
     }
   };
 
+  const entry = (
+    <>
+      <label class="layouts-sheet-field">
+        <span class="layouts-sheet-title" data-part="set-in-title">
+          Name
+        </span>
+        {/* keyed by the entry, so a name half typed into one saves to that one and never shows on the next */}
+        <CommitField key={open} data-part="text-field" type="text" disabled={waitsToFill} maxLength={view.nameMax} placeholder={view.placeholder || noun.one + ' ' + (open + 1)} value={view.name} onCommit={view.rename} />
+      </label>
+
+      <div role="group" aria-label={'Use this ' + one + ' for'}>
+        <span class="layouts-sheet-title" data-part="set-in-title">
+          Use For
+        </span>
+        <div class="layouts-sheet-jobs">
+          {jobs.map((job) => (
+            <button key={job.role} type="button" class="layouts-sheet-chip" data-part="chip" aria-pressed={job.on} disabled={job.locked || (waitsToFill && !job.on)} onClick={() => toggleJob(job)}>
+              {job.label}
+            </button>
+          ))}
+        </div>
+        {waitsToFill && <p class="layouts-sheet-help">{fillFirst(noun)}</p>}
+        {/* Clear waits on the Day entry too, and its line already says how Day moves */}
+        {jobs[0].locked && <p class="layouts-sheet-help">{dayHeld ? dayNotCleared(noun) : dayStays(noun)}</p>}
+      </div>
+    </>
+  );
+  const rows = view.rows && <SettingsRows section={view.rows} />;
+  // a starter or a copy overwrites the whole entry, so these are buttons that act rather than chips that pick.
+  // a face with neither gets no card, rather than a title over nothing
+  const replace = (view.copyName || view.starters.length > 0) && (
+    <div class="layouts-sheet-card" data-part="card" role="group" aria-label={'Replace this ' + one + ' with'}>
+      <span class="layouts-sheet-title" data-part="set-in-title">
+        Replace With
+      </span>
+      {view.copyName && (
+        <div class="layouts-sheet-starters">
+          <button type="button" class="layouts-sheet-starter is-copy" data-part="button" onClick={view.copy}>
+            Copy from {view.copyName}
+          </button>
+        </div>
+      )}
+      {view.starters.length > 0 && (
+        <div class="layouts-sheet-group" role="group" aria-label="Start Fresh">
+          <span class="layouts-sheet-group-title" data-part="starter-heading">
+            Start Fresh
+          </span>
+          <p class="layouts-sheet-group-help" data-part="starter-help">
+            {'Each one replaces this ' + one + ' with that starter. Its name stays.'}
+          </p>
+          <div class="layouts-sheet-starters">
+            {view.starters.map((starter) => (
+              <button key={starter.id} type="button" class="layouts-sheet-starter" data-part="button" onClick={() => view.start(starter.id)}>
+                {starter.name}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+
   return (
     <Sheet
       title={noun.many}
@@ -47,7 +109,7 @@ export function LibrarySheet({ view }: { view: LibraryView }) {
           <button type="button" class="layouts-sheet-tool" data-part="button" disabled={empty} onClick={view.exportEntry}>
             Export
           </button>
-          <button type="button" class="layouts-sheet-tool is-danger" data-part="button" disabled={empty || dayHeld} onClick={view.clear}>
+          <button type="button" class="layouts-sheet-tool is-danger" data-part="button" data-tone="danger" disabled={empty || dayHeld} onClick={view.clear}>
             Clear
           </button>
         </>
@@ -68,61 +130,19 @@ export function LibrarySheet({ view }: { view: LibraryView }) {
           ))}
         </div>
 
+        {/* an empty entry leads with Replace With, since starting it is the first thing to do there. the page's own
+            rows, such as when Night takes over, are not about this entry, so there they get a card of their own last */}
+        {empty && replace}
         <div class="layouts-sheet-card" data-part="card">
-          <label class="layouts-sheet-field">
-            <span class="layouts-sheet-title">Name</span>
-            {/* keyed by the entry, so a name half typed into one saves to that one and never shows on the next */}
-            <CommitField key={open} data-part="text-field" type="text" disabled={waitsToFill} maxLength={view.nameMax} placeholder={view.placeholder || noun.one + ' ' + (open + 1)} value={view.name} onCommit={view.rename} />
-          </label>
-
-          <div role="group" aria-label={'Use this ' + one + ' for'}>
-            <span class="layouts-sheet-title">Use For</span>
-            <div class="layouts-sheet-jobs">
-              {jobs.map((job) => (
-                <button key={job.role} type="button" class="layouts-sheet-chip" data-part="chip" aria-pressed={job.on} disabled={job.locked || (waitsToFill && !job.on)} onClick={() => toggleJob(job)}>
-                  {job.label}
-                </button>
-              ))}
-            </div>
-            {waitsToFill && <p class="layouts-sheet-help">{fillFirst(noun)}</p>}
-            {/* Clear waits on the Day entry too, and its line already says how Day moves */}
-            {jobs[0].locked && <p class="layouts-sheet-help">{dayHeld ? dayNotCleared(noun) : dayStays(noun)}</p>}
-          </div>
-
-          {view.rows && <SettingsRows section={view.rows} />}
+          {entry}
+          {!empty && rows}
         </div>
-
-        {/* a starter or a copy overwrites the whole entry, so these are buttons that act rather than chips that pick.
-            a face with neither gets no card, rather than a title over nothing */}
-        {(view.copyName || view.starters.length > 0) && (
-          <div class="layouts-sheet-card" data-part="card" role="group" aria-label={'Replace this ' + one + ' with'}>
-            <span class="layouts-sheet-title">Replace With</span>
-            {view.copyName && (
-              <div class="layouts-sheet-starters">
-                <button type="button" class="layouts-sheet-starter is-copy" data-part="button" onClick={view.copy}>
-                  Copy from {view.copyName}
-                </button>
-              </div>
-            )}
-            {view.starters.length > 0 && (
-              <div class="layouts-sheet-group" role="group" aria-label="Start Fresh">
-                <span class="layouts-sheet-group-title" data-part="starter-heading">
-                  Start Fresh
-                </span>
-                <p class="layouts-sheet-group-help" data-part="starter-help">
-                  {'Each one replaces this ' + one + ' with that starter. Its name stays.'}
-                </p>
-                <div class="layouts-sheet-starters">
-                  {view.starters.map((starter) => (
-                    <button key={starter.id} type="button" class="layouts-sheet-starter" data-part="button" onClick={() => view.start(starter.id)}>
-                      {starter.name}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
+        {empty && rows && (
+          <div class="layouts-sheet-card" data-part="card">
+            {rows}
           </div>
         )}
+        {!empty && replace}
       </div>
     </Sheet>
   );

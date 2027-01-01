@@ -36,7 +36,7 @@ export function PickSheet() {
       <div class={sheet.sizes.length > 1 ? 'pick-sheet-box' : undefined} data-part={sheet.sizes.length > 1 ? 'tab-box' : undefined}>
         {sheet.sections.map((section) => (
           <section key={section.name} class="pick-sheet-group" aria-label={section.name}>
-            <h3 class="pick-sheet-title">{section.name}</h3>
+            <h3 class="pick-sheet-title" data-part="set-in-title">{section.name}</h3>
             <ul class="pick-sheet-list">
               {section.rows.map((row) => {
                 const on = isOnLayoutRow(row, onLook);

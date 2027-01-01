@@ -73,6 +73,13 @@
   gap: 6px;
   margin-bottom: $space-3;
 
+  // the chips grow to fill each full row, but the last row's spare room goes to this filler, so a lone All
+  // there keeps a chip's width rather than reading as a button across the card
+  &::after {
+    content: '';
+    flex: 999 1 0;
+  }
+
   // on a narrow phone the chips draw tighter, so they take a row less and the first tiles reach the first
   // screen with the watch. each stays a full target tall
   @media (max-width: 400px) {

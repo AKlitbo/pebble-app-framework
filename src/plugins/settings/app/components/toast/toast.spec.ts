@@ -2,11 +2,12 @@
  * Specs for where the toast line sits.
  *
  * The line rides at the foot, where a sheet's switches sit too. Over them it takes the tap, so a switch the
- * wearer flips never moves. What is worth pinning is the line keeping off an open sheet.
+ * wearer flips never moves. What is worth pinning is the line keeping off an open sheet, and a plain line going
+ * as a sheet opens, while one with a way back stays.
  */
 
 import { describe, expect, test } from 'vitest';
-import { overSheet, toastPlace } from './toast.ts';
+import { dropsForSheet, overSheet, toastPlace } from './toast.ts';
 
 describe('toastPlace', () => {
   /**
@@ -58,5 +59,40 @@ describe('overSheet', () => {
     const result = overSheet(400, 780, false);
 
     expect(result).toEqual({ top: '', bottom: '388px', right: '' });
+  });
+});
+
+describe('dropsForSheet', () => {
+  const plain = { text: 'Already on this layout.', undo: false };
+
+  /** An old Already On line rode over the title of the sheet a tap on the watch opened, for the rest of its four seconds. */
+  test('takes down a plain line that was up before the sheet opened', () => {
+    const result = dropsForSheet(plain, plain, 1, 0);
+
+    expect(result).toBe(true);
+  });
+
+  /** A line with Undo is the only way back from what it says, so a sheet opening must never take it. */
+  test('keeps a line with Undo or a button of its own', () => {
+    const undo = { text: 'Removed Battery', undo: true };
+    const action = { text: 'Restored', undo: false, action: { label: 'Bring Back', change: null } };
+
+    const result = [dropsForSheet(undo, undo, 1, 0), dropsForSheet(action, action, 1, 0)];
+
+    expect(result).toEqual([false, false]);
+  });
+
+  /** A line made by the same tap that opened the sheet is about that tap, so it has to show. */
+  test('keeps a line that came with the sheet', () => {
+    const result = dropsForSheet(plain, null, 1, 0);
+
+    expect(result).toBe(false);
+  });
+
+  /** A sheet closing leaves the line where it was, since it no longer covers anything. */
+  test('keeps a line as a sheet closes', () => {
+    const result = dropsForSheet(plain, plain, 0, 1);
+
+    expect(result).toBe(false);
   });
 });

@@ -21,7 +21,7 @@ const settingsConfig: ClayConfigItem[] = [
         { label: 'Fahrenheit (°F)', value: 1 },
       ], 0),
       select('WEATHER_WIND_UNIT', 'Wind Speed Unit', [
-        { label: 'Kilometers/hour (km/h)', value: 0 },
+        { label: 'Kilometres/hour (km/h)', value: 0 },
         { label: 'Miles/hour (mph)', value: 1 },
       ], 0),
       select('WEATHER_PROVIDER', 'Data Source', [

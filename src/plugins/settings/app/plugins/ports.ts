@@ -96,7 +96,9 @@ export interface PluginPage<S, P> {
 }
 
 /** The actions the plugin pages send, which the face's store answers with the shell's. */
-export type PluginAction<S> =
+export type PluginAction<S, C = unknown> =
+  /** One of the face's changes with the line its toast says, for a change whose model says nothing. */
+  | { type: 'change'; change: C; note: string }
   | { type: 'edit'; id: string | null; /** For a new plugin panel, the open spot it was started from. */ at?: S }
   | { type: 'areaTab'; tab: AreaTab; focus?: string }
   /** Closes the picker. back takes a swap's picker back onto the sheet of the panel it was swapping. */
@@ -215,7 +217,7 @@ export interface PluginStore<F = unknown, C = unknown, S = unknown, P = unknown>
   written: Written;
   /** Reads one plugin afresh and keeps the catalogue it hands back. */
   readPlugin(uuid: string): Promise<void>;
-  dispatch(action: PluginAction<S>): void;
+  dispatch(action: PluginAction<S, C>): void;
   /** Makes one of the face's changes as one undo step. */
   change(change: C): void;
 }

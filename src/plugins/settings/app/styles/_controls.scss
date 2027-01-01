@@ -161,6 +161,14 @@ $flag-gap: 6px;
   }
 }
 
+// a popup menu rising from its button rather than dropping, for a button too near the foot of the room it shows in
+@mixin popup-menu-up {
+  top: auto;
+  bottom: 100%;
+  margin-top: 0;
+  margin-bottom: $space-1;
+}
+
 // a text or number field, a target tall
 @mixin text-field {
   min-height: $target;
