@@ -20,6 +20,8 @@
 /// how many places along a word its box is worked out from
 #define BOX_STEPS 8
 
+_Static_assert(RING_TURN_ONE == TRIG_MAX_RATIO, "RING_TURN_ONE has to match the SDK's TRIG_MAX_RATIO");
+
 /** @brief Where a character starts in the resource, and how long it is. */
 static bool letter_range(ResHandle letters, char character, uint32_t *at, size_t *length)
 {
@@ -94,20 +96,8 @@ static void place_letter(const RingLetter *letter, RingPlace place, int cap, int
     int centre_x = PBL_DISPLAY_WIDTH * RING_SUB / 2 + cos_lookup(angle) * radius / TRIG_MAX_RATIO;
     int centre_y = PBL_DISPLAY_HEIGHT * RING_SUB / 2 + sin_lookup(angle) * radius / TRIG_MAX_RATIO;
 
-    for (int index = 0; index < letter->total; index++)
-    {
-        // from the middle of the letter, in half units so an odd width keeps its middle
-        int right = (letter->points[index * 2] - RING_LETTER_ORIGIN_X) * 2 - letter->advance;
-        int up = (letter->points[index * 2 + 1] - RING_LETTER_ORIGIN_Y) * 2 - cap;
-        int32_t dx = right * place.size * RING_SUB / 2;
-        int32_t dy = up * place.size * RING_SUB / 2;
-        int32_t whole = TRIG_MAX_RATIO / 256 * RING_LETTER_UNITS;
-
-        placed[index] = (RingPoint){
-            .x = (int16_t)(centre_x + (-up_y / 16 * (dx / 16) + up_x / 16 * (dy / 16)) / whole),
-            .y = (int16_t)(centre_y + (up_x / 16 * (dx / 16) + up_y / 16 * (dy / 16)) / whole),
-        };
-    }
+    RingSpot spot = {.x = centre_x, .y = centre_y, .up_x = up_x, .up_y = up_y, .size = place.size, .cap = cap};
+    ring_letter_place(letter, spot, placed);
 }
 
 /**

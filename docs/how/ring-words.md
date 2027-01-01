@@ -2,7 +2,7 @@
 
 On a round watch, a label can follow the edge of the screen. The SDK only draws text level, so the framework draws these words itself from the font's letter outlines. A face names the font, the text, and a place on the curve, and gets smooth letters that turn with it. Each word is worked out once into a small picture and copied to the screen after that, so a label that never changes costs next to nothing on a repaint.
 
-The drawing is in [`ring_words.h`](../../src/c/pebble/ui/ring_words.h) and [`ring_words.c`](../../src/c/pebble/ui/ring_words.c), and the filling of a letter in [`ring_letter.h`](../../src/c/core/ui/ring_letter.h) and [`ring_letter.c`](../../src/c/core/ui/ring_letter.c). The outlines are packed by [`generate-ring-letters.ts`](../../src/tools/ring-letters/generate-ring-letters.ts).
+The drawing is in [`ring_words.h`](../../src/c/pebble/ui/ring_words.h) and [`ring_words.c`](../../src/c/pebble/ui/ring_words.c), and the placing and filling of a letter in [`ring_letter.h`](../../src/c/core/ui/ring_letter.h) and [`ring_letter.c`](../../src/c/core/ui/ring_letter.c). The outlines are packed by [`generate-ring-letters.ts`](../../src/tools/ring-letters/generate-ring-letters.ts).
 
 ## Packing a Font
 

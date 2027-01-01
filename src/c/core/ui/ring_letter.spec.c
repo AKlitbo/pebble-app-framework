@@ -6,13 +6,33 @@
  * bytes written out by hand. The filling decides which pixels of a word are dark, where a slip shows as
  * a filled in O or a letter with a bite out of it, so a hole, a half covered pixel, and a letter hanging
  * off the picture each have a case.
+ *
+ * A whole letter is kept as two pictures too, one level and one turned, since a letter can pass each of
+ * those and still come out mirrored, leaning, or lumpy. It is an R, which looks wrong any way it is
+ * flipped. When a picture stops matching, the spec prints what it drew, ready to paste over the old one
+ * once it has been looked at.
  */
 #include "ui/ring_letter.h"
 #include "unity.h"
 
+#include <stdio.h>
 #include <string.h>
 
 #define PX(pixels) ((pixels) * RING_SUB)
+
+/// the letter pictures are this many pixels each way
+#define PICTURE 22
+
+/// a point of an outline, from the letter's start and the line it stands on
+#define AT(x, y) (x) + RING_LETTER_ORIGIN_X, (y) + RING_LETTER_ORIGIN_Y
+
+/// an R drawn by hand, its outside and then the hole in its bowl
+static const uint8_t s_letter_r[] = {
+    130, 2, 12, 5,
+    AT(10, 0), AT(10, 140), AT(80, 140), AT(110, 125), AT(118, 100), AT(110, 75),
+    AT(88, 62), AT(122, 0), AT(90, 0), AT(60, 56), AT(38, 56), AT(38, 0),
+    AT(38, 82), AT(38, 114), AT(74, 114), AT(88, 98), AT(74, 82),
+};
 
 static uint8_t s_cover[64];
 static uint8_t s_hits[32];
@@ -120,6 +140,110 @@ void test_cover_stays_inside_the_picture(void)
     TEST_ASSERT_EACH_EQUAL_UINT8(0, s_hits + 8, sizeof(s_hits) - 8);
 }
 
+/**
+ * @brief Draws the R in the middle of a picture and checks it against a saved one.
+ *
+ * @param up_x Which way its top points across.
+ * @param up_y Which way its top points down.
+ * @param saved The picture, a line of text for each row, darker characters for more cover.
+ */
+static void check_picture(int32_t up_x, int32_t up_y, const char *const saved[PICTURE])
+{
+    uint8_t cover[PICTURE * ((PICTURE + 3) / 4)] = {0};
+    uint8_t hits[PICTURE];
+    RingPoint placed[17];
+    RingCover picture = {.w = PICTURE, .h = PICTURE, .cover = cover};
+    RingSpot spot = {.x = PX(PICTURE / 2), .y = PX(PICTURE / 2), .up_x = up_x, .up_y = up_y, .size = 24, .cap = 140};
+    RingLetter letter;
+    TEST_ASSERT_TRUE(ring_letter_read(s_letter_r, sizeof(s_letter_r), &letter));
+
+    ring_letter_place(&letter, spot, placed);
+    ring_letter_cover(&picture, &letter, placed, false, hits);
+
+    char drawn[PICTURE][PICTURE + 1];
+    bool same = true;
+    for (int row = 0; row < PICTURE; row++)
+    {
+        for (int column = 0; column < PICTURE; column++)
+        {
+            drawn[row][column] = " .+#"[ring_cover_at(&picture, column, row)];
+        }
+        drawn[row][PICTURE] = '\0';
+        same = same && strcmp(drawn[row], saved[row]) == 0;
+    }
+
+    for (int row = 0; row < PICTURE && !same; row++)
+    {
+        printf("        \"%s\",\n", drawn[row]);
+    }
+    TEST_ASSERT_TRUE_MESSAGE(same, "the letter doesn't match its saved picture, and what it drew is above");
+}
+
+/** @brief A letter at the top of the screen stands level. A flipped axis would mirror every label. */
+void test_a_level_letter_matches_its_picture(void)
+{
+    static const char *const saved[PICTURE] = {
+        "                      ",
+        "                      ",
+        "    .+++++++.         ",
+        "    +#########+       ",
+        "    +###########.     ",
+        "    +###++++####+     ",
+        "    +##+    .####     ",
+        "    +##+     +###.    ",
+        "    +##+     ####     ",
+        "    +###+++++###+     ",
+        "    +###########.     ",
+        "    +#########+       ",
+        "    +###+++###        ",
+        "    +##+   ###+       ",
+        "    +##+   +###       ",
+        "    +##+    ###+      ",
+        "    +##+    +###.     ",
+        "    +##+     ###+     ",
+        "    +##+     +###.    ",
+        "     ...      ...     ",
+        "                      ",
+        "                      ",
+    };
+
+    check_picture(0, -RING_TURN_ONE, saved);
+}
+
+/**
+ * @brief A letter between the top and the right side leans 45 degrees toward the right, its hole intact.
+ * A sign slip in the turn would tip every label the wrong way round the ring.
+ */
+void test_a_turned_letter_matches_its_picture(void)
+{
+    static const char *const saved[PICTURE] = {
+        "            .         ",
+        "           +#.        ",
+        "          +###.       ",
+        "         +#####.      ",
+        "        +#######.     ",
+        "       +###+.####.    ",
+        "      +###+  .####.   ",
+        "     +####    .###+   ",
+        "    +#####+    +###   ",
+        "   +#######+   +###.  ",
+        "  +###+ +###+..+###.  ",
+        " +###+   #########+   ",
+        ".###+    #########.   ",
+        " .#+     ###+###+.    ",
+        "  .     .###  ..      ",
+        "        +##+          ",
+        "        ###.          ",
+        "       .###           ",
+        "       +###           ",
+        "       .##+           ",
+        "        .#.           ",
+        "         .            ",
+    };
+
+    check_picture(46340, -46340, saved);
+}
+
 int main(void)
 {
     UNITY_BEGIN();
@@ -129,5 +253,7 @@ int main(void)
     RUN_TEST(test_cover_leaves_a_hole_empty);
     RUN_TEST(test_cover_counts_a_half_pixel_for_more_in_bold);
     RUN_TEST(test_cover_stays_inside_the_picture);
+    RUN_TEST(test_a_level_letter_matches_its_picture);
+    RUN_TEST(test_a_turned_letter_matches_its_picture);
     return UNITY_END();
 }

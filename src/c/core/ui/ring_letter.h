@@ -22,6 +22,7 @@
 
 #define RING_SUB 16           ///< a pixel is this many steps across
 #define RING_SUB_SHIFT 4      ///< the shift right that takes steps to whole pixels, rounding down below zero too
+#define RING_TURN_ONE 0xFFFF  ///< one whole in a direction, the same as the SDK's TRIG_MAX_RATIO
 #define RING_LETTER_FIRST ' ' ///< the first character a resource holds
 #define RING_LETTER_LAST 'Z'  ///< the last one, so a word is in capitals
 #define RING_LETTER_UNITS 200 ///< lengths in an outline are this many to the font's size
@@ -34,6 +35,17 @@ typedef struct
     int16_t x; ///< across
     int16_t y; ///< down
 } RingPoint;
+
+/** @brief Where a letter goes on the screen, and which way is up for it. */
+typedef struct
+{
+    int x;        ///< the middle of the letter across, in 1/16ths of a pixel
+    int y;        ///< the middle of its capitals down, in 1/16ths of a pixel
+    int32_t up_x; ///< which way its top points across, where RING_TURN_ONE is all of it
+    int32_t up_y; ///< which way its top points down, so below zero for a level letter
+    int size;     ///< the font size, in pixels
+    int cap;      ///< the capitals' height, in the outlines' units
+} RingSpot;
 
 /** @brief One letter's outlines, pointing into the bytes they were read from. */
 typedef struct
@@ -64,6 +76,15 @@ typedef struct
  * @return False when the bytes run out before the points do, and the letter is not to be drawn.
  */
 bool ring_letter_read(const uint8_t *block, size_t length, RingLetter *out);
+
+/**
+ * @brief Puts a letter's points on the screen, turned to stand the way the spot says.
+ *
+ * @param letter The letter.
+ * @param spot Where it goes.
+ * @param placed Filled with the points, one for each of the letter's.
+ */
+void ring_letter_place(const RingLetter *letter, RingSpot spot, RingPoint *placed);
 
 /**
  * @brief How many bytes a row of a picture takes.

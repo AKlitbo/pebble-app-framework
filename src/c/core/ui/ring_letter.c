@@ -47,6 +47,25 @@ bool ring_letter_read(const uint8_t *block, size_t length, RingLetter *out)
     return true;
 }
 
+void ring_letter_place(const RingLetter *letter, RingSpot spot, RingPoint *placed)
+{
+    const int32_t whole = RING_TURN_ONE / 256 * RING_LETTER_UNITS;
+
+    for (int index = 0; index < letter->total; index++)
+    {
+        // from the middle of the letter, in half units so an odd width keeps its middle
+        int right = (letter->points[index * 2] - RING_LETTER_ORIGIN_X) * 2 - letter->advance;
+        int up = (letter->points[index * 2 + 1] - RING_LETTER_ORIGIN_Y) * 2 - spot.cap;
+        int32_t dx = right * spot.size * RING_SUB / 2;
+        int32_t dy = up * spot.size * RING_SUB / 2;
+
+        placed[index] = (RingPoint){
+            .x = (int16_t)(spot.x + (-spot.up_y / 16 * (dx / 16) + spot.up_x / 16 * (dy / 16)) / whole),
+            .y = (int16_t)(spot.y + (spot.up_x / 16 * (dx / 16) + spot.up_y / 16 * (dy / 16)) / whole),
+        };
+    }
+}
+
 size_t ring_cover_stride(int width)
 {
     return ((size_t)width + 3) / 4;
