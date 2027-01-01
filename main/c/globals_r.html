@@ -217,6 +217,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('globals_r.html
 <li>read_hr_history()&#160;:&#160;<a class="el" href="health__hr__history_8c.html#ae75b734a66f178f0637203c5db0fecf1">health_hr_history.c</a></li>
 <li>read_i16_le()&#160;:&#160;<a class="el" href="group__lib__core.html#ga3fd54f4514af9738e081706d21fd44bc">bytes_le.h</a></li>
 <li>read_i32_le()&#160;:&#160;<a class="el" href="group__lib__core.html#ga7ac2e494355ca66ce8ec8bbd881e90e9">bytes_le.h</a></li>
+<li>read_number()&#160;:&#160;<a class="el" href="setup__code_8c.html#a8be0b4f050e91e3978970a287d8e22ab">setup_code.c</a></li>
 <li>read_panel()&#160;:&#160;<a class="el" href="readings__panels_8c.html#ab9175e020fc1d0b64d351df28e0c5210">readings_panels.c</a></li>
 <li>read_slot()&#160;:&#160;<a class="el" href="readings__wire_8c.html#afdea903a803b42da5c97bb58ac55dd2e">readings_wire.c</a></li>
 <li>read_step_hourly()&#160;:&#160;<a class="el" href="health__step__history_8c.html#ac5d29c457db49f5400731bc15fcb9c32">health_step_history.c</a></li>
@@ -234,6 +235,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('globals_r.html
 <li>READINGS_COLOURS&#160;:&#160;<a class="el" href="group__lib__core.html#ggaffb9f17c1276477dc794dfdee6632f40a8a11ed9b77d62754eeb0d822ac221966">readings_panels.h</a></li>
 <li>READINGS_COMPLICATIONS&#160;:&#160;<a class="el" href="wire__caps_8g_8h.html#a4f48ff971181c87f421c10a5815cbc0f">wire_caps.g.h</a></li>
 <li>READINGS_FACE_SLOTS&#160;:&#160;<a class="el" href="appmessage__features_8h.html#ad0c79f928441b79e183fb8d6b328364b">appmessage_features.h</a></li>
+<li>READINGS_FIELD_VALUE_LEN&#160;:&#160;<a class="el" href="group__lib__ui.html#ga469d3ffa29b39039f9ee3acbbded63d0">readings_fields.h</a></li>
 <li>READINGS_HEADER_FIELD&#160;:&#160;<a class="el" href="group__lib__core.html#gga109274c39a1e47580b6cba350dbfeca4a99528c1b675d092a00ea238d5d15969b">readings_panels.h</a></li>
 <li>READINGS_HEADER_NAME&#160;:&#160;<a class="el" href="group__lib__core.html#gga109274c39a1e47580b6cba350dbfeca4a4c19f96eac8857b0115382a3366da609">readings_panels.h</a></li>
 <li>READINGS_HEADER_OFF&#160;:&#160;<a class="el" href="group__lib__core.html#gga109274c39a1e47580b6cba350dbfeca4a820e91f6bbeb3a49c2a148fe640e201c">readings_panels.h</a></li>
@@ -256,12 +258,17 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('globals_r.html
 <li>READINGS_NO_GAUGE&#160;:&#160;<a class="el" href="wire__caps_8g_8h.html#a857f3185fe3aa4bf1fe725f13021dc3f">wire_caps.g.h</a></li>
 <li>READINGS_NOTE_BREAK&#160;:&#160;<a class="el" href="wire__caps_8g_8h.html#a30c5fe043d0a3b8f01b768f1daf4ad67">wire_caps.g.h</a></li>
 <li>READINGS_NOTE_LEN&#160;:&#160;<a class="el" href="wire__caps_8g_8h.html#afd7da2661f7a79a951b92ecb9535a006">wire_caps.g.h</a></li>
+<li>readings_note_split()&#160;:&#160;<a class="el" href="group__lib__core.html#ga49906dcdec32891d8107de5b5d818db7">readings_panels.c</a>, <a class="el" href="group__lib__core.html#ga49906dcdec32891d8107de5b5d818db7">readings_panels.h</a></li>
+<li>readings_panel_fields()&#160;:&#160;<a class="el" href="group__lib__ui.html#gad348e832fa78f2ba9ef10d19f4b22459">readings_fields.c</a>, <a class="el" href="group__lib__ui.html#gad348e832fa78f2ba9ef10d19f4b22459">readings_fields.h</a></li>
 <li>READINGS_PANEL_FIELDS_MAX&#160;:&#160;<a class="el" href="group__lib__core.html#ga53783ff3213af28817cb9f97ec5859e2">readings_panels.h</a></li>
-<li>readings_panel_mask()&#160;:&#160;<a class="el" href="group__lib__core.html#gabae505acaa5c9367d65b0fe4500213b5">readings_panels.c</a>, <a class="el" href="group__lib__core.html#gabae505acaa5c9367d65b0fe4500213b5">readings_panels.h</a></li>
 <li>READINGS_PANEL_RECORD&#160;:&#160;<a class="el" href="group__lib__core.html#ga897cc90742145ca180c7b555a306762a">readings_panels.h</a></li>
+<li>readings_panel_shown()&#160;:&#160;<a class="el" href="group__lib__core.html#gacd7dce68e8449f8bd5b4b06ea430d177">readings_panels.c</a>, <a class="el" href="group__lib__core.html#gacd7dce68e8449f8bd5b4b06ea430d177">readings_panels.h</a></li>
+<li>readings_panel_slots_add()&#160;:&#160;<a class="el" href="group__lib__core.html#ga6aeb0fad1447aa58629b8b5caa124558">readings_panels.c</a>, <a class="el" href="group__lib__core.html#ga6aeb0fad1447aa58629b8b5caa124558">readings_panels.h</a></li>
+<li>readings_panel_slots_iconless()&#160;:&#160;<a class="el" href="group__lib__core.html#gae0716a257700d58bfe60caf472d2550f">readings_panels.c</a>, <a class="el" href="group__lib__core.html#gae0716a257700d58bfe60caf472d2550f">readings_panels.h</a></li>
 <li>READINGS_PANELS_LEN&#160;:&#160;<a class="el" href="wire__caps_8g_8h.html#a4c709727a8dc00a429f3ed7ab6b62570">wire_caps.g.h</a></li>
 <li>READINGS_PANELS_MAX&#160;:&#160;<a class="el" href="wire__caps_8g_8h.html#ab34f3087223ddb6d04a01a1e2ea6a1bb">wire_caps.g.h</a></li>
 <li>readings_panels_read()&#160;:&#160;<a class="el" href="group__lib__core.html#ga168ca6938eac5062c57e3ade1e869fde">readings_panels.c</a>, <a class="el" href="group__lib__core.html#ga168ca6938eac5062c57e3ade1e869fde">readings_panels.h</a></li>
+<li>readings_reason()&#160;:&#160;<a class="el" href="group__lib__core.html#gad37b98a5818d9796e971cd5ed50a68b3">readings_panels.c</a>, <a class="el" href="group__lib__core.html#gad37b98a5818d9796e971cd5ed50a68b3">readings_panels.h</a></li>
 <li>readings_slot_note()&#160;:&#160;<a class="el" href="group__lib__stores.html#ga3b301afe75b5baadeebe28e78457e932">readings_store.c</a>, <a class="el" href="group__lib__stores.html#ga3b301afe75b5baadeebe28e78457e932">readings_store.h</a></li>
 <li>readings_slot_shows()&#160;:&#160;<a class="el" href="group__lib__core.html#ga0834e2b268c3e18f403506b7e54a55cd">readings_wire.c</a>, <a class="el" href="group__lib__core.html#ga0834e2b268c3e18f403506b7e54a55cd">readings_wire.h</a></li>
 <li>READINGS_SLOTS_MAX&#160;:&#160;<a class="el" href="wire__caps_8g_8h.html#ad6753d14f058ba0fa58c068676f7e9d3">wire_caps.g.h</a></li>
@@ -277,20 +284,18 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('globals_r.html
 <li>READINGS_VALUE_LEN&#160;:&#160;<a class="el" href="wire__caps_8g_8h.html#af4b45d3f872b825c34e3b8fdc9661d8f">wire_caps.g.h</a></li>
 <li>readings_wire_ask()&#160;:&#160;<a class="el" href="group__lib__core.html#ga14e5f1b3af7716b2ad01c64d9bcd199e">readings_wire.c</a>, <a class="el" href="group__lib__core.html#ga14e5f1b3af7716b2ad01c64d9bcd199e">readings_wire.h</a></li>
 <li>readings_wire_decode()&#160;:&#160;<a class="el" href="group__lib__core.html#ga89f399afb228db4b4321ccdc70e084ee">readings_wire.c</a>, <a class="el" href="group__lib__core.html#ga89f399afb228db4b4321ccdc70e084ee">readings_wire.h</a></li>
-<li>ReadingsHandler&#160;:&#160;<a class="el" href="group__lib__io.html#gaf0c789f90102b932af89ddc0304610f6">appmessage.h</a></li>
+<li>ReadingsHandler&#160;:&#160;<a class="el" href="group__lib__io.html#gaf0c789f90102b932af89ddc0304610f6">appmessage_stores.h</a></li>
 <li>ReadingShows&#160;:&#160;<a class="el" href="group__lib__core.html#ga125d3a9eccde42eee98fdf81c58ef928">readings_wire.h</a></li>
 <li>ReadingsPanelColour&#160;:&#160;<a class="el" href="group__lib__core.html#gaffb9f17c1276477dc794dfdee6632f40">readings_panels.h</a></li>
 <li>ReadingsPanelHeader&#160;:&#160;<a class="el" href="group__lib__core.html#ga109274c39a1e47580b6cba350dbfeca4">readings_panels.h</a></li>
 <li>ReadingsPanelStyle&#160;:&#160;<a class="el" href="group__lib__core.html#ga84316354ddad03217cba14673018123f">readings_panels.h</a></li>
 <li>readout_clock_style()&#160;:&#160;<a class="el" href="group__lib__ui.html#gab5f1a09dd549eed8ea0973e29360a7f3">readouts.c</a>, <a class="el" href="group__lib__ui.html#gab5f1a09dd549eed8ea0973e29360a7f3">readouts.h</a></li>
 <li>readout_date()&#160;:&#160;<a class="el" href="group__lib__ui.html#ga27e66e5fb5efa50e5cd3a641ca95f3e1">readouts.c</a>, <a class="el" href="group__lib__ui.html#ga27e66e5fb5efa50e5cd3a641ca95f3e1">readouts.h</a></li>
-<li>readout_date_day_first()&#160;:&#160;<a class="el" href="group__lib__ui.html#ga03a6ae4fb3a993db28104efdaef51836">readouts.c</a>, <a class="el" href="group__lib__ui.html#ga03a6ae4fb3a993db28104efdaef51836">readouts.h</a></li>
 <li>readout_date_shows_beats()&#160;:&#160;<a class="el" href="group__lib__ui.html#gac815591cccd1783227eb1a656212c8c5">readouts.c</a>, <a class="el" href="group__lib__ui.html#gac815591cccd1783227eb1a656212c8c5">readouts.h</a></li>
 <li>readout_hr()&#160;:&#160;<a class="el" href="group__lib__ui.html#gab74d674a3402d0c3ccb145f54ee4d5dc">readouts.c</a>, <a class="el" href="group__lib__ui.html#gab74d674a3402d0c3ccb145f54ee4d5dc">readouts.h</a></li>
 <li>readout_lat()&#160;:&#160;<a class="el" href="group__lib__ui.html#gaa2fe71cbe1755aae8977cad2d17e71ed">readouts.c</a>, <a class="el" href="group__lib__ui.html#gaa2fe71cbe1755aae8977cad2d17e71ed">readouts.h</a></li>
 <li>readout_lon()&#160;:&#160;<a class="el" href="group__lib__ui.html#gacea2f8a4dcf1bff5344807e02a4842aa">readouts.c</a>, <a class="el" href="group__lib__ui.html#gacea2f8a4dcf1bff5344807e02a4842aa">readouts.h</a></li>
 <li>readout_meridiem()&#160;:&#160;<a class="el" href="group__lib__ui.html#gad7314f0630f01d77249d12b3f5018d20">readouts.c</a>, <a class="el" href="group__lib__ui.html#gad7314f0630f01d77249d12b3f5018d20">readouts.h</a></li>
-<li>readout_moment()&#160;:&#160;<a class="el" href="group__lib__ui.html#ga44e8f31126a1a23f0d32d6f111a060d4">readouts.c</a>, <a class="el" href="group__lib__ui.html#ga44e8f31126a1a23f0d32d6f111a060d4">readouts.h</a></li>
 <li>readout_phone_battery()&#160;:&#160;<a class="el" href="group__lib__ui.html#ga89ae84ee592aa9854c2e5047545b145d">readouts.c</a>, <a class="el" href="group__lib__ui.html#ga89ae84ee592aa9854c2e5047545b145d">readouts.h</a></li>
 <li>readout_reading()&#160;:&#160;<a class="el" href="group__lib__ui.html#ga28c3a3d0f49949d2d6a526bcbfba46ad">readouts.c</a>, <a class="el" href="group__lib__ui.html#ga28c3a3d0f49949d2d6a526bcbfba46ad">readouts.h</a></li>
 <li>readout_steps()&#160;:&#160;<a class="el" href="group__lib__ui.html#ga46b62b70722c1a8885049b5dd237aa7e">readouts.c</a>, <a class="el" href="group__lib__ui.html#ga46b62b70722c1a8885049b5dd237aa7e">readouts.h</a></li>
@@ -318,21 +323,31 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('globals_r.html
 <li>RING_LETTER_LAST&#160;:&#160;<a class="el" href="group__lib__core.html#ga974fa6e516365da054b0b0565bac86b6">ring_letter.h</a></li>
 <li>RING_LETTER_ORIGIN_X&#160;:&#160;<a class="el" href="group__lib__core.html#gaa55ad9080b6601e4465fc85065a97f93">ring_letter.h</a></li>
 <li>RING_LETTER_ORIGIN_Y&#160;:&#160;<a class="el" href="group__lib__core.html#gad43d20d8ec481be92e6ff8e17df4df17">ring_letter.h</a></li>
+<li>ring_letter_place()&#160;:&#160;<a class="el" href="group__lib__core.html#gad52ddfc610e1774737affd9fdcd1eac8">ring_letter.c</a>, <a class="el" href="group__lib__core.html#gad52ddfc610e1774737affd9fdcd1eac8">ring_letter.h</a></li>
 <li>ring_letter_read()&#160;:&#160;<a class="el" href="group__lib__core.html#gab22817af725be7ae9636f21c1e023bd2">ring_letter.c</a>, <a class="el" href="group__lib__core.html#gab22817af725be7ae9636f21c1e023bd2">ring_letter.h</a></li>
 <li>RING_LETTER_UNITS&#160;:&#160;<a class="el" href="group__lib__core.html#ga3acf6bd5393aa21d477b2fb9afbe39c3">ring_letter.h</a></li>
 <li>RING_SUB&#160;:&#160;<a class="el" href="group__lib__core.html#ga73c90f11f8b44800ae44bbc99b1059e6">ring_letter.h</a></li>
 <li>RING_SUB_SHIFT&#160;:&#160;<a class="el" href="group__lib__core.html#gaddffd2b5bd8001f1b9ff7b39db9a8d6c">ring_letter.h</a></li>
 <li>RING_TEXT_MAX&#160;:&#160;<a class="el" href="group__lib__ui.html#gab1a6fa63c9492510dafed51bbf4a118a">ring_words.h</a></li>
+<li>RING_TURN_ONE&#160;:&#160;<a class="el" href="group__lib__core.html#ga16ade2f0f280ff2afc2380d95bcee7c7">ring_letter.h</a></li>
 <li>ring_word_draw()&#160;:&#160;<a class="el" href="group__lib__ui.html#gab3220222259368d7f50c0c4aafbbdfce">ring_words.c</a>, <a class="el" href="group__lib__ui.html#gab3220222259368d7f50c0c4aafbbdfce">ring_words.h</a></li>
 <li>ring_word_free()&#160;:&#160;<a class="el" href="group__lib__ui.html#gae970c861134a01150829d46536a9ab32">ring_words.c</a>, <a class="el" href="group__lib__ui.html#gae970c861134a01150829d46536a9ab32">ring_words.h</a></li>
 <li>ring_word_length()&#160;:&#160;<a class="el" href="group__lib__ui.html#ga5ff455e9b028cc81f348a4d593b2987d">ring_words.c</a>, <a class="el" href="group__lib__ui.html#ga5ff455e9b028cc81f348a4d593b2987d">ring_words.h</a></li>
 <li>Role&#160;:&#160;<a class="el" href="group__lib__core.html#gacdd79a1a4f81dd6ee5cddcb21149b951">role.h</a></li>
 <li>ROLE_DAY&#160;:&#160;<a class="el" href="group__lib__core.html#ggacdd79a1a4f81dd6ee5cddcb21149b951a01ba56e04901f02d0afcd73315f6c8eb">role.h</a></li>
 <li>ROLE_NIGHT&#160;:&#160;<a class="el" href="group__lib__core.html#ggacdd79a1a4f81dd6ee5cddcb21149b951ae389e94798afb9fed7f0cbe4e569e0b4">role.h</a></li>
+<li>role_now()&#160;:&#160;<a class="el" href="group__lib__core.html#ga8210d6d587cdd2b5cdd8013fe33a6831">role.c</a>, <a class="el" href="group__lib__core.html#ga8210d6d587cdd2b5cdd8013fe33a6831">role.h</a></li>
 <li>role_pick()&#160;:&#160;<a class="el" href="group__lib__core.html#ga402c61aef6b17ca699ea0d42ebe1f1c8">role.c</a>, <a class="el" href="group__lib__core.html#ga402c61aef6b17ca699ea0d42ebe1f1c8">role.h</a></li>
 <li>ROLE_QUIET&#160;:&#160;<a class="el" href="group__lib__core.html#ggacdd79a1a4f81dd6ee5cddcb21149b951afb5b202311c68c4f734aa40f047b74e0">role.h</a></li>
+<li>ROLE_SCHEDULE_FIELDS&#160;:&#160;<a class="el" href="group__lib__system.html#ga4781694c7666abac715b1b8d74150838">role_switch.h</a></li>
+<li>ROLE_SCHEDULE_STEP_MIN&#160;:&#160;<a class="el" href="group__lib__system.html#gae96841b9a8df1b207edd1ff57ec7aff7">role_switch.h</a></li>
+<li>ROLE_SCHEDULE_STEPS&#160;:&#160;<a class="el" href="group__lib__system.html#gacb76d5ec5ed8b0fe47a828de78b558a4">role_switch.h</a></li>
+<li>role_switch_quiet_moved()&#160;:&#160;<a class="el" href="group__lib__system.html#ga4a9de82ac5eb60a71308e22ee629787d">role_switch.c</a>, <a class="el" href="group__lib__system.html#ga4a9de82ac5eb60a71308e22ee629787d">role_switch.h</a></li>
+<li>role_switch_role()&#160;:&#160;<a class="el" href="group__lib__system.html#gad467aeff69d3041b59586643e8c0f317">role_switch.c</a>, <a class="el" href="group__lib__system.html#gad467aeff69d3041b59586643e8c0f317">role_switch.h</a></li>
+<li>role_switch_sync()&#160;:&#160;<a class="el" href="group__lib__system.html#ga5edb45726fda3276560eafcfbbd5fdf3">role_switch.c</a>, <a class="el" href="group__lib__system.html#ga5edb45726fda3276560eafcfbbd5fdf3">role_switch.h</a></li>
 <li>root_floor()&#160;:&#160;<a class="el" href="hrv__run_8c.html#a583fd1918a62e97638ff34787f0155ad">hrv_run.c</a></li>
 <li>rotate_index()&#160;:&#160;<a class="el" href="group__lib__core.html#ga2c930ac9149442ad63c57a55927f6090">rotate.c</a>, <a class="el" href="group__lib__core.html#ga2c930ac9149442ad63c57a55927f6090">rotate.h</a></li>
+<li>RUN_MAX&#160;:&#160;<a class="el" href="pixel__runs_8c.html#a1c6f58bbfb20dbc5c76b0f9908c5c308">pixel_runs.c</a></li>
 </ul>
 </div><!-- contents -->
 </div><!-- doc-content -->

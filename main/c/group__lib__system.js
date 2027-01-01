@@ -1,18 +1,28 @@
 var group__lib__system =
 [
     [ "log.h", "log_8h.html", null ],
+    [ "role_switch.c", "role__switch_8c.html", null ],
+    [ "role_switch.h", "role__switch_8h.html", null ],
     [ "units.c", "units_8c.html", null ],
     [ "units.h", "units_8h.html", null ],
     [ "vibe.c", "vibe_8c.html", null ],
     [ "vibe.h", "vibe_8h.html", null ],
     [ "wake.c", "wake_8c.html", null ],
     [ "wake.h", "wake_8h.html", null ],
+    [ "RoleSchedule", "structRoleSchedule.html", [
+      [ "end", "structRoleSchedule.html#ac0688c723518fd0c41beb6847bce0804", null ],
+      [ "mode", "structRoleSchedule.html#afdfd46579b31aeb0fe01dc11ba81a545", null ],
+      [ "start", "structRoleSchedule.html#aa75c0f16cb52ceb39c3708dc354c9f2b", null ]
+    ] ],
     [ "WakeConfig", "structWakeConfig.html", [
       [ "raise_delay", "structWakeConfig.html#a2e270386322c5572cf0d449f05188ed5", null ],
       [ "rest_on_low_battery", "structWakeConfig.html#aff99bd63a4ea03fdef7361aff80f4c5e", null ],
       [ "trigger", "structWakeConfig.html#a2bab66eeb3177dffdc32e2e759ee9fea", null ],
       [ "woke", "structWakeConfig.html#a97de51a6f8b94a59f4f57d895f65723b", null ]
     ] ],
+    [ "ROLE_SCHEDULE_FIELDS", "group__lib__system.html#ga4781694c7666abac715b1b8d74150838", null ],
+    [ "ROLE_SCHEDULE_STEP_MIN", "group__lib__system.html#gae96841b9a8df1b207edd1ff57ec7aff7", null ],
+    [ "ROLE_SCHEDULE_STEPS", "group__lib__system.html#gacb76d5ec5ed8b0fe47a828de78b558a4", null ],
     [ "WAKE_CHECK_MS", "group__lib__system.html#ga4177c69d7fd4c0f03dbe05733cbf574c", null ],
     [ "WAKE_LOW_BATTERY", "group__lib__system.html#ga20a4fd350020ce860dc59ce4face0185", null ],
     [ "WAKE_PAUSE_MS", "group__lib__system.html#ga923a7b0b09b47b156fe80bb78ecbb7bb", null ],
@@ -27,6 +37,9 @@ var group__lib__system =
       [ "WAKE_FLICK", "group__lib__system.html#gga8b599f45c9905b49b9e2cdb189c006b3a46fee6acc638d3bc1faa6ef0068c6e34", null ],
       [ "WAKE_RAISE", "group__lib__system.html#gga8b599f45c9905b49b9e2cdb189c006b3a39e4b8ca322870bb342174a1505298aa", null ]
     ] ],
+    [ "role_switch_quiet_moved", "group__lib__system.html#ga4a9de82ac5eb60a71308e22ee629787d", null ],
+    [ "role_switch_role", "group__lib__system.html#gad467aeff69d3041b59586643e8c0f317", null ],
+    [ "role_switch_sync", "group__lib__system.html#ga5edb45726fda3276560eafcfbbd5fdf3", null ],
     [ "units_distance_unit", "group__lib__system.html#ga6c4edc61ad14869972212cf59a4f7d47", null ],
     [ "units_format_distance", "group__lib__system.html#ga94c81ab17362b08d64e0b2497730bbd5", null ],
     [ "units_format_distance_value", "group__lib__system.html#ga4132ffc49e378387d53b1a1171fd2b05", null ],

@@ -1,7 +1,7 @@
 var searchData=
 [
   ['gaps_0',['gaps',['../structHrvBurst.html#a85f277ac10b1ac6c9ee0b90907759f15',1,'HrvBurst']]],
-  ['gauge_1',['gauge',['../structReadingSlot.html#a3d9bb8e0d5d30d2bcb5ec547025f74e5',1,'ReadingSlot']]],
+  ['gauge_1',['gauge',['../structReadingSlot.html#a3d9bb8e0d5d30d2bcb5ec547025f74e5',1,'ReadingSlot::gauge'],['../structReadingsField.html#aeb998ff2588e824a0f7d3b59f514d4d4',1,'ReadingsField::gauge']]],
   ['get_5fversion_2',['get_version',['../settings_8c.html#a50844639d64b22a4b3af0facb74ccf31',1,'settings.c']]],
   ['goal_5fat_3',['goal_at',['../goals_8c.html#a22694a347b9d7d76cf428fa274a1ae79',1,'goals.c']]],
   ['goal_5flatch_2ec_4',['goal_latch.c',['../goal__latch_8c.html',1,'']]],

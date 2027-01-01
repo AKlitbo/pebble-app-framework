@@ -80,30 +80,30 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">67.85% </span>
+                <span class="strong">70.37% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>38/56</span>
+                <span class='fraction'>38/54</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">65.21% </span>
+                <span class="strong">50% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>15/23</span>
+                <span class='fraction'>15/30</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">58.33% </span>
+                <span class="strong">77.77% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>7/12</span>
+                <span class='fraction'>7/9</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">70.58% </span>
+                <span class="strong">69.23% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>36/51</span>
+                <span class='fraction'>36/52</span>
             </div>
         
             
@@ -297,9 +297,7 @@
 <a name='L174'></a><a href='#L174'>174</a>
 <a name='L175'></a><a href='#L175'>175</a>
 <a name='L176'></a><a href='#L176'>176</a>
-<a name='L177'></a><a href='#L177'>177</a>
-<a name='L178'></a><a href='#L178'>178</a>
-<a name='L179'></a><a href='#L179'>179</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L177'></a><a href='#L177'>177</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -323,7 +321,12 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -440,17 +443,7 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -460,45 +453,50 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">/**
- * Shrinks a face's panel PNGs on disk, in resources/thumbnails and in every extra set folder the
- * unit's paf.config.json names, by rewriting each one as a palette PNG where that changes no pixel.
+ * Shrinks a face's panel PNGs on disk by rewriting each one as a palette PNG where that changes no pixel.
+ * It packs the folder named after the face, a folder under the face such as resources/emery/bare. With
+ * none it packs the face's panel pictures, the folder the panels block in paf.dev.config.json names as
+ * `pictures`, or resources/thumbnails when nothing names one.
  *
- * The whole settings page travels as one data URL and stops opening once it grows too big, and the
- * panel pictures go into it whole. Panel pictures are usually a handful of flat colours, so a palette
+ * A settings page stops opening once it grows too big, and the panel pictures go into it whole. Panel pictures are usually a handful of flat colours, so a palette
  * PNG often holds the same picture in about two thirds of the bytes.
  *
  * It rewrites the committed PNGs rather than packing them on the way into the page. The encoder's
  * output can differ by a few bytes from one machine to the next, and paf check compares the
- * generated file byte for byte, so the generator embeds the committed bytes and this runs by hand.
- * The face commits the packed files and runs paf gen &lt;face&gt; thumbnails after.
+ * generated file byte for byte, so a generator embeds the committed bytes and this runs by hand.
+ * The face commits the packed files and runs the generator that reads them after.
  *
- * Run: paf tool &lt;face&gt; pack-thumbnails
+ * Run: paf tool &lt;face&gt; pack-thumbnails [folder]
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
+import { panelPictures } from '../../tools/manifest/dev-switches.ts';
 import { faceDir } from '../../tools/shared/faces.ts';
+import { WORKSPACE } from '../../tools/shared/paths.ts';
 import { ToolError, reportFailure } from '../../tools/shared/tool-error.ts';
 import { isMainScript } from '../../tools/shared/entry.ts';
-import { thumbsDir, unitSets } from './embed-thumbnails.ts';
 &nbsp;
 /** The most colours a palette PNG can hold. */
 const PALETTE_MAX = 256;
@@ -509,8 +507,11 @@ const PALETTE_MAX = 256;
  * A pixel with no alpha at all reads as 0, 0, 0, 0 whatever colour it carries. Nothing of it shows on
  * the page, and the palette encoder writes its own colour under every one of them, so comparing the
  * colour there would turn away every picture with a see-through corner.
+ *
+ * @param bytes The PNG's bytes.
+ * @return Its pixels as RGBA bytes, with its width and height.
  */
-async function rgbaOf(bytes: Buffer): Promise&lt;{ data: Buffer; width: number; height: number }&gt; {
+export async function rgbaOf(bytes: Buffer): Promise&lt;{ data: Buffer; width: number; height: number }&gt; {
   const { data, info } = await sharp(bytes).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
 &nbsp;
   for (let offset = 0; offset &lt; data.length; offset += 4) {
@@ -583,7 +584,7 @@ export interface Packed {
 &nbsp;
 /**
  * Packs every PNG directly in a folder, rewriting the ones packPng shrinks. The folders inside it,
- * such as a set kept under resources/thumbnails, are left for their own run.
+ * such as a set kept under the pictures folder, are left for their own run.
  *
  * @param dir The folder to pack.
  * @return How many PNGs were rewritten and kept, and the folder's bytes before and after.
@@ -614,45 +615,38 @@ export async function packFolder(dir: string): Promise&lt;Packed&gt; {
 }
 &nbsp;
 /**
- * The folders the tool packs for a face: resources/thumbnails, then each set's folder in the order
- * paf.config.json lists them.
- *
- * @param face The face.
- * @param sets The extra sets by name with their folders.
- * @return Each folder's absolute path with the name it is reported under.
+ * Packs one folder under a face and says what it saved. A folder that is not there, or that climbs out
+ * of the face, stops the run before anything is written.
  */
-export function <span class="fstat-no" title="function not covered" >foldersToPack(</span>face: string, sets: Record&lt;string, string&gt;): Array&lt;{ name: string; dir: string }&gt; {
-  const main = <span class="cstat-no" title="statement not covered" >{ name: 'resources/thumbnails', dir: thumbsDir(face) };</span>
+async function <span class="fstat-no" title="function not covered" >packFace(</span>face: string, folder: string): Promise&lt;void&gt; {
+  const root = <span class="cstat-no" title="statement not covered" >faceDir(face);</span>
+  const dir = <span class="cstat-no" title="statement not covered" >path.resolve(root, folder);</span>
+  const shown = <span class="cstat-no" title="statement not covered" >path.relative(root, dir).split(path.sep).join('/');</span>
 &nbsp;
-<span class="cstat-no" title="statement not covered" >  return [main].concat(Object.keys(sets).<span class="fstat-no" title="function not covered" >map((n</span>ame) =&gt; (<span class="cstat-no" title="statement not covered" >{ name: sets[name], dir: path.resolve(faceDir(face), sets[name]) })</span>));</span>
-}
-&nbsp;
-/** Packs a face's folders and says what each one saved. A folder that is not there stops the run before anything is written. */
-async function <span class="fstat-no" title="function not covered" >packFace(</span>face: string): Promise&lt;void&gt; {
-  const folders = <span class="cstat-no" title="statement not covered" >foldersToPack(face, unitSets());</span>
-  const gone = <span class="cstat-no" title="statement not covered" >folders.<span class="fstat-no" title="function not covered" >filter((f</span>older) =&gt; <span class="cstat-no" title="statement not covered" >!fs.existsSync(folder.dir) || !fs.statSync(folder.dir).isDirectory())</span>;</span>
-&nbsp;
-<span class="cstat-no" title="statement not covered" >  if (gone.length) {</span>
-<span class="cstat-no" title="statement not covered" >    throw new ToolError(`${face}: no thumbnail folder at ${gone.<span class="fstat-no" title="function not covered" >map((f</span>older) =&gt; <span class="cstat-no" title="statement not covered" >folder.name)</span>.join(', ')}`);</span>
+<span class="cstat-no" title="statement not covered" >  if (shown === '' || shown.startsWith('..') || path.isAbsolute(shown)) {</span>
+<span class="cstat-no" title="statement not covered" >    throw new ToolError(`${face}: ${folder} is not a folder under the face. Name one such as resources/emery/bare`);</span>
   }
 &nbsp;
-<span class="cstat-no" title="statement not covered" >  for (const folder of folders) {</span>
-    const result = <span class="cstat-no" title="statement not covered" >await packFolder(folder.dir);</span>
-    const saved = <span class="cstat-no" title="statement not covered" >result.before - result.after;</span>
-&nbsp;
-<span class="cstat-no" title="statement not covered" >    console.log(`${folder.name}: packed ${result.packed}, kept ${result.kept}, ${result.before} to ${result.after} bytes (${Math.round(saved / 1024)} KB saved)`);</span>
+<span class="cstat-no" title="statement not covered" >  if (!fs.existsSync(dir) || !fs.statSync(dir).isDirectory()) {</span>
+<span class="cstat-no" title="statement not covered" >    throw new ToolError(`${face}: no thumbnail folder at ${shown}`);</span>
   }
 &nbsp;
-<span class="cstat-no" title="statement not covered" >  console.log(`commit the packed pictures and run paf gen ${face} thumbnails`);</span>
+  const result = <span class="cstat-no" title="statement not covered" >await packFolder(dir);</span>
+  const saved = <span class="cstat-no" title="statement not covered" >result.before - result.after;</span>
+&nbsp;
+<span class="cstat-no" title="statement not covered" >  console.log(`${shown}: packed ${result.packed}, kept ${result.kept}, ${result.before} to ${result.after} bytes (${Math.round(saved / 1024)} KB saved)`);</span>
+<span class="cstat-no" title="statement not covered" >  console.log('commit the packed pictures and run the generator that reads them');</span>
 }
 &nbsp;
 <span class="missing-if-branch" title="if path not taken" >I</span>if (isMainScript(import.meta)) {
-  const face = <span class="cstat-no" title="statement not covered" >process.argv[2];</span>
+  const [face, folder] = <span class="cstat-no" title="statement not covered" >process.argv.slice(2);</span>
 &nbsp;
 <span class="cstat-no" title="statement not covered" >  if (!face) {</span>
-<span class="cstat-no" title="statement not covered" >    reportFailure(new ToolError('usage: paf tool &lt;face&gt; pack-thumbnails'));</span>
+<span class="cstat-no" title="statement not covered" >    reportFailure(new ToolError('usage: paf tool &lt;face&gt; pack-thumbnails [folder]'));</span>
   } else {
-<span class="cstat-no" title="statement not covered" >    packFace(face).catch(reportFailure);</span>
+<span class="cstat-no" title="statement not covered" >    Promise.resolve()</span>
+      .<span class="fstat-no" title="function not covered" >then(()</span> =&gt; <span class="cstat-no" title="statement not covered" >packFace(face, folder ?? panelPictures(WORKSPACE, face)))</span>
+      .catch(reportFailure);
   }
 }
 &nbsp;</pre></td></tr></table></pre>
@@ -662,7 +656,7 @@ async function <span class="fstat-no" title="function not covered" >packFace(</s
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
-                at 2026-12-27T22:06:23.105Z
+                at 2027-01-01T03:01:41.861Z
             </div>
         <script src="../../../prettify.js"></script>
         <script src="../../../sorter.js"></script>

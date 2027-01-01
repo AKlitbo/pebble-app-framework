@@ -80,16 +80,16 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">52.2% </span>
+                <span class="strong">53.23% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>71/136</span>
+                <span class='fraction'>74/139</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">46.91% </span>
+                <span class="strong">48.78% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>38/81</span>
+                <span class='fraction'>40/82</span>
             </div>
         
             
@@ -101,9 +101,9 @@
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">55.28% </span>
+                <span class="strong">56.34% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>68/123</span>
+                <span class='fraction'>71/126</span>
             </div>
         
             
@@ -591,7 +591,16 @@
 <a name='L468'></a><a href='#L468'>468</a>
 <a name='L469'></a><a href='#L469'>469</a>
 <a name='L470'></a><a href='#L470'>470</a>
-<a name='L471'></a><a href='#L471'>471</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L471'></a><a href='#L471'>471</a>
+<a name='L472'></a><a href='#L472'>472</a>
+<a name='L473'></a><a href='#L473'>473</a>
+<a name='L474'></a><a href='#L474'>474</a>
+<a name='L475'></a><a href='#L475'>475</a>
+<a name='L476'></a><a href='#L476'>476</a>
+<a name='L477'></a><a href='#L477'>477</a>
+<a name='L478'></a><a href='#L478'>478</a>
+<a name='L479'></a><a href='#L479'>479</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -980,14 +989,21 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -1092,7 +1108,8 @@
  *
  * This:
  *   1. renders each glyph into resources/icons/&lt;name&gt;.png
- *   2. packs each set into resources/icons/&lt;pack&gt;.g.bin
+ *   2. packs each set into resources/icons/&lt;pack&gt;.g.bin, or the folder under resources/ the plugin's
+ *      packs setting names, such as resources/data/&lt;pack&gt;.g.bin for "packs": "data"
  *   3. rewrites pebble.appinfo.json's media block so name -&gt; file stays in sync
  *
  * Re-run after editing a manifest:
@@ -1103,9 +1120,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
 // the media list this rewrites is the same one build-manifests reads, so share its shape
-import { buildMedia, iconPackPath, iconPacks, iconPngPath, iconSizeProblems, iconsManifestPath, mediaOf, readPngHeader, replaceMediaArray } from './media.ts';
+import { DEFAULT_PACKS, buildMedia, iconPackPath, iconPacks, iconPacksFolder, iconPngPath, iconSizeProblems, iconsManifestPath, mediaOf, readIconsConfig, readPngHeader, replaceMediaArray } from './media.ts';
 import { packIcons } from './icon-pack.ts';
-import type { IconManifest } from './media.ts';
+import type { IconManifest, IconsConfig } from './media.ts';
 import { appinfoPath, faceDir, listFaceNames } from '../../tools/shared/faces.ts';
 import { WORKSPACE } from '../../tools/shared/paths.ts';
 import { ToolError, reportFailure } from '../../tools/shared/tool-error.ts';
@@ -1289,8 +1306,8 @@ async function render(
     .toFile(outputFile);
 }
 &nbsp;
-/** The part of a unit's paf.config.json that says where the icon sources are. */
-export type IconSourcesConfig = { plugins?: { icons?: { sources?: string } } };
+/** The part of a unit's settings file that says where the icon sources are. */
+export type IconSourcesConfig = IconsConfig;
 &nbsp;
 /**
  * The icon sources folder a unit's paf.config.json names, as written, or undefined when it names none.
@@ -1348,7 +1365,7 @@ export function svgSource(sources: string, ref: string): string {
 }
 &nbsp;
 // rewrite a face's config so its media icon block matches the manifest
-function <span class="fstat-no" title="function not covered" >syncMedia(</span>appinfoFile: string, manifest: IconManifest): void {
+function <span class="fstat-no" title="function not covered" >syncMedia(</span>appinfoFile: string, manifest: IconManifest, packs: string): void {
   const raw = <span class="cstat-no" title="statement not covered" >fs.readFileSync(appinfoFile, 'utf8');</span>
   const media = <span class="cstat-no" title="statement not covered" >mediaOf(raw);</span>
 &nbsp;
@@ -1356,7 +1373,7 @@ function <span class="fstat-no" title="function not covered" >syncMedia(</span>a
 <span class="cstat-no" title="statement not covered" >    throw new ToolError(`no resources.media array in ${appinfoFile}`);</span>
   }
 &nbsp;
-<span class="cstat-no" title="statement not covered" >  fs.writeFileSync(appinfoFile, replaceMediaArray(raw, buildMedia(media, manifest)));</span>
+<span class="cstat-no" title="statement not covered" >  fs.writeFileSync(appinfoFile, replaceMediaArray(raw, buildMedia(media, manifest, packs)));</span>
 }
 &nbsp;
 // how many icons render at once. each one is a few sharp passes and a pixel scan, and a face
@@ -1448,16 +1465,23 @@ export async function renderFace(dir: string, manifest: IconManifest, sources: s
  *
  * @param dir The face's folder.
  * @param manifest The face's icons.json.
+ * @param packs The folder under resources/ the packs go in, from iconPacksFolder.
  */
-export async function packFace(dir: string, manifest: IconManifest): Promise&lt;void&gt; {
-  for (const [pack, names] of iconPacks(manifest)) {
+export async function packFace(dir: string, manifest: IconManifest, packs: string = DEFAULT_PACKS): Promise&lt;void&gt; {
+  const packed = iconPacks(manifest);
+&nbsp;
+  <span class="missing-if-branch" title="else path not taken" >E</span>if (packed.size &gt; 0) {
+    await fs.promises.mkdir(path.join(dir, 'resources', packs), { recursive: true });
+  }
+&nbsp;
+  for (const [pack, names] of packed) {
     const icons = await Promise.all(names.map(async (name) =&gt; {
       const { data, info } = await sharp(path.join(dir, iconPngPath(name))).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
 &nbsp;
       return { name, width: info.width, height: info.height, rgba: data };
     }));
 &nbsp;
-    await fs.promises.writeFile(path.join(dir, iconPackPath(pack)), packIcons(pack, icons));
+    await fs.promises.writeFile(path.join(dir, iconPackPath(pack, packs)), packIcons(pack, icons));
   }
 }
 &nbsp;
@@ -1467,15 +1491,15 @@ function <span class="fstat-no" title="function not covered" >readManifest(</spa
 }
 &nbsp;
 /** Renders every icon a face's manifest asks for, then syncs its media list from the same manifest. */
-async function <span class="fstat-no" title="function not covered" >iconsFor(</span>face: string, manifest: IconManifest, sources: string): Promise&lt;void&gt; {
+async function <span class="fstat-no" title="function not covered" >iconsFor(</span>face: string, manifest: IconManifest, sources: string, packs: string): Promise&lt;void&gt; {
   // resources (icons.json + rendered PNGs) and the appinfo live under the face dir
   const rendered = <span class="cstat-no" title="statement not covered" >await renderFace(faceDir(face), manifest, sources);</span>
 &nbsp;
-<span class="cstat-no" title="statement not covered" >  await packFace(faceDir(face), manifest);</span>
+<span class="cstat-no" title="statement not covered" >  await packFace(faceDir(face), manifest, packs);</span>
 &nbsp;
   // the media list is synced into the face's appinfo. its package.json is regenerated from
   // it at build time, when paf build runs build-manifests.ts
-<span class="cstat-no" title="statement not covered" >  syncMedia(appinfoPath(face), manifest);</span>
+<span class="cstat-no" title="statement not covered" >  syncMedia(appinfoPath(face), manifest, packs);</span>
 &nbsp;
 <span class="cstat-no" title="statement not covered" >  console.log(`Rendered ${rendered} icons for ${face}.`);</span>
 }
@@ -1495,8 +1519,8 @@ async function <span class="fstat-no" title="function not covered" >main(): Prom
 <span class="cstat-no" title="statement not covered" >    throw new ToolError(`No resources/icons.json under ${faceDir(face)}`);</span>
   }
 &nbsp;
-  const configFile = <span class="cstat-no" title="statement not covered" >path.join(ROOT, 'paf.config.json');</span>
-  const config: IconSourcesConfig = <span class="cstat-no" title="statement not covered" >fs.existsSync(configFile) ? JSON.parse(fs.readFileSync(configFile, 'utf8')) : {};</span>
+  const { config, configFile } = <span class="cstat-no" title="statement not covered" >readIconsConfig(ROOT);</span>
+  const packs = <span class="cstat-no" title="statement not covered" >iconPacksFolder(config, configFile);</span>
   const setting = <span class="cstat-no" title="statement not covered" >iconSourcesSetting(config);</span>
   const sources = <span class="cstat-no" title="statement not covered" >iconSourcesDir(ROOT, config, process.env.ICON_SOURCES);</span>
 &nbsp;
@@ -1524,7 +1548,7 @@ async function <span class="fstat-no" title="function not covered" >main(): Prom
   }
 &nbsp;
 <span class="cstat-no" title="statement not covered" >  for (const [name, manifest] of manifests) {</span>
-<span class="cstat-no" title="statement not covered" >    await iconsFor(name, manifest, sources);</span>
+<span class="cstat-no" title="statement not covered" >    await iconsFor(name, manifest, sources, packs);</span>
   }
 }
 &nbsp;
@@ -1538,7 +1562,7 @@ async function <span class="fstat-no" title="function not covered" >main(): Prom
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
-                at 2026-12-27T22:06:23.105Z
+                at 2027-01-01T03:01:41.861Z
             </div>
         <script src="../../../prettify.js"></script>
         <script src="../../../sorter.js"></script>

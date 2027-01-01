@@ -9,5 +9,6 @@ var ring__letter_8c =
     [ "ring_cover_at", "group__lib__core.html#gad24c53ddc4ec71440862bb9a2f250792", null ],
     [ "ring_cover_stride", "group__lib__core.html#ga37f6917c1505144bb0c81e215f98479f", null ],
     [ "ring_letter_cover", "group__lib__core.html#gad7789687639eb7721352ba1222daf84d", null ],
+    [ "ring_letter_place", "group__lib__core.html#gad52ddfc610e1774737affd9fdcd1eac8", null ],
     [ "ring_letter_read", "group__lib__core.html#gab22817af725be7ae9636f21c1e023bd2", null ]
 ];

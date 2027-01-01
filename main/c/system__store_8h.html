@@ -215,32 +215,12 @@ Data Structures</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
 Macros</h2></td></tr>
-<tr class="memitem:ga81426744fd8e4b25e4b1e746e01a86cd" id="r_ga81426744fd8e4b25e4b1e746e01a86cd"><td class="memItemLeft">
-#define&#160;</td><td class="memItemRight"><b>SYSTEM_STORE_LISTENS_PHONE</b>&#160;&#160;&#160;0</td></tr>
-<tr class="memdesc:ga81426744fd8e4b25e4b1e746e01a86cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">the face does not declare PHONE_REQUEST <br /></td></tr>
-<tr class="memitem:gafb83e889fc10f054eb75c665b53d6de1" id="r_gafb83e889fc10f054eb75c665b53d6de1"><td class="memItemLeft">
-#define&#160;</td><td class="memItemRight"><b>SYSTEM_STORE_LISTENS_MUSIC</b>&#160;&#160;&#160;0</td></tr>
-<tr class="memdesc:gafb83e889fc10f054eb75c665b53d6de1"><td class="mdescLeft">&#160;</td><td class="mdescRight">the face does not declare MUSIC_REQUEST <br /></td></tr>
-<tr class="memitem:gace98b5387157ba1fff930f53eb50f64a" id="r_gace98b5387157ba1fff930f53eb50f64a"><td class="memItemLeft">
-#define&#160;</td><td class="memItemRight"><b>SYSTEM_STORE_LISTENS_WEATHER</b>&#160;&#160;&#160;1</td></tr>
-<tr class="memdesc:gace98b5387157ba1fff930f53eb50f64a"><td class="mdescLeft">&#160;</td><td class="mdescRight">the face declares WEATHER_REQUEST, so that store listens <br /></td></tr>
-<tr class="memitem:ga672425a165fced37d075b3139367469f" id="r_ga672425a165fced37d075b3139367469f"><td class="memItemLeft">
-#define&#160;</td><td class="memItemRight"><b>SYSTEM_STORE_LISTENS_STOCK</b>&#160;&#160;&#160;0</td></tr>
-<tr class="memdesc:ga672425a165fced37d075b3139367469f"><td class="mdescLeft">&#160;</td><td class="mdescRight">the face does not declare STOCK_REQUEST <br /></td></tr>
-<tr class="memitem:ga5bc539bc0d11cc025e1a2af0b1c950b1" id="r_ga5bc539bc0d11cc025e1a2af0b1c950b1"><td class="memItemLeft">
-#define&#160;</td><td class="memItemRight"><b>SYSTEM_STORE_LISTENS_CALENDAR</b>&#160;&#160;&#160;0</td></tr>
-<tr class="memdesc:ga5bc539bc0d11cc025e1a2af0b1c950b1"><td class="mdescLeft">&#160;</td><td class="mdescRight">the face does not declare CALENDAR_REQUEST <br /></td></tr>
-<tr class="memitem:gaebc438db30ac5119e40e68f6c9c1379f" id="r_gaebc438db30ac5119e40e68f6c9c1379f"><td class="memItemLeft">
-#define&#160;</td><td class="memItemRight"><b>SYSTEM_STORE_LISTENS_CRYPTO</b>&#160;&#160;&#160;0</td></tr>
-<tr class="memdesc:gaebc438db30ac5119e40e68f6c9c1379f"><td class="mdescLeft">&#160;</td><td class="mdescRight">the face does not declare CRYPTO_REQUEST <br /></td></tr>
-<tr class="memitem:gae5a51447fc9d3f012e2e4c740996ff30" id="r_gae5a51447fc9d3f012e2e4c740996ff30"><td class="memItemLeft">
-#define&#160;</td><td class="memItemRight"><b>SYSTEM_STORE_LISTENS_READINGS</b>&#160;&#160;&#160;0</td></tr>
-<tr class="memdesc:gae5a51447fc9d3f012e2e4c740996ff30"><td class="mdescLeft">&#160;</td><td class="mdescRight">the face does not declare READINGS_REQUEST <br /></td></tr>
-<tr class="memitem:ga3b630fdde16d8d25ef3e24c50021837d" id="r_ga3b630fdde16d8d25ef3e24c50021837d"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="group__lib__stores.html#ga3b630fdde16d8d25ef3e24c50021837d">SYSTEM_STORE_LINK_LISTENER_COUNT</a></td></tr>
-<tr class="memdesc:ga3b630fdde16d8d25ef3e24c50021837d"><td class="mdescLeft">&#160;</td><td class="mdescRight">How many stores this face has that listen for the link.  <br /></td></tr>
-<tr class="memitem:ga6289cea1d412d1482a2e5f5dff987a58" id="r_ga6289cea1d412d1482a2e5f5dff987a58"><td class="memItemLeft">
-#define&#160;</td><td class="memItemRight"><b>SYSTEM_STORE_LINK_LISTENER_SLOTS</b>&#160;&#160;&#160;(<a class="el" href="group__lib__stores.html#ga3b630fdde16d8d25ef3e24c50021837d">SYSTEM_STORE_LINK_LISTENER_COUNT</a> + 1)</td></tr>
-<tr class="memdesc:ga6289cea1d412d1482a2e5f5dff987a58"><td class="mdescLeft">&#160;</td><td class="mdescRight">How many slots the list holds, one for each store that listens and one spare for the face's own. <br /></td></tr>
+<tr class="memitem:ga044906e8d85678918c89df0b7a7c186e" id="r_ga044906e8d85678918c89df0b7a7c186e"><td class="memItemLeft">
+#define&#160;</td><td class="memItemRight"><b>SYSTEM_STORE_LINK_LISTENERS</b>&#160;&#160;&#160;1</td></tr>
+<tr class="memdesc:ga044906e8d85678918c89df0b7a7c186e"><td class="mdescLeft">&#160;</td><td class="mdescRight">the face has a store that listens for the phone link <br /></td></tr>
+<tr class="memitem:ga24d96da396a63cf88dcbe38cbc7cb537" id="r_ga24d96da396a63cf88dcbe38cbc7cb537"><td class="memItemLeft">
+#define&#160;</td><td class="memItemRight"><b>SYSTEM_STORE_LINK_LISTENERS_MAX</b>&#160;&#160;&#160;8</td></tr>
+<tr class="memdesc:ga24d96da396a63cf88dcbe38cbc7cb537"><td class="mdescLeft">&#160;</td><td class="mdescRight">How many functions the link list holds, room for all seven stores that listen and one of the face's own. <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
 Typedefs</h2></td></tr>
@@ -257,8 +237,10 @@ void&#160;</td><td class="memItemRight"><b>system_store_deinit</b> (void)</td></
 <tr class="memitem:gaa56e12f48eddf86b1533059128765d2e" id="r_gaa56e12f48eddf86b1533059128765d2e"><td class="memItemLeft">
 void&#160;</td><td class="memItemRight"><b>system_store_subscribe</b> (void(*cb)(void))</td></tr>
 <tr class="memdesc:gaa56e12f48eddf86b1533059128765d2e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Hand it the function to call when something changes (the screen redraw). <br /></td></tr>
-<tr class="memitem:gaa29b6900ac64eda8dfb6dd8918ef531b" id="r_gaa29b6900ac64eda8dfb6dd8918ef531b"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group__lib__stores.html#gaa29b6900ac64eda8dfb6dd8918ef531b">system_store_on_reconnect</a> (void(*cb)(void))</td></tr>
-<tr class="memdesc:gaa29b6900ac64eda8dfb6dd8918ef531b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Hand it the function to call when the phone app link comes back after a drop.  <br /></td></tr>
+<tr class="memitem:gab6bd1a154c1b6cf453699b736e932f2e" id="r_gab6bd1a154c1b6cf453699b736e932f2e"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group__lib__stores.html#gab6bd1a154c1b6cf453699b736e932f2e">system_store_add_link_listener</a> (void(*listener)(void))</td></tr>
+<tr class="memdesc:gab6bd1a154c1b6cf453699b736e932f2e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds a function to run whenever the phone link really drops or comes back.  <br /></td></tr>
+<tr class="memitem:ga6cfcac8a6dce58586e863b6ab36eb7d3" id="r_ga6cfcac8a6dce58586e863b6ab36eb7d3"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group__lib__stores.html#ga6cfcac8a6dce58586e863b6ab36eb7d3">system_store_remove_link_listener</a> (void(*listener)(void))</td></tr>
+<tr class="memdesc:ga6cfcac8a6dce58586e863b6ab36eb7d3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Takes a function off the link list, so it stops running on a drop or a return.  <br /></td></tr>
 <tr class="memitem:ga0a7b3e80e633a5f021929a1f3751260f" id="r_ga0a7b3e80e633a5f021929a1f3751260f"><td class="memItemLeft">
 int&#160;</td><td class="memItemRight"><b>system_store_battery</b> (void)</td></tr>
 <tr class="memdesc:ga0a7b3e80e633a5f021929a1f3751260f"><td class="mdescLeft">&#160;</td><td class="mdescRight">How full the battery is from 0 to 100. <br /></td></tr>

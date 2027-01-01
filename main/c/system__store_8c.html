@@ -222,8 +222,6 @@ Functions</h2></td></tr>
 <tr class="memitem:gaa56e12f48eddf86b1533059128765d2e" id="r_gaa56e12f48eddf86b1533059128765d2e"><td class="memItemLeft">
 void&#160;</td><td class="memItemRight"><b>system_store_subscribe</b> (void(*cb)(void))</td></tr>
 <tr class="memdesc:gaa56e12f48eddf86b1533059128765d2e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Hand it the function to call when something changes (the screen redraw). <br /></td></tr>
-<tr class="memitem:gaa29b6900ac64eda8dfb6dd8918ef531b" id="r_gaa29b6900ac64eda8dfb6dd8918ef531b"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group__lib__stores.html#gaa29b6900ac64eda8dfb6dd8918ef531b">system_store_on_reconnect</a> (void(*cb)(void))</td></tr>
-<tr class="memdesc:gaa29b6900ac64eda8dfb6dd8918ef531b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Hand it the function to call when the phone app link comes back after a drop.  <br /></td></tr>
 <tr class="memitem:ga98c417e24d8488baa2bb33e39155a3e7" id="r_ga98c417e24d8488baa2bb33e39155a3e7"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group__lib__stores.html#ga98c417e24d8488baa2bb33e39155a3e7">system_store_init</a> (<a class="el" href="structSystemConfig.html">SystemConfig</a> cfg, const <a class="el" href="structSystemSeed.html">SystemSeed</a> *seed)</td></tr>
 <tr class="memdesc:ga98c417e24d8488baa2bb33e39155a3e7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Start the store with its rules. Pass seed = NULL for normal use.  <br /></td></tr>
 <tr class="memitem:ga8d12e20cd8e402fc7c7abbfcd7454f3c" id="r_ga8d12e20cd8e402fc7c7abbfcd7454f3c"><td class="memItemLeft">
@@ -258,9 +256,6 @@ static void(*)&#160;</td><td class="memItemRight"><b>s_cb</b> (void)</td></tr>
 <tr class="memitem:a31b5ed7b8b45ba3b1d0ae0689ab31747" id="r_a31b5ed7b8b45ba3b1d0ae0689ab31747"><td class="memItemLeft"><a id="a31b5ed7b8b45ba3b1d0ae0689ab31747" name="a31b5ed7b8b45ba3b1d0ae0689ab31747"></a>
 static <a class="el" href="group__lib__stores.html#ga96c4cb6d425115a65f787896786b232f">BtVibePolicy</a>&#160;</td><td class="memItemRight"><b>s_vibe</b></td></tr>
 <tr class="memdesc:a31b5ed7b8b45ba3b1d0ae0689ab31747"><td class="mdescLeft">&#160;</td><td class="mdescRight">What to buzz when the phone connects or drops. <br /></td></tr>
-<tr class="memitem:aa5f439ff5804491818cbb8d665f2b0f4" id="r_aa5f439ff5804491818cbb8d665f2b0f4"><td class="memItemLeft"><a id="aa5f439ff5804491818cbb8d665f2b0f4" name="aa5f439ff5804491818cbb8d665f2b0f4"></a>
-static void(*)&#160;</td><td class="memItemRight"><b>s_reconnect</b> (void)</td></tr>
-<tr class="memdesc:aa5f439ff5804491818cbb8d665f2b0f4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fired on a real change from disconnected to connected. <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>The active system store: holds the battery + bluetooth state and subscribes to the battery and connection services itself. The alarm is read through on demand. </p>

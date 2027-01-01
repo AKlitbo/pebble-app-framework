@@ -209,6 +209,12 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('engine_8c.html
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
+<tr class="memitem:a3c69cb8a64e6a6d4816132cad1fe7a79" id="r_a3c69cb8a64e6a6d4816132cad1fe7a79"><td class="memItemLeft">static TextLayer *&#160;</td><td class="memItemRight"><a class="el" href="#a3c69cb8a64e6a6d4816132cad1fe7a79">zone_make_layer</a> (Layer *parent, const <a class="el" href="structZone.html">Zone</a> *zone)</td></tr>
+<tr class="memdesc:a3c69cb8a64e6a6d4816132cad1fe7a79"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a transparent text layer for a zone and attaches it to the parent layer.  <br /></td></tr>
+<tr class="memitem:a0ea4a7818cf122b46d82952aa93168b7" id="r_a0ea4a7818cf122b46d82952aa93168b7"><td class="memItemLeft">static int&#160;</td><td class="memItemRight"><a class="el" href="#a0ea4a7818cf122b46d82952aa93168b7">text_width</a> (const char *text, GFont font, GTextAlignment align)</td></tr>
+<tr class="memdesc:a0ea4a7818cf122b46d82952aa93168b7"><td class="mdescLeft">&#160;</td><td class="mdescRight">The rendered single-line width of text in a font. Height is irrelevant for the fit test, so this only measures the width.  <br /></td></tr>
+<tr class="memitem:af2c6a247fc1fb96778041fdad59971e8" id="r_af2c6a247fc1fb96778041fdad59971e8"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#af2c6a247fc1fb96778041fdad59971e8">zone_set_text_fit</a> (TextLayer *layer, const <a class="el" href="structZone.html">Zone</a> *zone, const char *text)</td></tr>
+<tr class="memdesc:af2c6a247fc1fb96778041fdad59971e8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets a text layer's text, stepping down through the zone's font tiers to find one the text fits in.  <br /></td></tr>
 <tr class="memitem:a59012b37530b88e43dc46df46086325a" id="r_a59012b37530b88e43dc46df46086325a"><td class="memItemLeft"><a id="a59012b37530b88e43dc46df46086325a" name="a59012b37530b88e43dc46df46086325a"></a>
 static <a class="el" href="structPaintArea.html">PaintArea</a>&#160;</td><td class="memItemRight"><b>area_of</b> (GRect rect)</td></tr>
 <tr class="memdesc:a59012b37530b88e43dc46df46086325a"><td class="mdescLeft">&#160;</td><td class="mdescRight">A rect as the plain numbers <a class="el" href="paint__area_8h.html" title="Works out which slots have to be drawn again when some of them change, for a face that paints only wh...">paint_area.h</a> works in. <br /></td></tr>
@@ -413,6 +419,135 @@ static <a class="el" href="structPaintArea.html">PaintArea</a>&#160;</td><td cla
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">i</td><td>The slot index. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a0ea4a7818cf122b46d82952aa93168b7" name="a0ea4a7818cf122b46d82952aa93168b7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0ea4a7818cf122b46d82952aa93168b7">&#9670;&#160;</a></span>text_width()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int text_width </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>text</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">GFont</td>          <td class="paramname"><span class="paramname"><em>font</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">GTextAlignment</td>          <td class="paramname"><span class="paramname"><em>align</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The rendered single-line width of text in a font. Height is irrelevant for the fit test, so this only measures the width. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">text</td><td>The text to measure. </td></tr>
+    <tr><td class="paramname">font</td><td>The font to measure it in. </td></tr>
+    <tr><td class="paramname">align</td><td>The text alignment, which the layout call needs even though it does not change the measured width. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The width, in pixels. </dd></dl>
+
+</div>
+</div>
+<a id="a3c69cb8a64e6a6d4816132cad1fe7a79" name="a3c69cb8a64e6a6d4816132cad1fe7a79"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3c69cb8a64e6a6d4816132cad1fe7a79">&#9670;&#160;</a></span>zone_make_layer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">TextLayer * zone_make_layer </td>
+          <td>(</td>
+          <td class="paramtype">Layer *</td>          <td class="paramname"><span class="paramname"><em>parent</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structZone.html">Zone</a> *</td>          <td class="paramname"><span class="paramname"><em>zone</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Creates a transparent text layer for a zone and attaches it to the parent layer. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">parent</td><td>The parent layer. </td></tr>
+    <tr><td class="paramname">zone</td><td>The zone properties. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The new text layer, or NULL when the heap had no room for it. A caller holding NULL has an empty slot, so it must check before passing the layer back in. </dd></dl>
+
+</div>
+</div>
+<a id="af2c6a247fc1fb96778041fdad59971e8" name="af2c6a247fc1fb96778041fdad59971e8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af2c6a247fc1fb96778041fdad59971e8">&#9670;&#160;</a></span>zone_set_text_fit()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void zone_set_text_fit </td>
+          <td>(</td>
+          <td class="paramtype">TextLayer *</td>          <td class="paramname"><span class="paramname"><em>layer</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structZone.html">Zone</a> *</td>          <td class="paramname"><span class="paramname"><em>zone</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>text</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Sets a text layer's text, stepping down through the zone's font tiers to find one the text fits in. </p>
+<p>It tries the main tier first, then each fallback tier in order, and uses the largest one whose text fits. A face skips a tier by leaving its rect zero-sized, since a zero-filled struct already reads that way. The main tier always exists. If the text fits nowhere, the smallest defined tier wins and the text layer trails an ellipsis as a last resort.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">layer</td><td>The text layer. </td></tr>
+    <tr><td class="paramname">zone</td><td>The zone specifying the fallback fonts and rects. </td></tr>
+    <tr><td class="paramname">text</td><td>The text to set. </td></tr>
   </table>
   </dd>
 </dl>

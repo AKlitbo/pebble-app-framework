@@ -9,6 +9,5 @@ var uv__band_8h =
       [ "UV_BAND_EXTREME", "group__lib__core.html#gga5ca55b9e69235c86280b6f126493cf8aada94409ee138b768a63162746bce87df", null ]
     ] ],
     [ "uv_band", "group__lib__core.html#gad6f91a09bcfc296da7c32fe552d9999b", null ],
-    [ "uv_band_name", "group__lib__core.html#ga807386d3788e5e0b340cc8dc8b361115", null ],
     [ "uv_band_short_name", "group__lib__core.html#ga794ee07e02945524a05f36a787b60717", null ]
 ];

@@ -3,6 +3,7 @@ var group__lib__io =
     [ "appmessage.c", "appmessage_8c.html", null ],
     [ "appmessage.h", "appmessage_8h.html", null ],
     [ "appmessage_features.h", "appmessage__features_8h.html", null ],
+    [ "appmessage_stores.h", "appmessage__stores_8h.html", null ],
     [ "long_text.c", "long__text_8c.html", null ],
     [ "long_text.h", "long__text_8h.html", null ],
     [ "outbox_queue.h", "outbox__queue_8h.html", null ],

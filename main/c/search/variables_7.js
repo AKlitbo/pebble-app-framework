@@ -26,15 +26,9 @@ var searchData=
   ['hr_5fday_5fcount_23',['hr_day_count',['../structDevHealth.html#a370f27f47aa23b826aa6526167179598',1,'DevHealth']]],
   ['hr_5fhistory_24',['hr_history',['../structHealthSaved.html#a328aae865b39d96d9b4b1a3f812fd77a',1,'HealthSaved::hr_history'],['../structHealthConfig.html#a96796ce0373e3d8bf3a20f4b92ee562a',1,'HealthConfig::hr_history'],['../structHealthSeed.html#afd4cb3c261939fd333cfbd42c93ed85a',1,'HealthSeed::hr_history'],['../struct_0fstruct_0e_8s__window.html#a4d76d9a5f88589d6d9c83fab6cb4be15',1,'[struct].s_window::hr_history']]],
   ['hr_5flast_5fmin_25',['hr_last_min',['../structHealthSaved.html#a0c08244c197ab8cfa9544f175fdf7011',1,'HealthSaved::hr_last_min'],['../struct_0fstruct_0e_8s__window.html#a9b95b17d3bad6b5c13592bb635aab58f',1,'[struct].s_window::hr_last_min']]],
-  ['hrv_5fcount_26',['hrv_count',['../structHealthConfig.html#ada15ad269a3134ff2ebb721a1c2aeef1',1,'HealthConfig::hrv_count'],['../structDevHealth.html#a77d9f433b09099616298934f4799eb79',1,'DevHealth::hrv_count']]],
-  ['hrv_5fkeep_5fall_27',['hrv_keep_all',['../structHealthConfig.html#ada28d8d02cd0dfb04fc8852e9707aa34',1,'HealthConfig']]],
-  ['hrv_5flive_5fredraw_28',['hrv_live_redraw',['../structHealthConfig.html#a061a4b722de6578616ce05af73b2a9a5',1,'HealthConfig']]],
-  ['hrv_5flog_29',['hrv_log',['../structHealthSeed.html#a9db1153f7855a60da1c483835e617b34',1,'HealthSeed::hrv_log'],['../structDevHealth.html#a6d0745e9d933a41b7cb07a5286b4bfe4',1,'DevHealth::hrv_log']]],
-  ['hrv_5fms_30',['hrv_ms',['../structHealthSeed.html#ab2c79c328b5052d7f80c63c19554fb0a',1,'HealthSeed']]],
-  ['hrv_5fperiod_5fsec_31',['hrv_period_sec',['../structHealthConfig.html#a8e637a9018d8e8c9d8e295a20e1bde3e',1,'HealthConfig']]],
-  ['hrv_5fpersist_5fkey_32',['hrv_persist_key',['../structHealthConfig.html#aab37c71e8400eb25e7187131ca40bf20',1,'HealthConfig']]],
-  ['hrv_5fsettle_5fgaps_33',['hrv_settle_gaps',['../structHealthConfig.html#a0731ff79f359c3332e041cdad2a567c9',1,'HealthConfig']]],
-  ['hrv_5fstill_5fmg_34',['hrv_still_mg',['../structHealthConfig.html#acfebb54de2a823338599ea012e461f7e',1,'HealthConfig']]],
-  ['hrv_5fwalk_5fsteps_35',['hrv_walk_steps',['../structHealthConfig.html#a72ae3b5cbca33403651ac580b74a73bc',1,'HealthConfig']]],
-  ['humidity_36',['humidity',['../structWeatherMessage.html#a58ad44b76adbf7e94a0b5acb50c04783',1,'WeatherMessage::humidity'],['../structWeatherState.html#aab2b5a749e4b0f1b2e4a98e04e811694',1,'WeatherState::humidity'],['../structWeatherSeed.html#a3283c2db1cab5449deea79f7ec44ff4d',1,'WeatherSeed::humidity']]]
+  ['hrv_26',['hrv',['../structHealthConfig.html#aaa7c31797d73d9cff29d598e734a5b4c',1,'HealthConfig']]],
+  ['hrv_5fcount_27',['hrv_count',['../structDevHealth.html#a77d9f433b09099616298934f4799eb79',1,'DevHealth']]],
+  ['hrv_5flog_28',['hrv_log',['../structHealthSeed.html#a9db1153f7855a60da1c483835e617b34',1,'HealthSeed::hrv_log'],['../structDevHealth.html#a6d0745e9d933a41b7cb07a5286b4bfe4',1,'DevHealth::hrv_log']]],
+  ['hrv_5fms_29',['hrv_ms',['../structHealthSeed.html#ab2c79c328b5052d7f80c63c19554fb0a',1,'HealthSeed']]],
+  ['humidity_30',['humidity',['../structWeatherMessage.html#a58ad44b76adbf7e94a0b5acb50c04783',1,'WeatherMessage::humidity'],['../structWeatherState.html#aab2b5a749e4b0f1b2e4a98e04e811694',1,'WeatherState::humidity'],['../structWeatherSeed.html#a3283c2db1cab5449deea79f7ec44ff4d',1,'WeatherSeed::humidity']]]
 ];

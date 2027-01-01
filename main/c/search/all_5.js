@@ -2,7 +2,7 @@ var searchData=
 [
   ['e_0',['e',['../structIconMargins.html#a1a468355cf81853b147b86eb299ca9d6',1,'IconMargins']]],
   ['each_5fschema_1',['EACH_SCHEMA',['../settings_8c.html#af5a0ec4c8af6087521e6c57d66a398ab',1,'settings.c']]],
-  ['end_2',['end',['../structCalendarEvent.html#a69c9ffe9bd08ab6d24ba17bedd033be4',1,'CalendarEvent']]],
+  ['end_2',['end',['../structCalendarEvent.html#a69c9ffe9bd08ab6d24ba17bedd033be4',1,'CalendarEvent::end'],['../structRoleSchedule.html#ac0688c723518fd0c41beb6847bce0804',1,'RoleSchedule::end']]],
   ['end_5fburst_3',['end_burst',['../health__hrv_8c.html#ac1780d65de6a66f21a84e95b43f6d0c0',1,'health_hrv.c']]],
   ['engine_2ec_4',['engine.c',['../engine_8c.html',1,'']]],
   ['engine_2eh_5',['engine.h',['../engine_8h.html',1,'']]],

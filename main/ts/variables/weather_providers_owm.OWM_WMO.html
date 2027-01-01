@@ -58,15 +58,15 @@
 <div class="tsd-signature"><span class="tsd-kind-variable">OWM_WMO</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Record</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol"> = ...</span></div>
 <div class="tsd-comment tsd-typography"><p>The nearest WMO weather code for each condition id OpenWeatherMap publishes, from the codes
 Open-Meteo uses.</p>
-<p>The face reads OpenWeatherMap's sky from its group name, so every rain id reads as <code>RAIN</code> and every
-snow id as <code>SNOW</code>. Each code here keeps to the token the face gives, so a shower reads as rain of the
-same strength, freezing rain as light rain, sleet as snow grains, and scattered cloud as overcast.
-The face has no token for dust, sand, or ash, so they take fog, the nearest sky that hides the view,
+<p>The sky token comes from OpenWeatherMap's group name, so every rain id reads as <code>RAIN</code> and every
+snow id as <code>SNOW</code>. Each code here keeps to the token its group name gives, so a shower reads as rain
+of the same strength, freezing rain as light rain, sleet as snow grains, and scattered cloud as
+overcast. Dust, sand, and ash have no token, so they take fog, the nearest sky that hides the view,
 and a reading takes fog's token with it. Squalls and tornadoes have no code near them, so they have
 none and stay <code>UNKNOWN</code>.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/b237aa0abf6ea5890bc3a764371b500b59a59f7c/src/ts/weather/providers/owm.ts#L161">weather/providers/owm.ts:161</a></li></ul></aside></div>
+<li>Defined in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/86298a6ca39365d5d8aa7b0f55e763f911f350a5/src/ts/weather/providers/owm.ts#L45">weather/providers/owm.ts:45</a></li></ul></aside></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">

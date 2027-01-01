@@ -12,7 +12,6 @@ var weather__store_8h =
     [ "weather_store_init", "group__lib__stores.html#ga49a92d34f22c2bb81f54084b02215709", null ],
     [ "weather_store_precip_chance", "group__lib__stores.html#ga04d4ed2abc57cd51459c6913b2d77e1d", null ],
     [ "weather_store_pressure", "group__lib__stores.html#gac167df267d9204941ae5ef9541074edc", null ],
-    [ "weather_store_reconfigure", "group__lib__stores.html#ga2af1e0b42fd91db04b7bf0e358f80a85", null ],
     [ "weather_store_subscribe", "group__lib__stores.html#ga40fd78d1cab03532c37b131b1c2a9111", null ],
     [ "weather_store_sunrise", "group__lib__stores.html#gadcce3fc2dbdf6a3ccd751a70ef171adf", null ],
     [ "weather_store_sunset", "group__lib__stores.html#ga613a6718a67c620b3c4623cbbfc3d84e", null ],

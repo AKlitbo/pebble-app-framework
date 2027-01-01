@@ -119,9 +119,11 @@
 <li><a href="../../how/frame-plugin/">The Frame Plugin</a></li>
 <li><a href="../../how/thumbnails-plugin/">The Thumbnails Plugin</a></li>
 <li><a href="../../how/dev-plugin/">The Dev Plugin</a></li>
+<li><a href="../../how/settings-plugin/">The Settings Plugin</a></li>
 </ul>
 <h3>CI</h3>
 <ul>
+<li><a href="../../how/c-specs/">C Specs</a></li>
 <li><a href="../../how/ci-builds/">Building in CI</a></li>
 <li><a href="../../how/ci-memory/">Memory Reports</a></li>
 <li><a href="../../how/ci-releases/">Releases</a></li>
@@ -198,7 +200,7 @@
 <h2 id="clock-times">Clock Times</h2>
 <p><code>clock_format_hm</code> writes an hour and minute in a <code>ClockStyle</code>: <code>14:30</code> for 24 hour, <code>02:30</code> for 12 hour, and <code>2:30</code> for 12 hour without the leading zero. Midnight and noon both read <code>12</code> on a 12 hour clock. It returns <code>AM</code> or <code>PM</code> for the caller to draw beside the time, and <code>NULL</code> on a 24 hour clock. An hour or minute out of range is pulled back to 0, so the text never outgrows five characters. <code>clock_meridiem</code> gives the marker alone. The caller picks the style from its own settings, which on the watch is <code>readout_clock_style</code>.</p>
 <h2 id="how-far-off-a-moment-is">How Far Off a Moment Is</h2>
-<p><code>moment_kind</code> picks how a moment reads against now: <code>MOMENT_CLOCK</code> when it is under 24 hours away, before or after, <code>MOMENT_WEEKDAY</code> up to six calendar days away, and <code>MOMENT_DATE</code> past that. Breaking an epoch apart takes <code>localtime</code>, which the SDK owns on the watch, so the caller breaks both times apart into <code>MomentParts</code> and writes the text itself. On the watch that is <code>readout_moment</code>, as <a href="../../how/readouts/#a-moment">Readouts</a> covers.</p>
+<p><code>moment_kind</code> picks how a moment reads against now: <code>MOMENT_CLOCK</code> when it is under 24 hours away, before or after, <code>MOMENT_WEEKDAY</code> up to six calendar days away, and <code>MOMENT_DATE</code> past that. Breaking an epoch apart takes <code>localtime</code>, which the SDK owns on the watch, so the caller breaks both times apart into <code>MomentParts</code> and writes the text itself. On the watch that is <code>readout_reading</code> for a reading&#39;s time, as <a href="../../how/readouts/#a-reading">Readouts</a> covers.</p>
 <p>The gap is measured on the wall clock, so across a night the clocks change it is out by an hour. That only moves where the clock time gives way to the weekday.</p>
 <p><code>date_days_between</code> counts the days from one date to another, each as a year and a day of the year, so a gap across New Year comes out right. <code>date_format_day_first</code> reads a strftime date format and says whether its day (<code>%d</code> or <code>%e</code>) comes before its month (<code>%b</code>, <code>%B</code>, <code>%h</code>, or <code>%m</code>).</p>
 <h2 id="weekday-names">Weekday Names</h2>
@@ -229,7 +231,7 @@
   </div>
   <div class="foot-base">
     <a href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">AKlitbo/pebble-app-framework</a>
-    <span>v8.0.0 · main @ b237aa0 · built 2026-12-27</span>
+    <span>v8.0.0 · main @ 86298a6 · built 2027-01-01</span>
   </div>
 </footer>
 

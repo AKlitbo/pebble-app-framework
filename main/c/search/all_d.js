@@ -1,7 +1,7 @@
 var searchData=
 [
   ['n_0',['n',['../structIconMargins.html#a5b847402c47da2a5c68015b168b6f095',1,'IconMargins']]],
-  ['name_1',['name',['../structReadingSlot.html#a731e9ba7e717b0e5adf1f52389726fbc',1,'ReadingSlot']]],
+  ['name_1',['name',['../structReadingSlot.html#a731e9ba7e717b0e5adf1f52389726fbc',1,'ReadingSlot::name'],['../structReadingsField.html#a6004a702ae60a07cc8a7bc9db5a736ea',1,'ReadingsField::name']]],
   ['next_2',['next',['../structStorePoll.html#a324f51d57d9b85613a6ea5ab1c6411e7',1,'StorePoll']]],
   ['next_5falarm_3',['next_alarm',['../structSystemSeed.html#ab5d79666596362e29fc16f637bb07ae7',1,'SystemSeed']]],
   ['night_5fcount_4',['night_count',['../structHrvLog.html#a7b458c2b7c1198060bdee317fc595b8e',1,'HrvLog']]],
@@ -14,13 +14,14 @@ var searchData=
   ['nightsched_2ec_11',['nightsched.c',['../nightsched_8c.html',1,'']]],
   ['nightsched_2eh_12',['nightsched.h',['../nightsched_8h.html',1,'']]],
   ['nightschedmode_13',['NightSchedMode',['../group__lib__core.html#ga90cd678ac8db70a4a741a5ef04cd8793',1,'nightsched.h']]],
-  ['note_14',['note',['../structDevReadingStrip.html#a5f5e49572430c2124260bb67e4cd11c9',1,'DevReadingStrip']]],
-  ['note_5fburst_15',['note_burst',['../health__hrv_8c.html#aa5502a859e4315cf11b57e1dbf94a892',1,'health_hrv.c']]],
-  ['notes_16',['notes',['../structReadingsSeed.html#abc3324132a9700891ec91d49c8a89448',1,'ReadingsSeed']]],
-  ['notify_5fif_5fmoved_17',['notify_if_moved',['../health__store_8c.html#a1cf17fd9b8be04e83da4326f31779975',1,'health_store.c']]],
-  ['now_18',['now',['../structWeatherClock.html#a9fdd4c975baaa069590ed44b86c207a1',1,'WeatherClock']]],
-  ['number_19',['number',['../structDevSetting.html#a469e593a7d2f7b6c8dbecd14fb2cfe5a',1,'DevSetting']]],
-  ['number_5fformat_2ec_20',['number_format.c',['../number__format_8c.html',1,'']]],
-  ['number_5fformat_2eh_21',['number_format.h',['../number__format_8h.html',1,'']]],
-  ['number_5fgroup_22',['number_group',['../group__lib__core.html#ga3633a279bf5254234b2a8549d98e80de',1,'number_group(char *buffer, size_t size, int value):&#160;number_format.c'],['../group__lib__core.html#ga3633a279bf5254234b2a8549d98e80de',1,'number_group(char *buffer, size_t size, int value):&#160;number_format.c']]]
+  ['no_5froom_14',['no_room',['../structScreenCopy.html#ac61a767a82b60b011b271f33eb938bfc',1,'ScreenCopy']]],
+  ['note_15',['note',['../structDevReadingStrip.html#a5f5e49572430c2124260bb67e4cd11c9',1,'DevReadingStrip']]],
+  ['note_5fburst_16',['note_burst',['../health__hrv_8c.html#aa5502a859e4315cf11b57e1dbf94a892',1,'health_hrv.c']]],
+  ['notes_17',['notes',['../structReadingsSeed.html#abc3324132a9700891ec91d49c8a89448',1,'ReadingsSeed']]],
+  ['notify_5fif_5fmoved_18',['notify_if_moved',['../health__store_8c.html#a1cf17fd9b8be04e83da4326f31779975',1,'health_store.c']]],
+  ['now_19',['now',['../structWeatherClock.html#a9fdd4c975baaa069590ed44b86c207a1',1,'WeatherClock']]],
+  ['number_20',['number',['../structDevSetting.html#a469e593a7d2f7b6c8dbecd14fb2cfe5a',1,'DevSetting']]],
+  ['number_5fformat_2ec_21',['number_format.c',['../number__format_8c.html',1,'']]],
+  ['number_5fformat_2eh_22',['number_format.h',['../number__format_8h.html',1,'']]],
+  ['number_5fgroup_23',['number_group',['../group__lib__core.html#ga3633a279bf5254234b2a8549d98e80de',1,'number_group(char *buffer, size_t size, int value):&#160;number_format.c'],['../group__lib__core.html#ga3633a279bf5254234b2a8549d98e80de',1,'number_group(char *buffer, size_t size, int value):&#160;number_format.c']]]
 ];

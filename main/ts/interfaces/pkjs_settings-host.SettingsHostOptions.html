@@ -60,7 +60,7 @@
 </div></section>
 <div class="tsd-signature"><span class="tsd-signature-keyword">interface</span> <span class="tsd-kind-interface">SettingsHostOptions</span> <span class="tsd-signature-symbol">{</span><br/>    <a class="tsd-kind-property" href="#chunks">chunks</a><span class="tsd-signature-symbol">:</span> <a href="own-page.OwnPageChunks.html" class="tsd-signature-type tsd-kind-interface">OwnPageChunks</a><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#previewkey">previewKey</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#storage">storage</a><span class="tsd-signature-symbol">:</span> <a href="../types/pkjs_settings-host.MarkStorage.html" class="tsd-signature-type tsd-kind-type-alias">MarkStorage</a><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-call-signature" href="#asksettings-1">askSettings</a><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-call-signature" href="#awaitingsettings-1">awaitingSettings</a><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-call-signature" href="#commit-1">commit</a><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">done</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">ok</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">)</span> <span class="tsd-signature-symbol">=&gt;</span> <span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">hooks</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-call-signature" href="#open-1">open</a><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <a href="pkjs_settings-host.HostOpened.html" class="tsd-signature-type tsd-kind-interface">HostOpened</a><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-call-signature" href="#previewended-1">previewEnded</a><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-call-signature" href="#searchplace-1">searchPlace</a><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">text</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">timeZone</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><a href="pkjs_settings-host.PlaceChoice.html" class="tsd-signature-type tsd-kind-interface">PlaceChoice</a><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-call-signature" href="#send-1">send</a><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">dict</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">AppMessageDict</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">done</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-symbol">()</span> <span class="tsd-signature-symbol">=&gt;</span> <span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-call-signature" href="#store-1">store</a><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">values</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Record</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">unknown</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">AppMessageDict</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-call-signature" href="#visitclosed-1">visitClosed</a><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-call-signature" href="#visitopened-1">visitOpened</a><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">;</span><br/><span class="tsd-signature-symbol">}</span></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/b237aa0abf6ea5890bc3a764371b500b59a59f7c/src/ts/pkjs/settings-host.ts#L84">pkjs/settings-host.ts:84</a></li></ul></aside>
+<li>Defined in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/86298a6ca39365d5d8aa7b0f55e763f911f350a5/src/ts/pkjs/settings-host.ts#L84">pkjs/settings-host.ts:84</a></li></ul></aside>
 <section class="tsd-panel-group tsd-index-group">
 <section class="tsd-panel tsd-index-panel">
 <details class="tsd-index-content tsd-accordion" open><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
@@ -94,21 +94,21 @@
 <div class="tsd-comment tsd-typography"><p>The page's app and pictures, as the build wrote them.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/b237aa0abf6ea5890bc3a764371b500b59a59f7c/src/ts/pkjs/settings-host.ts#L86">pkjs/settings-host.ts:86</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/86298a6ca39365d5d8aa7b0f55e763f911f350a5/src/ts/pkjs/settings-host.ts#L86">pkjs/settings-host.ts:86</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="previewkey"><code class="tsd-tag">Optional</code><span>preview<wbr/>Key</span><a href="#previewkey" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">previewKey</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span></div>
 <div class="tsd-comment tsd-typography"><p>The SETTINGS_PREVIEW key, or undefined for a face that takes commits alone.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/b237aa0abf6ea5890bc3a764371b500b59a59f7c/src/ts/pkjs/settings-host.ts#L126">pkjs/settings-host.ts:126</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/86298a6ca39365d5d8aa7b0f55e763f911f350a5/src/ts/pkjs/settings-host.ts#L126">pkjs/settings-host.ts:126</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="storage"><span>storage</span><a href="#storage" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">storage</span><span class="tsd-signature-symbol">:</span> <a href="../types/pkjs_settings-host.MarkStorage.html" class="tsd-signature-type tsd-kind-type-alias">MarkStorage</a></div>
 <div class="tsd-comment tsd-typography"><p>Where the uncommitted mark is kept.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/b237aa0abf6ea5890bc3a764371b500b59a59f7c/src/ts/pkjs/settings-host.ts#L88">pkjs/settings-host.ts:88</a></li></ul></aside></section></section></details>
+<li>Defined in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/86298a6ca39365d5d8aa7b0f55e763f911f350a5/src/ts/pkjs/settings-host.ts#L88">pkjs/settings-host.ts:88</a></li></ul></aside></section></section></details>
 <details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-Methods"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
 <h2 class="tsd-anchor-link" id="methods-1">Methods<a href="#methods-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
 <section>
@@ -122,7 +122,7 @@
 </div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/b237aa0abf6ea5890bc3a764371b500b59a59f7c/src/ts/pkjs/settings-host.ts#L98">pkjs/settings-host.ts:98</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/86298a6ca39365d5d8aa7b0f55e763f911f350a5/src/ts/pkjs/settings-host.ts#L98">pkjs/settings-host.ts:98</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="awaitingsettings"><span>awaiting<wbr/>Settings</span><a href="#awaitingsettings" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -133,7 +133,7 @@
 </div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">boolean</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/b237aa0abf6ea5890bc3a764371b500b59a59f7c/src/ts/pkjs/settings-host.ts#L96">pkjs/settings-host.ts:96</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/86298a6ca39365d5d8aa7b0f55e763f911f350a5/src/ts/pkjs/settings-host.ts#L96">pkjs/settings-host.ts:96</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="commit"><span>commit</span><a href="#commit" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -155,7 +155,7 @@ features already ran them or started on those settings.</p>
 </div></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/b237aa0abf6ea5890bc3a764371b500b59a59f7c/src/ts/pkjs/settings-host.ts#L113">pkjs/settings-host.ts:113</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/86298a6ca39365d5d8aa7b0f55e763f911f350a5/src/ts/pkjs/settings-host.ts#L113">pkjs/settings-host.ts:113</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="open"><span>open</span><a href="#open" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -166,7 +166,7 @@ features already ran them or started on those settings.</p>
 </div>
 <h4 class="tsd-returns-title">Returns <a href="pkjs_settings-host.HostOpened.html" class="tsd-signature-type tsd-kind-interface">HostOpened</a></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/b237aa0abf6ea5890bc3a764371b500b59a59f7c/src/ts/pkjs/settings-host.ts#L94">pkjs/settings-host.ts:94</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/86298a6ca39365d5d8aa7b0f55e763f911f350a5/src/ts/pkjs/settings-host.ts#L94">pkjs/settings-host.ts:94</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="previewended"><span>preview<wbr/>Ended</span><a href="#previewended" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -178,7 +178,7 @@ preview, such as the time zone push, was dropped with the preview, so it goes ag
 </div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/b237aa0abf6ea5890bc3a764371b500b59a59f7c/src/ts/pkjs/settings-host.ts#L124">pkjs/settings-host.ts:124</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/86298a6ca39365d5d8aa7b0f55e763f911f350a5/src/ts/pkjs/settings-host.ts#L124">pkjs/settings-host.ts:124</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="searchplace"><span>search<wbr/>Place</span><a href="#searchplace" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -194,7 +194,7 @@ preview, such as the time zone push, was dropped with the preview, so it goes ag
 <li><span><span class="tsd-kind-parameter">timeZone</span>: <span class="tsd-signature-type">boolean</span></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><a href="pkjs_settings-host.PlaceChoice.html" class="tsd-signature-type tsd-kind-interface">PlaceChoice</a><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">&gt;</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/b237aa0abf6ea5890bc3a764371b500b59a59f7c/src/ts/pkjs/settings-host.ts#L128">pkjs/settings-host.ts:128</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/86298a6ca39365d5d8aa7b0f55e763f911f350a5/src/ts/pkjs/settings-host.ts#L128">pkjs/settings-host.ts:128</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="send"><span>send</span><a href="#send" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -212,7 +212,7 @@ preview, such as the time zone push, was dropped with the preview, so it goes ag
 </div></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/b237aa0abf6ea5890bc3a764371b500b59a59f7c/src/ts/pkjs/settings-host.ts#L119">pkjs/settings-host.ts:119</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/86298a6ca39365d5d8aa7b0f55e763f911f350a5/src/ts/pkjs/settings-host.ts#L119">pkjs/settings-host.ts:119</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="store"><span>store</span><a href="#store" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -228,7 +228,7 @@ preview, such as the time zone push, was dropped with the preview, so it goes ag
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">AppMessageDict</span></h4><p>The dict a save sends the watch, which a preview sends too.</p>
 <aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/b237aa0abf6ea5890bc3a764371b500b59a59f7c/src/ts/pkjs/settings-host.ts#L104">pkjs/settings-host.ts:104</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/86298a6ca39365d5d8aa7b0f55e763f911f350a5/src/ts/pkjs/settings-host.ts#L104">pkjs/settings-host.ts:104</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="visitclosed"><span>visit<wbr/>Closed</span><a href="#visitclosed" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -239,7 +239,7 @@ preview, such as the time zone push, was dropped with the preview, so it goes ag
 </div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/b237aa0abf6ea5890bc3a764371b500b59a59f7c/src/ts/pkjs/settings-host.ts#L92">pkjs/settings-host.ts:92</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/86298a6ca39365d5d8aa7b0f55e763f911f350a5/src/ts/pkjs/settings-host.ts#L92">pkjs/settings-host.ts:92</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="visitopened"><span>visit<wbr/>Opened</span><a href="#visitopened" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -250,7 +250,7 @@ preview, such as the time zone push, was dropped with the preview, so it goes ag
 </div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/b237aa0abf6ea5890bc3a764371b500b59a59f7c/src/ts/pkjs/settings-host.ts#L90">pkjs/settings-host.ts:90</a></li></ul></aside></div></li></ul></section></section></details></div>
+<li>Defined in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/86298a6ca39365d5d8aa7b0f55e763f911f350a5/src/ts/pkjs/settings-host.ts#L90">pkjs/settings-host.ts:90</a></li></ul></aside></div></li></ul></section></section></details></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">

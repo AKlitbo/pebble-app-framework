@@ -10,11 +10,9 @@ var system__store_8c =
     [ "system_store_deinit", "group__lib__stores.html#ga8d12e20cd8e402fc7c7abbfcd7454f3c", null ],
     [ "system_store_init", "group__lib__stores.html#ga98c417e24d8488baa2bb33e39155a3e7", null ],
     [ "system_store_next_alarm", "group__lib__stores.html#ga323c6c5d1989296b9618d94e94f92daa", null ],
-    [ "system_store_on_reconnect", "group__lib__stores.html#gaa29b6900ac64eda8dfb6dd8918ef531b", null ],
     [ "system_store_subscribe", "group__lib__stores.html#gaa56e12f48eddf86b1533059128765d2e", null ],
     [ "s_cb", "system__store_8c.html#a0d75601f9ac1a6725c17065d338a664a", null ],
     [ "s_live", "system__store_8c.html#a86591675781beec649ac9e8db3485c4f", null ],
-    [ "s_reconnect", "system__store_8c.html#aa5f439ff5804491818cbb8d665f2b0f4", null ],
     [ "s_seed_alarm", "system__store_8c.html#a6c3d05d77814566ebfe0ec462c67324d", null ],
     [ "s_state", "system__store_8c.html#a6ecec114912b30fcb280cd55636369b6", null ],
     [ "s_vibe", "system__store_8c.html#a31b5ed7b8b45ba3b1d0ae0689ab31747", null ]

@@ -61,9 +61,8 @@
 <div class="tsd-signature tsd-anchor-link" id="ownsettingspage"><span class="tsd-kind-call-signature">ownSettingsPage</span><span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">options</span><span class="tsd-signature-symbol">:</span> <a href="../interfaces/pkjs_app.StartOptions.html" class="tsd-signature-type tsd-kind-interface">StartOptions</a><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">features</span><span class="tsd-signature-symbol">:</span> <a href="../interfaces/pkjs_feature.FeatureHooks.html" class="tsd-signature-type tsd-kind-interface">FeatureHooks</a><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">built</span><span class="tsd-signature-symbol">:</span> <a href="../interfaces/pkjs_app.BuiltPage.html" class="tsd-signature-type tsd-kind-interface">BuiltPage</a><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="../interfaces/clay_types.ClayConfigItem.html" class="tsd-signature-type tsd-kind-interface">ClayConfigItem</a><span class="tsd-signature-symbol">[]</span><a href="#ownsettingspage" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
 <div class="tsd-description">
 <div class="tsd-comment tsd-typography"><p>The page a face's own settings page opens with, the one a Clay page would be built from on this open.</p>
-<p>It is the face's page folded through each feature's page hook, with its intro settled, as
-prepareSettingsPage builds it for Clay.
-No Clay components are involved, since the face's own app draws every row. A fold that throws
+<p>It is the face's page folded through each feature's page hook, as prepareSettingsPage builds it for
+Clay. No Clay components are involved, since the face's own app draws every row. A fold that throws
 opens the page Clay was built with, as a Clay page does, since a page with no rows from the
 features is better than none. The settings host answers open with it, and the build's page probe
 reads a face's choices and defaults from it.</p>
@@ -83,7 +82,7 @@ reads a face's choices and defaults from it.</p>
 <h4 class="tsd-returns-title">Returns <a href="../interfaces/clay_types.ClayConfigItem.html" class="tsd-signature-type tsd-kind-interface">ClayConfigItem</a><span class="tsd-signature-symbol">[]</span></h4><p>The page.</p>
 <aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/b237aa0abf6ea5890bc3a764371b500b59a59f7c/src/ts/pkjs/app.ts#L808">pkjs/app.ts:808</a></li></ul></aside></div></li></ul></section></div>
+<li>Defined in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/86298a6ca39365d5d8aa7b0f55e763f911f350a5/src/ts/pkjs/app.ts#L757">pkjs/app.ts:757</a></li></ul></aside></div></li></ul></section></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">

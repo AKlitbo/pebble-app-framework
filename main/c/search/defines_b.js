@@ -25,5 +25,6 @@ var searchData=
   ['readings_5fvalue_5flen_22',['READINGS_VALUE_LEN',['../wire__caps_8g_8h.html#af4b45d3f872b825c34e3b8fdc9661d8f',1,'wire_caps.g.h']]],
   ['request_5fretry_5fdelay_5fms_23',['REQUEST_RETRY_DELAY_MS',['../appmessage_8c.html#aa5fb091797fee70e44b207aad9233dd7',1,'appmessage.c']]],
   ['request_5fretry_5fmax_24',['REQUEST_RETRY_MAX',['../appmessage_8c.html#a74e58c793ca8409dc757bf0059fff54d',1,'appmessage.c']]],
-  ['retry_5fpaints_25',['RETRY_PAINTS',['../ring__words_8c.html#a1d2df45dffbc54ff2616345a38dcdbb5',1,'ring_words.c']]]
+  ['retry_5fpaints_25',['RETRY_PAINTS',['../ring__words_8c.html#a1d2df45dffbc54ff2616345a38dcdbb5',1,'ring_words.c']]],
+  ['run_5fmax_26',['RUN_MAX',['../pixel__runs_8c.html#a1c6f58bbfb20dbc5c76b0f9908c5c308',1,'pixel_runs.c']]]
 ];

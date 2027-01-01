@@ -1040,7 +1040,6 @@
     <path>src/c/core/clock/</path>
     <filename>time__config_8c.html</filename>
     <includes id="time__config_8h" name="time_config.h" local="yes" import="no" module="no" objc="no">clock/time_config.h</includes>
-    <includes id="store__live_8h" name="store_live.h" local="yes" import="no" module="no" objc="no">io/store_live.h</includes>
     <member kind="define">
       <type>#define</type>
       <name>TICKER_MINUTE</name>
@@ -1161,13 +1160,6 @@
     </member>
     <member kind="function">
       <type>int</type>
-      <name>timeband_pos</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>ga4d0f6578d1e429d7c77be357109a6989</anchor>
-      <arglist>(TimeBand band, int length, int minute_of_day)</arglist>
-    </member>
-    <member kind="function">
-      <type>int</type>
       <name>timeband_pos_offset</name>
       <anchorfile>group__lib__core.html</anchorfile>
       <anchor>ga464dfe5bbece0af2f5539d0616fd7643</anchor>
@@ -1228,13 +1220,6 @@
       <anchorfile>group__lib__core.html</anchorfile>
       <anchor>gac788ab450b30bbb9e4c0c16e2a96d1de</anchor>
       <arglist>(TimeBand band, int minute_of_day)</arglist>
-    </member>
-    <member kind="function">
-      <type>int</type>
-      <name>timeband_pos</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>ga4d0f6578d1e429d7c77be357109a6989</anchor>
-      <arglist>(TimeBand band, int length, int minute_of_day)</arglist>
     </member>
     <member kind="function">
       <type>int</type>
@@ -1790,6 +1775,125 @@
       <anchorfile>group__lib__core.html</anchorfile>
       <anchor>ga66d1f37711cadadbbcc9d15f90fef1cf</anchor>
       <arglist>(const HrDay *day, int *low, int *avg, int *high)</arglist>
+    </member>
+  </compound>
+  <compound kind="file">
+    <name>hrv_choices.c</name>
+    <path>src/c/core/health/</path>
+    <filename>hrv__choices_8c.html</filename>
+    <includes id="hrv__choices_8h" name="hrv_choices.h" local="yes" import="no" module="no" objc="no">health/hrv_choices.h</includes>
+    <member kind="function" static="yes">
+      <type>static int</type>
+      <name>choice_at</name>
+      <anchorfile>hrv__choices_8c.html</anchorfile>
+      <anchor>a2f5f4d77e3e44f1cd80e099a26c21c8e</anchor>
+      <arglist>(const int16_t *table, uint8_t count, uint8_t index)</arglist>
+    </member>
+    <member kind="function">
+      <type>int</type>
+      <name>hrv_choice_still_mg</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga281f49336b39ea8e2930d08685ced03f</anchor>
+      <arglist>(uint8_t index)</arglist>
+    </member>
+    <member kind="function">
+      <type>int</type>
+      <name>hrv_choice_walk_steps</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gab1506acb505e178caeda4aaac3081785</anchor>
+      <arglist>(uint8_t index)</arglist>
+    </member>
+    <member kind="function">
+      <type>int</type>
+      <name>hrv_choice_settle_gaps</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gad665999158a0dd550e47f12b8a5d0ebb</anchor>
+      <arglist>(uint8_t index)</arglist>
+    </member>
+    <member kind="function">
+      <type>HrvConfig</type>
+      <name>hrv_config_from</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga3d0ac8fe412d61e81ca5617a9beac368</anchor>
+      <arglist>(HrvSettings picks)</arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static const int16_t</type>
+      <name>s_still_mg</name>
+      <anchorfile>hrv__choices_8c.html</anchorfile>
+      <anchor>ad8ba077080d24796c2a4931820389dbe</anchor>
+      <arglist>[]</arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static const int16_t</type>
+      <name>s_walk_steps</name>
+      <anchorfile>hrv__choices_8c.html</anchorfile>
+      <anchor>a85815838221c4e1a9c029013efc98edb</anchor>
+      <arglist>[]</arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static const int16_t</type>
+      <name>s_settle_gaps</name>
+      <anchorfile>hrv__choices_8c.html</anchorfile>
+      <anchor>a27dd4f2a8f8c5b57830f99a140856467</anchor>
+      <arglist>[]</arglist>
+    </member>
+  </compound>
+  <compound kind="file">
+    <name>hrv_choices.h</name>
+    <path>src/c/core/health/</path>
+    <filename>hrv__choices_8h.html</filename>
+    <includes id="hrv__log_8h" name="hrv_log.h" local="yes" import="no" module="no" objc="no">health/hrv_log.h</includes>
+    <class kind="struct">HrvSettings</class>
+    <class kind="struct">HrvConfig</class>
+    <member kind="define">
+      <type>#define</type>
+      <name>HRV_STILL_CHOICES</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga2e4a3a8b7c89be03201f7bcec8866633</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>HRV_WALK_CHOICES</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gabffb88b9f1bdf1a9183d0acbe4d1a983</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>HRV_SETTLE_CHOICES</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gaaa7efcce2fa2fb7c7b346a180a5f4986</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="function">
+      <type>int</type>
+      <name>hrv_choice_still_mg</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga281f49336b39ea8e2930d08685ced03f</anchor>
+      <arglist>(uint8_t index)</arglist>
+    </member>
+    <member kind="function">
+      <type>int</type>
+      <name>hrv_choice_walk_steps</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gab1506acb505e178caeda4aaac3081785</anchor>
+      <arglist>(uint8_t index)</arglist>
+    </member>
+    <member kind="function">
+      <type>int</type>
+      <name>hrv_choice_settle_gaps</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gad665999158a0dd550e47f12b8a5d0ebb</anchor>
+      <arglist>(uint8_t index)</arglist>
+    </member>
+    <member kind="function">
+      <type>HrvConfig</type>
+      <name>hrv_config_from</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga3d0ac8fe412d61e81ca5617a9beac368</anchor>
+      <arglist>(HrvSettings picks)</arglist>
     </member>
   </compound>
   <compound kind="file">
@@ -2384,6 +2488,46 @@
     </member>
   </compound>
   <compound kind="file">
+    <name>hrv_shown.c</name>
+    <path>src/c/core/health/</path>
+    <filename>hrv__shown_8c.html</filename>
+    <includes id="hrv__shown_8h" name="hrv_shown.h" local="yes" import="no" module="no" objc="no">health/hrv_shown.h</includes>
+    <member kind="function">
+      <type>void</type>
+      <name>hrv_age_text</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga6b48c51188eadfd97109362b79f6e8db</anchor>
+      <arglist>(char *out, size_t n, uint32_t at_min, uint32_t now_min)</arglist>
+    </member>
+    <member kind="function">
+      <type>int</type>
+      <name>hrv_shown</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga4f7b3bca9e1d0dc1c77b8afcc4fc84a9</anchor>
+      <arglist>(const HrvLog *log, int current_ms, HrvCount count, uint32_t now_min, char *after, size_t n)</arglist>
+    </member>
+  </compound>
+  <compound kind="file">
+    <name>hrv_shown.h</name>
+    <path>src/c/core/health/</path>
+    <filename>hrv__shown_8h.html</filename>
+    <includes id="hrv__log_8h" name="hrv_log.h" local="yes" import="no" module="no" objc="no">health/hrv_log.h</includes>
+    <member kind="function">
+      <type>void</type>
+      <name>hrv_age_text</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga6b48c51188eadfd97109362b79f6e8db</anchor>
+      <arglist>(char *out, size_t n, uint32_t at_min, uint32_t now_min)</arglist>
+    </member>
+    <member kind="function">
+      <type>int</type>
+      <name>hrv_shown</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga4f7b3bca9e1d0dc1c77b8afcc4fc84a9</anchor>
+      <arglist>(const HrvLog *log, int current_ms, HrvCount count, uint32_t now_min, char *after, size_t n)</arglist>
+    </member>
+  </compound>
+  <compound kind="file">
     <name>minute_window.c</name>
     <path>src/c/core/health/</path>
     <filename>minute__window_8c.html</filename>
@@ -2556,18 +2700,6 @@
       <anchorfile>group__lib__core.html</anchorfile>
       <anchor>gac9b21726fd911bc2a4498ef0472e0b02</anchor>
       <arglist>(LinkState *state, bool connected)</arglist>
-    </member>
-  </compound>
-  <compound kind="file">
-    <name>store_live.h</name>
-    <path>src/c/core/io/</path>
-    <filename>store__live_8h.html</filename>
-    <member kind="function" static="yes">
-      <type>static bool</type>
-      <name>store_live_after_reconfigure</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>ga827da9e4ea26a5bb3d4d3847921d2271</anchor>
-      <arglist>(bool live, bool pinned)</arglist>
     </member>
   </compound>
   <compound kind="file">
@@ -2883,12 +3015,20 @@
     <path>src/c/core/role/</path>
     <filename>role_8c.html</filename>
     <includes id="role_8h" name="role.h" local="yes" import="no" module="no" objc="no">role.h</includes>
+    <includes id="nightsched_8h" name="nightsched.h" local="yes" import="no" module="no" objc="no">clock/nightsched.h</includes>
     <member kind="function">
       <type>Role</type>
       <name>role_pick</name>
       <anchorfile>group__lib__core.html</anchorfile>
       <anchor>ga402c61aef6b17ca699ea0d42ebe1f1c8</anchor>
       <arglist>(bool quiet_on, bool quiet_set, bool night_on, bool night_set)</arglist>
+    </member>
+    <member kind="function">
+      <type>Role</type>
+      <name>role_now</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga8210d6d587cdd2b5cdd8013fe33a6831</anchor>
+      <arglist>(int mode, int now, int rise, int set, int fixed_start, int fixed_end, bool quiet_on, bool quiet_set, bool night_set)</arglist>
     </member>
   </compound>
   <compound kind="file">
@@ -2926,6 +3066,53 @@
       <anchorfile>group__lib__core.html</anchorfile>
       <anchor>ga402c61aef6b17ca699ea0d42ebe1f1c8</anchor>
       <arglist>(bool quiet_on, bool quiet_set, bool night_on, bool night_set)</arglist>
+    </member>
+    <member kind="function">
+      <type>Role</type>
+      <name>role_now</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga8210d6d587cdd2b5cdd8013fe33a6831</anchor>
+      <arglist>(int mode, int now, int rise, int set, int fixed_start, int fixed_end, bool quiet_on, bool quiet_set, bool night_set)</arglist>
+    </member>
+  </compound>
+  <compound kind="file">
+    <name>setup_code.c</name>
+    <path>src/c/core/role/</path>
+    <filename>setup__code_8c.html</filename>
+    <includes id="setup__code_8h" name="setup_code.h" local="yes" import="no" module="no" objc="no">setup_code.h</includes>
+    <includes id="layout__string_8h" name="layout_string.h" local="yes" import="no" module="no" objc="no">layout/layout_string.h</includes>
+    <member kind="define">
+      <type>#define</type>
+      <name>SETUP_CODE_VALUE_MAX</name>
+      <anchorfile>setup__code_8c.html</anchorfile>
+      <anchor>a9a477868f88a498cbfe536e658ccb87d</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static bool</type>
+      <name>read_number</name>
+      <anchorfile>setup__code_8c.html</anchorfile>
+      <anchor>a8be0b4f050e91e3978970a287d8e22ab</anchor>
+      <arglist>(const char **cursor, int limit, char separator, uint8_t *out)</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>setup_code_numbers</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga97845522524acfc9dce19e8047eda644</anchor>
+      <arglist>(const char **cursor, const int *limits, int count, char end, uint8_t *out)</arglist>
+    </member>
+  </compound>
+  <compound kind="file">
+    <name>setup_code.h</name>
+    <path>src/c/core/role/</path>
+    <filename>setup__code_8h.html</filename>
+    <member kind="function">
+      <type>bool</type>
+      <name>setup_code_numbers</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga97845522524acfc9dce19e8047eda644</anchor>
+      <arglist>(const char **cursor, const int *limits, int count, char end, uint8_t *out)</arglist>
     </member>
   </compound>
   <compound kind="file">
@@ -3503,6 +3690,52 @@
     </member>
   </compound>
   <compound kind="file">
+    <name>pixel_runs.c</name>
+    <path>src/c/core/ui/</path>
+    <filename>pixel__runs_8c.html</filename>
+    <includes id="pixel__runs_8h" name="pixel_runs.h" local="yes" import="no" module="no" objc="no">ui/pixel_runs.h</includes>
+    <member kind="define">
+      <type>#define</type>
+      <name>RUN_MAX</name>
+      <anchorfile>pixel__runs_8c.html</anchorfile>
+      <anchor>a1c6f58bbfb20dbc5c76b0f9908c5c308</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="function">
+      <type>size_t</type>
+      <name>pixel_runs_pack</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga28301f45dc9e265011be80692f58fcf0</anchor>
+      <arglist>(const uint8_t *row, int width, uint8_t *out)</arglist>
+    </member>
+    <member kind="function">
+      <type>const uint8_t *</type>
+      <name>pixel_runs_unpack</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gaa83bd17996e755add72b64a40192b3fa</anchor>
+      <arglist>(const uint8_t *runs, uint8_t *row, int width)</arglist>
+    </member>
+  </compound>
+  <compound kind="file">
+    <name>pixel_runs.h</name>
+    <path>src/c/core/ui/</path>
+    <filename>pixel__runs_8h.html</filename>
+    <member kind="function">
+      <type>size_t</type>
+      <name>pixel_runs_pack</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga28301f45dc9e265011be80692f58fcf0</anchor>
+      <arglist>(const uint8_t *row, int width, uint8_t *out)</arglist>
+    </member>
+    <member kind="function">
+      <type>const uint8_t *</type>
+      <name>pixel_runs_unpack</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gaa83bd17996e755add72b64a40192b3fa</anchor>
+      <arglist>(const uint8_t *runs, uint8_t *row, int width)</arglist>
+    </member>
+  </compound>
+  <compound kind="file">
     <name>ring_letter.c</name>
     <path>src/c/core/ui/</path>
     <filename>ring__letter_8c.html</filename>
@@ -3541,6 +3774,13 @@
       <anchorfile>group__lib__core.html</anchorfile>
       <anchor>gab22817af725be7ae9636f21c1e023bd2</anchor>
       <arglist>(const uint8_t *block, size_t length, RingLetter *out)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>ring_letter_place</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gad52ddfc610e1774737affd9fdcd1eac8</anchor>
+      <arglist>(const RingLetter *letter, RingSpot spot, RingPoint *placed)</arglist>
     </member>
     <member kind="function">
       <type>size_t</type>
@@ -3583,6 +3823,7 @@
     <path>src/c/core/ui/</path>
     <filename>ring__letter_8h.html</filename>
     <class kind="struct">RingPoint</class>
+    <class kind="struct">RingSpot</class>
     <class kind="struct">RingLetter</class>
     <class kind="struct">RingCover</class>
     <member kind="define">
@@ -3597,6 +3838,13 @@
       <name>RING_SUB_SHIFT</name>
       <anchorfile>group__lib__core.html</anchorfile>
       <anchor>gaddffd2b5bd8001f1b9ff7b39db9a8d6c</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>RING_TURN_ONE</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga16ade2f0f280ff2afc2380d95bcee7c7</anchor>
       <arglist></arglist>
     </member>
     <member kind="define">
@@ -3640,6 +3888,13 @@
       <anchorfile>group__lib__core.html</anchorfile>
       <anchor>gab22817af725be7ae9636f21c1e023bd2</anchor>
       <arglist>(const uint8_t *block, size_t length, RingLetter *out)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>ring_letter_place</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gad52ddfc610e1774737affd9fdcd1eac8</anchor>
+      <arglist>(const RingLetter *letter, RingSpot spot, RingPoint *placed)</arglist>
     </member>
     <member kind="function">
       <type>size_t</type>
@@ -3864,20 +4119,6 @@
       <anchor>gad6f91a09bcfc296da7c32fe552d9999b</anchor>
       <arglist>(int uv)</arglist>
     </member>
-    <member kind="function" static="yes">
-      <type>static const char *</type>
-      <name>band_lookup</name>
-      <anchorfile>uv__band_8c.html</anchorfile>
-      <anchor>a76823038667399c54d0e8bbd4c508c87</anchor>
-      <arglist>(const char *const names[UV_BAND_COUNT], UvBand band)</arglist>
-    </member>
-    <member kind="function">
-      <type>const char *</type>
-      <name>uv_band_name</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>ga807386d3788e5e0b340cc8dc8b361115</anchor>
-      <arglist>(UvBand band)</arglist>
-    </member>
     <member kind="function">
       <type>const char *</type>
       <name>uv_band_short_name</name>
@@ -3939,13 +4180,6 @@
       <anchorfile>group__lib__core.html</anchorfile>
       <anchor>gad6f91a09bcfc296da7c32fe552d9999b</anchor>
       <arglist>(int uv)</arglist>
-    </member>
-    <member kind="function">
-      <type>const char *</type>
-      <name>uv_band_name</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>ga807386d3788e5e0b340cc8dc8b361115</anchor>
-      <arglist>(UvBand band)</arglist>
     </member>
     <member kind="function">
       <type>const char *</type>
@@ -4547,11 +4781,39 @@
       <arglist>(const char *text, ReadingsPanels *out)</arglist>
     </member>
     <member kind="function">
-      <type>uint16_t</type>
-      <name>readings_panel_mask</name>
+      <type>int</type>
+      <name>readings_panel_shown</name>
       <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>gabae505acaa5c9367d65b0fe4500213b5</anchor>
-      <arglist>(const ReadingsPanelPlace *panel)</arglist>
+      <anchor>gacd7dce68e8449f8bd5b4b06ea430d177</anchor>
+      <arglist>(const ReadingsPanelPlace *panel, int room)</arglist>
+    </member>
+    <member kind="function">
+      <type>const char *</type>
+      <name>readings_reason</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gad37b98a5818d9796e971cd5ed50a68b3</anchor>
+      <arglist>(uint8_t kind, bool complication)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>readings_note_split</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga49906dcdec32891d8107de5b5d818db7</anchor>
+      <arglist>(const char *note, char of_line[READINGS_NOTE_LEN], char word[READINGS_NOTE_LEN])</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>readings_panel_slots_add</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga6aeb0fad1447aa58629b8b5caa124558</anchor>
+      <arglist>(ReadingsPanelSlots *slots, const ReadingsPanelPlace *panel, int room, bool icon)</arglist>
+    </member>
+    <member kind="function">
+      <type>uint16_t</type>
+      <name>readings_panel_slots_iconless</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gae0716a257700d58bfe60caf472d2550f</anchor>
+      <arglist>(const ReadingsPanelSlots *slots)</arglist>
     </member>
   </compound>
   <compound kind="file">
@@ -4561,6 +4823,7 @@
     <includes id="wire__caps_8g_8h" name="wire_caps.g.h" local="yes" import="no" module="no" objc="no">wire/wire_caps.g.h</includes>
     <class kind="struct">ReadingsPanelPlace</class>
     <class kind="struct">ReadingsPanels</class>
+    <class kind="struct">ReadingsPanelSlots</class>
     <member kind="define">
       <type>#define</type>
       <name>READINGS_PANEL_FIELDS_MAX</name>
@@ -4676,11 +4939,39 @@
       <arglist>(const char *text, ReadingsPanels *out)</arglist>
     </member>
     <member kind="function">
-      <type>uint16_t</type>
-      <name>readings_panel_mask</name>
+      <type>int</type>
+      <name>readings_panel_shown</name>
       <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>gabae505acaa5c9367d65b0fe4500213b5</anchor>
-      <arglist>(const ReadingsPanelPlace *panel)</arglist>
+      <anchor>gacd7dce68e8449f8bd5b4b06ea430d177</anchor>
+      <arglist>(const ReadingsPanelPlace *panel, int room)</arglist>
+    </member>
+    <member kind="function">
+      <type>const char *</type>
+      <name>readings_reason</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gad37b98a5818d9796e971cd5ed50a68b3</anchor>
+      <arglist>(uint8_t kind, bool complication)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>readings_note_split</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga49906dcdec32891d8107de5b5d818db7</anchor>
+      <arglist>(const char *note, char of_line[READINGS_NOTE_LEN], char word[READINGS_NOTE_LEN])</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>readings_panel_slots_add</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga6aeb0fad1447aa58629b8b5caa124558</anchor>
+      <arglist>(ReadingsPanelSlots *slots, const ReadingsPanelPlace *panel, int room, bool icon)</arglist>
+    </member>
+    <member kind="function">
+      <type>uint16_t</type>
+      <name>readings_panel_slots_iconless</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gae0716a257700d58bfe60caf472d2550f</anchor>
+      <arglist>(const ReadingsPanelSlots *slots)</arglist>
     </member>
   </compound>
   <compound kind="file">
@@ -5254,7 +5545,7 @@
     <name>appmessage.c</name>
     <path>src/c/pebble/io/appmessage/</path>
     <filename>appmessage_8c.html</filename>
-    <includes id="appmessage_8h" name="appmessage.h" local="yes" import="no" module="no" objc="no">io/appmessage/appmessage.h</includes>
+    <includes id="appmessage__stores_8h" name="appmessage_stores.h" local="yes" import="no" module="no" objc="no">io/appmessage/appmessage_stores.h</includes>
     <includes id="appmessage__features_8h" name="appmessage_features.h" local="yes" import="no" module="no" objc="no">io/appmessage/appmessage_features.h</includes>
     <includes id="callback__list_8h" name="callback_list.h" local="yes" import="no" module="no" objc="no">io/callback_list.h</includes>
     <includes id="outbox__queue_8h" name="outbox_queue.h" local="yes" import="no" module="no" objc="no">io/outbox_queue.h</includes>
@@ -5663,6 +5954,75 @@
     <path>src/c/pebble/io/appmessage/</path>
     <filename>appmessage_8h.html</filename>
     <includes id="long__text_8h" name="long_text.h" local="yes" import="no" module="no" objc="no">io/long_text.h</includes>
+    <member kind="typedef">
+      <type>void(*)</type>
+      <name>SettingsChangedHandler</name>
+      <anchorfile>group__lib__io.html</anchorfile>
+      <anchor>gaa75e1339172964d75887a1c2b7b464fe</anchor>
+      <arglist>(bool time_or_date_changed)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>appmessage_on_settings_changed</name>
+      <anchorfile>group__lib__io.html</anchorfile>
+      <anchor>gad9d1d40d059728d240df1d07fd713323</anchor>
+      <arglist>(SettingsChangedHandler cb)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>appmessage_set_long_text</name>
+      <anchorfile>group__lib__io.html</anchorfile>
+      <anchor>ga678097ce4bd264a3488b7aa2e029d35b</anchor>
+      <arglist>(uint32_t key, uint16_t cap, LongTextProvider provider, LongTextReceiver receiver)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>appmessage_open</name>
+      <anchorfile>group__lib__io.html</anchorfile>
+      <anchor>gab954f122b1dd5b44dfd5bda314c53831</anchor>
+      <arglist>(uint32_t inbox_size)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>appmessage_request_weather</name>
+      <anchorfile>group__lib__io.html</anchorfile>
+      <anchor>gaf552756e4da1e1818775bb984bdd36c0</anchor>
+      <arglist>(void)</arglist>
+    </member>
+  </compound>
+  <compound kind="file">
+    <name>appmessage_features.h</name>
+    <path>src/c/pebble/io/appmessage/</path>
+    <filename>appmessage__features_8h.html</filename>
+    <includes id="wire__caps_8g_8h" name="wire_caps.g.h" local="yes" import="no" module="no" objc="no">wire/wire_caps.g.h</includes>
+    <includes id="plugin__source_8h" name="plugin_source.h" local="yes" import="no" module="no" objc="no">system/settings/plugin_source.h</includes>
+    <member kind="define">
+      <type>#define</type>
+      <name>APPMESSAGE_HAS_WEATHER</name>
+      <anchorfile>appmessage__features_8h.html</anchorfile>
+      <anchor>a3aba6bce2b80ffd9a7451b8e3156b002</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>APPMESSAGE_HAS_LOCATION</name>
+      <anchorfile>appmessage__features_8h.html</anchorfile>
+      <anchor>ac8ca4974136fb295f05597a68462a938</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>READINGS_FACE_SLOTS</name>
+      <anchorfile>appmessage__features_8h.html</anchorfile>
+      <anchor>ad0c79f928441b79e183fb8d6b328364b</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="file">
+    <name>appmessage_stores.h</name>
+    <path>src/c/pebble/io/appmessage/</path>
+    <filename>appmessage__stores_8h.html</filename>
+    <includes id="appmessage_8h" name="appmessage.h" local="yes" import="no" module="no" objc="no">io/appmessage/appmessage.h</includes>
     <includes id="weather__reading_8h" name="weather_reading.h" local="yes" import="no" module="no" objc="no">weather/weather_reading.h</includes>
     <member kind="typedef">
       <type>void(*)</type>
@@ -5677,13 +6037,6 @@
       <anchorfile>group__lib__io.html</anchorfile>
       <anchor>ga59b6055d84a446d8b469ba7ef8883030</anchor>
       <arglist>(const char *lat, const char *lon)</arglist>
-    </member>
-    <member kind="typedef">
-      <type>void(*)</type>
-      <name>SettingsChangedHandler</name>
-      <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>gaa75e1339172964d75887a1c2b7b464fe</anchor>
-      <arglist>(bool time_or_date_changed)</arglist>
     </member>
     <member kind="typedef">
       <type>void(*)</type>
@@ -5764,13 +6117,6 @@
     </member>
     <member kind="function">
       <type>void</type>
-      <name>appmessage_on_settings_changed</name>
-      <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>gad9d1d40d059728d240df1d07fd713323</anchor>
-      <arglist>(SettingsChangedHandler cb)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
       <name>appmessage_on_unit_changed</name>
       <anchorfile>group__lib__io.html</anchorfile>
       <anchor>gab58b5b73b9f4c46fa2b249e2378b71b3</anchor>
@@ -5848,31 +6194,10 @@
     </member>
     <member kind="function">
       <type>void</type>
-      <name>appmessage_set_long_text</name>
-      <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>ga678097ce4bd264a3488b7aa2e029d35b</anchor>
-      <arglist>(uint32_t key, uint16_t cap, LongTextProvider provider, LongTextReceiver receiver)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
       <name>appmessage_add_inbox_complete</name>
       <anchorfile>group__lib__io.html</anchorfile>
       <anchor>ga502ebf1b6d9c87b77f5f708cd7424f86</anchor>
       <arglist>(InboxCompleteHandler cb)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>appmessage_open</name>
-      <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>gab954f122b1dd5b44dfd5bda314c53831</anchor>
-      <arglist>(uint32_t inbox_size)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>appmessage_request_weather</name>
-      <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>gaf552756e4da1e1818775bb984bdd36c0</anchor>
-      <arglist>(void)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -5943,34 +6268,6 @@
       <anchorfile>group__lib__io.html</anchorfile>
       <anchor>ga9fa33249eb89698468cefbf4eed06354</anchor>
       <arglist>(uint32_t ask)</arglist>
-    </member>
-  </compound>
-  <compound kind="file">
-    <name>appmessage_features.h</name>
-    <path>src/c/pebble/io/appmessage/</path>
-    <filename>appmessage__features_8h.html</filename>
-    <includes id="wire__caps_8g_8h" name="wire_caps.g.h" local="yes" import="no" module="no" objc="no">wire/wire_caps.g.h</includes>
-    <includes id="plugin__source_8h" name="plugin_source.h" local="yes" import="no" module="no" objc="no">system/settings/plugin_source.h</includes>
-    <member kind="define">
-      <type>#define</type>
-      <name>APPMESSAGE_HAS_WEATHER</name>
-      <anchorfile>appmessage__features_8h.html</anchorfile>
-      <anchor>a3aba6bce2b80ffd9a7451b8e3156b002</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>APPMESSAGE_HAS_LOCATION</name>
-      <anchorfile>appmessage__features_8h.html</anchorfile>
-      <anchor>ac8ca4974136fb295f05597a68462a938</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>READINGS_FACE_SLOTS</name>
-      <anchorfile>appmessage__features_8h.html</anchorfile>
-      <anchor>ad0c79f928441b79e183fb8d6b328364b</anchor>
-      <arglist></arglist>
     </member>
   </compound>
   <compound kind="file">
@@ -6353,7 +6650,7 @@
     <path>src/c/pebble/io/stores/</path>
     <filename>calendar__store_8c.html</filename>
     <includes id="calendar__store_8h" name="calendar_store.h" local="yes" import="no" module="no" objc="no">io/stores/calendar_store.h</includes>
-    <includes id="appmessage_8h" name="appmessage.h" local="yes" import="no" module="no" objc="no">io/appmessage/appmessage.h</includes>
+    <includes id="appmessage__stores_8h" name="appmessage_stores.h" local="yes" import="no" module="no" objc="no">io/appmessage/appmessage_stores.h</includes>
     <includes id="store__cadence_8h" name="store_cadence.h" local="yes" import="no" module="no" objc="no">io/stores/store_cadence.h</includes>
     <includes id="store__persist_8h" name="store_persist.h" local="yes" import="no" module="no" objc="no">io/stores/store_persist.h</includes>
     <includes id="store__fetch_8h" name="store_fetch.h" local="yes" import="no" module="no" objc="no">io/stores/store_fetch.h</includes>
@@ -6422,13 +6719,6 @@
       <anchorfile>group__lib__stores.html</anchorfile>
       <anchor>gad9d0b53b9a4f189dd3a591801401ec35</anchor>
       <arglist>(CalendarConfig cfg, const CalendarSeed *seed)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>calendar_store_reconfigure</name>
-      <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>gade1a2a8d19355c64e027ed3b89479f0e</anchor>
-      <arglist>(CalendarConfig cfg)</arglist>
     </member>
     <member kind="function">
       <type>const CalendarStrip *</type>
@@ -6503,13 +6793,6 @@
     </member>
     <member kind="function">
       <type>void</type>
-      <name>calendar_store_reconfigure</name>
-      <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>gade1a2a8d19355c64e027ed3b89479f0e</anchor>
-      <arglist>(CalendarConfig cfg)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
       <name>calendar_store_subscribe</name>
       <anchorfile>group__lib__stores.html</anchorfile>
       <anchor>ga83e9c3f206ad5ced9e3d6c50cb0fa96b</anchor>
@@ -6542,7 +6825,7 @@
     <path>src/c/pebble/io/stores/</path>
     <filename>crypto__store_8c.html</filename>
     <includes id="crypto__store_8h" name="crypto_store.h" local="yes" import="no" module="no" objc="no">io/stores/crypto_store.h</includes>
-    <includes id="appmessage_8h" name="appmessage.h" local="yes" import="no" module="no" objc="no">io/appmessage/appmessage.h</includes>
+    <includes id="appmessage__stores_8h" name="appmessage_stores.h" local="yes" import="no" module="no" objc="no">io/appmessage/appmessage_stores.h</includes>
     <includes id="appmessage__features_8h" name="appmessage_features.h" local="yes" import="no" module="no" objc="no">io/appmessage/appmessage_features.h</includes>
     <includes id="quote__store_8h" name="quote_store.h" local="yes" import="no" module="no" objc="no">io/stores/quote_store.h</includes>
     <includes id="store__cadence_8h" name="store_cadence.h" local="yes" import="no" module="no" objc="no">io/stores/store_cadence.h</includes>
@@ -6584,32 +6867,11 @@
       <arglist>(CryptoConfig cfg, const CryptoSeed *seed)</arglist>
     </member>
     <member kind="function">
-      <type>void</type>
-      <name>crypto_store_reconfigure</name>
-      <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>ga11517219ce17d3c692c534bded09052f</anchor>
-      <arglist>(CryptoConfig cfg)</arglist>
-    </member>
-    <member kind="function">
-      <type>const StockStrip *</type>
-      <name>crypto_store_strip</name>
-      <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>ga0613a3c3e4ebe4dbc73449247478fc17</anchor>
-      <arglist>(void)</arglist>
-    </member>
-    <member kind="function">
       <type>const StockSlot *</type>
       <name>crypto_store_slot</name>
       <anchorfile>group__lib__stores.html</anchorfile>
       <anchor>ga0e2dd63c14df31851de4d12c7219ed90</anchor>
       <arglist>(uint8_t index)</arglist>
-    </member>
-    <member kind="function">
-      <type>int</type>
-      <name>crypto_store_age_s</name>
-      <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>ga6379084ef539b99b7229bcc1627b96cb</anchor>
-      <arglist>(void)</arglist>
     </member>
     <member kind="variable" static="yes">
       <type>static const QuoteKind</type>
@@ -6642,24 +6904,10 @@
     </member>
     <member kind="function">
       <type>void</type>
-      <name>crypto_store_reconfigure</name>
-      <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>ga11517219ce17d3c692c534bded09052f</anchor>
-      <arglist>(CryptoConfig cfg)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
       <name>crypto_store_subscribe</name>
       <anchorfile>group__lib__stores.html</anchorfile>
       <anchor>ga347929caeda59a05cbfeee3a0c3710f8</anchor>
       <arglist>(void(*cb)(void))</arglist>
-    </member>
-    <member kind="function">
-      <type>const StockStrip *</type>
-      <name>crypto_store_strip</name>
-      <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>ga0613a3c3e4ebe4dbc73449247478fc17</anchor>
-      <arglist>(void)</arglist>
     </member>
     <member kind="function">
       <type>const StockSlot *</type>
@@ -6667,13 +6915,6 @@
       <anchorfile>group__lib__stores.html</anchorfile>
       <anchor>ga0e2dd63c14df31851de4d12c7219ed90</anchor>
       <arglist>(uint8_t index)</arglist>
-    </member>
-    <member kind="function">
-      <type>int</type>
-      <name>crypto_store_age_s</name>
-      <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>ga6379084ef539b99b7229bcc1627b96cb</anchor>
-      <arglist>(void)</arglist>
     </member>
   </compound>
   <compound kind="file">
@@ -7054,6 +7295,20 @@
       <anchor>ac7ba8f136e68f64501250125318c7839</anchor>
       <arglist>(uint32_t now_sec)</arglist>
     </member>
+    <member kind="function" static="yes">
+      <type>static void</type>
+      <name>set_period</name>
+      <anchorfile>health__hrv_8c.html</anchorfile>
+      <anchor>a547d752da2836e12479ea4b389ab8dd7</anchor>
+      <arglist>(uint16_t period_sec)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static void</type>
+      <name>set_rules</name>
+      <anchorfile>health__hrv_8c.html</anchorfile>
+      <anchor>aef26fdf3fd37d6d8bb14556cb615d09a</anchor>
+      <arglist>(const HrvConfig *hrv)</arglist>
+    </member>
     <member kind="function">
       <type>void</type>
       <name>health_hrv_start</name>
@@ -7063,17 +7318,10 @@
     </member>
     <member kind="function">
       <type>void</type>
-      <name>health_hrv_set_period</name>
+      <name>health_hrv_set</name>
       <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>ga3de2b90ca51ac9d5544c9cebf2eb7239</anchor>
-      <arglist>(uint16_t period_sec)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>health_hrv_set_rules</name>
-      <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>gaca781624ec8eabf5d4916cfd2a731d57</anchor>
-      <arglist>(uint16_t still_mg, uint16_t walk_steps, uint16_t settle_gaps, HrvCount count, bool keep_all, bool live_redraw)</arglist>
+      <anchor>ga6462e1a4d3589ef53b5951b2df5ec510</anchor>
+      <arglist>(const HrvConfig *hrv)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -7087,13 +7335,6 @@
       <name>health_hrv_ms</name>
       <anchorfile>group__lib__stores.html</anchorfile>
       <anchor>ga0ac4ace78fa451b80f418f1c9dbe1ada</anchor>
-      <arglist>(void)</arglist>
-    </member>
-    <member kind="function">
-      <type>bool</type>
-      <name>health_hrv_sampling</name>
-      <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>ga37582149cbe5836b28881faff2fd5705</anchor>
       <arglist>(void)</arglist>
     </member>
     <member kind="function">
@@ -7343,17 +7584,10 @@
     </member>
     <member kind="function">
       <type>void</type>
-      <name>health_hrv_set_period</name>
+      <name>health_hrv_set</name>
       <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>ga3de2b90ca51ac9d5544c9cebf2eb7239</anchor>
-      <arglist>(uint16_t period_sec)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>health_hrv_set_rules</name>
-      <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>gaca781624ec8eabf5d4916cfd2a731d57</anchor>
-      <arglist>(uint16_t still_mg, uint16_t walk_steps, uint16_t settle_gaps, HrvCount count, bool keep_all, bool live_redraw)</arglist>
+      <anchor>ga6462e1a4d3589ef53b5951b2df5ec510</anchor>
+      <arglist>(const HrvConfig *hrv)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -7381,13 +7615,6 @@
       <name>health_hrv_ms</name>
       <anchorfile>group__lib__stores.html</anchorfile>
       <anchor>ga0ac4ace78fa451b80f418f1c9dbe1ada</anchor>
-      <arglist>(void)</arglist>
-    </member>
-    <member kind="function">
-      <type>bool</type>
-      <name>health_hrv_sampling</name>
-      <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>ga37582149cbe5836b28881faff2fd5705</anchor>
       <arglist>(void)</arglist>
     </member>
     <member kind="function">
@@ -7580,6 +7807,7 @@
     <includes id="health__hrv_8h" name="health_hrv.h" local="yes" import="no" module="no" objc="no">io/stores/health_hrv.h</includes>
     <includes id="health__store__parts_8h" name="health_store_parts.h" local="yes" import="no" module="no" objc="no">io/stores/health_store_parts.h</includes>
     <includes id="hrv__run_8h" name="hrv_run.h" local="yes" import="no" module="no" objc="no">health/hrv_run.h</includes>
+    <includes id="hrv__shown_8h" name="hrv_shown.h" local="yes" import="no" module="no" objc="no">health/hrv_shown.h</includes>
     <class kind="struct">[struct].s_state</class>
     <member kind="define">
       <type>#define</type>
@@ -7709,17 +7937,10 @@
     </member>
     <member kind="function">
       <type>void</type>
-      <name>health_store_set_hrv_period</name>
+      <name>health_store_set_hrv</name>
       <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>gad4831647379f8aee421bde9e18cf09b9</anchor>
-      <arglist>(uint16_t period_sec)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>health_store_set_hrv_rules</name>
-      <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>ga4e877491cc83ecdeacdb4cf786979cd6</anchor>
-      <arglist>(uint16_t still_mg, uint16_t walk_steps, uint16_t settle_gaps, HrvCount count, bool keep_all, bool live_redraw)</arglist>
+      <anchor>ga09f88fad247897a26da351bbd520e94b</anchor>
+      <arglist>(HrvConfig hrv)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -7779,13 +8000,6 @@
     </member>
     <member kind="function">
       <type>bool</type>
-      <name>health_store_hrv_sampling</name>
-      <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>gab79c3a58fb2df070dbd4e0abcce41a22</anchor>
-      <arglist>(void)</arglist>
-    </member>
-    <member kind="function">
-      <type>bool</type>
       <name>health_store_hrv_measuring</name>
       <anchorfile>group__lib__stores.html</anchorfile>
       <anchor>ga847895390fe76e993bc34ea4f2202a59</anchor>
@@ -7832,6 +8046,13 @@
       <anchorfile>group__lib__stores.html</anchorfile>
       <anchor>ga4ae6d44d0ab68b09306d57bae82eae77</anchor>
       <arglist>(void)</arglist>
+    </member>
+    <member kind="function">
+      <type>int</type>
+      <name>health_store_hrv_shown</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>gabd07da3d438a88744923b2abba570948</anchor>
+      <arglist>(HrvCount count, char *after, size_t n)</arglist>
     </member>
     <member kind="variable" static="yes">
       <type>static struct @341244052024166035161306331212041200054146255225</type>
@@ -7938,6 +8159,7 @@
     <filename>health__store_8h.html</filename>
     <includes id="hrv__motion_8h" name="hrv_motion.h" local="yes" import="no" module="no" objc="no">health/hrv_motion.h</includes>
     <includes id="hrv__log_8h" name="hrv_log.h" local="yes" import="no" module="no" objc="no">health/hrv_log.h</includes>
+    <includes id="hrv__choices_8h" name="hrv_choices.h" local="yes" import="no" module="no" objc="no">health/hrv_choices.h</includes>
     <includes id="hr__day_8h" name="hr_day.h" local="yes" import="no" module="no" objc="no">health/hr_day.h</includes>
     <class kind="struct">HealthPart</class>
     <class kind="struct">HealthConfig</class>
@@ -8065,17 +8287,10 @@
     </member>
     <member kind="function">
       <type>void</type>
-      <name>health_store_set_hrv_period</name>
+      <name>health_store_set_hrv</name>
       <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>gad4831647379f8aee421bde9e18cf09b9</anchor>
-      <arglist>(uint16_t period_sec)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>health_store_set_hrv_rules</name>
-      <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>ga4e877491cc83ecdeacdb4cf786979cd6</anchor>
-      <arglist>(uint16_t still_mg, uint16_t walk_steps, uint16_t settle_gaps, HrvCount count, bool keep_all, bool live_redraw)</arglist>
+      <anchor>ga09f88fad247897a26da351bbd520e94b</anchor>
+      <arglist>(HrvConfig hrv)</arglist>
     </member>
     <member kind="function">
       <type>const uint8_t *</type>
@@ -8156,13 +8371,6 @@
     </member>
     <member kind="function">
       <type>bool</type>
-      <name>health_store_hrv_sampling</name>
-      <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>gab79c3a58fb2df070dbd4e0abcce41a22</anchor>
-      <arglist>(void)</arglist>
-    </member>
-    <member kind="function">
-      <type>bool</type>
       <name>health_store_hrv_measuring</name>
       <anchorfile>group__lib__stores.html</anchorfile>
       <anchor>ga847895390fe76e993bc34ea4f2202a59</anchor>
@@ -8174,6 +8382,13 @@
       <anchorfile>group__lib__stores.html</anchorfile>
       <anchor>ga4ae6d44d0ab68b09306d57bae82eae77</anchor>
       <arglist>(void)</arglist>
+    </member>
+    <member kind="function">
+      <type>int</type>
+      <name>health_store_hrv_shown</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>gabd07da3d438a88744923b2abba570948</anchor>
+      <arglist>(HrvCount count, char *after, size_t n)</arglist>
     </member>
     <member kind="function">
       <type>bool</type>
@@ -8279,7 +8494,7 @@
     <filename>location__store_8c.html</filename>
     <includes id="location__store_8h" name="location_store.h" local="yes" import="no" module="no" objc="no">io/stores/location_store.h</includes>
     <includes id="store__persist_8h" name="store_persist.h" local="yes" import="no" module="no" objc="no">io/stores/store_persist.h</includes>
-    <includes id="appmessage_8h" name="appmessage.h" local="yes" import="no" module="no" objc="no">io/appmessage/appmessage.h</includes>
+    <includes id="appmessage__stores_8h" name="appmessage_stores.h" local="yes" import="no" module="no" objc="no">io/appmessage/appmessage_stores.h</includes>
     <includes id="coords_8h" name="coords.h" local="yes" import="no" module="no" objc="no">wire/coords.h</includes>
     <includes id="cstring__fit_8h" name="cstring_fit.h" local="yes" import="no" module="no" objc="no">text/cstring_fit.h</includes>
     <class kind="struct">[struct].s_state</class>
@@ -8408,7 +8623,7 @@
     <path>src/c/pebble/io/stores/</path>
     <filename>music__store_8c.html</filename>
     <includes id="music__store_8h" name="music_store.h" local="yes" import="no" module="no" objc="no">io/stores/music_store.h</includes>
-    <includes id="appmessage_8h" name="appmessage.h" local="yes" import="no" module="no" objc="no">io/appmessage/appmessage.h</includes>
+    <includes id="appmessage__stores_8h" name="appmessage_stores.h" local="yes" import="no" module="no" objc="no">io/appmessage/appmessage_stores.h</includes>
     <includes id="appmessage__features_8h" name="appmessage_features.h" local="yes" import="no" module="no" objc="no">io/appmessage/appmessage_features.h</includes>
     <includes id="store__fetch_8h" name="store_fetch.h" local="yes" import="no" module="no" objc="no">io/stores/store_fetch.h</includes>
     <includes id="system__store_8h" name="system_store.h" local="yes" import="no" module="no" objc="no">io/stores/system_store.h</includes>
@@ -8554,7 +8769,7 @@
     <path>src/c/pebble/io/stores/</path>
     <filename>phone__store_8c.html</filename>
     <includes id="phone__store_8h" name="phone_store.h" local="yes" import="no" module="no" objc="no">io/stores/phone_store.h</includes>
-    <includes id="appmessage_8h" name="appmessage.h" local="yes" import="no" module="no" objc="no">io/appmessage/appmessage.h</includes>
+    <includes id="appmessage__stores_8h" name="appmessage_stores.h" local="yes" import="no" module="no" objc="no">io/appmessage/appmessage_stores.h</includes>
     <includes id="appmessage__features_8h" name="appmessage_features.h" local="yes" import="no" module="no" objc="no">io/appmessage/appmessage_features.h</includes>
     <includes id="store__fetch_8h" name="store_fetch.h" local="yes" import="no" module="no" objc="no">io/stores/store_fetch.h</includes>
     <includes id="system__store_8h" name="system_store.h" local="yes" import="no" module="no" objc="no">io/stores/system_store.h</includes>
@@ -8660,13 +8875,6 @@
     </member>
     <member kind="function">
       <type>void</type>
-      <name>quote_store_reconfigure</name>
-      <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>ga8c01c1499b88d3295e1d4e3ba64e7157</anchor>
-      <arglist>(QuoteStore *store, int poll_min, bool live)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
       <name>quote_store_take</name>
       <anchorfile>group__lib__stores.html</anchorfile>
       <anchor>gafad8b8616124093c6825c181935789b0</anchor>
@@ -8719,13 +8927,6 @@
     </member>
     <member kind="function">
       <type>void</type>
-      <name>quote_store_reconfigure</name>
-      <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>ga8c01c1499b88d3295e1d4e3ba64e7157</anchor>
-      <arglist>(QuoteStore *store, int poll_min, bool live)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
       <name>quote_store_take</name>
       <anchorfile>group__lib__stores.html</anchorfile>
       <anchor>gafad8b8616124093c6825c181935789b0</anchor>
@@ -8765,7 +8966,7 @@
     <path>src/c/pebble/io/stores/</path>
     <filename>readings__store_8c.html</filename>
     <includes id="readings__store_8h" name="readings_store.h" local="yes" import="no" module="no" objc="no">io/stores/readings_store.h</includes>
-    <includes id="appmessage_8h" name="appmessage.h" local="yes" import="no" module="no" objc="no">io/appmessage/appmessage.h</includes>
+    <includes id="appmessage__stores_8h" name="appmessage_stores.h" local="yes" import="no" module="no" objc="no">io/appmessage/appmessage_stores.h</includes>
     <includes id="appmessage__features_8h" name="appmessage_features.h" local="yes" import="no" module="no" objc="no">io/appmessage/appmessage_features.h</includes>
     <includes id="store__fetch_8h" name="store_fetch.h" local="yes" import="no" module="no" objc="no">io/stores/store_fetch.h</includes>
     <includes id="system__store_8h" name="system_store.h" local="yes" import="no" module="no" objc="no">io/stores/system_store.h</includes>
@@ -8883,7 +9084,7 @@
     <path>src/c/pebble/io/stores/</path>
     <filename>stock__store_8c.html</filename>
     <includes id="stock__store_8h" name="stock_store.h" local="yes" import="no" module="no" objc="no">io/stores/stock_store.h</includes>
-    <includes id="appmessage_8h" name="appmessage.h" local="yes" import="no" module="no" objc="no">io/appmessage/appmessage.h</includes>
+    <includes id="appmessage__stores_8h" name="appmessage_stores.h" local="yes" import="no" module="no" objc="no">io/appmessage/appmessage_stores.h</includes>
     <includes id="appmessage__features_8h" name="appmessage_features.h" local="yes" import="no" module="no" objc="no">io/appmessage/appmessage_features.h</includes>
     <includes id="quote__store_8h" name="quote_store.h" local="yes" import="no" module="no" objc="no">io/stores/quote_store.h</includes>
     <includes id="store__cadence_8h" name="store_cadence.h" local="yes" import="no" module="no" objc="no">io/stores/store_cadence.h</includes>
@@ -8923,13 +9124,6 @@
       <anchorfile>group__lib__stores.html</anchorfile>
       <anchor>gaec0631f8c075d9a6c76e2f6f386f3970</anchor>
       <arglist>(StockConfig cfg, const StockSeed *seed)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>stock_store_reconfigure</name>
-      <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>gaf5880da69fee6e18843b989032e67836</anchor>
-      <arglist>(StockConfig cfg)</arglist>
     </member>
     <member kind="function">
       <type>const StockStrip *</type>
@@ -8980,13 +9174,6 @@
       <anchorfile>group__lib__stores.html</anchorfile>
       <anchor>gaec0631f8c075d9a6c76e2f6f386f3970</anchor>
       <arglist>(StockConfig cfg, const StockSeed *seed)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>stock_store_reconfigure</name>
-      <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>gaf5880da69fee6e18843b989032e67836</anchor>
-      <arglist>(StockConfig cfg)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -9085,11 +9272,11 @@
     <filename>store__fetch_8c.html</filename>
     <includes id="store__fetch_8h" name="store_fetch.h" local="yes" import="no" module="no" objc="no">io/stores/store_fetch.h</includes>
     <includes id="system__store_8h" name="system_store.h" local="yes" import="no" module="no" objc="no">io/stores/system_store.h</includes>
-    <member kind="function">
-      <type>void</type>
-      <name>store_fetch_fire</name>
-      <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>ga5f892bf9d70a4f44dbdd186ce95eaf12</anchor>
+    <member kind="function" static="yes">
+      <type>static void</type>
+      <name>fetch_fire</name>
+      <anchorfile>store__fetch_8c.html</anchorfile>
+      <anchor>af8bc258ccfa63dd8d7a8d372326b696e</anchor>
       <arglist>(void *data)</arglist>
     </member>
     <member kind="function">
@@ -9126,13 +9313,6 @@
       <anchorfile>group__lib__stores.html</anchorfile>
       <anchor>gab0e39f35c438d27685e759973a271790</anchor>
       <arglist>(StoreFetch *fetch, int poll_min, bool live, time_t now)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>store_fetch_reconfigure</name>
-      <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>ga3baeb7249495a37edb88ef463ba8d904</anchor>
-      <arglist>(StoreFetch *fetch, int poll_min, bool live, time_t now, bool empty)</arglist>
     </member>
   </compound>
   <compound kind="file">
@@ -9143,13 +9323,6 @@
     <class kind="struct">StoreFetch</class>
     <member kind="function">
       <type>void</type>
-      <name>store_fetch_fire</name>
-      <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>ga5f892bf9d70a4f44dbdd186ce95eaf12</anchor>
-      <arglist>(void *data)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
       <name>store_fetch_stop</name>
       <anchorfile>group__lib__stores.html</anchorfile>
       <anchor>ga01742f5fe91b9b4c089f9540e5c6a10f</anchor>
@@ -9182,13 +9355,6 @@
       <anchorfile>group__lib__stores.html</anchorfile>
       <anchor>gab0e39f35c438d27685e759973a271790</anchor>
       <arglist>(StoreFetch *fetch, int poll_min, bool live, time_t now)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>store_fetch_reconfigure</name>
-      <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>ga3baeb7249495a37edb88ef463ba8d904</anchor>
-      <arglist>(StoreFetch *fetch, int poll_min, bool live, time_t now, bool empty)</arglist>
     </member>
   </compound>
   <compound kind="file">
@@ -9348,19 +9514,11 @@
     <path>src/c/pebble/io/stores/</path>
     <filename>store__poll_8c.html</filename>
     <includes id="store__poll_8h" name="store_poll.h" local="yes" import="no" module="no" objc="no">io/stores/store_poll.h</includes>
-    <includes id="store__live_8h" name="store_live.h" local="yes" import="no" module="no" objc="no">io/store_live.h</includes>
     <member kind="function">
       <type>bool</type>
       <name>store_poll_start</name>
       <anchorfile>group__lib__stores.html</anchorfile>
       <anchor>ga9d6ab580b20298f18c6243bcff7dbfb1</anchor>
-      <arglist>(StorePoll *poll, int poll_min, bool live, time_t now)</arglist>
-    </member>
-    <member kind="function">
-      <type>bool</type>
-      <name>store_poll_set</name>
-      <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>ga30b8b33c3204c012230afe0eb9e8d594</anchor>
       <arglist>(StorePoll *poll, int poll_min, bool live, time_t now)</arglist>
     </member>
     <member kind="function">
@@ -9409,13 +9567,6 @@
       <name>store_poll_start</name>
       <anchorfile>group__lib__stores.html</anchorfile>
       <anchor>ga9d6ab580b20298f18c6243bcff7dbfb1</anchor>
-      <arglist>(StorePoll *poll, int poll_min, bool live, time_t now)</arglist>
-    </member>
-    <member kind="function">
-      <type>bool</type>
-      <name>store_poll_set</name>
-      <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>ga30b8b33c3204c012230afe0eb9e8d594</anchor>
       <arglist>(StorePoll *poll, int poll_min, bool live, time_t now)</arglist>
     </member>
     <member kind="function">
@@ -9509,13 +9660,6 @@
     </member>
     <member kind="function">
       <type>void</type>
-      <name>system_store_on_reconnect</name>
-      <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>gaa29b6900ac64eda8dfb6dd8918ef531b</anchor>
-      <arglist>(void(*cb)(void))</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
       <name>system_store_init</name>
       <anchorfile>group__lib__stores.html</anchorfile>
       <anchor>ga98c417e24d8488baa2bb33e39155a3e7</anchor>
@@ -9591,13 +9735,6 @@
       <anchor>a31b5ed7b8b45ba3b1d0ae0689ab31747</anchor>
       <arglist></arglist>
     </member>
-    <member kind="variable" static="yes">
-      <type>static void(*)</type>
-      <name>s_reconnect</name>
-      <anchorfile>system__store_8c.html</anchorfile>
-      <anchor>aa5f439ff5804491818cbb8d665f2b0f4</anchor>
-      <arglist>(void)</arglist>
-    </member>
   </compound>
   <compound kind="file">
     <name>system_store.h</name>
@@ -9607,65 +9744,16 @@
     <class kind="struct">SystemSeed</class>
     <member kind="define">
       <type>#define</type>
-      <name>SYSTEM_STORE_LISTENS_PHONE</name>
+      <name>SYSTEM_STORE_LINK_LISTENERS</name>
       <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>ga81426744fd8e4b25e4b1e746e01a86cd</anchor>
+      <anchor>ga044906e8d85678918c89df0b7a7c186e</anchor>
       <arglist></arglist>
     </member>
     <member kind="define">
       <type>#define</type>
-      <name>SYSTEM_STORE_LISTENS_MUSIC</name>
+      <name>SYSTEM_STORE_LINK_LISTENERS_MAX</name>
       <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>gafb83e889fc10f054eb75c665b53d6de1</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>SYSTEM_STORE_LISTENS_WEATHER</name>
-      <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>gace98b5387157ba1fff930f53eb50f64a</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>SYSTEM_STORE_LISTENS_STOCK</name>
-      <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>ga672425a165fced37d075b3139367469f</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>SYSTEM_STORE_LISTENS_CALENDAR</name>
-      <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>ga5bc539bc0d11cc025e1a2af0b1c950b1</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>SYSTEM_STORE_LISTENS_CRYPTO</name>
-      <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>gaebc438db30ac5119e40e68f6c9c1379f</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>SYSTEM_STORE_LISTENS_READINGS</name>
-      <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>gae5a51447fc9d3f012e2e4c740996ff30</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>SYSTEM_STORE_LINK_LISTENER_COUNT</name>
-      <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>ga3b630fdde16d8d25ef3e24c50021837d</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>SYSTEM_STORE_LINK_LISTENER_SLOTS</name>
-      <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>ga6289cea1d412d1482a2e5f5dff987a58</anchor>
+      <anchor>ga24d96da396a63cf88dcbe38cbc7cb537</anchor>
       <arglist></arglist>
     </member>
     <member kind="typedef">
@@ -9698,10 +9786,17 @@
     </member>
     <member kind="function">
       <type>void</type>
-      <name>system_store_on_reconnect</name>
+      <name>system_store_add_link_listener</name>
       <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>gaa29b6900ac64eda8dfb6dd8918ef531b</anchor>
-      <arglist>(void(*cb)(void))</arglist>
+      <anchor>gab6bd1a154c1b6cf453699b736e932f2e</anchor>
+      <arglist>(void(*listener)(void))</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>system_store_remove_link_listener</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>ga6cfcac8a6dce58586e863b6ab36eb7d3</anchor>
+      <arglist>(void(*listener)(void))</arglist>
     </member>
     <member kind="function">
       <type>int</type>
@@ -9884,7 +9979,7 @@
     <path>src/c/pebble/io/stores/</path>
     <filename>weather__store_8c.html</filename>
     <includes id="weather__store_8h" name="weather_store.h" local="yes" import="no" module="no" objc="no">io/stores/weather_store.h</includes>
-    <includes id="appmessage_8h" name="appmessage.h" local="yes" import="no" module="no" objc="no">io/appmessage/appmessage.h</includes>
+    <includes id="appmessage__stores_8h" name="appmessage_stores.h" local="yes" import="no" module="no" objc="no">io/appmessage/appmessage_stores.h</includes>
     <includes id="store__cadence_8h" name="store_cadence.h" local="yes" import="no" module="no" objc="no">io/stores/store_cadence.h</includes>
     <includes id="store__persist_8h" name="store_persist.h" local="yes" import="no" module="no" objc="no">io/stores/store_persist.h</includes>
     <includes id="store__fetch_8h" name="store_fetch.h" local="yes" import="no" module="no" objc="no">io/stores/store_fetch.h</includes>
@@ -9996,13 +10091,6 @@
       <anchorfile>group__lib__stores.html</anchorfile>
       <anchor>ga49a92d34f22c2bb81f54084b02215709</anchor>
       <arglist>(WeatherConfig cfg, const WeatherSeed *seed)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>weather_store_reconfigure</name>
-      <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>ga2af1e0b42fd91db04b7bf0e358f80a85</anchor>
-      <arglist>(WeatherConfig cfg)</arglist>
     </member>
     <member kind="function">
       <type>int</type>
@@ -10238,13 +10326,6 @@
     </member>
     <member kind="function">
       <type>void</type>
-      <name>weather_store_reconfigure</name>
-      <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>ga2af1e0b42fd91db04b7bf0e358f80a85</anchor>
-      <arglist>(WeatherConfig cfg)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
       <name>weather_store_subscribe</name>
       <anchorfile>group__lib__stores.html</anchorfile>
       <anchor>ga40fd78d1cab03532c37b131b1c2a9111</anchor>
@@ -10441,6 +10522,108 @@
       <anchorfile>log_8h.html</anchorfile>
       <anchor>a984779ffdd3e10daa7f4af0b2d40c8f4</anchor>
       <arglist>(level,...)</arglist>
+    </member>
+  </compound>
+  <compound kind="file">
+    <name>role_switch.c</name>
+    <path>src/c/pebble/system/role/</path>
+    <filename>role__switch_8c.html</filename>
+    <includes id="role__switch_8h" name="role_switch.h" local="yes" import="no" module="no" objc="no">system/role/role_switch.h</includes>
+    <includes id="time__store_8h" name="time_store.h" local="yes" import="no" module="no" objc="no">io/stores/time_store.h</includes>
+    <includes id="weather__store_8h" name="weather_store.h" local="yes" import="no" module="no" objc="no">io/stores/weather_store.h</includes>
+    <member kind="function">
+      <type>bool</type>
+      <name>role_switch_sync</name>
+      <anchorfile>group__lib__system.html</anchorfile>
+      <anchor>ga5edb45726fda3276560eafcfbbd5fdf3</anchor>
+      <arglist>(const RoleSchedule *schedule, bool night_set, bool quiet_set)</arglist>
+    </member>
+    <member kind="function">
+      <type>Role</type>
+      <name>role_switch_role</name>
+      <anchorfile>group__lib__system.html</anchorfile>
+      <anchor>gad467aeff69d3041b59586643e8c0f317</anchor>
+      <arglist>(void)</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>role_switch_quiet_moved</name>
+      <anchorfile>group__lib__system.html</anchorfile>
+      <anchor>ga4a9de82ac5eb60a71308e22ee629787d</anchor>
+      <arglist>(void)</arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static Role</type>
+      <name>s_role</name>
+      <anchorfile>role__switch_8c.html</anchorfile>
+      <anchor>a5b8b7bc79f58a23c8325980a8956dcfd</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static bool</type>
+      <name>s_quiet_on</name>
+      <anchorfile>role__switch_8c.html</anchorfile>
+      <anchor>aad7c2ef2dba3f89b07fd5c5fe57604ff</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static bool</type>
+      <name>s_quiet_moved</name>
+      <anchorfile>role__switch_8c.html</anchorfile>
+      <anchor>ac285b593847c42c745548e7962726aa7</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="file">
+    <name>role_switch.h</name>
+    <path>src/c/pebble/system/role/</path>
+    <filename>role__switch_8h.html</filename>
+    <includes id="nightsched_8h" name="nightsched.h" local="yes" import="no" module="no" objc="no">clock/nightsched.h</includes>
+    <includes id="role_8h" name="role.h" local="yes" import="no" module="no" objc="no">role/role.h</includes>
+    <includes id="settings_8h" name="settings.h" local="yes" import="no" module="no" objc="no">system/settings/settings.h</includes>
+    <includes id="settings__catalog_8h" name="settings_catalog.h" local="yes" import="no" module="no" objc="no">system/settings/settings_catalog.h</includes>
+    <class kind="struct">RoleSchedule</class>
+    <member kind="define">
+      <type>#define</type>
+      <name>ROLE_SCHEDULE_STEPS</name>
+      <anchorfile>group__lib__system.html</anchorfile>
+      <anchor>gacb76d5ec5ed8b0fe47a828de78b558a4</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>ROLE_SCHEDULE_STEP_MIN</name>
+      <anchorfile>group__lib__system.html</anchorfile>
+      <anchor>gae96841b9a8df1b207edd1ff57ec7aff7</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>ROLE_SCHEDULE_FIELDS</name>
+      <anchorfile>group__lib__system.html</anchorfile>
+      <anchor>ga4781694c7666abac715b1b8d74150838</anchor>
+      <arglist>(owner, member, mode_key, start_key, end_key)</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>role_switch_sync</name>
+      <anchorfile>group__lib__system.html</anchorfile>
+      <anchor>ga5edb45726fda3276560eafcfbbd5fdf3</anchor>
+      <arglist>(const RoleSchedule *schedule, bool night_set, bool quiet_set)</arglist>
+    </member>
+    <member kind="function">
+      <type>Role</type>
+      <name>role_switch_role</name>
+      <anchorfile>group__lib__system.html</anchorfile>
+      <anchor>gad467aeff69d3041b59586643e8c0f317</anchor>
+      <arglist>(void)</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>role_switch_quiet_moved</name>
+      <anchorfile>group__lib__system.html</anchorfile>
+      <anchor>ga4a9de82ac5eb60a71308e22ee629787d</anchor>
+      <arglist>(void)</arglist>
     </member>
   </compound>
   <compound kind="file">
@@ -11296,6 +11479,8 @@
     <includes id="settings_8h" name="settings.h" local="yes" import="no" module="no" objc="no">system/settings/settings.h</includes>
     <includes id="setting__values_8h" name="setting_values.h" local="yes" import="no" module="no" objc="no">system/settings/setting_values.h</includes>
     <includes id="goals_8h" name="goals.h" local="yes" import="no" module="no" objc="no">health/goals.h</includes>
+    <includes id="hrv__choices_8h" name="hrv_choices.h" local="yes" import="no" module="no" objc="no">health/hrv_choices.h</includes>
+    <includes id="hrv__log_8h" name="hrv_log.h" local="yes" import="no" module="no" objc="no">health/hrv_log.h</includes>
     <member kind="define">
       <type>#define</type>
       <name>SETTINGS_COUNT</name>
@@ -11470,6 +11655,13 @@
       <anchorfile>group__lib__settings.html</anchorfile>
       <anchor>ga3e95bc017b7c63614d9c7c2a353eae3d</anchor>
       <arglist>(blob, member)</arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>HRV_SETTINGS_FIELDS</name>
+      <anchorfile>group__lib__settings.html</anchorfile>
+      <anchor>ga16ef4163bc644b86e7c1d1ac6eb740ab</anchor>
+      <arglist>(owner, member)</arglist>
     </member>
   </compound>
   <compound kind="file">
@@ -12009,6 +12201,27 @@
     <includes id="engine_8h" name="engine.h" local="yes" import="no" module="no" objc="no">ui/engine/engine.h</includes>
     <includes id="cstring__fit_8h" name="cstring_fit.h" local="yes" import="no" module="no" objc="no">text/cstring_fit.h</includes>
     <includes id="paint__area_8h" name="paint_area.h" local="yes" import="no" module="no" objc="no">ui/paint_area.h</includes>
+    <member kind="function" static="yes">
+      <type>static TextLayer *</type>
+      <name>zone_make_layer</name>
+      <anchorfile>engine_8c.html</anchorfile>
+      <anchor>a3c69cb8a64e6a6d4816132cad1fe7a79</anchor>
+      <arglist>(Layer *parent, const Zone *zone)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static int</type>
+      <name>text_width</name>
+      <anchorfile>engine_8c.html</anchorfile>
+      <anchor>a0ea4a7818cf122b46d82952aa93168b7</anchor>
+      <arglist>(const char *text, GFont font, GTextAlignment align)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static void</type>
+      <name>zone_set_text_fit</name>
+      <anchorfile>engine_8c.html</anchorfile>
+      <anchor>af2c6a247fc1fb96778041fdad59971e8</anchor>
+      <arglist>(TextLayer *layer, const Zone *zone, const char *text)</arglist>
+    </member>
     <member kind="function" static="yes">
       <type>static PaintArea</type>
       <name>area_of</name>
@@ -12696,6 +12909,50 @@
     </member>
   </compound>
   <compound kind="file">
+    <name>readings_fields.c</name>
+    <path>src/c/pebble/ui/</path>
+    <filename>readings__fields_8c.html</filename>
+    <includes id="readings__fields_8h" name="readings_fields.h" local="yes" import="no" module="no" objc="no">ui/readings_fields.h</includes>
+    <includes id="readings__store_8h" name="readings_store.h" local="yes" import="no" module="no" objc="no">io/stores/readings_store.h</includes>
+    <includes id="settings_8h" name="settings.h" local="yes" import="no" module="no" objc="no">system/settings/settings.h</includes>
+    <includes id="readouts_8h" name="readouts.h" local="yes" import="no" module="no" objc="no">ui/readouts.h</includes>
+    <member kind="function" static="yes">
+      <type>static void</type>
+      <name>field_read</name>
+      <anchorfile>readings__fields_8c.html</anchorfile>
+      <anchor>ab3c1bc44b09b14d1d5757979c8c87c23</anchor>
+      <arglist>(uint8_t slot, ReadingsField *field)</arglist>
+    </member>
+    <member kind="function">
+      <type>int</type>
+      <name>readings_panel_fields</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>gad348e832fa78f2ba9ef10d19f4b22459</anchor>
+      <arglist>(uint8_t number, int room, ReadingsPanelPlace *place, ReadingsField fields[READINGS_PANEL_FIELDS_MAX])</arglist>
+    </member>
+  </compound>
+  <compound kind="file">
+    <name>readings_fields.h</name>
+    <path>src/c/pebble/ui/</path>
+    <filename>readings__fields_8h.html</filename>
+    <includes id="readings__panels_8h" name="readings_panels.h" local="yes" import="no" module="no" objc="no">wire/readings_panels.h</includes>
+    <class kind="struct">ReadingsField</class>
+    <member kind="define">
+      <type>#define</type>
+      <name>READINGS_FIELD_VALUE_LEN</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>ga469d3ffa29b39039f9ee3acbbded63d0</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="function">
+      <type>int</type>
+      <name>readings_panel_fields</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>gad348e832fa78f2ba9ef10d19f4b22459</anchor>
+      <arglist>(uint8_t number, int room, ReadingsPanelPlace *place, ReadingsField fields[READINGS_PANEL_FIELDS_MAX])</arglist>
+    </member>
+  </compound>
+  <compound kind="file">
     <name>readouts.c</name>
     <path>src/c/pebble/ui/</path>
     <filename>readouts_8c.html</filename>
@@ -12723,18 +12980,11 @@
       <anchor>gab5f1a09dd549eed8ea0973e29360a7f3</anchor>
       <arglist>(void)</arglist>
     </member>
-    <member kind="function">
-      <type>bool</type>
-      <name>readout_date_day_first</name>
-      <anchorfile>group__lib__ui.html</anchorfile>
-      <anchor>ga03a6ae4fb3a993db28104efdaef51836</anchor>
-      <arglist>(void)</arglist>
-    </member>
-    <member kind="function">
-      <type>const char *</type>
-      <name>readout_moment</name>
-      <anchorfile>group__lib__ui.html</anchorfile>
-      <anchor>ga44e8f31126a1a23f0d32d6f111a060d4</anchor>
+    <member kind="function" static="yes">
+      <type>static const char *</type>
+      <name>moment_text</name>
+      <anchorfile>readouts_8c.html</anchorfile>
+      <anchor>a222cc502d2e12e86827c7eef11c8baae</anchor>
       <arglist>(char *out, size_t n, time_t at)</arglist>
     </member>
     <member kind="function">
@@ -12861,20 +13111,6 @@
       <anchorfile>group__lib__ui.html</anchorfile>
       <anchor>gab5f1a09dd549eed8ea0973e29360a7f3</anchor>
       <arglist>(void)</arglist>
-    </member>
-    <member kind="function">
-      <type>bool</type>
-      <name>readout_date_day_first</name>
-      <anchorfile>group__lib__ui.html</anchorfile>
-      <anchor>ga03a6ae4fb3a993db28104efdaef51836</anchor>
-      <arglist>(void)</arglist>
-    </member>
-    <member kind="function">
-      <type>const char *</type>
-      <name>readout_moment</name>
-      <anchorfile>group__lib__ui.html</anchorfile>
-      <anchor>ga44e8f31126a1a23f0d32d6f111a060d4</anchor>
-      <arglist>(char *out, size_t n, time_t at)</arglist>
     </member>
     <member kind="function">
       <type>const char *</type>
@@ -13088,6 +13324,75 @@
     </member>
   </compound>
   <compound kind="file">
+    <name>screen_copy.c</name>
+    <path>src/c/pebble/ui/</path>
+    <filename>screen__copy_8c.html</filename>
+    <includes id="screen__copy_8h" name="screen_copy.h" local="yes" import="no" module="no" objc="no">ui/screen_copy.h</includes>
+    <includes id="pixel__runs_8h" name="pixel_runs.h" local="yes" import="no" module="no" objc="no">ui/pixel_runs.h</includes>
+    <member kind="function" static="yes">
+      <type>static bool</type>
+      <name>byte_a_pixel</name>
+      <anchorfile>screen__copy_8c.html</anchorfile>
+      <anchor>a6b7c07e4eb75ee2129c8f5576fba62eb</anchor>
+      <arglist>(GBitmap *fb)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static size_t</type>
+      <name>pack</name>
+      <anchorfile>screen__copy_8c.html</anchorfile>
+      <anchor>a4a461db74df3899ec52b1eaf910a9938</anchor>
+      <arglist>(GBitmap *fb, uint8_t *out)</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>screen_copy_keep</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>ga1dabb5758c1d821459894b12e7218d5b</anchor>
+      <arglist>(ScreenCopy *copy, GContext *ctx)</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>screen_copy_restore</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>ga2d2a852c5434428626fc259cfdcd7586</anchor>
+      <arglist>(const ScreenCopy *copy, GContext *ctx)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>screen_copy_drop</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>gaa8e27108fb179c2d812c48566504a6a7</anchor>
+      <arglist>(ScreenCopy *copy)</arglist>
+    </member>
+  </compound>
+  <compound kind="file">
+    <name>screen_copy.h</name>
+    <path>src/c/pebble/ui/</path>
+    <filename>screen__copy_8h.html</filename>
+    <class kind="struct">ScreenCopy</class>
+    <member kind="function">
+      <type>bool</type>
+      <name>screen_copy_keep</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>ga1dabb5758c1d821459894b12e7218d5b</anchor>
+      <arglist>(ScreenCopy *copy, GContext *ctx)</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>screen_copy_restore</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>ga2d2a852c5434428626fc259cfdcd7586</anchor>
+      <arglist>(const ScreenCopy *copy, GContext *ctx)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>screen_copy_drop</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>gaa8e27108fb179c2d812c48566504a6a7</anchor>
+      <arglist>(ScreenCopy *copy)</arglist>
+    </member>
+  </compound>
+  <compound kind="file">
     <name>icons.c</name>
     <path>src/c/pebble/ui/weather/</path>
     <filename>icons_8c.html</filename>
@@ -13153,52 +13458,11 @@
     </member>
   </compound>
   <compound kind="file">
-    <name>zone.c</name>
-    <path>src/c/pebble/ui/</path>
-    <filename>zone_8c.html</filename>
-    <includes id="zone_8h" name="zone.h" local="yes" import="no" module="no" objc="no">ui/zone.h</includes>
-    <member kind="function">
-      <type>TextLayer *</type>
-      <name>zone_make_layer</name>
-      <anchorfile>group__lib__ui.html</anchorfile>
-      <anchor>ga43295bc3eba00fc026a19f6533e2533b</anchor>
-      <arglist>(Layer *parent, const Zone *zone)</arglist>
-    </member>
-    <member kind="function" static="yes">
-      <type>static int</type>
-      <name>text_width</name>
-      <anchorfile>zone_8c.html</anchorfile>
-      <anchor>a0ea4a7818cf122b46d82952aa93168b7</anchor>
-      <arglist>(const char *text, GFont font, GTextAlignment align)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>zone_set_text_fit</name>
-      <anchorfile>group__lib__ui.html</anchorfile>
-      <anchor>ga9caa8b2be1e2c9459049c7e6a37d8f7b</anchor>
-      <arglist>(TextLayer *layer, const Zone *zone, const char *text)</arglist>
-    </member>
-  </compound>
-  <compound kind="file">
     <name>zone.h</name>
     <path>src/c/pebble/ui/</path>
     <filename>zone_8h.html</filename>
     <includes id="fonts_8h" name="fonts.h" local="yes" import="no" module="no" objc="no">ui/fonts.h</includes>
     <class kind="struct">Zone</class>
-    <member kind="function">
-      <type>TextLayer *</type>
-      <name>zone_make_layer</name>
-      <anchorfile>group__lib__ui.html</anchorfile>
-      <anchor>ga43295bc3eba00fc026a19f6533e2533b</anchor>
-      <arglist>(Layer *parent, const Zone *zone)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>zone_set_text_fit</name>
-      <anchorfile>group__lib__ui.html</anchorfile>
-      <anchor>ga9caa8b2be1e2c9459049c7e6a37d8f7b</anchor>
-      <arglist>(TextLayer *layer, const Zone *zone, const char *text)</arglist>
-    </member>
   </compound>
   <compound kind="file">
     <name>dev_config.c</name>
@@ -13713,62 +13977,6 @@
     <name>[struct].s_state</name>
     <filename>struct_0fstruct_0e_8s__state.html</filename>
     <member kind="variable">
-      <type>uint8_t</type>
-      <name>tag</name>
-      <anchorfile>struct_0fstruct_0e_8s__state.html</anchorfile>
-      <anchor>a6b42b043dd8aa439301e3ef7f088d97e</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>char</type>
-      <name>lat</name>
-      <anchorfile>struct_0fstruct_0e_8s__state.html</anchorfile>
-      <anchor>a49d22b97f22f8f3b5f52e9c3f5320abd</anchor>
-      <arglist>[20]</arglist>
-    </member>
-    <member kind="variable">
-      <type>char</type>
-      <name>lon</name>
-      <anchorfile>struct_0fstruct_0e_8s__state.html</anchorfile>
-      <anchor>ab9a6be89c66daedb8c2c8cf463e543e9</anchor>
-      <arglist>[20]</arglist>
-    </member>
-    <member kind="variable">
-      <type>CalendarStrip</type>
-      <name>strip</name>
-      <anchorfile>struct_0fstruct_0e_8s__state.html</anchorfile>
-      <anchor>a159cde20b06213ce3c284be791802f9d</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>time_t</type>
-      <name>last_sync</name>
-      <anchorfile>struct_0fstruct_0e_8s__state.html</anchorfile>
-      <anchor>a76fab064443fccad957cca54b5bf2c27</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>int</type>
-      <name>battery_level</name>
-      <anchorfile>struct_0fstruct_0e_8s__state.html</anchorfile>
-      <anchor>a5342d9c4d055ae70b79f91132fa02d4b</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>bool</type>
-      <name>charging</name>
-      <anchorfile>struct_0fstruct_0e_8s__state.html</anchorfile>
-      <anchor>addc8e821b664e115fe20565aa835a42d</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>LinkState</type>
-      <name>link</name>
-      <anchorfile>struct_0fstruct_0e_8s__state.html</anchorfile>
-      <anchor>a21ac9c99ae8ee34bcc3bc028d7e10495</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
       <type>int</type>
       <name>hr</name>
       <anchorfile>struct_0fstruct_0e_8s__state.html</anchorfile>
@@ -13808,6 +14016,62 @@
       <name>distance_m</name>
       <anchorfile>struct_0fstruct_0e_8s__state.html</anchorfile>
       <anchor>a6bae943d352d4ea4b1a3f3085e626110</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>CalendarStrip</type>
+      <name>strip</name>
+      <anchorfile>struct_0fstruct_0e_8s__state.html</anchorfile>
+      <anchor>a159cde20b06213ce3c284be791802f9d</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>time_t</type>
+      <name>last_sync</name>
+      <anchorfile>struct_0fstruct_0e_8s__state.html</anchorfile>
+      <anchor>a76fab064443fccad957cca54b5bf2c27</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>uint8_t</type>
+      <name>tag</name>
+      <anchorfile>struct_0fstruct_0e_8s__state.html</anchorfile>
+      <anchor>a6b42b043dd8aa439301e3ef7f088d97e</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>char</type>
+      <name>lat</name>
+      <anchorfile>struct_0fstruct_0e_8s__state.html</anchorfile>
+      <anchor>a49d22b97f22f8f3b5f52e9c3f5320abd</anchor>
+      <arglist>[20]</arglist>
+    </member>
+    <member kind="variable">
+      <type>char</type>
+      <name>lon</name>
+      <anchorfile>struct_0fstruct_0e_8s__state.html</anchorfile>
+      <anchor>ab9a6be89c66daedb8c2c8cf463e543e9</anchor>
+      <arglist>[20]</arglist>
+    </member>
+    <member kind="variable">
+      <type>int</type>
+      <name>battery_level</name>
+      <anchorfile>struct_0fstruct_0e_8s__state.html</anchorfile>
+      <anchor>a5342d9c4d055ae70b79f91132fa02d4b</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>bool</type>
+      <name>charging</name>
+      <anchorfile>struct_0fstruct_0e_8s__state.html</anchorfile>
+      <anchor>addc8e821b664e115fe20565aa835a42d</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>LinkState</type>
+      <name>link</name>
+      <anchorfile>struct_0fstruct_0e_8s__state.html</anchorfile>
+      <anchor>a21ac9c99ae8ee34bcc3bc028d7e10495</anchor>
       <arglist></arglist>
     </member>
   </compound>
@@ -14633,59 +14897,10 @@
       <arglist></arglist>
     </member>
     <member kind="variable">
-      <type>uint16_t</type>
-      <name>hrv_period_sec</name>
+      <type>HrvConfig</type>
+      <name>hrv</name>
       <anchorfile>structHealthConfig.html</anchorfile>
-      <anchor>a8e637a9018d8e8c9d8e295a20e1bde3e</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>uint16_t</type>
-      <name>hrv_still_mg</name>
-      <anchorfile>structHealthConfig.html</anchorfile>
-      <anchor>acfebb54de2a823338599ea012e461f7e</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>uint16_t</type>
-      <name>hrv_walk_steps</name>
-      <anchorfile>structHealthConfig.html</anchorfile>
-      <anchor>a72ae3b5cbca33403651ac580b74a73bc</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>uint16_t</type>
-      <name>hrv_settle_gaps</name>
-      <anchorfile>structHealthConfig.html</anchorfile>
-      <anchor>a0731ff79f359c3332e041cdad2a567c9</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>HrvCount</type>
-      <name>hrv_count</name>
-      <anchorfile>structHealthConfig.html</anchorfile>
-      <anchor>ada15ad269a3134ff2ebb721a1c2aeef1</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>bool</type>
-      <name>hrv_keep_all</name>
-      <anchorfile>structHealthConfig.html</anchorfile>
-      <anchor>ada28d8d02cd0dfb04fc8852e9707aa34</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>bool</type>
-      <name>hrv_live_redraw</name>
-      <anchorfile>structHealthConfig.html</anchorfile>
-      <anchor>a061a4b722de6578616ce05af73b2a9a5</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>uint32_t</type>
-      <name>hrv_persist_key</name>
-      <anchorfile>structHealthConfig.html</anchorfile>
-      <anchor>aab37c71e8400eb25e7187131ca40bf20</anchor>
+      <anchor>aaa7c31797d73d9cff29d598e734a5b4c</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
@@ -14963,6 +15178,66 @@
     </member>
   </compound>
   <compound kind="struct">
+    <name>HrvConfig</name>
+    <filename>structHrvConfig.html</filename>
+    <member kind="variable">
+      <type>uint16_t</type>
+      <name>period_sec</name>
+      <anchorfile>structHrvConfig.html</anchorfile>
+      <anchor>a013d919c1ffdf1aceb6fbc3fe52d54ab</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>uint16_t</type>
+      <name>still_mg</name>
+      <anchorfile>structHrvConfig.html</anchorfile>
+      <anchor>a5efcd95e4b99107b572d638910c350d1</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>uint16_t</type>
+      <name>walk_steps</name>
+      <anchorfile>structHrvConfig.html</anchorfile>
+      <anchor>a3641ae8a7984af3e8d5a8581edb4a08d</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>uint16_t</type>
+      <name>settle_gaps</name>
+      <anchorfile>structHrvConfig.html</anchorfile>
+      <anchor>a46d5517ab24cae5baed36f08b9509c56</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>HrvCount</type>
+      <name>count</name>
+      <anchorfile>structHrvConfig.html</anchorfile>
+      <anchor>a717e8a4e1c7df73262e871d013e28c3e</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>bool</type>
+      <name>keep_all</name>
+      <anchorfile>structHrvConfig.html</anchorfile>
+      <anchor>a94540f67583c8789dc5b8435a31899d0</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>bool</type>
+      <name>live_redraw</name>
+      <anchorfile>structHrvConfig.html</anchorfile>
+      <anchor>ab2a96dcc32039c7e33ac7e5b7d953a35</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>uint32_t</type>
+      <name>persist_key</name>
+      <anchorfile>structHrvConfig.html</anchorfile>
+      <anchor>ae0397bf61c40b7d70493219dadc9b0d8</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="struct">
     <name>HrvLog</name>
     <filename>structHrvLog.html</filename>
     <member kind="variable">
@@ -15157,6 +15432,38 @@
       <name>log</name>
       <anchorfile>structHrvSaved.html</anchorfile>
       <anchor>a0724c369de7401a1acd54d5d05f67e52</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="struct">
+    <name>HrvSettings</name>
+    <filename>structHrvSettings.html</filename>
+    <member kind="variable">
+      <type>uint8_t</type>
+      <name>count</name>
+      <anchorfile>structHrvSettings.html</anchorfile>
+      <anchor>a4a5fec028f6ad90f01dd386c784dea0c</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>uint8_t</type>
+      <name>still</name>
+      <anchorfile>structHrvSettings.html</anchorfile>
+      <anchor>aacfee0ded87db8baf9db1e32930ab596</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>uint8_t</type>
+      <name>walk</name>
+      <anchorfile>structHrvSettings.html</anchorfile>
+      <anchor>a2a506e9b5efcb37b641e2675ae379e31</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>uint8_t</type>
+      <name>settle</name>
+      <anchorfile>structHrvSettings.html</anchorfile>
+      <anchor>a2949817fc694bfaffb60d272990f6f3a</anchor>
       <arglist></arglist>
     </member>
   </compound>
@@ -15792,6 +16099,73 @@
     </member>
   </compound>
   <compound kind="struct">
+    <name>ReadingsField</name>
+    <filename>structReadingsField.html</filename>
+    <member kind="variable">
+      <type>uint8_t</type>
+      <name>slot</name>
+      <anchorfile>structReadingsField.html</anchorfile>
+      <anchor>aee7f775ab758603e256080c57269f40a</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>uint8_t</type>
+      <name>kind</name>
+      <anchorfile>structReadingsField.html</anchorfile>
+      <anchor>a3619cefd87c9ffcff190bc2981b62bae</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>char</type>
+      <name>value</name>
+      <anchorfile>structReadingsField.html</anchorfile>
+      <anchor>a5f82e63d3e878cf4c08bb610e67a079c</anchor>
+      <arglist>[READINGS_FIELD_VALUE_LEN]</arglist>
+    </member>
+    <member kind="variable">
+      <type>const char *</type>
+      <name>unit</name>
+      <anchorfile>structReadingsField.html</anchorfile>
+      <anchor>a758c9f2b19f3e218f6100a4f47c9a968</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>int</type>
+      <name>gauge</name>
+      <anchorfile>structReadingsField.html</anchorfile>
+      <anchor>aeb998ff2588e824a0f7d3b59f514d4d4</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>char</type>
+      <name>of_line</name>
+      <anchorfile>structReadingsField.html</anchorfile>
+      <anchor>a513390cb288c8c59da2f1106b6da1b0f</anchor>
+      <arglist>[READINGS_NOTE_LEN]</arglist>
+    </member>
+    <member kind="variable">
+      <type>char</type>
+      <name>word</name>
+      <anchorfile>structReadingsField.html</anchorfile>
+      <anchor>a9093940065e1d435b3757441a87643ca</anchor>
+      <arglist>[READINGS_NOTE_LEN]</arglist>
+    </member>
+    <member kind="variable">
+      <type>const char *</type>
+      <name>label</name>
+      <anchorfile>structReadingsField.html</anchorfile>
+      <anchor>ad223691dba66c68828f495460010b54a</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>const char *</type>
+      <name>name</name>
+      <anchorfile>structReadingsField.html</anchorfile>
+      <anchor>a6004a702ae60a07cc8a7bc9db5a736ea</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="struct">
     <name>ReadingSlot</name>
     <filename>structReadingSlot.html</filename>
     <member kind="variable">
@@ -15906,6 +16280,24 @@
       <anchorfile>structReadingsPanels.html</anchorfile>
       <anchor>a7f5227e355b3fbd5ffed91ef0d5feba1</anchor>
       <arglist>[READINGS_PANELS_MAX]</arglist>
+    </member>
+  </compound>
+  <compound kind="struct">
+    <name>ReadingsPanelSlots</name>
+    <filename>structReadingsPanelSlots.html</filename>
+    <member kind="variable">
+      <type>uint16_t</type>
+      <name>mask</name>
+      <anchorfile>structReadingsPanelSlots.html</anchorfile>
+      <anchor>a2378229417796713a403721b1e0100e9</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>uint16_t</type>
+      <name>icons</name>
+      <anchorfile>structReadingsPanelSlots.html</anchorfile>
+      <anchor>a9374419d6d34ea471fdbc750b20c834f</anchor>
+      <arglist></arglist>
     </member>
   </compound>
   <compound kind="struct">
@@ -16076,6 +16468,52 @@
     </member>
   </compound>
   <compound kind="struct">
+    <name>RingSpot</name>
+    <filename>structRingSpot.html</filename>
+    <member kind="variable">
+      <type>int</type>
+      <name>x</name>
+      <anchorfile>structRingSpot.html</anchorfile>
+      <anchor>ae5af60a6b098ee4a06670d64010efc45</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>int</type>
+      <name>y</name>
+      <anchorfile>structRingSpot.html</anchorfile>
+      <anchor>a36619c05e54d5f082ed5414a9abc04e3</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>int32_t</type>
+      <name>up_x</name>
+      <anchorfile>structRingSpot.html</anchorfile>
+      <anchor>ac50ee50c727ce85d8cdc9cf6edafb015</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>int32_t</type>
+      <name>up_y</name>
+      <anchorfile>structRingSpot.html</anchorfile>
+      <anchor>adcb292cce5e8443b6031a1a5f0437845</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>int</type>
+      <name>size</name>
+      <anchorfile>structRingSpot.html</anchorfile>
+      <anchor>a5916b33746aaeb974325d3e309d6a49a</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>int</type>
+      <name>cap</name>
+      <anchorfile>structRingSpot.html</anchorfile>
+      <anchor>aefe1923097d5d2bfb3193320580a12ac</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="struct">
     <name>RingWord</name>
     <filename>structRingWord.html</filename>
     <member kind="variable">
@@ -16132,6 +16570,49 @@
       <name>wait</name>
       <anchorfile>structRingWord.html</anchorfile>
       <anchor>a900ba3b3b02dc16d829cde73f4126191</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="struct">
+    <name>RoleSchedule</name>
+    <filename>structRoleSchedule.html</filename>
+    <member kind="variable">
+      <type>uint8_t</type>
+      <name>mode</name>
+      <anchorfile>structRoleSchedule.html</anchorfile>
+      <anchor>afdfd46579b31aeb0fe01dc11ba81a545</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>uint8_t</type>
+      <name>start</name>
+      <anchorfile>structRoleSchedule.html</anchorfile>
+      <anchor>aa75c0f16cb52ceb39c3708dc354c9f2b</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>uint8_t</type>
+      <name>end</name>
+      <anchorfile>structRoleSchedule.html</anchorfile>
+      <anchor>ac0688c723518fd0c41beb6847bce0804</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="struct">
+    <name>ScreenCopy</name>
+    <filename>structScreenCopy.html</filename>
+    <member kind="variable">
+      <type>uint8_t *</type>
+      <name>runs</name>
+      <anchorfile>structScreenCopy.html</anchorfile>
+      <anchor>adddd197b4f3e5941948ffd20bbebf2ba</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>bool</type>
+      <name>no_room</name>
+      <anchorfile>structScreenCopy.html</anchorfile>
+      <anchor>ac61a767a82b60b011b271f33eb938bfc</anchor>
       <arglist></arglist>
     </member>
   </compound>
@@ -16466,13 +16947,6 @@
       <name>live</name>
       <anchorfile>structStorePoll.html</anchorfile>
       <anchor>ad96becb58ae977574a0b761caa011cb8</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>bool</type>
-      <name>pinned</name>
-      <anchorfile>structStorePoll.html</anchorfile>
-      <anchor>aba76cc6762ace5d4c5ceddfa7b919de1</anchor>
       <arglist></arglist>
     </member>
   </compound>
@@ -17408,12 +17882,16 @@
     <file path="src/c/core/health/">goals.c</file>
     <file path="src/c/core/health/">goals.h</file>
     <file path="src/c/core/health/">hr_day.h</file>
+    <file path="src/c/core/health/">hrv_choices.c</file>
+    <file path="src/c/core/health/">hrv_choices.h</file>
     <file path="src/c/core/health/">hrv_log.c</file>
     <file path="src/c/core/health/">hrv_log.h</file>
     <file path="src/c/core/health/">hrv_motion.c</file>
     <file path="src/c/core/health/">hrv_motion.h</file>
     <file path="src/c/core/health/">hrv_run.c</file>
     <file path="src/c/core/health/">hrv_run.h</file>
+    <file path="src/c/core/health/">hrv_shown.c</file>
+    <file path="src/c/core/health/">hrv_shown.h</file>
     <file path="src/c/core/health/">minute_window.c</file>
     <file path="src/c/core/health/">minute_window.h</file>
     <file path="src/c/core/health/">step_hours.c</file>
@@ -17422,7 +17900,6 @@
     <file path="src/c/core/io/">callback_list.c</file>
     <file path="src/c/core/io/">callback_list.h</file>
     <file path="src/c/core/io/">link_change.h</file>
-    <file path="src/c/core/io/">store_live.h</file>
     <file path="src/c/core/layout/">layout_string.c</file>
     <file path="src/c/core/layout/">layout_string.h</file>
     <file path="src/c/core/math/">pct.c</file>
@@ -17435,6 +17912,8 @@
     <file path="src/c/core/motion/">raise_look.h</file>
     <file path="src/c/core/role/">role.c</file>
     <file path="src/c/core/role/">role.h</file>
+    <file path="src/c/core/role/">setup_code.c</file>
+    <file path="src/c/core/role/">setup_code.h</file>
     <file path="src/c/core/settings/">preview.h</file>
     <file path="src/c/core/text/">cstring_fit.c</file>
     <file path="src/c/core/text/">cstring_fit.h</file>
@@ -17448,6 +17927,8 @@
     <file path="src/c/core/ui/">icon_pack.h</file>
     <file path="src/c/core/ui/">paint_area.c</file>
     <file path="src/c/core/ui/">paint_area.h</file>
+    <file path="src/c/core/ui/">pixel_runs.c</file>
+    <file path="src/c/core/ui/">pixel_runs.h</file>
     <file path="src/c/core/ui/">ring_letter.c</file>
     <file path="src/c/core/ui/">ring_letter.h</file>
     <file path="src/c/core/units/">distance.c</file>
@@ -17496,6 +17977,8 @@
     <class kind="struct">GoalLatch</class>
     <class kind="struct">HrHour</class>
     <class kind="struct">HrDay</class>
+    <class kind="struct">HrvSettings</class>
+    <class kind="struct">HrvConfig</class>
     <class kind="struct">HrvBurst</class>
     <class kind="struct">HrvLog</class>
     <class kind="struct">HrvMotion</class>
@@ -17508,6 +17991,7 @@
     <class kind="struct">PackedIcon</class>
     <class kind="struct">PaintArea</class>
     <class kind="struct">RingPoint</class>
+    <class kind="struct">RingSpot</class>
     <class kind="struct">RingLetter</class>
     <class kind="struct">RingCover</class>
     <class kind="struct">WeatherMessage</class>
@@ -17518,6 +18002,7 @@
     <class kind="struct">MusicTrack</class>
     <class kind="struct">ReadingsPanelPlace</class>
     <class kind="struct">ReadingsPanels</class>
+    <class kind="struct">ReadingsPanelSlots</class>
     <class kind="struct">ReadingSlot</class>
     <class kind="struct">ReadingIcon</class>
     <class kind="struct">StockSlot</class>
@@ -17644,6 +18129,27 @@
       <name>HR_DAY_HOURS</name>
       <anchorfile>group__lib__core.html</anchorfile>
       <anchor>gae3dd69cb6828ef994edacf5f710a0707</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>HRV_STILL_CHOICES</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga2e4a3a8b7c89be03201f7bcec8866633</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>HRV_WALK_CHOICES</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gabffb88b9f1bdf1a9183d0acbe4d1a983</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>HRV_SETTLE_CHOICES</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gaaa7efcce2fa2fb7c7b346a180a5f4986</anchor>
       <arglist></arglist>
     </member>
     <member kind="define">
@@ -17917,6 +18423,13 @@
       <name>RING_SUB_SHIFT</name>
       <anchorfile>group__lib__core.html</anchorfile>
       <anchor>gaddffd2b5bd8001f1b9ff7b39db9a8d6c</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>RING_TURN_ONE</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga16ade2f0f280ff2afc2380d95bcee7c7</anchor>
       <arglist></arglist>
     </member>
     <member kind="define">
@@ -19054,13 +19567,6 @@
     </member>
     <member kind="function">
       <type>int</type>
-      <name>timeband_pos</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>ga4d0f6578d1e429d7c77be357109a6989</anchor>
-      <arglist>(TimeBand band, int length, int minute_of_day)</arglist>
-    </member>
-    <member kind="function">
-      <type>int</type>
       <name>timeband_pos_offset</name>
       <anchorfile>group__lib__core.html</anchorfile>
       <anchor>ga464dfe5bbece0af2f5539d0616fd7643</anchor>
@@ -19205,6 +19711,34 @@
       <anchorfile>group__lib__core.html</anchorfile>
       <anchor>ga66d1f37711cadadbbcc9d15f90fef1cf</anchor>
       <arglist>(const HrDay *day, int *low, int *avg, int *high)</arglist>
+    </member>
+    <member kind="function">
+      <type>int</type>
+      <name>hrv_choice_still_mg</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga281f49336b39ea8e2930d08685ced03f</anchor>
+      <arglist>(uint8_t index)</arglist>
+    </member>
+    <member kind="function">
+      <type>int</type>
+      <name>hrv_choice_walk_steps</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gab1506acb505e178caeda4aaac3081785</anchor>
+      <arglist>(uint8_t index)</arglist>
+    </member>
+    <member kind="function">
+      <type>int</type>
+      <name>hrv_choice_settle_gaps</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gad665999158a0dd550e47f12b8a5d0ebb</anchor>
+      <arglist>(uint8_t index)</arglist>
+    </member>
+    <member kind="function">
+      <type>HrvConfig</type>
+      <name>hrv_config_from</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga3d0ac8fe412d61e81ca5617a9beac368</anchor>
+      <arglist>(HrvSettings picks)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -19368,6 +19902,20 @@
       <arglist>(uint16_t asked)</arglist>
     </member>
     <member kind="function">
+      <type>void</type>
+      <name>hrv_age_text</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga6b48c51188eadfd97109362b79f6e8db</anchor>
+      <arglist>(char *out, size_t n, uint32_t at_min, uint32_t now_min)</arglist>
+    </member>
+    <member kind="function">
+      <type>int</type>
+      <name>hrv_shown</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga4f7b3bca9e1d0dc1c77b8afcc4fc84a9</anchor>
+      <arglist>(const HrvLog *log, int current_ms, HrvCount count, uint32_t now_min, char *after, size_t n)</arglist>
+    </member>
+    <member kind="function">
       <type>int</type>
       <name>minute_window_first_slot</name>
       <anchorfile>group__lib__core.html</anchorfile>
@@ -19422,13 +19970,6 @@
       <anchorfile>group__lib__core.html</anchorfile>
       <anchor>gac9b21726fd911bc2a4498ef0472e0b02</anchor>
       <arglist>(LinkState *state, bool connected)</arglist>
-    </member>
-    <member kind="function" static="yes">
-      <type>static bool</type>
-      <name>store_live_after_reconfigure</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>ga827da9e4ea26a5bb3d4d3847921d2271</anchor>
-      <arglist>(bool live, bool pinned)</arglist>
     </member>
     <member kind="function">
       <type>int</type>
@@ -19527,6 +20068,20 @@
       <anchorfile>group__lib__core.html</anchorfile>
       <anchor>ga402c61aef6b17ca699ea0d42ebe1f1c8</anchor>
       <arglist>(bool quiet_on, bool quiet_set, bool night_on, bool night_set)</arglist>
+    </member>
+    <member kind="function">
+      <type>Role</type>
+      <name>role_now</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga8210d6d587cdd2b5cdd8013fe33a6831</anchor>
+      <arglist>(int mode, int now, int rise, int set, int fixed_start, int fixed_end, bool quiet_on, bool quiet_set, bool night_set)</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>setup_code_numbers</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga97845522524acfc9dce19e8047eda644</anchor>
+      <arglist>(const char **cursor, const int *limits, int count, char end, uint8_t *out)</arglist>
     </member>
     <member kind="function" static="yes">
       <type>static SettingsMessageKind</type>
@@ -19704,11 +20259,32 @@
       <arglist>(const PaintArea *frames, const PaintArea *changed, PaintArea *wipe, uint8_t count)</arglist>
     </member>
     <member kind="function">
+      <type>size_t</type>
+      <name>pixel_runs_pack</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga28301f45dc9e265011be80692f58fcf0</anchor>
+      <arglist>(const uint8_t *row, int width, uint8_t *out)</arglist>
+    </member>
+    <member kind="function">
+      <type>const uint8_t *</type>
+      <name>pixel_runs_unpack</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gaa83bd17996e755add72b64a40192b3fa</anchor>
+      <arglist>(const uint8_t *runs, uint8_t *row, int width)</arglist>
+    </member>
+    <member kind="function">
       <type>bool</type>
       <name>ring_letter_read</name>
       <anchorfile>group__lib__core.html</anchorfile>
       <anchor>gab22817af725be7ae9636f21c1e023bd2</anchor>
       <arglist>(const uint8_t *block, size_t length, RingLetter *out)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>ring_letter_place</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gad52ddfc610e1774737affd9fdcd1eac8</anchor>
+      <arglist>(const RingLetter *letter, RingSpot spot, RingPoint *placed)</arglist>
     </member>
     <member kind="function">
       <type>size_t</type>
@@ -19786,13 +20362,6 @@
       <anchorfile>group__lib__core.html</anchorfile>
       <anchor>gad6f91a09bcfc296da7c32fe552d9999b</anchor>
       <arglist>(int uv)</arglist>
-    </member>
-    <member kind="function">
-      <type>const char *</type>
-      <name>uv_band_name</name>
-      <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>ga807386d3788e5e0b340cc8dc8b361115</anchor>
-      <arglist>(UvBand band)</arglist>
     </member>
     <member kind="function">
       <type>const char *</type>
@@ -19900,11 +20469,39 @@
       <arglist>(const char *text, ReadingsPanels *out)</arglist>
     </member>
     <member kind="function">
-      <type>uint16_t</type>
-      <name>readings_panel_mask</name>
+      <type>int</type>
+      <name>readings_panel_shown</name>
       <anchorfile>group__lib__core.html</anchorfile>
-      <anchor>gabae505acaa5c9367d65b0fe4500213b5</anchor>
-      <arglist>(const ReadingsPanelPlace *panel)</arglist>
+      <anchor>gacd7dce68e8449f8bd5b4b06ea430d177</anchor>
+      <arglist>(const ReadingsPanelPlace *panel, int room)</arglist>
+    </member>
+    <member kind="function">
+      <type>const char *</type>
+      <name>readings_reason</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gad37b98a5818d9796e971cd5ed50a68b3</anchor>
+      <arglist>(uint8_t kind, bool complication)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>readings_note_split</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga49906dcdec32891d8107de5b5d818db7</anchor>
+      <arglist>(const char *note, char of_line[READINGS_NOTE_LEN], char word[READINGS_NOTE_LEN])</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>readings_panel_slots_add</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>ga6aeb0fad1447aa58629b8b5caa124558</anchor>
+      <arglist>(ReadingsPanelSlots *slots, const ReadingsPanelPlace *panel, int room, bool icon)</arglist>
+    </member>
+    <member kind="function">
+      <type>uint16_t</type>
+      <name>readings_panel_slots_iconless</name>
+      <anchorfile>group__lib__core.html</anchorfile>
+      <anchor>gae0716a257700d58bfe60caf472d2550f</anchor>
+      <arglist>(const ReadingsPanelSlots *slots)</arglist>
     </member>
     <member kind="function">
       <type>bool</type>
@@ -19998,6 +20595,7 @@
     <file path="src/c/pebble/io/appmessage/">appmessage.c</file>
     <file path="src/c/pebble/io/appmessage/">appmessage.h</file>
     <file path="src/c/pebble/io/appmessage/">appmessage_features.h</file>
+    <file path="src/c/pebble/io/appmessage/">appmessage_stores.h</file>
     <file path="src/c/pebble/io/">long_text.c</file>
     <file path="src/c/pebble/io/">long_text.h</file>
     <file path="src/c/pebble/io/">outbox_queue.h</file>
@@ -20060,6 +20658,13 @@
     </member>
     <member kind="typedef">
       <type>void(*)</type>
+      <name>SettingsChangedHandler</name>
+      <anchorfile>group__lib__io.html</anchorfile>
+      <anchor>gaa75e1339172964d75887a1c2b7b464fe</anchor>
+      <arglist>(bool time_or_date_changed)</arglist>
+    </member>
+    <member kind="typedef">
+      <type>void(*)</type>
       <name>WeatherHandler</name>
       <anchorfile>group__lib__io.html</anchorfile>
       <anchor>ga5e383acfcc7c48eb2dd8caac176bf5cb</anchor>
@@ -20071,13 +20676,6 @@
       <anchorfile>group__lib__io.html</anchorfile>
       <anchor>ga59b6055d84a446d8b469ba7ef8883030</anchor>
       <arglist>(const char *lat, const char *lon)</arglist>
-    </member>
-    <member kind="typedef">
-      <type>void(*)</type>
-      <name>SettingsChangedHandler</name>
-      <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>gaa75e1339172964d75887a1c2b7b464fe</anchor>
-      <arglist>(bool time_or_date_changed)</arglist>
     </member>
     <member kind="typedef">
       <type>void(*)</type>
@@ -20225,6 +20823,34 @@
     </member>
     <member kind="function">
       <type>void</type>
+      <name>appmessage_on_settings_changed</name>
+      <anchorfile>group__lib__io.html</anchorfile>
+      <anchor>gad9d1d40d059728d240df1d07fd713323</anchor>
+      <arglist>(SettingsChangedHandler cb)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>appmessage_set_long_text</name>
+      <anchorfile>group__lib__io.html</anchorfile>
+      <anchor>ga678097ce4bd264a3488b7aa2e029d35b</anchor>
+      <arglist>(uint32_t key, uint16_t cap, LongTextProvider provider, LongTextReceiver receiver)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>appmessage_open</name>
+      <anchorfile>group__lib__io.html</anchorfile>
+      <anchor>gab954f122b1dd5b44dfd5bda314c53831</anchor>
+      <arglist>(uint32_t inbox_size)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>appmessage_request_weather</name>
+      <anchorfile>group__lib__io.html</anchorfile>
+      <anchor>gaf552756e4da1e1818775bb984bdd36c0</anchor>
+      <arglist>(void)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
       <name>appmessage_on_weather</name>
       <anchorfile>group__lib__io.html</anchorfile>
       <anchor>ga8760e9417f2f894915a0950dc1fdab07</anchor>
@@ -20236,13 +20862,6 @@
       <anchorfile>group__lib__io.html</anchorfile>
       <anchor>ga7c64814ef2b8dcd4ee38743e31fb58d2</anchor>
       <arglist>(CoordsHandler cb)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>appmessage_on_settings_changed</name>
-      <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>gad9d1d40d059728d240df1d07fd713323</anchor>
-      <arglist>(SettingsChangedHandler cb)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -20323,31 +20942,10 @@
     </member>
     <member kind="function">
       <type>void</type>
-      <name>appmessage_set_long_text</name>
-      <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>ga678097ce4bd264a3488b7aa2e029d35b</anchor>
-      <arglist>(uint32_t key, uint16_t cap, LongTextProvider provider, LongTextReceiver receiver)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
       <name>appmessage_add_inbox_complete</name>
       <anchorfile>group__lib__io.html</anchorfile>
       <anchor>ga502ebf1b6d9c87b77f5f708cd7424f86</anchor>
       <arglist>(InboxCompleteHandler cb)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>appmessage_open</name>
-      <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>gab954f122b1dd5b44dfd5bda314c53831</anchor>
-      <arglist>(uint32_t inbox_size)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>appmessage_request_weather</name>
-      <anchorfile>group__lib__io.html</anchorfile>
-      <anchor>gaf552756e4da1e1818775bb984bdd36c0</anchor>
-      <arglist>(void)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -20719,65 +21317,16 @@
     </member>
     <member kind="define">
       <type>#define</type>
-      <name>SYSTEM_STORE_LISTENS_PHONE</name>
+      <name>SYSTEM_STORE_LINK_LISTENERS</name>
       <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>ga81426744fd8e4b25e4b1e746e01a86cd</anchor>
+      <anchor>ga044906e8d85678918c89df0b7a7c186e</anchor>
       <arglist></arglist>
     </member>
     <member kind="define">
       <type>#define</type>
-      <name>SYSTEM_STORE_LISTENS_MUSIC</name>
+      <name>SYSTEM_STORE_LINK_LISTENERS_MAX</name>
       <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>gafb83e889fc10f054eb75c665b53d6de1</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>SYSTEM_STORE_LISTENS_WEATHER</name>
-      <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>gace98b5387157ba1fff930f53eb50f64a</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>SYSTEM_STORE_LISTENS_STOCK</name>
-      <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>ga672425a165fced37d075b3139367469f</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>SYSTEM_STORE_LISTENS_CALENDAR</name>
-      <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>ga5bc539bc0d11cc025e1a2af0b1c950b1</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>SYSTEM_STORE_LISTENS_CRYPTO</name>
-      <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>gaebc438db30ac5119e40e68f6c9c1379f</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>SYSTEM_STORE_LISTENS_READINGS</name>
-      <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>gae5a51447fc9d3f012e2e4c740996ff30</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>SYSTEM_STORE_LINK_LISTENER_COUNT</name>
-      <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>ga3b630fdde16d8d25ef3e24c50021837d</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="define">
-      <type>#define</type>
-      <name>SYSTEM_STORE_LINK_LISTENER_SLOTS</name>
-      <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>ga6289cea1d412d1482a2e5f5dff987a58</anchor>
+      <anchor>ga24d96da396a63cf88dcbe38cbc7cb537</anchor>
       <arglist></arglist>
     </member>
     <member kind="define">
@@ -20868,13 +21417,6 @@
     </member>
     <member kind="function">
       <type>void</type>
-      <name>calendar_store_reconfigure</name>
-      <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>gade1a2a8d19355c64e027ed3b89479f0e</anchor>
-      <arglist>(CalendarConfig cfg)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
       <name>calendar_store_subscribe</name>
       <anchorfile>group__lib__stores.html</anchorfile>
       <anchor>ga83e9c3f206ad5ced9e3d6c50cb0fa96b</anchor>
@@ -20910,24 +21452,10 @@
     </member>
     <member kind="function">
       <type>void</type>
-      <name>crypto_store_reconfigure</name>
-      <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>ga11517219ce17d3c692c534bded09052f</anchor>
-      <arglist>(CryptoConfig cfg)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
       <name>crypto_store_subscribe</name>
       <anchorfile>group__lib__stores.html</anchorfile>
       <anchor>ga347929caeda59a05cbfeee3a0c3710f8</anchor>
       <arglist>(void(*cb)(void))</arglist>
-    </member>
-    <member kind="function">
-      <type>const StockStrip *</type>
-      <name>crypto_store_strip</name>
-      <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>ga0613a3c3e4ebe4dbc73449247478fc17</anchor>
-      <arglist>(void)</arglist>
     </member>
     <member kind="function">
       <type>const StockSlot *</type>
@@ -20935,13 +21463,6 @@
       <anchorfile>group__lib__stores.html</anchorfile>
       <anchor>ga0e2dd63c14df31851de4d12c7219ed90</anchor>
       <arglist>(uint8_t index)</arglist>
-    </member>
-    <member kind="function">
-      <type>int</type>
-      <name>crypto_store_age_s</name>
-      <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>ga6379084ef539b99b7229bcc1627b96cb</anchor>
-      <arglist>(void)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -20952,17 +21473,10 @@
     </member>
     <member kind="function">
       <type>void</type>
-      <name>health_hrv_set_period</name>
+      <name>health_hrv_set</name>
       <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>ga3de2b90ca51ac9d5544c9cebf2eb7239</anchor>
-      <arglist>(uint16_t period_sec)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>health_hrv_set_rules</name>
-      <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>gaca781624ec8eabf5d4916cfd2a731d57</anchor>
-      <arglist>(uint16_t still_mg, uint16_t walk_steps, uint16_t settle_gaps, HrvCount count, bool keep_all, bool live_redraw)</arglist>
+      <anchor>ga6462e1a4d3589ef53b5951b2df5ec510</anchor>
+      <arglist>(const HrvConfig *hrv)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -20990,13 +21504,6 @@
       <name>health_hrv_ms</name>
       <anchorfile>group__lib__stores.html</anchorfile>
       <anchor>ga0ac4ace78fa451b80f418f1c9dbe1ada</anchor>
-      <arglist>(void)</arglist>
-    </member>
-    <member kind="function">
-      <type>bool</type>
-      <name>health_hrv_sampling</name>
-      <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>ga37582149cbe5836b28881faff2fd5705</anchor>
       <arglist>(void)</arglist>
     </member>
     <member kind="function">
@@ -21078,17 +21585,10 @@
     </member>
     <member kind="function">
       <type>void</type>
-      <name>health_store_set_hrv_period</name>
+      <name>health_store_set_hrv</name>
       <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>gad4831647379f8aee421bde9e18cf09b9</anchor>
-      <arglist>(uint16_t period_sec)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>health_store_set_hrv_rules</name>
-      <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>ga4e877491cc83ecdeacdb4cf786979cd6</anchor>
-      <arglist>(uint16_t still_mg, uint16_t walk_steps, uint16_t settle_gaps, HrvCount count, bool keep_all, bool live_redraw)</arglist>
+      <anchor>ga09f88fad247897a26da351bbd520e94b</anchor>
+      <arglist>(HrvConfig hrv)</arglist>
     </member>
     <member kind="function">
       <type>const uint8_t *</type>
@@ -21169,13 +21669,6 @@
     </member>
     <member kind="function">
       <type>bool</type>
-      <name>health_store_hrv_sampling</name>
-      <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>gab79c3a58fb2df070dbd4e0abcce41a22</anchor>
-      <arglist>(void)</arglist>
-    </member>
-    <member kind="function">
-      <type>bool</type>
       <name>health_store_hrv_measuring</name>
       <anchorfile>group__lib__stores.html</anchorfile>
       <anchor>ga847895390fe76e993bc34ea4f2202a59</anchor>
@@ -21187,6 +21680,13 @@
       <anchorfile>group__lib__stores.html</anchorfile>
       <anchor>ga4ae6d44d0ab68b09306d57bae82eae77</anchor>
       <arglist>(void)</arglist>
+    </member>
+    <member kind="function">
+      <type>int</type>
+      <name>health_store_hrv_shown</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>gabd07da3d438a88744923b2abba570948</anchor>
+      <arglist>(HrvCount count, char *after, size_t n)</arglist>
     </member>
     <member kind="function">
       <type>bool</type>
@@ -21379,13 +21879,6 @@
     </member>
     <member kind="function">
       <type>void</type>
-      <name>quote_store_reconfigure</name>
-      <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>ga8c01c1499b88d3295e1d4e3ba64e7157</anchor>
-      <arglist>(QuoteStore *store, int poll_min, bool live)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
       <name>quote_store_take</name>
       <anchorfile>group__lib__stores.html</anchorfile>
       <anchor>gafad8b8616124093c6825c181935789b0</anchor>
@@ -21477,13 +21970,6 @@
     </member>
     <member kind="function">
       <type>void</type>
-      <name>stock_store_reconfigure</name>
-      <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>gaf5880da69fee6e18843b989032e67836</anchor>
-      <arglist>(StockConfig cfg)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
       <name>stock_store_subscribe</name>
       <anchorfile>group__lib__stores.html</anchorfile>
       <anchor>ga286d1850c71a9b7e3e62be5b92ea916a</anchor>
@@ -21526,13 +22012,6 @@
     </member>
     <member kind="function">
       <type>void</type>
-      <name>store_fetch_fire</name>
-      <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>ga5f892bf9d70a4f44dbdd186ce95eaf12</anchor>
-      <arglist>(void *data)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
       <name>store_fetch_stop</name>
       <anchorfile>group__lib__stores.html</anchorfile>
       <anchor>ga01742f5fe91b9b4c089f9540e5c6a10f</anchor>
@@ -21565,13 +22044,6 @@
       <anchorfile>group__lib__stores.html</anchorfile>
       <anchor>gab0e39f35c438d27685e759973a271790</anchor>
       <arglist>(StoreFetch *fetch, int poll_min, bool live, time_t now)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>store_fetch_reconfigure</name>
-      <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>ga3baeb7249495a37edb88ef463ba8d904</anchor>
-      <arglist>(StoreFetch *fetch, int poll_min, bool live, time_t now, bool empty)</arglist>
     </member>
     <member kind="function" static="yes">
       <type>static bool</type>
@@ -21631,13 +22103,6 @@
     </member>
     <member kind="function">
       <type>bool</type>
-      <name>store_poll_set</name>
-      <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>ga30b8b33c3204c012230afe0eb9e8d594</anchor>
-      <arglist>(StorePoll *poll, int poll_min, bool live, time_t now)</arglist>
-    </member>
-    <member kind="function">
-      <type>bool</type>
       <name>store_poll_turn</name>
       <anchorfile>group__lib__stores.html</anchorfile>
       <anchor>ga576c21d8f643934d22918c3fb2cbeeef</anchor>
@@ -21680,10 +22145,17 @@
     </member>
     <member kind="function">
       <type>void</type>
-      <name>system_store_on_reconnect</name>
+      <name>system_store_add_link_listener</name>
       <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>gaa29b6900ac64eda8dfb6dd8918ef531b</anchor>
-      <arglist>(void(*cb)(void))</arglist>
+      <anchor>gab6bd1a154c1b6cf453699b736e932f2e</anchor>
+      <arglist>(void(*listener)(void))</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>system_store_remove_link_listener</name>
+      <anchorfile>group__lib__stores.html</anchorfile>
+      <anchor>ga6cfcac8a6dce58586e863b6ab36eb7d3</anchor>
+      <arglist>(void(*listener)(void))</arglist>
     </member>
     <member kind="function">
       <type>int</type>
@@ -21754,13 +22226,6 @@
       <anchorfile>group__lib__stores.html</anchorfile>
       <anchor>ga49a92d34f22c2bb81f54084b02215709</anchor>
       <arglist>(WeatherConfig cfg, const WeatherSeed *seed)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>weather_store_reconfigure</name>
-      <anchorfile>group__lib__stores.html</anchorfile>
-      <anchor>ga2af1e0b42fd91db04b7bf0e358f80a85</anchor>
-      <arglist>(WeatherConfig cfg)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -22284,6 +22749,13 @@
     </member>
     <member kind="define">
       <type>#define</type>
+      <name>HRV_SETTINGS_FIELDS</name>
+      <anchorfile>group__lib__settings.html</anchorfile>
+      <anchor>ga16ef4163bc644b86e7c1d1ac6eb740ab</anchor>
+      <arglist>(owner, member)</arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
       <name>SETTINGS_CHAIN_EACH</name>
       <anchorfile>group__lib__settings.html</anchorfile>
       <anchor>gac06564560a442b796c3ae56c1be2f4a9</anchor>
@@ -22758,13 +23230,37 @@
     <title>System Bits</title>
     <filename>group__lib__system.html</filename>
     <file path="src/c/pebble/system/">log.h</file>
+    <file path="src/c/pebble/system/role/">role_switch.c</file>
+    <file path="src/c/pebble/system/role/">role_switch.h</file>
     <file path="src/c/pebble/system/units/">units.c</file>
     <file path="src/c/pebble/system/units/">units.h</file>
     <file path="src/c/pebble/system/vibe/">vibe.c</file>
     <file path="src/c/pebble/system/vibe/">vibe.h</file>
     <file path="src/c/pebble/system/wake/">wake.c</file>
     <file path="src/c/pebble/system/wake/">wake.h</file>
+    <class kind="struct">RoleSchedule</class>
     <class kind="struct">WakeConfig</class>
+    <member kind="define">
+      <type>#define</type>
+      <name>ROLE_SCHEDULE_STEPS</name>
+      <anchorfile>group__lib__system.html</anchorfile>
+      <anchor>gacb76d5ec5ed8b0fe47a828de78b558a4</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>ROLE_SCHEDULE_STEP_MIN</name>
+      <anchorfile>group__lib__system.html</anchorfile>
+      <anchor>gae96841b9a8df1b207edd1ff57ec7aff7</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>ROLE_SCHEDULE_FIELDS</name>
+      <anchorfile>group__lib__system.html</anchorfile>
+      <anchor>ga4781694c7666abac715b1b8d74150838</anchor>
+      <arglist>(owner, member, mode_key, start_key, end_key)</arglist>
+    </member>
     <member kind="define">
       <type>#define</type>
       <name>WAKE_SAMPLES</name>
@@ -22842,6 +23338,27 @@
       <anchorfile>group__lib__system.html</anchorfile>
       <anchor>gga8b599f45c9905b49b9e2cdb189c006b3a39e4b8ca322870bb342174a1505298aa</anchor>
       <arglist></arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>role_switch_sync</name>
+      <anchorfile>group__lib__system.html</anchorfile>
+      <anchor>ga5edb45726fda3276560eafcfbbd5fdf3</anchor>
+      <arglist>(const RoleSchedule *schedule, bool night_set, bool quiet_set)</arglist>
+    </member>
+    <member kind="function">
+      <type>Role</type>
+      <name>role_switch_role</name>
+      <anchorfile>group__lib__system.html</anchorfile>
+      <anchor>gad467aeff69d3041b59586643e8c0f317</anchor>
+      <arglist>(void)</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>role_switch_quiet_moved</name>
+      <anchorfile>group__lib__system.html</anchorfile>
+      <anchor>ga4a9de82ac5eb60a71308e22ee629787d</anchor>
+      <arglist>(void)</arglist>
     </member>
     <member kind="function">
       <type>int</type>
@@ -22959,21 +23476,26 @@
     <file path="src/c/pebble/ui/">fonts.h</file>
     <file path="src/c/pebble/ui/">icon_cache.c</file>
     <file path="src/c/pebble/ui/">icon_cache.h</file>
+    <file path="src/c/pebble/ui/">readings_fields.c</file>
+    <file path="src/c/pebble/ui/">readings_fields.h</file>
     <file path="src/c/pebble/ui/">readouts.c</file>
     <file path="src/c/pebble/ui/">readouts.h</file>
     <file path="src/c/pebble/ui/">ring_words.c</file>
     <file path="src/c/pebble/ui/">ring_words.h</file>
+    <file path="src/c/pebble/ui/">screen_copy.c</file>
+    <file path="src/c/pebble/ui/">screen_copy.h</file>
     <file path="src/c/pebble/ui/weather/">icons.c</file>
     <file path="src/c/pebble/ui/weather/">icons.h</file>
     <file path="src/c/pebble/ui/weather/">icons_table.g.h</file>
     <file path="src/c/pebble/ui/">wire_gbitmap.c</file>
     <file path="src/c/pebble/ui/">wire_gbitmap.h</file>
-    <file path="src/c/pebble/ui/">zone.c</file>
     <file path="src/c/pebble/ui/">zone.h</file>
     <class kind="struct">EngineSlot</class>
     <class kind="struct">IconMargins</class>
+    <class kind="struct">ReadingsField</class>
     <class kind="struct">RingPlace</class>
     <class kind="struct">RingWord</class>
+    <class kind="struct">ScreenCopy</class>
     <class kind="struct">Zone</class>
     <member kind="define">
       <type>#define</type>
@@ -22995,6 +23517,13 @@
       <anchorfile>group__lib__ui.html</anchorfile>
       <anchor>ga0d203af7c19ae9fa9a8a3722f2605988</anchor>
       <arglist>(pack, index)</arglist>
+    </member>
+    <member kind="define">
+      <type>#define</type>
+      <name>READINGS_FIELD_VALUE_LEN</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>ga469d3ffa29b39039f9ee3acbbded63d0</anchor>
+      <arglist></arglist>
     </member>
     <member kind="define">
       <type>#define</type>
@@ -23151,6 +23680,13 @@
       <arglist>(void)</arglist>
     </member>
     <member kind="function">
+      <type>int</type>
+      <name>readings_panel_fields</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>gad348e832fa78f2ba9ef10d19f4b22459</anchor>
+      <arglist>(uint8_t number, int room, ReadingsPanelPlace *place, ReadingsField fields[READINGS_PANEL_FIELDS_MAX])</arglist>
+    </member>
+    <member kind="function">
       <type>void</type>
       <name>readout_time</name>
       <anchorfile>group__lib__ui.html</anchorfile>
@@ -23184,20 +23720,6 @@
       <anchorfile>group__lib__ui.html</anchorfile>
       <anchor>gab5f1a09dd549eed8ea0973e29360a7f3</anchor>
       <arglist>(void)</arglist>
-    </member>
-    <member kind="function">
-      <type>bool</type>
-      <name>readout_date_day_first</name>
-      <anchorfile>group__lib__ui.html</anchorfile>
-      <anchor>ga03a6ae4fb3a993db28104efdaef51836</anchor>
-      <arglist>(void)</arglist>
-    </member>
-    <member kind="function">
-      <type>const char *</type>
-      <name>readout_moment</name>
-      <anchorfile>group__lib__ui.html</anchorfile>
-      <anchor>ga44e8f31126a1a23f0d32d6f111a060d4</anchor>
-      <arglist>(char *out, size_t n, time_t at)</arglist>
     </member>
     <member kind="function">
       <type>const char *</type>
@@ -23277,6 +23799,27 @@
       <arglist>(RingWord *word)</arglist>
     </member>
     <member kind="function">
+      <type>bool</type>
+      <name>screen_copy_keep</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>ga1dabb5758c1d821459894b12e7218d5b</anchor>
+      <arglist>(ScreenCopy *copy, GContext *ctx)</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>screen_copy_restore</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>ga2d2a852c5434428626fc259cfdcd7586</anchor>
+      <arglist>(const ScreenCopy *copy, GContext *ctx)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>screen_copy_drop</name>
+      <anchorfile>group__lib__ui.html</anchorfile>
+      <anchor>gaa8e27108fb179c2d812c48566504a6a7</anchor>
+      <arglist>(ScreenCopy *copy)</arglist>
+    </member>
+    <member kind="function">
       <type>uint32_t</type>
       <name>wx_resource_for</name>
       <anchorfile>group__lib__ui.html</anchorfile>
@@ -23289,20 +23832,6 @@
       <anchorfile>group__lib__ui.html</anchorfile>
       <anchor>ga827cc717754ad0e16f848348f5ac9c06</anchor>
       <arglist>(const WireBitmap *bitmap)</arglist>
-    </member>
-    <member kind="function">
-      <type>TextLayer *</type>
-      <name>zone_make_layer</name>
-      <anchorfile>group__lib__ui.html</anchorfile>
-      <anchor>ga43295bc3eba00fc026a19f6533e2533b</anchor>
-      <arglist>(Layer *parent, const Zone *zone)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>zone_set_text_fit</name>
-      <anchorfile>group__lib__ui.html</anchorfile>
-      <anchor>ga9caa8b2be1e2c9459049c7e6a37d8f7b</anchor>
-      <arglist>(TextLayer *layer, const Zone *zone, const char *text)</arglist>
     </member>
   </compound>
   <compound kind="group">

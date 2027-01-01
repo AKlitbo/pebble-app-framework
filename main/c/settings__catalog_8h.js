@@ -1,5 +1,6 @@
 var settings__catalog_8h =
 [
+    [ "HRV_SETTINGS_FIELDS", "group__lib__settings.html#ga16ef4163bc644b86e7c1d1ac6eb740ab", null ],
     [ "KNOWN_BATTERY_DISPLAY", "group__lib__settings.html#ga826e14901547c30cb46f62ebc9582a71", null ],
     [ "KNOWN_BLUETOOTH_ICON", "group__lib__settings.html#ga5f8c5ebca9a4cae4d21ee7a6b8280fb8", null ],
     [ "KNOWN_BLUETOOTH_VIBE_CONNECT", "group__lib__settings.html#gae7d8e8aee5d1d672fbb7931627cf170c", null ],

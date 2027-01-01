@@ -200,7 +200,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('uv__band_8h.ht
 </div><!--header-->
 <div class="contents">
 
-<p>The risk band a UV index falls in, with a long and a short name for each.  
+<p>The risk band a UV index falls in, with a short name for each.  
 <a href="#details">More...</a></p>
 
 <p><a href="uv__band_8h_source.html">Go to the source code of this file.</a></p>
@@ -223,15 +223,13 @@ Enumerations</h2></td></tr>
 Functions</h2></td></tr>
 <tr class="memitem:gad6f91a09bcfc296da7c32fe552d9999b" id="r_gad6f91a09bcfc296da7c32fe552d9999b"><td class="memItemLeft"><a class="el" href="group__lib__core.html#ga5ca55b9e69235c86280b6f126493cf8a">UvBand</a>&#160;</td><td class="memItemRight"><a class="el" href="group__lib__core.html#gad6f91a09bcfc296da7c32fe552d9999b">uv_band</a> (int uv)</td></tr>
 <tr class="memdesc:gad6f91a09bcfc296da7c32fe552d9999b"><td class="mdescLeft">&#160;</td><td class="mdescRight">The band a UV index falls in.  <br /></td></tr>
-<tr class="memitem:ga807386d3788e5e0b340cc8dc8b361115" id="r_ga807386d3788e5e0b340cc8dc8b361115"><td class="memItemLeft">const char *&#160;</td><td class="memItemRight"><a class="el" href="group__lib__core.html#ga807386d3788e5e0b340cc8dc8b361115">uv_band_name</a> (<a class="el" href="group__lib__core.html#ga5ca55b9e69235c86280b6f126493cf8a">UvBand</a> band)</td></tr>
-<tr class="memdesc:ga807386d3788e5e0b340cc8dc8b361115"><td class="mdescLeft">&#160;</td><td class="mdescRight">The band's full name in capitals, such as "MODERATE" or "VERY HIGH".  <br /></td></tr>
 <tr class="memitem:ga794ee07e02945524a05f36a787b60717" id="r_ga794ee07e02945524a05f36a787b60717"><td class="memItemLeft">const char *&#160;</td><td class="memItemRight"><a class="el" href="group__lib__core.html#ga794ee07e02945524a05f36a787b60717">uv_band_short_name</a> (<a class="el" href="group__lib__core.html#ga5ca55b9e69235c86280b6f126493cf8a">UvBand</a> band)</td></tr>
 <tr class="memdesc:ga794ee07e02945524a05f36a787b60717"><td class="mdescLeft">&#160;</td><td class="mdescRight">The band's short name in capitals, at most six letters, such as "MOD" or "V.HIGH".  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>The risk band a UV index falls in, with a long and a short name for each. </p>
+<div class="textblock"><p>The risk band a UV index falls in, with a short name for each. </p>
 <p>A bare UV number means little to most wearers, so a face shows the band beside it. The bands are the WHO ones: 0 to 2 low, 3 to 5 moderate, 6 and 7 high, 8 to 10 very high, and 11 or more extreme. Every face that asks gets the same band for the same number, so a 7 reads HIGH wherever it shows.</p>
-<p>Pure arithmetic on a number, so there is no watch behind it. Reading the store is the caller's job. A negative index is the weather store's "no reading", and it gets a band of its own with empty names, so nothing prints beside the dashes. </p>
+<p>Pure arithmetic on a number, so there is no watch behind it. Reading the store is the caller's job. A negative index is the weather store's "no reading", and it gets a band of its own with an empty name, so nothing prints beside the dashes. </p>
 </div></div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">

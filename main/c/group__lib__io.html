@@ -208,9 +208,11 @@ Files</h2></td></tr>
 <tr class="memitem:src_2Fc_2Fpebble_2Fio_2Fappmessage_2Fappmessage_2Ec" id="r_src_2Fc_2Fpebble_2Fio_2Fappmessage_2Fappmessage_2Ec"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="appmessage_8c.html">src/c/pebble/io/appmessage/appmessage.c</a></td></tr>
 <tr class="memdesc:appmessage_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">AppMessage transport: weather requests out, settings + readings in. Decodes the wire format and hands results to the app through handlers, so it never reaches into the UI itself. <br /></td></tr>
 <tr class="memitem:src_2Fc_2Fpebble_2Fio_2Fappmessage_2Fappmessage_2Eh" id="r_src_2Fc_2Fpebble_2Fio_2Fappmessage_2Fappmessage_2Eh"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="appmessage_8h.html">src/c/pebble/io/appmessage/appmessage.h</a></td></tr>
-<tr class="memdesc:appmessage_8h"><td class="mdescLeft">&#160;</td><td class="mdescRight">AppMessage transport. Decodes the inbox and notifies the app through per-channel handlers, and queues the outbound weather, stock, calendar, phone battery, now playing, and crypto requests through one outbox. <br /></td></tr>
+<tr class="memdesc:appmessage_8h"><td class="mdescLeft">&#160;</td><td class="mdescRight">AppMessage transport. Decodes the inbox and hands each channel to its handler, and queues the outbound requests through one outbox. <br /></td></tr>
 <tr class="memitem:src_2Fc_2Fpebble_2Fio_2Fappmessage_2Fappmessage_5Ffeatures_2Eh" id="r_src_2Fc_2Fpebble_2Fio_2Fappmessage_2Fappmessage_5Ffeatures_2Eh"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="appmessage__features_8h.html">src/c/pebble/io/appmessage/appmessage_features.h</a></td></tr>
 <tr class="memdesc:appmessage__features_8h"><td class="mdescLeft">&#160;</td><td class="mdescRight">Which of the phone's optional features a face has, worked out from the message keys it declares. The waf build defines a HAS_MESSAGE_KEY_* for every key in the face's messageKeys, and this turns those into one switch per feature, so every file asking the same question gets the same answer. <br /></td></tr>
+<tr class="memitem:src_2Fc_2Fpebble_2Fio_2Fappmessage_2Fappmessage_5Fstores_2Eh" id="r_src_2Fc_2Fpebble_2Fio_2Fappmessage_2Fappmessage_5Fstores_2Eh"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="appmessage__stores_8h.html">src/c/pebble/io/appmessage/appmessage_stores.h</a></td></tr>
+<tr class="memdesc:appmessage__stores_8h"><td class="mdescLeft">&#160;</td><td class="mdescRight">The AppMessage channels, requests, and releases the framework's stores use. Each store registers the channels it reads from its init and asks the phone through its own request. <br /></td></tr>
 <tr class="memitem:src_2Fc_2Fpebble_2Fio_2Flong_5Ftext_2Ec" id="r_src_2Fc_2Fpebble_2Fio_2Flong_5Ftext_2Ec"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="long__text_8c.html">src/c/pebble/io/long_text.c</a></td></tr>
 <tr class="memdesc:long__text_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">The deciding behind the face's long text setting: when it can be set, whether it fits, what the reply carries, and whether an arrival changed it. <br /></td></tr>
 <tr class="memitem:src_2Fc_2Fpebble_2Fio_2Flong_5Ftext_2Eh" id="r_src_2Fc_2Fpebble_2Fio_2Flong_5Ftext_2Eh"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="long__text_8h.html">src/c/pebble/io/long_text.h</a></td></tr>
@@ -262,12 +264,12 @@ Macros</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
 Typedefs</h2></td></tr>
+<tr class="memitem:gaa75e1339172964d75887a1c2b7b464fe" id="r_gaa75e1339172964d75887a1c2b7b464fe"><td class="memItemLeft">typedef void(*)&#160;</td><td class="memItemRight"><a class="el" href="#gaa75e1339172964d75887a1c2b7b464fe">SettingsChangedHandler</a>(bool time_or_date_changed)</td></tr>
+<tr class="memdesc:gaa75e1339172964d75887a1c2b7b464fe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Called after a settings save that changed something.  <br /></td></tr>
 <tr class="memitem:ga5e383acfcc7c48eb2dd8caac176bf5cb" id="r_ga5e383acfcc7c48eb2dd8caac176bf5cb"><td class="memItemLeft">typedef void(*)&#160;</td><td class="memItemRight"><a class="el" href="#ga5e383acfcc7c48eb2dd8caac176bf5cb">WeatherHandler</a>(const <a class="el" href="structWeatherMessage.html">WeatherMessage</a> *msg)</td></tr>
 <tr class="memdesc:ga5e383acfcc7c48eb2dd8caac176bf5cb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Called with one weather message, holding every group of readings it carried.  <br /></td></tr>
 <tr class="memitem:ga59b6055d84a446d8b469ba7ef8883030" id="r_ga59b6055d84a446d8b469ba7ef8883030"><td class="memItemLeft">typedef void(*)&#160;</td><td class="memItemRight"><a class="el" href="#ga59b6055d84a446d8b469ba7ef8883030">CoordsHandler</a>(const char *lat, const char *lon)</td></tr>
 <tr class="memdesc:ga59b6055d84a446d8b469ba7ef8883030"><td class="mdescLeft">&#160;</td><td class="mdescRight">Called with a fresh pair of coordinates.  <br /></td></tr>
-<tr class="memitem:gaa75e1339172964d75887a1c2b7b464fe" id="r_gaa75e1339172964d75887a1c2b7b464fe"><td class="memItemLeft">typedef void(*)&#160;</td><td class="memItemRight"><a class="el" href="#gaa75e1339172964d75887a1c2b7b464fe">SettingsChangedHandler</a>(bool time_or_date_changed)</td></tr>
-<tr class="memdesc:gaa75e1339172964d75887a1c2b7b464fe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Called after a settings save that changed something.  <br /></td></tr>
 <tr class="memitem:ga6fb408316f6f72341bf67751cdbd36d9" id="r_ga6fb408316f6f72341bf67751cdbd36d9"><td class="memItemLeft">typedef void(*)&#160;</td><td class="memItemRight"><a class="el" href="#ga6fb408316f6f72341bf67751cdbd36d9">UnitChangedHandler</a>(bool fahrenheit)</td></tr>
 <tr class="memdesc:ga6fb408316f6f72341bf67751cdbd36d9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Called when the wearer switches the temperature unit on the settings page.  <br /></td></tr>
 <tr class="memitem:gaad5cc31baad613ac137e95653cdab162" id="r_gaad5cc31baad613ac137e95653cdab162"><td class="memItemLeft">typedef void(*)&#160;</td><td class="memItemRight"><a class="el" href="#gaad5cc31baad613ac137e95653cdab162">StockStripHandler</a>(const uint8_t *buf, uint16_t len)</td></tr>
@@ -312,15 +314,21 @@ Enumerations</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
+<tr class="memitem:gad9d1d40d059728d240df1d07fd713323" id="r_gad9d1d40d059728d240df1d07fd713323"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#gad9d1d40d059728d240df1d07fd713323">appmessage_on_settings_changed</a> (<a class="el" href="#gaa75e1339172964d75887a1c2b7b464fe">SettingsChangedHandler</a> cb)</td></tr>
+<tr class="memdesc:gad9d1d40d059728d240df1d07fd713323"><td class="mdescLeft">&#160;</td><td class="mdescRight">Hand it the function to call after a settings save that changed something. A later call replaces it, and NULL clears it.  <br /></td></tr>
+<tr class="memitem:ga678097ce4bd264a3488b7aa2e029d35b" id="r_ga678097ce4bd264a3488b7aa2e029d35b"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga678097ce4bd264a3488b7aa2e029d35b">appmessage_set_long_text</a> (uint32_t key, uint16_t cap, <a class="el" href="#ga9b2a1b8b90fa7cf1728ca359af72042c">LongTextProvider</a> provider, <a class="el" href="#ga0f8e59f3f412d280af3f7e20dff33fd1">LongTextReceiver</a> receiver)</td></tr>
+<tr class="memdesc:ga678097ce4bd264a3488b7aa2e029d35b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets up one text setting too long for the settings blob, on a message key of the face's own.  <br /></td></tr>
+<tr class="memitem:gab954f122b1dd5b44dfd5bda314c53831" id="r_gab954f122b1dd5b44dfd5bda314c53831"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#gab954f122b1dd5b44dfd5bda314c53831">appmessage_open</a> (uint32_t inbox_size)</td></tr>
+<tr class="memdesc:gab954f122b1dd5b44dfd5bda314c53831"><td class="mdescLeft">&#160;</td><td class="mdescRight">Register the SDK callbacks and open the inbox and outbox.  <br /></td></tr>
+<tr class="memitem:gaf552756e4da1e1818775bb984bdd36c0" id="r_gaf552756e4da1e1818775bb984bdd36c0"><td class="memItemLeft"><a id="gaf552756e4da1e1818775bb984bdd36c0" name="gaf552756e4da1e1818775bb984bdd36c0"></a>
+void&#160;</td><td class="memItemRight"><b>appmessage_request_weather</b> (void)</td></tr>
+<tr class="memdesc:gaf552756e4da1e1818775bb984bdd36c0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Asks the phone for a fresh weather reading. The weather store calls this on its turn on the shared cadence. On a face that does not declare the weather keys it sends nothing and logs one warning the first time it is called. The weather keys are WEATHER_REQUEST, WEATHER_TEMPERATURE, WEATHER_CONDITIONS, and WEATHER_OK, and a face that declares only some of them fails to build, with each missing one named. <br /></td></tr>
 <tr class="memitem:ga8760e9417f2f894915a0950dc1fdab07" id="r_ga8760e9417f2f894915a0950dc1fdab07"><td class="memItemLeft"><a id="ga8760e9417f2f894915a0950dc1fdab07" name="ga8760e9417f2f894915a0950dc1fdab07"></a>
 void&#160;</td><td class="memItemRight"><b>appmessage_on_weather</b> (<a class="el" href="#ga5e383acfcc7c48eb2dd8caac176bf5cb">WeatherHandler</a> cb)</td></tr>
 <tr class="memdesc:ga8760e9417f2f894915a0950dc1fdab07"><td class="mdescLeft">&#160;</td><td class="mdescRight">One weather message, every group it carried. <br /></td></tr>
 <tr class="memitem:ga7c64814ef2b8dcd4ee38743e31fb58d2" id="r_ga7c64814ef2b8dcd4ee38743e31fb58d2"><td class="memItemLeft"><a id="ga7c64814ef2b8dcd4ee38743e31fb58d2" name="ga7c64814ef2b8dcd4ee38743e31fb58d2"></a>
 void&#160;</td><td class="memItemRight"><b>appmessage_on_coords</b> (<a class="el" href="#ga59b6055d84a446d8b469ba7ef8883030">CoordsHandler</a> cb)</td></tr>
 <tr class="memdesc:ga7c64814ef2b8dcd4ee38743e31fb58d2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Latitude and longitude. <br /></td></tr>
-<tr class="memitem:gad9d1d40d059728d240df1d07fd713323" id="r_gad9d1d40d059728d240df1d07fd713323"><td class="memItemLeft"><a id="gad9d1d40d059728d240df1d07fd713323" name="gad9d1d40d059728d240df1d07fd713323"></a>
-void&#160;</td><td class="memItemRight"><b>appmessage_on_settings_changed</b> (<a class="el" href="#gaa75e1339172964d75887a1c2b7b464fe">SettingsChangedHandler</a> cb)</td></tr>
-<tr class="memdesc:gad9d1d40d059728d240df1d07fd713323"><td class="mdescLeft">&#160;</td><td class="mdescRight">A setting changed on the phone. <br /></td></tr>
 <tr class="memitem:gab58b5b73b9f4c46fa2b249e2378b71b3" id="r_gab58b5b73b9f4c46fa2b249e2378b71b3"><td class="memItemLeft"><a id="gab58b5b73b9f4c46fa2b249e2378b71b3" name="gab58b5b73b9f4c46fa2b249e2378b71b3"></a>
 void&#160;</td><td class="memItemRight"><b>appmessage_on_unit_changed</b> (<a class="el" href="#ga6fb408316f6f72341bf67751cdbd36d9">UnitChangedHandler</a> cb)</td></tr>
 <tr class="memdesc:gab58b5b73b9f4c46fa2b249e2378b71b3"><td class="mdescLeft">&#160;</td><td class="mdescRight">The wearer switched the temperature unit. <br /></td></tr>
@@ -353,21 +361,14 @@ void&#160;</td><td class="memItemRight"><b>appmessage_on_readings_icon</b> (<a c
 <tr class="memdesc:gadd7af28906be5ced02827dd0d6b9b345"><td class="mdescLeft">&#160;</td><td class="mdescRight">One reading's icon. Does nothing on a face without the reading icon key. <br /></td></tr>
 <tr class="memitem:ga264501de18e2783cc7971893ee5c3707" id="r_ga264501de18e2783cc7971893ee5c3707"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ga264501de18e2783cc7971893ee5c3707">appmessage_settings_previewing</a> (void)</td></tr>
 <tr class="memdesc:ga264501de18e2783cc7971893ee5c3707"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether a settings preview is on, so a store keeps a reading it holds off flash until it ends.  <br /></td></tr>
-<tr class="memitem:ga678097ce4bd264a3488b7aa2e029d35b" id="r_ga678097ce4bd264a3488b7aa2e029d35b"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga678097ce4bd264a3488b7aa2e029d35b">appmessage_set_long_text</a> (uint32_t key, uint16_t cap, <a class="el" href="#ga9b2a1b8b90fa7cf1728ca359af72042c">LongTextProvider</a> provider, <a class="el" href="#ga0f8e59f3f412d280af3f7e20dff33fd1">LongTextReceiver</a> receiver)</td></tr>
-<tr class="memdesc:ga678097ce4bd264a3488b7aa2e029d35b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets up one text setting too long for the settings blob, on a message key of the face's own.  <br /></td></tr>
 <tr class="memitem:ga502ebf1b6d9c87b77f5f708cd7424f86" id="r_ga502ebf1b6d9c87b77f5f708cd7424f86"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga502ebf1b6d9c87b77f5f708cd7424f86">appmessage_add_inbox_complete</a> (<a class="el" href="#gaae586b1981cefa58e0284ec05e167205">InboxCompleteHandler</a> cb)</td></tr>
 <tr class="memdesc:ga502ebf1b6d9c87b77f5f708cd7424f86"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds work to run once after a whole inbound message is handled, after every channel in it.  <br /></td></tr>
-<tr class="memitem:gab954f122b1dd5b44dfd5bda314c53831" id="r_gab954f122b1dd5b44dfd5bda314c53831"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#gab954f122b1dd5b44dfd5bda314c53831">appmessage_open</a> (uint32_t inbox_size)</td></tr>
-<tr class="memdesc:gab954f122b1dd5b44dfd5bda314c53831"><td class="mdescLeft">&#160;</td><td class="mdescRight">Register the SDK callbacks and open the inbox and outbox.  <br /></td></tr>
-<tr class="memitem:gaf552756e4da1e1818775bb984bdd36c0" id="r_gaf552756e4da1e1818775bb984bdd36c0"><td class="memItemLeft"><a id="gaf552756e4da1e1818775bb984bdd36c0" name="gaf552756e4da1e1818775bb984bdd36c0"></a>
-void&#160;</td><td class="memItemRight"><b>appmessage_request_weather</b> (void)</td></tr>
-<tr class="memdesc:gaf552756e4da1e1818775bb984bdd36c0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Asks the phone for a fresh weather reading. The weather store calls this on its turn on the shared cadence. On a face that does not declare the weather keys it sends nothing and logs one warning the first time it is called. The weather keys are WEATHER_REQUEST, WEATHER_TEMPERATURE, WEATHER_CONDITIONS, and WEATHER_OK, and a face that declares only some of them fails to build, with each missing one named. <br /></td></tr>
 <tr class="memitem:gac7dbcd76bf92e5bbf684d2c9849b5ebf" id="r_gac7dbcd76bf92e5bbf684d2c9849b5ebf"><td class="memItemLeft"><a id="gac7dbcd76bf92e5bbf684d2c9849b5ebf" name="gac7dbcd76bf92e5bbf684d2c9849b5ebf"></a>
 void&#160;</td><td class="memItemRight"><b>appmessage_request_stock</b> (void)</td></tr>
 <tr class="memdesc:gac7dbcd76bf92e5bbf684d2c9849b5ebf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Asks the phone for fresh quotes. The stock store calls this on its turn on the shared cadence. It also tells the phone the face shows them, so it subscribes to the plugin. Goes out as STOCK_REQUEST 1, and does nothing on faces that do not declare the stock keys. <br /></td></tr>
 <tr class="memitem:ga71a8198da675ba8f53d017e5b94bd2c4" id="r_ga71a8198da675ba8f53d017e5b94bd2c4"><td class="memItemLeft"><a id="ga71a8198da675ba8f53d017e5b94bd2c4" name="ga71a8198da675ba8f53d017e5b94bd2c4"></a>
 void&#160;</td><td class="memItemRight"><b>appmessage_release_stock</b> (void)</td></tr>
-<tr class="memdesc:ga71a8198da675ba8f53d017e5b94bd2c4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tells the phone the face no longer shows stocks, so it ends its plugin subscription and stops waking the watch on every quote. The stock store calls this when a face starts it not live or switches it off. Goes out as STOCK_REQUEST 0, and does nothing on faces that do not declare the stock keys. <br /></td></tr>
+<tr class="memdesc:ga71a8198da675ba8f53d017e5b94bd2c4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tells the phone the face no longer shows stocks, so it ends its plugin subscription and stops waking the watch on every quote. The stock store calls this when a face starts it not live. Goes out as STOCK_REQUEST 0, and does nothing on faces that do not declare the stock keys. <br /></td></tr>
 <tr class="memitem:gac18380f0c5fdc613452b569ef4d88c35" id="r_gac18380f0c5fdc613452b569ef4d88c35"><td class="memItemLeft"><a id="gac18380f0c5fdc613452b569ef4d88c35" name="gac18380f0c5fdc613452b569ef4d88c35"></a>
 void&#160;</td><td class="memItemRight"><b>appmessage_request_calendar</b> (void)</td></tr>
 <tr class="memdesc:gac18380f0c5fdc613452b569ef4d88c35"><td class="mdescLeft">&#160;</td><td class="mdescRight">Asks the phone for a fresh agenda. The calendar store calls this on its turn on the shared cadence. Does nothing on faces that do not declare the calendar keys. <br /></td></tr>
@@ -382,7 +383,7 @@ void&#160;</td><td class="memItemRight"><b>appmessage_request_crypto</b> (void)<
 <tr class="memdesc:gaab577472f4f9a4e74bee153be6c4784e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Asks the phone for its crypto pairs, which also tells it the face shows them, so it subscribes to the plugin. The crypto store calls this at launch and on its turn on the shared cadence. Goes out as CRYPTO_REQUEST 1, and does nothing on a face that does not declare CRYPTO_STRIP and CRYPTO_REQUEST. <br /></td></tr>
 <tr class="memitem:ga37d2b8d14e84c4566e3f98d5086d4a11" id="r_ga37d2b8d14e84c4566e3f98d5086d4a11"><td class="memItemLeft"><a id="ga37d2b8d14e84c4566e3f98d5086d4a11" name="ga37d2b8d14e84c4566e3f98d5086d4a11"></a>
 void&#160;</td><td class="memItemRight"><b>appmessage_release_crypto</b> (void)</td></tr>
-<tr class="memdesc:ga37d2b8d14e84c4566e3f98d5086d4a11"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tells the phone the face no longer shows crypto, so it ends its subscription and stops waking the watch on every quote. The crypto store calls this when a face starts it not live or switches it off. Goes out as CRYPTO_REQUEST 0, and does nothing on a face without the keys. <br /></td></tr>
+<tr class="memdesc:ga37d2b8d14e84c4566e3f98d5086d4a11"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tells the phone the face no longer shows crypto, so it ends its subscription and stops waking the watch on every quote. The crypto store calls this when a face starts it not live. Goes out as CRYPTO_REQUEST 0, and does nothing on a face without the keys. <br /></td></tr>
 <tr class="memitem:ga9c7f2e2781d3b6f639b9ce19a5628a1f" id="r_ga9c7f2e2781d3b6f639b9ce19a5628a1f"><td class="memItemLeft"><a id="ga9c7f2e2781d3b6f639b9ce19a5628a1f" name="ga9c7f2e2781d3b6f639b9ce19a5628a1f"></a>
 void&#160;</td><td class="memItemRight"><b>appmessage_request_music</b> (void)</td></tr>
 <tr class="memdesc:ga9c7f2e2781d3b6f639b9ce19a5628a1f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Asks the phone what it is playing. The now playing store calls this at launch and when the phone comes back. Does nothing on a face that does not declare the four music keys. <br /></td></tr>
@@ -824,6 +825,31 @@ void&#160;</td><td class="memItemRight"><b>appmessage_release_music</b> (void)</
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">cb</td><td>The work to run. NULL is ignored. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gad9d1d40d059728d240df1d07fd713323" name="gad9d1d40d059728d240df1d07fd713323"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gad9d1d40d059728d240df1d07fd713323">&#9670;&#160;</a></span>appmessage_on_settings_changed()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void appmessage_on_settings_changed </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#gaa75e1339172964d75887a1c2b7b464fe">SettingsChangedHandler</a></td>          <td class="paramname"><span class="paramname"><em>cb</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Hand it the function to call after a settings save that changed something. A later call replaces it, and NULL clears it. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">cb</td><td>The function, or NULL for none. </td></tr>
   </table>
   </dd>
 </dl>

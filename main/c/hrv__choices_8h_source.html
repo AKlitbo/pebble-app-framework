@@ -1,0 +1,279 @@
+<!-- HTML header for doxygen 1.18.0 -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Pebble App Framework: src/c/core/health/hrv_choices.h Source File</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="pebble.css" rel="stylesheet" type="text/css"/>
+<!-- the site's light and dark rules, which the shared bar's toggle switches -->
+<script type="text/javascript" src="../theme.js"></script>
+<script type="text/javascript" src="../versions.js"></script>
+<script type="text/javascript">
+  // doxygen 1.18.0 builds the outline panel on the right by running each name through its own
+  // escapeHtml and then setting the result as plain text, so a path reads c&#x2F;core&#x2F;clock on
+  // the page. this waits for the panel, then watches only the panel and puts the real characters back
+  // in each link, once each. the rest of the page changing never runs it
+  // TODO: remove once Doxygen stops double escaping names in navtree.js
+  (function () {
+    var entities = {
+      '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"',
+      '&#39;': "'", '&#x2F;': '/', '&#x60;': '`', '&#x3D;': '='
+    };
+    function unescapeOutline(panel) {
+      panel.querySelectorAll('a:not([data-unescaped])').forEach(function (link) {
+        // mark before changing the text, so the change cannot trigger this again
+        link.setAttribute('data-unescaped', '');
+        link.textContent = link.textContent.replace(
+          /&(?:amp|lt|gt|quot|#39|#x2F|#x60|#x3D);/g,
+          function (entity) {
+            return entities[entity];
+          }
+        );
+      });
+    }
+    function watchPanel(panel) {
+      unescapeOutline(panel);
+      new MutationObserver(function () {
+        unescapeOutline(panel);
+      }).observe(panel, { childList: true, subtree: true });
+    }
+    var panel = document.getElementById('page-nav-contents');
+    if (panel) {
+      watchPanel(panel);
+      return;
+    }
+    // the panel is not built yet, so wait for it and stop looking once it is there. a page with no outline
+    // never builds one, so the looking stops once the page has loaded either way
+    var finder = new MutationObserver(function () {
+      var found = document.getElementById('page-nav-contents');
+      if (found) {
+        finder.disconnect();
+        watchPanel(found);
+      }
+    });
+    finder.observe(document.documentElement, { childList: true, subtree: true });
+    window.addEventListener('load', function () {
+      finder.disconnect();
+    });
+  })();
+</script>
+<!-- site-bar head -->
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../site-bar.css">
+<!-- /site-bar head -->
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<nav class="site-bar" aria-label="Docs site">
+  <a class="site-bar-home" href="../index.html">Pebble App Framework</a>
+  <span class="site-bar-hatch" aria-hidden="true"></span>
+  <details class="site-bar-sections" open>
+    <summary><span class="site-bar-here">Device API</span><span class="site-bar-fold">Sections</span></summary>
+    <div class="site-bar-links">
+      <a data-section="how" href="../how/index.html">How It Works</a>
+      <a data-section="paf" href="../paf/index.html">CLI</a>
+      <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
+      <a data-section="ts" href="../ts/index.html">Phone API</a>
+      <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
+      <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
+    </div>
+  </details>
+  <script src="../site-bar.js"></script>
+  <div class="site-bar-tools">
+    <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
+      <option value="main" selected>main</option>
+    </select>
+    <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <path
+          d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
+        />
+      </svg>
+      <span>GitHub</span>
+    </a>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
+  <svg viewBox="0 0 14 14" aria-hidden="true">
+    <rect class="edge" x="0.75" y="0.75" width="12.5" height="12.5" />
+    <rect class="theme-toggle-lit" x="3" y="3" width="4" height="8" />
+  </svg>
+  <span class="theme-toggle-label">Theme</span>
+</button>
+
+  </div>
+</nav>
+<div id="titlearea">
+<div id="projectname"><a href="index.html">Pebble App Framework: Device API</a></div>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('hrv__choices_8h_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">hrv_choices.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="hrv__choices_8h.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="preprocessor">#include &lt;stdbool.h&gt;</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="preprocessor">#include &lt;stdint.h&gt;</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span> </div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="preprocessor">#include &quot;<a class="code" href="hrv__log_8h.html">health/hrv_log.h</a>&quot;</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span> </div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="group__lib__core.html#ga2e4a3a8b7c89be03201f7bcec8866633">   27</a></span><span class="preprocessor">#define HRV_STILL_CHOICES  8  </span></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno"><a class="line" href="group__lib__core.html#gabffb88b9f1bdf1a9183d0acbe4d1a983">   28</a></span><span class="preprocessor">#define HRV_WALK_CHOICES   5  </span></div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="group__lib__core.html#gaaa7efcce2fa2fb7c7b346a180a5f4986">   29</a></span><span class="preprocessor">#define HRV_SETTLE_CHOICES 7  </span></div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span></div>
+<div class="foldopen" id="foldopen00035" data-start="{" data-end="};">
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="structHrvSettings.html">   35</a></span><span class="keyword">typedef</span> <span class="keyword">struct</span></div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>{</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="structHrvSettings.html#a4a5fec028f6ad90f01dd386c784dea0c">   37</a></span>    uint8_t <a class="code hl_variable" href="structHrvSettings.html#a4a5fec028f6ad90f01dd386c784dea0c">count</a>;   </div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="structHrvSettings.html#aacfee0ded87db8baf9db1e32930ab596">   38</a></span>    uint8_t <a class="code hl_variable" href="structHrvSettings.html#aacfee0ded87db8baf9db1e32930ab596">still</a>;   </div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno"><a class="line" href="structHrvSettings.html#a2a506e9b5efcb37b641e2675ae379e31">   39</a></span>    uint8_t <a class="code hl_variable" href="structHrvSettings.html#a2a506e9b5efcb37b641e2675ae379e31">walk</a>;    </div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="structHrvSettings.html#a2949817fc694bfaffb60d272990f6f3a">   40</a></span>    uint8_t <a class="code hl_variable" href="structHrvSettings.html#a2949817fc694bfaffb60d272990f6f3a">settle</a>;  </div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>} <a class="code hl_struct" href="structHrvSettings.html">HrvSettings</a>;</div>
+</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span> </div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span><span class="keyword">_Static_assert</span>(<span class="keyword">sizeof</span>(<a class="code hl_struct" href="structHrvSettings.html">HrvSettings</a>) == 4, <span class="stringliteral">&quot;an HrvSettings is four bytes, so a face&#39;s blob keeps its size&quot;</span>);</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span></div>
+<div class="foldopen" id="foldopen00051" data-start="{" data-end="};">
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno"><a class="line" href="structHrvConfig.html">   51</a></span><span class="keyword">typedef</span> <span class="keyword">struct</span></div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>{</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno"><a class="line" href="structHrvConfig.html#a013d919c1ffdf1aceb6fbc3fe52d54ab">   53</a></span>    uint16_t <a class="code hl_variable" href="structHrvConfig.html#a013d919c1ffdf1aceb6fbc3fe52d54ab">period_sec</a>;   </div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno"><a class="line" href="structHrvConfig.html#a5efcd95e4b99107b572d638910c350d1">   54</a></span>    uint16_t <a class="code hl_variable" href="structHrvConfig.html#a5efcd95e4b99107b572d638910c350d1">still_mg</a>;     </div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno"><a class="line" href="structHrvConfig.html#a3641ae8a7984af3e8d5a8581edb4a08d">   55</a></span>    uint16_t <a class="code hl_variable" href="structHrvConfig.html#a3641ae8a7984af3e8d5a8581edb4a08d">walk_steps</a>;   </div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno"><a class="line" href="structHrvConfig.html#a46d5517ab24cae5baed36f08b9509c56">   56</a></span>    uint16_t <a class="code hl_variable" href="structHrvConfig.html#a46d5517ab24cae5baed36f08b9509c56">settle_gaps</a>;  </div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno"><a class="line" href="structHrvConfig.html#a717e8a4e1c7df73262e871d013e28c3e">   57</a></span>    <a class="code hl_enumeration" href="group__lib__core.html#ga7e84a97be9f69040bef94b003e32be1a">HrvCount</a> <a class="code hl_variable" href="structHrvConfig.html#a717e8a4e1c7df73262e871d013e28c3e">count</a>;        </div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno"><a class="line" href="structHrvConfig.html#a94540f67583c8789dc5b8435a31899d0">   58</a></span>    <span class="keywordtype">bool</span>     <a class="code hl_variable" href="structHrvConfig.html#a94540f67583c8789dc5b8435a31899d0">keep_all</a>;     </div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno"><a class="line" href="structHrvConfig.html#ab2a96dcc32039c7e33ac7e5b7d953a35">   59</a></span>    <span class="keywordtype">bool</span>     <a class="code hl_variable" href="structHrvConfig.html#ab2a96dcc32039c7e33ac7e5b7d953a35">live_redraw</a>;  </div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno"><a class="line" href="structHrvConfig.html#ae0397bf61c40b7d70493219dadc9b0d8">   60</a></span>    uint32_t <a class="code hl_variable" href="structHrvConfig.html#ae0397bf61c40b7d70493219dadc9b0d8">persist_key</a>;  </div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>} <a class="code hl_struct" href="structHrvConfig.html">HrvConfig</a>;</div>
+</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span></div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span><span class="keywordtype">int</span> <a class="code hl_function" href="group__lib__core.html#ga281f49336b39ea8e2930d08685ced03f">hrv_choice_still_mg</a>(uint8_t index);</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span></div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span><span class="keywordtype">int</span> <a class="code hl_function" href="group__lib__core.html#gab1506acb505e178caeda4aaac3081785">hrv_choice_walk_steps</a>(uint8_t index);</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span></div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span><span class="keywordtype">int</span> <a class="code hl_function" href="group__lib__core.html#gad665999158a0dd550e47f12b8a5d0ebb">hrv_choice_settle_gaps</a>(uint8_t index);</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span></div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span><a class="code hl_struct" href="structHrvConfig.html">HrvConfig</a> <a class="code hl_function" href="group__lib__core.html#ga3d0ac8fe412d61e81ca5617a9beac368">hrv_config_from</a>(<a class="code hl_struct" href="structHrvSettings.html">HrvSettings</a> picks);</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span></div>
+<div class="ttc" id="agroup__lib__core_html_ga281f49336b39ea8e2930d08685ced03f"><div class="ttname"><a href="group__lib__core.html#ga281f49336b39ea8e2930d08685ced03f">hrv_choice_still_mg</a></div><div class="ttdeci">int hrv_choice_still_mg(uint8_t index)</div><div class="ttdoc">The most the wrist may move through a burst for it to be still, for a menu choice.</div><div class="ttdef"><b>Definition</b> hrv_choices.c:39</div></div>
+<div class="ttc" id="agroup__lib__core_html_ga3d0ac8fe412d61e81ca5617a9beac368"><div class="ttname"><a href="group__lib__core.html#ga3d0ac8fe412d61e81ca5617a9beac368">hrv_config_from</a></div><div class="ttdeci">HrvConfig hrv_config_from(HrvSettings picks)</div><div class="ttdoc">The HRV rules the wearer&#39;s four picks give, ready for a HealthConfig.</div><div class="ttdef"><b>Definition</b> hrv_choices.c:54</div></div>
+<div class="ttc" id="agroup__lib__core_html_ga7e84a97be9f69040bef94b003e32be1a"><div class="ttname"><a href="group__lib__core.html#ga7e84a97be9f69040bef94b003e32be1a">HrvCount</a></div><div class="ttdeci">HrvCount</div><div class="ttdoc">Which bursts count for the main reading. The first is the one a face gets when it sets none.</div><div class="ttdef"><b>Definition</b> hrv_log.h:45</div></div>
+<div class="ttc" id="agroup__lib__core_html_gab1506acb505e178caeda4aaac3081785"><div class="ttname"><a href="group__lib__core.html#gab1506acb505e178caeda4aaac3081785">hrv_choice_walk_steps</a></div><div class="ttdeci">int hrv_choice_walk_steps(uint8_t index)</div><div class="ttdoc">The steps through a burst that make it a walk, for a menu choice.</div><div class="ttdef"><b>Definition</b> hrv_choices.c:44</div></div>
+<div class="ttc" id="agroup__lib__core_html_gad665999158a0dd550e47f12b8a5d0ebb"><div class="ttname"><a href="group__lib__core.html#gad665999158a0dd550e47f12b8a5d0ebb">hrv_choice_settle_gaps</a></div><div class="ttdeci">int hrv_choice_settle_gaps(uint8_t index)</div><div class="ttdoc">The beat gaps a burst leaves out at its start while the sensor settles, for a menu choice.</div><div class="ttdef"><b>Definition</b> hrv_choices.c:49</div></div>
+<div class="ttc" id="ahrv__log_8h_html"><div class="ttname"><a href="hrv__log_8h.html">hrv_log.h</a></div><div class="ttdoc">The heart rate variability readings kept for a face&#39;s panels: the last few with what the wearer was d...</div></div>
+<div class="ttc" id="astructHrvConfig_html"><div class="ttname"><a href="structHrvConfig.html">HrvConfig</a></div><div class="ttdoc">How the health store measures heart rate variability, the hrv part of a HealthConfig.</div><div class="ttdef"><b>Definition</b> hrv_choices.h:52</div></div>
+<div class="ttc" id="astructHrvConfig_html_a013d919c1ffdf1aceb6fbc3fe52d54ab"><div class="ttname"><a href="structHrvConfig.html#a013d919c1ffdf1aceb6fbc3fe52d54ab">HrvConfig::period_sec</a></div><div class="ttdeci">uint16_t period_sec</div><div class="ttdoc">How often the watch takes a burst of beat gaps, in seconds, or 0 for no HRV.</div><div class="ttdef"><b>Definition</b> hrv_choices.h:53</div></div>
+<div class="ttc" id="astructHrvConfig_html_a3641ae8a7984af3e8d5a8581edb4a08d"><div class="ttname"><a href="structHrvConfig.html#a3641ae8a7984af3e8d5a8581edb4a08d">HrvConfig::walk_steps</a></div><div class="ttdeci">uint16_t walk_steps</div><div class="ttdoc">The steps through a burst that make it a walk, or 0 for HRV_WALK_STEPS_DEFAULT.</div><div class="ttdef"><b>Definition</b> hrv_choices.h:55</div></div>
+<div class="ttc" id="astructHrvConfig_html_a46d5517ab24cae5baed36f08b9509c56"><div class="ttname"><a href="structHrvConfig.html#a46d5517ab24cae5baed36f08b9509c56">HrvConfig::settle_gaps</a></div><div class="ttdeci">uint16_t settle_gaps</div><div class="ttdoc">Gaps left out at the start of each burst while the sensor settles, or 0 for HRV_SETTLE_GAPS....</div><div class="ttdef"><b>Definition</b> hrv_choices.h:56</div></div>
+<div class="ttc" id="astructHrvConfig_html_a5efcd95e4b99107b572d638910c350d1"><div class="ttname"><a href="structHrvConfig.html#a5efcd95e4b99107b572d638910c350d1">HrvConfig::still_mg</a></div><div class="ttdeci">uint16_t still_mg</div><div class="ttdoc">The most the wrist may move for a burst to be still, in milli-g a sample, or 0 for HRV_MOTION_STILL_D...</div><div class="ttdef"><b>Definition</b> hrv_choices.h:54</div></div>
+<div class="ttc" id="astructHrvConfig_html_a717e8a4e1c7df73262e871d013e28c3e"><div class="ttname"><a href="structHrvConfig.html#a717e8a4e1c7df73262e871d013e28c3e">HrvConfig::count</a></div><div class="ttdeci">HrvCount count</div><div class="ttdoc">Which bursts count for the main reading. The default leaves out walking ones.</div><div class="ttdef"><b>Definition</b> hrv_choices.h:57</div></div>
+<div class="ttc" id="astructHrvConfig_html_a94540f67583c8789dc5b8435a31899d0"><div class="ttname"><a href="structHrvConfig.html#a94540f67583c8789dc5b8435a31899d0">HrvConfig::keep_all</a></div><div class="ttdeci">bool keep_all</div><div class="ttdoc">Measure a burst that cannot count rather than drop it, for a panel that shows walking readings.</div><div class="ttdef"><b>Definition</b> hrv_choices.h:58</div></div>
+<div class="ttc" id="astructHrvConfig_html_ab2a96dcc32039c7e33ac7e5b7d953a35"><div class="ttname"><a href="structHrvConfig.html#ab2a96dcc32039c7e33ac7e5b7d953a35">HrvConfig::live_redraw</a></div><div class="ttdeci">bool live_redraw</div><div class="ttdoc">Redraw once a second while a burst is held, for a panel that shows the burst as it happens.</div><div class="ttdef"><b>Definition</b> hrv_choices.h:59</div></div>
+<div class="ttc" id="astructHrvConfig_html_ae0397bf61c40b7d70493219dadc9b0d8"><div class="ttname"><a href="structHrvConfig.html#ae0397bf61c40b7d70493219dadc9b0d8">HrvConfig::persist_key</a></div><div class="ttdeci">uint32_t persist_key</div><div class="ttdoc">Slot for the saved HRV readings, or 0 to keep them in memory only.</div><div class="ttdef"><b>Definition</b> hrv_choices.h:60</div></div>
+<div class="ttc" id="astructHrvSettings_html"><div class="ttname"><a href="structHrvSettings.html">HrvSettings</a></div><div class="ttdoc">The four HRV picks as a face saves them, a menu choice each. Four bytes in this order,...</div><div class="ttdef"><b>Definition</b> hrv_choices.h:36</div></div>
+<div class="ttc" id="astructHrvSettings_html_a2949817fc694bfaffb60d272990f6f3a"><div class="ttname"><a href="structHrvSettings.html#a2949817fc694bfaffb60d272990f6f3a">HrvSettings::settle</a></div><div class="ttdeci">uint8_t settle</div><div class="ttdoc">the beat gaps each burst leaves out, an index for hrv_choice_settle_gaps</div><div class="ttdef"><b>Definition</b> hrv_choices.h:40</div></div>
+<div class="ttc" id="astructHrvSettings_html_a2a506e9b5efcb37b641e2675ae379e31"><div class="ttname"><a href="structHrvSettings.html#a2a506e9b5efcb37b641e2675ae379e31">HrvSettings::walk</a></div><div class="ttdeci">uint8_t walk</div><div class="ttdoc">the steps that make a walk, an index for hrv_choice_walk_steps</div><div class="ttdef"><b>Definition</b> hrv_choices.h:39</div></div>
+<div class="ttc" id="astructHrvSettings_html_a4a5fec028f6ad90f01dd386c784dea0c"><div class="ttname"><a href="structHrvSettings.html#a4a5fec028f6ad90f01dd386c784dea0c">HrvSettings::count</a></div><div class="ttdeci">uint8_t count</div><div class="ttdoc">which bursts count for the main reading, an HrvCount</div><div class="ttdef"><b>Definition</b> hrv_choices.h:37</div></div>
+<div class="ttc" id="astructHrvSettings_html_aacfee0ded87db8baf9db1e32930ab596"><div class="ttname"><a href="structHrvSettings.html#aacfee0ded87db8baf9db1e32930ab596">HrvSettings::still</a></div><div class="ttdeci">uint8_t still</div><div class="ttdoc">the still limit, an index for hrv_choice_still_mg</div><div class="ttdef"><b>Definition</b> hrv_choices.h:38</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>src</b></li><li class="navelem"><b>c</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>health</b></li><li class="navelem"><a href="hrv__choices_8h.html">hrv_choices.h</a></li>
+    <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

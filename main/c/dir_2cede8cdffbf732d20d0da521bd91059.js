@@ -6,6 +6,8 @@ var dir_2cede8cdffbf732d20d0da521bd91059 =
     [ "icon_pack.h", "icon__pack_8h.html", "icon__pack_8h" ],
     [ "paint_area.c", "paint__area_8c.html", "paint__area_8c" ],
     [ "paint_area.h", "paint__area_8h.html", "paint__area_8h" ],
+    [ "pixel_runs.c", "pixel__runs_8c.html", "pixel__runs_8c" ],
+    [ "pixel_runs.h", "pixel__runs_8h.html", "pixel__runs_8h" ],
     [ "ring_letter.c", "ring__letter_8c.html", "ring__letter_8c" ],
     [ "ring_letter.h", "ring__letter_8h.html", "ring__letter_8h" ]
 ];

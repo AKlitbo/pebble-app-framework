@@ -212,6 +212,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('ring__letter_8
 Data Structures</h2></td></tr>
 <tr class="memitem:RingPoint" id="r_RingPoint"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structRingPoint.html">RingPoint</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A place on the screen, in 1/16ths of a pixel.  <a href="structRingPoint.html#details">More...</a><br /></td></tr>
+<tr class="memitem:RingSpot" id="r_RingSpot"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structRingSpot.html">RingSpot</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Where a letter goes on the screen, and which way is up for it.  <a href="structRingSpot.html#details">More...</a><br /></td></tr>
 <tr class="memitem:RingLetter" id="r_RingLetter"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structRingLetter.html">RingLetter</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One letter's outlines, pointing into the bytes they were read from.  <a href="structRingLetter.html#details">More...</a><br /></td></tr>
 <tr class="memitem:RingCover" id="r_RingCover"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structRingCover.html">RingCover</a></td></tr>
@@ -225,6 +227,9 @@ Macros</h2></td></tr>
 <tr class="memitem:gaddffd2b5bd8001f1b9ff7b39db9a8d6c" id="r_gaddffd2b5bd8001f1b9ff7b39db9a8d6c"><td class="memItemLeft">
 #define&#160;</td><td class="memItemRight"><b>RING_SUB_SHIFT</b>&#160;&#160;&#160;4</td></tr>
 <tr class="memdesc:gaddffd2b5bd8001f1b9ff7b39db9a8d6c"><td class="mdescLeft">&#160;</td><td class="mdescRight">the shift right that takes steps to whole pixels, rounding down below zero too <br /></td></tr>
+<tr class="memitem:ga16ade2f0f280ff2afc2380d95bcee7c7" id="r_ga16ade2f0f280ff2afc2380d95bcee7c7"><td class="memItemLeft">
+#define&#160;</td><td class="memItemRight"><b>RING_TURN_ONE</b>&#160;&#160;&#160;0xFFFF</td></tr>
+<tr class="memdesc:ga16ade2f0f280ff2afc2380d95bcee7c7"><td class="mdescLeft">&#160;</td><td class="mdescRight">one whole in a direction, the same as the SDK's TRIG_MAX_RATIO <br /></td></tr>
 <tr class="memitem:gab06a9f8ac4a6f8dfa2ac6b66533d7a83" id="r_gab06a9f8ac4a6f8dfa2ac6b66533d7a83"><td class="memItemLeft">
 #define&#160;</td><td class="memItemRight"><b>RING_LETTER_FIRST</b>&#160;&#160;&#160;' '</td></tr>
 <tr class="memdesc:gab06a9f8ac4a6f8dfa2ac6b66533d7a83"><td class="mdescLeft">&#160;</td><td class="mdescRight">the first character a resource holds <br /></td></tr>
@@ -245,6 +250,8 @@ Macros</h2></td></tr>
 Functions</h2></td></tr>
 <tr class="memitem:gab22817af725be7ae9636f21c1e023bd2" id="r_gab22817af725be7ae9636f21c1e023bd2"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="group__lib__core.html#gab22817af725be7ae9636f21c1e023bd2">ring_letter_read</a> (const uint8_t *block, size_t length, <a class="el" href="structRingLetter.html">RingLetter</a> *out)</td></tr>
 <tr class="memdesc:gab22817af725be7ae9636f21c1e023bd2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads a letter's outlines out of its bytes.  <br /></td></tr>
+<tr class="memitem:gad52ddfc610e1774737affd9fdcd1eac8" id="r_gad52ddfc610e1774737affd9fdcd1eac8"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group__lib__core.html#gad52ddfc610e1774737affd9fdcd1eac8">ring_letter_place</a> (const <a class="el" href="structRingLetter.html">RingLetter</a> *letter, <a class="el" href="structRingSpot.html">RingSpot</a> spot, <a class="el" href="structRingPoint.html">RingPoint</a> *placed)</td></tr>
+<tr class="memdesc:gad52ddfc610e1774737affd9fdcd1eac8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Puts a letter's points on the screen, turned to stand the way the spot says.  <br /></td></tr>
 <tr class="memitem:ga37f6917c1505144bb0c81e215f98479f" id="r_ga37f6917c1505144bb0c81e215f98479f"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="group__lib__core.html#ga37f6917c1505144bb0c81e215f98479f">ring_cover_stride</a> (int width)</td></tr>
 <tr class="memdesc:ga37f6917c1505144bb0c81e215f98479f"><td class="mdescLeft">&#160;</td><td class="mdescRight">How many bytes a row of a picture takes.  <br /></td></tr>
 <tr class="memitem:gad24c53ddc4ec71440862bb9a2f250792" id="r_gad24c53ddc4ec71440862bb9a2f250792"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="group__lib__core.html#gad24c53ddc4ec71440862bb9a2f250792">ring_cover_at</a> (const <a class="el" href="structRingCover.html">RingCover</a> *picture, int column, int row)</td></tr>

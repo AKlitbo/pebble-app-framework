@@ -119,9 +119,11 @@
 <li><a href="../../how/frame-plugin/">The Frame Plugin</a></li>
 <li><a href="../../how/thumbnails-plugin/">The Thumbnails Plugin</a></li>
 <li><a href="../../how/dev-plugin/">The Dev Plugin</a></li>
+<li><a href="../../how/settings-plugin/">The Settings Plugin</a></li>
 </ul>
 <h3>CI</h3>
 <ul>
+<li><a href="../../how/c-specs/">C Specs</a></li>
 <li><a href="../../how/ci-builds/">Building in CI</a></li>
 <li><a href="../../how/ci-memory/">Memory Reports</a></li>
 <li><a href="../../how/ci-releases/">Releases</a></li>
@@ -215,22 +217,20 @@
 <p><code>readout_date</code> runs the Date Format setting through <code>strftime</code>, which turns a pattern such as <code>%a %d %b</code> into <code>Thu 18 Jun</code>, then upper-cases the result to <code>THU 18 JUN</code>. <a href="../../how/fonts/">Fonts</a> covers why capitals matter.</p>
 <p><strong>A .beats Reading in the Date.</strong> A format can carry the <code>{B}</code> token, which the readout fills with the current beat, as <a href="../../how/beats/#the-b-token">.beats</a> covers.</p>
 <p><strong>Too Long for the Buffer.</strong> When the date does not fit the buffer, <code>strftime</code> leaves whatever it managed with no ending, and the readout returns an empty string rather than reading past the end looking for one. In an engine slot that means a date longer than 23 characters shows as blank rather than cut short. The date formats on the framework&#39;s settings page are all well inside that.</p>
-<h2 id="a-moment">A Moment</h2>
-<p><code>readout_moment</code> writes a moment, such as a sunset, the next event, or when something last ran, as short as it reads against now. It takes the moment as an epoch, so it is not a slot readout. A panel calls it with its own buffer.</p>
+<h2 id="a-reading">A Reading</h2>
+<p><code>readout_reading</code> writes one of the Pebble app&#39;s complication readings from <a href="../../how/readings-store/">the readings store</a>, by its slot, 0 for the first. It takes the slot as an argument, so it is not a slot readout.</p>
 <ul>
-<li>Under 24 hours away, before or after, it is a clock time in the Time Format setting&#39;s style, and it returns <code>AM</code> or <code>PM</code> for the panel to draw beside a 12 hour time. Tomorrow&#39;s 6:40 sunrise seen tonight reads <code>6:40</code>, not the weekday.</li>
+<li>A time is written as short as it reads against now, and it returns <code>AM</code> or <code>PM</code> beside a 12 hour time.<ul>
+<li>Under 24 hours away, before or after, it is a clock time in the Time Format setting&#39;s style. A time of 6:40 tomorrow seen tonight reads <code>6:40</code>, not the weekday.</li>
 <li>Further off and up to six days away, it is the weekday, <code>THU</code>.</li>
-<li>A week or more away, it is the day and month, <code>24 DEC</code>. It follows the Date Format&#39;s order, so a format with the month first gives <code>DEC 24</code>, and <code>readout_date_day_first</code> tells a face which order that is.</li>
+<li>A week or more away, it is the day and month, <code>24 DEC</code>. It follows the Date Format&#39;s order, so a format with the month first gives <code>DEC 24</code>.</li>
 <li>An epoch of 0 or less is no time at all and writes <code>--</code>.</li>
 </ul>
-<p>The weekday and month names come from <code>strftime</code>, like the date line, so the two are always in the same language. The date has no year, so a stamp from more than a year ago reads like this year&#39;s. <a href="../../how/dates-and-durations/#how-far-off-a-moment-is">Dates and Durations</a> covers how it picks.</p>
-<h2 id="a-reading">A Reading</h2>
-<p><code>readout_reading</code> writes one of the Pebble app&#39;s complication readings from <a href="../../how/readings-store/">the readings store</a>, by its slot, 0 for the first. It takes the slot as an argument, so it is not a slot readout either.</p>
-<ul>
-<li>A time goes through <code>readout_moment</code>, and it returns <code>AM</code> or <code>PM</code> beside a 12 hour time.</li>
+</li>
 <li>Text, a number, and a yes or no write what the phone sent, and it returns the unit beside a number, such as <code>%</code>, or <code>NULL</code> when there is none.</li>
 <li>An empty slot, one waiting on a permission, one no plugin on the phone can read, an unavailable one, and a slot the face does not show write <code>--</code> and return <code>NULL</code>. A panel that says why reads the slot&#39;s kind from the store.</li>
 </ul>
+<p>The weekday and month names come from <code>strftime</code>, like the date line, so the two are always in the same language. The date has no year, so a stamp from more than a year ago reads like this year&#39;s. <a href="../../how/dates-and-durations/#how-far-off-a-moment-is">Dates and Durations</a> covers how it picks.</p>
 <h2 id="health">Health</h2>
 <p><strong>Heart Rate.</strong> <code>readout_hr</code> writes the beats per minute, or <code>--</code>. It prints only a rate above 0, so a reading of 0 shows <code>--</code> as well.</p>
 <p><strong>Steps.</strong> <code>readout_steps</code> follows the Steps Mode setting. In steps mode it writes the count. In miles or kilometres mode it writes the distance walked to one decimal place with its unit, such as <code>2.4 KM</code> or <code>1.5 MI</code>. The conversion stays in whole numbers by counting tenths of a unit, so no floating point code is linked into the face.</p>
@@ -239,7 +239,7 @@
 <p><strong>Temperature.</strong> <code>readout_weather_temp</code> writes the temperature with its unit letter, such as <code>23C</code> or <code>73F</code>. The weather store already holds it in the wearer&#39;s unit, so the readout only adds the letter. When the store has no temperature yet it writes <code>--</code>.</p>
 <p><strong>A Face with No Unit Setting.</strong> A face built with <code>PLUGIN_WEATHER</code> and no <code>WEATHER_TEMPERATURE_UNIT</code> key gets the number alone, such as <code>73</code>. The phone sends that face&#39;s plugin weather in the plugin&#39;s own unit, and a fetch, or a plugin with fixed units such as the built-in, in the unit the wearer picked in the Pebble app, as <a href="../../how/fetching-the-weather/#units-and-values">Fetching the Weather</a> covers. The watch never hears which unit that is. Every other face keeps its letter.</p>
 <p><strong>Condition.</strong> <code>readout_weather_cond</code> writes the condition&#39;s short label, such as <code>RAIN</code> or <code>PCLDY</code>. After dark the phone sends a night form such as <code>CLEAR_NIGHT</code>, which picks the night icon (see <a href="../../how/icons/">Icons</a>). The readout trims the <code>_NIGHT</code> off, so the text reads <code>CLEAR</code> by day or night. With no condition yet it writes <code>--</code>.</p>
-<p><strong>The UV Risk Band.</strong> There is no UV readout, since faces put the band in different places, but every face gets the band from the same place. <code>uv_band</code> in <a href="../../c/uv__band_8h.html"><code>uv_band.h</code></a> turns the weather store&#39;s UV index into its WHO risk band: 0 to 2 low, 3 to 5 moderate, 6 and 7 high, 8 to 10 very high, and 11 or more extreme. <code>uv_band_name</code> gives the full name, such as <code>VERY HIGH</code>, and <code>uv_band_short_name</code> gives at most six letters, such as <code>V.HIGH</code>, for a slot with the number in front of it. With no reading the store gives -1, the band is <code>UV_BAND_NONE</code>, and both names are empty, so a face that writes the name after its dashes adds nothing:</p>
+<p><strong>The UV Risk Band.</strong> There is no UV readout, since faces put the band in different places, but every face gets the band from the same place. <code>uv_band</code> in <a href="../../c/uv__band_8h.html"><code>uv_band.h</code></a> turns the weather store&#39;s UV index into its WHO risk band: 0 to 2 low, 3 to 5 moderate, 6 and 7 high, 8 to 10 very high, and 11 or more extreme. <code>uv_band_short_name</code> gives its name in at most six letters, such as <code>V.HIGH</code> or <code>EXTRM</code>, for a slot with the number in front of it. With no reading the store gives -1, the band is <code>UV_BAND_NONE</code>, and the name is empty, so a face that writes the name after its dashes adds nothing:</p>
 <pre class="shiki site" style="background-color:var(--code-background);color:var(--code-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--code-token-keyword)">int</span><span style="color:var(--code-foreground)"> uv </span><span style="color:var(--code-token-keyword)">=</span><span style="color:var(--code-token-function)"> weather_store_uv</span><span style="color:var(--code-foreground)">();</span></span>
 <span class="line"><span style="color:var(--code-token-keyword)">if</span><span style="color:var(--code-foreground)"> (uv </span><span style="color:var(--code-token-keyword)">&#x3C;</span><span style="color:var(--code-token-constant)"> 0</span><span style="color:var(--code-foreground)">)</span></span>
 <span class="line"><span style="color:var(--code-foreground)">{</span></span>
@@ -280,7 +280,7 @@
   </div>
   <div class="foot-base">
     <a href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">AKlitbo/pebble-app-framework</a>
-    <span>v8.0.0 · main @ b237aa0 · built 2026-12-27</span>
+    <span>v8.0.0 · main @ 86298a6 · built 2027-01-01</span>
   </div>
 </footer>
 

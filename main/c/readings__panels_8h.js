@@ -20,6 +20,10 @@ var readings__panels_8h =
       [ "READINGS_STYLE_BIG", "group__lib__core.html#gga84316354ddad03217cba14673018123fab8bb0f7182557d2a901a7c96bccc7d6a", null ],
       [ "READINGS_STYLE_ROWS", "group__lib__core.html#gga84316354ddad03217cba14673018123fadf0e6f446599fd2cf8f0ac3599a60c18", null ]
     ] ],
-    [ "readings_panel_mask", "group__lib__core.html#gabae505acaa5c9367d65b0fe4500213b5", null ],
-    [ "readings_panels_read", "group__lib__core.html#ga168ca6938eac5062c57e3ade1e869fde", null ]
+    [ "readings_note_split", "group__lib__core.html#ga49906dcdec32891d8107de5b5d818db7", null ],
+    [ "readings_panel_shown", "group__lib__core.html#gacd7dce68e8449f8bd5b4b06ea430d177", null ],
+    [ "readings_panel_slots_add", "group__lib__core.html#ga6aeb0fad1447aa58629b8b5caa124558", null ],
+    [ "readings_panel_slots_iconless", "group__lib__core.html#gae0716a257700d58bfe60caf472d2550f", null ],
+    [ "readings_panels_read", "group__lib__core.html#ga168ca6938eac5062c57e3ade1e869fde", null ],
+    [ "readings_reason", "group__lib__core.html#gad37b98a5818d9796e971cd5ed50a68b3", null ]
 ];

@@ -15,5 +15,6 @@ var searchData=
   ['rest_5fon_5flow_5fbattery_12',['rest_on_low_battery',['../structWakeConfig.html#aff99bd63a4ea03fdef7361aff80f4c5e',1,'WakeConfig']]],
   ['retries_5fleft_13',['retries_left',['../structOutboxJob.html#afc8ab2079aa15d2838ffd546d0e08dbf',1,'OutboxJob']]],
   ['row_14',['row',['../structPackedIcon.html#a36840c3951b24bc1ff11b5ed23a3dcd4',1,'PackedIcon']]],
-  ['row_5fbytes_15',['row_bytes',['../structWireBitmap.html#a52a4a05b1ea2b81e97b58df3791a71a8',1,'WireBitmap']]]
+  ['row_5fbytes_15',['row_bytes',['../structWireBitmap.html#a52a4a05b1ea2b81e97b58df3791a71a8',1,'WireBitmap']]],
+  ['runs_16',['runs',['../structScreenCopy.html#adddd197b4f3e5941948ffd20bbebf2ba',1,'ScreenCopy']]]
 ];

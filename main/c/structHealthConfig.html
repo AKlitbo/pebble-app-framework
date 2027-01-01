@@ -231,30 +231,9 @@ bool&#160;</td><td class="memItemRight"><b>calories</b></td></tr>
 <tr class="memitem:ae5c2a0cad22cbfae68a1dde16c9f822b" id="r_ae5c2a0cad22cbfae68a1dde16c9f822b"><td class="memItemLeft"><a id="ae5c2a0cad22cbfae68a1dde16c9f822b" name="ae5c2a0cad22cbfae68a1dde16c9f822b"></a>
 bool&#160;</td><td class="memItemRight"><b>distance</b></td></tr>
 <tr class="memdesc:ae5c2a0cad22cbfae68a1dde16c9f822b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read the walked distance, including for a steps readout that can show it instead. <br /></td></tr>
-<tr class="memitem:a8e637a9018d8e8c9d8e295a20e1bde3e" id="r_a8e637a9018d8e8c9d8e295a20e1bde3e"><td class="memItemLeft"><a id="a8e637a9018d8e8c9d8e295a20e1bde3e" name="a8e637a9018d8e8c9d8e295a20e1bde3e"></a>
-uint16_t&#160;</td><td class="memItemRight"><b>hrv_period_sec</b></td></tr>
-<tr class="memdesc:a8e637a9018d8e8c9d8e295a20e1bde3e"><td class="mdescLeft">&#160;</td><td class="mdescRight">How often the watch takes a burst of beat gaps, in seconds, or 0 for no HRV. <br /></td></tr>
-<tr class="memitem:acfebb54de2a823338599ea012e461f7e" id="r_acfebb54de2a823338599ea012e461f7e"><td class="memItemLeft"><a id="acfebb54de2a823338599ea012e461f7e" name="acfebb54de2a823338599ea012e461f7e"></a>
-uint16_t&#160;</td><td class="memItemRight"><b>hrv_still_mg</b></td></tr>
-<tr class="memdesc:acfebb54de2a823338599ea012e461f7e"><td class="mdescLeft">&#160;</td><td class="mdescRight">The most the wrist may move for a burst to be still, in milli-g a sample, or 0 for HRV_MOTION_STILL_DEFAULT. <br /></td></tr>
-<tr class="memitem:a72ae3b5cbca33403651ac580b74a73bc" id="r_a72ae3b5cbca33403651ac580b74a73bc"><td class="memItemLeft"><a id="a72ae3b5cbca33403651ac580b74a73bc" name="a72ae3b5cbca33403651ac580b74a73bc"></a>
-uint16_t&#160;</td><td class="memItemRight"><b>hrv_walk_steps</b></td></tr>
-<tr class="memdesc:a72ae3b5cbca33403651ac580b74a73bc"><td class="mdescLeft">&#160;</td><td class="mdescRight">The steps through a burst that make it a walk, or 0 for HRV_WALK_STEPS_DEFAULT. <br /></td></tr>
-<tr class="memitem:a0731ff79f359c3332e041cdad2a567c9" id="r_a0731ff79f359c3332e041cdad2a567c9"><td class="memItemLeft"><a id="a0731ff79f359c3332e041cdad2a567c9" name="a0731ff79f359c3332e041cdad2a567c9"></a>
-uint16_t&#160;</td><td class="memItemRight"><b>hrv_settle_gaps</b></td></tr>
-<tr class="memdesc:a0731ff79f359c3332e041cdad2a567c9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gaps left out at the start of each burst while the sensor settles, or 0 for HRV_SETTLE_GAPS. Held to 1 to HRV_SETTLE_GAPS_MAX. <br /></td></tr>
-<tr class="memitem:ada15ad269a3134ff2ebb721a1c2aeef1" id="r_ada15ad269a3134ff2ebb721a1c2aeef1"><td class="memItemLeft"><a id="ada15ad269a3134ff2ebb721a1c2aeef1" name="ada15ad269a3134ff2ebb721a1c2aeef1"></a>
-<a class="el" href="group__lib__core.html#ga7e84a97be9f69040bef94b003e32be1a">HrvCount</a>&#160;</td><td class="memItemRight"><b>hrv_count</b></td></tr>
-<tr class="memdesc:ada15ad269a3134ff2ebb721a1c2aeef1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Which bursts count for the main reading. The default leaves out walking ones. <br /></td></tr>
-<tr class="memitem:ada28d8d02cd0dfb04fc8852e9707aa34" id="r_ada28d8d02cd0dfb04fc8852e9707aa34"><td class="memItemLeft"><a id="ada28d8d02cd0dfb04fc8852e9707aa34" name="ada28d8d02cd0dfb04fc8852e9707aa34"></a>
-bool&#160;</td><td class="memItemRight"><b>hrv_keep_all</b></td></tr>
-<tr class="memdesc:ada28d8d02cd0dfb04fc8852e9707aa34"><td class="mdescLeft">&#160;</td><td class="mdescRight">Measure a burst that cannot count rather than drop it, for a panel that shows walking readings. <br /></td></tr>
-<tr class="memitem:a061a4b722de6578616ce05af73b2a9a5" id="r_a061a4b722de6578616ce05af73b2a9a5"><td class="memItemLeft"><a id="a061a4b722de6578616ce05af73b2a9a5" name="a061a4b722de6578616ce05af73b2a9a5"></a>
-bool&#160;</td><td class="memItemRight"><b>hrv_live_redraw</b></td></tr>
-<tr class="memdesc:a061a4b722de6578616ce05af73b2a9a5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Redraw once a second while a burst is held, for a panel that shows the burst as it happens. <br /></td></tr>
-<tr class="memitem:aab37c71e8400eb25e7187131ca40bf20" id="r_aab37c71e8400eb25e7187131ca40bf20"><td class="memItemLeft"><a id="aab37c71e8400eb25e7187131ca40bf20" name="aab37c71e8400eb25e7187131ca40bf20"></a>
-uint32_t&#160;</td><td class="memItemRight"><b>hrv_persist_key</b></td></tr>
-<tr class="memdesc:aab37c71e8400eb25e7187131ca40bf20"><td class="mdescLeft">&#160;</td><td class="mdescRight">Slot for the saved HRV readings, or 0 to keep them in memory only. <br /></td></tr>
+<tr class="memitem:aaa7c31797d73d9cff29d598e734a5b4c" id="r_aaa7c31797d73d9cff29d598e734a5b4c"><td class="memItemLeft"><a id="aaa7c31797d73d9cff29d598e734a5b4c" name="aaa7c31797d73d9cff29d598e734a5b4c"></a>
+<a class="el" href="structHrvConfig.html">HrvConfig</a>&#160;</td><td class="memItemRight"><b>hrv</b></td></tr>
+<tr class="memdesc:aaa7c31797d73d9cff29d598e734a5b4c"><td class="mdescLeft">&#160;</td><td class="mdescRight">How the watch measures HRV. A period of 0, the default, is no HRV. <br /></td></tr>
 <tr class="memitem:a162f07256f08bd8dada6c12f6178cce0" id="r_a162f07256f08bd8dada6c12f6178cce0"><td class="memItemLeft"><a id="a162f07256f08bd8dada6c12f6178cce0" name="a162f07256f08bd8dada6c12f6178cce0"></a>
 uint32_t&#160;</td><td class="memItemRight"><b>persist_key</b></td></tr>
 <tr class="memdesc:a162f07256f08bd8dada6c12f6178cce0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Slot for the saved heart rate graph, so the face owns the key instead of the store. <br /></td></tr>

@@ -57,51 +57,65 @@
         
         <main class="page">
           <h1>Third-Party Notices</h1>
-          <div class="readme"><p>The framework is dual-licensed under the AGPL-3.0-or-later or the PolyForm Noncommercial License 1.0.0, see <a href="../licences/">LICENSE</a>. It bundles the third-party work below, which keeps its own licence.</p>
+          <div class="readme"><p>The framework is dual-licensed under the AGPL-3.0-or-later or the PolyForm Noncommercial License 1.0.0 (see <a href="../licences/">LICENSE</a>). It bundles the third-party work below, and each piece keeps its own licence.</p>
 <h2 id="icaljs">ical.js</h2>
-<p>The iCal reader, for a plugin app that reads an iCal feed. A face ships none of it, since its calendar comes from a Pebble app plugin.</p>
+<p>An iCal reader for plugin apps that read an iCal feed. Faces do not ship it, since their calendars come from a Pebble app plugin.</p>
 <ul>
 <li><strong>Source:</strong> <a href="https://github.com/kewisch/ical.js" target="_blank" rel="noopener noreferrer">https://github.com/kewisch/ical.js</a></li>
-<li><strong>Licence:</strong> Mozilla Public License 2.0, published at <a href="https://www.mozilla.org/en-US/MPL/2.0/" target="_blank" rel="noopener noreferrer">https://www.mozilla.org/en-US/MPL/2.0/</a>. The full text also ships in the package at <code>node_modules/ical.js/LICENSE</code></li>
-<li><strong>What a Plugin App Ships:</strong> the package&#39;s own prebuilt <code>dist/ical.es5.min.cjs</code>, bundled into the plugin&#39;s <code>plugin.js</code> with the rest of its script, since the Pebble app loads a plugin&#39;s script as one file. Its code is not changed, and its licence header stays at the top of it inside <code>plugin.js</code>, marked so the bundler keeps it. The source that produced it is the upstream repository above</li>
+<li><strong>Licence:</strong> Mozilla Public License 2.0, published at <a href="https://www.mozilla.org/en-US/MPL/2.0/" target="_blank" rel="noopener noreferrer">https://www.mozilla.org/en-US/MPL/2.0/</a>. The full text also ships in the package at <code>node_modules/ical.js/LICENSE</code>.</li>
+<li><strong>What a Plugin App Ships:</strong> The prebuilt <code>dist/ical.es5.min.cjs</code>, bundled unchanged into the plugin&#39;s <code>plugin.js</code>, since the Pebble app loads a plugin&#39;s script as one file. Its licence header stays at the top of its code inside <code>plugin.js</code>, marked so the bundler keeps it, and the upstream repository above holds the source that produced it.</li>
 </ul>
-<p>The MPL covers ical.js and nothing else here. Section 1.10 of that licence says a file carrying none of its code is not a modification of it, so the rest of the framework stays under its own terms. A plugin app&#39;s <code>plugin.js</code> is a bundle that carries ical.js unchanged beside the plugin&#39;s own code, which is distributing ical.js in executable form. Section 3.2 asks that its source be available and its licence named, which the source above and this notice do. The MPL 2.0 is also compatible with the AGPL through its secondary licence provision.</p>
-<p>Refer to the source above for the full terms.</p>
+<p>The MPL covers ical.js and nothing else here. Section 1.10 of that licence says a file carrying none of its code is not a modification of it, so the rest of the framework stays under its own terms. A plugin app&#39;s <code>plugin.js</code> bundles ical.js unchanged beside the plugin&#39;s own code, so a plugin app that ships it distributes ical.js in executable form. Section 3.2 requires that its source be available and its licence named, which the source above and this notice provide. The MPL 2.0 is also compatible with the AGPL through its secondary licence provision.</p>
 <h2 id="fflate">fflate</h2>
-<p>The inflate a face&#39;s own settings page falls back on, in a web view too old to unzip the page itself. A face on its Clay page ships none of it.</p>
+<p>A gzip decompressor that a face&#39;s own settings page falls back on when the phone&#39;s web view is too old to unzip the page itself, such as on an iPhone before iOS 16.4. Clay-based faces do not ship it.</p>
 <ul>
 <li><strong>Source:</strong> <a href="https://github.com/101arrowz/fflate" target="_blank" rel="noopener noreferrer">https://github.com/101arrowz/fflate</a></li>
-<li><strong>Licence:</strong> MIT. The full text ships in the package at <code>node_modules/fflate/LICENSE</code></li>
-<li><strong>What a Face with Its Own Settings Page Ships:</strong> fflate&#39;s <code>gunzipSync</code> and the code it reaches, bundled unchanged into the loader script inside the pbw&#39;s <code>config.html</code>. The script opens with fflate&#39;s whole licence as a comment, read from the installed package as the face builds, so the copyright and permission notice travel with the code</li>
+<li><strong>Licence:</strong> MIT. The full text ships in the package at <code>node_modules/fflate/LICENSE</code>.</li>
+<li><strong>What Ships:</strong> fflate&#39;s <code>gunzipSync</code> and the code it calls, bundled unchanged into the loader script inside the <code>.pbw</code>&#39;s <code>config.html</code>. The build reads fflate&#39;s full licence from the installed package and puts it at the top of the script as a comment, so the copyright and permission notice travel with the code.</li>
 </ul>
-<p>What ships with the framework, and so can reach a <code>.pbw</code> built on it, is listed in <a href="../notices/">src/NOTICES.md</a>, which covers ical.js and fflate. The third-party work below only reaches the generated docs, and keeps its own licence.</p>
+<h2 id="preact">Preact</h2>
+<p>The UI library behind the <code>settings</code> plugin&#39;s app. A face that does not list the <code>settings</code> plugin ships none of it.</p>
+<ul>
+<li><strong>Source:</strong> <a href="https://github.com/preactjs/preact" target="_blank" rel="noopener noreferrer">https://github.com/preactjs/preact</a></li>
+<li><strong>Licence:</strong> MIT. The full text ships in the package at <code>node_modules/preact/LICENSE</code>.</li>
+<li><strong>What Ships:</strong> Preact and its hooks, bundled into the face&#39;s settings page with the rest of the app.</li>
+</ul>
+<h2 id="unity">Unity</h2>
+<p>The C test framework for a face&#39;s host specs. It runs only in spec programs built on a computer, never in a <code>.pbw</code>, since the watch build takes nothing from <code>tools/</code>.</p>
+<ul>
+<li><strong>Source:</strong> <a href="https://github.com/ThrowTheSwitch/Unity" target="_blank" rel="noopener noreferrer">https://github.com/ThrowTheSwitch/Unity</a>, release <code>v2.6.1</code></li>
+<li><strong>Licence:</strong> MIT. Each file carries its copyright and permission notice in its own header.</li>
+<li><strong>What Ships:</strong> <code>unity.c</code>, <code>unity.h</code>, and <code>unity_internals.h</code> in <code>tools/c-spec/unity/</code>, copied in unchanged.</li>
+</ul>
+<p>Refer to each source above for the full terms.</p>
+<p><a href="../notices/">src/NOTICES.md</a> lists what ships with the framework (ical.js, fflate, Preact, and Unity). The third-party work below reaches only the generated docs, and each piece keeps its own licence.</p>
 <h2 id="doxygen-awesome-css">doxygen-awesome-css</h2>
-<p>The theme the framework&#39;s Doxygen HTML is built with. It only reaches the generated docs, never a <code>.pbw</code>.</p>
+<p>The theme for the framework&#39;s Doxygen HTML.</p>
 <ul>
 <li><strong>Source:</strong> <a href="https://github.com/jothepro/doxygen-awesome-css" target="_blank" rel="noopener noreferrer">https://github.com/jothepro/doxygen-awesome-css</a>, release <code>v2.5.0</code></li>
-<li><strong>Licence:</strong> MIT. The full text sits beside the files at <a href="https://github.com/AKlitbo/pebble-app-framework/blob/b237aa0abf6ea5890bc3a764371b500b59a59f7c/docs/doxygen/awesome/LICENSE" target="_blank" rel="noopener noreferrer">docs/doxygen/awesome/LICENSE</a></li>
-<li><strong>What Ships:</strong> <code>doxygen-awesome.css</code>, copied in unchanged. The framework&#39;s own look sits on top of it in <code>docs/doxygen/pebble.css</code>, so moving to a newer release means copying that one file over again</li>
+<li><strong>Licence:</strong> MIT. The full text sits beside the files at <a href="https://github.com/AKlitbo/pebble-app-framework/blob/86298a6ca39365d5d8aa7b0f55e763f911f350a5/docs/doxygen/awesome/LICENSE" target="_blank" rel="noopener noreferrer">docs/doxygen/awesome/LICENSE</a>.</li>
+<li><strong>What Ships:</strong> <code>doxygen-awesome.css</code>, copied in unchanged. The framework&#39;s own overrides live in <code>docs/doxygen/pebble.css</code>.</li>
 </ul>
 <h2 id="mermaid">Mermaid</h2>
-<p>The library that draws the diagrams on the docs site&#39;s pages. It only reaches the generated docs, never a <code>.pbw</code>.</p>
+<p>The library that draws the diagrams on the docs site.</p>
 <ul>
 <li><strong>Source:</strong> <a href="https://github.com/mermaid-js/mermaid" target="_blank" rel="noopener noreferrer">https://github.com/mermaid-js/mermaid</a>, release <code>v12.1.0</code></li>
 <li><strong>Licence:</strong> MIT</li>
-<li><strong>What Ships:</strong> nothing is copied in. <code>docs/site/diagrams.js</code> loads it in the reader&#39;s browser from jsDelivr, pinned to that release</li>
+<li><strong>What Ships:</strong> Nothing is copied into the repo. <code>docs/site/diagrams.js</code> loads it in the reader&#39;s browser from jsDelivr, pinned to that release.</li>
 </ul>
 <h2 id="shiki">Shiki</h2>
-<p>The highlighter that colours the code blocks on the docs site&#39;s markdown pages. It only reaches the generated docs, never a <code>.pbw</code>.</p>
+<p>The syntax highlighter for the code blocks on the docs site&#39;s Markdown pages.</p>
 <ul>
 <li><strong>Source:</strong> <a href="https://github.com/shikijs/shiki" target="_blank" rel="noopener noreferrer">https://github.com/shikijs/shiki</a>, release <code>v4.5.0</code>, with the grammars it bundles for each language the site loads</li>
 <li><strong>Licence:</strong> MIT</li>
-<li><strong>What Ships:</strong> nothing is copied in. The site build runs it, and the coloured html it writes is plain spans with no script</li>
+<li><strong>What Ships:</strong> Nothing is copied into the repo. The site build runs Shiki and writes the coloured code as plain HTML spans with no script.</li>
 </ul>
 <h2 id="octicons">Octicons</h2>
-<p>The GitHub mark on the docs site&#39;s shared bar, beside the link to this repository. It only reaches the generated docs, never a <code>.pbw</code>.</p>
+<p>The GitHub mark in the docs site&#39;s top bar, beside the link to this repository.</p>
 <ul>
 <li><strong>Source:</strong> <a href="https://github.com/primer/octicons" target="_blank" rel="noopener noreferrer">https://github.com/primer/octicons</a>, the <code>mark-github-16</code> icon from release <code>v19.36.0</code></li>
-<li><strong>Licence:</strong> MIT. The full text sits at <a href="https://github.com/AKlitbo/pebble-app-framework/blob/b237aa0abf6ea5890bc3a764371b500b59a59f7c/docs/site/octicons/LICENSE" target="_blank" rel="noopener noreferrer">docs/site/octicons/LICENSE</a></li>
-<li><strong>What Ships:</strong> the icon&#39;s single SVG path, copied in unchanged to <code>docs/site/templates/site-bar.html</code></li>
+<li><strong>Licence:</strong> MIT. The full text sits at <a href="https://github.com/AKlitbo/pebble-app-framework/blob/86298a6ca39365d5d8aa7b0f55e763f911f350a5/docs/site/octicons/LICENSE" target="_blank" rel="noopener noreferrer">docs/site/octicons/LICENSE</a>.</li>
+<li><strong>What Ships:</strong> The icon&#39;s single SVG path, copied unchanged into <code>docs/site/templates/site-bar.html</code>.</li>
 </ul>
 <p>The mark itself is a GitHub trademark. The site uses it only to link to this repository on GitHub.</p>
 </div>
@@ -127,7 +141,7 @@
   </div>
   <div class="foot-base">
     <a href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">AKlitbo/pebble-app-framework</a>
-    <span>v8.0.0 · main @ b237aa0 · built 2026-12-27</span>
+    <span>v8.0.0 · main @ 86298a6 · built 2027-01-01</span>
   </div>
 </footer>
 

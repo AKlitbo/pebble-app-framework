@@ -206,6 +206,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('settings__cata
 <code>#include &quot;<a class="el" href="settings_8h_source.html">system/settings/settings.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="setting__values_8h_source.html">system/settings/setting_values.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="goals_8h_source.html">health/goals.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="hrv__choices_8h_source.html">health/hrv_choices.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="hrv__log_8h_source.html">health/hrv_log.h</a>&quot;</code><br />
 <code>#include &quot;settings_page.h&quot;</code><br />
 </div>
 <p><a href="settings__catalog_8h_source.html">Go to the source code of this file.</a></p>
@@ -262,6 +264,8 @@ Macros</h2></td></tr>
 <tr class="memdesc:gac25588725ea8192c1501e7e8628eae80"><td class="mdescLeft">&#160;</td><td class="mdescRight">Setting definition for the Goal Met Vibration, the pick vibe_goal plays.  <br /></td></tr>
 <tr class="memitem:ga3e95bc017b7c63614d9c7c2a353eae3d" id="r_ga3e95bc017b7c63614d9c7c2a353eae3d"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="group__lib__settings.html#ga3e95bc017b7c63614d9c7c2a353eae3d">KNOWN_GOAL_VIBE_CUSTOM</a>(blob,  member)</td></tr>
 <tr class="memdesc:ga3e95bc017b7c63614d9c7c2a353eae3d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Setting definition for the Custom Vibration Pattern, which vibe_goal plays when the pick is Custom.  <br /></td></tr>
+<tr class="memitem:ga16ef4163bc644b86e7c1d1ac6eb740ab" id="r_ga16ef4163bc644b86e7c1d1ac6eb740ab"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="group__lib__settings.html#ga16ef4163bc644b86e7c1d1ac6eb740ab">HRV_SETTINGS_FIELDS</a>(owner,  member)</td></tr>
+<tr class="memdesc:ga16ef4163bc644b86e7c1d1ac6eb740ab"><td class="mdescLeft">&#160;</td><td class="mdescRight">The four settings fields for an <a class="el" href="structHrvSettings.html" title="The four HRV picks as a face saves them, a menu choice each. Four bytes in this order,...">HrvSettings</a> in a face's own struct, for inside its field table's braces. They are face-only, so they have no typed read.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>The shared catalog of known settings. A <span class="tt">KNOWN_*</span> macro per setting bakes in its neutral wire key, encoding, bounds, default, and side effects. </p>

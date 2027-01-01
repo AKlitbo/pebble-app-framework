@@ -63,39 +63,35 @@
 <div class="tsd-comment tsd-typography"><p>Builds a Clay config array from a per-section description.</p>
 <p>It is the section builders above in their usual order, for a face that wants the whole page. A
 face that needs its own sections in between calls the builders it wants and lays them out itself.</p>
-<p>Some rows carry plugin source marks on every face. The <code>WEATHER_PROVIDER</code> select carries a
-<code>pluginSource</code> mark. The weather's API key and unit rows, and the Location Settings heading and its
-three rows, carry <code>pluginSourceHides</code>, naming <code>WEATHER_PROVIDER</code>. The weather lead line carries
-<code>pluginSourceLead</code>, naming <code>WEATHER_PROVIDER</code>, since it stays above the select while a plugin is
-picked and only goes on a page with no select. Clay ignores both, so the page is unchanged on a face
-without plugin sources. On a face built with them, the weather feature turns the marks into the
-Preferred Source option and hides those rows while it is picked.</p>
+<p>Some rows carry plugin source marks on every face. The weather's unit rows, and the Weather Location
+heading and its three rows, carry <code>pluginSourceHides</code>, naming <code>WEATHER_PROVIDER</code>.
+Clay ignores the mark, so the page is unchanged on a face without plugin sources. On a face built
+with them, the weather feature finds the <code>WEATHER_PROVIDER</code> select by its key, adds the Preferred
+Source option to it, and hides those rows while it is picked.</p>
 <p>Top-level fields:
 heading, intro        page title and lead paragraph (both optional). The default title is
-the app's displayName, or Settings where the build wrote none
-introWithoutWeather   the lead paragraph for a page left with no Weather section</p>
+the app's displayName, or Settings where the build wrote none</p>
 <p>Section objects (each section is customized through its own fields):
 appearanceItems [ClayConfigItem]            extra controls inside the Appearance section, which
-shows when there is a theme, one of these, or quietTime
+shows when there is one of these or quietTime
 clockItems      [ClayConfigItem]            extra controls inside the Clock section
-bluetooth { description? }                   always shown
+weatherItems    [ClayConfigItem]            extra controls at the end of the Weather section
+bluetooth { description?, icon?, disconnectVibe? }  always shown
 date     { label?, description?, default?, beats?, options? }</p>
 <p>Optional sections (present = included, omitted = excluded):
 steps       { label?, description?, capabilities? }  the steps control in the Health section
-battery     { label?, description? }         the battery readout control in the Health section
 goals       { heartRate?, distanceUnit?, alerts? }  the daily goals and the goal buzz in the
 Health section. heartRate { description?,
 capabilities? } adds the Heart Rate Limit.
 distanceUnit { description? } and alerts
 { description?, vibePicks?, custom? } are on
 unless set to false
-theme       { label?, description?, options?, previews? }  the theme picker. options is the theme
-list, and a picker given none has nothing to offer.
-previews shows a picture beside each name, and
-can be a function the page calls as it opens
-clock       { timeZone?, timeZonePlaceholder? }  adds the alternate time zone picker to the Clock section
+clock       { timeZone?, timeZonePanel?, beats? }  adds the alternate time zone picker to the Clock
+section, with timeZonePanel naming the panel its help
+line points at, and beats: false leaves .beats out of
+the Time Format
 location    { gpsDefault?, placeholder? }    the GPS toggles and the manual city, which weather reads
-weather     {}                               marker, adds the provider picker to the Weather section
+weather     { description? }                 adds the Data Source to the Weather section
 temperature {}                               marker, adds the unit dropdown to the Weather section
 wind        {}                               marker, adds the wind speed unit to the Weather section</p>
 </div>
@@ -108,7 +104,7 @@ wind        {}                               marker, adds the wind speed unit to
 <h4 class="tsd-returns-title">Returns <a href="../interfaces/clay_types.ClayConfigItem.html" class="tsd-signature-type tsd-kind-interface">ClayConfigItem</a><span class="tsd-signature-symbol">[]</span></h4><p>The assembled Clay config array, ready to hand to Clay.</p>
 <aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/b237aa0abf6ea5890bc3a764371b500b59a59f7c/src/ts/pkjs/config-builder.ts#L653">pkjs/config-builder.ts:653</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/86298a6ca39365d5d8aa7b0f55e763f911f350a5/src/ts/pkjs/config-builder.ts#L568">pkjs/config-builder.ts:568</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel-group tsd-index-group">
 <section class="tsd-panel tsd-index-panel">
 <details class="tsd-index-content tsd-accordion" open><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
@@ -126,12 +122,12 @@ wind        {}                               marker, adds the wind speed unit to
 <h3 class="tsd-anchor-link" id="beatsdateoptions"><span>beats<wbr/>Date<wbr/>Options</span><a href="#beatsdateoptions" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">beatsDateOptions</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-symbol">{</span> <span class="tsd-kind-property">label</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span> <span class="tsd-kind-property">value</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">}</span><span class="tsd-signature-symbol">[]</span></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/b237aa0abf6ea5890bc3a764371b500b59a59f7c/src/ts/pkjs/config-builder.ts#L690">pkjs/config-builder.ts:690</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/86298a6ca39365d5d8aa7b0f55e763f911f350a5/src/ts/pkjs/config-builder.ts#L602">pkjs/config-builder.ts:602</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="defaultdateoptions"><span>default<wbr/>Date<wbr/>Options</span><a href="#defaultdateoptions" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">defaultDateOptions</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-symbol">{</span> <span class="tsd-kind-property">label</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span> <span class="tsd-kind-property">value</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">}</span><span class="tsd-signature-symbol">[]</span></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/b237aa0abf6ea5890bc3a764371b500b59a59f7c/src/ts/pkjs/config-builder.ts#L689">pkjs/config-builder.ts:689</a></li></ul></aside></section></section></details></div>
+<li>Defined in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/86298a6ca39365d5d8aa7b0f55e763f911f350a5/src/ts/pkjs/config-builder.ts#L601">pkjs/config-builder.ts:601</a></li></ul></aside></section></section></details></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">

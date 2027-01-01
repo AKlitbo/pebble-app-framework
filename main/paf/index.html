@@ -68,12 +68,12 @@
 </details>
         <main class="page">
           <h1>paf</h1>
-          <div class="readme"><p><code>paf</code> is the command a face repo builds with. It pins each family or face in the repo to its own framework tag, copies that framework into the unit at <code>paf/</code>, and runs the framework&#39;s build, generators, checks, and tools against it. Moving one family to a new framework leaves every other unit on the tag it already has.</p>
+          <div class="readme"><p><code>paf</code> is the command a face repo builds with. It pins each lib or face in the repo to its own framework tag, copies that framework into the unit at <code>paf/</code>, and runs the framework&#39;s build, generators, checks, and tools against it. Moving one lib to a new framework leaves every other unit on the tag it already has.</p>
 <p><code>paf build</code> runs <code>pebble build</code> for you, once the framework&#39;s build script has staged the face into <code>targets/</code>. Every other <code>pebble</code> command is yours to run the usual way, such as installing an app, the emulator, logs, screenshots, and SDK installs.</p>
-<p>These pages cover <code>paf</code> 2.2.0, which fills framework 4 and every later framework that keeps its layout. The source and the release downloads are in the <a href="https://github.com/AKlitbo/pebble-app-framework-cli" target="_blank" rel="noopener noreferrer">pebble-app-framework-cli</a> repo.</p>
+<p>These pages cover <code>paf</code> 3.0.0, which fills framework 4 and every later framework that keeps its layout, and reads libs on framework 9 and later. The source and the release downloads are in the <a href="https://github.com/AKlitbo/pebble-app-framework-cli" target="_blank" rel="noopener noreferrer">pebble-app-framework-cli</a> repo.</p>
 <h2 id="install">Install</h2>
 <p>Each release on GitHub carries the built package. Install it with npm, in WSL and on Windows alike:</p>
-<pre class="shiki site" style="background-color:var(--code-background);color:var(--code-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--code-token-function)">npm</span><span style="color:var(--code-token-string)"> i</span><span style="color:var(--code-token-string)"> -g</span><span style="color:var(--code-token-string)"> https://github.com/AKlitbo/pebble-app-framework-cli/releases/download/v2.2.0/pebble-app-framework-cli-2.2.0.tgz</span></span></code></pre>
+<pre class="shiki site" style="background-color:var(--code-background);color:var(--code-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--code-token-function)">npm</span><span style="color:var(--code-token-string)"> i</span><span style="color:var(--code-token-string)"> -g</span><span style="color:var(--code-token-string)"> https://github.com/AKlitbo/pebble-app-framework-cli/releases/download/v3.0.0/pebble-app-framework-cli-3.0.0.tgz</span></span></code></pre>
 <p><code>paf</code> needs <code>git</code> and Node 22.18 or later, with the npm that ships with it. It has no other dependencies.</p>
 <p>The framework&#39;s own tools ask for a narrower Node. Framework 4 takes <code>^22.18.0 || &gt;=24.2.0</code>, so Node 22.18 and later on 22, or 24.2 and later. On Node 23 <code>paf</code> itself runs, but <code>paf build</code>, <code>gen</code>, <code>check</code>, <code>tool</code>, <code>lint</code>, and <code>format</code> stop with a message naming the range.</p>
 <p>Check the install from inside a face repo:</p>
@@ -81,7 +81,7 @@
 <span class="line"><span style="color:var(--code-token-function)">paf</span><span style="color:var(--code-token-string)"> doctor</span></span></code></pre>
 <p>A unit on framework 3 needs <code>paf</code> 1.0.0. <code>paf</code> 2.0.0 and later refuse a framework 3 pin and say so.</p>
 <h2 id="where-it-runs">Where It Runs</h2>
-<p><code>paf build</code> runs where the Pebble SDK does, which is WSL, Linux, or macOS. On Windows itself it stops with <code>paf build runs where the Pebble SDK does, which on Windows means WSL</code>.</p>
+<p><code>paf build</code> runs where the Pebble SDK does, which is WSL, Linux, or macOS. On Windows itself it stops with <code>paf build runs where the Pebble SDK does, which on Windows means WSL</code>. <code>paf spec</code> runs on Linux or WSL, and stops the same way on Windows itself.</p>
 <p>Every other command works on Windows too. A unit&#39;s <code>node_modules</code> holds native packages for one system, though, so pick one system per clone or see <a href="../paf/workflows/#switching-between-wsl-and-windows">Switching between WSL and Windows</a>.</p>
 <h2 id="a-first-run">A First Run</h2>
 <p>From the root of a face repo that is already laid out as units:</p>
@@ -122,7 +122,7 @@
   </div>
   <div class="foot-base">
     <a href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">AKlitbo/pebble-app-framework</a>
-    <span>v8.0.0 · main @ b237aa0 · built 2026-12-27</span>
+    <span>v8.0.0 · main @ 86298a6 · built 2027-01-01</span>
   </div>
 </footer>
 

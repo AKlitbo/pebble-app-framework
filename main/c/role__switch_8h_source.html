@@ -1,0 +1,271 @@
+<!-- HTML header for doxygen 1.18.0 -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Pebble App Framework: src/c/pebble/system/role/role_switch.h Source File</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="pebble.css" rel="stylesheet" type="text/css"/>
+<!-- the site's light and dark rules, which the shared bar's toggle switches -->
+<script type="text/javascript" src="../theme.js"></script>
+<script type="text/javascript" src="../versions.js"></script>
+<script type="text/javascript">
+  // doxygen 1.18.0 builds the outline panel on the right by running each name through its own
+  // escapeHtml and then setting the result as plain text, so a path reads c&#x2F;core&#x2F;clock on
+  // the page. this waits for the panel, then watches only the panel and puts the real characters back
+  // in each link, once each. the rest of the page changing never runs it
+  // TODO: remove once Doxygen stops double escaping names in navtree.js
+  (function () {
+    var entities = {
+      '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"',
+      '&#39;': "'", '&#x2F;': '/', '&#x60;': '`', '&#x3D;': '='
+    };
+    function unescapeOutline(panel) {
+      panel.querySelectorAll('a:not([data-unescaped])').forEach(function (link) {
+        // mark before changing the text, so the change cannot trigger this again
+        link.setAttribute('data-unescaped', '');
+        link.textContent = link.textContent.replace(
+          /&(?:amp|lt|gt|quot|#39|#x2F|#x60|#x3D);/g,
+          function (entity) {
+            return entities[entity];
+          }
+        );
+      });
+    }
+    function watchPanel(panel) {
+      unescapeOutline(panel);
+      new MutationObserver(function () {
+        unescapeOutline(panel);
+      }).observe(panel, { childList: true, subtree: true });
+    }
+    var panel = document.getElementById('page-nav-contents');
+    if (panel) {
+      watchPanel(panel);
+      return;
+    }
+    // the panel is not built yet, so wait for it and stop looking once it is there. a page with no outline
+    // never builds one, so the looking stops once the page has loaded either way
+    var finder = new MutationObserver(function () {
+      var found = document.getElementById('page-nav-contents');
+      if (found) {
+        finder.disconnect();
+        watchPanel(found);
+      }
+    });
+    finder.observe(document.documentElement, { childList: true, subtree: true });
+    window.addEventListener('load', function () {
+      finder.disconnect();
+    });
+  })();
+</script>
+<!-- site-bar head -->
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../site-bar.css">
+<!-- /site-bar head -->
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<nav class="site-bar" aria-label="Docs site">
+  <a class="site-bar-home" href="../index.html">Pebble App Framework</a>
+  <span class="site-bar-hatch" aria-hidden="true"></span>
+  <details class="site-bar-sections" open>
+    <summary><span class="site-bar-here">Device API</span><span class="site-bar-fold">Sections</span></summary>
+    <div class="site-bar-links">
+      <a data-section="how" href="../how/index.html">How It Works</a>
+      <a data-section="paf" href="../paf/index.html">CLI</a>
+      <a data-section="c" aria-current="location" href="../c/index.html">Device API</a>
+      <a data-section="ts" href="../ts/index.html">Phone API</a>
+      <a data-section="coverage-c" href="../coverage/c/index.html">C Coverage</a>
+      <a data-section="coverage-ts" href="../coverage/ts/index.html">TS Coverage</a>
+    </div>
+  </details>
+  <script src="../site-bar.js"></script>
+  <div class="site-bar-tools">
+    <select class="site-bar-version" aria-label="Docs version" data-root="../" disabled>
+      <option value="main" selected>main</option>
+    </select>
+    <a class="site-bar-github" href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <path
+          d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"
+        />
+      </svg>
+      <span>GitHub</span>
+    </a>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
+  <svg viewBox="0 0 14 14" aria-hidden="true">
+    <rect class="edge" x="0.75" y="0.75" width="12.5" height="12.5" />
+    <rect class="theme-toggle-lit" x="3" y="3" width="4" height="8" />
+  </svg>
+  <span class="theme-toggle-label">Theme</span>
+</button>
+
+  </div>
+</nav>
+<div id="titlearea">
+<div id="projectname"><a href="index.html">Pebble App Framework: Device API</a></div>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('role__switch_8h_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">role_switch.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="role__switch_8h.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#include &lt;pebble.h&gt;</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="preprocessor">#include &lt;stddef.h&gt;</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span> </div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="preprocessor">#include &quot;<a class="code" href="nightsched_8h.html">clock/nightsched.h</a>&quot;</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="preprocessor">#include &quot;<a class="code" href="role_8h.html">role/role.h</a>&quot;</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="preprocessor">#include &quot;<a class="code" href="settings_8h.html">system/settings/settings.h</a>&quot;</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="preprocessor">#include &quot;<a class="code" href="settings__catalog_8h.html">system/settings/settings_catalog.h</a>&quot;</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span></div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span></div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="group__lib__system.html#gacb76d5ec5ed8b0fe47a828de78b558a4">   31</a></span><span class="preprocessor">#define ROLE_SCHEDULE_STEPS 48</span></div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span></div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="group__lib__system.html#gae96841b9a8df1b207edd1ff57ec7aff7">   34</a></span><span class="preprocessor">#define ROLE_SCHEDULE_STEP_MIN 30</span></div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span></div>
+<div class="foldopen" id="foldopen00040" data-start="{" data-end="};">
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="structRoleSchedule.html">   40</a></span><span class="keyword">typedef</span> <span class="keyword">struct</span></div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>{</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno"><a class="line" href="structRoleSchedule.html#afdfd46579b31aeb0fe01dc11ba81a545">   42</a></span>    uint8_t <a class="code hl_variable" href="structRoleSchedule.html#afdfd46579b31aeb0fe01dc11ba81a545">mode</a>;   </div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="structRoleSchedule.html#aa75c0f16cb52ceb39c3708dc354c9f2b">   43</a></span>    uint8_t <a class="code hl_variable" href="structRoleSchedule.html#aa75c0f16cb52ceb39c3708dc354c9f2b">start</a>;  </div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="structRoleSchedule.html#ac0688c723518fd0c41beb6847bce0804">   44</a></span>    uint8_t <a class="code hl_variable" href="structRoleSchedule.html#ac0688c723518fd0c41beb6847bce0804">end</a>;    </div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>} <a class="code hl_struct" href="structRoleSchedule.html">RoleSchedule</a>;</div>
+</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span> </div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span><span class="keyword">_Static_assert</span>(<span class="keyword">sizeof</span>(<a class="code hl_struct" href="structRoleSchedule.html">RoleSchedule</a>) == 3, <span class="stringliteral">&quot;a RoleSchedule is three bytes, so a face&#39;s blob keeps its size&quot;</span>);</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span></div>
+<div class="foldopen" id="foldopen00064" data-start="" data-end="">
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno"><a class="line" href="group__lib__system.html#ga4781694c7666abac715b1b8d74150838">   64</a></span><span class="preprocessor">#define ROLE_SCHEDULE_FIELDS(owner, member, mode_key, start_key, end_key) \</span></div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span><span class="preprocessor">    { .id = SETTING_COUNT, .message_key = &amp;MESSAGE_KEY_##mode_key, .type = SETTING_ENUM_U8, \</span></div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span><span class="preprocessor">      .offset = offsetof(owner, member.mode), .enum_count = SETTINGS_COUNT_CHECKED(mode_key, NIGHT_SCHED_COUNT), \</span></div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span><span class="preprocessor">      .default_num = SETTINGS_DEFAULT(mode_key) }, \</span></div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span><span class="preprocessor">    { .id = SETTING_COUNT, .message_key = &amp;MESSAGE_KEY_##start_key, .type = SETTING_ENUM_U8, \</span></div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span><span class="preprocessor">      .offset = offsetof(owner, member.start), .enum_count = SETTINGS_COUNT_CHECKED(start_key, ROLE_SCHEDULE_STEPS), \</span></div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span><span class="preprocessor">      .default_num = SETTINGS_DEFAULT(start_key) }, \</span></div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span><span class="preprocessor">    { .id = SETTING_COUNT, .message_key = &amp;MESSAGE_KEY_##end_key, .type = SETTING_ENUM_U8, \</span></div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span><span class="preprocessor">      .offset = offsetof(owner, member.end), .enum_count = SETTINGS_COUNT_CHECKED(end_key, ROLE_SCHEDULE_STEPS), \</span></div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span><span class="preprocessor">      .default_num = SETTINGS_DEFAULT(end_key) }</span></div>
+</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span></div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span><span class="keywordtype">bool</span> <a class="code hl_function" href="group__lib__system.html#ga5edb45726fda3276560eafcfbbd5fdf3">role_switch_sync</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structRoleSchedule.html">RoleSchedule</a> *schedule, <span class="keywordtype">bool</span> night_set, <span class="keywordtype">bool</span> quiet_set);</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span></div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span><a class="code hl_enumeration" href="group__lib__core.html#gacdd79a1a4f81dd6ee5cddcb21149b951">Role</a> <a class="code hl_function" href="group__lib__system.html#gad467aeff69d3041b59586643e8c0f317">role_switch_role</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span></div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span><span class="keywordtype">bool</span> <a class="code hl_function" href="group__lib__system.html#ga4a9de82ac5eb60a71308e22ee629787d">role_switch_quiet_moved</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span></div>
+<div class="ttc" id="agroup__lib__core_html_gacdd79a1a4f81dd6ee5cddcb21149b951"><div class="ttname"><a href="group__lib__core.html#gacdd79a1a4f81dd6ee5cddcb21149b951">Role</a></div><div class="ttdeci">Role</div><div class="ttdoc">Which of the three is showing. The caller&#39;s own storage should line up with these.</div><div class="ttdef"><b>Definition</b> role.h:26</div></div>
+<div class="ttc" id="agroup__lib__system_html_ga4a9de82ac5eb60a71308e22ee629787d"><div class="ttname"><a href="group__lib__system.html#ga4a9de82ac5eb60a71308e22ee629787d">role_switch_quiet_moved</a></div><div class="ttdeci">bool role_switch_quiet_moved(void)</div><div class="ttdoc">Whether Quiet Time started or ended at a role_switch_sync since this last answered.</div><div class="ttdef"><b>Definition</b> role_switch.c:42</div></div>
+<div class="ttc" id="agroup__lib__system_html_ga5edb45726fda3276560eafcfbbd5fdf3"><div class="ttname"><a href="group__lib__system.html#ga5edb45726fda3276560eafcfbbd5fdf3">role_switch_sync</a></div><div class="ttdeci">bool role_switch_sync(const RoleSchedule *schedule, bool night_set, bool quiet_set)</div><div class="ttdoc">Works out the role that should be on show and puts it there.</div><div class="ttdef"><b>Definition</b> role_switch.c:18</div></div>
+<div class="ttc" id="agroup__lib__system_html_gad467aeff69d3041b59586643e8c0f317"><div class="ttname"><a href="group__lib__system.html#gad467aeff69d3041b59586643e8c0f317">role_switch_role</a></div><div class="ttdeci">Role role_switch_role(void)</div><div class="ttdoc">The role on show, as the last role_switch_sync left it. It starts on the day role.</div><div class="ttdef"><b>Definition</b> role_switch.c:37</div></div>
+<div class="ttc" id="anightsched_8h_html"><div class="ttname"><a href="nightsched_8h.html">nightsched.h</a></div><div class="ttdoc">Whether a night-time window is open right now, from plain clock readings.</div></div>
+<div class="ttc" id="arole_8h_html"><div class="ttname"><a href="role_8h.html">role.h</a></div><div class="ttdoc">Which of day, night, and Quiet Time should be on screen right now.</div></div>
+<div class="ttc" id="asettings_8h_html"><div class="ttname"><a href="settings_8h.html">settings.h</a></div><div class="ttdoc">The persist API. A per-face SettingField table drives versioned load and save, sanitizing,...</div></div>
+<div class="ttc" id="asettings__catalog_8h_html"><div class="ttname"><a href="settings__catalog_8h.html">settings_catalog.h</a></div><div class="ttdoc">The shared catalog of known settings. A KNOWN_* macro per setting bakes in its neutral wire key,...</div></div>
+<div class="ttc" id="astructRoleSchedule_html"><div class="ttname"><a href="structRoleSchedule.html">RoleSchedule</a></div><div class="ttdoc">When night comes, as a face saves it. Three bytes in this order, so it sits in a face&#39;s settings stru...</div><div class="ttdef"><b>Definition</b> role_switch.h:41</div></div>
+<div class="ttc" id="astructRoleSchedule_html_aa75c0f16cb52ceb39c3708dc354c9f2b"><div class="ttname"><a href="structRoleSchedule.html#aa75c0f16cb52ceb39c3708dc354c9f2b">RoleSchedule::start</a></div><div class="ttdeci">uint8_t start</div><div class="ttdoc">when night starts at the set times, a step from 0 to 47</div><div class="ttdef"><b>Definition</b> role_switch.h:43</div></div>
+<div class="ttc" id="astructRoleSchedule_html_ac0688c723518fd0c41beb6847bce0804"><div class="ttname"><a href="structRoleSchedule.html#ac0688c723518fd0c41beb6847bce0804">RoleSchedule::end</a></div><div class="ttdeci">uint8_t end</div><div class="ttdoc">when it ends, the same way</div><div class="ttdef"><b>Definition</b> role_switch.h:44</div></div>
+<div class="ttc" id="astructRoleSchedule_html_afdfd46579b31aeb0fe01dc11ba81a545"><div class="ttname"><a href="structRoleSchedule.html#afdfd46579b31aeb0fe01dc11ba81a545">RoleSchedule::mode</a></div><div class="ttdeci">uint8_t mode</div><div class="ttdoc">a NightSchedMode: off, at sunset and sunrise, or at the set times</div><div class="ttdef"><b>Definition</b> role_switch.h:42</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>src</b></li><li class="navelem"><b>c</b></li><li class="navelem"><b>pebble</b></li><li class="navelem"><b>system</b></li><li class="navelem"><b>role</b></li><li class="navelem"><a href="role__switch_8h.html">role_switch.h</a></li>
+    <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

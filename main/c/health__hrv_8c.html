@@ -260,21 +260,20 @@ void&#160;</td><td class="memItemRight"><b>health_hrv_poll</b> (void)</td></tr>
 <tr class="memdesc:ga364caae9b733dea62975ada41d355328"><td class="mdescLeft">&#160;</td><td class="mdescRight">The HRV turn on the face's cadence, which the health store passes on while it is live. <br /></td></tr>
 <tr class="memitem:ac7ba8f136e68f64501250125318c7839" id="r_ac7ba8f136e68f64501250125318c7839"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#ac7ba8f136e68f64501250125318c7839">show_latest_logged</a> (uint32_t now_sec)</td></tr>
 <tr class="memdesc:ac7ba8f136e68f64501250125318c7839"><td class="mdescLeft">&#160;</td><td class="mdescRight">Puts the log's newest reading that counted back up, when it is not stale yet.  <br /></td></tr>
+<tr class="memitem:a547d752da2836e12479ea4b389ab8dd7" id="r_a547d752da2836e12479ea4b389ab8dd7"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a547d752da2836e12479ea4b389ab8dd7">set_period</a> (uint16_t period_sec)</td></tr>
+<tr class="memdesc:a547d752da2836e12479ea4b389ab8dd7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Changes how often the watch takes a burst. A period of 0 stops the sampling and puts the reading back to none on a live store, and a seeded store keeps its seed.  <br /></td></tr>
+<tr class="memitem:aef26fdf3fd37d6d8bb14556cb615d09a" id="r_aef26fdf3fd37d6d8bb14556cb615d09a"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#aef26fdf3fd37d6d8bb14556cb615d09a">set_rules</a> (const <a class="el" href="structHrvConfig.html">HrvConfig</a> *hrv)</td></tr>
+<tr class="memdesc:aef26fdf3fd37d6d8bb14556cb615d09a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Changes the rules for which bursts count and how they are measured.  <br /></td></tr>
 <tr class="memitem:ga380739d2f6003826a6e159375934b755" id="r_ga380739d2f6003826a6e159375934b755"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group__lib__stores.html#ga380739d2f6003826a6e159375934b755">health_hrv_start</a> (const <a class="el" href="structHealthConfig.html">HealthConfig</a> *cfg, const <a class="el" href="structHealthSeed.html">HealthSeed</a> *seed, void(*changed)(void))</td></tr>
 <tr class="memdesc:ga380739d2f6003826a6e159375934b755"><td class="mdescLeft">&#160;</td><td class="mdescRight">Starts HRV with the health store's rules, or starts it again with new ones.  <br /></td></tr>
-<tr class="memitem:ga3de2b90ca51ac9d5544c9cebf2eb7239" id="r_ga3de2b90ca51ac9d5544c9cebf2eb7239"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group__lib__stores.html#ga3de2b90ca51ac9d5544c9cebf2eb7239">health_hrv_set_period</a> (uint16_t period_sec)</td></tr>
-<tr class="memdesc:ga3de2b90ca51ac9d5544c9cebf2eb7239"><td class="mdescLeft">&#160;</td><td class="mdescRight">Changes how often the watch takes a burst. A period of 0 stops the sampling and puts the reading back to none on a live store, and a seeded store keeps its seed.  <br /></td></tr>
-<tr class="memitem:gaca781624ec8eabf5d4916cfd2a731d57" id="r_gaca781624ec8eabf5d4916cfd2a731d57"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group__lib__stores.html#gaca781624ec8eabf5d4916cfd2a731d57">health_hrv_set_rules</a> (uint16_t still_mg, uint16_t walk_steps, uint16_t settle_gaps, <a class="el" href="group__lib__core.html#ga7e84a97be9f69040bef94b003e32be1a">HrvCount</a> count, bool keep_all, bool live_redraw)</td></tr>
-<tr class="memdesc:gaca781624ec8eabf5d4916cfd2a731d57"><td class="mdescLeft">&#160;</td><td class="mdescRight">Changes the rules for which bursts count and how they are measured, such as when the wearer changes a setting or places a panel.  <br /></td></tr>
+<tr class="memitem:ga6462e1a4d3589ef53b5951b2df5ec510" id="r_ga6462e1a4d3589ef53b5951b2df5ec510"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group__lib__stores.html#ga6462e1a4d3589ef53b5951b2df5ec510">health_hrv_set</a> (const <a class="el" href="structHrvConfig.html">HrvConfig</a> *hrv)</td></tr>
+<tr class="memdesc:ga6462e1a4d3589ef53b5951b2df5ec510"><td class="mdescLeft">&#160;</td><td class="mdescRight">Changes the rules for which bursts count and how they are measured, then how often the watch takes a burst. A period of 0 stops the sampling and puts the reading back to none on a live store, and a seeded store keeps its seed. The persist key is left alone.  <br /></td></tr>
 <tr class="memitem:gaeb21c567d464de358f3f62a99315af26" id="r_gaeb21c567d464de358f3f62a99315af26"><td class="memItemLeft">
 void&#160;</td><td class="memItemRight"><b>health_hrv_stop</b> (void)</td></tr>
 <tr class="memdesc:gaeb21c567d464de358f3f62a99315af26"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stops the sampling, since the watch keeps an app's request going for an hour after it closes. <br /></td></tr>
 <tr class="memitem:ga0ac4ace78fa451b80f418f1c9dbe1ada" id="r_ga0ac4ace78fa451b80f418f1c9dbe1ada"><td class="memItemLeft">
 int&#160;</td><td class="memItemRight"><b>health_hrv_ms</b> (void)</td></tr>
 <tr class="memdesc:ga0ac4ace78fa451b80f418f1c9dbe1ada"><td class="mdescLeft">&#160;</td><td class="mdescRight">The latest reading as RMSSD in ms, or -1 if there is none or it went stale. <br /></td></tr>
-<tr class="memitem:ga37582149cbe5836b28881faff2fd5705" id="r_ga37582149cbe5836b28881faff2fd5705"><td class="memItemLeft">
-bool&#160;</td><td class="memItemRight"><b>health_hrv_sampling</b> (void)</td></tr>
-<tr class="memdesc:ga37582149cbe5836b28881faff2fd5705"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether the watch took the last request for beat gaps. <br /></td></tr>
 <tr class="memitem:ga372e93534744b6e53b18de37df9001f9" id="r_ga372e93534744b6e53b18de37df9001f9"><td class="memItemLeft">
 bool&#160;</td><td class="memItemRight"><b>health_hrv_measuring</b> (void)</td></tr>
 <tr class="memdesc:ga372e93534744b6e53b18de37df9001f9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether a burst is being measured right now, with the sensor held on. <br /></td></tr>
@@ -738,6 +737,72 @@ static <a class="el" href="structHrvLog.html">HrvLog</a>&#160;</td><td class="me
 
 <p>Saves the log to flash, when the face gave it a slot. </p>
 <p>It runs once a reading, which at a five minute period is a few hundred writes of a quarter of a kilobyte a day. The CPU is already awake for the burst, and a log saved only when the face closes would lose the day whenever the watch resets. </p>
+
+</div>
+</div>
+<a id="a547d752da2836e12479ea4b389ab8dd7" name="a547d752da2836e12479ea4b389ab8dd7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a547d752da2836e12479ea4b389ab8dd7">&#9670;&#160;</a></span>set_period()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void set_period </td>
+          <td>(</td>
+          <td class="paramtype">uint16_t</td>          <td class="paramname"><span class="paramname"><em>period_sec</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Changes how often the watch takes a burst. A period of 0 stops the sampling and puts the reading back to none on a live store, and a seeded store keeps its seed. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">period_sec</td><td>How often in seconds, or 0 for not at all. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="aef26fdf3fd37d6d8bb14556cb615d09a" name="aef26fdf3fd37d6d8bb14556cb615d09a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aef26fdf3fd37d6d8bb14556cb615d09a">&#9670;&#160;</a></span>set_rules()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void set_rules </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structHrvConfig.html">HrvConfig</a> *</td>          <td class="paramname"><span class="paramname"><em>hrv</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Changes the rules for which bursts count and how they are measured. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">hrv</td><td>The rules. A limit of 0 takes its default, and the period and persist key are not read. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>

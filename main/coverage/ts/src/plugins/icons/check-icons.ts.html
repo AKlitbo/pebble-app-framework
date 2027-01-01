@@ -82,7 +82,7 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">0% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>0/25</span>
+                <span class='fraction'>0/27</span>
             </div>
         
             
@@ -103,7 +103,7 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">0% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>0/24</span>
+                <span class='fraction'>0/26</span>
             </div>
         
             
@@ -197,7 +197,10 @@
 <a name='L74'></a><a href='#L74'>74</a>
 <a name='L75'></a><a href='#L75'>75</a>
 <a name='L76'></a><a href='#L76'>76</a>
-<a name='L77'></a><a href='#L77'>77</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L77'></a><a href='#L77'>77</a>
+<a name='L78'></a><a href='#L78'>78</a>
+<a name='L79'></a><a href='#L79'>79</a>
+<a name='L80'></a><a href='#L80'>80</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -227,6 +230,9 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
@@ -291,10 +297,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { appinfoPath, faceDir, listFaceNames } from '../../tools/shared/faces.ts';
 import { checkFace, runCheck } from '../../tools/shared/checks.ts';
-import { buildMedia, iconPackPath, iconPackProblems, iconPngPath, iconSizeProblems, iconsManifestPath, mediaOf, readPngHeader, replaceMediaArray } from './media.ts';
+import { buildMedia, iconPackPath, iconPackProblems, iconPacksFolder, iconPngPath, iconSizeProblems, iconsManifestPath, mediaOf, readIconsConfig, readPngHeader, replaceMediaArray } from './media.ts';
 import type { IconManifest } from './media.ts';
 import type { MediaEntry } from '../../tools/manifest/build-manifests.ts';
 import { readText } from '../../tools/shared/files.ts';
+import { WORKSPACE } from '../../tools/shared/paths.ts';
 import { isMainScript } from '../../tools/shared/entry.ts';
 &nbsp;
 /**
@@ -304,6 +311,8 @@ import { isMainScript } from '../../tools/shared/entry.ts';
  */
 export async function <span class="fstat-no" title="function not covered" >checkIcons(): Promise&lt;string[]&gt; {</span>
   const problems: string[] = <span class="cstat-no" title="statement not covered" >[];</span>
+  const { config, configFile } = <span class="cstat-no" title="statement not covered" >readIconsConfig(WORKSPACE);</span>
+  const packs = <span class="cstat-no" title="statement not covered" >iconPacksFolder(config, configFile);</span>
 &nbsp;
 <span class="cstat-no" title="statement not covered" >  for (const face of listFaceNames()) {</span>
 <span class="cstat-no" title="statement not covered" >    await checkFace(face, <span class="fstat-no" title="function not covered" >problems, ()</span> =&gt; {</span>
@@ -324,7 +333,7 @@ export async function <span class="fstat-no" title="function not covered" >check
       const manifest = <span class="cstat-no" title="statement not covered" >JSON.parse(fs.readFileSync(manifestFile, 'utf8')) as IconManifest;</span>
 &nbsp;
       // a stale block and the PNGs it would miss have the one fix, so the PNGs wait for the next run
-<span class="cstat-no" title="statement not covered" >      if (replaceMediaArray(raw, buildMedia(media as MediaEntry[], manifest)) !== raw) {</span>
+<span class="cstat-no" title="statement not covered" >      if (replaceMediaArray(raw, buildMedia(media as MediaEntry[], manifest, packs)) !== raw) {</span>
 <span class="cstat-no" title="statement not covered" >        problems.push(`${face}: the appinfo media block is stale, run paf gen ${face} icons`);</span>
 <span class="cstat-no" title="statement not covered" >        return;</span>
       }
@@ -332,12 +341,12 @@ export async function <span class="fstat-no" title="function not covered" >check
       const <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >readPng = (n</span>ame: string): Buffer | null =&gt; <span class="cstat-no" title="statement not covered" >readPngHeader(path.join(faceDir(face), iconPngPath(name)));</span></span>
 &nbsp;
       const <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >readPack = (p</span>ack: string): Buffer | null =&gt; {</span>
-        const file = <span class="cstat-no" title="statement not covered" >path.join(faceDir(face), iconPackPath(pack));</span>
+        const file = <span class="cstat-no" title="statement not covered" >path.join(faceDir(face), iconPackPath(pack, packs));</span>
 &nbsp;
 <span class="cstat-no" title="statement not covered" >        return fs.existsSync(file) ? fs.readFileSync(file) : null;</span>
       };
 &nbsp;
-<span class="cstat-no" title="statement not covered" >      for (const problem of [...iconSizeProblems(manifest, readPng), ...iconPackProblems(manifest, readPack)]) {</span>
+<span class="cstat-no" title="statement not covered" >      for (const problem of [...iconSizeProblems(manifest, readPng), ...iconPackProblems(manifest, readPack, packs)]) {</span>
 <span class="cstat-no" title="statement not covered" >        problems.push(`${face}: ${problem}, run paf gen ${face} icons`);</span>
       }
     });
@@ -356,7 +365,7 @@ export async function <span class="fstat-no" title="function not covered" >check
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
-                at 2026-12-27T22:06:23.105Z
+                at 2027-01-01T03:01:41.861Z
             </div>
         <script src="../../../prettify.js"></script>
         <script src="../../../sorter.js"></script>

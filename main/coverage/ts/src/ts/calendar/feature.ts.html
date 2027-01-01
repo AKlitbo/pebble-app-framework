@@ -82,28 +82,28 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>11/11</span>
-            </div>
-        
-            
-            <div class='fl pad1y space-right2'>
-                <span class="strong">75% </span>
-                <span class="quiet">Branches</span>
-                <span class='fraction'>3/4</span>
-            </div>
-        
-            
-            <div class='fl pad1y space-right2'>
-                <span class="strong">100% </span>
-                <span class="quiet">Functions</span>
                 <span class='fraction'>3/3</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
+                <span class="quiet">Branches</span>
+                <span class='fraction'>0/0</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">100% </span>
+                <span class="quiet">Functions</span>
+                <span class='fraction'>2/2</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">100% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>11/11</span>
+                <span class='fraction'>3/3</span>
             </div>
         
             
@@ -148,39 +148,7 @@
 <a name='L25'></a><a href='#L25'>25</a>
 <a name='L26'></a><a href='#L26'>26</a>
 <a name='L27'></a><a href='#L27'>27</a>
-<a name='L28'></a><a href='#L28'>28</a>
-<a name='L29'></a><a href='#L29'>29</a>
-<a name='L30'></a><a href='#L30'>30</a>
-<a name='L31'></a><a href='#L31'>31</a>
-<a name='L32'></a><a href='#L32'>32</a>
-<a name='L33'></a><a href='#L33'>33</a>
-<a name='L34'></a><a href='#L34'>34</a>
-<a name='L35'></a><a href='#L35'>35</a>
-<a name='L36'></a><a href='#L36'>36</a>
-<a name='L37'></a><a href='#L37'>37</a>
-<a name='L38'></a><a href='#L38'>38</a>
-<a name='L39'></a><a href='#L39'>39</a>
-<a name='L40'></a><a href='#L40'>40</a>
-<a name='L41'></a><a href='#L41'>41</a>
-<a name='L42'></a><a href='#L42'>42</a>
-<a name='L43'></a><a href='#L43'>43</a>
-<a name='L44'></a><a href='#L44'>44</a>
-<a name='L45'></a><a href='#L45'>45</a>
-<a name='L46'></a><a href='#L46'>46</a>
-<a name='L47'></a><a href='#L47'>47</a>
-<a name='L48'></a><a href='#L48'>48</a>
-<a name='L49'></a><a href='#L49'>49</a>
-<a name='L50'></a><a href='#L50'>50</a>
-<a name='L51'></a><a href='#L51'>51</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L28'></a><a href='#L28'>28</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -199,25 +167,11 @@
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">18x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">18x</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">17x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">17x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">11x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">11x</span>
-<span class="cline-any cline-yes">11x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">17x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -232,43 +186,20 @@
  * code lives behind plugin-sources/index, so a face built without the define reads null there and
  * carries none of it. Listed without the define, the feature logs why and does nothing.
  */
-import type { CalendarEvent } from './ical';
 import wire from '../pkjs/wire';
-import { createDedupedSender } from '../pkjs/send-queue';
-import { warnBuiltWithout } from '../pkjs/feature';
-import type { Feature } from '../pkjs/feature';
+import { stripFeature } from '../pkjs/strip-feature';
 import { calendarPlugins } from '../plugin-sources/index';
 &nbsp;
-/**
- * Starts the calendar feature for a face.
- *
- * @param context What the app shares: the face's message keys and the send queue.
- * @return The hooks the app calls on ready, on a watch message, on each refresh tick, and around the
- *   settings page, or none for a face built without `PLUGIN_CALENDAR`.
- */
-const calendar: Feature = (context) =&gt; {
-  const { messageKeys, queueSend } = context;
-&nbsp;
-  if (!calendarPlugins) {
-    warnBuiltWithout('Calendar', 'calendar', 'PLUGIN_CALENDAR', 'reads no events');
-    return {};
-  }
-&nbsp;
-  // the strip the watch holds, so an update that moved nothing the watch shows wakes nothing. forgotten
-  // on ready and on a watch ask, so the watch always gets a fresh answer
-  const sender = createDedupedSender(queueSend, 'Calendar');
-&nbsp;
-  return calendarPlugins.driver(context, {
-    send: (events: CalendarEvent[]) =&gt; {
-      const bytes = wire.packCalendarStrip(events);
-&nbsp;
-      <span class="missing-if-branch" title="else path not taken" >E</span>if (bytes) {
-        sender.push({ [messageKeys.CALENDAR_STRIP]: bytes });
-      }
-    },
-    forget: () =&gt; sender.forget(),
-  });
-};
+/** The calendar feature, or one that does nothing for a face built without `PLUGIN_CALENDAR`. */
+const calendar = stripFeature({
+  plugins: () =&gt; calendarPlugins,
+  label: 'Calendar',
+  name: 'calendar',
+  define: 'PLUGIN_CALENDAR',
+  without: 'reads no events',
+  key: 'CALENDAR_STRIP',
+  pack: (events) =&gt; wire.packCalendarStrip(events),
+});
 &nbsp;
 export default calendar;
 &nbsp;</pre></td></tr></table></pre>
@@ -278,7 +209,7 @@ export default calendar;
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
-                at 2026-12-27T22:06:23.105Z
+                at 2027-01-01T03:01:41.861Z
             </div>
         <script src="../../../prettify.js"></script>
         <script src="../../../sorter.js"></script>

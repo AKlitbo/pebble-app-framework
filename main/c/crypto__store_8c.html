@@ -203,7 +203,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('crypto__store_
 <p>The active crypto store: owns the appmessage crypto channel and hands everything else to the strip of quotes in <a class="el" href="quote__store_8h.html" title="The strip of quotes the stock and crypto stores share. It holds the quotes, saves and restores them,...">quote_store.h</a>, which it shares with the stock store.  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &quot;<a class="el" href="crypto__store_8h_source.html">io/stores/crypto_store.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="appmessage_8h_source.html">io/appmessage/appmessage.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="appmessage__stores_8h_source.html">io/appmessage/appmessage_stores.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="appmessage__features_8h_source.html">io/appmessage/appmessage_features.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="quote__store_8h_source.html">io/stores/quote_store.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="store__cadence_8h_source.html">io/stores/store_cadence.h</a>&quot;</code><br />
@@ -226,14 +226,8 @@ static void&#160;</td><td class="memItemRight"><b>cadence_poll</b> (void)</td></
 <tr class="memdesc:ga347929caeda59a05cbfeee3a0c3710f8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Hand it the function to call when a quote changes (the screen redraw).  <br /></td></tr>
 <tr class="memitem:gaf85e9c16b24f3a8c7e4417b9df7f2ede" id="r_gaf85e9c16b24f3a8c7e4417b9df7f2ede"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group__lib__stores.html#gaf85e9c16b24f3a8c7e4417b9df7f2ede">crypto_store_init</a> (<a class="el" href="structCryptoConfig.html">CryptoConfig</a> cfg, const <a class="el" href="structCryptoSeed.html">CryptoSeed</a> *seed)</td></tr>
 <tr class="memdesc:gaf85e9c16b24f3a8c7e4417b9df7f2ede"><td class="mdescLeft">&#160;</td><td class="mdescRight">Start the store with its rules. Pass seed = NULL for normal use.  <br /></td></tr>
-<tr class="memitem:ga11517219ce17d3c692c534bded09052f" id="r_ga11517219ce17d3c692c534bded09052f"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group__lib__stores.html#ga11517219ce17d3c692c534bded09052f">crypto_store_reconfigure</a> (<a class="el" href="structCryptoConfig.html">CryptoConfig</a> cfg)</td></tr>
-<tr class="memdesc:ga11517219ce17d3c692c534bded09052f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Re-apply the rules, as stock_store_reconfigure does. Switching the store off here tells the phone to stop, and switching it back on asks again.  <br /></td></tr>
-<tr class="memitem:ga0613a3c3e4ebe4dbc73449247478fc17" id="r_ga0613a3c3e4ebe4dbc73449247478fc17"><td class="memItemLeft">const <a class="el" href="structStockStrip.html">StockStrip</a> *&#160;</td><td class="memItemRight"><a class="el" href="group__lib__stores.html#ga0613a3c3e4ebe4dbc73449247478fc17">crypto_store_strip</a> (void)</td></tr>
-<tr class="memdesc:ga0613a3c3e4ebe4dbc73449247478fc17"><td class="mdescLeft">&#160;</td><td class="mdescRight">The whole crypto strip.  <br /></td></tr>
 <tr class="memitem:ga0e2dd63c14df31851de4d12c7219ed90" id="r_ga0e2dd63c14df31851de4d12c7219ed90"><td class="memItemLeft">const <a class="el" href="structStockSlot.html">StockSlot</a> *&#160;</td><td class="memItemRight"><a class="el" href="group__lib__stores.html#ga0e2dd63c14df31851de4d12c7219ed90">crypto_store_slot</a> (uint8_t index)</td></tr>
 <tr class="memdesc:ga0e2dd63c14df31851de4d12c7219ed90"><td class="mdescLeft">&#160;</td><td class="mdescRight">One slot by index, or NULL when the index is past what is filled.  <br /></td></tr>
-<tr class="memitem:ga6379084ef539b99b7229bcc1627b96cb" id="r_ga6379084ef539b99b7229bcc1627b96cb"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="group__lib__stores.html#ga6379084ef539b99b7229bcc1627b96cb">crypto_store_age_s</a> (void)</td></tr>
-<tr class="memdesc:ga6379084ef539b99b7229bcc1627b96cb"><td class="mdescLeft">&#160;</td><td class="mdescRight">How long ago the last reading turned up.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>

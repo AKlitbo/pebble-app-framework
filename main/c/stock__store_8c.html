@@ -203,7 +203,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('stock__store_8
 <p>The active stock store: owns the appmessage stock channel and hands everything else to the strip of quotes in <a class="el" href="quote__store_8h.html" title="The strip of quotes the stock and crypto stores share. It holds the quotes, saves and restores them,...">quote_store.h</a>, which asks the phone for more whenever its turn on the face's cadence finds a poll due.  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &quot;<a class="el" href="stock__store_8h_source.html">io/stores/stock_store.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="appmessage_8h_source.html">io/appmessage/appmessage.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="appmessage__stores_8h_source.html">io/appmessage/appmessage_stores.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="appmessage__features_8h_source.html">io/appmessage/appmessage_features.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="quote__store_8h_source.html">io/stores/quote_store.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="store__cadence_8h_source.html">io/stores/store_cadence.h</a>&quot;</code><br />
@@ -227,8 +227,6 @@ void&#160;</td><td class="memItemRight"><b>stock_store_subscribe</b> (void(*cb)(
 <tr class="memdesc:ga286d1850c71a9b7e3e62be5b92ea916a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Hand it the function to call when a quote changes (the screen redraw). <br /></td></tr>
 <tr class="memitem:gaec0631f8c075d9a6c76e2f6f386f3970" id="r_gaec0631f8c075d9a6c76e2f6f386f3970"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group__lib__stores.html#gaec0631f8c075d9a6c76e2f6f386f3970">stock_store_init</a> (<a class="el" href="structStockConfig.html">StockConfig</a> cfg, const <a class="el" href="structStockSeed.html">StockSeed</a> *seed)</td></tr>
 <tr class="memdesc:gaec0631f8c075d9a6c76e2f6f386f3970"><td class="mdescLeft">&#160;</td><td class="mdescRight">Start the store with its rules. Pass seed = NULL for normal use.  <br /></td></tr>
-<tr class="memitem:gaf5880da69fee6e18843b989032e67836" id="r_gaf5880da69fee6e18843b989032e67836"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group__lib__stores.html#gaf5880da69fee6e18843b989032e67836">stock_store_reconfigure</a> (<a class="el" href="structStockConfig.html">StockConfig</a> cfg)</td></tr>
-<tr class="memdesc:gaf5880da69fee6e18843b989032e67836"><td class="mdescLeft">&#160;</td><td class="mdescRight">Re-apply the rules (e.g. the poll interval changed). Moves the next poll to the new interval, and switching the store off here stops it asking the phone. Only init decides whether the store is live, so one init started with live = false stays on its seed whatever cfg says, and one never started ignores the call.  <br /></td></tr>
 <tr class="memitem:ga4b56f050715401cfdd8a57bd1063cbe7" id="r_ga4b56f050715401cfdd8a57bd1063cbe7"><td class="memItemLeft">
 const <a class="el" href="structStockStrip.html">StockStrip</a> *&#160;</td><td class="memItemRight"><b>stock_store_strip</b> (void)</td></tr>
 <tr class="memdesc:ga4b56f050715401cfdd8a57bd1063cbe7"><td class="mdescLeft">&#160;</td><td class="mdescRight">The whole watchlist strip. <span class="tt">count</span> is 0 until a reading lands. <br /></td></tr>

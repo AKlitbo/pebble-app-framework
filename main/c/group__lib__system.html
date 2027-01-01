@@ -207,6 +207,10 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('group__lib__sy
 Files</h2></td></tr>
 <tr class="memitem:src_2Fc_2Fpebble_2Fsystem_2Flog_2Eh" id="r_src_2Fc_2Fpebble_2Fsystem_2Flog_2Eh"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="log_8h.html">src/c/pebble/system/log.h</a></td></tr>
 <tr class="memdesc:log_8h"><td class="mdescLeft">&#160;</td><td class="mdescRight">The framework's own log lines, which only a dev build or a build with LIB_LOGS set prints. <br /></td></tr>
+<tr class="memitem:src_2Fc_2Fpebble_2Fsystem_2Frole_2Frole_5Fswitch_2Ec" id="r_src_2Fc_2Fpebble_2Fsystem_2Frole_2Frole_5Fswitch_2Ec"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="role__switch_8c.html">src/c/pebble/system/role/role_switch.c</a></td></tr>
+<tr class="memdesc:role__switch_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">The role switch, wired to the time store, the weather store, and Quiet Time. <br /></td></tr>
+<tr class="memitem:src_2Fc_2Fpebble_2Fsystem_2Frole_2Frole_5Fswitch_2Eh" id="r_src_2Fc_2Fpebble_2Fsystem_2Frole_2Frole_5Fswitch_2Eh"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="role__switch_8h.html">src/c/pebble/system/role/role_switch.h</a></td></tr>
+<tr class="memdesc:role__switch_8h"><td class="mdescLeft">&#160;</td><td class="mdescRight">Keeps track of which of the day, night, and Quiet Time looks is on show, and says when it moves. <br /></td></tr>
 <tr class="memitem:src_2Fc_2Fpebble_2Fsystem_2Funits_2Funits_2Ec" id="r_src_2Fc_2Fpebble_2Fsystem_2Funits_2Funits_2Ec"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="units_8c.html">src/c/pebble/system/units/units.c</a></td></tr>
 <tr class="memdesc:units_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">The SDK-facing units facade. Reads the clock for .beats and forwards the rest to the pure lib cores, <span class="tt">clock/beats</span> and <span class="tt">units/distance</span>. <br /></td></tr>
 <tr class="memitem:src_2Fc_2Fpebble_2Fsystem_2Funits_2Funits_2Eh" id="r_src_2Fc_2Fpebble_2Fsystem_2Funits_2Funits_2Eh"><td class="memItemLeft">file &#160;</td><td class="memItemRight"><a class="el" href="units_8h.html">src/c/pebble/system/units/units.h</a></td></tr>
@@ -222,11 +226,21 @@ Files</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Data Structures</h2></td></tr>
+<tr class="memitem:RoleSchedule" id="r_RoleSchedule"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structRoleSchedule.html">RoleSchedule</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">When night comes, as a face saves it. Three bytes in this order, so it sits in a face's settings struct in place of three bytes laid out the same way without the blob changing size.  <a href="structRoleSchedule.html#details">More...</a><br /></td></tr>
 <tr class="memitem:WakeConfig" id="r_WakeConfig"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structWakeConfig.html">WakeConfig</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">How the face wants waking.  <a href="structWakeConfig.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
 Macros</h2></td></tr>
+<tr class="memitem:gacb76d5ec5ed8b0fe47a828de78b558a4" id="r_gacb76d5ec5ed8b0fe47a828de78b558a4"><td class="memItemLeft"><a id="gacb76d5ec5ed8b0fe47a828de78b558a4" name="gacb76d5ec5ed8b0fe47a828de78b558a4"></a>
+#define&#160;</td><td class="memItemRight"><b>ROLE_SCHEDULE_STEPS</b>&#160;&#160;&#160;48</td></tr>
+<tr class="memdesc:gacb76d5ec5ed8b0fe47a828de78b558a4"><td class="mdescLeft">&#160;</td><td class="mdescRight">The steps the start and end times come in, half hours from midnight, so 42 is 21:00. <br /></td></tr>
+<tr class="memitem:gae96841b9a8df1b207edd1ff57ec7aff7" id="r_gae96841b9a8df1b207edd1ff57ec7aff7"><td class="memItemLeft"><a id="gae96841b9a8df1b207edd1ff57ec7aff7" name="gae96841b9a8df1b207edd1ff57ec7aff7"></a>
+#define&#160;</td><td class="memItemRight"><b>ROLE_SCHEDULE_STEP_MIN</b>&#160;&#160;&#160;30</td></tr>
+<tr class="memdesc:gae96841b9a8df1b207edd1ff57ec7aff7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Minutes in one of those steps. <br /></td></tr>
+<tr class="memitem:ga4781694c7666abac715b1b8d74150838" id="r_ga4781694c7666abac715b1b8d74150838"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ga4781694c7666abac715b1b8d74150838">ROLE_SCHEDULE_FIELDS</a>(owner,  member,  mode_key,  start_key,  end_key)</td></tr>
+<tr class="memdesc:ga4781694c7666abac715b1b8d74150838"><td class="mdescLeft">&#160;</td><td class="mdescRight">The three settings fields for a <a class="el" href="structRoleSchedule.html" title="When night comes, as a face saves it. Three bytes in this order, so it sits in a face&#39;s settings stru...">RoleSchedule</a> in a face's own struct, for inside its field table's braces. They are face-only, so they have no typed read.  <br /></td></tr>
 <tr class="memitem:gab1e5f92e47f4d132f0092f5dc3d5e93b" id="r_gab1e5f92e47f4d132f0092f5dc3d5e93b"><td class="memItemLeft"><a id="gab1e5f92e47f4d132f0092f5dc3d5e93b" name="gab1e5f92e47f4d132f0092f5dc3d5e93b"></a>
 #define&#160;</td><td class="memItemRight"><b>WAKE_SAMPLES</b>&#160;&#160;&#160;5</td></tr>
 <tr class="memdesc:gab1e5f92e47f4d132f0092f5dc3d5e93b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Samples in each accelerometer batch at 10 a second, so the watch wakes twice a second to check. <br /></td></tr>
@@ -256,6 +270,12 @@ Enumerations</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
+<tr class="memitem:ga5edb45726fda3276560eafcfbbd5fdf3" id="r_ga5edb45726fda3276560eafcfbbd5fdf3"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ga5edb45726fda3276560eafcfbbd5fdf3">role_switch_sync</a> (const <a class="el" href="structRoleSchedule.html">RoleSchedule</a> *schedule, bool night_set, bool quiet_set)</td></tr>
+<tr class="memdesc:ga5edb45726fda3276560eafcfbbd5fdf3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Works out the role that should be on show and puts it there.  <br /></td></tr>
+<tr class="memitem:gad467aeff69d3041b59586643e8c0f317" id="r_gad467aeff69d3041b59586643e8c0f317"><td class="memItemLeft"><a class="el" href="group__lib__core.html#gacdd79a1a4f81dd6ee5cddcb21149b951">Role</a>&#160;</td><td class="memItemRight"><a class="el" href="#gad467aeff69d3041b59586643e8c0f317">role_switch_role</a> (void)</td></tr>
+<tr class="memdesc:gad467aeff69d3041b59586643e8c0f317"><td class="mdescLeft">&#160;</td><td class="mdescRight">The role on show, as the last role_switch_sync left it. It starts on the day role.  <br /></td></tr>
+<tr class="memitem:ga4a9de82ac5eb60a71308e22ee629787d" id="r_ga4a9de82ac5eb60a71308e22ee629787d"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ga4a9de82ac5eb60a71308e22ee629787d">role_switch_quiet_moved</a> (void)</td></tr>
+<tr class="memdesc:ga4a9de82ac5eb60a71308e22ee629787d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether Quiet Time started or ended at a role_switch_sync since this last answered.  <br /></td></tr>
 <tr class="memitem:ga6abe1f5f8efd60ddf21617822f0f6fd6" id="r_ga6abe1f5f8efd60ddf21617822f0f6fd6"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#ga6abe1f5f8efd60ddf21617822f0f6fd6">units_swatch_beats</a> (void)</td></tr>
 <tr class="memdesc:ga6abe1f5f8efd60ddf21617822f0f6fd6"><td class="mdescLeft">&#160;</td><td class="mdescRight">The current swatch internet time, in .beats.  <br /></td></tr>
 <tr class="memitem:ga85d3000cf6b4ab6360ff3df4e97add8e" id="r_ga85d3000cf6b4ab6360ff3df4e97add8e"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#ga85d3000cf6b4ab6360ff3df4e97add8e">units_ms_until_next_beat</a> (void)</td></tr>
@@ -291,7 +311,71 @@ void&#160;</td><td class="memItemRight"><b>wake_stop</b> (void)</td></tr>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Bluetooth buzzing and the watch's own unit settings. </p>
 <p>The odds and ends that belong to the watch itself rather than to any one face.</p>
-</div><a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Enumeration Type Documentation</h2>
+</div><a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
+<a id="ga4781694c7666abac715b1b8d74150838" name="ga4781694c7666abac715b1b8d74150838"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga4781694c7666abac715b1b8d74150838">&#9670;&#160;</a></span>ROLE_SCHEDULE_FIELDS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define ROLE_SCHEDULE_FIELDS</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>owner</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>member</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>mode_key</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>start_key</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>end_key</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Value:</b><div class="fragment"><div class="line">{ .id = <a class="code hl_enumvalue" href="group__lib__settings.html#gga5b6861430c47031f602e2af972953f53a426d509db457c0ed090c5cbe59517a33">SETTING_COUNT</a>, .message_key = &amp;MESSAGE_KEY_##mode_key, .type = <a class="code hl_enumvalue" href="group__lib__settings.html#gga8dfa1a122b59a38c38cc2824be723338a75134673575de8e48aec0067e543b066">SETTING_ENUM_U8</a>, \</div>
+<div class="line">  .offset = offsetof(owner, member.mode), .enum_count = <a class="code hl_define" href="group__lib__settings.html#ga60da601435a75b4d496364449dd1060a">SETTINGS_COUNT_CHECKED</a>(mode_key, NIGHT_SCHED_COUNT), \</div>
+<div class="line">  .default_num = <a class="code hl_define" href="group__lib__settings.html#gacefbc55594446448ad80ff74406626a7">SETTINGS_DEFAULT</a>(mode_key) }, \</div>
+<div class="line">{ .id = <a class="code hl_enumvalue" href="group__lib__settings.html#gga5b6861430c47031f602e2af972953f53a426d509db457c0ed090c5cbe59517a33">SETTING_COUNT</a>, .message_key = &amp;MESSAGE_KEY_##start_key, .type = <a class="code hl_enumvalue" href="group__lib__settings.html#gga8dfa1a122b59a38c38cc2824be723338a75134673575de8e48aec0067e543b066">SETTING_ENUM_U8</a>, \</div>
+<div class="line">  .offset = offsetof(owner, member.start), .enum_count = <a class="code hl_define" href="group__lib__settings.html#ga60da601435a75b4d496364449dd1060a">SETTINGS_COUNT_CHECKED</a>(start_key, <a class="code hl_define" href="#gacb76d5ec5ed8b0fe47a828de78b558a4">ROLE_SCHEDULE_STEPS</a>), \</div>
+<div class="line">  .default_num = <a class="code hl_define" href="group__lib__settings.html#gacefbc55594446448ad80ff74406626a7">SETTINGS_DEFAULT</a>(start_key) }, \</div>
+<div class="line">{ .id = <a class="code hl_enumvalue" href="group__lib__settings.html#gga5b6861430c47031f602e2af972953f53a426d509db457c0ed090c5cbe59517a33">SETTING_COUNT</a>, .message_key = &amp;MESSAGE_KEY_##end_key, .type = <a class="code hl_enumvalue" href="group__lib__settings.html#gga8dfa1a122b59a38c38cc2824be723338a75134673575de8e48aec0067e543b066">SETTING_ENUM_U8</a>, \</div>
+<div class="line">  .offset = offsetof(owner, member.end), .enum_count = <a class="code hl_define" href="group__lib__settings.html#ga60da601435a75b4d496364449dd1060a">SETTINGS_COUNT_CHECKED</a>(end_key, <a class="code hl_define" href="#gacb76d5ec5ed8b0fe47a828de78b558a4">ROLE_SCHEDULE_STEPS</a>), \</div>
+<div class="line">  .default_num = <a class="code hl_define" href="group__lib__settings.html#gacefbc55594446448ad80ff74406626a7">SETTINGS_DEFAULT</a>(end_key) }</div>
+<div class="ttc" id="agroup__lib__settings_html_ga60da601435a75b4d496364449dd1060a"><div class="ttname"><a href="group__lib__settings.html#ga60da601435a75b4d496364449dd1060a">SETTINGS_COUNT_CHECKED</a></div><div class="ttdeci">#define SETTINGS_COUNT_CHECKED(key, table_count)</div><div class="ttdoc">The page&#39;s count on a message key, checked against the size of the face&#39;s own table.</div><div class="ttdef"><b>Definition</b> settings_catalog.h:75</div></div>
+<div class="ttc" id="agroup__lib__settings_html_gacefbc55594446448ad80ff74406626a7"><div class="ttname"><a href="group__lib__settings.html#gacefbc55594446448ad80ff74406626a7">SETTINGS_DEFAULT</a></div><div class="ttdeci">#define SETTINGS_DEFAULT(key)</div><div class="ttdoc">The default the settings page opens with on a message key, worked out by the build.</div><div class="ttdef"><b>Definition</b> settings_catalog.h:119</div></div>
+<div class="ttc" id="agroup__lib__settings_html_gga5b6861430c47031f602e2af972953f53a426d509db457c0ed090c5cbe59517a33"><div class="ttname"><a href="group__lib__settings.html#gga5b6861430c47031f602e2af972953f53a426d509db457c0ed090c5cbe59517a33">SETTING_COUNT</a></div><div class="ttdeci">@ SETTING_COUNT</div><div class="ttdoc">How many known settings there are.</div><div class="ttdef"><b>Definition</b> settings.h:46</div></div>
+<div class="ttc" id="agroup__lib__settings_html_gga8dfa1a122b59a38c38cc2824be723338a75134673575de8e48aec0067e543b066"><div class="ttname"><a href="group__lib__settings.html#gga8dfa1a122b59a38c38cc2824be723338a75134673575de8e48aec0067e543b066">SETTING_ENUM_U8</a></div><div class="ttdeci">@ SETTING_ENUM_U8</div><div class="ttdoc">A choice, taken as an int or as digits and sent back as text holding the number.</div><div class="ttdef"><b>Definition</b> settings.h:55</div></div>
+<div class="ttc" id="agroup__lib__system_html_gacb76d5ec5ed8b0fe47a828de78b558a4"><div class="ttname"><a href="#gacb76d5ec5ed8b0fe47a828de78b558a4">ROLE_SCHEDULE_STEPS</a></div><div class="ttdeci">#define ROLE_SCHEDULE_STEPS</div><div class="ttdoc">The steps the start and end times come in, half hours from midnight, so 42 is 21:00.</div><div class="ttdef"><b>Definition</b> role_switch.h:31</div></div>
+</div><!-- fragment -->
+<p>The three settings fields for a <a class="el" href="structRoleSchedule.html" title="When night comes, as a face saves it. Three bytes in this order, so it sits in a face&#39;s settings stru...">RoleSchedule</a> in a face's own struct, for inside its field table's braces. They are face-only, so they have no typed read. </p>
+<p>Each field takes its default from the settings page, through SETTINGS_DEFAULT, so a fresh watch starts on the schedule the page opens with. The counts come from the page too, and the build stops unless the mode offers the three <a class="el" href="group__lib__core.html#ga90cd678ac8db70a4a741a5ef04cd8793" title="What the schedule is following. The caller&#39;s own enum should line up with these.">NightSchedMode</a> values and each time the 48 steps. The loader puts anything else back on the default, so a damaged save reads back as a real schedule.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">owner</td><td>The face's settings struct. </td></tr>
+    <tr><td class="paramname">member</td><td>The <a class="el" href="structRoleSchedule.html" title="When night comes, as a face saves it. Three bytes in this order, so it sits in a face&#39;s settings stru...">RoleSchedule</a> member in it. </td></tr>
+    <tr><td class="paramname">mode_key</td><td>The mode's message key, without MESSAGE_KEY_ in front. </td></tr>
+    <tr><td class="paramname">start_key</td><td>The start's message key, the same way. </td></tr>
+    <tr><td class="paramname">end_key</td><td>The end's message key, the same way. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Enumeration Type Documentation</h2>
 <a id="gabbe12c91a0e3541c91618e6765204e19" name="gabbe12c91a0e3541c91618e6765204e19"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#gabbe12c91a0e3541c91618e6765204e19">&#9670;&#160;</a></span>VibePulse</h2>
 
@@ -341,6 +425,87 @@ void&#160;</td><td class="memItemRight"><b>wake_stop</b> (void)</td></tr>
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="ga4a9de82ac5eb60a71308e22ee629787d" name="ga4a9de82ac5eb60a71308e22ee629787d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga4a9de82ac5eb60a71308e22ee629787d">&#9670;&#160;</a></span>role_switch_quiet_moved()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool role_switch_quiet_moved </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Whether Quiet Time started or ended at a role_switch_sync since this last answered. </p>
+<p>A face with no Quiet Time look keeps its role when Quiet Time starts, so role_switch_sync says nothing moved. A readout that shows Quiet Time still needs a repaint then, and this says when. The answer is held until it is read, so a face can read it on the minute tick alone and still catch a flip a save or a weather sync saw first. It starts on off, like the role, so the first sync counts Quiet Time already on as a move.</p>
+<dl class="section return"><dt>Returns</dt><dd>True when Quiet Time flipped since the last call, which clears it. </dd></dl>
+
+</div>
+</div>
+<a id="gad467aeff69d3041b59586643e8c0f317" name="gad467aeff69d3041b59586643e8c0f317"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gad467aeff69d3041b59586643e8c0f317">&#9670;&#160;</a></span>role_switch_role()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group__lib__core.html#gacdd79a1a4f81dd6ee5cddcb21149b951">Role</a> role_switch_role </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The role on show, as the last role_switch_sync left it. It starts on the day role. </p>
+<dl class="section return"><dt>Returns</dt><dd>The role. </dd></dl>
+
+</div>
+</div>
+<a id="ga5edb45726fda3276560eafcfbbd5fdf3" name="ga5edb45726fda3276560eafcfbbd5fdf3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga5edb45726fda3276560eafcfbbd5fdf3">&#9670;&#160;</a></span>role_switch_sync()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool role_switch_sync </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structRoleSchedule.html">RoleSchedule</a> *</td>          <td class="paramname"><span class="paramname"><em>schedule</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>night_set</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>quiet_set</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Works out the role that should be on show and puts it there. </p>
+<p>Call it before the first paint, so a face launched at midnight comes up on its night look, after every settings save, on the minute tick, and when a weather reading lands, since a sunset that arrives in the evening can mean night has already begun. The SDK says nothing when Quiet Time flips, so the minute tick is where the switch sees it, and role_switch_quiet_moved says when it did.</p>
+<p>It reads the clock from the time store, so call it after time_store_init. Before that the store reads 00:00, and a face launched at noon would come up on its night look. Without a sun reading, the mode that follows the sun uses the set times.</p>
+<p>The role starts on day, so the call at launch says the role moved whenever night or Quiet Time is already on. Nothing is on screen yet then, so the face lets its first build read <a class="el" href="#gad467aeff69d3041b59586643e8c0f317" title="The role on show, as the last role_switch_sync left it. It starts on the day role.">role_switch_role()</a> and leaves the answer unused.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">schedule</td><td>When night comes. </td></tr>
+    <tr><td class="paramname">night_set</td><td>True when the face has a night look to show. </td></tr>
+    <tr><td class="paramname">quiet_set</td><td>True when the face has a Quiet Time look to show. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>True when the role on show moved, so the face knows to rebuild rather than just repaint. </dd></dl>
+
+</div>
+</div>
 <a id="ga6c4edc61ad14869972212cf59a4f7d47" name="ga6c4edc61ad14869972212cf59a4f7d47"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga6c4edc61ad14869972212cf59a4f7d47">&#9670;&#160;</a></span>units_distance_unit()</h2>
 

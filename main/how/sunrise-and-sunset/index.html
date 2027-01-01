@@ -119,9 +119,11 @@
 <li><a href="../../how/frame-plugin/">The Frame Plugin</a></li>
 <li><a href="../../how/thumbnails-plugin/">The Thumbnails Plugin</a></li>
 <li><a href="../../how/dev-plugin/">The Dev Plugin</a></li>
+<li><a href="../../how/settings-plugin/">The Settings Plugin</a></li>
 </ul>
 <h3>CI</h3>
 <ul>
+<li><a href="../../how/c-specs/">C Specs</a></li>
 <li><a href="../../how/ci-builds/">Building in CI</a></li>
 <li><a href="../../how/ci-memory/">Memory Reports</a></li>
 <li><a href="../../how/ci-releases/">Releases</a></li>
@@ -135,7 +137,7 @@
 <h2 id="where-the-times-come-from">Where the Times Come From</h2>
 <p>The watch does not work sunrise and sunset out for itself. The weather provider sends them with each reading, and the weather store keeps them as minutes past midnight beside the temperature. <a href="../../how/weather-store/">The Weather Store</a> and <a href="../../how/weather-readings/">Weather Readings</a> follow them from the phone to the watch.</p>
 <p><strong>The Trade-Off.</strong> Working the sun out on the watch needs the latitude, the longitude, and the date, plus sines, cosines, and an arccosine to find where the sun crosses the horizon. That means a trig table or floating point in every face that shows the sun. Taking the provider&#39;s times costs none of that, and they come to the minute. The cost is that a face only has sun times once a weather reading has arrived, so it needs the weather feature and a location. A face with neither gets no data, and shows whatever it shows for no weather.</p>
-<p><strong>On the Watch&#39;s Own Clock.</strong> Each provider gives its times a different way. OpenWeatherMap sends UTC seconds, WeatherAPI sends the location&#39;s own time as text such as <code>06:42 AM</code>, and Open-Meteo sends the location&#39;s own time in ISO form. The phone moves each one onto the phone&#39;s clock before sending, which is the clock the watch keeps. A weather location in another zone shows its sunrise as the moment it happens on your watch, not as the time on the clocks there.</p>
+<p><strong>On the Watch&#39;s Own Clock.</strong> Open-Meteo sends the location&#39;s own time in ISO form. The phone moves it onto the phone&#39;s clock before sending, which is the clock the watch keeps. A weather location in another zone shows its sunrise as the moment it happens on your watch, not as the time on the clocks there.</p>
 <p><strong>Today&#39;s Times, All Day.</strong> The phone sends the sunrise and sunset for the phone&#39;s own date, and the watch uses them until the next reading replaces them. Once the sun has set, today&#39;s sunrise also stands in for tomorrow&#39;s. Sunrise moves by a minute or two a day at middle latitudes and more in the far north, so a countdown to tomorrow&#39;s sunrise is off by about that much.</p>
 <p><strong>No Data.</strong> Every function takes -1 for a missing reading and answers -1 back, so a face never draws a sun at midnight because a reading was absent. A value outside 0 to 1439 counts as missing too, rather than being wrapped onto another day.</p>
 <h2 id="measuring-forward-from-sunrise">Measuring Forward from Sunrise</h2>
@@ -206,7 +208,7 @@ progress = 540 × 100 / 1290  =   41</code></pre>
   </div>
   <div class="foot-base">
     <a href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">AKlitbo/pebble-app-framework</a>
-    <span>v8.0.0 · main @ b237aa0 · built 2026-12-27</span>
+    <span>v8.0.0 · main @ 86298a6 · built 2027-01-01</span>
   </div>
 </footer>
 

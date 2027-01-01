@@ -89,12 +89,12 @@
       <tr>
         <th scope="row">Lines:</th>
         <td class="coverage-high">100.0%</td>
-        <td class="coverage-high">20 / 0 / 20</td>
+        <td class="coverage-high">16 / 0 / 16</td>
       </tr>
       <tr>
         <th scope="row">Functions:</th>
         <td class="coverage-high">100.0%</td>
-        <td class="coverage-high">4 / 0 / 4</td>
+        <td class="coverage-high">2 / 0 / 2</td>
       </tr>
       <tr>
         <th scope="row">Branches:</th>
@@ -119,13 +119,6 @@
     <div role="rowheader" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2 sortable">Blocks</div>
   </div>
   <div class="Box-row Box-row--focus-gray py-2 d-flex">
-    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 col-md-2"><a href="#l49">band_lookup (src/c/core/weather/uv_band.c:49)</a>    </div>
-    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="10">called 10 times</div>
-    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
-    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
-    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
-  </div>
-  <div class="Box-row Box-row--focus-gray py-2 d-flex">
     <div role="gridcell" class="color-fg-muted flex-auto min-width-0 col-md-2"><a href="#l12">uv_band (src/c/core/weather/uv_band.c:12)</a>    </div>
     <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="10">called 10 times</div>
     <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
@@ -133,17 +126,10 @@
     <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
   </div>
   <div class="Box-row Box-row--focus-gray py-2 d-flex">
-    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 col-md-2"><a href="#l59">uv_band_name (src/c/core/weather/uv_band.c:59)</a>    </div>
-    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="2">called 2 times</div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 col-md-2"><a href="#l37">uv_band_short_name (src/c/core/weather/uv_band.c:37)</a>    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="9">called 9 times</div>
     <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
-    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">-%</div>
     <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
-  </div>
-  <div class="Box-row Box-row--focus-gray py-2 d-flex">
-    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 col-md-2"><a href="#l68">uv_band_short_name (src/c/core/weather/uv_band.c:68)</a>    </div>
-    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline" data-sort="8">called 8 times</div>
-    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
-    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">-%</div>
     <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2">100.0%</div>
   </div>
 </div>  </details>
@@ -155,7 +141,7 @@
   <div class="Box-header d-flex flex-space-between sticky">
     core/weather/uv_band.c
     <div class="toggle-buttons">
-      <button type="button" class="button_toggle_coveredLine show_coveredLine" value="coveredLine" title="Toggle covered lines">20 covered</button>
+      <button type="button" class="button_toggle_coveredLine show_coveredLine" value="coveredLine" title="Toggle covered lines">16 covered</button>
       <button type="button" class="button_toggle_uncoveredLine show_uncoveredLine" value="uncoveredLine" title="Toggle uncovered lines">0 uncovered</button>
       <button type="button" class="button_toggle_partialCoveredLine show_partialCoveredLine" value="partialCoveredLine" title="Toggle partial covered lines">0 partial covered</button>
       <button type="button" class="button_toggle_excludedLine show_excludedLine" value="excludedLine" title="Toggle excluded lines">0 excluded</button>
@@ -193,7 +179,7 @@
         <td class="linebranch">
         </td>
         <td class="linecount"></td>
-        <td class="src "><span class="cm"> * @brief The risk band a UV index falls in, with a long and a short name for each.</span></td>
+        <td class="src "><span class="cm"> * @brief The risk band a UV index falls in, with a short name for each.</span></td>
       </tr>
       <tr class="source-line">
         <td class="lineno"><a id="l4" href="#l4">4</a></td>
@@ -465,284 +451,130 @@
         <td class="lineno"><a id="l37" href="#l37">37</a></td>
         <td class="linebranch">
         </td>
-        <td class="linecount"></td>
-        <td class="src "><span class="cm">/**</span></td>
+        <td class="linecount coveredLine show_coveredLine">9</td>
+        <td class="src  coveredLine show_coveredLine"><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="nf">uv_band_short_name</span><span class="p">(</span><span class="n">UvBand</span><span class="w"> </span><span class="n">band</span><span class="p">)</span></td>
       </tr>
       <tr class="source-line">
         <td class="lineno"><a id="l38" href="#l38">38</a></td>
         <td class="linebranch">
         </td>
         <td class="linecount"></td>
-        <td class="src "><span class="cm"> * @brief Looks a band up in one of the name tables.</span></td>
+        <td class="src "><span class="p">{</span></td>
       </tr>
       <tr class="source-line">
         <td class="lineno"><a id="l39" href="#l39">39</a></td>
         <td class="linebranch">
         </td>
         <td class="linecount"></td>
-        <td class="src "><span class="cm"> *</span></td>
+        <td class="src "><span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="k">const</span><span class="w"> </span><span class="n">names</span><span class="p">[</span><span class="n">UV_BAND_COUNT</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></td>
       </tr>
       <tr class="source-line">
         <td class="lineno"><a id="l40" href="#l40">40</a></td>
         <td class="linebranch">
         </td>
         <td class="linecount"></td>
-        <td class="src "><span class="cm"> * A band is an enum, so a caller can still hand in any number. Anything outside the table gets</span></td>
+        <td class="src "><span class="w">        </span><span class="s">""</span><span class="p">,</span><span class="w"> </span><span class="s">"LOW"</span><span class="p">,</span><span class="w"> </span><span class="s">"MOD"</span><span class="p">,</span><span class="w"> </span><span class="s">"HIGH"</span><span class="p">,</span><span class="w"> </span><span class="s">"V.HIGH"</span><span class="p">,</span><span class="w"> </span><span class="s">"EXTRM"</span><span class="p">,</span></td>
       </tr>
       <tr class="source-line">
         <td class="lineno"><a id="l41" href="#l41">41</a></td>
         <td class="linebranch">
         </td>
         <td class="linecount"></td>
-        <td class="src "><span class="cm"> * the empty name rather than a read past its end. The compare is unsigned, so a negative value</span></td>
+        <td class="src "><span class="w">    </span><span class="p">};</span></td>
       </tr>
       <tr class="source-line">
         <td class="lineno"><a id="l42" href="#l42">42</a></td>
         <td class="linebranch">
         </td>
         <td class="linecount"></td>
-        <td class="src "><span class="cm"> * wraps to a big one and is turned away by the same check. A `band &lt; 0` test on an enum the</span></td>
+        <td class="src "></td>
       </tr>
       <tr class="source-line">
         <td class="lineno"><a id="l43" href="#l43">43</a></td>
         <td class="linebranch">
         </td>
         <td class="linecount"></td>
-        <td class="src "><span class="cm"> * compiler made unsigned would fail the watch build under -Werror.</span></td>
+        <td class="src "><span class="w">    </span><span class="c1">// a band is an enum, so a caller can still hand in any number. anything outside the table gets</span></td>
       </tr>
       <tr class="source-line">
         <td class="lineno"><a id="l44" href="#l44">44</a></td>
         <td class="linebranch">
         </td>
         <td class="linecount"></td>
-        <td class="src "><span class="cm"> *</span></td>
+        <td class="src "><span class="w">    </span><span class="c1">// the empty name rather than a read past its end. the compare is unsigned, so a negative value</span></td>
       </tr>
       <tr class="source-line">
         <td class="lineno"><a id="l45" href="#l45">45</a></td>
         <td class="linebranch">
         </td>
         <td class="linecount"></td>
-        <td class="src "><span class="cm"> * @param names The table, one name per band.</span></td>
+        <td class="src "><span class="w">    </span><span class="c1">// wraps to a big one and is turned away by the same check. a band &lt; 0 test on an enum the</span></td>
       </tr>
       <tr class="source-line">
         <td class="lineno"><a id="l46" href="#l46">46</a></td>
         <td class="linebranch">
         </td>
         <td class="linecount"></td>
-        <td class="src "><span class="cm"> * @param band The band.</span></td>
+        <td class="src "><span class="w">    </span><span class="c1">// compiler made unsigned would fail the watch build under -Werror</span></td>
       </tr>
       <tr class="source-line">
         <td class="lineno"><a id="l47" href="#l47">47</a></td>
         <td class="linebranch">
+          <details class="linebranchDetails">
+            <summary class="linebranchSummary">2/2</summary>
+            <div class="linebranchContents">
+              <div class="takenBranch">&check; Branch 2 &rightarrow; 3 taken 2 times.</div>
+              <div class="takenBranch">&check; Branch 2 &rightarrow; 4 taken 7 times.</div>
+            </div>
+          </details>
         </td>
-        <td class="linecount"></td>
-        <td class="src "><span class="cm"> * @return The band's name, or an empty string.</span></td>
+        <td class="linecount coveredLine show_coveredLine">9</td>
+        <td class="src  coveredLine show_coveredLine"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">((</span><span class="kt">unsigned</span><span class="p">)</span><span class="n">band</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">UV_BAND_COUNT</span><span class="p">)</span></td>
       </tr>
       <tr class="source-line">
         <td class="lineno"><a id="l48" href="#l48">48</a></td>
         <td class="linebranch">
         </td>
         <td class="linecount"></td>
-        <td class="src "><span class="cm"> */</span></td>
-      </tr>
-      <tr class="source-line">
-        <td class="lineno"><a id="l49" href="#l49">49</a></td>
-        <td class="linebranch">
-        </td>
-        <td class="linecount coveredLine show_coveredLine">10</td>
-        <td class="src  coveredLine show_coveredLine"><span class="k">static</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="nf">band_lookup</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="k">const</span><span class="w"> </span><span class="n">names</span><span class="p">[</span><span class="n">UV_BAND_COUNT</span><span class="p">],</span><span class="w"> </span><span class="n">UvBand</span><span class="w"> </span><span class="n">band</span><span class="p">)</span></td>
-      </tr>
-      <tr class="source-line">
-        <td class="lineno"><a id="l50" href="#l50">50</a></td>
-        <td class="linebranch">
-        </td>
-        <td class="linecount"></td>
-        <td class="src "><span class="p">{</span></td>
-      </tr>
-      <tr class="source-line">
-        <td class="lineno"><a id="l51" href="#l51">51</a></td>
-        <td class="linebranch">
-          <details class="linebranchDetails">
-            <summary class="linebranchSummary">2/2</summary>
-            <div class="linebranchContents">
-              <div class="takenBranch">&check; Branch 2 &rightarrow; 3 taken 2 times.</div>
-              <div class="takenBranch">&check; Branch 2 &rightarrow; 4 taken 8 times.</div>
-            </div>
-          </details>
-        </td>
-        <td class="linecount coveredLine show_coveredLine">10</td>
-        <td class="src  coveredLine show_coveredLine"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">((</span><span class="kt">unsigned</span><span class="p">)</span><span class="n">band</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">UV_BAND_COUNT</span><span class="p">)</span></td>
-      </tr>
-      <tr class="source-line">
-        <td class="lineno"><a id="l52" href="#l52">52</a></td>
-        <td class="linebranch">
-        </td>
-        <td class="linecount"></td>
         <td class="src "><span class="w">    </span><span class="p">{</span></td>
       </tr>
       <tr class="source-line">
-        <td class="lineno"><a id="l53" href="#l53">53</a></td>
+        <td class="lineno"><a id="l49" href="#l49">49</a></td>
         <td class="linebranch">
         </td>
         <td class="linecount coveredLine show_coveredLine">2</td>
         <td class="src  coveredLine show_coveredLine"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="s">""</span><span class="p">;</span></td>
       </tr>
       <tr class="source-line">
-        <td class="lineno"><a id="l54" href="#l54">54</a></td>
+        <td class="lineno"><a id="l50" href="#l50">50</a></td>
         <td class="linebranch">
         </td>
         <td class="linecount"></td>
         <td class="src "><span class="w">    </span><span class="p">}</span></td>
       </tr>
       <tr class="source-line">
-        <td class="lineno"><a id="l55" href="#l55">55</a></td>
+        <td class="lineno"><a id="l51" href="#l51">51</a></td>
         <td class="linebranch">
         </td>
         <td class="linecount"></td>
         <td class="src "></td>
       </tr>
       <tr class="source-line">
-        <td class="lineno"><a id="l56" href="#l56">56</a></td>
+        <td class="lineno"><a id="l52" href="#l52">52</a></td>
         <td class="linebranch">
         </td>
-        <td class="linecount coveredLine show_coveredLine">8</td>
+        <td class="linecount coveredLine show_coveredLine">7</td>
         <td class="src  coveredLine show_coveredLine"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">names</span><span class="p">[</span><span class="n">band</span><span class="p">];</span></td>
       </tr>
       <tr class="source-line">
-        <td class="lineno"><a id="l57" href="#l57">57</a></td>
+        <td class="lineno"><a id="l53" href="#l53">53</a></td>
         <td class="linebranch">
         </td>
         <td class="linecount"></td>
         <td class="src "><span class="p">}</span></td>
       </tr>
       <tr class="source-line">
-        <td class="lineno"><a id="l58" href="#l58">58</a></td>
-        <td class="linebranch">
-        </td>
-        <td class="linecount"></td>
-        <td class="src "></td>
-      </tr>
-      <tr class="source-line">
-        <td class="lineno"><a id="l59" href="#l59">59</a></td>
-        <td class="linebranch">
-        </td>
-        <td class="linecount coveredLine show_coveredLine">2</td>
-        <td class="src  coveredLine show_coveredLine"><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="nf">uv_band_name</span><span class="p">(</span><span class="n">UvBand</span><span class="w"> </span><span class="n">band</span><span class="p">)</span></td>
-      </tr>
-      <tr class="source-line">
-        <td class="lineno"><a id="l60" href="#l60">60</a></td>
-        <td class="linebranch">
-        </td>
-        <td class="linecount"></td>
-        <td class="src "><span class="p">{</span></td>
-      </tr>
-      <tr class="source-line">
-        <td class="lineno"><a id="l61" href="#l61">61</a></td>
-        <td class="linebranch">
-        </td>
-        <td class="linecount"></td>
-        <td class="src "><span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="k">const</span><span class="w"> </span><span class="n">names</span><span class="p">[</span><span class="n">UV_BAND_COUNT</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></td>
-      </tr>
-      <tr class="source-line">
-        <td class="lineno"><a id="l62" href="#l62">62</a></td>
-        <td class="linebranch">
-        </td>
-        <td class="linecount"></td>
-        <td class="src "><span class="w">        </span><span class="s">""</span><span class="p">,</span><span class="w"> </span><span class="s">"LOW"</span><span class="p">,</span><span class="w"> </span><span class="s">"MODERATE"</span><span class="p">,</span><span class="w"> </span><span class="s">"HIGH"</span><span class="p">,</span><span class="w"> </span><span class="s">"VERY HIGH"</span><span class="p">,</span><span class="w"> </span><span class="s">"EXTREME"</span><span class="p">,</span></td>
-      </tr>
-      <tr class="source-line">
-        <td class="lineno"><a id="l63" href="#l63">63</a></td>
-        <td class="linebranch">
-        </td>
-        <td class="linecount"></td>
-        <td class="src "><span class="w">    </span><span class="p">};</span></td>
-      </tr>
-      <tr class="source-line">
-        <td class="lineno"><a id="l64" href="#l64">64</a></td>
-        <td class="linebranch">
-        </td>
-        <td class="linecount"></td>
-        <td class="src "></td>
-      </tr>
-      <tr class="source-line">
-        <td class="lineno"><a id="l65" href="#l65">65</a></td>
-        <td class="linebranch">
-        </td>
-        <td class="linecount coveredLine show_coveredLine">2</td>
-        <td class="src  coveredLine show_coveredLine"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">band_lookup</span><span class="p">(</span><span class="n">names</span><span class="p">,</span><span class="w"> </span><span class="n">band</span><span class="p">);</span></td>
-      </tr>
-      <tr class="source-line">
-        <td class="lineno"><a id="l66" href="#l66">66</a></td>
-        <td class="linebranch">
-        </td>
-        <td class="linecount"></td>
-        <td class="src "><span class="p">}</span></td>
-      </tr>
-      <tr class="source-line">
-        <td class="lineno"><a id="l67" href="#l67">67</a></td>
-        <td class="linebranch">
-        </td>
-        <td class="linecount"></td>
-        <td class="src "></td>
-      </tr>
-      <tr class="source-line">
-        <td class="lineno"><a id="l68" href="#l68">68</a></td>
-        <td class="linebranch">
-        </td>
-        <td class="linecount coveredLine show_coveredLine">8</td>
-        <td class="src  coveredLine show_coveredLine"><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="nf">uv_band_short_name</span><span class="p">(</span><span class="n">UvBand</span><span class="w"> </span><span class="n">band</span><span class="p">)</span></td>
-      </tr>
-      <tr class="source-line">
-        <td class="lineno"><a id="l69" href="#l69">69</a></td>
-        <td class="linebranch">
-        </td>
-        <td class="linecount"></td>
-        <td class="src "><span class="p">{</span></td>
-      </tr>
-      <tr class="source-line">
-        <td class="lineno"><a id="l70" href="#l70">70</a></td>
-        <td class="linebranch">
-        </td>
-        <td class="linecount"></td>
-        <td class="src "><span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="k">const</span><span class="w"> </span><span class="n">names</span><span class="p">[</span><span class="n">UV_BAND_COUNT</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span></td>
-      </tr>
-      <tr class="source-line">
-        <td class="lineno"><a id="l71" href="#l71">71</a></td>
-        <td class="linebranch">
-        </td>
-        <td class="linecount"></td>
-        <td class="src "><span class="w">        </span><span class="s">""</span><span class="p">,</span><span class="w"> </span><span class="s">"LOW"</span><span class="p">,</span><span class="w"> </span><span class="s">"MOD"</span><span class="p">,</span><span class="w"> </span><span class="s">"HIGH"</span><span class="p">,</span><span class="w"> </span><span class="s">"V.HIGH"</span><span class="p">,</span><span class="w"> </span><span class="s">"EXTRM"</span><span class="p">,</span></td>
-      </tr>
-      <tr class="source-line">
-        <td class="lineno"><a id="l72" href="#l72">72</a></td>
-        <td class="linebranch">
-        </td>
-        <td class="linecount"></td>
-        <td class="src "><span class="w">    </span><span class="p">};</span></td>
-      </tr>
-      <tr class="source-line">
-        <td class="lineno"><a id="l73" href="#l73">73</a></td>
-        <td class="linebranch">
-        </td>
-        <td class="linecount"></td>
-        <td class="src "></td>
-      </tr>
-      <tr class="source-line">
-        <td class="lineno"><a id="l74" href="#l74">74</a></td>
-        <td class="linebranch">
-        </td>
-        <td class="linecount coveredLine show_coveredLine">8</td>
-        <td class="src  coveredLine show_coveredLine"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">band_lookup</span><span class="p">(</span><span class="n">names</span><span class="p">,</span><span class="w"> </span><span class="n">band</span><span class="p">);</span></td>
-      </tr>
-      <tr class="source-line">
-        <td class="lineno"><a id="l75" href="#l75">75</a></td>
-        <td class="linebranch">
-        </td>
-        <td class="linecount"></td>
-        <td class="src "><span class="p">}</span></td>
-      </tr>
-      <tr class="source-line">
-        <td class="lineno"><a id="l76" href="#l76">76</a></td>
+        <td class="lineno"><a id="l54" href="#l54">54</a></td>
         <td class="linebranch">
         </td>
         <td class="linecount"></td>
@@ -755,7 +587,7 @@
         <hr class="block-separator"/>
         <footer class="text-center">
           Created using <a href="http://gcovr.com/en/8.6">GCOVR (Version 8.6)</a>
-          at 2026-12-27 22:08:00
+          at 2027-01-01 03:03:38
         </footer>
       </div>
     </div>

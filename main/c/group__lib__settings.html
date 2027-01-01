@@ -244,7 +244,7 @@ Macros</h2></td></tr>
 <tr class="memdesc:ga256177eefe8ca85558ab1950faeb5d0b"><td class="mdescLeft">&#160;</td><td class="mdescRight">The watch keeps a source choice or the panels' places, so the framework's schema joins the chain. <br /></td></tr>
 <tr class="memitem:ga990cbb3116efef955c98d6f789302b35" id="r_ga990cbb3116efef955c98d6f789302b35"><td class="memItemLeft"><a id="ga990cbb3116efef955c98d6f789302b35" name="ga990cbb3116efef955c98d6f789302b35"></a>
 #define&#160;</td><td class="memItemRight"><b>PLUGIN_SOURCE_WEATHER_LEN</b>&#160;&#160;&#160;12</td></tr>
-<tr class="memdesc:ga990cbb3116efef955c98d6f789302b35"><td class="mdescLeft">&#160;</td><td class="mdescRight">The size of the weather source buffer. <span class="tt">weatherapi</span> is the longest value the settings page saves, and its 10 characters plus its end leave one byte spare. <br /></td></tr>
+<tr class="memdesc:ga990cbb3116efef955c98d6f789302b35"><td class="mdescLeft">&#160;</td><td class="mdescRight">The size of the weather source buffer. <span class="tt">openmeteo</span> is the longest value the settings page saves, and its 9 characters plus its end leave two bytes spare. A <span class="tt">weatherapi</span> a watch already holds still fits whole, and the size stays put since the panels sit at a fixed byte after it. <br /></td></tr>
 <tr class="memitem:ga6ea710cb69b355d32c65d430ae8a105f" id="r_ga6ea710cb69b355d32c65d430ae8a105f"><td class="memItemLeft"><a id="ga6ea710cb69b355d32c65d430ae8a105f" name="ga6ea710cb69b355d32c65d430ae8a105f"></a>
 #define&#160;</td><td class="memItemRight"><b>PLUGIN_SOURCE_RESERVED_LEN</b>&#160;&#160;&#160;22</td></tr>
 <tr class="memdesc:ga6ea710cb69b355d32c65d430ae8a105f"><td class="mdescLeft">&#160;</td><td class="mdescRight">The bytes after the weather source, which the watch keeps and never reads. They put the panels at byte 35, where a version 2 blob ends. <br /></td></tr>
@@ -330,6 +330,8 @@ Macros</h2></td></tr>
 <tr class="memdesc:gac25588725ea8192c1501e7e8628eae80"><td class="mdescLeft">&#160;</td><td class="mdescRight">Setting definition for the Goal Met Vibration, the pick vibe_goal plays.  <br /></td></tr>
 <tr class="memitem:ga3e95bc017b7c63614d9c7c2a353eae3d" id="r_ga3e95bc017b7c63614d9c7c2a353eae3d"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ga3e95bc017b7c63614d9c7c2a353eae3d">KNOWN_GOAL_VIBE_CUSTOM</a>(blob,  member)</td></tr>
 <tr class="memdesc:ga3e95bc017b7c63614d9c7c2a353eae3d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Setting definition for the Custom Vibration Pattern, which vibe_goal plays when the pick is Custom.  <br /></td></tr>
+<tr class="memitem:ga16ef4163bc644b86e7c1d1ac6eb740ab" id="r_ga16ef4163bc644b86e7c1d1ac6eb740ab"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ga16ef4163bc644b86e7c1d1ac6eb740ab">HRV_SETTINGS_FIELDS</a>(owner,  member)</td></tr>
+<tr class="memdesc:ga16ef4163bc644b86e7c1d1ac6eb740ab"><td class="mdescLeft">&#160;</td><td class="mdescRight">The four settings fields for an <a class="el" href="structHrvSettings.html" title="The four HRV picks as a face saves them, a menu choice each. Four bytes in this order,...">HrvSettings</a> in a face's own struct, for inside its field table's braces. They are face-only, so they have no typed read.  <br /></td></tr>
 <tr class="memitem:gac06564560a442b796c3ae56c1be2f4a9" id="r_gac06564560a442b796c3ae56c1be2f4a9"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#gac06564560a442b796c3ae56c1be2f4a9">SETTINGS_CHAIN_EACH</a>(schema,  head,  tail)</td></tr>
 <tr class="memdesc:gac06564560a442b796c3ae56c1be2f4a9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Walks the face's schemas and then the framework's, for a <span class="tt">for</span> loop's header.  <br /></td></tr>
 </table><table class="memberdecls">
@@ -457,6 +459,57 @@ Functions</h2></td></tr>
 <div class="textblock"><p>Loads, saves, and syncs a face's settings from its field table. </p>
 <p>A face hands it a field table, and it handles persist and the phone sync without naming any single setting itself.</p>
 </div><a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
+<a id="ga16ef4163bc644b86e7c1d1ac6eb740ab" name="ga16ef4163bc644b86e7c1d1ac6eb740ab"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga16ef4163bc644b86e7c1d1ac6eb740ab">&#9670;&#160;</a></span>HRV_SETTINGS_FIELDS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define HRV_SETTINGS_FIELDS</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>owner</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>member</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Value:</b><div class="fragment"><div class="line">{ .id = <a class="code hl_enumvalue" href="#gga5b6861430c47031f602e2af972953f53a426d509db457c0ed090c5cbe59517a33">SETTING_COUNT</a>, .message_key = &amp;MESSAGE_KEY_HEALTH_HRV_COUNT, .type = <a class="code hl_enumvalue" href="#gga8dfa1a122b59a38c38cc2824be723338a75134673575de8e48aec0067e543b066">SETTING_ENUM_U8</a>, \</div>
+<div class="line">  .offset = offsetof(owner, member.count), .enum_count = <a class="code hl_define" href="#ga60da601435a75b4d496364449dd1060a">SETTINGS_COUNT_CHECKED</a>(HEALTH_HRV_COUNT, <a class="code hl_enumvalue" href="group__lib__core.html#gga7e84a97be9f69040bef94b003e32be1aa70bb5f3e759fd417f790fa29180c301f">HRV_COUNT_ANY</a> + 1), \</div>
+<div class="line">  .default_num = <a class="code hl_define" href="#gacefbc55594446448ad80ff74406626a7">SETTINGS_DEFAULT</a>(HEALTH_HRV_COUNT) }, \</div>
+<div class="line">{ .id = <a class="code hl_enumvalue" href="#gga5b6861430c47031f602e2af972953f53a426d509db457c0ed090c5cbe59517a33">SETTING_COUNT</a>, .message_key = &amp;MESSAGE_KEY_HEALTH_HRV_STILL, .type = <a class="code hl_enumvalue" href="#gga8dfa1a122b59a38c38cc2824be723338a75134673575de8e48aec0067e543b066">SETTING_ENUM_U8</a>, \</div>
+<div class="line">  .offset = offsetof(owner, member.still), .enum_count = <a class="code hl_define" href="#ga60da601435a75b4d496364449dd1060a">SETTINGS_COUNT_CHECKED</a>(HEALTH_HRV_STILL, <a class="code hl_define" href="group__lib__core.html#ga2e4a3a8b7c89be03201f7bcec8866633">HRV_STILL_CHOICES</a>), \</div>
+<div class="line">  .default_num = <a class="code hl_define" href="#gacefbc55594446448ad80ff74406626a7">SETTINGS_DEFAULT</a>(HEALTH_HRV_STILL) }, \</div>
+<div class="line">{ .id = <a class="code hl_enumvalue" href="#gga5b6861430c47031f602e2af972953f53a426d509db457c0ed090c5cbe59517a33">SETTING_COUNT</a>, .message_key = &amp;MESSAGE_KEY_HEALTH_HRV_WALK, .type = <a class="code hl_enumvalue" href="#gga8dfa1a122b59a38c38cc2824be723338a75134673575de8e48aec0067e543b066">SETTING_ENUM_U8</a>, \</div>
+<div class="line">  .offset = offsetof(owner, member.walk), .enum_count = <a class="code hl_define" href="#ga60da601435a75b4d496364449dd1060a">SETTINGS_COUNT_CHECKED</a>(HEALTH_HRV_WALK, <a class="code hl_define" href="group__lib__core.html#gabffb88b9f1bdf1a9183d0acbe4d1a983">HRV_WALK_CHOICES</a>), \</div>
+<div class="line">  .default_num = <a class="code hl_define" href="#gacefbc55594446448ad80ff74406626a7">SETTINGS_DEFAULT</a>(HEALTH_HRV_WALK) }, \</div>
+<div class="line">{ .id = <a class="code hl_enumvalue" href="#gga5b6861430c47031f602e2af972953f53a426d509db457c0ed090c5cbe59517a33">SETTING_COUNT</a>, .message_key = &amp;MESSAGE_KEY_HEALTH_HRV_SETTLE, .type = <a class="code hl_enumvalue" href="#gga8dfa1a122b59a38c38cc2824be723338a75134673575de8e48aec0067e543b066">SETTING_ENUM_U8</a>, \</div>
+<div class="line">  .offset = offsetof(owner, member.settle), .enum_count = <a class="code hl_define" href="#ga60da601435a75b4d496364449dd1060a">SETTINGS_COUNT_CHECKED</a>(HEALTH_HRV_SETTLE, <a class="code hl_define" href="group__lib__core.html#gaaa7efcce2fa2fb7c7b346a180a5f4986">HRV_SETTLE_CHOICES</a>), \</div>
+<div class="line">  .default_num = <a class="code hl_define" href="#gacefbc55594446448ad80ff74406626a7">SETTINGS_DEFAULT</a>(HEALTH_HRV_SETTLE) }</div>
+<div class="ttc" id="agroup__lib__core_html_ga2e4a3a8b7c89be03201f7bcec8866633"><div class="ttname"><a href="group__lib__core.html#ga2e4a3a8b7c89be03201f7bcec8866633">HRV_STILL_CHOICES</a></div><div class="ttdeci">#define HRV_STILL_CHOICES</div><div class="ttdoc">How many still limits the page offers, from 30 to 200 milli-g.</div><div class="ttdef"><b>Definition</b> hrv_choices.h:27</div></div>
+<div class="ttc" id="agroup__lib__core_html_gaaa7efcce2fa2fb7c7b346a180a5f4986"><div class="ttname"><a href="group__lib__core.html#gaaa7efcce2fa2fb7c7b346a180a5f4986">HRV_SETTLE_CHOICES</a></div><div class="ttdeci">#define HRV_SETTLE_CHOICES</div><div class="ttdoc">How many settle counts the page offers, from 3 to 20 beat gaps.</div><div class="ttdef"><b>Definition</b> hrv_choices.h:29</div></div>
+<div class="ttc" id="agroup__lib__core_html_gabffb88b9f1bdf1a9183d0acbe4d1a983"><div class="ttname"><a href="group__lib__core.html#gabffb88b9f1bdf1a9183d0acbe4d1a983">HRV_WALK_CHOICES</a></div><div class="ttdeci">#define HRV_WALK_CHOICES</div><div class="ttdoc">How many walking step counts the page offers, from 5 to 30 steps.</div><div class="ttdef"><b>Definition</b> hrv_choices.h:28</div></div>
+<div class="ttc" id="agroup__lib__core_html_gga7e84a97be9f69040bef94b003e32be1aa70bb5f3e759fd417f790fa29180c301f"><div class="ttname"><a href="group__lib__core.html#gga7e84a97be9f69040bef94b003e32be1aa70bb5f3e759fd417f790fa29180c301f">HRV_COUNT_ANY</a></div><div class="ttdeci">@ HRV_COUNT_ANY</div><div class="ttdoc">Every burst counts.</div><div class="ttdef"><b>Definition</b> hrv_log.h:48</div></div>
+<div class="ttc" id="agroup__lib__settings_html_ga60da601435a75b4d496364449dd1060a"><div class="ttname"><a href="#ga60da601435a75b4d496364449dd1060a">SETTINGS_COUNT_CHECKED</a></div><div class="ttdeci">#define SETTINGS_COUNT_CHECKED(key, table_count)</div><div class="ttdoc">The page&#39;s count on a message key, checked against the size of the face&#39;s own table.</div><div class="ttdef"><b>Definition</b> settings_catalog.h:75</div></div>
+<div class="ttc" id="agroup__lib__settings_html_gacefbc55594446448ad80ff74406626a7"><div class="ttname"><a href="#gacefbc55594446448ad80ff74406626a7">SETTINGS_DEFAULT</a></div><div class="ttdeci">#define SETTINGS_DEFAULT(key)</div><div class="ttdoc">The default the settings page opens with on a message key, worked out by the build.</div><div class="ttdef"><b>Definition</b> settings_catalog.h:119</div></div>
+<div class="ttc" id="agroup__lib__settings_html_gga5b6861430c47031f602e2af972953f53a426d509db457c0ed090c5cbe59517a33"><div class="ttname"><a href="#gga5b6861430c47031f602e2af972953f53a426d509db457c0ed090c5cbe59517a33">SETTING_COUNT</a></div><div class="ttdeci">@ SETTING_COUNT</div><div class="ttdoc">How many known settings there are.</div><div class="ttdef"><b>Definition</b> settings.h:46</div></div>
+<div class="ttc" id="agroup__lib__settings_html_gga8dfa1a122b59a38c38cc2824be723338a75134673575de8e48aec0067e543b066"><div class="ttname"><a href="#gga8dfa1a122b59a38c38cc2824be723338a75134673575de8e48aec0067e543b066">SETTING_ENUM_U8</a></div><div class="ttdeci">@ SETTING_ENUM_U8</div><div class="ttdoc">A choice, taken as an int or as digits and sent back as text holding the number.</div><div class="ttdef"><b>Definition</b> settings.h:55</div></div>
+</div><!-- fragment -->
+<p>The four settings fields for an <a class="el" href="structHrvSettings.html" title="The four HRV picks as a face saves them, a menu choice each. Four bytes in this order,...">HrvSettings</a> in a face's own struct, for inside its field table's braces. They are face-only, so they have no typed read. </p>
+<p>The fields ride <span class="tt">HEALTH_HRV_COUNT</span>, <span class="tt">HEALTH_HRV_STILL</span>, <span class="tt">HEALTH_HRV_WALK</span>, and <span class="tt">HEALTH_HRV_SETTLE</span>, the keys the rows <span class="tt">hrvRows</span> builds in <span class="tt">ts/pkjs/hrv-rows.ts</span> save. Each takes its default from the settings page through SETTINGS_DEFAULT, and the build stops unless the page offers the three <a class="el" href="group__lib__core.html#ga7e84a97be9f69040bef94b003e32be1a" title="Which bursts count for the main reading. The first is the one a face gets when it sets none.">HrvCount</a> values and as many limits as each table in <a class="el" href="hrv__choices_8h.html" title="The heart rate variability settings a wearer picks on the settings page, turned from a menu choice in...">health/hrv_choices.h</a> holds. Read them back with hrv_choice_still_mg and its two siblings.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">owner</td><td>The face's settings struct. </td></tr>
+    <tr><td class="paramname">member</td><td>The <a class="el" href="structHrvSettings.html" title="The four HRV picks as a face saves them, a menu choice each. Four bytes in this order,...">HrvSettings</a> member in it. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="ga826e14901547c30cb46f62ebc9582a71" name="ga826e14901547c30cb46f62ebc9582a71"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga826e14901547c30cb46f62ebc9582a71">&#9670;&#160;</a></span>KNOWN_BATTERY_DISPLAY</h2>
 
@@ -474,9 +527,7 @@ Functions</h2></td></tr>
 <b>Value:</b><div class="fragment"><div class="line">{ .id = <a class="code hl_enumvalue" href="#gga5b6861430c47031f602e2af972953f53a55fd50c70be3d5855ed7ae3f9a158276">SETTING_BATTERY_DISPLAY</a>, .message_key = &amp;MESSAGE_KEY_BATTERY_DISPLAY, \</div>
 <div class="line">  .type = <a class="code hl_enumvalue" href="#gga8dfa1a122b59a38c38cc2824be723338a75134673575de8e48aec0067e543b066">SETTING_ENUM_U8</a>, .offset = (off), .enum_count = <a class="code hl_enumvalue" href="#ggaaec2354b2ba9c2f927d81fc5daf6d24daa60c922484f7d2a88e9c7d42a8af9fb0">BATTERY_DISPLAY_COUNT</a>, \</div>
 <div class="line">  .default_num = <a class="code hl_define" href="#gacefbc55594446448ad80ff74406626a7">SETTINGS_DEFAULT</a>(BATTERY_DISPLAY) }</div>
-<div class="ttc" id="agroup__lib__settings_html_gacefbc55594446448ad80ff74406626a7"><div class="ttname"><a href="#gacefbc55594446448ad80ff74406626a7">SETTINGS_DEFAULT</a></div><div class="ttdeci">#define SETTINGS_DEFAULT(key)</div><div class="ttdoc">The default the settings page opens with on a message key, worked out by the build.</div><div class="ttdef"><b>Definition</b> settings_catalog.h:117</div></div>
 <div class="ttc" id="agroup__lib__settings_html_gga5b6861430c47031f602e2af972953f53a55fd50c70be3d5855ed7ae3f9a158276"><div class="ttname"><a href="#gga5b6861430c47031f602e2af972953f53a55fd50c70be3d5855ed7ae3f9a158276">SETTING_BATTERY_DISPLAY</a></div><div class="ttdeci">@ SETTING_BATTERY_DISPLAY</div><div class="ttdoc">What the battery readout shows.</div><div class="ttdef"><b>Definition</b> settings.h:36</div></div>
-<div class="ttc" id="agroup__lib__settings_html_gga8dfa1a122b59a38c38cc2824be723338a75134673575de8e48aec0067e543b066"><div class="ttname"><a href="#gga8dfa1a122b59a38c38cc2824be723338a75134673575de8e48aec0067e543b066">SETTING_ENUM_U8</a></div><div class="ttdeci">@ SETTING_ENUM_U8</div><div class="ttdoc">A choice, taken as an int or as digits and sent back as text holding the number.</div><div class="ttdef"><b>Definition</b> settings.h:55</div></div>
 <div class="ttc" id="agroup__lib__settings_html_ggaaec2354b2ba9c2f927d81fc5daf6d24daa60c922484f7d2a88e9c7d42a8af9fb0"><div class="ttname"><a href="#ggaaec2354b2ba9c2f927d81fc5daf6d24daa60c922484f7d2a88e9c7d42a8af9fb0">BATTERY_DISPLAY_COUNT</a></div><div class="ttdeci">@ BATTERY_DISPLAY_COUNT</div><div class="ttdoc">How many choices this setting has.</div><div class="ttdef"><b>Definition</b> setting_values.h:78</div></div>
 </div><!-- fragment -->
 <p>Setting definition for Battery Display (icon + percent / icon / percent). </p>
@@ -598,7 +649,7 @@ Functions</h2></td></tr>
 <b>Value:</b><div class="fragment"><div class="line">{ .id = <a class="code hl_enumvalue" href="#gga5b6861430c47031f602e2af972953f53af80c4cb917a7de898f4024852a77cf75">SETTING_DATE_FORMAT</a>, .message_key = &amp;MESSAGE_KEY_CLOCK_DATE_FORMAT, \</div>
 <div class="line">  .type = <a class="code hl_enumvalue" href="#gga8dfa1a122b59a38c38cc2824be723338af6eeeb0762facb761e45e86fea90b345">SETTING_CSTRING</a>, <a class="code hl_define" href="#ga0271250d7b493166accb2f5412db7535">SETTINGS_TEXT_FIELD</a>(blob, member, 16), \</div>
 <div class="line">  .default_str = <a class="code hl_define" href="#gacefbc55594446448ad80ff74406626a7">SETTINGS_DEFAULT</a>(CLOCK_DATE_FORMAT), .affects_layout = <span class="keyword">true</span> }</div>
-<div class="ttc" id="agroup__lib__settings_html_ga0271250d7b493166accb2f5412db7535"><div class="ttname"><a href="#ga0271250d7b493166accb2f5412db7535">SETTINGS_TEXT_FIELD</a></div><div class="ttdeci">#define SETTINGS_TEXT_FIELD(blob, member, bytes)</div><div class="ttdoc">A text entry&#39;s offset and size, with a build stop when the member is not that size.</div><div class="ttdef"><b>Definition</b> settings_catalog.h:92</div></div>
+<div class="ttc" id="agroup__lib__settings_html_ga0271250d7b493166accb2f5412db7535"><div class="ttname"><a href="#ga0271250d7b493166accb2f5412db7535">SETTINGS_TEXT_FIELD</a></div><div class="ttdeci">#define SETTINGS_TEXT_FIELD(blob, member, bytes)</div><div class="ttdoc">A text entry&#39;s offset and size, with a build stop when the member is not that size.</div><div class="ttdef"><b>Definition</b> settings_catalog.h:94</div></div>
 <div class="ttc" id="agroup__lib__settings_html_gga5b6861430c47031f602e2af972953f53af80c4cb917a7de898f4024852a77cf75"><div class="ttname"><a href="#gga5b6861430c47031f602e2af972953f53af80c4cb917a7de898f4024852a77cf75">SETTING_DATE_FORMAT</a></div><div class="ttdeci">@ SETTING_DATE_FORMAT</div><div class="ttdoc">The date line&#39;s format string.</div><div class="ttdef"><b>Definition</b> settings.h:26</div></div>
 <div class="ttc" id="agroup__lib__settings_html_gga8dfa1a122b59a38c38cc2824be723338af6eeeb0762facb761e45e86fea90b345"><div class="ttname"><a href="#gga8dfa1a122b59a38c38cc2824be723338af6eeeb0762facb761e45e86fea90b345">SETTING_CSTRING</a></div><div class="ttdeci">@ SETTING_CSTRING</div><div class="ttdoc">Sent as text, copied into a fixed buffer.</div><div class="ttdef"><b>Definition</b> settings.h:56</div></div>
 </div><!-- fragment -->
@@ -664,7 +715,6 @@ Functions</h2></td></tr>
 <div class="line">  .enum_count = <a class="code hl_define" href="#ga60da601435a75b4d496364449dd1060a">SETTINGS_COUNT_CHECKED</a>(HEALTH_GOAL_ACTIVE, <a class="code hl_define" href="group__lib__core.html#ga9aa2223ab51a75abd6ea2770d3b5b306">GOALS_ACTIVE_COUNT</a>), \</div>
 <div class="line">  .default_num = <a class="code hl_define" href="#gacefbc55594446448ad80ff74406626a7">SETTINGS_DEFAULT</a>(HEALTH_GOAL_ACTIVE) }</div>
 <div class="ttc" id="agroup__lib__core_html_ga9aa2223ab51a75abd6ea2770d3b5b306"><div class="ttname"><a href="group__lib__core.html#ga9aa2223ab51a75abd6ea2770d3b5b306">GOALS_ACTIVE_COUNT</a></div><div class="ttdeci">#define GOALS_ACTIVE_COUNT</div><div class="ttdoc">How many active minute goals the page offers, from 15 to 120 minutes.</div><div class="ttdef"><b>Definition</b> goals.h:27</div></div>
-<div class="ttc" id="agroup__lib__settings_html_ga60da601435a75b4d496364449dd1060a"><div class="ttname"><a href="#ga60da601435a75b4d496364449dd1060a">SETTINGS_COUNT_CHECKED</a></div><div class="ttdeci">#define SETTINGS_COUNT_CHECKED(key, table_count)</div><div class="ttdoc">The page&#39;s count on a message key, checked against the size of the face&#39;s own table.</div><div class="ttdef"><b>Definition</b> settings_catalog.h:73</div></div>
 <div class="ttc" id="agroup__lib__settings_html_gga5b6861430c47031f602e2af972953f53ab508c79dca983bdb799f62f30d2d7cb1"><div class="ttname"><a href="#gga5b6861430c47031f602e2af972953f53ab508c79dca983bdb799f62f30d2d7cb1">SETTING_GOAL_ACTIVE</a></div><div class="ttdeci">@ SETTING_GOAL_ACTIVE</div><div class="ttdoc">The active minutes goal, as an index into goals_active_min.</div><div class="ttdef"><b>Definition</b> settings.h:41</div></div>
 </div><!-- fragment -->
 <p>Setting definition for the Activity Goal, an index into goals_active_min. </p>
@@ -1325,7 +1375,7 @@ Functions</h2></td></tr>
 <div class="line">        <span class="stringliteral">&quot;, but the table the face passed holds &quot;</span> SETTINGS_COUNT_TEXT(table_count)); \</div>
 <div class="line">    <span class="keywordtype">char</span> unused; \</div>
 <div class="line">}))</div>
-<div class="ttc" id="agroup__lib__settings_html_gae38319f1a2067a1c9f6b2652bb41b226"><div class="ttname"><a href="#gae38319f1a2067a1c9f6b2652bb41b226">SETTINGS_COUNT</a></div><div class="ttdeci">#define SETTINGS_COUNT(key)</div><div class="ttdoc">How many choices the settings page offers on a message key, worked out by the build.</div><div class="ttdef"><b>Definition</b> settings_catalog.h:50</div></div>
+<div class="ttc" id="agroup__lib__settings_html_gae38319f1a2067a1c9f6b2652bb41b226"><div class="ttname"><a href="#gae38319f1a2067a1c9f6b2652bb41b226">SETTINGS_COUNT</a></div><div class="ttdeci">#define SETTINGS_COUNT(key)</div><div class="ttdoc">How many choices the settings page offers on a message key, worked out by the build.</div><div class="ttdef"><b>Definition</b> settings_catalog.h:52</div></div>
 </div><!-- fragment -->
 <p>The page's count on a message key, checked against the size of the face's own table. </p>
 <p>The page lists the choices the wearer can pick, and the face's C draws them from a table of its own, such as a theme enum. A choice on the page the table lacks draws nothing, and one in the table the page lacks can never be picked, so the build stops when the two counts differ. The message names the page's count and the table's. The count is the page's, the same as SETTINGS_COUNT.</p>

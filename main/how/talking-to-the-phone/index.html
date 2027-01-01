@@ -119,9 +119,11 @@
 <li><a href="../../how/frame-plugin/">The Frame Plugin</a></li>
 <li><a href="../../how/thumbnails-plugin/">The Thumbnails Plugin</a></li>
 <li><a href="../../how/dev-plugin/">The Dev Plugin</a></li>
+<li><a href="../../how/settings-plugin/">The Settings Plugin</a></li>
 </ul>
 <h3>CI</h3>
 <ul>
+<li><a href="../../how/c-specs/">C Specs</a></li>
 <li><a href="../../how/ci-builds/">Building in CI</a></li>
 <li><a href="../../how/ci-memory/">Memory Reports</a></li>
 <li><a href="../../how/ci-releases/">Releases</a></li>
@@ -131,7 +133,7 @@
         <main class="page">
           <h1>Talking to the Phone</h1>
           <div class="readme"><p>The AppMessage layer is the watch&#39;s side of every conversation with the phone. It opens the connection with buffers sized for the face, reads each message the phone sends and hands each part to the store or setting that owns it, and sends the watch&#39;s own requests one at a time with retries. A store asks for weather with one call and never touches the SDK&#39;s message API, and a face does no more than pick its inbox size and open the connection.</p>
-<p>It lives in <a href="../../c/appmessage_8h.html"><code>appmessage.h</code></a> and <a href="../../c/appmessage_8c.html"><code>appmessage.c</code></a>, with the feature switches in <a href="../../c/appmessage__features_8h.html"><code>appmessage_features.h</code></a>, the send queue in <a href="../../c/outbox__queue_8h.html"><code>outbox_queue.h</code></a>, the safe readers in <a href="../../c/tuple__read_8h.html"><code>tuple_read.h</code></a>, and the list of after-message work in <a href="../../c/callback__list_8h.html"><code>callback_list.h</code></a>. The phone&#39;s half of the conversation, its own send queue included, is on <a href="../../how/phone-side/">The Phone Side</a>.</p>
+<p>It lives in <a href="../../c/appmessage_8h.html"><code>appmessage.h</code></a> and <a href="../../c/appmessage_8c.html"><code>appmessage.c</code></a>, with the stores&#39; own channels and requests in <a href="../../c/appmessage__stores_8h.html"><code>appmessage_stores.h</code></a>, the feature switches in <a href="../../c/appmessage__features_8h.html"><code>appmessage_features.h</code></a>, the send queue in <a href="../../c/outbox__queue_8h.html"><code>outbox_queue.h</code></a>, the safe readers in <a href="../../c/tuple__read_8h.html"><code>tuple_read.h</code></a>, and the list of after-message work in <a href="../../c/callback__list_8h.html"><code>callback_list.h</code></a>. The phone&#39;s half of the conversation, its own send queue included, is on <a href="../../how/phone-side/">The Phone Side</a>.</p>
 <h2 id="opening-the-connection">Opening the Connection</h2>
 <p>A face opens the connection once at startup, after its settings and stores are set up:</p>
 <pre class="shiki site" style="background-color:var(--code-background);color:var(--code-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--code-token-function)">settings_init</span><span style="color:var(--code-foreground)">(</span><span style="color:var(--code-token-function)">face_settings_schema</span><span style="color:var(--code-foreground)">());</span></span>
@@ -169,7 +171,7 @@
 <p><strong>Then the Readings.</strong> Weather, the stock, crypto, calendar, and readings strips, the readings icons, the album art, the phone&#39;s battery, now playing, and the coordinates each go to the store that registered for them. A part nobody registered for is skipped. They come after the settings, so a reading that brings its own unit lands in it as it is, after the reading it replaces was converted.</p>
 <p><strong>Inbox Complete Comes Last.</strong> Once every part of the message is handled, the layer runs each function on its inbox complete list, described below.</p>
 <h2 id="who-gets-what">Who Gets What</h2>
-<p>Each part of a message has one handler slot, set with an <code>appmessage_on_*</code> call, and setting it again replaces the one before. The stores register their own when they start live, so a face that starts a store gets that store&#39;s messages with no code of its own.</p>
+<p>Each part of a message has one handler slot, set with an <code>appmessage_on_*</code> call, and setting it again replaces the one before. The stores register their own when they start live, so a face that starts a store gets that store&#39;s messages with no code of its own. Those calls are in <code>appmessage_stores.h</code>, which a face never includes, since a handler of the face&#39;s own would take the part from its store. The one slot a face sets is <code>appmessage_on_settings_changed</code>.</p>
 <p><strong>Only for the Length of the Call.</strong> Everything a handler is given points into the inbox, which the SDK reuses for the next message. A handler copies whatever it keeps. The stock, crypto, calendar, and readings strips, the readings icons, and the album art go over raw because each store owns its format and decodes it itself, which <a href="../../how/message-formats/">The Message Formats</a> covers.</p>
 <p><strong>Work for the End of a Message.</strong> One message can reach a store through more than one handler, such as a unit change landing beside the weather. A store adds a function with <code>appmessage_add_inbox_complete</code>, and the layer runs it once after the whole message, so the store can redraw and save once. <a href="../../how/weather-store/#one-redraw-and-one-save-per-message">The Weather Store</a> shows it in use. Unlike the handler slots, this is a list, so several stores can each add one. It holds four, runs them in the order they were added, ignores a function added twice, and logs an error if a fifth is turned away. The list itself is a small fixed array its owner provides, so nothing is allocated.</p>
 <p><strong>A Text Too Long for the Settings.</strong> A settings struct holds at most 256 bytes, so a face with one text setting that can run longer, such as a packed list of colours, keeps it in storage of its own and hands the layer its key with <code>appmessage_set_long_text</code>:</p>
@@ -279,7 +281,7 @@
   </div>
   <div class="foot-base">
     <a href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">AKlitbo/pebble-app-framework</a>
-    <span>v8.0.0 · main @ b237aa0 · built 2026-12-27</span>
+    <span>v8.0.0 · main @ 86298a6 · built 2027-01-01</span>
   </div>
 </footer>
 

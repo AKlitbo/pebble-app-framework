@@ -119,9 +119,11 @@
 <li class="current"><a href="../../how/frame-plugin/" aria-current="page">The Frame Plugin</a></li>
 <li><a href="../../how/thumbnails-plugin/">The Thumbnails Plugin</a></li>
 <li><a href="../../how/dev-plugin/">The Dev Plugin</a></li>
+<li><a href="../../how/settings-plugin/">The Settings Plugin</a></li>
 </ul>
 <h3>CI</h3>
 <ul>
+<li><a href="../../how/c-specs/">C Specs</a></li>
 <li><a href="../../how/ci-builds/">Building in CI</a></li>
 <li><a href="../../how/ci-memory/">Memory Reports</a></li>
 <li><a href="../../how/ci-releases/">Releases</a></li>
@@ -131,7 +133,7 @@
         <main class="page">
           <h1>The Frame Plugin</h1>
           <div class="readme"><p>The <code>frame</code> plugin turns a face&#39;s frame, drawn as an HTML page with CSS, into the background picture the watch shows behind its readouts. <code>paf gen &lt;face&gt; background</code> opens the page in Firefox, empties out the live text the watch draws for itself, takes a picture of the screen area at several times its size, shrinks it to the watch&#39;s screen, and writes one PNG for each frame and theme on each platform the face targets. It can fold a bake down to sixteen colours, which halves the memory the watch needs to hold it, and it carries the Pebble palette as CSS variables so a frame&#39;s fills land on colours the watch can show.</p>
-<p>The generator is <a href="https://github.com/AKlitbo/pebble-app-framework/blob/b237aa0abf6ea5890bc3a764371b500b59a59f7c/src/plugins/frame/generate-background.ts" target="_blank" rel="noopener noreferrer"><code>generate-background.ts</code></a>, and the plugin&#39;s <a href="https://github.com/AKlitbo/pebble-app-framework/blob/b237aa0abf6ea5890bc3a764371b500b59a59f7c/src/plugins/frame/package.json" target="_blank" rel="noopener noreferrer"><code>package.json</code></a> tells <code>paf</code> how to run it. The palette is <a href="https://github.com/AKlitbo/pebble-app-framework/blob/b237aa0abf6ea5890bc3a764371b500b59a59f7c/src/plugins/frame/css/pebble-colors.css" target="_blank" rel="noopener noreferrer"><code>pebble-colors.css</code></a>, beside it under <code>src/plugins/frame/</code>.</p>
+<p>The generator is <a href="https://github.com/AKlitbo/pebble-app-framework/blob/86298a6ca39365d5d8aa7b0f55e763f911f350a5/src/plugins/frame/generate-background.ts" target="_blank" rel="noopener noreferrer"><code>generate-background.ts</code></a>, and the plugin&#39;s <a href="https://github.com/AKlitbo/pebble-app-framework/blob/86298a6ca39365d5d8aa7b0f55e763f911f350a5/src/plugins/frame/package.json" target="_blank" rel="noopener noreferrer"><code>package.json</code></a> tells <code>paf</code> how to run it. The palette is <a href="https://github.com/AKlitbo/pebble-app-framework/blob/86298a6ca39365d5d8aa7b0f55e763f911f350a5/src/plugins/frame/css/pebble-colors.css" target="_blank" rel="noopener noreferrer"><code>pebble-colors.css</code></a>, beside it under <code>src/plugins/frame/</code>.</p>
 <pre class="mermaid">flowchart LR
   config[&quot;frame.config.json&quot;] --&gt; gen[&quot;paf gen bakes it in Firefox&quot;]
   page[&quot;the frame page and its stylesheets&quot;] --&gt; gen
@@ -361,7 +363,7 @@ resources/images/
   </div>
   <div class="foot-base">
     <a href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">AKlitbo/pebble-app-framework</a>
-    <span>v8.0.0 · main @ b237aa0 · built 2026-12-27</span>
+    <span>v8.0.0 · main @ 86298a6 · built 2027-01-01</span>
   </div>
 </footer>
 

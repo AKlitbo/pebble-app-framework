@@ -6,16 +6,19 @@ var group__lib__ui =
     [ "fonts.h", "fonts_8h.html", null ],
     [ "icon_cache.c", "icon__cache_8c.html", null ],
     [ "icon_cache.h", "icon__cache_8h.html", null ],
+    [ "readings_fields.c", "readings__fields_8c.html", null ],
+    [ "readings_fields.h", "readings__fields_8h.html", null ],
     [ "readouts.c", "readouts_8c.html", null ],
     [ "readouts.h", "readouts_8h.html", null ],
     [ "ring_words.c", "ring__words_8c.html", null ],
     [ "ring_words.h", "ring__words_8h.html", null ],
+    [ "screen_copy.c", "screen__copy_8c.html", null ],
+    [ "screen_copy.h", "screen__copy_8h.html", null ],
     [ "icons.c", "icons_8c.html", null ],
     [ "icons.h", "icons_8h.html", null ],
     [ "icons_table.g.h", "icons__table_8g_8h.html", null ],
     [ "wire_gbitmap.c", "wire__gbitmap_8c.html", null ],
     [ "wire_gbitmap.h", "wire__gbitmap_8h.html", null ],
-    [ "zone.c", "zone_8c.html", null ],
     [ "zone.h", "zone_8h.html", null ],
     [ "EngineSlot", "structEngineSlot.html", [
       [ "data", "structEngineSlot.html#a42d96fd8327f37c24cb80e76386ecd45", null ],
@@ -30,6 +33,17 @@ var group__lib__ui =
       [ "n", "structIconMargins.html#a5b847402c47da2a5c68015b168b6f095", null ],
       [ "s", "structIconMargins.html#ac096607bc2480aecff0caa913c973da6", null ],
       [ "w", "structIconMargins.html#a6009de65228c00ea94faf8a265d22337", null ]
+    ] ],
+    [ "ReadingsField", "structReadingsField.html", [
+      [ "gauge", "structReadingsField.html#aeb998ff2588e824a0f7d3b59f514d4d4", null ],
+      [ "kind", "structReadingsField.html#a3619cefd87c9ffcff190bc2981b62bae", null ],
+      [ "label", "structReadingsField.html#ad223691dba66c68828f495460010b54a", null ],
+      [ "name", "structReadingsField.html#a6004a702ae60a07cc8a7bc9db5a736ea", null ],
+      [ "of_line", "structReadingsField.html#a513390cb288c8c59da2f1106b6da1b0f", null ],
+      [ "slot", "structReadingsField.html#aee7f775ab758603e256080c57269f40a", null ],
+      [ "unit", "structReadingsField.html#a758c9f2b19f3e218f6100a4f47c9a968", null ],
+      [ "value", "structReadingsField.html#a5f82e63d3e878cf4c08bb610e67a079c", null ],
+      [ "word", "structReadingsField.html#a9093940065e1d435b3757441a87643ca", null ]
     ] ],
     [ "RingPlace", "structRingPlace.html", [
       [ "bold", "structRingPlace.html#a1cfa4e069c48a98527700ea54af13eb1", null ],
@@ -47,6 +61,10 @@ var group__lib__ui =
       [ "units", "structRingWord.html#a81fc7d521faee5f8144f7eb77c605bb8", null ],
       [ "wait", "structRingWord.html#a900ba3b3b02dc16d829cde73f4126191", null ]
     ] ],
+    [ "ScreenCopy", "structScreenCopy.html", [
+      [ "no_room", "structScreenCopy.html#ac61a767a82b60b011b271f33eb938bfc", null ],
+      [ "runs", "structScreenCopy.html#adddd197b4f3e5941948ffd20bbebf2ba", null ]
+    ] ],
     [ "Zone", "structZone.html", [
       [ "align", "structZone.html#ad4476b64011cab9f23f617932288e4f6", null ],
       [ "color", "structZone.html#a44f03b8c83bbfaac1fc3c59936584f9a", null ],
@@ -62,6 +80,7 @@ var group__lib__ui =
     [ "ENGINE_SLOTS_MAX", "group__lib__ui.html#ga60efc891e07d5be12f10e4c1dc7f43d9", null ],
     [ "FONT_SLOTS_MAX", "group__lib__ui.html#ga4ca1872518ba74eea31ab554588e7398", null ],
     [ "ICON_IN_PACK", "group__lib__ui.html#ga0d203af7c19ae9fa9a8a3722f2605988", null ],
+    [ "READINGS_FIELD_VALUE_LEN", "group__lib__ui.html#ga469d3ffa29b39039f9ee3acbbded63d0", null ],
     [ "RING_TEXT_MAX", "group__lib__ui.html#gab1a6fa63c9492510dafed51bbf4a118a", null ],
     [ "EngineBuild", "group__lib__ui.html#gafb4e0c889ad43fc740ce8968464eead4", null ],
     [ "FontId", "group__lib__ui.html#ga8cad323339ccb30f88dae519c4e198f5", null ],
@@ -84,15 +103,14 @@ var group__lib__ui =
     [ "icon_size", "group__lib__ui.html#gaa15abf7931b6be2b608974a6c263c56e", null ],
     [ "icon_tint", "group__lib__ui.html#gafa86e8ce9e0e424a0bb3b08e7dd3c04e", null ],
     [ "icons_cleanup", "group__lib__ui.html#ga3b5138fb45e8c6ce2ed2648318eefdab", null ],
+    [ "readings_panel_fields", "group__lib__ui.html#gad348e832fa78f2ba9ef10d19f4b22459", null ],
     [ "readout_clock_style", "group__lib__ui.html#gab5f1a09dd549eed8ea0973e29360a7f3", null ],
     [ "readout_date", "group__lib__ui.html#ga27e66e5fb5efa50e5cd3a641ca95f3e1", null ],
-    [ "readout_date_day_first", "group__lib__ui.html#ga03a6ae4fb3a993db28104efdaef51836", null ],
     [ "readout_date_shows_beats", "group__lib__ui.html#gac815591cccd1783227eb1a656212c8c5", null ],
     [ "readout_hr", "group__lib__ui.html#gab74d674a3402d0c3ccb145f54ee4d5dc", null ],
     [ "readout_lat", "group__lib__ui.html#gaa2fe71cbe1755aae8977cad2d17e71ed", null ],
     [ "readout_lon", "group__lib__ui.html#gacea2f8a4dcf1bff5344807e02a4842aa", null ],
     [ "readout_meridiem", "group__lib__ui.html#gad7314f0630f01d77249d12b3f5018d20", null ],
-    [ "readout_moment", "group__lib__ui.html#ga44e8f31126a1a23f0d32d6f111a060d4", null ],
     [ "readout_phone_battery", "group__lib__ui.html#ga89ae84ee592aa9854c2e5047545b145d", null ],
     [ "readout_reading", "group__lib__ui.html#ga28c3a3d0f49949d2d6a526bcbfba46ad", null ],
     [ "readout_steps", "group__lib__ui.html#ga46b62b70722c1a8885049b5dd237aa7e", null ],
@@ -102,8 +120,9 @@ var group__lib__ui =
     [ "ring_word_draw", "group__lib__ui.html#gab3220222259368d7f50c0c4aafbbdfce", null ],
     [ "ring_word_free", "group__lib__ui.html#gae970c861134a01150829d46536a9ab32", null ],
     [ "ring_word_length", "group__lib__ui.html#ga5ff455e9b028cc81f348a4d593b2987d", null ],
+    [ "screen_copy_drop", "group__lib__ui.html#gaa8e27108fb179c2d812c48566504a6a7", null ],
+    [ "screen_copy_keep", "group__lib__ui.html#ga1dabb5758c1d821459894b12e7218d5b", null ],
+    [ "screen_copy_restore", "group__lib__ui.html#ga2d2a852c5434428626fc259cfdcd7586", null ],
     [ "wire_gbitmap_create", "group__lib__ui.html#ga827cc717754ad0e16f848348f5ac9c06", null ],
-    [ "wx_resource_for", "group__lib__ui.html#ga9a50b66845b71a795a1739d45b510875", null ],
-    [ "zone_make_layer", "group__lib__ui.html#ga43295bc3eba00fc026a19f6533e2533b", null ],
-    [ "zone_set_text_fit", "group__lib__ui.html#ga9caa8b2be1e2c9459049c7e6a37d8f7b", null ]
+    [ "wx_resource_for", "group__lib__ui.html#ga9a50b66845b71a795a1739d45b510875", null ]
 ];
