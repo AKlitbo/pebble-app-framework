@@ -19,6 +19,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 #### Added
 
+- **Settings Plugin:** Added the plugin editor for a face with Plugin panels: `pluginsPage`, `pluginEditorCover`, and `PickSheet` in `app/plugins/` over the face's `PluginPorts`, the page state's reducer half in `page-state.ts`, the library edits a face's model makes in `library-edits.ts`, and `SizeTabs` and `Flag` for a panel's size tabs and switches. A picker row the face marks `placed` wears the On badge and can still go on.
+- **Settings Plugin:** Added `controls` to `PluginPorts`, which leaves the plugin editor's Header, Border, Colours, Style, or Gauges out for a face that draws every panel in its own look. The editor saves those fields at their defaults, and `withControls` puts them back to the defaults on the panels a face imports.
+- **Settings Plugin:** A face whose `PluginPorts` lists one size gets no size chips or tabs in the plugin editor, and the plugin pages leave the size out of their lines.
+- **Settings Plugin:** Added `readings` to `PluginPorts`, a face's own readings budget below the watch's 16, which the readings bar and every tile count against.
+- **Settings Plugin:** Added `noun` to `PluginPorts`, with `layoutName` and `jobs` optional, for a face whose looks are not Layouts or that has one look and no jobs. `lookName` and `onThisLook` in `ports.ts` give the pages' words for a look.
+- **Settings Plugin:** `PluginPorts.panelPx` takes the face's part beside the size, for a face whose panel boxes follow one of its settings.
+- **Settings Plugin:** The plugin editor and a panel's preview show a timestamp field as its time, from the epoch the phone's plugin copy keeps for it in `epochs`.
 - **Thumbnails Plugin:** Added the `masks` tool, which decodes the masks a settings page paints a panel picture in the wearer's colours from, out of emulator shots under probe palettes, and keeps each one only when it paints the reference shots back. Name the face's scheme module as `masks` under the plugin. `paf tool <face> masks --search` finds new probe palettes.
 
 #### Changed
