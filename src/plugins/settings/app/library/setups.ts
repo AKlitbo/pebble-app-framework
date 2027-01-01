@@ -371,18 +371,3 @@ export function setupsView<L, S extends SavedSetup<L>, F extends SetupsPart<S>>(
     importEntry: () => dispatch({ type: 'sheet', sheet: SETUP_IMPORT_SHEET, back: SETUPS_SHEET }),
   };
 }
-
-/**
- * What a setup's import and export sheet says. A setup code leaves the setup's Plugin panels behind, so the export
- * says so and names where they belong: this phone, or this browser on the settings site.
- *
- * @param away Whether the page has no phone behind it.
- * @return The sheet's words.
- */
-export function setupShareWords(away: boolean): { name: string; out: string; in: string } {
-  return {
-    name: 'Setup',
-    out: 'Copy this code to keep the setup or share it. Plugin panels stay behind, since they belong to this ' + (away ? 'browser' : 'phone') + '.',
-    in: 'Paste a setup code to put it on the open setup in place of what is there. Undo brings the old one back.',
-  };
-}

@@ -223,15 +223,18 @@ export function fold(config: ClayConfigItem[]): ClayConfigItem[] {
       }
 
       // the weather feature's fold offers the plugin on the face's own Data Source, and moves the select's
-      // help into a plain note under it that hides while the plugin is picked. the note saying where the plugin's
+      // help, or the weather's own line for a select with none, into a plain note under it that hides while the
+      // plugin is picked. the note saying where the plugin's
       // weather comes from shows in its place, since the units and location rows hide then too
       if (item.type === 'select' && item.messageKey === 'WEATHER_PROVIDER' && item.options) {
         item.options = withPlugin(item.options);
 
         const notes: ClayConfigItem[] = [{ type: 'pluginNote', tone: 'info', defaultValue: WEATHER_TEXTS.source, visibleWhen: { key: item.messageKey, in: ['plugin'] } } as ClayConfigItem];
 
-        if (item.description) {
-          notes.push({ type: 'pluginNote', tone: 'plain', defaultValue: item.description, visibleWhen: { key: item.messageKey, notIn: ['plugin'] } } as ClayConfigItem);
+        const help = item.description || WEATHER_TEXTS.help;
+
+        if (help) {
+          notes.push({ type: 'pluginNote', tone: 'plain', defaultValue: help, visibleWhen: { key: item.messageKey, notIn: ['plugin'] } } as ClayConfigItem);
           delete item.description;
         }
 

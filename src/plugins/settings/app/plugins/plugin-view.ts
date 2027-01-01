@@ -281,7 +281,7 @@ export function panelView(panel: PanelDef, catalogue: PanelCatalogue, chars: Rea
 const UNASSIGNED = 'Unassigned';
 
 /** The line under an unassigned complication, saying where it gets something to show. */
-export const ASSIGN_IT = 'Assign it in the Pebble app under Watch Settings, Complications.';
+export const ASSIGN_IT = 'Assign it in the Pebble app under Settings, Plugins, Complications.';
 
 /**
  * Whether the Pebble app has something assigned to a complication. One with nothing would only place an

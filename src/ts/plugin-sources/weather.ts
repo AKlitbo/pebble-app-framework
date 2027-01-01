@@ -20,7 +20,7 @@ import { firstProperties, instancesOf, numeric, seriesIndex, seriesValue, text, 
 import { appFahrenheit, appWindUnit, temperatureScale, windUnit } from '../plugin-shapes/units';
 import type { NumericReading } from '../plugin-shapes/shapes';
 import { NO_PLUGIN } from './subscription';
-import { PLUGINS_OFF_TEXT } from './page';
+import { PLUGIN_LABEL, PLUGINS_OFF_TEXT } from './page';
 import { KNOWN_PLUGINS } from './directory';
 import { uuidKey } from './escape';
 import type { PluginSourceTexts } from './page';
@@ -713,6 +713,8 @@ export const WEATHER_TEXTS: PluginSourceTexts = {
   permissionDenied: 'This face needs Location to read the Pebble app\'s weather. Allow it for this face in the Pebble app.',
   source: 'Your watch shows the weather for the first location in the Pebble app\'s weather settings, in the units set there.',
   noPlugin: PLUGINS_OFF_TEXT,
+  // the face's own providers went with keyed weather, so the line says where OpenWeatherMap and WeatherAPI.com went
+  help: `Where the weather comes from. ${PLUGIN_LABEL} uses the first location in the Pebble app's weather settings. For OpenWeatherMap or WeatherAPI.com, install the Weather Enhanced plugin and pick Preferred Source.`,
 };
 
 /**

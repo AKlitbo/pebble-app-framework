@@ -118,6 +118,19 @@ describe('roomOverToast', () => {
     expect(result).toEqual({ up: true, most: null });
   });
 
+  /**
+   * At 780 by 360 with the page at its end, the lowest card's ⋯ sat right under the top bar with an Undo line 60 px
+   * under it. The menu fits on neither side, so it drops and is held to those 60 px, where it scrolls, rather than
+   * running Export and Delete under the line.
+   */
+  test('holds a menu to the room over an Undo line when it fits on neither side', () => {
+    const room = roomOverToast(SHORT, 212, 152);
+
+    const result = menuPlace({ top: 108, bottom: 152 }, 138, room);
+
+    expect(result).toEqual({ up: false, most: 60 });
+  });
+
   /** With no line at the foot the room runs to the bottom bar, so the same menu still drops under its button. */
   test('leaves the room to the bottom bar with no line up', () => {
     const result = roomOverToast(ROOM, null, 604);

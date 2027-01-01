@@ -399,9 +399,9 @@ int         weather_store_temp(void)          { return s_state.temp; }
 /**
  * @brief Whether the high, low, UV, and rain chance are today's.
  *
- * They are only good for the day they came. For some providers they ride on a second request, and
- * when only that one fails the rest of the reading keeps landing, so without this yesterday's high
- * and low would show as today's.
+ * They are only good for the day they came. They arrive as a group of their own, and a message
+ * without that group leaves the ones in hand, so without this yesterday's high and low would show
+ * as today's.
  */
 static bool forecast_today(void)
 {

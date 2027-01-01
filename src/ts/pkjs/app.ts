@@ -25,6 +25,7 @@ import timezone from './timezone';
 import { createSendQueue } from './send-queue';
 import { createSettingsAsk } from './settings-ask';
 import { getConfig, readValue } from './settings-store';
+import { forgetWeatherKeys, settleKeyedWeather, WEATHER_KEY_ROW } from './keyed-weather';
 import { WIRE_CAPS } from './wire';
 import { createSettingsHost, isHostRequest } from './settings-host';
 import type { HostOpened, SettingsHost } from './settings-host';
@@ -770,16 +771,21 @@ export interface FaceStart {
   defaults: Record<string, any>;
   /** The lists every feature reads from its context, or null for a face that lists none. */
   providers: ProviderLists | null;
-  /** The providers' own hooks, which run after every feature's. Empty for a face that lists none. */
+  /**
+   * The providers' own hooks, which run after every feature's. A face that lists none gets the one that
+   * moves a seeded keyed weather provider to Open-Meteo.
+   */
   hooks: FeatureHooks[];
   /**
    * Whether the last settings restore from the watch brought back something the providers' settle
-   * changed, which the watch then has to hear. Asking clears it. Always false for a face that lists none.
+   * changed, which the watch then has to hear. Asking clears it. For a face that lists none, the settle
+   * is the move off a keyed weather provider.
    */
   seedSettled(): boolean;
   /**
    * Whether the settle at launch changed the settings the phone had saved, which a watch that kept its
-   * own settings still has to hear. Asking clears it. Always false for a face that lists none.
+   * own settings still has to hear. Asking clears it. For a face that lists none, the settle is the move
+   * off a keyed weather provider.
    */
   launchSettled(): boolean;
   /**
@@ -795,14 +801,59 @@ export interface FaceStart {
 }
 
 /**
+ * The start of a face that lists no providers. Its page and defaults are its own, and the saved
+ * settings only move off a keyed weather provider, as keyed-weather.ts describes.
+ *
+ * Only a change is written, as with a list's settle, so an empty phone keeps clay-settings unset and
+ * still fills from the watch.
+ */
+function unlistedStart(own: StartOptions): Omit<FaceStart, 'previewLoaders'> {
+  const saved = getConfig();
+  let launchSettled = settleKeyedWeather(saved);
+  let seedSettled = false;
+
+  if (launchSettled) {
+    localStorage.setItem('clay-settings', JSON.stringify(saved));
+  }
+
+  return {
+    options: own,
+    defaults: collectDefaults(own.settingsConfig),
+    providers: null,
+    // the seed saves after its hooks, so the move rides its write
+    hooks: [{
+      seeded: (config) => {
+        if (settleKeyedWeather(config)) {
+          seedSettled = true;
+        }
+      },
+    }],
+    seedSettled() {
+      const settled = seedSettled;
+
+      seedSettled = false;
+      return settled;
+    },
+    launchSettled() {
+      const settled = launchSettled;
+
+      launchSettled = false;
+      return settled;
+    },
+    fallbackPage: (config: unknown[]) => config,
+  };
+}
+
+/**
  * Gets a face's start ready the way its providers list says, before anything reads its page.
  *
  * A face that lists providers hands this to the face providers code the build wrote in, which narrows
  * the page, fills the provider defaults, settles the saved settings, and brings the hooks that run
- * after every feature's. A face that lists none gets its own options back, the defaults its page
- * declares, and no hooks, so its page and its start are what they would be with no providers code.
- * Everything only a face with a list runs stays behind the build's swap, so it never reaches the
- * bundle of a face without one.
+ * after every feature's. A face that lists none gets its own options back and the defaults its page
+ * declares, so its page is what it would be with no providers code. Its saved settings get the one
+ * settle every face needs, the move off a keyed weather provider, at launch and on a seed from the
+ * watch, the same way a list's settle runs. Everything only a face with a list runs stays behind the
+ * build's swap, so it never reaches the bundle of a face without one.
  *
  * A theme picker's previews function comes off the page first, into previewLoaders, since Clay
  * rebuilds every function on its page from the function's text and the require inside would not
@@ -824,9 +875,7 @@ export function faceStart(options: StartOptions, providers: FaceProviders | null
   // no Clay, ever holds one. a face with none keeps its own options
   const taken = takePreviewLoaders(options.settingsConfig);
   const own = taken.page === options.settingsConfig ? options : { ...options, settingsConfig: taken.page };
-  const start = providers
-    ? providers.start(own, collectDefaults)
-    : { options: own, defaults: collectDefaults(own.settingsConfig), providers: null, hooks: [], seedSettled: () => false, launchSettled: () => false, fallbackPage: (config: unknown[]) => config };
+  const start = providers ? providers.start(own, collectDefaults) : unlistedStart(own);
   const fallback = start.fallbackPage;
 
   // the fallback is a page the phone opens too, so it gets a copy Clay can change without reaching the face's page
@@ -940,6 +989,16 @@ function startPebbleApp(faceOptions: StartOptions): void {
    */
   function pageSettings(json: string, restore: boolean): AppMessageDict {
     const dict = retimeSettings(clay.getSettings(json), messageKeys, settingsConfig, Date.now());
+
+    // a save from the page is when a key kept for keyed weather goes, from the phone and from what
+    // the watch hears. a restore leaves it, since the wearer did not save
+    if (!restore) {
+      forgetWeatherKeys(localStorage);
+
+      if (messageKeys[WEATHER_KEY_ROW] !== undefined) {
+        delete dict[messageKeys[WEATHER_KEY_ROW]];
+      }
+    }
 
     // getSettings has saved the new settings, so each feature reads them as they now stand
     eachFeature('settingsOut', (feature) => feature.settingsOut?.(dict));

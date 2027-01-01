@@ -12,7 +12,8 @@ import { describe, expect, test } from 'vitest';
 import type { Row, Section } from '../rows/page';
 import { ROLE_NONE } from './role-library';
 import type { SavedSetup } from './setup-library';
-import { applySetupChange, fullSetupName, pillWords, readSetupImport, setupName, setupRows, setupShareWords, setupsView } from './setups';
+import { SETUP_NOUN, applySetupChange, fullSetupName, pillWords, readSetupImport, setupName, setupRows, setupsView } from './setups';
+import { entryShareWords } from './library-words';
 import type { SetupChange, SetupRules, SetupsInput, SetupsPart } from './setups';
 
 /** A made up look: a colour, and the panels it places. */
@@ -230,7 +231,7 @@ describe('sharing', () => {
 
   /** A setup's Plugin panels belong to the phone or the browser it was made in, and the export says which. */
   test('says where the plugin panels stay', () => {
-    const result = [setupShareWords(false).out, setupShareWords(true).out];
+    const result = [entryShareWords(SETUP_NOUN, false).out, entryShareWords(SETUP_NOUN, true).out];
 
     expect(result).toEqual([
       'Copy this code to keep the setup or share it. Plugin panels stay behind, since they belong to this phone.',

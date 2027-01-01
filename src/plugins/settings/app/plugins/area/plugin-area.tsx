@@ -66,7 +66,7 @@ export const PluginArea = memo(function PluginAreaView() {
         {area.tab === 'complications' && (
           <div class="plugin-area-pane" data-part="tab-box">
             <p class="plugin-area-help">
-              Pick what each one shows in the Pebble app, under Watch Settings, Complications.{area.away && ' Here each one is a numbered stand in, and the watch shows its pick.'}
+              Pick what each one shows in the Pebble app, under Settings, Plugins, Complications.{area.away && ' Here each one is a numbered stand in, and the watch shows its pick.'}
             </p>
             <ul class="plugin-area-slots">
               {area.complications.map((row) => (

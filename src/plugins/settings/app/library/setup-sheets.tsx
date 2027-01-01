@@ -12,7 +12,8 @@ import { LibraryPill } from './library-pill.tsx';
 import { LibrarySheet } from './library-sheet.tsx';
 import type { OpenAction, OpenState } from './open-setup';
 import type { SavedSetup } from './setup-library';
-import { SETUPS_SHEET, SETUP_EXPORT_SHEET, SETUP_IMPORT_SHEET, SETUP_NOUN, pillWords, readSetupImport, setupRows, setupShareWords, setupsView } from './setups';
+import { SETUPS_SHEET, SETUP_EXPORT_SHEET, SETUP_IMPORT_SHEET, SETUP_NOUN, pillWords, readSetupImport, setupRows, setupsView } from './setups';
+import { entryShareWords } from './library-words';
 import type { SetupChange, SetupRules, SetupsPart } from './setups';
 
 /** The store as the setups read it. */
@@ -60,7 +61,7 @@ export function setupSheets<L>(rules: SetupRules<L>): Record<string, ComponentTy
       return { words: read.words, done: read.change !== null };
     };
 
-    return <ShareSheet words={setupShareWords(host.away !== undefined)} take={take} />;
+    return <ShareSheet words={entryShareWords(SETUP_NOUN, host.away !== undefined)} take={take} />;
   }
 
   return { [SETUPS_SHEET]: SetupsSheet, [SETUP_IMPORT_SHEET]: SetupShare, [SETUP_EXPORT_SHEET]: SetupShare };

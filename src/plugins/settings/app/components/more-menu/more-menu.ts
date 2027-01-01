@@ -2,8 +2,8 @@
  * The ⋯ menu's logic: an open menu closes on a press or a click outside it, or on Escape. Opening another menu
  * is a press or a click outside this one, so only one is ever open. It drops under its button, or opens over it
  * when the room under it runs out, and it always shows between the top bar and the bottom bar,
- * clear of a line with Undo staying at the foot. When it fits on
- * neither side the page scrolls just far enough that it fits whole on one.
+ * clear of a line with Undo staying at the foot. When it fits on neither side the page scrolls just far enough
+ * that it fits whole on one. When no scroll makes that room, it is held to the larger side and scrolls inside.
  */
 
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';

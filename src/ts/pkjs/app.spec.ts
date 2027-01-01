@@ -2169,7 +2169,7 @@ describe('faceStart', () => {
    * The page half of the promise that a face without providers is untouched. Clay, the defaults, and
    * the features have to get exactly what they got before the providers code existed.
    */
-  test('hands a face without providers its own options, its page\'s defaults, and no hooks', () => {
+  test('hands a face without providers its own options, its page\'s defaults, and no page hook', () => {
     const options = { settingsConfig: weatherPage() };
 
     const result = faceStart(options, null);
@@ -2177,7 +2177,33 @@ describe('faceStart', () => {
     expect(result.options).toBe(options);
     expect(result.defaults).toEqual(collectDefaults(options.settingsConfig));
     expect(result.providers).toBeNull();
-    expect(result.hooks).toEqual([]);
+    expect(result.hooks.map((hook) => typeof hook.page)).toEqual(['undefined']);
+  });
+
+  /**
+   * A face that lists no providers never carries the list's settle, so a wearer saved on
+   * OpenWeatherMap opened the page on a blank Data Source and the watch kept the dropped provider.
+   */
+  test('moves a face without providers off a saved keyed weather provider at launch', () => {
+    localStorage.setItem('clay-settings', JSON.stringify({ WEATHER_PROVIDER: 'owm', WEATHER_API_KEY: 'k' }));
+
+    const start = faceStart({ settingsConfig: weatherPage() }, null);
+    const result = JSON.parse(localStorage.getItem('clay-settings') as string);
+
+    expect(result).toEqual({ WEATHER_PROVIDER: 'openmeteo', WEATHER_API_KEY: 'k' });
+    expect(start.launchSettled()).toBe(true);
+    expect(start.launchSettled()).toBe(false);
+  });
+
+  /** A launch that wrote settings it did not change would cost a write on every start, and on an empty phone skip the restore. */
+  test('writes nothing for a face without providers whose settings need no move', () => {
+    localStorage.setItem('clay-settings', JSON.stringify({ WEATHER_PROVIDER: 'plugin' }));
+    const setItem = vi.spyOn(Storage.prototype, 'setItem');
+
+    const start = faceStart({ settingsConfig: weatherPage() }, null);
+
+    expect(setItem).not.toHaveBeenCalled();
+    expect(start.launchSettled()).toBe(false);
   });
 
   /** A start that read the face's own page would offer every provider while the manifest lists only some. */
@@ -2230,8 +2256,8 @@ describe('startPebbleApp face providers', () => {
       this.components[component.name] = component;
     }
 
-    // the real Clay reads the page's { value } wrapper off each setting, so a restore shows up as the
-    // values reaching the watch
+    // the real Clay reads the page's { value } wrapper off each setting and saves the result whole, so
+    // a restore shows up as the values reaching the watch and a save as what the phone keeps
     getSettings(json: string) {
       const settings = JSON.parse(json);
       const dict: Record<string, unknown> = {};
@@ -2239,6 +2265,7 @@ describe('startPebbleApp face providers', () => {
       Object.keys(settings).forEach((key) => {
         dict[key] = settings[key] && typeof settings[key] === 'object' ? settings[key].value : settings[key];
       });
+      localStorage.setItem('clay-settings', JSON.stringify(dict));
       return dict;
     }
 
@@ -2345,7 +2372,7 @@ describe('startPebbleApp face providers', () => {
    * it stays on the dropped provider while the phone shows another.
    */
   test('saves the settings a seed into an empty phone settled and sends them to the watch', () => {
-    providerCode.current = faceProvidersFor({ weather: { offered: ['openmeteo', 'weatherapi'] } });
+    providerCode.current = faceProvidersFor({ weather: { offered: ['plugin', 'openmeteo'] } });
     app.startPebbleApp({ settingsConfig: ownPage(), features: [] });
     pebble.fire('ready');
 
@@ -2364,7 +2391,7 @@ describe('startPebbleApp face providers', () => {
    */
   test('sends the launch settle to the watch once', () => {
     localStorage.setItem('clay-settings', JSON.stringify({ WEATHER_PROVIDER: 'owm' }));
-    providerCode.current = faceProvidersFor({ weather: { offered: ['openmeteo', 'weatherapi'] } });
+    providerCode.current = faceProvidersFor({ weather: { offered: ['plugin', 'openmeteo'] } });
     app.startPebbleApp({ settingsConfig: ownPage(), features: [] });
     pebble.fire('ready');
     pebble.fire('appmessage', { payload: { SETTINGS_REQUEST: WIRE_CAPS.SETTINGS_REQUEST_FRESH, SETTINGS_FRESH: 0 } });
@@ -2377,10 +2404,59 @@ describe('startPebbleApp face providers', () => {
     expect(result).toEqual([{ WEATHER_PROVIDER: 'openmeteo', SETTINGS_FRESH: 1 }]);
   });
 
+  /**
+   * A watch saved on OpenWeatherMap seeds an empty phone with it, and a face that lists no providers
+   * has no list to settle it. The phone would open the page on a blank Data Source and the watch would
+   * keep the dropped provider.
+   */
+  test('moves a seed onto Open-Meteo on a face without providers and sends it to the watch', () => {
+    app.startPebbleApp({ settingsConfig: ownPage(), features: [] });
+    pebble.fire('ready');
+
+    pebble.fire('appmessage', { payload: { SETTINGS_REQUEST: 1, SETTINGS_FRESH: 0, WEATHER_PROVIDER: 'weatherapi' } });
+
+    const result = pebble.sendAppMessage.mock.calls.map(([dict]) => dict).filter((dict) => 'WEATHER_PROVIDER' in dict);
+
+    expect(result).toEqual([{ WEATHER_PROVIDER: 'openmeteo', SETTINGS_FRESH: 1 }]);
+    expect(JSON.parse(localStorage.getItem('clay-settings') as string).WEATHER_PROVIDER).toBe('openmeteo');
+  });
+
+  /** A phone that already has settings is moved at launch and never seeded, so the watch only hears the move on the reply. */
+  test('sends the launch move to the watch on a face without providers', () => {
+    localStorage.setItem('clay-settings', JSON.stringify({ WEATHER_PROVIDER: 'owm' }));
+    app.startPebbleApp({ settingsConfig: ownPage(), features: [] });
+    pebble.fire('ready');
+
+    pebble.fire('appmessage', { payload: { SETTINGS_REQUEST: WIRE_CAPS.SETTINGS_REQUEST_FRESH, SETTINGS_FRESH: 0 } });
+
+    const result = pebble.sendAppMessage.mock.calls.map(([dict]) => dict).filter((dict) => 'WEATHER_PROVIDER' in dict);
+
+    expect(result).toEqual([{ WEATHER_PROVIDER: 'openmeteo', SETTINGS_FRESH: 1 }]);
+  });
+
+  /**
+   * The key a wearer pasted for keyed weather goes on their next save. Left on, it stayed on the phone
+   * for good and rode every save to the watch, with nothing left on the page to clear it.
+   */
+  test('clears the saved key and the key for each provider on a save, and keeps the key off the watch', () => {
+    localStorage.setItem('clay-settings', JSON.stringify({ WEATHER_PROVIDER: 'openmeteo', WEATHER_API_KEY: 'k' }));
+    localStorage.setItem('pf-provider-keys', JSON.stringify({ WEATHER_PROVIDER: { keys: { owm: 'k' }, spare: '' } }));
+    app.startPebbleApp({ settingsConfig: ownPage(), features: [] });
+    pebble.fire('ready');
+
+    pebble.fire('webviewclosed', { response: JSON.stringify({ WEATHER_PROVIDER: { value: 'openmeteo' }, WEATHER_API_KEY: { value: 'k' } }) });
+
+    const sent = pebble.sendAppMessage.mock.calls.map(([dict]) => dict).filter((dict) => 'WEATHER_PROVIDER' in dict);
+    const result = [JSON.parse(localStorage.getItem('clay-settings') as string), localStorage.getItem('pf-provider-keys')];
+
+    expect(result).toEqual([{ WEATHER_PROVIDER: 'openmeteo' }, null]);
+    expect(sent).toEqual([{ WEATHER_PROVIDER: 'openmeteo', SETTINGS_FRESH: 0 }]);
+  });
+
   /** A wiped watch's restore already carries the settled provider, and a second send of it would write flash for nothing. */
   test('sends a wiped watch the launch settle inside its restore alone', () => {
     localStorage.setItem('clay-settings', JSON.stringify({ WEATHER_PROVIDER: 'owm' }));
-    providerCode.current = faceProvidersFor({ weather: { offered: ['openmeteo', 'weatherapi'] } });
+    providerCode.current = faceProvidersFor({ weather: { offered: ['plugin', 'openmeteo'] } });
     app.startPebbleApp({ settingsConfig: ownPage(), features: [] });
     pebble.fire('ready');
 
@@ -2410,7 +2486,7 @@ describe('startPebbleApp face providers', () => {
      */
     test('sends the settled restore alone with the zones inside it', () => {
       localStorage.setItem('clay-settings', JSON.stringify({ WEATHER_PROVIDER: 'owm', CLOCK_TIMEZONE_1: london }));
-      providerCode.current = faceProvidersFor({ weather: { offered: ['openmeteo', 'weatherapi'] } });
+      providerCode.current = faceProvidersFor({ weather: { offered: ['plugin', 'openmeteo'] } });
       app.startPebbleApp({ settingsConfig: [...ownPage(), zoneRow], features: [] });
       pebble.answer = 'nack';
       pebble.fire('ready');
@@ -2428,8 +2504,8 @@ describe('startPebbleApp face providers', () => {
 
   /** A phone the settle left alone holds what the watch was last sent, and a send on every launch would wake the watch for nothing. */
   test('sends a watch with settings nothing when the launch settle left the phone alone', () => {
-    localStorage.setItem('clay-settings', JSON.stringify({ WEATHER_PROVIDER: 'weatherapi' }));
-    providerCode.current = faceProvidersFor({ weather: { offered: ['openmeteo', 'weatherapi'] } });
+    localStorage.setItem('clay-settings', JSON.stringify({ WEATHER_PROVIDER: 'openmeteo' }));
+    providerCode.current = faceProvidersFor({ weather: { offered: ['plugin', 'openmeteo'] } });
     app.startPebbleApp({ settingsConfig: ownPage(), features: [] });
     pebble.fire('ready');
 
@@ -2442,11 +2518,11 @@ describe('startPebbleApp face providers', () => {
 
   /** A watch already in line has nothing to hear, and a send on every launch would wake it for nothing. */
   test('sends the watch nothing after a seed the settle left alone', () => {
-    providerCode.current = faceProvidersFor({ weather: { offered: ['openmeteo', 'weatherapi'] } });
+    providerCode.current = faceProvidersFor({ weather: { offered: ['plugin', 'openmeteo'] } });
     app.startPebbleApp({ settingsConfig: ownPage(), features: [] });
     pebble.fire('ready');
 
-    pebble.fire('appmessage', { payload: { SETTINGS_REQUEST: 1, SETTINGS_FRESH: 0, WEATHER_PROVIDER: 'weatherapi' } });
+    pebble.fire('appmessage', { payload: { SETTINGS_REQUEST: 1, SETTINGS_FRESH: 0, WEATHER_PROVIDER: 'openmeteo' } });
 
     const result = pebble.sendAppMessage.mock.calls.map(([dict]) => dict).filter((dict) => 'WEATHER_PROVIDER' in dict);
 

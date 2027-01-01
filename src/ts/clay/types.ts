@@ -107,6 +107,10 @@ export interface ClayConfigItem {
    * saying how to enable plugins. Without the mark they go at the foot of the page. Clay ignores the
    * field. */
   pluginSourceRows?: string;
+  /** A button under the row to a plugin's page in the Pebble app store, which a face's own settings page draws.
+   * The plugin source page puts one on the row for a kind the face suggests a plugin for. Clay ignores the
+   * field. */
+  link?: { label: string; url: string };
   /** pluginNote only: `warning`, the default, with its "!" badge, `info` for the calmer look, or `plain` for a select's own description. */
   tone?: 'warning' | 'info' | 'plain';
   /** pluginKinds only: the store plugin each kind's panel warnings suggest, as JSON with its `<`, `>`, `&`, and dollar signs

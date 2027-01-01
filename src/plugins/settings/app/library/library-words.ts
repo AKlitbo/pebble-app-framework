@@ -75,6 +75,25 @@ export function libraryNotes(noun: Noun): LibraryNotes {
 }
 
 /**
+ * What one entry's import and export sheets say, such as "Copy this code to keep the setup or share it." An
+ * entry's code leaves its Plugin panels behind, so the export says so and names where they belong: this phone, or
+ * this browser on the settings site.
+ *
+ * @param noun What the face calls an entry.
+ * @param away Whether the page has no phone behind it.
+ * @return The sheet's words.
+ */
+export function entryShareWords(noun: Noun, away: boolean): { name: string; out: string; in: string } {
+  const one = noun.one.toLowerCase();
+
+  return {
+    name: noun.one,
+    out: 'Copy this code to keep the ' + one + ' or share it. Plugin panels stay behind, since they belong to this ' + (away ? 'browser' : 'phone') + '.',
+    in: 'Paste a ' + one + ' code to put it on the open ' + one + ' in place of what is there. Undo brings the old one back.',
+  };
+}
+
+/**
  * The line under the top bar when a save left the face's looks out, around the reason, such as "Layouts not
  * saved." and "The watch keeps its last saved layouts until then."
  *

@@ -54,10 +54,9 @@ export interface ConfigBuilderOptions {
   clock?: { timeZone?: boolean };
   /** placeholder replaces the hint shown in the empty Manual Location box. */
   location?: { gpsDefault?: boolean; placeholder?: string };
-  /** Adds the Data Source to the Weather section. description replaces the help line under it. link adds
-   * a button under the help on a face's own settings page, such as to a weather plugin's store page, and
-   * Clay leaves it out. */
-  weather?: { description?: string; link?: { label: string; url: string } };
+  /** Adds the Data Source to the Weather section. description gives it a help line of its own. Left out, the
+   * weather's plugin source page gives it the weather's own line, which says what the Pebble app choice does. */
+  weather?: { description?: string };
   /** Extra controls to sit at the end of the Weather section, under the units. For a weather setting the
    * face shows whatever the source, such as how it draws the wind's direction. */
   weatherItems?: ClayConfigItem[];
@@ -102,9 +101,6 @@ const beatsDateOptions = [
 const WEATHER_PROVIDERS = [
   { 'label': 'Open-Meteo (Free, No Key)', 'value': 'openmeteo' },
 ];
-
-/** The help line under the weather's Data Source. */
-const WEATHER_HELP = 'Where the weather comes from. Open-Meteo works right out of the box with no setup required.';
 
 /** The default intro under the page heading. */
 const DEFAULT_INTRO = 'Choose how your watch looks and what it shows.';
@@ -437,20 +433,16 @@ export function weatherSection(options: ConfigBuilderOptions): ClayConfigItem | 
   ];
 
   if (options.weather) {
-    const source: ClayConfigItem & { link?: { label: string; url: string } } = {
+    // with no help of its own, the weather's plugin source page gives the select its line, since only that page
+    // knows whether the Pebble app choice it describes is there
+    weatherItems.push({
       'type': 'select',
       'messageKey': 'WEATHER_PROVIDER',
       'label': 'Data Source',
-      'description': options.weather.description || WEATHER_HELP,
+      ...(options.weather.description ? { 'description': options.weather.description } : {}),
       'defaultValue': 'openmeteo',
       'options': WEATHER_PROVIDERS,
-    };
-
-    if (options.weather.link) {
-      source.link = options.weather.link;
-    }
-
-    weatherItems.push(source);
+    });
   }
 
   // a plugin's weather comes in the plugin's own units, so the unit rows hide while one is picked
@@ -546,7 +538,7 @@ function headingText(options: ConfigBuilderOptions): string {
  *                                                   unless set to false
  *   clock       { timeZone? }                    adds the alternate time zone picker to the Clock section
  *   location    { gpsDefault?, placeholder? }    the GPS toggles and the manual city, which weather reads
- *   weather     { description?, link? }          adds the Data Source to the Weather section
+ *   weather     { description? }                 adds the Data Source to the Weather section
  *   temperature {}                               marker, adds the unit dropdown to the Weather section
  *   wind        {}                               marker, adds the wind speed unit to the Weather section
  *

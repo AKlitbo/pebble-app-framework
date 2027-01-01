@@ -61,6 +61,9 @@ const CALENDAR_PLUGIN: PluginSummary = {
 
 const KEYS = { WEATHER_PROVIDER: 10 };
 
+// the weather kind's line for a Data Source the face gave no help of its own
+const KIND_HELP = 'Where the weather comes from. Pick Preferred Source for the Pebble app.';
+
 const NOTHING_SAVED: SourceState = { pluginUuid: null, lastError: null, lastEmpty: false };
 
 /** What the weather page hook would hand the page, with a plugin on the phone and nothing saved yet. */
@@ -316,6 +319,17 @@ describe('pluginSourcePage the select description', () => {
     expect(below).toEqual({ type: 'pluginNote', tone: 'plain', defaultValue: escapeHtml(DESCRIBED), visibleWhen: [{ key: 'WEATHER_PROVIDER', notIn: [PLUGIN_VALUE] }] });
   });
 
+  /** The page builder leaves the help to the kind, which alone knows the Pebble app choice it describes is there. */
+  test('gives a select with no description of its own the kind\'s help line', () => {
+    const inputs = weatherInputs();
+
+    const result = pluginSourcePage(buildConfig({ weather: {} }), { ...inputs, texts: { ...inputs.texts, help: KIND_HELP } });
+
+    const plain = allRows(result).find((row) => row.tone === 'plain');
+
+    expect(plain?.defaultValue).toBe(escapeHtml(KIND_HELP));
+  });
+
   /** Clay hid the description with its select, so a select a face hides behind another setting has to take its words with it. */
   test('gives the moved description the conditions on its select too', () => {
     const page = withVisibleWhen(describedWeatherPage(), 'WEATHER_PROVIDER', { key: 'WEATHER_ENABLED', in: [true] });
@@ -499,7 +513,7 @@ describe('pluginSourcePage a saved plugin choice with plugins off', () => {
     const result = pluginSourcePage(weatherPage(), weatherInputs({ plugins: [], saved: PLUGIN_VALUE, state }));
 
     expect(warningsOn(result)).toEqual([{ type: 'pluginNote', tone: 'warning', defaultValue: escapeHtml(PLUGINS_OFF_TEXT), visibleWhen: { key: 'WEATHER_PROVIDER', in: [PLUGIN_VALUE] } }]);
-    expect(sectionOf(result, 'WEATHER_PROVIDER')).toEqual(['heading', 'WEATHER_PROVIDER', 'pluginNote', 'pluginNote', 'WEATHER_API_KEY', 'WEATHER_TEMPERATURE_UNIT']);
+    expect(sectionOf(result, 'WEATHER_PROVIDER')).toEqual(['heading', 'WEATHER_PROVIDER', 'pluginNote', 'WEATHER_API_KEY', 'WEATHER_TEMPERATURE_UNIT']);
   });
 
 });
@@ -535,7 +549,7 @@ describe('pluginSourcePage moving the rows the select hides', () => {
     const result = pluginSourcePage(weatherPage(), weatherInputs({ state, texts }));
 
     expect(warningsOn(result).map((row) => [row.tone, row.defaultValue])).toEqual([['info', SOURCE_NOTE], ['warning', 'Allow Location for this face in the Pebble app.']]);
-    expect(sectionOf(result, 'WEATHER_PROVIDER')).toEqual(['heading', 'WEATHER_PROVIDER', 'pluginNote', 'pluginNote', 'pluginNote', 'WEATHER_API_KEY', 'WEATHER_TEMPERATURE_UNIT']);
+    expect(sectionOf(result, 'WEATHER_PROVIDER')).toEqual(['heading', 'WEATHER_PROVIDER', 'pluginNote', 'pluginNote', 'WEATHER_API_KEY', 'WEATHER_TEMPERATURE_UNIT']);
   });
 });
 
@@ -607,7 +621,7 @@ describe('pluginSourcePage the warning rows', () => {
 
     const result = pluginSourcePage(weatherPage(), weatherInputs({ plugins: [WEATHER_PLUGIN, ODD_WEATHER_PLUGIN], state }));
 
-    expect(sectionOf(result, 'WEATHER_PROVIDER')).toEqual(['heading', 'WEATHER_PROVIDER', 'pluginNote', 'pluginNote', 'WEATHER_API_KEY', 'WEATHER_TEMPERATURE_UNIT']);
+    expect(sectionOf(result, 'WEATHER_PROVIDER')).toEqual(['heading', 'WEATHER_PROVIDER', 'pluginNote', 'WEATHER_API_KEY', 'WEATHER_TEMPERATURE_UNIT']);
     expect(allRows(result).find((row) => row.defaultValue === 'Odd Weather sends weather this face cannot read.')?.visibleWhen).toEqual({ key: 'WEATHER_PROVIDER', in: [PLUGIN_VALUE] });
   });
 
@@ -1164,5 +1178,66 @@ describe('pluginSourcePage the suggested plugins', () => {
 
     expect(page[0].suggested).toBeUndefined();
     expect(warn).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('pluginSourcePage the button to a suggested plugin', () => {
+  const STOCKS_LISTING = 'https://apps.repebble.com/stocks-crypto_aabbca2fe4f441deb2b5ace7';
+
+  afterEach(() => {
+    keepPluginTexts(undefined);
+  });
+
+  /** A page with the face's Stocks line marked for the stock notes, and a bare mark for the crypto ones. */
+  function stocksPage(): ClayConfigItem[] {
+    return [
+      {
+        type: 'section',
+        items: [
+          { type: 'heading', defaultValue: 'Stocks' },
+          { type: 'text', defaultValue: 'Stock panels show your watchlist.', pluginSourceRows: 'stocks' },
+          { type: 'text', pluginSourceRows: 'crypto' },
+        ],
+      },
+      { type: 'submit', defaultValue: 'Save' },
+    ];
+  }
+
+  /** The stock or crypto page hook, named by its kind name. */
+  function financeInputs(kind: 'stocks' | 'crypto'): PluginSourceInputs {
+    return weatherInputs({ selectKey: undefined, category: 'finance', item: kind === 'stocks' ? 'stock' : 'crypto', rowKind: kind, plugins: [WEATHER_PLUGIN] });
+  }
+
+  /** The rows that carry a button, as the label and the address. */
+  function links(page: ClayConfigItem[]): { label: string; url: string }[] {
+    return allRows(page).flatMap((row) => (row.link ? [row.link] : []));
+  }
+
+  /** The wearer reads where to get the plugin under the line that names it, in the face's own label. */
+  test('puts the button on the row marked for the kind, in the face\'s label', () => {
+    keepPluginTexts({ stocks: { suggested: 'stocks-crypto' }, pluginLink: 'Get Our {plugin} Plugin' });
+
+    const result = pluginSourcePage(stocksPage(), financeInputs('stocks'));
+
+    expect(links(result)).toEqual([{ label: 'Get Our Stocks + Crypto Plugin', url: STOCKS_LISTING }]);
+    expect(allRows(result).find((row) => row.link)?.defaultValue).toBe('Stock panels show your watchlist.');
+  });
+
+  /** Stocks and crypto suggest the same plugin, and two buttons to one listing would read as two plugins to get. */
+  test('links a plugin once when two kinds suggest it, leaving a bare mark without one', () => {
+    keepPluginTexts({ stocks: { suggested: 'stocks-crypto' }, crypto: { suggested: 'stocks-crypto' } });
+
+    const result = pluginSourcePage(pluginSourcePage(stocksPage(), financeInputs('crypto')), financeInputs('stocks'));
+
+    expect(links(result)).toEqual([{ label: 'Get Stocks + Crypto', url: STOCKS_LISTING }]);
+  });
+
+  /** The weather has a select, so the button goes under the Data Source the plugin is picked from. */
+  test('puts the button on the select for a kind with a source choice', () => {
+    keepPluginTexts({ weather: { suggested: 'weather-enhanced' } });
+
+    const result = pluginSourcePage(buildConfig({ weather: {}, location: {} }), weatherInputs());
+
+    expect(rowByKey(result, 'WEATHER_PROVIDER')?.link).toEqual({ label: 'Get Weather Enhanced', url: 'https://apps.repebble.com/weather-enhanced_f62c8e74dd3c4157abf09a49' });
   });
 });

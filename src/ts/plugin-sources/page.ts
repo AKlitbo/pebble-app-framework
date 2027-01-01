@@ -185,7 +185,7 @@ function kindOf(inputs: PluginSourceInputs): string {
 }
 
 /** The kinds a face can give its own wording for, by their kind names. */
-type OverriddenKind = Exclude<keyof PluginTextOverrides, 'panel'>;
+type OverriddenKind = Exclude<keyof PluginTextOverrides, 'panel' | 'pluginLink'>;
 
 /** The mark in a text that stands for the supported plugins panel's title, as the panel shows it. */
 export const PANEL_TITLE_MARK = '{panel}';
@@ -236,6 +236,11 @@ export interface PluginSourceTexts {
   /** The row saying where the plugin's data comes from, which shows whenever a plugin is picked. */
   source?: string;
   /**
+   * The select's help line while the plugin choice is on offer, for a select the face gave no help line of its
+   * own. It shows while the plugin is not picked, so it can say what picking it does.
+   */
+  help?: string;
+  /**
    * The row for a kind with no source choice while the plugin list read at page open has nothing
    * serving it, which is also what a phone with every plugin disabled reports. It says how to enable them, or
    * for a kind the Pebble app has no plugin of its own for, how to get one. A kind with a source choice
@@ -245,12 +250,19 @@ export interface PluginSourceTexts {
    */
   noPlugin?: string;
   /**
-   * The store plugin a layout builder's warning for the kind suggests, by its `storeSlug` in
-   * known-plugins.json, such as `stocks-crypto`. The warning ends by naming it, linked to its listing.
-   * Left out, the warning names no plugin.
+   * The store plugin the face suggests for the kind, by its `storeSlug` in known-plugins.json, such as
+   * `stocks-crypto`. A layout builder's warning for the kind ends by naming it, linked to its listing, and
+   * the kind's row gets a button to the listing, as `pluginLink` describes. Left out, the warning names no
+   * plugin and the row gets no button.
    */
   suggested?: string;
 }
+
+/** The mark in `pluginLink` that stands for the suggested plugin's name. */
+export const PLUGIN_NAME_MARK = '{plugin}';
+
+/** The label on the button to a kind's suggested plugin when the face gives none. */
+export const PLUGIN_LINK_LABEL = 'Get ' + PLUGIN_NAME_MARK;
 
 /**
  * A face's own wording for the plugin rows, which it passes startPebbleApp as `pluginTexts`.
@@ -269,6 +281,11 @@ export interface PluginTextOverrides {
   crypto?: PluginSourceTexts;
   readings?: PluginSourceTexts;
   panel?: PluginPanelTexts | false;
+  /**
+   * The label on the button to a kind's suggested plugin, with `PLUGIN_NAME_MARK` standing for the plugin's
+   * name, such as `Get Our {plugin} Plugin`. Left out, it is `PLUGIN_LINK_LABEL`.
+   */
+  pluginLink?: string;
 }
 
 /** What a feature's page hook hands pluginSourcePage. */
@@ -540,15 +557,18 @@ function warningRows(inputs: PluginSourceInputs, makeRow: (text: string, tone?: 
 /**
  * Moves the select's own description into a plain note under it, shown whenever the plugin is not
  * picked and the select itself shows. Clay draws a description as part of its select, so it would stay
- * under the plugin choice too, describing providers the plugin has nothing to do with.
+ * under the plugin choice too, describing providers the plugin has nothing to do with. A select with no
+ * description of its own gets the kind's `help` there instead.
  */
-function moveDescription(page: ClayConfigItem[], select: ClayConfigItem, selectKey: string): void {
-  if (typeof select.description !== 'string' || select.description === '') {
+function moveDescription(page: ClayConfigItem[], select: ClayConfigItem, selectKey: string, help: string | undefined): void {
+  const words = typeof select.description === 'string' && select.description !== '' ? select.description : help;
+
+  if (!words) {
     return;
   }
 
   const list = listHolding(page, (item) => item === select) as ClayConfigItem[];
-  const row = { ...noteRow(select.description, 'plain'), visibleWhen: [...conditionsOf(select), { key: selectKey, notIn: [PLUGIN_VALUE] }] };
+  const row = { ...noteRow(words, 'plain'), visibleWhen: [...conditionsOf(select), { key: selectKey, notIn: [PLUGIN_VALUE] }] };
 
   delete select.description;
   list.splice(list.indexOf(select) + 1, 0, row);
@@ -623,7 +643,7 @@ function placeChoice(page: ClayConfigItem[], select: ClayConfigItem, inputs: Plu
   list.splice(list.indexOf(select) + 1, 0, ...rows);
 
   // last, so the select's own words sit straight under it, ahead of the notes it never shows beside
-  moveDescription(page, select, selectKey);
+  moveDescription(page, select, selectKey, inputs.texts.help);
 }
 
 /**
@@ -698,6 +718,26 @@ function placeNotes(page: ClayConfigItem[], inputs: PluginSourceInputs): void {
 }
 
 /**
+ * Puts a button to the kind's suggested plugin on a row, the select for a kind with a source choice and the row
+ * the face marks for the kind otherwise. A row that already carries a link keeps its own, and so does a marked row
+ * with no words, such as a mark left only for the notes. A plugin already linked on the page is not linked a
+ * second time, so two kinds that suggest the same plugin get one button between them.
+ */
+function linkSuggested(page: ClayConfigItem[], row: ClayConfigItem | undefined, suggested: SuggestedPlugin | null): void {
+  if (!row || !suggested || row.link || (row.type === 'text' && !String(row.defaultValue || '').trim())) {
+    return;
+  }
+
+  if (allItems(page).some((item) => item.link && item.link.url === suggested.listing)) {
+    return;
+  }
+
+  const label = (pluginTexts().pluginLink || PLUGIN_LINK_LABEL).split(PLUGIN_NAME_MARK).join(suggested.name);
+
+  row.link = { label, url: suggested.listing };
+}
+
+/**
  * Adds a feature's plugin choice to the settings page, with the rows that go with it.
  *
  * 1. It adds the feature's select below the leading rows of the section holding its anchor row, when
@@ -740,6 +780,9 @@ function placeNotes(page: ClayConfigItem[], inputs: PluginSourceInputs): void {
  * opening on its own line saying how to enable plugins stands in for that note. They go straight after the row
  * the face marks with `pluginSourceRows` for the kind, or at the foot of the page just above the panel.
  *
+ * A kind the face suggests a store plugin for gets a button to its listing on the select, or on the row the face
+ * marks for the kind, as `linkSuggested` describes. The button goes with the select when the select is dropped.
+ *
  * @param page The settings page so far, the page hook's own copy. It is changed in place.
  * Every row and the panel take the face's own wording from `pluginTexts` in `ts/pkjs/plugin-texts.ts`,
  * which faceStart keeps from what the face passed startPebbleApp, laid over the feature's.
@@ -753,11 +796,13 @@ export function pluginSourcePage(page: ClayConfigItem[], given: PluginSourceInpu
   // one set and no page hook has to hand the face's wording on
   const inputs = withOverrides(given);
   const { selectKey } = inputs;
+  const suggested = suggestedPlugin(inputs.texts.suggested);
 
-  recordKindState(page, kindOf(inputs), pluginKindState(inputs.plugins, inputs.category, inputs.item), suggestedPlugin(inputs.texts.suggested));
+  recordKindState(page, kindOf(inputs), pluginKindState(inputs.plugins, inputs.category, inputs.item), suggested);
 
   if (selectKey === undefined) {
     placeNotes(page, inputs);
+    linkSuggested(page, findRow(page, (row) => row.pluginSourceRows === kindOf(inputs))?.row, suggested);
     return page;
   }
 
@@ -782,6 +827,11 @@ export function pluginSourcePage(page: ClayConfigItem[], given: PluginSourceInpu
   }
 
   placeChoice(page, select, inputs, selectKey);
+
+  // a select left with one option is dropped, and its button with it
+  if (allItems(page).includes(select)) {
+    linkSuggested(page, select, suggested);
+  }
 
   // the panel goes on whenever the face offers the choice, with plugins listed or not, since no plugins
   // is when the wearer most needs to hear what to turn on and where to get it

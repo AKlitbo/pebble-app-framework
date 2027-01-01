@@ -581,7 +581,7 @@ export function PluginEditor({ leave }: Props) {
           what each size keeps, and the gauge they share comes after it */}
       {complication && (
         <div class="plugin-editor-sizes">
-          <p class="plugin-editor-help plugin-editor-lead">Change what it shows in the Pebble app under Watch Settings, Complications.</p>
+          <p class="plugin-editor-help plugin-editor-lead">Change what it shows in the Pebble app under Settings, Plugins, Complications.</p>
           {row && sizeAt >= 0 ? (
             <>
               {!single && (
