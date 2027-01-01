@@ -77,22 +77,14 @@ export interface SetupRules<L> extends SetupCodes<L> {
   copyLook(look: L): L;
   /** What a setup with no name of its own goes by, such as its look's, on the pill and in the Name box. */
   nameOf(look: L): string;
-  /**
-   * A longer name, for the Copy button and its toast, so two unnamed setups whose short names match read
-   * apart. Left out, it is `nameOf`.
-   */
-  fullNameOf?(look: L): string;
+  /** A longer name, for the Copy button and its toast, so two unnamed setups whose short names match read apart. */
+  fullNameOf(look: L): string;
   /** Words the pill adds after the jobs, such as the theme a setup wears. Left out, the pill shows the jobs alone. */
   pillWords?(look: L): string;
-  /**
-   * A pasted code read into its look, corrected as the watch would draw it, or null for text that does not
-   * read. Left out, it is `decode`.
-   */
-  readPasted?(code: string): L | null;
+  /** A pasted code read into its look, corrected as the watch would draw it, or null for text that does not read. */
+  readPasted(code: string): L | null;
   /** A look as the code its export hands over, such as one without this phone's own panels. Left out, it is `encode`. */
   exportCode?(look: L): string;
-  /** Whether an export leaves the setup's Plugin panels behind, which its line then says. */
-  leavesPanels?: boolean;
 }
 
 /**
@@ -162,9 +154,7 @@ function changed<L, S extends SavedSetup<L>, F extends SetupsPart<S>>(rules: Set
     }
 
     case 'importSetup': {
-      const read = rules.readPasted || rules.decode;
-
-      return fresh(typeof change.code === 'string' ? read(change.code.trim()) : null);
+      return fresh(typeof change.code === 'string' ? rules.readPasted(change.code.trim()) : null);
     }
 
     case 'clearSetup': {
@@ -260,12 +250,12 @@ export function setupName<L, S extends SavedSetup<L>>(rules: SetupRules<L>, face
  * @param rules The face's setups.
  * @param face The face's part.
  * @param index The setup.
- * @return The name, the same as `setupName` for a named or empty setup or a face with no `fullNameOf`.
+ * @return The name, the same as `setupName` for a named or empty setup.
  */
 export function fullSetupName<L, S extends SavedSetup<L>>(rules: SetupRules<L>, face: SetupsPart<S>, index: number): string {
   const setup = face.setups[index];
 
-  return setup && !setup.name && rules.fullNameOf ? rules.fullNameOf(setup.look) : setupName(rules, face, index);
+  return setup && !setup.name ? rules.fullNameOf(setup.look) : setupName(rules, face, index);
 }
 
 /**
@@ -383,19 +373,16 @@ export function setupsView<L, S extends SavedSetup<L>, F extends SetupsPart<S>>(
 }
 
 /**
- * What a setup's import and export sheet says. An export that leaves the setup's Plugin panels behind says so,
- * and names where they belong: this phone, or this browser on the settings site.
+ * What a setup's import and export sheet says. A setup code leaves the setup's Plugin panels behind, so the export
+ * says so and names where they belong: this phone, or this browser on the settings site.
  *
- * @param rules The face's setups.
  * @param away Whether the page has no phone behind it.
  * @return The sheet's words.
  */
-export function setupShareWords<L>(rules: Pick<SetupRules<L>, 'leavesPanels'>, away: boolean): { name: string; out: string; in: string } {
-  const stays = rules.leavesPanels ? ' Plugin panels stay behind, since they belong to this ' + (away ? 'browser' : 'phone') + '.' : '';
-
+export function setupShareWords(away: boolean): { name: string; out: string; in: string } {
   return {
     name: 'Setup',
-    out: 'Copy this code to keep the setup or share it.' + stays,
+    out: 'Copy this code to keep the setup or share it. Plugin panels stay behind, since they belong to this ' + (away ? 'browser' : 'phone') + '.',
     in: 'Paste a setup code to put it on the open setup in place of what is there. Undo brings the old one back.',
   };
 }

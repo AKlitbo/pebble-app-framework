@@ -154,7 +154,7 @@ describe('CommitField over the store', () => {
 
     act(() =>
       render(
-        h(ShellProvider<Named, Rename, Toast<Rename>, ShellState<Named, Rename>, never>, { model, reduce, start: () => startShell<Named, Rename, Toast<Rename>>({ settings: {}, face: { name: '' } }), host, platform: 'emery', page: { sections: [], defaults: {}, unknown: [] }, assignment: NO_HANDOUT, children: h(Name, null) }),
+        h(ShellProvider<Named, Rename, Toast<Rename>, ShellState<Named, Rename>, never>, { model, reduce, start: () => startShell<Named, Rename, Toast<Rename>>({ settings: {}, face: { name: '' } }), host, platform: 'emery', page: { sections: [], defaults: {}, unknown: [] }, catalogue: { plugins: [], copy: {}, complications: [] }, assignment: NO_HANDOUT, children: h(Name, null) }),
         document.body
       )
     );

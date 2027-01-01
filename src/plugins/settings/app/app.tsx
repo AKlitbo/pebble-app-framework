@@ -12,15 +12,16 @@ import { useEffect, useLayoutEffect, useRef } from 'preact/hooks';
 import { useShell } from './context';
 import type { ShellStore } from './context';
 import { Page } from './components/page/page.tsx';
-import { keptPages, pageDepth, pageTop, tabActions as plainTabActions, usePageFocus, usePageHistory } from './components/page/page.ts';
+import { keptPages, pageDepth, pageTop, usePageFocus, usePageHistory } from './components/page/page.ts';
 import type { LeaveCheck } from './components/page/page.ts';
 import { Section } from './components/section/section.tsx';
 import { closeTopSheet, openSheets, useSheetCount } from './components/sheet/sheet-stack';
 import { StatusBar } from './components/status-bar/status-bar.tsx';
-import type { RefusedWords } from './components/status-bar/status-bar.tsx';
 import { TabBar } from './components/tab-bar/tab-bar.tsx';
 import type { Tab } from './components/tab-bar/tab-bar.ts';
 import { Toast } from './components/toast/toast.tsx';
+import { notSaved } from './library/library-words';
+import type { Noun } from './library/role-library';
 import type { ShellAction, ShellState } from './store/shell';
 import { useWide } from './wide';
 import './app.scss';
@@ -66,13 +67,15 @@ export interface FrameProps<S, A> {
   className?: string;
   /** What sits at the start of the top bar, such as the face's library pill. */
   pill?: ComponentChildren;
-  /** The words for a save that left the face's part out. */
-  refused: RefusedWords;
-  /** Whether the face holds a draft outside the history, which rests the bar's Undo and Redo. */
-  resting: boolean;
-  /** Whether the toast's Undo can run now. */
-  undoWorks: boolean;
-  watch?: WatchDock;
+  /** What the face calls a look, for the line a save that left the face's part out gets. */
+  noun: Noun;
+  /**
+   * Whether an undo or a redo can run now, the same rule the face's reducer steps by, which the bar's Undo and
+   * Redo and the toast's Undo all read. A face holding a draft outside the history rests them, as a step under
+   * the draft would change the Doc.
+   */
+  canStep(state: S, step: 'undo' | 'redo'): boolean;
+  watch: WatchDock;
   /** The home page's cards beside the watch. */
   home: ComponentChildren;
   /** The bottom bar's tabs, in the order they show. */
@@ -88,8 +91,8 @@ export interface FrameProps<S, A> {
   cover?: Cover<A> | null;
   /** The pushed page's check before it closes, so a draft that cannot be kept yet holds it open. */
   leave?: RefObject<LeaveCheck | null>;
-  /** What a tap on a tab sends. A face with nothing of its own to close first leaves it to the frame. */
-  tabActions?: (state: S, to: string | null) => (ShellAction<unknown, unknown> | A)[];
+  /** What a tap on a tab sends, such as `pluginTabActions` for a face whose plugin editor closes first. */
+  tabActions: (state: S, to: string | null) => (ShellAction<unknown, unknown> | A)[];
   /** The sheets by id, the one open drawn over everything. */
   sheets: Record<string, ComponentType>;
   /** The face's own sheets, which it opens from its own state, drawn before the open one. */
@@ -149,7 +152,7 @@ export function AppFrame<S extends ShellState<unknown, unknown>, A>(props: Frame
       return;
     }
 
-    (props.tabActions ? props.tabActions(state, page) : plainTabActions(state, page)).forEach((action) => dispatch(action as ShellAction<unknown, unknown> | A));
+    props.tabActions(state, page).forEach((action) => dispatch(action as ShellAction<unknown, unknown> | A));
   };
 
   // the pages and a pinned watch ride under the top bar, so the page keeps its height as it changes, such as
@@ -178,7 +181,7 @@ export function AppFrame<S extends ShellState<unknown, unknown>, A>(props: Frame
       {/* the top bar stays over the pages too, so undo, the save state, and Retry are always in reach */}
       <div class="app-bars" ref={bars}>
         <AppTitle name={props.name} />
-        <StatusBar pill={props.pill} resting={props.resting} refused={props.refused} />
+        <StatusBar pill={props.pill} canUndo={props.canStep(state, 'undo')} canRedo={props.canStep(state, 'redo')} refused={notSaved(props.noun)} />
       </div>
       {/* home, always underneath. a page over it leaves its scroll alone, so back lands where the wearer was.
           wide, the watch stays beside every page, so each half goes inert on its own */}
@@ -186,11 +189,9 @@ export function AppFrame<S extends ShellState<unknown, unknown>, A>(props: Frame
         <main class="app-build">
           {/* the watch keeps one place on the page. the pin only makes its card stay in view. wide, the watch
               is always in view, and it takes taps beside every page but a pushed one */}
-          {watch && (
-            <div class={'app-watch' + (watch.pinned ? ' is-pinned' : '')} ref={watch.card} inert={wide && cover !== null}>
-              {watch.view}
-            </div>
-          )}
+          <div class={'app-watch' + (watch.pinned ? ' is-pinned' : '')} ref={watch.card} inert={wide && cover !== null}>
+            {watch.view}
+          </div>
           {props.home}
         </main>
       </div>
@@ -214,7 +215,7 @@ export function AppFrame<S extends ShellState<unknown, unknown>, A>(props: Frame
 
       {props.layer}
       {SheetView && <SheetView key={state.sheet} />}
-      <Toast undoWorks={props.undoWorks} />
+      <Toast undoWorks={state.history.past.length > 0 && props.canStep(state, 'undo')} />
       {props.overlay}
     </div>
   );

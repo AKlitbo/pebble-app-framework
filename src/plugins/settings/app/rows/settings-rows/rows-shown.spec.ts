@@ -71,7 +71,7 @@ function draw() {
 
   const start = () => startShell<Toy, ToyChange, Toast<ToyChange>>({ settings: { NIGHT_ENTRY: -1 }, face: { night: -1 } });
 
-  act(() => render(h(ShellProvider<Toy, ToyChange, Toast<ToyChange>, ToyState, never>, { model, reduce, start, host, platform: 'emery', page: { sections: [SECTION], defaults: {}, unknown: [] }, assignment: NO_HANDOUT, children: h(Probe, null) }), document.body));
+  act(() => render(h(ShellProvider<Toy, ToyChange, Toast<ToyChange>, ToyState, never>, { model, reduce, start, host, platform: 'emery', page: { sections: [SECTION], defaults: {}, unknown: [] }, catalogue: { plugins: [], copy: {}, complications: [] }, assignment: NO_HANDOUT, children: h(Probe, null) }), document.body));
 
   return {
     labels: () => labels,

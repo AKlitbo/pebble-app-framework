@@ -14,7 +14,7 @@ import { complicationIs, isAssigned, stampedTile } from '../plugin-view';
 import type { LibraryPanel, PanelTile } from '../plugin-view';
 import { newEditId } from '../editor/plugin-editor.ts';
 import { pickerOf, usePlugins } from '../ports';
-import type { PickRow, PluginPorts } from '../ports';
+import type { PickRow, PluginFace, PluginPorts } from '../ports';
 
 /** The line a held back row shows when the layout already has that panel, for a face whose looks are Layouts. onThisLook gives a face's own words. */
 export const ON_LAYOUT = 'on this layout';
@@ -134,7 +134,7 @@ export function panelPickRows<S extends object, D>(input: PanelRowsInput<S, D>):
  * @param catalogue The phone's plugins.
  * @return The spot and the reason, or null when it is not offered.
  */
-export function newHereOf<F, C, S, P>(ports: PluginPorts<F, C, S, P>, face: F, layout: number, at: P, size: PanelSize | null, catalogue: PanelCatalogue): { at: S; reason?: string } | null {
+export function newHereOf<F extends PluginFace, C, S, P>(ports: PluginPorts<F, C, S, P>, face: F, layout: number, at: P, size: PanelSize | null, catalogue: PanelCatalogue): { at: S; reason?: string } | null {
   if (!size || pickOptions(catalogue).plugins.length === 0) {
     return null;
   }
@@ -145,7 +145,7 @@ export function newHereOf<F, C, S, P>(ports: PluginPorts<F, C, S, P>, face: F, l
     return null;
   }
 
-  return { at: spot, reason: ports.library(face).length >= LIBRARY_MAX ? LIBRARY_FULL : undefined };
+  return { at: spot, reason: face.library.length >= LIBRARY_MAX ? LIBRARY_FULL : undefined };
 }
 
 /**

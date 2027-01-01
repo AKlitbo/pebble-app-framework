@@ -13,7 +13,7 @@ import type { ShellChange } from '../store/doc';
 import type { ShellAction, ShellState, Toast } from '../store/shell';
 import type { PanelDef } from '../../../../ts/readings/plugin-panels';
 import { PLUGINS_PAGE } from './ports';
-import type { AreaTab } from './ports';
+import type { AreaTab, LibraryChange, PluginFace } from './ports';
 
 /** The id of the sheet the picker opens in, which a face lists with `PickSheet` among its sheets. */
 export const PICK_SHEET = 'pick';
@@ -63,14 +63,20 @@ export type PluginPageAction<S, P> =
   | { type: 'pick'; at: P | null; back?: boolean }
   | { type: 'areaTab'; tab: AreaTab; focus?: string };
 
-/** What the plugin page's half of the reducer asks of the face's changes. */
-export interface PluginRules<F, C> {
-  /** The Plugin panel library in the face's part. */
-  library(face: F): readonly PanelDef[];
-  /** The library panel a change deletes, by its id, or none for a change that deletes none. */
-  deleted(change: C | ShellChange): string | undefined;
-  /** The library panel a change sets a header on, and the header, or none for a change that sets none. */
-  header(change: C | ShellChange): { id: string; header: PanelDef['header'] } | undefined;
+/**
+ * What the plugin page's half of the reducer asks of a face whose own changes set a panel's header, past the
+ * plugin editor's save, which it reads itself.
+ */
+export interface PluginRules<C> {
+  /** The library panel one of the face's own changes sets a header on, and the header, or none for a change that sets none. */
+  header?(change: C | ShellChange): { id: string; header: PanelDef['header'] } | undefined;
+}
+
+/** A change as one of the library changes the plugin pages make, or null for any other. */
+function libraryChange(change: unknown): LibraryChange | null {
+  const type = (change as { type?: unknown }).type;
+
+  return type === 'savePanel' || type === 'deletePanel' || type === 'duplicatePanel' ? (change as LibraryChange) : null;
 }
 
 /** The whole state the plugin page's half reads and writes: the shell's fields and its own. */
@@ -140,14 +146,15 @@ export function isPluginPageAction<S, P>(action: { type: string }): action is Pl
  * editor's save counts as well as any look toggle of the face's, so Header On after either brings back the
  * same header.
  */
-function keptHeader<F, C, S, P>(state: State<F, C, S, P>, change: C | ShellChange, rules: PluginRules<F, C>): Record<string, PanelDef['header']> {
-  const set = rules.header(change);
+function keptHeader<F extends PluginFace, C, S, P>(state: State<F, C, S, P>, change: C | ShellChange, rules: PluginRules<C>): Record<string, PanelDef['header']> {
+  const library = libraryChange(change);
+  const set = library && library.type === 'savePanel' ? (library.panel.id ? { id: library.panel.id, header: library.panel.header } : undefined) : rules.header ? rules.header(change) : undefined;
 
   if (!set || set.header !== 'off') {
     return state.headerBefore;
   }
 
-  const before = rules.library(state.history.now.face).find((panel) => panel.id === set.id);
+  const before = state.history.now.face.library.find((panel) => panel.id === set.id);
 
   return before && before.header !== 'off' ? { ...state.headerBefore, [set.id]: before.header } : state.headerBefore;
 }
@@ -159,15 +166,16 @@ function keptHeader<F, C, S, P>(state: State<F, C, S, P>, change: C | ShellChang
  * @param next The state after the shell's half.
  * @param before The state the action met.
  * @param action The action.
- * @param rules What the face's changes delete and which headers they set.
+ * @param rules Which headers the face's own changes set, for a face with changes that set one.
  * @return The state with the plugin pages' half done.
  */
-export function pluginPageAfter<F, C, S, P, T extends State<F, C, S, P>>(next: T, before: T, action: ShellAction<F, C>, rules: PluginRules<F, C>): T {
+export function pluginPageAfter<F extends PluginFace, C, S, P, T extends State<F, C, S, P>>(next: T, before: T, action: ShellAction<F, C>, rules: PluginRules<C> = {}): T {
   switch (action.type) {
     case 'change': {
       const change = action.change;
       const changed = next.history !== before.history;
-      const deleted = rules.deleted(change);
+      const library = libraryChange(change);
+      const deleted = library && library.type === 'deletePanel' ? library.id : undefined;
       // a variation deleted from the editor leaves it open on the next one, so its Undo has to work in there. a
       // panel deleted from its own editor closes it, so its line is an ordinary one
       const stays = before.editing !== null && deleted !== undefined && before.editing !== deleted;

@@ -40,7 +40,7 @@ function draw(): void {
     return h(Fragment, null, h(Toast, { undoWorks: true }), open ? h(Sheet, { title: 'Battery', onClose: () => setOpen(false), children: 'Size' }) : null);
   }
 
-  act(() => render(h(ShellProvider<object, never, ToastLine<never>, ToyState, never>, { model, reduce, start, host, platform: 'emery', page: { sections: [], defaults: {}, unknown: [] }, assignment: { numbers: {}, slots: {}, sizes: {}, used: 0, over: false, repacked: false }, children: h(Frame, null) }), document.body));
+  act(() => render(h(ShellProvider<object, never, ToastLine<never>, ToyState, never>, { model, reduce, start, host, platform: 'emery', page: { sections: [], defaults: {}, unknown: [] }, catalogue: { plugins: [], copy: {}, complications: [] }, assignment: { numbers: {}, slots: {}, sizes: {}, used: 0, over: false, repacked: false }, children: h(Frame, null) }), document.body));
 }
 
 /** The words on the toast line, or null with no line up. */

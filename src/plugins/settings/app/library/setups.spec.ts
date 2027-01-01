@@ -43,6 +43,7 @@ const RULES: SetupRules<Look> = {
   copyLook: (look) => ({ ...look, panels: look.panels.slice() }),
   nameOf: (look) => look.colour.toUpperCase(),
   fullNameOf: (look) => look.colour.toUpperCase() + ' with ' + look.panels.length + ' panels',
+  readPasted: decode,
   pillWords: (look) => look.colour,
 };
 
@@ -179,15 +180,6 @@ describe('the names', () => {
     expect(result).toEqual(['Bridge', 'BLUE with 2 panels', 'Setup 4']);
   });
 
-  /** A face that gives no longer name still has to get one, so an unnamed setup falls back to its short name. */
-  test('falls back to the short name for a face with no longer name', () => {
-    const rules = { ...RULES, fullNameOf: undefined };
-
-    const result = fullSetupName(rules, part(), 1);
-
-    expect(result).toBe('BLUE');
-  });
-
   /** The jobs read first on the pill, then the face's words for the look, and a spare setup shows its look alone. */
   test("puts the jobs on the pill ahead of the face's words for the look", () => {
     const face = { ...part(), quiet: 0 };
@@ -237,13 +229,12 @@ describe('sharing', () => {
   });
 
   /** A setup's Plugin panels belong to the phone or the browser it was made in, and the export says which. */
-  test('says where the plugin panels stay for a face whose export leaves them', () => {
-    const result = [setupShareWords({ leavesPanels: true }, false).out, setupShareWords({ leavesPanels: true }, true).out, setupShareWords({}, false).out];
+  test('says where the plugin panels stay', () => {
+    const result = [setupShareWords(false).out, setupShareWords(true).out];
 
     expect(result).toEqual([
       'Copy this code to keep the setup or share it. Plugin panels stay behind, since they belong to this phone.',
       'Copy this code to keep the setup or share it. Plugin panels stay behind, since they belong to this browser.',
-      'Copy this code to keep the setup or share it.',
     ]);
   });
 });

@@ -60,7 +60,7 @@ export function setupSheets<L>(rules: SetupRules<L>): Record<string, ComponentTy
       return { words: read.words, done: read.change !== null };
     };
 
-    return <ShareSheet words={setupShareWords(rules, host.away !== undefined)} take={take} />;
+    return <ShareSheet words={setupShareWords(host.away !== undefined)} take={take} />;
   }
 
   return { [SETUPS_SHEET]: SetupsSheet, [SETUP_IMPORT_SHEET]: SetupShare, [SETUP_EXPORT_SHEET]: SetupShare };

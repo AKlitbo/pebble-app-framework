@@ -8,13 +8,11 @@
 
 import { panelSettings } from '../../../../ts/readings/plugin-panels';
 import type { PanelSize, SlotAssignment } from '../../../../ts/readings/plugin-panels';
-import type { ShellChange } from '../store/doc';
 import type { FaceModel, FaceOutcome, Written } from '../types';
 import { deletePanel, duplicatePanel, savePanel, savePlace, secondCopy, tilePanel, tileSize } from './library-edits';
 import { SAVE_REFUSED, placedLine } from './model';
-import type { PluginRules } from './page-state';
 import type { LibraryPanel, PanelTile } from './plugin-view';
-import type { PanelControls, PickRow, PluginPorts } from './ports';
+import type { LibraryChange, PanelControls, PickRow, PluginPorts } from './ports';
 
 /** The four sizes, with the names the made up face gives them. */
 export const FAKE_SIZES: { key: PanelSize; label: string }[] = [
@@ -59,13 +57,11 @@ export interface FakePickAt {
 
 /** The made up face's changes. */
 export type FakeChange =
-  | { type: 'savePanel'; panel: LibraryPanel }
+  | LibraryChange
   | { type: 'savePlace'; panel: LibraryPanel; layout: number; at: number }
   | { type: 'place'; layout: number; tile: PanelTile; at: number }
   | { type: 'add'; layout: number; tile: PanelTile; note?: string }
   | { type: 'remove'; layout: number; panel: string }
-  | { type: 'deletePanel'; id: string }
-  | { type: 'duplicatePanel'; id: string }
   | { type: 'library'; library: LibraryPanel[]; note: string };
 
 /** Why a panel cannot go on for want of a free spot. */
@@ -248,13 +244,6 @@ export const FAKE_MODEL: Pick<FaceModel<FakeFace, FakeChange>, 'apply' | 'offers
   givesWay: (change) => change.type === 'remove' || change.type === 'deletePanel' || change.type === 'library',
 };
 
-/** What the plugin page's half of the reducer asks of the made up face's changes. */
-export const FAKE_RULES: PluginRules<FakeFace, FakeChange> = {
-  library: (face) => face.library,
-  deleted: (change: FakeChange | ShellChange) => (change.type === 'deletePanel' ? change.id : undefined),
-  header: (change: FakeChange | ShellChange) => (change.type === 'savePanel' && change.panel.id ? { id: change.panel.id, header: change.panel.header } : undefined),
-};
-
 /**
  * The made up face's answers to the plugin pages, on a square watch or a round one.
  *
@@ -269,22 +258,17 @@ export function fakePorts(round = false, controls?: PanelControls): PluginPorts<
     controls,
     chars: { label: "[A-Z0-9 /.'+:-]", digitGroup: ',' },
     panelPx: (size) => ({ width: size.endsWith('x4') ? 144 : 72, height: size.startsWith('2') ? 72 : 36 }),
-    library: (face) => face.library,
     layouts: layoutsOf,
     layoutName: nameOf,
-    jobs: (face) => ({ day: face.day, night: face.night, quiet: face.quiet }),
     firstSpot: (face, layout, size) => firstFree(face.looks[layout], size),
     spotFor: (face, layout, at, size) => freeAt(face.looks[layout], at, size),
     noRoom: () => FAKE_NO_ROOM,
     sizeNote: () => '',
     apply: fakeApply,
     write: (face, last) => fakeWrite(face, last),
-    savePanel: (panel) => ({ type: 'savePanel', panel }),
     savePlace: (panel, layout, at) => ({ type: 'savePlace', panel, layout, at }),
     add: (layout, tile, note) => ({ type: 'add', layout, tile, note }),
     takeOff: (face, layout, panel) => (layoutsOf(face)[layout].includes(panel) ? { type: 'remove', layout, panel } : null),
-    deletePanel: (id) => ({ type: 'deletePanel', id }),
-    duplicatePanel: (id) => ({ type: 'duplicatePanel', id }),
     captionRoom: (_view, panel) => (panel.size.startsWith('2') ? 2 : 0),
     boxColours: () => ({ accent: '#ff5500', value: '#ffffff', icon: '#ffffff', sub: '#aaaaaa', background: '#000000' }),
     Preview: () => null,

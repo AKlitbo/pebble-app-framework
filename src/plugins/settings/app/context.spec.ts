@@ -58,7 +58,7 @@ function draw() {
     return null;
   }
 
-  act(() => render(h(ShellProvider<Toy, ToyChange, Toast<ToyChange>, ToyState, never>, { model, reduce, start: () => startShell<Toy, ToyChange, Toast<ToyChange>>({ settings: { UNITS: 'metric' }, face: { items: ['a'], pin: false } }), host, platform: 'emery', page: { sections: [], defaults: {}, unknown: [] }, assignment: OLD, children: h(Probe, null) }), document.body));
+  act(() => render(h(ShellProvider<Toy, ToyChange, Toast<ToyChange>, ToyState, never>, { model, reduce, start: () => startShell<Toy, ToyChange, Toast<ToyChange>>({ settings: { UNITS: 'metric' }, face: { items: ['a'], pin: false } }), host, platform: 'emery', page: { sections: [], defaults: {}, unknown: [] }, catalogue: { plugins: [], copy: {}, complications: [] }, assignment: OLD, children: h(Probe, null) }), document.body));
 
   return { saved, store: () => store as unknown as ShellStore<Toy, ToyChange, ToyState, never> };
 }

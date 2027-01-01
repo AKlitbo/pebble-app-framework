@@ -9,7 +9,7 @@ import type { ShareWords } from '../components/share-sheet/share-sheet.tsx';
 import { readPanelImport } from './panel-import';
 import type { LibraryPanel } from './plugin-view';
 import { usePlugins } from './ports';
-import type { PluginPorts } from './ports';
+import type { PluginFace, PluginPorts } from './ports';
 
 /** What a face's panel sharing sheet is made from. */
 export interface PanelShareOptions<C> {
@@ -34,7 +34,7 @@ export interface PanelShareOptions<C> {
    * @param text What the wearer pasted.
    * @return The library with the panels taken, or null when it took none, and the line to show.
    */
-  read?(ports: PluginPorts<unknown, unknown, unknown, unknown>, library: readonly LibraryPanel[], text: string): { library: LibraryPanel[] | null; words: string };
+  read?(ports: PluginPorts<PluginFace, unknown, unknown, unknown>, library: readonly LibraryPanel[], text: string): { library: LibraryPanel[] | null; words: string };
 }
 
 /**
@@ -49,7 +49,7 @@ export function panelShare<C>(options: PanelShareOptions<C>): ComponentType {
   return function PanelShare() {
     const { ports, face, change } = usePlugins();
     const take = (text: string) => {
-      const library = ports.library(face);
+      const library = face.library;
       const read = options.read ? options.read(ports, library, text) : readPanelImport(ports, options.name, library, text);
 
       if (read.library) {

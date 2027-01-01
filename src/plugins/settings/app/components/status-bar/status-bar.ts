@@ -36,30 +36,22 @@ export function saveWords(state: SaveState, refused: string | null, away?: AwayW
 }
 
 /**
- * Whether the bar's Undo and Redo have anything to take back or put back. Both rest while the face holds a
- * draft outside the history, such as an open editor, since Cancel is the way out of it. An undo there would
- * change the Doc under the draft, which Done would then save over.
+ * The top bar: undo and redo, and what the save is doing. Undo and Redo can be tapped while there is something to
+ * take back or put back and the face lets a step run now. A face holding a draft outside the history, such as an
+ * open editor, rests them, since Cancel is the way out of it. An undo there would change the Doc under the draft,
+ * which Done would then save over.
  *
- * @param state The store's state.
- * @param resting Whether the face holds a draft that rests them.
- * @return Whether each button can be tapped.
- */
-export function historyButtons(state: Pick<ShellState<unknown, unknown>, 'history'>, resting: boolean): { canUndo: boolean; canRedo: boolean } {
-  return { canUndo: !resting && state.history.past.length > 0, canRedo: !resting && state.history.future.length > 0 };
-}
-
-/**
- * The top bar: undo and redo, and what the save is doing.
- *
- * @param resting Whether the face holds a draft that rests Undo and Redo.
+ * @param stepsUndo Whether the face lets an undo run now.
+ * @param stepsRedo Whether the face lets a redo run now.
  * @return The bar's state and actions.
  */
-export function useStatusBar(resting: boolean) {
+export function useStatusBar(stepsUndo: boolean, stepsRedo: boolean) {
   const store = useShell<unknown, never, ShellState<unknown, never>, never>();
   const { state, dispatch, written } = store;
 
   return {
-    ...historyButtons(state, resting),
+    canUndo: stepsUndo && state.history.past.length > 0,
+    canRedo: stepsRedo && state.history.future.length > 0,
     save: saveWords(state.saveState, written.refused, store.host.away),
     offline: state.saveState === 'offline',
     offlineLine: store.host.away ? store.host.away.failedLine : "Can't reach the watch. Keep editing, and the page keeps trying.",

@@ -5,22 +5,10 @@
 
 import { useState } from 'preact/hooks';
 import { useShell } from '../context';
+import { exportWaits } from '../library/library-words';
 import type { ShellState } from '../store/shell';
 import { BACKUP_BYTES_MAX, applyImport, backupWith, exportBackup, importedNote, planImport, readBackup, startTicked, takesFresh } from './backup';
 import type { BackupApp, BackupModel, ImportPlan } from './backup';
-
-/**
- * The line saying why Export waits, or empty when it can go.
- *
- * A refused save leaves the face's own part out of what it writes, so a backup made then would carry none of it.
- *
- * @param waits What the face says while Export waits, ahead of the reason.
- * @param refused Why the save was refused, or null when it went in.
- * @return The line.
- */
-export function exportWaits(waits: string, refused: string | null): string {
-  return refused ? waits + ' ' + refused : '';
-}
 
 /** The export sheet's id, which Export All Settings opens. A face lists `BackupShareSheet` under it. */
 export const BACKUP_EXPORT_SHEET = 'backup-export';
@@ -28,23 +16,21 @@ export const BACKUP_EXPORT_SHEET = 'backup-export';
 /** The line for an Apply that would change nothing. */
 export const NOTHING_TO_CHANGE = 'The parts you ticked already match what you have, so nothing changed.';
 
-/** What the card works from: the face a backup belongs to, its groups, and the most bytes a backup takes. */
+/** What the card works from: the face a backup belongs to and its groups. */
 export interface CardSetup<F> {
   app: BackupApp;
   backup: BackupModel<F>;
-  /** The most bytes a pasted backup can run to. Left out, it is `BACKUP_BYTES_MAX`, room for a full Plugin panel library. */
-  most?: number;
 }
 
 /**
  * The card on screen and the actions its view calls.
  *
- * @param setup The face a backup belongs to, its groups, and the most bytes a backup takes.
+ * @param setup The face a backup belongs to and its groups.
  * @return The card's state and actions.
  */
-export function useBackupCard<F>({ app, backup: own, most = BACKUP_BYTES_MAX }: CardSetup<F>) {
+export function useBackupCard<F>({ app, backup: own }: CardSetup<F>) {
   const store = useShell<F, never, ShellState<F, never>, never>();
-  // a backup that leaves out its read or its write takes the model's, as the page opens and saves
+  // a backup writes through the model, and reads through it too when it leaves its own read out
   const backup = backupWith(own, store.model);
   const { page, platform, written, catalogue, assignment, dispatch } = store;
   // a backup holds the settings rows as well as the face's part, so it reads and writes the whole Doc
@@ -54,7 +40,7 @@ export function useBackupCard<F>({ app, backup: own, most = BACKUP_BYTES_MAX }: 
   const [words, setWords] = useState('');
   const [plan, setPlan] = useState<ImportPlan<F> | null>(null);
   const [picked, setPicked] = useState<string[]>([]);
-  const waits = exportWaits(backup.waits, written.refused);
+  const waits = exportWaits(backup.noun, written.refused);
 
   const closeImport = () => {
     setImporting(false);
@@ -90,7 +76,7 @@ export function useBackupCard<F>({ app, backup: own, most = BACKUP_BYTES_MAX }: 
     plan,
     picked,
     read: () => {
-      const result = readBackup(backup, pasted, app, most);
+      const result = readBackup(backup, pasted, app, BACKUP_BYTES_MAX);
 
       if (result.error !== undefined) {
         setWords(result.error);

@@ -16,7 +16,7 @@ import { makeShellReducer, startShell } from '../store/shell';
 import type { ShellState, Toast } from '../store/shell';
 import type { Doc } from '../store/doc';
 import type { FaceModel } from '../types';
-import { BACKUP_BYTES_MAX, BACKUP_FORMAT, NOT_A_BACKUP, applyImport, backupWith, exportBackup, planImport, readBackup, startTicked } from './backup';
+import { BACKUP_BYTES_MAX, BACKUP_FORMAT, NOT_A_BACKUP, PANELS_NOT_A_BACKUP, applyImport, backupWith, exportBackup, planImport, readBackup, startTicked, takesFresh } from './backup';
 import type { BackupApp, BackupFile, BackupFrom, BackupModel } from './backup';
 
 /** The toy face's part: a list of words, saved as one key. */
@@ -75,9 +75,11 @@ const OWN: BackupModel<Words> = {
   groups: [{ id: 'words', label: 'Words', keys: ['WORDS'], sections: ['words'], line: (read) => read.words.length + ' words.', take: (_part, read) => read }],
   local: ['PIN'],
   holds: 'every word and setting',
-  waits: 'Export waits.',
-  otherFormat: { format: 'toy-words', words: 'These are words, not a backup.' },
+  noun: { one: 'Word', many: 'Words' },
 };
+
+/** The toy face's backup with its Words group holding the Plugin panel library, whose looks are the words. */
+const WITH_LIBRARY = backupWith({ ...OWN, groups: [{ ...OWN.groups[0], library: { looks: 'WORDS' } }] }, MODEL);
 
 const BACKUP = backupWith(OWN, MODEL);
 
@@ -144,11 +146,20 @@ describe('readBackup', () => {
     expect(result).toBe('This backup was made by a newer Toy. Update Toy on your phone, then import it again.');
   });
 
-  /** Text in the face's own export format was only told it was not a backup, with no word of where it does go. */
-  test("points the face's own format to where it goes", () => {
-    const result = readBackup(BACKUP, JSON.stringify({ format: 'toy-words', version: 1 }), APP, BACKUP_BYTES_MAX).error;
+  /** Plugin panels pasted where a backup goes were only told they were not a backup, with no word of where they do go. */
+  test('points plugin panels to where they go on a face whose backup holds the library', () => {
+    const panels = JSON.stringify({ format: 'pebble-plugin-panels', version: 1, panels: [] });
 
-    expect(result).toBe('These are words, not a backup.');
+    const result = [readBackup(WITH_LIBRARY, panels, APP, BACKUP_BYTES_MAX).error, readBackup(BACKUP, panels, APP, BACKUP_BYTES_MAX).error];
+
+    expect(result).toEqual([PANELS_NOT_A_BACKUP, NOT_A_BACKUP]);
+  });
+
+  /** Looks name their Plugin panels by watch number, so looks that came without their library would name this phone's panels. */
+  test("refuses a library group's looks that came without their library, in the face's noun", () => {
+    const result = readBackup(WITH_LIBRARY, backupText(), APP, BACKUP_BYTES_MAX).error;
+
+    expect(result).toBe('The words in this backup came without their plugin panels, so nothing was imported. Export a fresh backup and paste that.');
   });
 
   /** Another face's settings would come in as nonsense, and a test build under the same name has to be told apart from it. */
@@ -269,6 +280,24 @@ describe('what a backup leaves out', () => {
 
     expect(result).toEqual([{ id: 'p1', name: 'Complication 1', complication: 1 }, null]);
   });
+
+  /**
+   * A backup's looks name its own library's watch numbers, and this phone's handout can give those numbers to other
+   * panels. The library group's read starts with no handout, and taking it starts a fresh one.
+   */
+  test("reads a library group without this phone's readings handout, and takes it fresh", () => {
+    const seen: Record<string, unknown>[] = [];
+    const model = backupWith({ ...OWN, groups: [{ ...OWN.groups[0], library: { looks: 'WORDS' } }], read: (values) => (seen.push(values), { doc: docOf({}, []), notes: {} }) }, MODEL);
+    const library = JSON.stringify({ format: 'pebble-plugin-panels', version: 1, panels: [] });
+    const text = exportBackup(model, { app: APP, page: PAGE, platform: 'emery', values: { WORDS: 'red', READINGS_PANEL_LIBRARY: library } });
+    const read = readBackup(model, text, APP, BACKUP_BYTES_MAX);
+    const onto = docOf({}, []);
+
+    planImport(model, { page: PAGE, platform: 'emery', doc: onto, values: { READINGS_PANELS: '1,2', READINGS_PANELS_KEPT: 'x' } }, read.file as BackupFile);
+    const result = [seen[0].READINGS_PANELS, seen[0].READINGS_PANELS_KEPT, takesFresh(model, ['words']), takesFresh(BACKUP, ['words'])];
+
+    expect(result).toEqual(['', '', true, false]);
+  });
 });
 
 describe('startTicked', () => {
@@ -305,13 +334,13 @@ describe('backupWith', () => {
     expect([result.read.face.words, result.read.settings.CLOCK_FORMAT, result.notes]).toEqual([['red', 'blue'], '12', ['The bang was dropped.']]);
   });
 
-  /** A face's own read and write win, or a face that keeps only part of what it reads would lose that care. */
-  test("keeps a face's own read and write", () => {
-    const own = backupWith({ ...OWN, write: () => ({ OWN: 1 }) }, MODEL);
+  /** A face's own read wins, or a face that keeps only part of what it reads would lose that care. */
+  test("keeps a face's own read", () => {
+    const own = backupWith({ ...OWN, read: () => ({ doc: docOf({}, ['own']), notes: {} }) }, MODEL);
 
-    const result = own.write(WORKED, null);
+    const result = own.read({}, PAGE, 'emery', null).doc.face.words;
 
-    expect(result).toEqual({ OWN: 1 });
+    expect(result).toEqual(['own']);
   });
 });
 

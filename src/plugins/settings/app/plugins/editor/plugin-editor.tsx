@@ -30,7 +30,7 @@ import { ComplicationPlacing, ReadingsBar } from '../area/plugin-area.tsx';
 import { complicationRow, meterOf, sizeMark } from '../area/plugin-area.ts';
 import { SwatchStrip } from '../../colour/swatch-strip/swatch-strip.tsx';
 import { openSheets } from '../../components/sheet/sheet-stack';
-import { GOAL_MAX, GOAL_MIN, STUCK_SCALE, fieldRole, fieldToFront, goalOf, needsLine, orderHint, previewSize, rowsHelp, settledGoal, showsInOrder, usePluginEditor, useStickyFit, useStuck, whichOneHelp } from './plugin-editor.ts';
+import { GOAL_MAX, GOAL_MIN, STUCK_SCALE, fieldRole, fieldToFront, goalOf, needsLine, orderHint, previewSize, rowsHelp, settledGoal, showsInOrder, usePluginEditor, useStickyFit, useStuck, WHICH_ONE_HELP } from './plugin-editor.ts';
 import type { LeaveCheck } from '../../components/page/page.ts';
 import { SHORT_QUERY, useMedia } from '../../wide';
 import './plugin-editor.scss';
@@ -392,7 +392,7 @@ export function PluginEditor({ leave }: Props) {
                   )}
                   {/* one hint for every Which One the plugin offers, above the first of them */}
                   {plugin.sources.some((source) => editor.multiple(plugin, source)) && (
-                    <p class="plugin-editor-help plugin-editor-order">{whichOneHelp(plugin.uuid)}</p>
+                    <p class="plugin-editor-help plugin-editor-order">{WHICH_ONE_HELP}</p>
                   )}
                   {plugin.sources.map((source) =>
                     editor.multiple(plugin, source)
@@ -457,7 +457,7 @@ export function PluginEditor({ leave }: Props) {
   // on gives back the header the draft had as it went off, or else the one this size has saved, so off and on
   // again in one visit changes nothing. a size with neither takes the one Header On gives on the placed panel sheet
   const toggleHeader = () => {
-    const saved = ports.library(face).find((panel) => panel.id === draft.id);
+    const saved = face.library.find((panel) => panel.id === draft.id);
     const editing = page.editing as string;
 
     if (headerOn) {

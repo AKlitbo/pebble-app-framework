@@ -119,7 +119,7 @@ function parsed(raw: string | null | undefined): Record<string, unknown> {
  * @param codes The face's setups.
  * @return The library, always with `codes.count` rows.
  */
-export function readLibrary<L>(raw: string | null | undefined, codes: SetupCodes<L>): SetupLibrary {
+function readLibrary<L>(raw: string | null | undefined, codes: SetupCodes<L>): SetupLibrary {
   const saved = parsed(raw);
   const library = emptyLibrary(codes.count);
   const rows: unknown[] = Array.isArray(saved.setups) ? saved.setups : [];
@@ -147,7 +147,7 @@ export function readLibrary<L>(raw: string | null | undefined, codes: SetupCodes
  * @param library The library as `readLibrary` read it from the same text.
  * @return The Day row, or ROLE_NONE when the text names no row that holds a setup.
  */
-export function readDay(raw: string | null | undefined, library: SetupLibrary): number {
+function readDay(raw: string | null | undefined, library: SetupLibrary): number {
   const saved = parsed(raw);
 
   return saved.v === LIBRARY_VERSION_DAY ? setupRow(saved.day, library.setups) : ROLE_NONE;
@@ -179,7 +179,7 @@ export function writeLibraryWithDay(library: SetupLibrary, day: number): string 
  * @param codes The face's setups.
  * @return The library, with the rows brought back when it was empty.
  */
-export function rebuildFromCodes<L>(library: SetupLibrary, night: string, quiet: string, codes: SetupCodes<L>): SetupLibrary {
+function rebuildFromCodes<L>(library: SetupLibrary, night: string, quiet: string, codes: SetupCodes<L>): SetupLibrary {
   const empty = library.setups.every((entry) => !entry);
 
   if (!empty) {
@@ -215,12 +215,44 @@ export function rebuildFromCodes<L>(library: SetupLibrary, night: string, quiet:
  * @param codes The face's setups.
  * @return One setup a row, null for an empty one.
  */
-export function setupsOf<L>(library: SetupLibrary, codes: SetupCodes<L>): (SavedSetup<L> | null)[] {
+function setupsOf<L>(library: SetupLibrary, codes: SetupCodes<L>): (SavedSetup<L> | null)[] {
   return library.setups.map((entry) => {
     const look = entry ? codes.decode(entry.code) : null;
 
     return entry && look !== null ? { name: entry.name, look } : null;
   });
+}
+
+/** A face's setups and jobs as `readSetups` reads them from the saved library. */
+export interface ReadSetups<L> {
+  /** One setup a row, null for an empty one. */
+  setups: (SavedSetup<L> | null)[];
+  /** The Day row a version 2 library names, or ROLE_NONE. A library brought back from the codes names none. */
+  day: number;
+  night: number;
+  quiet: number;
+}
+
+/**
+ * Reads a face's setups and the rows its jobs name from the saved library, repairing anything wrong, and brings
+ * back a row for each job's code the watch still wears when the library itself was lost.
+ *
+ * A first run, a value never saved, and a damaged one all land here, so this never throws. A row whose code does
+ * not read is emptied, a name is cut to its limit, and a job naming an empty row goes back to none. A library from
+ * a later version is read the same way, keeping what it understands. The Day row is the one a version 2 library
+ * names. A version 1 library names none, and neither does a version 2 one a version 1 page wrote back.
+ *
+ * @param raw The saved text.
+ * @param night The Night job's code as the watch holds it.
+ * @param quiet The Quiet Time job's code.
+ * @param codes The face's setups.
+ * @return The setups, always `codes.count` of them, and the rows the jobs name.
+ */
+export function readSetups<L>(raw: string | null | undefined, night: string, quiet: string, codes: SetupCodes<L>): ReadSetups<L> {
+  const read = readLibrary(raw, codes);
+  const library = rebuildFromCodes(read, night, quiet, codes);
+
+  return { setups: setupsOf(library, codes), day: readDay(raw, read), night: library.night, quiet: library.quiet };
 }
 
 /**

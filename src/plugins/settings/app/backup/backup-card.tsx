@@ -14,7 +14,7 @@ type Card = ReturnType<typeof useBackupCard>;
 /**
  * The card, and its import sheet while it is open.
  *
- * @param props The face a backup belongs to, its groups, and the most bytes a backup takes.
+ * @param props The face a backup belongs to and its groups.
  * @return The card.
  */
 export function BackupCard<F>(props: CardSetup<F>) {

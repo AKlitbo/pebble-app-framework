@@ -11,7 +11,7 @@ import { byteLength } from '../../../../ts/pkjs/wire';
 import { newPanelId } from './model';
 import type { LibraryPanel } from './plugin-view';
 import { withControls } from './ports';
-import type { PluginPorts } from './ports';
+import type { PluginFace, PluginPorts } from './ports';
 
 /** What a settings backup pasted where panels go is told, naming where it does go. */
 export const BACKUP_NOT_PANELS = 'This is a settings backup, not plugin panels. Import it with Import Settings on the Settings page.';
@@ -23,7 +23,7 @@ interface Refused {
 }
 
 /** The ports the import reads: the sizes the face takes and the look controls it turns off. */
-type ImportPorts = Pick<PluginPorts<unknown, unknown, unknown, unknown>, 'sizes' | 'controls'>;
+type ImportPorts = Pick<PluginPorts<PluginFace, unknown, unknown, unknown>, 'sizes' | 'controls'>;
 
 /**
  * A panels export without the panels at a size the face does not take, each refused with the sizes it does.

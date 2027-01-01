@@ -19,6 +19,24 @@ import type { PanelCatalogue, PanelColours, PanelDef, PanelSize, SlotAssignment 
 import type { LibraryPanel, PanelTile, PanelView, ReadingChars } from './plugin-view';
 import type { PluginPageState, PluginToast } from './page-state';
 
+/**
+ * The fields of a face's part the plugin pages read for themselves: the Plugin panel library, and which look does
+ * the Day, Night, and Quiet Time jobs, -1 for none.
+ */
+export interface PluginFace {
+  library: LibraryPanel[];
+  day: number;
+  night: number;
+  quiet: number;
+}
+
+/**
+ * The library changes the plugin pages make themselves: saving a panel into the library, deleting one from the
+ * library and from every look, and copying one. A face's change list includes these, and its model answers them,
+ * as with `savePanel`, `deletePanel`, and `duplicatePanel` from `library-edits.ts`.
+ */
+export type LibraryChange = { type: 'savePanel'; panel: LibraryPanel } | { type: 'deletePanel'; id: string } | { type: 'duplicatePanel'; id: string };
+
 /** Which tab the Plugins & Complications page shows. */
 export type AreaTab = 'complications' | 'plugins';
 
@@ -117,7 +135,7 @@ export interface PluginPage<S, P> {
 /** The actions the plugin pages send, which the face's store answers with the shell's. */
 export type PluginAction<S, C = unknown> =
   /** One of the face's changes with the line its toast says, for a change whose model says nothing. */
-  | { type: 'change'; change: C; note: string }
+  | { type: 'change'; change: C | LibraryChange; note: string }
   | { type: 'edit'; id: string | null; /** For a new plugin panel, the open spot it was started from. */ at?: S }
   | { type: 'areaTab'; tab: AreaTab; focus?: string }
   /** Closes the picker. back takes a swap's picker back onto the sheet of the panel it was swapping. */
@@ -130,10 +148,11 @@ export type PluginAction<S, C = unknown> =
  * The face's answers to the plugin pages, as plain functions over its part of the Doc where it can, so specs run
  * them with no page.
  *
- * `F` is the face's part of the Doc, `C` one of its changes, `S` where a panel goes on a look, and `P` where the
- * picker was opened.
+ * `F` is the face's part of the Doc, which holds the library and the jobs as `PluginFace` names them, `C` one of
+ * its changes, which include every `LibraryChange`, `S` where a panel goes on a look, and `P` where the picker was
+ * opened.
  */
-export interface PluginPorts<F, C, S, P> {
+export interface PluginPorts<F extends PluginFace, C, S, P> {
   /**
    * The sizes a panel comes in, in the order the face's tabs show them, with the name the face gives each. `span`
    * is the grid the page writes beside the name, for a face whose size keys do not match the cells a panel covers
@@ -155,8 +174,6 @@ export interface PluginPorts<F, C, S, P> {
    */
   controls?: PanelControls;
 
-  /** The Plugin panel library. */
-  library(face: F): LibraryPanel[];
   /** Every look's placed Plugin panels by library id, in the face's order of looks. */
   layouts(face: F): string[][];
   /**
@@ -166,8 +183,6 @@ export interface PluginPorts<F, C, S, P> {
   noun?: Noun;
   /** A look's name in the pages' words, such as Night or Layout 2. */
   layoutName(face: F, index: number): string;
-  /** Which look does the Day, Night, and Quiet Time jobs, -1 for none. */
-  jobs(face: F): { day: number; night: number; quiet: number };
 
   /** The first spot a size fits on a look, which is where a tap places a panel, or null for none. */
   firstSpot(face: F, layout: number, size: PanelSize): S | null;
@@ -179,21 +194,15 @@ export interface PluginPorts<F, C, S, P> {
   sizeNote(face: F, panel: PanelDef): string;
 
   /** Makes one change, the way the store will, so the editor can see what Done would keep. */
-  apply(face: F, change: C): { face: F; note?: string };
+  apply(face: F, change: C | LibraryChange): { face: F; note?: string };
   /** What a save of the part would take from the watch's readings, and why it would be refused, or null. */
   write(face: F, last?: SlotAssignment | null): { readings: number; refused: string | null };
-  /** The change that saves a panel into the library. */
-  savePanel(panel: LibraryPanel): C;
   /** The change that saves a new panel and places it at a spot, as one undo step. */
   savePlace(panel: LibraryPanel, layout: number, at: S): C;
   /** The change that places a panel or a complication at the first free spot, with the toast's line. */
   add(layout: number, tile: PanelTile, note: string): C;
   /** The change that takes a library panel off one look, or null when the look does not place it. */
   takeOff(face: F, layout: number, panel: string): C | null;
-  /** The change that deletes a library panel from the library and from every look. */
-  deletePanel(id: string): C;
-  /** The change that copies a library panel. */
-  duplicatePanel(id: string): C;
 
   /**
    * How many fields after the first the face draws, for a panel at its size and style: the caption lines under Big
@@ -223,7 +232,7 @@ export interface PluginPorts<F, C, S, P> {
  * @param ports The face's answers.
  * @return The picker's answers.
  */
-export function pickerOf<F, C, S, P>(ports: PluginPorts<F, C, S, P>): PickerPorts<F, C, P> {
+export function pickerOf<F extends PluginFace, C, S, P>(ports: PluginPorts<F, C, S, P>): PickerPorts<F, C, P> {
   if (!ports.picker) {
     throw new Error('PickSheet needs picker on the face\'s PluginPorts');
   }
@@ -232,7 +241,7 @@ export function pickerOf<F, C, S, P>(ports: PluginPorts<F, C, S, P>): PickerPort
 }
 
 /** What the plugin pages read from the face's store. */
-export interface PluginStore<F = unknown, C = unknown, S = unknown, P = unknown> {
+export interface PluginStore<F extends PluginFace = PluginFace, C = unknown, S = unknown, P = unknown> {
   ports: PluginPorts<F, C, S, P>;
   /** The face's part of the Doc as it stands. */
   face: F;
@@ -247,14 +256,14 @@ export interface PluginStore<F = unknown, C = unknown, S = unknown, P = unknown>
   readPlugin(uuid: string): Promise<void>;
   dispatch(action: PluginAction<S, C>): void;
   /** Makes one of the face's changes as one undo step. */
-  change(change: C): void;
+  change(change: C | LibraryChange): void;
 }
 
 /**
  * The part of a face's shell store `pluginStoreOf` reads: the Doc, the page state with the plugin pages' fields,
  * and what the shell keeps for every face.
  */
-export interface PluginShell<F, C, S, P> {
+export interface PluginShell<F extends PluginFace, C, S, P> {
   doc: { face: F };
   state: PluginPageState<NoInfer<S>, NoInfer<P>> & { open: number; toast: Pick<PluginToast<unknown>, 'editorUndo'> | null };
   host: Host;
@@ -263,7 +272,7 @@ export interface PluginShell<F, C, S, P> {
   written: Written;
   readPlugin: (uuid: string) => Promise<void>;
   dispatch: (action: PluginAction<NoInfer<S>, NoInfer<C>>) => void;
-  change: (change: NoInfer<C>) => void;
+  change: (change: NoInfer<C> | LibraryChange) => void;
 }
 
 /**
@@ -276,7 +285,7 @@ export interface PluginShell<F, C, S, P> {
  *   pages work out from it stay put.
  * @return The plugin pages' store.
  */
-export function pluginStoreOf<F, C, S, P>(store: PluginShell<F, C, S, P>, ports: PluginPorts<F, C, S, P>, noPick: NoInfer<P>): PluginStore<F, C, S, P> {
+export function pluginStoreOf<F extends PluginFace, C, S, P>(store: PluginShell<F, C, S, P>, ports: PluginPorts<F, C, S, P>, noPick: NoInfer<P>): PluginStore<F, C, S, P> {
   const { state } = store;
 
   return {
@@ -331,7 +340,7 @@ const LOOK_NOUN: Noun = { one: 'Layout', many: 'Layouts' };
  * @param ports The face's answers, for its noun.
  * @return The words.
  */
-export function onThisLook(ports: Pick<PluginPorts<unknown, unknown, unknown, unknown>, 'noun'>): string {
+export function onThisLook(ports: Pick<PluginPorts<PluginFace, unknown, unknown, unknown>, 'noun'>): string {
   return 'on this ' + (ports.noun || LOOK_NOUN).one.toLowerCase();
 }
 

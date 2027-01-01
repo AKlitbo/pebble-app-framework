@@ -7,7 +7,6 @@
 
 import { useEffect, useRef } from 'preact/hooks';
 import type { RefObject } from 'preact';
-import type { ShellAction, ShellState } from '../../store/shell';
 import { openSheets } from '../sheet/sheet-stack';
 
 /**
@@ -54,28 +53,6 @@ export function pageDepth(page: boolean, covered: boolean, overPage: boolean, ho
   }
 
   return homeOver ? 2 : 1;
-}
-
-/**
- * What a tap on a tab of the bottom bar does on a face with nothing of its own to close first. An open sheet
- * closes, then the tab's page opens. A tap on the tab already showing does nothing.
- *
- * @param state Where the wearer is.
- * @param to The tab's page, or null for home.
- * @return The actions to send, in order.
- */
-export function tabActions<F, C>(state: Pick<ShellState<F, C>, 'page' | 'sheet'>, to: string | null): ShellAction<F, C>[] {
-  const actions: ShellAction<F, C>[] = [];
-
-  if (state.sheet) {
-    actions.push({ type: 'sheet', sheet: null });
-  }
-
-  if (state.page !== to) {
-    actions.push({ type: 'page', page: to });
-  }
-
-  return actions;
 }
 
 /**

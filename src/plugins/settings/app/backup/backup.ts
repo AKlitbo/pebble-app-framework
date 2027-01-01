@@ -39,6 +39,15 @@ export const BACKUP_VERSION = 1;
 /** The group every row no face group names files under. */
 export const SETTINGS_GROUP = 'settings';
 
+/**
+ * The keys the Plugin panel library, where each reading sits on this watch, and the panels kept for a reinstall are
+ * saved under, the same as `numbered-panels.ts` names them. They are written out here, since the shell keeps off
+ * the plugin pages.
+ */
+const LIBRARY_KEY = 'READINGS_PANEL_LIBRARY';
+const PANELS_KEY = 'READINGS_PANELS';
+const KEPT_KEY = 'READINGS_PANELS_KEPT';
+
 /** Where a backup was made. */
 export type BackupFrom = 'phone' | 'browser';
 
@@ -79,10 +88,13 @@ export interface BackupGroup<F> {
   keys: string[];
   /** The ids of the page's sections whose rows file under this group rather than Settings. */
   sections: string[];
-  /** Keys laid over the read when the backup holds this group, such as a handout its panels make stale. */
-  clears?: Record<string, SettingValue>;
-  /** Whether taking it brings the face's own panels, which starts a fresh readings handout. */
-  fresh?: boolean;
+  /**
+   * For the group that holds the Plugin panel library: the key the face's looks are saved under, since they name
+   * the library's panels by watch number. The backup then files the library under the group and turns away looks
+   * that came without it or with one that cannot go in. Taking the group starts a fresh readings handout from the
+   * backup's own numbers, and plugin panels pasted where a backup goes are told where they belong.
+   */
+  library?: { looks: string };
   /**
    * The summary's line for the group.
    *
@@ -108,30 +120,17 @@ export interface BackupModel<F> {
   local: string[];
   /** What a backup holds, as the card says it, such as "every layout, colour, and setting". */
   holds: string;
-  /** Why Export waits while a save is refused, ahead of the reason, such as "Export waits until your layouts can save." */
-  waits: string;
+  /** What the face calls a look, for the line saying why Export waits and the library group's refusals. */
+  noun: Noun;
   /**
-   * A format the face's own exports carry, such as plugin panels, so text in it pasted here is told where it
-   * goes rather than called no backup.
-   */
-  otherFormat?: { format: string; words: string };
-  /**
-   * Why one group's values cannot go in at all, which turns the whole backup away, or null when they can.
+   * Why one group's values cannot go in at all, which turns the whole backup away, or null when they can. The
+   * library group's own checks run after it.
    *
    * @param group The group's id.
    * @param values Its values.
    * @return The refusal, or null.
    */
   refuse?(group: string, values: Record<string, SettingValue>): string | null;
-  /**
-   * A value as the file keeps it, for a face key that holds something of this phone's. The Plugin panel library
-   * needs none, since the backup takes each complication's pick stamp off it already.
-   *
-   * @param key The key.
-   * @param value The value as the save writes it.
-   * @return The value to keep.
-   */
-  exportValue?(key: string, value: SettingValue): SettingValue;
   /**
    * Whether a value can go in for a key the face reads itself, such as a colour string, or undefined to leave
    * it to the key's row.
@@ -152,19 +151,20 @@ export interface BackupModel<F> {
    * @return The Doc, and a note for each group on what was left out.
    */
   read?(values: Record<string, unknown>, page: Page, platform: string, catalogue: PanelCatalogue | null): { doc: Doc<F>; notes: Record<string, string> };
-  /**
-   * What a Doc saves, so an import that changes nothing pushes no undo step. Left out, it is what a save
-   * writes through the face's model.
-   *
-   * @param doc The Doc.
-   * @param last The handout the next save starts from.
-   * @return The values by key.
-   */
-  write?(doc: Doc<F>, last: SlotAssignment | null): Record<string, SettingValue>;
 }
 
-/** A face's backup with the read and the write an import runs. */
-export type FullBackup<F> = BackupModel<F> & Required<Pick<BackupModel<F>, 'read' | 'write'>>;
+/** A face's backup with the read an import runs, and the write it compares Docs by. */
+export type FullBackup<F> = BackupModel<F> &
+  Required<Pick<BackupModel<F>, 'read'>> & {
+    /**
+     * What a Doc saves, through the face's model, so an import that changes nothing pushes no undo step.
+     *
+     * @param doc The Doc.
+     * @param last The handout the next save starts from.
+     * @return The values by key.
+     */
+    write(doc: Doc<F>, last: SlotAssignment | null): Record<string, SettingValue>;
+  };
 
 /** What a backup's read and write fall back on: the face's own model. */
 export interface BackupFace<F> {
@@ -173,9 +173,9 @@ export interface BackupFace<F> {
 }
 
 /**
- * A face's backup with the read and the write it leaves out taken from its model. The read opens the values
- * as the page opens the phone's, with the opening line as the first group's note, and the write is what a
- * save writes.
+ * A face's backup with the write taken from its model, and the read too when it leaves its own out. The read
+ * opens the values as the page opens the phone's, with the opening line as the first group's note, and the
+ * write is what a save writes.
  *
  * @param backup The face's backup.
  * @param model The face's model.
@@ -189,7 +189,7 @@ export function backupWith<F>(backup: BackupModel<F>, model: BackupFace<F>): Ful
     return { doc: { settings: readSettings(page, values), face: opened.face }, notes: first && opened.toast ? { [first.id]: opened.toast.text } : {} };
   };
 
-  return { ...backup, read: backup.read || read, write: backup.write || ((doc, last) => writeDoc(model, doc, last).values) };
+  return { ...backup, read: backup.read || read, write: (doc, last) => writeDoc(model, doc, last).values };
 }
 
 /** A group as the backup files it: an id, the words the card shows, and the keys it holds on this page. */
@@ -220,7 +220,7 @@ export function filedGroups<F>(model: Pick<BackupModel<F>, 'groups' | 'local'>, 
   const named = model.groups.flatMap((group) => group.sections);
 
   return [
-    ...model.groups.map((group) => ({ id: group.id, label: group.label, keys: unique([...group.keys, ...rowKeys((id) => group.sections.includes(id))]) })),
+    ...model.groups.map((group) => ({ id: group.id, label: group.label, keys: unique([...group.keys, ...(group.library ? [LIBRARY_KEY] : []), ...rowKeys((id) => group.sections.includes(id))]) })),
     { id: SETTINGS_GROUP, label: 'Settings', keys: unique(rowKeys((id) => !named.includes(id))) },
   ];
 }
@@ -235,9 +235,6 @@ export interface ExportInput {
   /** Where the backup is made, the browser for a host with no phone behind it. Left out, the phone. */
   from?: BackupFrom;
 }
-
-/** The key the Plugin panel library is saved under. */
-const LIBRARY_KEY = 'READINGS_PANEL_LIBRARY';
 
 /**
  * The library's text with each complication panel's pick stamp taken off, since a stamp names a pick on the
@@ -278,7 +275,7 @@ function libraryWithoutStamps(value: SettingValue): SettingValue {
  * @param input The face, the page, the watch, and the values.
  * @return The file.
  */
-export function makeBackup<F>(model: Pick<BackupModel<F>, 'groups' | 'local' | 'exportValue'>, input: ExportInput): BackupFile {
+export function makeBackup<F>(model: Pick<BackupModel<F>, 'groups' | 'local'>, input: ExportInput): BackupFile {
   const groups: BackupFile['groups'] = {};
 
   filedGroups(model, input.page).forEach((group) => {
@@ -291,9 +288,7 @@ export function makeBackup<F>(model: Pick<BackupModel<F>, 'groups' | 'local' | '
         return;
       }
 
-      const kept = model.exportValue ? model.exportValue(key, value) : value;
-
-      values[key] = key === LIBRARY_KEY ? libraryWithoutStamps(kept) : kept;
+      values[key] = key === LIBRARY_KEY ? libraryWithoutStamps(value) : value;
     });
 
     groups[group.id] = values;
@@ -309,7 +304,7 @@ export function makeBackup<F>(model: Pick<BackupModel<F>, 'groups' | 'local' | '
  * @param input The face, the page, the watch, and the values.
  * @return The text.
  */
-export function exportBackup<F>(model: Pick<BackupModel<F>, 'groups' | 'local' | 'exportValue'>, input: ExportInput): string {
+export function exportBackup<F>(model: Pick<BackupModel<F>, 'groups' | 'local'>, input: ExportInput): string {
   return JSON.stringify(makeBackup(model, input));
 }
 
@@ -338,8 +333,8 @@ function readGroup(value: unknown): Record<string, SettingValue> | null {
 
 /**
  * Reads a pasted backup, or turns it away whole: text past the most bytes a backup takes, text that is not a
- * backup, a newer format, another face's backup, or a group the face refuses. Each refusal says why and what
- * to do.
+ * backup, a newer format, another face's backup, a group the face refuses, or a library group whose Plugin
+ * panel library cannot go in. Each refusal says why and what to do.
  *
  * The text is read with JSON.parse and never run. A value no setting can hold, such as a list, is dropped, and
  * planImport checks the rest against each setting's row.
@@ -350,7 +345,7 @@ function readGroup(value: unknown): Record<string, SettingValue> | null {
  * @param most The most bytes a backup can run to.
  * @return The file, or why it was refused.
  */
-export function readBackup<F>(model: Pick<BackupModel<F>, 'groups' | 'otherFormat' | 'refuse'>, text: string, app: BackupApp, most: number): ReadResult {
+export function readBackup<F>(model: Pick<BackupModel<F>, 'groups' | 'noun' | 'refuse'>, text: string, app: BackupApp, most: number): ReadResult {
   let parsed: Record<string, unknown>;
 
   if (byteLength(text) > most) {
@@ -363,8 +358,8 @@ export function readBackup<F>(model: Pick<BackupModel<F>, 'groups' | 'otherForma
     return { error: NOT_A_BACKUP };
   }
 
-  if (parsed && typeof parsed === 'object' && model.otherFormat && parsed.format === model.otherFormat.format) {
-    return { error: model.otherFormat.words };
+  if (parsed && typeof parsed === 'object' && parsed.format === PANELS_FORMAT && model.groups.some((group) => group.library)) {
+    return { error: PANELS_NOT_A_BACKUP };
   }
 
   if (!parsed || typeof parsed !== 'object' || parsed.format !== BACKUP_FORMAT || typeof parsed.version !== 'number') {
@@ -405,10 +400,14 @@ export function readBackup<F>(model: Pick<BackupModel<F>, 'groups' | 'otherForma
   }
 
   for (const group of ids) {
-    const refused = groups[group] && model.refuse ? model.refuse(group, groups[group]) : null;
+    const values = groups[group];
+    const own = model.groups.find((each) => each.id === group);
+    const refused = values && model.refuse ? model.refuse(group, values) : null;
+    // the looks name the library's panels by watch number, so looks without it would name this phone's panels
+    const library = values && own && own.library ? libraryError({ name: app.name, library: values[LIBRARY_KEY], looks: { noun: model.noun, held: values[own.library.looks] !== undefined } }) : null;
 
-    if (refused) {
-      return { error: refused };
+    if (refused || library) {
+      return { error: (refused || library) as string };
     }
   }
 
@@ -424,7 +423,7 @@ export function readBackup<F>(model: Pick<BackupModel<F>, 'groups' | 'otherForma
   };
 }
 
-/** The words for plugin panels pasted where a backup goes, for a face's `otherFormat`. */
+/** The words for plugin panels pasted where a backup goes, on a face whose backup holds the library. */
 export const PANELS_NOT_A_BACKUP = 'This is plugin panels, not a settings backup. Import them with Import Panels on the Plugins page.';
 
 /**
@@ -457,9 +456,9 @@ export interface LibraryCheck {
 }
 
 /**
- * Why the Plugin panel library in a backup's group cannot go in, or null when it can, for a face's `refuse`.
- * A library past what one holds, one that does not read, one from a newer face, and one with two panels under
- * one id are turned away, so the whole backup is.
+ * Why the Plugin panel library in a backup's group cannot go in, or null when it can, which the read asks of the
+ * group a face marks with `library`. A library past what one holds, one that does not read, one from a newer
+ * face, and one with two panels under one id are turned away, so the whole backup is.
  *
  * @param check The face's name, the library's text, and the looks that go with it.
  * @return The refusal, or null.
@@ -711,9 +710,11 @@ export function planImport<F>(model: FullBackup<F>, input: PlanInput<F>, file: B
     });
   });
 
+  // an imported panel id can name a different panel on this phone, so the read takes each panel's watch number
+  // from the backup's own library rather than this phone's handout
   model.groups.forEach((group) => {
-    if (has(group.id) && group.clears) {
-      Object.assign(merged, group.clears);
+    if (has(group.id) && group.library) {
+      Object.assign(merged, { [PANELS_KEY]: '', [KEPT_KEY]: '' });
     }
   });
 
@@ -813,14 +814,14 @@ function sameValues(first: Record<string, SettingValue>, second: Record<string, 
 }
 
 /**
- * Whether taking these groups brings the face's own panels, which starts a fresh readings handout.
+ * Whether taking these groups brings the Plugin panel library, which starts a fresh readings handout.
  *
  * @param model The face's backup.
  * @param picked The groups taken.
  * @return True when one of them does.
  */
 export function takesFresh<F>(model: Pick<BackupModel<F>, 'groups'>, picked: string[]): boolean {
-  return model.groups.some((group) => group.fresh && picked.includes(group.id));
+  return model.groups.some((group) => group.library && picked.includes(group.id));
 }
 
 /**

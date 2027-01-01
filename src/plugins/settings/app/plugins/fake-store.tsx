@@ -14,7 +14,7 @@ import type { PanelCatalogue } from '../../../../ts/readings/plugin-panels';
 import type { Host } from '../host/host';
 import { makeShellReducer, startShell } from '../store/shell';
 import type { ShellAction, ShellState } from '../store/shell';
-import { FAKE_MODEL, FAKE_RULES, fakePorts, fakeWrite } from './fake-face';
+import { FAKE_MODEL, fakePorts, fakeWrite } from './fake-face';
 import type { FakeChange, FakeFace, FakePickAt } from './fake-face';
 import { editorGone, pluginCanStep, pluginPageAfter, reducePluginPage, startPluginPage } from './page-state';
 import type { PluginPageAction, PluginPageState, PluginToast } from './page-state';
@@ -32,7 +32,7 @@ export type FakeAction = ShellAction<FakeFace, FakeChange> | PluginPageAction<nu
 const reduceShell = makeShellReducer<FakeFace, FakeChange, PluginToast<FakeChange>, FakeState, PluginPageAction<number, FakePickAt>>(FAKE_MODEL, {
   reduce: reducePluginPage,
   canStep: pluginCanStep,
-  after: (next, before, action) => pluginPageAfter(next, before, action, FAKE_RULES),
+  after: (next, before, action) => pluginPageAfter(next, before, action),
 });
 
 /**

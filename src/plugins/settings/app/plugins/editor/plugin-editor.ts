@@ -17,7 +17,7 @@ import type { LibraryPanel } from '../plugin-view';
 import { fitBox } from '../fit-box';
 import { budgetOf } from '../budget';
 import { PLUGINS_PAGE, usePlugins, withControls } from '../ports';
-import type { PanelControls, PluginPorts } from '../ports';
+import type { PanelControls, PluginFace, PluginPorts } from '../ports';
 import type { Written } from '../../types';
 import type { AppStore } from '../../host/host';
 import { POSITIONS, isMultiple, positionName } from '../store-names';
@@ -676,22 +676,8 @@ export function shrinkNote(owner: { sizes: readonly { key: string; label: string
   return 'Dropped ' + joinNames(dropped) + ' to fit ' + size + (switched ? ', and switched to Big Value.' : '.');
 }
 
-// Stocks + Crypto's uuid, the one plugin whose ids the wearer is likely to know, so the Which One hint can give
-// its ticker as the example
-const STOCKS_CRYPTO_UUID = '77e6eeb3-340a-46f8-ba39-5e2000b6fce3';
-
-/**
- * The hint over a plugin's Which One choices. Only Stocks + Crypto gets the ticker as an example, since its ids
- * are tickers the wearer already knows and every other plugin's ids are its own.
- *
- * @param uuid The plugin's uuid.
- * @return The hint.
- */
-export function whichOneHelp(uuid: string): string {
-  const base = "Which One picks by position, which follows the plugin's own order on your phone, or By Id, the sure way when you know the id the plugin gives it";
-
-  return uuid.toLowerCase() === STOCKS_CRYPTO_UUID ? base + ', such as the ticker, ETH-USD, for Stocks + Crypto.' : base + '.';
-}
+/** The hint over a plugin's Which One choices. */
+export const WHICH_ONE_HELP = "Which One picks by position, which follows the plugin's own order on your phone, or By Id, the sure way when you know the id the plugin gives it.";
 
 /**
  * What Done would save: the draft as the library would take it, a new one with an id taken now, and why
@@ -705,9 +691,9 @@ export function whichOneHelp(uuid: string): string {
  * @param last Where the last save put each reading, which the store's own save hands out from too.
  * @return The panel to save, the part it would make, and every reason it cannot be saved.
  */
-export function saveOf<F, C, S, P>(ports: PluginPorts<F, C, S, P>, face: F, draft: PanelDef, reasons: string[], last: SlotAssignment | null = null): { panel: PanelDef; next: F; note?: string; reasons: string[] } {
-  const panel = draft.id ? draft : { ...draft, id: newPanelId(ports.library(face)) };
-  const outcome = ports.apply(face, ports.savePanel(panel));
+export function saveOf<F extends PluginFace, C, S, P>(ports: PluginPorts<F, C, S, P>, face: F, draft: PanelDef, reasons: string[], last: SlotAssignment | null = null): { panel: PanelDef; next: F; note?: string; reasons: string[] } {
+  const panel = draft.id ? draft : { ...draft, id: newPanelId(face.library) };
+  const outcome = ports.apply(face, { type: 'savePanel', panel });
   // past the face's own budget counts as over too. a part already over may still save a change that takes no
   // more readings, such as a rename, but never one that takes more
   const before = ports.write(face, last);
@@ -722,7 +708,7 @@ export function saveOf<F, C, S, P>(ports: PluginPorts<F, C, S, P>, face: F, draf
  * Where Save & Place puts a new panel of a size: the spot it was started from while the size fits there, or the
  * first free one. A spot is whatever the face counts places by, a number among them, so only null means none.
  */
-function placeFor<F, C, S, P>(ports: PluginPorts<F, C, S, P>, face: F, layout: number, at: S | null, size: PanelSize): S | null {
+function placeFor<F extends PluginFace, C, S, P>(ports: PluginPorts<F, C, S, P>, face: F, layout: number, at: S | null, size: PanelSize): S | null {
   const tapped = at === null ? null : ports.spotFor(face, layout, at, size);
 
   return tapped !== null ? tapped : ports.firstSpot(face, layout, size);
@@ -742,14 +728,14 @@ function placeFor<F, C, S, P>(ports: PluginPorts<F, C, S, P>, face: F, layout: n
  * @param at The open spot it was started from, or null for one started on the Plugins page.
  * @return The change that saves and places it, or why it can only be saved.
  */
-export function savePlaceOf<F, C, S, P>(ports: PluginPorts<F, C, S, P>, face: F, written: Written, layout: number, panel: PanelDef, at: S | null): { change: C; reason?: undefined } | { change?: undefined; reason: string } {
+export function savePlaceOf<F extends PluginFace, C, S, P>(ports: PluginPorts<F, C, S, P>, face: F, written: Written, layout: number, panel: PanelDef, at: S | null): { change: C; reason?: undefined } | { change?: undefined; reason: string } {
   const spot = placeFor(ports, face, layout, at, panel.size);
 
   if (spot === null) {
     return { reason: ports.noRoom(panel.size) };
   }
 
-  const reason = tileReason(panel, budgetOf(ports.library(face), ports.layouts(face), written.readings));
+  const reason = tileReason(panel, budgetOf(face.library, ports.layouts(face), written.readings));
 
   if (reason) {
     return { reason };
@@ -992,7 +978,7 @@ export function settledGoal(text: string, before: number): number {
  */
 export function usePluginEditor() {
   const { ports, face, page, catalogue, assignment, written, dispatch, change, readPlugin, host } = usePlugins();
-  const library = ports.library(face);
+  const library = face.library;
   // a host with no phone lists the store's plugins, which have nothing to read
   const appStore = host.appStore;
   const id = page.editing as string;
@@ -1081,9 +1067,9 @@ export function usePluginEditor() {
     }
 
     if (line) {
-      dispatch({ type: 'change', change: ports.savePanel(save.panel), note: line });
+      dispatch({ type: 'change', change: { type: 'savePanel', panel: save.panel }, note: line });
     } else {
-      change(ports.savePanel(save.panel));
+      change({ type: 'savePanel', panel: save.panel });
     }
 
     // back on the tab it came from with its card tinted, where Place it is one tap away
@@ -1406,12 +1392,12 @@ export function usePluginEditor() {
     remove: (): boolean => {
       if (known && draft.complication !== undefined) {
         dispatch({ type: 'edit', id: variationEditId(library.filter((panel) => panel.id !== draft.id), draft.complication, draft.size) });
-        change(ports.deletePanel(draft.id as string));
+        change({ type: 'deletePanel', id: draft.id as string });
         return true;
       }
 
       if (known) {
-        change(ports.deletePanel(draft.id as string));
+        change({ type: 'deletePanel', id: draft.id as string });
       }
 
       close();
@@ -1420,7 +1406,7 @@ export function usePluginEditor() {
     // the saved panel is copied, as on the Clay page, so a draft that has not passed its checks never goes in
     duplicate: () => {
       if (known) {
-        change(ports.duplicatePanel(draft.id as string));
+        change({ type: 'duplicatePanel', id: draft.id as string });
       }
     },
     exportIt: () => dispatch({ type: 'sheet', sheet: 'export', exportText: exportPanels(withoutStamps([draft])) }),

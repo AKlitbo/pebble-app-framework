@@ -10,7 +10,7 @@ import type { PanelCatalogue } from '../../../../ts/readings/plugin-panels';
 import { unplacedPicks } from './budget';
 import type { PluginPageState } from './page-state';
 import { PLUGINS_PAGE } from './ports';
-import type { PluginPorts } from './ports';
+import type { PluginFace, PluginPorts } from './ports';
 
 /**
  * The complications picked in the Pebble app that nothing on a look follows yet, while the look has room for
@@ -18,17 +18,17 @@ import type { PluginPorts } from './ports';
  * and the count waits until a panel comes off rather than asking for what the page would refuse.
  *
  * @param ports The face's answers, for its sizes, its free spots, and the panels each look places.
- * @param face The face's part of the Doc.
+ * @param face The face's part of the Doc, for its library.
  * @param layout The look.
  * @param catalogue The phone's picks.
  * @return The complication numbers, the first first, or none while the look is full.
  */
-export function waitingPicks<F>(ports: Pick<PluginPorts<F, unknown, unknown, unknown>, 'sizes' | 'firstSpot' | 'library' | 'layouts'>, face: F, layout: number, catalogue: PanelCatalogue): number[] {
+export function waitingPicks<F extends PluginFace>(ports: Pick<PluginPorts<F, unknown, unknown, unknown>, 'sizes' | 'firstSpot' | 'layouts'>, face: F, layout: number, catalogue: PanelCatalogue): number[] {
   if (!ports.sizes.some((size) => ports.firstSpot(face, layout, size.key) !== null)) {
     return [];
   }
 
-  return unplacedPicks(catalogue, ports.library(face), ports.layouts(face)[layout] || []);
+  return unplacedPicks(catalogue, face.library, ports.layouts(face)[layout] || []);
 }
 
 /**

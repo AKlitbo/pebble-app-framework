@@ -39,7 +39,7 @@ export interface ShellStore<F, C, S, A> {
   written: Written;
   /** Where the last save the phone took put each reading, which the next save hands out from. */
   assignment: SlotAssignment;
-  /** The phone's plugins, their last readings, and the complication picks, for a face with Plugin panels. */
+  /** The phone's plugins, their last readings, and the complication picks. */
   catalogue: PanelCatalogue;
   /** Reads one plugin afresh and keeps the catalogue it hands back. */
   readPlugin: (uuid: string) => Promise<void>;
@@ -109,13 +109,10 @@ interface Props<F, C extends { type: string }, S, A> {
   notKept?: boolean;
   /** Where the watch reads each placed Plugin panel from, as the phone keeps it. */
   assignment: SlotAssignment;
-  /** The phone's plugins as the page opened, or none for a face without Plugin panels. */
-  catalogue?: PanelCatalogue;
+  /** The phone's plugins as the page opened. */
+  catalogue: PanelCatalogue;
   children: ComponentChildren;
 }
-
-/** The catalogue of a face without Plugin panels, or of a phone with no plugins. */
-export const EMPTY_CATALOGUE: PanelCatalogue = { plugins: [], copy: {}, complications: [] };
 
 /**
  * Puts the store on the page for everything under it.
@@ -123,7 +120,7 @@ export const EMPTY_CATALOGUE: PanelCatalogue = { plugins: [], copy: {}, complica
  * @param props The face's model and reducer, the opening state, the host, the watch, the folded page, the last handout, the catalogue, and what it holds.
  * @return The provider.
  */
-export function ShellProvider<F, C extends { type: string }, T extends Toast<C>, S extends ShellState<F, C, T>, A>({ model, reduce, start, host, platform, page, notKept = false, assignment, catalogue: firstCatalogue = EMPTY_CATALOGUE, children }: Props<F, C, S, A>) {
+export function ShellProvider<F, C extends { type: string }, T extends Toast<C>, S extends ShellState<F, C, T>, A>({ model, reduce, start, host, platform, page, notKept = false, assignment, catalogue: firstCatalogue, children }: Props<F, C, S, A>) {
   // the state runs ahead of the drawing, so a page about to go saves a change made in the same moment. a
   // hidden page never draws again, and the save that follows a draw would never go
   const latest = useRef<S | null>(null);

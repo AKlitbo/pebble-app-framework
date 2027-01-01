@@ -58,12 +58,12 @@ function draw(opensOn: string | undefined) {
   function Frame() {
     page = useShell<object, never, ToyState, never>().state.page;
 
-    return h(AppFrame<ToyState, never>, { name: 'Toy', refused: { lead: '', tail: '' }, resting: false, undoWorks: false, home: null, tabs: TABS, pages: PAGES, sheets: {}, opensOn });
+    return h(AppFrame<ToyState, never>, { name: 'Toy', noun: { one: 'Look', many: 'Looks' }, canStep: () => true, watch: { view: null, pinned: false, card: { current: null } }, home: null, tabs: TABS, pages: PAGES, sheets: {}, opensOn, tabActions: (state, to) => (state.page === to ? [] : [{ type: 'page', page: to }]) });
   }
 
   const start = () => ({ ...startShell<object, never, Toast<never>>({ settings: {}, face: {} }), page: opensOn ?? null });
 
-  act(() => render(h(ShellProvider<object, never, Toast<never>, ToyState, never>, { model, reduce, start, host, platform: 'emery', page: { sections: [], defaults: {}, unknown: [] }, assignment: { numbers: {}, slots: {}, sizes: {}, used: 0, over: false, repacked: false }, children: h(Frame, null) }), document.body));
+  act(() => render(h(ShellProvider<object, never, Toast<never>, ToyState, never>, { model, reduce, start, host, platform: 'emery', page: { sections: [], defaults: {}, unknown: [] }, catalogue: { plugins: [], copy: {}, complications: [] }, assignment: { numbers: {}, slots: {}, sizes: {}, used: 0, over: false, repacked: false }, children: h(Frame, null) }), document.body));
 
   return () => page;
 }

@@ -15,19 +15,21 @@ export interface RefusedWords {
 interface Props {
   /** What sits at the bar's start, such as the face's library pill. */
   pill?: ComponentChildren;
-  /** Whether the face holds a draft outside the history, which rests Undo and Redo. */
-  resting: boolean;
+  /** Whether an undo can run now. A face holding a draft outside the history rests it. */
+  canUndo: boolean;
+  /** Whether a redo can run now. */
+  canRedo: boolean;
   refused: RefusedWords;
 }
 
 /**
  * The top bar under the title.
  *
- * @param props The face's pill, whether Undo and Redo rest, and the words for a refused save.
+ * @param props The face's pill, whether Undo and Redo can run now, and the words for a refused save.
  * @return The bar.
  */
-export function StatusBar({ pill, resting, refused }: Props) {
-  const bar = useStatusBar(resting);
+export function StatusBar({ pill, canUndo, canRedo, refused }: Props) {
+  const bar = useStatusBar(canUndo, canRedo);
 
   return (
     <>

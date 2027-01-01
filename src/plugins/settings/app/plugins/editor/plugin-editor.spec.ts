@@ -45,7 +45,7 @@ import { afterEach, describe, expect, test, vi } from 'vitest';
 import { joinSheets } from '../../components/sheet/sheet-stack';
 import type { PanelCatalogue, PanelDef, PanelSize, PickInstance } from '../../../../../ts/readings/plugin-panels';
 import type { Host } from '../../host/host';
-import { PICK_A_READING, draftFor, editorKey, editorTitle, fieldModes, fieldRole, fieldToFront, goalOf, GOAL_MAX, fieldsShown, goalHidesFields, grownPick, namedAfterPick, namedForSave, newEditId, orderHint, previewSize, usePluginEditor, reasonsOf, rowsHelp, saveOf, savePlaceOf, savedNotPlaced, settledGoal, showsAs, startOpen, toggleField, idMissing, keptPick, listingOf, movedTo, searchPlugins, whichInstance, whichOneHelp } from './plugin-editor.ts';
+import { PICK_A_READING, draftFor, editorKey, editorTitle, fieldModes, fieldRole, fieldToFront, goalOf, GOAL_MAX, fieldsShown, goalHidesFields, grownPick, namedAfterPick, namedForSave, newEditId, orderHint, previewSize, usePluginEditor, reasonsOf, rowsHelp, saveOf, savePlaceOf, savedNotPlaced, settledGoal, showsAs, startOpen, toggleField, idMissing, keptPick, listingOf, movedTo, searchPlugins, whichInstance } from './plugin-editor.ts';
 import { THEME_COLOURS, checkPanel, exportPanels, importPanels, pickOptions } from '../../../../../ts/readings/plugin-panels';
 import { PluginEditor } from './plugin-editor.tsx';
 import { BUILT_IN, FAKE_NO_ROOM, fakeApply, fakeFace, fakeLook, fakePorts, fakeWrite } from '../fake-face';
@@ -795,15 +795,6 @@ describe('fieldsShown', () => {
     const result = [goalHidesFields(goal, 0, 2), goalHidesFields(goal, 0, 0), goalHidesFields(two, 0, 2)];
 
     expect(result).toEqual([true, false, false]);
-  });
-});
-
-describe('whichOneHelp', () => {
-  /** The ticker example showed under Moon Phase and Calendar Enhanced too, where ETH-USD means nothing. */
-  test('gives the ticker example only for Stocks + Crypto', () => {
-    const result = [whichOneHelp('77E6EEB3-340A-46F8-BA39-5E2000B6FCE3').includes('ETH-USD'), whichOneHelp(UUID).includes('ETH-USD')];
-
-    expect(result).toEqual([true, false]);
   });
 });
 

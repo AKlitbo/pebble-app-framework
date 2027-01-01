@@ -73,3 +73,28 @@ export function libraryNotes(noun: Noun): LibraryNotes {
     took: 'Took the ' + one,
   };
 }
+
+/**
+ * The line under the top bar when a save left the face's looks out, around the reason, such as "Layouts not
+ * saved." and "The watch keeps its last saved layouts until then."
+ *
+ * @param noun What the face calls a look.
+ * @return The line's bold start, and what the watch does meanwhile.
+ */
+export function notSaved(noun: Noun): { lead: string; tail: string } {
+  return { lead: noun.many + ' not saved.', tail: 'The watch keeps its last saved ' + noun.many.toLowerCase() + ' until then.' };
+}
+
+/**
+ * The line saying why Export waits, or empty when it can go, such as "Export waits until your layouts can save."
+ * ahead of the reason.
+ *
+ * A refused save leaves the face's own part out of what it writes, so a backup made then would carry none of it.
+ *
+ * @param noun What the face calls a look.
+ * @param refused Why the save was refused, or null when it went in.
+ * @return The line.
+ */
+export function exportWaits(noun: Noun, refused: string | null): string {
+  return refused ? 'Export waits until your ' + noun.many.toLowerCase() + ' can save. ' + refused : '';
+}

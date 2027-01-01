@@ -12,7 +12,7 @@ import { budgetOf, followedOn } from '../budget';
 import { complicationIs, stampChange, stampedTile, withoutStamps } from '../plugin-view';
 import type { LibraryPanel, PanelTile } from '../plugin-view';
 import { usePlugins } from '../ports';
-import type { AreaTab, PluginPorts, PluginStore } from '../ports';
+import type { AreaTab, PluginFace, PluginPorts, PluginStore } from '../ports';
 import { newEditId, variationEditId } from '../editor/plugin-editor.ts';
 
 /** How many readings left the bar turns amber at, and counts down from. */
@@ -40,11 +40,11 @@ export interface Placing {
 type AreaStore = Pick<PluginStore, 'ports' | 'face' | 'written' | 'catalogue'>;
 
 /** The face's ports and its part of the Doc, which every line about where a panel sits reads. */
-type Ports = PluginPorts<unknown, unknown, unknown, unknown>;
+type Ports = PluginPorts<PluginFace, unknown, unknown, unknown>;
 
 /** The readings budget for the face's part as it stands. */
 function budgetNow(store: AreaStore) {
-  return budgetOf(store.ports.library(store.face), store.ports.layouts(store.face), store.written.readings);
+  return budgetOf(store.face.library, store.ports.layouts(store.face), store.written.readings);
 }
 
 /**
@@ -56,14 +56,14 @@ function budgetNow(store: AreaStore) {
  * @param id The library panel's id.
  * @return The words.
  */
-export function whereOf(ports: Ports, face: unknown, id: string): string {
+export function whereOf(ports: Ports, face: PluginFace, id: string): string {
   return placedWords(rolesPlacing(ports, face, id, ROLE_NONE));
 }
 
 /** Each job and each layout with no job, and whether it places the panel, leaving out the layout `skip`. */
-function rolesPlacing(ports: Ports, face: unknown, id: string, skip: number): { name: string; places: boolean }[] {
+function rolesPlacing(ports: Ports, face: PluginFace, id: string, skip: number): { name: string; places: boolean }[] {
   const layouts = ports.layouts(face);
-  const { day, night, quiet } = ports.jobs(face);
+  const { day, night, quiet } = face;
   const places = (index: number) => index !== ROLE_NONE && index !== skip && layouts[index].includes(id);
   const jobs = [day, night, quiet];
   const named = layouts.map((_layout, index) => ({ name: ports.layoutName(face, index), places: !jobs.includes(index) && places(index) }));
@@ -81,7 +81,7 @@ function rolesPlacing(ports: Ports, face: unknown, id: string, skip: number): { 
  * @param open The open layout.
  * @return The words, or empty.
  */
-export function elsewhereOf(ports: Ports, face: unknown, id: string, open: number): string {
+export function elsewhereOf(ports: Ports, face: PluginFace, id: string, open: number): string {
   if (!ports.layouts(face)[open].includes(id)) {
     return whereOf(ports, face, id);
   }
@@ -103,7 +103,7 @@ export function elsewhereOf(ports: Ports, face: unknown, id: string, open: numbe
  * @param open The open layout.
  * @return The line.
  */
-export function cardSummary(ports: Ports, face: unknown, panel: PanelDef, open: number): string {
+export function cardSummary(ports: Ports, face: PluginFace, panel: PanelDef, open: number): string {
   return sizeText(panelSummary(panel, elsewhereOf(ports, face, panel.id as string, open), sizeWords(ports, panel.size)));
 }
 
@@ -167,7 +167,7 @@ export function placeComplication(store: AreaStore, layout: number, complication
     return { tile: null, reason: ports.noRoom(size) };
   }
 
-  const reason = complicationReason(ports.library(face), complication, size, budgetNow(store));
+  const reason = complicationReason(face.library, complication, size, budgetNow(store));
 
   return reason ? { tile: null, reason } : { tile: stampedTile(store.catalogue, complication, size) };
 }
@@ -256,7 +256,7 @@ export interface ComplicationRow {
  */
 export function complicationRow(store: AreaStore, layout: number, number: number): ComplicationRow {
   const { ports, face, catalogue } = store;
-  const library = ports.library(face);
+  const library = face.library;
   const placed = ports.layouts(face)[layout];
   const entry = catalogue.complications.find((each) => each.number === number);
   const picked = Boolean(entry && entry.value);
@@ -342,7 +342,7 @@ export function usePluginArea() {
   const store = usePlugins();
   const { ports, face, page, written, dispatch, change } = store;
   const layout = page.open;
-  const library = ports.library(face);
+  const library = face.library;
   const own = library.filter((panel) => panel.complication === undefined);
   const complications = complicationRows(store, layout);
   const name = ports.layoutName(face, layout);
@@ -373,8 +373,8 @@ export function usePluginArea() {
     create: () => dispatch({ type: 'edit', id: newEditId(ports.sizes.some((size) => size.key === '1x2') ? '1x2' : ports.sizes[0].key) }),
     /** A size's full name, such as Small 1×2. */
     sizeTitle: (size: PanelSize) => sizeTitle(ports, size),
-    duplicate: (panel: PanelDef) => change(ports.duplicatePanel(panel.id as string)),
-    remove: (panel: PanelDef) => change(ports.deletePanel(panel.id as string)),
+    duplicate: (panel: PanelDef) => change({ type: 'duplicatePanel', id: panel.id as string }),
+    remove: (panel: PanelDef) => change({ type: 'deletePanel', id: panel.id as string }),
     // a stamp names a pick on this phone, so an export leaves it out
     exportOne: (panel: PanelDef) => dispatch({ type: 'sheet', sheet: 'export', exportText: exportPanels(withoutStamps([panel])) }),
     exportAll: () => dispatch({ type: 'sheet', sheet: 'export', exportText: exportPanels(withoutStamps(own)) }),

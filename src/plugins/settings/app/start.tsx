@@ -7,7 +7,6 @@ import { render } from 'preact';
 import type { VNode } from 'preact';
 import type { PanelCatalogue, SlotAssignment } from '../../../ts/readings/plugin-panels';
 import { AppOpening } from './app.tsx';
-import { EMPTY_CATALOGUE } from './context';
 import type { Host } from './host/host';
 import { openSettings } from './host/open-settings';
 import { FRESH_HANDOUT } from './plugins/handouts';
@@ -40,11 +39,6 @@ export interface AppSetup<F, C extends { type: string }> {
   name: string;
   /** The row types on the folded page the face draws or keeps itself, such as its builders. */
   keptTypes: string[];
-  /**
-   * Whether the face has Plugin panels, so the page reads the phone's plugins before it opens. The catalogue's
-   * `plugins` list is only filled when this is true.
-   */
-  plugins: boolean;
   /** The fonts the face's skin loads, which its stylesheet names. */
   skin?: Skin;
   /**
@@ -89,7 +83,7 @@ export async function startSettingsApp<F, C extends { type: string }>(setup: App
   const opened = await opening;
   const model = setup.model(opened.platform);
   const page = readPage(opened.page, opened.platform, setup.keptTypes);
-  const catalogue = setup.plugins ? await host.readCatalogue() : EMPTY_CATALOGUE;
+  const catalogue = await host.readCatalogue();
   const read = model.read(opened.values, page, opened.platform, catalogue);
   const doc = { settings: readSettings(page, opened.values), face: read.face };
 
