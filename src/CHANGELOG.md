@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [9.1.0] - 2027-01-01
+
 ### Framework Changes
 
 #### Added
@@ -1233,7 +1235,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - First release of the engine as its own repo, split out of the shared `lib/` in pebble-watchfaces.
 
-[Unreleased]: https://github.com/AKlitbo/pebble-app-framework/compare/v9.0.0...HEAD
+[Unreleased]: https://github.com/AKlitbo/pebble-app-framework/compare/v9.1.0...HEAD
+[9.1.0]: https://github.com/AKlitbo/pebble-app-framework/compare/v9.0.0...v9.1.0
 [9.0.0]: https://github.com/AKlitbo/pebble-app-framework/compare/v8.0.0...v9.0.0
 [8.0.0]: https://github.com/AKlitbo/pebble-app-framework/compare/v7.7.0...v8.0.0
 [7.7.0]: https://github.com/AKlitbo/pebble-app-framework/compare/v7.6.0...v7.7.0
