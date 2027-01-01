@@ -138,8 +138,8 @@ function PlaceButton({ id, placing, label = '+ Place', onPlace }: { id: string; 
  * layout under them when given. A tap opens its editor.
  */
 function CardMain({ panel, title, line, on, spoken, onOpen }: { panel: PanelDef; title: string; line: string; on?: string; spoken?: string; onOpen: () => void }) {
-  const { ports, face } = usePlugins();
-  const shown = fitBox(ports.panelPx(panel.size, face), CARD_PICTURE, 1);
+  const { ports, face, page } = usePlugins();
+  const shown = fitBox(ports.panelPx(panel.size, face, page.open), CARD_PICTURE, 1);
 
   return (
     <button type="button" class="plugin-area-card-main" aria-label={spoken ? spoken + ', ' + line : undefined} onClick={onOpen}>

@@ -17,9 +17,9 @@ import { createPortal } from 'preact/compat';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import type { FieldGauge, GaugeWord, PanelColours, PanelDef, PickInstance, PickPlugin, PickSource } from '../../../../../ts/readings/plugin-panels';
 import { POSITIONS } from '../store-names';
-import { oneSize, readingsMax, sizeLabel, sizeSpan, sizeTitle, sizeWords } from '../model';
+import { oneSize, sizeLabel, sizeSpan, sizeTitle, sizeWords } from '../model';
 import { panelView } from '../plugin-view';
-import { headerBack, shownControls, usePlugins } from '../ports';
+import { PLAIN_COLOURS, headerBack, shownControls, usePlugins } from '../ports';
 import type { BoxColours } from '../ports';
 import { PANEL_CHANNELS } from './panel-colours.ts';
 import { PanelColourPicker } from './panel-colours.tsx';
@@ -129,11 +129,10 @@ export function PluginEditor({ leave }: Props) {
   }
 
   const { draft, site } = editor;
-  const box = ports.panelPx(draft.size, face);
+  const box = ports.panelPx(draft.size, face, page.open);
   const full = previewSize(box, fit.room);
   const shown = stuck ? previewSize(box, fit.room, STUCK_SCALE) : full;
-  const meter = meterOf(written.readings, written.refused !== null, readingsMax(ports));
-  const colours = ports.boxColours(face, page.open, draft.colours);
+  const meter = meterOf(written.readings, written.refused !== null);
   const fields = draft.from ? draft.from.fields : [];
   const round = ports.round;
   // the fields after the first that get a caption line, the same lines the preview draws
@@ -153,6 +152,8 @@ export function PluginEditor({ leave }: Props) {
   // what a screen reader calls the switches and the colours, the size too for a complication
   const owner = complication && words ? name + ' at ' + words : complication ? name : draft.name;
   const shows = shownControls(ports.controls);
+  // only the Style choices and the Colours strip draw in the panel's channels
+  const colours = (shows.style || shows.colours) && ports.boxColours ? ports.boxColours(face, page.open, draft.colours) : PLAIN_COLOURS;
 
   const namePart = (
     <Part key="name" id="editor-name" title="Name">

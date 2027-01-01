@@ -51,7 +51,7 @@ import { PluginEditor } from './plugin-editor.tsx';
 import { BUILT_IN, FAKE_NO_ROOM, fakeApply, fakeFace, fakeLook, fakePorts, fakeWrite } from '../fake-face';
 import type { FakeFace, FakeLook } from '../fake-face';
 import { FakePlugins, fakeReduce, fakeState, useFakeStore } from '../fake-store.tsx';
-import { withControls } from '../ports';
+import { PLAIN_COLOURS, withControls } from '../ports';
 import { cardSummary } from '../area/plugin-area.ts';
 import type { FakeAction, FakeState } from '../fake-store.tsx';
 
@@ -1607,5 +1607,29 @@ describe('a face whose panel boxes follow a setting', () => {
     const result = document.querySelector<HTMLElement>('.plugin-editor-picture')?.style.width;
 
     expect(result).toBe('80px');
+  });
+
+  /** A face drawing every panel in its own look was asked for colours on every draw that nothing on the editor showed. */
+  test('asks for no colours with the Style choices and the Colours strip off', () => {
+    const boxColours = vi.fn(() => PLAIN_COLOURS);
+    const ports: ReturnType<typeof fakePorts> = { ...fakePorts(false, { colours: false, style: false }), boxColours };
+
+    mountView(fakeFace(), newEditId('1x2'), ports);
+
+    const result = boxColours.mock.calls.length;
+
+    expect(result).toBe(0);
+  });
+
+  /** A face whose slots differ from look to look had to build its ports again for each look to draw the open one's box. */
+  test('draws the preview at the box of the look open', () => {
+    const ports: ReturnType<typeof fakePorts> = { ...fakePorts(), panelPx: (_size, _face, layout) => ({ width: 40 + layout * 30, height: 30 }) };
+    const two: FakeFace = { ...fakeFace(), looks: [fakeLook([null]), fakeLook([null])], day: 1 };
+
+    mountView(two, newEditId('1x2'), ports);
+
+    const result = document.querySelector<HTMLElement>('.plugin-editor-picture')?.style.width;
+
+    expect(result).toBe('140px');
   });
 });

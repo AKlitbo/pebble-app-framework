@@ -124,7 +124,8 @@ export interface BackupModel<F> {
    */
   refuse?(group: string, values: Record<string, SettingValue>): string | null;
   /**
-   * A value as the file keeps it, such as a library with the phone's own stamps taken off.
+   * A value as the file keeps it, for a face key that holds something of this phone's. The Plugin panel library
+   * needs none, since the backup takes each complication's pick stamp off it already.
    *
    * @param key The key.
    * @param value The value as the save writes it.
@@ -235,8 +236,43 @@ export interface ExportInput {
   from?: BackupFrom;
 }
 
+/** The key the Plugin panel library is saved under. */
+const LIBRARY_KEY = 'READINGS_PANEL_LIBRARY';
+
 /**
- * The backup as the file holds it, before it becomes text.
+ * The library's text with each complication panel's pick stamp taken off, since a stamp names a pick on the
+ * phone it was made on. A restore on another phone would read it as a pick that changed and warn about every
+ * complication panel. Text that does not read as a library goes in as it is, and the import's checks say why.
+ */
+function libraryWithoutStamps(value: SettingValue): SettingValue {
+  try {
+    const parsed = JSON.parse(String(value));
+
+    if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.panels)) {
+      return value;
+    }
+
+    const panels = parsed.panels.map((panel: unknown) => {
+      if (!panel || typeof panel !== 'object') {
+        return panel;
+      }
+
+      const copy = { ...(panel as Record<string, unknown>) };
+
+      delete copy.madeFor;
+
+      return copy;
+    });
+
+    return JSON.stringify({ ...parsed, panels });
+  } catch {
+    return value;
+  }
+}
+
+/**
+ * The backup as the file holds it, before it becomes text. The Plugin panel library goes in without its pick
+ * stamps.
  *
  * @param model The face's backup.
  * @param input The face, the page, the watch, and the values.
@@ -255,7 +291,9 @@ export function makeBackup<F>(model: Pick<BackupModel<F>, 'groups' | 'local' | '
         return;
       }
 
-      values[key] = model.exportValue ? model.exportValue(key, value) : value;
+      const kept = model.exportValue ? model.exportValue(key, value) : value;
+
+      values[key] = key === LIBRARY_KEY ? libraryWithoutStamps(kept) : kept;
     });
 
     groups[group.id] = values;

@@ -33,6 +33,9 @@ export interface BoxColours {
   background: string;
 }
 
+/** The channels for a face that gives no `boxColours`: each in the words' own colour, with nothing behind. */
+export const PLAIN_COLOURS: BoxColours = { accent: 'currentColor', value: 'currentColor', icon: 'currentColor', sub: 'currentColor', background: 'transparent' };
+
 /** One row of the picker, as the picker's sheet draws it. The face's own rows carry more, such as their spot. */
 export interface PickRow {
   key: string;
@@ -44,11 +47,6 @@ export interface PickRow {
   tile: unknown;
   /** Why it is held back: already on the layout, no readings left, or the library is full. */
   reason?: string;
-  /**
-   * Whether the layout already has it, for a row that can go on again. The row wears the On badge and a tap still
-   * places it, for a face whose own readouts can show twice on one layout.
-   */
-  placed?: boolean;
 }
 
 /** Which of the plugin editor's look controls a face offers. Each one left out is offered. */
@@ -69,6 +67,23 @@ export interface PanelControls {
 export interface PickList<R extends PickRow = PickRow> {
   sections: { name: string; rows: R[] }[];
   sizes: PanelSize[];
+}
+
+/**
+ * The picker sheet's answers, for a face that lists `PickSheet` as its `pick` sheet. A face that draws its own
+ * picker leaves them out.
+ *
+ * `F` is the face's part of the Doc, `C` one of its changes, and `P` where the picker was opened.
+ */
+export interface PickerPorts<F, C, P> {
+  /** Whether the picker was opened from a placed panel's Swap. */
+  isSwap(at: P): boolean;
+  /** The size the picker opens on, from the sizes with rows. */
+  pickSize(face: F, layout: number, at: P, sizes: PanelSize[]): PanelSize | null;
+  /** The change a tap on a picker row sends, or null for a row held back. */
+  pickChange(at: P, layout: number, row: PickRow): C | null;
+  /** The picture a picker row draws. */
+  pickPicture(row: PickRow): ComponentChild;
 }
 
 /**
@@ -126,12 +141,10 @@ export interface PluginPorts<F, C, S, P> {
   /** The characters the face's fonts hold, which a reading's words are fitted to. */
   chars: ReadingChars;
   /**
-   * How many readings the face shows at most, which the readings bar counts against and every tile checks. Left
-   * out, it is `READINGS_MAX`, the most the watch keeps, and a number past that counts as `READINGS_MAX` too.
+   * A panel's box on the watch at a size, in the watch's pixels, under the face's part as it stands and on the
+   * open look, for a face whose boxes follow a setting or a look.
    */
-  readings?: number;
-  /** A panel's box on the watch at a size, in the watch's pixels, under the face's part as it stands, for a face whose boxes follow a setting. */
-  panelPx(size: PanelSize, face: F): { width: number; height: number };
+  panelPx(size: PanelSize, face: F, layout: number): { width: number; height: number };
   /**
    * The editor's look controls the face offers, each one shown unless set to false. A face that draws every
    * Plugin panel in its own look turns them off, and the editor keeps each one left out at its default.
@@ -184,23 +197,34 @@ export interface PluginPorts<F, C, S, P> {
    * with every field after the first, or the editor tags the rest Not Shown.
    */
   captionRoom(view: PanelView, panel: PanelDef): number;
-  /** A panel's channels as the face draws them under a look's theme. */
-  boxColours(face: F, layout: number, colours: PanelColours): BoxColours;
+  /**
+   * A panel's channels as the face draws them under a look's theme. The editor asks only while it shows the Style
+   * choices or the Colours strip. Left out, it is `PLAIN_COLOURS`.
+   */
+  boxColours?(face: F, layout: number, colours: PanelColours): BoxColours;
   /** The face's own drawing of a panel in the open look's theme, at a size in px. */
   Preview: ComponentType<{ panel: PanelDef; width: number; height: number }>;
 
   /** The picker's rows for where it was opened. */
   pickList(face: F, layout: number, at: P, catalogue: PanelCatalogue, written: Written): PickList;
-  /** Whether the picker was opened from a placed panel's Swap. */
-  isSwap(at: P): boolean;
-  /** The size the picker opens on, from the sizes with rows. */
-  pickSize(face: F, layout: number, at: P, sizes: PanelSize[]): PanelSize | null;
-  /** The change a tap on a picker row sends, or null for a row held back. */
-  pickChange(at: P, layout: number, row: PickRow): C | null;
   /** The spot the picker's New Plugin Panel Here starts a panel of a size from, or null for a swap or no fit. */
   pickSpot(face: F, layout: number, at: P, size: PanelSize): S | null;
-  /** The picture a picker row draws. */
-  pickPicture(row: PickRow): ComponentChild;
+  /** The picker sheet's own answers, which `PickSheet` needs and a face with its own picker leaves out. */
+  picker?: PickerPorts<F, C, P>;
+}
+
+/**
+ * The picker sheet's answers from the face's ports.
+ *
+ * @param ports The face's answers.
+ * @return The picker's answers.
+ */
+export function pickerOf<F, C, S, P>(ports: PluginPorts<F, C, S, P>): PickerPorts<F, C, P> {
+  if (!ports.picker) {
+    throw new Error('PickSheet needs picker on the face\'s PluginPorts');
+  }
+
+  return ports.picker;
 }
 
 /** What the plugin pages read from the face's store. */

@@ -1,9 +1,9 @@
 /**
  * Specs for the picker's rows.
  *
- * A row already on the layout wears the On badge rather than greying, and a face whose own readouts can show
- * twice on one layout marks such a row placed while it still goes on. What is worth pinning is that both kinds
- * wear the badge and a row held back for another reason does not.
+ * A row already on the layout wears the On badge rather than greying. What is worth pinning is that a row held
+ * back as on the look wears the badge in the face's words or the layout's, and a row held back for another
+ * reason does not.
  */
 
 import { describe, expect, test } from 'vitest';
@@ -16,13 +16,6 @@ function row(patch: Partial<PickRow>): PickRow {
 }
 
 describe('isOnLayoutRow', () => {
-  /** A readout a face lets show twice had no way to say it is already there, so the wearer placed a second one blind. */
-  test('marks a row the face calls placed and still lets go on', () => {
-    const result = isOnLayoutRow(row({ placed: true }));
-
-    expect(result).toBe(true);
-  });
-
   /** A row held back as on the layout has to keep its badge, or it reads as greyed for no readings left. */
   test('marks a row held back as on the layout', () => {
     const result = isOnLayoutRow(row({ tile: null, reason: ON_LAYOUT }));

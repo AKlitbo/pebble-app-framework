@@ -290,6 +290,18 @@ describe('panelView headers', () => {
 
     expect(result).toBe('OPENMET');
   });
+
+  /**
+   * A face whose readings feature keeps the plugin's own case gets Living Room, state, and OpenMet from the phone,
+   * so a picture in capitals showed the wearer words the watch never draws.
+   */
+  test('keeps the plugin\'s own case for a face that turns capitals off', () => {
+    const view = panelView({ ...living, header: 'name' }, catalogue, { label: "[A-Za-z0-9 /.'+:-]", digitGroup: "'", uppercase: false });
+
+    const result = [view.header, view.fields[0].label, view.fields[0].value];
+
+    expect(result).toEqual(['Living Room', 'state', 'OpenMet']);
+  });
 });
 
 describe('panelView positions', () => {

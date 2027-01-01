@@ -107,19 +107,6 @@ export const PANEL_NUMBERS = WIRE_CAPS.READINGS_PANELS_MAX;
 export const READINGS_MAX = WIRE_CAPS.READINGS_SLOTS_MAX;
 
 /**
- * How many readings a face shows at most: its own budget, from 1 up to `READINGS_MAX`, or `READINGS_MAX` when it
- * sets none.
- *
- * @param owner The face's ports, for its budget.
- * @return The budget.
- */
-export function readingsMax(owner: { readings?: number }): number {
-  const readings = owner.readings;
-
-  return typeof readings === 'number' && Number.isInteger(readings) && readings >= 1 ? Math.min(readings, READINGS_MAX) : READINGS_MAX;
-}
-
-/**
  * The panel a complication's tile drags in at a size: any panel already following it at that size,
  * placed or not, so dragging it onto a second layout reuses one panel and one watch number.
  *
@@ -238,8 +225,6 @@ export interface Budget {
   placed: Set<string>;
   /** The readings the placed complications take, by complication. */
   placedComplications: Set<number>;
-  /** How many readings the face shows at most, `READINGS_MAX` unless given. */
-  max?: number;
 }
 
 /** The reason a tile that would pass the readings cannot be placed. */
@@ -273,7 +258,7 @@ export function tileReason(panel: PanelDef, budget: Budget): string | undefined 
 
   const adds = panel.complication !== undefined && budget.placedComplications.has(panel.complication) ? 0 : panelReading(panel.id || '', panel).size;
 
-  return budget.used + adds > (budget.max ?? READINGS_MAX) ? READINGS_FULL : undefined;
+  return budget.used + adds > READINGS_MAX ? READINGS_FULL : undefined;
 }
 
 /**

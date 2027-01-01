@@ -13,7 +13,7 @@ import type { Budget } from '../model';
 import { complicationIs, isAssigned, stampedTile } from '../plugin-view';
 import type { LibraryPanel, PanelTile } from '../plugin-view';
 import { newEditId } from '../editor/plugin-editor.ts';
-import { usePlugins } from '../ports';
+import { pickerOf, usePlugins } from '../ports';
 import type { PickRow, PluginPorts } from '../ports';
 
 /** The line a held back row shows when the layout already has that panel, for a face whose looks are Layouts. onThisLook gives a face's own words. */
@@ -30,8 +30,7 @@ export const PLUGINS_SECTION = 'Plugins';
 
 /**
  * Whether a row is on the layout already, which the row shows with the On badge on its picture rather than
- * greyed like a row held back for another reason. A row held back as on the layout counts, and so does one the
- * face marks placed and still lets go on.
+ * greyed like a row held back for another reason.
  *
  * @param row The row.
  * @param onLook The words a row held back as on the look says, from onThisLook. A row saying `on this layout`
@@ -39,7 +38,7 @@ export const PLUGINS_SECTION = 'Plugins';
  * @return True when the layout already has the panel.
  */
 export function isOnLayoutRow(row: PickRow, onLook: string = ON_LAYOUT): boolean {
-  return row.reason === onLook || row.reason === ON_LAYOUT || row.placed === true;
+  return row.reason === onLook || row.reason === ON_LAYOUT;
 }
 
 /** A complication's or a plugin panel's row, at the spot the face worked out for it, with the picture it draws. */
@@ -157,11 +156,12 @@ export function newHereOf<F, C, S, P>(ports: PluginPorts<F, C, S, P>, face: F, l
  */
 export function usePickSheet() {
   const { ports, face, page, dispatch, change, catalogue, written } = usePlugins();
+  const picker = pickerOf(ports);
   const at = page.pickAt;
   // every panel at every size is checked against the spot, so the list is only worked out again when what it reads changes
   const list = useMemo(() => ports.pickList(face, page.open, at, catalogue, written), [ports, face, catalogue, written, page.open, at]);
   const [picked, setPicked] = useState<PanelSize | null>(null);
-  const size = picked && list.sizes.includes(picked) ? picked : ports.pickSize(face, page.open, at, list.sizes);
+  const size = picked && list.sizes.includes(picked) ? picked : picker.pickSize(face, page.open, at, list.sizes);
   const close = () => dispatch({ type: 'pick', at: null });
   const newHere = newHereOf(ports, face, page.open, at, size, catalogue);
   const sections = list.sections.map((section) => ({ ...section, rows: section.rows.filter((row) => row.size === size) })).filter((section) => section.rows.length > 0);
@@ -172,7 +172,7 @@ export function usePickSheet() {
   }
 
   return {
-    swap: ports.isSwap(at),
+    swap: picker.isSwap(at),
     size,
     sizes: list.sizes.map((key) => ({ key, label: sizeLabel(ports, key) })),
     sections,
@@ -190,7 +190,7 @@ export function usePickSheet() {
       dispatch({ type: 'edit', id: newEditId(size), at: newHere.at });
     },
     pick: (row: PickRow) => {
-      const made = ports.pickChange(at, page.open, row);
+      const made = picker.pickChange(at, page.open, row);
 
       if (!made) {
         return;

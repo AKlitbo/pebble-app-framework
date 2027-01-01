@@ -78,6 +78,11 @@ export interface ReadingChars {
   label: string;
   /** The mark a number's digits are grouped by. */
   digitGroup: string;
+  /**
+   * Whether the phone puts a reading's words in capitals before it fits them, as the face's readings feature
+   * says. On unless set to false.
+   */
+  uppercase?: boolean;
 }
 
 /** A face's characters made ready: the test for a name's characters, and how the phone shapes a caption. */
@@ -91,12 +96,13 @@ const fittings = new Map<string, Fitting>();
 
 /** A face's characters, made ready for fitting a reading's words. */
 function fittingOf(chars: ReadingChars): Fitting {
-  const key = chars.label + '\n' + chars.digitGroup;
+  const uppercase = chars.uppercase !== false;
+  const key = chars.label + '\n' + chars.digitGroup + '\n' + uppercase;
   let fitting = fittings.get(key);
 
   if (!fitting) {
-    // a caption goes in capitals, with the face's digit groups
-    fitting = { label: charSet(chars.label), note: { uppercase: true, digitGroup: chars.digitGroup } };
+    // a caption goes in capitals unless the face keeps the plugin's own case, with the face's digit groups
+    fitting = { label: charSet(chars.label), note: { uppercase, digitGroup: chars.digitGroup } };
     fittings.set(key, fitting);
   }
 
@@ -104,22 +110,22 @@ function fittingOf(chars: ReadingChars): Fitting {
 }
 
 /** What a new panel's preview says in place of a field's name until a reading is picked. */
-const NO_READING_YET = 'PICK READING';
+const NO_READING_YET = 'Pick Reading';
 
 /** The characters the phone fits a reading's value to, which the family leaves at printable ASCII. */
 const VALUE_CHARS = charSet(undefined);
 
-/** A field's name as the phone sends it, in capitals and cut to the bytes a slot keeps for it. */
+/** A field's name as the phone sends it, in the face's case and cut to the bytes a slot keeps for it. */
 function slotLabel(label: string, fitting: Fitting): string {
-  return fitReadingText(label, fitting.label, WIRE_CAPS.READINGS_LABEL_MAX, true);
+  return fitReadingText(label, fitting.label, WIRE_CAPS.READINGS_LABEL_MAX, fitting.note.uppercase);
 }
 
 /**
- * A value as the phone sends it, in capitals. The copy keeps the plugin's own case, and the phone already fitted
- * it to the characters and the bytes a slot holds, so the room given here only has to hold the unit beside it.
+ * A value as the phone sends it, in the face's case. The copy keeps the plugin's own case, and the phone already
+ * fitted it to the characters and the bytes a slot holds, so the room given here only has to hold the unit beside it.
  */
-function slotValue(value: string): string {
-  return fitReadingText(value, VALUE_CHARS, WIRE_CAPS.READINGS_VALUE_MAX + WIRE_CAPS.READINGS_UNIT_MAX + 1, true);
+function slotValue(value: string, fitting: Fitting): string {
+  return fitReadingText(value, VALUE_CHARS, WIRE_CAPS.READINGS_VALUE_MAX + WIRE_CAPS.READINGS_UNIT_MAX + 1, fitting.note.uppercase);
 }
 
 /** The phone's bar and caption for a number under a gauge choice, the caption split at its break into the two parts the watch draws. */
@@ -235,7 +241,7 @@ export function panelView(panel: PanelDef, catalogue: PanelCatalogue, chars: Rea
   if (panel.complication !== undefined) {
     const reading = complicationReading(catalogue, panel.complication, fitting);
 
-    const value = slotValue(reading.value);
+    const value = slotValue(reading.value, fitting);
 
     fields = [{ label: reading.label, value, unit: unitOf(value, undefined), ...fieldBar(panel, 0, value, undefined, ahead, fitting) }];
     named = reading.name;
@@ -245,7 +251,7 @@ export function panelView(panel: PanelDef, catalogue: PanelCatalogue, chars: Rea
     const instance = instanceAt(copied, from.instance.id);
 
     fields = from.fields.map((property, index) => {
-      const value = slotValue((instance && copiedText(instance, property)) || '--');
+      const value = slotValue((instance && copiedText(instance, property)) || '--', fitting);
       const kind = instance ? kindOf(instance, property) : undefined;
 
       return { label: slotLabel(readableKey(property), fitting), value, unit: unitOf(value, kind), ...fieldBar(panel, index, value, kind, ahead, fitting) };
@@ -265,7 +271,7 @@ export function panelView(panel: PanelDef, catalogue: PanelCatalogue, chars: Rea
   // the phone cuts it to the bytes a slot keeps, in the characters the header fonts hold, and the watch draws the
   // field's name for a Reading header, or when the cut name comes out empty, as one in characters the fonts lack does.
   // with the header off it writes the same words on a caption line
-  const fitted = fitReadingText(name, fitting.label, WIRE_CAPS.READINGS_NAME_MAX, true);
+  const fitted = fitReadingText(name, fitting.label, WIRE_CAPS.READINGS_NAME_MAX, fitting.note.uppercase);
   const words = fitted || fields[0].label;
 
   return { header: panel.header === 'off' ? null : panel.header === 'field' ? fields[0].label : words, fields, named: words };

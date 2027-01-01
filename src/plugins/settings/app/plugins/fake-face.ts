@@ -293,10 +293,12 @@ export function fakePorts(round = false, controls?: PanelControls): PluginPorts<
 
       return { sections: [{ name: 'Complications', rows }], sizes: rows.length > 0 ? ['1x2'] : [] };
     },
-    isSwap: (at) => Boolean(at.swap),
-    pickSize: (_face, _layout, _at, sizes) => sizes[0] || null,
-    pickChange: (at, layout, row) => (row.tile ? { type: 'place', layout, tile: row.tile as PanelTile, at: at.spot } : null),
     pickSpot: (face, layout, at, size) => (at.swap ? null : freeAt(face.looks[layout], at.spot, size)),
-    pickPicture: () => null,
+    picker: {
+      isSwap: (at) => Boolean(at.swap),
+      pickSize: (_face, _layout, _at, sizes) => sizes[0] || null,
+      pickChange: (at, layout, row) => (row.tile ? { type: 'place', layout, tile: row.tile as PanelTile, at: at.spot } : null),
+      pickPicture: () => null,
+    },
   };
 }

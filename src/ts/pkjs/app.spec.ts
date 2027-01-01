@@ -34,6 +34,7 @@ import kindsComponent from '../plugin-sources/kinds-component';
 import { pluginSourcePage } from '../plugin-sources/page';
 import { WEATHER_STANDARD } from '../plugin-sources/standard';
 import { pluginTexts } from './plugin-texts';
+import { PANEL_CATALOGUE_TYPE, pluginPanelRows } from '../readings/plugin-panels';
 import { SETTINGS_ASK_RETRIES, SETTINGS_ASK_RETRY_MS } from './settings-ask';
 import { SEND_RETRIES, SEND_RETRY_MS } from './send-queue';
 import { WIRE_CAPS } from './wire';
@@ -2196,6 +2197,22 @@ describe('startPebbleApp settings page hooks', () => {
 
     expect(PageClay.opened[0].config).toEqual([{ type: 'text', defaultValue: 'Personalize your layout and make this watchface your own.' }]);
     expect(warn).toHaveBeenCalledWith(expect.stringContaining('layoutBuilder'));
+  });
+
+  /**
+   * Only a face's own page reads the Plugin panel catalogue row, so no Clay component draws it. A spec opening such
+   * a face through Clay recorded the page without the features' rows, and had to register a stand in to stop it.
+   */
+  test('keeps the fold for a page holding the Plugin panel catalogue row', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const added: ClayConfigItem = { type: 'text', defaultValue: 'Added' };
+
+    openSettings(pluginPanelRows().filter((row) => row.type === PANEL_CATALOGUE_TYPE), [pageFeature((config) => [...config, added])]);
+
+    const result = PageClay.opened[0].config;
+
+    expect(result).toEqual([{ type: PANEL_CATALOGUE_TYPE, defaultValue: '' }, added]);
+    expect(warn).not.toHaveBeenCalled();
   });
 
   /** A wearer whose features' rows could not be added still sees the location search, and it has to look like a text box there too. */

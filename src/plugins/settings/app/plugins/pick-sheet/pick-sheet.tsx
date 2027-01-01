@@ -4,7 +4,7 @@
  */
 
 import { sizeText } from '../model';
-import { onThisLook, usePlugins } from '../ports';
+import { onThisLook, pickerOf, usePlugins } from '../ports';
 import { Sheet } from '../../components/sheet/sheet.tsx';
 import { PLUGINS_SECTION, isOnLayoutRow, usePickSheet } from './pick-sheet.ts';
 import type { PickRow } from '../ports';
@@ -19,7 +19,8 @@ export function PickSheet() {
   const sheet = usePickSheet();
   const { ports } = usePlugins();
   const onLook = onThisLook(ports);
-  const picture = (row: PickRow) => ports.pickPicture(row);
+  const picker = pickerOf(ports);
+  const picture = (row: PickRow) => picker.pickPicture(row);
 
   return (
     <Sheet title={sheet.swap ? 'Swap Panel' : 'Add a Panel'} onClose={sheet.back}>

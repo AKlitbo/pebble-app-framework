@@ -255,6 +255,20 @@ describe('what a backup leaves out', () => {
 
     expect(result).toEqual([false, false]);
   });
+
+  /**
+   * A pick stamp names a complication's pick on this phone. A backup restored on another phone kept it, so every
+   * complication panel there warned that its pick had changed.
+   */
+  test('takes each pick stamp off the Plugin panel library', () => {
+    const stamp = { category: 'phone', item: 'battery', index: 0, property: 'level', value: 'Phone: Battery' };
+    const library = JSON.stringify({ format: 'pebble-plugin-panels', version: 1, panels: [{ id: 'p1', name: 'Complication 1', complication: 1, madeFor: stamp }, null] });
+    const model: BackupModel<Words> = { ...OWN, groups: [{ ...OWN.groups[0], keys: ['WORDS', 'READINGS_PANEL_LIBRARY'] }] };
+
+    const result = JSON.parse(JSON.parse(exportBackup(model, { app: APP, page: PAGE, platform: 'emery', values: { WORDS: 'red', READINGS_PANEL_LIBRARY: library } })).groups.words.READINGS_PANEL_LIBRARY).panels;
+
+    expect(result).toEqual([{ id: 'p1', name: 'Complication 1', complication: 1 }, null]);
+  });
 });
 
 describe('startTicked', () => {

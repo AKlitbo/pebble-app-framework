@@ -4,7 +4,7 @@
  * where each one sits.
  */
 
-import { READINGS_FULL, READINGS_MAX, SAVE_REFUSED, readingsMax, complicationReason, newComplicationPanel, panelSummary, placedLine, placedWords, sizeText, sizeTitle, sizeWords, tileReason } from '../model';
+import { READINGS_FULL, READINGS_MAX, SAVE_REFUSED, complicationReason, newComplicationPanel, panelSummary, placedLine, placedWords, sizeText, sizeTitle, sizeWords, tileReason } from '../model';
 import { exportPanels } from '../../../../../ts/readings/plugin-panels';
 import type { PanelCatalogue, PanelDef, PanelSize } from '../../../../../ts/readings/plugin-panels';
 import { ROLE_NONE } from '../../library/role-library';
@@ -44,7 +44,7 @@ type Ports = PluginPorts<unknown, unknown, unknown, unknown>;
 
 /** The readings budget for the face's part as it stands. */
 function budgetNow(store: AreaStore) {
-  return budgetOf(store.ports.library(store.face), store.ports.layouts(store.face), store.written.readings, readingsMax(store.ports));
+  return budgetOf(store.ports.library(store.face), store.ports.layouts(store.face), store.written.readings);
 }
 
 /**
@@ -114,21 +114,19 @@ export function cardSummary(ports: Ports, face: unknown, panel: PanelDef, open: 
  *
  * @param used How many readings the placed panels take.
  * @param refused Whether the last save was refused for having too many.
- * @param max How many readings the face shows at most, from readingsMax, or `READINGS_MAX` unless given.
  * @return The bar and its line.
  */
-export function meterOf(used: number, refused: boolean, max: number = READINGS_MAX): Meter {
-  const count = used + ' of ' + max + ' plugin readings used.';
+export function meterOf(used: number, refused: boolean): Meter {
+  const count = used + ' of ' + READINGS_MAX + ' plugin readings used.';
   // a refused save can take more than the watch has, and the bar still stops at its last pip
-  const bar = { lit: Math.min(used, max), pips: max };
+  const bar = { lit: Math.min(used, READINGS_MAX), pips: READINGS_MAX };
 
-  if (refused || used >= max) {
+  if (refused || used >= READINGS_MAX) {
     return { line: count + ' ' + (refused ? SAVE_REFUSED : READINGS_FULL), level: 'full', ...bar };
   }
 
-  // a budget of two or less has no room to warn before it is full
-  if (max > BUDGET_WARN && used >= max - BUDGET_WARN) {
-    return { line: count + ' ' + (max - used) + ' left.', level: 'near', ...bar };
+  if (used >= READINGS_MAX - BUDGET_WARN) {
+    return { line: count + ' ' + (READINGS_MAX - used) + ' left.', level: 'near', ...bar };
   }
 
   return { line: count, level: 'calm', ...bar };
@@ -354,7 +352,7 @@ export function usePluginArea() {
     away: store.host.away !== undefined,
     tab: page.areaTab,
     setTab: (next: AreaTab) => dispatch({ type: 'areaTab', tab: next }),
-    meter: meterOf(written.readings, written.refused !== null, readingsMax(ports)),
+    meter: meterOf(written.readings, written.refused !== null),
     layoutName: name,
     complications,
     picked: complications.filter((row) => row.picked).length,

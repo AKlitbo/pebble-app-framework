@@ -8,7 +8,6 @@
 
 import type { PanelCatalogue, PanelDef } from '../../../../ts/readings/plugin-panels';
 import { standInPick } from '../host/browser-host';
-import { READINGS_MAX } from './model';
 import type { Budget } from './model';
 
 /**
@@ -72,9 +71,8 @@ export function placedPanels(layouts: readonly (readonly string[])[]): Set<strin
  * @param library The library.
  * @param layouts Every look, as the library panels it places.
  * @param used How many readings the last write took.
- * @param max How many readings the face shows at most, from readingsMax, or `READINGS_MAX` unless given.
  * @return The budget for tileReason.
  */
-export function budgetOf(library: readonly PanelDef[], layouts: readonly (readonly string[])[], used: number, max: number = READINGS_MAX): Budget {
-  return { used, placed: placedPanels(layouts), placedComplications: followedOn(library, layouts), max };
+export function budgetOf(library: readonly PanelDef[], layouts: readonly (readonly string[])[], used: number): Budget {
+  return { used, placed: placedPanels(layouts), placedComplications: followedOn(library, layouts) };
 }

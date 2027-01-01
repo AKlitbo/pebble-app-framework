@@ -125,6 +125,13 @@ function hasProviderKeys(items: ClayConfigItem[]): boolean {
 const PLUGIN_KINDS_ROW = 'pluginKinds';
 
 /**
+ * The type of the Plugin panel catalogue row, `PANEL_CATALOGUE_TYPE` in readings/plugin-panels.ts, written out
+ * for the same reason. Only a face's own settings page reads the row, and the build refuses Plugin panels on a
+ * face without one, so no Clay component draws it.
+ */
+const PANEL_CATALOGUE_ROW = 'pluginPanelCatalogue';
+
+/**
  * The custom function Clay gets for one page. The framework's show and hide comes first when the
  * page has any visibleWhen row, then the key for each provider when a key row carries them, then the
  * sources a builder's plugin warnings read when the page has the plugin kinds row. The face's
@@ -272,7 +279,9 @@ export function prepareSettingsPage(clay: InstanceType<ClayConstructor>, options
       .filter((type) => !usesComponent(folded, type))
       .forEach((type) => takeLook(clay, type, true));
 
-    const missing = typesWithoutComponent(folded, clay.components || {});
+    // the catalogue row only reaches here for a face with its own page, which a spec opens through Clay to
+    // record the page, so it leaves the fold in place rather than falling back
+    const missing = typesWithoutComponent(folded, clay.components || {}).filter((type) => type !== PANEL_CATALOGUE_ROW);
 
     if (missing.length) {
       console.warn(`startPebbleApp: the settings page has ${missing.join(', ')} rows that no component draws, so the page opens without the features' rows`);

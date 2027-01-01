@@ -385,23 +385,6 @@ describe('Place on the Plugins page', () => {
   });
 });
 
-describe('a face with its own readings budget', () => {
-  /** The made up face showing four readings at most, as a face with four slots does. */
-  const FOUR = { ...fakePorts(), readings: 4 };
-
-  /** A plugin panel with one field, not placed yet. */
-  const ONE: PanelDef = { ...(draftFor(newEditId('1x2'), []) as PanelDef), id: 'p1', name: 'Den', from: { plugin: { uuid: 'u', name: 'Home' }, source: 'home/sensors', instance: { id: 'a', label: 'A' }, fields: ['temperature'] } };
-
-  /** A face that shows four readings read "of 16" and let a fifth panel go on, which the watch had no slot to draw. */
-  test('counts the bar and holds back a tile against the face budget', () => {
-    const store = storeWith(null, 4);
-
-    const result = [meterOf(3, false, 4), placePanel({ ...area(store), ports: FOUR }, 0, ONE).reason, placePanel(area(store), 0, ONE).reason];
-
-    expect(result).toEqual([{ line: '3 of 4 plugin readings used. 1 left.', level: 'near', lit: 3, pips: 4 }, 'Remove a reading to add another.', undefined]);
-  });
-});
-
 describe('a face with its own noun', () => {
   /** The made up face's answers, calling its looks Setups. */
   const SETUPS = { ...fakePorts(), noun: { one: 'Setup', many: 'Setups' } };

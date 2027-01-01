@@ -7,7 +7,7 @@
 
 import { useEffect, useLayoutEffect, useState } from 'preact/hooks';
 import type { RefObject } from 'preact';
-import { READINGS_FULL, complicationPanel, newComplicationPanel, newPanelId, readingsMax, resized, sizeLabel, spanOf, tileReason } from '../model';
+import { READINGS_FULL, READINGS_MAX, complicationPanel, newComplicationPanel, newPanelId, resized, sizeLabel, spanOf, tileReason } from '../model';
 import { PANEL_FIELDS, PANEL_LIMITS, THEME_COLOURS, checkPanel, defaultGauge, exportPanels, gaugeModes, pickedFrom, pickOptions, readableKey } from '../../../../../ts/readings/plugin-panels';
 import { KNOWN_PLUGINS, storeListing } from '../../../../../ts/plugin-sources/directory';
 import type { FieldGauge, PanelCatalogue, PanelDef, PanelSize, PickField, PickInstance, PickPlugin, PickSource, SlotAssignment } from '../../../../../ts/readings/plugin-panels';
@@ -712,7 +712,7 @@ export function saveOf<F, C, S, P>(ports: PluginPorts<F, C, S, P>, face: F, draf
   // more readings, such as a rename, but never one that takes more
   const before = ports.write(face, last);
   const after = ports.write(outcome.face, last);
-  const over = (written: { readings: number; refused: string | null }) => written.refused !== null || written.readings > readingsMax(ports);
+  const over = (written: { readings: number; refused: string | null }) => written.refused !== null || written.readings > READINGS_MAX;
   const grows = outcome.face !== face && over(after) && (!over(before) || after.readings > before.readings);
 
   return { panel, next: outcome.face, note: outcome.note, reasons: grows ? [...reasons, READINGS_FULL] : reasons };
@@ -749,7 +749,7 @@ export function savePlaceOf<F, C, S, P>(ports: PluginPorts<F, C, S, P>, face: F,
     return { reason: ports.noRoom(panel.size) };
   }
 
-  const reason = tileReason(panel, budgetOf(ports.library(face), ports.layouts(face), written.readings, readingsMax(ports)));
+  const reason = tileReason(panel, budgetOf(ports.library(face), ports.layouts(face), written.readings));
 
   if (reason) {
     return { reason };
