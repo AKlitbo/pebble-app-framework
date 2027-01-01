@@ -10,11 +10,8 @@ import type { ShareWords } from '../components/share-sheet/share-sheet.tsx';
 import type { Noun } from '../library/role-library';
 import { readPanelImport } from './panel-import';
 import type { LibraryPanel } from './plugin-view';
-import { usePlugins } from './ports';
+import { PANEL_NOUN, usePlugins } from './ports';
 import type { PluginFace, PluginPorts } from './ports';
-
-/** What a Plugin panel is called when the face gives no noun. */
-export const PANEL_NOUN: Noun = { one: 'Panel', many: 'Panels' };
 
 /**
  * What the panels' import and export sheets say, in the face's word for its Plugin panels, such as "Export Plugin

@@ -199,7 +199,7 @@ describe('the Setups sheet', () => {
   test('offers the Day setup to copy and shows an unnamed setup by its look', () => {
     const result = viewOf(part(), 1).view;
 
-    expect([result.placeholder, result.copyName, result.emptyHoldsNothing]).toEqual(['BLUE', 'Bridge', true]);
+    expect([result.placeholder, result.copyName]).toEqual(['BLUE', 'Bridge']);
   });
 
   /** The export opens in the sheet's place and comes back to it, holding the open setup's code. */

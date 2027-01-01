@@ -4,8 +4,8 @@
  *
  * Replace With draws the face's starters under Start Fresh, with a line saying what a starter does, after a copy
  * of another entry. What is worth pinning is that the heading and its line follow the starters, so a face with no
- * starters gets no heading over nothing. A face whose empty entry holds nothing gets Name and Use For held back
- * on an empty entry, and Clear on the Day entry, each with a line saying why, while any other face keeps them.
+ * starters gets no heading over nothing. Every face gets Name and Use For held back on an empty entry, and Clear
+ * on the Day entry, each with a line saying why, so Clear means the same on every face.
  * An empty entry leads with Replace With, since starting it is the first thing to do there.
  */
 
@@ -113,12 +113,12 @@ describe('LibrarySheet', () => {
   });
 });
 
-describe('LibrarySheet on a face whose empty entry holds nothing', () => {
+describe('LibrarySheet on an empty entry and the Day entry', () => {
   const SETUP = { one: 'Setup', many: 'Setups' };
 
   /** Name and Use For took a tap on an empty setup and only then said it was empty, so the controls looked broken. */
   test('holds back Name and Use For on an empty entry and says why', () => {
-    const library = { ...view(), emptyHoldsNothing: true, open: 1, name: '' };
+    const library = { ...view(), open: 1, name: '' };
 
     act(() => render(h(LibrarySheet, { view: library }), document.body));
 
@@ -133,21 +133,10 @@ describe('LibrarySheet on a face whose empty entry holds nothing', () => {
 
   /** Clear on the Day setup looked ready and then refused, since the watch always wears a Day setup. */
   test('holds back Clear on the Day entry and says why', () => {
-    const clear = buttonOn({ ...view(), emptyHoldsNothing: true }, 'Clear');
+    const clear = buttonOn(view(), 'Clear');
 
     const result = [clear.disabled, [...document.querySelectorAll('.layouts-sheet-help')].map((line) => line.textContent)];
 
     expect(result).toEqual([true, [dayNotCleared(SETUP)]]);
-  });
-
-  /** A face whose empty entry can still be named and given jobs would lose both if the hold applied to every face. */
-  test('keeps Name and Use For on an empty entry, and Clear on the Day entry, without the flag', () => {
-    const clear = buttonOn(view(), 'Clear').disabled;
-
-    act(() => render(h(LibrarySheet, { view: { ...view(), open: 1, name: '' } }), document.body));
-
-    const result = [clear, (document.querySelector('[data-part="text-field"]') as HTMLInputElement).disabled, [...document.querySelectorAll<HTMLButtonElement>('[data-part="chip"]')].map((chip) => chip.disabled)];
-
-    expect(result).toEqual([false, false, [false, false, false]]);
   });
 });

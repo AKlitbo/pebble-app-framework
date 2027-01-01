@@ -4,7 +4,7 @@
  */
 
 import type { SettingValue } from '../../store/values';
-import { shows } from '../page';
+import { isOn, shows } from '../page';
 import type { Row, RowLink, Section } from '../page';
 import { useShell } from '../../context';
 
@@ -104,6 +104,29 @@ export function placeSearch(search: (text: string) => Promise<Place[]>, show: (s
       show({ kind: 'idle' });
     },
   };
+}
+
+/**
+ * Whether a switch shows on, for its saved value. A row marked `inverted` shows on while its value is off.
+ *
+ * @param row The switch's row.
+ * @param value Its saved value, in any form a switch is kept in.
+ * @return True to show it on.
+ */
+export function switchShown(row: Row, value: SettingValue | undefined): boolean {
+  return row.inverted ? !isOn(value) : isOn(value);
+}
+
+/**
+ * The value a switch saves when the wearer turns it on or off. A row marked `inverted` saves the opposite, so its
+ * key keeps the meaning a released watch reads.
+ *
+ * @param row The switch's row.
+ * @param on Whether the wearer turned it on.
+ * @return The value to save.
+ */
+export function switchSaved(row: Row, on: boolean): boolean {
+  return row.inverted ? !on : on;
 }
 
 /**

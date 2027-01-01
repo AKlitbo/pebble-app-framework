@@ -48,3 +48,11 @@
   margin: 0 $gap;
   padding-bottom: $space-2;
 }
+
+// Clear All rides at the header's end, drawn as any secondary button, and a skin draws it as its own
+.section-clear-all {
+  @include secondary-button;
+  @include focus-ring;
+
+  margin-left: $space-1;
+}

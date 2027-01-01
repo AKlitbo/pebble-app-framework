@@ -17,7 +17,7 @@
 import { describe, expect, test } from 'vitest';
 import type { PanelCatalogue } from '../../../../ts/readings/plugin-panels';
 import { standInCatalogue } from '../host/browser-host';
-import { isAssigned, panelView, stampChange, pickStamp, restamped, withoutStamps } from './plugin-view';
+import { READING_NOT_AVAILABLE, READING_UNASSIGNED, isAssigned, panelReason, panelView, stampChange, pickStamp, restamped, withoutStamps } from './plugin-view';
 import type { LibraryPanel } from './plugin-view';
 import type { FieldGauge, PanelDef } from '../../../../ts/readings/plugin-panels';
 import type { NumberKind } from '../../../../ts/plugin-sources/plugin-copy';
@@ -357,6 +357,38 @@ describe('panelView positions', () => {
     const result = panelView(panelAt('#4'), catalogue, CHARS);
 
     expect(result.fields[0].value).toBe('--');
+  });
+});
+
+describe('panelReason', () => {
+  /** A plugin panel reading Hub, which a catalogue holds when its phone has Hub. */
+  function hubPanel(): LibraryPanel {
+    return { ...following(null), complication: undefined, from: { plugin: { uuid: 'HUB-UUID', name: 'Hub' }, source: 'home/sensors', instance: { id: 'a', label: 'A' }, fields: ['temperature'] } };
+  }
+
+  /** The watch says UNASSIGNED for a complication with nothing assigned, so the page has to say the same word. */
+  test('says unassigned for a complication the Pebble app has nothing assigned to', () => {
+    const result = panelReason(following(), picking(null, ''));
+
+    expect(result).toBe(READING_UNASSIGNED);
+  });
+
+  /** A missing plugin is something to install, not a pick to make, so it keeps the watch's NOT AVAILABLE. */
+  test('says not available for a plugin panel whose plugin the phone lacks', () => {
+    const catalogue: PanelCatalogue = { plugins: [{ uuid: 'other-uuid', name: 'Other', sources: [] }], copy: {}, complications: [] };
+
+    const result = panelReason(hubPanel(), catalogue);
+
+    expect(result).toBe(READING_NOT_AVAILABLE);
+  });
+
+  /** The phone and the panel can write one uuid in different cases, and the panel must not read as missing then. */
+  test('finds the plugin whatever case its uuid is in', () => {
+    const catalogue: PanelCatalogue = { plugins: [{ uuid: 'hub-uuid', name: 'Hub', sources: [] }], copy: {}, complications: [] };
+
+    const result = panelReason(hubPanel(), catalogue);
+
+    expect(result).toBeNull();
   });
 });
 

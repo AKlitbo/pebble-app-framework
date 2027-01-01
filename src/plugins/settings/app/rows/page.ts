@@ -27,6 +27,8 @@ export interface Row {
   resetKeys?: string[];
   panel?: ClayConfigItem['panel'];
   link?: RowLink;
+  /** A switch shown the other way round from the value it saves. */
+  inverted?: boolean;
 }
 
 /**
@@ -171,6 +173,10 @@ function rowOf(item: ClayConfigItem): Row {
 
   if (item.panel) {
     row.panel = item.panel;
+  }
+
+  if (item.type === 'toggle' && item.inverted) {
+    row.inverted = true;
   }
 
   const link = linkOf(extra.link);

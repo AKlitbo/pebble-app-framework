@@ -8,15 +8,15 @@
  * changes them after a plugin page action through `pluginAction`.
  */
 
-import { editorGone, isPluginPageAction, pluginCanStep, pluginPageAfter, reducePluginPage, startPluginPage } from '../plugins/page-state';
-import type { PluginPageAction, PluginPageState, PluginToast } from '../plugins/page-state';
-import type { PluginFace } from '../plugins/ports';
+import { editorGone, isPluginPageAction, pluginCanStep, pluginPageAfter, reducePluginPage, startPluginPage } from './page-state';
+import type { PluginPageAction, PluginPageState, PluginToast } from './page-state';
+import type { PluginFace } from './ports';
 import type { Doc } from '../store/doc';
 import { makeShellReducer, startShell } from '../store/shell';
 import type { ShellAction, ShellState } from '../store/shell';
 import type { FaceModel } from '../types';
-import { openAfter, reduceOpen, startOpen } from './open-setup';
-import type { OpenAction, OpenPart, OpenState } from './open-setup';
+import { openAfter, reduceOpen, startOpen } from '../library/open-setup';
+import type { OpenAction, OpenPart, OpenState } from '../library/open-setup';
 
 /** The page state: the shell's, the open setup, and the plugin pages', a spot being a number on the open setup. `P` is where the picker was opened. */
 export type SetupsPageState<F, C, P> = ShellState<F, C, PluginToast<C>> & OpenState & PluginPageState<number, P>;

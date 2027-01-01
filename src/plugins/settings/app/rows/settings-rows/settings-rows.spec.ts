@@ -5,11 +5,12 @@
  * only the reply to the latest ask, since the phone can answer an older one last. A note's store link
  * has to reach the phone's openLink with its own address, and stop the page loading the store in its place.
  * A plain note is the help the phone moved out of a select, so it goes back under the select rather than
- * in the warning box, and a real warning keeps its box.
+ * in the warning box, and a real warning keeps its box. A switch shown the other way round has to save the
+ * value its released key means, or a watch already reading it would do the opposite of what the page shows.
  */
 
 import { describe, expect, test } from 'vitest';
-import { followLink, inputWarning, linkName, placeLabel, placeSearch, withPlainHelp } from './settings-rows.ts';
+import { followLink, inputWarning, linkName, placeLabel, placeSearch, switchSaved, switchShown, withPlainHelp } from './settings-rows.ts';
 import type { Place, SearchState } from './settings-rows.ts';
 import { readPage } from '../page.ts';
 import type { RowLink } from '../page.ts';
@@ -202,5 +203,41 @@ describe('inputWarning', () => {
     const result = inputWarning(box, text);
 
     expect(result === null).toBe(fine);
+  });
+});
+
+describe('an inverted switch', () => {
+  /** The page as folded, with one switch a face shows the other way round from the key it saves. */
+  function invertedRow() {
+    const page: ClayConfigItem[] = [{ type: 'section', items: [{ type: 'heading', defaultValue: 'Animations' }, { type: 'toggle', messageKey: 'APPEARANCE_REDUCE_MOTION', label: 'Animations', defaultValue: false, inverted: true }] }];
+
+    return readPage(page, 'emery').sections[0].rows[0];
+  }
+
+  /** Reduce Motion off means the reel moves, so the Animations switch has to read on then. */
+  test('shows on while its saved value is off, in any form a switch is kept in', () => {
+    const row = invertedRow();
+
+    const result = [switchShown(row, false), switchShown(row, '0'), switchShown(row, true)];
+
+    expect(result).toEqual([true, true, false]);
+  });
+
+  /** Turning Animations off has to save Reduce Motion on, the value a released watch reads as a still reel. */
+  test('saves the opposite of what the wearer turned it to', () => {
+    const row = invertedRow();
+
+    const result = [switchSaved(row, false), switchSaved(row, true)];
+
+    expect(result).toEqual([true, false]);
+  });
+
+  /** Every other switch saves what it shows. */
+  test('leaves a switch without the mark as it is', () => {
+    const row = { ...invertedRow(), inverted: undefined };
+
+    const result = [switchShown(row, true), switchSaved(row, true)];
+
+    expect(result).toEqual([true, true]);
   });
 });

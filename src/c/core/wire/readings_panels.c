@@ -188,8 +188,8 @@ const char *readings_reason(uint8_t kind, bool complication)
             return "NOT AVAILABLE";
         case READINGS_KIND_EMPTY:
             // a plugin field fills in once the phone's next strip arrives, but an empty complication
-            // stays empty until the wearer picks one in the Pebble app
-            return complication ? "NOT AVAILABLE" : NULL;
+            // stays empty until the wearer assigns it in the Pebble app, which the plugin pages call Unassigned
+            return complication ? "UNASSIGNED" : NULL;
         default:
             return NULL;
     }

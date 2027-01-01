@@ -331,6 +331,9 @@ export function usePlugins(): PluginStore {
   return store;
 }
 
+/** What a Plugin panel is called when the face gives no noun of its own for it. */
+export const PANEL_NOUN: Noun = { one: 'Panel', many: 'Panels' };
+
 /** What a look is called when the face gives no noun. */
 const LOOK_NOUN: Noun = { one: 'Layout', many: 'Layouts' };
 

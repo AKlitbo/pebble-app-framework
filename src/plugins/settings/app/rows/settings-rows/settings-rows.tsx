@@ -8,12 +8,11 @@
 
 import type { ComponentChildren } from 'preact';
 import { useEffect, useId, useMemo, useRef, useState } from 'preact/hooks';
-import { isOn } from '../page';
 import type { Row, Section } from '../page';
 import { cssOfInt, entryByCss, intOfCss } from '../../colour/pebble64';
 import { ColourPicker } from '../../colour/colour-picker/colour-picker.tsx';
 import { CommitField } from '../commit-field/commit-field.tsx';
-import { followLink, inputWarning, linkName, placeLabel, placeSearch, useSettingsRows } from './settings-rows.ts';
+import { followLink, inputWarning, linkName, placeLabel, placeSearch, switchSaved, switchShown, useSettingsRows } from './settings-rows.ts';
 import type { Place, SearchState } from './settings-rows.ts';
 import type { SettingValue } from '../../store/values';
 import './settings-rows.scss';
@@ -244,7 +243,7 @@ function SettingSelect({ row, value, set, open }: RowProps) {
 
 function SettingToggle({ row, value, set, open }: RowProps) {
   return (
-    <ToggleRow label={row.label || ''} value={isOn(value)} onChange={set} describedBy={helpId(row)}>
+    <ToggleRow label={row.label || ''} value={switchShown(row, value)} onChange={(on) => set(switchSaved(row, on))} describedBy={helpId(row)}>
       <Help row={row} open={open} />
     </ToggleRow>
   );

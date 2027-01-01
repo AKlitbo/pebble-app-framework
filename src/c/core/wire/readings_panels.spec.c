@@ -141,7 +141,7 @@ void test_readings_panel_shown_holds_to_the_room(void)
 
 /**
  * @brief An empty plugin field has no words and shows its dash, since the phone's next strip fills it. An
- * empty complication reads as not available, since only the Pebble app can fill it.
+ * empty complication reads as unassigned, the plugin pages' word for it, since only the Pebble app can fill it.
  */
 void test_readings_reason_tells_an_empty_complication_from_an_empty_field(void)
 {
@@ -149,7 +149,18 @@ void test_readings_reason_tells_an_empty_complication_from_an_empty_field(void)
     const char *complication = readings_reason(READINGS_KIND_EMPTY, true);
 
     TEST_ASSERT_NULL(field);
-    TEST_ASSERT_EQUAL_STRING("NOT AVAILABLE", complication);
+    TEST_ASSERT_EQUAL_STRING("UNASSIGNED", complication);
+}
+
+/**
+ * @brief A complication whose pick no plugin on the phone can read is not available, not unassigned, since the
+ * Pebble app has something assigned and the wearer has a plugin to get rather than a pick to make.
+ */
+void test_readings_reason_keeps_not_available_for_a_complication_with_no_plugin(void)
+{
+    const char *result = readings_reason(READINGS_KIND_NO_PLUGIN, true);
+
+    TEST_ASSERT_EQUAL_STRING("NOT AVAILABLE", result);
 }
 
 /** @brief A goal's caption splits at the break, so the OF line and its word can be drawn apart. */
@@ -221,6 +232,7 @@ int main(void)
     RUN_TEST(test_readings_panels_read_reads_a_text_of_six_character_records_as_free);
     RUN_TEST(test_readings_panel_shown_holds_to_the_room);
     RUN_TEST(test_readings_reason_tells_an_empty_complication_from_an_empty_field);
+    RUN_TEST(test_readings_reason_keeps_not_available_for_a_complication_with_no_plugin);
     RUN_TEST(test_readings_note_split_splits_at_the_break);
     RUN_TEST(test_readings_note_split_without_a_break_is_all_of_line);
     RUN_TEST(test_readings_panel_slots_add_keeps_what_any_place_shows);

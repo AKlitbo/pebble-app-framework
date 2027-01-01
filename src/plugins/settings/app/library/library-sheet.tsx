@@ -8,7 +8,7 @@
 import { Sheet } from '../components/sheet/sheet.tsx';
 import { CommitField } from '../rows/commit-field/commit-field.tsx';
 import { SettingsRows } from '../rows/settings-rows/settings-rows.tsx';
-import { dayNotCleared, dayStays, fillFirst } from './library-words';
+import { dayNotCleared, fillFirst } from './library-words';
 import { ROLE_NONE, jobsOf, switcherOf } from './role-library';
 import type { Job } from './role-library';
 import type { LibraryView } from './types';
@@ -25,9 +25,10 @@ export function LibrarySheet({ view }: { view: LibraryView }) {
   const one = noun.one.toLowerCase();
   const jobs = jobsOf(view, open);
   const empty = view.entries[open].empty;
-  // a face whose empty entry holds nothing holds back what would only be refused after the tap
-  const waitsToFill = Boolean(view.emptyHoldsNothing) && empty;
-  const dayHeld = Boolean(view.emptyHoldsNothing) && view.day === open;
+  // an empty entry holds nothing to name or wear, and the watch always wears a Day entry, so the sheet holds back
+  // what would only be refused after the tap
+  const waitsToFill = empty;
+  const dayHeld = view.day === open;
   // the day job always needs an entry, so it moves by giving Day to another one
   const toggleJob = (job: Job) => {
     if (!job.locked) {
@@ -58,7 +59,7 @@ export function LibrarySheet({ view }: { view: LibraryView }) {
         </div>
         {waitsToFill && <p class="layouts-sheet-help">{fillFirst(noun)}</p>}
         {/* Clear waits on the Day entry too, and its line already says how Day moves */}
-        {jobs[0].locked && <p class="layouts-sheet-help">{dayHeld ? dayNotCleared(noun) : dayStays(noun)}</p>}
+        {jobs[0].locked && <p class="layouts-sheet-help">{dayNotCleared(noun)}</p>}
       </div>
     </>
   );

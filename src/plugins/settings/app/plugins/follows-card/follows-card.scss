@@ -1,0 +1,26 @@
+@use 'tokens' as *;
+@use 'card' as *;
+
+// set into the sheet as the library sheet's cards are, its button across the card's width under the lines
+.follows-card {
+  @include set-in;
+
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+}
+
+.follows-card-line {
+  margin: 0;
+}
+
+.follows-card-help {
+  @include help;
+
+  margin: 0;
+}
+
+.follows-card-edit {
+  @include primary-button;
+  @include focus-ring;
+}

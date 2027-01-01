@@ -119,9 +119,10 @@ int readings_panel_shown(const ReadingsPanelPlace *panel, int room);
  * @brief The words a Plugin panel shows for a reading it cannot show.
  *
  * WAITING for a pick waiting on a permission, which the Pebble app asks for. NOT AVAILABLE for a pick no
- * plugin on the phone can read, for one nothing can serve, and for a complication with nothing picked in the
- * Pebble app, since only the Pebble app can fix it. A plugin field with nothing in it yet has no words, and
- * shows its dash under its name.
+ * plugin on the phone can read, and for one nothing can serve. UNASSIGNED for a complication with nothing
+ * assigned in the Pebble app, as the plugin pages call it, since only the Pebble app can fill it. A plugin
+ * field with nothing in it yet has no words, and shows its dash under its name. The settings plugin's
+ * panelReason gives the page the same words.
  *
  * @param kind The field's reading, one of the READINGS_KIND_ values.
  * @param complication Whether the panel follows one of the Pebble app's complications.

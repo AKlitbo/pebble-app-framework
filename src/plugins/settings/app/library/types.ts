@@ -31,12 +31,6 @@ export interface LibraryView extends Roles {
   starters: Starter[];
   /** The name of the entry Replace With offers to copy, or null for none. */
   copyName: string | null;
-  /**
-   * Set for a face whose empty entry holds nothing to name or wear, and whose watch cannot wear an empty Day
-   * entry. The sheet then holds back Name and Use For on an empty entry, and Clear on the Day entry, each
-   * with a line saying why. Left out, an empty entry can still be named and given jobs.
-   */
-  emptyHoldsNothing?: boolean;
   close(): void;
   /** Opens an entry in the builder, with the sheet left up. */
   openEntry(index: number): void;

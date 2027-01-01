@@ -6,7 +6,7 @@
 import type { Noun } from './role-library';
 
 /**
- * Why the open entry's name and jobs wait, for a face whose empty entry holds nothing to name or wear.
+ * Why the open entry's name and jobs wait, since an empty entry holds nothing to name or wear.
  *
  * @param noun What the face calls an entry.
  * @return The line.
@@ -16,7 +16,8 @@ export function fillFirst(noun: Noun): string {
 }
 
 /**
- * Why Clear waits on the entry doing the Day job, for a face whose watch cannot wear an empty Day entry.
+ * Why Clear waits on the entry doing the Day job, since the watch always wears a Day entry. The sheet shows it
+ * whenever the Day entry is open, since it also says how Day moves.
  *
  * @param noun What the face calls an entry.
  * @return The line.
@@ -25,18 +26,6 @@ export function dayNotCleared(noun: Noun): string {
   const one = noun.one.toLowerCase();
 
   return 'The watch always wears a Day ' + one + '. Give Day to another ' + one + ' before clearing this one.';
-}
-
-/**
- * Why the Day job cannot be switched off on the entry doing it.
- *
- * @param noun What the face calls an entry.
- * @return The line.
- */
-export function dayStays(noun: Noun): string {
-  const one = noun.one.toLowerCase();
-
-  return 'The watch always has a Day ' + one + '. Give Day to another ' + one + ' to move it.';
 }
 
 /** The toast lines for a library's changes, so a face's toasts name what changed. */
@@ -51,6 +40,8 @@ export interface LibraryNotes {
   swapped(name: string): string;
   /** After Clear emptied the entry. */
   cleared: string;
+  /** After Clear All took every panel off the open entry. */
+  clearedAll: string;
   /** After an import replaced the entry. */
   took: string;
 }
@@ -70,6 +61,7 @@ export function libraryNotes(noun: Noun): LibraryNotes {
     removed: (name) => 'Removed ' + name,
     swapped: (name) => 'Swapped in ' + name,
     cleared: 'Cleared the ' + one,
+    clearedAll: 'Cleared every panel',
     took: 'Took the ' + one,
   };
 }

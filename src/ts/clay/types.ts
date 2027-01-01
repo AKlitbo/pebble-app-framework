@@ -111,6 +111,10 @@ export interface ClayConfigItem {
    * The plugin source page puts one on the row for a kind the face suggests a plugin for. Clay ignores the
    * field. */
   link?: { label: string; url: string };
+  /** toggle only: a face's own settings page shows the switch the other way round from the value it saves, so a
+   * switch named for what it turns on can save a released key that says the opposite. Clay ignores the field and
+   * shows the saved value, so only a face with its own page marks a row with it. */
+  inverted?: boolean;
   /** pluginNote only: `warning`, the default, with its "!" badge, `info` for the calmer look, or `plain` for a select's own description. */
   tone?: 'warning' | 'info' | 'plain';
   /** pluginKinds only: the store plugin each kind's panel warnings suggest, as JSON with its `<`, `>`, `&`, and dollar signs

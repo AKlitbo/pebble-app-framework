@@ -280,6 +280,42 @@ export function panelView(panel: PanelDef, catalogue: PanelCatalogue, chars: Rea
 /** What a complication the Pebble app has nothing assigned to is called. */
 const UNASSIGNED = 'Unassigned';
 
+/** What the watch writes for a panel whose plugin the phone does not have, as readings_reason in readings_panels.c says it. */
+export const READING_NOT_AVAILABLE = 'NOT AVAILABLE';
+
+/** What the watch writes for a complication the Pebble app has nothing assigned to, as readings_reason says it. */
+export const READING_UNASSIGNED = 'UNASSIGNED';
+
+/**
+ * Why the watch shows a panel's reading as a dash, in the words the watch writes, as far as the page can tell: a
+ * plugin panel whose plugin the phone does not have, or a complication the Pebble app has nothing assigned to. A
+ * reading still waiting on a permission only the phone knows about, so the page never says it.
+ *
+ * An empty catalogue reads the same before the phone has answered, in a browser, and on a phone with no plugins
+ * at all, so a plugin panel gets no reason from one. Only the last would show one on the watch, and a name there
+ * costs less than every panel reading NOT AVAILABLE while the page waits.
+ *
+ * @param panel The panel.
+ * @param catalogue The phone's plugins and complications.
+ * @return The watch's words, or null when the reading can show.
+ */
+export function panelReason(panel: PanelDef, catalogue: PanelCatalogue): string | null {
+  if (panel.complication !== undefined) {
+    const entry = catalogue.complications.find((each) => each.number === panel.complication);
+
+    return !entry || entry.pick || entry.value ? null : READING_UNASSIGNED;
+  }
+
+  if (!panel.from) {
+    return null;
+  }
+
+  const uuid = String(panel.from.plugin.uuid).toLowerCase();
+  const plugins = catalogue.plugins || [];
+
+  return plugins.length === 0 || plugins.some((plugin) => typeof plugin.uuid === 'string' && plugin.uuid.toLowerCase() === uuid) ? null : READING_NOT_AVAILABLE;
+}
+
 /** The line under an unassigned complication, saying where it gets something to show. */
 export const ASSIGN_IT = 'Assign it in the Pebble app under Settings, Plugins, Complications.';
 

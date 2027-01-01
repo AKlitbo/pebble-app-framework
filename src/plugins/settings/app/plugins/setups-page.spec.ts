@@ -10,8 +10,8 @@
 
 import { describe, expect, test } from 'vitest';
 import type { PanelDef } from '../../../../ts/readings/plugin-panels';
-import { draftFor, newEditId } from '../plugins/editor/plugin-editor.ts';
-import type { LibraryPanel } from '../plugins/plugin-view';
+import { draftFor, newEditId } from './editor/plugin-editor.ts';
+import type { LibraryPanel } from './plugin-view';
 import type { FaceModel } from '../types';
 import { setupsPage } from './setups-page';
 import type { SetupsPageAction, SetupsPageState } from './setups-page';

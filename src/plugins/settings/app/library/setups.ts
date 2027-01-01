@@ -349,7 +349,6 @@ export function setupsView<L, S extends SavedSetup<L>, F extends SetupsPart<S>>(
     rows: input.rows,
     starters: rules.starters.slice(),
     copyName: source === null ? null : fullSetupName(rules, face, source),
-    emptyHoldsNothing: true,
     close: () => dispatch({ type: 'sheet', sheet: null }),
     // the sheet stays up, so the wearer can set up each setup in turn
     openEntry: (index) => dispatch({ type: 'openSetup', setup: index }),
