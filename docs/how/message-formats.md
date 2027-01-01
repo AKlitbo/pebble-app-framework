@@ -135,7 +135,7 @@ The readings strip carries up to 16 plugin readings in slot order. A face withou
 | 1 per reading | its kind: empty, text, number, moment, yes or no, waiting on a permission, unreadable with no plugin on the phone to read it, or unavailable |
 | 1 per reading | the gauge, 0 to 100 along the reading's range, or 255 for a reading with no range |
 | 4 per reading | the moment, in seconds since 1970, signed, or 0 |
-| 1 and the length | the instance's name, such as a weather place, or a Plugin panel's header text, up to 16 bytes |
+| 1 and the length | the instance's name, such as a weather place, or a Plugin panel's header text, up to 16 bytes. A complication on a face without Plugin panels carries its pick's category here, such as PHONE |
 | 1 and the length | the label, the property's name made readable, up to 16 bytes |
 | 1 and the length | the value, up to 16 bytes |
 | 1 and the length | the unit beside a number, such as BPM, up to 10 bytes |

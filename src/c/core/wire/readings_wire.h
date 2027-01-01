@@ -31,7 +31,7 @@ typedef struct
     int32_t epoch;                     ///< The moment for a timestamp, in epoch seconds, 0 otherwise
     uint8_t kind;                      ///< One of the READINGS_KIND_ values
     uint8_t gauge;                     ///< 0 to 100 along the reading's range, or READINGS_NO_GAUGE
-    char name[READINGS_NAME_LEN];      ///< The instance's name, such as a weather place, or empty
+    char name[READINGS_NAME_LEN];      ///< The instance's name, or a complication's category such as PHONE on a face without Plugin panels
     char label[READINGS_LABEL_LEN];    ///< The property's name made readable, such as BATTERY LEVEL
     char value[READINGS_VALUE_LEN];    ///< The reading as text, empty for a timestamp
     char unit[READINGS_UNIT_LEN];      ///< The unit beside a number, or empty

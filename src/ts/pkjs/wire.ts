@@ -617,7 +617,10 @@ function packMusicArt(art: PackableArt | null | undefined): number[] {
 export interface PackableReading {
   /** One of the `READINGS_KIND_` values. */
   kind: number;
-  /** The instance's name, such as a weather place, or empty. */
+  /**
+   * The instance's name, such as a weather place, a Plugin panel's header text, or empty. A complication
+   * on a face without Plugin panels carries its pick's category here, such as PHONE.
+   */
   name: string;
   /** The property's name made readable, such as BATTERY LEVEL. */
   label: string;

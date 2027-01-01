@@ -4,10 +4,11 @@
  * store holds.
  *
  * A face without Plugin panels keeps one slot for each of the Pebble app's five complications, in
- * order. A face with them, `readings.with({ pluginPanels: true })`, keeps `READINGS_SLOTS_MAX` slots and
- * reads where each reading sits from `READINGS_PANELS`: a panel that follows a complication reads that
- * complication's pick into its slot, and a panel of plugin fields reads each field from the one plugin
- * it names, found in the library or the kept text the page saved.
+ * order, and each slot's name carries its pick's category, such as PHONE, beside its property in the
+ * label, such as BATTERY LEVEL. A face with them, `readings.with({ pluginPanels: true })`, keeps
+ * `READINGS_SLOTS_MAX` slots and reads where each reading sits from `READINGS_PANELS`: a panel that
+ * follows a complication reads that complication's pick into its slot, and a panel of plugin fields
+ * reads each field from the one plugin it names, found in the library or the kept text the page saved.
  *
  * The picks are the built-in Preferences plugin's `preferences/complications` source, one instance a
  * filled slot with the slot's position, `"0"` to `"4"`, as its id. Each names a category, an item, which
@@ -162,7 +163,7 @@ export type SlotPlan =
 export const READ_PLUGIN_MS = 3000;
 
 /**
- * Where the phone keeps the last picks it read. The picks' subscription only runs while a shown panel
+ * Where the phone keeps the last picks it read. The picks' subscription only runs while a shown slot
  * follows a complication, so the settings page reads this to name the wearer's picks before one does.
  */
 export const PICKS_KEY = 'readings:picks';
@@ -763,13 +764,30 @@ export function createReadingsDriver(context: FeatureContext, controls: Readings
   }
 
   /**
-   * The header text and field name a slot carries: the wearer's own text, the field's name for a
-   * complication not named by its instance, or the instance's name, which only comes with a reading.
+   * The name a complication not named by its instance carries. A Plugin panel draws its header from the
+   * name, so on a face with them it is the field's name. A face without them draws its own header, and
+   * the label already holds the field, so there the name is the pick's category, which tells a phone's
+   * BATTERY LEVEL from a watch's.
+   */
+  function complicationName(plan: SlotPlan, property: string): string {
+    if (panels) {
+      return readableKey(property);
+    }
+
+    const pick = pickOf(plan);
+
+    return pick ? readableKey(pick.category) : '';
+  }
+
+  /**
+   * The header text and field name a slot carries: the wearer's own text, the field's name or the
+   * pick's category for a complication not named by its instance, or the instance's name, which only
+   * comes with a reading.
    */
   function slotWords(plan: SlotPlan, property: string, instanceName: string): Pick<PackableReading, 'name' | 'label'> {
     // a complication is named by its field unless its panel asks for the instance's name, since a
     // weather complication's instance is a place, and BUCKEYE over a pressure says nothing about it
-    const name = plan.ownName !== null ? plan.ownName : plan.kind === 'complication' && !plan.named ? readableKey(property) : instanceName;
+    const name = plan.ownName !== null ? plan.ownName : plan.kind === 'complication' && !plan.named ? complicationName(plan, property) : instanceName;
 
     return {
       name: fitReadingText(name, labelChars, WIRE_CAPS.READINGS_NAME_MAX, controls.uppercase),
@@ -1139,8 +1157,16 @@ export function createReadingsDriver(context: FeatureContext, controls: Readings
     return reply;
   }
 
-  /** What the editor lists from: the plugins' declarations, the copy, and what each complication shows now. */
+  /**
+   * What the editor lists from: the plugins' declarations, the copy, and what each complication shows
+   * now. A face without Plugin panels has no editor, so its page gets the complications alone and
+   * carries none of the declarations or the copy.
+   */
   function catalogue(): PanelCatalogue {
+    if (!panels) {
+      return { plugins: [], copy: {}, complications: complicationEntries() };
+    }
+
     let declared = 0;
     const plugins = (picksSubscription.plugins() || []).filter((plugin) => typeof plugin?.uuid === 'string').map((plugin) => {
       const sources = Array.isArray(plugin.sources) ? plugin.sources : [];
@@ -1169,8 +1195,8 @@ export function createReadingsDriver(context: FeatureContext, controls: Readings
   /** Each complication as the settings page lists it: what it is, and the pick behind it, or empty for none. */
   function complicationEntries(): PanelCatalogue['complications'] {
     return known.map((pick, which) => {
-      // what it reads now, only while a panel follows it and its source has answered, under the name a
-      // panel set to show its instance's name draws
+      // what it reads now, only while a shown slot follows it and its source has answered, under the
+      // name a panel set to show its instance's name draws
       const shown = pick && picks[which] ? slotFor({ kind: 'complication', which, ownName: null, named: true }) : emptySlot();
       const reading = [shown.value, shown.unit].filter((part) => part !== '').join(' ');
 
@@ -1186,9 +1212,10 @@ export function createReadingsDriver(context: FeatureContext, controls: Readings
   }
 
   /**
-   * Reads the wearer's picks for the settings page. While a shown panel follows a complication the picks'
-   * own subscription already holds them, so they come from it. Otherwise a short subscription of its own
-   * reads them once and stops, inside READ_PLUGIN_MS, so it never outlives the page's wait.
+   * Reads the wearer's picks for the settings page, on a face with Plugin panels or without. While a
+   * shown slot follows a complication the picks' own subscription already holds them, so they come from
+   * it. Otherwise a short subscription of its own reads them once and stops, inside READ_PLUGIN_MS, so
+   * it never outlives the page's wait.
    *
    * @return Each complication as the page lists it.
    */
@@ -1370,15 +1397,12 @@ export function createReadingsDriver(context: FeatureContext, controls: Readings
     configMessage(message) {
       const request = message && typeof message === 'object' ? (message as { readPlugin?: unknown; readPicks?: unknown }) : {};
 
-      if (!panels) {
-        return undefined;
-      }
-
+      // every face's page can name the picks, and only a face with Plugin panels has an editor that reads a plugin
       if (request.readPicks === true) {
         return readPicks();
       }
 
-      return typeof request.readPlugin === 'string' ? readPlugin(request.readPlugin) : undefined;
+      return panels && typeof request.readPlugin === 'string' ? readPlugin(request.readPlugin) : undefined;
     },
 
     // the notes say where the picks come from and what to do when nothing serves them. there is no
@@ -1396,11 +1420,8 @@ export function createReadingsDriver(context: FeatureContext, controls: Readings
         texts: READINGS_TEXTS,
       });
 
-      // the editor's list rides the page once, in the catalogue's row, which only a face with Plugin
-      // panels puts on its page
-      if (panels) {
-        fillCatalogue(page);
-      }
+      // the catalogue rides the page once, in its row, wherever the face's own page puts one
+      fillCatalogue(page);
 
       return page;
     },

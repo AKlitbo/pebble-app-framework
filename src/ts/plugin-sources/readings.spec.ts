@@ -107,6 +107,13 @@ function lastStrip(): PackableReading[] {
   return strips[strips.length - 1];
 }
 
+/** The catalogue as the page hook writes it. */
+function catalogueOf(hooks: FeatureHooks) {
+  const page = [{ type: 'pluginPanelCatalogue', defaultValue: '' }];
+
+  return JSON.parse(String((hooks.page?.(page) || []).find((item) => item.type === 'pluginPanelCatalogue')?.defaultValue));
+}
+
 beforeEach(() => {
   vi.useFakeTimers();
   localStorage.clear();
@@ -369,6 +376,76 @@ describe('readings driver', () => {
     live('weather')?.fail({ code: 'PERMISSION_DENIED', message: 'Location' });
 
     expect(localStorage.getItem('pluginSource:weather/location')).toBeNull();
+  });
+
+  /**
+   * A face without Plugin panels draws a complication's icon from what it is. With the property in both
+   * texts, a phone's battery and a watch's both read BATTERY LEVEL and the face could not tell them apart.
+   */
+  test('names each complication by its category and labels it by its field', () => {
+    const hooks = driver();
+
+    hooks.message?.({ [REQUEST_KEY]: 0b11 });
+    live('preferences')?.push(picksUpdate([['0', 'phone', 'phone_state', 0, 'battery_level'], ['1', 'weather', 'location', 0, 'temperature']]));
+    live('phone')?.push(phoneUpdate(74));
+    live('weather')?.push(weatherUpdate(21));
+
+    const result = lastStrip().slice(0, 2).map((slot) => [slot.name, slot.label]);
+
+    expect(result).toEqual([['PHONE', 'BATTERY LEVEL'], ['WEATHER', 'TEMPERATURE']]);
+  });
+
+  /** A complication waiting on a permission shows dashes, and without its category the face could not draw the icon beside them. */
+  test('keeps the category on a complication waiting on a permission', () => {
+    const hooks = driver();
+
+    hooks.message?.({ [REQUEST_KEY]: 0b1 });
+    live('preferences')?.push(picksUpdate([['0', 'weather', 'location', 0, 'temperature']]));
+    live('weather')?.fail({ code: 'PERMISSION_DENIED', message: 'Location' });
+
+    const result = lastStrip()[0];
+
+    expect([result.kind, result.name, result.label]).toEqual([WIRE_CAPS.READINGS_KIND_WAITING, 'WEATHER', 'TEMPERATURE']);
+  });
+
+  /** The page's read of the picks went unanswered on a face without Plugin panels, so its settings could only say Complication 2 and never what it was. */
+  test('answers the page with the picks', async () => {
+    const hooks = driver();
+
+    hooks.message?.({ [REQUEST_KEY]: 0 });
+    const reply = hooks.configMessage?.({ readPicks: true }) as Promise<{ complications: { value: string }[] }>;
+
+    live('preferences')?.push(picksUpdate([['1', 'phone', 'phone_state', 0, 'battery_level']]));
+
+    const result = (await reply).complications.map((entry) => entry.value);
+
+    expect(result).toEqual(['', 'Phone: Battery Level', '', '', '']);
+  });
+
+  /** A page opened while a shown slot follows a complication names it and shows what it reads now, in the catalogue row it opens with. */
+  test('writes the complications alone into the catalogue row', () => {
+    const hooks = driver();
+
+    hooks.message?.({ [REQUEST_KEY]: 0b1 });
+    live('preferences')?.push(picksUpdate([['0', 'weather', 'location', 0, 'temperature']]));
+    live('weather')?.push(weatherUpdate(21));
+
+    const result = catalogueOf(hooks);
+
+    expect(result.plugins).toEqual([]);
+    expect(result.copy).toEqual({});
+    expect(result.complications[0]).toMatchObject({ value: 'Weather: Temperature', reading: '21 C' });
+  });
+
+  /** With no editor to list it in, a plugin read would wake every source of the plugin for nothing. */
+  test('leaves a plugin read unanswered', () => {
+    const hooks = driver();
+    const before = pebble.subscriptions.length;
+
+    const result = hooks.configMessage?.({ readPlugin: 'weather' });
+
+    expect(result).toBeUndefined();
+    expect(pebble.subscriptions.length).toBe(before);
   });
 });
 
@@ -887,13 +964,6 @@ describe('readings driver with Plugin panels', () => {
     expect(live('home')).toBeDefined();
   });
 
-  /** The catalogue as the page hook writes it. */
-  function catalogueOf(hooks: FeatureHooks) {
-    const page = [{ type: 'pluginPanelCatalogue', defaultValue: '' }];
-
-    return JSON.parse(String((hooks.page?.(page) || []).find((item) => item.type === 'pluginPanelCatalogue')?.defaultValue));
-  }
-
   /**
    * The picks were only read while a shown panel followed a complication, so a wearer who had picked
    * complications in the Pebble app saw all five as Not picked until they placed one.
@@ -975,17 +1045,35 @@ describe('readings driver with Plugin panels', () => {
     expect(result).toEqual(['', 'Phone: Battery Level', '', '', '']);
   });
 
-  /** A weather complication's instance is a place, so a header naming it read BUCKEYE over a pressure. */
+  /**
+   * A weather complication's instance is a place, so a header naming it read BUCKEYE over a pressure. A
+   * panel draws its header from the name, so it stays the field's even though a face without panels
+   * gets the category there.
+   */
   test('names a complication by its field rather than its instance', () => {
-    const hooks = driver();
+    savePanels([{ ...follows(1, 0), header: 'field' }], []);
+    const hooks = panelDriver();
 
     hooks.message?.({ [REQUEST_KEY]: 0b1 });
     live('preferences')?.push(picksUpdate([['0', 'weather', 'location', 0, 'temperature']]));
     live('weather')?.push(weatherUpdate(21));
 
-    const result = lastStrip()[0].name;
+    const result = lastStrip()[0];
 
-    expect(result).toBe('TEMPERATURE');
+    expect(result.name).toBe('TEMPERATURE');
+    expect(result.label).toBe('TEMPERATURE');
+  });
+
+  /** A face with Plugin panels lists every plugin in its editor, so its catalogue has to keep them beside the complications. */
+  test('keeps the plugins in the catalogue beside the complications', () => {
+    const hooks = panelDriver();
+
+    hooks.message?.({ [REQUEST_KEY]: 0 });
+
+    const result = catalogueOf(hooks);
+
+    expect(result.plugins.map((listed: { name: string }) => listed.name)).toContain('Home');
+    expect(result.complications).toHaveLength(5);
   });
 
   /** The editor lists from the catalogue the page opens with, so a page without it offers the wearer nothing to pick. */

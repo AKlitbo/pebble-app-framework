@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Framework Changes
+
+#### Changed
+
+- On a face without Plugin panels, a complication slot's `name` now carries its pick's category, such as `PHONE` or `WEATHER`, and its `label` keeps the property, such as `BATTERY LEVEL`. A face with Plugin panels gets the same texts as before.
+- The readings feature now answers the settings page's `readPicks` on a face without Plugin panels, and fills the catalogue row there with the complications alone. A face's own page can name each complication, such as Phone: Battery Level, and show what the ones the watch shows read now.
+
 ## [9.0.0] - 2026-12-31
 
 ### Framework Changes
