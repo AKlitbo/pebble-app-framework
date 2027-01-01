@@ -275,7 +275,7 @@
 <span class="line"></span>
 <span class="line"><span style="color:var(--code-token-comment)">// at launch as .hrv = hrv_config() in the HealthConfig, and after a settings save</span></span>
 <span class="line"><span style="color:var(--code-token-function)">health_store_set_hrv</span><span style="color:var(--code-foreground)">(</span><span style="color:var(--code-token-function)">hrv_config</span><span style="color:var(--code-foreground)">());</span></span></code></pre>
-<p>The rows come from <code>hrvRows</code> in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/86298a6ca39365d5d8aa7b0f55e763f911f350a5/src/ts/pkjs/hrv-rows.ts" target="_blank" rel="noopener noreferrer"><code>hrv-rows.ts</code></a>, as <a href="../../how/settings-page/#hrv-on-the-page">HRV on the Page</a> covers.</p>
+<p>The rows come from <code>hrvRows</code> in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/8cbac07d8aa645c82023f7029711bb2e6d9abdc2/src/ts/pkjs/hrv-rows.ts" target="_blank" rel="noopener noreferrer"><code>hrv-rows.ts</code></a>, as <a href="../../how/settings-page/#hrv-on-the-page">HRV on the Page</a> covers.</p>
 <h3 id="how-a-reading-is-worked-out">How a Reading Is Worked Out</h3>
 <p>One gap on its own is just the heart rate said another way. What changes with rest and stress is the difference between each gap and the one before it, so a run&#39;s reading is the square root of the mean of those differences squared, rounded to the nearest ms.</p>
 <p><strong>Which Beats Count.</strong> Apps never see the sensor&#39;s own quality grade, so the store decides. A gap outside a heart rate of 30 to 200 is dropped, and so is a gap of 0, which the watch gives when it has none for a beat. So is a gap more than 20 percent away from the one before it, which is what a missed beat or a doubled one looks like. Left in, one missed beat would add two differences of about a second and swamp the real variation. A dropped gap also breaks the chain, since the good gaps either side of it are not neighbours, so the next difference is taken between the two good gaps after it. That is also how a heart rate that really moved carries on: it costs one dropped gap, then the new pace is measured against itself.</p>
@@ -308,7 +308,7 @@
   </div>
   <div class="foot-base">
     <a href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">AKlitbo/pebble-app-framework</a>
-    <span>v8.0.0 · main @ 86298a6 · built 2027-01-01</span>
+    <span>v8.0.0 · main @ 8cbac07 · built 2027-01-01</span>
   </div>
 </footer>
 
