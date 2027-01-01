@@ -3,11 +3,11 @@
  *
  * The line rides at the foot, where a sheet's switches sit too. Over them it takes the tap, so a switch the
  * wearer flips never moves. What is worth pinning is the line keeping off an open sheet, and a plain line going
- * as a sheet opens, while one with a way back stays.
+ * as a sheet or a ⋯ menu opens, while one with a way back stays.
  */
 
 import { describe, expect, test } from 'vitest';
-import { dropsForSheet, overSheet, toastPlace } from './toast.ts';
+import { dropsForMenu, dropsForSheet, overSheet, toastPlace } from './toast.ts';
 
 describe('toastPlace', () => {
   /**
@@ -80,5 +80,29 @@ describe('dropsForSheet', () => {
     const result = dropsForSheet(plain, plain, 0, 1);
 
     expect(result).toBe(false);
+  });
+});
+
+describe('dropsForMenu', () => {
+  /** A copy's line sat on the ⋯ menu's Delete until it faded, so a tap meant for Delete landed on the line. */
+  test('drops a plain line as a menu opens', () => {
+    const line = { text: 'Made Pixel copy', undo: false };
+
+    const result = dropsForMenu(line);
+
+    expect(result).toBe(true);
+  });
+
+  /** Undo, a button of its own, or a line waiting on the wearer is the only way to act on it, so a menu never takes it. */
+  test('keeps a line with Undo, a button of its own, or one that stays', () => {
+    const lines = [
+      { text: 'Removed Battery', undo: true },
+      { text: 'Restored', undo: false, action: { label: 'Bring Back', change: null } },
+      { text: 'Your settings came back', undo: false, stays: true },
+    ];
+
+    const result = lines.map(dropsForMenu);
+
+    expect(result).toEqual([false, false, false]);
   });
 });

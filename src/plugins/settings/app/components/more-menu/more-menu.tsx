@@ -1,9 +1,13 @@
 /**
- * A ⋯ button with a short menu dropping from it, or rising over it when there is no room under it. Picking an item closes the menu, then does the item. The
+ * A ⋯ button with a short menu dropping from it, or rising over it when there is no room under it, kept between the top and bottom bars. Picking an item closes the menu, then does the item. The
  * button wears the shared secondary button's edge at a target square, so every ⋯ on the page looks the same.
  * A tap outside, Escape, or another ⋯ opening closes it.
  */
 
+import { useEffect } from 'preact/hooks';
+import { useShell } from '../../context';
+import type { ShellState, Toast } from '../../store/shell';
+import { dropsForMenu } from '../toast/toast.ts';
 import { useMoreMenu } from './more-menu.ts';
 import './more-menu.scss';
 
@@ -30,6 +34,14 @@ interface Props {
  */
 export function MoreMenu({ label, items }: Props) {
   const menu = useMoreMenu();
+  const { state, dispatch } = useShell<unknown, unknown, ShellState<unknown, unknown, Toast<unknown>>, never>();
+
+  // a plain line along the foot would sit over the menu's last items until it fades, so it goes as the menu opens
+  useEffect(() => {
+    if (menu.open && dropsForMenu(state.toast)) {
+      dispatch({ type: 'toast', text: null });
+    }
+  }, [menu.open]);
 
   return (
     <span class="more-menu" ref={menu.root}>
@@ -37,7 +49,13 @@ export function MoreMenu({ label, items }: Props) {
         ⋯
       </button>
       {menu.open && (
-        <span class={'more-menu-list' + (menu.up ? ' is-up' : '')} role="menu" ref={menu.list}>
+        // a menu held shorter than its items, on a short window, scrolls
+        <span
+          class={'more-menu-list' + (menu.place.up ? ' is-up' : '')}
+          role="menu"
+          ref={menu.list}
+          style={menu.place.most === null ? undefined : { maxHeight: menu.place.most, overflowY: 'auto' }}
+        >
           {items.map((item) => (
             <button
               key={item.label}

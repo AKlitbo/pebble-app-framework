@@ -32,6 +32,7 @@ import { SwatchStrip } from '../../colour/swatch-strip/swatch-strip.tsx';
 import { openSheets } from '../../components/sheet/sheet-stack';
 import { GOAL_MAX, GOAL_MIN, STUCK_SCALE, fieldRole, fieldToFront, goalOf, needsLine, orderHint, previewSize, rowsHelp, settledGoal, showsInOrder, usePluginEditor, useStickyFit, useStuck, whichOneHelp } from './plugin-editor.ts';
 import type { LeaveCheck } from '../../components/page/page.ts';
+import { SHORT_QUERY, useMedia } from '../../wide';
 import './plugin-editor.scss';
 
 // the saved values stay name, field, and own, and the chips say what each puts in the header. off is the
@@ -72,7 +73,9 @@ export function PluginEditor({ leave }: Props) {
   const room = useRef<HTMLDivElement>(null);
   const marker = useRef<HTMLDivElement>(null);
   const fit = useStickyFit(stick, room);
-  const stuck = useStuck(marker, fit.top);
+  const short = useMedia(SHORT_QUERY);
+  // a short window scrolls the preview away with the fields, so it never shrinks as if it had stuck
+  const stuck = useStuck(marker, fit.top) && !short;
   const latest = useRef(editor);
   // the page's header bar slot the ⋯ goes into, found once the editor is on the page
   const [slot, setSlot] = useState<HTMLElement | null>(null);

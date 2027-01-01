@@ -237,15 +237,21 @@
   align-self: flex-start;
 }
 
-// the place a location row holds with its Clear, at the right, wrapping under the name together when the
-// place is long. the place wraps inside it beside Clear, so Clear always stays at the right end
+// the place a location row holds with its Clear. beside the name it sits at the right, since the name takes
+// the spare room on its line 999 to 1. too long for that, it drops under the name and fills the row, with
+// the place at the left like a value and Clear at the right end. the place wraps inside its own room there,
+// so Clear never leaves that line
+.settings-rows-line.is-place > .settings-rows-label {
+  flex-grow: 999;
+}
+
 .settings-rows-held {
   display: flex;
+  flex: 1 1 auto;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: space-between;
   gap: $space-3;
   min-width: 0;
-  margin-left: auto;
 }
 
 // the place itself, in accent
@@ -254,7 +260,6 @@
   color: $picked;
   font-size: $text-body;
   font-weight: 700;
-  text-align: right;
   overflow-wrap: anywhere;
 
   &.is-none {

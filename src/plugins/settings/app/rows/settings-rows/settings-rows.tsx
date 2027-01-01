@@ -338,7 +338,7 @@ function LocationRow({ row, value, set, open, search }: LocationProps) {
 
   return (
     <div class={ITEM + 'settings-rows-row is-location'} role="group" aria-labelledby={labelId} aria-describedby={helpId(row)}>
-      <span class="settings-rows-line">
+      <span class="settings-rows-line is-place">
         <span class="settings-rows-label" data-part="row-name" id={labelId}>
           {row.label}
         </span>

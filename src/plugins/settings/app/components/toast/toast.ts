@@ -71,5 +71,17 @@ export function overSheet(sheetTop: number, backdropHeight: number, light: boole
  * @return True to take the line down.
  */
 export function dropsForSheet(toast: { undo: boolean; action?: unknown; stays?: boolean } | null, before: unknown, sheets: number, sheetsBefore: number): boolean {
-  return toast !== null && toast === before && sheets > sheetsBefore && !toast.undo && !toast.action && !toast.stays;
+  return toast !== null && toast === before && sheets > sheetsBefore && dropsForMenu(toast);
+}
+
+/**
+ * Whether a line goes as a ⋯ menu opens. A menu low on the page opens over the foot, where the line sits on its
+ * last item, such as Delete, until it fades. A plain line goes, as it does for a sheet. One with Undo or a button
+ * of its own stays, since that button is the only way back, and so does one that stays until the wearer acts.
+ *
+ * @param toast The line up now, or null for none.
+ * @return True to take the line down.
+ */
+export function dropsForMenu(toast: { undo: boolean; action?: unknown; stays?: boolean } | null): boolean {
+  return toast !== null && !toast.undo && !toast.action && !toast.stays;
 }

@@ -25,9 +25,13 @@
 
 // the preview rides just under the page's header bars while the fields scroll under them.
 // the top comes from the bars' measured height, and the block reaches out over the page's side padding
-// so nothing scrolling under it shows at its edges
+// so nothing scrolling under it shows at its edges. a short window, such as a phone on its side, would
+// leave only a sliver of fields between the preview and the foot, so there it scrolls away with them
 .plugin-editor-stick {
-  position: sticky;
+  @include tall {
+    position: sticky;
+  }
+
   z-index: 5;
   margin: 0 (-$space-2);
   padding: 0 $space-2;

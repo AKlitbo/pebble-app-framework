@@ -52,7 +52,7 @@ export interface Cover<A> {
 /** The face's watch, which the frame keeps beside every page on a wide screen. */
 export interface WatchDock {
   view: ComponentChildren;
-  /** Whether the watch rides under the top bar on a phone while home scrolls. */
+  /** Whether the watch rides under the top bar on a phone while home scrolls. A face pins it only while usePinnable holds. */
   pinned: boolean;
   /** The card the watch sits in, which the face measures for the watch's size. */
   card: RefObject<HTMLDivElement>;
