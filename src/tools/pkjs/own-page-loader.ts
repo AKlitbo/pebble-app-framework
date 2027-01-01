@@ -151,8 +151,10 @@ export function decodeBase64(text: string): Uint8Array {
 /**
  * Unzips gzipped bytes into the text they hold.
  *
- * The web view's own DecompressionStream does it when it has one. A web view from before Chrome 80
- * has none, so fflate's inflate, bundled into the loader, does it there.
+ * The web view's own DecompressionStream does it when it has one. The Pebble app runs on iOS 15.6 and
+ * later, but Safari's web view only has DecompressionStream from iOS 16.4, so an iPhone on iOS 15.6
+ * to 16.3 has none. Nor does an Android web view from before Chrome 80. fflate's inflate, bundled
+ * into the loader, does it on those.
  *
  * @param bytes The gzipped bytes.
  * @param Stream The web view's DecompressionStream, or undefined when it has none.
