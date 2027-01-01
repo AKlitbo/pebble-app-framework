@@ -1,0 +1,361 @@
+/**
+ * What the plugin editor, the Plugins & Complications page, and the picker ask of the face they sit in. A face
+ * with Plugin panels answers through these ports, so none of the plugin pages reads the face's own Doc, its layouts,
+ * or its pictures.
+ *
+ * The face keeps the page state the plugin pages read, such as which panel the editor has open, in its own store
+ * with the fields and the reducer half in page-state.ts, and answers the actions they send, so its undo list and
+ * its other pages see every change the plugin pages make.
+ */
+
+import { createContext } from 'preact';
+import type { ComponentChild, ComponentType } from 'preact';
+import { useContext } from 'preact/hooks';
+import type { Host } from '../host/host';
+import type { Noun } from '../library/role-library';
+import type { Written } from '../types';
+import { THEME_COLOURS } from '../../../../ts/readings/plugin-panels';
+import type { PanelCatalogue, PanelColours, PanelDef, PanelSize, SlotAssignment } from '../../../../ts/readings/plugin-panels';
+import type { LibraryPanel, PanelTile, PanelView, ReadingChars } from './plugin-view';
+
+/** Which tab the Plugins & Complications page shows. */
+export type AreaTab = 'complications' | 'plugins';
+
+/** The id of the page the Plugins & Complications page and the plugin editor sit on. */
+export const PLUGINS_PAGE = 'plugins';
+
+/** A plugin panel's five channels as css, each the colour the face draws it in. */
+export interface BoxColours {
+  accent: string;
+  value: string;
+  icon: string;
+  sub: string;
+  background: string;
+}
+
+/** One row of the picker, as the picker's sheet draws it. The face's own rows carry more, such as their spot. */
+export interface PickRow {
+  key: string;
+  title: string;
+  /** A second line, such as what a complication shows, or empty. */
+  line: string;
+  size: PanelSize;
+  /** What a tap places, or null when it is held back. */
+  tile: unknown;
+  /** Why it is held back: already on the layout, no readings left, or the library is full. */
+  reason?: string;
+  /**
+   * Whether the layout already has it, for a row that can go on again. The row wears the On badge and a tap still
+   * places it, for a face whose own readouts can show twice on one layout.
+   */
+  placed?: boolean;
+}
+
+/** Which of the plugin editor's look controls a face offers. Each one left out is offered. */
+export interface PanelControls {
+  /** The Header switch with its Source Name, Reading, and Custom choices. */
+  header?: boolean;
+  /** The Border switch. */
+  border?: boolean;
+  /** The Colours strip and its colour picker. */
+  colours?: boolean;
+  /** The Style choices, Big Value and Rows. */
+  style?: boolean;
+  /** The Gauges part, each field's bar and goal. */
+  gauges?: boolean;
+}
+
+/** The picker's rows under each group, and the sizes that have any. */
+export interface PickList<R extends PickRow = PickRow> {
+  sections: { name: string; rows: R[] }[];
+  sizes: PanelSize[];
+}
+
+/**
+ * The page state the plugin pages read, which the face keeps in its own store.
+ *
+ * `S` is where a panel goes on a look, as the face counts places. `P` is where the picker was opened, which can
+ * be a placed panel to swap.
+ */
+export interface PluginPage<S, P> {
+  /** The look being edited, by its place in the face's list. */
+  open: number;
+  /** The plugin panel open in the editor, by its library id or a new panel's editing id. */
+  editing: string | null;
+  /** The open spot a new plugin panel was started from, which its Save & Place fills, or null for none. */
+  editAt: S | null;
+  /** Where the picker sheet was opened, or where it opens with nothing picked yet. */
+  pickAt: P;
+  areaTab: AreaTab;
+  /** The plugin panel card that wears a tint after its editor closes. */
+  focusPanel: string | null;
+  /** The header each library panel had before its header went off on this visit, by its library id. */
+  headerBefore: Record<string, PanelDef['header']>;
+  /** The complication variation a delete took while the editor stayed open, whose Undo opens it again. */
+  editorUndo: string | undefined;
+}
+
+/** The actions the plugin pages send, which the face's store answers with the shell's. */
+export type PluginAction<S> =
+  | { type: 'edit'; id: string | null; /** For a new plugin panel, the open spot it was started from. */ at?: S }
+  | { type: 'areaTab'; tab: AreaTab; focus?: string }
+  /** Closes the picker. back takes a swap's picker back onto the sheet of the panel it was swapping. */
+  | { type: 'pick'; at: null; back?: boolean }
+  | { type: 'toast'; text: string | null }
+  | { type: 'sheet'; sheet: string | null; exportText?: string }
+  | { type: 'page'; page: string | null };
+
+/**
+ * The face's answers to the plugin pages, as plain functions over its part of the Doc where it can, so specs run
+ * them with no page.
+ *
+ * `F` is the face's part of the Doc, `C` one of its changes, `S` where a panel goes on a look, and `P` where the
+ * picker was opened.
+ */
+export interface PluginPorts<F, C, S, P> {
+  /** The sizes a panel comes in, in the order the face's tabs show them, with the name the face gives each. */
+  sizes: { key: PanelSize; label: string }[];
+  /** Whether the face places Plugin panels at all. */
+  hasPanels: boolean;
+  /** Whether the watch is round, where a panel draws fewer caption lines. */
+  round: boolean;
+  /** The characters the face's fonts hold, which a reading's words are fitted to. */
+  chars: ReadingChars;
+  /**
+   * How many readings the face shows at most, which the readings bar counts against and every tile checks. Left
+   * out, it is `READINGS_MAX`, the most the watch keeps, and a number past that counts as `READINGS_MAX` too.
+   */
+  readings?: number;
+  /** A panel's box on the watch at a size, in the watch's pixels, under the face's part as it stands, for a face whose boxes follow a setting. */
+  panelPx(size: PanelSize, face: F): { width: number; height: number };
+  /**
+   * The editor's look controls the face offers, each one shown unless set to false. A face that draws every
+   * Plugin panel in its own look turns them off, and the editor keeps each one left out at its default.
+   */
+  controls?: PanelControls;
+
+  /** The Plugin panel library. */
+  library(face: F): LibraryPanel[];
+  /** Every look's placed Plugin panels by library id, in the face's order of looks. A face with one look answers one list. */
+  layouts(face: F): string[][];
+  /**
+   * What the face calls a look, such as `{ one: 'Setup', many: 'Setups' }`, for the words the pages write about a
+   * look. Left out, a look is a Layout.
+   */
+  noun?: Noun;
+  /**
+   * A look's own name. Left out, a look is the noun and its number, as Layout 2, or the Watch for a face with one
+   * look.
+   */
+  layoutName?(face: F, index: number): string;
+  /** Which look does the Day, Night, and Quiet Time jobs, -1 for none. Left out, the face has no jobs. */
+  jobs?(face: F): { day: number; night: number; quiet: number };
+
+  /** The first spot a size fits on a look, which is where a tap places a panel, or null for none. */
+  firstSpot(face: F, layout: number, size: PanelSize): S | null;
+  /** Where a panel of a size goes for a spot the wearer tapped, or null when it does not fit there. */
+  spotFor(face: F, layout: number, at: S, size: PanelSize): S | null;
+  /** Whether a look has a free spot for a size. */
+  hasRoom(face: F, layout: number, size: PanelSize): boolean;
+  /** Why a panel at a size cannot go on for want of a free spot. */
+  noRoom(size: PanelSize): string;
+  /** What the editor says about a placed panel's size, since a placed panel changes size on the watch. */
+  sizeNote(face: F, panel: PanelDef): string;
+
+  /** Makes one change, the way the store will, so the editor can see what Done would keep. */
+  apply(face: F, change: C): { face: F; note?: string };
+  /** What a save of the part would take from the watch's readings, and why it would be refused, or null. */
+  write(face: F, last?: SlotAssignment | null): { readings: number; refused: string | null };
+  /** The change that saves a panel into the library. */
+  savePanel(panel: LibraryPanel): C;
+  /** The change that saves a new panel and places it at a spot, as one undo step. */
+  savePlace(panel: LibraryPanel, layout: number, at: S): C;
+  /** The change that places a panel or a complication at the first free spot, with the toast's line. */
+  add(layout: number, tile: PanelTile, note: string): C;
+  /** The change that takes a library panel off one look, or null when the look does not place it. */
+  takeOff(face: F, layout: number, panel: string): C | null;
+  /** The change that deletes a library panel from the library and from every look. */
+  deletePanel(id: string): C;
+  /** The change that copies a library panel. */
+  duplicatePanel(id: string): C;
+
+  /**
+   * How many fields after the first the face draws, for a panel at its size and style: the caption lines under Big
+   * Value's value, or the lines after the first in Rows. A face whose Rows gives every field a line answers Rows
+   * with every field after the first, or the editor tags the rest Not Shown.
+   */
+  captionRoom(view: PanelView, panel: PanelDef): number;
+  /** A panel's channels as the face draws them under a look's theme. */
+  boxColours(face: F, layout: number, colours: PanelColours): BoxColours;
+  /** The face's own drawing of a panel in the open look's theme, at a size in px. */
+  Preview: ComponentType<{ panel: PanelDef; width: number; height: number }>;
+
+  /** The picker's rows for where it was opened. */
+  pickList(face: F, layout: number, at: P, catalogue: PanelCatalogue, written: Written): PickList;
+  /** Whether the picker was opened from a placed panel's Swap. */
+  isSwap(at: P): boolean;
+  /** The size the picker opens on, from the sizes with rows. */
+  pickSize(face: F, layout: number, at: P, sizes: PanelSize[]): PanelSize | null;
+  /** The change a tap on a picker row sends, or null for a row held back. */
+  pickChange(at: P, layout: number, row: PickRow): C | null;
+  /** The spot the picker's New Plugin Panel Here starts a panel of a size from, or null for a swap or no fit. */
+  pickSpot(face: F, layout: number, at: P, size: PanelSize): S | null;
+  /** The picture a picker row draws. */
+  pickPicture(row: PickRow): ComponentChild;
+}
+
+/** What the plugin pages read from the face's store. */
+export interface PluginStore<F = unknown, C = unknown, S = unknown, P = unknown> {
+  ports: PluginPorts<F, C, S, P>;
+  /** The face's part of the Doc as it stands. */
+  face: F;
+  page: PluginPage<S, P>;
+  host: Host;
+  catalogue: PanelCatalogue;
+  /** Where the last save the phone took put each reading, which the next save hands out from. */
+  assignment: SlotAssignment;
+  /** What the Doc writes, worked out once per change, which the readings bar reads. */
+  written: Written;
+  /** Reads one plugin afresh and keeps the catalogue it hands back. */
+  readPlugin(uuid: string): Promise<void>;
+  dispatch(action: PluginAction<S>): void;
+  /** Makes one of the face's changes as one undo step. */
+  change(change: C): void;
+}
+
+const PluginsContext = createContext<PluginStore | null>(null);
+
+/** Puts a face's answers on the page for the plugin pages under it. */
+export const PluginsProvider = PluginsContext.Provider;
+
+/**
+ * The face's answers to the plugin pages, from anywhere under the provider.
+ *
+ * @return The store.
+ */
+export function usePlugins(): PluginStore {
+  const store = useContext(PluginsContext);
+
+  if (!store) {
+    throw new Error('usePlugins outside the PluginsProvider');
+  }
+
+  return store;
+}
+
+/** What a look is called when the face gives no noun. */
+const LOOK_NOUN: Noun = { one: 'Layout', many: 'Layouts' };
+
+/**
+ * What a look is called in the pages' words: the face's own name for it, or else the Watch for a face with one
+ * look, or the face's noun and the look's number, as Layout 2.
+ *
+ * @param ports The face's answers.
+ * @param face The face's part of the Doc.
+ * @param index The look.
+ * @return The name.
+ */
+export function lookName<F>(ports: Pick<PluginPorts<F, unknown, unknown, unknown>, 'layouts' | 'noun' | 'layoutName'>, face: F, index: number): string {
+  if (ports.layoutName) {
+    return ports.layoutName(face, index);
+  }
+
+  return ports.layouts(face).length === 1 ? 'the Watch' : (ports.noun || LOOK_NOUN).one + ' ' + (index + 1);
+}
+
+/**
+ * The words a picker row held back as already on the open look says, such as `on this layout`, or `on the watch`
+ * for a face with one look.
+ *
+ * @param ports The face's answers.
+ * @param face The face's part of the Doc.
+ * @return The words.
+ */
+export function onThisLook<F>(ports: Pick<PluginPorts<F, unknown, unknown, unknown>, 'layouts' | 'noun'>, face: F): string {
+  return ports.layouts(face).length === 1 ? 'on the watch' : 'on this ' + (ports.noun || LOOK_NOUN).one.toLowerCase();
+}
+
+/**
+ * The header a library panel's Header On gives it: the one it has, or the one it had before it went off on
+ * this visit, or for a panel with nothing kept, the field for a complication and the name for the rest.
+ *
+ * @param page The page state, for the headers before.
+ * @param panel The library panel.
+ * @return The header to save.
+ */
+export function headerBack(page: Pick<PluginPage<unknown, unknown>, 'headerBefore'>, panel: PanelDef): PanelDef['header'] {
+  if (panel.header !== 'off') {
+    return panel.header;
+  }
+
+  // with nothing kept, as after a reload, a panel gets the header a new one of its kind starts with
+  return (panel.id && page.headerBefore[panel.id]) || startHeader(panel);
+}
+
+/** The header a new panel of a kind starts with: the field for a complication, since its instance is often a place, and the name for the rest. */
+function startHeader(panel: PanelDef): PanelDef['header'] {
+  return panel.complication !== undefined ? 'field' : 'name';
+}
+
+/**
+ * Which of the editor's look controls a face shows, each one shown unless its ports turn it off.
+ *
+ * @param controls The face's controls, from its ports.
+ * @return Whether each control shows.
+ */
+export function shownControls(controls: PanelControls | undefined): Required<PanelControls> {
+  return {
+    header: controls?.header !== false,
+    border: controls?.border !== false,
+    colours: controls?.colours !== false,
+    style: controls?.style !== false,
+    gauges: controls?.gauges !== false,
+  };
+}
+
+/**
+ * A panel with the look of each control a face turns off put back to what a new panel starts with: the header
+ * a new one of its kind has with no text of its own, the border on, every colour the theme's, Big Value, and
+ * no gauges of its own, so each field draws the plugin's bar. The editor
+ * opens its draft through this. A face that turns a control off passes every panel it brings in through it too,
+ * such as an import or panels rebuilt from the watch, so a panel from a face that offers the control comes in at
+ * the defaults.
+ *
+ * @param panel The panel.
+ * @param controls The face's controls, from its ports.
+ * @return The panel itself when nothing changes, or a copy with those fields at their defaults.
+ */
+export function withControls<T extends PanelDef>(panel: T, controls: PanelControls | undefined): T {
+  const shown = shownControls(controls);
+  const header = startHeader(panel);
+  const next: T = { ...panel };
+  let changed = false;
+
+  if (!shown.header && (panel.header !== header || panel.ownText !== '')) {
+    next.header = header;
+    next.ownText = '';
+    changed = true;
+  }
+
+  if (!shown.border && panel.border === false) {
+    next.border = true;
+    changed = true;
+  }
+
+  if (!shown.colours && (Object.keys(THEME_COLOURS) as (keyof PanelColours)[]).some((channel) => panel.colours[channel] !== 'theme')) {
+    next.colours = { ...THEME_COLOURS };
+    changed = true;
+  }
+
+  if (!shown.style && panel.style !== 'big') {
+    next.style = 'big';
+    changed = true;
+  }
+
+  if (!shown.gauges && panel.gauges !== undefined) {
+    delete next.gauges;
+    changed = true;
+  }
+
+  return changed ? next : panel;
+}
