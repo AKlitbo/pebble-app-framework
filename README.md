@@ -84,6 +84,7 @@ A unit lists the plugins it wants in its `paf.config.json`, and paf copies only 
 | `thumbnails` | Inlines a face's panel PNGs and theme previews as base64 for its settings page, and checks both are current. |
 | `code-style` | The ESLint style `paf lint` uses, and Prettier for a unit's CSS, JSON, and YAML through `paf format`, once the unit turns it on. |
 | `dev` | The screenshot harness in `c/dev/`, the settings preview in `clay-preview.ts`, `tap-walk.ts`, which screenshots every state of a face's dev tap walk, and `thumbnails.ts`, which crops a face's panel pictures out of a walk. |
+| `settings` | The Preact settings app a face builds its own settings page on, in place of Clay, and the `settings-dev` and `settings-site` tools, which build that page for a browser. It needs Preact and Sass. |
 
 ## CI and Releases
 

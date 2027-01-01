@@ -12,6 +12,13 @@
   "paf": {
     "gen": {},
     "check": [],
-    "tools": {}
+    "tools": {
+      "settings-dev": {
+        "script": "dev/build-dev.ts"
+      },
+      "settings-site": {
+        "script": "dev/build-site.ts"
+      }
+    }
   }
 }

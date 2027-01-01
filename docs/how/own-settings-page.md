@@ -6,6 +6,8 @@ Use it for a page Clay cannot draw well, such as a layout builder with drag and 
 
 It needs Pebble app 2.0.0 or later, which the framework already needs. The emulator's phone has no bridge, so the loader there says to update the Pebble app.
 
+The `settings` plugin is a Preact app a face can build its page on, with the store, the undo list, the hosts, the settings rows, and the frame its pages sit in, and for a face with Plugin panels the Plugins & Complications tab and the plugin editor. Its [README](../../src/plugins/settings/README.md) covers what a face supplies and gets back.
+
 ## The Declaration
 
 A face names its page in its `pebble.appinfo.json`. The paths are from the face's own folder.
@@ -20,7 +22,7 @@ A face names its page in its `pebble.appinfo.json`. The paths are from the face'
 ```
 
 * **`entry`:** the app's entry file. Any framework that builds to plain JavaScript works, such as Preact.
-* **`assets`:** the pictures the page asks for by name, served over the bridge one at a time so they never sit in the page itself. A folder string serves its files by their own names. A map serves a folder's files as `<key>/<file>`, or a single file under its key. Only the files straight inside a folder are served, and a file whose name starts with a dot is left out.
+* **`assets`:** the pictures and fonts the page asks for by name, served over the bridge one at a time so they never sit in the page itself. A folder string serves its files by their own names. A map serves a folder's files as `<key>/<file>`, or a single file under its key. Only the files straight inside a folder are served, and a file whose name starts with a dot is left out.
 * **`plugins`:** a module whose default export is an array of esbuild plugins, such as one that compiles `.scss`.
 * **`tsconfig`:** the file esbuild takes its JSX settings from, such as `jsxImportSource`.
 
@@ -41,7 +43,7 @@ The build also writes `config.html` into each sandbox and names it as `configPag
 | Method | What It Answers |
 | :-- | :-- |
 | `page` | one chunk of the app, `{ data, count }` |
-| `asset` | one chunk of a picture by name, `{ data, count }` |
+| `asset` | one chunk of a picture or a font by name, `{ data, count }` |
 | `open` | the page, the saved values, the defaults, the watch's platform, and `awaitingWatch` when the watch never sent its settings |
 | `saveSettings` | keeps the values on the phone and previews them |
 | `alive` | the page's ping, every 5 seconds or so |
@@ -84,4 +86,4 @@ A face's long text setting, such as its custom colours, travels on its own chann
 
 ## Building and Trying It
 
-The app is the face's own, so it brings its own specs and its own smoke test. `clay-preview` opens a Clay page, so it does not show a face's own page. A face can serve its app in Chrome on a fake host of its own that answers the same methods.
+The app is the face's own, so it brings its own specs and its own smoke test. `clay-preview` opens a Clay page, so it does not show a face's own page. A face on the `settings` plugin serves its app in Chrome with `paf tool <face> settings-dev`, on a browser host that answers the same methods. Any other face can serve its app on a fake host of its own.

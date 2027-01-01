@@ -122,6 +122,7 @@ The framework ships these. List one under `plugins` to use it.
 | `frame` | the `background` generator, for faces with a `frame/frame.config.json` |
 | `dev` | the `clay-preview`, `tap-walk`, and `thumbnails` tools. It takes no settings here. `paf build <face> --dev` builds a face in dev mode, with the harness in a committed `paf.dev.config.json` beside `paf.config.json`, as [the dev plugin](../how/dev-plugin.md#turning-it-on-for-a-dev-build) covers |
 | `code-style` | `paf lint` and `paf format`. `"prettier": true` turns on Prettier for `paf format` |
+| `settings` | the `settings-dev` and `settings-site` tools, which build a face's settings app as a page in a browser. It carries the Preact settings app a face builds its own settings page on, as [its README](../../src/plugins/settings/README.md) covers |
 
 The framework itself, with no plugin listed, offers the `clay` and `ring-letters` generators, the checks that their output is current, and the build.
 
