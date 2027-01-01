@@ -133,7 +133,7 @@
         <main class="page">
           <h1>C Specs</h1>
           <div class="readme"><p>A face&#39;s C that decides something on its own, such as how many bars a battery reading fills or where a panel lands, can be checked on the computer with no watch and no Pebble SDK. Each check is a host spec, a <code>*.spec.c</code> file beside the code it covers, built with the computer&#39;s C compiler into a program of its own with the <a href="https://github.com/ThrowTheSwitch/Unity" target="_blank" rel="noopener noreferrer">Unity</a> test framework. <code>paf spec</code> finds every spec in a unit, builds each one, and runs it. The framework checks its own C under <code>src/c/core/</code> with host specs too.</p>
-<p>The command is the CLI&#39;s <a href="https://github.com/AKlitbo/pebble-app-framework-cli/blob/v3.0.0/src/commands/spec.ts" target="_blank" rel="noopener noreferrer"><code>spec.ts</code></a>. What a spec builds against ships with the framework in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/8cbac07d8aa645c82023f7029711bb2e6d9abdc2/src/tools/c-spec/README.md" target="_blank" rel="noopener noreferrer"><code>src/tools/c-spec/</code></a>, so a unit has it at <code>paf/tools/c-spec/</code>: Unity in <code>unity/</code>, and the stand-ins for the SDK in <code>host/</code>.</p>
+<p>The command is the CLI&#39;s <a href="https://github.com/AKlitbo/pebble-app-framework-cli/blob/v3.0.0/src/commands/spec.ts" target="_blank" rel="noopener noreferrer"><code>spec.ts</code></a>. What a spec builds against ships with the framework in <a href="https://github.com/AKlitbo/pebble-app-framework/blob/1f21163918208a5a9e9b44bab8dd8af540e66437/src/tools/c-spec/README.md" target="_blank" rel="noopener noreferrer"><code>src/tools/c-spec/</code></a>, so a unit has it at <code>paf/tools/c-spec/</code>: Unity in <code>unity/</code>, and the stand-ins for the SDK in <code>host/</code>.</p>
 <h2 id="what-is-worth-a-spec">What Is Worth a Spec</h2>
 <p>A spec pays for itself on code that takes input and returns an answer: maths, a parser, a byte layout the phone packs, a clamp, or a state change with edges a reader cannot check by eye. Code that only hands a call on to the SDK, such as drawing, persist, timers, or AppMessage, is left to the watch, since a fake of the SDK can drift from the real one while every spec still passes.</p>
 <p>The line is whether a unit decides something by itself. A unit that takes the clock or a reading as an argument and works something out from it gets a spec. A unit that needs a real SDK call faked before it can run belongs on the watch.</p>
@@ -340,7 +340,7 @@ OK</code></pre>
   </div>
   <div class="foot-base">
     <a href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">AKlitbo/pebble-app-framework</a>
-    <span>v8.0.0 · main @ 8cbac07 · built 2027-01-01</span>
+    <span>v9.0.0 · main @ 1f21163 · built 2027-01-01</span>
   </div>
 </footer>
 

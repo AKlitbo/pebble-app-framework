@@ -148,7 +148,7 @@
   Watch-&gt;&gt;Face: on_settings_changed
   Face-&gt;&gt;Face: loads the new theme and rebuilds the screen</pre>
 <h2 id="on-the-settings-page">On the Settings Page</h2>
-<p>The face builds its page with <code>buildConfig</code> from <a href="https://github.com/AKlitbo/pebble-app-framework/blob/8cbac07d8aa645c82023f7029711bb2e6d9abdc2/src/ts/pkjs/config-builder.ts" target="_blank" rel="noopener noreferrer"><code>config-builder.ts</code></a>. It hands over what it needs, and <code>buildConfig</code> lays out the standard sections in a fixed order, ending with a <strong>Save &amp; Apply to Watch</strong> button. The theme is the face&#39;s own row. The face writes it with <code>select</code> from <a href="https://github.com/AKlitbo/pebble-app-framework/blob/8cbac07d8aa645c82023f7029711bb2e6d9abdc2/src/ts/pkjs/config-rows.ts" target="_blank" rel="noopener noreferrer"><code>config-rows.ts</code></a> and hands it over in <code>appearanceItems</code>, which <code>buildConfig</code> puts in the Appearance section:</p>
+<p>The face builds its page with <code>buildConfig</code> from <a href="https://github.com/AKlitbo/pebble-app-framework/blob/1f21163918208a5a9e9b44bab8dd8af540e66437/src/ts/pkjs/config-builder.ts" target="_blank" rel="noopener noreferrer"><code>config-builder.ts</code></a>. It hands over what it needs, and <code>buildConfig</code> lays out the standard sections in a fixed order, ending with a <strong>Save &amp; Apply to Watch</strong> button. The theme is the face&#39;s own row. The face writes it with <code>select</code> from <a href="https://github.com/AKlitbo/pebble-app-framework/blob/1f21163918208a5a9e9b44bab8dd8af540e66437/src/ts/pkjs/config-rows.ts" target="_blank" rel="noopener noreferrer"><code>config-rows.ts</code></a> and hands it over in <code>appearanceItems</code>, which <code>buildConfig</code> puts in the Appearance section:</p>
 <pre class="shiki site" style="background-color:var(--code-background);color:var(--code-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--code-foreground)">appearanceItems</span><span style="color:var(--code-token-punctuation)">:</span><span style="color:var(--code-foreground)"> [</span></span>
 <span class="line"><span style="color:var(--code-token-function)">  select</span><span style="color:var(--code-foreground)">(</span><span style="color:var(--code-token-string-expression)">'APPEARANCE_THEME'</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-token-string-expression)"> 'Theme'</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-token-constant)"> THEME_OPTIONS</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-token-constant)"> 0</span><span style="color:var(--code-token-punctuation)">,</span><span style="color:var(--code-token-string-expression)"> 'The face\'s colours.'</span><span style="color:var(--code-foreground)">)</span><span style="color:var(--code-token-punctuation)">,</span></span>
 <span class="line"><span style="color:var(--code-foreground)">]</span><span style="color:var(--code-token-punctuation)">,</span></span></code></pre>
@@ -252,7 +252,7 @@
   </div>
   <div class="foot-base">
     <a href="https://github.com/AKlitbo/pebble-app-framework" target="_blank" rel="noopener noreferrer">AKlitbo/pebble-app-framework</a>
-    <span>v8.0.0 · main @ 8cbac07 · built 2027-01-01</span>
+    <span>v9.0.0 · main @ 1f21163 · built 2027-01-01</span>
   </div>
 </footer>
 
