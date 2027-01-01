@@ -341,7 +341,7 @@ export function PluginEditor({ leave }: Props) {
         {site ? (
           <p class="plugin-editor-help plugin-editor-lead">The panel reads from the plugin on your phone, so install it there from the Pebble app store. Its values show once the panel is on your phone.</p>
         ) : (
-          <p class="plugin-editor-help plugin-editor-lead">Pick fields from one place. The value beside each is what the phone read last.</p>
+          <p class="plugin-editor-help plugin-editor-lead">{editor.readingLead}</p>
         )}
         {site && (
           <div class="plugin-editor-search">
@@ -649,7 +649,7 @@ export function PluginEditor({ leave }: Props) {
         {/* a held back Done stays tappable, and a tap puts the first reason on the toast, since the list sits at
             the end of a long page, out of view */}
         <button type="button" class="plugin-editor-button is-primary" data-part="button-primary" aria-disabled={editor.reasons.length > 0 ? 'true' : undefined} onClick={editor.done}>
-          {editor.placesNew ? 'Save & Place' : 'Done'}
+          {editor.doneLabel}
         </button>
       </div>
 

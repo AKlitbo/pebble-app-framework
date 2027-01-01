@@ -10,6 +10,7 @@ import type { PanelDef } from '../../../../ts/readings/plugin-panels';
 import {
   complicationPanel,
   copyName,
+  placedLine,
   newComplicationPanel,
   resized,
   tileReason,
@@ -132,5 +133,14 @@ describe('a panel at another size', () => {
     const result = resized(rows, '1x2');
 
     expect([result.size, result.style, result.from && result.from.fields, result.gauges]).toEqual(['1x2', 'big', ['state'], [{ mode: 'plugin' }]]);
+  });
+});
+
+describe('placedLine', () => {
+  /** A panel placed from the editor lands off screen, so on a face with numbered slots the line has to say which slot took it. */
+  test('names the spot when the face gives one', () => {
+    const result = [placedLine('Living Temp', 'Day', 'Slot 3'), placedLine('Living Temp', 'Day')];
+
+    expect(result).toEqual(['Placed Living Temp in Slot 3 on Day', 'Placed Living Temp on Day']);
   });
 });

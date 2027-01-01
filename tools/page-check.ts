@@ -254,7 +254,7 @@ export const NOT_STANDARD_TEXT = '<img src=x onerror=alert(1)> sends weather thi
 export const DOLLAR_NAME = 'Rain$\'Check $$SETTINGS$$';
 export const DOLLAR_NOT_STANDARD_TEXT = 'Rain$\'Check $$SETTINGS$$ sends weather this face cannot read. Pick another weather plugin under Preferred Sources in the Pebble app, or another data source here.';
 export const PERMISSION_TEXT = 'This face needs Location to read the Pebble app\'s weather. Allow it for this face in the Pebble app.';
-export const SOURCE_TEXT = 'Your watch shows the weather for the first location in the Pebble app\'s weather settings.';
+export const SOURCE_TEXT = 'Your watch shows the weather for the first location in the Pebble app\'s weather settings, in the units set there.';
 export const COORDS_TEXT = 'The coordinates show only from a weather plugin that serves them.';
 export const PLUGINS_OFF_TEXT = "The Pebble app is not offering this source right now. Update the Pebble app, or if the plugin that serves it is disabled, open it from the plugins in the Pebble app's Apps list and tap Enable.";
 

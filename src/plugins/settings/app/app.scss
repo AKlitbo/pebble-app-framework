@@ -215,6 +215,15 @@ body {
   // over the pages and the bottom bar, under the sheets and the toast
   z-index: 56;
   background: $page;
+
+  // a phone on its side has about 360 px, and the top bar over a pushed page's own header and foot left the
+  // plugin editor 124 px. the pushed page's header has its own way back, so the top bar steps aside there, and
+  // Undo and the save state come back as the page closes
+  @include short {
+    :root:not(.is-desk) .app.has-cover > & {
+      display: none;
+    }
+  }
 }
 
 // the face's name along the very top, in a header bar slimmer than a card's, on the top bar's fill so the

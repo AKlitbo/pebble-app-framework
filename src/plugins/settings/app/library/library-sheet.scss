@@ -33,15 +33,21 @@
   font-weight: 800;
 }
 
-// the name the wearer gave it, cut short on one line, since five buttons share the row
+// the name the wearer gave it, on up to two lines, since five buttons share the row and a two word name such
+// as Work Day cut to one line lost its second word on a narrow phone. a word too long for the button is cut
+// short at its end rather than broken partway
 .layouts-sheet-name {
+  display: -webkit-box;
   max-width: 100%;
   overflow: hidden;
   font-size: $text-small;
   font-weight: 800;
-  line-height: 1.2;
-  white-space: nowrap;
+  line-height: 1.15;
+  text-align: center;
   text-overflow: ellipsis;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
 }
 
 .layouts-sheet-tag {

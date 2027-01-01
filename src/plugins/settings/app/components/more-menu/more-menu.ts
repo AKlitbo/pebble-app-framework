@@ -1,7 +1,8 @@
 /**
  * The ⋯ menu's logic: an open menu closes on a press or a click outside it, or on Escape. Opening another menu
  * is a press or a click outside this one, so only one is ever open. It drops under its button, or opens over it
- * when the room under it runs out, and it always shows between the top bar and the bottom bar. When it fits on
+ * when the room under it runs out, and it always shows between the top bar and the bottom bar,
+ * clear of a line with Undo staying at the foot. When it fits on
  * neither side the page scrolls just far enough that it fits whole on one.
  */
 
@@ -93,6 +94,24 @@ function scrollerOf(element: Element): Element {
   return document.scrollingElement || document.documentElement;
 }
 
+/**
+ * The room a menu can show in once a line staying at the foot is counted. A line with Undo stays up while a menu
+ * opens, since its button is the only way back, so the room ends where the line starts and a low menu rises over
+ * its button rather than dropping behind the line onto Delete. Only a line under the button counts. With a sheet up
+ * the line rides over the sheet's top edge instead, and a menu below that line keeps the room to the bottom bar.
+ *
+ * @param room The top and bottom of the room between the bars, in px down the window.
+ * @param toastTop The top of a line staying up, with the gap the menu keeps from it, or null for none.
+ * @param buttonBottom The bottom of the menu's button, in px down the window.
+ * @return The room with the line's part taken off its foot.
+ */
+export function roomOverToast(room: { top: number; bottom: number }, toastTop: number | null, buttonBottom: number): { top: number; bottom: number } {
+  return toastTop === null || toastTop <= buttonBottom ? room : { top: room.top, bottom: Math.min(room.bottom, toastTop) };
+}
+
+/** The px a menu keeps clear of a line at the foot. */
+const TOAST_GAP = 8;
+
 /** A menu that drops under its button whole, as every menu starts. */
 const PLACE_UNDER: MenuPlace = { up: false, most: null };
 
@@ -111,9 +130,10 @@ function roomFor(): { top: number; bottom: number } {
  * While it is open a tap outside it closes it, and Escape or a picked item closes it with the focus back on
  * the button, so a keyboard or a screen reader carries on from the ⋯ rather than the top of the page.
  *
+ * @param toastStays Whether a line at the foot stays up as the menu opens, which the menu keeps clear of.
  * @return Whether it is open and where it shows, what a tap on the button does, what closes it, and the refs.
  */
-export function useMoreMenu() {
+export function useMoreMenu(toastStays = false) {
   const [open, setOpen] = useState(false);
   const [place, setPlace] = useState<MenuPlace>(PLACE_UNDER);
   const root = useRef<HTMLSpanElement>(null);
@@ -132,7 +152,8 @@ export function useMoreMenu() {
 
     const margin = parseFloat(getComputedStyle(shown).marginTop) || 0;
     const height = shown.offsetHeight + margin;
-    const room = roomFor();
+    const toast = toastStays ? document.querySelector('[data-part="toast"]') : null;
+    const room = roomOverToast(roomFor(), toast ? toast.getBoundingClientRect().top - TOAST_GAP : null, button.current.getBoundingClientRect().bottom);
     const scroller = scrollerOf(button.current);
 
     // the menu hangs under its button while it is measured, and near the page's foot that would count as room to

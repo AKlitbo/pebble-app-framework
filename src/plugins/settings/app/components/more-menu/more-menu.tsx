@@ -33,8 +33,8 @@ interface Props {
  * @return The button and its menu.
  */
 export function MoreMenu({ label, items }: Props) {
-  const menu = useMoreMenu();
   const { state, dispatch } = useShell<unknown, unknown, ShellState<unknown, unknown, Toast<unknown>>, never>();
+  const menu = useMoreMenu(state.toast !== null && !dropsForMenu(state.toast));
 
   // a plain line along the foot would sit over the menu's last items until it fades, so it goes as the menu opens
   useEffect(() => {

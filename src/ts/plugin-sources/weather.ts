@@ -711,7 +711,7 @@ export const WEATHER_TEXTS: PluginSourceTexts = {
   notStandard: (pluginName) => `${pluginName} sends weather this face cannot read. Pick another weather plugin under Preferred Sources in the Pebble app, or another data source here.`,
   notStandardNoSelect: (pluginName) => `${pluginName} sends weather this face cannot read. Pick another weather plugin under Preferred Sources in the Pebble app.`,
   permissionDenied: 'This face needs Location to read the Pebble app\'s weather. Allow it for this face in the Pebble app.',
-  source: 'Your watch shows the weather for the first location in the Pebble app\'s weather settings.',
+  source: 'Your watch shows the weather for the first location in the Pebble app\'s weather settings, in the units set there.',
   noPlugin: PLUGINS_OFF_TEXT,
 };
 

@@ -177,7 +177,7 @@ export function AppFrame<S extends ShellState<unknown, unknown>, A>(props: Frame
   const SheetView = state.sheet ? props.sheets[state.sheet] : undefined;
 
   return (
-    <div class={'app' + (props.className ? ' ' + props.className : '')} data-part="app">
+    <div class={'app' + (cover ? ' has-cover' : '') + (props.className ? ' ' + props.className : '')} data-part="app">
       {/* the top bar stays over the pages too, so undo, the save state, and Retry are always in reach */}
       <div class="app-bars" ref={bars}>
         <AppTitle name={props.name} />

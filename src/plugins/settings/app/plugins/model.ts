@@ -324,12 +324,14 @@ export function placedWords(roles: { name: string; places: boolean }[]): string 
 }
 
 /**
- * The toast's line for a panel placed away from the watch, where the wearer cannot see it land.
+ * The toast's line for a panel placed away from the watch, where the wearer cannot see it land. A face whose
+ * spots have names, such as numbered slots, passes the one the panel landed in, so the line says which.
  *
  * @param name What the panel is called, such as `Complication 2`.
  * @param layout What the look it went on is called.
- * @return The line, such as `Placed Complication 2 on Day`.
+ * @param spot What the face calls the spot it landed in, such as `Slot 3`, or nothing for a face whose spots have no names.
+ * @return The line, such as `Placed Complication 2 on Day` or `Placed Complication 2 in Slot 3 on Day`.
  */
-export function placedLine(name: string, layout: string): string {
-  return 'Placed ' + name + ' on ' + layout;
+export function placedLine(name: string, layout: string, spot?: string): string {
+  return 'Placed ' + name + (spot ? ' in ' + spot : '') + ' on ' + layout;
 }

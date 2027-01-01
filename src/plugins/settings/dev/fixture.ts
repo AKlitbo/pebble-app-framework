@@ -11,6 +11,7 @@ import { dropRows } from '../../../ts/clay/rows';
 import type { ClayConfigItem, ClayOption } from '../../../ts/clay/types';
 import type { CopiedInstance } from '../../../ts/plugin-sources/plugin-copy';
 import { readingOf } from '../../../ts/plugin-sources/reading-text';
+import { WEATHER_TEXTS } from '../../../ts/plugin-sources/weather';
 import type { PanelCatalogue } from '../../../ts/readings/plugin-panels';
 import type { BrowserFixture } from '../app/host/browser-host';
 import type { SettingValue } from '../app/store/values';
@@ -209,7 +210,8 @@ export function fold(config: ClayConfigItem[]): ClayConfigItem[] {
         walk(item.items);
       }
 
-      if (item.type === 'select' && item.pluginSource && item.messageKey && item.options) {
+      // the weather's Data Source gets the weather's own note below, so a mark on it adds no second one
+      if (item.type === 'select' && item.pluginSource && item.messageKey && item.messageKey !== 'WEATHER_PROVIDER' && item.options) {
         item.options = withPlugin(item.options);
         items.splice(index + 1, 0, {
           type: 'pluginNote',
@@ -221,15 +223,20 @@ export function fold(config: ClayConfigItem[]): ClayConfigItem[] {
       }
 
       // the weather feature's fold offers the plugin on the face's own Data Source, and moves the select's
-      // help into a plain note under it that hides while the plugin is picked
+      // help into a plain note under it that hides while the plugin is picked. the note saying where the plugin's
+      // weather comes from shows in its place, since the units and location rows hide then too
       if (item.type === 'select' && item.messageKey === 'WEATHER_PROVIDER' && item.options) {
         item.options = withPlugin(item.options);
 
+        const notes: ClayConfigItem[] = [{ type: 'pluginNote', tone: 'info', defaultValue: WEATHER_TEXTS.source, visibleWhen: { key: item.messageKey, in: ['plugin'] } } as ClayConfigItem];
+
         if (item.description) {
-          items.splice(index + 1, 0, { type: 'pluginNote', tone: 'plain', defaultValue: item.description, visibleWhen: { key: item.messageKey, notIn: ['plugin'] } } as ClayConfigItem);
+          notes.push({ type: 'pluginNote', tone: 'plain', defaultValue: item.description, visibleWhen: { key: item.messageKey, notIn: ['plugin'] } } as ClayConfigItem);
           delete item.description;
-          index++;
         }
+
+        items.splice(index + 1, 0, ...notes);
+        index += notes.length;
       }
     }
   };

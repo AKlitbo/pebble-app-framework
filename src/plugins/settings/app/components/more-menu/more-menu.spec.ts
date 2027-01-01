@@ -9,7 +9,7 @@
  */
 
 import { describe, expect, test } from 'vitest';
-import { menuPlace, menuScroll } from './more-menu.ts';
+import { menuPlace, menuScroll, roomOverToast } from './more-menu.ts';
 
 // the window between a 52 px top bar and a 58 px bottom bar on a 780 px tall phone
 const ROOM = { top: 52, bottom: 722 };
@@ -102,5 +102,40 @@ describe('menuScroll', () => {
     const result = menuScroll({ top: 150, bottom: 194 }, 138, SHORT, { up: 20, down: 20 });
 
     expect(result).toBe(0);
+  });
+});
+
+describe('roomOverToast', () => {
+  /**
+   * An Undo line stays up as a menu opens, and on a 360 by 780 phone it sat across Delete on the lowest card's
+   * menu until it faded. Counted as taken room, it sends that menu up over its button.
+   */
+  test('sends a low menu up over its button when an Undo line sits under it', () => {
+    const room = roomOverToast(ROOM, 652, 604);
+
+    const result = menuPlace({ top: 560, bottom: 604 }, 140, room);
+
+    expect(result).toEqual({ up: true, most: null });
+  });
+
+  /** With no line at the foot the room runs to the bottom bar, so the same menu still drops under its button. */
+  test('leaves the room to the bottom bar with no line up', () => {
+    const result = roomOverToast(ROOM, null, 604);
+
+    expect(result).toEqual(ROOM);
+  });
+
+  /** A line sitting lower than the bottom bar's top takes nothing more off the room. */
+  test('takes nothing off when the line sits under the bar\'s top', () => {
+    const result = roomOverToast(ROOM, 740, 604);
+
+    expect(result).toEqual(ROOM);
+  });
+
+  /** With a sheet up the Undo line rides over the sheet's top edge, above a menu in the sheet, and cutting the room there left the menu no room on either side. */
+  test('leaves the room alone when the line sits above the button', () => {
+    const result = roomOverToast(ROOM, 52, 300);
+
+    expect(result).toEqual(ROOM);
   });
 });

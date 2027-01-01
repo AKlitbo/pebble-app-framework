@@ -45,7 +45,7 @@ import { afterEach, describe, expect, test, vi } from 'vitest';
 import { joinSheets } from '../../components/sheet/sheet-stack';
 import type { PanelCatalogue, PanelDef, PanelSize, PickInstance } from '../../../../../ts/readings/plugin-panels';
 import type { Host } from '../../host/host';
-import { PICK_A_READING, draftFor, editorKey, editorTitle, fieldModes, fieldRole, fieldToFront, goalOf, GOAL_MAX, fieldsShown, goalHidesFields, grownPick, namedAfterPick, namedForSave, newEditId, orderHint, previewSize, usePluginEditor, reasonsOf, rowsHelp, saveOf, savePlaceOf, savedNotPlaced, settledGoal, showsAs, startOpen, toggleField, idMissing, keptPick, listingOf, movedTo, searchPlugins, whichInstance } from './plugin-editor.ts';
+import { PICK_A_READING, doneLabel, draftFor, editorKey, editorTitle, fieldModes, fieldRole, fieldToFront, goalOf, GOAL_MAX, fieldsShown, goalHidesFields, grownPick, namedAfterPick, namedForSave, newEditId, orderHint, previewSize, usePluginEditor, reasonsOf, rowsHelp, saveOf, savePlaceOf, savedNotPlaced, readingLead, settledGoal, showsAs, startOpen, toggleField, idMissing, keptPick, listingOf, movedTo, searchPlugins, whichInstance } from './plugin-editor.ts';
 import { THEME_COLOURS, checkPanel, exportPanels, importPanels, pickOptions } from '../../../../../ts/readings/plugin-panels';
 import { PluginEditor } from './plugin-editor.tsx';
 import { BUILT_IN, FAKE_NO_ROOM, fakeApply, fakeFace, fakeLook, fakePorts, fakeWrite } from '../fake-face';
@@ -1704,5 +1704,30 @@ describe('a face whose panel boxes follow a setting', () => {
     const result = document.querySelector<HTMLElement>('.plugin-editor-picture')?.style.width;
 
     expect(result).toBe('140px');
+  });
+});
+
+describe('readingLead', () => {
+  /** On a face whose sizes each hold one field a second pick swaps the first out, and a line asking for fields left the wearer wondering where the first went. */
+  test('says one field on a face whose every size holds one', () => {
+    const result = readingLead(['1x2']);
+
+    expect(result).toBe('Pick one field. Picking another swaps it in. The value beside each is what the phone read last.');
+  });
+
+  /** A face with a bigger size grows the panel on a second pick, so the swap line would be wrong there. */
+  test('asks for fields when any size holds more than one', () => {
+    const result = readingLead(['1x2', '1x4']);
+
+    expect(result).toBe('Pick fields from one place. The value beside each is what the phone read last.');
+  });
+});
+
+describe('doneLabel', () => {
+  /** With every spot full the button promised Save & Place and then said it could not place the panel. */
+  test('says Save for a new panel with no free spot', () => {
+    const result = [doneLabel(true, true), doneLabel(true, false), doneLabel(false, false)];
+
+    expect(result).toEqual(['Save & Place', 'Save', 'Done']);
   });
 });

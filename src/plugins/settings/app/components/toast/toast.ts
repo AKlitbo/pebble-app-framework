@@ -9,6 +9,9 @@ export type ToastPlace = 'foot' | 'over-sheet' | 'under-sheet' | 'waiting';
 /** How far the line sits above a sheet's top edge, the page's $space-2. */
 export const SHEET_GAP = 8;
 
+/** The line's least height, the stylesheet's min-height, which a sheet has to leave over its top edge to have it there. */
+const TOAST_HEIGHT = 48;
+
 /**
  * Where a line goes while this many sheets are up.
  *
@@ -42,7 +45,9 @@ export function toastPlace(stays: boolean, sheets: number, wide = false): ToastP
  * Over a full sheet the line rides just above its top edge, on the dimmed page. Over the short sheet a placed
  * panel opens, Build lifts the panel to just above that edge, so a line there would cover the panel being
  * edited. It sits over the sheet's own top instead, on the title bar, clear of the switches under it, and
- * stops short of the bar's ✕ so a tap there still closes the sheet.
+ * stops short of the bar's ✕ so a tap there still closes the sheet. A full sheet on a short window, such as a
+ * phone on its side, reaches almost to the top, which leaves no room over its edge, so the line sits on its
+ * title bar the same way.
  *
  * @param sheetTop Where the newest sheet's top edge sits in its backdrop.
  * @param backdropHeight The backdrop's height, the same box the region is placed in.
@@ -51,7 +56,7 @@ export function toastPlace(stays: boolean, sheets: number, wide = false): ToastP
  * @return The region's top, bottom, and right padding, each in px or empty for the stylesheet's own.
  */
 export function overSheet(sheetTop: number, backdropHeight: number, light: boolean, closeRoom = 0): { top: string; bottom: string; right: string } {
-  if (light) {
+  if (light || sheetTop < TOAST_HEIGHT + 2 * SHEET_GAP) {
     return { top: sheetTop + SHEET_GAP + 'px', bottom: 'auto', right: closeRoom + SHEET_GAP + 'px' };
   }
 

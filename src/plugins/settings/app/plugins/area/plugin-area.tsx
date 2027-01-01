@@ -9,7 +9,7 @@ import { memo } from 'preact/compat';
 import type { PanelDef } from '../../../../../ts/readings/plugin-panels';
 import { fitBox } from '../fit-box';
 import { sizeWords } from '../model';
-import type { PanelTile } from '../plugin-view';
+import { ASSIGN_IT, type PanelTile } from '../plugin-view';
 import { usePlugins } from '../ports';
 import { MoreMenu } from '../../components/more-menu/more-menu.tsx';
 import { Section } from '../../components/section/section.tsx';
@@ -202,8 +202,8 @@ function PanelCard({ area, panel, title, spoken, summary, placing, assigned = tr
 /**
  * One complication's row. A picked one has the picture of the size the open layout shows, or else its first
  * styled size, its words, and an Edit at the right end, and a tap on either opens its edit view at that size. One
- * unassigned in the Pebble app offers nothing new, since nothing places it, and still lists the variations it
- * has, so the wearer can delete them.
+ * unassigned in the Pebble app offers nothing new, since nothing places it. It says where to assign it, and still
+ * lists the variations it has, so the wearer can delete them.
  */
 function ComplicationItem({ area, row }: { area: Area; row: ComplicationRow }) {
   const id = 'plugin-area-c' + row.number;
@@ -233,6 +233,8 @@ function ComplicationItem({ area, row }: { area: Area; row: ComplicationRow }) {
         </span>
         <span class="plugin-area-row-line">{row.is}</span>
       </p>
+      {/* a bare Unassigned row offers nothing to tap, so a quiet line says where it gets something */}
+      <p class="plugin-area-help">{ASSIGN_IT}</p>
       {row.variations.length > 0 && <Leftovers area={area} title={title} variations={row.variations} help="These show nothing on the watch until it is assigned again." assigned={false} />}
     </li>
   );

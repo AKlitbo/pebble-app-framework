@@ -280,7 +280,7 @@ export function panelView(panel: PanelDef, catalogue: PanelCatalogue, chars: Rea
 /** What a complication the Pebble app has nothing assigned to is called. */
 const UNASSIGNED = 'Unassigned';
 
-/** Why an unassigned complication cannot be placed, and where to fix it. */
+/** The line under an unassigned complication, saying where it gets something to show. */
 export const ASSIGN_IT = 'Assign it in the Pebble app under Watch Settings, Complications.';
 
 /**

@@ -9,6 +9,7 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import type { ClayConfigItem } from '../../../ts/clay/types';
 import { byteLength, WIRE_CAPS } from '../../../ts/pkjs/wire';
+import { WEATHER_TEXTS } from '../../../ts/plugin-sources/weather';
 import { devFixture, fold } from './fixture';
 
 describe('fold', () => {
@@ -21,6 +22,21 @@ describe('fold', () => {
     expect(result).toEqual([
       { label: 'Open-Meteo', value: 'openmeteo' },
       { label: 'Pebble App: Preferred Source', value: 'plugin' },
+    ]);
+  });
+
+  /**
+   * Picking Preferred Source hides the units and the location, and the dev page showed nothing in their place, so
+   * the rows vanished with no word why. A phone shows the weather's source note there, and so does the fold.
+   */
+  test('puts the source note under the Data Source while the plugin is picked, and its help while it is not', () => {
+    const page: ClayConfigItem[] = [{ type: 'select', messageKey: 'WEATHER_PROVIDER', label: 'Data Source', description: 'Free, no key.', options: [{ label: 'Open-Meteo', value: 'openmeteo' }] }];
+
+    const result = fold(page).slice(1);
+
+    expect(result).toEqual([
+      { type: 'pluginNote', tone: 'info', defaultValue: WEATHER_TEXTS.source, visibleWhen: { key: 'WEATHER_PROVIDER', in: ['plugin'] } },
+      { type: 'pluginNote', tone: 'plain', defaultValue: 'Free, no key.', visibleWhen: { key: 'WEATHER_PROVIDER', notIn: ['plugin'] } },
     ]);
   });
 });

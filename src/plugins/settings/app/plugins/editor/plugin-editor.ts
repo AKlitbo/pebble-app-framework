@@ -744,6 +744,37 @@ export function savePlaceOf<F extends PluginFace, C, S, P>(ports: PluginPorts<F,
   return { change: ports.savePlace(panel, layout, spot) };
 }
 
+/**
+ * The line that opens the Reading part. A face whose every size holds one field swaps the field on a second
+ * pick, so its line says one field and that another takes its place, rather than asking for fields a tap
+ * then quietly drops.
+ *
+ * @param sizes The sizes the panel can take.
+ * @return The line.
+ */
+export function readingLead(sizes: PanelSize[]): string {
+  const said = 'The value beside each is what the phone read last.';
+
+  return sizes.every((size) => PANEL_FIELDS[size] <= 1) ? 'Pick one field. Picking another swaps it in. ' + said : 'Pick fields from one place. ' + said;
+}
+
+/**
+ * The primary button's words. A new plugin panel with a free spot on the open look is saved and placed, one with
+ * no spot only saved, so the button says Save rather than promising a place it cannot fill. A panel that is not
+ * new is Done.
+ *
+ * @param placesNew Whether the panel is a new plugin panel, which places on Save.
+ * @param spotFree Whether the open look has a spot for it at its size.
+ * @return The words.
+ */
+export function doneLabel(placesNew: boolean, spotFree: boolean): string {
+  if (!placesNew) {
+    return 'Done';
+  }
+
+  return spotFree ? 'Save & Place' : 'Save';
+}
+
 /** What the editor says for a panel with no reading yet. */
 export const PICK_A_READING = 'Pick a reading for this panel.';
 
@@ -1082,6 +1113,7 @@ export function usePluginEditor() {
   // size will do. a placed panel keeps its size here, so it swaps or says it is full as one that cannot grow does
   const roomy = placesNew ? sizes.filter((size) => placeFor(ports, face, page.open, at, size) !== null) : sizes;
   const growsTo = placed || held ? [] : roomy.includes(draft.size) ? roomy : sizes;
+  const spotFree = placesNew && roomy.includes(draft.size);
   const undoGrow = (back: PanelDef) => {
     setHeld(true);
     setDraft(back);
@@ -1271,6 +1303,10 @@ export function usePluginEditor() {
     grew: grew && grew.after === draft ? { text: grew.text, property: grew.property, undo: () => (grew.holds ? undoGrow(grew.before) : setDraft(grew.before)) } : null,
     /** Whether the primary button saves and places a new plugin panel rather than only saving. */
     placesNew,
+    /** The primary button's words, which say Save for a new panel with no spot to go to. */
+    doneLabel: doneLabel(placesNew, spotFree),
+    /** The Reading part's opening line, which says one field on a face whose sizes each hold one. */
+    readingLead: readingLead(sizes),
     // the back arrow and Done both keep the draft. one that cannot be kept yet says why and stays open, and
     // so does one the library refuses, such as a placed panel given another size
     done: () => {
@@ -1301,7 +1337,8 @@ export function usePluginEditor() {
       // with no room it is only saved, back on Plugins with its card tinted, where Place waits for room. an editor
       // opened from the builder lets the tint go as it closes, so the tint goes on once Plugins is the page
       if (keep()) {
-        dispatch({ type: 'toast', text: 'Saved ' + save.panel.name + ' but did not place it. ' + placing.reason });
+        // a button that said Save promised no place, so only one that said Save & Place says it did not place it
+        dispatch({ type: 'toast', text: 'Saved ' + save.panel.name + (spotFree ? ' but did not place it. ' : '. ') + placing.reason });
         close();
         dispatch({ type: 'page', page: PLUGINS_PAGE });
         dispatch({ type: 'areaTab', tab: 'plugins', focus: save.panel.id as string });

@@ -60,6 +60,13 @@ describe('overSheet', () => {
 
     expect(result).toEqual({ top: '', bottom: '388px', right: '' });
   });
+
+  /** On a phone on its side a full sheet reaches 8 px from the top, and a line over that edge would sit off the screen. */
+  test('puts the line on a full sheet\'s title bar when no room is left over its edge', () => {
+    const result = overSheet(8, 360, false, 48);
+
+    expect(result).toEqual({ top: '16px', bottom: 'auto', right: '56px' });
+  });
 });
 
 describe('dropsForSheet', () => {
