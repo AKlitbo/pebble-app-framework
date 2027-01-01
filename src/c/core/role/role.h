@@ -49,4 +49,25 @@ typedef enum
  */
 Role role_pick(bool quiet_on, bool quiet_set, bool night_on, bool night_set);
 
+/**
+ * @brief Which role wins right now, from the night schedule's readings and Quiet Time.
+ *
+ * It asks night_schedule_active whether it is night and hands that answer to role_pick, so night
+ * follows the sun when the mode says so and falls back to the fixed pair without a sun reading.
+ * A missing clock reading reads as not night. Quiet Time still wins then, since it needs no clock.
+ *
+ * @param mode A NightSchedMode. Anything out of range reads as off.
+ * @param now Minutes past midnight, or -1 for no reading.
+ * @param rise Sunrise in minutes past midnight, or -1 for none.
+ * @param set Sunset, same.
+ * @param fixed_start When night starts at the fixed times, in minutes past midnight.
+ * @param fixed_end And when it ends.
+ * @param quiet_on True while Quiet Time is on.
+ * @param quiet_set True when something is assigned to Quiet Time.
+ * @param night_set True when something is assigned to night.
+ * @return The role whose look should be drawn.
+ */
+Role role_now(int mode, int now, int rise, int set, int fixed_start, int fixed_end,
+              bool quiet_on, bool quiet_set, bool night_set);
+
 /** @} */

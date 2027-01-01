@@ -14,6 +14,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Added `ownPage` to `buildConfig`'s options, for a face that draws its own settings page. The page then leaves out its title, its lead line, and the hints in both location searches, which such a page never shows.
 - Added `nightScheduleRows` in `ts/clay/night-schedule-rows.ts`, the mode select and two clocks that set when a face's night look takes over, with the face's own keys, words, and defaults. `NIGHT_MODE` gives the values `NightSchedMode` reads, and `HALF_HOURS` the clocks' steps.
 - Added an optional slot count to `panelSettings` and `assignSlots` in `ts/readings/plugin-panels.ts`, for a face that shows fewer readings than `READINGS_SLOTS_MAX`. Every reading then sits below it, and a handout past it is `over`.
+- Added the role switch for a face that swaps its look by day, night, and Quiet Time. `role_now` in `core/role/role.h` asks the night schedule and `role_pick` in one call. `role_switch.h` in `pebble/system/role/` holds the three byte `RoleSchedule`, its settings fields as `ROLE_SCHEDULE_FIELDS`, and `role_switch_sync` and `role_switch_role`, which read the clock, the sun, and Quiet Time and track the role on show. `setup_code_numbers` in `core/role/setup_code.h` reads a saved look sent as text and refuses it whole when anything in it is wrong.
 
 ### Plugin Changes
 

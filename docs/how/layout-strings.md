@@ -2,7 +2,7 @@
 
 Some faces let the wearer build their own screen on the settings page, placing panels on a grid, and can hold more than one grid: one for the day, one for after dark, and one for while Quiet Time is on. The layout code is the part of that every such face needs the same way. It reads the numbers out of a grid sent as text without ever overflowing on a damaged one, tells a grid with real panels in it from an empty or broken one, and picks which of the three grids belongs on the screen right now. A face that adds a night or Quiet Time grid gets the fallbacks for free, so a trigger with no grid behind it never leaves the wearer looking at a blank screen.
 
-It lives in [`layout_string.h`](../../src/c/core/layout/layout_string.h) and [`layout_string.c`](../../src/c/core/layout/layout_string.c) under `src/c/core/layout/`, with the grid picker in [`role.h`](../../src/c/core/role/role.h) and [`role.c`](../../src/c/core/role/role.c) under `src/c/core/role/` (see [Where the Code Lives](index.md#where-the-code-lives)). The face reads Quiet Time, the clock, and its own settings, and passes in plain answers and strings.
+It lives in [`layout_string.h`](../../src/c/core/layout/layout_string.h) and [`layout_string.c`](../../src/c/core/layout/layout_string.c) under `src/c/core/layout/`, with the grid picker in [`role.h`](../../src/c/core/role/role.h) and [`role.c`](../../src/c/core/role/role.c) under `src/c/core/role/`, and the setup code reader in [`setup_code.h`](../../src/c/core/role/setup_code.h) and [`setup_code.c`](../../src/c/core/role/setup_code.c) beside them (see [Where the Code Lives](index.md#where-the-code-lives)). These take plain answers and strings. The role switch in [`role_switch.h`](../../src/c/pebble/system/role/role_switch.h) and [`role_switch.c`](../../src/c/pebble/system/role/role_switch.c) under `src/c/pebble/system/role/` reads Quiet Time, the clock, and the sun's times for the face and hands them down.
 
 ## A Grid as Text
 
@@ -71,7 +71,61 @@ Role role_pick(bool quiet_on, bool quiet_set, bool night_on, bool night_set)
 
 **A Trigger with No Grid Is Skipped.** Each trigger arrives as a pair, whether it is on and whether it has a grid. One that is on with nothing behind it passes to the next, and the day grid catches everything else. So a wearer can set up only a night grid and Quiet Time changes nothing, or only a Quiet Time grid and the night schedule changes nothing.
 
-Whether it is night comes from the night schedule, which asks whether now falls inside the night window, as [Time Bands and Night Hours](time-bands.md#is-it-night) covers.
+Whether it is night comes from the night schedule, which asks whether now falls inside the night window, as [Time Bands and Night Hours](time-bands.md#is-it-night) covers. `role_now` asks it and hands the answer to `role_pick` in one call, from the plain readings: the mode, now, the sunrise and sunset, the two set times in minutes, whether Quiet Time is on, and whether Quiet Time and night each have something assigned, in the order `role_pick` takes them. A clock reading of -1 is no reading, and reads as not night. Quiet Time still wins then, since it needs no clock.
+
+## The Role Switch
+
+`role_switch.h` is the part that reads the watch. A face saves when night comes as a `RoleSchedule`, three bytes in this order:
+
+| Byte | Holds |
+| :-- | :-- |
+| `mode` | a `NightSchedMode`: off, at sunset and sunrise, or at the set times |
+| `start` | when night starts at the set times, in half hours from midnight, so 42 is 21:00 |
+| `end` | when it ends, the same way |
+
+`ROLE_SCHEDULE_FIELDS` writes the three settings fields for it, with the face's own message keys and defaults. The settings loader takes only the three modes and the 48 half hours, and puts anything else back on the face's default. The rows match the ones `nightScheduleRows` builds on the settings page, as [The Night Schedule on the Page](settings-page.md#the-night-schedule-on-the-page) covers:
+
+```c
+typedef struct
+{
+    uint8_t      version;
+    RoleSchedule schedule;
+    char         night_setup[24];
+} MyFaceRoles;
+
+static const SettingField s_role_fields[] = {
+    ROLE_SCHEDULE_FIELDS(MyFaceRoles, schedule, NIGHT_MODE, NIGHT_START, NIGHT_END, NIGHT_SCHED_SOLAR, 36, 12),
+    // the face's own fields after it
+};
+```
+
+`role_switch_sync(&schedule, night_set, quiet_set)` reads the time store's clock, the weather store's sunrise and sunset, and Quiet Time, asks `role_now`, and returns true when the role on show moved. `role_switch_role()` gives the role on show, which starts on the day role. Whether night and Quiet Time have something assigned is the face's to say, since only the face knows what a look holds. The weather store builds into every face, so a face with no weather keys can use the switch too. Without a sun reading, the mode that follows the sun uses the set times.
+
+**After the Time Store.** Before `time_store_init` the time store reads 00:00, so a face calls `role_switch_sync` after it, or a face launched at noon comes up on its night look.
+
+**At Launch.** The role starts on day, so the first call says the role moved whenever night or Quiet Time is already on. Nothing is built yet, so the face leaves that answer unused and its first build reads `role_switch_role()`.
+
+## A Look as a Setup Code
+
+A face can keep a whole Night or Quiet Time look as one text setting, a setup code. Each number in it is one choice of the look, split by commas, such as `1,0,3,0,5,24,0`. The settings page sends `0` for no setup.
+
+`setup_code_numbers(&cursor, limits, count, end, out)` reads a run of `count` numbers, each under its own limit in `limits`, with `end` after the last. `end` is `'\0'` for a run that ends the code, or another character, such as a bar, when a second run follows. On true the cursor has moved past the run and past `end`, ready for the next run:
+
+```c
+static const int head_limits[3] = {6, 7, 4};
+const char *cursor = code;
+uint8_t head[3];
+uint8_t panels[PANELS_MAX];
+
+bool whole = setup_code_numbers(&cursor, head_limits, 3, '|', head) &&
+             setup_code_numbers(&cursor, panel_limits, panels_for(head[0]), '\0', panels);
+```
+
+**Refused Whole.** The reader refuses a code that stops early, carries one number too many, holds a number at or past its limit, or has an empty field or anything but a digit where a number should be. It refuses `0` too, for any code of more than one number, since `0` ends after the first. A damaged code then means no setup, and the face shows the day look rather than half a look.
+
+**Kept Only on True.** On a refusal the cursor stays where it was, but `out` can hold part of the run. Read into a look of the face's own and keep it only when every run reads.
+
+**A Byte Each.** Each number lands in a `uint8_t`, so a limit past 256 still stops at 255.
 
 ## Putting It Together in a Face
 
@@ -81,22 +135,25 @@ A face with more than one grid checks again on every minute tick, after a settin
 sequenceDiagram
   participant Time as Time Store
   participant Face
+  participant Switch as Role Switch
   participant Layout as Layout Code
   participant Engine
   Time->>Face: the minute tick
-  Face->>Face: read Quiet Time and the night schedule
   Face->>Layout: layout_has_any_block, for the night and Quiet Time grids
-  Face->>Layout: role_pick
-  Layout-->>Face: day, night, or quiet
-  alt the grid changed
+  Face->>Switch: role_switch_sync
+  Switch->>Switch: read the clock, the sun, and Quiet Time
+  Switch->>Layout: role_now
+  Layout-->>Switch: day, night, or quiet
+  Switch-->>Face: whether the role moved
+  alt the role moved
     Face->>Engine: engine_rebuild
     Engine->>Face: build, which parses the new grid
-  else the same grid
+  else the same role
     Face->>Engine: repaint only
   end
 ```
 
-Most minutes the answer is the same, and the face only repaints. The rebuild happens a few times a day at most, when the night window opens or closes or Quiet Time starts or ends. On launch the face picks the grid before the engine builds its first screen, so a face started at midnight comes straight up on the night grid rather than flashing the day one first.
+Most minutes the answer is the same, and the face only repaints. The rebuild happens a few times a day at most, when the night window opens or closes or Quiet Time starts or ends. On launch the face calls `role_switch_sync` before the engine builds its first screen, so a face started at midnight comes straight up on the night grid rather than flashing the day one first.
 
 **Checked Again When Parsing.** The face's parser checks the chosen grid with `layout_has_any_block` once more before reading it, and falls back to the day grid if it comes up empty. The pick and the parse happen at different moments, and a grid that went bad in between still never leaves the screen blank.
 

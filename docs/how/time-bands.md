@@ -102,3 +102,5 @@ bool night = night_schedule_active(night_mode, now,
                                    weather_store_sunrise(), weather_store_sunset(),
                                    night_start_min, night_end_min, has_night_look);
 ```
+
+A face that swaps a whole look between day, night, and Quiet Time can leave this to the role switch, which gathers the same readings and adds Quiet Time, as [The Role Switch](layout-strings.md#the-role-switch) covers.

@@ -217,6 +217,8 @@ nightScheduleRows({
 * **The Clocks.** Each saves a half-hour step from midnight, so 42 is 21:00, from `HALF_HOURS`. The watch uses them at the custom times, and at sunset and sunrise until the weather brings the sun's times. With Never on offer they show only while it is not picked.
 * **`visibleWhen`.** A condition every row also waits on, such as only while some entry holds the Night job.
 
+On the watch, `ROLE_SCHEDULE_FIELDS` in [`role_switch.h`](../../src/c/pebble/system/role/role_switch.h) writes the settings fields for the mode and both clocks, as [The Role Switch](layout-strings.md#the-role-switch) covers.
+
 ### Scratch State in a Hidden Store
 
 The web view gives the page no `localStorage` of its own, so a component cannot remember anything there between visits. The `hiddenStore` component is a hidden input on Clay's `val` manipulator. It shows nothing, and Clay saves its value with the other settings and hands it back the next time the page opens. The framework registers it for any page with a `hiddenStore` row, so the face does not list it in `components`.
