@@ -38,6 +38,7 @@ import type { ModuleMeta } from '../../ts/clay/types.ts';
 import type { ThumbSets, Thumbs } from '../../ts/clay/builder/ts/types.ts';
 import { ToolError, reportFailure } from '../../tools/shared/tool-error.ts';
 import { isMainScript } from '../../tools/shared/entry.ts';
+import { hasClayPage, noClayPageLine } from './clay-page.ts';
 import { pngDataUrl } from './data-url.ts';
 
 // loads a face's module-meta.ts by path in moduleMetaFile
@@ -512,11 +513,17 @@ function writeAsset(file: string, source: string, what: string): void {
 }
 
 /**
- * Writes the assets, once the run is known good. Throws rather than ship a half-right one.
+ * Writes the assets, once the run is known good. Throws rather than ship a half-right one. A face with no
+ * Clay page gets a line saying so and nothing written.
  *
  * @param face The face to build the thumbnail assets for.
  */
 export function build(face: string): void {
+  if (!hasClayPage(face)) {
+    console.log(noClayPageLine(face, 'thumbnails'));
+    return;
+  }
+
   if (!fs.existsSync(thumbsDir(face))) {
     throw new ToolError(`${face} has no resources/thumbnails folder to embed`);
   }

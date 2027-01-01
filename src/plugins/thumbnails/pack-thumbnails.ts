@@ -30,8 +30,11 @@ const PALETTE_MAX = 256;
  * A pixel with no alpha at all reads as 0, 0, 0, 0 whatever colour it carries. Nothing of it shows on
  * the page, and the palette encoder writes its own colour under every one of them, so comparing the
  * colour there would turn away every picture with a see-through corner.
+ *
+ * @param bytes The PNG's bytes.
+ * @return Its pixels as RGBA bytes, with its width and height.
  */
-async function rgbaOf(bytes: Buffer): Promise<{ data: Buffer; width: number; height: number }> {
+export async function rgbaOf(bytes: Buffer): Promise<{ data: Buffer; width: number; height: number }> {
   const { data, info } = await sharp(bytes).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
 
   for (let offset = 0; offset < data.length; offset += 4) {

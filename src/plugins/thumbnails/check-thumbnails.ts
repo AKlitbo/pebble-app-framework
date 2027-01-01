@@ -5,6 +5,8 @@
  * A new module or a re-shot PNG without a `paf gen <face> thumbnails` run ships a settings page showing old
  * previews. A PNG naming no module or a size the face does not list, or a module with no PNG,
  * means the previews and the catalogue disagree. A face that commits the asset but has no thumbnails folder is reported too.
+ * A face with no Clay page, one that draws its own settings page and keeps no inlined pictures in src/pkjs/clay, is passed
+ * over, since nothing there imports the asset.
  * In an extra set, a PNG the face cannot use and a set folder that is not there are problems, and a
  * module the set has no picture for is fine, since the builder shows the main picture in its place.
  *
@@ -12,6 +14,7 @@
  */
 import fs from 'node:fs';
 import { checkFace, runCheck } from '../../tools/shared/checks.ts';
+import { hasClayPage } from './clay-page.ts';
 import { describeMissing, describeStray, encodeThumbnails, outFile, setProblems, setsOutFile, thumbsDir } from './embed-thumbnails.ts';
 import { readText } from '../../tools/shared/files.ts';
 import { listFaceNames } from '../../tools/shared/faces.ts';
@@ -27,6 +30,10 @@ export async function checkThumbnails(): Promise<string[]> {
 
   for (const face of listFaceNames()) {
     await checkFace(face, problems, () => {
+      if (!hasClayPage(face)) {
+        return;
+      }
+
       const hasFolder = fs.existsSync(thumbsDir(face));
       const committed = fs.existsSync(outFile(face));
       const setsCommitted = fs.existsSync(setsOutFile(face));

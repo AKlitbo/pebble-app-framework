@@ -5,12 +5,15 @@
  * picker showing old pictures. That holds for the main theme-previews.g.js and for each named map's
  * theme-previews-<name>.g.js alike. A path that is missing or is not a PNG means the manifest and the
  * files on disk disagree. A face that commits an asset no map in its manifest builds is reported too,
- * whether the manifest is gone or only the map, since the face would still ship it.
+ * whether the manifest is gone or only the map, since the face would still ship it. A face with no Clay page,
+ * one that draws its own settings page and keeps no inlined pictures in src/pkjs/clay, is passed over, since its manifest
+ * is there for its own page's tools.
  *
  * paf check runs this from the unit when it lists the thumbnails plugin.
  */
 import fs from 'node:fs';
 import { checkFace, runCheck } from '../../tools/shared/checks.ts';
+import { hasClayPage } from './clay-page.ts';
 import { committedOutNames, encodePreviews, manifestFile, outFile, outName } from './embed-theme-previews.ts';
 import { readText } from '../../tools/shared/files.ts';
 import { listFaceNames } from '../../tools/shared/faces.ts';
@@ -26,6 +29,10 @@ export async function checkThemePreviews(): Promise<string[]> {
 
   for (const face of listFaceNames()) {
     await checkFace(face, problems, () => {
+      if (!hasClayPage(face)) {
+        return;
+      }
+
       const committed = committedOutNames(face);
 
       if (!fs.existsSync(manifestFile(face))) {

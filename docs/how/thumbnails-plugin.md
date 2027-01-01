@@ -18,7 +18,7 @@ A unit lists the plugin under `plugins` in its `paf.config.json`. With no settin
 }
 ```
 
-Its one setting is `sets`, which names extra sets of panel pictures, as [Extra Sets of Pictures](#extra-sets-of-pictures) covers. The plugin's `paf` key offers a `thumbnails` generator, with `resources/thumbnails` as its `when`, and a `theme-previews` generator, with `resources/theme-previews.json` as its `when`. It adds both checks to `paf check`, and offers the `pack-thumbnails` tool, as [Packing the Pictures](#packing-the-pictures) covers. So `paf gen <face> all` runs each generator only for a face that has its folder or file, and `paf gen <face> thumbnails` runs the panel one on its own. A family lists the plugin once, and each face in it that keeps a folder gets its own generated file. [`paf gen`](../paf/commands.md#paf-gen) and [Generators](../paf/workflows.md#generators) cover how the generators are found and ordered.
+Its settings are `sets`, which names extra sets of panel pictures, as [Extra Sets of Pictures](#extra-sets-of-pictures) covers, and `masks`, which names the face's mask scheme, as [Panel Masks](#panel-masks) covers. The plugin's `paf` key offers a `thumbnails` generator, with `resources/thumbnails` as its `when`, and a `theme-previews` generator, with `resources/theme-previews.json` as its `when`. It adds both checks to `paf check`, and offers the `pack-thumbnails` tool, as [Packing the Pictures](#packing-the-pictures) covers, and the `masks` tool. So `paf gen <face> all` runs each generator only for a face that has its folder or file, and `paf gen <face> thumbnails` runs the panel one on its own. A family lists the plugin once, and each face in it that keeps a folder gets its own generated file. A face that names `settingsPage` and keeps no `src/pkjs/clay` folder has no Clay page to import the files, so both generators print a line and write nothing for it, and both checks pass over it. It can still keep `resources/thumbnails` or `resources/theme-previews.json` for its own page's tools to read. [`paf gen`](../paf/commands.md#paf-gen) and [Generators](../paf/workflows.md#generators) cover how the generators are found and ordered.
 
 ## What a Face Provides
 
@@ -168,6 +168,34 @@ function showSet(name: string | null): void {
 ```
 
 Which set goes with which choice on the page is the face's own call, since only the face knows what its modes are.
+
+## Panel Masks
+
+A face whose settings page paints each panel's picture in the wearer's own colours keeps a mask beside each picture. A mask is a palette PNG whose entry N is the grey (N, N, N), and `masks.json` beside the masks says which formula each index stands for, such as a panel's accent or one colour blended a third over another. The page paints a mask by working out each formula in the wearer's colours. [`masks/paint.ts`](../../src/plugins/thumbnails/masks/paint.ts) does that, and nothing in it needs node.
+
+The `masks` tool writes them from emulator shots. Each picture is shot under a few probe palettes that give every formula its own run of colours, and the tool reads each pixel's run back to its formula. It then paints the mask in each reference look, such as the face's own themes, and keeps it only when every pixel matches that look's shot. A picture that fails either way is listed as plain in `masks.json` and keeps its shots:
+
+```
+$ paf tool my-face masks --crops=shots/masks
+   plain mask/clock-2x2.png: painted in day it differs from the shot in 34 pixels
+89 masks, 74 formulas, 1 plain
+```
+
+**The Scheme.** The tool knows nothing of a face's colours. The unit names a scheme module under the plugin's `masks`, as a path from the unit, and its default export takes the face and whether the crops are the round watch's, as `--round` says:
+
+```json
+{
+  "plugins": {
+    "thumbnails": {
+      "masks": "tools/masks/scheme.ts"
+    }
+  }
+}
+```
+
+It returns a `MaskScheme` from [`masks/scheme.ts`](../../src/plugins/thumbnails/masks/scheme.ts), the folder the masks go in, and `savePalettes`. The scheme lists the formulas, works out the colour each paints in a look, names the probe and reference shots for each set of masks, and gives the committed probe palettes. Every colour is a 6 bit rgb value, `r << 4 | g << 2 | b`.
+
+**New Probe Palettes.** `paf tool <face> masks --search` looks for palettes under which every formula the scheme lists reads as its own run of colours, from seed 1 unless `--seed` names another, and hands them to `savePalettes`. Every mask is shot under the kept palettes, so new ones mean shooting every mask again.
 
 ## Theme Previews
 

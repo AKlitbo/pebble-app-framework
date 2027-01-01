@@ -30,6 +30,19 @@ describe('checkThemePreviews', () => {
     vi.restoreAllMocks();
   });
 
+  /**
+   * A face that draws its own settings page can keep its manifest for its own page's tools, and has no Clay
+   * page to import the assets, so missing ones are not stale.
+   */
+  test('passes over a face that draws its own settings page and has no Clay folder', async () => {
+    writeFace('my-face', MANIFEST, ['a.png', 'b.png', 'c.png']);
+    fs.writeFileSync(path.join(faceDir('my-face'), 'pebble.appinfo.json'), JSON.stringify({ settingsPage: { entry: 'src/settings/page.ts' } }));
+
+    const result = await checkThemePreviews();
+
+    expect(result).toEqual([]);
+  });
+
   /** A face whose every asset matches its manifest has to pass, or the check fails every unit with named maps. */
   test('passes a face whose every map is current', async () => {
     writeFace('my-face', MANIFEST, ['a.png', 'b.png', 'c.png']);

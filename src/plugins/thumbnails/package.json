@@ -1,6 +1,6 @@
 {
   "name": "@paf/thumbnails",
-  "description": "Inlines a face's pictures as base64 for its settings page: panel thumbnails for the Clay layout builder, and theme previews for the theme picker and any other picture picker. It also packs the panel pictures on disk as palette PNGs.",
+  "description": "Inlines a face's pictures as base64 for its settings page: panel thumbnails for the Clay layout builder, and theme previews for the theme picker and any other picture picker. It also packs the panel pictures on disk as palette PNGs, and writes the masks a settings page paints a picture in the wearer's colours from.",
   "author": "Null Syntax",
   "license": "AGPL-3.0-or-later OR PolyForm-Noncommercial-1.0.0",
   "private": true,
@@ -25,6 +25,9 @@
     "tools": {
       "pack-thumbnails": {
         "script": "pack-thumbnails.ts"
+      },
+      "masks": {
+        "script": "masks/write-masks.ts"
       }
     }
   }

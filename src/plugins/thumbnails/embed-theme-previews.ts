@@ -51,6 +51,7 @@ import path from 'node:path';
 import { faceDir, listFaceNames } from '../../tools/shared/faces.ts';
 import { ToolError, reportFailure } from '../../tools/shared/tool-error.ts';
 import { isMainScript } from '../../tools/shared/entry.ts';
+import { hasClayPage, noClayPageLine } from './clay-page.ts';
 import { isPng, pngDataUrl } from './data-url.ts';
 
 /**
@@ -619,11 +620,17 @@ export function encodePreviews(face: string): BuiltPreviews {
 }
 
 /**
- * Writes every asset, once the run is known good. Throws rather than ship a half-right one.
+ * Writes every asset, once the run is known good. Throws rather than ship a half-right one. A face with no
+ * Clay page gets a line saying so and nothing written.
  *
  * @param face The face to build the theme-preview assets for.
  */
 export function build(face: string): void {
+  if (!hasClayPage(face)) {
+    console.log(noClayPageLine(face, 'theme previews'));
+    return;
+  }
+
   if (!fs.existsSync(manifestFile(face))) {
     throw new ToolError(`${face} has no resources/theme-previews.json to embed`);
   }
